@@ -585,7 +585,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_je",
@@ -598,7 +598,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_ɪ",
@@ -611,7 +611,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_i",
@@ -624,7 +624,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_e",
@@ -637,7 +637,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_b",
@@ -1254,7 +1254,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: they absorb the glide of a following ⟨ё⟩ exactly as a paired consonant does, but they are NOT palatalised, so the vowel has no soft flank to centralise it and stays back [o] — шёл [ʂoɫ], жёлтый [ʐoɫtɨj], шёпот [ʂopət]. The centralised [ɵ] of RU_DEIOTA_jo is an allophone of /o/ adjacent to PALATALISED consonants (Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted), a condition ⟨ж ш ц⟩ never meet. The separative-⟨ь⟩ segments [ʐj]/[ʂj] are NOT excluded from centralisation: the segment immediately left of the vowel there is the stem glide /j/, a palatal, so ружьё [rʊʐjɵ] patterns with чёрный and not with шёл — see RU_DEIOTA_jo. Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: /ʃ ʒ ts/ 'have no palatalised counterparts'; p. 225: [ɨ] occurs after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
+      "notes": "⟨ж ш ц⟩ are unpaired hard: they absorb the glide of a following ⟨ё⟩ exactly as a paired consonant does, but they are NOT palatalised, so the vowel has no soft flank to centralise it and stays back [o] — шёл [ʂoɫ], жёлтый [ʐoɫtɨj], шёпот [ʂopət]. The centralised [ɵ] of RU_DEIOTA_jo is an allophone of /o/ adjacent to PALATALISED consonants (Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted), a condition ⟨ж ш ц⟩ never meet. The separative-⟨ь⟩ segments [ʐj]/[ʂj] are NOT excluded from centralisation: the segment immediately left of the vowel there is the stem glide /j/, a palatal, so ружьё [rʊʐjɵ] patterns with чёрный and not with шёл — see RU_DEIOTA_jo. Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_DEIOTA_jo",
