@@ -35,7 +35,7 @@
         "i"
       ],
       "followed_by": "vowel",
-      "notes": "The diagnostic Madeiran palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], vila -> [ˈviʎɐ]. Conditioned on the preceding lattice slot's phoneme being /i/ and the following grapheme being a vowel (so the /l/ is an onset between /i/ and another vowel), which is exactly the environment reported for the feature and correctly leaves an /l/ after other front vowels untouched (teleférico -> [tɨlɨˈfɛɾiku], /l/ after reduced [ɨ]). Source: Segura (2013: §on the Madeiran dialect). Source: Pereira (2017: 53, 112)."
+      "notes": "The diagnostic Madeiran palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], vila -> [ˈviʎɐ]. Conditioned on the preceding lattice slot's phoneme being /i/ and the following grapheme being a vowel (so the /l/ is an onset between /i/ and another vowel), which is exactly the environment reported for the feature and correctly leaves an /l/ after other front vowels untouched (teleférico -> [tɨlɨˈfɛɾiku], /l/ after reduced [ɨ]). Source: Pereira (2017: 48, 53, 63, 112)."
     },
     {
       "id": "PT_STRESSED_A_BEFORE_NASAL",
@@ -96,8 +96,8 @@
       "title": "Estudo Linguístico e Sociocultural da Emigração Madeirense para a África do Sul",
       "publisher": "MA dissertation, Universidade da Madeira",
       "url": null,
-      "pages": "53, 112",
-      "notes": "p. 53, 'Palatalização da consoante lateral [l], quando precedida da vogal palatal [i]': aquilho, naquilho, famílhia, in all 14 informants; p. 112: present in both genders, all ages and all schooling levels. The process is stated by context; the corpus attests it in two lexemes (aquilo, família). Leite de Vasconcelos (1901, Esquisse §89, p. 134) words it as lexical ('des mots ... comme grilo')."
+      "pages": "48, 53, 63, 112",
+      "notes": "p. 53, 'Palatalização da consoante lateral [l], quando precedida da vogal palatal [i]': aquilho, naquilho, famílhia, in all 14 informants; p. 112: present in both genders, all ages and all schooling levels. The process is stated by context. The p. 53 section attests aquilo and família; the transcripts also have bailhinho (p. 63) and Brasilhe (p. 48). Leite de Vasconcelos (1901, Esquisse §89, p. 134) words it as lexical ('des mots ... comme grilo')."
     }
   ],
   "wikipedia": [
