@@ -16,7 +16,7 @@ Mandarin Chinese is a Sinitic language, written in the Latin script. Glottolog p
 | Field | Value |
 |:--|:--|
 | Code | `zh` |
-| Aliases | `cmn-Hant-TW`, `cmn-TW`, `zh-Hant`, `zh-Hant-TW`, `zh-TW`, `zho` |
+| Aliases | `cmn-HK`, `cmn-Hant-HK`, `cmn-Hant-MO`, `cmn-Hant-TW`, `cmn-MO`, `cmn-TW`, `zh-Hant`, `zh-Hant-TW`, `zh-TW`, `zho` |
 | ISO 639-3 | [zho](https://iso639-3.sil.org/code/zho), Chinese |
 | Glottolog | [mand1415](https://glottolog.org/resource/languoid/id/mand1415), Mandarin Chinese |
 | Wikidata | [Q7850](https://www.wikidata.org/wiki/Q7850) |

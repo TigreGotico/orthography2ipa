@@ -332,15 +332,19 @@ _RENAMED: Dict[str, str] = {
 }
 _ALIASES.update(_RENAMED)
 
-# Chinese tags with no spec of their own. In Hong Kong and Macau most people
-# speak Cantonese (CLDR 49 territoryInfo: yue 90% in HK, 86% in MO), so the
-# region names the yue spec, as linguatag.catalog_ids gives cant1236 for it.
-# Taiwan (zh_Hant 95%) and the Traditional script name the Mandarin spec: the
-# script is a spelling difference, not another language.
-_ALIASES.update({
-    **{f"zh{script}-{region}": "yue" for script in ("", "-Hant", "-Hans") for region in ("HK", "MO")},
-    **dict.fromkeys(("zh-TW", "zh-Hant", "zh-Hant-TW", "cmn-TW", "cmn-Hant-TW"), "zh"),
-})
+# Chinese tags with no spec of their own. Taiwan (CLDR 49 territoryInfo:
+# zh_Hant 95%) and the Traditional script name the Mandarin spec: the script
+# is a spelling difference, not another language.
+_ALIASES.update(dict.fromkeys(("zh-TW", "zh-Hant", "zh-Hant-TW", "cmn-TW", "cmn-Hant-TW",
+                               "cmn-HK", "cmn-MO", "cmn-Hant-HK", "cmn-Hant-MO"), "zh"))
+
+# In Hong Kong and Macau most people speak Cantonese (CLDR 49: yue 90% in HK,
+# 86% in MO), so a bare zh tag of those regions names the yue spec, as
+# linguatag.catalog_ids gives cant1236 for it. The match is on the tag as
+# written: standardization turns cmn-HK into zh-HK, and an explicit Mandarin
+# tag must stay Mandarin. A Simplified-script tag points to Mandarin too.
+_ZH_CANTONESE_REGIONS = {f"zh{script}-{region}".lower(): "yue"
+                         for script in ("", "-Hant") for region in ("HK", "MO")}
 
 # Editorial default variety for a region tag whose specs are all sub-regional;
 # without it the nearest match picks the sibling that sorts first. ``ar-SA`` is
@@ -416,6 +420,8 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     """
     if code in _ALIASES:
         return _ALIASES[code]
+    if (cantonese := _ZH_CANTONESE_REGIONS.get(code.lower())) is not None:
+        return cantonese
     available = json_loader._index
     # A registered code names its own spec. ``macro=True`` below folds an
     # individual language into its macrolanguage (``tl`` → ``fil``,
