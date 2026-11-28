@@ -149,41 +149,41 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `RU_HARD_BACK_jɪ` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | - |
+| `RU_HARD_BACK_jɪ` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_je` | /je/ → [ɛ], after [ʐ] [ʂ] [ts] | ⟨жест⟩ [ʐɛst] | [Timberlake 2004](#src-timberlake2004), Avanesov 1956, Jones & Ward 1969 |
-| `RU_HARD_BACK_ɪ` | /ɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | - |
-| `RU_HARD_BACK_i` | /i/ → [ɨ], after [ʐ] [ʂ] [ts] | - | - |
+| `RU_HARD_BACK_ɪ` | /ɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
+| `RU_HARD_BACK_i` | /i/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_e` | /e/ → [ɛ], after [ʐ] [ʂ] [ts] | ⟨жест⟩ [ʐɛst] | [Timberlake 2004](#src-timberlake2004), Avanesov 1956, Jones & Ward 1969 |
-| `RU_DEVOICE_SOFT_FIN_b` | /b/ → [pʲ], before [ʲ], with more context in the spec | - | - |
-| `RU_DEVOICE_SOFT_FIN_v` | /v/ → [fʲ], before [ʲ], with more context in the spec | - | - |
-| `RU_DEVOICE_SOFT_FIN_d` | /d/ → [tʲ], before [ʲ], with more context in the spec | - | - |
-| `RU_DEVOICE_SOFT_FIN_z` | /z/ → [sʲ], before [ʲ], with more context in the spec | - | - |
-| `RU_DEVOICE_SOFT_FIN_ɡ` | /ɡ/ → [kʲ], before [ʲ], with more context in the spec | - | - |
-| `RU_PALAT_b` | /b/ → [bʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_v` | /v/ → [vʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_ɡ` | /ɡ/ → [ɡʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_d` | /d/ → [dʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_z` | /z/ → [zʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_k` | /k/ → [kʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_ɫ` | /ɫ/ → [lʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_m` | /m/ → [mʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_n` | /n/ → [nʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_p` | /p/ → [pʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_r` | /r/ → [rʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_s` | /s/ → [sʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_t` | /t/ → [tʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_f` | /f/ → [fʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_PALAT_x` | /x/ → [xʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | - |
-| `RU_SOFT_SIGN_SILENT` | /ʲ/ → ∅, after [b] [d] [f] [j] [k] [m] [n] [p] and 13 more | - | - |
+| `RU_DEVOICE_SOFT_FIN_b` | /b/ → [pʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
+| `RU_DEVOICE_SOFT_FIN_v` | /v/ → [fʲ], before [ʲ], with more context in the spec | ⟨кровь⟩ [krofʲ] | Yanushevskaya & Bunčić 2015 |
+| `RU_DEVOICE_SOFT_FIN_d` | /d/ → [tʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
+| `RU_DEVOICE_SOFT_FIN_z` | /z/ → [sʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
+| `RU_DEVOICE_SOFT_FIN_ɡ` | /ɡ/ → [kʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_b` | /b/ → [bʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_v` | /v/ → [vʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_ɡ` | /ɡ/ → [ɡʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_d` | /d/ → [dʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_z` | /z/ → [zʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_k` | /k/ → [kʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_ɫ` | /ɫ/ → [lʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_m` | /m/ → [mʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_n` | /n/ → [nʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_p` | /p/ → [pʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_r` | /r/ → [rʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_s` | /s/ → [sʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_t` | /t/ → [tʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_f` | /f/ → [fʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_x` | /x/ → [xʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
+| `RU_SOFT_SIGN_SILENT` | /ʲ/ → ∅, after [b] [d] [f] [j] [k] [m] [n] [p] and 13 more | - | Lopatin 2006 |
 | `RU_DEIOTA_jɪ` | /jɪ/ → [ɪ], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
 | `RU_DEIOTA_jə` | /jə/ → [ə], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
 | `RU_DEIOTA_jʊ` | /jʊ/ → [ʊ], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
 | `RU_DEIOTA_je` | /je/ → [e], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
 | `RU_DEIOTA_ja` | /ja/ → [a], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
 | `RU_DEIOTA_ju` | /ju/ → [u], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
-| `RU_HARD_BACK_jo` | /jo/ → [o], after [ʐ] [ʂ] [ts] | ⟨шёл⟩ [ʂoɫ] | [Timberlake 2004](#src-timberlake2004), Jones & Ward 1969 |
+| `RU_HARD_BACK_jo` | /jo/ → [o], after [ʐ] [ʂ] [ts] | ⟨шёл⟩ [ʂoɫ] | [Timberlake 2004](#src-timberlake2004), Jones & Ward 1969, Yanushevskaya & Bunčić 2015 |
 | `RU_DEIOTA_jo` | /jo/ → [ɵ], after [b] [d] [f] [j] [k] [m] [n] [p] and 14 more | - | - |
-| `RU_DEIOTA_jo_separative` | /jo/ → [jɵ], after [ʲ] [lʲ] | ⟨бельё⟩ [bʲɪlʲjɵ] | - |
+| `RU_DEIOTA_jo_separative` | /jo/ → [jɵ], after [ʲ] [lʲ] | ⟨бельё⟩ [bʲɪlʲjɵ] | Lopatin 2006 |
 | `RU_REGR_DEVOICE_b` | /b/ → [p], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | ⟨абсолют⟩ [ɐpsɐlʲut] | [Timberlake 2004](#src-timberlake2004) |
 | `RU_REGR_DEVOICE_bʲ` | /bʲ/ → [pʲ], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | - | [Timberlake 2004](#src-timberlake2004) |
 | `RU_REGR_DEVOICE_v` | /v/ → [f], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | ⟨всё⟩ [fsʲɵ] | [Timberlake 2004](#src-timberlake2004) |

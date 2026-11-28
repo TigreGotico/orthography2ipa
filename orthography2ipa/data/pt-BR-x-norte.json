@@ -556,7 +556,7 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos)."
+      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
     },
     {
       "id": "BR_RAISE_FINAL_OS",
@@ -571,7 +571,7 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos)."
+      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
     },
     {
       "id": "BR_CODA_X",
@@ -607,14 +607,14 @@
   ],
   "sandhi_rules": [
     {
-    "id": "BR_FINAL_SH_VOICING",
-    "name": "final-sh-voicing-before-voiced-consonant",
-    "left_context": "ʃ$",
-    "right_context": "^[ˈˌ]?[bdɡvzʒmnɲlʎɾʁ]",
-    "transform": "ʒ",
-    "obligatory": true,
-    "notes": "A word-final chiado [ʃ] takes the voicing of a voiced consonant at the start of the next word: os dois [uʒ ˈdojʃ], as mesas [aʒ ˈmezɐʃ]. Barbosa & Albano (2004: 229): 'The archiphoneme /S/ surfaces either as a voiced or as a voiceless alveolar fricative. As in most varieties, it tends to assimilate the voicing of the following sound.' The place stays palatal because the spec writes the coda as [ʃ]. The rule is BR_FINAL_S_VOICING for that coda and uses the same right context. Before a vowel (dez anos) this rule does not apply, and the output keeps [ʃ]. No source supports that [ʃ]: Brescancini (2015: 76) gives a voiced sibilant there, 'em fronteira de palavra diante de vogais é prevista a ocorrência apenas de [z] (mai[z] atrasada)', and the voiced palato-alveolar for Florianópolis. Issue #2052 holds that case."
-  }
+      "id": "BR_FINAL_SH_VOICING",
+      "name": "final-sh-voicing-before-voiced-consonant",
+      "left_context": "ʃ$",
+      "right_context": "^[ˈˌ]?[bdɡvzʒmnɲlʎɾʁ]",
+      "transform": "ʒ",
+      "obligatory": true,
+      "notes": "A word-final chiado [ʃ] takes the voicing of a voiced consonant at the start of the next word: os dois [uʒ ˈdojʃ], as mesas [aʒ ˈmezɐʃ]. Barbosa & Albano (2004: 229): 'The archiphoneme /S/ surfaces either as a voiced or as a voiceless alveolar fricative. As in most varieties, it tends to assimilate the voicing of the following sound.' The place stays palatal because the spec writes the coda as [ʃ]. The rule is BR_FINAL_S_VOICING for that coda and uses the same right context. Before a vowel (dez anos) this rule does not apply, and the output keeps [ʃ]. No source supports that [ʃ]: Brescancini (2015: 76) gives a voiced sibilant there, 'em fronteira de palavra diante de vogais é prevista a ocorrência apenas de [z] (mai[z] atrasada)', and the voiced palato-alveolar for Florianópolis. Issue #2052 holds that case."
+    }
   ],
   "collapse_geminates": true
 }
