@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.137.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.1a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.0a1...7.137.1a1)
+
+**Merged pull requests:**
+
+- fix\(registry\): Hong Kong and Macau Chinese tags read yue, Taiwan and Traditional tags read zh [\#2801](https://github.com/TigreGotico/orthography2ipa/pull/2801) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.137.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.5a2...7.137.0a1)
