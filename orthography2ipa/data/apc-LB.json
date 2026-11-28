@@ -357,7 +357,7 @@
         "q",
         "ʁ"
       ],
-      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]."
+      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]. UNSOURCED: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c blocks imāla only after a preceding emphatic, faucal or gutturo-palatal; no consulted source states the block before a guttural or r."
     },
     {
       "id": "LB_IMALA_BLOCK_R_AFTER",
@@ -379,7 +379,7 @@
       "followed_by_phoneme": [
         "r"
       ],
-      "notes": "Imāla blocked before /r/: /aː/ stays [aː] (مْبَارِح mbāriḥ → [mbaːriħ], not [mbeːriħ]). Companion of LB_IMALA_BLOCK_R_AFTER; /r/ added to the blocking set the spec's imāla description names but the engine did not enforce."
+      "notes": "Imāla blocked before /r/: /aː/ stays [aː] (مْبَارِح mbāriḥ → [mbaːriħ], not [mbeːriħ]). Companion of LB_IMALA_BLOCK_R_AFTER; /r/ added to the blocking set the spec's imāla description names but the engine did not enforce. UNSOURCED: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c blocks imāla only after a preceding emphatic, faucal or gutturo-palatal; no consulted source states the block before a guttural or r."
     },
     {
       "id": "LB_IMALA_RAISE_AA",
@@ -406,7 +406,7 @@
         "q",
         "ʁ"
       ],
-      "notes": "Word-final /-a/ (tāʔ marbūṭa) imāla is blocked after a guttural: طَالْعَة ṭālʕa → [tˤɑːlʕa], not [tˤɑːlʕe]. Identity rule ordered before LB_IMALA_TAMARBUTA, mirroring the LB_IMALA_BLOCK_GUTT guard on the long-vowel raise."
+      "notes": "Word-final /-a/ (tāʔ marbūṭa) imāla is blocked after a guttural: طَالْعَة ṭālʕa → [tˤɑːlʕa], not [tˤɑːlʕe]. Identity rule ordered before LB_IMALA_TAMARBUTA, mirroring the LB_IMALA_BLOCK_GUTT guard on the long-vowel raise. Source: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c: 'la voyelle a précédente subsiste en passant à é, sauf lorsqu'elle est précédée d'une emphatique, d'une des faucales h, ḥ, ʿ, ʾ ou d'une des gutturo-palatales q, ḫ, ġ' (kálbé, ḫóbzé; báiḍa). The source blocks after a preceding consonant only."
     },
     {
       "id": "LB_IMALA_TAMARBUTA",
@@ -415,7 +415,7 @@
       ],
       "surface": "e",
       "word_final": true,
-      "notes": "Word-final /-a/ (incl. tāʔ marbūṭa ة) raises to [e], the most consistent Lebanese imāla context. Fires on the final segment only. (The base ar spec surfaces both the preceding fatḥa and the tāʔ marbūṭa vowel, a pre-existing orthographic artifact; this rule raises the final segment only.)"
+      "notes": "Word-final /-a/ (incl. tāʔ marbūṭa ة) raises to [e], the most consistent Lebanese imāla context. Fires on the final segment only. (The base ar spec surfaces both the preceding fatḥa and the tāʔ marbūṭa vowel, a pre-existing orthographic artifact; this rule raises the final segment only.) Source: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c: 'la voyelle a précédente subsiste en passant à é, sauf lorsqu'elle est précédée d'une emphatique, d'une des faucales h, ḥ, ʿ, ʾ ou d'une des gutturo-palatales q, ḫ, ġ' (kálbé, ḫóbzé; báiḍa). The source blocks after a preceding consonant only."
     }
   ],
   "location": {
