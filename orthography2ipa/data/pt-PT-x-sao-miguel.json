@@ -63,12 +63,13 @@
         "u"
       ],
       "surface": "y",
-      "notes": "Fronting of /u/ spelled ⟨u⟩ to [y], stressed or unstressed: fruta [ˈfrytɐ], tu [ty], azul [ɐˈzyl], cruz [kryʃ], fumar [fyˈmaɾ]. The [u] that comes from ⟨o⟩ stays back (tudo [ˈtydu], corredor [kuʁɨˈdoɾ]), so the rule is limited to the ⟨u⟩ graphemes. Silva, David J. (2008), Journal of Portuguese Linguistics 7-1: 3-21, p. 4: azul [ɐˈzyl], cruz [kryʃ], uva [ˈyvɐ], fruta [ˈfrytɐ]. Vasconcellos, J. Leite de (1890), 'Dialectos açoreanos', Revista Lusitana II (Arrifes, São Miguel), §1, p. 292: 'Ao som do u continental, tónico ou atono, oral ou nasal, inicial, medial ou final, simples ou em ditongo, corresponde ü nos Arrifes'; §3, p. 295: the [u] that comes from ⟨o⟩ keeps 'o som português na palavra cru' (Lijbua, corredur). The clitics o/do/no/ao are pinned in word_exceptions to their [u] forms.",
+      "notes": "Fronting of stressed /u/ spelled ⟨u⟩ to [y], oral or nasal: fruta [ˈfrytɐ], tu [ty], azul [ɐˈzyl], cruz [kryʃ], mundo [ˈmỹdu]. Unstressed /u/ stays [u] (fumar [fuˈmaɾ]): Silva (2008: 3) describes 'the stressed front rounded vowels [y]'. Vasconcellos (1890) also fronts unstressed /u/, but only for one informant of Arrifes. Silva's appendix omits the items with a nasal tonic vowel, so for the nasal and the ⟨ui⟩ diphthong Vasconcellos is the only source. The [u] that comes from ⟨o⟩ stays back (tudo [ˈtydu], corredor [kuʁɨˈdoɾ]), so the rule is limited to the ⟨u⟩ graphemes. Silva, David J. (2008), Journal of Portuguese Linguistics 7-1: 3-21, p. 4: azul [ɐˈzyl], cruz [kryʃ], uva [ˈyvɐ], fruta [ˈfrytɐ]. Vasconcellos, J. Leite de (1890), 'Dialectos açoreanos', Revista Lusitana II (Arrifes, São Miguel), §1, p. 292: 'Ao som do u continental, tónico ou atono, oral ou nasal, inicial, medial ou final, simples ou em ditongo, corresponde ü nos Arrifes'; §3, p. 293: the [u] that comes from ⟨o⟩ keeps 'o som português na palavra cru' (Lijbua, corredur). The clitics o/do/no/ao are pinned in word_exceptions to their [u] forms.",
       "grapheme": [
         "u",
         "ú",
         "û"
-      ]
+      ],
+      "stress": "stressed"
     },
     {
       "id": "SM_UI_FRONTING",
@@ -80,7 +81,8 @@
         "ui",
         "uí"
       ],
-      "notes": "The ⟨u⟩ of the diphthong ⟨ui⟩ fronts as a simple ⟨u⟩ does: fui [ˈfyj], cuidado [kyjˈdadu], muito [ˈmỹj̃tu] (the nasal words of PT_LEX_NASAL_UI are in word_exceptions, because the two rules cannot chain). Vasconcellos, J. Leite de (1890), 'Dialectos açoreanos', Revista Lusitana II (Arrifes, São Miguel), §1, p. 292: 'Ao som do u continental, tónico ou atono, oral ou nasal, inicial, medial ou final, simples ou em ditongo, corresponde ü nos Arrifes'; §3, p. 295: the [u] that comes from ⟨o⟩ keeps 'o som português na palavra cru' (Lijbua, corredur). Its examples include füi."
+      "notes": "The ⟨u⟩ of the diphthong ⟨ui⟩ fronts as a simple ⟨u⟩ does: fui [ˈfyj], uivo [ˈyjvu], (unstressed: cuidado [kujˈdadu]), muito [ˈmỹj̃tu] (the nasal words of PT_LEX_NASAL_UI are in word_exceptions, because the two rules cannot chain). Vasconcellos, J. Leite de (1890), 'Dialectos açoreanos', Revista Lusitana II (Arrifes, São Miguel), §1, p. 292: 'Ao som do u continental, tónico ou atono, oral ou nasal, inicial, medial ou final, simples ou em ditongo, corresponde ü nos Arrifes'; §3, p. 293: the [u] that comes from ⟨o⟩ keeps 'o som português na palavra cru' (Lijbua, corredur). Its examples include füi.",
+      "stress": "stressed"
     },
     {
       "id": "PT_STRESSED_A_BEFORE_NASAL",

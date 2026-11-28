@@ -1,6 +1,7 @@
-"""São Miguel fronts every /u/ spelled ⟨u⟩: stressed or not, oral or nasal, simple or in a diphthong.
+"""São Miguel fronts stressed /u/ spelled ⟨u⟩, oral or nasal, simple or in ⟨ui⟩; unstressed /u/ stays [u].
 
-Vasconcellos (1890), "Dialectos açoreanos", Revista Lusitana II, §1, p. 292; the [u] from ⟨o⟩ stays back, §3, p. 295.
+Silva (2008: 3): "the stressed front rounded vowels [y]". Vasconcellos (1890), "Dialectos açoreanos",
+Revista Lusitana II, §1, p. 292 (nasal, diphthong); the [u] from ⟨o⟩ stays back, §3, p. 293.
 """
 import pytest
 
@@ -9,11 +10,13 @@ import orthography2ipa as o2i
 
 @pytest.mark.parametrize("word, ipa", [
     ("fui", "ˈfyj"),
-    ("cuidado", "kyjˈdadu"),
+    ("uivo", "ˈyjvu"),
+    ("cuidado", "kujˈdadu"),
+    ("mundo", "ˈmỹdu"),
     ("muito", "ˈmỹj̃tu"),
     ("um", "ˈỹ"),
     ("uns", "ˈỹʒ"),
-    ("fumar", "fyˈmaɾ"),
+    ("fumar", "fuˈmaɾ"),
     ("tu", "ˈty"),
     ("azul", "ɐˈzyɫ"),
     ("tudo", "ˈtydu"),

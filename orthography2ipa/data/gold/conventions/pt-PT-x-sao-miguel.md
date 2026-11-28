@@ -15,7 +15,7 @@ Unstressed in connected speech, written with reduced vowels and no stress mark:
 - prepositions and contractions: de [dɨ], em [ɐ̃j̃], a/à [ɐ]/[a], por [puɾ], com [kõ], do [du], da [dɐ], no [nu], na [nɐ], ao [aw];
 - conjunctions: e [i], ou [ø] (by the ⟨ou⟩ rule), que [kɨ], se [sɨ], mas [mɐʃ], nem [nɐ̃j̃];
 - object and reflexive clitics: me [mɨ], te [tɨ], se [sɨ], lhe [ʎɨ], o/a [u]/[ɐ], nos [nuʃ], vos [vuʃ], lhes [ʎɨʃ].
-Unstressed ⟨u⟩ in these words is never fronted: o [u], not [y]. Disyllabic function words keep their lexical stress mark and full stressed vowel: para [ˈpɐɾɐ], pelo [ˈpelu], uma [ˈymɐ], sobre [ˈsobɾɨ]. Do not write the colloquial contraction [pɾɐ]. Stressed and treated as content words: subject and strong pronouns, tu [ty], eu [ew], ele [ˈelɨ], nós [nɔʃ], mim [mĩ]; possessives; demonstratives; quantifiers; numerals, including um [ũ]; negation não [nɐ̃w̃]; all auxiliary and copula forms, é [ɛ], está [ɨʃˈta], sou [sø], foi [fø], tem [tɐ̃j̃]. Since monosyllables carry no ˈ, stress on a stressed monosyllable shows only in its unreduced vowel and in fronting: tu [ty], sul [syɫ]. Write não as [nɐ̃w̃], not the lexical 'non' variant.
+Unstressed ⟨u⟩ in these words is never fronted: o [u], not [y]. Disyllabic function words keep their lexical stress mark and full stressed vowel: para [ˈpɐɾɐ], pelo [ˈpelu], uma [ˈymɐ], sobre [ˈsobɾɨ]. Do not write the colloquial contraction [pɾɐ]. Stressed and treated as content words: subject and strong pronouns, tu [ty], eu [ew], ele [ˈelɨ], nós [nɔʃ], mim [mĩ]; possessives; demonstratives; quantifiers; numerals, including um [ỹ]; negation não [nɐ̃w̃]; all auxiliary and copula forms, é [ɛ], está [ɨʃˈta], sou [sø], foi [fø], tem [tɐ̃j̃]. Since monosyllables carry no ˈ, stress on a stressed monosyllable shows only in its unreduced vowel and in fronting: tu [ty], sul [syɫ]. Write não as [nɐ̃w̃], not the lexical 'non' variant.
 
 Source: Mateus & d'Andrade 2000, on clitics and unstressed vowel reduction. Micaelense tu [ty] is from Portuguese With Leo 2021 (São Miguel) and Silva 2008: 4.
 
@@ -54,9 +54,9 @@ Source: Silva 2008: 4, list (1) for ⟨oi⟩/⟨ou⟩ → [ø], and list (2) for
 
 ### Stressed /u/ fronting
 
-Every oral stressed /u/ is [y], in open and closed syllables alike: uva [ˈyvɐ], fruta [ˈfɾytɐ], cruz [kɾyʃ], azul [ɐˈzyɫ], tu [ty], uma [ˈymɐ], público [ˈpybliku]. Unstressed /u/ stays [u]: fumar [fuˈmaɾ], oito [ˈøtu]. Nasal /ũ/ stays [ũ]: um [ũ], mundo [ˈmũdu]. ⟨u⟩ as a glide is [w]: água [ˈaɡwɐ].
+Every oral stressed /u/ is [y], in open and closed syllables alike: uva [ˈyvɐ], fruta [ˈfɾytɐ], cruz [kɾyʃ], azul [ɐˈzyɫ], tu [ty], uma [ˈymɐ], público [ˈpybliku]. Unstressed /u/ stays [u]: fumar [fuˈmaɾ], oito [ˈøtu]. Stressed nasal /ũ/ is [ỹ]: um [ỹ], mundo [ˈmỹdu]. Stressed ⟨ui⟩ is [yj]: fui [fyj]; unstressed ⟨ui⟩ stays [uj]: cuidado [kujˈdadu]. ⟨u⟩ as a glide is [w]: água [ˈaɡwɐ].
 
-Source: Silva 2008: 4, list (1), where fronting applies before a coda too. This supersedes the open-syllable restriction in Rogers 1948.
+Source: Silva 2008: 4, list (1), where fronting applies before a coda too. This supersedes the open-syllable restriction in Rogers 1948. Silva 2008 omits the items with a nasal tonic vowel, so the nasal and the ⟨ui⟩ readings follow Vasconcellos 1890, §1, p. 292: 'oral ou nasal … simples ou em ditongo'. Vasconcellos also fronts unstressed /u/, for one informant of Arrifes; this convention keeps the unstressed [u] that Silva 2008 describes.
 
 ### ⟨o⟩ before [ʒ]
 
