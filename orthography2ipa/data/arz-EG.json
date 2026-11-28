@@ -902,7 +902,11 @@
     ]
   },
   "word_exceptions": {
-    "ثَانْيَة": "sanja"
+    "ثَانْيَة": "sanja",
+    "الللَه": "alˈlaːh",
+    "الللٰه": "alˈlaːh",
+    "الللَٰه": "alˈlaːh",
+    "اللله": "alˈlaːh"
   },
   "audit": {
     "wikipron": {
@@ -968,11 +972,11 @@
       "id": "EG_WASL_IL_ARTICLE",
       "name": "hamzat-al-wasl (il- article) elision",
       "left_context": "[aiueoɑæə]ː?$",
-      "right_context": "^i(?=l)",
+      "right_context": "^i(?=l|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]|[tdszð]ˤ)",
       "transform": null,
       "right_transform": "",
       "obligatory": true,
-      "notes": "The Cairene article il- loses its i after a vowel-final word: fiː lˈbiːt. The inherited arb rule AR_HAMZAT_WASL_ARTICLE matches only an a seat. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, 'Definite article: form': 'In EA, the definite article is /il-/', and l- after a vowel."
+      "notes": "The Cairene article il- loses its i after a vowel-final word: fiː lˈbiːt, fiː sˈsaːʕa (also the assimilated sun article). The inherited arb rule AR_HAMZAT_WASL_ARTICLE matches only an a seat. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, 'Definite article: form': 'In EA, the definite article is /il-/', and l- after a vowel."
     }
   ]
 }
