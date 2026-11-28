@@ -291,7 +291,7 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -300,7 +300,7 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",

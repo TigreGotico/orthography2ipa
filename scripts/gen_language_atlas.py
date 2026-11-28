@@ -1005,9 +1005,11 @@ def _citations(spec, notes: str) -> str:
 
     A source matches when the note names its author, or the first two words
     of its title, and gives its year within a few words. Any other
-    "Name (year)" in the note is listed as written, without a link.
+    "Name (year)" in the note is listed as written, without a link. Works
+    named after "UNSOURCED" explain why the rule has no source, so they are
+    not credited.
     """
-    notes = notes or ""
+    notes = (notes or "").split("UNSOURCED", 1)[0]
     found, matched = [], []
     for source in spec.sources or ():
         surname = re.split(r"[,&]", source.author)[0].strip().split(" ")[0]
