@@ -467,9 +467,9 @@ The spec applies 34 allophone rules after the letters are read. The change colum
 | `AR_LEV_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_LEV_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `LB_IMALA_BLOCK_GUTT_AFTER` | /aː/ → [aː], after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | - |
-| `LB_IMALA_BLOCK_GUTT_BEFORE` | /aː/ → [aː], before [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | Feghali 1919 |
+| `LB_IMALA_BLOCK_GUTT_BEFORE` | /aː/ → [aː], before [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | - |
 | `LB_IMALA_BLOCK_R_AFTER` | /aː/ → [aː], after [r] | - | - |
-| `LB_IMALA_BLOCK_R_BEFORE` | /aː/ → [aː], before [r] | ⟨mbāriḥ⟩ [mbaːriħ] | Feghali 1919 |
+| `LB_IMALA_BLOCK_R_BEFORE` | /aː/ → [aː], before [r] | ⟨mbāriḥ⟩ [mbaːriħ] | - |
 | `LB_IMALA_RAISE_AA` | /aː/ → [eː] | ⟨bāb⟩ [beːb] | [Almbark 2015](#src-almbark2015), [Fadda 2016](#src-fadda2016) |
 | `LB_IMALA_TAMARBUTA_BLOCK_GUTT` | /a/ → [a], word-finally, after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | ⟨ṭālʕa⟩ [tˤɑːlʕa] | Feghali 1919 |
 | `LB_IMALA_TAMARBUTA` | /a/ → [e], word-finally | - | Feghali 1919 |
