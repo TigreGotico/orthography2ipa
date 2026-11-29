@@ -52,6 +52,31 @@ _OVERLAY_BY_ID_FIELDS: tuple = tuple(
 )
 
 
+def _syllable_tables(raw: dict) -> dict:
+    """``stress.syllable_tables`` in the shape of a fragment ``syllable`` part:
+    each stem_cuts row gives the offsets of the dots in its ``split``."""
+    out: dict = {}
+    if "stem_cuts" in raw:
+        cuts = {}
+        for row in raw["stem_cuts"]["entries"]:
+            offsets, at = [], 0
+            for piece in row["split"].split(".")[:-1]:
+                at += len(piece)
+                offsets.append(at)
+            cuts[row["stem"]] = offsets
+        out["stem_cuts"] = cuts
+    if "prefix_boundaries" in raw:
+        out["prefix_boundaries"] = [{"prefix": r["prefix"], "onset": list(r.get("onset", ())),
+                                     "stems": list(r.get("stems", ()))}
+                                    for r in raw["prefix_boundaries"]["entries"]]
+    if "seams" in raw:
+        stems = raw["seams"].get("stems") or {}
+        suffixes = raw["seams"].get("suffixes") or {}
+        out["seams"] = {"stems": list(stems.get("entries", ())), "next": list(stems.get("next", ())),
+                        "suffixes": [{"pattern": r["pattern"], "cut": r.get("cut", 0)}
+                                     for r in suffixes.get("entries", ())]}
+    return out
+
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
     """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
     seen = set()
@@ -459,6 +484,7 @@ def load_json_spec(code: str) -> LanguageSpec:
             iambic_length=bool(raw_stress.get("iambic_length", False)),
             written_split=tuple(raw_stress.get("written_split", ())),
             written_join=tuple(raw_stress.get("written_join", ())),
+            syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
             source=str(raw_stress.get("source", "rules")),
             notes=raw_stress.get("notes", "") or "",
         )
