@@ -24,6 +24,11 @@ targets and their inputs:
   ``tests/data/ir_fragment_syllable.json``, and for each word of its list one
   ``case`` line and one ``syllables`` line, the written syllables of S5.
 
+* ``syllable_text`` lines in the files of SYLLABLE_TEXTS: for each text, the
+  text with "." between the written syllables of each word and the stressed
+  syllable of each word (``Interpreter.syllabify_text``). They come last, so
+  the case indices of ``features.json`` stay the same.
+
 Every file also holds an empty input. ``unknown-version.jsonl`` holds the
 cop IR with one primitive version raised, and one case that expects the
 version error.
@@ -94,6 +99,15 @@ FRAGMENT_VECTORS = {
         "arruinar", "adleriano", "sublinhar", "sublocar", "sublime", "distribuidor", "construir",
         "cuidado", "ingenuidade", "contiguidade", "kubitschek", "gourmet", "facebookiano", "bureau",
         "boxeur", "marathon", "alzheimer", "pacto", "atleta", "abstrair", "neymar", "playground")),
+}
+#: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
+#: different stress system; the texts hold punctuation, digits, a word with
+#: no vowel and a char that the spec does not know.
+SYLLABLE_TEXTS = {
+    "pt-PT": ("O carro, nascer! 2024 ε psst", "A rainha e o juiz saíram.", "café, sábado e caderno"),
+    "es-ES": ("La canción del árbol, 3 veces.", "¿Dónde está? Psst ε", "camión y pájaro"),
+    "pl": ("Mój kot śpi. 12 razy ε", "uniwersytet, gramatyka, prst"),
+    "fr-FR": ("Le château de Versailles, 1682 ε", "pst! la forêt"),
 }
 #: The size budget of one file: the IR line, and the case lines together.
 IR_BUDGET = 1 << 20
@@ -168,6 +182,10 @@ class Target:
         for text in self.inputs + [""]:
             lines.append(_line({"kind": "case", "input": [ord(c) for c in text],
                                 "expect": [ord(c) for c in self.out(text)]}))
+        for text in SYLLABLE_TEXTS.get(self.stem, ()):
+            dotted, stressed = self.it.syllabify_text(text)
+            lines.append(_line({"kind": "syllable_text", "input": [ord(c) for c in text],
+                                "expect": [ord(c) for c in dotted], "stressed": stressed}))
         return "".join(lines)
 
 
