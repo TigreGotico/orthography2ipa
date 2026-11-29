@@ -2280,12 +2280,38 @@ class Interpreter:
             stressed.append(_NO_STRESS)
         else:
             stressed.append(self.detect_stress(written, sylls) if len(sylls) > 1 else 0)
+        # "-" is a hard boundary: each part is syllabified on its own.
+        bounds, seen = [], 0
+        for ch, w in zip(chunk, in_word):
+            if w:
+                seen += 1
+            elif ch == "-" and 0 < seen < len(written) and (not bounds or bounds[-1] != seen):
+                bounds.append(seen)
+        parts = [sylls]
+        if bounds:
+            if stressed[-1] >= 0:
+                last = sum(len(s) for s in sylls[: stressed[-1] + 1]) - 1
+            parts, prev = [], 0
+            for b in bounds + [len(written)]:
+                part = written[prev:b]
+                ps = self.syllables(part)
+                parts.append(ps if "".join(ps) == part else [part])
+                prev = b
+            if stressed[-1] >= 0:
+                k = acc = 0
+                for k, s in enumerate(s for ps in parts for s in ps):
+                    acc += len(s)
+                    if acc > last:
+                        break
+                stressed[-1] = k
         if split:
-            sylls = self._written_split(sylls, split)
+            parts = [self._written_split(ps, split) for ps in parts]
         cuts, at = set(), 0
-        for syllable in sylls[:-1]:
-            at += len(syllable)
-            cuts.add(at)
+        for ps in parts:
+            for syllable in ps[:-1]:
+                at += len(syllable)
+                cuts.add(at)
+            at += len(ps[-1])
         out: List[str] = []
         seen = 0
         for ch, w in zip(chunk, in_word):

@@ -3745,10 +3745,57 @@ function P:_dotted(chunk, stressed, split)
   else
     stressed[#stressed + 1] = 0
   end
-  if split and #split > 0 then sylls = self:_written_split(sylls, split) end
+  -- "-" is a hard boundary: each part is syllabified on its own.
+  local nw = slen(written)
+  local bounds, seen = {}, 0
+  for k, ch in ipairs(cs) do
+    if in_word[k] then
+      seen = seen + 1
+    elseif ch == HYPHEN and seen > 0 and seen < nw and bounds[#bounds] ~= seen then
+      bounds[#bounds + 1] = seen
+    end
+  end
+  local parts = {sylls}
+  if #bounds > 0 then
+    local st = stressed[#stressed]
+    local last
+    if st >= 0 then
+      last = -1
+      for k = 1, st + 1 do last = last + slen(sylls[k]) end
+    end
+    parts = {}
+    local prev = 0
+    bounds[#bounds + 1] = nw
+    for _, b in ipairs(bounds) do
+      local part = sl(written, prev, b)
+      local ps = self:syllables(part)
+      if concat(ps) ~= part then ps = {part} end
+      parts[#parts + 1] = ps
+      prev = b
+    end
+    if st >= 0 then
+      local idx, acc, done = -1, 0, false
+      for _, ps in ipairs(parts) do
+        for _, s in ipairs(ps) do
+          idx = idx + 1
+          acc = acc + slen(s)
+          if acc > last then done = true; break end
+        end
+        if done then break end
+      end
+      stressed[#stressed] = idx
+    end
+  end
+  if split and #split > 0 then
+    for k, ps in ipairs(parts) do parts[k] = self:_written_split(ps, split) end
+  end
   local cuts, acc = {}, 0
-  for k = 1, #sylls - 1 do acc = acc + slen(sylls[k]); cuts[acc] = true end
-  local res, seen = {}, 0
+  for _, ps in ipairs(parts) do
+    for k = 1, #ps - 1 do acc = acc + slen(ps[k]); cuts[acc] = true end
+    acc = acc + slen(ps[#ps])
+  end
+  local res
+  res, seen = {}, 0
   for k, ch in ipairs(cs) do
     if in_word[k] then
       if cuts[seen] then res[#res + 1] = DOT end

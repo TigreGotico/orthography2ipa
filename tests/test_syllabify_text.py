@@ -56,3 +56,42 @@ def test_an_unknown_mode_is_an_error():
     import pytest
     with pytest.raises(ValueError):
         interpreter("pt-PT").syllabify_text("carro", "spoken")
+
+
+# word, gold: Infopédia syllables (silabificador o2i-written-gap audit, cause "consonant moved across a hyphen").
+HYPHEN_GOLD = [
+    ("ab-reagir", "ab-re.a.gir"),
+    ("ad-rectal", "ad-rec.tal"),
+    ("anti-stress", "an.ti-stress"),
+    ("anis-estrelado", "a.nis-es.tre.la.do"),
+    ("albatroz-arisco", "al.ba.troz-a.ris.co"),
+    ("aligátor-americano", "a.li.gá.tor-a.me.ri.ca.no"),
+    ("aloés-aljava", "a.lo.és-al.ja.va"),
+    ("amendoim-acácia", "a.men.do.im-a.cá.ci.a"),
+    ("abóbora-spaguetti", "a.bó.bo.ra-spa.guet.ti"),
+    ("arte-psicoterapeuta", "ar.te-psi.co.te.ra.peu.ta"),
+    ("armilária-sem-anel", "ar.mi.lá.ri.a-sem-a.nel"),
+    ("arinto-dos-açores", "a.rin.to-dos-a.ço.res"),
+    ("argos-ocelado-de-malaca", "ar.gos-o.ce.la.do-de-ma.la.ca"),
+    ("arara-azul-e-amarela", "a.ra.ra-a.zul-e-a.ma.re.la"),
+    ("abelha-do-mel-anã-vermelha", "a.be.lha-do-mel-a.nã-ver.me.lha"),
+    ("andorinha-das-rochas-africana", "an.do.ri.nha-das-ro.chas-a.fri.ca.na"),
+    ("alcatraz-australasiático", "al.ca.traz-aus.tra.la.si.á.ti.co"),
+    ("apális-ardósia", "a.pá.lis-ar.dó.si.a"),
+    ("acácia-das-espigas", "a.cá.ci.a-das-es.pi.gas"),
+    ("alfinete-das-areias", "al.fi.ne.te-das-a.rei.as"),
+]
+
+
+def test_pt_hyphen_is_a_hard_syllable_boundary():
+    # Each hyphen-separated part is syllabified on its own; no dot touches the hyphen.
+    it = interpreter("pt-PT")
+    got = [(w, it.syllabify_text(w)[0]) for w, _ in HYPHEN_GOLD]
+    assert got == HYPHEN_GOLD
+
+
+def test_pt_hyphen_boundary_keeps_the_stressed_syllable_in_both_modes():
+    it = interpreter("pt-PT")
+    for mode in ("written", "phonological"):
+        assert it.syllabify_text("guarda-chuva sub-humano dá-lo", mode=mode) == (
+            "guar.da-chu.va sub-hu.ma.no dá-lo", [2, 2, 0])
