@@ -1,4 +1,5 @@
-"""Run an exported loom file the way the loom host runs a ``lua`` phonemizer."""
+"""Run an exported loom file the way the loom host runs a ``lua`` phonemizer.
+``phonemizer_data`` reads the languages, then the donors."""
 import json
 import subprocess
 from pathlib import Path
@@ -28,6 +29,8 @@ def field(reader: GGUFReader, key: str):
 def _call(reader: GGUFReader, entry: str, text: str, lang: int, tmp_path: Path, before: str = "",
           extra: str = ""):
     languages = field(reader, "loom.text.languages")
+    if "loom.phonemizer.donors" in reader.fields:
+        languages = languages + field(reader, "loom.phonemizer.donors")
     (tmp_path / "script.lua").write_text(field(reader, "loom.phonemizer.script"), encoding="utf-8")
     for code in languages:
         (tmp_path / f"{code}.json").write_text(field(reader, f"loom.phonemizer.data.{code}"), encoding="utf-8")

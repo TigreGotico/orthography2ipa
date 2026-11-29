@@ -40,7 +40,7 @@ def outputs(proc: subprocess.CompletedProcess, n: int) -> list:
 def split_file(records: list) -> tuple:
     """The head IR record, the cases and whether the head needs donors.
     The head is the first record after the ``donor`` records. A head that needs
-    donors cannot be exported: the GGUF holds no donor table."""
+    donors is skipped: the loom host of the recorded run reads no donor table."""
     head, *rows = [r for r in records if r["kind"] != "donor"]
     needs_donors = len(rows) + 1 < len(records) or "contact" in head["ir"]
     return head, rows, needs_donors

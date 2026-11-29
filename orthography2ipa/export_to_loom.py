@@ -22,6 +22,13 @@ language. loom passes only numbers between host and script; ``lang`` is a
   as ``phonemize`` gives them (``Interpreter.syllabify_text``). *mode* is
   "written" (the default: car.ro, pas.so) or "phonological" (ca.rro, the
   syllables of the transcription);
+* a language with a ``contact`` part (docs/ir/o2i-ir-v1.md, 3.5.1) reads
+  its loanwords with a donor IR. ``loom.phonemizer.donors`` lists the donor
+  codes, and ``loom.phonemizer.data.<donor>`` holds each donor IR. The
+  ``lang`` of ``phonemizer_data`` counts the languages first, then the donors
+  in list order. A donor is not in ``loom.text.languages``, and the script
+  refuses to phonemize with it. The script holds the index and the
+  ``donor_words`` of each donor;
 * ``set_lexicon(lang, entries)`` merges ``{word codepoints, ipa codepoints}``
   pairs into the run-time lexicon of the language. The ruleset does not cover
   it, so the host records it.
@@ -39,10 +46,10 @@ import argparse
 import json
 from importlib import resources
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from orthography2ipa.ir import layout
-from orthography2ipa.ir.compiler import build_ir, fragment_digest, fragment_unsupported
+from orthography2ipa.ir.compiler import build_ir, contact_entries, fragment_digest, fragment_unsupported
 from orthography2ipa.version import VERSION_STR
 
 ARCHITECTURE = "o2i"
@@ -62,11 +69,37 @@ _INERT_TOPOLOGY = {
 def compile_irs(codes: List[str], rev: Optional[str] = None,
                 fragments: Sequence[dict] = ()) -> Dict[str, dict]:
     """The canonical IR document of each code, compiled at spec data ``rev``
-    with the plugin *fragments* merged in. A ``contact`` part needs a donor table
-    that the GGUF does not hold, so it raises ``ValueError``."""
-    if any("contact" in f for f in fragments):
-        raise ValueError("export_to_loom: the GGUF holds no donor table, so a contact fragment cannot be exported")
+    with the plugin *fragments* merged in."""
     return {code: layout.encode(build_ir(code, rev, fragments=fragments)) for code in codes}
+
+
+def compile_donors(irs: Dict[str, dict], rev: Optional[str] = None,
+                   fragments: Sequence[dict] = ()) -> Dict[str, Tuple[dict, Dict[str, str]]]:
+    """The canonical IR document and the ``donor_words`` of each donor that the
+    ``contact`` parts of *irs* name, in the order of first use.
+
+    Raises:
+        ValueError: two contact parts give one donor different ``donor_words``.
+    """
+    donors: Dict[str, Tuple[dict, Dict[str, str]]] = {}
+    for doc in irs.values():
+        ir = layout.decode(doc)
+        if not ir.get("contact"):
+            continue
+        for entry, (donor_ir, words) in contact_entries(fragments, ir["lang"], ir, rev):
+            donor = entry["donor"]
+            if donor in donors and donors[donor][1] != words:
+                raise ValueError(f"export_to_loom: donor {donor} has two different donor_words tables")
+            donors.setdefault(donor, (layout.encode(donor_ir), words))
+    return donors
+
+
+def check_donors(langs: List[str], donors: List[str]) -> None:
+    """Refuse a donor that is also a language, as a loom host does at load.
+    The donor table is a dict of compiled IRs, so a duplicate or a donor with no IR cannot occur."""
+    for code in donors:
+        if code in langs:
+            raise ValueError(f"export_to_loom: donor {code} is also an exported language")
 
 
 def revisions(irs: Dict[str, dict]) -> Dict[str, str]:
@@ -77,13 +110,30 @@ _DRIVER = """
 local M = (function()
 %s
 end)()
+local LANGUAGES = %d
+local DONORS = {%s}
 local engines = {}
+local donors
+local function load(index)
+  local doc = phonemizer_data(index)
+  if doc == nil then error("no IR for language index " .. tostring(index)) end
+  return M.json_decode(doc)
+end
+local function donor_table()
+  if donors then return donors end
+  donors = {}
+  for _, d in ipairs(DONORS) do
+    local words = {}
+    for _, p in ipairs(d.words) do words[M.from_cps(p[1])] = M.from_cps(p[2]) end
+    donors[M.from_cps(d.code)] = {M.new(load(d.index)), words}
+  end
+  return donors
+end
 local function engine(lang)
   local it = engines[lang]
   if not it then
-    local doc = phonemizer_data(lang)
-    if doc == nil then error("no IR for language index " .. tostring(lang)) end
-    it = M.new(M.json_decode(doc))
+    if lang >= LANGUAGES then error("language index " .. tostring(lang) .. " is a donor") end
+    it = M.new(load(lang), donor_table())
     engines[lang] = it
   end
   return it
@@ -103,10 +153,21 @@ end
 """
 
 
-def driver_script() -> str:
-    """The interpreter in a closure, with the entry points of a loom ``lua`` phonemizer."""
+def _cps(text: str) -> str:
+    return "{" + ",".join(str(ord(c)) for c in text) + "}"
+
+
+def driver_script(n_langs: int = 0, donors: Optional[Dict[str, Dict[str, str]]] = None) -> str:
+    """The interpreter in a closure, with the entry points of a loom ``lua`` phonemizer.
+    *donors* maps each donor code, in the order of ``loom.phonemizer.donors``,
+    to its ``donor_words``; donor k has the data index ``n_langs + k``."""
     lua = resources.files("orthography2ipa.ir").joinpath(INTERPRETER).read_text(encoding="utf-8")
-    return _DRIVER % lua
+    table = ", ".join(
+        "{code=%s, index=%d, words={%s}}" % (_cps(code), n_langs + k,
+                                             ", ".join("{%s, %s}" % (_cps(w), _cps(ipa))
+                                                       for w, ipa in sorted(words.items())))
+        for k, (code, words) in enumerate((donors or {}).items()))
+    return _DRIVER % (lua, n_langs, table)
 
 
 def ir_json(doc: dict) -> str:
@@ -156,6 +217,8 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     if unknown:
         raise ValueError(f"expect_revisions names languages that are not exported: {', '.join(unknown)}")
     irs = compile_irs(langs, data_ref, fragments)
+    donors = compile_donors(irs, data_ref, fragments)
+    check_donors(langs, list(donors))
     revs = revisions(irs)
     for code, expected in expect_revisions.items():
         if revs[code] != expected:
@@ -168,6 +231,7 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
         "phonemizer_identity": {c: phonemizer_identity(c, revs[c]) for c in langs},
         "fragments": [fragment_digest(f) for f in fragments],
         "unsupported": fragment_unsupported(fragments),
+        "donors": list(donors),
     }
     writer = GGUFWriter(str(out_path), ARCHITECTURE)
     writer.add_string("loom.task", "text2phonemes")
@@ -177,11 +241,16 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     writer.add_array("loom.text.languages", langs)
     writer.add_string("loom.phonemizer.kind", "lua")
     writer.add_string("loom.phonemizer.ruleset", meta["ruleset"])
-    writer.add_string("loom.phonemizer.script", driver_script())
+    writer.add_string("loom.phonemizer.script",
+                      driver_script(len(langs), {code: words for code, (_, words) in donors.items()}))
     for code in langs:
         writer.add_string(f"loom.phonemizer.data.{code}", ir_json(irs[code]))
         if meta["phonemes"][code]:
             writer.add_array(f"loom.phonemizer.phonemes.{code}", meta["phonemes"][code])
+    if donors:
+        writer.add_array("loom.phonemizer.donors", list(donors))
+    for code, (doc, _) in donors.items():
+        writer.add_string(f"loom.phonemizer.data.{code}", ir_json(doc))
     if meta["unsupported"]:
         writer.add_array("loom.phonemizer.unsupported", meta["unsupported"])
     writer.add_string("loom.phonemizer.identity", json.dumps(meta["phonemizer_identity"], sort_keys=True))
