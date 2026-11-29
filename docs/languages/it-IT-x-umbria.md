@@ -168,7 +168,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ó⟩ | [o] |  |
 | ⟨ù⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
 Whole-word exceptions (2): ⟨luigi⟩ [luˈidʒi], ⟨paura⟩ [paˈura].
 <!-- atlas:spelling end -->
