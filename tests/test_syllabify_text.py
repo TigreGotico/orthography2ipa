@@ -133,3 +133,62 @@ def test_pt_hyphen_boundary_keeps_the_stressed_syllable_in_both_modes():
     for mode in ("written", "phonological"):
         assert it.syllabify_text("guarda-chuva sub-humano dá-lo", mode=mode) == (
             "guar.da-chu.va sub-hu.ma.no dá-lo", [2, 2, 0])
+
+
+# Infopédia written division, quoted from the silabificador o2i-written-gap audit
+# (gap.tsv) and the Infopédia gold of the silabificador benchmark.
+CODA_HIATUS_GOLD = [
+    ("bainguis", "ba.in.guis"),
+    ("buingelas", "bu.in.ge.las"),
+    ("mamaindês", "ma.ma.in.dês"),
+    ("aeroinstalação", "a.e.ro.ins.ta.la.ção"),
+    ("agroindustrial", "a.gro.in.dus.tri.al"),
+    ("agroindústria", "a.gro.in.dús.tri.a"),
+    ("aimboré", "a.im.bo.ré"),
+    ("autoincriminação", "au.to.in.cri.mi.na.ção"),
+    ("autoindução", "au.to.in.du.ção"),
+    ("autoinjetor", "au.to.in.je.tor"),
+    ("baingui", "ba.in.gui"),
+    ("bioimpressora", "bi.o.im.pres.so.ra"),
+    ("bioinformática", "bi.o.in.for.má.ti.ca"),
+    ("bioinspirado", "bi.o.ins.pi.ra.do"),
+    ("bougainvillia", "bou.ga.in.vil.li.a"),
+    ("caingangue", "ca.in.gan.gue"),
+    ("cainçada", "ca.in.ça.da"),
+    ("abanico-de-bougainville", "a.ba.ni.co-de-bou.ga.in.vil.le"),
+    ("coincidência", "co.in.ci.dên.ci.a"),
+    ("contraintuitivo", "con.tra.in.tui.ti.vo"),
+    ("esmiunçar", "es.mi.un.çar"),
+    ("reimprimir", "re.im.pri.mir"),
+    ("ruindade", "ru.in.da.de"),
+    ("triunfal", "tri.un.fal"),
+]
+
+# An onset after the glide, ⟨rr⟩, or a ⟨gu⟩ before the pair keeps the diphthong.
+CODA_HIATUS_KEEPS = [
+    ("reino", "rei.no"),
+    ("muito", "mui.to"),
+    ("caixa", "cai.xa"),
+    ("bairro", "bair.ro"),
+    ("guincho", "guin.cho"),
+    ("seguinte", "se.guin.te"),
+    ("pinguim", "pin.guim"),
+    ("ainda", "a.in.da"),
+    ("ruim", "ru.im"),
+]
+
+
+def test_pt_a_coda_m_or_n_closes_an_atonic_i_or_u_after_a_vowel():
+    # AO1990 Base X, 2.º: i, u after a vowel "constituem sílaba com a consoante seguinte";
+    # Infopédia divides the atonic i, u the same way before a coda m, n.
+    for lang in ("pt-PT", "pt-BR"):
+        it = interpreter(lang)
+        got = [(w, it.syllabify_text(w)[0]) for w, _ in CODA_HIATUS_GOLD + CODA_HIATUS_KEEPS]
+        assert got == CODA_HIATUS_GOLD + CODA_HIATUS_KEEPS
+
+
+def test_pt_coda_hiatus_moves_the_stressed_syllable_and_applies_in_both_modes():
+    it = interpreter("pt-PT")
+    for mode in ("written", "phonological"):
+        assert it.syllabify_text("agroindustrial bainguis", mode=mode) == (
+            "a.gro.in.dus.tri.al ba.in.guis", [5, 2])

@@ -2246,7 +2246,8 @@ class Interpreter:
         stay in place. *mode* "written" splits the digraphs of
         ``syllable.written_split`` (car.ro) and joins the clusters of
         ``syllable.written_join`` (a.tlas); "phonological" keeps the syllables
-        of the transcription (ca.rro, at.las)."""
+        of the transcription (ca.rro, at.las). Both modes split the pairs that
+        ``closed_hiatus.written_codas`` closes (a.gro.in.dus.tri.al)."""
         if mode not in ("written", "phonological"):
             raise ValueError(f"syllabify_text: unknown mode {mode!r}")
         split = self.syll.get("written_split", ()) if mode == "written" else ()
@@ -2311,6 +2312,11 @@ class Interpreter:
             parts = [self._written_split(ps, split) for ps in parts]
         if join:
             parts = [self._written_join(ps, join) for ps in parts]
+        hiatus = self.syll.get("closed_hiatus")
+        if hiatus and hiatus.get("written_codas"):
+            at = 0
+            for k, ps in enumerate(parts):
+                parts[k], at = self._written_hiatus(ps, hiatus, stressed, at)
         cuts, at = set(), 0
         for ps in parts:
             for syllable in ps[:-1]:
@@ -2336,6 +2342,33 @@ class Interpreter:
                 out[k - 1] += out[k][0]
                 out[k] = out[k][1:]
         return out
+
+    def _written_hiatus(self, sylls: List[str], rule: dict, stressed: List[int],
+                        at: int) -> Tuple[List[str], int]:
+        """*sylls* with a syllable cut before the second letter of a
+        ``rule["pairs"]`` pair that a ``rule["written_codas"]`` letter closes
+        (bain -> ba.in), and the syllable index after them. *at* is the index
+        of the first syllable; the stress index in *stressed* moves with the
+        cuts before it. A consonant grapheme of ``rule["multi_keys"]`` takes
+        the first letter of the pair (quin, guin)."""
+        out: List[str] = []
+        for syllable in sylls:
+            low = self.lower(syllable)
+            cut = 0
+            for j in range(1, len(low) - 1):
+                if (low[j - 1:j + 1] in rule["pairs"] and low[j + 1] in rule["written_codas"]
+                        and not any(self._vowel_char(ch) for ch in low[j + 1:])
+                        and not (j > 1 and not self._vowel_char(low[j - 2])
+                                 and low[j - 2:j] in rule["multi_keys"])):
+                    cut = j
+                    break
+            if cut:
+                out += [syllable[:cut], syllable[cut:]]
+                if 0 <= at + len(out) - 2 < stressed[-1]:
+                    stressed[-1] += 1
+            else:
+                out.append(syllable)
+        return out, at + len(out)
 
     def _written_join(self, sylls: List[str], join: Sequence[str]) -> List[str]:
         """*sylls* with the last letter of a syllable moved to the next one

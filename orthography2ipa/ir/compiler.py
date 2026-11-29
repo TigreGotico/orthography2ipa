@@ -1269,6 +1269,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                 "multi_keys": [g for g in spec.graphemes if len(g) > 1]}
             if st.closed_hiatus.atonic_onsets:
                 ir["syllable"]["closed_hiatus"]["atonic_onsets"] = list(st.closed_hiatus.atonic_onsets)
+            if st.closed_hiatus.written_codas:
+                ir["syllable"]["closed_hiatus"]["written_codas"] = list(st.closed_hiatus.written_codas)
         if st.final_diphthongs is not None:
             ir["syllable"]["final_diphthongs"] = {
                 "diphthongs": list(st.final_diphthongs.diphthongs),
