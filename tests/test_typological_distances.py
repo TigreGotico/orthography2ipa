@@ -10,6 +10,8 @@ from orthography2ipa.registry import get
 from orthography2ipa.distance import full_distance, inventory_distance
 from orthography2ipa import script_distance_by_name
 
+pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # Fixtures — skip if language not available
