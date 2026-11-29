@@ -15,8 +15,9 @@ function phonemizer_data(lang)
 end
 dofile(dir .. "/script.lua")
 %s
-local ipa, unmapped = phonemize({%s}, %d)
-io.write(table.concat(ipa, " "), "|", table.concat(unmapped, " "))
+local a, b, c = %s({%s}, %d%s)
+if c == nil then c, b = b, {} end  -- phonemize returns ipa, unmapped
+io.write(table.concat(a, " "), "|", table.concat(b, " "), "|", table.concat(c, " "))
 """
 
 
@@ -24,14 +25,31 @@ def field(reader: GGUFReader, key: str):
     return reader.fields[key].contents()
 
 
-def phonemize(reader: GGUFReader, text: str, lang: int, tmp_path: Path, before: str = ""):
-    """The IPA and the unmapped text that the file's script gives for *text*."""
+def _call(reader: GGUFReader, entry: str, text: str, lang: int, tmp_path: Path, before: str = "",
+          extra: str = ""):
     languages = field(reader, "loom.text.languages")
     (tmp_path / "script.lua").write_text(field(reader, "loom.phonemizer.script"), encoding="utf-8")
     for code in languages:
         (tmp_path / f"{code}.json").write_text(field(reader, f"loom.phonemizer.data.{code}"), encoding="utf-8")
-    host = _HOST % (str(tmp_path), ", ".join(json.dumps(c) for c in languages), before,
-                    ", ".join(str(ord(c)) for c in text), lang)
+    host = _HOST % (str(tmp_path), ", ".join(json.dumps(c) for c in languages), before, entry,
+                    ", ".join(str(ord(c)) for c in text), lang, extra)
     proc = subprocess.run(["luajit", "-e", host], capture_output=True, text=True, check=True)
-    ipa, unmapped = proc.stdout.split("|")
-    return "".join(chr(int(x)) for x in ipa.split()), "".join(chr(int(x)) for x in unmapped.split())
+    return [part.split() for part in proc.stdout.split("|")]
+
+
+def _text(cps) -> str:
+    return "".join(chr(int(x)) for x in cps)
+
+
+def phonemize(reader: GGUFReader, text: str, lang: int, tmp_path: Path, before: str = ""):
+    """The IPA and the unmapped text that the file's script gives for *text*."""
+    ipa, _, unmapped = _call(reader, "phonemize", text, lang, tmp_path, before)
+    return _text(ipa), _text(unmapped)
+
+
+def syllables(reader: GGUFReader, text: str, lang: int, tmp_path: Path, mode: str = ""):
+    """The syllabified text, the stressed syllables and the dropped text that the file's script gives.
+    With no *mode*, the script gets two arguments."""
+    extra = ", " + json.dumps(mode) if mode else ""
+    dotted, stressed, dropped = _call(reader, "syllables", text, lang, tmp_path, extra=extra)
+    return _text(dotted), [int(k) for k in stressed], _text(dropped)

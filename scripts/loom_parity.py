@@ -59,9 +59,9 @@ def vectors(host: str, tmp: str) -> dict:
             contact_files += 1
             contact_cases += len(rows)
             continue
-        # A loom host runs only transcription; the syllables cases test the splitter.
-        runs = [r for r in rows if "expect" in r and r.get("kind") != "syllables"]
-        skipped += sum(r.get("kind") == "syllables" for r in rows)
+        # A loom host runs only transcription; the syllables and syllable_text cases test the splitter.
+        runs = [r for r in rows if "expect" in r and r.get("kind") == "case"]
+        skipped += sum(r.get("kind") in ("syllables", "syllable_text") for r in rows)
         if runs:
             texts = ["".join(map(chr, r["input"])) for r in runs]
             got = outputs(run_host(host, head["lang"], texts, tmp, head["ir"]), len(texts))

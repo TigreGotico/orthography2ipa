@@ -601,6 +601,12 @@ class StressRules:
         vowel before the diphthong take its first letter as a glide. The
         bundled syllabifier and the grapheme tokenizer read it, as they read
         :attr:`closed_hiatus`.
+    written_split : Tuple[str, ...]
+        Doubled consonant letters, lowercase, that one phonological onset
+        spells and that the written syllable division splits between two
+        syllables. Portuguese ⟨rr ss⟩: car-ro, pas-so (Acordo Ortográfico
+        1990, Base XX 2). Only :meth:`Interpreter.syllabify_text` in the
+        written mode reads it; the transcription keeps the onset whole.
     tonic_after_diphthong : Tuple[str, ...]
         Vowel letters that open a stressed syllable of their own after a
         written diphthong, lowercase, with their accented forms. Where the
@@ -864,6 +870,7 @@ class StressRules:
     noncohering_suffixes: Tuple[str, ...] = ()
     noncohering_exceptions: Tuple[str, ...] = ()
     iambic_length: bool = False
+    written_split: Tuple[str, ...] = ()
     source: str = "rules"
     notes: str = ""
 

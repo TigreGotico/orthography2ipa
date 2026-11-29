@@ -1249,6 +1249,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "onset_graphemes": sorted(judge.vowel_final_consonants),
             "semivowels": [] if vowel_letters else sorted(_semivowel_roles(spec).items()),
         }
+        if st is not None and st.written_split:
+            ir["syllable"]["written_split"] = sorted({g.lower() for g in st.written_split})
         if vowel_letters:
             ir["syllable"]["vowel_letters"] = sorted({v.lower() for v in vowel_letters})
         if spec.constrain_onsets:

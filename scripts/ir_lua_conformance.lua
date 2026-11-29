@@ -4,7 +4,8 @@
 --
 -- A "donor" line holds the donor IR and donor words of a contact entry (3.5.1).
 -- A "case" line is a transcription and a "syllables" line the written
--- syllables of S5. For each file it prints N in, N pass and every failed
+-- syllables of S5, and a "syllable_text" line the syllabified text with the
+-- stressed syllable of each word. For each file it prints N in, N pass and every failed
 -- case, then a total.
 -- The exit status is 1 when a case fails.
 local here = (arg[0]:match("^(.*)/[^/]*$") or ".")
@@ -47,6 +48,10 @@ for i = 1, #arg do
           for k, s in ipairs(it:syllables(M.from_cps(rec.input))) do out[k] = M.to_cps(s) end
           return out
         end)
+      elseif rec.kind == "syllable_text" then
+        local stressed
+        good, res, stressed = pcall(it.syllabify_text_cps, it, rec.input, rec.mode)
+        if good then res = {res, stressed} end
       else
         good, res = pcall(it.transcribe_cps, it, rec.input, 1)
       end
@@ -61,6 +66,9 @@ for i = 1, #arg do
           for k, s in ipairs(res) do parts[k] = cps(s) end
           res = {table.concat(parts, " | ")}
         end
+      elseif rec.kind == "syllable_text" then
+        pass = good and same(res[1], rec.expect) and same(res[2], rec.stressed)
+        if good then res = {cps(res[1]) .. " | " .. table.concat(res[2], " ")} end
       else
         pass = good and same(res, rec.expect)
       end

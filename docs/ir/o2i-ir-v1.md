@@ -121,6 +121,7 @@ syllable.onsets.max: i
 syllable.onsets.units: list of s
 syllable.onsets.velar: sset
 syllable.onsets.table: list of list of s
+syllable.written_split: sset
 syllable.cut_pairs: sset
 syllable.glide_hiatus: object
 syllable.glide_hiatus.glides: sset
@@ -1667,6 +1668,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `coda_liquid_capture` | splitter flag with a liquid bit |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
 | `noncohering_suffixes`, `noncohering_exceptions` | `stress.noncohering` suffix list and string set |
+| `written_split` | `syllable.written_split` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
 | `doubled_letters_geminate` | rescoring flag |
 | `grammatical_endings` | ending table |
@@ -1719,6 +1721,7 @@ An optional field that changes output has its own version too. The manifest list
 | `allophone_map` | `allophone_map` |
 | `syllable.closed_hiatus`, `syllable.final_diphthongs` | `hiatus` |
 | `syllable.semivowels` | `semivowels` |
+| `syllable.written_split` | `written_split` |
 | `syllable.cut_pairs` | `cut_pairs` |
 | `syllable.glide_hiatus` | `glide_hiatus` |
 | `syllable.stem_cuts` | `stem_cuts` |
@@ -1785,6 +1788,8 @@ A vector file is JSON Lines. The first line holds the IR. Each later line is one
 The example is pt-PT ⟨os jogos⟩ → `u ˈʒɔɡuʃ`, the output of the engine at `690611bb2`. Every interpreter must give `expect` byte for byte. **Dialect corpus.** The corpus holds the leader specs pt-PT, pt-BR, es-CO, fr-FR, it-IT, de-DE, nl-NL, da, kab, hi and bn, every lect whose code starts with `pt-PT-x-`, `pt-BR-x-`, `fr-` or `es-`, and pt-PT with each of the 15 dialect profiles (`pt-PT@<profile>.jsonl`). A lect file holds the inputs whose output differs from the output of the parent spec (`LanguageSpec.parent`): for each input that shows a difference the earlier inputs do not show, up to 48, and 4 inputs with the same output. A profile file holds the same choice against plain pt-PT, from the texts of `tests/data/ep_dialect_sentences.csv`. The inputs come from `tests/data/ir_vector_inputs.json`, the golden rows, `tests/data/rules_outputs.json` and pseudo-words around each grapheme key.
 
 A line with `"kind": "syllables"` holds a word and its written syllables (S5) as a list of codepoint arrays. A runner calls the written splitter on the input and compares the list.
+
+A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
 
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 
