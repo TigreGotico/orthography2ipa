@@ -2232,11 +2232,16 @@ class Interpreter:
         what the transcription drops."""
         return self._dropped(self.nfc(self.prepare(text)))
 
-    def syllabify_text(self, text: str) -> Tuple[str, List[int]]:
-        """The prepared *text* with "." between the written syllables of each
-        word, and the 0-based stressed syllable of each word (-1: no stress).
-        A word is a run of non-space chars with one known char or more; the
-        other chars stay in place."""
+    def syllabify_text(self, text: str, mode: str = "written") -> Tuple[str, List[int]]:
+        """The prepared *text* with "." between the syllables of each word, and
+        the 0-based stressed syllable of each word (-1: no stress). A word is a
+        run of non-space chars with one known char or more; the other chars
+        stay in place. *mode* "written" splits the digraphs of
+        ``syllable.written_split`` (car.ro); "phonological" keeps the syllables
+        of the transcription (ca.rro)."""
+        if mode not in ("written", "phonological"):
+            raise ValueError(f"syllabify_text: unknown mode {mode!r}")
+        split = self.syll.get("written_split", ()) if mode == "written" else ()
         out: List[str] = []
         stressed: List[int] = []
         text = self.nfc(self.prepare(text))
@@ -2246,13 +2251,13 @@ class Interpreter:
             if end == pos:
                 while end < n and not self._c(text[end], "space"):
                     end += 1
-                out.append(self._dotted(text[pos:end], stressed))
+                out.append(self._dotted(text[pos:end], stressed, split))
             else:
                 out.append(text[pos:end])
             pos = end
         return "".join(out), stressed
 
-    def _dotted(self, chunk: str, stressed: List[int]) -> str:
+    def _dotted(self, chunk: str, stressed: List[int], split: Sequence[str] = ()) -> str:
         in_word = [False] * len(chunk)
         for tok in self.tokenize(chunk):
             if tok.kind == WORD:
@@ -2268,6 +2273,8 @@ class Interpreter:
             stressed.append(_NO_STRESS)
         else:
             stressed.append(self.detect_stress(written, sylls) if len(sylls) > 1 else 0)
+        if split:
+            sylls = self._written_split(sylls, split)
         cuts, at = set(), 0
         for syllable in sylls[:-1]:
             at += len(syllable)
@@ -2281,6 +2288,16 @@ class Interpreter:
                 seen += 1
             out.append(ch)
         return "".join(out)
+
+    def _written_split(self, sylls: List[str], split: Sequence[str]) -> List[str]:
+        """*sylls* with the first letter of each *split* digraph that opens a
+        syllable moved to the syllable before it."""
+        out = list(sylls)
+        for k in range(1, len(out)):
+            if any(self.lower(out[k]).startswith(g) for g in split):
+                out[k - 1] += out[k][0]
+                out[k] = out[k][1:]
+        return out
 
     # ─── S8b: grammatical endings ───────────────────────────────────
     def _match_ending(self, graphemes: List[str]) -> Optional[Tuple[dict, int]]:

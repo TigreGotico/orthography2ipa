@@ -52,7 +52,7 @@ def test_every_file_keeps_the_size_budget(path):
 
 def _run(it, case):
     if case["kind"] == "syllable_text":
-        dotted, stressed = it.syllabify_text(text(case["input"]))
+        dotted, stressed = it.syllabify_text(text(case["input"]), case.get("mode", "written"))
         return [ord(c) for c in dotted], stressed
     if case["kind"] == "syllables":
         return [[ord(c) for c in s] for s in it.syllables(text(case["input"]))]
@@ -68,7 +68,8 @@ def test_every_ir_feature_has_a_case_that_needs_it():
         ir = layout.decode(head["ir"])
         case = cases[index]
         ablated = ablate(ir, name)
-        if ablated is None or _run(Interpreter(ablated), case) == case["expect"]:
+        expect = (case["expect"], case["stressed"]) if case["kind"] == "syllable_text" else case["expect"]
+        if ablated is None or _run(Interpreter(ablated), case) == expect:
             weak.append(name)
     assert not uncovered and not weak, f"uncovered: {uncovered}; the case does not need: {weak}"
 

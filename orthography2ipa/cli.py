@@ -102,6 +102,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_syll.add_argument("code", help="A BCP-47 or ISO-639-3 language code.")
     p_syll.add_argument("text", help="The text to split.")
+    p_syll.add_argument("--mode", choices=("written", "phonological"), default="written",
+                        help="written: car.ro, pas.so (the default); phonological: ca.rro, "
+                             "the syllables of the transcription.")
 
     # --- distance ---
     p_dist = sub.add_parser(
@@ -222,7 +225,7 @@ def _cmd_syllables(args: argparse.Namespace) -> None:
     except KeyError as exc:
         print(f"Unknown language code: {exc}", file=sys.stderr)
         sys.exit(1)
-    text, stressed = it.syllabify_text(args.text)
+    text, stressed = it.syllabify_text(args.text, args.mode)
     print(text)
     print(" ".join(str(k) for k in stressed))
 

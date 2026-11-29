@@ -42,7 +42,7 @@ for i = 1, #arg do
         end)
       elseif rec.kind == "syllable_text" then
         local stressed
-        good, res, stressed = pcall(it.syllabify_text_cps, it, rec.input)
+        good, res, stressed = pcall(it.syllabify_text_cps, it, rec.input, rec.mode)
         if good then res = {res, stressed} end
       else
         good, res = pcall(it.transcribe_cps, it, rec.input, 1)

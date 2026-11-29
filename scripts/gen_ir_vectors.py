@@ -26,7 +26,8 @@ targets and their inputs:
 
 * ``syllable_text`` lines in the files of SYLLABLE_TEXTS: for each text, the
   text with "." between the written syllables of each word and the stressed
-  syllable of each word (``Interpreter.syllabify_text``). They come last, so
+  syllable of each word (``Interpreter.syllabify_text``), then one line with
+  a ``mode`` field for each text of SYLLABLE_MODE_TEXTS. They come last, so
   the case indices of ``features.json`` stay the same.
 
 Every file also holds an empty input. ``unknown-version.jsonl`` holds the
@@ -104,10 +105,16 @@ FRAGMENT_VECTORS = {
 #: different stress system; the texts hold punctuation, digits, a word with
 #: no vowel and a char that the spec does not know.
 SYLLABLE_TEXTS = {
-    "pt-PT": ("O carro, nascer! 2024 ε psst", "A rainha e o juiz saíram.", "café, sábado e caderno"),
+    "pt-PT": ("O carro, nascer! 2024 ε psst", "A rainha e o juiz saíram.", "café, sábado e caderno",
+              "O arroz passa no bairro.", "Assegurar a torre"),
     "es-ES": ("La canción del árbol, 3 veces.", "¿Dónde está? Psst ε", "camión y pájaro"),
     "pl": ("Mój kot śpi. 12 razy ε", "uniwersytet, gramatyka, prst"),
     "fr-FR": ("Le château de Versailles, 1682 ε", "pst! la forêt"),
+}
+#: Texts for the ``syllable_text`` lines in a mode other than the written
+#: default: stem -> (mode, texts). The line carries the mode.
+SYLLABLE_MODE_TEXTS = {
+    "pt-PT": ("phonological", ("O arroz passa no bairro.", "Assegurar a torre")),
 }
 #: The size budget of one file: the IR line, and the case lines together.
 IR_BUDGET = 1 << 20
@@ -185,6 +192,11 @@ class Target:
         for text in SYLLABLE_TEXTS.get(self.stem, ()):
             dotted, stressed = self.it.syllabify_text(text)
             lines.append(_line({"kind": "syllable_text", "input": [ord(c) for c in text],
+                                "expect": [ord(c) for c in dotted], "stressed": stressed}))
+        mode, texts = SYLLABLE_MODE_TEXTS.get(self.stem, ("", ()))
+        for text in texts:
+            dotted, stressed = self.it.syllabify_text(text, mode)
+            lines.append(_line({"kind": "syllable_text", "mode": mode, "input": [ord(c) for c in text],
                                 "expect": [ord(c) for c in dotted], "stressed": stressed}))
         return "".join(lines)
 
@@ -312,6 +324,21 @@ def _syllables_change(target: Target, ablated: dict) -> Optional[int]:
     return None
 
 
+def _syllable_texts(stem: str) -> List[Tuple[str, str]]:
+    """The (text, mode) of each syllable_text line of *stem*, in file order."""
+    mode, texts = SYLLABLE_MODE_TEXTS.get(stem, ("", ()))
+    return [(t, "written") for t in SYLLABLE_TEXTS.get(stem, ())] + [(t, mode) for t in texts]
+
+
+def _syllable_text_change(target: Target, ablated: dict) -> Optional[int]:
+    """The index of the first syllable_text line whose output the ablated IR changes."""
+    it = Interpreter(ablated)
+    for i, (text, mode) in enumerate(_syllable_texts(target.stem)):
+        if it.syllabify_text(text, mode) != target.it.syllabify_text(text, mode):
+            return i
+    return None
+
+
 def cover(targets: Dict[str, Target]) -> Dict[str, list]:
     """The case of each feature. Adds a targeted input where no case shows a feature."""
     found: Dict[str, list] = {}
@@ -333,6 +360,10 @@ def cover(targets: Dict[str, Target]) -> Dict[str, list]:
             i = _syllables_change(t, ablated[t.stem])
             if i is not None:
                 found[name] = [f"{t.stem}.jsonl", i]
+                break
+            i = _syllable_text_change(t, ablated[t.stem])
+            if i is not None:
+                found[name] = [f"{t.stem}.jsonl", len(t.syllable_words) + len(t.inputs) + 1 + i]
                 break
         else:
             for t in order:

@@ -63,10 +63,16 @@ def test_the_script_reports_what_it_drops(exported, tmp_path):
 def test_the_script_splits_syllables_like_the_reference(exported, tmp_path):
     text = "O carro, nascer! 2024 ε psst"
     dotted, stressed, dropped = syllables(exported, text, 1, tmp_path)
-    assert (dotted, stressed, dropped) == ("O ca.rro, nas.cer! 2024 ε psst", [-1, 0, 1, 0], "2024ε")
+    assert (dotted, stressed, dropped) == ("O car.ro, nas.cer! 2024 ε psst", [-1, 0, 1, 0], "2024ε")
     reference = Interpreter(json.loads(json.dumps(layout.encode(build_ir("pt-PT")))))
     assert (dotted, stressed) == reference.syllabify_text(text)
     assert dropped == "".join(reference.unmapped(text))
+
+
+def test_the_script_takes_the_mode_as_a_third_argument(exported, tmp_path):
+    text = "O carro passa"
+    assert syllables(exported, text, 1, tmp_path, "written")[:2] == ("O car.ro pas.sa", [-1, 0, 0])
+    assert syllables(exported, text, 1, tmp_path, "phonological")[:2] == ("O ca.rro pa.ssa", [-1, 0, 0])
 
 
 def test_set_lexicon_overrides_the_rules(exported, tmp_path):

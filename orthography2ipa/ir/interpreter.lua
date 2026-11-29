@@ -39,7 +39,7 @@ M.SEMANTICS = {
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
-  cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
+  written_split = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
   ["node.exists"] = 1, ["node.ebit"] = 1, ["node.entry_in"] = 1, ["node.top_in"] = 1,
@@ -317,7 +317,7 @@ local LAYOUT = Ob{
                 closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), multi_keys = Lt(S_)},
                 final_diphthongs = Ob{diphthongs = Lt(S_), finals = Lt(S_)}, vowel_letters = SSET, silent_tail = SSET,
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
-                cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
+                written_split = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
                 seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET},
                 foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
@@ -3614,10 +3614,16 @@ function P:transcribe_cps(cps, width)
   return to_cps(self:transcribe(from_cps(cps), width))
 end
 
--- The prepared text with "." between the written syllables of each word, and
--- the 0-based stressed syllable of each word (interpreter.py
--- Interpreter.syllabify_text).
-function P:syllabify_text(text)
+-- The prepared text with "." between the syllables of each word, and the
+-- 0-based stressed syllable of each word (interpreter.py
+-- Interpreter.syllabify_text). mode is "written" (the default) or
+-- "phonological".
+function P:syllabify_text(text, mode)
+  mode = mode or "written"
+  if mode ~= "written" and mode ~= "phonological" then
+    error(("syllabify_text: unknown mode '%s'"):format(tostring(mode)))
+  end
+  local split = mode == "written" and self.syll.written_split or nil
   local out, stressed = {}, {}
   text = self:nfc(self:prepare(text))
   local pos, n = 0, slen(text)
@@ -3625,7 +3631,7 @@ function P:syllabify_text(text)
     local e = self:_run(text, pos, "space")
     if e == pos then
       while e < n and not self:_c(at(text, e), "space") do e = e + 1 end
-      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed)
+      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed, split)
     else
       out[#out + 1] = sl(text, pos, e)
     end
@@ -3636,7 +3642,25 @@ end
 
 local DOT = C(46)
 
-function P:_dotted(chunk, stressed)
+-- sylls with the first letter of each split digraph that opens a syllable
+-- moved to the syllable before it.
+function P:_written_split(sylls, split)
+  local out = {}
+  for k, s in ipairs(sylls) do out[k] = s end
+  for k = 2, #out do
+    local low = self:lower(out[k])
+    for _, g in ipairs(split) do
+      if sl(low, 0, slen(g)) == g then
+        out[k - 1] = out[k - 1] .. at(out[k], 0)
+        out[k] = sl(out[k], 1, slen(out[k]))
+        break
+      end
+    end
+  end
+  return out
+end
+
+function P:_dotted(chunk, stressed, split)
   local cs = chars(chunk)
   local in_word = {}
   for _, tok in ipairs(self:tokenize(chunk)) do
@@ -3657,6 +3681,7 @@ function P:_dotted(chunk, stressed)
   else
     stressed[#stressed + 1] = 0
   end
+  if split and #split > 0 then sylls = self:_written_split(sylls, split) end
   local cuts, acc = {}, 0
   for k = 1, #sylls - 1 do acc = acc + slen(sylls[k]); cuts[acc] = true end
   local res, seen = {}, 0
@@ -3670,8 +3695,8 @@ function P:_dotted(chunk, stressed)
   return concat(res)
 end
 
-function P:syllabify_text_cps(cps)
-  local text, stressed = self:syllabify_text(from_cps(cps))
+function P:syllabify_text_cps(cps, mode)
+  local text, stressed = self:syllabify_text(from_cps(cps), mode)
   return to_cps(text), stressed
 end
 
