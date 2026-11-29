@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > NORTH-WESTERN CATALAN (català nord-occidental: lleidatà, pallarès, ribagorçà, tortosí), the northern half of the WESTERN block. It descends from Old Catalan (ca-x-medieval), not from Central Catalan.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 1 of the 50 spellings of its letter table and takes the other 49 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 2 of the 51 spellings of its letter table and takes the other 49 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ca-x-occident.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -150,6 +150,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | after consonant [tʃ] · before consonant [ks] · default [ʃ] · intervocalic [ks] · word initial [tʃ] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

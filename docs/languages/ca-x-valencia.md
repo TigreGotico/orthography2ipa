@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > VALENCIAN (valencià), the southern half of the WESTERN block, co-official in the Comunitat Valenciana and codified by the Acadèmia Valenciana de la Llengua.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 50 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 1 of the 51 spellings of its letter table and takes the other 50 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ca-x-valencia.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -150,6 +150,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [v] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | after consonant [tʃ] · before consonant [ks] · default [ʃ] · intervocalic [ks] · word initial [tʃ] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

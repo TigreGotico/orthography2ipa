@@ -5,6 +5,9 @@
   "inherits": "ca-x-medieval",
   "graphemes_base": "ca-x-medieval",
   "graphemes": {
+    "y": [
+      "j"
+    ],
     "ix": [
       "ʃ"
     ],
@@ -42,6 +45,17 @@
   },
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "a": {
       "default": [
         "a"
