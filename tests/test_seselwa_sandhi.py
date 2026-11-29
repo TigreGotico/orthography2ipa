@@ -32,7 +32,7 @@ def test_every_french_spelling_rule_is_overridden_in_crs():
     # en is the article a: the French [n] liaison of en does not apply.
     ("en ansyen lakaz", "ɛ̃ ɑ̃sjɛ̃ lakaz"),
     # onz is eleven, not an h aspiré word: the enchaînement stays as it was.
-    ("zot onz zanfan", "zot‿ ɔ̃z zɑ̃fɑ̃"),
+    ("zot onz zanfan", "zot‿ɔ̃z zɑ̃fɑ̃"),
 ])
 def test_seselwa_keeps_its_sandhi(text, expected):
     assert o2i.transcribe(text, "crs") == expected
