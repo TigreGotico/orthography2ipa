@@ -15,15 +15,18 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
 ## `orthography2ipa`
 
     usage: orthography2ipa [-h] [--version]
-                           {list,info,transcribe,distance,validate} ...
+                           {list,info,transcribe,syllables,distance,validate} ...
 
     Grapheme-to-IPA mappings and phonological tools for N languages.
 
     positional arguments:
-      {list,info,transcribe,distance,validate}
+      {list,info,transcribe,syllables,distance,validate}
         list                List available language codes or families.
         info                Show details for a language code.
         transcribe          Transcribe text to IPA.
+        syllables           Print the text with "." between written syllables,
+                            then the 0-based stressed syllable of each word (-1:
+                            no stress).
         distance            Compute phonological distance between two languages.
         validate            Validate language spec JSON files against the schema.
 
