@@ -2244,11 +2244,13 @@ class Interpreter:
         the 0-based stressed syllable of each word (-1: no stress). A word is a
         run of non-space chars with one known char or more; the other chars
         stay in place. *mode* "written" splits the digraphs of
-        ``syllable.written_split`` (car.ro); "phonological" keeps the syllables
-        of the transcription (ca.rro)."""
+        ``syllable.written_split`` (car.ro) and joins the clusters of
+        ``syllable.written_join`` (a.tlas); "phonological" keeps the syllables
+        of the transcription (ca.rro, at.las)."""
         if mode not in ("written", "phonological"):
             raise ValueError(f"syllabify_text: unknown mode {mode!r}")
         split = self.syll.get("written_split", ()) if mode == "written" else ()
+        join = self.syll.get("written_join", ()) if mode == "written" else ()
         out: List[str] = []
         stressed: List[int] = []
         text = self.nfc(self.prepare(text))
@@ -2258,13 +2260,14 @@ class Interpreter:
             if end == pos:
                 while end < n and not self._c(text[end], "space"):
                     end += 1
-                out.append(self._dotted(text[pos:end], stressed, split))
+                out.append(self._dotted(text[pos:end], stressed, split, join))
             else:
                 out.append(text[pos:end])
             pos = end
         return "".join(out), stressed
 
-    def _dotted(self, chunk: str, stressed: List[int], split: Sequence[str] = ()) -> str:
+    def _dotted(self, chunk: str, stressed: List[int], split: Sequence[str] = (),
+                join: Sequence[str] = ()) -> str:
         in_word = [False] * len(chunk)
         for tok in self.tokenize(chunk):
             if tok.kind == WORD:
@@ -2306,6 +2309,8 @@ class Interpreter:
                 stressed[-1] = k
         if split:
             parts = [self._written_split(ps, split) for ps in parts]
+        if join:
+            parts = [self._written_join(ps, join) for ps in parts]
         cuts, at = set(), 0
         for ps in parts:
             for syllable in ps[:-1]:
@@ -2330,6 +2335,19 @@ class Interpreter:
             if any(self.lower(out[k]).startswith(g) for g in split):
                 out[k - 1] += out[k][0]
                 out[k] = out[k][1:]
+        return out
+
+    def _written_join(self, sylls: List[str], join: Sequence[str]) -> List[str]:
+        """*sylls* with the last letter of a syllable moved to the next one
+        where the two letters are a *join* cluster and a vowel follows (at.las
+        -> a.tlas; pat.lho stays)."""
+        out = list(sylls)
+        for k in range(1, len(out)):
+            prev, cur = out[k - 1], out[k]
+            if (len(prev) > 1 and len(cur) > 1 and self._vowel_char(cur[1])
+                    and self.lower(prev[-1] + cur[0]) in join):
+                out[k - 1] = prev[:-1]
+                out[k] = prev[-1] + cur
         return out
 
     # ─── S8b: grammatical endings ───────────────────────────────────

@@ -607,6 +607,12 @@ class StressRules:
         syllables. Portuguese ⟨rr ss⟩: car-ro, pas-so (Acordo Ortográfico
         1990, Base XX 2). Only :meth:`Interpreter.syllabify_text` in the
         written mode reads it; the transcription keeps the onset whole.
+    written_join : Tuple[str, ...]
+        Two-letter consonant clusters, lowercase, that the written syllable
+        division keeps as one onset before a vowel where the transcription
+        splits them. Portuguese ⟨tl⟩: a-tlas, a-tlético (Acordo Ortográfico
+        1990, Base XX 1). Only :meth:`Interpreter.syllabify_text` in the
+        written mode reads it.
     tonic_after_diphthong : Tuple[str, ...]
         Vowel letters that open a stressed syllable of their own after a
         written diphthong, lowercase, with their accented forms. Where the
@@ -871,6 +877,7 @@ class StressRules:
     noncohering_exceptions: Tuple[str, ...] = ()
     iambic_length: bool = False
     written_split: Tuple[str, ...] = ()
+    written_join: Tuple[str, ...] = ()
     source: str = "rules"
     notes: str = ""
 

@@ -396,6 +396,7 @@ class StressRulesModel(_Strict):
     noncohering_exceptions: Optional[List[str]] = None
     iambic_length: bool = False
     written_split: Optional[List[str]] = None
+    written_join: Optional[List[str]] = None
     source: Literal["rules", "plugin"] = "rules"
     notes: Optional[str] = None
 

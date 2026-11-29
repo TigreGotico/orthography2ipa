@@ -457,6 +457,7 @@ def load_json_spec(code: str) -> LanguageSpec:
             noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
             iambic_length=bool(raw_stress.get("iambic_length", False)),
             written_split=tuple(raw_stress.get("written_split", ())),
+            written_join=tuple(raw_stress.get("written_join", ())),
             source=str(raw_stress.get("source", "rules")),
             notes=raw_stress.get("notes", "") or "",
         )

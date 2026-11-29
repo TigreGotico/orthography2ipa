@@ -415,6 +415,10 @@
   "pt-PT+words.jsonl",
   200
  ],
+ "written_join": [
+  "pt-PT.jsonl",
+  208
+ ],
  "written_onsets": [
   "li.jsonl",
   36
