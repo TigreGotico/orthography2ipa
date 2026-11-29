@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.140.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.140.2a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.140.1a1...7.140.2a1)
+
+**Merged pull requests:**
+
+- fix\(pt\): written syllables keep ⟨tl⟩ as one onset \(a.tlas\) [\#2870](https://github.com/TigreGotico/orthography2ipa/pull/2870) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.140.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.140.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.140.0a1...7.140.1a1)
@@ -346,8 +354,6 @@
 **Merged pull requests:**
 
 - ci: cancel superseded runs of the pages and label workflows [\#2731](https://github.com/TigreGotico/orthography2ipa/pull/2731) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- ci: move the language-atlas check into its own non-gating workflow [\#2727](https://github.com/TigreGotico/orthography2ipa/pull/2727) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: write a machine-readable results summary of the board [\#2726](https://github.com/TigreGotico/orthography2ipa/pull/2726) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.131.10a4](https://github.com/TigreGotico/orthography2ipa/tree/7.131.10a4) (2026-11-27)
 
