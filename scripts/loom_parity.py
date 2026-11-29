@@ -37,15 +37,28 @@ def outputs(proc: subprocess.CompletedProcess, n: int) -> list:
     return proc.stdout.split("\n")[:n]
 
 
+def split_file(records: list) -> tuple:
+    """The head IR record, the cases and whether the head needs donors.
+    The head is the first record after the ``donor`` records. A head that needs
+    donors cannot be exported: the GGUF holds no donor table."""
+    head, *rows = [r for r in records if r["kind"] != "donor"]
+    needs_donors = len(rows) + 1 < len(records) or "contact" in head["ir"]
+    return head, rows, needs_donors
+
+
 def vectors(host: str, tmp: str) -> dict:
     """Run each vector file on its own IR. An error case passes when the host
     stops with the expected message."""
     paths = sorted(glob.glob("tests/conformance/ir-v1/*.jsonl"))
-    cases = same = errors = errors_same = skipped = 0
+    cases = same = errors = errors_same = skipped = contact_files = contact_cases = 0
     error_files = set()
     for path in paths:
         records = [json.loads(line) for line in open(path, encoding="utf-8")]
-        head, rows = records[0], records[1:]
+        head, rows, needs_donors = split_file(records)
+        if needs_donors:
+            contact_files += 1
+            contact_cases += len(rows)
+            continue
         # A loom host runs only transcription; the syllables cases test the splitter.
         runs = [r for r in rows if "expect" in r and r.get("kind") != "syllables"]
         skipped += sum(r.get("kind") == "syllables" for r in rows)
@@ -60,6 +73,7 @@ def vectors(host: str, tmp: str) -> dict:
             error_files.add(path)
             errors_same += proc.returncode != 0 and row["expect_error"] in proc.stderr
     return {"files": len(paths), "cases": cases, "identical": same, "syllables_cases_skipped": skipped,
+            "contact_files_skipped": contact_files, "contact_cases_skipped": contact_cases,
             "error_files": len(error_files), "error_cases": errors, "error_cases_refused": errors_same}
 
 

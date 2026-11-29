@@ -142,7 +142,7 @@ The script exports one GGUF for each language and writes `benchmarks/loom_parity
 | Conformance vectors, error cases | 1 file | 1 | 1 |
 | Gold sentences | 188 lects | 6369 | 6369 |
 
-The run used loom.cpp commit `5dfc399` and orthography2ipa 7.136.3a3. That commit is on the branch of loom.cpp pull request 148, which merged into loom.cpp as `4ef50a3`. The 33 `syllables` cases of the vector files test the splitter, which a loom host does not call, so the script skips them. To run it again, build loom.cpp and the host, then run the script:
+The run used loom.cpp commit `5dfc399` and orthography2ipa 7.136.3a3. That commit is on the branch of loom.cpp pull request 148, which merged into loom.cpp as `4ef50a3`. The 33 `syllables` cases of the vector files test the splitter, which a loom host does not call, so the script skips them. The script also skips each vector file whose head needs donor interpreters, because the GGUF holds no donor table. The result counts these files in `contact_files_skipped` and their cases in `contact_cases_skipped`. To run it again, build loom.cpp and the host, then run the script:
 
 ```bash
 git clone --branch feat/rule-based-phonemizer https://github.com/loom-ai-org/loom.cpp ../loom.cpp
