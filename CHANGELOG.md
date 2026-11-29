@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.140.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.140.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.139.0a1...7.140.0a1)
+
+**Merged pull requests:**
+
+- feat\(loom\): export contact lects with their donor IRs [\#2865](https://github.com/TigreGotico/orthography2ipa/pull/2865) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.139.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.139.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.138.2a1...7.139.0a1)
@@ -201,10 +209,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.0a2...7.136.1a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): read -mente as a stress domain of its own [\#2719](https://github.com/TigreGotico/orthography2ipa/pull/2719) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.136.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.136.0a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.0a1...7.136.0a2)
@@ -314,7 +318,6 @@
 **Merged pull requests:**
 
 - refactor: trim g2p and markup docstrings [\#2729](https://github.com/TigreGotico/orthography2ipa/pull/2729) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: carry each language's phoneme set in the IR [\#2720](https://github.com/TigreGotico/orthography2ipa/pull/2720) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.132.0a3](https://github.com/TigreGotico/orthography2ipa/tree/7.132.0a3) (2026-11-27)
 
