@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.138.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.138.2a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.138.1a1...7.138.2a1)
+
+**Merged pull requests:**
+
+- fix\(it-IT\): stress a final -ai/-ei closing diphthong \(potei, andai\) [\#2846](https://github.com/TigreGotico/orthography2ipa/pull/2846) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.138.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.138.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.138.0a1...7.138.1a1)
@@ -181,10 +189,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.1a1...7.136.2a1)
 
-**Merged pull requests:**
-
-- fix\(pt-BR\): open the stressed vowel of -osa, -osas, -osos [\#2716](https://github.com/TigreGotico/orthography2ipa/pull/2716) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.136.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.136.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.0a2...7.136.1a1)
@@ -342,10 +346,6 @@
 ## [7.131.10a3](https://github.com/TigreGotico/orthography2ipa/tree/7.131.10a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.131.10a2...7.131.10a3)
-
-**Merged pull requests:**
-
-- build: require linguatag 0.9.10a1 [\#2715](https://github.com/TigreGotico/orthography2ipa/pull/2715) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.131.10a2](https://github.com/TigreGotico/orthography2ipa/tree/7.131.10a2) (2026-11-26)
 
