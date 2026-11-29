@@ -71,7 +71,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1191 | yes |
+| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1157 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -179,7 +179,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 71 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 75 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -254,6 +254,10 @@ The spec applies 71 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_FINAL_ɽʱ` | /ɽʱʌ/ → [ɽʱ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_ʈ` | /ʈʌ/ → [ʈ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_ʈʰ` | /ʈʰʌ/ → [ʈʰ], not word-initially, word-finally | - | - |
+| `NE_FLAP_ɖ` | /ɖ/ → [ɽ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | [Khatiwada 2009](#src-khatiwada2009) |
+| `NE_FLAP_ɖʌ` | /ɖʌ/ → [ɽʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
+| `NE_FLAP_ɖʱ` | /ɖʱ/ → [ɽʱ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | - |
+| `NE_FLAP_ɖʱʌ` | /ɖʱʌ/ → [ɽʱʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

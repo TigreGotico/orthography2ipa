@@ -191,8 +191,8 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | Name | Kind | Summary |
 | --- | --- | --- |
 | `ScriptFeatures` | class | Typological feature bundle for a writing system. |
-| `script_distance` | function | Combined script distance in [0.0, 1.0]. |
-| `script_distance_by_name` | function | Convenience: look up scripts by name and compute distance. |
+| `script_distance` | function | Deprecated: use `linguatag.script_distance`. |
+| `script_distance_by_name` | function | Deprecated: use `linguatag.script_distance_by_name`. |
 
 ## `orthography2ipa.sentence`
 
