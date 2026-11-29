@@ -585,7 +585,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ]"
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_je",
@@ -598,7 +598,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.)"
+      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_ɪ",
@@ -611,7 +611,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ]"
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_i",
@@ -624,7 +624,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ]"
+      "notes": "⟨ж ш ц⟩ are unpaired hard: a following ⟨е и⟩ backs to [ɨ] Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_HARD_BACK_e",
@@ -637,7 +637,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.)"
+      "notes": "⟨ж ш ц⟩ are unpaired hard, so a following ⟨е⟩ is never [je]: the glide is absorbed and the vowel is a back-shifted mid front vowel. UNDER STRESS it stays mid — жест [ʐɛst], шест [ʂɛst], центр [tsɛntr] — and is written [ɛ] here for the same reason ⟨э⟩ is: this spec reserves [e] for the vowel after a PALATALISED consonant (лес [lʲes]) and [ɛ] for the vowel after a hard one. The raising to [ɨ] is the UNSTRESSED reflex only (жена [ʐɨna], цена [tsɨna]) and is carried by the RU_HARD_BACK_jɪ/_ɪ/_i rules. KNOWN LIMITATION: this rule reads the following vowel only, not what stands after IT, so when ⟨же ше це⟩ itself stands directly before another vowel (hiatus) the reduction cascade that would otherwise catch a following unstressed vowel never fires, and [ɛ] surfaces even where the actual stress lies elsewhere (шея -> [ʂɛja], gold [ʂɨˈja]); this is an engine gap in hiatus handling, not modelled here. (Avanesov 1956; Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted.) Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_b",
@@ -649,7 +649,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2"
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_v",
@@ -661,7 +661,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2"
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_d",
@@ -673,7 +673,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2"
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_z",
@@ -685,7 +685,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2"
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_ɡ",
@@ -697,7 +697,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2"
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
     },
     {
       "id": "RU_PALAT_b",
@@ -718,7 +718,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_v",
@@ -739,7 +739,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_ɡ",
@@ -760,7 +760,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_d",
@@ -781,7 +781,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_z",
@@ -802,7 +802,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_k",
@@ -823,7 +823,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_ɫ",
@@ -844,7 +844,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_m",
@@ -865,7 +865,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_n",
@@ -886,7 +886,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_p",
@@ -907,7 +907,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_r",
@@ -928,7 +928,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_s",
@@ -949,7 +949,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_t",
@@ -970,7 +970,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_f",
@@ -991,7 +991,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_PALAT_x",
@@ -1012,7 +1012,7 @@
         "ɪ",
         "ʲ"
       ],
-      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair"
+      "notes": "palatalised before ⟨е ё ю я и⟩ or ⟨ь⟩ — a context, not a spelling per consonant×vowel pair Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость — буквы я, ю, ё, е, и', 'на мягкость парного согласного указывает буква ь'; Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: 'Only palatalised consonants and /j/ occur before [i]' (loanwords excepted)."
     },
     {
       "id": "RU_SOFT_SIGN_SILENT",
@@ -1043,7 +1043,7 @@
         "ʂ",
         "ʐ"
       ],
-      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent"
+      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость парного согласного указывает буква ь … кров — кровь'; ь also separates before я ю ё е, where [j] is kept (RU_DEIOTA_jo_separative)."
     },
     {
       "id": "RU_DEIOTA_jɪ",
@@ -1076,7 +1076,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_jə",
@@ -1109,7 +1109,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_jʊ",
@@ -1142,7 +1142,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_je",
@@ -1175,7 +1175,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_ja",
@@ -1208,7 +1208,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_ju",
@@ -1241,7 +1241,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_HARD_BACK_jo",
@@ -1254,7 +1254,7 @@
         "ʂ",
         "ts"
       ],
-      "notes": "⟨ж ш ц⟩ are unpaired hard: they absorb the glide of a following ⟨ё⟩ exactly as a paired consonant does, but they are NOT palatalised, so the vowel has no soft flank to centralise it and stays back [o] — шёл [ʂoɫ], жёлтый [ʐoɫtɨj], шёпот [ʂopət]. The centralised [ɵ] of RU_DEIOTA_jo is an allophone of /o/ adjacent to PALATALISED consonants (Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted), a condition ⟨ж ш ц⟩ never meet. The separative-⟨ь⟩ segments [ʐj]/[ʂj] are NOT excluded from centralisation: the segment immediately left of the vowel there is the stem glide /j/, a palatal, so ружьё [rʊʐjɵ] patterns with чёрный and not with шёл — see RU_DEIOTA_jo."
+      "notes": "⟨ж ш ц⟩ are unpaired hard: they absorb the glide of a following ⟨ё⟩ exactly as a paired consonant does, but they are NOT palatalised, so the vowel has no soft flank to centralise it and stays back [o] — шёл [ʂoɫ], жёлтый [ʐoɫtɨj], шёпот [ʂopət]. The centralised [ɵ] of RU_DEIOTA_jo is an allophone of /o/ adjacent to PALATALISED consonants (Jones & Ward 1969, The Phonetics of Russian; Timberlake 2004, A Reference Grammar of Russian; editions not consulted), a condition ⟨ж ш ц⟩ never meet. The separative-⟨ь⟩ segments [ʐj]/[ʂj] are NOT excluded from centralisation: the segment immediately left of the vowel there is the stem glide /j/, a palatal, so ружьё [rʊʐjɵ] patterns with чёрный and not with шёл — see RU_DEIOTA_jo. Source: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 222: '/ʃ ʒ ts/ have no palatalised counterparts'; p. 224: [i] occurs after palatalised and [ɨ] after non-palatalised consonants; p. 226: rʲiˈʃɨlʲi, ˈdolʒɨn, ˈsontsɨ. No consulted source gives a stressed ⟨е⟩ example."
     },
     {
       "id": "RU_DEIOTA_jo",
@@ -1284,7 +1284,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation and the vowel is centralised between the flanking soft articulations; it survives elsewhere. ⟨ж ш ц⟩ are excluded because they are unpaired HARD — nothing palatalises there, so there is no centralising environment; see RU_HARD_BACK_jo."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation and the vowel is centralised between the flanking soft articulations; it survives elsewhere. ⟨ж ш ц⟩ are excluded because they are unpaired HARD — nothing palatalises there, so there is no centralising environment; see RU_HARD_BACK_jo. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
     },
     {
       "id": "RU_DEIOTA_jo_separative",
@@ -1296,7 +1296,7 @@
         "ʲ",
         "lʲ"
       ],
-      "notes": "⟨ьё⟩ spells a separative sign: the consonant is palatalised and the glide is NOT absorbed, so it stays on the surface — бельё [bʲɪlʲjɵ], бытьё [bɨtʲjɵ], жильё [ʐɨlʲjɵ]. The vowel is still centralised, for the same reason as in RU_DEIOTA_jo: the segment on each flank is palatal or palatalised. This is the paired-consonant counterpart of the [ʐj]/[ʂj] entries of RU_DEIOTA_jo, where ⟨жь шь⟩ carry the glide inside one slot. This rule covers ONLY the ⟨ьё⟩ boundary — the SOFT sign. The ⟨ъё⟩ boundary (the HARD sign: объём, подъём, съёмка — a 222-type class in the WikiPron gold, unanimous [j ɵ]) is a KNOWN, UNCOVERED gap: ⟨ъ⟩ maps to the empty phoneme, and the rescorer's ``preceded_by_phoneme`` check short-circuits on an empty-ipa neighbour slot before it ever reads the phoneme list, so no ``preceded_by_phoneme`` value (including \"\" itself) can make a rule fire immediately after ⟨ъ⟩ — the fix is an engine-level change to how the rescorer treats empty-ipa slot neighbours, not a spec-side rule."
+      "notes": "⟨ьё⟩ spells a separative sign: the consonant is palatalised and the glide is NOT absorbed, so it stays on the surface — бельё [bʲɪlʲjɵ], бытьё [bɨtʲjɵ], жильё [ʐɨlʲjɵ]. The vowel is still centralised, for the same reason as in RU_DEIOTA_jo: the segment on each flank is palatal or palatalised. This is the paired-consonant counterpart of the [ʐj]/[ʂj] entries of RU_DEIOTA_jo, where ⟨жь шь⟩ carry the glide inside one slot. This rule covers ONLY the ⟨ьё⟩ boundary — the SOFT sign. The ⟨ъё⟩ boundary (the HARD sign: объём, подъём, съёмка — a 222-type class in the WikiPron gold, unanimous [j ɵ]) is a KNOWN, UNCOVERED gap: ⟨ъ⟩ maps to the empty phoneme, and the rescorer's ``preceded_by_phoneme`` check short-circuits on an empty-ipa neighbour slot before it ever reads the phoneme list, so no ``preceded_by_phoneme`` value (including \"\" itself) can make a rule fire immediately after ⟨ъ⟩ — the fix is an engine-level change to how the rescorer treats empty-ipa slot neighbours, not a spec-side rule. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: ъ and ь are 'разделительные знаки' before я ю ё е (ружьё). The form бельё [bʲɪlʲjɵ] is in no consulted source."
     },
     {
       "id": "RU_REGR_DEVOICE_b",

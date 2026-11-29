@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Egyptian Arabic, Cairene (مصري, the prestige urban koine and most widely understood Arabic dialect via film/TV).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 33 of the 258 spellings of its letter table and takes the other 225 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 210 of the 324 spellings of its letter table and takes the other 114 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/arz-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -73,10 +73,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `primary_sources` | `arz-EG` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 18 | 0.2390 | no |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `arz-EG` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 590 | 0.3237 | yes |
-| `arabic_tts` | `arz-EG` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1205 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `arz-EG` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1181 | no |
+| `primary_sources` | `arz-EG` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 18 | 0.2267 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `arz-EG` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 590 | 0.3252 | yes |
+| `arabic_tts` | `arz-EG` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1039 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `arz-EG` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1015 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -123,43 +123,95 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إِي⟩ | [ʔiː] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
-| ⟨ال⟩ | [al] [a] |  |
-| ⟨التت⟩ | [att] |  |
-| ⟨الثث⟩ | [att] [ass] |  |
-| ⟨الدد⟩ | [add] |  |
-| ⟨الذذ⟩ | [add] [azz] |  |
-| ⟨الرر⟩ | [arr] |  |
-| ⟨الزز⟩ | [azz] |  |
-| ⟨السس⟩ | [ass] |  |
-| ⟨الشش⟩ | [aʃʃ] |  |
-| ⟨الصص⟩ | [asˤsˤ] |  |
-| ⟨الضض⟩ | [adˤdˤ] |  |
-| ⟨الطط⟩ | [atˤtˤ] |  |
-| ⟨الظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اللل⟩ | [all] |  |
+| ⟨ال⟩ | [il] |  |
+| ⟨الء⟩ | [ilʔ] |  |
+| ⟨الآ⟩ | [ilʔaː] |  |
+| ⟨الأ⟩ | [ilʔ] |  |
+| ⟨الؤ⟩ | [ilʔ] |  |
+| ⟨الإ⟩ | [ilʔ] |  |
+| ⟨الئ⟩ | [ilʔ] |  |
+| ⟨التت⟩ | [itt] |  |
+| ⟨الثث⟩ | [itt] [iss] |  |
+| ⟨الح⟩ | [ilħ] |  |
+| ⟨الخ⟩ | [ilx] |  |
+| ⟨الدد⟩ | [idd] |  |
+| ⟨الذذ⟩ | [idd] [izz] |  |
+| ⟨الرر⟩ | [irr] |  |
+| ⟨الزز⟩ | [izz] |  |
+| ⟨السس⟩ | [iss] |  |
+| ⟨الشش⟩ | [iʃʃ] |  |
+| ⟨الصص⟩ | [isˤsˤ] |  |
+| ⟨الضض⟩ | [idˤdˤ] |  |
+| ⟨الطط⟩ | [itˤtˤ] |  |
+| ⟨الظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨الع⟩ | [ilʕ] |  |
+| ⟨الغ⟩ | [ilɣ] |  |
+| ⟨اللل⟩ | [ill] |  |
 | ⟨اللله⟩ | [allaːh] |  |
 | ⟨الله⟩ | [allaːh] |  |
-| ⟨النن⟩ | [ann] |  |
+| ⟨النن⟩ | [inn] |  |
+| ⟨اله⟩ | [ilh] |  |
+| ⟨الْء⟩ | [ilʔ] |  |
+| ⟨الْآ⟩ | [ilʔaː] |  |
+| ⟨الْأ⟩ | [ilʔ] |  |
+| ⟨الْؤ⟩ | [ilʔ] |  |
+| ⟨الْإ⟩ | [ilʔ] |  |
+| ⟨الْئ⟩ | [ilʔ] |  |
+| ⟨الْح⟩ | [ilħ] |  |
+| ⟨الْخ⟩ | [ilx] |  |
+| ⟨الْع⟩ | [ilʕ] |  |
+| ⟨الْغ⟩ | [ilɣ] |  |
+| ⟨الْه⟩ | [ilh] |  |
 | ⟨اً⟩ | [an] |  |
 | ⟨اَ⟩ | [a] |  |
-| ⟨اَل⟩ | [al] |  |
-| ⟨اَلتت⟩ | [att] |  |
-| ⟨اَلثث⟩ | [att] [ass] |  |
-| ⟨اَلدد⟩ | [add] |  |
-| ⟨اَلذذ⟩ | [add] [azz] |  |
-| ⟨اَلرر⟩ | [arr] |  |
-| ⟨اَلزز⟩ | [azz] |  |
-| ⟨اَلسس⟩ | [ass] |  |
-| ⟨اَلشش⟩ | [aʃʃ] |  |
-| ⟨اَلصص⟩ | [asˤsˤ] |  |
-| ⟨اَلضض⟩ | [adˤdˤ] |  |
-| ⟨اَلطط⟩ | [atˤtˤ] |  |
-| ⟨اَلظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اَللل⟩ | [all] |  |
-| ⟨اَلنن⟩ | [ann] |  |
+| ⟨اَل⟩ | [il] |  |
+| ⟨اَلء⟩ | [ilʔ] |  |
+| ⟨اَلآ⟩ | [ilʔaː] |  |
+| ⟨اَلأ⟩ | [ilʔ] |  |
+| ⟨اَلؤ⟩ | [ilʔ] |  |
+| ⟨اَلإ⟩ | [ilʔ] |  |
+| ⟨اَلئ⟩ | [ilʔ] |  |
+| ⟨اَلتت⟩ | [itt] |  |
+| ⟨اَلثث⟩ | [itt] [iss] |  |
+| ⟨اَلح⟩ | [ilħ] |  |
+| ⟨اَلخ⟩ | [ilx] |  |
+| ⟨اَلدد⟩ | [idd] |  |
+| ⟨اَلذذ⟩ | [idd] [izz] |  |
+| ⟨اَلرر⟩ | [irr] |  |
+| ⟨اَلزز⟩ | [izz] |  |
+| ⟨اَلسس⟩ | [iss] |  |
+| ⟨اَلشش⟩ | [iʃʃ] |  |
+| ⟨اَلصص⟩ | [isˤsˤ] |  |
+| ⟨اَلضض⟩ | [idˤdˤ] |  |
+| ⟨اَلطط⟩ | [itˤtˤ] |  |
+| ⟨اَلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اَلع⟩ | [ilʕ] |  |
+| ⟨اَلغ⟩ | [ilɣ] |  |
+| ⟨اَللل⟩ | [ill] |  |
+| ⟨اَلنن⟩ | [inn] |  |
+| ⟨اَله⟩ | [ilh] |  |
+| ⟨اَلْء⟩ | [ilʔ] |  |
+| ⟨اَلْآ⟩ | [ilʔaː] |  |
+| ⟨اَلْأ⟩ | [ilʔ] |  |
+| ⟨اَلْؤ⟩ | [ilʔ] |  |
+| ⟨اَلْإ⟩ | [ilʔ] |  |
+| ⟨اَلْئ⟩ | [ilʔ] |  |
+| ⟨اَلْح⟩ | [ilħ] |  |
+| ⟨اَلْخ⟩ | [ilx] |  |
+| ⟨اَلْع⟩ | [ilʕ] |  |
+| ⟨اَلْغ⟩ | [ilɣ] |  |
+| ⟨اَلْه⟩ | [ilh] |  |
 | ⟨اِل⟩ | [il] |  |
+| ⟨اِلء⟩ | [ilʔ] |  |
+| ⟨اِلآ⟩ | [ilʔaː] |  |
+| ⟨اِلأ⟩ | [ilʔ] |  |
+| ⟨اِلؤ⟩ | [ilʔ] |  |
+| ⟨اِلإ⟩ | [ilʔ] |  |
+| ⟨اِلئ⟩ | [ilʔ] |  |
 | ⟨اِلتت⟩ | [itt] |  |
 | ⟨اِلثث⟩ | [itt] [iss] |  |
+| ⟨اِلح⟩ | [ilħ] |  |
+| ⟨اِلخ⟩ | [ilx] |  |
 | ⟨اِلدد⟩ | [idd] |  |
 | ⟨اِلذذ⟩ | [idd] [izz] |  |
 | ⟨اِلرر⟩ | [irr] |  |
@@ -170,8 +222,22 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨اِلضض⟩ | [idˤdˤ] |  |
 | ⟨اِلطط⟩ | [itˤtˤ] |  |
 | ⟨اِلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اِلع⟩ | [ilʕ] |  |
+| ⟨اِلغ⟩ | [ilɣ] |  |
 | ⟨اِللل⟩ | [ill] |  |
 | ⟨اِلنن⟩ | [inn] |  |
+| ⟨اِله⟩ | [ilh] |  |
+| ⟨اِلْء⟩ | [ilʔ] |  |
+| ⟨اِلْآ⟩ | [ilʔaː] |  |
+| ⟨اِلْأ⟩ | [ilʔ] |  |
+| ⟨اِلْؤ⟩ | [ilʔ] |  |
+| ⟨اِلْإ⟩ | [ilʔ] |  |
+| ⟨اِلْئ⟩ | [ilʔ] |  |
+| ⟨اِلْح⟩ | [ilħ] |  |
+| ⟨اِلْخ⟩ | [ilx] |  |
+| ⟨اِلْع⟩ | [ilʕ] |  |
+| ⟨اِلْغ⟩ | [ilɣ] |  |
+| ⟨اِلْه⟩ | [ilh] |  |
 | ⟨ب⟩ | [b] |  |
 | ⟨بِال⟩ | [bil] |  |
 | ⟨بِالتت⟩ | [bitt] |  |
@@ -372,7 +438,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (1): ⟨ثَانْيَة⟩ [sanja].
+Whole-word exceptions (5): ⟨اللله⟩ [alˈlaːh], ⟨الللَه⟩ [alˈlaːh], ⟨الللَٰه⟩ [alˈlaːh], ⟨الللٰه⟩ [alˈlaːh], ⟨ثَانْيَة⟩ [sanja].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -410,11 +476,12 @@ The spec applies 27 allophone rules after the letters are read. The change colum
 | `EG_MONO_AY` | /aj/ → [eː] | - | [Watson 2002](#src-watson2002), [Mitchell 1956](#src-mitchell1956), [Badawi 1986](#src-badawi-hinds1986) |
 | `EG_MONO_AW` | /aw/ → [oː] | - | [Watson 2002](#src-watson2002), [Mitchell 1956](#src-mitchell1956) |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `EG_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l\|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]\|[tdszð]ˤ)` | right ∅ | - | Abdel-Malek & Badawi 1979 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
@@ -428,7 +495,7 @@ The next table sets the engine output against worked examples printed in a cited
 |:--|:--|:--|:--|:--|
 | سِمِين | simīn | [siˈmiːn] | Watson 2002, p. 9 | no |
 | بَرَّة | baṛṛa | [ˈbarra] | Watson 2002, p. 9 | no |
-| الْقُرْآن | il-qurʔān | [alʔurˈʔaːn] | Watson 2002, p. 17 | no |
+| الْقُرْآن | il-qurʔān | [ilʔurˈʔaːn] | Watson 2002, p. 17 | no |
 | قَرْن | qarn | [ˈʔarn] | Watson 2002, p. 17 | no |
 | قَرْيَة | qarya | [ˈʔarja] | Watson 2002, p. 17 | no |
 | صُبْيَان | ṣubyān | [sˤʊbˈjaːn] | Watson 2002, p. 274 | no |

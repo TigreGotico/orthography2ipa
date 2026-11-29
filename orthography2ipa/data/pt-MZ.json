@@ -141,7 +141,6 @@
   "iso639_3": "por",
   "positional_graphemes": {
     "s": {
-
       "word_final": [
         "s"
       ],
@@ -162,7 +161,6 @@
       "intervocalic": [
         "ɾ"
       ],
-
       "word_final": [
         "ɾ"
       ]
@@ -210,7 +208,6 @@
       ]
     },
     "z": {
-
       "word_final": [
         "z"
       ]
@@ -225,13 +222,20 @@
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
-      "phonemes": ["ʃ"],
+      "phonemes": [
+        "ʃ"
+      ],
       "surface": "z",
-      "grapheme": ["x"],
-      "preceded_by_grapheme": ["e", "ê"],
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "ê"
+      ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
-      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Maputo standard variety (region mpx), writes this consonant as [z] in exame [e.zˈɐ.mɨ], existir [e.ziʃ.tˈiɾ], exato [e.zˈa.tu], êxito [ˈe.zi.tu], exótico [e.zˈɔ.ti.ku] and exemplo [e.zˈẽ.plu]. The Maputo non-standard variety (region map) writes [z] in the same six words: exame [ɛ.zˈã.mɨ], existir [ɛ.ziʃ.θˈiɾ], exato [ɛ.zˈaːk.θʊ], êxito [ˈɛ.zi.tʰʊ], exótico [ɛ.zˈɔ.ti.kʰʊ], exemplo [ɛ.zˈẽjm.plʊ]. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched."
+      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Maputo standard variety (region mpx), writes this consonant as [z] in exame [e.zˈɐ.mɨ], existir [e.ziʃ.tˈiɾ], exato [e.zˈa.tu], êxito [ˈe.zi.tu], exótico [e.zˈɔ.ti.ku] and exemplo [e.zˈẽ.plu]. The Maputo non-standard variety (region map) writes [z] in the same six words: exame [ɛ.zˈã.mɨ], existir [ɛ.ziʃ.θˈiɾ], exato [ɛ.zˈaːk.θʊ], êxito [ˈɛ.zi.tʰʊ], exótico [ɛ.zˈɔ.ti.kʰʊ], exemplo [ɛ.zˈẽjm.plʊ]. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. UNSOURCED for this variety: no locator in the Portal da Língua Portuguesa was found for exame [z]; the reading is inherited from pt-PT."
     },
     {
       "id": "PT_LEX_REDUCED_O",
@@ -360,7 +364,7 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "Mozambican Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "Mozambican Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -369,7 +373,7 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Mozambican Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "Mozambican Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
