@@ -2537,6 +2537,8 @@ class Interpreter:
         ipa = " ".join(w for w in ipa_words if w)
         if self.ir.get("dialect"):
             ipa = run_program(self, self.ir["dialect"], ipa, " ".join(w.surface for w in words))
+        # A linking tie joins its two words: no space follows it.
+        ipa = ipa.replace("‿ ", "‿")
         if ipa:
             ipa = self.nfc(ipa)
         return Result(ipa, tuple(WordResult(r.word, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,

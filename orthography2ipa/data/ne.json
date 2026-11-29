@@ -341,7 +341,7 @@
       "notes": "Descent via Shauraseni through Khas language"
     }
   ],
-  "notes": "Standard (eastern) Nepali, the variety of the national media. Consonants: a four-way laryngeal contrast on the stops, a dental versus retroflex contrast, and AFFRICATES THAT ARE ALVEOLAR /ts tsʰ dz dzʱ/, not palato-alveolar — palatography puts the contact in the alveolar region, though the sounds strike English and French ears as palato-alveolar (Khatiwada 2009: 375, reporting Pokharel 1989 and Clements & Khatiwada 2007). ONE SIBILANT: Nepali has exactly two contrastive fricatives, /s/ and /ɦ/ (Khatiwada 2009: 376), so written श, ष and स all read /s/ — आकाश [äkäs], भाषा [bʱäsä]. NASALS: only /m n ŋ/ are phonologically pertinent; /ŋ/ is otherwise word-final only, and written ण also has a retroflex nasal flap realisation [ɽ̃] (Khatiwada 2009: 377). VOWELS: six oral qualities /i e u o ʌ ä/ with distinctive nasalisation on all but /o/, and NO LENGTH CONTRAST — the script's long/short ⟨इ ई⟩ and ⟨उ ऊ⟩ pairs are an orthographic inheritance with no counterpart in the spoken language (Khatiwada 2009: 378). The inherent vowel is /ʌ/, not the schwa [ə] of the older descriptions: it is acoustically lower and more back than a schwa (Khatiwada 2009: 377, replacing the [ə] of Bandhu et al. 1971 and Dahal 1974). The low vowel is central, written here [ä] for the same reason the dental stops are written [t̪]. SCHWA DELETION is conjunct-blocked; see NE_SCHWA_KEEP_b and NE_SCHWA_FINAL_b. व reads /w/: Nepali has no /v/ or /ʋ/ phoneme, and [w] is the nonsyllabic variant of /u/ (Khatiwada 2009: 373); in combination with /e i o ʌi̯ r w j/ it is instead the bilabial stop [b] (Wikipedia, 'Va (Indic)'), which is why [b] is listed as its allophone. The aspirated labials and velars also have homorganic fricative realisations in spontaneous speech — /sʌpʰa/ [sʌɸa], /sʌbʱa/ [sʌβa], /sakʰa/ [saxa], /ʌɡʱaɖi/ [ʌɣaɽi] (Khatiwada 2009: 376) — which is why [ɸ β x ɣ] are listed as allophones. Stress and pitch are non-distinctive (Khatiwada 2009: 378). Not modelled: intervocalic /ɦ/ deletion with compensatory lengthening, a spontaneous-speech process (Khatiwada 2009: 378); the ⟨्य⟩ conjunct's gemination-plus-[e] outcome; and gemination, which is contrastive but not predictable from the spelling of a conjunct. Only the first of Wikipedia's four final-schwa retention rules is modelled. Rules 2 and 3 — every verb form retains the schwa unless a halanta cancels it, and adverbs, onomatopoeia and postpositions usually retain it — need a part of speech the engine does not have, and rule 4 is a short list of lexical exceptions (दुःख, सुख). Rule 1 itself over-retains on the nasal conjuncts ⟨ञ्च ञ्ज⟩, whose nasal-plus-affricate coda is legal word-finally: मञ्च comes out [mʌntsʌ] where the schwa should go. The visarga ⟨ः⟩ is read silently and its own outcome is unmodelled: it neither geminates a following consonant (दुःख [d̪ukʰ], not [d̪ukkʰʌ]) nor lengthens a preceding vowel, which in पुनः and अतः also costs the final schwa the gold writes ([pun] for [punʌː]) — 6 of the 15 visarga words in the gold end in a length mark, only 2 of them outside a nasalised rhyme, so no single reading fits and none is guessed. Word-initial ⟨क्ष⟩ is likewise left at its cluster reading [ktsʰ] rather than the simplified [tsʰ] heard initially. This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [r] and ⟨ल⟩ [l], because the inventory has no separate phoneme for them. This spec has no ⟨ळ⟩, so ⟨ऴ⟩ takes the value of ⟨ल⟩.",
+  "notes": "Standard (eastern) Nepali, the variety of the national media. Consonants: a four-way laryngeal contrast on the stops, a dental versus retroflex contrast, and AFFRICATES THAT ARE ALVEOLAR /ts tsʰ dz dzʱ/, not palato-alveolar — palatography puts the contact in the alveolar region, though the sounds strike English and French ears as palato-alveolar (Khatiwada 2009: 375, reporting Pokharel 1989 and Clements & Khatiwada 2007). ONE SIBILANT: Nepali has exactly two contrastive fricatives, /s/ and /ɦ/ (Khatiwada 2009: 376), so written श, ष and स all read /s/ — आकाश [äkäs], भाषा [bʱäsä]. NASALS: only /m n ŋ/ are phonologically pertinent; /ŋ/ is otherwise word-final only, and written ण also has a retroflex nasal flap realisation [ɽ̃] (Khatiwada 2009: 377). VOWELS: six oral qualities /i e u o ʌ ä/ with distinctive nasalisation on all but /o/, and NO LENGTH CONTRAST — the script's long/short ⟨इ ई⟩ and ⟨उ ऊ⟩ pairs are an orthographic inheritance with no counterpart in the spoken language (Khatiwada 2009: 378). The inherent vowel is /ʌ/, not the schwa [ə] of the older descriptions: it is acoustically lower and more back than a schwa (Khatiwada 2009: 377, replacing the [ə] of Bandhu et al. 1971 and Dahal 1974). The low vowel is central, written here [ä] for the same reason the dental stops are written [t̪]. SCHWA DELETION is conjunct-blocked; see NE_SCHWA_KEEP_b and NE_SCHWA_FINAL_b. व reads /w/: Nepali has no /v/ or /ʋ/ phoneme, and [w] is the nonsyllabic variant of /u/ (Khatiwada 2009: 373); in combination with /e i o ʌi̯ r w j/ it is instead the bilabial stop [b] (Wikipedia, 'Va (Indic)'), which is why [b] is listed as its allophone. The aspirated labials and velars also have homorganic fricative realisations in spontaneous speech — /sʌpʰa/ [sʌɸa], /sʌbʱa/ [sʌβa], /sakʰa/ [saxa], /ʌɡʱaɖi/ [ʌɣaɽi] (Khatiwada 2009: 376) — which is why [ɸ β x ɣ] are listed as allophones. Stress and pitch are non-distinctive (Khatiwada 2009: 378). Not modelled: intervocalic /ɦ/ deletion with compensatory lengthening, a spontaneous-speech process (Khatiwada 2009: 378); the ⟨्य⟩ conjunct's gemination-plus-[e] outcome; and gemination, which is contrastive but not predictable from the spelling of a conjunct. Only the first of Wikipedia's four final-schwa retention rules is modelled. Rules 2 and 3 — every verb form retains the schwa unless a halanta cancels it, and adverbs, onomatopoeia and postpositions usually retain it — need a part of speech the engine does not have; only the verb endings ⟨-छ⟩ and ⟨-ैन⟩ and the cited headwords अब, जब and तर keep the schwa (Turner 1931: xvii; NE_VERB_FINAL_*, NE_LEX_FINAL_*), and rule 4 is a short list of lexical exceptions (दुःख, सुख). Rule 1 itself over-retains on the nasal conjuncts ⟨ञ्च ञ्ज⟩, whose nasal-plus-affricate coda is legal word-finally: मञ्च comes out [mʌntsʌ] where the schwa should go. The visarga ⟨ः⟩ is read silently and its own outcome is unmodelled: it neither geminates a following consonant (दुःख [d̪ukʰ], not [d̪ukkʰʌ]) nor lengthens a preceding vowel, which in पुनः and अतः also costs the final schwa the gold writes ([pun] for [punʌː]) — 6 of the 15 visarga words in the gold end in a length mark, only 2 of them outside a nasalised rhyme, so no single reading fits and none is guessed. Word-initial ⟨क्ष⟩ is likewise left at its cluster reading [ktsʰ] rather than the simplified [tsʰ] heard initially. This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [r] and ⟨ल⟩ [l], because the inventory has no separate phoneme for them. This spec has no ⟨ळ⟩, so ⟨ऴ⟩ takes the value of ⟨ल⟩.",
   "quality": "research",
   "script_type": "abugida",
   "inherent_vowel": "ʌ",
@@ -349,6 +349,16 @@
     "़"
   ],
   "sources": [
+    {
+      "id": "turner1931",
+      "author": "Turner, R. L.",
+      "year": 1931,
+      "title": "A Comparative and Etymological Dictionary of the Nepali Language",
+      "publisher": "Kegan Paul, Trench, Trubner",
+      "url": "https://dsal.uchicago.edu/dictionaries/turner/",
+      "pages": "xvii, 18, 189, 203, 208, 273",
+      "notes": "Introduction, 'Orthography': a final virām is generally confined to verbal forms, and a noun's final -a is no longer pronounced. Headwords with a pronounced final -a: अब, छ, छैन, जब, तर."
+    },
     {
       "id": "khatiwada2009",
       "author": "Khatiwada, R.",
@@ -2011,6 +2021,37 @@
         "ʈʰ"
       ],
       "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+    },
+    {
+      "id": "NE_VERB_FINAL_tsʰ",
+      "phonemes": ["tsʰʌ"],
+      "surface": "tsʰʌ",
+      "word_final": true,
+      "notes": "Guard ordered before NE_SCHWA_FINAL_*: a word-final ⟨छ⟩ keeps its schwa. Turner (1931: xvii): 'In the final position, however, the use of the virām is generally confined to verbal forms', so a verbal form written without a virām keeps its final -a; छ cha '3rd sg. pres.' (Turner 1931: 189), हुनेछ [ɦunetsʰʌ]. Every word in the kaikki Nepali gold that ends in ⟨छ⟩ has a final [ʌ], the one noun among them (सोधपुछ) included."
+    },
+    {
+      "id": "NE_VERB_FINAL_NEG_n",
+      "phonemes": ["nʌ"],
+      "surface": "nʌ",
+      "word_final": true,
+      "preceded_by_grapheme": ["ै"],
+      "notes": "Guard ordered before NE_SCHWA_FINAL_*: the negative verb ending ⟨-ैन⟩ keeps its schwa. Turner (1931: xvii): 'In the final position, however, the use of the virām is generally confined to verbal forms', so a verbal form written without a virām keeps its final -a; छैन chaina (Turner 1931: 203), हुँदैन [ɦũd̪ʌinʌ]."
+    },
+    {
+      "id": "NE_LEX_FINAL_b",
+      "phonemes": ["bʌ"],
+      "surface": "bʌ",
+      "word_final": true,
+      "word": ["अब", "जब"],
+      "notes": "Lexical schwa retention on the adverbs अब aba (Turner 1931: 18) and जब jaba (Turner 1931: 208), headwords with a pronounced final -a."
+    },
+    {
+      "id": "NE_LEX_FINAL_r",
+      "phonemes": ["rʌ"],
+      "surface": "rʌ",
+      "word_final": true,
+      "word": ["तर"],
+      "notes": "Lexical schwa retention on the conjunction तर tara (Turner 1931: 273), a headword with a pronounced final -a."
     },
     {
       "id": "NE_SCHWA_FINAL_b",

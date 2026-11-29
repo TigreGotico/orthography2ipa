@@ -3668,6 +3668,8 @@ function P:transcribe(text, width)
     for k, w in ipairs(words) do surfaces[k] = w.surface end
     ipa = self:run_program(self.ir.dialect, ipa, concat(surfaces, SPACE))
   end
+  -- A linking tie joins its two words: no space follows it.
+  ipa = sreplace(ipa, C(0x203F) .. SPACE, C(0x203F))
   if ipa ~= "" then ipa = self:nfc(ipa) end
   return ipa
 end
