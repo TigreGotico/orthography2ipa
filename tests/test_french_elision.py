@@ -135,7 +135,7 @@ def test_les_keeps_its_vowel():
     assert o2i.transcribe("les", "fr-FR") == "le"
     assert o2i.transcribe("Les", "fr-FR") == "le"
     # Before a vowel the liaison adds [z] and keeps the vowel (Martinon 1913: 375).
-    assert o2i.transcribe("les amis", "fr-FR").split(" ")[0] == "lez‿"
+    assert o2i.transcribe("les amis", "fr-FR") == "lez‿ami"
 
 
 @pytest.mark.parametrize("text", ["est-ce", "peut-être", "rendez-vous",
@@ -151,8 +151,8 @@ def test_a_hyphenated_compound_stays_two_words_and_loses_neither(text):
 
 def test_a_final_voiced_consonant_survives_the_link_mark():
     # FR_ENCHAÎNEMENT used to replace the consonant with the link mark.
-    assert o2i.transcribe("rouge orange", "fr-FR") == "ʁuʒ‿ ɔʁɑ̃ʒ"
-    assert o2i.transcribe("grande amie", "fr-FR") == "ɡʁɑ̃d‿ ami"
+    assert o2i.transcribe("rouge orange", "fr-FR") == "ʁuʒ‿ɔʁɑ̃ʒ"
+    assert o2i.transcribe("grande amie", "fr-FR") == "ɡʁɑ̃d‿ami"
 
 
 def test_digits_do_not_crash_and_the_words_around_them_stay():
@@ -189,7 +189,7 @@ def test_an_elided_clitic_keeps_the_host_exception(clitic, host):
     ("L'HIVER", "livɛʁ"),
     ("l’hiver", "livɛʁ"),           # U+2019
     ("d’hier", "djɛʁ"),
-    ("l'hiver arrive", "livɛʁ‿ aʁiv"),
+    ("l'hiver arrive", "livɛʁ‿aʁiv"),
 ])
 def test_case_and_typographic_apostrophe_keep_the_host_exception(
         text, expected):

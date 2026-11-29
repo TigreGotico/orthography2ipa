@@ -487,7 +487,7 @@ pa ɑ̃kɔʁ
 pa‿ zɑ̃kɔʁ
 ```
 
-The latent final consonant of *pas* becomes the onset of *encore*. The right word gains /z/, and the left word marks the tie. A rewrite of the left word only cannot move a segment onto the next word, and this seam can. The fr-FR spec writes the obligatory liaisons itself with spelling-conditioned `sandhi_rules`, as in `nuz‿ avɔ̃` for *nous avons*, with the link on the left word. The liaison after *pas* is optional (Martinon 1913: 374), so the spec leaves it out, and a sentence rescorer such as this one is where a caller adds it.
+The latent final consonant of *pas* becomes the onset of *encore*. The right word gains /z/, and the left word marks the tie. A rewrite of the left word only cannot move a segment onto the next word, and this seam can. The fr-FR spec writes the obligatory liaisons itself with spelling-conditioned `sandhi_rules`, as in `nuz‿avɔ̃` for *nous avons*, with the link on the left word. The liaison after *pas* is optional (Martinon 1913: 374), so the spec leaves it out, and a sentence rescorer such as this one is where a caller adds it.
 
 ### How it composes with sandhi
 

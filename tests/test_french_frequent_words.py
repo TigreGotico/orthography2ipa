@@ -134,7 +134,7 @@ def test_g_before_t_is_mute(text, expected):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("langue", "lɑ̃ɡ"), ("vingt et un", "vɛ̃t‿ e œ̃"), ("gare", "ɡaʁ"),
+    ("langue", "lɑ̃ɡ"), ("vingt et un", "vɛ̃t‿e œ̃"), ("gare", "ɡaʁ"),
 ])
 def test_g_elsewhere_is_untouched(text, expected):
     assert _t(text) == expected
@@ -361,8 +361,8 @@ def test_noel_keeps_two_vowels():
 @pytest.mark.parametrize("text, expected", [
     ("huit", "ɥit"), ("six", "sis"), ("dix", "dis"),
     ("huit jours", "ɥi ʒuʁ"), ("six sous", "si su"), ("dix jours", "di ʒuʁ"),
-    ("six ans", "siz‿ ɑ̃"), ("dix heures", "diz‿ œʁ"),
-    ("huit heures", "ɥit‿ œʁ"),
+    ("six ans", "siz‿ɑ̃"), ("dix heures", "diz‿œʁ"),
+    ("huit heures", "ɥit‿œʁ"),
 ])
 def test_huit_six_dix(text, expected):
     assert _t(text) == expected
@@ -385,9 +385,9 @@ def test_numeral_sandhi_counter_cases(text, expected):
     ("dix-huit", "diz ɥit"),
     ("le huit mai", "lə ɥit me"), ("le six mai", "lə sis me"),
     ("le dix janvier", "lə dis ʒɑ̃vje"),
-    ("neuf heures", "nœv‿ œʁ"), ("dix-neuf heures", "diz nœv‿ œʁ"),
+    ("neuf heures", "nœv‿œʁ"), ("dix-neuf heures", "diz nœv‿œʁ"),
     # neuf ans reads the spelling of ans (tests/test_french_sandhi_spelling.py).
-    ("neuf ans", "nœv‿ ɑ̃"),
+    ("neuf ans", "nœv‿ɑ̃"),
 ])
 def test_numeral_compounds_months_and_neuf(text, expected):
     assert _t(text) == expected
@@ -417,7 +417,7 @@ def test_numeral_sandhi_leaves_dit_and_sit_alone(text, expected):
 @pytest.mark.parametrize("text, expected", [
     ("le six avril", "lə sis avʁil"), ("le dix octobre", "lə dis ɔktɔbʁ"),
     ("six et huit", "sis e ɥit"), ("six ou sept", "sis u sɛt"),
-    ("six enfants", "siz‿ ɑ̃fɑ̃"), ("dix ans", "diz‿ ɑ̃"),
+    ("six enfants", "siz‿ɑ̃fɑ̃"), ("dix ans", "diz‿ɑ̃"),
 ])
 def test_six_and_dix_link_only_before_what_they_multiply(text, expected):
     assert _t(text) == expected
@@ -426,7 +426,7 @@ def test_six_and_dix_link_only_before_what_they_multiply(text, expected):
 # Martinon (1913: 328, 345): the consonant falls only before the plural the
 # numeral multiplies, never before a preposition or article.
 @pytest.mark.parametrize("text, expected", [
-    ("six de mes amis", "sis də mez‿ ami"), ("huit de plus", "ɥit də ply"),
+    ("six de mes amis", "sis də mez‿ami"), ("huit de plus", "ɥit də ply"),
     ("ils sont dix pour", "il sɔ̃ dis puʁ"), ("dix sur vingt", "dis syʁ vɛ̃"),
     ("huit mes", "ɥit me"),
 ])
@@ -437,7 +437,7 @@ def test_numeral_keeps_its_consonant_before_a_function_word(text, expected):
 # Martinon (1913: 234-235): neu(f) heures [v]; neuf en tout keeps [f], and
 # neuf ans has a rule of its own that reads the spelling of ans.
 @pytest.mark.parametrize("text, expected", [
-    ("neuf heures", "nœv‿ œʁ"), ("il y en a neuf en tout", "il i ɑ̃n‿ a nœf ɑ̃ tu"),
+    ("neuf heures", "nœv‿œʁ"), ("il y en a neuf en tout", "il i ɑ̃n‿a nœf ɑ̃ tu"),
     ("dix-neuf en tout", "diz nœf ɑ̃ tu"),
 ])
 def test_neuf_links_with_v_before_heures_only(text, expected):
@@ -506,7 +506,7 @@ def test_only_the_months_in_zh_keep_the_consonant(text, expected):
 # Martinon (1913: 345): [z] before a vowel-initial plural; ⟨eu⟩ and ⟨u⟩ open
 # the word with [ø] and [y].
 @pytest.mark.parametrize("text, expected", [
-    ("six euros", "siz‿ øʁo"), ("dix usines", "diz‿ yzin"),
+    ("six euros", "siz‿øʁo"), ("dix usines", "diz‿yzin"),
 ])
 def test_six_and_dix_link_before_a_rounded_front_vowel(text, expected):
     assert _t(text) == expected
@@ -516,7 +516,7 @@ def test_six_and_dix_link_before_a_rounded_front_vowel(text, expected):
 # ⟨c⟩ when donc opens a clause (je pense, donc je suis), and the rule layer
 # cannot see the clause.
 @pytest.mark.parametrize("text, expected", [
-    ("donc", "dɔ̃k"), ("Donc, la Terre est ronde.", "dɔ̃k la tɛʁ‿ ɛ ʁɔ̃d"),
+    ("donc", "dɔ̃k"), ("Donc, la Terre est ronde.", "dɔ̃k la tɛʁ‿ɛ ʁɔ̃d"),
     ("blanc", "blɑ̃"),
 ])
 def test_donc_keeps_its_c(text, expected):
@@ -576,9 +576,9 @@ def test_quatre_vingt_dix_huit_reads_dix_huit():
     # bare ⟨-ent⟩ stays ambiguous (ENDING "ent").
     ("ils parlent", "il paʁl"),
     # Martinon (1913: 329): the t of vingt sounds in vingt et un.
-    ("vingt et un", "vɛ̃t‿ e œ̃"),
+    ("vingt et un", "vɛ̃t‿e œ̃"),
     # Martinon (1913: 234-235): neu(f) ans [v].
-    ("neuf ans", "nœv‿ ɑ̃"),
+    ("neuf ans", "nœv‿ɑ̃"),
     # Martinon (1913: 161): quatre-vingts keeps the e of quatre.
     ("quatre-vingt-dix-huit", "katʁə vɛ̃ diz ɥit"),
 ])
@@ -592,7 +592,7 @@ def test_readings_that_need_the_spelling_of_a_neighbour(text, expected):
 # consonant stays. dans, sans, vers, sous and car are left out of the list:
 # they have the IPA of the plural nouns dents, cents, vers, sous and cars.
 @pytest.mark.parametrize("text, expected", [
-    ("six contre un", "sis kɔ̃tʁ‿ œ̃"), ("huit chez moi", "ɥit ʃe mwa"),
+    ("six contre un", "sis kɔ̃tʁ‿œ̃"), ("huit chez moi", "ɥit ʃe mwa"),
     ("dix pendant", "dis pɑ̃dɑ̃"), ("six selon", "sis səlɔ̃"),
     ("huit depuis", "ɥit dəpɥi"), ("dix moins", "dis mwɛ̃"),
     ("six plus", "sis ply"), ("huit le", "ɥit lə"), ("dix la", "dis la"),
@@ -613,8 +613,8 @@ def test_numeral_drops_its_consonant_before_a_plural_noun_with_the_same_ipa(
 # Liaison and enchaînement onset classes take every French vowel, front
 # rounded and schwa included. Glides stay out of the class.
 @pytest.mark.parametrize("text, expected", [
-    ("huit unités", "ɥit‿ ynite"), ("sept usines", "sɛt‿ yzin"),
-    ("sept euros", "sɛt‿ øʁo"), ("rouge usine", "ʁuʒ‿ yzin"),
+    ("huit unités", "ɥit‿ynite"), ("sept usines", "sɛt‿yzin"),
+    ("sept euros", "sɛt‿øʁo"), ("rouge usine", "ʁuʒ‿yzin"),
 ])
 def test_liaison_onsets_include_y_and_front_rounded_vowels(text, expected):
     assert _t(text) == expected
