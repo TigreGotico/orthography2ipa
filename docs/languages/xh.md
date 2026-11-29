@@ -67,7 +67,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `xh` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 888 | 0.3776 | yes |
+| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `xh` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 887 | 0.3779 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
