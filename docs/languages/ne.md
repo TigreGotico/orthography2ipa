@@ -9,7 +9,7 @@ see: `docs/languages/sa.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 9 sources and has 1 scored dataset.
+Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 10 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Standard (eastern) Nepali, the variety of the national media.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1971 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 65 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1931 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 65 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/ne.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,17 +51,18 @@ No spec names `ne` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 9 works. 4 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
+The spec cites 10 works. 5 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
 
-1. <a id="src-khatiwada2009"></a>Khatiwada, R. (2009). *Nepali (Illustrations of the IPA)*. Journal of the International Phonetic Association 39(3). Cited: 373-380. [doi.org](https://doi.org/10.1017/S0025100309990181)
-2. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
-3. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
-4. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
-5. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
-6. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
-7. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
-8. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
-9. <a id="src-wikipedia_devanagari"></a>Wikipedia contributors (2024). *Devanagari*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Devanagari)
+1. <a id="src-turner1931"></a>Turner, R. L. (1931). *A Comparative and Etymological Dictionary of the Nepali Language*. Kegan Paul, Trench, Trubner. Cited: xvii, 18, 189, 203, 208, 273. [dsal.uchicago.edu](https://dsal.uchicago.edu/dictionaries/turner/)
+2. <a id="src-khatiwada2009"></a>Khatiwada, R. (2009). *Nepali (Illustrations of the IPA)*. Journal of the International Phonetic Association 39(3). Cited: 373-380. [doi.org](https://doi.org/10.1017/S0025100309990181)
+3. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
+4. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
+5. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
+6. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
+7. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
+8. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
+9. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
+10. <a id="src-wikipedia_devanagari"></a>Wikipedia contributors (2024). *Devanagari*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Devanagari)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -71,7 +72,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1157 | yes |
+| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1153 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -179,7 +180,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 75 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 79 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -220,6 +221,10 @@ The spec applies 75 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_KEEP_ɽʱ` | /ɽʱʌ/ → [ɽʱʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ʈ` | /ʈʌ/ → [ʈʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ʈʰ` | /ʈʰʌ/ → [ʈʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
+| `NE_VERB_FINAL_tsʰ` | /tsʰʌ/ → [tsʰʌ], word-finally | ⟨हुनेछ⟩ [ɦunetsʰʌ] | [Turner 1931](#src-turner1931) |
+| `NE_VERB_FINAL_NEG_n` | /nʌ/ → [nʌ], word-finally, after ⟨ै⟩ | ⟨हुँदैन⟩ [ɦũd̪ʌinʌ] | [Turner 1931](#src-turner1931) |
+| `NE_LEX_FINAL_b` | /bʌ/ → [bʌ], word-finally, in 2 listed words | - | [Turner 1931](#src-turner1931) |
+| `NE_LEX_FINAL_r` | /rʌ/ → [rʌ], word-finally, in 1 listed words | - | [Turner 1931](#src-turner1931) |
 | `NE_SCHWA_FINAL_b` | /bʌ/ → [b], not word-initially, word-finally | ⟨stays⟩ [kinʌbʱʌne] | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_FINAL_bʱ` | /bʱʌ/ → [bʱ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_dz` | /dzʌ/ → [dz], not word-initially, word-finally | - | - |
