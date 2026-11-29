@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.138.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.138.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.8a1...7.138.0a1)
+
+**Merged pull requests:**
+
+- feat\(loom\): export a lua phonemizer \(loom.phonemizer.\* keys, phonemize and set\_lexicon\) [\#2789](https://github.com/TigreGotico/orthography2ipa/pull/2789) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.137.8a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.8a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.7a2...7.137.8a1)
@@ -246,7 +254,6 @@
 
 - docs: regenerate the atlas charts and pages after the Babalia spec removal [\#2755](https://github.com/TigreGotico/orthography2ipa/pull/2755) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test\(ir\): add the dialect corpus and the targeted cases of section 8.4 [\#2730](https://github.com/TigreGotico/orthography2ipa/pull/2730) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(fr-FR\): read frequent French words and number words right [\#2710](https://github.com/TigreGotico/orthography2ipa/pull/2710) ([goldyfruit](https://github.com/goldyfruit))
 
 ## [7.133.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.133.1a4) (2026-11-27)
 
