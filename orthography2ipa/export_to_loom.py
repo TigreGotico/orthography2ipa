@@ -16,6 +16,10 @@ language. loom passes only numbers between host and script; ``lang`` is a
   the first time it needs a language;
 * ``phonemize(codepoints, lang) -> ipa, unmapped`` returns the IPA and the
   codepoints that the transcription drops (``Interpreter.unmapped``);
+* ``syllables(codepoints, lang) -> codepoints, stressed, dropped`` returns the
+  text with "." between the written syllables of each word, the 0-based
+  stressed syllable of each word (-1: no stress), and the dropped codepoints
+  as ``phonemize`` gives them (``Interpreter.syllabify_text``);
 * ``set_lexicon(lang, entries)`` merges ``{word codepoints, ipa codepoints}``
   pairs into the run-time lexicon of the language. The ruleset does not cover
   it, so the host records it.
@@ -85,6 +89,11 @@ function phonemize(cps, lang)
 end
 function set_lexicon(lang, entries)
   engine(lang):set_lexicon(entries)
+end
+function syllables(cps, lang)
+  local it = engine(lang)
+  local text, stressed = it:syllabify_text_cps(cps)
+  return text, stressed, it:unmapped_cps(cps)
 end
 """
 
