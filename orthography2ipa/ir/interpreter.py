@@ -2232,6 +2232,56 @@ class Interpreter:
         what the transcription drops."""
         return self._dropped(self.nfc(self.prepare(text)))
 
+    def syllabify_text(self, text: str) -> Tuple[str, List[int]]:
+        """The prepared *text* with "." between the written syllables of each
+        word, and the 0-based stressed syllable of each word (-1: no stress).
+        A word is a run of non-space chars with one known char or more; the
+        other chars stay in place."""
+        out: List[str] = []
+        stressed: List[int] = []
+        text = self.nfc(self.prepare(text))
+        pos, n = 0, len(text)
+        while pos < n:
+            end = self._run(text, pos, "space")
+            if end == pos:
+                while end < n and not self._c(text[end], "space"):
+                    end += 1
+                out.append(self._dotted(text[pos:end], stressed))
+            else:
+                out.append(text[pos:end])
+            pos = end
+        return "".join(out), stressed
+
+    def _dotted(self, chunk: str, stressed: List[int]) -> str:
+        in_word = [False] * len(chunk)
+        for tok in self.tokenize(chunk):
+            if tok.kind == WORD:
+                for k in range(tok.position, min(tok.position + tok.length, len(chunk))):
+                    in_word[k] = True
+        written = "".join(ch for ch, w in zip(chunk, in_word) if w)
+        if not written:
+            return chunk
+        sylls = self.syllables(written)
+        if "".join(sylls) != written:
+            sylls = [written]
+        if self.stress is None or self._is_cliticless(written):
+            stressed.append(_NO_STRESS)
+        else:
+            stressed.append(self.detect_stress(written, sylls) if len(sylls) > 1 else 0)
+        cuts, at = set(), 0
+        for syllable in sylls[:-1]:
+            at += len(syllable)
+            cuts.add(at)
+        out: List[str] = []
+        seen = 0
+        for ch, w in zip(chunk, in_word):
+            if w:
+                if seen in cuts:
+                    out.append(".")
+                seen += 1
+            out.append(ch)
+        return "".join(out)
+
     # ─── S8b: grammatical endings ───────────────────────────────────
     def _match_ending(self, graphemes: List[str]) -> Optional[Tuple[dict, int]]:
         if len(graphemes) < 2:

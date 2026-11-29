@@ -3614,6 +3614,67 @@ function P:transcribe_cps(cps, width)
   return to_cps(self:transcribe(from_cps(cps), width))
 end
 
+-- The prepared text with "." between the written syllables of each word, and
+-- the 0-based stressed syllable of each word (interpreter.py
+-- Interpreter.syllabify_text).
+function P:syllabify_text(text)
+  local out, stressed = {}, {}
+  text = self:nfc(self:prepare(text))
+  local pos, n = 0, slen(text)
+  while pos < n do
+    local e = self:_run(text, pos, "space")
+    if e == pos then
+      while e < n and not self:_c(at(text, e), "space") do e = e + 1 end
+      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed)
+    else
+      out[#out + 1] = sl(text, pos, e)
+    end
+    pos = e
+  end
+  return concat(out), stressed
+end
+
+local DOT = C(46)
+
+function P:_dotted(chunk, stressed)
+  local cs = chars(chunk)
+  local in_word = {}
+  for _, tok in ipairs(self:tokenize(chunk)) do
+    if tok.kind == WORD then
+      for k = tok.position, math.min(tok.position + tok.length, #cs) - 1 do in_word[k + 1] = true end
+    end
+  end
+  local w = {}
+  for k, ch in ipairs(cs) do if in_word[k] then w[#w + 1] = ch end end
+  local written = concat(w)
+  if written == "" then return chunk end
+  local sylls = self:syllables(written)
+  if concat(sylls) ~= written then sylls = {written} end
+  if self.stress == nil or self:_is_cliticless(written) then
+    stressed[#stressed + 1] = NO_STRESS
+  elseif #sylls > 1 then
+    stressed[#stressed + 1] = self:detect_stress(written, sylls)
+  else
+    stressed[#stressed + 1] = 0
+  end
+  local cuts, acc = {}, 0
+  for k = 1, #sylls - 1 do acc = acc + slen(sylls[k]); cuts[acc] = true end
+  local res, seen = {}, 0
+  for k, ch in ipairs(cs) do
+    if in_word[k] then
+      if cuts[seen] then res[#res + 1] = DOT end
+      seen = seen + 1
+    end
+    res[#res + 1] = ch
+  end
+  return concat(res)
+end
+
+function P:syllabify_text_cps(cps)
+  local text, stressed = self:syllabify_text(from_cps(cps))
+  return to_cps(text), stressed
+end
+
 -- The codepoints of the unknown and digit tokens of text, in text order
 -- (interpreter.py Interpreter.unmapped).
 function P:unmapped_cps(cps)
