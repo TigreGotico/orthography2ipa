@@ -52,6 +52,44 @@ def test_pt_br_reads_the_same_written_split():
     assert interpreter("pt-BR").syllabify_text("carro passo")[0] == "car.ro pas.so"
 
 
+# word, gold: Infopédia syllables (silabificador o2i-written-gap audit, cause "⟨tl⟩ onset").
+TL_GOLD = [
+    ("atlanta", "a.tlan.ta"),
+    ("atlas", "a.tlas"),
+    ("atleta", "a.tle.ta"),
+    ("atlético", "a.tlé.ti.co"),
+    ("atlântico", "a.tlân.ti.co"),
+    ("atloide", "a.tloi.de"),
+    ("axolotle", "a.xo.lo.tle"),
+    ("betle", "be.tle"),
+    ("cisatlântico", "ci.sa.tlân.ti.co"),
+    ("decatlo", "de.ca.tlo"),
+    ("ectlipse", "ec.tlip.se"),
+    ("genetlíaco", "ge.ne.tlí.a.co"),
+    ("heptatleta", "hep.ta.tle.ta"),
+    ("hitleriano", "hi.tle.ri.a.no"),
+    ("antlofobia", "an.tlo.fo.bi.a"),
+    ("anti-hitlerismo", "an.ti-hi.tle.ris.mo"),
+]
+
+
+def test_pt_written_mode_keeps_tl_as_one_onset():
+    # AO1990 Base XX, 1.º: perfect groups form a syllable forwards, "a-tlético".
+    for lang in ("pt-PT", "pt-BR"):
+        it = interpreter(lang)
+        assert [it.syllabify_text(w)[0] for w, _ in TL_GOLD] == [g for _, g in TL_GOLD], lang
+
+
+def test_pt_phonological_mode_still_splits_tl():
+    text, _ = interpreter("pt-PT").syllabify_text("atlas atleta Atlântico", "phonological")
+    assert text == "at.las at.le.ta At.lân.ti.co"
+
+
+def test_pt_written_mode_keeps_the_dl_of_prefix_ad_apart():
+    # AO1990 Base XX, 1.º: "ad- ligar", not "a-dligar".
+    assert interpreter("pt-PT").syllabify_text("adligar")[0] == "ad.li.gar"
+
+
 def test_an_unknown_mode_is_an_error():
     import pytest
     with pytest.raises(ValueError):

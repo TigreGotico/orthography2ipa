@@ -122,6 +122,7 @@ syllable.onsets.units: list of s
 syllable.onsets.velar: sset
 syllable.onsets.table: list of list of s
 syllable.written_split: sset
+syllable.written_join: sset
 syllable.cut_pairs: sset
 syllable.glide_hiatus: object
 syllable.glide_hiatus.glides: sset
@@ -1669,6 +1670,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
 | `noncohering_suffixes`, `noncohering_exceptions` | `stress.noncohering` suffix list and string set |
 | `written_split` | `syllable.written_split` string set |
+| `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
 | `doubled_letters_geminate` | rescoring flag |
 | `grammatical_endings` | ending table |
@@ -1722,6 +1724,7 @@ An optional field that changes output has its own version too. The manifest list
 | `syllable.closed_hiatus`, `syllable.final_diphthongs` | `hiatus` |
 | `syllable.semivowels` | `semivowels` |
 | `syllable.written_split` | `written_split` |
+| `syllable.written_join` | `written_join` |
 | `syllable.cut_pairs` | `cut_pairs` |
 | `syllable.glide_hiatus` | `glide_hiatus` |
 | `syllable.stem_cuts` | `stem_cuts` |

@@ -139,7 +139,7 @@ The script calls `phonemizer_data` the first time it needs a language, and keeps
 
 ```
 
-The third argument `mode` selects the split. With no third argument, or with `"written"`, `syllables` gives the written division of the spelling: Portuguese ⟨rr ss⟩ split between two syllables (car.ro, pas.so), as Acordo Ortográfico 1990, Base XX, 2.º states. With `"phonological"`, it gives the syllables that the transcription uses, where ⟨rr ss⟩ spell one onset (ca.rro, pa.sso). The stressed indices are the same in the two modes. The spec key `stress.written_split` lists the digraphs that the written mode splits. Another mode string is an error.
+The third argument `mode` selects the split. With no third argument, or with `"written"`, `syllables` gives the written division of the spelling: Portuguese ⟨rr ss⟩ split between two syllables (car.ro, pas.so), as Acordo Ortográfico 1990, Base XX, 2.º states. With `"phonological"`, it gives the syllables that the transcription uses, where ⟨rr ss⟩ spell one onset (ca.rro, pa.sso). The stressed indices are the same in the two modes. The written mode also keeps ⟨tl⟩ as one onset before a vowel (a.tlas), as Base XX, 1.º states, where the transcription splits it (at.las). The spec key `stress.written_split` lists the digraphs that the written mode splits, and `stress.written_join` lists the clusters that it joins. Another mode string is an error.
 
 The command `orthography2ipa syllables pt-PT "O carro"` prints the same text on one line and the indices on the next. Add `--mode phonological` for the phonological split.
 

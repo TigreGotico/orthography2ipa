@@ -1251,6 +1251,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         }
         if st is not None and st.written_split:
             ir["syllable"]["written_split"] = sorted({g.lower() for g in st.written_split})
+        if st is not None and st.written_join:
+            ir["syllable"]["written_join"] = sorted({g.lower() for g in st.written_join})
         if vowel_letters:
             ir["syllable"]["vowel_letters"] = sorted({v.lower() for v in vowel_letters})
         if spec.constrain_onsets:

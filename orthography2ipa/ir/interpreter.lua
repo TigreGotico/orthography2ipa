@@ -39,7 +39,7 @@ M.SEMANTICS = {
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
-  written_split = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
+  written_split = 1, written_join = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
   ["node.exists"] = 1, ["node.ebit"] = 1, ["node.entry_in"] = 1, ["node.top_in"] = 1,
@@ -317,7 +317,7 @@ local LAYOUT = Ob{
                 closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), multi_keys = Lt(S_)},
                 final_diphthongs = Ob{diphthongs = Lt(S_), finals = Lt(S_)}, vowel_letters = SSET, silent_tail = SSET,
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
-                written_split = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
+                written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
                 seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET},
                 foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
@@ -3688,6 +3688,7 @@ function P:syllabify_text(text, mode)
     error(("syllabify_text: unknown mode '%s'"):format(tostring(mode)))
   end
   local split = mode == "written" and self.syll.written_split or nil
+  local join = mode == "written" and self.syll.written_join or nil
   local out, stressed = {}, {}
   text = self:nfc(self:prepare(text))
   local pos, n = 0, slen(text)
@@ -3695,7 +3696,7 @@ function P:syllabify_text(text, mode)
     local e = self:_run(text, pos, "space")
     if e == pos then
       while e < n and not self:_c(at(text, e), "space") do e = e + 1 end
-      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed, split)
+      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed, split, join)
     else
       out[#out + 1] = sl(text, pos, e)
     end
@@ -3724,7 +3725,29 @@ function P:_written_split(sylls, split)
   return out
 end
 
-function P:_dotted(chunk, stressed, split)
+-- sylls with the last letter of a syllable moved to the next one where the
+-- two letters are a join cluster and a vowel follows (at.las -> a.tlas).
+function P:_written_join(sylls, join)
+  local out = {}
+  for k, s in ipairs(sylls) do out[k] = s end
+  for k = 2, #out do
+    local prev, cur = out[k - 1], out[k]
+    local np = slen(prev)
+    if np > 1 and slen(cur) > 1 and self:_vowel_char(at(cur, 1)) then
+      local pair = self:lower(at(prev, np - 1) .. at(cur, 0))
+      for _, g in ipairs(join) do
+        if g == pair then
+          out[k - 1] = sl(prev, 0, np - 1)
+          out[k] = at(prev, np - 1) .. cur
+          break
+        end
+      end
+    end
+  end
+  return out
+end
+
+function P:_dotted(chunk, stressed, split, join)
   local cs = chars(chunk)
   local in_word = {}
   for _, tok in ipairs(self:tokenize(chunk)) do
@@ -3788,6 +3811,9 @@ function P:_dotted(chunk, stressed, split)
   end
   if split and #split > 0 then
     for k, ps in ipairs(parts) do parts[k] = self:_written_split(ps, split) end
+  end
+  if join and #join > 0 then
+    for k, ps in ipairs(parts) do parts[k] = self:_written_join(ps, join) end
   end
   local cuts, acc = {}, 0
   for _, ps in ipairs(parts) do
