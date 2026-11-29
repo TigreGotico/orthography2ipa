@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.137.8a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.8a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.7a2...7.137.8a1)
+
+**Merged pull requests:**
+
+- fix\(ca\): read ⟨y⟩ next to a vowel as \[j\] [\#2835](https://github.com/TigreGotico/orthography2ipa/pull/2835) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.137.7a2](https://github.com/TigreGotico/orthography2ipa/tree/7.137.7a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.7a1...7.137.7a2)
@@ -239,7 +247,6 @@
 - docs: regenerate the atlas charts and pages after the Babalia spec removal [\#2755](https://github.com/TigreGotico/orthography2ipa/pull/2755) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test\(ir\): add the dialect corpus and the targeted cases of section 8.4 [\#2730](https://github.com/TigreGotico/orthography2ipa/pull/2730) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(fr-FR\): read frequent French words and number words right [\#2710](https://github.com/TigreGotico/orthography2ipa/pull/2710) ([goldyfruit](https://github.com/goldyfruit))
-- docs: add the leader languages board page [\#2709](https://github.com/TigreGotico/orthography2ipa/pull/2709) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.133.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.133.1a4) (2026-11-27)
 
@@ -2667,15 +2674,15 @@
 
 ## [7.82.41a1](https://github.com/TigreGotico/orthography2ipa/tree/7.82.41a1) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.41a1)
-
-## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.40a6)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.41a1)
 
 ## [7.82.40a5](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a5) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a5)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.40a5)
+
+## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a6)
 
 ## [7.82.40a4](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a4) (2026-08-26)
 
