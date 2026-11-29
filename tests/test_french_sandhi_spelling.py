@@ -27,8 +27,8 @@ def _t(text, code="fr-FR"):
     ("vingt-deux", "vɛ̃t dø"), ("vingt-trois", "vɛ̃t tʁwa"),
     ("vingt-quatre", "vɛ̃t katʁ"), ("vingt-cinq", "vɛ̃t sɛ̃k"),
     ("vingt-six", "vɛ̃t sis"), ("vingt-sept", "vɛ̃t sɛt"),
-    ("vingt-neuf", "vɛ̃t nœf"), ("vingt-huit", "vɛ̃t‿ ɥit"),
-    ("vingt et un", "vɛ̃t‿ e œ̃"), ("vingt-et-un", "vɛ̃t‿ e œ̃"),
+    ("vingt-neuf", "vɛ̃t nœf"), ("vingt-huit", "vɛ̃t‿ɥit"),
+    ("vingt et un", "vɛ̃t‿e œ̃"), ("vingt-et-un", "vɛ̃t‿e œ̃"),
     ("vingt-deuxième", "vɛ̃t døzjɛm"), ("cent vingt-deux", "sɑ̃ vɛ̃t dø"),
 ])
 def test_vingt_sounds_its_t_from_21_to_29(text, expected):
@@ -49,9 +49,9 @@ def test_vingt_keeps_its_t_silent_elsewhere(text, expected):
 # dix-neu(f) ans and neu(f) heures; before other plurals, neuf keeps [f]
 # (neuf amis, neuf années), and neuf en tout is no plural at all.
 @pytest.mark.parametrize("text, expected", [
-    ("neuf ans", "nœv‿ ɑ̃"), ("dix-neuf ans", "diz nœv‿ ɑ̃"),
-    ("vingt-neuf ans", "vɛ̃t nœv‿ ɑ̃"), ("neuf heures", "nœv‿ œʁ"),
-    ("il y en a neuf en tout", "il i ɑ̃n‿ a nœf ɑ̃ tu"), ("neuf amis", "nœf ami"),
+    ("neuf ans", "nœv‿ɑ̃"), ("dix-neuf ans", "diz nœv‿ɑ̃"),
+    ("vingt-neuf ans", "vɛ̃t nœv‿ɑ̃"), ("neuf heures", "nœv‿œʁ"),
+    ("il y en a neuf en tout", "il i ɑ̃n‿a nœf ɑ̃ tu"), ("neuf amis", "nœf ami"),
     ("neuf années", "nœf ane"), ("neuf heurts", "nœf œʁ"),
 ])
 def test_neuf_links_with_v_before_ans_and_heures_only(text, expected):
@@ -63,16 +63,16 @@ def test_neuf_links_with_v_before_ans_and_heures_only(text, expected):
 # nord-est is best said without it. Lexique 3.83: nord-est [nOREst], sud-est
 # [sydEst], sud-ouest [sydwEst], est-allemand [Estal°m@].
 @pytest.mark.parametrize("text, expected", [
-    ("nord-est", "nɔʁ‿ ɛst"), ("sud-est", "syd‿ ɛst"), ("sud", "syd"),
+    ("nord-est", "nɔʁ‿ɛst"), ("sud-est", "syd‿ɛst"), ("sud", "syd"),
     ("ouest", "wɛst"), ("sud-ouest", "syd wɛst"), ("nord-ouest", "nɔʁ wɛst"),
-    ("est-allemand", "ɛst aləmɑ̃"), ("Nord-Est", "nɔʁ‿ ɛst"),
+    ("est-allemand", "ɛst aləmɑ̃"), ("Nord-Est", "nɔʁ‿ɛst"),
 ])
 def test_est_in_a_compound_is_the_noun(text, expected):
     assert _t(text) == expected
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("il est là", "il ɛ la"), ("le nord est froid", "lə nɔʁ‿ ɛ fʁwa"),
+    ("il est là", "il ɛ la"), ("le nord est froid", "lə nɔʁ‿ɛ fʁwa"),
     ("est-ce", "ɛ sə"), ("c'est", "sɛ"),
 ])
 def test_the_verb_est_is_unchanged(text, expected):
@@ -121,8 +121,8 @@ def test_the_regional_specs_inherit_the_rules(code):
 
 # Martinon (1913: 364, 161): partent-ils has one [t], the t of the stem.
 @pytest.mark.parametrize("text, expected", [
-    ("partent-ils", "paʁt‿ il"), ("sentent-elles", "sɑ̃t‿ ɛl"), ("mettent-elles", "met‿ ɛl"),
-    ("chantent-ils", "ʃɑ̃t‿ il"), ("parlent-ils", "paʁlt‿ il"),
+    ("partent-ils", "paʁt‿il"), ("sentent-elles", "sɑ̃t‿ɛl"), ("mettent-elles", "met‿ɛl"),
+    ("chantent-ils", "ʃɑ̃t‿il"), ("parlent-ils", "paʁlt‿il"),
 ])
 def test_ent_before_an_inverted_subject_links_with_one_t(text, expected):
     assert _t(text) == expected
@@ -154,17 +154,17 @@ def test_dix_links_in_the_derivatives_of_18_and_19(text, expected):
 # quatre-vingt-deux [katR°v5d2].
 @pytest.mark.parametrize("text, expected", [
     ("quatre-vingts", "katʁə vɛ̃"), ("quatre-vingt-deux", "katʁə vɛ̃ dø"),
-    ("quatre vingts", "katʁə vɛ̃"), ("quatre", "katʁ"), ("quatre enfants", "katʁ‿ ɑ̃fɑ̃"),
+    ("quatre vingts", "katʁə vɛ̃"), ("quatre", "katʁ"), ("quatre enfants", "katʁ‿ɑ̃fɑ̃"),
 ])
 def test_quatre_keeps_its_e_before_vingt(text, expected):
     assert _t(text) == expected
 
 
 # Martinon (1913: 161, 364): the 3pl -ent of a verb in -ier is mute before an
-# inverted subject too, and the written t links: lient-ils [lit‿ il].
+# inverted subject too, and the written t links: lient-ils [lit‿il].
 @pytest.mark.parametrize("text, expected", [
-    ("lient-ils", "lit‿ il"), ("oublient-elles", "ublit‿ ɛl"), ("vient-il", "vjɛ̃t‿ il"),
-    ("tient-elle", "tjɛ̃t‿ ɛl"),
+    ("lient-ils", "lit‿il"), ("oublient-elles", "ublit‿ɛl"), ("vient-il", "vjɛ̃t‿il"),
+    ("tient-elle", "tjɛ̃t‿ɛl"),
 ])
 def test_ient_before_an_inverted_subject(text, expected):
     assert _t(text) == expected

@@ -3,6 +3,7 @@
   "name": "Romanesco",
   "script": "Latin",
   "graphemes_base": "it-IT",
+  "word_exceptions_base": "it-IT",
   "positional_graphemes": {
     "s": {
       "default": [

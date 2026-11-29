@@ -158,7 +158,7 @@ The script exports one GGUF for each language and writes `benchmarks/loom_parity
 | Conformance vectors, error cases | 1 file | 1 | 1 |
 | Gold sentences | 188 lects | 6369 | 6369 |
 
-The run used the loom.cpp branch `feat/rule-based-phonemizer`, at loom.cpp commit `5dfc399` and orthography2ipa 7.136.3a3. The `syllables` and `syllable_text` cases of the vector files test the syllable splitter. The parity host calls only `phonemize`, so the script skips them. To run it again, build loom.cpp and the host, then run the script:
+The run used loom.cpp commit `5dfc399` and orthography2ipa 7.136.3a3. That commit is on the branch of loom.cpp pull request 148, which merged into loom.cpp as `4ef50a3`. The `syllables` and `syllable_text` cases of the vector files test the syllable splitter. A loom host does not call the splitter, so the script skips them. To run it again, build loom.cpp and the host, then run the script:
 
 ```bash
 git clone --branch feat/rule-based-phonemizer https://github.com/loom-ai-org/loom.cpp ../loom.cpp

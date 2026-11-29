@@ -4,7 +4,11 @@
   "script": "Latin",
   "inherits": "ca-x-medieval",
   "graphemes_base": "ca-x-medieval",
-  "graphemes": {},
+  "graphemes": {
+    "y": [
+      "j"
+    ]
+  },
   "allophones_base": "ca-x-medieval",
   "allophones": {
     "v": [
@@ -27,6 +31,17 @@
   },
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "e": {
       "default": [
         "e",

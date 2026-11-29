@@ -17,7 +17,7 @@ from orthography2ipa.ir.interpreter import Interpreter
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 # A trimmed fixture written by hand: a few rows of each table of
-# scripts/silabificador_fragment.py, so a silabificador release does not move it.
+# silabificador scripts/loom_fragment.py, so a silabificador release does not move it.
 FRAGMENT = json.loads((Path(__file__).parent / "data" / "ir_fragment_syllable.json").read_text(encoding="utf-8"))
 
 
@@ -82,6 +82,15 @@ def test_a_pair_inside_a_spec_unit_does_not_cut():
     assert FULL.syllables("carro") == ["car", "ro"]
 
 
+def test_a_hyphen_ends_its_syllable():
+    # silabificador syllabify: o.lho-.d'á.gua; ⟨d'⟩ is the onset of the next syllable.
+    assert FULL.syllables("olho-d'água") == ["o", "lho-", "d'á", "gua"]
+    assert FULL.syllables("couve-flor") == ["cou", "ve-", "flor"]
+    # syllabify: o.lá--.bom and bê-.á-'.bá; no cut before a second hyphen or an apostrophe.
+    assert FULL.syllables("olá--bom") == ["o", "lá--", "bom"]
+    assert FULL.syllables("bê-á-'bá") == ["bê-", "á-'", "bá"]
+
+
 def test_a_pair_inside_a_unit_does_not_cut():
     assert ".".join(splitter(without("heterosyllabic_pairs")).syllables("kubitschek")) == "ku.bi.tschek"
     assert ".".join(FULL.syllables("kubitschek")) == "ku.bi.tschek"
@@ -136,13 +145,6 @@ def test_a_later_fragment_replaces_a_table():
 def test_a_malformed_table_is_refused(part, message):
     with pytest.raises(ValueError, match=message.replace("(", r"\(").replace(")", r"\)")):
         build_ir("pt-PT", fragments=[{"ir_version": 1, "syllable": part}])
-
-
-def test_the_silabificador_fragment_compiles():
-    import silabificador_fragment
-    fragment = silabificador_fragment.fragment()
-    assert "ruin" in fragment["syllable"]["stem_cuts"]
-    assert splitter(fragment).syllables("neymar") == ["ney", "mar"]
 
 
 SCOPED = {**FRAGMENT, "langs": ["pt-PT"]}
