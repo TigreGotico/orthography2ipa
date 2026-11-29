@@ -13,6 +13,9 @@
   ],
   "graphemes_base": "ca-x-medieval",
   "graphemes": {
+    "y": [
+      "j"
+    ],
     "v": [
       "b"
     ],
@@ -31,6 +34,17 @@
   "allophones": {},
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "a": {
       "default": [
         "a"

@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Alguerese (alguerès, català de l'Alguer), the isolated Eastern-Catalan variety of Alghero (l'Alguer) on Sardinia, the only Catalan-speaking enclave in Italy, dating to the 14th-c. Catalano-Aragonese repopulation.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1932 to 2022. [Sources](#sources) lists them. The spec file writes 1 of the 50 spellings of its letter table and takes the other 49 from [Catalan](ca.md) `ca`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1932 to 2022. [Sources](#sources) lists them. The spec file writes 1 of the 51 spellings of its letter table and takes the other 50 from [Catalan](ca.md) `ca`.
 
 The [spec file](../../orthography2ipa/data/ca-x-alguer.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -137,6 +137,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [v] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | before consonant [ks] · default [ʃ] · intervocalic [ks] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

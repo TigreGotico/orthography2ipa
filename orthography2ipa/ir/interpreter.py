@@ -2234,6 +2234,11 @@ class Interpreter:
                 out.extend(tok.grapheme)
         return tuple(out)
 
+    def unmapped(self, text: str) -> Tuple[str, ...]:
+        """The chars of the unknown and digit tokens of *text*, in text order:
+        what the transcription drops."""
+        return self._dropped(self.nfc(self.prepare(text)))
+
     # ─── S8b: grammatical endings ───────────────────────────────────
     def _match_ending(self, graphemes: List[str]) -> Optional[Tuple[dict, int]]:
         if len(graphemes) < 2:
@@ -2537,6 +2542,8 @@ class Interpreter:
         ipa = " ".join(w for w in ipa_words if w)
         if self.ir.get("dialect"):
             ipa = run_program(self, self.ir["dialect"], ipa, " ".join(w.surface for w in words))
+        # A linking tie joins its two words: no space follows it.
+        ipa = ipa.replace("‿ ", "‿")
         if ipa:
             ipa = self.nfc(ipa)
         return Result(ipa, tuple(WordResult(r.word, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
