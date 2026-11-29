@@ -3242,7 +3242,7 @@
       "üí"
     ],
     "ipa_diphthongs": [],
-    "closed_hiatus": {"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"]},
+    "closed_hiatus": {"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"], "written_codas": ["m", "n"]},
     "final_diphthongs": {"diphthongs": ["iu", "ui"], "finals": ["s"]},
     "tonic_after_diphthong": ["i", "u", "í", "ú"]
   },

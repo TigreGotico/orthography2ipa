@@ -445,6 +445,12 @@ class ClosedHiatus:
         Consonant graphemes that split the pair wherever they follow it, also
         where the split-off vowel is atonic. Portuguese ⟨nh⟩: the hiatus of
         ra-i-nha stays in em-ba-i-nhar (Infopédia ẽbɐiˈɲar).
+    written_codas : Tuple[str, ...]
+        Coda letters that split the pair also where the split-off vowel is
+        atonic, only in :meth:`Interpreter.syllabify_text`: the pair, the coda
+        and no vowel letter after it in one syllable. Portuguese ⟨m n⟩:
+        a-gro-in-dus-tri-al, ba-in-guis (Infopédia). The transcription does
+        not read it.
 
     Except after an ``atonic_onsets`` grapheme, the split holds only where
     the split-off vowel is the stressed one, as
@@ -456,6 +462,7 @@ class ClosedHiatus:
     onsets: Tuple[str, ...] = ()
     codas: Tuple[str, ...] = ()
     atonic_onsets: Tuple[str, ...] = ()
+    written_codas: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

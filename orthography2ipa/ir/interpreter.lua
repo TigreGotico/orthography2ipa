@@ -314,7 +314,7 @@ local LAYOUT = Ob{
   beam = Ob{tilde = S_},
   allophone_map = Lt(Pr(S_, Lt(S_))),
   syllable = Ob{diphthongs = Lt(S_), onset_graphemes = SSET, semivowels = Lt(Lt(S_)),
-                closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), multi_keys = Lt(S_)},
+                closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), written_codas = Lt(S_), multi_keys = Lt(S_)},
                 final_diphthongs = Ob{diphthongs = Lt(S_), finals = Lt(S_)}, vowel_letters = SSET, silent_tail = SSET,
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
                 written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
@@ -3747,6 +3747,42 @@ function P:_written_join(sylls, join)
   return out
 end
 
+-- sylls with a syllable cut before the second letter of a rule.pairs pair
+-- that a rule.written_codas letter closes (bain -> ba.in), and the syllable
+-- index after them. idx is the 0-based index of the first syllable; the
+-- stress index moves with the cuts before it. A consonant grapheme of
+-- rule.multi_keys takes the first letter of the pair (quin, guin).
+function P:_written_hiatus(sylls, rule, stressed, idx)
+  local out = {}
+  for _, s in ipairs(sylls) do
+    local low = self:lower(s)
+    local n = slen(low)
+    local cut = 0
+    for j = 1, n - 2 do
+      if inset(rule.pairs, sl(low, j - 1, j + 1)) and inset(rule.written_codas, at(low, j + 1)) then
+        local ok = true
+        for i = j + 1, n - 1 do
+          if self:_vowel_char(at(low, i)) then ok = false; break end
+        end
+        if ok and j > 1 and not self:_vowel_char(at(low, j - 2))
+            and inset(rule.multi_keys, sl(low, j - 2, j)) then
+          ok = false
+        end
+        if ok then cut = j; break end
+      end
+    end
+    if cut > 0 then
+      out[#out + 1] = sl(s, 0, cut)
+      out[#out + 1] = sl(s, cut, slen(s))
+      local k = idx + #out - 2
+      if k >= 0 and k < stressed[#stressed] then stressed[#stressed] = stressed[#stressed] + 1 end
+    else
+      out[#out + 1] = s
+    end
+  end
+  return out, idx + #out
+end
+
 function P:_dotted(chunk, stressed, split, join)
   local cs = chars(chunk)
   local in_word = {}
@@ -3814,6 +3850,11 @@ function P:_dotted(chunk, stressed, split, join)
   end
   if join and #join > 0 then
     for k, ps in ipairs(parts) do parts[k] = self:_written_join(ps, join) end
+  end
+  local hiatus = self.syll.closed_hiatus
+  if T(hiatus) and T(hiatus.written_codas) then
+    local idx = 0
+    for k, ps in ipairs(parts) do parts[k], idx = self:_written_hiatus(ps, hiatus, stressed, idx) end
   end
   local cuts, acc = {}, 0
   for _, ps in ipairs(parts) do

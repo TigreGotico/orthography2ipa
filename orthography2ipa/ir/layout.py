@@ -39,7 +39,7 @@ LAYOUT = O(
     beam=O(tilde=S),
     allophone_map=L(("pair", S, L(S))),
     syllable=O(diphthongs=L(S), onset_graphemes=SSET, semivowels=L(L(S)),
-               closed_hiatus=O(pairs=L(S), onsets=L(S), codas=L(S), atonic_onsets=L(S), multi_keys=L(S)),
+               closed_hiatus=O(pairs=L(S), onsets=L(S), codas=L(S), atonic_onsets=L(S), written_codas=L(S), multi_keys=L(S)),
                final_diphthongs=O(diphthongs=L(S), finals=L(S)), vowel_letters=SSET, silent_tail=SSET,
                onsets=O(max=I, units=L(S), velar=SSET, table=L(L(S))),
                written_split=SSET, written_join=SSET, cut_pairs=SSET, glide_hiatus=O(glides=SSET, before=L(S), codas=SSET, diphthong_words=SSET),

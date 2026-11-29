@@ -431,7 +431,8 @@ def load_json_spec(code: str) -> LanguageSpec:
                 pairs=tuple(raw_hiatus.get("pairs", ())),
                 onsets=tuple(raw_hiatus.get("onsets", ())),
                 codas=tuple(raw_hiatus.get("codas", ())),
-                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())))
+                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
+                written_codas=tuple(raw_hiatus.get("written_codas", ())))
                 if raw_hiatus else None),
             final_diphthongs=(FinalDiphthongs(
                 diphthongs=tuple(raw_final.get("diphthongs", ())),
