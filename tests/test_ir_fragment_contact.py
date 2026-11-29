@@ -71,9 +71,3 @@ def test_a_missing_donor_interpreter_is_an_error():
     it = Interpreter(layout.encode(build_ir("arz-EG", fragments=[_frag()])))
     with pytest.raises(ValueError, match="no donor interpreter for en-GB"):
         it.transcribe("jam")
-
-
-def test_the_loom_export_refuses_a_contact_fragment():
-    from orthography2ipa.export_to_loom import compile_irs
-    with pytest.raises(ValueError, match="no donor table"):
-        compile_irs(["arz-EG"], None, [_frag()])

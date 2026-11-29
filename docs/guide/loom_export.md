@@ -66,6 +66,7 @@ loom.text.languages = ['pt-PT', 'kab']
 | `loom.phonemizer.phonemes.<code>` | The phoneme set of the language |
 | `loom.phonemizer.identity` | One phonemizer identity for each language, as JSON |
 | `loom.phonemizer.unsupported` | The fragment rules that the file does not run |
+| `loom.phonemizer.donors` | The donor codes of the `contact` parts, in data index order |
 
 Each identity has the keys of the `PhonemizerIdentity` of scriptconv, which a phoonnx voice records as `phonemizer_identity`: `backend`, `distribution`, `version`, `lang`, `revision` and `frontend`. Its `revision` is the IR revision.
 
@@ -78,6 +79,14 @@ Record the ruleset with the voice. [revisions.md](revisions.md) says what moves 
 A plugin that ships a word table gives it to the export with `--fragment PATH`. Repeat the flag for more than one file. A fragment is a JSON file `{"ir_version": 1, "words": {"word": "ipa"}}`. A fragment may carry `langs`, a list of language codes: `{"ir_version": 1, "langs": ["pt-PT"], "words": {"casa": "ˈkazɐ"}}`. The export merges the word tables into each language in the fragment's scope, and a later file wins on a duplicate word. A fragment without `langs` applies to every language. A code of `langs` matches a language when both resolve to the same registered code, so a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A code that names no registered language is an error. The revision of each language in the ruleset covers the words.
 
 A fragment may also carry `sandhi`, a list of rules between words, and `unsupported`, a list of the names of the plugin's rules that a fragment cannot express. A sandhi rule has the keys `left`, `right`, `left_out` and `right_out` of a spec sandhi rule, and may add `left_spelling` and `right_spelling`, patterns on the written word, `left_joined_spelling` and `right_joined_spelling`, patterns on the word joined to the word before it by a hyphen, or `"pause": true` for a rule on a word at a pause. The export adds the rules after the rules of each spec in scope. The key `loom.phonemizer.unsupported` lists the names from `unsupported`: the loom file does not run those rules, so the plugin keeps them as a host hook.
+
+A fragment may also carry `contact`, a list of loanword readings (docs/ir/o2i-ir-v1.md, 3.5.1). Each entry names a `donor` language, such as `en-GB` for English words in Egyptian Arabic. The export compiles the IR of each donor and writes it as `loom.phonemizer.data.<donor>`. The key `loom.phonemizer.donors` lists the donor codes. A donor is not in `loom.text.languages`, so a voice cannot select it. The export stops with `ValueError` when a donor is also an exported language, when a donor code occurs two times, when a donor has no IR, or when two entries give one donor different `donor_words`. A file with no `contact` part has no `loom.phonemizer.donors` key.
+
+```bash
+python -m orthography2ipa.export_to_loom --langs arz-EG --fragment tests/data/ir_fragment_contact.json --out arz.gguf
+```
+
+In this file, "model" gives `mɑdeːl`, "the" gives `zeː`, and كتاب gives `ˈktaːb`.
 
 ## Step 3: pin the spec data of the training run
 
@@ -106,7 +115,7 @@ voice.gguf        Iwacu i ɣ-tugiḍ ad nruḥ?   ->   iwæʃu i ʁ θuʝiðˤ �
 
 ## Step 4: run it in loom
 
-loom passes only numbers between the host and the script. `lang` is the 0-based index into `loom.text.languages`. The script runs in its own Lua state, without `io` and `os`, and it defines no global names except its three entry points:
+loom passes only numbers between the host and the script. `lang` is the 0-based index into `loom.text.languages`. The data index of `phonemizer_data` counts the languages first (0 to n-1), then the donors in the order of `loom.phonemizer.donors`. The script runs in its own Lua state, without `io` and `os`, and it defines no global names except its three entry points:
 
 | Function | Defined by | Input | Output |
 | :--- | :--- | :--- | :--- |
@@ -115,7 +124,7 @@ loom passes only numbers between the host and the script. `lang` is the 0-based 
 | `set_lexicon` | the script | `lang`, an array of `{word codepoints, ipa codepoints}` pairs | nothing |
 | `syllables` | the script | `codepoints`, `lang`, optional `mode` | The text with `.` between the syllables of each word, then the stressed syllable of each word, then the codepoints that the transcription drops |
 
-The script calls `phonemizer_data` the first time it needs a language, and keeps the decoded IR for later calls. The second result of `phonemize` holds the codepoints of the unknown and digit tokens, in text order: the characters that the Python package reports with `UnmappedGraphemeWarning`. The text "Azul 2024! ε" in Kabyle gives `æzul`, and the second result holds the codepoints of `2024ε`. Digits are unreadable for a phonemizer: number normalisation comes before it.
+The script calls `phonemizer_data` the first time it needs a language, and keeps the decoded IR for later calls. Before it builds a language, it reads each donor IR and builds the donor table that the interpreter takes (`M.new(doc, donors)`). `phonemize` and `syllables` stop with an error for the index of a donor. The second result of `phonemize` holds the codepoints of the unknown and digit tokens, in text order: the characters that the Python package reports with `UnmappedGraphemeWarning`. The text "Azul 2024! ε" in Kabyle gives `æzul`, and the second result holds the codepoints of `2024ε`. Digits are unreadable for a phonemizer: number normalisation comes before it.
 
 `set_lexicon` merges the pairs into the run-time lexicon of the language, and a later pair wins. The keys are lowercase NFC. The lexicon comes after the spec exceptions and before the fragment words, as the `lexicon` argument of the Python interpreter does. The ruleset does not cover the run-time lexicon, so the host records it.
 
@@ -158,7 +167,7 @@ The script exports one GGUF for each language and writes `benchmarks/loom_parity
 | Conformance vectors, error cases | 1 file | 1 | 1 |
 | Gold sentences | 188 lects | 6369 | 6369 |
 
-The run used loom.cpp commit `4ef50a3f47cc2d7908c1e608cb628dd85d186a81` and orthography2ipa 7.138.0a1. The `syllables` and `syllable_text` cases of the vector files test the splitter, which a loom host does not call, so the script skips them. The script also skips each vector file whose head needs donor interpreters, because the GGUF holds no donor table. The result counts these files in `contact_files_skipped` and their cases in `contact_cases_skipped`. To run it again, build loom.cpp and the host, then run the script:
+The run used loom.cpp commit `4ef50a3f47cc2d7908c1e608cb628dd85d186a81` and orthography2ipa 7.138.0a1. The `syllables` and `syllable_text` cases of the vector files test the splitter, which a loom host does not call, so the script skips them. The script also skips each vector file whose head needs donor interpreters, because the loom host of this run does not read `loom.phonemizer.donors`. The result counts these files in `contact_files_skipped` and their cases in `contact_cases_skipped`. To run it again, build loom.cpp and the host, then run the script:
 
 ```bash
 git clone https://github.com/loom-ai-org/loom.cpp ../loom.cpp
