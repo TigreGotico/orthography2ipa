@@ -195,3 +195,23 @@ def test_it_unstressed_high_vowel_stays_a_glide(word, expected):
     got = _ipa("it-IT", word)
     assert (_nuclei(got), _nuclei_before_mark(got)) == \
         (_nuclei(expected), _nuclei_before_mark(expected)), got
+
+
+# The passato remoto ending of a closing diphthong carries the stress:
+# Fornaciari (1882, p. 11) "nel passato remoto dell'indicativo in -éi,
+# -ésti ... P. es. potéi", and p. 19, §23, "andái"; Bertinetto & Loporcaro
+# (2005, p. 139) "potei [poˈtei̯]".
+FINAL_CLOSING_DIPHTHONG = [
+    ("potei", "poˈtei̯"),
+    ("andai", "anˈdai̯"),
+    ("temei", "teˈmei̯"),
+    ("parlai", "parˈlai̯"),
+]
+
+
+@pytest.mark.parametrize("lang", ["it-IT"] + CHILDREN)
+@pytest.mark.parametrize("word,expected", FINAL_CLOSING_DIPHTHONG)
+def test_it_final_closing_diphthong_is_stressed(lang, word, expected):
+    got = _ipa(lang, word)
+    assert (_nuclei(got), _nuclei_before_mark(got)) == \
+        (_nuclei(expected), _nuclei_before_mark(expected)), got
