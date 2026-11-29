@@ -1789,7 +1789,7 @@ The example is pt-PT ⟨os jogos⟩ → `u ˈʒɔɡuʃ`, the output of the engin
 
 A line with `"kind": "syllables"` holds a word and its written syllables (S5) as a list of codepoint arrays. A runner calls the written splitter on the input and compares the list.
 
-A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
+A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A hyphen is a hard boundary: each hyphen-separated part of a word gets its own syllables, and no `.` touches the hyphen. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
 
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 

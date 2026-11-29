@@ -109,7 +109,7 @@ FRAGMENT_VECTORS = {
 #: no vowel and a char that the spec does not know.
 SYLLABLE_TEXTS = {
     "pt-PT": ("O carro, nascer! 2024 ε psst", "A rainha e o juiz saíram.", "café, sábado e caderno",
-              "O arroz passa no bairro.", "Assegurar a torre"),
+              "O arroz passa no bairro.", "Assegurar a torre", "O guarda-chuva sub-humano, dá-lo"),
     "es-ES": ("La canción del árbol, 3 veces.", "¿Dónde está? Psst ε", "camión y pájaro"),
     "pl": ("Mój kot śpi. 12 razy ε", "uniwersytet, gramatyka, prst"),
     "fr-FR": ("Le château de Versailles, 1682 ε", "pst! la forêt"),
@@ -117,7 +117,7 @@ SYLLABLE_TEXTS = {
 #: Texts for the ``syllable_text`` lines in a mode other than the written
 #: default: stem -> (mode, texts). The line carries the mode.
 SYLLABLE_MODE_TEXTS = {
-    "pt-PT": ("phonological", ("O arroz passa no bairro.", "Assegurar a torre")),
+    "pt-PT": ("phonological", ("O arroz passa no bairro.", "Assegurar a torre", "pan-africano bem-estar")),
 }
 #: The size budget of one file: the IR line, and the case lines together.
 IR_BUDGET = 1 << 20
