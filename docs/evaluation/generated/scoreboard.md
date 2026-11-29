@@ -150,10 +150,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ary-MA | gold20_arabic | 20 | 0.1498‡ | - | - | - | - | - | - | [0.1185, 0.1817] | 0.0000 | research | llm-corrected |
 | ary-MA | primary_sources | 5† | 0.1733‡ | - | - | 0.1000 | 0.1000 | 0.6000 | 0.6000 | n too small | 0.2000 | research | expert-human |
 | ary-MA | wikipron | 1833 | 0.3005 | - | - | 0.2185 | 0.2154 | 0.2226 | 0.2308 | [0.2928, 0.3081] | 0.1097 | research | crowd-scraped |
-| arz-EG | arabic_tts | 20 | 0.1205‡ | - | - | - | - | - | - | [0.0987, 0.1436] | 0.0000 | research | llm-corrected |
-| arz-EG | gold20_arabic | 20 | 0.1181‡ | - | - | - | - | - | - | [0.0969, 0.1405] | 0.0000 | research | llm-corrected |
-| arz-EG | primary_sources | 18† | 0.2390‡ | - | - | 0.2029 | 0.1906 | 0.2222 | 0.2222 | n too small | 0.1111 | research | expert-human |
-| arz-EG | wikipron | 590 | 0.3237 | - | - | 0.2920 | 0.2847 | 0.1542 | 0.1559 | [0.3068, 0.3388] | 0.1136 | research | crowd-scraped |
+| arz-EG | arabic_tts | 20 | 0.1039‡ | - | - | - | - | - | - | [0.0852, 0.1246] | 0.0000 | research | llm-corrected |
+| arz-EG | gold20_arabic | 20 | 0.1015‡ | - | - | - | - | - | - | [0.0821, 0.1222] | 0.0000 | research | llm-corrected |
+| arz-EG | primary_sources | 18† | 0.2267‡ | - | - | 0.1782 | 0.1782 | 0.3333 | 0.3333 | n too small | 0.1111 | research | expert-human |
+| arz-EG | wikipron | 590 | 0.3252 | - | - | 0.2930 | 0.2860 | 0.1559 | 0.1576 | [0.3082, 0.3404] | 0.1153 | research | crowd-scraped |
 | as | vox_communis | 5328 | 0.2451‡ | - | - | 0.2447 | 0.2447 | 0.2992 | 0.2992 | [0.2385, 0.2518] | 0.2988 | production | epitran-derived |
 | as | wikipron | 2981 | 0.0915 | - | - | 0.0859 | 0.0858 | 0.6458 | 0.6461 | [0.0864, 0.0966] | 0.6327 | production | crowd-scraped |
 | ast | spain_romance_tts | 20 | 0.0334‡ | - | - | - | - | - | - | [0.0202, 0.0481] | 0.4000 | research | llm-corrected |
@@ -419,7 +419,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2016, 0.2076] | 0.2023 | research | crowd-scraped |
 | it | vox_communis | 48570 | 0.1029‡ | - | - | 0.0764 | 0.0700 | 0.7932 | 0.8388 | [0.1001, 0.1058] | 0.6383 | research | epitran-derived |
 | it | wikipron | 82276 | 0.0437 | - | - | 0.0205 | 0.0127 | 0.8431 | 0.9087 | [0.0431, 0.0442] | 0.6986 | research | crowd-scraped |
-| it-IT | ipa_childes | 4583 | 0.2353‡ | - | - | 0.2068 | 0.2024 | 0.2616 | 0.2762 | [0.2299, 0.2407] | 0.1922 | research | espeak-derived |
+| it-IT | ipa_childes | 4583 | 0.2339‡ | - | - | 0.2054 | 0.2010 | 0.2634 | 0.2780 | [0.2286, 0.2393] | 0.1940 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0443, 0.0645] | 0.7894 | research | lexicon-derived |
 | izh | wikipron | 7886 | 0.0092 | - | - | 0.0092 | 0.0092 | 0.9369 | 0.9369 | [0.0083, 0.0103] | 0.9369 | research | crowd-scraped |
 | ja | ipadict | 115500 | 0.3276 | - | - | 0.3276 | 0.3276 | 0.2845 | 0.2845 | [0.3259, 0.3293] | 0.2845 | research | lexicon-derived |
@@ -528,7 +528,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | nb | wikipron | 2725 | 0.3569 | - | 0.2995 (vowel length + consonant gemination + toneme) | 0.2945 | 0.2851 | 0.1622 | 0.1699 | [0.3480, 0.3657] | 0.1383 | research | crowd-scraped |
 | nci | wikipron | 839 | 0.1198 | - | - | 0.1197 | 0.1197 | 0.2896 | 0.2896 | [0.1128, 0.1270] | 0.2896 | research | crowd-scraped |
 | nds | wikipron | 308 | 0.2231 | - | - | 0.1674 | 0.1503 | 0.5065 | 0.5292 | [0.1969, 0.2487] | 0.4091 | research | crowd-scraped |
-| ne | kaikki | 2052 | 0.1191 | - | - | 0.1178 | 0.1178 | 0.5210 | 0.5210 | [0.1121, 0.1256] | 0.5195 | research | crowd-scraped |
+| ne | kaikki | 2052 | 0.1153 | - | - | 0.1140 | 0.1140 | 0.5312 | 0.5312 | [0.1087, 0.1217] | 0.5297 | research | crowd-scraped |
 | new | wikipron | 416 | 0.0282 | - | - | 0.0282 | 0.0282 | 0.8558 | 0.8558 | [0.0181, 0.0391] | 0.8558 | research | crowd-scraped |
 | ngh | wikipron | 263 | 0.2616 | - | - | 0.2616 | 0.2616 | 0.2966 | 0.2966 | [0.2360, 0.2898] | 0.2966 | skeleton | crowd-scraped |
 | nhg | wikipron | 295 | 0.2367 | - | - | 0.2367 | 0.2367 | 0.1898 | 0.1898 | [0.2157, 0.2573] | 0.1898 | research | crowd-scraped |

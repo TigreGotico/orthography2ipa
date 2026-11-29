@@ -1,4 +1,5 @@
 """Tests for script_distance module."""
+import pytest
 from orthography2ipa.script_distance import (
     SCRIPT_REGISTRY,
     ScriptFeatures,
@@ -6,6 +7,8 @@ from orthography2ipa.script_distance import (
     script_distance_by_name,
 )
 from orthography2ipa.types import ScriptType
+
+pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
 
 
 class TestScriptRegistry:

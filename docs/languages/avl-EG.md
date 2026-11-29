@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Eastern Egyptian Bedawi Arabic, the Bedouin dialects of Sinai and the eastern desert. INPUT CONTRACT: transcribes orthography+harakat. It hangs off arz-EG and differs from Cairene in three places, one of them structural.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 258 spellings of its letter table and takes the other 252 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 324 spellings of its letter table and takes the other 318 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
 
 The [spec file](../../orthography2ipa/data/avl-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -108,43 +108,95 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إِي⟩ | [ʔiː] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
-| ⟨ال⟩ | [al] [a] |  |
-| ⟨التت⟩ | [att] |  |
-| ⟨الثث⟩ | [att] [ass] |  |
-| ⟨الدد⟩ | [add] |  |
-| ⟨الذذ⟩ | [add] [azz] |  |
-| ⟨الرر⟩ | [arr] |  |
-| ⟨الزز⟩ | [azz] |  |
-| ⟨السس⟩ | [ass] |  |
-| ⟨الشش⟩ | [aʃʃ] |  |
-| ⟨الصص⟩ | [asˤsˤ] |  |
-| ⟨الضض⟩ | [adˤdˤ] |  |
-| ⟨الطط⟩ | [atˤtˤ] |  |
-| ⟨الظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اللل⟩ | [all] |  |
+| ⟨ال⟩ | [il] |  |
+| ⟨الء⟩ | [ilʔ] |  |
+| ⟨الآ⟩ | [ilʔaː] |  |
+| ⟨الأ⟩ | [ilʔ] |  |
+| ⟨الؤ⟩ | [ilʔ] |  |
+| ⟨الإ⟩ | [ilʔ] |  |
+| ⟨الئ⟩ | [ilʔ] |  |
+| ⟨التت⟩ | [itt] |  |
+| ⟨الثث⟩ | [itt] [iss] |  |
+| ⟨الح⟩ | [ilħ] |  |
+| ⟨الخ⟩ | [ilx] |  |
+| ⟨الدد⟩ | [idd] |  |
+| ⟨الذذ⟩ | [idd] [izz] |  |
+| ⟨الرر⟩ | [irr] |  |
+| ⟨الزز⟩ | [izz] |  |
+| ⟨السس⟩ | [iss] |  |
+| ⟨الشش⟩ | [iʃʃ] |  |
+| ⟨الصص⟩ | [isˤsˤ] |  |
+| ⟨الضض⟩ | [idˤdˤ] |  |
+| ⟨الطط⟩ | [itˤtˤ] |  |
+| ⟨الظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨الع⟩ | [ilʕ] |  |
+| ⟨الغ⟩ | [ilɣ] |  |
+| ⟨اللل⟩ | [ill] |  |
 | ⟨اللله⟩ | [allaːh] |  |
 | ⟨الله⟩ | [allaːh] |  |
-| ⟨النن⟩ | [ann] |  |
+| ⟨النن⟩ | [inn] |  |
+| ⟨اله⟩ | [ilh] |  |
+| ⟨الْء⟩ | [ilʔ] |  |
+| ⟨الْآ⟩ | [ilʔaː] |  |
+| ⟨الْأ⟩ | [ilʔ] |  |
+| ⟨الْؤ⟩ | [ilʔ] |  |
+| ⟨الْإ⟩ | [ilʔ] |  |
+| ⟨الْئ⟩ | [ilʔ] |  |
+| ⟨الْح⟩ | [ilħ] |  |
+| ⟨الْخ⟩ | [ilx] |  |
+| ⟨الْع⟩ | [ilʕ] |  |
+| ⟨الْغ⟩ | [ilɣ] |  |
+| ⟨الْه⟩ | [ilh] |  |
 | ⟨اً⟩ | [an] |  |
 | ⟨اَ⟩ | [a] |  |
-| ⟨اَل⟩ | [al] |  |
-| ⟨اَلتت⟩ | [att] |  |
-| ⟨اَلثث⟩ | [att] [ass] |  |
-| ⟨اَلدد⟩ | [add] |  |
-| ⟨اَلذذ⟩ | [add] [azz] |  |
-| ⟨اَلرر⟩ | [arr] |  |
-| ⟨اَلزز⟩ | [azz] |  |
-| ⟨اَلسس⟩ | [ass] |  |
-| ⟨اَلشش⟩ | [aʃʃ] |  |
-| ⟨اَلصص⟩ | [asˤsˤ] |  |
-| ⟨اَلضض⟩ | [adˤdˤ] |  |
-| ⟨اَلطط⟩ | [atˤtˤ] |  |
-| ⟨اَلظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اَللل⟩ | [all] |  |
-| ⟨اَلنن⟩ | [ann] |  |
+| ⟨اَل⟩ | [il] |  |
+| ⟨اَلء⟩ | [ilʔ] |  |
+| ⟨اَلآ⟩ | [ilʔaː] |  |
+| ⟨اَلأ⟩ | [ilʔ] |  |
+| ⟨اَلؤ⟩ | [ilʔ] |  |
+| ⟨اَلإ⟩ | [ilʔ] |  |
+| ⟨اَلئ⟩ | [ilʔ] |  |
+| ⟨اَلتت⟩ | [itt] |  |
+| ⟨اَلثث⟩ | [itt] [iss] |  |
+| ⟨اَلح⟩ | [ilħ] |  |
+| ⟨اَلخ⟩ | [ilx] |  |
+| ⟨اَلدد⟩ | [idd] |  |
+| ⟨اَلذذ⟩ | [idd] [izz] |  |
+| ⟨اَلرر⟩ | [irr] |  |
+| ⟨اَلزز⟩ | [izz] |  |
+| ⟨اَلسس⟩ | [iss] |  |
+| ⟨اَلشش⟩ | [iʃʃ] |  |
+| ⟨اَلصص⟩ | [isˤsˤ] |  |
+| ⟨اَلضض⟩ | [idˤdˤ] |  |
+| ⟨اَلطط⟩ | [itˤtˤ] |  |
+| ⟨اَلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اَلع⟩ | [ilʕ] |  |
+| ⟨اَلغ⟩ | [ilɣ] |  |
+| ⟨اَللل⟩ | [ill] |  |
+| ⟨اَلنن⟩ | [inn] |  |
+| ⟨اَله⟩ | [ilh] |  |
+| ⟨اَلْء⟩ | [ilʔ] |  |
+| ⟨اَلْآ⟩ | [ilʔaː] |  |
+| ⟨اَلْأ⟩ | [ilʔ] |  |
+| ⟨اَلْؤ⟩ | [ilʔ] |  |
+| ⟨اَلْإ⟩ | [ilʔ] |  |
+| ⟨اَلْئ⟩ | [ilʔ] |  |
+| ⟨اَلْح⟩ | [ilħ] |  |
+| ⟨اَلْخ⟩ | [ilx] |  |
+| ⟨اَلْع⟩ | [ilʕ] |  |
+| ⟨اَلْغ⟩ | [ilɣ] |  |
+| ⟨اَلْه⟩ | [ilh] |  |
 | ⟨اِل⟩ | [il] |  |
+| ⟨اِلء⟩ | [ilʔ] |  |
+| ⟨اِلآ⟩ | [ilʔaː] |  |
+| ⟨اِلأ⟩ | [ilʔ] |  |
+| ⟨اِلؤ⟩ | [ilʔ] |  |
+| ⟨اِلإ⟩ | [ilʔ] |  |
+| ⟨اِلئ⟩ | [ilʔ] |  |
 | ⟨اِلتت⟩ | [itt] |  |
 | ⟨اِلثث⟩ | [itt] [iss] |  |
+| ⟨اِلح⟩ | [ilħ] |  |
+| ⟨اِلخ⟩ | [ilx] |  |
 | ⟨اِلدد⟩ | [idd] |  |
 | ⟨اِلذذ⟩ | [idd] [izz] |  |
 | ⟨اِلرر⟩ | [irr] |  |
@@ -155,8 +207,22 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨اِلضض⟩ | [idˤdˤ] |  |
 | ⟨اِلطط⟩ | [itˤtˤ] |  |
 | ⟨اِلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اِلع⟩ | [ilʕ] |  |
+| ⟨اِلغ⟩ | [ilɣ] |  |
 | ⟨اِللل⟩ | [ill] |  |
 | ⟨اِلنن⟩ | [inn] |  |
+| ⟨اِله⟩ | [ilh] |  |
+| ⟨اِلْء⟩ | [ilʔ] |  |
+| ⟨اِلْآ⟩ | [ilʔaː] |  |
+| ⟨اِلْأ⟩ | [ilʔ] |  |
+| ⟨اِلْؤ⟩ | [ilʔ] |  |
+| ⟨اِلْإ⟩ | [ilʔ] |  |
+| ⟨اِلْئ⟩ | [ilʔ] |  |
+| ⟨اِلْح⟩ | [ilħ] |  |
+| ⟨اِلْخ⟩ | [ilx] |  |
+| ⟨اِلْع⟩ | [ilʕ] |  |
+| ⟨اِلْغ⟩ | [ilɣ] |  |
+| ⟨اِلْه⟩ | [ilh] |  |
 | ⟨ب⟩ | [b] |  |
 | ⟨بِال⟩ | [bil] |  |
 | ⟨بِالتت⟩ | [bitt] |  |
@@ -393,11 +459,12 @@ The spec applies 27 allophone rules after the letters are read. The change colum
 | `EG_MONO_AY` | /aj/ → [eː] | - | [Watson 2002](#src-watson2002), Mitchell 1956, Badawi & Hinds 1986 |
 | `EG_MONO_AW` | /aw/ → [oː] | - | [Watson 2002](#src-watson2002), Mitchell 1956 |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `EG_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l\|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]\|[tdszð]ˤ)` | right ∅ | - | Abdel-Malek & Badawi 1979 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

@@ -159,7 +159,7 @@ def test_the_midi_pronounces_the_final_schwa(text, expected):
 
 def test_the_midi_final_schwa_falls_before_a_vowel():
     # PFC: '(sauf s'il est suivi d'une voyelle)'
-    assert _say("quatre heures", MIDI) == "katʁ‿ œʁə"
+    assert _say("quatre heures", MIDI) == "katʁ‿œʁə"
     assert _say("une petite fille", MIDI).split()[1] == "pøtitə"
 
 
@@ -204,10 +204,22 @@ def test_the_midi_nasal_vowel_is_a_vowel_plus_an_appendix(text, expected):
     ("un vin", "œɱ vɛŋ"),
     ("en tout", "an tu"),
     ("en cas", "aŋ ka"),           # velar before a velar
-    pytest.param("en avion", "aŋ avjɔŋ", marks=pytest.mark.xfail(
-        strict=True, reason="#2761: the fr-FR liaison n follows the Midi velar appendix")),  # no consonant follows
 ])
 def test_the_midi_appendix_takes_the_place_of_the_next_word(text, expected):
+    assert _say(text, MIDI) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # In liaison the appendix is the onset of the next word, an [n], and the
+    # vowel stays oral (Eychenne 2006: 116-117, after Durand 1988: bon atout
+    # [bOnatu]; note 10, en Andorre [anaNdOr]) (#2761)
+    ("en avion", "an‿avjɔŋ"),
+    ("en Andorre", "an‿andɔʁə"),
+    ("un ami", "œn‿ami"),
+    ("on a", "ɔn‿a"),
+    ("en", "aŋ"),                  # at a pause the appendix stays velar
+])
+def test_the_midi_liaison_n_takes_the_place_of_the_appendix(text, expected):
     assert _say(text, MIDI) == expected
 
 
@@ -301,7 +313,7 @@ def test_midi_schwa_after_units_and_loi_de_position(text, expected):
 
 def test_the_midi_final_schwa_links_its_consonant_before_a_vowel():
     # the schwa falls and the consonant links, as in fr-FR's enchaînement
-    assert _say("une école", MIDI) == "yn‿ ekɔlə"
+    assert _say("une école", MIDI) == "yn‿ekɔlə"
 
 
 def test_the_midi_donc_is_an_oral_vowel_plus_an_appendix():
@@ -363,13 +375,13 @@ needs_numeral_rules = pytest.mark.skipif(
     ("fr-CA", "huit", "ɥɪt"),
     ("fr-CA", "dix livres", "d͡zi liːvʁ"),    # tense once the syllable opens
     ("fr-CA", "huit livres", "ɥi liːvʁ"),
-    ("fr-CA", "six amis", "siz‿ ami"),
-    ("fr-CA", "six insectes", "siz‿ ẽsɛkt"),  # [ẽ] opens a word
+    ("fr-CA", "six amis", "siz‿ami"),
+    ("fr-CA", "six insectes", "siz‿ẽsɛkt"),  # [ẽ] opens a word
     ("fr-CA", "dix-huit", "d͡ziz ɥɪt"),
     ("fr-CA", "le dix novembre", "lə d͡zɪs nɔvɑ̃u̯bʁ"),
     ("fr-FR-x-midi", "le dix novembre", "lø dis nɔvambʁə"),
     ("fr-FR-x-midi", "dix octobre", "dis ɔktɔbʁə"),
-    ("fr-FR-x-midi", "six enfants", "siz‿ aɱfaŋ"),
+    ("fr-FR-x-midi", "six enfants", "siz‿aɱfaŋ"),
     ("fr-FR-x-midi", "huit chez moi", "ɥit ʃe mwa"),
     ("fr-FR-x-midi", "huit juifs", "ɥi ʒɥif"),    # juin, juillet: whole words
 ])
@@ -378,7 +390,7 @@ def test_numeral_consonant_and_its_sandhi(tag, text, expected):
 
 
 @pytest.mark.parametrize("tag, expected", [
-    ("fr-CA", "nœv‿ ay̯ʁ"), ("fr-FR-x-midi", "nœv‿ œʁə"),
+    ("fr-CA", "nœv‿ay̯ʁ"), ("fr-FR-x-midi", "nœv‿œʁə"),
 ])
 def test_neuf_heures_takes_v_before_the_regional_heures(tag, expected):
     assert _say("neuf heures", tag) == expected
@@ -504,7 +516,7 @@ def test_midi_sc_opens_a_syllable_only_where_it_reads_sk():
 # The word exception gives vingt its [t]; the numeral rules must not add a second one.
 @pytest.mark.parametrize("code", ["fr-BE", "fr-CH"])
 @pytest.mark.parametrize("text, expected", [
-    ("vingt-deux", "vɛ̃t dø"), ("vingt et un", "vɛ̃t‿ e œ̃"), ("vingt ans", "vɛ̃t‿ ɑ̃"),
+    ("vingt-deux", "vɛ̃t dø"), ("vingt et un", "vɛ̃t‿e œ̃"), ("vingt ans", "vɛ̃t‿ɑ̃"),
     ("quatre-vingt-deux", "katʁə vɛ̃ dø"),
 ])
 def test_vingt_keeps_one_t(code, text, expected):

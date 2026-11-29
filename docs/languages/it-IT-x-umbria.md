@@ -169,15 +169,23 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ù⟩ | [u] |  |
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel.
+
+Whole-word exceptions (2): ⟨luigi⟩ [luˈidʒi], ⟨paura⟩ [paˈura].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 7 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 13 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `IT_HIATUS_MONOSYLLABLE_IA` | /ja/ → [ia], before a word boundary, spelled ⟨ia⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IE` | /je/ → [ie], before a word boundary, spelled ⟨ie⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IO` | /jo/ → [io], before a word boundary, spelled ⟨io⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UA` | /wa/ → [ua], before a word boundary, spelled ⟨ua⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |

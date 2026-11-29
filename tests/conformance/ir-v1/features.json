@@ -67,6 +67,10 @@
   "lo.jsonl",
   0
  ],
+ "contact": [
+  "arz-EG-contact.jsonl",
+  10
+ ],
  "context_beam": [
   "ru.jsonl",
   0
@@ -125,7 +129,7 @@
  ],
  "foreign_nuclei": [
   "pt-PT-syllable.jsonl",
-  57
+  60
  ],
  "gate.not": [
   "pt-PT@baixo_minhoto.jsonl",
@@ -177,7 +181,7 @@
  ],
  "ipa_diphthongs": [
   "it-IT.jsonl",
-  54
+  16
  ],
  "mark_onsets": [
   "ru.jsonl",
@@ -236,8 +240,8 @@
   0
  ],
  "node.true": [
-  "kab.jsonl",
-  0
+  "arz-EG-contact.jsonl",
+  17
  ],
  "node.word_final": [
   "ml.jsonl",

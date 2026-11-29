@@ -471,8 +471,8 @@ The spec applies 34 allophone rules after the letters are read. The change colum
 | `LB_IMALA_BLOCK_R_AFTER` | /aː/ → [aː], after [r] | - | - |
 | `LB_IMALA_BLOCK_R_BEFORE` | /aː/ → [aː], before [r] | ⟨mbāriḥ⟩ [mbaːriħ] | - |
 | `LB_IMALA_RAISE_AA` | /aː/ → [eː] | ⟨bāb⟩ [beːb] | [Almbark 2015](#src-almbark2015), [Fadda 2016](#src-fadda2016) |
-| `LB_IMALA_TAMARBUTA_BLOCK_GUTT` | /a/ → [a], word-finally, after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | ⟨ṭālʕa⟩ [tˤɑːlʕa] | - |
-| `LB_IMALA_TAMARBUTA` | /a/ → [e], word-finally | - | - |
+| `LB_IMALA_TAMARBUTA_BLOCK_GUTT` | /a/ → [a], word-finally, after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | ⟨ṭālʕa⟩ [tˤɑːlʕa] | Feghali 1919 |
+| `LB_IMALA_TAMARBUTA` | /a/ → [e], word-finally | - | Feghali 1919 |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 

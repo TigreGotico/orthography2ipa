@@ -264,6 +264,15 @@ endings.sources: list of object
 endings.sources[].surface: s
 endings.sources[].vowels: sset
 phonemes: sset
+contact: list of object
+contact[].donor: s
+contact[].donor_revision: s
+contact[].chars: sset
+contact[].words: list of list of s
+contact[].rewrite: list of object
+contact[].rewrite[].pattern: pat
+contact[].rewrite[].template: tpl
+contact[].map: list of list of s
 ```
 <!-- layout-schema:end -->
 
@@ -661,7 +670,7 @@ So a host lexicon hit on the raw key beats an exception on the stripped key. The
 
 `word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is `word.exceptions`, then the host lexicon, then `word.words`, looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of five parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of six parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the host's override. The join segments the clitic's IPA with primitive 11 and reads the `ipa_vowel` bit of each segment.
 
@@ -677,6 +686,42 @@ The elided-clitic path transcribes the clitic with a width-1 beam and joins it t
 `word.silent_stress_marks` holds the stress-mark graphemes that emit nothing. The interpreter matches on the word's grapheme tokens without those marks, then widens the span back over them. It lowercases the tokens and skips one last token when that token is in `suffix`. It then tries each letter cut from the left, so the first hit is the longest ending. It rounds the cut outward to a token start, and it requires at least one token before the span.
 
 For each beam path longer than the span, it replaces the span's segments with one segment, the ending's reading, and joins the span's graphemes. Before that, each vowel run of the reading yields to the path's own vowel for that letter when the reading's vowel is in the letter's `reduced` set. When the path's vowel is not in the letter's `readings`, the one source vowel of `sources` that is in `readings` stands in for it. This happens only when the reading and the span have the same number of vowel runs, and each span segment has at most one. A vowel run is an `ipa_vowel` char plus the `ipa_vowel` and `combining` chars after it. The paths are de-duplicated by IPA. Each alternative is applied to the first unrewritten path at its rank cost, and the list is sorted by cost, keeping the order of equal costs.
+
+#### 3.5.1 Contact
+
+`contact` reads a word in another script through a donor spec and maps the donor phones to the phonemes of the lect, with the semantics version `contact`. A fragment entry has these keys:
+
+| Key | Content |
+| :--- | :--- |
+| `donor` | The code of the donor spec. It must name a registered language. |
+| `script` | A label. The interpreters do not read it. |
+| `words` | `{key: ipa}` in donor phones. A key is lowercase NFC. |
+| `donor_words` | `{key: ipa}`, the donor lexicon. A key is lowercase NFC. |
+| `rewrite` | A list of `{pattern, template}` with the sandhi pattern and template syntax. |
+| `map` | `{donor phone: lect phones}`. |
+
+The compiler writes one IR entry for each fragment entry in scope:
+
+- `donor`: the resolved donor code.
+- `donor_revision`: the donor IR revision, `+`, and the sha256 of the canonical JSON of `donor_words`.
+- `chars`: every letter of the donor's grapheme keys, in lower and upper case.
+- `words`: the `words` table as sorted `[key, ipa]` pairs.
+- `rewrite`: the compiled rules.
+- `map`: the pairs sorted by key length, longest first, then by key. For each phoneme of the donor IR that `map` does not name, the compiler adds the phoneme itself when the lect has it, else the lect phoneme at the smallest `phonematcher.feature_distance`. On a tie, the phoneme that sorts first by codepoints wins.
+
+The compiler raises `ValueError` for an unknown key, a donor that names no registered language, a word key that is not lowercase NFC, a key or value that is not a string, a rewrite it cannot compile, and a map output with a segment that is not in the phoneme set of the lect.
+
+The IR does not hold the donor IR or `donor_words`. The host gives the interpreter, for each donor code, the donor interpreter and its `donor_words`. A conformance file writes them as `donor` lines before the `ir` line: `{"kind": "donor", "lang", "ir", "words": [[key codepoints, ipa codepoints], ...]}`.
+
+A word whose chars are all in the `chars` of an entry, and that no override reads first (3.5), takes the first such entry. The interpreter then does these steps:
+
+1. Make the key: `NFC(casefold(word))` with the donor's tables.
+2. Look up the key in `words`, then in `donor_words`. When neither has it, read the word with the donor word path.
+3. Remove the primary and secondary stress marks of the donor.
+4. Apply each `rewrite` rule in order.
+5. Replace from left to right with `map`: at each position take the first key that matches, else keep the char.
+
+The result has no stress mark. A word with a char outside every `chars` takes the lect word path.
 
 ### 3.6 Allophony (S7)
 
@@ -865,6 +910,7 @@ In the diphthong split, a join that starts at a position is one nucleus, before 
 
 The unit split of the onset table (3.7.2) also defines the **multi-letter units** of the word: the units of `syllable.onsets.units` with two or more letters, matched from the left. The tables read them as follows:
 
+- **Hyphen.** A char with the bit `hyphen` cuts at the offset after it, except when the next char has the bit `hyphen` or `apostrophe` (o.lá--.bom, bê-.á-'.bá): a hyphen ends its syllable, so ⟨d'⟩ after it starts the next one (o.lho-.d'á.gua). The cut needs no table, and it applies whenever a fragment gives a syllable table.
 - **`glides`.** The compiler adds to `syllable.diphthongs` each pair of a lowercase `orth_vowel` char and a different glide that the list does not hold, for example ney.mar and play.ground. The table has no IR field of its own.
 - **`heterosyllabic_pairs`.** Each occurrence of a pair cuts between its two letters, for example `rr`, `ss`, `sc`, `sç` and `xc`. A pair that lies inside a multi-letter unit does not cut: the `sc` of `tsch` stays in the unit.
 - **`hiatus`.** A letter of `glides` at offset k cuts at k when the letter before it is a vowel (bit `orth_vowel`) and not the same letter, the letter after it is not a vowel, and one of two conditions holds. Either the rest of the word starts with a string of `before` (`nh`: ra.i.nha), or its first letter is in `codas`, the rest does not start with a multi-letter unit, and its second letter is not a vowel and not the same letter (a.in.da, ju.iz, but bair.ro). When the coda letter ends the word, no second letter exists and the condition holds (ju.iz). The cut does not depend on stress. A word that equals a string of `diphthong_words` makes each of its vowel runs one join (`ao`, `aos`).
@@ -876,7 +922,7 @@ The unit split of the onset table (3.7.2) also defines the **multi-letter units*
 
 The tables do not change stress. The stress tables of a fragment (word endings, accents and clitics) are not part of this version of the part.
 
-`scripts/silabificador_fragment.py` writes the fragment of the installed silabificador data (`python scripts/silabificador_fragment.py OUT.json`).
+silabificador writes the fragment of its own data with its script `scripts/loom_fragment.py`.
 
 ### 3.8 Stress (S5, S9e, S9f)
 
@@ -1742,7 +1788,7 @@ A line with `"kind": "syllables"` holds a word and its written syllables (S5) as
 
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 
-`scripts/gen_ir_vectors.py` writes the files. The 20 codes of `tests/data/ir_golden_ci.json` and kab hold the first 200 sorted words of the golden rows (kab: its shipped gold sentences), and the pt-PT file also holds ⟨os jogos⟩. Every file holds an empty input. `unknown-version.jsonl` holds the cop IR with one primitive version raised, and one case that expects the error text `unsupported primitive version`. A runner passes an `expect_error` case when the error message contains that text. The `ir` line omits `source`, so a package release does not change the files. Each file embeds its IR, so a spec change does not make the conformance tests fail. `pt-PT-syllable.jsonl` holds the pt-PT IR with the fragment `tests/data/ir_fragment_syllable.json` and, for each of 33 words that exercise the tables of 3.7.6, one transcription case and one `syllables` case.
+`scripts/gen_ir_vectors.py` writes the files. The 20 codes of `tests/data/ir_golden_ci.json` and kab hold the first 200 sorted words of the golden rows (kab: its shipped gold sentences), and the pt-PT file also holds ⟨os jogos⟩. Every file holds an empty input. `unknown-version.jsonl` holds the cop IR with one primitive version raised, and one case that expects the error text `unsupported primitive version`. A runner passes an `expect_error` case when the error message contains that text. The `ir` line omits `source`, so a package release does not change the files. Each file embeds its IR, so a spec change does not make the conformance tests fail. `pt-PT-syllable.jsonl` holds the pt-PT IR with the fragment `tests/data/ir_fragment_syllable.json` and, for each of 36 words that exercise the tables of 3.7.6, one transcription case and one `syllables` case.
 
 **Targeted cases.** The feature list is every name of `layout.SEMANTICS`, and every node of the spelling gates (`gate.*`) and of the dialect predicates (`dnode.*`). A case exercises a feature when the ablation of the feature changes the output of the Python interpreter on that case. The ablation of a predicate node wraps each node of that kind in `not`. The ablation of a field or a primitive removes the IR data that it reads (`scripts/ir_features.py`). For each feature, the generator names the first case that exercises it in `features.json`. When no case does, it adds the first input of the file's pool that does. The files of ar, ar with the arbtok sandhi fragment, car, el, gv, km, lo, ml, my, ru, sv, th, pt-PT with a fragment word table and pt-PT with `expand_allophones` carry the features that the other files lack. The test fails when a feature has no case, and prints the uncovered features. `UNREACHABLE` names the features that no case can show: four slot nodes and one dialect node that no compiled IR holds, one gate that no input reaches, and the `allophone_map` readings, which rank below the top reading at width 1.
 

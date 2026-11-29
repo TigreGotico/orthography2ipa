@@ -946,7 +946,7 @@ def orthographic_distance(spec_a: LanguageSpec, spec_b: LanguageSpec) -> float:
     For same-script languages, this reduces to grapheme divergence.
     For cross-script languages, adds script typological distance.
     """
-    from orthography2ipa.script_distance import SCRIPT_REGISTRY, script_distance_by_name
+    from linguatag import script_distance_by_name
 
     gra = grapheme_divergence(spec_a, spec_b)
 
