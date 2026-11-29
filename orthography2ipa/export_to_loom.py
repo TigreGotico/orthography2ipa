@@ -94,16 +94,12 @@ def compile_donors(irs: Dict[str, dict], rev: Optional[str] = None,
     return donors
 
 
-def check_donors(langs: List[str], donors: List[str], data: Sequence[str]) -> None:
-    """Refuse the donor lists that a loom host refuses at load: a donor listed
-    twice, a donor that is also a language, and a donor with no data key."""
-    for k, code in enumerate(donors):
-        if code in donors[:k]:
-            raise ValueError(f"export_to_loom: donor {code} is listed twice")
+def check_donors(langs: List[str], donors: List[str]) -> None:
+    """Refuse a donor that is also a language, as a loom host does at load.
+    The donor table is a dict of compiled IRs, so a duplicate or a donor with no IR cannot occur."""
+    for code in donors:
         if code in langs:
             raise ValueError(f"export_to_loom: donor {code} is also an exported language")
-        if code not in data:
-            raise ValueError(f"export_to_loom: donor {code} has no IR")
 
 
 def revisions(irs: Dict[str, dict]) -> Dict[str, str]:
@@ -222,7 +218,7 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
         raise ValueError(f"expect_revisions names languages that are not exported: {', '.join(unknown)}")
     irs = compile_irs(langs, data_ref, fragments)
     donors = compile_donors(irs, data_ref, fragments)
-    check_donors(langs, list(donors), list(donors))
+    check_donors(langs, list(donors))
     revs = revisions(irs)
     for code, expected in expect_revisions.items():
         if revs[code] != expected:

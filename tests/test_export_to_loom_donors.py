@@ -72,18 +72,6 @@ def test_a_donor_that_is_also_a_language_is_refused(tmp_path):
     assert not (tmp_path / "x.gguf").exists()
 
 
-def test_a_donor_listed_twice_is_refused():
-    from orthography2ipa.export_to_loom import check_donors
-    with pytest.raises(ValueError, match="en-GB is listed twice"):
-        check_donors(["arz-EG"], ["en-GB", "en-GB"], ["en-GB"])
-
-
-def test_a_donor_with_no_ir_is_refused():
-    from orthography2ipa.export_to_loom import check_donors
-    with pytest.raises(ValueError, match="en-GB has no IR"):
-        check_donors(["arz-EG"], ["en-GB"], [])
-
-
 def test_two_donor_words_tables_for_one_donor_are_refused(tmp_path):
     other = _fragment()
     other["contact"][0]["donor_words"] = {"bank": "bɑŋk"}
