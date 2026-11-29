@@ -528,7 +528,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | nb | wikipron | 2725 | 0.3569 | - | 0.2995 (vowel length + consonant gemination + toneme) | 0.2945 | 0.2851 | 0.1622 | 0.1699 | [0.3480, 0.3657] | 0.1383 | research | crowd-scraped |
 | nci | wikipron | 839 | 0.1198 | - | - | 0.1197 | 0.1197 | 0.2896 | 0.2896 | [0.1128, 0.1270] | 0.2896 | research | crowd-scraped |
 | nds | wikipron | 308 | 0.2231 | - | - | 0.1674 | 0.1503 | 0.5065 | 0.5292 | [0.1969, 0.2487] | 0.4091 | research | crowd-scraped |
-| ne | kaikki | 2052 | 0.1191 | - | - | 0.1178 | 0.1178 | 0.5210 | 0.5210 | [0.1121, 0.1256] | 0.5195 | research | crowd-scraped |
+| ne | kaikki | 2052 | 0.1187 | - | - | 0.1174 | 0.1174 | 0.5224 | 0.5224 | [0.1118, 0.1252] | 0.5210 | research | crowd-scraped |
 | new | wikipron | 416 | 0.0282 | - | - | 0.0282 | 0.0282 | 0.8558 | 0.8558 | [0.0181, 0.0391] | 0.8558 | research | crowd-scraped |
 | ngh | wikipron | 263 | 0.2616 | - | - | 0.2616 | 0.2616 | 0.2966 | 0.2966 | [0.2360, 0.2898] | 0.2966 | skeleton | crowd-scraped |
 | nhg | wikipron | 295 | 0.2367 | - | - | 0.2367 | 0.2367 | 0.1898 | 0.1898 | [0.2157, 0.2573] | 0.1898 | research | crowd-scraped |
