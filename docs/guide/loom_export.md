@@ -106,17 +106,29 @@ voice.gguf        Iwacu i ɣ-tugiḍ ad nruḥ?   ->   iwæʃu i ʁ θuʝiðˤ �
 
 ## Step 4: run it in loom
 
-loom passes only numbers between the host and the script. `lang` is the 0-based index into `loom.text.languages`. The script runs in its own Lua state, without `io` and `os`, and it defines no global names except its two entry points:
+loom passes only numbers between the host and the script. `lang` is the 0-based index into `loom.text.languages`. The script runs in its own Lua state, without `io` and `os`, and it defines no global names except its three entry points:
 
 | Function | Defined by | Input | Output |
 | :--- | :--- | :--- | :--- |
 | `phonemizer_data` | the host | `lang` | The string value of `loom.phonemizer.data.<code>`, or `nil` |
 | `phonemize` | the script | `codepoints`, `lang` | The IPA as an array of codepoints, then the codepoints that the transcription drops |
 | `set_lexicon` | the script | `lang`, an array of `{word codepoints, ipa codepoints}` pairs | nothing |
+| `syllables` | the script | `codepoints`, `lang` | The text with `.` between the written syllables of each word, then the stressed syllable of each word, then the codepoints that the transcription drops |
 
 The script calls `phonemizer_data` the first time it needs a language, and keeps the decoded IR for later calls. The second result of `phonemize` holds the codepoints of the unknown and digit tokens, in text order: the characters that the Python package reports with `UnmappedGraphemeWarning`. The text "Azul 2024! ε" in Kabyle gives `æzul`, and the second result holds the codepoints of `2024ε`. Digits are unreadable for a phonemizer: number normalisation comes before it.
 
 `set_lexicon` merges the pairs into the run-time lexicon of the language, and a later pair wins. The keys are lowercase NFC. The lexicon comes after the spec exceptions and before the fragment words, as the `lexicon` argument of the Python interpreter does. The ruleset does not cover the run-time lexicon, so the host records it.
+
+`syllables` splits each word into its written syllables, and keeps spaces, punctuation and digits in place. A word is a run of non-space characters that holds one letter of the spec or more. The second result holds one 0-based syllable index for each word, and -1 marks a word with no stress: a clitic, or a word of a language whose spec has no stress rules. The stressed syllable is the one that the transcription stresses. The third result is the second result of `phonemize`. The Python method `Interpreter.syllabify_text` gives the same first two results:
+
+```python
+>>> from orthography2ipa.ir.cache import interpreter
+>>> interpreter("pt-PT").syllabify_text("O carro, nascer! café")
+('O ca.rro, nas.cer! ca.fé', [-1, 0, 1, 1])
+
+```
+
+The command `orthography2ipa syllables pt-PT "O carro"` prints the same text on one line and the indices on the next.
 
 The Python package gives the same IPA as the script for the same text:
 
@@ -142,7 +154,7 @@ The script exports one GGUF for each language and writes `benchmarks/loom_parity
 | Conformance vectors, error cases | 1 file | 1 | 1 |
 | Gold sentences | 188 lects | 6369 | 6369 |
 
-The run used loom.cpp commit `5dfc399` (branch `feat/rule-based-phonemizer`) and orthography2ipa 7.136.3a3. The 33 `syllables` cases of the vector files test the splitter, which a loom host does not call, so the script skips them. To run it again, build loom.cpp and the host, then run the script:
+The run used the loom.cpp branch `feat/rule-based-phonemizer`, at loom.cpp commit `5dfc399` and orthography2ipa 7.136.3a3. The `syllables` and `syllable_text` cases of the vector files test the syllable splitter. The parity host calls only `phonemize`, so the script skips them. To run it again, build loom.cpp and the host, then run the script:
 
 ```bash
 git clone --branch feat/rule-based-phonemizer https://github.com/loom-ai-org/loom.cpp ../loom.cpp
@@ -160,7 +172,7 @@ PYTHONPATH=$PWD .venv/bin/python scripts/loom_parity.py build/loom_host/o2i_loom
 import json
 from orthography2ipa.ir.compiler import compile_spec
 json.dump(compile_spec('pt-PT'), open('pt-PT.ir.json', 'w'), ensure_ascii=False)"
-echo '112 101 100 114 97' | luajit orthography2ipa/ir/interpreter.lua pt-PT.ir.json
+echo '112 101 100 114 97' | luajit scripts/ir_lua_cli.lua pt-PT.ir.json
 ```
 
 It prints the codepoints of the IPA, and the CPU time on standard error:
@@ -170,7 +182,7 @@ lua: 1 texts in 0.003 s cpu
 712 112 603 100 638 592
 ```
 
-The codepoints `712 112 603 100 638 592` spell `ˈpɛdɾɐ`.
+The codepoints `712 112 603 100 638 592` spell `ˈpɛdɾɐ`. With `syllables` in place of the width argument, each output line holds the codepoints of the syllabified text, `|`, and the stressed syllable index of each word.
 
 ## Check an export from Python
 
