@@ -542,6 +542,28 @@ dialect region) over a generic national point, and say so in `notes`. Omit the
 field entirely rather than guess: `geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
 
+## Syllable Tables Schema
+
+`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`.
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `stem_cuts` | object | no | Stems that force syllable boundaries: `source` and `entries`. Each entry has `stem`, `split`, `base` and `source` |
+| `prefix_boundaries` | object | no | Prefixes that end a syllable before some stems: `source` and `entries`. Each entry has `prefix`, `onset` and `stems` |
+| `seams` | object | no | Boundaries after a stem or inside a suffix: `stems` and `suffixes` |
+| `source` | string | yes | The source of the table or of the row |
+| `entries` | array | yes | The rows of the table |
+| `stem` | string | yes | A stem row: the letters that the row matches anywhere in the word, lowercase |
+| `split` | string | yes | A stem row: the stem with a `.` at each syllable boundary that the stem forces. The dots give the cut offsets |
+| `base` | string | no | A stem row: the word that the stem comes from |
+| `prefix` | string | yes | A prefix row: the letters at the start of the word |
+| `onset` | array | no | A prefix row: the letters that the stem after the prefix must start with |
+| `stems` | array or object | no | A prefix row: the stems after the prefix that take the boundary. In `seams`: an object of `source`, `entries` (stems) and `next`; a boundary goes after a listed stem when a `next` letter follows |
+| `next` | array | yes | In `seams.stems`: the letters that must follow the stem |
+| `suffixes` | object | no | In `seams`: `source` and `entries`. Each entry has `pattern` and `cut` |
+| `pattern` | string | yes | A suffix row: the IR pattern that the word must match |
+| `cut` | int | no | A suffix row: the boundary is this number of letters after the start of the match (default `0`) |
+
 ## Tone Rules Schema
 
 `tone_rules` describes an orthography whose tone is not written by any one
