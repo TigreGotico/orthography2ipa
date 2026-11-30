@@ -3276,8 +3276,11 @@
           "vowels": ["a", "e", "i", "o", "u", "ã", "õ", "â", "ê", "ô"]
         },
         "suffixes": {
-          "source": "silabificador/morphology.py @ origin/dev a3d0a0b _UO_IDADE; Mateus & d'Andrade 1998 pp. 20-21; AO1990 Base XX 4.º/5.º; rule: (?<=[^gq]u)idades?$ : u.i hiatus. The IR pattern matches the letter before ⟨u⟩ too, so the cut is 2 letters after the match start",
-          "entries": [{"pattern": "[^gq]uidades?$", "cut": 2}]
+          "source": "silabificador/morphology.py @ origin/dev a3d0a0b _UO_IDADE; Mateus & d'Andrade 1998 pp. 20-21; AO1990 Base XX 4.º/5.º; rule: (?<=[^gq]u)idades?$ : u.i hiatus. The IR pattern matches the letter before ⟨u⟩ too, so the cut is 2 letters after the match start. Deverbal i suffixes (silabificador/morphology.py @ origin/dev d7fe7a2 _DEVERBAL_SEAM, _DIPHTHONG_KEPT): after the u of a -uir verb, AO1990 Base VIII 2 b) separates u-i (fluídico, fluidez) and Base XX 4.º divides flu-idez: a.flu.i.men.to, in.tu.i.ção, in.flu.i.dor. After the a or o of a -air/-oer verb only -mento splits: Priberam and Michaelis de·ca·i·men·to, ca·i·men·to, Michaelis de·po·i·men·to, AO1990 Base XIV 1.º lists depoimento; the same dictionaries print trai·dor and trai·ção. puimento and circuição keep the diphthong (Infopédia pui.men.to, cir.cui.ção): the first row matches them, cuts at the word start (no effect) and stops the other rows",
+          "entries": [{"pattern": "[^gq]uidades?$", "cut": 2},
+            {"pattern": "^(?:puimento|circuição)$", "cut": 0},
+            {"pattern": "[^gq]ui(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?|diç[oa]s?|douros?|tiv[oa]s?)$", "cut": 2},
+            {"pattern": "[^gq][ao]imentos?$", "cut": 2}]
         }
       }
     },
