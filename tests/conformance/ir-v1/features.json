@@ -415,6 +415,10 @@
   "pt-PT+words.jsonl",
   200
  ],
+ "written_codas": [
+  "pt-PT.jsonl",
+  210
+ ],
  "written_join": [
   "pt-PT.jsonl",
   208
