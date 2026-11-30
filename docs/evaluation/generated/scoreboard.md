@@ -161,7 +161,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ast-ES-x-leon | spain_romance_tts | 20 | 0.0503‡ | - | - | - | - | - | - | [0.0341, 0.0662] | 0.2000 | research | llm-corrected |
 | ast-PT-x-guadrami | portuguese_tts | 20 | 0.1491‡ | - | - | - | - | - | - | [0.1148, 0.1848] | 0.0500 | research | llm-corrected |
 | ast-PT-x-medieval | portuguese_tts | 20 | 0.0442‡ | - | - | - | - | - | - | [0.0266, 0.0652] | 0.3500 | research | llm-corrected |
-| ast-PT-x-rionor | portuguese_tts | 20 | 0.2429‡ | - | - | - | - | - | - | [0.2083, 0.2745] | 0.0000 | research | llm-corrected |
+| ast-PT-x-rionor | portuguese_tts | 20 | 0.2389‡ | - | - | - | - | - | - | [0.2030, 0.2693] | 0.0000 | research | llm-corrected |
 | ast-x-cantabri | spain_romance_tts | 20 | 0.0118‡ | - | - | - | - | - | - | [0.0035, 0.0225] | 0.7500 | research | llm-corrected |
 | ast-x-leon | spain_romance_tts | 20 | 0.0856‡ | - | - | - | - | - | - | [0.0662, 0.1051] | 0.0500 | research | llm-corrected |
 | ast-x-occident | spain_romance_tts | 20 | 0.0656‡ | - | - | - | - | - | - | [0.0495, 0.0820] | 0.1000 | research | llm-corrected |
