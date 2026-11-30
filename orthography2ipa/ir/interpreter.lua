@@ -39,7 +39,7 @@ M.SEMANTICS = {
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
-  written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
+  written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
   ["node.exists"] = 1, ["node.ebit"] = 1, ["node.entry_in"] = 1, ["node.top_in"] = 1,
@@ -319,7 +319,7 @@ local LAYOUT = Ob{
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
                 written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
-                seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET},
+                seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET, closed_next = Ob{letters = SSET, vowels = SSET}},
                 foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
@@ -2376,7 +2376,9 @@ function P:_fragment_cuts(word)
       for _, stem in ipairs(seams.stems) do
         k = sfind_from(low, stem, 0)
         local e = k + slen(stem)
-        if k >= 0 and inset(seams.next, sl(low, e, e + 1)) and n > e + 1 then
+        local closed = T(seams.closed_next) and inset(seams.closed_next.letters, sl(low, e, e + 1))
+          and inset(seams.closed_next.vowels, sl(low, e + 1, e + 2))
+        if k >= 0 and inset(seams.next, sl(low, e, e + 1)) and n > e + 1 and not closed then
           cuts[e] = true
           break
         end

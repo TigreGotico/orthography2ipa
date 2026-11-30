@@ -111,7 +111,7 @@ SYLLABLE_TEXTS = {
     "pt-PT": ("O carro, nascer! 2024 ε psst", "A rainha e o juiz saíram.", "café, sábado e caderno",
               "O arroz passa no bairro.", "Assegurar a torre", "O guarda-chuva sub-humano, dá-lo",
               "O atleta do Atlântico", "O distribuidor subliminar, a carnaubal e a arduidade",
-              "O setor agroindustrial"),
+              "O setor agroindustrial", "A imbuia"),
     "es-ES": ("La canción del árbol, 3 veces.", "¿Dónde está? Psst ε", "camión y pájaro"),
     "pl": ("Mój kot śpi. 12 razy ε", "uniwersytet, gramatyka, prst"),
     "fr-FR": ("Le château de Versailles, 1682 ε", "pst! la forêt"),

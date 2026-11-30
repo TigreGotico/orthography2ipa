@@ -141,6 +141,9 @@ syllable.seams.suffixes[].pattern: pat
 syllable.seams.suffixes[].cut: i
 syllable.seams.stems: list of s
 syllable.seams.next: sset
+syllable.seams.closed_next: object
+syllable.seams.closed_next.letters: sset
+syllable.seams.closed_next.vowels: sset
 syllable.foreign: object
 syllable.foreign.pattern: pat
 syllable.foreign.nuclei: list of s
@@ -896,7 +899,7 @@ The `syllable` part of a fragment (3.5) holds optional tables for the written sp
 | `hiatus` | `{glides, before, codas, diphthong_words}`, each a list of strings | `syllable.glide_hiatus` | `glide_hiatus` |
 | `stem_cuts` | `{stem: [offset, ...]}`, each offset inside the stem | `syllable.stem_cuts`, `[stem, offsets]` pairs | `stem_cuts` |
 | `prefix_boundaries` | list of `{prefix, onset, stems}` | `syllable.prefix_cuts`, longest prefix first | `prefix_cuts` |
-| `seams` | `{suffixes: [{pattern, cut}], stems, next}` | `syllable.seams` | `seams` |
+| `seams` | `{suffixes: [{pattern, cut}], stems, next, closed_next: {letters, vowels}}` | `syllable.seams` | `seams`; `seam_closed_next` for `closed_next` |
 | `onsets` | `{complex, max_onset, digraphs}` | `syllable.onsets` (3.7.2) | `written_onsets` |
 | `foreign` | `{units, pattern, nuclei, final_nuclei: {nucleus: [tail, ...]}}` | `syllable.foreign` and `syllable.onsets.units` | `foreign_nuclei` |
 
@@ -919,7 +922,7 @@ The unit split of the onset table (3.7.2) also defines the **multi-letter units*
 - **`hiatus`.** A letter of `glides` at offset k cuts at k when the letter before it is a vowel (bit `orth_vowel`) and not the same letter, the letter after it is not a vowel, and one of two conditions holds. Either the rest of the word starts with a string of `before` (`nh`: ra.i.nha), or its first letter is in `codas`, the rest does not start with a multi-letter unit, and its second letter is not a vowel and not the same letter (a.in.da, ju.iz, but bair.ro). When the coda letter ends the word, no second letter exists and the condition holds (ju.iz). The cut does not depend on stress. A word that equals a string of `diphthong_words` makes each of its vowel runs one join (`ao`, `aos`).
 - **`stem_cuts`.** For each stem, the first occurrence in the word adds a cut at the start of the occurrence plus each offset. The offsets are the syllable starts inside the stem, so `ruin` with offset 2 gives ar.ru.i.nar.
 - **`prefix_boundaries`.** The first rule, longest prefix first, whose prefix starts the word decides. When the letter after the prefix is in `onset` and the rest of the word starts with a string of `stems`, the rule cuts after the prefix (sub.li.nhar, but su.bli.me). Rules with shorter prefixes are not tried.
-- **`seams`.** Each suffix rule, in order, searches its `pattern` (the subset of section 5) in the word. The first match cuts at its start plus `cut`, and the stems are not tried. Without a match, the first stem, in order, whose first occurrence is followed by a letter of `next` and at least one more letter cuts at the end of the occurrence (dis.tri.bu.i.dor). A seam gives one cut at most.
+- **`seams`.** Each suffix rule, in order, searches its `pattern` (the subset of section 5) in the word. The first match cuts at its start plus `cut`, and the stems are not tried. Without a match, the first stem, in order, whose first occurrence is followed by a letter of `next` and at least one more letter cuts at the end of the occurrence (dis.tri.bu.i.dor). When `closed_next` is present, a stem whose next letter is in `closed_next.letters` and whose letter after that is in `closed_next.vowels` does not cut, and the next stem is tried (im.bui.a, but im.bu.í.a and dis.tri.bu.i.á). A seam gives one cut at most.
 - **`onsets`.** The table replaces the onset table of the spec. The compiler writes `syllable.onsets` with `max` = `max_onset`, `units` = `digraphs` plus the `units` of `foreign`, longest first, an empty `velar`, and `table` = each string of `complex` split into units. A `max_onset` of -1 sets no cap.
 - **`foreign`.** The `units` are consonant spellings of loans (`sh`, `th`, `tsch`). They join the onset units of the fragment table, or of the spec table when the fragment has no `onsets`. Without an onset table they have no effect. For each item of `final_nuclei`, when the word ends with the nucleus plus one of its tails, the nucleus there is a join (bu.reau, bo.xeur). When `pattern` finds a match in the word, each occurrence of each string of `nuclei`, from the left and not inside a join already, is a join (fa.ce.boo.ki.a.no, gour.met). A fragment with `nuclei` must have a `pattern`.
 
@@ -1732,6 +1735,7 @@ An optional field that changes output has its own version too. The manifest list
 | `syllable.stem_cuts` | `stem_cuts` |
 | `syllable.prefix_cuts` | `prefix_cuts` |
 | `syllable.seams` | `seams` |
+| `syllable.seams.closed_next` | `seam_closed_next` |
 | `syllable.foreign` | `foreign_nuclei` |
 | `stress.cliticless` | `cliticless` |
 | `stress.compound_last` | `compound_last` |

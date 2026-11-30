@@ -75,10 +75,13 @@ def _syllable_tables(raw_tables: dict) -> dict:
     if "seams" in raw_tables:
         raw_stems = raw_tables["seams"].get("stems") or {}
         raw_table = raw_tables["seams"].get("suffixes") or {}
+        raw_closed = raw_tables["seams"].get("closed_next")
+        closed = {"closed_next": {"letters": list(raw_closed["letters"]),
+                                  "vowels": list(raw_closed["vowels"])}} if raw_closed else {}
         tables.update(seams={
             "stems": list(raw_stems.get("entries", ())), "next": list(raw_stems.get("next", ())),
             "suffixes": [{"pattern": raw_row["pattern"], "cut": raw_row.get("cut", 0)}
-                         for raw_row in raw_table.get("entries", ())]})
+                         for raw_row in raw_table.get("entries", ())], **closed})
     return tables
 
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:

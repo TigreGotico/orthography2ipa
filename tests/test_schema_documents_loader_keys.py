@@ -56,6 +56,7 @@ _SECTION_OF = {
     "raw_stems": "Syllable Tables Schema",
     "raw_table": "Syllable Tables Schema",
     "raw_row": "Syllable Tables Schema",
+    "raw_closed": "Syllable Tables Schema",
 }
 
 #: Variables that hold the value of one stress key. The row of that key lists
