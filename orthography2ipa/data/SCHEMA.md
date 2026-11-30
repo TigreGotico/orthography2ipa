@@ -544,7 +544,7 @@ without a location, which is honest, whereas a made-up point is not.
 
 ## Syllable Tables Schema
 
-`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`.
+`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`. A plugin fragment table of the same name replaces the spec table as a whole, with no warning: the spec rows of that table do not apply, so a fragment that adds rows must repeat them. The spec tables that the fragment does not name stay.
 
 | Key | Type | Required | Description |
 |-----|------|----------|-------------|

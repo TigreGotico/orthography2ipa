@@ -887,7 +887,7 @@ A host syllabifier (the `syllables` hook at S5) replaces the written splitter. I
 
 #### 3.7.6 Fragment syllable tables
 
-The `syllable` part of a fragment (3.5) holds optional tables for the written splitter of 3.7.1. Each table is general: it names letters and offsets, and the interpreter has no code for one language. The compiler checks each table, and a later fragment's table replaces an earlier one's. Every string is lowercase NFC. The splitter reads the tables on the lowercased word. A table that is absent writes no IR field, so an IR without the part has the same bytes and the same revision as before.
+The `syllable` part of a fragment (3.5) holds optional tables for the written splitter of 3.7.1. Each table is general: it names letters and offsets, and the interpreter has no code for one language. The compiler checks each table, and a later fragment's table replaces an earlier one's. The `stress.syllable_tables` of the spec (data/SCHEMA.md) count as a fragment before every plugin fragment. Thus a plugin fragment's table replaces the spec's table of the same name as a whole: the spec rows of that table do not apply, and the loader gives no warning. To add rows to a spec table, the fragment must repeat the spec rows. A spec table that the fragment does not name stays. Every string is lowercase NFC. The splitter reads the tables on the lowercased word. A table that is absent writes no IR field, so an IR without the part has the same bytes and the same revision as before.
 
 | Fragment table | Schema | IR field | Semantics version |
 |---|---|---|---|
