@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Guadramilese (guadramilés). SUB-ZONE DIPHTHONG NOTE (from Frías-Conde, El Habla de Sanabria, p. 3): The Guadramil sub-zone (Portuguese side) shows more extreme /wo/ diphthongization than the Spanish-side Sanabrian varieties: *cuorpo* (corpo), *cuarda* (corda), *muarto* (morto).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 78 from [Rionorese](ast-PT-x-rionor.md) `ast-PT-x-rionor`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 79 from [Rionorese](ast-PT-x-rionor.md) `ast-PT-x-rionor`.
 
 The [spec file](../../orthography2ipa/data/ast-PT-x-guadrami.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -124,7 +124,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ia⟩ | [ja] |  |
 | ⟨ie⟩ | [je] |  |
 | ⟨io⟩ | [jo] |  |
-| ⟨iu⟩ | [ju] |  |
+| ⟨iu⟩ | [ju] | word final [iw] |
+| ⟨ié⟩ | [jɛ] |  |
 | ⟨iê⟩ | [je] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨k⟩ | [k] |  |
@@ -182,7 +183,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-x⟩ ⟨-t⟩ ⟨-n⟩ ⟨-m⟩ ⟨-f⟩. These endings take the penult: ⟨-s⟩ ⟨-ns⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-x⟩ ⟨-t⟩ ⟨-n⟩ ⟨-m⟩ ⟨-f⟩ ⟨-au⟩ ⟨-aus⟩. These endings take the penult: ⟨-s⟩ ⟨-ns⟩.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
