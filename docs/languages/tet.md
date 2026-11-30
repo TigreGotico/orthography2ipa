@@ -156,7 +156,7 @@ The spec applies 7 allophone rules after the letters are read. The change column
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `TET_LENGTHEN_STRESSED_FINAL_A` | /a/ → [aː], stressed, with more context in the spec | ⟨hát⟩ [ˈhaːt] | [Williams-van 2002](#src-williams_van_klinken2002), Hajek & Nordlinger 2002 |
+| `TET_LENGTHEN_STRESSED_FINAL_A` | /a/ → [aː], stressed, with more context in the spec | ⟨hát⟩ [ˈhaːt] | [Williams-van 2002](#src-williams_van_klinken2002) |
 | `TET_LENGTHEN_STRESSED_FINAL_E` | /e/ → [eː], stressed, with more context in the spec | - | - |
 | `TET_LENGTHEN_STRESSED_FINAL_OPEN_E` | /ɛ/ → [ɛː], stressed, with more context in the spec | - | - |
 | `TET_LENGTHEN_STRESSED_FINAL_I` | /i/ → [iː], stressed, after a consonant, with more context in the spec | - | - |
