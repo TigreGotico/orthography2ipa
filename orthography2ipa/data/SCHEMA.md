@@ -494,6 +494,7 @@ states its whole block, and its `notes` say how it differs.
 | `noncohering_suffixes` | array of strings | no | Suffixes that form a prosodic word of their own. A word that ends in one, after a base that ends in a vowel letter, is read as two stress domains: the base is transcribed as a word alone, its main mark becomes `ˌ`, and the suffix carries the main stress. A base that ends in a consonant stays joined, because a base read alone loses the assimilation to the suffix onset. The first entry that matches wins. A lexicon or `word_exceptions` entry for the whole word wins over the split. Portuguese claramente is ˌklaɾɐˈmẽtɨ |
 | `written_split` | array of strings | no | Doubled consonant letters that the written syllable division splits between two syllables, though they spell one onset: Portuguese ⟨rr ss⟩, car.ro, pas.so (Acordo Ortográfico 1990, Base XX, 2.º). Only the written mode of `syllabify_text` reads them; the transcription keeps the onset whole |
 | `written_join` | array of strings | no | Two-letter consonant clusters that the written syllable division keeps as one onset before a vowel, though the transcription splits them: Portuguese ⟨tl⟩, a.tlas (Acordo Ortográfico 1990, Base XX, 1.º). Only the written mode of `syllabify_text` reads them |
+| `syllable_tables` | object | no | Written syllable tables that the bundled syllabifier reads, as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Keys: `stem_cuts` (`source`, `entries`: rows of `stem`, `split`, optional `base`, `source`; `split` is the stem with a `.` at each syllable boundary the stem forces), `prefix_boundaries` (`source`, `entries`: rows of `prefix`, `onset`, `stems`; a boundary after the prefix when the rest of the word starts with an `onset` letter and a listed stem) and `seams` (`stems`: `source`, `entries`, `next`, a boundary after a listed stem when a `next` letter follows; `suffixes`: `source`, `entries` of `pattern` and `cut`, a boundary `cut` letters after the start of the match). The compiler reads them as a fragment placed before every plugin fragment, so a plugin fragment's table replaces the spec's table of the same name. The cuts apply in the bundled syllabifier, so both modes of `syllabify_text` and the syllable count that `detect_stress` reads see them. Portuguese declares the silabificador stems, the latinate prefixes ab- ad- ob- sub- before ⟨l r⟩ (Acordo Ortográfico 1990, Base XX, 1.º: sub-lunar), the vowel-final verb stems before ⟨i⟩ (Base XX, 4.º: flu-idez) and ⟨-uidade⟩ after a letter other than ⟨g q⟩ (Mateus & d'Andrade 1998, pp. 20-21). Absent (the default), the spec adds no table |
 | `noncohering_exceptions` | array of strings | no | Words that end in a `noncohering_suffixes` entry but are one stress domain, because the ending is not the suffix: Portuguese mente, semente, comente |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
 | `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
@@ -540,6 +541,28 @@ a point that describes *this* variety (the centre of the norm, the heart of the
 dialect region) over a generic national point, and say so in `notes`. Omit the
 field entirely rather than guess: `geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
+
+## Syllable Tables Schema
+
+`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`.
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `stem_cuts` | object | no | Stems that force syllable boundaries: `source` and `entries`. Each entry has `stem`, `split`, `base` and `source` |
+| `prefix_boundaries` | object | no | Prefixes that end a syllable before some stems: `source` and `entries`. Each entry has `prefix`, `onset` and `stems` |
+| `seams` | object | no | Boundaries after a stem or inside a suffix: `stems` and `suffixes` |
+| `source` | string | yes | The source of the table or of the row |
+| `entries` | array | yes | The rows of the table |
+| `stem` | string | yes | A stem row: the letters that the row matches anywhere in the word, lowercase |
+| `split` | string | yes | A stem row: the stem with a `.` at each syllable boundary that the stem forces. The dots give the cut offsets |
+| `base` | string | no | A stem row: the word that the stem comes from |
+| `prefix` | string | yes | A prefix row: the letters at the start of the word |
+| `onset` | array | no | A prefix row: the letters that the stem after the prefix must start with |
+| `stems` | array or object | no | A prefix row: the stems after the prefix that take the boundary. In `seams`: an object of `source`, `entries` (stems) and `next`; a boundary goes after a listed stem when a `next` letter follows |
+| `next` | array | yes | In `seams.stems`: the letters that must follow the stem |
+| `suffixes` | object | no | In `seams`: `source` and `entries`. Each entry has `pattern` and `cut` |
+| `pattern` | string | yes | A suffix row: the IR pattern that the word must match |
+| `cut` | int | no | A suffix row: the boundary is this number of letters after the start of the match (default `0`) |
 
 ## Tone Rules Schema
 

@@ -365,6 +365,68 @@ class FinalDiphthongsModel(_Strict):
     finals: List[str] = Field(default_factory=list)
 
 
+class StemCutModel(_Strict):
+    """One ``stress.syllable_tables.stem_cuts`` row: *split* is *stem* with a
+    "." at each written syllable boundary that the stem forces."""
+
+    stem: str = Field(min_length=2)
+    split: str
+    base: Optional[str] = None
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _split_spells_stem(self):
+        if self.split.replace(".", "") != self.stem or "." not in self.split.strip("."):
+            raise ValueError(f"stem_cuts {self.stem!r}: split {self.split!r} must be the stem with inner dots")
+        return self
+
+
+class StemCutsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[StemCutModel] = Field(min_length=1)
+
+
+class PrefixBoundaryModel(_Strict):
+    prefix: str = Field(min_length=1)
+    onset: List[str] = Field(default_factory=list)
+    stems: List[str] = Field(default_factory=list)
+
+
+class PrefixBoundariesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[PrefixBoundaryModel] = Field(min_length=1)
+
+
+class SeamStemsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[str] = Field(min_length=1)
+    next: List[str] = Field(min_length=1)
+
+
+class SeamSuffixModel(_Strict):
+    pattern: str = Field(min_length=1)
+    cut: int = Field(ge=0)
+
+
+class SeamSuffixesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[SeamSuffixModel] = Field(min_length=1)
+
+
+class SeamsModel(_Strict):
+    stems: Optional[SeamStemsModel] = None
+    suffixes: Optional[SeamSuffixesModel] = None
+
+
+class SyllableTablesModel(_Strict):
+    """Written syllable tables of a spec (``stress.syllable_tables``). They
+    compile into the IR fields of a fragment's ``syllable`` part."""
+
+    stem_cuts: Optional[StemCutsModel] = None
+    prefix_boundaries: Optional[PrefixBoundariesModel] = None
+    seams: Optional[SeamsModel] = None
+
+
 class StressRulesModel(_Strict):
     """Declarative stress placement (``stress``). Mirrors ``StressRules``."""
 
@@ -398,6 +460,7 @@ class StressRulesModel(_Strict):
     iambic_length: bool = False
     written_split: Optional[List[str]] = None
     written_join: Optional[List[str]] = None
+    syllable_tables: Optional[SyllableTablesModel] = None
     source: Literal["rules", "plugin"] = "rules"
     notes: Optional[str] = None
 

@@ -52,6 +52,35 @@ _OVERLAY_BY_ID_FIELDS: tuple = tuple(
 )
 
 
+def _stem_offsets(split: str) -> list:
+    offsets, at = [], 0
+    for piece in split.split(".")[:-1]:
+        at += len(piece)
+        offsets.append(at)
+    return offsets
+
+
+def _syllable_tables(raw_tables: dict) -> dict:
+    """``stress.syllable_tables`` in the shape of a fragment ``syllable`` part:
+    each stem_cuts row gives the offsets of the dots in its ``split``."""
+    tables: dict = {}
+    if "stem_cuts" in raw_tables:
+        tables.update(stem_cuts={raw_row["stem"]: _stem_offsets(raw_row["split"])
+                                 for raw_row in raw_tables["stem_cuts"]["entries"]})
+    if "prefix_boundaries" in raw_tables:
+        tables.update(prefix_boundaries=[
+            {"prefix": raw_row["prefix"], "onset": list(raw_row.get("onset", ())),
+             "stems": list(raw_row.get("stems", ()))}
+            for raw_row in raw_tables["prefix_boundaries"]["entries"]])
+    if "seams" in raw_tables:
+        raw_stems = raw_tables["seams"].get("stems") or {}
+        raw_table = raw_tables["seams"].get("suffixes") or {}
+        tables.update(seams={
+            "stems": list(raw_stems.get("entries", ())), "next": list(raw_stems.get("next", ())),
+            "suffixes": [{"pattern": raw_row["pattern"], "cut": raw_row.get("cut", 0)}
+                         for raw_row in raw_table.get("entries", ())]})
+    return tables
+
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
     """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
     seen = set()
@@ -459,6 +488,7 @@ def load_json_spec(code: str) -> LanguageSpec:
             iambic_length=bool(raw_stress.get("iambic_length", False)),
             written_split=tuple(raw_stress.get("written_split", ())),
             written_join=tuple(raw_stress.get("written_join", ())),
+            syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
             source=str(raw_stress.get("source", "rules")),
             notes=raw_stress.get("notes", "") or "",
         )

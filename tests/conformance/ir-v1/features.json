@@ -276,8 +276,8 @@
   2
  ],
  "prefix_cuts": [
-  "pt-PT-syllable.jsonl",
-  13
+  "pt-PT.jsonl",
+  209
  ],
  "prefixes": [
   "li.jsonl",
@@ -312,8 +312,8 @@
   6
  ],
  "seams": [
-  "pt-PT-syllable.jsonl",
-  16
+  "pt-PT.jsonl",
+  209
  ],
  "secondary": [
   "en-GB.jsonl",
@@ -344,8 +344,8 @@
   20
  ],
  "stem_cuts": [
-  "pt-PT-syllable.jsonl",
-  11
+  "pt-PT.jsonl",
+  209
  ],
  "syll.closed": [
   "en-GB.jsonl",
@@ -417,7 +417,7 @@
  ],
  "written_codas": [
   "pt-PT.jsonl",
-  209
+  210
  ],
  "written_join": [
   "pt-PT.jsonl",

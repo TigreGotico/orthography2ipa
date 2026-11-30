@@ -787,7 +787,9 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
         ir["word"] = {**ir["word"], "words": sorted(words.items())}
     if sandhi:
         ir["sandhi"] = [*ir.get("sandhi", ()), *sandhi]
-    syllable = merge_syllable_fragments(fragments, registry.resolve(code))
+    # The spec tables act as a first fragment: a plugin fragment's table replaces the spec's.
+    spec_tables = [{"syllable": spec.stress.syllable_tables}] if spec.stress is not None else []
+    syllable = merge_syllable_fragments([*spec_tables, *fragments], registry.resolve(code))
     if syllable:
         ir["syllable"] = _apply_syllable_fragment(dict(ir.get("syllable", {})), syllable, ir["chars"])
     ir["phonemes"] = ir_phonemes(ir)
@@ -969,7 +971,8 @@ def _fragment_pattern(text, where: str) -> list:
 def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
     """The ``syllable`` tables of the *fragments* in scope for the resolved
     *code* (:func:`in_scope`), checked. Every fragment is checked, in scope or
-    not. A later fragment's table replaces an earlier one's.
+    not. A later fragment's table replaces an earlier one's, and :func:`build_ir`
+    puts the ``stress.syllable_tables`` of the spec before every fragment.
 
     Raises:
         ValueError: an unknown table or key, or a value of the wrong shape.

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, fields
 from enum import Enum
-from typing import (Dict, FrozenSet, List, Mapping, Optional, Tuple,
+from typing import (Any, Dict, FrozenSet, List, Mapping, Optional, Tuple,
                     Union)
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -620,6 +620,12 @@ class StressRules:
         splits them. Portuguese ⟨tl⟩: a-tlas, a-tlético (Acordo Ortográfico
         1990, Base XX 1). Only :meth:`Interpreter.syllabify_text` in the
         written mode reads it.
+    syllable_tables : Mapping[str, Any]
+        The ``stem_cuts``, ``prefix_boundaries`` and ``seams`` tables of
+        ``stress.syllable_tables``, in the shape of a fragment's ``syllable``
+        part (docs/ir/o2i-ir-v1.md, 3.7.6). The IR compiler reads them as a
+        fragment placed before every plugin fragment. Empty (the default)
+        adds no table.
     tonic_after_diphthong : Tuple[str, ...]
         Vowel letters that open a stressed syllable of their own after a
         written diphthong, lowercase, with their accented forms. Where the
@@ -885,6 +891,7 @@ class StressRules:
     iambic_length: bool = False
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()
+    syllable_tables: Mapping[str, Any] = field(default_factory=dict, hash=False)
     source: str = "rules"
     notes: str = ""
 

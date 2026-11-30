@@ -4,12 +4,14 @@ The expected splits are those of silabificador 1.x (``syllabify``) and of the
 dictionaries it cites; this file never reads them back from the interpreter.
 """
 import copy
+import dataclasses
 import json
 import sys
 from pathlib import Path
 
 import pytest
 
+from orthography2ipa import registry
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
@@ -21,8 +23,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 FRAGMENT = json.loads((Path(__file__).parent / "data" / "ir_fragment_syllable.json").read_text(encoding="utf-8"))
 
 
+# pt-PT without its stress.syllable_tables, so each fragment table is the only source of its cuts.
+_PT = registry.get("pt-PT")
+BARE = dataclasses.replace(_PT, stress=dataclasses.replace(_PT.stress, syllable_tables={}))
+
+
 def splitter(*fragments):
-    return Interpreter(layout.encode(build_ir("pt-PT", fragments=list(fragments))))
+    return Interpreter(layout.encode(build_ir("pt-PT", spec=BARE, fragments=list(fragments))))
 
 
 def without(table):
@@ -111,10 +118,10 @@ def test_no_syllable_tables_change_nothing(fragment):
 
 
 def test_the_tables_add_their_semantics_versions():
-    manifest = layout.manifest(build_ir("pt-PT", fragments=[FRAGMENT])).split(";")
+    manifest = layout.manifest(build_ir("pt-PT", spec=BARE, fragments=[FRAGMENT])).split(";")
     for name in ("cut_pairs", "glide_hiatus", "stem_cuts", "prefix_cuts", "seams", "foreign_nuclei"):
         assert f"{name}=1" in manifest
-    assert not {m.split("=")[0] for m in layout.manifest(build_ir("pt-PT")).split(";")} & {
+    assert not {m.split("=")[0] for m in layout.manifest(build_ir("pt-PT", spec=BARE)).split(";")} & {
         "cut_pairs", "glide_hiatus", "stem_cuts", "prefix_cuts", "seams", "foreign_nuclei"}
 
 
