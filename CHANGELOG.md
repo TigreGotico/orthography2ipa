@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.141.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.141.0a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.140.4a2...7.141.0a1)
+
+**Merged pull requests:**
+
+- feat\(pt\): declare written syllable tables in the spec [\#2879](https://github.com/TigreGotico/orthography2ipa/pull/2879) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.140.4a2](https://github.com/TigreGotico/orthography2ipa/tree/7.140.4a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.140.4a1...7.140.4a2)
@@ -344,10 +352,6 @@
 ## [7.132.0a3](https://github.com/TigreGotico/orthography2ipa/tree/7.132.0a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.132.0a2...7.132.0a3)
-
-**Merged pull requests:**
-
-- docs: plots for count tables, STE fixes for generated pages, engine hint checks [\#2733](https://github.com/TigreGotico/orthography2ipa/pull/2733) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.132.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.132.0a2) (2026-11-27)
 
