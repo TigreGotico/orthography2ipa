@@ -2878,7 +2878,10 @@
           {"stem": "coib", "split": "co.ib", "base": "coíbe", "source": "coíbe (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: co.i.bir"},
           {"stem": "proib", "split": "pro.ib", "base": "proíbe", "source": "proíbe (AO90 Base X 1); en.wiktionary, pt.wiktionary: pro.i.bi.da"},
           {"stem": "tuitar", "split": "tu.itar", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: tu.i.tar"},
-          {"stem": "tuitei", "split": "tu.itei", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, pt.wiktionary: tu.i.tei.ro"}
+          {"stem": "tuitei", "split": "tu.itei", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, pt.wiktionary: tu.i.tei.ro"},
+          {"stem": "ijui", "split": "i.ju.i", "base": "Ijuí", "source": "Ijuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Ijuí; pt.wiktionary: i.ju.i.en.se; silabificador 9e595f13"},
+          {"stem": "pirajui", "split": "pi.ra.ju.i", "base": "Pirajuí", "source": "Pirajuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Pirajuí; pt.wiktionary: pi.ra.ju.i.en.se; silabificador 9e595f13"},
+          {"stem": "trujuia", "split": "tru.ju.i.a", "base": "trujuiano", "source": "pt.wiktionary: tru.ju.i.a.na; silabificador 9e595f13"}
         ]
       },
       "prefix_boundaries": {
@@ -2894,7 +2897,12 @@
         "stems": {
           "source": "silabificador/morphology.py @ origin/dev a3d0a0b VOWEL_FINAL_STEMS; seam hiatus before suffix i (dis.tri.bu.i.dor), AO1990 Base XX 4.º flu-idez; rule: stem anywhere in word + following i: hiatus",
           "entries": ["distribu", "contribu", "retribu", "atribu", "destru", "constru", "instru", "substitu", "constitu", "restitu", "institu", "prostitu", "polu", "dilu", "inclu", "conclu", "exclu", "diminu", "imbu", "possu", "continu", "abstra", "distra", "subtra", "retra", "ju"],
-          "next": ["i"]
+          "next": ["i", "í"]
+        },
+        "closed_next": {
+          "source": "silabificador/morphology.py @ 9e595f13 _PLAIN_VOWELS (TigreGotico/silabificador#88); AO1990 Base X 1.º accents a tonic i in hiatus after a vowel (imbuía, possuía), so an unaccented seam i before a vowel is no seam: im.bui.a (Priberam; VOP im.bu.i.a is Brasil only)",
+          "letters": ["i"],
+          "vowels": ["a", "e", "i", "o", "u", "ã", "õ", "â", "ê", "ô"]
         },
         "suffixes": {
           "source": "silabificador/morphology.py @ origin/dev a3d0a0b _UO_IDADE; Mateus & d'Andrade 1998 pp. 20-21; AO1990 Base XX 4.º/5.º; rule: (?<=[^gq]u)idades?$ : u.i hiatus. The IR pattern matches the letter before ⟨u⟩ too, so the cut is 2 letters after the match start",

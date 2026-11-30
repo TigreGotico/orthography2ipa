@@ -1467,6 +1467,9 @@ class Interpreter:
                 for stem in seams["stems"]:
                     k = low.find(stem)
                     end = k + len(stem)
+                    closed = seams.get("closed_next")
+                    if closed and low[end:end + 1] in closed["letters"] and low[end + 1:end + 2] in closed["vowels"]:
+                        continue
                     if k >= 0 and low[end:end + 1] in seams["next"] and n > end + 1:
                         cuts.add(end)
                         break

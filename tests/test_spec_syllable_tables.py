@@ -66,3 +66,20 @@ def test_a_fragment_table_replaces_the_spec_table():
 def test_a_split_must_spell_its_stem_with_inner_dots(split):
     with pytest.raises(ValidationError, match="must be the stem with inner dots"):
         StemCutModel(stem="carnaub", split=split, source="x")
+
+
+# Priberam and Infopédia: im.bui.a. AO1990 Base X 1.º accents a tonic i in
+# hiatus after a vowel, so an unaccented seam i before a plain vowel is no seam
+# (silabificador 9e595f13). An i before an accented vowel keeps the seam.
+@pytest.mark.parametrize("code", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("word,split", [
+    ("imbuia", "im.bui.a"),
+    ("imbuias", "im.bui.as"),
+    ("imbuía", "im.bu.í.a"),
+    ("imbuído", "im.bu.í.do"),
+    ("distribuiá", "dis.tri.bu.i.á"),
+    ("ijuiense", "i.ju.i.en.se"),
+    ("trujuiana", "tru.ju.i.a.na"),
+])
+def test_a_seam_i_before_a_plain_vowel_is_no_seam(code, word, split):
+    assert interpreter(code).syllabify_text(word)[0] == split

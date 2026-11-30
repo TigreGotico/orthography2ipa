@@ -1016,7 +1016,7 @@ def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
                                                  "onset": _strings(r.get("onset", []), "prefix_boundaries.onset"),
                                                  "stems": _strings(r.get("stems", []), "prefix_boundaries.stems")})
         if "seams" in part:
-            seams = _keys(part["seams"], "seams", {"suffixes", "stems", "next"})
+            seams = _keys(part["seams"], "seams", {"suffixes", "stems", "next", "closed_next"})
             if not isinstance(seams.get("suffixes", []), list):
                 raise ValueError("fragment syllable seams.suffixes: a list is required")
             suffixes = []
@@ -1028,6 +1028,11 @@ def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
                                  "cut": r.get("cut", 0)})
             tables["seams"] = {"suffixes": suffixes, "stems": _strings(seams.get("stems", []), "seams.stems"),
                             "next": _strings(seams.get("next", []), "seams.next")}
+            if "closed_next" in seams:
+                closed = _keys(seams["closed_next"], "seams.closed_next", {"letters", "vowels"})
+                tables["seams"]["closed_next"] = {
+                    "letters": _strings(closed.get("letters", []), "seams.closed_next.letters"),
+                    "vowels": _strings(closed.get("vowels", []), "seams.closed_next.vowels")}
         if "onsets" in part:
             onsets = _keys(part["onsets"], "onsets", {"complex", "max_onset", "digraphs"})
             cap = onsets.get("max_onset", -1)
@@ -1096,6 +1101,8 @@ def _apply_syllable_fragment(syllable: dict, part: dict, chars: Dict[int, int]) 
              for r in part["prefix_boundaries"]), key=lambda r: (-len(r["prefix"]), r["prefix"]))
     if "seams" in part:
         syllable["seams"] = {**part["seams"], "next": sorted(set(part["seams"]["next"]))}
+        if "closed_next" in part["seams"]:
+            syllable["seams"]["closed_next"] = {k: sorted(set(v)) for k, v in part["seams"]["closed_next"].items()}
     if foreign.get("nuclei") or foreign.get("final_nuclei"):
         syllable["foreign"] = {"nuclei": list(foreign["nuclei"]),
                                "finals": sorted(foreign["final_nuclei"].items()),
