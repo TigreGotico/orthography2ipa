@@ -413,9 +413,16 @@ class SeamSuffixesModel(_Strict):
     entries: List[SeamSuffixModel] = Field(min_length=1)
 
 
+class SeamClosedNextModel(_Strict):
+    source: str = Field(min_length=1)
+    letters: List[str] = Field(min_length=1)
+    vowels: List[str] = Field(min_length=1)
+
+
 class SeamsModel(_Strict):
     stems: Optional[SeamStemsModel] = None
     suffixes: Optional[SeamSuffixesModel] = None
+    closed_next: Optional[SeamClosedNextModel] = None
 
 
 class SyllableTablesModel(_Strict):

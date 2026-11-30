@@ -544,13 +544,13 @@ without a location, which is honest, whereas a made-up point is not.
 
 ## Syllable Tables Schema
 
-`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`.
+`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`. A plugin fragment table of the same name replaces the spec table as a whole, with no warning: the spec rows of that table do not apply, so a fragment that adds rows must repeat them. The spec tables that the fragment does not name stay.
 
 | Key | Type | Required | Description |
 |-----|------|----------|-------------|
 | `stem_cuts` | object | no | Stems that force syllable boundaries: `source` and `entries`. Each entry has `stem`, `split`, `base` and `source` |
 | `prefix_boundaries` | object | no | Prefixes that end a syllable before some stems: `source` and `entries`. Each entry has `prefix`, `onset` and `stems` |
-| `seams` | object | no | Boundaries after a stem or inside a suffix: `stems` and `suffixes` |
+| `seams` | object | no | Boundaries after a stem or inside a suffix: `stems`, `suffixes` and `closed_next` |
 | `source` | string | yes | The source of the table or of the row |
 | `entries` | array | yes | The rows of the table |
 | `stem` | string | yes | A stem row: the letters that the row matches anywhere in the word, lowercase |
@@ -563,6 +563,9 @@ without a location, which is honest, whereas a made-up point is not.
 | `suffixes` | object | no | In `seams`: `source` and `entries`. Each entry has `pattern` and `cut` |
 | `pattern` | string | yes | A suffix row: the IR pattern that the word must match |
 | `cut` | int | no | A suffix row: the boundary is this number of letters after the start of the match (default `0`) |
+| `closed_next` | object | no | In `seams`: `source`, `letters` and `vowels`. A stem boundary before a letter of `letters` does not apply when the letter after that letter is in `vowels` (im.bui.a, but dis.tri.bu.i.dor) |
+| `letters` | array | yes | In `seams.closed_next`: the `next` letters that the check applies to |
+| `vowels` | array | yes | In `seams.closed_next`: the letters that stop the boundary when they follow a letter of `letters` |
 
 ## Tone Rules Schema
 
