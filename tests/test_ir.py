@@ -788,11 +788,16 @@ def test_output_changing_fields_have_semantics_versions():
 def test_a_runner_without_written_codas_refuses_the_ir(code, tmp_path):
     doc = layout.encode(build_ir(code))
     assert doc["primitives"]["written_codas"] == 1
+    cli = str(Path(__file__).parent.parent / "scripts" / "ir_lua_cli.lua")
+    path = tmp_path / "ir.json"
+
+    def run_lua():
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        return subprocess.run(["luajit", cli, str(path), "1"], input="99\n", capture_output=True, text=True).stdout
+
+    assert "written_codas" not in run_lua()
     doc["primitives"]["written_codas"] = 2
     with pytest.raises(IRVersionError, match="unsupported primitive version: written_codas needs 2"):
         Interpreter(doc)
-    path = tmp_path / "ir.json"
-    path.write_text(json.dumps(doc), encoding="utf-8")
-    lua = subprocess.run(["luajit", str(Path(__file__).parent.parent / "scripts" / "ir_lua_cli.lua"), str(path), "1"],
-                         input="99\n", capture_output=True, text=True)
-    assert lua.stdout.startswith("E ") and "unsupported primitive version: written_codas needs 2" in lua.stdout
+    out = run_lua()
+    assert out.startswith("E ") and "unsupported primitive version: written_codas needs 2" in out
