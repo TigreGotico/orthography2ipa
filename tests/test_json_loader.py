@@ -4,6 +4,10 @@ Covers the OVERLAY_BY_ID resolution of ``sandhi_rules`` through the same
 structural base edge used by ``graphemes_base`` / ``parent`` (see
 ``FIELD_INHERITANCE`` in ``orthography2ipa/types.py``).
 """
+import json
+
+import pytest
+
 from orthography2ipa.json_loader import _overlay_by_id, load_json_spec
 from orthography2ipa.types import SandhiRule
 
@@ -72,3 +76,27 @@ class TestSandhiRulesInheritance:
             "resolved ar sandhi_rules contain semantically duplicate rules "
             "(same trigger/effect under different ids)"
         )
+
+
+class TestDropSandhi:
+    """``drop_sandhi`` removes inherited sandhi rules by id."""
+
+    @staticmethod
+    def _load(monkeypatch, tmp_path, drop):
+        from orthography2ipa import json_loader
+        path = tmp_path / "zz-x-dropper.json"
+        path.write_text(json.dumps({"code": "zz-x-dropper", "name": "Dropper", "script": "Arab",
+                                    "graphemes_base": "arb", "graphemes": {},
+                                    "drop_sandhi": drop}), encoding="utf-8")
+        monkeypatch.setitem(json_loader._index, "zz-x-dropper", path)
+        monkeypatch.delitem(json_loader._specs, "zz-x-dropper", raising=False)
+        return load_json_spec("zz-x-dropper")
+
+    def test_a_dropped_rule_is_not_inherited(self, monkeypatch, tmp_path):
+        base = [r.id for r in load_json_spec("arb").sandhi_rules]
+        spec = self._load(monkeypatch, tmp_path, ["AR_HAMZAT_WASL_WORD"])
+        assert [r.id for r in spec.sandhi_rules] == [i for i in base if i != "AR_HAMZAT_WASL_WORD"]
+
+    def test_an_unknown_id_raises(self, monkeypatch, tmp_path):
+        with pytest.raises(ValueError, match="AR_NO_SUCH_RULE"):
+            self._load(monkeypatch, tmp_path, ["AR_NO_SUCH_RULE"])

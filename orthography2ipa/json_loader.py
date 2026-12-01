@@ -52,6 +52,38 @@ _OVERLAY_BY_ID_FIELDS: tuple = tuple(
 )
 
 
+def _stem_offsets(split: str) -> list:
+    offsets, at = [], 0
+    for piece in split.split(".")[:-1]:
+        at += len(piece)
+        offsets.append(at)
+    return offsets
+
+
+def _syllable_tables(raw_tables: dict) -> dict:
+    """``stress.syllable_tables`` in the shape of a fragment ``syllable`` part:
+    each stem_cuts row gives the offsets of the dots in its ``split``."""
+    tables: dict = {}
+    if "stem_cuts" in raw_tables:
+        tables.update(stem_cuts={raw_row["stem"]: _stem_offsets(raw_row["split"])
+                                 for raw_row in raw_tables["stem_cuts"]["entries"]})
+    if "prefix_boundaries" in raw_tables:
+        tables.update(prefix_boundaries=[
+            {"prefix": raw_row["prefix"], "onset": list(raw_row.get("onset", ())),
+             "stems": list(raw_row.get("stems", ()))}
+            for raw_row in raw_tables["prefix_boundaries"]["entries"]])
+    if "seams" in raw_tables:
+        raw_stems = raw_tables["seams"].get("stems") or {}
+        raw_table = raw_tables["seams"].get("suffixes") or {}
+        raw_closed = raw_tables["seams"].get("closed_next")
+        closed = {"closed_next": {"letters": list(raw_closed["letters"]),
+                                  "vowels": list(raw_closed["vowels"])}} if raw_closed else {}
+        tables.update(seams={
+            "stems": list(raw_stems.get("entries", ())), "next": list(raw_stems.get("next", ())),
+            "suffixes": [{"pattern": raw_row["pattern"], "cut": raw_row.get("cut", 0)}
+                         for raw_row in raw_table.get("entries", ())], **closed})
+    return tables
+
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
     """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
     seen = set()
@@ -300,6 +332,13 @@ def load_json_spec(code: str) -> LanguageSpec:
                 _own_overlay[field],
             )
     sandhi_rules = _resolved_overlay["sandhi_rules"]
+    drop_sandhi = set(raw.get("drop_sandhi", ()))
+    if drop_sandhi:
+        unknown = drop_sandhi - {rule.id for rule in sandhi_rules}
+        if unknown:
+            raise ValueError(f"drop_sandhi of spec '{code}' names no inherited "
+                             f"sandhi rule: {sorted(unknown)}")
+        sandhi_rules = tuple(r for r in sandhi_rules if r.id not in drop_sandhi)
     allophone_rules = _resolved_overlay["allophone_rules"]
 
     sources_raw = raw.get("sources", [])
@@ -431,7 +470,8 @@ def load_json_spec(code: str) -> LanguageSpec:
                 pairs=tuple(raw_hiatus.get("pairs", ())),
                 onsets=tuple(raw_hiatus.get("onsets", ())),
                 codas=tuple(raw_hiatus.get("codas", ())),
-                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())))
+                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
+                written_codas=tuple(raw_hiatus.get("written_codas", ())))
                 if raw_hiatus else None),
             final_diphthongs=(FinalDiphthongs(
                 diphthongs=tuple(raw_final.get("diphthongs", ())),
@@ -456,6 +496,9 @@ def load_json_spec(code: str) -> LanguageSpec:
             noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
             noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
             iambic_length=bool(raw_stress.get("iambic_length", False)),
+            written_split=tuple(raw_stress.get("written_split", ())),
+            written_join=tuple(raw_stress.get("written_join", ())),
+            syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
             source=str(raw_stress.get("source", "rules")),
             notes=raw_stress.get("notes", "") or "",
         )

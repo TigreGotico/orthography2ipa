@@ -154,6 +154,9 @@ class Interpreter:
         self._fold = frozenset(maps.get("fold", ()))
         self._presentation = {chr(cp): out for cp, out in maps.get("presentation", ())}
         self._rewrites = ir.get("rewrites", ())
+        respell = ir.get("respell", {})
+        self._respell_words = dict(respell.get("words", ()))
+        self._respell_rewrite = respell.get("rewrite", ())
         self._inherent = ir.get("inherent")
         self._nuclei = dict(ir.get("consonant_nuclei", ()))
         self._tone = ir.get("tone")
@@ -259,6 +262,21 @@ class Interpreter:
         for rw in self._rewrites:
             text = self._sub(rw["pattern"], rw["template"], [ord(c) for c in text])
         return text
+
+    def respell(self, word: str) -> str:
+        """3.2.1: the spelling that the rules read for *word*. A ``words`` hit on
+        the casefolded NFC word wins; else every ``rewrite`` row runs on it in
+        order. Without a change, *word* keeps its case."""
+        if not (self._respell_words or self._respell_rewrite):
+            return word
+        key = self.nfc(self.casefold(word))
+        spelled = self._respell_words.get(key)
+        if spelled is not None:
+            return spelled
+        spelled = key
+        for rule in self._respell_rewrite:
+            spelled = self._sub(rule["pattern"], rule["template"], [ord(c) for c in spelled])
+        return word if spelled == key else spelled
 
     def nfc(self, text: str) -> str:
         """NFC by table: full decomposition, canonical order, composition."""
@@ -1467,6 +1485,9 @@ class Interpreter:
                 for stem in seams["stems"]:
                     k = low.find(stem)
                     end = k + len(stem)
+                    closed = seams.get("closed_next")
+                    if closed and low[end:end + 1] in closed["letters"] and low[end + 1:end + 2] in closed["vowels"]:
+                        continue
                     if k >= 0 and low[end:end + 1] in seams["next"] and n > end + 1:
                         cuts.add(end)
                         break
@@ -2239,6 +2260,150 @@ class Interpreter:
         what the transcription drops."""
         return self._dropped(self.nfc(self.prepare(text)))
 
+    def syllabify_text(self, text: str, mode: str = "written") -> Tuple[str, List[int]]:
+        """The prepared *text* with "." between the syllables of each word, and
+        the 0-based stressed syllable of each word (-1: no stress). A word is a
+        run of non-space chars with one known char or more; the other chars
+        stay in place. *mode* "written" splits the digraphs of
+        ``syllable.written_split`` (car.ro) and joins the clusters of
+        ``syllable.written_join`` (a.tlas); "phonological" keeps the syllables
+        of the transcription (ca.rro, at.las). Both modes split the pairs that
+        ``closed_hiatus.written_codas`` closes (a.gro.in.dus.tri.al)."""
+        if mode not in ("written", "phonological"):
+            raise ValueError(f"syllabify_text: unknown mode {mode!r}")
+        split = self.syll.get("written_split", ()) if mode == "written" else ()
+        join = self.syll.get("written_join", ()) if mode == "written" else ()
+        out: List[str] = []
+        stressed: List[int] = []
+        text = self.nfc(self.prepare(text))
+        pos, n = 0, len(text)
+        while pos < n:
+            end = self._run(text, pos, "space")
+            if end == pos:
+                while end < n and not self._c(text[end], "space"):
+                    end += 1
+                out.append(self._dotted(text[pos:end], stressed, split, join))
+            else:
+                out.append(text[pos:end])
+            pos = end
+        return "".join(out), stressed
+
+    def _dotted(self, chunk: str, stressed: List[int], split: Sequence[str] = (),
+                join: Sequence[str] = ()) -> str:
+        in_word = [False] * len(chunk)
+        for tok in self.tokenize(chunk):
+            if tok.kind == WORD:
+                for k in range(tok.position, min(tok.position + tok.length, len(chunk))):
+                    in_word[k] = True
+        written = "".join(ch for ch, w in zip(chunk, in_word) if w)
+        if not written:
+            return chunk
+        sylls = self.syllables(written)
+        if "".join(sylls) != written:
+            sylls = [written]
+        if self.stress is None or self._is_cliticless(written):
+            stressed.append(_NO_STRESS)
+        else:
+            stressed.append(self.detect_stress(written, sylls) if len(sylls) > 1 else 0)
+        # "-" is a hard boundary: each part is syllabified on its own.
+        bounds, seen = [], 0
+        for ch, w in zip(chunk, in_word):
+            if w:
+                seen += 1
+            elif ch == "-" and 0 < seen < len(written) and (not bounds or bounds[-1] != seen):
+                bounds.append(seen)
+        parts = [sylls]
+        if bounds:
+            if stressed[-1] >= 0:
+                last = sum(len(s) for s in sylls[: stressed[-1] + 1]) - 1
+            parts, prev = [], 0
+            for b in bounds + [len(written)]:
+                part = written[prev:b]
+                ps = self.syllables(part)
+                parts.append(ps if "".join(ps) == part else [part])
+                prev = b
+            if stressed[-1] >= 0:
+                k = acc = 0
+                for k, s in enumerate(s for ps in parts for s in ps):
+                    acc += len(s)
+                    if acc > last:
+                        break
+                stressed[-1] = k
+        if split:
+            parts = [self._written_split(ps, split) for ps in parts]
+        if join:
+            parts = [self._written_join(ps, join) for ps in parts]
+        hiatus = self.syll.get("closed_hiatus")
+        if hiatus and hiatus.get("written_codas"):
+            at = 0
+            for k, ps in enumerate(parts):
+                parts[k], at = self._written_hiatus(ps, hiatus, stressed, at)
+        cuts, at = set(), 0
+        for ps in parts:
+            for syllable in ps[:-1]:
+                at += len(syllable)
+                cuts.add(at)
+            at += len(ps[-1])
+        out: List[str] = []
+        seen = 0
+        for ch, w in zip(chunk, in_word):
+            if w:
+                if seen in cuts:
+                    out.append(".")
+                seen += 1
+            out.append(ch)
+        return "".join(out)
+
+    def _written_split(self, sylls: List[str], split: Sequence[str]) -> List[str]:
+        """*sylls* with the first letter of each *split* digraph that opens a
+        syllable moved to the syllable before it."""
+        out = list(sylls)
+        for k in range(1, len(out)):
+            if any(self.lower(out[k]).startswith(g) for g in split):
+                out[k - 1] += out[k][0]
+                out[k] = out[k][1:]
+        return out
+
+    def _written_hiatus(self, sylls: List[str], rule: dict, stressed: List[int],
+                        at: int) -> Tuple[List[str], int]:
+        """*sylls* with a syllable cut before the second letter of a
+        ``rule["pairs"]`` pair that a ``rule["written_codas"]`` letter closes
+        (bain -> ba.in), and the syllable index after them. *at* is the index
+        of the first syllable; the stress index in *stressed* moves with the
+        cuts before it. A consonant grapheme of ``rule["multi_keys"]`` takes
+        the first letter of the pair (quin, guin)."""
+        out: List[str] = []
+        for syllable in sylls:
+            low = self.lower(syllable)
+            cut = 0
+            for j in range(1, len(low) - 1):
+                if (low[j - 1:j + 1] in rule["pairs"] and low[j + 1] in rule["written_codas"]
+                        and not any(self._vowel_char(ch) for ch in low[j + 1:])
+                        and not (j > 1 and not self._vowel_char(low[j - 2])
+                                 and low[j - 2:j] in rule["multi_keys"])):
+                    cut = j
+                    break
+            if cut:
+                out += [syllable[:cut], syllable[cut:]]
+                if 0 <= at + len(out) - 2 < stressed[-1]:
+                    stressed[-1] += 1
+            else:
+                out.append(syllable)
+        return out, at + len(out)
+
+    def _written_join(self, sylls: List[str], join: Sequence[str]) -> List[str]:
+        """*sylls* with the last letter of a syllable moved to the next one
+        where the two letters are a *join* cluster and a vowel follows (at.las
+        -> a.tlas; pat.lho stays)."""
+        out = list(sylls)
+        for k in range(1, len(out)):
+            prev, cur = out[k - 1], out[k]
+            if (len(prev) > 1 and len(cur) > 1 and self._vowel_char(cur[1])
+                    and self.lower(prev[-1] + cur[0]) in join):
+                out[k - 1] = prev[:-1]
+                out[k] = prev[-1] + cur
+        return out
+
     # ─── S8b: grammatical endings ───────────────────────────────────
     def _match_ending(self, graphemes: List[str]) -> Optional[Tuple[dict, int]]:
         if len(graphemes) < 2:
@@ -2526,7 +2691,9 @@ class Interpreter:
         words = self.words(runs, lexicon)
         if not words:
             return Result("")
-        results = [self.transcribe_word(w.surface, width, lexicon, w.forced, w.key) for w in words]
+        results = [self.transcribe_word(w.surface if w.forced is not None else self.respell(w.surface),
+                                        width, lexicon, w.forced, w.key and self.respell(w.key))
+                   for w in words]
         ipa_words = [r.ipa for r in results]
         if self.stress is not None and self.stress["compound_last"]:
             ipa_words = self._mark_compounds(words, ipa_words)
@@ -2546,9 +2713,9 @@ class Interpreter:
         ipa = ipa.replace("‿ ", "‿")
         if ipa:
             ipa = self.nfc(ipa)
-        return Result(ipa, tuple(WordResult(r.word, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
+        return Result(ipa, tuple(WordResult(w.surface, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
                                             r.override)
-                                 for r, iw in zip(results, ipa_words)))
+                                 for w, r, iw in zip(words, results, ipa_words)))
 
     def transcribe(self, text: str, *, width: int = 1, lexicon=None) -> str:
         return self.transcribe_runs([(text, None)], width=width, lexicon=lexicon).ipa

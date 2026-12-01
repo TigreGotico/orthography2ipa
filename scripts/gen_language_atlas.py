@@ -894,7 +894,7 @@ _NOT_EXAMPLES = frozenset(
     "written write yields yield than long short".split())
 _CITE = re.compile(
     r"([A-Z][\w'’\-]+(?: (?:de |da |del |van |von |d')?[A-Z][\w'’\-]+)?"
-    r"(?: (?:&|and) [A-Za-z][\w'’\-]+)?(?: et al\.)?),? \(?((?:1[5-9]|20)\d\d)\b")
+    r"(?:, [A-Z][\w'’\-]+)*(?:,? (?:&|and) [A-Za-z][\w'’\-]+)?(?: et al\.)?),? \(?((?:1[5-9]|20)\d\d)\b")
 
 
 def _examples(notes: str):

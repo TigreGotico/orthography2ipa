@@ -787,9 +787,14 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
         ir["word"] = {**ir["word"], "words": sorted(words.items())}
     if sandhi:
         ir["sandhi"] = [*ir.get("sandhi", ()), *sandhi]
-    syllable = merge_syllable_fragments(fragments, registry.resolve(code))
+    # The spec tables act as a first fragment: a plugin fragment's table replaces the spec's.
+    spec_tables = [{"syllable": spec.stress.syllable_tables}] if spec.stress is not None else []
+    syllable = merge_syllable_fragments([*spec_tables, *fragments], registry.resolve(code))
     if syllable:
         ir["syllable"] = _apply_syllable_fragment(dict(ir.get("syllable", {})), syllable, ir["chars"])
+    respell = merge_respell_fragments(fragments, registry.resolve(code))
+    if respell:
+        ir["respell"] = respell
     ir["phonemes"] = ir_phonemes(ir)
     contact = [entry for entry, _ in contact_entries(fragments, registry.resolve(code), ir, data_ref)]
     if contact:
@@ -868,13 +873,63 @@ def contact_entries(fragments: Sequence[dict], code: str, ir: dict,
     return out
 
 
+_RESPELL_ROW_KEYS = {"pattern", "template", "source"}
+
+
+def merge_respell_fragments(fragments: Sequence[dict], code: str) -> dict:
+    """The IR ``respell`` part of the *fragments* in scope for the resolved *code*
+    (docs/ir/o2i-ir-v1.md, 3.2.1): one ``words`` table, where a later fragment wins
+    on a duplicate key, and the ``rewrite`` rows in fragment order. Every fragment
+    is checked, in scope or not. The ``source`` of a row is not kept.
+
+    Raises:
+        ValueError: an unknown key, a ``words`` key that is not lowercase NFC, a
+            value that is empty or holds whitespace, or a rewrite the IR cannot compile.
+    """
+    from orthography2ipa.ir.compile_patterns import compile_pattern, compile_template
+
+    words: Dict[str, str] = {}
+    rewrite: List[dict] = []
+    for fragment in fragments:
+        part = fragment.get("respell", {})
+        if not isinstance(part, dict):
+            raise ValueError("fragment respell: an object is required")
+        unknown = sorted(set(part) - {"words", "rewrite"})
+        if unknown:
+            raise ValueError(f"fragment respell key {unknown[0]!r} is not supported")
+        for key, value in part.get("words", {}).items():
+            if not isinstance(key, str) or not isinstance(value, str):
+                raise ValueError(f"fragment respell word {key!r}: the key and the value must be strings")
+            if key != unicodedata.normalize("NFC", key).lower():
+                raise ValueError(f"fragment respell word {key!r}: a key must be lowercase NFC")
+            if not value or any(c.isspace() for c in value):
+                raise ValueError(f"fragment respell word {key!r}: a value must be one word")
+        rows = []
+        for row in part.get("rewrite", ()):
+            if not isinstance(row, dict) or sorted(set(row) - _RESPELL_ROW_KEYS) or "pattern" not in row \
+                    or "template" not in row:
+                raise ValueError(f"fragment respell rewrite {row!r}: 'pattern' and 'template' are required, "
+                                 f"and 'source' is the only other key")
+            rows.append({"pattern": compile_pattern(row["pattern"]), "template": compile_template(row["template"])})
+        if not in_scope(fragment, code):
+            continue
+        words.update(part.get("words", {}))
+        rewrite += rows
+    out: dict = {}
+    if words:
+        out["words"] = sorted(words.items())
+    if rewrite:
+        out["rewrite"] = rewrite
+    return out
+
+
 def fragment_digest(fragment: dict) -> str:
     """sha256 of the canonical JSON of *fragment*."""
     return hashlib.sha256(json.dumps(fragment, sort_keys=True, separators=(",", ":"),
                                      ensure_ascii=False).encode()).hexdigest()
 
 
-_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact"}
+_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -901,7 +956,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
         langs = fragment.get("langs")
@@ -969,7 +1024,8 @@ def _fragment_pattern(text, where: str) -> list:
 def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
     """The ``syllable`` tables of the *fragments* in scope for the resolved
     *code* (:func:`in_scope`), checked. Every fragment is checked, in scope or
-    not. A later fragment's table replaces an earlier one's.
+    not. A later fragment's table replaces an earlier one's, and :func:`build_ir`
+    puts the ``stress.syllable_tables`` of the spec before every fragment.
 
     Raises:
         ValueError: an unknown table or key, or a value of the wrong shape.
@@ -1013,7 +1069,7 @@ def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
                                                  "onset": _strings(r.get("onset", []), "prefix_boundaries.onset"),
                                                  "stems": _strings(r.get("stems", []), "prefix_boundaries.stems")})
         if "seams" in part:
-            seams = _keys(part["seams"], "seams", {"suffixes", "stems", "next"})
+            seams = _keys(part["seams"], "seams", {"suffixes", "stems", "next", "closed_next"})
             if not isinstance(seams.get("suffixes", []), list):
                 raise ValueError("fragment syllable seams.suffixes: a list is required")
             suffixes = []
@@ -1025,6 +1081,11 @@ def merge_syllable_fragments(fragments: Sequence[dict], code: str) -> dict:
                                  "cut": r.get("cut", 0)})
             tables["seams"] = {"suffixes": suffixes, "stems": _strings(seams.get("stems", []), "seams.stems"),
                             "next": _strings(seams.get("next", []), "seams.next")}
+            if "closed_next" in seams:
+                closed = _keys(seams["closed_next"], "seams.closed_next", {"letters", "vowels"})
+                tables["seams"]["closed_next"] = {
+                    "letters": _strings(closed.get("letters", []), "seams.closed_next.letters"),
+                    "vowels": _strings(closed.get("vowels", []), "seams.closed_next.vowels")}
         if "onsets" in part:
             onsets = _keys(part["onsets"], "onsets", {"complex", "max_onset", "digraphs"})
             cap = onsets.get("max_onset", -1)
@@ -1093,6 +1154,8 @@ def _apply_syllable_fragment(syllable: dict, part: dict, chars: Dict[int, int]) 
              for r in part["prefix_boundaries"]), key=lambda r: (-len(r["prefix"]), r["prefix"]))
     if "seams" in part:
         syllable["seams"] = {**part["seams"], "next": sorted(set(part["seams"]["next"]))}
+        if "closed_next" in part["seams"]:
+            syllable["seams"]["closed_next"] = {k: sorted(set(v)) for k, v in part["seams"]["closed_next"].items()}
     if foreign.get("nuclei") or foreign.get("final_nuclei"):
         syllable["foreign"] = {"nuclei": list(foreign["nuclei"]),
                                "finals": sorted(foreign["final_nuclei"].items()),
@@ -1249,6 +1312,10 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "onset_graphemes": sorted(judge.vowel_final_consonants),
             "semivowels": [] if vowel_letters else sorted(_semivowel_roles(spec).items()),
         }
+        if st is not None and st.written_split:
+            ir["syllable"]["written_split"] = sorted({g.lower() for g in st.written_split})
+        if st is not None and st.written_join:
+            ir["syllable"]["written_join"] = sorted({g.lower() for g in st.written_join})
         if vowel_letters:
             ir["syllable"]["vowel_letters"] = sorted({v.lower() for v in vowel_letters})
         if spec.constrain_onsets:
@@ -1265,6 +1332,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                 "multi_keys": [g for g in spec.graphemes if len(g) > 1]}
             if st.closed_hiatus.atonic_onsets:
                 ir["syllable"]["closed_hiatus"]["atonic_onsets"] = list(st.closed_hiatus.atonic_onsets)
+            if st.closed_hiatus.written_codas:
+                ir["syllable"]["closed_hiatus"]["written_codas"] = list(st.closed_hiatus.written_codas)
         if st.final_diphthongs is not None:
             ir["syllable"]["final_diphthongs"] = {
                 "diphthongs": list(st.final_diphthongs.diphthongs),

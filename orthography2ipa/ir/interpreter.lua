@@ -28,7 +28,7 @@ local M = {}
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
 M.SEMANTICS = {
-  codepoint_map = 1, contact = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
+  codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
   allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, rewrite = 1, endings = 1, inherent = 1,
@@ -39,7 +39,7 @@ M.SEMANTICS = {
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
-  cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, foreign_nuclei = 1,
+  written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
   ["node.exists"] = 1, ["node.ebit"] = 1, ["node.entry_in"] = 1, ["node.top_in"] = 1,
@@ -314,12 +314,12 @@ local LAYOUT = Ob{
   beam = Ob{tilde = S_},
   allophone_map = Lt(Pr(S_, Lt(S_))),
   syllable = Ob{diphthongs = Lt(S_), onset_graphemes = SSET, semivowels = Lt(Lt(S_)),
-                closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), multi_keys = Lt(S_)},
+                closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), written_codas = Lt(S_), multi_keys = Lt(S_)},
                 final_diphthongs = Ob{diphthongs = Lt(S_), finals = Lt(S_)}, vowel_letters = SSET, silent_tail = SSET,
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
-                cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
+                written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
-                seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET},
+                seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET, closed_next = Ob{letters = SSET, vowels = SSET}},
                 foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
@@ -349,6 +349,7 @@ local LAYOUT = Ob{
   phonemes = SSET,
   contact = Lt(Ob{donor = S_, donor_revision = S_, chars = SSET, words = Lt(Lt(S_)),
                   rewrite = Lt(Ob{pattern = PAT, template = TPL}), map = Lt(Lt(S_))}),
+  respell = Ob{words = Lt(Lt(S_)), rewrite = Lt(Ob{pattern = PAT, template = TPL})},
 }
 
 local SLOT_ARGS = {
@@ -715,6 +716,10 @@ function M.new(doc, donors)
   self.word = ir.word
   self._exceptions = {}
   for _, p in ipairs(self.word.exceptions) do self._exceptions[p[1]] = p[2] end
+  local respell = ir.respell or {}
+  self._respell_words = {}
+  for _, p in ipairs(respell.words or {}) do self._respell_words[p[1]] = p[2] end
+  self._respell_rewrite = respell.rewrite or {}
   self._fragment_words = {}
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
@@ -2376,7 +2381,9 @@ function P:_fragment_cuts(word)
       for _, stem in ipairs(seams.stems) do
         k = sfind_from(low, stem, 0)
         local e = k + slen(stem)
-        if k >= 0 and inset(seams.next, sl(low, e, e + 1)) and n > e + 1 then
+        local closed = T(seams.closed_next) and inset(seams.closed_next.letters, sl(low, e, e + 1))
+          and inset(seams.closed_next.vowels, sl(low, e + 1, e + 2))
+        if k >= 0 and inset(seams.next, sl(low, e, e + 1)) and n > e + 1 and not closed then
           cuts[e] = true
           break
         end
@@ -3634,6 +3641,22 @@ function P:_sub(node, template, s)
   return from_cps(psub(node, tpl, s, strings))
 end
 
+-- 3.2.1: the spelling that the rules read for word. A words hit on the
+-- casefolded NFC word wins; else every rewrite row runs on it in order.
+-- Without a change, word keeps its case.
+function P:respell(word)
+  if next(self._respell_words) == nil and #self._respell_rewrite == 0 then return word end
+  local key = self:nfc(self:casefold(word))
+  local spelled = self._respell_words[key]
+  if spelled ~= nil then return spelled end
+  spelled = key
+  for _, rule in ipairs(self._respell_rewrite) do
+    spelled = self:_sub(rule.pattern, rule.template, to_cps(spelled))
+  end
+  if spelled == key then return word end
+  return spelled
+end
+
 function P:transcribe(text, width)
   width = width or 1
   local prepared = self:prepare(text)
@@ -3642,7 +3665,7 @@ function P:transcribe(text, width)
   if #words == 0 then return "" end
   words[#words].pausal = true
   local ipa_words = {}
-  for k, w in ipairs(words) do ipa_words[k] = self:transcribe_word(w.surface, width) end
+  for k, w in ipairs(words) do ipa_words[k] = self:transcribe_word(self:respell(w.surface), width) end
   if self.stress ~= nil and T(self.stress.compound_last) then
     ipa_words = self:_mark_compounds(words, ipa_words)
   end
@@ -3676,6 +3699,206 @@ end
 
 function P:transcribe_cps(cps, width)
   return to_cps(self:transcribe(from_cps(cps), width))
+end
+
+-- The prepared text with "." between the syllables of each word, and the
+-- 0-based stressed syllable of each word (interpreter.py
+-- Interpreter.syllabify_text). mode is "written" (the default) or
+-- "phonological".
+function P:syllabify_text(text, mode)
+  mode = mode or "written"
+  if mode ~= "written" and mode ~= "phonological" then
+    error(("syllabify_text: unknown mode '%s'"):format(tostring(mode)))
+  end
+  local split = mode == "written" and self.syll.written_split or nil
+  local join = mode == "written" and self.syll.written_join or nil
+  local out, stressed = {}, {}
+  text = self:nfc(self:prepare(text))
+  local pos, n = 0, slen(text)
+  while pos < n do
+    local e = self:_run(text, pos, "space")
+    if e == pos then
+      while e < n and not self:_c(at(text, e), "space") do e = e + 1 end
+      out[#out + 1] = self:_dotted(sl(text, pos, e), stressed, split, join)
+    else
+      out[#out + 1] = sl(text, pos, e)
+    end
+    pos = e
+  end
+  return concat(out), stressed
+end
+
+local DOT = C(46)
+
+-- sylls with the first letter of each split digraph that opens a syllable
+-- moved to the syllable before it.
+function P:_written_split(sylls, split)
+  local out = {}
+  for k, s in ipairs(sylls) do out[k] = s end
+  for k = 2, #out do
+    local low = self:lower(out[k])
+    for _, g in ipairs(split) do
+      if sl(low, 0, slen(g)) == g then
+        out[k - 1] = out[k - 1] .. at(out[k], 0)
+        out[k] = sl(out[k], 1, slen(out[k]))
+        break
+      end
+    end
+  end
+  return out
+end
+
+-- sylls with the last letter of a syllable moved to the next one where the
+-- two letters are a join cluster and a vowel follows (at.las -> a.tlas).
+function P:_written_join(sylls, join)
+  local out = {}
+  for k, s in ipairs(sylls) do out[k] = s end
+  for k = 2, #out do
+    local prev, cur = out[k - 1], out[k]
+    local np = slen(prev)
+    if np > 1 and slen(cur) > 1 and self:_vowel_char(at(cur, 1)) then
+      local pair = self:lower(at(prev, np - 1) .. at(cur, 0))
+      for _, g in ipairs(join) do
+        if g == pair then
+          out[k - 1] = sl(prev, 0, np - 1)
+          out[k] = at(prev, np - 1) .. cur
+          break
+        end
+      end
+    end
+  end
+  return out
+end
+
+-- sylls with a syllable cut before the second letter of a rule.pairs pair
+-- that a rule.written_codas letter closes (bain -> ba.in), and the syllable
+-- index after them. idx is the 0-based index of the first syllable; the
+-- stress index moves with the cuts before it. A consonant grapheme of
+-- rule.multi_keys takes the first letter of the pair (quin, guin).
+function P:_written_hiatus(sylls, rule, stressed, idx)
+  local out = {}
+  for _, s in ipairs(sylls) do
+    local low = self:lower(s)
+    local n = slen(low)
+    local cut = 0
+    for j = 1, n - 2 do
+      if inset(rule.pairs, sl(low, j - 1, j + 1)) and inset(rule.written_codas, at(low, j + 1)) then
+        local ok = true
+        for i = j + 1, n - 1 do
+          if self:_vowel_char(at(low, i)) then ok = false; break end
+        end
+        if ok and j > 1 and not self:_vowel_char(at(low, j - 2))
+            and inset(rule.multi_keys, sl(low, j - 2, j)) then
+          ok = false
+        end
+        if ok then cut = j; break end
+      end
+    end
+    if cut > 0 then
+      out[#out + 1] = sl(s, 0, cut)
+      out[#out + 1] = sl(s, cut, slen(s))
+      local k = idx + #out - 2
+      if k >= 0 and k < stressed[#stressed] then stressed[#stressed] = stressed[#stressed] + 1 end
+    else
+      out[#out + 1] = s
+    end
+  end
+  return out, idx + #out
+end
+
+function P:_dotted(chunk, stressed, split, join)
+  local cs = chars(chunk)
+  local in_word = {}
+  for _, tok in ipairs(self:tokenize(chunk)) do
+    if tok.kind == WORD then
+      for k = tok.position, math.min(tok.position + tok.length, #cs) - 1 do in_word[k + 1] = true end
+    end
+  end
+  local w = {}
+  for k, ch in ipairs(cs) do if in_word[k] then w[#w + 1] = ch end end
+  local written = concat(w)
+  if written == "" then return chunk end
+  local sylls = self:syllables(written)
+  if concat(sylls) ~= written then sylls = {written} end
+  if self.stress == nil or self:_is_cliticless(written) then
+    stressed[#stressed + 1] = NO_STRESS
+  elseif #sylls > 1 then
+    stressed[#stressed + 1] = self:detect_stress(written, sylls)
+  else
+    stressed[#stressed + 1] = 0
+  end
+  -- "-" is a hard boundary: each part is syllabified on its own.
+  local nw = slen(written)
+  local bounds, seen = {}, 0
+  for k, ch in ipairs(cs) do
+    if in_word[k] then
+      seen = seen + 1
+    elseif ch == HYPHEN and seen > 0 and seen < nw and bounds[#bounds] ~= seen then
+      bounds[#bounds + 1] = seen
+    end
+  end
+  local parts = {sylls}
+  if #bounds > 0 then
+    local st = stressed[#stressed]
+    local last
+    if st >= 0 then
+      last = -1
+      for k = 1, st + 1 do last = last + slen(sylls[k]) end
+    end
+    parts = {}
+    local prev = 0
+    bounds[#bounds + 1] = nw
+    for _, b in ipairs(bounds) do
+      local part = sl(written, prev, b)
+      local ps = self:syllables(part)
+      if concat(ps) ~= part then ps = {part} end
+      parts[#parts + 1] = ps
+      prev = b
+    end
+    if st >= 0 then
+      local idx, acc, done = -1, 0, false
+      for _, ps in ipairs(parts) do
+        for _, s in ipairs(ps) do
+          idx = idx + 1
+          acc = acc + slen(s)
+          if acc > last then done = true; break end
+        end
+        if done then break end
+      end
+      stressed[#stressed] = idx
+    end
+  end
+  if split and #split > 0 then
+    for k, ps in ipairs(parts) do parts[k] = self:_written_split(ps, split) end
+  end
+  if join and #join > 0 then
+    for k, ps in ipairs(parts) do parts[k] = self:_written_join(ps, join) end
+  end
+  local hiatus = self.syll.closed_hiatus
+  if T(hiatus) and T(hiatus.written_codas) then
+    local idx = 0
+    for k, ps in ipairs(parts) do parts[k], idx = self:_written_hiatus(ps, hiatus, stressed, idx) end
+  end
+  local cuts, acc = {}, 0
+  for _, ps in ipairs(parts) do
+    for k = 1, #ps - 1 do acc = acc + slen(ps[k]); cuts[acc] = true end
+    acc = acc + slen(ps[#ps])
+  end
+  local res
+  res, seen = {}, 0
+  for k, ch in ipairs(cs) do
+    if in_word[k] then
+      if cuts[seen] then res[#res + 1] = DOT end
+      seen = seen + 1
+    end
+    res[#res + 1] = ch
+  end
+  return concat(res)
+end
+
+function P:syllabify_text_cps(cps, mode)
+  local text, stressed = self:syllabify_text(from_cps(cps), mode)
+  return to_cps(text), stressed
 end
 
 -- The codepoints of the unknown and digit tokens of text, in text order

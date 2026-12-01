@@ -1,5 +1,6 @@
 {
   "code": "ar-x-peninsul",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Proto-Peninsular Arabic",
   "script": "Arabic",
   "graphemes_base": "ar",

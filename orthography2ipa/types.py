@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, fields
 from enum import Enum
-from typing import (Dict, FrozenSet, List, Mapping, Optional, Tuple,
+from typing import (Any, Dict, FrozenSet, List, Mapping, Optional, Tuple,
                     Union)
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -445,6 +445,12 @@ class ClosedHiatus:
         Consonant graphemes that split the pair wherever they follow it, also
         where the split-off vowel is atonic. Portuguese ⟨nh⟩: the hiatus of
         ra-i-nha stays in em-ba-i-nhar (Infopédia ẽbɐiˈɲar).
+    written_codas : Tuple[str, ...]
+        Coda letters that split the pair also where the split-off vowel is
+        atonic, only in :meth:`Interpreter.syllabify_text`: the pair, the coda
+        and no vowel letter after it in one syllable. Portuguese ⟨m n⟩:
+        a-gro-in-dus-tri-al, ba-in-guis (Infopédia). The transcription does
+        not read it.
 
     Except after an ``atonic_onsets`` grapheme, the split holds only where
     the split-off vowel is the stressed one, as
@@ -456,6 +462,7 @@ class ClosedHiatus:
     onsets: Tuple[str, ...] = ()
     codas: Tuple[str, ...] = ()
     atonic_onsets: Tuple[str, ...] = ()
+    written_codas: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -601,6 +608,24 @@ class StressRules:
         vowel before the diphthong take its first letter as a glide. The
         bundled syllabifier and the grapheme tokenizer read it, as they read
         :attr:`closed_hiatus`.
+    written_split : Tuple[str, ...]
+        Doubled consonant letters, lowercase, that one phonological onset
+        spells and that the written syllable division splits between two
+        syllables. Portuguese ⟨rr ss⟩: car-ro, pas-so (Acordo Ortográfico
+        1990, Base XX 2). Only :meth:`Interpreter.syllabify_text` in the
+        written mode reads it; the transcription keeps the onset whole.
+    written_join : Tuple[str, ...]
+        Two-letter consonant clusters, lowercase, that the written syllable
+        division keeps as one onset before a vowel where the transcription
+        splits them. Portuguese ⟨tl⟩: a-tlas, a-tlético (Acordo Ortográfico
+        1990, Base XX 1). Only :meth:`Interpreter.syllabify_text` in the
+        written mode reads it.
+    syllable_tables : Mapping[str, Any]
+        The ``stem_cuts``, ``prefix_boundaries`` and ``seams`` tables of
+        ``stress.syllable_tables``, in the shape of a fragment's ``syllable``
+        part (docs/ir/o2i-ir-v1.md, 3.7.6). The IR compiler reads them as a
+        fragment placed before every plugin fragment. Empty (the default)
+        adds no table.
     tonic_after_diphthong : Tuple[str, ...]
         Vowel letters that open a stressed syllable of their own after a
         written diphthong, lowercase, with their accented forms. Where the
@@ -864,6 +889,9 @@ class StressRules:
     noncohering_suffixes: Tuple[str, ...] = ()
     noncohering_exceptions: Tuple[str, ...] = ()
     iambic_length: bool = False
+    written_split: Tuple[str, ...] = ()
+    written_join: Tuple[str, ...] = ()
+    syllable_tables: Mapping[str, Any] = field(default_factory=dict, hash=False)
     source: str = "rules"
     notes: str = ""
 

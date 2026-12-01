@@ -276,8 +276,8 @@
   2
  ],
  "prefix_cuts": [
-  "pt-PT-syllable.jsonl",
-  13
+  "pt-PT.jsonl",
+  209
  ],
  "prefixes": [
   "li.jsonl",
@@ -290,6 +290,10 @@
  "prevocalic_backoff": [
   "li.jsonl",
   136
+ ],
+ "respell": [
+  "pt-PT-respell.jsonl",
+  7
  ],
  "rewrite": [
   "ar.jsonl",
@@ -311,9 +315,13 @@
   "ar+arbtok.jsonl",
   6
  ],
+ "seam_closed_next": [
+  "pt-PT.jsonl",
+  211
+ ],
  "seams": [
-  "pt-PT-syllable.jsonl",
-  16
+  "pt-PT.jsonl",
+  209
  ],
  "secondary": [
   "en-GB.jsonl",
@@ -344,8 +352,8 @@
   20
  ],
  "stem_cuts": [
-  "pt-PT-syllable.jsonl",
-  11
+  "pt-PT.jsonl",
+  209
  ],
  "syll.closed": [
   "en-GB.jsonl",
@@ -415,8 +423,20 @@
   "pt-PT+words.jsonl",
   200
  ],
+ "written_codas": [
+  "pt-PT.jsonl",
+  210
+ ],
+ "written_join": [
+  "pt-PT.jsonl",
+  208
+ ],
  "written_onsets": [
   "li.jsonl",
   36
+ ],
+ "written_split": [
+  "pt-PT.jsonl",
+  202
  ]
 }

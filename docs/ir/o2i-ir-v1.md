@@ -110,6 +110,7 @@ syllable.closed_hiatus.pairs: list of s
 syllable.closed_hiatus.onsets: list of s
 syllable.closed_hiatus.codas: list of s
 syllable.closed_hiatus.atonic_onsets: list of s
+syllable.closed_hiatus.written_codas: list of s
 syllable.closed_hiatus.multi_keys: list of s
 syllable.final_diphthongs: object
 syllable.final_diphthongs.diphthongs: list of s
@@ -121,6 +122,8 @@ syllable.onsets.max: i
 syllable.onsets.units: list of s
 syllable.onsets.velar: sset
 syllable.onsets.table: list of list of s
+syllable.written_split: sset
+syllable.written_join: sset
 syllable.cut_pairs: sset
 syllable.glide_hiatus: object
 syllable.glide_hiatus.glides: sset
@@ -138,6 +141,9 @@ syllable.seams.suffixes[].pattern: pat
 syllable.seams.suffixes[].cut: i
 syllable.seams.stems: list of s
 syllable.seams.next: sset
+syllable.seams.closed_next: object
+syllable.seams.closed_next.letters: sset
+syllable.seams.closed_next.vowels: sset
 syllable.foreign: object
 syllable.foreign.pattern: pat
 syllable.foreign.nuclei: list of s
@@ -273,6 +279,11 @@ contact[].rewrite: list of object
 contact[].rewrite[].pattern: pat
 contact[].rewrite[].template: tpl
 contact[].map: list of list of s
+respell: object
+respell.words: list of list of s
+respell.rewrite: list of object
+respell.rewrite[].pattern: pat
+respell.rewrite[].template: tpl
 ```
 <!-- layout-schema:end -->
 
@@ -442,6 +453,7 @@ interpret(ir, text, hooks):
   S2  words = group_words(tokenize(prepared), text, offsets)           3.11
   for each word w:
     if forced: ipa = forced IPA; go to S9 with forced = true
+    S2b w = respell(w)                                                 3.2.1
     S3  ipa = override(w)                                              3.5
     H4      host: Pipeline.lexicon, interleaved with S3 per key        3.5
     if ipa is none:
@@ -512,6 +524,28 @@ Casefolding stays in the tokenizer: the trie and every key test read `casefold(c
 Arabic presentation forms are the codepoint map `char_maps.presentation`: each codepoint of U+FB50 to U+FDFF and U+FE70 to U+FEFF maps to its NFKC form when that form differs. Until the spec has a gemination field, the compiler emits the map and the rules under the rules-engine conditions: the map for an Arabic-script spec or a spec with a shadda key, the shadda rules for a spec with a shadda key, and the addak rule for a Gurmukhi spec. The top-level `rewrites` holds the rules in order as `{"pattern", "template"}`. The interpreter applies the map, then each rule with `sub` of primitive 2. The rewrite step has the semantics version `rewrite`.
 
 **Positions.** A token's `position` and `length` index the prepared text, as in the rules engine. Word grouping and the override lookup read the prepared text. An offset map into the caller's text is not in v1 (9.8).
+
+#### 3.2.1 Respell (S2b)
+
+The top-level `respell` changes the spelling of a word before the override lookup and the grapheme rules read it. It has the semantics version `respell`. It comes from the `respell` part of the plugin fragments (3.5), and the spec does not give it. A fragment part has this layout:
+
+```
+"respell": {"words": {"<spelling>": "<spelling>"},
+            "rewrite": [{"pattern": "<pattern>", "template": "<template>", "source": "<text>"}]}
+```
+
+`words` is an exact lookup. A key is lowercase NFC, and a value is one word: it is not empty and it holds no whitespace. `rewrite` is an ordered list of rows. `pattern` is a pattern of the section 5 subset and `template` a template of primitive 2. `source` is optional, and the IR does not hold it. The compiler merges the parts of the fragments in scope in fragment order: a later fragment wins on a duplicate key of `words`, and the `rewrite` rows of a later fragment come after the rows of an earlier fragment. The IR holds `words` as sorted `[key, value]` pairs and `rewrite` as `{"pattern", "template"}` objects.
+
+```
+respell(w):
+  key = nfc(casefold(w))
+  if key in respell.words: return respell.words[key]     # the rewrite rows do not run
+  s = key
+  for row in respell.rewrite, in order: s = sub(row.pattern, row.template, s)   # every row, global
+  return w if s == key else s
+```
+
+Each row reads the output of the row before it. A word that no row changes keeps its case. A changed word is lowercase: the override lookup and the grapheme rules casefold their input, so the case has no effect on the reading. The output of the step is casefolded input for the o2i reading, not a spelling converter: a caller that needs the respelled text with its case uses the converter of the plugin that exports the fragment. The step does not run for a forced word. The step changes only the spelling that S3 to S9 read: word grouping, sandhi spelling patterns and the dialect program read the surface. When the run has a mark stage (H2), the lexicon key goes through the same step.
 
 ### 3.3 Tokenisation, candidates and the beam (S4, S6, S8)
 
@@ -670,7 +704,7 @@ So a host lexicon hit on the raw key beats an exception on the stripped key. The
 
 `word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is `word.exceptions`, then the host lexicon, then `word.words`, looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of six parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of seven parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the host's override. The join segments the clitic's IPA with primitive 11 and reads the `ipa_vowel` bit of each segment.
 
@@ -884,7 +918,7 @@ A host syllabifier (the `syllables` hook at S5) replaces the written splitter. I
 
 #### 3.7.6 Fragment syllable tables
 
-The `syllable` part of a fragment (3.5) holds optional tables for the written splitter of 3.7.1. Each table is general: it names letters and offsets, and the interpreter has no code for one language. The compiler checks each table, and a later fragment's table replaces an earlier one's. Every string is lowercase NFC. The splitter reads the tables on the lowercased word. A table that is absent writes no IR field, so an IR without the part has the same bytes and the same revision as before.
+The `syllable` part of a fragment (3.5) holds optional tables for the written splitter of 3.7.1. Each table is general: it names letters and offsets, and the interpreter has no code for one language. The compiler checks each table, and a later fragment's table replaces an earlier one's. The `stress.syllable_tables` of the spec (data/SCHEMA.md) count as a fragment before every plugin fragment. Thus a plugin fragment's table replaces the spec's table of the same name as a whole: the spec rows of that table do not apply, and the loader gives no warning. To add rows to a spec table, the fragment must repeat the spec rows. A spec table that the fragment does not name stays. Every string is lowercase NFC. The splitter reads the tables on the lowercased word. A table that is absent writes no IR field, so an IR without the part has the same bytes and the same revision as before.
 
 | Fragment table | Schema | IR field | Semantics version |
 |---|---|---|---|
@@ -893,7 +927,7 @@ The `syllable` part of a fragment (3.5) holds optional tables for the written sp
 | `hiatus` | `{glides, before, codas, diphthong_words}`, each a list of strings | `syllable.glide_hiatus` | `glide_hiatus` |
 | `stem_cuts` | `{stem: [offset, ...]}`, each offset inside the stem | `syllable.stem_cuts`, `[stem, offsets]` pairs | `stem_cuts` |
 | `prefix_boundaries` | list of `{prefix, onset, stems}` | `syllable.prefix_cuts`, longest prefix first | `prefix_cuts` |
-| `seams` | `{suffixes: [{pattern, cut}], stems, next}` | `syllable.seams` | `seams` |
+| `seams` | `{suffixes: [{pattern, cut}], stems, next, closed_next: {letters, vowels}}` | `syllable.seams` | `seams`; `seam_closed_next` for `closed_next` |
 | `onsets` | `{complex, max_onset, digraphs}` | `syllable.onsets` (3.7.2) | `written_onsets` |
 | `foreign` | `{units, pattern, nuclei, final_nuclei: {nucleus: [tail, ...]}}` | `syllable.foreign` and `syllable.onsets.units` | `foreign_nuclei` |
 
@@ -916,7 +950,7 @@ The unit split of the onset table (3.7.2) also defines the **multi-letter units*
 - **`hiatus`.** A letter of `glides` at offset k cuts at k when the letter before it is a vowel (bit `orth_vowel`) and not the same letter, the letter after it is not a vowel, and one of two conditions holds. Either the rest of the word starts with a string of `before` (`nh`: ra.i.nha), or its first letter is in `codas`, the rest does not start with a multi-letter unit, and its second letter is not a vowel and not the same letter (a.in.da, ju.iz, but bair.ro). When the coda letter ends the word, no second letter exists and the condition holds (ju.iz). The cut does not depend on stress. A word that equals a string of `diphthong_words` makes each of its vowel runs one join (`ao`, `aos`).
 - **`stem_cuts`.** For each stem, the first occurrence in the word adds a cut at the start of the occurrence plus each offset. The offsets are the syllable starts inside the stem, so `ruin` with offset 2 gives ar.ru.i.nar.
 - **`prefix_boundaries`.** The first rule, longest prefix first, whose prefix starts the word decides. When the letter after the prefix is in `onset` and the rest of the word starts with a string of `stems`, the rule cuts after the prefix (sub.li.nhar, but su.bli.me). Rules with shorter prefixes are not tried.
-- **`seams`.** Each suffix rule, in order, searches its `pattern` (the subset of section 5) in the word. The first match cuts at its start plus `cut`, and the stems are not tried. Without a match, the first stem, in order, whose first occurrence is followed by a letter of `next` and at least one more letter cuts at the end of the occurrence (dis.tri.bu.i.dor). A seam gives one cut at most.
+- **`seams`.** Each suffix rule, in order, searches its `pattern` (the subset of section 5) in the word. The first match cuts at its start plus `cut`, and the stems are not tried. Without a match, the first stem, in order, whose first occurrence is followed by a letter of `next` and at least one more letter cuts at the end of the occurrence (dis.tri.bu.i.dor). When `closed_next` is present, a stem whose next letter is in `closed_next.letters` and whose letter after that is in `closed_next.vowels` does not cut, and the next stem is tried (im.bui.a, but im.bu.í.a and dis.tri.bu.i.á). A seam gives one cut at most.
 - **`onsets`.** The table replaces the onset table of the spec. The compiler writes `syllable.onsets` with `max` = `max_onset`, `units` = `digraphs` plus the `units` of `foreign`, longest first, an empty `velar`, and `table` = each string of `complex` split into units. A `max_onset` of -1 sets no cap.
 - **`foreign`.** The `units` are consonant spellings of loans (`sh`, `th`, `tsch`). They join the onset units of the fragment table, or of the spec table when the fragment has no `onsets`. Without an onset table they have no effect. For each item of `final_nuclei`, when the word ends with the nucleus plus one of its tails, the nucleus there is a join (bu.reau, bo.xeur). When `pattern` finds a match in the word, each occurrence of each string of `nuclei`, from the left and not inside a join already, is a join (fa.ce.boo.ki.a.no, gour.met). A fragment with `nuclei` must have a `pattern`.
 
@@ -1667,6 +1701,8 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `coda_liquid_capture` | splitter flag with a liquid bit |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
 | `noncohering_suffixes`, `noncohering_exceptions` | `stress.noncohering` suffix list and string set |
+| `written_split` | `syllable.written_split` string set |
+| `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
 | `doubled_letters_geminate` | rescoring flag |
 | `grammatical_endings` | ending table |
@@ -1719,11 +1755,15 @@ An optional field that changes output has its own version too. The manifest list
 | `allophone_map` | `allophone_map` |
 | `syllable.closed_hiatus`, `syllable.final_diphthongs` | `hiatus` |
 | `syllable.semivowels` | `semivowels` |
+| `syllable.written_split` | `written_split` |
+| `syllable.written_join` | `written_join` |
+| `syllable.closed_hiatus.written_codas` | `written_codas` |
 | `syllable.cut_pairs` | `cut_pairs` |
 | `syllable.glide_hiatus` | `glide_hiatus` |
 | `syllable.stem_cuts` | `stem_cuts` |
 | `syllable.prefix_cuts` | `prefix_cuts` |
 | `syllable.seams` | `seams` |
+| `syllable.seams.closed_next` | `seam_closed_next` |
 | `syllable.foreign` | `foreign_nuclei` |
 | `stress.cliticless` | `cliticless` |
 | `stress.compound_last` | `compound_last` |
@@ -1785,6 +1825,8 @@ A vector file is JSON Lines. The first line holds the IR. Each later line is one
 The example is pt-PT ⟨os jogos⟩ → `u ˈʒɔɡuʃ`, the output of the engine at `690611bb2`. Every interpreter must give `expect` byte for byte. **Dialect corpus.** The corpus holds the leader specs pt-PT, pt-BR, es-CO, fr-FR, it-IT, de-DE, nl-NL, da, kab, hi and bn, every lect whose code starts with `pt-PT-x-`, `pt-BR-x-`, `fr-` or `es-`, and pt-PT with each of the 15 dialect profiles (`pt-PT@<profile>.jsonl`). A lect file holds the inputs whose output differs from the output of the parent spec (`LanguageSpec.parent`): for each input that shows a difference the earlier inputs do not show, up to 48, and 4 inputs with the same output. A profile file holds the same choice against plain pt-PT, from the texts of `tests/data/ep_dialect_sentences.csv`. The inputs come from `tests/data/ir_vector_inputs.json`, the golden rows, `tests/data/rules_outputs.json` and pseudo-words around each grapheme key.
 
 A line with `"kind": "syllables"` holds a word and its written syllables (S5) as a list of codepoint arrays. A runner calls the written splitter on the input and compares the list.
+
+A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A hyphen is a hard boundary: each hyphen-separated part of a word gets its own syllables, and no `.` touches the hyphen. `closed_hiatus.written_codas` cuts a `closed_hiatus.pairs` pair before its second letter when a listed coda letter follows it in the same syllable and no vowel letter comes after that coda, also where the split-off vowel is atonic. The cut does not apply when a consonant letter and the first letter of the pair are together a `closed_hiatus.multi_keys` grapheme (⟨gu⟩ in ⟨guin⟩, ⟨qu⟩ in ⟨quin⟩). Transcription does not read `written_codas`. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
 
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 

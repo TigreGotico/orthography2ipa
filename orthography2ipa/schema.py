@@ -354,6 +354,7 @@ class ClosedHiatusModel(_Strict):
     onsets: List[str] = Field(default_factory=list)
     codas: List[str] = Field(default_factory=list)
     atonic_onsets: List[str] = Field(default_factory=list)
+    written_codas: List[str] = Field(default_factory=list)
 
 
 class FinalDiphthongsModel(_Strict):
@@ -362,6 +363,75 @@ class FinalDiphthongsModel(_Strict):
 
     diphthongs: List[str] = Field(min_length=1)
     finals: List[str] = Field(default_factory=list)
+
+
+class StemCutModel(_Strict):
+    """One ``stress.syllable_tables.stem_cuts`` row: *split* is *stem* with a
+    "." at each written syllable boundary that the stem forces."""
+
+    stem: str = Field(min_length=2)
+    split: str
+    base: Optional[str] = None
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _split_spells_stem(self):
+        if self.split.replace(".", "") != self.stem or "." not in self.split.strip("."):
+            raise ValueError(f"stem_cuts {self.stem!r}: split {self.split!r} must be the stem with inner dots")
+        return self
+
+
+class StemCutsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[StemCutModel] = Field(min_length=1)
+
+
+class PrefixBoundaryModel(_Strict):
+    prefix: str = Field(min_length=1)
+    onset: List[str] = Field(default_factory=list)
+    stems: List[str] = Field(default_factory=list)
+
+
+class PrefixBoundariesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[PrefixBoundaryModel] = Field(min_length=1)
+
+
+class SeamStemsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[str] = Field(min_length=1)
+    next: List[str] = Field(min_length=1)
+
+
+class SeamSuffixModel(_Strict):
+    pattern: str = Field(min_length=1)
+    cut: int = Field(ge=0)
+
+
+class SeamSuffixesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[SeamSuffixModel] = Field(min_length=1)
+
+
+class SeamClosedNextModel(_Strict):
+    source: str = Field(min_length=1)
+    letters: List[str] = Field(min_length=1)
+    vowels: List[str] = Field(min_length=1)
+
+
+class SeamsModel(_Strict):
+    stems: Optional[SeamStemsModel] = None
+    suffixes: Optional[SeamSuffixesModel] = None
+    closed_next: Optional[SeamClosedNextModel] = None
+
+
+class SyllableTablesModel(_Strict):
+    """Written syllable tables of a spec (``stress.syllable_tables``). They
+    compile into the IR fields of a fragment's ``syllable`` part."""
+
+    stem_cuts: Optional[StemCutsModel] = None
+    prefix_boundaries: Optional[PrefixBoundariesModel] = None
+    seams: Optional[SeamsModel] = None
 
 
 class StressRulesModel(_Strict):
@@ -395,6 +465,9 @@ class StressRulesModel(_Strict):
     noncohering_suffixes: Optional[List[str]] = None
     noncohering_exceptions: Optional[List[str]] = None
     iambic_length: bool = False
+    written_split: Optional[List[str]] = None
+    written_join: Optional[List[str]] = None
+    syllable_tables: Optional[SyllableTablesModel] = None
     source: Literal["rules", "plugin"] = "rules"
     notes: Optional[str] = None
 
@@ -494,6 +567,8 @@ class LanguageSpecModel(_Strict):
 
     # ─── extended structures ────────────────────────────────────────
     sandhi_rules: Optional[List[SandhiRuleModel]] = None
+    # Ids of inherited sandhi rules that this spec and its children do not apply.
+    drop_sandhi: Optional[List[str]] = None
     allophone_rules: Optional[List[AllophoneRuleModel]] = None
     allophone_passes: int = Field(default=1, ge=1, le=4)
     # ``false`` takes no block: the spec opts out of the inherited one.

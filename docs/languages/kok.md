@@ -239,7 +239,7 @@ The spec applies 122 allophone rules after the letters are read. The change colu
 | `KOK_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], not word-initially, word-finally | - | - |
 | `KOK_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, word-finally | - | - |
 | `KOK_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], not word-initially, word-finally | - | - |
-| `KOK_SCHWA_KEEP_b` | /bə/ → [bə], after [b] [bʱ] [dz] [dzʱ] [dʒ] [dʒʱ] [d̪] [d̪ʱ] and 31 more | - | [Ohala 1983](#src-ohala1983), [Narasimhan 2004](#src-narasimhan2004), Sproat & Kiraz 2004 |
+| `KOK_SCHWA_KEEP_b` | /bə/ → [bə], after [b] [bʱ] [dz] [dzʱ] [dʒ] [dʒʱ] [d̪] [d̪ʱ] and 31 more | - | [Ohala 1983](#src-ohala1983), [Narasimhan 2004](#src-narasimhan2004) |
 | `KOK_SCHWA_KEEP_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dz] [dzʱ] [dʒ] [dʒʱ] [d̪] [d̪ʱ] and 31 more | - | - |
 | `KOK_SCHWA_KEEP_dz` | /dzə/ → [dzə], after [b] [bʱ] [dz] [dzʱ] [dʒ] [dʒʱ] [d̪] [d̪ʱ] and 31 more | - | - |
 | `KOK_SCHWA_KEEP_dzʱ` | /dzʱə/ → [dzʱə], after [b] [bʱ] [dz] [dzʱ] [dʒ] [dʒʱ] [d̪] [d̪ʱ] and 31 more | - | - |

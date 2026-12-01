@@ -10,7 +10,7 @@ from orthography2ipa.export_to_loom import export_to_loom
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
-from tests.lua_host import field, phonemize
+from tests.lua_host import field, phonemize, syllables
 
 
 @pytest.fixture(scope="module")
@@ -60,6 +60,21 @@ def test_the_script_reports_what_it_drops(exported, tmp_path):
     assert unmapped == "2024ε" == "".join(reference.unmapped(text))
 
 
+def test_the_script_splits_syllables_like_the_reference(exported, tmp_path):
+    text = "O carro, nascer! 2024 ε psst"
+    dotted, stressed, dropped = syllables(exported, text, 1, tmp_path)
+    assert (dotted, stressed, dropped) == ("O car.ro, nas.cer! 2024 ε psst", [-1, 0, 1, 0], "2024ε")
+    reference = Interpreter(json.loads(json.dumps(layout.encode(build_ir("pt-PT")))))
+    assert (dotted, stressed) == reference.syllabify_text(text)
+    assert dropped == "".join(reference.unmapped(text))
+
+
+def test_the_script_takes_the_mode_as_a_third_argument(exported, tmp_path):
+    text = "O carro passa"
+    assert syllables(exported, text, 1, tmp_path, "written")[:2] == ("O car.ro pas.sa", [-1, 0, 0])
+    assert syllables(exported, text, 1, tmp_path, "phonological")[:2] == ("O ca.rro pa.ssa", [-1, 0, 0])
+
+
 def test_set_lexicon_overrides_the_rules(exported, tmp_path):
     before = "set_lexicon(1, {{{%s}, {%s}}})" % (", ".join(str(ord(c)) for c in "jogos"),
                                                ", ".join(str(ord(c)) for c in "ʒOʒO"))
@@ -75,7 +90,7 @@ def test_the_script_leaves_only_its_entry_points(exported, tmp_path):
              "local new = {}; for k in pairs(_G) do if not before[k] then new[#new + 1] = k end end; "
              "table.sort(new); io.write(table.concat(new, ' '))") % str(tmp_path / "script.lua")
     proc = subprocess.run(["luajit", "-e", probe], capture_output=True, text=True, check=True)
-    assert proc.stdout == "phonemize set_lexicon"
+    assert proc.stdout == "phonemize set_lexicon syllables"
 
 
 def test_the_script_uses_no_io_or_os(exported):

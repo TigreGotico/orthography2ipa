@@ -1,5 +1,6 @@
 {
  "code": "jrb",
+ "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
  "name": "Judeo-Arabic",
  "script": "Hebrew",
  "script_type": "abjad",

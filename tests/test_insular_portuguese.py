@@ -100,11 +100,9 @@ def test_acores_fronts_stressed_u_to_y():
     assert _t("pt-PT", "muda") == "ˈmudɐ"
 
 
-def test_acores_keeps_conservative_u_before_a_coda():
-    """The GENERAL node keeps the conservative Rogers-based open-nucleus
-    restriction: no fronting before a tautosyllabic coda liquid, so
-    azul → [ɐˈzuɫ] (contrast the São Miguel leaf, which fronts it)."""
-    assert _t("pt-PT-x-acores", "azul") == "ɐˈzuɫ"
+def test_acores_fronts_u_before_a_coda():
+    """Silva (2008: 4) gives [ɐ'zyl] azul: the general node fronts before a coda."""
+    assert _t("pt-PT-x-acores", "azul") == "ɐˈzyɫ"
 
 
 def test_acores_preserves_the_ou_diphthong():
@@ -134,12 +132,10 @@ def test_sao_miguel_fronts_u_to_y_even_before_a_coda():
     """Silva (2008: 4): the micaelense [y] < stressed ⟨u⟩ is a property of the
     nucleus, NOT blocked by a coda — fruta → [ˈfrytɐ], and crucially
     azul → [ɐˈzyl] and cruz → [kryʃ] with [y] before the coda. This is why the
-    Rogers-based coda guard is dropped for this leaf (contrast pt-PT-x-acores,
-    where azul is [ɐˈzuɫ])."""
+    leaf has no coda guard."""
     assert _t("pt-PT-x-sao-miguel", "fruta") == "ˈfɾytɐ"
     assert _t("pt-PT-x-sao-miguel", "azul") == "ɐˈzyɫ"
     assert _t("pt-PT-x-sao-miguel", "cruz") == "ˈkɾyʃ"
-    assert _t("pt-PT-x-acores", "azul") == "ɐˈzuɫ"
 
 
 def test_sao_miguel_oi_ou_monophthongise_to_front_rounded_o():
