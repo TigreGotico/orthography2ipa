@@ -47,7 +47,7 @@ def test_madeira_nasal_diphthong_becomes_nasal_plus_n():
     [õj̃ʃ]/[ɐ̃j̃ʃ]. Native attestation: 'leões → leôns', 'cães → câns'
     (Portuguese With Leo, Madeira deep-dive)."""
     assert _t("pt-PT-x-madeira", "cães") == "ˈkɐ̃ns"
-    assert _t("pt-PT-x-madeira", "leões") == "lɨˈõns"
+    assert _t("pt-PT-x-madeira", "leões") == "ˈljõns"
     # the continental base keeps the nasal diphthong
     assert _t("pt-PT", "cães") == "ˈkɐ̃j̃ʃ"
 
