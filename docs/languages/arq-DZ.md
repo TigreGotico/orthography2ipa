@@ -397,11 +397,12 @@ The spec applies 22 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 | `DZ_SHORT_REDUCE` | /i/ → [ə], before a consonant cluster | - | [Watson 2002](#src-watson2002), [Boucherit 2002](#src-boucherit2002), [Marçais 1902](#src-marcais1902) |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^[اٱ]` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

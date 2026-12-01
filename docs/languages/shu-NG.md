@@ -396,11 +396,12 @@ The spec applies 25 allophone rules after the letters are read. The change colum
 | `AR_TD_GAHAWA_AIN` | /ʕ/ → [ʕa], after a vowel, before a consonant, with more context in the spec | - | [Owens 1993](#src-owens1993), [Owens 2006](#src-owens2006), [Prochazka 2026](#src-prochazka2026) |
 | `AR_TD_GAHAWA_KH` | /x/ → [xa], after a vowel, before a consonant, with more context in the spec | - | [Owens 2006](#src-owens2006), [Prochazka 2026](#src-prochazka2026) |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^[اٱ]` | right ∅ | - | Wright 1896 |
 
 The spec switches off 1 inherited rules: `TD_MONO_AW`.
 <!-- atlas:rules end -->

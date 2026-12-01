@@ -407,11 +407,12 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `AR_TN_MONO_AJ` | /aj/ → [iː] | - | [Singer 1984](#src-singer1984), [Talmoudi 1980](#src-talmoudi1980), Gibson 2009 |
 | `AR_TN_MONO_AW` | /aw/ → [uː] | - | [Singer 1984](#src-singer1984), [Talmoudi 1980](#src-talmoudi1980), Gibson 2009 |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^[اٱ]` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
