@@ -484,7 +484,7 @@ The most typical Azorean feature is the fronting of a stressed /u/ to [y]. Silva
 |:---|:---|:---|
 | `ACO_STRESSED_U_FRONTING` | stressed /u/ to [y] before a consonant | `número` [ˈnymɨɾu], `cruz` [ˈkɾyʃ], `azul` [ɐˈzyɫ] |
 
-The fronting also applies before a coda. Silva (2008: 4) gives [kryʃ] `cruz` and [ɐ'zyl] `azul` for São Miguel. Blayer (2004: 53) lists [ü] for Flores, Corvo, Pico, Graciosa, São Miguel and Santa Maria, with no coda condition. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
+The fronting also applies before a coda. Silva (2008: 4) gives [kryʃ] `cruz` and [ɐ'zyl] `azul` for São Miguel. Blayer (2004: 54) lists [ü] for Flores, Corvo, Pico, Graciosa, São Miguel and Santa Maria, with no coda condition. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
 
 The fronting rule needs a following onset consonant, which a bare `o`, `do`, `no` or `ao` never has. The spec also pins every clitic in `word_exceptions`: `o` [u], `os` [uʃ], `no` [nu], `nos` [nuʃ], `do` [du], `dos` [duʃ], `ao` [aw], `aos` [awʃ], `pelo` [ˈpelu], `pelos` [ˈpeluʃ], `um` [ˈũ], `uns` [ˈũʃ]. The article `o` is [u], never [y].
 
