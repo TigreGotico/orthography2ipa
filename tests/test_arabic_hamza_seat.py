@@ -44,3 +44,9 @@ def test_hamza_seat_with_stress(word, expected):
 ])
 def test_hamza_seat_adds_no_vowel(word, expected, why):
     assert _plain(AR.transcribe(word)) == expected, why
+
+
+@pytest.mark.parametrize("lang", ["ar", "arz-EG", "apc-LB", "ary-MA"])
+def test_one_letter_hamza_word_keeps_its_vowel(lang):
+    """The word_final /ʔ/ must not reach a one-letter أ; the lects inherit it."""
+    assert G2P(lang).transcribe("أ") == "ˈʔa"

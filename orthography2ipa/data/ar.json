@@ -65,6 +65,9 @@
       "before_vowel": [
         "ʔ"
       ],
+      "word_initial": [
+        "ʔa"
+      ],
       "word_final": [
         "ʔ"
       ],
@@ -138,7 +141,18 @@
       "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
       "url": null,
       "pages": "16-17",
-      "notes": "Hamza seats أ ؤ ئ. §15, p. 16: 'Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark ء hèmza'; the examples include رَأْس, where the seat with sukūn is the bare consonant. §16, p. 17: 'ى and و take hèmza, when they stand in place of an elif hèmzatum'. So the seat letter is the consonant /ʔ/ and adds no vowel: أْ is /ʔ/ (تَأْثِير /taʔθiːr/). The word-final أ with no vowel mark read as /ʔ/ (نَبَأ /nabaʔ/) is the pausal reading; vol. I (§§1-17) does not state the pause rule.",
+      "notes": "Hamza seats أ ؤ ئ. §15, p. 16: 'Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark ء hèmza'; the examples include رَأْس, where the seat with sukūn is the bare consonant. §16, p. 17: 'ى and و take hèmza, when they stand in place of an elif hèmzatum'. So the seat letter is the consonant /ʔ/ and adds no vowel: أْ is /ʔ/ (تَأْثِير /taʔθiːr/). The word-final أ with no vowel mark read as /ʔ/ (نَبَأ /nabaʔ/) is the pausal reading; see wright1898_pause. A one-letter أ is the word-initial reading /ʔa/.",
+      "wikipedia_url": null
+    },
+    {
+      "id": "wright1898_pause",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1898,
+      "title": "A Grammar of the Arabic Language, vol. II, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "368",
+      "notes": "Part IV, §224, p. 368: 'As a general rule, all final short vowels, both of the noun and verb, are dropped in prose'. The hamza-final pausal readings (نَبَأ /nabaʔ/, يَقْرَأ /jaqraʔ/) follow from this general rule; §224 does not give them as attested examples.",
       "wikipedia_url": null
     },
     {
@@ -372,7 +386,6 @@
     ]
   },
   "word_exceptions": {
-    "أ": "ʔa",
     "هذا": "haːðaː",
     "هَذَا": "haːðaː",
     "هٰذَا": "haːðaː",

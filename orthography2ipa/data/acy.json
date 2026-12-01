@@ -1,5 +1,6 @@
 {
   "code": "acy",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Cypriot Maronite Arabic",
   "script": "Latin",
   "graphemes": {
