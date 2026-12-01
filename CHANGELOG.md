@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.144.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.2a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.1a2...7.144.2a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): assimilate the bare article to sun letters [\#2912](https://github.com/TigreGotico/orthography2ipa/pull/2912) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.1a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.1a1...7.144.1a2)
