@@ -231,10 +231,10 @@ The spec applies 4 allophone rules after the letters are read. The change column
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `KO_LAX_VOICING_K` | /k/ → [ɡ], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | ⟨한국⟩ [hanɡuk̚] | [Sohn 1999](#src-sohn1999), Kiaer & Cha 2012 |
-| `KO_LAX_VOICING_T` | /t/ → [d], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | ⟨바다⟩ [pada] | [Sohn 1999](#src-sohn1999), Kiaer & Cha 2012 |
-| `KO_LAX_VOICING_P` | /p/ → [b], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | - | [Sohn 1999](#src-sohn1999), Kiaer & Cha 2012 |
-| `KO_LAX_VOICING_Tɕ` | /tɕ/ → [dʑ], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | - | [Sohn 1999](#src-sohn1999), Kiaer & Cha 2012 |
+| `KO_LAX_VOICING_K` | /k/ → [ɡ], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | ⟨한국⟩ [hanɡuk̚] | [Sohn 1999](#src-sohn1999), Shin, Kiaer & Cha 2012 |
+| `KO_LAX_VOICING_T` | /t/ → [d], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | ⟨바다⟩ [pada] | [Sohn 1999](#src-sohn1999), Shin, Kiaer & Cha 2012 |
+| `KO_LAX_VOICING_P` | /p/ → [b], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | - | [Sohn 1999](#src-sohn1999), Shin, Kiaer & Cha 2012 |
+| `KO_LAX_VOICING_Tɕ` | /tɕ/ → [dʑ], after [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 11 more, before [a] [ɛ] [e] [i] [o] [u] [ʌ] [ɯ] and 5 more | - | [Sohn 1999](#src-sohn1999), Shin, Kiaer & Cha 2012 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

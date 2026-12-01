@@ -249,7 +249,7 @@ The spec applies 7 allophone rules after the letters are read. The change column
 | `ES_TRILL_AFTER_CORONAL` | /ɾ/ → [r], after [n] [l] [s] | ⟨alrededor⟩ [alreðeˈðoɾ] | [Hualde 2005](#src-hualde2005), [Navarro 1977](#src-navarro1977), [Quilis 1993](#src-quilis1993) |
 | `ES_NASAL_LABIAL` | /n/ → [m], before [b] [β] [p] [m] | ⟨inmaculada⟩ [immakuˈlaða] | [Hualde 2005](#src-hualde2005), [Navarro 1977](#src-navarro1977), [Quilis 1993](#src-quilis1993) |
 | `ES_NASAL_VELAR` | /n/ → [ŋ], in the coda, before [k] [ɡ] [ɣ] [x] [w] | ⟨cinco⟩ [θíŋko] | [Navarro 1918](#src-navarro1918) |
-| `ES_S_VOICING` | /s/ → [z], before [b] [β] [d] [ð] [ɡ] [ɣ] [m] [n] and 7 more | ⟨feature’⟩ [ˈrazɣo] | Fernández-Planas & Carrera-Sabaté 2003 |
+| `ES_S_VOICING` | /s/ → [z], before [b] [β] [d] [ð] [ɡ] [ɣ] [m] [n] and 7 more | ⟨feature’⟩ [ˈrazɣo] | Martínez-Celdrán, Fernández-Planas & Carrera-Sabaté 2003 |
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | [Navarro 1918](#src-navarro1918) |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
