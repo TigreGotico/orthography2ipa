@@ -801,3 +801,20 @@ def test_a_runner_without_written_codas_refuses_the_ir(code, tmp_path):
         Interpreter(doc)
     out = run_lua()
     assert out.startswith("E ") and "unsupported primitive version: written_codas needs 2" in out
+
+
+class TestDialectDropAllophoneRules:
+    """A dialect profile compiles the base spec without the rules it drops."""
+
+    def test_galician_drops_the_pretonic_e_glide(self):
+        it = Interpreter(build_ir("pt-PT", dialect_profile="galician"))
+        assert it.transcribe("Vou passear no jardim") == "ˈbo paseˈaɾ nu ʃaɾˈdĩ"
+        assert it.transcribe("Nada me preocupa") == "ˈnada me pɾeuˈkupa"
+
+    def test_unknown_rule_id_raises(self, monkeypatch):
+        from dataclasses import replace
+        from orthography2ipa import transforms
+        bad = replace(transforms.DIALECT_PROFILES["galician"], drop_allophone_rules=("NO_SUCH_RULE",))
+        monkeypatch.setitem(transforms.DIALECT_PROFILES, "galician", bad)
+        with pytest.raises(ValueError, match="NO_SUCH_RULE"):
+            build_ir("pt-PT", dialect_profile="galician")

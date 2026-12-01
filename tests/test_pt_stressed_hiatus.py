@@ -33,7 +33,9 @@ EP_HIATUS = [
     ("viúva", "viˈuvɐ"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
-    ("reúne", "ʁɨˈunɨ"),
+    # Pretonic ⟨e⟩ before a vowel is the glide [j] (PT_PRETONIC_E_GLIDE;
+    # Mateus & d'Andrade 1998 §1.3 ex. 8 gives [jú] in miúdo).
+    ("reúne", "ˈʁjunɨ"),
 ]
 
 

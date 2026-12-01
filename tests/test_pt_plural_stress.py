@@ -92,7 +92,9 @@ def test_a_catalan_written_accent_keeps_the_mark(word, onset):
 
 
 @pytest.mark.parametrize("word, onset", [
-    ("teatro", "a"),
+    # Pretonic ⟨e⟩ before a vowel is the glide (PT_PRETONIC_E_GLIDE), so the
+    # stressed syllable of teatro starts at the onset [tj].
+    ("teatro", "tj"),
     ("diabo", "a"),
     ("havaiano", "j"),
     ("coiote", "j"),

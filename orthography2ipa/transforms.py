@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 from orthography2ipa.vowels import IPA_VOWEL_SYMBOLS
 
@@ -148,12 +148,15 @@ class DialectTransform:
         rules: Ordered list of rules to apply.
         requires_debiasing: If True, debias_lisbon() should be called
             before applying these rules when the input comes from eSpeak.
+        drop_allophone_rules: Ids of base-spec allophone rules that the
+            compiled IR of this profile does not apply.
     """
     profile_code: str
     name: str
     cintra_zone: str
     rules: List[AnyRule] = field(default_factory=list)
     requires_debiasing: bool = True
+    drop_allophone_rules: Tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------
@@ -644,6 +647,9 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         cintra_zone="Galician",
         rules=GALICIAN_EAST,
         requires_debiasing=True,
+        # The Galician vowels do not reduce, and the glide sources cover only
+        # the reduced European Portuguese [ɨ].
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
     ),
     "galician_west": DialectTransform(
         profile_code="galician_west",
@@ -651,6 +657,9 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         cintra_zone="Galician",
         rules=GALICIAN_WEST,
         requires_debiasing=True,
+        # The Galician vowels do not reduce, and the glide sources cover only
+        # the reduced European Portuguese [ɨ].
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
     ),
     # Leonese enclaves
     "leonese": DialectTransform(
