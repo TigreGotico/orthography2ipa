@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.142.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.142.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a5...7.142.0a1)
+
+**Merged pull requests:**
+
+- feat\(ir\): the respell fragment part rewrites a word's spelling before the graphemes [\#2898](https://github.com/TigreGotico/orthography2ipa/pull/2898) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.141.1a5](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a5) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a4...7.141.1a5)
@@ -356,10 +364,6 @@
 ## [7.133.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.133.1a4) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.133.1a3...7.133.1a4)
-
-**Merged pull requests:**
-
-- docs: update distance examples for linguatag's ancestry decay [\#2748](https://github.com/TigreGotico/orthography2ipa/pull/2748) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.133.1a3](https://github.com/TigreGotico/orthography2ipa/tree/7.133.1a3) (2026-11-27)
 
