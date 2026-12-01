@@ -27,9 +27,19 @@ def _t(word):
     ("leões", "ˈljõj̃ʃ"),
     ("peão", "ˈpjɐ̃w̃"),
     ("Leonor", "ljuˈnoɾ"),
+    ("preencher", "pɾjẽˈʃeɾ"),
 ])
 def test_pretonic_e_before_vowel_glides(word, ipa):
     assert _t(word) == unicodedata.normalize("NFC", ipa)
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("conteúdo", "kõˈtjudu"),
+    ("peúga", "ˈpjuɡɐ"),
+])
+def test_glide_before_accented_u(word, ipa):
+    """Infopédia (TigreGotico/infopedia-pt-ipa) writes the glide before ⟨ú⟩."""
+    assert _t(word) == ipa
 
 
 @pytest.mark.parametrize("word, ipa", [
