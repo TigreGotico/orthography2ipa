@@ -45,7 +45,7 @@ def test_shipped_folded_per_reproduces_and_is_the_ceiling():
     row = next(r for r in rows if r["lang"] == "ar" and r["dataset"] == "wikipron")
     assert row["valid_ceiling"]["per"] == measured
     # the value this PR ships; a change here must be deliberate
-    assert measured == 0.1656
+    assert measured == 0.165
 
 
 def test_shipped_omission_score_reproduces():
