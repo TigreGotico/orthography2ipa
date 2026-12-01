@@ -199,7 +199,7 @@
       "word_initial": true,
       "followed_by_grapheme": ["ت", "ث", "د", "ذ", "ر", "ز", "س", "ش", "ن"],
       "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
-      "notes": "The lām of the bare word-initial article assimilates to a following sun letter (Wright 1896 vol. I §14, p. 15). Only an undiacritized word: a written shadda carries the assimilation itself, and a vocalized word without one keeps the lām as written. AR_SUN_GEMINATE_* doubles the sun letter with this lect's own value of it."
+      "notes": "The lām of the bare word-initial article assimilates to a following sun letter (Wright 1896 vol. I §14, p. 15). Only an undiacritized word: a written shadda carries the assimilation itself, and a vocalized word without one keeps the lām as written. AR_SUN_GEMINATE_* doubles the sun letter with this lect's own value of it. Wright's list also has ل (الليل); the plain reading of ال+ل already gives the geminate ll, so ل has no AR_SUN_GEMINATE rule."
     },
     {
       "id": "AR_SUN_ARTICLE_EMPHATIC",
