@@ -78,10 +78,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `primary_sources` | `acw-SA` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 30 | 0.1340 | yes |
+| `primary_sources` | `acw-SA` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 30 | 0.1229 | yes |
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `acw-SA` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 1889 | 0.2877 | yes |
-| `arabic_tts` | `acw-SA` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0734 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `acw-SA` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0689 | no |
+| `arabic_tts` | `acw-SA` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0723 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `acw-SA` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0677 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

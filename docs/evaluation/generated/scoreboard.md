@@ -50,9 +50,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | acm-IQ | arabic_tts | 20 | 0.0728‡ | - | - | - | - | - | - | [0.0550, 0.0901] | 0.1500 | research | llm-corrected |
 | acm-IQ | gold20_arabic | 20 | 0.0719‡ | - | - | - | - | - | - | [0.0535, 0.0915] | 0.1500 | research | llm-corrected |
 | acm-IQ | primary_sources | 12† | 0.2907‡ | - | - | 0.2907 | 0.2907 | 0.2500 | 0.2500 | n too small | 0.2500 | research | expert-human |
-| acw-SA | arabic_tts | 20 | 0.0734‡ | - | - | - | - | - | - | [0.0518, 0.0988] | 0.1500 | research | llm-corrected |
-| acw-SA | gold20_arabic | 20 | 0.0689‡ | - | - | - | - | - | - | [0.0472, 0.0937] | 0.2000 | research | llm-corrected |
-| acw-SA | primary_sources | 30 | 0.1340 | - | - | 0.1256 | 0.1256 | 0.5333 | 0.5333 | [0.0844, 0.1882] | 0.5000 | research | expert-human |
+| acw-SA | arabic_tts | 20 | 0.0723‡ | - | - | - | - | - | - | [0.0506, 0.0973] | 0.1500 | research | llm-corrected |
+| acw-SA | gold20_arabic | 20 | 0.0677‡ | - | - | - | - | - | - | [0.0458, 0.0924] | 0.2000 | research | llm-corrected |
+| acw-SA | primary_sources | 30 | 0.1229 | - | - | 0.1144 | 0.1144 | 0.5667 | 0.5667 | [0.0733, 0.1755] | 0.5333 | research | expert-human |
 | acw-SA | wikipron | 1889 | 0.2877 | - | - | 0.2585 | 0.2507 | 0.1292 | 0.1345 | [0.2805, 0.2946] | 0.0757 | research | crowd-scraped |
 | acx-OM | arabic_tts | 20 | 0.1448‡ | - | - | - | - | - | - | [0.1185, 0.1706] | 0.0000 | research | llm-corrected |
 | acx-OM | gold20_arabic | 20 | 0.1432‡ | - | - | - | - | - | - | [0.1180, 0.1675] | 0.0000 | research | llm-corrected |
@@ -100,11 +100,11 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | apc-JO | arabic_tts | 20 | 0.0968‡ | - | - | - | - | - | - | [0.0719, 0.1203] | 0.1000 | research | llm-corrected |
 | apc-JO | gold20_arabic | 20 | 0.0995‡ | - | - | - | - | - | - | [0.0798, 0.1192] | 0.0500 | research | llm-corrected |
 | apc-JO | primary_sources | 13† | 0.2179‡ | - | - | 0.1833 | 0.1833 | 0.3077 | 0.3077 | n too small | 0.3077 | research | expert-human |
-| apc-JO | wikipron | 2513 | 0.3451 | - | - | 0.3117 | 0.3007 | 0.0871 | 0.0935 | [0.3383, 0.3519] | 0.0569 | research | crowd-scraped |
+| apc-JO | wikipron | 2513 | 0.3448 | - | - | 0.3114 | 0.3004 | 0.0871 | 0.0935 | [0.3379, 0.3516] | 0.0569 | research | crowd-scraped |
 | apc-LB | arabic_tts | 20 | 0.1028‡ | - | - | - | - | - | - | [0.0799, 0.1260] | 0.0500 | research | llm-corrected |
 | apc-LB | gold20_arabic | 20 | 0.1062‡ | - | - | - | - | - | - | [0.0794, 0.1338] | 0.0500 | research | llm-corrected |
-| apc-PS | arabic_tts | 20 | 0.1109‡ | - | - | - | - | - | - | [0.0920, 0.1289] | 0.0000 | research | llm-corrected |
-| apc-PS | gold20_arabic | 20 | 0.1121‡ | - | - | - | - | - | - | [0.0933, 0.1302] | 0.0000 | research | llm-corrected |
+| apc-PS | arabic_tts | 20 | 0.1094‡ | - | - | - | - | - | - | [0.0900, 0.1277] | 0.0000 | research | llm-corrected |
+| apc-PS | gold20_arabic | 20 | 0.1106‡ | - | - | - | - | - | - | [0.0909, 0.1297] | 0.0000 | research | llm-corrected |
 | apc-PS | primary_sources | 4† | 0.1667‡ | - | - | 0.1000 | 0.1000 | 0.7500 | 0.7500 | n too small | 0.2500 | research | expert-human |
 | apc-SY | arabic_tts | 20 | 0.0802‡ | - | - | - | - | - | - | [0.0690, 0.0906] | 0.0000 | research | llm-corrected |
 | apc-SY | gold20_arabic | 20 | 0.0775‡ | - | - | - | - | - | - | [0.0687, 0.0853] | 0.0000 | research | llm-corrected |
@@ -115,9 +115,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | apw | wikipron | 147 | 0.3076 | - | - | 0.3006 | 0.3006 | 0.2449 | 0.2449 | [0.2669, 0.3506] | 0.2449 | research | crowd-scraped |
 | ar | arabic_tts | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0563, 0.0858] | 0.0000 | research | llm-corrected |
 | ar | gold20_arabic | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0569, 0.0857] | 0.0000 | research | llm-corrected |
-| ar | ipadict | 857160 | 0.3774 | - | - | 0.3380 | 0.3334 | 0.0053 | 0.0059 | [0.3772, 0.3776] | 0.0030 | research | machine-generated |
-| ar | wikipron | 14268 | 0.3139 | - | 0.1656† (short vowels (harakat)) | 0.2539 | 0.2521 | 0.0763 | 0.0798 | [0.3115, 0.3161] | 0.0444 | research | crowd-scraped |
-| ar | wikipron_ar_diacritized | 14240 | 0.1721 | - | - | 0.1710 | 0.1710 | 0.3055 | 0.3055 | [0.1694, 0.1745] | 0.3051 | research | crowd-scraped (not CI-reproducible) |
+| ar | ipadict | 857160 | 0.3770 | - | - | 0.3375 | 0.3330 | 0.0053 | 0.0059 | [0.3768, 0.3772] | 0.0030 | research | machine-generated |
+| ar | wikipron | 14268 | 0.3142 | - | 0.1656† (short vowels (harakat)) | 0.2537 | 0.2519 | 0.0763 | 0.0798 | [0.3118, 0.3165] | 0.0444 | research | crowd-scraped |
+| ar | wikipron_ar_diacritized | 14240 | 0.1719 | - | - | 0.1701 | 0.1701 | 0.3082 | 0.3082 | [0.1692, 0.1743] | 0.3060 | research | crowd-scraped (not CI-reproducible) |
 | ar-IQ-x-qeltu | arabic_tts | 20 | 0.0529‡ | - | - | - | - | - | - | [0.0410, 0.0671] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | gold20_arabic | 20 | 0.0498‡ | - | - | - | - | - | - | [0.0375, 0.0625] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | primary_sources | 12† | 0.3417‡ | - | - | 0.3417 | 0.3417 | 0.2500 | 0.2500 | n too small | 0.2500 | research | expert-human |
@@ -145,15 +145,15 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ars-SA | primary_sources | 25 | 0.0891 | - | - | 0.0834 | 0.0834 | 0.6800 | 0.6800 | [0.0352, 0.1443] | 0.6400 | research | expert-human |
 | ars-SA-x-qassim | arabic_tts | 20 | 0.0925‡ | - | - | - | - | - | - | [0.0687, 0.1179] | 0.1000 | research | llm-corrected |
 | ars-SA-x-qassim | gold20_arabic | 20 | 0.0900‡ | - | - | - | - | - | - | [0.0637, 0.1163] | 0.1000 | research | llm-corrected |
-| ars-SA-x-qassim | primary_sources | 12† | 0.1327‡ | - | - | 0.1327 | 0.1327 | 0.5000 | 0.5000 | n too small | 0.5000 | research | expert-human |
+| ars-SA-x-qassim | primary_sources | 12† | 0.1119‡ | - | - | 0.1119 | 0.1119 | 0.5000 | 0.5000 | n too small | 0.5000 | research | expert-human |
 | ary-MA | arabic_tts | 20 | 0.1488‡ | - | - | - | - | - | - | [0.1178, 0.1809] | 0.0000 | research | llm-corrected |
 | ary-MA | gold20_arabic | 20 | 0.1498‡ | - | - | - | - | - | - | [0.1195, 0.1835] | 0.0000 | research | llm-corrected |
 | ary-MA | primary_sources | 5† | 0.1733‡ | - | - | 0.1000 | 0.1000 | 0.6000 | 0.6000 | n too small | 0.2000 | research | expert-human |
-| ary-MA | wikipron | 1833 | 0.3005 | - | - | 0.2185 | 0.2154 | 0.2226 | 0.2308 | [0.2934, 0.3082] | 0.1097 | research | crowd-scraped |
+| ary-MA | wikipron | 1833 | 0.3004 | - | - | 0.2185 | 0.2153 | 0.2226 | 0.2308 | [0.2934, 0.3081] | 0.1097 | research | crowd-scraped |
 | arz-EG | arabic_tts | 20 | 0.1039‡ | - | - | - | - | - | - | [0.0851, 0.1260] | 0.0000 | research | llm-corrected |
 | arz-EG | gold20_arabic | 20 | 0.1015‡ | - | - | - | - | - | - | [0.0822, 0.1229] | 0.0000 | research | llm-corrected |
 | arz-EG | primary_sources | 18† | 0.2267‡ | - | - | 0.1782 | 0.1782 | 0.3333 | 0.3333 | n too small | 0.1111 | research | expert-human |
-| arz-EG | wikipron | 590 | 0.3252 | - | - | 0.2930 | 0.2860 | 0.1559 | 0.1576 | [0.3099, 0.3413] | 0.1153 | research | crowd-scraped |
+| arz-EG | wikipron | 590 | 0.3248 | - | - | 0.2930 | 0.2860 | 0.1559 | 0.1576 | [0.3095, 0.3407] | 0.1153 | research | crowd-scraped |
 | as | vox_communis | 5328 | 0.2451‡ | - | - | 0.2447 | 0.2447 | 0.2992 | 0.2992 | [0.2383, 0.2515] | 0.2988 | production | epitran-derived |
 | as | wikipron | 2981 | 0.0915 | - | - | 0.0859 | 0.0858 | 0.6458 | 0.6461 | [0.0865, 0.0967] | 0.6327 | production | crowd-scraped |
 | ast | spain_romance_tts | 20 | 0.0334‡ | - | - | - | - | - | - | [0.0199, 0.0473] | 0.4000 | research | llm-corrected |
