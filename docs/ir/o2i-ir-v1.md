@@ -1308,7 +1308,7 @@ The spec's own rules come first in the list. A plugin fragment adds rules after 
 
 #### 3.10.2 Dialect profiles
 
-`apply_transform` runs on the joined sentence after empty words drop, and only when the caller passes `dialect_profile`. `G2P` passes the spelling `" ".join(w.surface for w in words)`, with every word kept, and no allophone weights. A profile is a compile option. The compiler writes it into the IR as a dialect program, and the interpreter runs it at S13. So the dialect output is part of the IR and of its revision.
+`apply_transform` runs on the joined sentence after empty words drop, and only when the caller passes `dialect_profile`. `G2P` passes the spelling `" ".join(w.surface for w in words)`, with every word kept, and no allophone weights. A profile is a compile option. The compiler writes it into the IR as a dialect program, and the interpreter runs it at S13. So the dialect output is part of the IR and of its revision. A profile can name base allophone rules in `drop_allophone_rules`: the compiler builds the IR from a copy of the base spec without these rules, and an id that names no base rule raises `ValueError`.
 
 A dialect program is an ordered list of steps. Each step has a gate (primitive 13) and an action (primitives 2, 14, 15 or 16). The compiler emits the steps in the order of `apply_transform`:
 
