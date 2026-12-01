@@ -613,9 +613,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT | portuguese_unified | 105553 | 0.1859 | 0.9906 | - | 0.1770 | 0.1746 | 0.2160 | 0.2198 | [0.1849, 0.1867] | 0.1993 | research | lexicon-derived |
 | pt-PT | portuguese_unified_corrected | 105534 | 0.1858‡ | 0.9913 | - | 0.1769 | 0.1745 | 0.2160 | 0.2199 | [0.1849, 0.1866] | 0.1993 | research | lexicon-derived |
 | pt-PT | wikipron | 56979 | 0.0568 | - | - | 0.0480 | 0.0454 | 0.6936 | 0.7061 | [0.0560, 0.0576] | 0.6579 | research | crowd-scraped |
-| pt-PT-x-acores | clup_dialect | 2† | 0.3066‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-acores | ep_dialects | 29 | 0.0974 | - | - | - | - | - | - | [0.0720, 0.1254] | 0.1724 | research | expert-human |
-| pt-PT-x-acores | portuguese_tts | 20 | 0.1057‡ | - | - | - | - | - | - | [0.0802, 0.1322] | 0.0000 | research | llm-corrected |
+| pt-PT-x-acores | clup_dialect | 2† | 0.3071‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-acores | ep_dialects | 29 | 0.1021 | - | - | - | - | - | - | [0.0773, 0.1297] | 0.1379 | research | expert-human |
+| pt-PT-x-acores | portuguese_tts | 20 | 0.1077‡ | - | - | - | - | - | - | [0.0819, 0.1335] | 0.0000 | research | llm-corrected |
 | pt-PT-x-alentejo | clup_dialect | 1† | 0.2494‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-alentejo | ep_dialects | 30 | 0.2165 | - | - | - | - | - | - | [0.1645, 0.2810] | 0.0333 | research | expert-human |
 | pt-PT-x-alentejo | portuguese_tts | 20 | 0.1220‡ | - | - | - | - | - | - | [0.0890, 0.1578] | 0.1000 | research | llm-corrected |

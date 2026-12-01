@@ -1320,7 +1320,7 @@ class TestAzoreanPortuguese:
         """São Miguel-class stressed open /u/ → [y] is a declared rule."""
         ids = [r.id for r in self.spec.allophone_rules]
         assert "ACO_STRESSED_U_FRONTING" in ids
-        assert "ACO_U_KEEP_BEFORE_CODA" in ids
+        assert "ACO_U_KEEP_BEFORE_CODA" not in ids
 
     def test_ou_preserved_grapheme(self) -> None:
         """⟨ou⟩ → [ow] — the falling diphthong is preserved."""
