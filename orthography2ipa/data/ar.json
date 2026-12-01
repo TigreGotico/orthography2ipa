@@ -131,15 +131,15 @@
   "allophones": {},
   "sources": [
     {
-      "id": "wikipedia_arabic_alphabet_hamza",
-      "author": "Wikipedia contributors",
-      "year": 2026,
-      "title": "Arabic alphabet, section Hamza forms (revision 1386701763)",
-      "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/w/index.php?title=Arabic_alphabet&oldid=1386701763",
-      "pages": null,
-      "notes": "Hamza seats أ ؤ ئ. Quote: 'The hamza /ʔ/ (glottal stop) can be written either alone, as if it were a letter, or with a carrier, when it becomes a diacritic.' The seat letter adds no vowel: أْ (hamza + sukūn) is /ʔ/ (تَأْثِير /taʔθiːr/), and a final أ with no vowel mark is /ʔ/ (نَبَأ /nabaʔ/).",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Arabic_alphabet"
+      "id": "wright1896_hamza",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "16-17",
+      "notes": "Hamza seats أ ؤ ئ. §15, p. 16: 'Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark ء hèmza'; the examples include رَأْس, where the seat with sukūn is the bare consonant. §16, p. 17: 'ى and و take hèmza, when they stand in place of an elif hèmzatum'. So the seat letter is the consonant /ʔ/ and adds no vowel: أْ is /ʔ/ (تَأْثِير /taʔθiːr/). The word-final أ with no vowel mark read as /ʔ/ (نَبَأ /nabaʔ/) is the pausal reading; vol. I (§§1-17) does not state the pause rule.",
+      "wikipedia_url": null
     },
     {
       "id": "watson2002",
@@ -372,6 +372,7 @@
     ]
   },
   "word_exceptions": {
+    "أ": "ʔa",
     "هذا": "haːðaː",
     "هَذَا": "haːðaː",
     "هٰذَا": "haːðaː",
