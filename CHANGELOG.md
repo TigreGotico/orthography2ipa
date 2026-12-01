@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.141.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a2) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a1...7.141.1a2)
+
+**Merged pull requests:**
+
+- docs: a fragment syllable table replaces the spec table [\#2889](https://github.com/TigreGotico/orthography2ipa/pull/2889) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.141.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.0a1...7.141.1a1)
@@ -276,10 +284,6 @@
 ## [7.135.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.135.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.135.0a1...7.135.1a1)
-
-**Merged pull requests:**
-
-- fix\(pt\): read the French loan maillot as maiô [\#2740](https://github.com/TigreGotico/orthography2ipa/pull/2740) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.135.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.135.0a1) (2026-11-27)
 
