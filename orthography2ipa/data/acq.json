@@ -1,5 +1,107 @@
 {
  "code": "acq",
+ "allophone_rules": [
+  {
+   "id": "AR_SUN_GEMINATE_THA",
+   "phonemes": [
+    "t"
+   ],
+   "append": "t",
+   "grapheme": [
+    "ث"
+   ],
+   "preceded_by_grapheme": [
+    "ال"
+   ],
+   "preceded_by_2": "word_boundary",
+   "word_contains_grapheme_not": [
+    "ً",
+    "ٌ",
+    "ٍ",
+    "َ",
+    "ُ",
+    "ِ",
+    "ّ",
+    "ْ"
+   ],
+   "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_THA in ar."
+  },
+  {
+   "id": "AR_SUN_GEMINATE_DHAL",
+   "phonemes": [
+    "d"
+   ],
+   "append": "d",
+   "grapheme": [
+    "ذ"
+   ],
+   "preceded_by_grapheme": [
+    "ال"
+   ],
+   "preceded_by_2": "word_boundary",
+   "word_contains_grapheme_not": [
+    "ً",
+    "ٌ",
+    "ٍ",
+    "َ",
+    "ُ",
+    "ِ",
+    "ّ",
+    "ْ"
+   ],
+   "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DHAL in ar."
+  },
+  {
+   "id": "AR_SUN_GEMINATE_DAD",
+   "phonemes": [
+    "dˤ"
+   ],
+   "append": "dˤ",
+   "grapheme": [
+    "ض"
+   ],
+   "preceded_by_grapheme": [
+    "ال"
+   ],
+   "preceded_by_2": "word_boundary",
+   "word_contains_grapheme_not": [
+    "ً",
+    "ٌ",
+    "ٍ",
+    "َ",
+    "ُ",
+    "ِ",
+    "ّ",
+    "ْ"
+   ],
+   "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
+  },
+  {
+   "id": "AR_SUN_GEMINATE_ZAH",
+   "phonemes": [
+    "dˤ"
+   ],
+   "append": "dˤ",
+   "grapheme": [
+    "ظ"
+   ],
+   "preceded_by_grapheme": [
+    "ال"
+   ],
+   "preceded_by_2": "word_boundary",
+   "word_contains_grapheme_not": [
+    "ً",
+    "ٌ",
+    "ٍ",
+    "َ",
+    "ُ",
+    "ِ",
+    "ّ",
+    "ْ"
+   ],
+   "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
+  }
+ ],
  "name": "Ta'izzi-Adeni Arabic",
  "script": "Zyyy",
  "quality": "research",

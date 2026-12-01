@@ -163,13 +163,12 @@ What blocks the change is inheritance. `ar` is the grapheme base of the whole di
 
 ## Weak points
 
-The engine works one word at a time, and three Arabic processes need more than that.
+The engine works one word at a time, and two Arabic processes need more than that.
 
 - A word-final ة that carries no written vowel reads as the pausal /a/. In an iḍāfa it should be /at/, and only the following word shows that.
 - Pausal dropping of the case vowels needs to know where the utterance ends.
-- Sun-letter assimilation on undiacritized text needs a morphological split of the attached article, which the grapheme table cannot make.
 
-The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
+On undiacritized text, the word-initial article ال assimilates to a following sun letter by the letter class alone (Wright 1896 vol. I §14): الشمس begins aʃʃ-. A word that begins with ال but has no article, such as الذي or a form VIII verb like التزام, is a word exception. The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
 
 The rules and this page cite Wright (1896) for the matres lectionis, the jazma and hamzat al-waṣl. The `sources` list of `ar.json` does not include that grammar, so the generated [Sources](#sources) list below leaves it out.
 
@@ -212,9 +211,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3139 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3126 | yes |
 | `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1721 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3774 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3781 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
 <!-- atlas:datasets end -->
@@ -502,13 +501,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (25): ⟨الله⟩ [ɑɫɫɑːh], ⟨اللَّه⟩ [ɑɫɫɑːh], ⟨اللَّهَ⟩ [ɑɫɫɑːha], ⟨اللَّهُ⟩ [ɑɫɫɑːhu], ⟨اللَّهِ⟩ [ɑɫɫɑːhi], ⟨اللّٰه⟩ [ɑɫɫɑːh], ⟨ذلك⟩ [ðaːlika], ⟨ذَلِك⟩ [ðaːlik], ⟨ذَلِكَ⟩ [ðaːlika], ⟨لكن⟩ [laːkin], ⟨لكنّ⟩ [laːkinna], ⟨لَكِن⟩ [laːkin], ⟨لَكِنَّ⟩ [laːkinna], ⟨لَكِنْ⟩ [laːkin], ⟨هذا⟩ [haːðaː], ⟨هذه⟩ [haːðihi], ⟨هذي⟩ [haːðiː], ⟨هَذَا⟩ [haːðaː], ⟨هَذِه⟩ [haːðih], ⟨هَذِهِ⟩ [haːðihi], ⟨هَذِي⟩ [haːðiː], ⟨هٰذَا⟩ [haːðaː], ⟨والله⟩ [waɫɫɑːh], ⟨وَالله⟩ [waɫɫɑːh], ⟨وَاللَّه⟩ [waɫɫɑːh].
+Whole-word exceptions (65): ⟨التاع⟩ [iltaːʕa], ⟨التباس⟩ [iltibaːs], ⟨التبس⟩ [iltabasa], ⟨التجأ⟩ [iltadʒaʔa], ⟨التجاء⟩ [iltidʒaːʔ], ⟨التحاق⟩ [iltiħaːq], ⟨التحام⟩ [iltiħaːm], ⟨التحف⟩ [iltaħafa], ⟨التحق⟩ [iltaħaqa], ⟨التحم⟩ [iltaħama], ⟨التذ⟩ [iltaðða], ⟨التزام⟩ [iltizaːm], ⟨التزامات⟩ [iltizaːmaːt], ⟨التزم⟩ [iltazama], ⟨التصاق⟩ [iltisˤaːq], ⟨التصق⟩ [iltasˤaqa], ⟨التف⟩ [iltaffa], ⟨التفات⟩ [iltifaːt], ⟨التفاتة⟩ [iltifaːta], ⟨التفاف⟩ [iltifaːf], ⟨التفت⟩ [iltafata], ⟨التقاء⟩ [iltiqaːʔ], ⟨التقاط⟩ [iltiqaːtˤ], ⟨التقام⟩ [iltiqaːm], ⟨التقط⟩ [iltaqatˤa], ⟨التقم⟩ [iltaqama], ⟨التقى⟩ [iltaqaː], ⟨التماس⟩ [iltimaːs], ⟨التهاب⟩ [iltihaːb], ⟨التهب⟩ [iltahaba], and 35 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 21 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 36 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -525,6 +524,21 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Wright 1896 |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DHAL` | insert [ð] after /ð/, spelled ⟨ذ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_RA` | insert [r] after /r/, spelled ⟨ر⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAY` | insert [z] after /z/, spelled ⟨ز⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SIN` | insert [s] after /s/, spelled ⟨س⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SHIN` | insert [ʃ] after /ʃ/, spelled ⟨ش⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SAD` | insert [sˤ] after /sˤ/, spelled ⟨ص⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAD` | insert [dˤ] after /dˤ/, spelled ⟨ض⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAH` | insert [ðˤ] after /ðˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |

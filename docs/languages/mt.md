@@ -139,7 +139,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 21 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 36 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -156,6 +156,21 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
+| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_THA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DHAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_RA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_ZAY` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SHIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_TAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_ZAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_NUN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |

@@ -1,5 +1,172 @@
 {
   "code": "mt",
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TA",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAL",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_RA",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAY",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SIN",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SHIN",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SAD",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TAH",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_NUN",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "grapheme": [
+        "ال"
+      ],
+      "notes": "Maltese writes no ال, so the inherited Arabic sun-letter rule keeps its input and adds no segment to the inventory."
+    }
+  ],
   "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Maltese",
   "script": "Latin",
