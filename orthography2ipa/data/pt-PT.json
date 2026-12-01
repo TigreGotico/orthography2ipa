@@ -504,6 +504,7 @@
       "grapheme": [
         "e"
       ],
+      "word_initial": false,
       "stress": "pretonic",
       "followed_by_phoneme": [
         "a",
@@ -514,10 +515,6 @@
         "ɔ",
         "u",
         "ɐ̃",
-        "ẽ",
-        "ĩ",
-        "õ",
-        "ũ",
         "ẽ",
         "ĩ",
         "õ",
@@ -534,6 +531,7 @@
       "grapheme": [
         "e"
       ],
+      "word_initial": false,
       "stress": "pretonic",
       "followed_by_phoneme": [
         "ɨ"

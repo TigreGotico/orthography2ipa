@@ -39,7 +39,7 @@ def _first_slot(word: str, lang: str = "pt-PT") -> list:
 
 @pytest.mark.parametrize("word, ipa", [
     ("obter", "ɔbˈteɾ"), ("ovelha", "ɔˈveʎɐ"), ("opinião", "ɔpiniˈɐ̃w̃"),
-    ("obrigado", "ɔbɾiˈɡadu"), ("oceano", "ɔsɨˈɐnu"), ("ocidental", "ɔsidẽˈtaɫ"),
+    ("obrigado", "ɔbɾiˈɡadu"), ("oceano", "ɔˈsjɐnu"), ("ocidental", "ɔsidẽˈtaɫ"),
     ("omitir", "ɔmiˈtiɾ"), ("oração", "ɔɾɐˈsɐ̃w̃"), ("objecto", "ɔbˈʒɛktu"),
 ])
 def test_unstressed_initial_o_is_open(word, ipa):
@@ -117,7 +117,7 @@ def test_second_element_of_a_compound_takes_the_open_vowel():
 
 
 def test_sentence():
-    assert G2P("pt-PT").transcribe("obter a opinião do oceano") == "ɔbˈteɾ ɐ ɔpiniˈɐ̃w̃ du ɔsɨˈɐnu"
+    assert G2P("pt-PT").transcribe("obter a opinião do oceano") == "ɔbˈteɾ ɐ ɔpiniˈɐ̃w̃ du ɔˈsjɐnu"
 
 
 def test_word_initial_value_of_the_o_row_is_unchanged():
