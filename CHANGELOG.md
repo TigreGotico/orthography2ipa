@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.142.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.142.2a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.142.1a1...7.142.2a1)
+
+**Merged pull requests:**
+
+- fix: split a deverbal i suffix from the stem vowel in pt written syllables [\#2896](https://github.com/TigreGotico/orthography2ipa/pull/2896) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.142.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.142.1a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.142.0a1...7.142.1a1)
