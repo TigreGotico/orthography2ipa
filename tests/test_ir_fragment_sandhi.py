@@ -109,7 +109,7 @@ def test_a_word_inside_a_sentence_keeps_its_ending_until_a_pause():
     assert engine.transcribe("قَلَمٌ، كِتَابٌ.") == "ˈqalam kiˈtaːb"
 
 
-@pytest.mark.parametrize("code", ["pt-PT", "en-GB", "ar", "ko"])
+@pytest.mark.parametrize("code", ["pt-PT", "en-GB", "fa", "ko"])
 def test_no_fragment_leaves_the_ir_byte_identical(code):
     plain = layout.encode(build_ir(code))
     empty = layout.encode(build_ir(code, fragments=({"ir_version": 1},)))

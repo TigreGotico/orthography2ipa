@@ -567,6 +567,8 @@ class LanguageSpecModel(_Strict):
 
     # ─── extended structures ────────────────────────────────────────
     sandhi_rules: Optional[List[SandhiRuleModel]] = None
+    # Ids of inherited sandhi rules that this spec and its children do not apply.
+    drop_sandhi: Optional[List[str]] = None
     allophone_rules: Optional[List[AllophoneRuleModel]] = None
     allophone_passes: int = Field(default=1, ge=1, le=4)
     # ``false`` takes no block: the spec opts out of the inherited one.
