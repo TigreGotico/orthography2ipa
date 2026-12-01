@@ -269,21 +269,21 @@ The spec applies 15 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `FO_SHORTEN_00` | /ɛaː/ → [a], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_01` | /aː/ → [a], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_02` | /ɔaː/ → [ɔ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_03` | /eː/ → [ɛ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_04` | /iː/ → [ɪ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_05` | /ʊiː/ → [ʊj], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_06` | /oː/ → [ɔ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_07` | /ɔuː/ → [œ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_08` | /uː/ → [ʊ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_09` | /ʉuː/ → [ʏ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_10` | /øː/ → [œ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_11` | /aiː/ → [ai], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_12` | /ɛiː/ → [ɛi], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_13` | /ɔiː/ → [ɔi], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_14` | /ɛuː/ → [ɛu], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_00` | /ɛaː/ → [a], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_01` | /aː/ → [a], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_02` | /ɔaː/ → [ɔ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_03` | /eː/ → [ɛ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_04` | /iː/ → [ɪ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_05` | /ʊiː/ → [ʊj], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_06` | /oː/ → [ɔ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_07` | /ɔuː/ → [œ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_08` | /uː/ → [ʊ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_09` | /ʉuː/ → [ʏ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_10` | /øː/ → [œ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_11` | /aiː/ → [ai], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_12` | /ɛiː/ → [ɛi], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_13` | /ɔiː/ → [ɔi], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_14` | /ɛuː/ → [ɛu], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="Føroyar|orðabók|maður|dagur|hugur|eyga|ráða|degi|eg|felag|hvat|tjørn|nevnd|hjól|hjálpa|eystur|langur|vakrir|fáa|seinni|horn|geykur|keisari|kirkja|nógv|kúgv|studentur" -->

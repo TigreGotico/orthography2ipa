@@ -185,7 +185,7 @@ The spec applies 54 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `PA_DH_INITIAL_ɡ˩_0` | /ɡ˩ə/ → [k˩ə], word-initially | - | [Kanwal 2015](#src-kanwal_ritchart2015), [Evans 2018](#src-evans2018), Yeh & Kulkarni 2018 |
+| `PA_DH_INITIAL_ɡ˩_0` | /ɡ˩ə/ → [k˩ə], word-initially | - | [Kanwal 2015](#src-kanwal_ritchart2015), [Evans 2018](#src-evans2018), Bhatia 1975 |
 | `PA_DH_INITIAL_ɡ˩_1` | /ɡ˩/ → [k˩], word-initially | - | - |
 | `PA_DH_INITIAL_dʒ˩_0` | /dʒ˩ə/ → [tʃ˩ə], word-initially | - | - |
 | `PA_DH_INITIAL_dʒ˩_1` | /dʒ˩/ → [tʃ˩], word-initially | - | - |

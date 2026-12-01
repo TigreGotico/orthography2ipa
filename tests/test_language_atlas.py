@@ -187,6 +187,14 @@ def test_citation_links_a_matching_source():
     assert "Smith 1987" in cited
 
 
+def test_citation_keeps_every_author_of_a_list():
+    spec = orthography2ipa.get("mwl")
+    note = "Abdel-Massih, Abdel-Malek & Badawi (1979) and Hualde, Lujanbio and Zubiri 2010."
+    cited = atlas_gen._citations(spec, note)
+    assert cited == ("Abdel-Massih, Abdel-Malek & Badawi 1979, "
+                     "Hualde, Lujanbio and Zubiri 2010")
+
+
 @pytest.mark.parametrize("segment, base", [
     ("ç", "ç"), ("ẽ", "e"), ("s̺", "s"), ("tʃ", "tʃ"), ("t͡ʃ", "tʃ"),
     ("dˤ", "d"), ("aː", "a"),

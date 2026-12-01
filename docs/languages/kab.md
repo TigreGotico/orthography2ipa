@@ -290,16 +290,16 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `KAB_BLOCK_SPIRANT_B_AFTER_M` | /b/ → [b], after [m] | ⟨'basket'⟩ [zəmbil] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_D_AFTER_N` | /d/ → [d], after [n] | ⟨'where'⟩ [anda] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_T_AFTER_N` | /t/ → [t], after [n] | ⟨'⟩ [anta] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_T_AFTER_L_FINAL` | /t/ → [t], word-finally, after [l] | ⟨'egg'⟩ [θaməllalt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N` | /dˤ/ → [dˤ], after [n] | - | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
+| `KAB_BLOCK_SPIRANT_B_AFTER_M` | /b/ → [b], after [m] | ⟨'basket'⟩ [zəmbil] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_D_AFTER_N` | /d/ → [d], after [n] | ⟨'where'⟩ [anda] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_T_AFTER_N` | /t/ → [t], after [n] | ⟨'⟩ [anta] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_T_AFTER_L_FINAL` | /t/ → [t], word-finally, after [l] | ⟨'egg'⟩ [θaməllalt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N` | /dˤ/ → [dˤ], after [n] | - | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_BLOCK_SPIRANT_D_AFTER_L` | /d/ → [d], after [l] | ⟨'open'⟩ [ldi] | - |
-| `KAB_BLOCK_SPIRANT_T_AFTER_M` | /t/ → [t], after [m] | ⟨tasemmumt⟩ [tasemmumt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_D_AFTER_M` | /d/ → [d], after [m] | ⟨'pond'⟩ [θamda] | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_K_AFTER_CONSONANT` | /k/ → [k], after [b] [d] [dˤ] [f] [ɡ] [ɣ] [h] [ħ] and 53 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
-| `KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT` | /ɡ/ → [ɡ], after [b] [d] [dˤ] [f] [ɡ] [ɣ] [h] [ħ] and 52 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
+| `KAB_BLOCK_SPIRANT_T_AFTER_M` | /t/ → [t], after [m] | ⟨tasemmumt⟩ [tasemmumt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_D_AFTER_M` | /d/ → [d], after [m] | ⟨'pond'⟩ [θamda] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_K_AFTER_CONSONANT` | /k/ → [k], after [b] [d] [dˤ] [f] [ɡ] [ɣ] [h] [ħ] and 53 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT` | /ɡ/ → [ɡ], after [b] [d] [dˤ] [f] [ɡ] [ɣ] [h] [ħ] and 52 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_SPIRANT_K` | /k/ → [ç] | - | [Kossmann 1997](#src-kossmann_stroomer1997), [Karaoui 2024](#src-karaoui2024_fricatives) |
 | `KAB_SPIRANT_B` | /b/ → [β] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_SPIRANT_D` | /d/ → [ð] | ⟨'mountain'⟩ [aðrar] | [Kossmann 1997](#src-kossmann_stroomer1997) |
@@ -313,7 +313,7 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_A_DEFAULT` | /a/ → [æ] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_I_CLOSED` | /i/ → [ɪ], before a consonant cluster | - | - |
 | `KAB_U_CLOSED` | /u/ → [ʊ], before a consonant cluster | - | - |
-| `KAB_N_VELAR_ASSIM` | /n/ → [ŋ], before [k] [ɡ] [kː] [ɡː] [q] [qː] [χ] [ɣ] and 2 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022), Quellec & Tifrit 2022 |
+| `KAB_N_VELAR_ASSIM` | /n/ → [ŋ], before [k] [ɡ] [kː] [ɡː] [q] [qː] [χ] [ɣ] and 2 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_N_LABIAL_ASSIM` | /n/ → [m], before [b] [bː] [p] [f] [m] [mː] | - | - |
 | `KAB_N_PALATAL_ASSIM` | /n/ → [ɲ], before [j] [jː] | - | - |
 <!-- atlas:rules end -->
