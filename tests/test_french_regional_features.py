@@ -240,6 +240,17 @@ def test_the_midi_verbal_ent_is_the_final_schwa(text, expected):
     assert _say(text, MIDI) == expected
 
 
+@pytest.mark.xfail(strict=True, reason="#2923: FR_MIDI_FINAL_SCHWA gives elle a schwa")
+@pytest.mark.parametrize("text, expected", [
+    # Eychenne (2006: 186, fn. 14): "le pronom elle est toujours réalisé
+    # [ɛl] devant consonne (29 occurrences au total)".
+    ("elle mange", "ɛl manʒə"),
+    ("elles mangent", "ɛl manʒə"),
+])
+def test_the_midi_pronoun_elle_has_no_schwa_before_a_consonant(text, expected):
+    assert _say(text, MIDI) == expected
+
+
 def test_the_midi_spec_is_a_variant_of_fr_fr():
     spec = o2i.get(MIDI)
     assert spec.parent == "fr-FR"
