@@ -88,7 +88,7 @@ These names are public and importable, but no downstream repository uses them. T
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
 | `inventory` | `emission_inventory`, `dead_allophone_rules`, `STRESS_MARKS` |
 | `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `ancestry_similarity`, `geographic_distance`, `full_distance`, `pairwise_distances`, `feature_vector`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
-| `script_distance` | `ScriptFeatures`, `SCRIPT_REGISTRY`, `script_distance`, `script_distance_by_name` |
+| `script_distance` | Deprecated: use `linguatag.script_distance` and `linguatag.script_distance_by_name`. `ScriptFeatures` and `SCRIPT_REGISTRY` are a data copy of `linguatag.script_features` and go away after the consumers move to linguatag |
 | `transforms` | `apply_transform`, `debias_lisbon`, `available_profiles`, `DIALECT_PROFILES`, `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `load_clup_profile` |
 | `revision` | `spec_revision`, `lexicon_revision`: the format is covered by the commitment, see below |
 | `sentence`, `features` | `SentenceLattice`, `SentenceRescorer`, `SentenceRescoreContext`, `WordSlot`, `Position`, `WordFeatures`, `GraphemeFeatures`: covered by the commitment, see below |
