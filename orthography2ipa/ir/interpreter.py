@@ -154,6 +154,9 @@ class Interpreter:
         self._fold = frozenset(maps.get("fold", ()))
         self._presentation = {chr(cp): out for cp, out in maps.get("presentation", ())}
         self._rewrites = ir.get("rewrites", ())
+        respell = ir.get("respell", {})
+        self._respell_words = dict(respell.get("words", ()))
+        self._respell_rewrite = respell.get("rewrite", ())
         self._inherent = ir.get("inherent")
         self._nuclei = dict(ir.get("consonant_nuclei", ()))
         self._tone = ir.get("tone")
@@ -259,6 +262,21 @@ class Interpreter:
         for rw in self._rewrites:
             text = self._sub(rw["pattern"], rw["template"], [ord(c) for c in text])
         return text
+
+    def respell(self, word: str) -> str:
+        """3.2.1: the spelling that the rules read for *word*. A ``words`` hit on
+        the casefolded NFC word wins; else every ``rewrite`` row runs on it in
+        order. Without a change, *word* keeps its case."""
+        if not (self._respell_words or self._respell_rewrite):
+            return word
+        key = self.nfc(self.casefold(word))
+        spelled = self._respell_words.get(key)
+        if spelled is not None:
+            return spelled
+        spelled = key
+        for rule in self._respell_rewrite:
+            spelled = self._sub(rule["pattern"], rule["template"], [ord(c) for c in spelled])
+        return word if spelled == key else spelled
 
     def nfc(self, text: str) -> str:
         """NFC by table: full decomposition, canonical order, composition."""
@@ -2673,7 +2691,9 @@ class Interpreter:
         words = self.words(runs, lexicon)
         if not words:
             return Result("")
-        results = [self.transcribe_word(w.surface, width, lexicon, w.forced, w.key) for w in words]
+        results = [self.transcribe_word(w.surface if w.forced is not None else self.respell(w.surface),
+                                        width, lexicon, w.forced, w.key and self.respell(w.key))
+                   for w in words]
         ipa_words = [r.ipa for r in results]
         if self.stress is not None and self.stress["compound_last"]:
             ipa_words = self._mark_compounds(words, ipa_words)
@@ -2693,9 +2713,9 @@ class Interpreter:
         ipa = ipa.replace("‿ ", "‿")
         if ipa:
             ipa = self.nfc(ipa)
-        return Result(ipa, tuple(WordResult(r.word, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
+        return Result(ipa, tuple(WordResult(w.surface, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
                                             r.override)
-                                 for r, iw in zip(results, ipa_words)))
+                                 for w, r, iw in zip(words, results, ipa_words)))
 
     def transcribe(self, text: str, *, width: int = 1, lexicon=None) -> str:
         return self.transcribe_runs([(text, None)], width=width, lexicon=lexicon).ipa

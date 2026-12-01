@@ -28,7 +28,7 @@ local M = {}
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
 M.SEMANTICS = {
-  codepoint_map = 1, contact = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
+  codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
   allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, rewrite = 1, endings = 1, inherent = 1,
@@ -349,6 +349,7 @@ local LAYOUT = Ob{
   phonemes = SSET,
   contact = Lt(Ob{donor = S_, donor_revision = S_, chars = SSET, words = Lt(Lt(S_)),
                   rewrite = Lt(Ob{pattern = PAT, template = TPL}), map = Lt(Lt(S_))}),
+  respell = Ob{words = Lt(Lt(S_)), rewrite = Lt(Ob{pattern = PAT, template = TPL})},
 }
 
 local SLOT_ARGS = {
@@ -715,6 +716,10 @@ function M.new(doc, donors)
   self.word = ir.word
   self._exceptions = {}
   for _, p in ipairs(self.word.exceptions) do self._exceptions[p[1]] = p[2] end
+  local respell = ir.respell or {}
+  self._respell_words = {}
+  for _, p in ipairs(respell.words or {}) do self._respell_words[p[1]] = p[2] end
+  self._respell_rewrite = respell.rewrite or {}
   self._fragment_words = {}
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
@@ -3636,6 +3641,22 @@ function P:_sub(node, template, s)
   return from_cps(psub(node, tpl, s, strings))
 end
 
+-- 3.2.1: the spelling that the rules read for word. A words hit on the
+-- casefolded NFC word wins; else every rewrite row runs on it in order.
+-- Without a change, word keeps its case.
+function P:respell(word)
+  if next(self._respell_words) == nil and #self._respell_rewrite == 0 then return word end
+  local key = self:nfc(self:casefold(word))
+  local spelled = self._respell_words[key]
+  if spelled ~= nil then return spelled end
+  spelled = key
+  for _, rule in ipairs(self._respell_rewrite) do
+    spelled = self:_sub(rule.pattern, rule.template, to_cps(spelled))
+  end
+  if spelled == key then return word end
+  return spelled
+end
+
 function P:transcribe(text, width)
   width = width or 1
   local prepared = self:prepare(text)
@@ -3644,7 +3665,7 @@ function P:transcribe(text, width)
   if #words == 0 then return "" end
   words[#words].pausal = true
   local ipa_words = {}
-  for k, w in ipairs(words) do ipa_words[k] = self:transcribe_word(w.surface, width) end
+  for k, w in ipairs(words) do ipa_words[k] = self:transcribe_word(self:respell(w.surface), width) end
   if self.stress ~= nil and T(self.stress.compound_last) then
     ipa_words = self:_mark_compounds(words, ipa_words)
   end

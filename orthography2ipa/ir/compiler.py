@@ -792,6 +792,9 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     syllable = merge_syllable_fragments([*spec_tables, *fragments], registry.resolve(code))
     if syllable:
         ir["syllable"] = _apply_syllable_fragment(dict(ir.get("syllable", {})), syllable, ir["chars"])
+    respell = merge_respell_fragments(fragments, registry.resolve(code))
+    if respell:
+        ir["respell"] = respell
     ir["phonemes"] = ir_phonemes(ir)
     contact = [entry for entry, _ in contact_entries(fragments, registry.resolve(code), ir, data_ref)]
     if contact:
@@ -870,13 +873,63 @@ def contact_entries(fragments: Sequence[dict], code: str, ir: dict,
     return out
 
 
+_RESPELL_ROW_KEYS = {"pattern", "template", "source"}
+
+
+def merge_respell_fragments(fragments: Sequence[dict], code: str) -> dict:
+    """The IR ``respell`` part of the *fragments* in scope for the resolved *code*
+    (docs/ir/o2i-ir-v1.md, 3.2.1): one ``words`` table, where a later fragment wins
+    on a duplicate key, and the ``rewrite`` rows in fragment order. Every fragment
+    is checked, in scope or not. The ``source`` of a row is not kept.
+
+    Raises:
+        ValueError: an unknown key, a ``words`` key that is not lowercase NFC, a
+            value that is empty or holds whitespace, or a rewrite the IR cannot compile.
+    """
+    from orthography2ipa.ir.compile_patterns import compile_pattern, compile_template
+
+    words: Dict[str, str] = {}
+    rewrite: List[dict] = []
+    for fragment in fragments:
+        part = fragment.get("respell", {})
+        if not isinstance(part, dict):
+            raise ValueError("fragment respell: an object is required")
+        unknown = sorted(set(part) - {"words", "rewrite"})
+        if unknown:
+            raise ValueError(f"fragment respell key {unknown[0]!r} is not supported")
+        for key, value in part.get("words", {}).items():
+            if not isinstance(key, str) or not isinstance(value, str):
+                raise ValueError(f"fragment respell word {key!r}: the key and the value must be strings")
+            if key != unicodedata.normalize("NFC", key).lower():
+                raise ValueError(f"fragment respell word {key!r}: a key must be lowercase NFC")
+            if not value or any(c.isspace() for c in value):
+                raise ValueError(f"fragment respell word {key!r}: a value must be one word")
+        rows = []
+        for row in part.get("rewrite", ()):
+            if not isinstance(row, dict) or sorted(set(row) - _RESPELL_ROW_KEYS) or "pattern" not in row \
+                    or "template" not in row:
+                raise ValueError(f"fragment respell rewrite {row!r}: 'pattern' and 'template' are required, "
+                                 f"and 'source' is the only other key")
+            rows.append({"pattern": compile_pattern(row["pattern"]), "template": compile_template(row["template"])})
+        if not in_scope(fragment, code):
+            continue
+        words.update(part.get("words", {}))
+        rewrite += rows
+    out: dict = {}
+    if words:
+        out["words"] = sorted(words.items())
+    if rewrite:
+        out["rewrite"] = rewrite
+    return out
+
+
 def fragment_digest(fragment: dict) -> str:
     """sha256 of the canonical JSON of *fragment*."""
     return hashlib.sha256(json.dumps(fragment, sort_keys=True, separators=(",", ":"),
                                      ensure_ascii=False).encode()).hexdigest()
 
 
-_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact"}
+_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -903,7 +956,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
         langs = fragment.get("langs")
