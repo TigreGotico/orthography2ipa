@@ -157,7 +157,7 @@ CODA_HIATUS_GOLD = [
     ("cainçada", "ca.in.ça.da"),
     ("abanico-de-bougainville", "a.ba.ni.co-de-bou.ga.in.vil.le"),
     ("coincidência", "co.in.ci.dên.ci.a"),
-    ("contraintuitivo", "con.tra.in.tui.ti.vo"),
+    ("contraintuitivo", "con.tra.in.tu.i.ti.vo"),
     ("esmiunçar", "es.mi.un.çar"),
     ("reimprimir", "re.im.pri.mir"),
     ("ruindade", "ru.in.da.de"),

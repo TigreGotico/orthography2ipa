@@ -83,3 +83,22 @@ def test_a_split_must_spell_its_stem_with_inner_dots(split):
 ])
 def test_a_seam_i_before_a_plain_vowel_is_no_seam(code, word, split):
     assert interpreter(code).syllabify_text(word)[0] == split
+
+
+# A deverbal i suffix after the stem vowel of a -uir verb is a hiatus; after
+# a/o only -mento is (Priberam, Michaelis de·ca·i·men·to, de·po·i·men·to,
+# trai·dor, trai·ção). Infopédia keeps pui.men.to and cir.cui.ção.
+@pytest.mark.parametrize("code", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("word,split", [
+    ("afluimento", "a.flu.i.men.to"),
+    ("intuição", "in.tu.i.ção"),
+    ("influidor", "in.flu.i.dor"),
+    ("decaimento", "de.ca.i.men.to"),
+    ("depoimento", "de.po.i.men.to"),
+    ("puimento", "pui.men.to"),
+    ("circuição", "cir.cui.ção"),
+    ("traidor", "trai.dor"),
+    ("traição", "trai.ção"),
+])
+def test_a_deverbal_i_suffix_seam(code, word, split):
+    assert interpreter(code).syllabify_text(word)[0] == split
