@@ -1,5 +1,6 @@
 {
   "code": "mt",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Maltese",
   "script": "Latin",
   "script_type": "alphabet",
