@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Rionorese (Rionorês), the nearly-extinct Asturleonese variety spoken in Rio de Onor (PT) / Rihonor de Castilla (ES), straddling the Portuguese-Spanish border in Trás-os-Montes. Fewer than 100 elderly speakers as of the early 2000s (Macias 2003). Grounded in Macias (2003) and Carvalho & Dias (1955).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes 52 of the 78 spellings of its letter table and takes the other 26 from [Medieval Asturian-Leonese of Portugal](https://tigregotico.github.io/orthography2ipa/#ast-PT-x-medieval) `ast-PT-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes 53 of the 79 spellings of its letter table and takes the other 26 from [Medieval Asturian-Leonese of Portugal](https://tigregotico.github.io/orthography2ipa/#ast-PT-x-medieval) `ast-PT-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ast-PT-x-rionor.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -64,7 +64,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `portuguese_tts` | `ast-PT-x-rionor` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.2429 | no |
+| `portuguese_tts` | `ast-PT-x-rionor` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.2389 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -122,7 +122,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ia⟩ | [ja] |  |
 | ⟨ie⟩ | [je] |  |
 | ⟨io⟩ | [jo] |  |
-| ⟨iu⟩ | [ju] |  |
+| ⟨iu⟩ | [ju] | word final [iw] |
+| ⟨ié⟩ | [jɛ] |  |
 | ⟨iê⟩ | [je] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨k⟩ | [k] |  |
@@ -180,7 +181,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-x⟩ ⟨-t⟩ ⟨-n⟩ ⟨-m⟩ ⟨-f⟩. These endings take the penult: ⟨-s⟩ ⟨-ns⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-x⟩ ⟨-t⟩ ⟨-n⟩ ⟨-m⟩ ⟨-f⟩ ⟨-au⟩ ⟨-aus⟩. These endings take the penult: ⟨-s⟩ ⟨-ns⟩.
+
+Whole-word exceptions (2): ⟨algua⟩ [alˈɡũa], ⟨ua⟩ [ˈũa].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
