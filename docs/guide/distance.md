@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how to measure how two languages differ in sound, spelling, script, ancestry, time and place
-source: `orthography2ipa/distance.py`, `orthography2ipa/feats.py`, `orthography2ipa/script_distance.py`
+source: `orthography2ipa/distance.py`, `orthography2ipa/feats.py`, `orthography2ipa/script_distance.py`, `linguatag`
 generated: no
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_distance.py tests/test_script_distance.py`
 see: `docs/specs/ancestry.md`, `docs/reference/api.md`
@@ -211,11 +211,11 @@ A value of 1.0 means the native language covers every target phoneme, and 0.0 me
 
 ## `orthographic_distance` and `script_distance`
 
-`orthographic_distance(spec_a, spec_b)` adds a script-type term from `orthography2ipa.script_distance` to the grapheme divergence. For a same-script pair, the script term is 0.0 and the result is the plain `mean_ipa_distance`. For a cross-script pair, the result is `0.6 × script_distance + 0.4 × mean_ipa_distance`.
+`orthographic_distance(spec_a, spec_b)` adds a script-type term from `linguatag.script_distance_by_name` to the grapheme divergence. For a same-script pair, the script term is 0.0 and the result is the plain `mean_ipa_distance`. For a cross-script pair, the result is `0.6 × script_distance + 0.4 × mean_ipa_distance`.
 
 ```python
 from orthography2ipa.distance import orthographic_distance
-from orthography2ipa.script_distance import script_distance_by_name
+from linguatag import script_distance_by_name
 
 round(orthographic_distance(gl, glr), 4)               # 0.0176
 round(script_distance_by_name("Latin", "Arabic"), 4)   # 0.57
@@ -223,7 +223,7 @@ pt_br, ar = orthography2ipa.get("pt-BR"), orthography2ipa.get("ar")
 round(orthographic_distance(pt_br, ar), 4)             # 0.742
 ```
 
-`script_distance_by_name` looks the names up in `SCRIPT_REGISTRY`, and `script_distance` compares two `ScriptFeatures` entries. When a script name is not in the registry, `orthographic_distance` uses 0.0 for a same-name pair and 0.5 for any other pair.
+`script_distance_by_name` takes two script names, for example "Latin", not ISO codes. When linguatag does not hold a script name, `orthographic_distance` uses 0.0 for a same-name pair and 0.5 for any other pair.
 
 ## `tone_distance`
 

@@ -174,14 +174,14 @@ The spec applies 13 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `HTS_POSTNASAL_B` | /b/ → [p], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), Maddieson & Ladefoged 1996 |
-| `HTS_POSTNASAL_D` | /d/ → [t], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), Maddieson & Ladefoged 1996 |
-| `HTS_POSTNASAL_G` | /ɡ/ → [k], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), Maddieson & Ladefoged 1996 |
-| `HTS_POSTNASAL_J` | /d͡ʒ/ → [t͡ʃ], after [n] [m] [ŋ] [n̩] | ⟨nj⟩ [nt͡ʃ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), Maddieson & Ladefoged 1996 |
-| `HTS_POSTNASAL_T` | /t/ → [tʰ], after [n] [m] [ŋ] [n̩] | ⟨nt⟩ [ntʰ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), [Sands 2013](#src-hts_sands2013), Maddieson & Ladefoged 1996 |
-| `HTS_POSTNASAL_K` | /k/ → [kʰ], after [n] [m] [ŋ] [n̩] | ⟨nk⟩ [nkʰ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), [Sands 2013](#src-hts_sands2013), Maddieson & Ladefoged 1996 |
+| `HTS_POSTNASAL_B` | /b/ → [p], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996) |
+| `HTS_POSTNASAL_D` | /d/ → [t], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996) |
+| `HTS_POSTNASAL_G` | /ɡ/ → [k], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996) |
+| `HTS_POSTNASAL_J` | /d͡ʒ/ → [t͡ʃ], after [n] [m] [ŋ] [n̩] | ⟨nj⟩ [nt͡ʃ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996) |
+| `HTS_POSTNASAL_T` | /t/ → [tʰ], after [n] [m] [ŋ] [n̩] | ⟨nt⟩ [ntʰ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), [Sands 2013](#src-hts_sands2013) |
+| `HTS_POSTNASAL_K` | /k/ → [kʰ], after [n] [m] [ŋ] [n̩] | ⟨nk⟩ [nkʰ] | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), [Sands 2013](#src-hts_sands2013) |
 | `HTS_POSTNASAL_P` | /p/ → [pʰ], after [n] [m] [ŋ] [n̩] | ⟨mp⟩ [mpʰ] | [Sands 2013](#src-hts_sands2013) |
-| `HTS_POSTNASAL_TS` | /t͡s/ → [t͡sʰ], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996), Maddieson & Ladefoged 1996 |
+| `HTS_POSTNASAL_TS` | /t͡s/ → [t͡sʰ], after [n] [m] [ŋ] [n̩] | - | [Sands 1996](#src-hts_sands_maddieson_ladefoged1996) |
 | `HTS_GLIDE_Y_BEFORE_FRONT` | /j/ → ∅, after a vowel, before [i] [e] [iː] [eː] | - | [Sands 2013](#src-hts_sands2013) |
 | `HTS_GLIDE_Y_AFTER_FRONT` | /j/ → ∅, before a vowel, after [i] [e] [iː] [eː] | - | [Sands 2013](#src-hts_sands2013) |
 | `HTS_GLIDE_W_BEFORE_ROUND` | /w/ → ∅, after a vowel, before [o] [u] [oː] [uː] | - | [Sands 2013](#src-hts_sands2013) |
