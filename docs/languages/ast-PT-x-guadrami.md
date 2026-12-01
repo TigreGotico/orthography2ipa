@@ -66,7 +66,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `portuguese_tts` | `ast-PT-x-guadrami` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1491 | no |
+| `portuguese_tts` | `ast-PT-x-guadrami` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1449 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
