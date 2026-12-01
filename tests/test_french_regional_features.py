@@ -233,7 +233,7 @@ def test_the_midi_liaison_n_takes_the_place_of_the_appendix(text, expected):
     ("qu'ils chantent", "kil ʃantə"),
     ("ils jouent", "il ʒu"),        # after a vowel there is no schwa
     ("ils lient", "il li"),
-    ("ils parlent à Paul", "il paʁl‿ a pɔl"),  # before a vowel it falls
+    ("ils parlent à Paul", "il paʁl‿a pɔl"),  # before a vowel it falls
     ("le président", "lø pʁezidaŋ"),           # not after ils: a noun
 ])
 def test_the_midi_verbal_ent_is_the_final_schwa(text, expected):
