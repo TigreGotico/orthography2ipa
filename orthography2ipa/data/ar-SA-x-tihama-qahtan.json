@@ -3,6 +3,16 @@
   "name": "Tihāmi Qaḥtāni Arabic",
   "script": "Arabic",
   "graphemes_base": "ar-x-peninsul",
+  "positional_graphemes": {
+    "الض": {
+      "word_initial": [
+        "aɮˤɮˤ"
+      ],
+      "default": [
+        "alɮˤ"
+      ]
+    }
+  },
   "graphemes": {
     "ق": [
       "ɡ",

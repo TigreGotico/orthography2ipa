@@ -78,7 +78,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 48 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 47 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -86,7 +86,7 @@ The spec can emit 48 segments. They come from the letter table, the positional r
 | Affricate |  |  |  |  | dʒ tʃ |  |  |  |  |  |
 | Nasal | m |  |  | n |  |  | ŋ |  |  |  |
 | Trill |  |  |  | r |  |  |  |  |  |  |
-| Fricative |  | f v | ð ðˤ θ | s sˤ z zˤ | ʃ |  | x ɣ |  | ħ ʕ | h |
+| Fricative |  | f v | ð θ | s sˤ z zˤ | ʃ |  | x ɣ |  | ħ ʕ | h |
 | Approximant |  |  |  |  |  | j |  |  |  |  |
 | Lateral approximant |  |  |  | l ɫ |  |  |  |  |  |  |
 

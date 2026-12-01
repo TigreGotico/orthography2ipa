@@ -1,5 +1,31 @@
 {
   "code": "acm-IQ",
+  "positional_graphemes": {
+    "الث": {
+      "word_initial": [
+        "aθθ"
+      ],
+      "default": [
+        "alθ"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "aðð"
+      ],
+      "default": [
+        "alð"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    }
+  },
   "name": "Iraqi Arabic (Baghdad / gilit)",
   "script": "Arabic",
   "word_exceptions": {

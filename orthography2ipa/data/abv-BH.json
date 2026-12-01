@@ -1,5 +1,39 @@
 {
  "code": "abv-BH",
+ "positional_graphemes": {
+  "الث": {
+   "word_initial": [
+    "aff"
+   ],
+   "default": [
+    "alf"
+   ]
+  },
+  "الذ": {
+   "word_initial": [
+    "add"
+   ],
+   "default": [
+    "ald"
+   ]
+  },
+  "الض": {
+   "word_initial": [
+    "adˤdˤ"
+   ],
+   "default": [
+    "aldˤ"
+   ]
+  },
+  "الظ": {
+   "word_initial": [
+    "adˤdˤ"
+   ],
+   "default": [
+    "aldˤ"
+   ]
+  }
+ },
  "name": "Bahārna Arabic (B dialects of Bahrain)",
  "script": "Arabic",
  "script_type": "abjad",

@@ -1,5 +1,31 @@
 {
  "code": "ssh",
+ "positional_graphemes": {
+  "الث": {
+   "word_initial": [
+    "att"
+   ],
+   "default": [
+    "alt"
+   ]
+  },
+  "الذ": {
+   "word_initial": [
+    "add"
+   ],
+   "default": [
+    "ald"
+   ]
+  },
+  "الظ": {
+   "word_initial": [
+    "adˤdˤ"
+   ],
+   "default": [
+    "aldˤ"
+   ]
+  }
+ },
  "name": "Shihhi Arabic",
  "script": "Zyyy",
  "quality": "research",

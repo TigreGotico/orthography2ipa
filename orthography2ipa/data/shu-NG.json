@@ -1,5 +1,31 @@
 {
   "code": "shu-NG",
+  "positional_graphemes": {
+    "الث": {
+      "word_initial": [
+        "att"
+      ],
+      "default": [
+        "alt"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "add"
+      ],
+      "default": [
+        "ald"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "adˤdˤ"
+      ],
+      "default": [
+        "aldˤ"
+      ]
+    }
+  },
   "name": "Nigerian Arabic (Shuwa)",
   "script": "Arabic",
   "graphemes_base": "shu-TD",

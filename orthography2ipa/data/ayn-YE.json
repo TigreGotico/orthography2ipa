@@ -3,6 +3,16 @@
   "name": "Yemeni Arabic (Ṣanʿānī)",
   "script": "Arabic",
   "graphemes_base": "ar-x-peninsul",
+  "positional_graphemes": {
+    "الض": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    }
+  },
   "graphemes": {
     "ث": [
       "θ"

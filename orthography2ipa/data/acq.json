@@ -1,5 +1,39 @@
 {
  "code": "acq",
+ "positional_graphemes": {
+  "الث": {
+   "word_initial": [
+    "att"
+   ],
+   "default": [
+    "alt"
+   ]
+  },
+  "الذ": {
+   "word_initial": [
+    "add"
+   ],
+   "default": [
+    "ald"
+   ]
+  },
+  "الض": {
+   "word_initial": [
+    "adˤdˤ"
+   ],
+   "default": [
+    "aldˤ"
+   ]
+  },
+  "الظ": {
+   "word_initial": [
+    "adˤdˤ"
+   ],
+   "default": [
+    "aldˤ"
+   ]
+  }
+ },
  "name": "Ta'izzi-Adeni Arabic",
  "script": "Zyyy",
  "quality": "research",

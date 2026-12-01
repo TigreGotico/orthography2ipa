@@ -1,5 +1,39 @@
 {
   "code": "mey-MR",
+  "positional_graphemes": {
+    "الث": {
+      "word_initial": [
+        "aθθ"
+      ],
+      "default": [
+        "alθ"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "aðð"
+      ],
+      "default": [
+        "alð"
+      ]
+    },
+    "الض": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    }
+  },
   "name": "Hassaniya Arabic (Mauritanian)",
   "script": "Arabic",
   "word_exceptions": {

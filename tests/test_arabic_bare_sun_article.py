@@ -62,3 +62,16 @@ def test_moon_shadda_and_medial_forms_are_unchanged(ar, word, expected):
 ])
 def test_relatives_and_form_viii_keep_the_lam(ar, word, expected):
     assert _plain(ar.transcribe_word(word)) == expected
+
+
+@pytest.mark.parametrize("code,word,expected", [
+    ("arz-EG", "الثوم", "ittuːm"),
+    ("arz-EG", "الذهب", "iddhb"),
+    ("apc-LB", "الثوم", "ittwm"),
+    ("ary-MA", "الذهب", "addhb"),
+    ("ar-x-maghrebi", "الظهر", "ɑdˤdˤhr"),
+])
+def test_lect_doubles_its_own_reflex_of_the_letter(code, word, expected):
+    # These lects merge the interdentals into stops, so the doubled
+    # consonant after the article is a stop, never θ/ð/ðˤ.
+    assert _plain(G2P(code).transcribe_word(word)) == expected

@@ -3,6 +3,24 @@
   "name": "Rijāl Almaʿ Arabic",
   "script": "Arabic",
   "graphemes_base": "ar-x-peninsul",
+  "positional_graphemes": {
+    "الض": {
+      "word_initial": [
+        "aɮˤɮˤ"
+      ],
+      "default": [
+        "alɮˤ"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "aɬˤɬˤ"
+      ],
+      "default": [
+        "alɬˤ"
+      ]
+    }
+  },
   "graphemes": {
     "ق": [
       "ɡ",

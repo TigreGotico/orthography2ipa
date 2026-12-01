@@ -1,5 +1,31 @@
 {
   "code": "aeb-TN",
+  "positional_graphemes": {
+    "الث": {
+      "word_initial": [
+        "aθθ"
+      ],
+      "default": [
+        "alθ"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "aðð"
+      ],
+      "default": [
+        "alð"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    }
+  },
   "name": "Tunisian Arabic",
   "script": "Arabic",
   "graphemes_base": "ar-x-maghrebi",

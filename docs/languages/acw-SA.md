@@ -79,7 +79,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `acw-SA` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 30 | 0.1340 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `acw-SA` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 1889 | 0.2869 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `acw-SA` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 1889 | 0.2870 | yes |
 | `arabic_tts` | `acw-SA` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0734 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `acw-SA` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0689 | no |
 <!-- atlas:datasets end -->
@@ -87,7 +87,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 49 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 48 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -95,7 +95,7 @@ The spec can emit 49 segments. They come from the letter table, the positional r
 | Affricate |  |  |  |  | dʒ tʃ |  |  |  |  |  |
 | Nasal | m |  |  | n |  |  | ŋ |  |  |  |
 | Trill |  |  |  | r |  |  |  |  |  |  |
-| Fricative |  | f | ð ðˤ θ | s sˤ z zˤ | ʃ |  | x ɣ |  | ħ ʕ | h |
+| Fricative |  | f | ð θ | s sˤ z zˤ | ʃ |  | x ɣ |  | ħ ʕ | h |
 | Approximant |  |  |  |  |  | j |  |  |  |  |
 | Lateral approximant |  |  |  | l ɫ |  |  |  |  |  |  |
 

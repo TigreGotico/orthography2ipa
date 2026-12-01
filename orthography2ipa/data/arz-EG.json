@@ -916,6 +916,110 @@
     }
   },
   "positional_graphemes": {
+    "الت": {
+      "word_initial": [
+        "itt"
+      ],
+      "default": [
+        "ilt"
+      ]
+    },
+    "الث": {
+      "word_initial": [
+        "itt"
+      ],
+      "default": [
+        "ilt"
+      ]
+    },
+    "الد": {
+      "word_initial": [
+        "idd"
+      ],
+      "default": [
+        "ild"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "idd"
+      ],
+      "default": [
+        "ild"
+      ]
+    },
+    "الر": {
+      "word_initial": [
+        "irr"
+      ],
+      "default": [
+        "ilr"
+      ]
+    },
+    "الز": {
+      "word_initial": [
+        "izz"
+      ],
+      "default": [
+        "ilz"
+      ]
+    },
+    "الس": {
+      "word_initial": [
+        "iss"
+      ],
+      "default": [
+        "ils"
+      ]
+    },
+    "الش": {
+      "word_initial": [
+        "iʃʃ"
+      ],
+      "default": [
+        "ilʃ"
+      ]
+    },
+    "الص": {
+      "word_initial": [
+        "isˤsˤ"
+      ],
+      "default": [
+        "ilsˤ"
+      ]
+    },
+    "الض": {
+      "word_initial": [
+        "idˤdˤ"
+      ],
+      "default": [
+        "ildˤ"
+      ]
+    },
+    "الط": {
+      "word_initial": [
+        "itˤtˤ"
+      ],
+      "default": [
+        "iltˤ"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "idˤdˤ"
+      ],
+      "default": [
+        "ildˤ"
+      ]
+    },
+    "الن": {
+      "word_initial": [
+        "inn"
+      ],
+      "default": [
+        "iln"
+      ]
+    },
     "و": {
       "word_initial": [
         "w"

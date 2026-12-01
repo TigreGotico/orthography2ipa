@@ -53,7 +53,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | acw-SA | arabic_tts | 20 | 0.0734‡ | - | - | - | - | - | - | [0.0521, 0.0968] | 0.1500 | research | llm-corrected |
 | acw-SA | gold20_arabic | 20 | 0.0689‡ | - | - | - | - | - | - | [0.0467, 0.0940] | 0.2000 | research | llm-corrected |
 | acw-SA | primary_sources | 30 | 0.1340 | - | - | 0.1256 | 0.1256 | 0.5333 | 0.5333 | [0.0823, 0.1872] | 0.5000 | research | expert-human |
-| acw-SA | wikipron | 1889 | 0.2869 | - | - | 0.2576 | 0.2499 | 0.1308 | 0.1361 | [0.2805, 0.2943] | 0.0768 | research | crowd-scraped |
+| acw-SA | wikipron | 1889 | 0.2870 | - | - | 0.2577 | 0.2501 | 0.1308 | 0.1361 | [0.2805, 0.2945] | 0.0768 | research | crowd-scraped |
 | acx-OM | arabic_tts | 20 | 0.1448‡ | - | - | - | - | - | - | [0.1194, 0.1693] | 0.0000 | research | llm-corrected |
 | acx-OM | gold20_arabic | 20 | 0.1432‡ | - | - | - | - | - | - | [0.1188, 0.1682] | 0.0000 | research | llm-corrected |
 | ady | northeuralex | 928 | 0.1684 | - | - | 0.1587 | 0.1586 | 0.4483 | 0.4494 | [0.1558, 0.1813] | 0.4224 | research | lexicon-derived |
@@ -153,7 +153,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | arz-EG | arabic_tts | 20 | 0.1039‡ | - | - | - | - | - | - | [0.0852, 0.1246] | 0.0000 | research | llm-corrected |
 | arz-EG | gold20_arabic | 20 | 0.1015‡ | - | - | - | - | - | - | [0.0821, 0.1222] | 0.0000 | research | llm-corrected |
 | arz-EG | primary_sources | 18† | 0.2267‡ | - | - | 0.1782 | 0.1782 | 0.3333 | 0.3333 | n too small | 0.1111 | research | expert-human |
-| arz-EG | wikipron | 590 | 0.3247 | - | - | 0.2924 | 0.2854 | 0.1559 | 0.1576 | [0.3074, 0.3400] | 0.1153 | research | crowd-scraped |
+| arz-EG | wikipron | 590 | 0.3254 | - | - | 0.2930 | 0.2860 | 0.1559 | 0.1576 | [0.3082, 0.3406] | 0.1153 | research | crowd-scraped |
 | as | vox_communis | 5328 | 0.2451‡ | - | - | 0.2447 | 0.2447 | 0.2992 | 0.2992 | [0.2385, 0.2518] | 0.2988 | production | epitran-derived |
 | as | wikipron | 2981 | 0.0915 | - | - | 0.0859 | 0.0858 | 0.6458 | 0.6461 | [0.0864, 0.0966] | 0.6327 | production | crowd-scraped |
 | ast | spain_romance_tts | 20 | 0.0334‡ | - | - | - | - | - | - | [0.0202, 0.0481] | 0.4000 | research | llm-corrected |

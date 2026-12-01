@@ -398,6 +398,14 @@
     "ٓ"
   ],
   "positional_graphemes": {
+    "الض": {
+      "word_initial": [
+        "aðˤðˤ"
+      ],
+      "default": [
+        "alðˤ"
+      ]
+    },
     "ا": {
       "word_initial": [
         "i",

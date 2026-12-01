@@ -1,5 +1,39 @@
 {
   "code": "avl-EG",
+  "positional_graphemes": {
+    "الث": {
+      "word_initial": [
+        "iθθ"
+      ],
+      "default": [
+        "ilθ"
+      ]
+    },
+    "الذ": {
+      "word_initial": [
+        "iðð"
+      ],
+      "default": [
+        "ilð"
+      ]
+    },
+    "الض": {
+      "word_initial": [
+        "iðˤðˤ"
+      ],
+      "default": [
+        "ilðˤ"
+      ]
+    },
+    "الظ": {
+      "word_initial": [
+        "iðˤðˤ"
+      ],
+      "default": [
+        "ilðˤ"
+      ]
+    }
+  },
   "name": "Eastern Egyptian Bedawi Arabic",
   "script": "Arabic",
   "script_type": "abjad",
