@@ -79,7 +79,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3786 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3780 | yes |
 | `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0673 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0561 | no |
 <!-- atlas:datasets end -->

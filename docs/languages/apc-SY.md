@@ -72,7 +72,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `apc-SY` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 11 | 0.1318 | no |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `apc-SY` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 410 | 0.3173 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `apc-SY` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 410 | 0.3160 | yes |
 | `arabic_tts` | `apc-SY` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0802 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-SY` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0775 | no |
 <!-- atlas:datasets end -->
