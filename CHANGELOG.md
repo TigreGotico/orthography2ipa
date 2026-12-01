@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.144.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.1a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.0a1...7.144.1a1)
+
+**Merged pull requests:**
+
+- fix\(pt-PT\): pretonic e before a vowel is the glide \[j\] [\#2910](https://github.com/TigreGotico/orthography2ipa/pull/2910) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.143.0a1...7.144.0a1)
