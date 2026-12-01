@@ -113,31 +113,28 @@ _SOURCE_ROWS = [
 
 def test_unified_loaders_never_return_a_portal_row(monkeypatch):
     """The Portal rows are LUPo generator output, not human transcriptions:
-    no language of ``portuguese_unified`` or its overlay reads one."""
+    the upstream loader of ``portuguese_unified`` reads none of them."""
     monkeypatch.setattr(benchmark, "_fetch",
                         lambda url, name: _jsonl(_SOURCE_ROWS))
     portal = {r["ipa_narrow"] for r in _SOURCE_ROWS if r.get("phones")}
     read = []
-    for dataset in ("portuguese_unified", "portuguese_unified_corrected"):
-        loader, langs = benchmark.DATASETS[dataset]
-        for lang in langs:
-            pairs = loader(lang, 100)
-            assert pairs, (dataset, lang)
-            read += [(dataset, lang, ipa) for _, ipa in pairs]
-    assert [r for r in read if r[2] in portal] == []
-    assert len(read) == len(benchmark.DATASETS["portuguese_unified"][1]) + len(
-        benchmark.DATASETS["portuguese_unified_corrected"][1])
+    for lang in benchmark._PT_UNIFIED_REGIONS:
+        pairs = benchmark.load_portuguese_unified(lang, 100)
+        assert pairs, lang
+        read += [(lang, ipa) for _, ipa in pairs]
+    assert [r for r in read if r[1] in portal] == []
+    assert len(read) == len(benchmark._PT_UNIFIED_REGIONS)
 
 
 def test_portal_lupo_returns_only_portal_rows(monkeypatch):
     monkeypatch.setattr(benchmark, "_fetch",
                         lambda url, name: _jsonl(_SOURCE_ROWS))
     loader, langs = benchmark.DATASETS["portal_lupo"]
-    assert loader is benchmark.load_portal_lupo
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("portal_lupo",))
     assert langs == sorted(benchmark._PORTAL_LUPO_REGIONS)
     for lang in langs:
         region = benchmark._PORTAL_LUPO_REGIONS[lang]
-        assert loader(lang, 100) == [("falar", f"portal-{region}")]
+        assert benchmark.load_portal_lupo(lang, 100) == [("falar", f"portal-{region}")]
 
 
 def test_michaelis_rows_are_human_pt_br_rows(monkeypatch):
@@ -193,7 +190,7 @@ def test_load_unified_sampling_is_fixed_seed_and_word_bounded(monkeypatch):
 
 def test_unified_registration_and_provenance():
     loader, langs = benchmark.DATASETS["portuguese_unified"]
-    assert loader is benchmark.load_portuguese_unified
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("portuguese_unified",))
     assert langs == sorted(benchmark._PT_UNIFIED_REGIONS)
     for lang in ("pt-PT", "pt-BR"):
         assert benchmark.provenance_for("portuguese_unified", lang) == "lexicon-derived"
@@ -210,7 +207,7 @@ def test_unified_registration_and_provenance():
 
 def test_vox_communis_registration_and_provenance():
     loader, langs = benchmark.DATASETS["vox_communis"]
-    assert loader is benchmark.load_vox_communis
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("vox_communis",))
     assert langs == sorted(benchmark._VOX_COMMUNIS_FILES)
     # epitran-built lexicons: competitor tier, never gates
     assert benchmark.PROVENANCE["vox_communis"] == "epitran-derived"

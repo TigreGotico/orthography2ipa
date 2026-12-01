@@ -72,7 +72,7 @@ def test_cache_file_is_written_and_reused(monkeypatch, tmp_path):
 
 def test_registered_with_provenance():
     loader, langs = benchmark.DATASETS["wikipron_ar_diacritized"]
-    assert loader is benchmark.load_wikipron_ar_diacritized
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("wikipron_ar_diacritized",))
     assert langs == ["ar"]
     # same gold tier as the raw row: the input transform adds a machine
     # noise floor but the gold itself is still crowd-scraped Wiktionary
