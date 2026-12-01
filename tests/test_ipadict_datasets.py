@@ -43,7 +43,7 @@ def test_registered_languages_are_real_spec_codes():
 
 def test_dataset_registry_lists_every_wired_language():
     loader, langs = DATASETS["ipadict"]
-    assert loader is load_ipadict
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("ipadict",))
     assert langs == sorted(_IPADICT_FILES)
 
 
