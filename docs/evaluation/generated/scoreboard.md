@@ -586,7 +586,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR | portuguese_unified_corrected | 23107 | 0.1411‡ | 0.9911 | - | 0.1367 | 0.1310 | 0.3826 | 0.4068 | [0.1390, 0.1431] | 0.3728 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
 | pt-BR | vox_communis | 33958 | 0.3957‡ | - | - | 0.3035 | 0.2781 | 0.0842 | 0.1142 | [0.3938, 0.3975] | 0.0357 | production | epitran-derived |
-| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9173 | [0.0238, 0.0252] | 0.8727 | production | crowd-scraped |
+| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9174 | [0.0238, 0.0252] | 0.8728 | production | crowd-scraped |
 | pt-BR-x-bahia | portuguese_tts | 20 | 0.1594‡ | - | - | - | - | - | - | [0.1379, 0.1782] | 0.0000 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_tts | 20 | 0.0506‡ | - | - | - | - | - | - | [0.0346, 0.0664] | 0.1500 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_unified | 31 | 0.3331 | 1.0000 | - | 0.3216 | 0.3057 | 0.0000 | 0.0000 | [0.2720, 0.3877] | 0.0000 | research | crowd-scraped |
