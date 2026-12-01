@@ -1,5 +1,6 @@
 {
   "code": "ar-x-mashriqi",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Proto-Mashriqi Arabic",
   "script": "Arabic",
   "graphemes_base": "ar",

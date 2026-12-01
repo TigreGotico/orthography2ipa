@@ -1,5 +1,6 @@
 {
   "code": "xaa",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Andalusi Arabic",
   "script": "Arabic",
   "graphemes_base": "arb",

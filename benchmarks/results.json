@@ -1632,8 +1632,8 @@
   "dataset": "wikipron",
   "n": 14268,
   "per": 0.3129,
-  "per_ci_low": 0.3107,
-  "per_ci_high": 0.3153,
+  "per_ci_low": 0.3106,
+  "per_ci_high": 0.3152,
   "stress_acc": null,
   "n_stress": 0,
   "exact_match": 0.0461,
@@ -1647,9 +1647,9 @@
    "folded": "short vowels (harakat)",
    "citation": "Wiktionary files Arabic entries at the unvocalized page title (Wiktionary:About_Arabic), so the wikipron input column carries no harakat. This is the folded PER: the spec's own output scored against the gold with the short vowels removed from both sides, which is what the spec scores on the material the orthography does supply. Reproduce it with scripts/folded_per.py --lang ar --dataset wikipron --segments 'a i u'. It is a different quantity from the omission score, which removes the vowels from the hypothesis only; see this file's notes."
   },
-  "oracle_per_top3": 0.253,
+  "oracle_per_top3": 0.2529,
   "oracle_exact_top3": 0.0783,
-  "oracle_per_top5": 0.2512,
+  "oracle_per_top5": 0.2511,
   "oracle_exact_top5": 0.0819,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 14268

@@ -163,13 +163,12 @@ What blocks the change is inheritance. `ar` is the grapheme base of the whole di
 
 ## Weak points
 
-The engine works one word at a time, and three Arabic processes need more than that.
+The engine works one word at a time, and two Arabic processes need more than that.
 
 - A word-final ة that carries no written vowel reads as the pausal /a/. In an iḍāfa it should be /at/, and only the following word shows that.
 - Pausal dropping of the case vowels needs to know where the utterance ends.
-- Sun-letter assimilation on undiacritized text needs a morphological split of the attached article, which the grapheme table cannot make.
 
-The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
+On undiacritized text, the word-initial article ال assimilates to a following sun letter by the letter class alone (Wright 1896 vol. I §14): الشمس begins aʃʃ-. A word that begins with ال but has no article, such as الذي or a form VIII verb like التزام, is a word exception. The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
 
 The rules and this page cite Wright (1896) for the matres lectionis, the jazma and hamzat al-waṣl. The `sources` list of `ar.json` does not include that grammar, so the generated [Sources](#sources) list below leaves it out.
 
@@ -502,7 +501,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (54): ⟨التباس⟩ [iltibaːs], ⟨التبس⟩ [iltabasa], ⟨التجاء⟩ [iltidʒaːʔ], ⟨التحاق⟩ [iltiħaːq], ⟨التحام⟩ [iltiħaːm], ⟨التحق⟩ [iltaħaqa], ⟨التذ⟩ [iltaðða], ⟨التزام⟩ [iltizaːm], ⟨التصاق⟩ [iltisˤaːq], ⟨التصق⟩ [iltasˤaqa], ⟨التف⟩ [iltaffa], ⟨التفات⟩ [iltifaːt], ⟨التفاف⟩ [iltifaːf], ⟨التقاط⟩ [iltiqaːtˤ], ⟨التقام⟩ [iltiqaːm], ⟨التقط⟩ [iltaqatˤa], ⟨التماس⟩ [iltimaːs], ⟨التهاب⟩ [iltihaːb], ⟨التهب⟩ [iltahaba], ⟨التهم⟩ [iltahama], ⟨التواء⟩ [iltiwaːʔ], ⟨التوى⟩ [iltawaː], ⟨التي⟩ [allatiː], ⟨الذي⟩ [allaðiː], ⟨الذين⟩ [allaðiːna], ⟨اللاتي⟩ [allaːtiː], ⟨اللتان⟩ [allataːni], ⟨اللذان⟩ [allaðaːni], ⟨الله⟩ [ɑɫɫɑːh], ⟨اللواتي⟩ [allawaːtiː], and 24 more in the spec file.
+Whole-word exceptions (65): ⟨التاع⟩ [iltaːʕa], ⟨التباس⟩ [iltibaːs], ⟨التبس⟩ [iltabasa], ⟨التجأ⟩ [iltadʒaʔa], ⟨التجاء⟩ [iltidʒaːʔ], ⟨التحاق⟩ [iltiħaːq], ⟨التحام⟩ [iltiħaːm], ⟨التحف⟩ [iltaħafa], ⟨التحق⟩ [iltaħaqa], ⟨التحم⟩ [iltaħama], ⟨التذ⟩ [iltaðða], ⟨التزام⟩ [iltizaːm], ⟨التزامات⟩ [iltizaːmaːt], ⟨التزم⟩ [iltazama], ⟨التصاق⟩ [iltisˤaːq], ⟨التصق⟩ [iltasˤaqa], ⟨التف⟩ [iltaffa], ⟨التفات⟩ [iltifaːt], ⟨التفاتة⟩ [iltifaːta], ⟨التفاف⟩ [iltifaːf], ⟨التفت⟩ [iltafata], ⟨التقاء⟩ [iltiqaːʔ], ⟨التقاط⟩ [iltiqaːtˤ], ⟨التقام⟩ [iltiqaːm], ⟨التقط⟩ [iltaqatˤa], ⟨التقم⟩ [iltaqama], ⟨التقى⟩ [iltaqaː], ⟨التماس⟩ [iltimaːs], ⟨التهاب⟩ [iltihaːb], ⟨التهب⟩ [iltahaba], and 35 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -534,11 +533,12 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), [Ryding 2005](#src-ryding2005) |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | [Ryding 2005](#src-ryding2005) |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="كِتَاب|مَكْتُوب|مكتوب|اَلشَّمْسُ|اَلْقَمَرُ|فِي الشَّمْسِ|اسْأَل|مِصْرِيّ|صَبَاح|طَبِيب|قَالَ|حَتَّى" -->

@@ -332,6 +332,13 @@ def load_json_spec(code: str) -> LanguageSpec:
                 _own_overlay[field],
             )
     sandhi_rules = _resolved_overlay["sandhi_rules"]
+    drop_sandhi = set(raw.get("drop_sandhi", ()))
+    if drop_sandhi:
+        unknown = drop_sandhi - {rule.id for rule in sandhi_rules}
+        if unknown:
+            raise ValueError(f"drop_sandhi of spec '{code}' names no inherited "
+                             f"sandhi rule: {sorted(unknown)}")
+        sandhi_rules = tuple(r for r in sandhi_rules if r.id not in drop_sandhi)
     allophone_rules = _resolved_overlay["allophone_rules"]
 
     sources_raw = raw.get("sources", [])

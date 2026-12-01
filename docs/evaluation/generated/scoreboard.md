@@ -116,7 +116,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar | arabic_tts | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0561, 0.0849] | 0.0000 | research | llm-corrected |
 | ar | gold20_arabic | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0561, 0.0849] | 0.0000 | research | llm-corrected |
 | ar | ipadict | 857160 | 0.3783 | - | - | 0.3382 | 0.3334 | 0.0053 | 0.0059 | [0.3781, 0.3785] | 0.0030 | research | machine-generated |
-| ar | wikipron | 14268 | 0.3129 | - | 0.1650† (short vowels (harakat)) | 0.2530 | 0.2512 | 0.0783 | 0.0819 | [0.3107, 0.3153] | 0.0461 | research | crowd-scraped |
+| ar | wikipron | 14268 | 0.3129 | - | 0.1650† (short vowels (harakat)) | 0.2529 | 0.2511 | 0.0783 | 0.0819 | [0.3106, 0.3152] | 0.0461 | research | crowd-scraped |
 | ar | wikipron_ar_diacritized | 14240 | 0.1721 | - | - | 0.1710 | 0.1710 | 0.3055 | 0.3055 | [0.1696, 0.1746] | 0.3051 | research | crowd-scraped (not CI-reproducible) |
 | ar-IQ-x-qeltu | arabic_tts | 20 | 0.0529‡ | - | - | - | - | - | - | [0.0401, 0.0665] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | gold20_arabic | 20 | 0.0498‡ | - | - | - | - | - | - | [0.0370, 0.0623] | 0.0500 | research | llm-corrected |
