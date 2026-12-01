@@ -27,9 +27,18 @@ def _t(word):
     ("leões", "ˈljõj̃ʃ"),
     ("peão", "ˈpjɐ̃w̃"),
     ("Leonor", "ljuˈnoɾ"),
+    ("preencher", "pɾjẽˈʃeɾ"),
 ])
 def test_pretonic_e_before_vowel_glides(word, ipa):
     assert _t(word) == unicodedata.normalize("NFC", ipa)
+
+
+@pytest.mark.parametrize("code", ["pt-PT", "pt-PT-x-braga", "pt-PT-x-porto"])
+@pytest.mark.parametrize("word", ["reúne", "reúso", "reúnem", "reúno"])
+def test_acute_hiatus_blocks_the_glide(code, word):
+    """AO1990 Base X, 1.º: the acute on ⟨ú í⟩ marks a hiatus."""
+    got = unicodedata.normalize("NFC", G2P(code).transcribe(word))
+    assert got.startswith("ʁɨˈu")
 
 
 @pytest.mark.parametrize("word, ipa", [
