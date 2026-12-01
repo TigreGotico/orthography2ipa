@@ -249,7 +249,7 @@
  ],
  "node.word_has": [
   "pt-PT-x-terceira.jsonl",
-  8
+  9
  ],
  "node.word_in": [
   "da.jsonl",
@@ -257,7 +257,7 @@
  ],
  "noncohering": [
   "pt-PT-x-terceira.jsonl",
-  14
+  15
  ],
  "overrides": [
   "ru.jsonl",
@@ -417,7 +417,7 @@
  ],
  "word_has": [
   "pt-PT-x-terceira.jsonl",
-  8
+  9
  ],
  "words": [
   "pt-PT+words.jsonl",
