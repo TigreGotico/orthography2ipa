@@ -23,6 +23,10 @@ def _t(word):
     ("realeza", "ʁjɐˈlezɐ"),
     ("passear", "pɐˈsjaɾ"),
     ("areal", "ɐˈɾjaɫ"),
+    ("leão", "ˈljɐ̃w̃"),
+    ("leões", "ˈljõj̃ʃ"),
+    ("peão", "ˈpjɐ̃w̃"),
+    ("Leonor", "ljuˈnoɾ"),
 ])
 def test_pretonic_e_before_vowel_glides(word, ipa):
     assert _t(word) == unicodedata.normalize("NFC", ipa)
@@ -31,6 +35,19 @@ def test_pretonic_e_before_vowel_glides(word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("cítreo", "ˈsitɾɨu"),
     ("área", "ˈaɾɨɐ"),
+    ("reestruturar", "ʁɨɨʃtɾutuˈɾaɾ"),
+    ("reeleger", "ʁɨɨlɨˈʒeɾ"),
 ])
-def test_posttonic_e_before_vowel_keeps_schwa(word, ipa):
+def test_e_keeps_schwa_after_stress_or_before_schwa(word, ipa):
     assert _t(word) == ipa
+
+
+@pytest.mark.parametrize("code", ["pt-PT-x-braga", "pt-PT-x-porto"])
+@pytest.mark.parametrize("word, ipa", [
+    ("Geórgia", "ʒɨˈwɔɾʒiɐ"),
+    ("teosófico", "tjuˈzwɔfiku"),
+    ("leão", "ˈljɐ̃w̃"),
+])
+def test_northern_glide_does_not_stack_on_the_onglide(code, word, ipa):
+    got = unicodedata.normalize("NFC", G2P(code).transcribe(word))
+    assert got == unicodedata.normalize("NFC", ipa)
