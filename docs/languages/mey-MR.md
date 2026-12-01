@@ -394,12 +394,11 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), Ryding 2005 |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
-The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
+The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

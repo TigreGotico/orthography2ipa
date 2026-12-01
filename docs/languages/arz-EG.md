@@ -476,12 +476,11 @@ The spec applies 27 allophone rules after the letters are read. The change colum
 | `EG_MONO_AY` | /aj/ → [eː] | - | [Watson 2002](#src-watson2002), [Mitchell 1956](#src-mitchell1956), [Badawi 1986](#src-badawi-hinds1986) |
 | `EG_MONO_AW` | /aw/ → [oː] | - | [Watson 2002](#src-watson2002), [Mitchell 1956](#src-mitchell1956) |
 
-The spec applies 3 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
 | `EG_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l\|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]\|[tdszð]ˤ)` | right ∅ | - | Abdel-Massih, Abdel-Malek & Badawi 1979 |
 <!-- atlas:rules end -->
 

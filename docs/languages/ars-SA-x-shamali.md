@@ -403,12 +403,11 @@ The spec applies 37 allophone rules after the letters are read. The change colum
 | `SHAMALI_AFFRIC_K_BEFORE_CENTRAL_AA` | /k/ → [ts], before [aː] | - | - |
 | `SHAMALI_AFFRIC_K_AFTER_CENTRAL_A` | /k/ → [ts], word-finally, after [a] | - | - |
 
-The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
+The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

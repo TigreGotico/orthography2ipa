@@ -1,5 +1,6 @@
 {
   "code": "ar-x-maghrebi",
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Proto-Maghrebi Arabic",
   "script": "Arabic",
   "graphemes_base": "ar",
