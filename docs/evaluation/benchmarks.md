@@ -78,9 +78,19 @@ Never use the scoreboard to move a spec toward an `llm-generated` or `llm-correc
 
 A row with a `machine-generated`, `espeak-derived`, `epitran-derived` or `lupo-derived` tier needs one more check. Before you treat it as a gap to close, count how often the gold writes the phoneme that the spec emits. A segment that the gold writes in a fair share of the words where it belongs is a real target. A segment that the gold never writes, however often the orthography asks for it, is a ceiling set by the tool that made the gold. No tuning of the spec closes it. The [German `ipa_childes` row](datasets.md#german-de-de-the-epitran-row-measures-a-ceiling-not-a-defect) and the [Guaraní `vox_communis` row](datasets.md#coverage-hole-in-guaraní-gn) show this failure at two scales.
 
+## Pinned gold
+
+The board reads its gold from two Hugging Face datasets, [o2i-words-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-words-benchmark) and [o2i-sentences-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-sentences-benchmark). `benchmarks/gold_pins.json` names each dataset at a full commit sha, and lists the languages that each `source` has at that commit. A live upstream file can change between two fetches. A pinned commit cannot, so two runs of the same tree score the same words.
+
+Each dataset row holds one text with its readings: `ipa` and the `alternates`. A text that occurs in several rows of one source scores once, against every reading of every row. A run with a cap takes the words in the order of their lowest row id. The id is a hash, so the capped sample does not follow the alphabet.
+
+To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha.
+
+Five sources have no upstream licence, so they are not in the datasets: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. The board reads them with their own loaders in `scripts/benchmark.py`. The other loaders read the upstream sources. They build the datasets and feed the fold and correction tools, and the board does not call them.
+
 ## Corrections overlays
 
-Some upstream gold sets carry a defect that is visible from outside and that can be repaired without a guess. An overlay ships that repair. It is a small committed file with one row per corrected gold entry. Each row records the spelling, the reading that upstream shipped and the reading that replaces it, with the reason and the authority for the correction. The upstream file is never edited. `scripts/build_gold_corrections.py` writes the overlays into `orthography2ipa/data/gold/corrections/`, and `scripts/benchmark.py` applies them.
+Some upstream gold sets carry a defect that is visible from outside and that can be repaired without a guess. An overlay ships that repair. It is a small committed file with one row per corrected gold entry. Each row records the spelling, the reading that upstream shipped and the reading that replaces it, with the reason and the authority for the correction. The upstream file is never edited. `scripts/build_gold_corrections.py` writes the overlays into `orthography2ipa/data/gold/corrections/`. The corrected sets are separate sources in the pinned gold.
 
 A correction may come only from the orthography of the word or from a fetched citation. It may never come from what orthography2ipa outputs. A gold repaired with the answers of this project is circular. Its board row looks excellent and measures nothing, because the engine is scored against a copy of itself.
 
