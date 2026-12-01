@@ -279,6 +279,11 @@ contact[].rewrite: list of object
 contact[].rewrite[].pattern: pat
 contact[].rewrite[].template: tpl
 contact[].map: list of list of s
+respell: object
+respell.words: list of list of s
+respell.rewrite: list of object
+respell.rewrite[].pattern: pat
+respell.rewrite[].template: tpl
 ```
 <!-- layout-schema:end -->
 
@@ -448,6 +453,7 @@ interpret(ir, text, hooks):
   S2  words = group_words(tokenize(prepared), text, offsets)           3.11
   for each word w:
     if forced: ipa = forced IPA; go to S9 with forced = true
+    S2b w = respell(w)                                                 3.2.1
     S3  ipa = override(w)                                              3.5
     H4      host: Pipeline.lexicon, interleaved with S3 per key        3.5
     if ipa is none:
@@ -518,6 +524,28 @@ Casefolding stays in the tokenizer: the trie and every key test read `casefold(c
 Arabic presentation forms are the codepoint map `char_maps.presentation`: each codepoint of U+FB50 to U+FDFF and U+FE70 to U+FEFF maps to its NFKC form when that form differs. Until the spec has a gemination field, the compiler emits the map and the rules under the rules-engine conditions: the map for an Arabic-script spec or a spec with a shadda key, the shadda rules for a spec with a shadda key, and the addak rule for a Gurmukhi spec. The top-level `rewrites` holds the rules in order as `{"pattern", "template"}`. The interpreter applies the map, then each rule with `sub` of primitive 2. The rewrite step has the semantics version `rewrite`.
 
 **Positions.** A token's `position` and `length` index the prepared text, as in the rules engine. Word grouping and the override lookup read the prepared text. An offset map into the caller's text is not in v1 (9.8).
+
+#### 3.2.1 Respell (S2b)
+
+The top-level `respell` changes the spelling of a word before the override lookup and the grapheme rules read it. It has the semantics version `respell`. It comes from the `respell` part of the plugin fragments (3.5), and the spec does not give it. A fragment part has this layout:
+
+```
+"respell": {"words": {"<spelling>": "<spelling>"},
+            "rewrite": [{"pattern": "<pattern>", "template": "<template>", "source": "<text>"}]}
+```
+
+`words` is an exact lookup. A key is lowercase NFC, and a value is one word: it is not empty and it holds no whitespace. `rewrite` is an ordered list of rows. `pattern` is a pattern of the section 5 subset and `template` a template of primitive 2. `source` is optional, and the IR does not hold it. The compiler merges the parts of the fragments in scope in fragment order: a later fragment wins on a duplicate key of `words`, and the `rewrite` rows of a later fragment come after the rows of an earlier fragment. The IR holds `words` as sorted `[key, value]` pairs and `rewrite` as `{"pattern", "template"}` objects.
+
+```
+respell(w):
+  key = nfc(casefold(w))
+  if key in respell.words: return respell.words[key]     # the rewrite rows do not run
+  s = key
+  for row in respell.rewrite, in order: s = sub(row.pattern, row.template, s)   # every row, global
+  return w if s == key else s
+```
+
+Each row reads the output of the row before it. A word that no row changes keeps its case. A changed word is lowercase: the override lookup and the grapheme rules casefold their input, so the case has no effect on the reading. The output of the step is casefolded input for the o2i reading, not a spelling converter: a caller that needs the respelled text with its case uses the converter of the plugin that exports the fragment. The step does not run for a forced word. The step changes only the spelling that S3 to S9 read: word grouping, sandhi spelling patterns and the dialect program read the surface. When the run has a mark stage (H2), the lexicon key goes through the same step.
 
 ### 3.3 Tokenisation, candidates and the beam (S4, S6, S8)
 
@@ -676,7 +704,7 @@ So a host lexicon hit on the raw key beats an exception on the stripped key. The
 
 `word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is `word.exceptions`, then the host lexicon, then `word.words`, looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of six parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of seven parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, and a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the host's override. The join segments the clitic's IPA with primitive 11 and reads the `ipa_vowel` bit of each segment.
 
