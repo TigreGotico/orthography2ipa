@@ -65,7 +65,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `cy` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14760 | 0.1823 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `cy` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14467 | 0.1809 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `cy` | generated | espeak-derived | CC BY 4.0 | 4662 | 0.2985 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `cy` | generated | epitran-derived | CC0 1.0 | 18701 | 0.1172 | no |
 <!-- atlas:datasets end -->

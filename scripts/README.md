@@ -17,6 +17,7 @@ module docstring with its usage, and most take `--help`.
 | Script | Does |
 |---|---|
 | `benchmark.py` | Scores the engine against the gold sets. `--scoreboard` writes the board, `--ci-sample` the CI baseline, `--list` names the datasets |
+| `pin_gold.py` | Writes the source index of the pinned gold datasets into `benchmarks/gold_pins.json` |
 | `compare_systems.py` | Scores espeak-ng, epitran, gruut and other systems on the same rows. `--scoreboard` writes the comparison board |
 | `build_espeak_rules_only.sh` | Builds the rules-only espeak-ng data that `compare_systems.py` reads through `ESPEAK_RULES_DATA_PATH` |
 | `check_benchmark_regression.py` | Fails when a row of the CI sample gets worse by more than the epsilon (0.005) |

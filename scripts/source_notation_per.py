@@ -33,6 +33,7 @@ from benchmark import (  # noqa: E402
     levenshtein,
     normalize,
     pt_unified_source,
+    read_pinned_gold,
     read_pt_unified_corrections,
     segments,
     write_results_summary,
@@ -64,14 +65,19 @@ def fold(hyp: str, gold: str, folds: Set[str]) -> Tuple[str, str]:
     return hyp, gold
 
 
-def reading_sources(lang: str) -> Dict[Tuple[str, str], Set[Tuple[str, str]]]:
-    """``(word, reading)`` → the ``(source, pos)`` of each row that gives
-    that reading, after the overlay."""
+def reading_sources(lang: str, dataset: str) -> Dict[Tuple[str, str], Set[Tuple[str, str]]]:
+    """``(word, reading)`` -> the ``(source, pos)`` of each reading of *dataset*.
+
+    The source of a reading is its ``upstream_source`` in the pinned gold. The
+    pinned gold has no part of speech, so the POS comes from the lexicon rows
+    of the same source that give the same reading, after the overlay. A
+    reading with no such row gets an empty POS.
+    """
     region = _PT_UNIFIED_REGIONS[lang]
     overlay = {(r["word"], r["region"], r["source"], r["pos"], r["field"],
                 r["original_reading"]): r["corrected_reading"]
                for r in read_pt_unified_corrections() if r["field"] == "ipa_narrow"}
-    out: Dict[Tuple[str, str], Set[str]] = {}
+    pos_of: Dict[Tuple[str, str, str], Set[str]] = {}
     text = _fetch(_PT_UNIFIED_URL, "portuguese_pronunciation_lexicon.jsonl")
     for line in text.splitlines():
         if not line.strip():
@@ -83,10 +89,21 @@ def reading_sources(lang: str) -> Dict[Tuple[str, str], Set[Tuple[str, str]]]:
         ipa = (row.get("ipa_narrow") or "").strip()
         key = (row["word"], region, source, row.get("pos") or "", "ipa_narrow",
                row.get("ipa_narrow"))
-        tags = {(src, row.get("pos") or "") for src in source.split("+")}
-        # Both readings: the base row scores the original, the corrected row the overlay's.
+        # Both readings: the base row gives the original, the corrected row the overlay's.
         for reading in {ipa, (overlay.get(key) or "").strip()} - {""}:
-            out.setdefault((row["word"], reading), set()).update(tags)
+            for src in source.split("+"):
+                pos_of.setdefault((row["word"], reading, src), set()).add(row.get("pos") or "")
+    out: Dict[Tuple[str, str], Set[Tuple[str, str]]] = {}
+    columns = ("text", "ipa", "alternates", "upstream_source", "alternates_upstream_source")
+    for row in read_pinned_gold(dataset, lang, columns):
+        readings = zip((row["ipa"], *(row["alternates"] or ())),
+                       (row["upstream_source"], *(row["alternates_upstream_source"] or ())))
+        for reading, sources in readings:
+            if not sources:
+                continue
+            tags = out.setdefault((row["text"], reading), set())
+            for src in sources.split("+"):
+                tags.update((src, pos) for pos in pos_of.get((row["text"], reading, src), {""}))
     return out
 
 
@@ -131,10 +148,10 @@ def main() -> None:
                     help="score both pt-BR rows and write benchmarks/notation_folds.json")
     args = ap.parse_args()
     lang = "pt-BR"
-    sources = reading_sources(lang)
     rows = []
     for dataset in (["portuguese_unified", "portuguese_unified_corrected"]
                     if args.write else [args.dataset]):
+        sources = reading_sources(lang, dataset)
         pairs = DATASETS[dataset][0](lang, sys.maxsize)
         words = len({w for w, _ in pairs})
         (cp, seg), (fcp, fseg) = (score(pairs, lang, sources, f) for f in (False, True))
