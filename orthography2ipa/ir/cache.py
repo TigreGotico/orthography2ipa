@@ -29,6 +29,7 @@ from functools import lru_cache
 import orthography2ipa.revision as source_revision
 from orthography2ipa.ir import layout, unidata
 from orthography2ipa.registry import resolve
+from orthography2ipa.transforms import DIALECT_PROFILES
 
 __all__ = ["interpreter", "document", "revision", "document_revision", "cache_key", "write", "PRECOMPILED", "DEFAULT_OPTIONS"]
 
@@ -56,6 +57,9 @@ def _key_options(options: Dict[str, object]) -> Dict[str, object]:
     """*options* with the fragments replaced by their digests. No fragment
     leaves the options as they were, so a key without fragments does not move."""
     options = dict(options)
+    profile = options.get("dialect_profile")
+    if profile:
+        options["drop_allophone_rules"] = DIALECT_PROFILES[profile].drop_allophone_rules
     fragments = options.pop("fragments", ())
     if fragments:
         options["fragments"] = tuple(fragment_digest(f) for f in fragments)

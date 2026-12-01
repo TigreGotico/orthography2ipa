@@ -8,6 +8,7 @@ with plain Python strings.
 """
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import io
 import itertools
@@ -762,6 +763,18 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     A caller *spec* replaces the registry spec of *code*, and its IR is not kept.
     *fragments* are plugin fragments (docs/ir/o2i-ir-v1.md, 3.5) merged into the document.
     """
+    drops = DIALECT_PROFILES[dialect_profile].drop_allophone_rules if dialect_profile else ()
+    if drops:
+        if spec is None:
+            with _data_at(data_ref):
+                resolved = registry.resolve(code)
+                spec = registry.get(resolved) if data_ref is None else json_loader.load_json_spec(resolved)
+        unknown = set(drops) - {rule.id for rule in spec.allophone_rules}
+        if unknown:
+            raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
+                             f"allophone rule of '{code}': {sorted(unknown)}")
+        spec = dataclasses.replace(spec, allophone_rules=tuple(
+            r for r in spec.allophone_rules if r.id not in drops))
     if spec is None:
         base, spec, elision = _base_ir(code, data_ref, apply_stress, apply_allophony, apply_sandhi,
                                        expand_allophones)
