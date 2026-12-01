@@ -5,7 +5,7 @@
   "heterosyllabic_pairs": ["rr", "sc", "sç", "ss", "xc"],
   "hiatus": {"glides": ["i", "u", "y"], "before": ["nh"], "codas": ["l", "m", "n", "r", "z"],
              "diphthong_words": ["ao", "aos"]},
-  "stem_cuts": {"adleriano": [2, 4, 5, 6], "ruin": [2]},
+  "stem_cuts": {"adleriano": [2, 4, 6, 7], "ruin": [2]},
   "prefix_boundaries": [{"prefix": "sub", "onset": ["l", "r"], "stems": ["linh", "loc"]}],
   "seams": {"suffixes": [{"pattern": "[^gq]uidades?$", "cut": 2}], "stems": ["constru", "distribu"],
             "next": ["i"]},
