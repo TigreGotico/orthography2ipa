@@ -82,16 +82,16 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 46 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 49 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
-| Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | b p |  | d dˤ t tˤ |  |  | k ɡ | q |  | ʔ |
-| Nasal | m |  | n |  |  | ŋ |  |  |  |
-| Trill |  |  | r |  |  |  |  |  |  |
-| Fricative |  | f v | s sˤ z zˤ | ʃ ʒ |  | x ɣ |  | ħ ʕ | h |
-| Approximant |  |  |  |  | j |  |  |  |  |
-| Lateral approximant |  |  | l ɫ |  |  |  |  |  |  |
+| Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Plosive | b p |  |  | d dˤ t tˤ |  |  | k ɡ | q |  | ʔ |
+| Nasal | m |  |  | n |  |  | ŋ |  |  |  |
+| Trill |  |  |  | r |  |  |  |  |  |  |
+| Fricative |  | f v | ð ðˤ θ | s sˤ z zˤ | ʃ ʒ |  | x ɣ |  | ħ ʕ | h |
+| Approximant |  |  |  |  |  | j |  |  |  |  |
+| Lateral approximant |  |  |  | l ɫ |  |  |  |  |  |  |
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|

@@ -212,9 +212,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3139 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3129 | yes |
 | `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1721 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3774 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3783 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
 <!-- atlas:datasets end -->
@@ -502,7 +502,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (25): ⟨الله⟩ [ɑɫɫɑːh], ⟨اللَّه⟩ [ɑɫɫɑːh], ⟨اللَّهَ⟩ [ɑɫɫɑːha], ⟨اللَّهُ⟩ [ɑɫɫɑːhu], ⟨اللَّهِ⟩ [ɑɫɫɑːhi], ⟨اللّٰه⟩ [ɑɫɫɑːh], ⟨ذلك⟩ [ðaːlika], ⟨ذَلِك⟩ [ðaːlik], ⟨ذَلِكَ⟩ [ðaːlika], ⟨لكن⟩ [laːkin], ⟨لكنّ⟩ [laːkinna], ⟨لَكِن⟩ [laːkin], ⟨لَكِنَّ⟩ [laːkinna], ⟨لَكِنْ⟩ [laːkin], ⟨هذا⟩ [haːðaː], ⟨هذه⟩ [haːðihi], ⟨هذي⟩ [haːðiː], ⟨هَذَا⟩ [haːðaː], ⟨هَذِه⟩ [haːðih], ⟨هَذِهِ⟩ [haːðihi], ⟨هَذِي⟩ [haːðiː], ⟨هٰذَا⟩ [haːðaː], ⟨والله⟩ [waɫɫɑːh], ⟨وَالله⟩ [waɫɫɑːh], ⟨وَاللَّه⟩ [waɫɫɑːh].
+Whole-word exceptions (54): ⟨التباس⟩ [iltibaːs], ⟨التبس⟩ [iltabasa], ⟨التجاء⟩ [iltidʒaːʔ], ⟨التحاق⟩ [iltiħaːq], ⟨التحام⟩ [iltiħaːm], ⟨التحق⟩ [iltaħaqa], ⟨التذ⟩ [iltaðða], ⟨التزام⟩ [iltizaːm], ⟨التصاق⟩ [iltisˤaːq], ⟨التصق⟩ [iltasˤaqa], ⟨التف⟩ [iltaffa], ⟨التفات⟩ [iltifaːt], ⟨التفاف⟩ [iltifaːf], ⟨التقاط⟩ [iltiqaːtˤ], ⟨التقام⟩ [iltiqaːm], ⟨التقط⟩ [iltaqatˤa], ⟨التماس⟩ [iltimaːs], ⟨التهاب⟩ [iltihaːb], ⟨التهب⟩ [iltahaba], ⟨التهم⟩ [iltahama], ⟨التواء⟩ [iltiwaːʔ], ⟨التوى⟩ [iltawaː], ⟨التي⟩ [allatiː], ⟨الذي⟩ [allaðiː], ⟨الذين⟩ [allaðiːna], ⟨اللاتي⟩ [allaːtiː], ⟨اللتان⟩ [allataːni], ⟨اللذان⟩ [allaðaːni], ⟨الله⟩ [ɑɫɫɑːh], ⟨اللواتي⟩ [allawaːtiː], and 24 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

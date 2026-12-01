@@ -115,9 +115,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | apw | wikipron | 147 | 0.3076 | - | - | 0.3006 | 0.3006 | 0.2449 | 0.2449 | [0.2662, 0.3507] | 0.2449 | research | crowd-scraped |
 | ar | arabic_tts | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0561, 0.0849] | 0.0000 | research | llm-corrected |
 | ar | gold20_arabic | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0561, 0.0849] | 0.0000 | research | llm-corrected |
-| ar | ipadict | 857160 | 0.3774 | - | - | 0.3380 | 0.3334 | 0.0053 | 0.0059 | [0.3772, 0.3776] | 0.0030 | research | machine-generated |
-| ar | wikipron | 14268 | 0.3139 | - | 0.1656† (short vowels (harakat)) | 0.2539 | 0.2521 | 0.0763 | 0.0798 | [0.3116, 0.3162] | 0.0444 | research | crowd-scraped |
-| ar | wikipron_ar_diacritized | 14240 | 0.1721 | · | - | 0.1710 | 0.1710 | 0.3055 | 0.3055 | [0.1696, 0.1746] | 0.3051 | research | crowd-scraped |
+| ar | ipadict | 857160 | 0.3783 | - | - | 0.3382 | 0.3334 | 0.0053 | 0.0059 | [0.3781, 0.3785] | 0.0030 | research | machine-generated |
+| ar | wikipron | 14268 | 0.3129 | - | 0.1656† (short vowels (harakat)) | 0.2530 | 0.2512 | 0.0783 | 0.0819 | [0.3107, 0.3153] | 0.0461 | research | crowd-scraped |
+| ar | wikipron_ar_diacritized | 14240 | 0.1721 | - | - | 0.1710 | 0.1710 | 0.3055 | 0.3055 | [0.1696, 0.1746] | 0.3051 | research | crowd-scraped (not CI-reproducible) |
 | ar-IQ-x-qeltu | arabic_tts | 20 | 0.0529‡ | - | - | - | - | - | - | [0.0401, 0.0665] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | gold20_arabic | 20 | 0.0498‡ | - | - | - | - | - | - | [0.0370, 0.0623] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | primary_sources | 12† | 0.3417‡ | - | - | 0.3417 | 0.3417 | 0.2500 | 0.2500 | n too small | 0.2500 | research | expert-human |
@@ -128,8 +128,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar-SA-x-rijal-alma | gold20_arabic | 20 | 0.1091‡ | - | - | - | - | - | - | [0.0841, 0.1353] | 0.1000 | research | llm-corrected |
 | ar-SA-x-rijal-alma | primary_sources | 8† | 0.2454‡ | - | - | 0.2454 | 0.2454 | 0.1250 | 0.1250 | n too small | 0.1250 | research | expert-human |
 | ar-SA-x-tihama-qahtan | primary_sources | 16† | 0.1084‡ | - | - | 0.1084 | 0.1084 | 0.5000 | 0.5000 | n too small | 0.5000 | research | expert-human |
-| ar-x-maghrebi | arabic_tts | 20 | 0.1832‡ | - | - | - | - | - | - | [0.1580, 0.2115] | 0.0000 | research | llm-corrected |
-| ar-x-maghrebi | gold20_arabic | 20 | 0.1788‡ | - | - | - | - | - | - | [0.1527, 0.2069] | 0.0000 | research | llm-corrected |
+| ar-x-maghrebi | arabic_tts | 20 | 0.1812‡ | - | - | - | - | - | - | [0.1562, 0.2095] | 0.0000 | research | llm-corrected |
+| ar-x-maghrebi | gold20_arabic | 20 | 0.1768‡ | - | - | - | - | - | - | [0.1515, 0.2046] | 0.0000 | research | llm-corrected |
 | ar-x-mashriqi | arabic_tts | 20 | 0.0568‡ | - | - | - | - | - | - | [0.0428, 0.0689] | 0.0500 | research | llm-corrected |
 | ar-x-mashriqi | gold20_arabic | 20 | 0.0550‡ | - | - | - | - | - | - | [0.0425, 0.0661] | 0.0500 | research | llm-corrected |
 | ar-x-peninsul | arabic_tts | 20 | 0.0403‡ | - | - | - | - | - | - | [0.0220, 0.0578] | 0.4000 | research | llm-corrected |

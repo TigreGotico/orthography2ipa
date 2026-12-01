@@ -79,14 +79,14 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `arabic_tts` | `ar-x-maghrebi` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1832 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar-x-maghrebi` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1788 | no |
+| `arabic_tts` | `ar-x-maghrebi` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1812 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar-x-maghrebi` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1768 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 43 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 45 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -94,7 +94,7 @@ The spec can emit 43 segments. They come from the letter table, the positional r
 | Affricate |  |  |  |  | dʒ |  |  |  |  |  |
 | Nasal | m |  |  | n |  |  | ŋ |  |  |  |
 | Trill |  |  |  | r |  |  |  |  |  |  |
-| Fricative |  | f v | θ | s sˤ z | ʃ ʒ |  | x ɣ |  | ħ ʕ | h |
+| Fricative |  | f v | ð ðˤ θ | s sˤ z | ʃ ʒ |  | x ɣ |  | ħ ʕ | h |
 | Approximant |  |  |  |  |  | j |  |  |  |  |
 | Lateral approximant |  |  |  | l ɫ |  |  |  |  |  |  |
 
