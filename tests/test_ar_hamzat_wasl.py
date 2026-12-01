@@ -33,6 +33,12 @@ CASES = [
     ("هُوَ إِيمَانٌ", "ˈhuwa ʔiːˈmaːnun"),
     # a consonant-final word does not take this rule
     ("مِنْ اسْتِقْبَال", "ˈmin ʔistiqˈbaːl"),
+    # undiacritized: a bare alif is often an unwritten hamza seat, so ʔ stays
+    ("هو احمد", "ˈhuː ˈʔiħmd"),
+    ("في امريكا", "ˈfiː ˈʔimrjkaː"),
+    ("هي اسرائيل", "ˈhiː ʔisˈraːʔjl"),
+    ("انا امي", "ˈʔinaː ˈʔimiː"),
+    ("هو اكبر", "ˈhuː ˈʔikbr"),
 ]
 
 
