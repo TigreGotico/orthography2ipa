@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Coastal Dhofari Arabic, the Arabic of Salalah and the Dhofar coast of southern Oman. INPUT CONTRACT: transcribes orthography+harakat. It hangs off acx-OM and declares one delta, which is a range rather than a value.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2004 to 2013. [Sources](#sources) lists them. The spec file writes 1 of the 247 spellings of its letter table and takes the other 246 from [Omani Arabic](acx-OM.md) `acx-OM`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2004 to 2013. [Sources](#sources) lists them. The spec file writes 1 of the 248 spellings of its letter table and takes the other 247 from [Omani Arabic](acx-OM.md) `acx-OM`.
 
 The [spec file](../../orthography2ipa/data/adf-OM.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -98,10 +98,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

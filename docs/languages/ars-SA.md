@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Najdi Arabic (نجدي), central Arabia incl. Riyadh, the prestige variety within Saudi Arabia. Primary reference Ingham (1994) Najdi Arabic: Central Arabian.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 38 of the 261 spellings of its letter table and takes the other 223 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 38 of the 262 spellings of its letter table and takes the other 224 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/ars-SA.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -117,10 +117,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Proto-Mashriqi (Eastern) Arabic, GROUPING NODE (glue node) for Egyptian (arz-EG), Sudanese (apd-SD), Chadian/Nigerian West-Sudanic (shu-TD → shu-NG) and the Levantine subtree (apc → apc-SY/apc-LB/apc-JO/apc-PS), plus Mesopotamian acm-IQ/ar-IQ-x-qeltu.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 2000 to 2014. [Sources](#sources) lists them. The spec file writes 43 of the 250 spellings of its letter table and takes the other 207 from [Arabic](ar.md) `ar`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 2000 to 2014. [Sources](#sources) lists them. The spec file writes 43 of the 251 spellings of its letter table and takes the other 208 from [Arabic](ar.md) `ar`.
 
 The [spec file](../../orthography2ipa/data/ar-x-mashriqi.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -109,10 +109,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

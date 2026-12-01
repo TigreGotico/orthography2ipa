@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Algerian Arabic (Dziriya, ISO 639-3 arq), Algiers (al-ʿĀṣima) urban baseline. Sedentary pre-Hilalian phonology of the old city, with the Bedouin/rural layer diffusing in.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 1902 to 2026. [Sources](#sources) lists them. The spec file writes 25 of the 254 spellings of its letter table and takes the other 229 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 1902 to 2026. [Sources](#sources) lists them. The spec file writes 25 of the 255 spellings of its letter table and takes the other 230 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/arq-DZ.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -113,10 +113,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨o⟩ | [o] |  |
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

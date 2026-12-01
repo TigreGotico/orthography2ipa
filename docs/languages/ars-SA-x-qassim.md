@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Qassimi Arabic (قصيمي), the Najdi variety of the Qaṣīm region of central Saudi Arabia (Buraydah, ʿUnayzah, ar-Rass).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 3 of the 263 spellings of its letter table and takes the other 260 from [Najdi Arabic](ars-SA.md) `ars-SA`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 3 of the 264 spellings of its letter table and takes the other 261 from [Najdi Arabic](ars-SA.md) `ars-SA`.
 
 The [spec file](../../orthography2ipa/data/ars-SA-x-qassim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -111,10 +111,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
@@ -441,7 +442,7 @@ The next table sets the engine output against worked examples printed in a cited
 | إِبْرِيق | [briːd͡z] | [ʔibˈriːdz] | Alhoody 2019, p. 42 | no |
 | ضَرَب | /ðˤarab/ | [ˈðˤɑrab] | Alhoody 2019, p. 41 | no |
 | ظَلَال | /ðˤalaːl/ | [ðˤɑˈlaːl] | Alhoody 2019, p. 41 | no |
-| رَأْس | /raːs/ | [ˈraʔas] | Alhoody 2019, p. 41 | no |
+| رَأْس | /raːs/ | [ˈraʔs] | Alhoody 2019, p. 41 | no |
 | ذِئْب | /ðiːb/ | [ˈðiʔb] | Alhoody 2019, p. 41 | no |
 | ضَاع | [ðˤɑːʕ] | [ˈðˤɑːʕ] | Alhoody 2019, p. 42 | no |
 | ذَاع | [ðaːʕ] | [ˈðaːʕ] | Alhoody 2019, p. 42 | no |
