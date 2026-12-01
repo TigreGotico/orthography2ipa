@@ -506,10 +506,6 @@
       ],
       "word_initial": false,
       "stress": "pretonic",
-      "followed_by_grapheme_not": [
-        "ú",
-        "í"
-      ],
       "followed_by_phoneme": [
         "a",
         "ɐ",
@@ -524,7 +520,7 @@
         "õ",
         "ũ"
       ],
-      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. A post-tonic ⟨e⟩ before a vowel (cítreo [ˈsitɾɨu], área [ˈaɾɨɐ]) has no source for the glide and keeps [ɨ]; the stress gate excludes it. An acute ⟨ú í⟩ on the next vowel marks a hiatus, so the glide does not form there (reúne [ʁɨˈunɨ], reúso, reúnem). Acordo Ortográfico 1990, Base X, 1.º: 'As vogais tónicas/tônicas grafadas i e u das palavras oxítonas e paroxítonas levam acento agudo quando antecedidas de uma vogal com que não formam ditongo'."
+      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. A post-tonic ⟨e⟩ before a vowel (cítreo [ˈsitɾɨu], área [ˈaɾɨɐ]) has no source for the glide and keeps [ɨ]; the stress gate excludes it."
     },
     {
       "id": "PT_PRETONIC_E_GLIDE_NASAL",

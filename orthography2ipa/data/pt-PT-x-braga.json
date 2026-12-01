@@ -41,10 +41,6 @@
       ],
       "word_initial": false,
       "stress": "pretonic",
-      "followed_by_grapheme_not": [
-        "ú",
-        "í"
-      ],
       "followed_by_phoneme": [
         "a",
         "ɐ",
@@ -55,7 +51,7 @@
         "õ",
         "ũ"
       ],
-      "notes": "Restricted in this variety: the glide does not form before a mid vowel [e ɛ o ɔ]. A stressed mid vowel here takes the rising onglide of BRA_DIPHTHONGISE_* ([wɔ], [jɛ]), and no source attests a [jw] or [jj] onset (Geórgia stays [ʒɨˈwɔɾʒiɐ], not [ˈʒjwɔɾʒiɐ]). An unstressed mid vowel is already reduced to [u] or [ɨ]. The glide before [a ɐ u] and the nasal vowels is inherited from pt-PT. An acute ⟨ú í⟩ on the next vowel marks a hiatus, so the glide does not form there (reúne [ʁɨˈunɨ], reúso, reúnem). Acordo Ortográfico 1990, Base X, 1.º: 'As vogais tónicas/tônicas grafadas i e u das palavras oxítonas e paroxítonas levam acento agudo quando antecedidas de uma vogal com que não formam ditongo'."
+      "notes": "Restricted in this variety: the glide does not form before a mid vowel [e ɛ o ɔ]. A stressed mid vowel here takes the rising onglide of BRA_DIPHTHONGISE_* ([wɔ], [jɛ]), and no source attests a [jw] or [jj] onset (Geórgia stays [ʒɨˈwɔɾʒiɐ], not [ˈʒjwɔɾʒiɐ]). An unstressed mid vowel is already reduced to [u] or [ɨ]. The glide before [a ɐ u] and the nasal vowels is inherited from pt-PT."
     },
     {
       "id": "PT_EX_CONSONANT_GLIDE",

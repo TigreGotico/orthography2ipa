@@ -33,11 +33,17 @@ EP_HIATUS = [
     ("viúva", "viˈuvɐ"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
-    # The acute marks a hiatus, so the pretonic ⟨e⟩ keeps [ɨ] and does not
-    # take the glide of PT_PRETONIC_E_GLIDE.
-    ("reúne", "ʁɨˈunɨ"),
-    ("reúso", "ʁɨˈuzu"),
-    ("reúnem", "ʁɨˈunɐ̃j̃"),
+    # A pretonic ⟨e⟩ before the accented vowel is the glide [j]
+    # (PT_PRETONIC_E_GLIDE). Infopédia (TigreGotico/infopedia-pt-ipa):
+    # conteúdo "kõˈtjudu", peúga "ˈpjuɡɐ".
+    ("reúne", "ˈʁjunɨ"),
+    ("reúso", "ˈʁjuzu"),
+    ("reúnem", "ˈʁjunɐ̃j̃"),
+    ("conteúdo", "kõˈtjudu"),
+    ("peúga", "ˈpjuɡɐ"),
+    # After ⟨a⟩ the hiatus stays. Infopédia: saúde "sɐˈud(ə)", país "pɐˈiʃ".
+    ("saúde", "sɐˈudɨ"),
+    ("país", "pɐˈiʃ"),
 ]
 
 
