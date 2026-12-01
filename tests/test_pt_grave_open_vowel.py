@@ -1,11 +1,14 @@
-"""A grave ⟨è ò⟩ in pt-PT and pt-BR is an open unstressed vowel, [ɛ] and [ɔ].
+"""A grave ⟨è ò ì à⟩ in pt-PT and pt-BR is an unreduced unstressed vowel.
 
-AO1990 keeps the grave only on ⟨à⟩ and its contractions, so ⟨è ò⟩ are not
-valid spelling. o2i accepts them because the Priberam dictionary writes its
+AO1990 keeps the grave only on ⟨à⟩ and its contractions, so ⟨è ò ì⟩ are
+not valid spelling. o2i accepts them because the Priberam dictionary writes its
 orthoepy respellings with the grave for an open vowel that takes no stress:
-exabyte «|ècsabáite|», póster «|pósstèr|», sweater «|suétèr|» (saved pages
-priberam_exabyte.html, priberam_poster.html, priberam_sweater.html in the
-Papers library, Portuguese/Orthography and Dictionaries). The grave does not
+exabyte «|ècsabáite|», póster «|pósstèr|», sweater «|suétèr|», backup «|bècâp|»,
+bodybuilding «|bòdibílding|», kilobit «|quilòbíte|». A final ⟨ì⟩ is a full
+[i]: cookie «|cúquì|», zombie «|zômbì|», husky «|âskì|», buggy «|bâguì|». An
+⟨à⟩ inside a word is an unreduced [a]: cartoon «|càrtúne|», marshmallow
+«|màrchemélau|». The saved pages are priberam_<word>.html in the Papers
+library, Portuguese/Orthography and Dictionaries. The grave does not
 move the stress, so the written acute keeps it.
 
 The older orthographic grave gets the same reading. The 1945 Acordo
@@ -36,6 +39,13 @@ PT_PT = [
     ("cafèzinho", "kɐfɛˈziɲu"),
     ("sòzinho", "sɔˈziɲu"),
     ("sòmente", "ˌsɔˈmẽtɨ"),
+    ("bècâp", "bɛˈkɐp"),
+    ("quilòbíte", "kilɔˈbitɨ"),
+    ("cúquì", "ˈkuki"),
+    ("zômbì", "ˈzõbi"),
+    ("âskì", "ˈɐʃki"),
+    ("càrtúne", "kaɾˈtunɨ"),
+    ("màrchemélau", "maɾʃɨˈmɛlaw"),
     ("à", "a"),
     ("àquele", "aˈkelɨ"),
 ]
@@ -46,6 +56,10 @@ PT_BR = [
     ("cafèzinho", "kafɛˈzĩɲu"),
     ("sòzinho", "sɔˈzĩɲu"),
     ("sòmente", "sɔˈmẽt͡ʃi"),
+    ("bècâp", "bɛˈkɐp"),
+    ("cúquì", "ˈkuki"),
+    ("zômbì", "ˈzõbi"),
+    ("càrtúne", "kaɾˈtũni"),
     ("benèficamente", "benɛfikaˈmẽt͡ʃi"),
     ("à", "a"),
 ]
@@ -59,6 +73,11 @@ def test_pt_pt_grave(word: str, ipa: str) -> None:
 @pytest.mark.parametrize(("word", "ipa"), PT_BR)
 def test_pt_br_grave(word: str, ipa: str) -> None:
     assert G2P("pt-BR").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+def test_bodybuilding_keeps_the_open_o(lang: str) -> None:
+    assert G2P(lang).transcribe_word("bòdibílding").startswith("bɔd")
 
 
 def test_pt_pt_grave_vowel_is_open() -> None:
