@@ -226,9 +226,8 @@ def test_the_midi_liaison_n_takes_the_place_of_the_appendix(text, expected):
 @pytest.mark.parametrize("text, expected", [
     # After ils or elles the verbal -ent is mute as in fr-FR, so the e before
     # it is the Midi final schwa of a polysyllable: Martinon (1913: 161), "ils
-    # aim(ent) bien" reads as "j'aim(e) bien"; PFC, Le e caduc, Français
-    # méridional: "le e caduc est normalement prononcé en fin de polysyllabe
-    # (sauf s'il est suivi d'une voyelle)".
+    # aime(nt) bien" reads as "j'aim(e) bien"; Eychenne (2006: 186, fn. 15),
+    # Languedoc: "elles dorment, c'est chouette [ɛldɔrmə//seʃwɛt//]".
     ("ils parlent", "il paʁlə"),
     ("ils mangent", "il manʒə"),
     ("qu'ils chantent", "kil ʃantə"),
