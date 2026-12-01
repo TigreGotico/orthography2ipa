@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Egyptian Arabic, Cairene (مصري, the prestige urban koine and most widely understood Arabic dialect via film/TV).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 210 of the 324 spellings of its letter table and takes the other 114 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 210 of the 325 spellings of its letter table and takes the other 115 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/arz-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -74,7 +74,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `arz-EG` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 18 | 0.2267 | no |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `arz-EG` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 590 | 0.3254 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `arz-EG` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 590 | 0.3249 | yes |
 | `arabic_tts` | `arz-EG` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1039 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `arz-EG` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1015 | no |
 <!-- atlas:datasets end -->
@@ -113,10 +113,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
