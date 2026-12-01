@@ -111,7 +111,7 @@ The specs for the Beira, the Alentejo, the Algarve, the Azores and São Miguel f
 | `pt-PT-x-beira` | `BEI_U_NO_FRONT_AFTER_BILABIAL`, `BEI_U_FRONTING` | stressed nucleus, not after /p b m/ |
 | `pt-PT-x-alentejo` | `ALE_U_NO_FRONT_AFTER_BILABIAL`, `ALE_U_FRONTING` | stressed nucleus, not after /p b m/ |
 | `pt-PT-x-algarve` | `ALG_U_NO_FRONT_AFTER_BILABIAL`, `ALG_U_FRONTING` | stressed nucleus, not after /p b m/ |
-| `pt-PT-x-acores` | `ACO_U_KEEP_BEFORE_CODA`, `ACO_STRESSED_U_FRONTING` | stressed, before an onset consonant, not before a coda liquid or sibilant |
+| `pt-PT-x-acores` | `ACO_STRESSED_U_FRONTING` | stressed, before a consonant |
 | `pt-PT-x-sao-miguel` | `SM_U_FRONTING` | every stressed /u/ |
 
 A guard rule comes first and rewrites /u/ to [u]. Because the first matching rule fixes the surface, the fronting rule after it does not fire in that context.
@@ -312,7 +312,7 @@ He places it inside *"uma profunda alteração de timbre de todo o sistema vocá
 | `turistas` (pretonic /u/) | [tuˈɾiʃtɐʃ] | [tuˈɾiʃtɐʃ] |
 | `do` (clitic) | [du] | [du] |
 
-The mainland change is a chain shift of the whole stressed vowel system. So it fronts the vowel even before a coda liquid (`sul` [ˈs̺yɫ]). The spec does not carry the island guard `ACO_U_KEEP_BEFORE_CODA`, which rests on Rogers (1948) for São Miguel and has no mainland source. The proclitic guard in `word_exceptions` pins `o` [o], `os` [oʃ], `no` [nu], `nos` [nɔʃ], `do` [du], `dos` [dɔʃ], `ao` [ɐu], `aos` [ɐɔʃ], `pelo` [pɛlu], `pelos` [pɛluʃ], `um` [ˈum] and `uns` [ˈunʃ].
+The mainland change is a chain shift of the whole stressed vowel system. So it fronts the vowel even before a coda liquid (`sul` [ˈs̺yɫ]). The proclitic guard in `word_exceptions` pins `o` [o], `os` [oʃ], `no` [nu], `nos` [nɔʃ], `do` [du], `dos` [dɔʃ], `ao` [ɐu], `aos` [ɐɔʃ], `pelo` [pɛlu], `pelos` [pɛluʃ], `um` [ˈum] and `uns` [ˈunʃ].
 
 Known gaps:
 
@@ -478,14 +478,13 @@ Known gaps:
 
 `pt-PT-x-acores` is the general node for the Azores. The archipelago has nine islands with large differences between them. The spec models the strongest realisation of the /u/ fronting, that of the São Miguel class, and documents the limit between islands. The `ep_dialects` and `clup_dialect` gold sets for this code are of the Terceira type. Sources: Rogers (1948), Mateus & d'Andrade (2000), and the native-speaker video "The 8 accents" (*Portuguese With Leo*).
 
-The most typical Azorean feature is the fronting of a stressed /u/ to [y]. Rogers (1948) documents it in the eastern islands (São Miguel), and `tu` [ˈty] is its shibboleth. Two rules apply in order (see [Stressed /u/ fronting](#stressed-u-fronting)):
+The most typical Azorean feature is the fronting of a stressed /u/ to [y]. Silva (2008: 4) documents it for São Miguel, and `tu` [ˈty] is its shibboleth. One rule applies (see [Stressed /u/ fronting](#stressed-u-fronting)):
 
 | Rule | Change | Example |
 |:---|:---|:---|
-| `ACO_U_KEEP_BEFORE_CODA` | /u/ stays [u] before a coda liquid or sibilant | `azul` [ɐˈzuɫ], `Furnas` [ˈfuɾnɐʃ] |
-| `ACO_STRESSED_U_FRONTING` | stressed /u/ to [y] before an onset consonant | `número` [ˈnymɨɾu], `muda` [ˈmydɐ] |
+| `ACO_STRESSED_U_FRONTING` | stressed /u/ to [y] before a consonant | `número` [ˈnymɨɾu], `cruz` [ˈkɾyʃ], `azul` [ɐˈzyɫ] |
 
-The guard is an identity rewrite (u to u). Its only job is to match first, so the fronting cannot apply in a closed syllable. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
+The fronting also applies before a coda. Silva (2008: 4) gives [kryʃ] `cruz` and [ɐ'zyl] `azul` for São Miguel. Blayer (2004: 53) lists [ü] for Flores, Corvo, Pico, Graciosa, São Miguel and Santa Maria, with no coda condition. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
 
 The fronting rule needs a following onset consonant, which a bare `o`, `do`, `no` or `ao` never has. The spec also pins every clitic in `word_exceptions`: `o` [u], `os` [uʃ], `no` [nu], `nos` [nuʃ], `do` [du], `dos` [duʃ], `ao` [aw], `aos` [awʃ], `pelo` [ˈpelu], `pelos` [ˈpeluʃ], `um` [ˈũ], `uns` [ˈũʃ]. The article `o` is [u], never [y].
 
