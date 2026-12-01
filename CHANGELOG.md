@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.141.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a4) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a3...7.141.1a4)
+
+**Merged pull requests:**
+
+- docs\(pt-PT-x-acores\): state one role, coverage and gold for the node [\#2892](https://github.com/TigreGotico/orthography2ipa/pull/2892) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.141.1a3](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a3) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a2...7.141.1a3)
