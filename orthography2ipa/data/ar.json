@@ -8,6 +8,9 @@
   "graphemes_base": "arb",
   "allophones_base": "arb",
   "graphemes": {
+    "أْ": [
+      "ʔ"
+    ],
     "ض": [
       "dˤ"
     ],
@@ -60,6 +63,9 @@
   "positional_graphemes": {
     "أ": {
       "before_vowel": [
+        "ʔ"
+      ],
+      "word_final": [
         "ʔ"
       ],
       "default": [
@@ -124,6 +130,17 @@
   },
   "allophones": {},
   "sources": [
+    {
+      "id": "wikipedia_arabic_alphabet_hamza",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "title": "Arabic alphabet, section Hamza forms (revision 1386701763)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arabic_alphabet&oldid=1386701763",
+      "pages": null,
+      "notes": "Hamza seats أ ؤ ئ. Quote: 'The hamza /ʔ/ (glottal stop) can be written either alone, as if it were a letter, or with a carrier, when it becomes a diacritic.' The seat letter adds no vowel: أْ (hamza + sukūn) is /ʔ/ (تَأْثِير /taʔθiːr/), and a final أ with no vowel mark is /ʔ/ (نَبَأ /nabaʔ/).",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arabic_alphabet"
+    },
     {
       "id": "watson2002",
       "author": "Watson, J.C.E.",
