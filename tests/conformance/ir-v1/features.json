@@ -291,6 +291,10 @@
   "li.jsonl",
   136
  ],
+ "respell": [
+  "pt-PT-respell.jsonl",
+  7
+ ],
  "rewrite": [
   "ar.jsonl",
   3

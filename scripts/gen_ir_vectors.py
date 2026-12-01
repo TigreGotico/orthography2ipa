@@ -103,6 +103,8 @@ FRAGMENT_VECTORS = {
         "olho-d'água", "olá--bom", "bê-á-'bá")),
     "arz-EG-contact": ("arz-EG", DATA / "ir_fragment_contact.json", (
         "model", "Model", "computer", "jazz", "bank", "thinking", "the", "كتاب", "كتاب model", "Bank كبير")),
+    "pt-PT-respell": ("pt-PT", DATA / "ir_fragment_respell.json", (
+        "acção", "Acção", "phylo", "Phylo", "phyton", "casa", "phylo acção casa")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
