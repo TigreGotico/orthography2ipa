@@ -2,11 +2,11 @@
  "collections": {
   "words": {
    "repo": "TigreGotico/o2i-words-benchmark",
-   "revision": "f6d896bdec5d2d0e44ad54e8fb2c189dac4f92ab"
+   "revision": "618c410cbe18d11cdbcca6a872f499f807343d4d"
   },
   "sentences": {
    "repo": "TigreGotico/o2i-sentences-benchmark",
-   "revision": "1fe909664ffdef10379461aac76876c79ad59ea8"
+   "revision": "a6725b9713266caefa2dfca2b3732615dc663323"
   }
  },
  "sources": {

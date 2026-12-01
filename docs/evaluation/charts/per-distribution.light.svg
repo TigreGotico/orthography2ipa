@@ -46,13 +46,13 @@
 <line x1="404" y1="106.5" x2="694" y2="106.5" stroke="#e3e6ea" stroke-width="1"/>
 <line x1="404" y1="90.25" x2="694" y2="90.25" stroke="#e3e6ea" stroke-width="1"/>
 <line x1="404" y1="74" x2="694" y2="74" stroke="#e3e6ea" stroke-width="1"/>
-<path d="M405 204V186.15Q405 182.15 409 182.15H417.12Q421.12 182.15 421.12 186.15V204Z" fill="#2a78d6"/>
-<path d="M423.12 204V173.63Q423.12 169.63 427.12 169.63H435.25Q439.25 169.63 439.25 173.63V204Z" fill="#2a78d6"/>
-<path d="M441.25 204V179.53Q441.25 175.53 445.25 175.53H453.38Q457.38 175.53 457.38 179.53V204Z" fill="#2a78d6"/>
+<path d="M405 204V186.4Q405 182.4 409 182.4H417.12Q421.12 182.4 421.12 186.4V204Z" fill="#2a78d6"/>
+<path d="M423.12 204V173.14Q423.12 169.14 427.12 169.14H435.25Q439.25 169.14 439.25 173.14V204Z" fill="#2a78d6"/>
+<path d="M441.25 204V179.77Q441.25 175.77 445.25 175.77H453.38Q457.38 175.77 457.38 179.77V204Z" fill="#2a78d6"/>
 <path d="M459.38 204V190.08Q459.38 186.08 463.38 186.08H471.5Q475.5 186.08 475.5 190.08V204Z" fill="#2a78d6"/>
-<path d="M477.5 204V189.34Q477.5 185.34 481.5 185.34H489.62Q493.62 185.34 493.62 189.34V204Z" fill="#2a78d6"/>
+<path d="M477.5 204V189.1Q477.5 185.1 481.5 185.1H489.62Q493.62 185.1 493.62 189.1V204Z" fill="#2a78d6"/>
 <path d="M495.62 204V191.31Q495.62 187.31 499.62 187.31H507.75Q511.75 187.31 511.75 191.31V204Z" fill="#2a78d6"/>
-<path d="M513.75 204V195.97Q513.75 191.97 517.75 191.97H525.88Q529.88 191.97 529.88 195.97V204Z" fill="#2a78d6"/>
+<path d="M513.75 204V196.22Q513.75 192.22 517.75 192.22H525.88Q529.88 192.22 529.88 196.22V204Z" fill="#2a78d6"/>
 <path d="M531.88 204V200.39Q531.88 196.39 535.88 196.39H544Q548 196.39 548 200.39V204Z" fill="#2a78d6"/>
 <path d="M550 204V204.81Q550 200.81 554 200.81H562.12Q566.12 200.81 566.12 204.81V204Z" fill="#2a78d6"/>
 <path d="M586.25 204V207.75Q586.25 203.75 590.25 203.75H598.38Q602.38 203.75 602.38 207.75V204Z" fill="#2a78d6"/>
@@ -121,7 +121,7 @@
 <text x="549" y="411" font-size="11" text-anchor="middle" font-weight="normal" fill="#52514e">0.4</text>
 <text x="621.5" y="411" font-size="11" text-anchor="middle" font-weight="normal" fill="#52514e">0.6</text>
 <text x="694" y="411" font-size="11" text-anchor="middle" font-weight="normal" fill="#52514e">0.8</text>
-<line x1="432.55" y1="266" x2="432.55" y2="396" stroke="#0b0b0b" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="437.55" y="278" font-size="11" text-anchor="start" font-weight="normal" fill="#0b0b0b">median 0.079</text>
+<line x1="432.56" y1="266" x2="432.56" y2="396" stroke="#0b0b0b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="437.56" y="278" font-size="11" text-anchor="start" font-weight="normal" fill="#0b0b0b">median 0.079</text>
 <text x="549" y="429" font-size="11" text-anchor="middle" font-weight="normal" fill="#52514e">PER (phoneme error rate, 0 = perfect)</text>
 </svg>

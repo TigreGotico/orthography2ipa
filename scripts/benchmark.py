@@ -3131,18 +3131,26 @@ with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
     GOLD_PINS = json.load(_fh)
 
 
+PINNED_GOLD_URL = "https://huggingface.co/datasets/{repo}/resolve/{revision}/data/{lang}.jsonl"
+
+
 def read_pinned_gold(source: str, lang: str,
                      columns: Sequence[str] = ("id", "text", "ipa", "alternates")
                      ) -> List[Dict[str, object]]:
-    """The rows of *source* in the *lang* file of its pinned dataset."""
-    import pyarrow.parquet as pq
-    from huggingface_hub import hf_hub_download
+    """The rows of *source* in the *lang* file of its pinned dataset.
 
+    Only the *lang* file is downloaded, once per revision, into the cache.
+    """
     pin = GOLD_PINS["collections"][GOLD_PINS["sources"][source]["collection"]]
-    path = hf_hub_download(pin["repo"], f"data/{lang}.parquet", repo_type="dataset",
-                           revision=pin["revision"])
-    return pq.read_table(path, columns=list(columns),
-                         filters=[("source", "=", source)]).to_pylist()
+    path = _fetch_file(PINNED_GOLD_URL.format(lang=lang, **pin),
+                       f"gold_{pin['revision']}_{lang}.jsonl")
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            row = json.loads(line)
+            if row["source"] == source:
+                rows.append({column: row[column] for column in columns})
+    return rows
 
 
 def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
@@ -4364,7 +4372,7 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
 #: newest, so its version belongs beside the numbers it produced.
 #: ``test_board_environment`` checks every import in this file is listed.
 OPTIONAL_SCORER_PACKAGES = (
-    "huggingface_hub", "pyarrow", "rarfile", "scriptconv", "text2tashkeel")
+    "huggingface_hub", "rarfile", "scriptconv", "text2tashkeel")
 
 #: The entry-point groups of the deprecated plugin stages. A plugin registered
 #: in one of them runs only when a spec or ``G2P(plugins=...)`` names it.

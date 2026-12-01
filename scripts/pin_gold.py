@@ -2,8 +2,8 @@
 """Write the source index of the pinned gold datasets into benchmarks/gold_pins.json.
 
 The board reads its word and sentence gold from two Hugging Face datasets at
-the revision that ``benchmarks/gold_pins.json`` names. This script reads both
-snapshots at that revision and records, for each ``source``, the collection
+the revision that ``benchmarks/gold_pins.json`` names. This script streams the
+JSONL files of both datasets at that revision and records, for each ``source``, the collection
 that holds it and the language configs that have rows for it.
 
 A pin moves only in a PR that regenerates the board. Edit the ``revision`` of
@@ -17,25 +17,34 @@ Usage::
 import argparse
 import json
 import os
+import urllib.request
 from typing import Dict
 
+TREE_URL = "https://huggingface.co/api/datasets/{repo}/tree/{revision}/data"
+FILE_URL = "https://huggingface.co/datasets/{repo}/resolve/{revision}/{path}"
 PINS_JSON = os.path.join(os.path.dirname(__file__), "..", "benchmarks", "gold_pins.json")
 
 
-def source_index(collections: Dict[str, dict]) -> Dict[str, dict]:
-    """``source`` -> ``{"collection": ..., "langs": [...]}`` over every pinned collection."""
-    import pyarrow.parquet as pq
-    from huggingface_hub import snapshot_download
+def _lines(url: str):
+    with urllib.request.urlopen(url, timeout=120) as response:
+        for line in response:
+            yield line
 
+
+def source_index(collections: Dict[str, dict]) -> Dict[str, dict]:
+    """``source`` -> ``{"collection": ..., "langs": [...]}`` over every pinned collection.
+
+    Streams every ``data/<lang>.jsonl`` file of each pin once; nothing is saved.
+    """
     index: Dict[str, dict] = {}
     for collection, pin in collections.items():
-        root = snapshot_download(pin["repo"], repo_type="dataset",
-                                 revision=pin["revision"], allow_patterns=["data/*.parquet"])
-        data = os.path.join(root, "data")
-        for name in sorted(os.listdir(data)):
-            lang = name[:-len(".parquet")]
-            sources = set(pq.read_table(os.path.join(data, name),
-                                        columns=["source"]).column("source").to_pylist())
+        tree = TREE_URL.format(**pin)
+        with urllib.request.urlopen(tree, timeout=120) as response:
+            files = [f["path"] for f in json.load(response) if f["path"].endswith(".jsonl")]
+        for path in sorted(files):
+            lang = os.path.basename(path)[:-len(".jsonl")]
+            sources = {json.loads(line)["source"]
+                       for line in _lines(FILE_URL.format(path=path, **pin)) if line.strip()}
             for source in sources:
                 entry = index.setdefault(source, {"collection": collection, "langs": []})
                 if entry["collection"] != collection:
