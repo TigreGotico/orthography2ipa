@@ -1,39 +1,107 @@
 {
   "code": "mey-MR",
-  "positional_graphemes": {
-    "الث": {
-      "word_initial": [
-        "aθθ"
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "θ"
       ],
-      "default": [
-        "alθ"
-      ]
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_THA in ar."
     },
-    "الذ": {
-      "word_initial": [
-        "aðð"
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "ð"
       ],
-      "default": [
-        "alð"
-      ]
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DHAL in ar."
     },
-    "الض": {
-      "word_initial": [
-        "aðˤðˤ"
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ðˤ"
       ],
-      "default": [
-        "alðˤ"
-      ]
+      "append": "ðˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
     },
-    "الظ": {
-      "word_initial": [
-        "aðˤðˤ"
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "ðˤ"
       ],
-      "default": [
-        "alðˤ"
-      ]
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
     }
-  },
+  ],
   "name": "Hassaniya Arabic (Mauritanian)",
   "script": "Arabic",
   "word_exceptions": {

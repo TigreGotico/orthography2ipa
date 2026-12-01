@@ -1,31 +1,5 @@
 {
   "code": "acm-IQ",
-  "positional_graphemes": {
-    "الث": {
-      "word_initial": [
-        "aθθ"
-      ],
-      "default": [
-        "alθ"
-      ]
-    },
-    "الذ": {
-      "word_initial": [
-        "aðð"
-      ],
-      "default": [
-        "alð"
-      ]
-    },
-    "الظ": {
-      "word_initial": [
-        "aðˤðˤ"
-      ],
-      "default": [
-        "alðˤ"
-      ]
-    }
-  },
   "name": "Iraqi Arabic (Baghdad / gilit)",
   "script": "Arabic",
   "word_exceptions": {
@@ -276,6 +250,81 @@
   },
   "iso639_3": "acm",
   "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "θ"
+      ],
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_THA in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "ð"
+      ],
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DHAL in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
+    },
     {
       "id": "IQ_GILIT_AFFRIC_K_BEFORE",
       "phonemes": [

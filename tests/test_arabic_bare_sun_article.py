@@ -77,7 +77,7 @@ def test_lect_doubles_its_own_reflex_of_the_letter(code, word, expected):
     assert _plain(G2P(code).transcribe_word(word)) == expected
 
 
-def _specs_with_sun_entries():
+def _specs_with_sun_rules():
     from orthography2ipa import available_codes, get
     codes = []
     for code in sorted(available_codes()):
@@ -85,18 +85,39 @@ def _specs_with_sun_entries():
             spec = get(code)
         except Exception:
             continue
-        if "الث" in (spec.positional_graphemes or {}):
+        if "ال" in (spec.graphemes or {}) and any(
+                r.id == "AR_SUN_ARTICLE" for r in spec.allophone_rules or ()):
             codes.append(code)
     return codes
 
 
-@pytest.mark.parametrize("code", _specs_with_sun_entries())
-def test_sun_entries_match_the_lects_own_letter_values(code):
+@pytest.mark.parametrize("code", _specs_with_sun_rules())
+def test_sun_rules_match_the_lects_own_letter_values(code):
+    # The article loses its lām and the sun letter doubles with this lect's
+    # own value of it, never an inherited MSA value.
     from orthography2ipa import get
-    from orthography2ipa.types import GraphemePosition
     spec = get(code)
-    vowel = {"al": "a", "il": "i"}[spec.graphemes["ال"][0]]
-    for letter in SUN:
-        value = spec.graphemes[letter][0]
-        entry = spec.positional_graphemes["ال" + letter]
-        assert list(entry[GraphemePosition.WORD_INITIAL]) == [vowel + value + value], (code, letter)
+    rules = {r.id: r for r in spec.allophone_rules if r.id.startswith("AR_SUN_")}
+    article = spec.graphemes["ال"][0]
+    for rid in ("AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"):
+        assert tuple(rules[rid].phonemes) == (article,), (code, rid)
+        assert rules[rid].surface in (article[0], "ɑ"), (code, rid)
+    geminates = [r for r in rules.values() if r.id.startswith("AR_SUN_GEMINATE_")]
+    assert len(geminates) == len(SUN), code
+    for rule in geminates:
+        value = spec.graphemes[rule.grapheme[0]][0]
+        assert tuple(rule.phonemes) == (value,), (code, rule.id)
+        assert rule.append == value, (code, rule.id)
+
+
+def test_vocalized_word_without_shadda_keeps_the_lam(ar):
+    # The author pointed the word and wrote no shadda on the sun letter.
+    assert _plain(ar.transcribe_word("الصْبَاح")) == "alsˤbaːħ"
+
+
+def test_article_stays_its_own_slot(ar):
+    # Downstream rescorers (arbtok SunLetterRescorer) find the article by its
+    # grapheme; a fused article+letter grapheme would hide it.
+    from orthography2ipa.phonetok import PhonetokTokenizer
+    tokens = PhonetokTokenizer(ar.spec).tokenize("الشمس")
+    assert tokens[0].grapheme == "ال"

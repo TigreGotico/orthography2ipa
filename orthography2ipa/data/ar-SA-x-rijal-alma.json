@@ -3,24 +3,6 @@
   "name": "Rijāl Almaʿ Arabic",
   "script": "Arabic",
   "graphemes_base": "ar-x-peninsul",
-  "positional_graphemes": {
-    "الض": {
-      "word_initial": [
-        "aɮˤɮˤ"
-      ],
-      "default": [
-        "alɮˤ"
-      ]
-    },
-    "الظ": {
-      "word_initial": [
-        "aɬˤɬˤ"
-      ],
-      "default": [
-        "alɬˤ"
-      ]
-    }
-  },
   "graphemes": {
     "ق": [
       "ɡ",
@@ -197,7 +179,58 @@
     "end_year": null
   },
   "iso639_3": null,
-  "allophone_rules": [],
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ɮˤ"
+      ],
+      "append": "ɮˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "ɬˤ"
+      ],
+      "append": "ɬˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
+    }
+  ],
   "location": {
     "latitude": 18.1846,
     "longitude": 42.2716,

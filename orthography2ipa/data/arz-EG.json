@@ -791,6 +791,67 @@
   "iso639_3": "arz",
   "allophone_rules": [
     {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE in ar."
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE_EMPHATIC in ar."
+    },
+    {
       "id": "AR_EG_EMPH_BACK_A_AFTER",
       "phonemes": [
         "a"
@@ -916,110 +977,6 @@
     }
   },
   "positional_graphemes": {
-    "الت": {
-      "word_initial": [
-        "itt"
-      ],
-      "default": [
-        "ilt"
-      ]
-    },
-    "الث": {
-      "word_initial": [
-        "itt"
-      ],
-      "default": [
-        "ilt"
-      ]
-    },
-    "الد": {
-      "word_initial": [
-        "idd"
-      ],
-      "default": [
-        "ild"
-      ]
-    },
-    "الذ": {
-      "word_initial": [
-        "idd"
-      ],
-      "default": [
-        "ild"
-      ]
-    },
-    "الر": {
-      "word_initial": [
-        "irr"
-      ],
-      "default": [
-        "ilr"
-      ]
-    },
-    "الز": {
-      "word_initial": [
-        "izz"
-      ],
-      "default": [
-        "ilz"
-      ]
-    },
-    "الس": {
-      "word_initial": [
-        "iss"
-      ],
-      "default": [
-        "ils"
-      ]
-    },
-    "الش": {
-      "word_initial": [
-        "iʃʃ"
-      ],
-      "default": [
-        "ilʃ"
-      ]
-    },
-    "الص": {
-      "word_initial": [
-        "isˤsˤ"
-      ],
-      "default": [
-        "ilsˤ"
-      ]
-    },
-    "الض": {
-      "word_initial": [
-        "idˤdˤ"
-      ],
-      "default": [
-        "ildˤ"
-      ]
-    },
-    "الط": {
-      "word_initial": [
-        "itˤtˤ"
-      ],
-      "default": [
-        "iltˤ"
-      ]
-    },
-    "الظ": {
-      "word_initial": [
-        "idˤdˤ"
-      ],
-      "default": [
-        "ildˤ"
-      ]
-    },
-    "الن": {
-      "word_initial": [
-        "inn"
-      ],
-      "default": [
-        "iln"
-      ]
-    },
     "و": {
       "word_initial": [
         "w"
