@@ -200,11 +200,11 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `UK_DEIOTA_ji` | /ji/ → [i], after [b] [d] [dː] [f] [j] [k] [m] [n] and 19 more | - | - |
 | `UK_SOFT_SIGN_SILENT` | /ʲ/ → ∅, after [b] [d] [f] [j] [k] [m] [n] [p] and 12 more | - | - |
 | `UK_DEIOTA_ju` | /ju/ → [u], after [b] [d] [dː] [f] [j] [k] [m] [n] and 19 more | - | - |
-| `UK_REGR_PALAT_s` | /s/ → [sʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] [bʲ] and 5 more | ⟨кістка⟩ [kʲisʲtʲkɐ] | [Pompino-Marschall 2017](#src-pompino2017), Pashchenko & Mołczanow 2017 |
-| `UK_REGR_PALAT_z` | /z/ → [zʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] [bʲ] and 5 more | ⟨звер⟩ [zʲvʲer] | [Pompino-Marschall 2017](#src-pompino2017), Pashchenko & Mołczanow 2017 |
-| `UK_REGR_PALAT_n` | /n/ → [nʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | - | [Pompino-Marschall 2017](#src-pompino2017), Pashchenko & Mołczanow 2017 |
-| `UK_REGR_PALAT_t` | /t/ → [tʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | ⟨кістка⟩ [kʲisʲtʲkɐ] | [Pompino-Marschall 2017](#src-pompino2017), Pashchenko & Mołczanow 2017 |
-| `UK_REGR_PALAT_d` | /d/ → [dʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | - | [Pompino-Marschall 2017](#src-pompino2017), Pashchenko & Mołczanow 2017 |
+| `UK_REGR_PALAT_s` | /s/ → [sʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] [bʲ] and 5 more | ⟨кістка⟩ [kʲisʲtʲkɐ] | [Pompino-Marschall 2017](#src-pompino2017) |
+| `UK_REGR_PALAT_z` | /z/ → [zʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] [bʲ] and 5 more | ⟨звер⟩ [zʲvʲer] | [Pompino-Marschall 2017](#src-pompino2017) |
+| `UK_REGR_PALAT_n` | /n/ → [nʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | - | [Pompino-Marschall 2017](#src-pompino2017) |
+| `UK_REGR_PALAT_t` | /t/ → [tʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | ⟨кістка⟩ [kʲisʲtʲkɐ] | [Pompino-Marschall 2017](#src-pompino2017) |
+| `UK_REGR_PALAT_d` | /d/ → [dʲ], before [tʲ] [dʲ] [nʲ] [sʲ] [zʲ] [lʲ] [tsʲ] | - | [Pompino-Marschall 2017](#src-pompino2017) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
