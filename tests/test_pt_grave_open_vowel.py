@@ -10,12 +10,15 @@ move the stress, so the written acute keeps it.
 
 The older orthographic grave gets the same reading. The 1945 Acordo
 (Decreto 35 228), Base XXIII, writes the grave on the subtonic syllable of
-adverbs in -mente and of derivatives in z-suffixes: «Escrevem-se com acento
-grave, na parte anterior ao sufixo», with sòmente, benèficamente and
-«pèzudo, santa-fèzal, sòzinho». Decreto-Lei 32/73 (Portugal) and Lei
+adverbs in -mente: «Escrevem-se com acento grave, na parte anterior ao
+sufixo» (sòmente, benèficamente). For derivatives in z-suffixes: «Do mesmo
+modo, escrevem-se com acento grave, na parte anterior à terminação, os
+derivados em que entram sufixos precedidos do infixo z» (pèzudo, sòzinho).
+Decreto-Lei 32/73 (Portugal) and Lei
 5.765/1971, Art. 1.º (Brazil) removed it: «o acento circunflexo e o grave com
-que se assinala a sílaba subtônica». The grave marks an open subtonic vowel,
-so the vowel is [ɛ ɔ] and does not reduce.
+que se assinala a sílaba subtônica». The 1945 Acordo summary, point 26, calls
+the grave «deste acento, normalmente indicativo de abertura vocálica», so
+⟨è⟩ is [ɛ] and ⟨ò⟩ is [ɔ], not the reduced value.
 
 Expected values follow the respelling letter by letter: ⟨è⟩ [ɛ], ⟨ò⟩ [ɔ],
 stress on the acute, and the other segments as the unmarked word reads them.
