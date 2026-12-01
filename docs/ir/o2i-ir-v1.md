@@ -545,7 +545,7 @@ respell(w):
   return w if s == key else s
 ```
 
-Each row reads the output of the row before it. A word that no row changes keeps its case. A changed word is lowercase: the override lookup and the grapheme rules casefold their input, so the case has no effect on the reading. The step does not run for a forced word. The step changes only the spelling that S3 to S9 read: word grouping, sandhi spelling patterns and the dialect program read the surface. When the run has a mark stage (H2), the lexicon key goes through the same step.
+Each row reads the output of the row before it. A word that no row changes keeps its case. A changed word is lowercase: the override lookup and the grapheme rules casefold their input, so the case has no effect on the reading. The output of the step is casefolded input for the o2i reading, not a spelling converter: a caller that needs the respelled text with its case uses the converter of the plugin that exports the fragment. The step does not run for a forced word. The step changes only the spelling that S3 to S9 read: word grouping, sandhi spelling patterns and the dialect program read the surface. When the run has a mark stage (H2), the lexicon key goes through the same step.
 
 ### 3.3 Tokenisation, candidates and the beam (S4, S6, S8)
 
