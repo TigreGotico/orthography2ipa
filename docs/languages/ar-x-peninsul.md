@@ -79,7 +79,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `arabic_tts` | `ar-x-peninsul` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0387 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar-x-peninsul` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0405 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar-x-peninsul` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0389 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
