@@ -1,27 +1,19 @@
 """vowels — single shared owner of vowel-character classification.
 
-Three modules (``g2p``, ``phonetok``, ``stress``) previously each defined
-their own "is this character a vowel" set, and those sets had already
-drifted apart: a word could syllabify correctly using one module's
-(broader) vowel set while failing positional grapheme conditioning under
-another module's (narrower) set. This module consolidates all of that
-into two predicates, kept separate because they answer genuinely
-different questions:
+This module defines the two vowel predicates that ``g2p``, ``phonetok`` and
+``stress`` share. They are separate because they answer different questions:
 
 - :func:`is_orthographic_vowel` — is *ch* a written vowel letter
   (Latin, including accented/diacritic forms, or Greek)?
 - :func:`is_ipa_vowel` — is *ch* an IPA vowel symbol (vocoid)?
 
-Both sets are the union of everything the three previous call sites
-recognised; no character any of them classified as a vowel was dropped.
 Some characters legitimately belong to both sets (e.g. ``ø``/``œ``/``æ``
 are both Scandinavian orthographic letters and IPA symbols) — that
 overlap is real, not a modelling mistake, so both predicates may return
 ``True`` for the same character.
 
 Callers should always match on the lowercased character; both sets are
-defined in terms of lowercase codepoints only (matching every original
-call site, which lowercased before comparing).
+defined in terms of lowercase codepoints only.
 
 Front/back classification
 ──────────────────────────
@@ -121,7 +113,7 @@ __all__ = [
 LATIN_VOWEL_LETTERS = frozenset("aeiou")
 
 _ORTHOGRAPHIC_VOWELS = LATIN_VOWEL_LETTERS | frozenset(
-    # Latin accented forms (formerly g2p._VOWEL_CHARS / stress._VOWELS)
+    # Latin accented forms
     "áéíóúàèìòùâêîôûãõäëïöüåæø"
     # Precomposed nasal vowels: ã and õ arrived with the accented forms
     # above; ẽ (U+1EBD), ĩ (U+0129) and ũ (U+0169) complete the set so the
@@ -129,10 +121,9 @@ _ORTHOGRAPHIC_VOWELS = LATIN_VOWEL_LETTERS | frozenset(
     # downstream). Their front/back axis is handled by _vowel_axis, where
     # the combining tilde is axis-preserving (ẽ ĩ front; ũ back).
     "ẽĩũ"
-    # Extended Latin diacritics (formerly stress._VOWELS only)
+    # Extended Latin diacritics
     "ąęėįųūīāēőűýěůŏŭıå"
     # Greek vowels: monotonic + accented + dialytika-tonos
-    # (formerly stress._VOWELS only)
     "αεηιουωάέήίόύώΐΰ"
     # Arabic short-vowel diacritics (harakat) and their nunation forms,
     # plus the superscript (dagger) alif. These combining marks ARE the
@@ -207,12 +198,11 @@ SEMIVOWEL_CONTEXTUAL = "contextual"
 
 _IPA_VOWELS = frozenset(
     "aeiou"
-    # Core IPA vowel symbols (formerly phonetok._vowels)
+    # Core IPA vowel symbols
     "ɛɔəɨʉɯæɐʌɒœøɪʏʊɤɵɞɑ"
-    # Additional IPA vowel symbols (formerly stress._VOWELS only)
+    # Additional IPA vowel symbols
     "ɘɚɜɝɶy"
     # Precomposed nasal vowels used as IPA transcription output
-    # (formerly stress._VOWELS only)
     "ãẽĩõũ"
     # Combining diacritics stress._VOWELS treated as part of a vowel
     # nucleus: combining tilde (nasalization) and combining inverted
