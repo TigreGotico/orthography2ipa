@@ -434,7 +434,7 @@
    "preceded_by_phoneme": [
     "n"
    ],
-   "notes": "Spirantization of /d/ is blocked after a homorganic nasal /n/ (e.g., anda 'where' → [anda], not *[anða]). Kossmann & Stroomer (1997) p.469 (Riffian example, extended to Kabyle by analogy). Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nð/ → [nd]."
+   "notes": "Spirantization of /d/ is blocked after a homorganic nasal /n/ (e.g., anda 'where' → [anda], not *[anða]). Kossmann & Stroomer (1997) p.469 (Riffian examples θanda 'pool' and ndu 'jump!', extended to Kabyle by analogy). Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nð/ → [nd]."
   },
   {
    "id": "KAB_BLOCK_SPIRANT_T_AFTER_N",
@@ -445,7 +445,7 @@
    "preceded_by_phoneme": [
     "n"
    ],
-   "notes": "Spirantization of /t/ is blocked after a homorganic nasal /n/ (e.g., anta 'which one (f.)' → [anta], not *[anθa]; also corpus-attested: anteɣ). Anta is native Kabyle, feminine of anwa 'which one (m.)'. Kossmann & Stroomer (1997) p.469 (Riffian example, extended to Kabyle by analogy). Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nθ/ → [nt]."
+   "notes": "Spirantization of /t/ is blocked after a homorganic nasal /n/ (e.g., anta 'which one (f.)' → [anta], not *[anθa]; also corpus-attested: anteɣ). Anta is native Kabyle, feminine of anwa 'which one (m.)'. Kossmann & Stroomer (1997) p.469 has the Riffian example antun 'yeast' (cluster nt), not anta; the rule is extended to Kabyle by analogy. Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nθ/ → [nt]."
   },
   {
    "id": "KAB_BLOCK_SPIRANT_T_AFTER_L_FINAL",
@@ -658,7 +658,7 @@
     "b"
    ],
    "surface": "β",
-   "notes": "Spirantization of the lax (non-geminate) bilabial stop: /b/ → [β]. Kossmann & Stroomer (1997), Berber Phonology, p.466 (general Berber statement) and p.469 (Riffian illustration). The tense (geminate) counterpart, written ⟨bb⟩ and mapped to /bː/, is a distinct phoneme and is not targeted by this rule (p.466: 'Spirantization never affects tense consonants')."
+   "notes": "Spirantization of the lax (non-geminate) bilabial stop: /b/ → [β]. Kossmann & Stroomer (1997), Berber Phonology, p.466 (general Berber statement) and p.468 (Riffian list b→β). The tense (geminate) counterpart, written ⟨bb⟩ and mapped to /bː/, is a distinct phoneme and is not targeted by this rule (p.466: 'Spirantization never affects tense consonants')."
   },
   {
    "id": "KAB_SPIRANT_D",
@@ -666,7 +666,7 @@
     "d"
    ],
    "surface": "ð",
-   "notes": "Spirantization of the lax dental stop: /d/ → [ð] (Kossmann & Stroomer 1997 p.466, general Berber; p.469, Riffian illustration). E.g. adrar 'mountain' → [aðrar]. Geminate ⟨dd⟩ = /dː/ stays a stop."
+   "notes": "Spirantization of the lax dental stop: /d/ → [ð] (Kossmann & Stroomer 1997 p.466, general Berber; p.468, Riffian list d→ð). E.g. adrar 'mountain' → [aðrar]. Geminate ⟨dd⟩ = /dː/ stays a stop."
   },
   {
    "id": "KAB_SPIRANT_T",
@@ -674,7 +674,7 @@
     "t"
    ],
    "surface": "θ",
-   "notes": "Spirantization of the lax voiceless dental stop: /t/ → [θ] (Kossmann & Stroomer 1997 p.466-469). E.g. tafat 'light' → [θafaθ], tawwurt 'door' → [θawwurθ], tameṭṭut 'woman' → [θametˤːθ]. Geminate ⟨tt⟩ = /tː/ stays a stop. Applies word-initially before all vowels, including /i/ (tifinaɣ, tilufa, tilelli, tikwal, tibḥirt, ticcert, tiddi, tigawt all begin [θi-], native-speaker verified). Intervocalic -ti- remains to be verified."
+   "notes": "Spirantization of the lax voiceless dental stop: /t/ → [θ] (Kossmann & Stroomer 1997 p.466 general Berber; p.468 Riffian list t→θ). E.g. tafat 'light' → [θafaθ], tawwurt 'door' → [θawwurθ], tameṭṭut 'woman' → [θametˤːθ]. Geminate ⟨tt⟩ = /tː/ stays a stop. Applies word-initially before all vowels, including /i/ (tifinaɣ, tilufa, tilelli, tikwal, tibḥirt, ticcert, tiddi, tigawt all begin [θi-], native-speaker verified). Intervocalic -ti- remains to be verified."
   },
   {
    "id": "KAB_SPIRANT_G",
@@ -682,7 +682,7 @@
     "ɡ"
    ],
    "surface": "ʝ",
-   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. The Kossmann & Stroomer (1997) p.469 example argaz → [arʝaz] is Riffian-only; in Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
+   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. Kossmann & Stroomer (1997) p.469 lists g → ʝ or j for Riffian but has no argaz → [arʝaz] example (the word argaz occurs only on p.468, in the Tashelhit labialization section), so that example is UNSOURCED. In Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
   },
   {
    "id": "KAB_SPIRANT_DH_EMPH",
@@ -732,7 +732,7 @@
     "ɣ",
     "ɣː"
    ],
-   "notes": "Vowel backing: /a/ → [ɑ] before emphatic and uvular consonants, singleton or geminate (Kossmann & Stroomer 1997 p.463-464: backing/pharyngealization is an automatic, place-conditioned spreading effect). Covers geminate uvulars/emphatics (χː, ɣː, qː, tˤː, etc.), e.g. axxam 'house' → [ɑχːɑm]."
+   "notes": "Vowel backing: /a/ → [ɑ] before emphatic and uvular consonants, singleton or geminate (PARTIAL: Kossmann & Stroomer 1997 p.463 give /a/ a range from [ɑ] to [æ] by context, and p.464 says only that pharyngealization is an automatic spreading feature; neither page states backing of /a/ next to uvular or emphatic consonants). Covers geminate uvulars/emphatics (χː, ɣː, qː, tˤː, etc.), e.g. axxam 'house' → [ɑχːɑm]."
   },
   {
    "id": "KAB_A_BACKING_PRECEDING",
@@ -863,7 +863,7 @@
    "publisher": "In A. S. Kaye (ed.), Phonologies of Asia and Africa, vol. 1, Eisenbrauns",
    "url": "https://hdl.handle.net/1887/4150",
    "pages": "pp. 461-475",
-   "notes": "Primary source. p.461: Kabyle ~7 million speakers. p.463 §23.4.1: three vowels a i u and their context realisations; §23.4.2 schwa placement by structure/sonority. p.464 §23.4.3.1: pharyngealization as an automatic spreading feature; Proto-Berber only ḍ ẓ pharyngealized. p.465 §23.4.3.1.2: lax vs tense opposition, lax always shorter than tense (geminate). p.466 §23.5.1: general Berber statement that spirantization 'reaches its culminating points in Riffian and Kabyle' and that 'Spirantization never affects tense consonants.' The chapter has no dedicated Kabyle phonology section — only Tashelhit (§23.6), Riffian (§23.7), and Touareg (§23.8) are treated in detail. The worked spirantization examples and the homorganic-nasal blocking rule on pp.468-469 are given specifically for the Beni Said Riffian dialect, and are extended to Kabyle in this spec by analogy. No explicit /l/,/r/,/n/ blocking rule for /k/,/ɡ/ spirantization is stated on p.469; the generalized post-consonant blocking rules for k/ɡ in this spec rest on native-speaker judgment, corroborated for the sonorant cases by Bedar, Quellec & Tifrit (2022)."
+   "notes": "Primary source. p.461: Kabyle ~7 million speakers. p.463 §23.4.1: three vowels a i u and their context realisations; §23.4.2 schwa placement by structure/sonority. p.464 §23.4.3.1: pharyngealization as an automatic spreading feature; Proto-Berber only ḍ ẓ pharyngealized. p.465 §23.4.3.1.2: lax vs tense opposition, lax always shorter than tense (geminate). p.466 §23.5.1: general Berber statement that spirantization 'reaches its culminating points in Riffian and Kabyle' and that 'Spirantization never affects tense consonants.' The chapter has no dedicated Kabyle phonology section — only Tashelhit (§23.6), Riffian (§23.7), and Touareg (§23.8) are treated in detail. The worked spirantization examples and the homorganic-nasal blocking rule on pp.468-469 (b→β, d→ð, t→θ on p.468; g→ʝ or j, k→š or ç and the homorganic-nasal examples on p.469) are given specifically for the Beni Said Riffian dialect, and are extended to Kabyle in this spec by analogy. No explicit /l/,/r/,/n/ blocking rule for /k/,/ɡ/ spirantization is stated on p.469; the generalized post-consonant blocking rules for k/ɡ in this spec rest on native-speaker judgment, corroborated for the sonorant cases by Bedar, Quellec & Tifrit (2022)."
   },
   {
    "id": "karaoui2024_fricatives",
