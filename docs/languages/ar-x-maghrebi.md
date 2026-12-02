@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Proto-Maghrebi Arabic, GROUPING NODE (glue node) for Moroccan (ary-MA), Tunisian (aeb-TN), Algerian (arq-DZ), Libyan (ar-LY) and Ḥassāniyya/Mauritanian (mey-MR) Arabic.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 1977 to 2025. [Sources](#sources) lists them. The spec file writes 45 of the 250 spellings of its letter table and takes the other 205 from [Arabic](ar.md) `ar`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 1977 to 2025. [Sources](#sources) lists them. The spec file writes 45 of the 251 spellings of its letter table and takes the other 206 from [Arabic](ar.md) `ar`.
 
 The [spec file](../../orthography2ipa/data/ar-x-maghrebi.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -116,10 +116,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

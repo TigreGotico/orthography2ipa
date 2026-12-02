@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Iraqi Arabic, Baghdad Muslim / southern 'gilit' variety (the sedentary koine of Muslim Baghdad, Bedouin-type in origin). The gilit/qeltu split is the defining Mesopotamian isogloss, named after the reflex of the word 'I said': Muslim Baghdad gilit vs Mosul/Jewish/Christian qeltu (Blanc 1964, §2, §3.26).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1963 to 2020. [Sources](#sources) lists them. The spec file writes 37 of the 254 spellings of its letter table and takes the other 217 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1963 to 2020. [Sources](#sources) lists them. The spec file writes 37 of the 255 spellings of its letter table and takes the other 218 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/acm-IQ.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -114,10 +114,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨o⟩ | [o] |  |
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

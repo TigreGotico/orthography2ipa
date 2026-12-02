@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Northern Iraqi 'qəltu' Arabic, the sedentary Mesopotamian type: Mosul (Muslawi), Tikrit, and the Jewish and Christian communal dialects of Baghdad (the latter two now largely diaspora). Named after the reflex of 'I said': qəltu, vs southern gilit (Blanc 1964, §2).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2020. [Sources](#sources) lists them. The spec file writes 1 of the 254 spellings of its letter table and takes the other 253 from [Iraqi Arabic (Baghdad / gilit)](acm-IQ.md) `acm-IQ`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2020. [Sources](#sources) lists them. The spec file writes 1 of the 255 spellings of its letter table and takes the other 254 from [Iraqi Arabic (Baghdad / gilit)](acm-IQ.md) `acm-IQ`.
 
 The [spec file](../../orthography2ipa/data/ar-IQ-x-qeltu.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -109,10 +109,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨o⟩ | [o] |  |
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

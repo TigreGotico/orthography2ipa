@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Jordanian Arabic, Ammani koine, a new dialect formed from Jordanian + urban Palestinian contact (Al-Wer 2020).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 8 of the 260 spellings of its letter table and takes the other 252 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 8 of the 261 spellings of its letter table and takes the other 253 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-JO.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -69,7 +69,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `apc-JO` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 13 | 0.2179 | no |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `apc-JO` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2513 | 0.3447 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `apc-JO` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2513 | 0.3443 | yes |
 | `arabic_tts` | `apc-JO` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0968 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-JO` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0995 | no |
 <!-- atlas:datasets end -->
@@ -109,10 +109,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
