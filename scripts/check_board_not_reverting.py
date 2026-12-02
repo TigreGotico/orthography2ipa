@@ -367,6 +367,12 @@ def malformed_declarations(*texts):
     return bad
 
 
+def changed_rows(base_rows, merged_rows):
+    """Keys whose measurements differ between the two boards."""
+    return {key for key in set(base_rows) | set(merged_rows)
+            if scored(merged_rows.get(key)) != scored(base_rows.get(key))}
+
+
 def moved_rows(base_rows, merged_rows, owns_lang):
     """Keys the diff shows moving without ownership evidence.
 
@@ -379,9 +385,8 @@ def moved_rows(base_rows, merged_rows, owns_lang):
     branch drops or adds, since membership here only ever licenses a row
     that another branch of ``classify`` would not already allow.
     """
-    return {key for key in set(base_rows) | set(merged_rows)
-            if scored(merged_rows.get(key)) != scored(base_rows.get(key))
-            and not owns_lang(key[0])}
+    return {key for key in changed_rows(base_rows, merged_rows)
+            if not owns_lang(key[0])}
 
 
 def scored(row):
@@ -540,6 +545,7 @@ def _run(boards, base, merged, owns_lang, declared, engine_touched, repo="."):
 
     boards_data = []
     total_moved = set()
+    owned_changed = set()
     for path in boards:
         merged_rows = read_board(merged, path, repo=repo)
         if merged_rows is None:
@@ -548,6 +554,8 @@ def _run(boards, base, merged, owns_lang, declared, engine_touched, repo="."):
             continue
         base_rows = read_board(base, path, repo=repo) or {}
         total_moved |= moved_rows(base_rows, merged_rows, owns_lang)
+        owned_changed |= {key for key in changed_rows(base_rows, merged_rows)
+                          if owns_lang(key[0])}
         boards_data.append((path, base_rows, merged_rows))
 
     if declares_all and not engine_touched:
@@ -555,9 +563,9 @@ def _run(boards, base, merged, owns_lang, declared, engine_touched, repo="."):
               f"language spec nor engine/harness code; the declaration "
               f"disagrees with the diff.")
         return 1
-    if declared_rows and not declares_all and declared_rows != total_moved:
-        only_declared = sorted(declared_rows - total_moved)
-        only_diff = sorted(total_moved - declared_rows)
+    only_declared = sorted(declared_rows - total_moved - owned_changed)
+    only_diff = sorted(total_moved - declared_rows)
+    if declared_rows and not declares_all and (only_declared or only_diff):
         print(f"\nBoard-Rows disagrees with the diff.")
         if only_declared:
             print(f"  declared but the diff shows no such movement: "
