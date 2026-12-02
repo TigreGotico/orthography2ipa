@@ -61,7 +61,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | aeb-TN | gold20_arabic | 20 | 0.1247‡ | - | - | - | - | - | - | [0.0999, 0.1497] | 0.0000 | research | llm-corrected |
 | aeb-TN | primary_sources | 9† | 0.3059‡ | - | - | 0.2549 | 0.2549 | 0.2222 | 0.2222 | n too small | 0.1111 | research | expert-human |
 | af | wikipron | 2076 | 0.1653 | - | - | 0.1394 | 0.1373 | 0.4711 | 0.4783 | [0.1575, 0.1738] | 0.4220 | research | crowd-scraped |
-| afb | arabic_tts | 20 | 0.0673‡ | - | - | - | - | - | - | [0.0420, 0.0959] | 0.2500 | research | llm-corrected |
+| afb | arabic_tts | 20 | 0.0650‡ | - | - | - | - | - | - | [0.0417, 0.0914] | 0.2500 | research | llm-corrected |
 | afb | gold20_arabic | 20 | 0.0561‡ | - | - | - | - | - | - | [0.0334, 0.0804] | 0.2500 | research | llm-corrected |
 | afb | wikipron | 614 | 0.3786 | - | - | 0.3336 | 0.3195 | 0.0879 | 0.0928 | [0.3641, 0.3936] | 0.0521 | research | crowd-scraped |
 | afb-AE | arabic_tts | 20 | 0.0765‡ | - | - | - | - | - | - | [0.0567, 0.0969] | 0.1000 | research | llm-corrected |
@@ -132,7 +132,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar-x-maghrebi | gold20_arabic | 20 | 0.1788‡ | - | - | - | - | - | - | [0.1531, 0.2059] | 0.0000 | research | llm-corrected |
 | ar-x-mashriqi | arabic_tts | 20 | 0.0568‡ | - | - | - | - | - | - | [0.0439, 0.0701] | 0.0500 | research | llm-corrected |
 | ar-x-mashriqi | gold20_arabic | 20 | 0.0550‡ | - | - | - | - | - | - | [0.0432, 0.0669] | 0.0500 | research | llm-corrected |
-| ar-x-peninsul | arabic_tts | 20 | 0.0403‡ | - | - | - | - | - | - | [0.0234, 0.0586] | 0.4000 | research | llm-corrected |
+| ar-x-peninsul | arabic_tts | 20 | 0.0387‡ | - | - | - | - | - | - | [0.0219, 0.0563] | 0.4000 | research | llm-corrected |
 | ar-x-peninsul | gold20_arabic | 20 | 0.0405‡ | - | - | - | - | - | - | [0.0232, 0.0578] | 0.4000 | research | llm-corrected |
 | arb | arabic_tts | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0534, 0.0852] | 0.0000 | research | llm-corrected |
 | arb | gold20_arabic | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0530, 0.0841] | 0.0000 | research | llm-corrected |
