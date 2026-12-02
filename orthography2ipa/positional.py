@@ -79,7 +79,7 @@ def _carries_nucleus(ctx) -> bool:
     whose realisation is stress-conditioned like a plain vowel letter's.
     Reads the flat-table candidates (``ctx.ipa``), never a positional
     result, so the answer cannot be circular."""
-    primary = next(iter(getattr(ctx, "ipa", ()) or ()), "")
+    primary = next(iter(ctx.ipa), "")
     return any(is_ipa_vowel(ch) for ch in primary)
 
 # Map an exact next/prev vowel letter to its BEFORE_*/AFTER_* position.

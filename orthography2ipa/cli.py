@@ -201,12 +201,12 @@ def _cmd_info(args: argparse.Namespace) -> None:
     print(f"Name:    {spec.name}")
     print(f"Family:  {spec.family}")
     print(f"Script:  {spec.script}")
-    print(f"Quality: {spec.quality.value if hasattr(spec.quality, 'value') else spec.quality}")
+    print(f"Quality: {spec.quality.value}")
     print(f"Graphemes:  {len(spec.graphemes)}")
     print(f"Allophones: {len(spec.allophones)}")
     if spec.ancestors:
         ancs = ", ".join(
-            f"{a.code} ({a.role.value if hasattr(a.role, 'value') else a.role})"
+            f"{a.code} ({a.role.value})"
             for a in spec.ancestors
         )
         print(f"Ancestors:  {ancs}")
