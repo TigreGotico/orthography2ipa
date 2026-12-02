@@ -33,7 +33,7 @@ Two programs make that string. The compiler reads the `pt-PT` spec and writes th
 >>> doc["ir_version"], doc["lang"]
 (1, 'pt-PT')
 >>> sorted(doc)
-['allophony', 'atoms', 'beam', 'bits', 'char_maps', 'chars', 'debug', 'entries', 'fallback', 'ir_version', 'lang', 'primitives', 'rewrites', 'sandhi', 'source', 'stress', 'strings', 'syllable', 'word']
+['allophony', 'atoms', 'beam', 'bits', 'char_maps', 'chars', 'debug', 'entries', 'fallback', 'ir_version', 'lang', 'phonemes', 'primitives', 'rewrites', 'sandhi', 'source', 'stress', 'strings', 'syllable', 'word']
 
 ```
 
