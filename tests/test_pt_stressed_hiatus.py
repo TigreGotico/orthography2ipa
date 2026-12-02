@@ -33,9 +33,17 @@ EP_HIATUS = [
     ("viúva", "viˈuvɐ"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
-    # Pretonic ⟨e⟩ before a vowel is the glide [j] (PT_PRETONIC_E_GLIDE;
-    # Mateus & d'Andrade 1998 §1.3 ex. 8 gives [jú] in miúdo).
+    # A pretonic ⟨e⟩ before the accented vowel is the glide [j]
+    # (PT_PRETONIC_E_GLIDE). Infopédia (TigreGotico/infopedia-pt-ipa):
+    # conteúdo "kõˈtjudu", peúga "ˈpjuɡɐ".
     ("reúne", "ˈʁjunɨ"),
+    ("reúso", "ˈʁjuzu"),
+    ("reúnem", "ˈʁjunɐ̃j̃"),
+    ("conteúdo", "kõˈtjudu"),
+    ("peúga", "ˈpjuɡɐ"),
+    # After ⟨a⟩ the hiatus stays. Infopédia: saúde "sɐˈud(ə)", país "pɐˈiʃ".
+    ("saúde", "sɐˈudɨ"),
+    ("país", "pɐˈiʃ"),
 ]
 
 

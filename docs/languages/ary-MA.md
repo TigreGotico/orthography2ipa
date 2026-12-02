@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Moroccan Arabic 'Darija' (دارجة). Most divergent mainstream dialect.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1962 to 2026. [Sources](#sources) lists them. The spec file writes 17 of the 257 spellings of its letter table and takes the other 240 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1962 to 2026. [Sources](#sources) lists them. The spec file writes 17 of the 258 spellings of its letter table and takes the other 241 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/ary-MA.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -76,7 +76,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `ary-MA` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 5 | 0.1733 | no |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ary-MA` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 1833 | 0.3000 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ary-MA` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 1833 | 0.2999 | yes |
 | `arabic_tts` | `ary-MA` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1488 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ary-MA` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1498 | no |
 <!-- atlas:datasets end -->
@@ -119,10 +119,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨o⟩ | [o] |  |
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

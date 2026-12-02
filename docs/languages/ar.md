@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 5 sources and has 5 scored datasets.
+Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 7 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -185,13 +185,15 @@ These specs name `ar` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 7 works. 1 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
 
-1. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
-2. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
-3. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
-4. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
-5. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
+1. <a id="src-wright1896_hamza"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 16-17.
+2. <a id="src-wright1898_pause"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1898). *A Grammar of the Arabic Language, vol. II, 3rd edition*. Cambridge University Press. Cited: 368.
+3. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
+4. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
+5. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
+6. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
+7. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -211,9 +213,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3126 | yes |
-| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1721 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3781 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3129 | yes |
+| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1719 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3777 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
 <!-- atlas:datasets end -->
@@ -253,10 +255,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
@@ -524,7 +527,7 @@ The spec applies 36 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Wright 1896 |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Wright 1896](#src-wright1896_hamza) |
 | `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -553,7 +556,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | [Ryding 2005](#src-ryding2005) |
-| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | [Wright 1896](#src-wright1896_hamza) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="كِتَاب|مَكْتُوب|مكتوب|اَلشَّمْسُ|اَلْقَمَرُ|فِي الشَّمْسِ|اسْأَل|مِصْرِيّ|صَبَاح|طَبِيب|قَالَ|حَتَّى" -->

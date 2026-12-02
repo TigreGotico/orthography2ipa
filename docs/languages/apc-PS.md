@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Palestinian Arabic, South Levantine, internally diverse along an urban/rural/Bedouin axis.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2016. [Sources](#sources) lists them. The spec file writes 3 of the 254 spellings of its letter table and takes the other 251 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2016. [Sources](#sources) lists them. The spec file writes 3 of the 255 spellings of its letter table and takes the other 252 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-PS.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -67,8 +67,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `apc-PS` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 4 | 0.1667 | no |
-| `arabic_tts` | `apc-PS` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1109 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-PS` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1121 | no |
+| `arabic_tts` | `apc-PS` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1094 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-PS` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1106 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -106,10 +106,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |

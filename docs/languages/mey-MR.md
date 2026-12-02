@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Ḥassāniyya Arabic (klām əl-Bīđ̣ān), the Bedouin Maghrebi dialect of Mauritania, Western Sahara and the borderlands of Mali/Algeria/southern Morocco, described by Taine-Cheikh (2007, EALL 'Ḥassāniyya Arabic', pp.240-250) and Cohen (1963).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1963 to 2025. [Sources](#sources) lists them. The spec file writes 46 of the 251 spellings of its letter table and takes the other 205 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1963 to 2025. [Sources](#sources) lists them. The spec file writes 46 of the 252 spellings of its letter table and takes the other 206 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/mey-MR.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -110,10 +110,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
