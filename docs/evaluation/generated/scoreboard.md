@@ -586,7 +586,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR | portuguese_unified_corrected | 23107 | 0.1411‡ | 0.9911 | - | 0.1367 | 0.1310 | 0.3826 | 0.4068 | [0.1390, 0.1431] | 0.3728 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
 | pt-BR | vox_communis | 33958 | 0.3957‡ | - | - | 0.3035 | 0.2781 | 0.0842 | 0.1142 | [0.3938, 0.3975] | 0.0357 | production | epitran-derived |
-| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9173 | [0.0238, 0.0252] | 0.8727 | production | crowd-scraped |
+| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9174 | [0.0238, 0.0252] | 0.8728 | production | crowd-scraped |
 | pt-BR-x-bahia | portuguese_tts | 20 | 0.1594‡ | - | - | - | - | - | - | [0.1379, 0.1782] | 0.0000 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_tts | 20 | 0.0506‡ | - | - | - | - | - | - | [0.0346, 0.0664] | 0.1500 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_unified | 31 | 0.3331 | 1.0000 | - | 0.3216 | 0.3057 | 0.0000 | 0.0000 | [0.2720, 0.3877] | 0.0000 | research | crowd-scraped |
@@ -610,9 +610,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT | ep_dialects | 30 | 0.0661 | - | - | - | - | - | - | [0.0470, 0.0864] | 0.3000 | research | expert-human |
 | pt-PT | ipa_childes | 3846 | 0.2299‡ | - | - | 0.1773 | 0.1667 | 0.3734 | 0.3965 | [0.2229, 0.2370] | 0.2769 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0264‡ | - | - | - | - | - | - | [0.0129, 0.0423] | 0.5500 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1792 | 0.9907 | - | 0.1704 | 0.1680 | 0.2299 | 0.2340 | [0.1783, 0.1802] | 0.2126 | research | lexicon-derived |
-| pt-PT | portuguese_unified_corrected | 105534 | 0.1791‡ | 0.9914 | - | 0.1703 | 0.1679 | 0.2300 | 0.2340 | [0.1783, 0.1801] | 0.2126 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0507 | - | - | 0.0419 | 0.0392 | 0.7330 | 0.7460 | [0.0499, 0.0515] | 0.6963 | research | crowd-scraped |
+| pt-PT | portuguese_unified | 105553 | 0.1792 | 0.9907 | - | 0.1704 | 0.1679 | 0.2300 | 0.2340 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
+| pt-PT | portuguese_unified_corrected | 105534 | 0.1791‡ | 0.9914 | - | 0.1703 | 0.1678 | 0.2301 | 0.2341 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
+| pt-PT | wikipron | 56979 | 0.0506 | - | - | 0.0418 | 0.0392 | 0.7332 | 0.7463 | [0.0499, 0.0515] | 0.6965 | research | crowd-scraped |
 | pt-PT-x-acores | clup_dialect | 2† | 0.3051‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-acores | ep_dialects | 29 | 0.1047 | - | - | - | - | - | - | [0.0767, 0.1338] | 0.1379 | research | expert-human |
 | pt-PT-x-acores | portuguese_tts | 20 | 0.1097‡ | - | - | - | - | - | - | [0.0834, 0.1381] | 0.0000 | research | llm-corrected |
@@ -634,7 +634,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT-x-coimbra | portuguese_tts | 20 | 0.0560‡ | - | - | - | - | - | - | [0.0370, 0.0752] | 0.3000 | research | llm-corrected |
 | pt-PT-x-lisbon | clup_dialect | 5† | 0.2681‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-lisbon | ep_dialects | 45 | 0.0560 | - | - | - | - | - | - | [0.0404, 0.0727] | 0.3333 | research | expert-human |
-| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0638‡ | 0.9985 | - | 0.0551 | 0.0529 | 0.6158 | 0.6240 | [0.0630, 0.0646] | 0.5721 | research | lupo-derived |
+| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0638‡ | 0.9985 | - | 0.0551 | 0.0529 | 0.6159 | 0.6241 | [0.0630, 0.0645] | 0.5722 | research | lupo-derived |
 | pt-PT-x-lisbon | portuguese_tts | 20 | 0.0273‡ | - | - | - | - | - | - | [0.0085, 0.0494] | 0.6500 | research | llm-corrected |
 | pt-PT-x-lisbon | primary_sources | 33 | 0.0288 | 1.0000 | - | 0.0288 | 0.0288 | 0.8788 | 0.8788 | [0.0061, 0.0591] | 0.8788 | research | expert-human |
 | pt-PT-x-madeira | clup_dialect | 4† | 0.2994‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
