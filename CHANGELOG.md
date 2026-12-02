@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.144.4a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.4a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.3a1...7.144.4a1)
+
+**Merged pull requests:**
+
+- test\(pt-PT\): cite Infopédia for the pretonic e glide before ú [\#2924](https://github.com/TigreGotico/orthography2ipa/pull/2924) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.3a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.2a1...7.144.3a1)
@@ -309,10 +317,6 @@
 ## [7.136.5a2](https://github.com/TigreGotico/orthography2ipa/tree/7.136.5a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.5a1...7.136.5a2)
-
-**Merged pull requests:**
-
-- fix\(fr-FR\): every form of humer and huer blocks the liaison \(rest of \#2737\) [\#2772](https://github.com/TigreGotico/orthography2ipa/pull/2772) ([goldyfruit](https://github.com/goldyfruit))
 
 ## [7.136.5a1](https://github.com/TigreGotico/orthography2ipa/tree/7.136.5a1) (2026-11-28)
 
