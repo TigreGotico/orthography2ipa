@@ -38,7 +38,7 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
+  ipa_diphthongs = 1, split_runs = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -313,7 +313,7 @@ local LAYOUT = Ob{
             virama_final = S_},
   beam = Ob{tilde = S_},
   allophone_map = Lt(Pr(S_, Lt(S_))),
-  syllable = Ob{diphthongs = Lt(S_), onset_graphemes = SSET, semivowels = Lt(Lt(S_)),
+  syllable = Ob{diphthongs = Lt(S_), split_runs = I_, onset_graphemes = SSET, semivowels = Lt(Lt(S_)),
                 closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), written_codas = Lt(S_), multi_keys = Lt(S_)},
                 final_diphthongs = Ob{diphthongs = Lt(S_), finals = Lt(S_)}, vowel_letters = SSET, silent_tail = SSET,
                 onsets = Ob{max = I_, units = Lt(S_), velar = SSET, table = Lt(Lt(S_))},
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
               antepenult = Lt(S_), default = I_, cliticless = SSET, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
-              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), ipa_count = I_,
+              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), split_runs = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
               noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
@@ -2267,7 +2267,7 @@ function P:_bundled(word, hiatus)
   if self._cuts_on then cuts, joins = self:_fragment_cuts(word) end
   local diphthongs = self.syll.diphthongs or {}
   local sylls
-  if T(diphthongs) then
+  if T(diphthongs) or T(self.syll.split_runs) then
     local both = {}
     for h in pairs(hiatus) do both[h] = true end
     for h in pairs(cuts) do both[h] = true end
@@ -2759,7 +2759,7 @@ function P:syllabify_for_mark(ipa)
   local nucleus = self:_nucleus_mask(ipa, {})
   local sylls
   if st.ipa_diphthongs == nil then
-    if T(st.mark_diphthongs) then
+    if T(st.mark_diphthongs) or T(st.split_runs) then
       sylls = self:_with_diphthongs(ipa, nucleus, st.mark_diphthongs)
     else
       sylls = ipa ~= "" and self:_vowel_groups(ipa, nucleus) or {}

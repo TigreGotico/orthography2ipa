@@ -542,6 +542,7 @@
       "ё",
       "́"
     ],
+    "split_vowel_runs": true,
     "cliticless_words": [
       "в",
       "во",

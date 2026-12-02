@@ -583,6 +583,11 @@ class StressRules:
         keeps ``ciu-tat`` and ``ai-gua`` intact while splitting ``te-ni-a``.
         Empty (the default) preserves the merge-the-whole-run behaviour, so
         every spec that does not declare it is unaffected.
+    split_vowel_runs : bool
+        Every vowel letter is a nucleus of its own, so two adjacent vowel
+        letters are always hiatus (Russian ⟨наука⟩ is на-у-ка). It is for a
+        language that lists no diphthong, where an empty :attr:`diphthongs`
+        would merge each run into one nucleus. Default ``False``.
     ipa_diphthongs : Optional[Tuple[str, ...]]
         IPA vowel sequences that form a SINGLE nucleus in the transcription,
         read only where the stress mark is placed. ``None`` (the default)
@@ -870,6 +875,7 @@ class StressRules:
     stress_mark: str = "ˈ"
     diphthongs: Tuple[str, ...] = ()
     ipa_diphthongs: Optional[Tuple[str, ...]] = None
+    split_vowel_runs: bool = False
     closed_hiatus: Optional[ClosedHiatus] = None
     final_diphthongs: Optional[FinalDiphthongs] = None
     tonic_after_diphthong: Tuple[str, ...] = ()

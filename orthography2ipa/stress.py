@@ -814,7 +814,8 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     """
     nucleus = _nucleus_mask(ipa, _is_vowel_char)
     if rules.ipa_diphthongs is None:
-        sylls = syllabify(ipa, diphthongs=rules.diphthongs)
+        sylls = syllabify(ipa, diphthongs=rules.diphthongs,
+                          split_runs=rules.split_vowel_runs)
     else:
         sylls = _syllabify_with_diphthongs(ipa, nucleus, rules.ipa_diphthongs)
     if not rules.constrain_mark_onsets:
@@ -882,6 +883,7 @@ def syllabify(
     semivowels: Optional[Dict[str, str]] = None,
     onset_graphemes: Sequence[str] = (),
     hiatus: FrozenSet[int] = frozenset(),
+    split_runs: bool = False,
 ) -> List[str]:
     """Split *word* into syllables by vowel groups.
 
@@ -918,13 +920,16 @@ def syllabify(
     *hiatus* holds the indices of letters of *word* that open a nucleus of
     their own although a listed diphthong would take them
     (:func:`hiatus_positions`). Read with *diphthongs* only.
+
+    *split_runs* makes every vowel its own nucleus although *diphthongs* is
+    empty (:attr:`~orthography2ipa.types.StressRules.split_vowel_runs`).
     """
     is_vowel_char = (lambda c: c.lower() in vowels) if vowels is not None else _is_vowel_char
     if not word:
         return []
     nucleus = _nucleus_mask(word, is_vowel_char, semivowels)
     judge = _judge_for(spec, max_onset)
-    if diphthongs:
+    if diphthongs or split_runs:
         sylls = _syllabify_with_diphthongs(word, nucleus, diphthongs,
                                            onset_graphemes, hiatus)
         if judge is not None:
@@ -1097,6 +1102,8 @@ def _bundled_syllables(
         semivowels = _semivowel_roles(spec)
     judge = _judge_for(spec)
     onset_graphemes = judge.vowel_final_consonants if judge else frozenset()
+    split_runs = (spec is not None and spec.stress is not None
+                  and spec.stress.split_vowel_runs)
     max_onset = None
     if spec is not None and not spec.constrain_onsets:
         # The spec has not opted in: its onset inventory has not been checked
@@ -1109,7 +1116,8 @@ def _bundled_syllables(
         max_onset = spec.stress.max_onset
     return syllabify(word, vowels=vowels, diphthongs=diphthongs, spec=spec,
                      max_onset=max_onset, semivowels=semivowels,
-                     onset_graphemes=onset_graphemes, hiatus=hiatus)
+                     onset_graphemes=onset_graphemes, hiatus=hiatus,
+                     split_runs=split_runs)
 
 
 def _closed_hiatus_candidates(

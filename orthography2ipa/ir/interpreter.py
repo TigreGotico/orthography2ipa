@@ -1409,7 +1409,7 @@ class Interpreter:
         nucleus = self._nucleus_mask(word, self._semivowels, self._vowel_letters)
         cuts, joins = self._fragment_cuts(word) if self._cuts_on else (frozenset(), {})
         diphthongs = self.syll.get("diphthongs", ())
-        if diphthongs:
+        if diphthongs or self.syll.get("split_runs"):
             sylls = self._with_diphthongs(word, nucleus, diphthongs,
                                           self.syll.get("onset_graphemes", ()), hiatus | cuts, joins)
         else:
@@ -1793,7 +1793,7 @@ class Interpreter:
         st = self.stress
         nucleus = self._nucleus_mask(ipa, {})
         if "ipa_diphthongs" not in st:
-            if st["mark_diphthongs"]:
+            if st["mark_diphthongs"] or st.get("split_runs"):
                 sylls = self._with_diphthongs(ipa, nucleus, st["mark_diphthongs"])
             else:
                 sylls = self._vowel_groups(ipa, nucleus) if ipa else []
