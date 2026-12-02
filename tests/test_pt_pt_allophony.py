@@ -55,6 +55,7 @@ def test_pt_pt_declares_the_coda_rules():
         "PT_CODA_S_VOICING_INTERNAL", "PT_CODA_S_HUSH", "PT_CODA_Z_HUSH",
         "PT_STRONG_R_AFTER_CODA",
         "PT_LEX_OPEN_ER", "PT_ER_CLOSE",
+        "PT_EEM_CLOSE", "PT_OA_CLOSE", "PT_OAS_CLOSE",
         "PT_LEX_CLOSE_O", "PT_LEX_CLOSE_E", "PT_LEX_REDUCED_O",
         "PT_LEX_NASAL_UI", "PT_LEX_NASAL_UI_GLIDE",
         "PT_LEX_OPEN_O", "PT_LEX_OPEN_E",
