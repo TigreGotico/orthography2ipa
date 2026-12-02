@@ -572,7 +572,7 @@
       "preceded_by_phoneme": ["p", "b", "t", "d", "k", "g", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
       "followed_by_phoneme": ["u"],
       "followed_by_grapheme": ["u", "ú"],
-      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Infopédia gives [j] in 36 of 42 rows; the rows with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, friúme."
+      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Infopédia gives [j] in 36 of 42 rows; the rows with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos."
     },
     {
       "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
