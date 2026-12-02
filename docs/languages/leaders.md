@@ -14,7 +14,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
-| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1829 | 0.1821 to 0.1838 | lexicon-derived | [pt-PT.md](pt-PT.md) |
+| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1828 | 0.1819 to 0.1837 | lexicon-derived | [pt-PT.md](pt-PT.md) |
 | `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1420 | 0.1402 to 0.1440 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0573 to 0.0582 | machine-generated | [fr-FR.md](fr-FR.md) |
@@ -25,7 +25,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `kab` | `kab` | research | `vox_communis` | 54545 | 0.2071 | 0.2059 to 0.2083 | epitran-derived (does not gate) | [kab.md](kab.md) |
 | `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1252 | 0.1240 to 0.1263 | crowd-scraped | [hi.md](hi.md) |
 | `bn-IN` | `bn` (no `bn-IN` spec) | research | `wikipron` | 6424 | 0.2390 | 0.2341 to 0.2443 | crowd-scraped | [bn.md](bn.md) |
-| `mwr` | unsupported: resolves to the `dhd` stub (a member of the mwr macrolanguage), no phonology | stub | not measured |  |  |  |  | [`dhd` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dhd) |
+| `mwr` | `mwr` | stub | not measured |  |  |  |  | [`mwr` in the data explorer](https://tigregotico.github.io/orthography2ipa/#mwr) |
 
 Rows with fewer than 20 scored words carry a `†` after `N`, and must never be read as comparable to a row scored on thousands of words.
 

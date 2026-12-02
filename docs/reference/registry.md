@@ -130,7 +130,7 @@ Galician has one standard spec, `gl-ES`, and the bare tag `gl` resolves to it. T
 
 Dutch has one Netherlands standard spec, `nl-NL`. The bare tag `nl`, the ISO 639-3 code `nld` and the ISO 639-2/B code `dut` resolve to it exactly. `nl-BE`, `af` and `vls` take `nl-NL` as their parent.
 
-An old key that is the ISO 639-3 code of another language is not kept as an alias. `aja` was the key of Aja (Benin), now `ajg-BJ`, and it is the code of Aja (South Sudan), so `aja` names no spec. In the same way, `tmg` is the code of Ternateño, the extinct creole of the Moluccas, and does not name `cbk-PH-x-ternate`, the spec of Ternate Chabacano of Cavite.
+An old key that is the ISO 639-3 code of another language is not kept as an alias. `aja` was the key of Aja (Benin), which is `ajg-BJ` in the registry, and it is the code of Aja (South Sudan), so `aja` names no spec. In the same way, `tmg` is the code of Ternateño, the extinct creole of the Moluccas, and does not name `cbk-PH-x-ternate`, the spec of Ternate Chabacano of Cavite.
 
 ## Plugin discovery
 
