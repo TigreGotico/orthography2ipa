@@ -711,6 +711,64 @@
       "notes": "The stressed ⟨e⟩ of a word-final ⟨-er⟩ is close-mid [e] in European Portuguese: this is the infinitive of the second conjugation (comer [kuˈmeɾ], beber, ter, ver, ler, crer, fazer, haver, entender [ẽtẽˈdeɾ]) and the nouns made from it (o poder, o dever). Sources: Infopédia writes 'co.mer kuˈmer', 'ter ˈter', 'ver ˈver', 'ler ˈler', 'crer ˈkrer', 'en.ten.der ẽtẽˈder', 'que.rer kəˈrer'; Priberam (dicionario.priberam.org) marks comer, ter, ver, ler, crer, querer with '|ê|', fazer with '|zê|', haver with '|vê|'. The same Infopédia text, read as the scraped lexicon (102,685 entries), has 601 words with final stress that end in close [er] and 43 that end in open [ɛr]; the 43 are lexical and are the words of PT_LEX_OPEN_ER. The pre-lexical vowel for an unmarked stressed ⟨e⟩ is open [ɛ] (open or close is not predictable from spelling), so without this rule every infinitive came out open: comer [kuˈmɛɾ]. Gated on the ⟨r⟩ that ends the word, so ⟨-em⟩ verbs (tem, vem) and stressed ⟨-ém⟩ words (porém, ninguém) never match. The northern lects with tonic-vowel diphthongisation redeclare this rule with surface [je]. African, Asian and creole varieties disable it."
     },
     {
+      "id": "PT_EEM_CLOSE",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_2": "consonant",
+      "followed_by_3": "word_boundary",
+      "notes": "The stressed ⟨e⟩ before a word-final ⟨-em⟩ is close-mid [e]: the third-person plural of dar, ler, ver, crer and their compounds (deem, leem, veem, creem, antedeem, descreem, releem, reveem, preveem). The Acordo Ortográfico de 1990, Base IX, point 7, drops the circumflex of these forms because the vowel is already close: \"Prescinde-se de acento circunflexo nas formas verbais paroxítonas que contêm um e tónico/tônico oral fechado em hiato com a terminação -em da 3ª pessoa do plural do presente do indicativo ou do conjuntivo, conforme os casos: creem, deem (conj.), descreem, desdeem (conj.), leem, preveem, redeem (conj.), releem, reveem, tresleem, veem.\" (Portal da Língua Portuguesa, acordo-ortografico-1990-portal.html). So deem reads like the pre-1990 dêem. The rule needs the ⟨e⟩ that follows the stressed ⟨e⟩ and then the nasal ⟨m⟩ at the word end; PT_FINAL_EM_NUCLEUS and PT_FINAL_EM_GLIDE give the final [ɐ̃j̃] as for every ⟨-em⟩."
+    },
+    {
+      "id": "PT_OA_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "The stressed ⟨o⟩ of a word-final ⟨-oa⟩ is close-mid [o] (pessoa [pɨˈsoɐ], boa, coroa, lagoa, canoa). Status: counted, no grammar statement found. Count: in TigreGotico/infopedia-pt-ipa at e8f7acad51983577baa894b589ca564251aa0979 (infopedia_pt_ipa.jsonl, 102,685 rows) 74 single lower-case words end in ⟨-oa⟩ or ⟨-oas⟩ with no accented letter. 73 have the stressed ⟨o⟩ close [o], none has open [ɔ], and coa [ˈkwɐ] has neither. That is 73 of 73 comparable words, 100 %. Priberam marks the four words that were read as close |ô|: lagoa |ô| (la·go·a), pessoa |ssô-a| (pes·so·a), coroa |rô| (co·ro·a), boa 1 |ô| (bo·a). Priberam prints a Plural line only when a plural opens the vowel, and none of the four has one, so the close plural (pessoas, boas) rests on the absence of that line (PARTIAL), not on a printed plural."
+    },
+    {
+      "id": "PT_OAS_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_2": "consonant",
+      "followed_by_3": "word_boundary",
+      "followed_by_phoneme_2": [
+        "s",
+        "ʃ",
+        "z"
+      ],
+      "notes": "The plural of PT_OA_CLOSE: pessoas [pɨˈsoɐʃ], boas, coroas, lagoas keep the close vowel of the singular. Status: counted, no grammar statement found; the count and the Priberam entries are in the note of PT_OA_CLOSE. The closed plural rests on the absence of a Priberam Plural line that opens the vowel (PARTIAL). Gated on ⟨s⟩ so that a verb in ⟨-oam⟩ or ⟨-oar⟩ is not swept in."
+    },
+    {
       "id": "PT_LEX_CLOSE_O",
       "phonemes": [
         "o",
