@@ -418,28 +418,31 @@ modifiers = {
     "\u0329": {0: True},   # syllabic
     "\u030d": {0: True},   # syllabic (vertical line above)
     "\u032f": {0: False},  # non-syllabic
-    "\u0324": {9: True},   # breathy voice: [+spread_glottis]
-    "\u0330": {10: True},  # creaky voice: [+constricted_glottis]
-    "ˀ": {10: True},        # glottalised: [+constricted_glottis]
     "ˠ": {17: True},        # velarised: [+back]
 }
 
-# Marks that the binary feature table cannot express. A vowel-quality
-# refinement stays inside its base's feature values, and a tone is
-# suprasegmental. The mark adds no feature and costs nothing.
-_NEUTRAL_MARKS = (
-    # tone: grave, acute, circumflex, macron, double acute, caron, double grave
+# Tone is suprasegmental: a tone mark adds no feature and costs nothing.
+_TONE_MARKS = (
+    # grave, acute, circumflex, macron, double acute, caron, double grave
     "\u0300\u0301\u0302\u0304\u030b\u030c\u030f"
-    # tone: macron-acute, grave-macron, macron-grave, acute-macron, grave-acute-grave
+    # macron-acute, grave-macron, macron-grave, acute-macron, grave-acute-grave
     "\u1dc4\u1dc5\u1dc6\u1dc7\u1dc8"
     # tone letters, raised and lowered tone marks
     "\u02e5\u02e6\u02e7\u02e8\u02e9\ua71b\ua71c"
-    # vowel quality: lowered, raised, advanced, retracted, less and more
-    # rounded, centralised, mid-centralised, extra-short, half-long,
-    # advanced and retracted tongue root
-    "\u031e\u031d\u031f\u0320\u031c\u0339\u0308\u033d\u0306\u02d1\u0318\u0319"
 )
-modifiers.update({mark: {} for mark in _NEUTRAL_MARKS})
+
+# Marks that the binary table cannot express as a feature value: vowel
+# quality, tongue root, rounding degree, length degree and phonation. Each
+# mark that one phone has and the other lacks costs one feature at the
+# uniform weight. A feature value could cost nothing on a base that has it.
+_FLIP_MARKS = (
+    # lowered, raised, advanced, retracted, less and more rounded,
+    # centralised, mid-centralised, extra-short, half-long
+    "\u031e\u031d\u031f\u0320\u031c\u0339\u0308\u033d\u0306\u02d1"
+    # advanced and retracted tongue root, breathy, creaky, glottalised
+    "\u0318\u0319\u0324\u0330\u02c0"
+)
+modifiers.update({mark: {} for mark in _TONE_MARKS + _FLIP_MARKS})
 
 # ---------------------------------------------------------------------------
 # Weights used for feature-distance scoring.
@@ -589,6 +592,10 @@ def _is_vowel_phone(phone: str) -> bool:
         return False
 
 
+def _marks(phone: str) -> str:
+    return unicodedata.normalize("NFD", phone)
+
+
 def _is_vowel_class(phone: str) -> bool:
     """The class that decides which features compare: a syllabic mark does not
     turn a consonant into a vowel."""
@@ -651,6 +658,9 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
         for idx in feature_indices
         if vec_a[idx] != vec_b[idx]
     )
+    marks_a, marks_b = _marks(phone_a), _marks(phone_b)
+    for mark in _FLIP_MARKS:
+        diff_sum += standard_weights[0] * abs(marks_a.count(mark) - marks_b.count(mark))
     if not vowel and vec_a[0] != vec_b[0]:
         # A syllabic consonant differs from its plain base by one binary feature.
         diff_sum += standard_weights[0]

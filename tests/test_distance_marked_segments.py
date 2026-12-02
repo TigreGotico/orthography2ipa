@@ -85,3 +85,18 @@ def test_place_marks_are_not_neutral():
     # Dental, apical and laminal marks stay outside the table. The weighted
     # lattice PER prices them as one feature flip.
     assert segment_distance("s̻", "s") == 1.0
+
+
+@pytest.mark.parametrize("marked,base", [("o̞", "o"), ("ä", "a"), ("i̤", "i"), ("e̘", "e"), ("ḛ", "e")])
+def test_quality_and_phonation_marks_cost_one_flip(marked, base):
+    # One flip at the uniform weight 1/23 on the vowel scale:
+    # (1/23) / (35/58) = 58/805.
+    assert segment_distance(marked, base) == pytest.approx(58 / 805)
+
+
+def test_quality_mark_is_between_zero_and_a_vowel_contrast():
+    # o and u differ in 2 features of 2/58 each: 4/35 = 0.1143 > 58/805 = 0.0720.
+    assert 0.0 < segment_distance("o̞", "o") < segment_distance("o", "u")
+    assert segment_distance("o", "u") == pytest.approx(4 / 35)
+    # a and e differ by 4/35 as well.
+    assert 0.0 < segment_distance("ä", "a") < segment_distance("a", "e")
