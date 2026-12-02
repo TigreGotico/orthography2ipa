@@ -586,7 +586,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR | portuguese_unified_corrected | 23107 | 0.1411‡ | 0.9911 | - | 0.1367 | 0.1310 | 0.3826 | 0.4068 | [0.1390, 0.1431] | 0.3728 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
 | pt-BR | vox_communis | 33958 | 0.3957‡ | - | - | 0.3035 | 0.2781 | 0.0842 | 0.1142 | [0.3938, 0.3975] | 0.0357 | production | epitran-derived |
-| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9173 | [0.0238, 0.0252] | 0.8727 | production | crowd-scraped |
+| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9174 | [0.0238, 0.0252] | 0.8728 | production | crowd-scraped |
 | pt-BR-x-bahia | portuguese_tts | 20 | 0.1594‡ | - | - | - | - | - | - | [0.1379, 0.1782] | 0.0000 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_tts | 20 | 0.0506‡ | - | - | - | - | - | - | [0.0346, 0.0664] | 0.1500 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_unified | 31 | 0.3331 | 1.0000 | - | 0.3216 | 0.3057 | 0.0000 | 0.0000 | [0.2720, 0.3877] | 0.0000 | research | crowd-scraped |
@@ -610,9 +610,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT | ep_dialects | 30 | 0.0645 | - | - | - | - | - | - | [0.0454, 0.0840] | 0.3000 | research | expert-human |
 | pt-PT | ipa_childes | 3846 | 0.2284‡ | - | - | 0.1758 | 0.1652 | 0.3770 | 0.4004 | [0.2212, 0.2355] | 0.2793 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0264‡ | - | - | - | - | - | - | [0.0129, 0.0423] | 0.5500 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1829 | 0.9906 | - | 0.1741 | 0.1716 | 0.2207 | 0.2246 | [0.1821, 0.1838] | 0.2040 | research | lexicon-derived |
+| pt-PT | portuguese_unified | 105553 | 0.1829 | 0.9907 | - | 0.1741 | 0.1716 | 0.2207 | 0.2246 | [0.1821, 0.1838] | 0.2040 | research | lexicon-derived |
 | pt-PT | portuguese_unified_corrected | 105534 | 0.1828‡ | 0.9913 | - | 0.1740 | 0.1716 | 0.2208 | 0.2247 | [0.1820, 0.1838] | 0.2040 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0543 | - | - | 0.0455 | 0.0429 | 0.7108 | 0.7236 | [0.0535, 0.0552] | 0.6751 | research | crowd-scraped |
+| pt-PT | wikipron | 56979 | 0.0543 | - | - | 0.0455 | 0.0429 | 0.7109 | 0.7237 | [0.0535, 0.0551] | 0.6752 | research | crowd-scraped |
 | pt-PT-x-acores | clup_dialect | 2† | 0.3071‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-acores | ep_dialects | 29 | 0.1021 | - | - | - | - | - | - | [0.0759, 0.1301] | 0.1379 | research | expert-human |
 | pt-PT-x-acores | portuguese_tts | 20 | 0.1077‡ | - | - | - | - | - | - | [0.0824, 0.1344] | 0.0000 | research | llm-corrected |
