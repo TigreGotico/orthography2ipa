@@ -97,3 +97,8 @@ def test_pt_br_unchanged(word):
 @pytest.mark.parametrize("lang,word", [(l, w) for l, d in NORTH.items() for w in d])
 def test_northern_lects_keep_their_diphthong(lang, word):
     assert G2P(lang).transcribe(word) == NORTH[lang][word]
+
+
+@pytest.mark.parametrize("word,ipa", [("Aberdeen", "ɐbɨɾˈdɛɛn"), ("Queen", "ˈkɛɛn")])
+def test_een_names_unchanged(pt, word, ipa):
+    assert pt.transcribe(word) == ipa
