@@ -190,7 +190,8 @@ class Interpreter:
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
-        self._marked = frozenset(self.stress["marked"]) if self.stress else frozenset()
+        self._marked = (frozenset(self.stress["marked"])
+                        if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
         self._allo = ir.get("allophony")
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None

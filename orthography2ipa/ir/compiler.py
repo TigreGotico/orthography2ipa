@@ -1377,6 +1377,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
+        if st.marked_vowel_is_nucleus:
+            stress["marked_nucleus"] = 1
         if st.ipa_diphthongs is not None:
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:

@@ -38,7 +38,7 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
+  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
               antepenult = Lt(S_), default = I_, cliticless = SSET, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
-              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), ipa_count = I_,
+              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
               noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
@@ -724,7 +724,7 @@ function M.new(doc, donors)
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
   self.stress = ir.stress
-  self._marked = ir.stress and setof(ir.stress.marked) or nil
+  self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then

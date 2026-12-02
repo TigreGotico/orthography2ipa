@@ -1130,7 +1130,8 @@ def _bundled_syllables(
         semivowels = _semivowel_roles(spec)
     judge = _judge_for(spec)
     onset_graphemes = judge.vowel_final_consonants if judge else frozenset()
-    marked = spec.stress.marked_vowels if spec is not None and spec.stress is not None else ()
+    marked = (spec.stress.marked_vowels
+              if spec is not None and spec.stress is not None and spec.stress.marked_vowel_is_nucleus else ())
     max_onset = None
     if spec is not None and not spec.constrain_onsets:
         # The spec has not opted in: its onset inventory has not been checked
