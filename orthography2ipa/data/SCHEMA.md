@@ -1012,8 +1012,8 @@ is not kept: a code that is the ISO 639-3 code of another living language. That
 code resolves to its own language or to nothing, because an alias would send
 that language's users to the wrong spec. `aja`, the old key of Aja (Benin),
 is the code of Aja (South Sudan), so it is not kept for `ajg-BJ`. When
-`langcodes` folds the bare code into a macrolanguage, as it folds `pnb` into
-`lah`, the alias of the bare code is what keeps it on the spec.
+the bare code names no spec file, as `pnb` names `pnb-PK`, the alias of the
+bare code keeps it on the spec.
 
 ## File Organisation
 
