@@ -49,6 +49,13 @@ except KeyError:
 # no exact spec
 ```
 
+`strict=True` refuses only the nearest-language step. The alias table, case folding and the default region of a bare tag still resolve, because each of them names a spec on purpose:
+
+```python
+print(o2i.get("pt", strict=True).code)
+# pt-PT
+```
+
 ## Pick a lect
 
 The lect changes the output:
@@ -69,7 +76,9 @@ print([c for c in o2i.available_codes() if c.startswith("pt-PT-x")][:4])
 
 ## Check the quality of a spec first
 
-Most specs are stubs. A stub spec has too few rules to transcribe. `transcribe` returns an empty string and raises `StubSpecWarning`:
+The `quality` tier of a spec and the warning of `transcribe` are two separate things. `StubSpecWarning` and an empty string happen only when the resolved spec has no grapheme table at all. A spec that has the tier `stub` but inherits a table transcribes with no warning.
+
+A spec with no table gives an empty string and the warning:
 
 ```python
 print(o2i.get("pt-PT").quality.value, o2i.get("aaa").quality.value)
@@ -80,7 +89,19 @@ with warnings.catch_warnings(record=True) as w:
 # '' StubSpecWarning
 ```
 
-Read `get(code).quality` before you depend on a language. The tiers and their bars are in [quality_tiers.md](../specs/quality_tiers.md).
+A stub spec that inherits a table transcribes, and nothing warns:
+
+```python
+c = "aeb-x-judeo"
+print(o2i.get(c).quality.value, o2i.resolves_exactly(c))
+with warnings.catch_warnings(record=True) as w:
+    warnings.simplefilter("always")
+    print(repr(o2i.transcribe("كتاب", c)), len(w))
+# stub True
+# 'ˈktɛːb' 0
+```
+
+So read `get(code).quality` before you depend on a language: the absence of a warning does not mean that the rules were checked. Call `resolves_exactly(code)` to learn whether the code you asked for is the spec you got. The tiers and their bars are in [quality_tiers.md](../specs/quality_tiers.md).
 
 ---
 [← Getting Started](getting_started.md) · [Home](../index.md) · [Compile a spec and run the IR in Python and in Lua →](run_ir_in_lua.md)

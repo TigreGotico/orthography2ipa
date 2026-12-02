@@ -8,7 +8,7 @@ verify: `luajit scripts/ir_lua_cli.lua pt-PT.ir.json 1 < in.txt`
 see: `docs/engine/ir.md`, `docs/ir/o2i-ir-v1.md`, `docs/guide/loom_export.md`
 -->
 
-The IR is the compiled form of a spec. The Python interpreter and the Lua interpreter read the same IR document and give the same output. This page compiles `pt-PT`, runs the IR in both, and compares the results. You need `luajit` on your path.
+The IR is the compiled form of a spec. The Python interpreter and the Lua interpreter read the same IR document and agree on its output. The Lua interpreter has no host hooks and no lexicon, so it runs no normaliser, plugin rescorer, plugin syllabifier or sentence plugin, no phoneme markup, no per-word confidence and no lattice or candidate view. [plugins.md](../engine/plugins.md) lists what stays in the Python host. This page compiles `pt-PT`, runs the IR in both, and compares the results. You need `luajit` on your path.
 
 ## Step 1: compile and run in Python
 
@@ -43,10 +43,10 @@ The script also writes the IR document and one input line. The Lua interpreter r
 ```text
 $ luajit scripts/ir_lua_cli.lua pt-PT.ir.json 1 < in.txt
 596 712 108 97 32 712 109 361 100 117
-lua: 1 texts in 0.006 s cpu
+lua: 1 texts in <time> s cpu
 ```
 
-The output line holds the code points of the IPA. The timing line goes to stderr.
+The output line holds the code points of the IPA. The timing line goes to stderr, and its time varies.
 
 ## Step 3: compare
 
@@ -57,7 +57,7 @@ $ luajit scripts/ir_lua_cli.lua pt-PT.ir.json 1 < in.txt 2>/dev/null | python3 -
 ɔˈla ˈmũdu
 ```
 
-Both interpreters give `ɔˈla ˈmũdu`. `scripts/ir_lua_parity.py` runs this comparison on a corpus. [loom_export.md](loom_export.md) shows how a voice ships the same IR to loom. The format is in [o2i-ir-v1.md](../ir/o2i-ir-v1.md).
+On the compiled IR, both interpreters give `ɔˈla ˈmũdu`. `scripts/ir_lua_parity.py` runs this comparison on a corpus. [loom_export.md](loom_export.md) shows how a voice ships the same IR to loom. The format is in [o2i-ir-v1.md](../ir/o2i-ir-v1.md).
 
 ---
 [← Choose a language and a lect](lects_and_fallback.md) · [Home](../index.md) · [Lexicons and forced pronunciations →](lexicon.md)

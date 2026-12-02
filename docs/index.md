@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: what the library does, where its accuracy stops and the reading order of every documentation page
-source: `docs/`, `scripts/docs_nav.py:reading_order`, `benchmarks/results.json`
+source: `docs/`, `scripts/docs_nav.py:reading_order`, `benchmarks/results_summary.json`
 generated: no
 verify: `python scripts/docs_nav.py --check`
 see: `docs/guide/getting_started.md`, `AGENTS.md`
@@ -19,22 +19,33 @@ loom ([engine/ir.md](engine/ir.md)).
 
 **Headline result.** On the 345 languages whose headline row gates a quality
 decision, the median strict PER is 16.6 %, and 109 languages score 10 % or
-lower. Of the registered specs, 1,108 are not stubs (698 `research`, 402
-`skeleton` and 8 `production`). Read both numbers with the limits at the end
-of this page. This script gives the first:
+lower. This is agreement with gold sets, and most of them are scraped from
+Wiktionary. It is not accuracy against expert transcription: see
+[the provenance tiers](evaluation/benchmarks.md#provenance-and-reliability-read-this-before-trusting-any-number).
+Of the registered specs, 1,108 are not stubs (698 `research`, 402 `skeleton`
+and 8 `production`). This script gives the PER numbers by provenance tier:
 
 ```python
 import json
+from collections import defaultdict
 from statistics import median
 
 rows = json.load(open("benchmarks/results_summary.json"))["rows"]
 rows = [r for r in rows if r["headline"] and r["gating"] and r["strict_per"] is not None]
-pers = [r["strict_per"] for r in rows]
-print(len(rows), f"{median(pers):.1%}", sum(p <= 0.10 for p in pers))
+tiers = defaultdict(list)
+for r in rows:
+    tiers[r["reliability_tier"]].append(r["strict_per"])
+print(len(rows), f"{median(r['strict_per'] for r in rows):.1%}", sum(r["strict_per"] <= 0.10 for r in rows))
+for tier, pers in tiers.items():
+    print(tier, len(pers), f"{median(pers):.1%}")
 # 345 16.6% 109
+# crowd-scraped 273 18.5%
+# lexicon-derived 48 13.8%
+# expert-human 17 9.5%
+# machine-generated 7 7.8%
 ```
 
-This script gives the second:
+The number of non-stub specs comes from this script:
 
 ```python
 from collections import Counter
@@ -80,7 +91,7 @@ and [euskaphone](https://github.com/TigreGotico/euskaphone) for Basque.
 arbtok and tugaphone each pass their
 steps to the shared engine in a `Pipeline`. arbtok passes `expand`, `mark`,
 `rescore` and `sandhi` steps, and tugaphone passes a lexicon and the `expand`
-and `mark` steps. The [README](../README.md#ecosystem) lists the rest of the
+and `mark` steps. The [ecosystem page](guide/ecosystem.md) lists the rest of the
 ecosystem: lexicons, a syllabifier, script conversion, a TTS engine and the
 C++ ports.
 
