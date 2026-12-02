@@ -68,7 +68,7 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 
 | Name | Kind | Summary |
 | --- | --- | --- |
-| `ConfidenceBreakdown` | class | Richer, per-signal view behind `confidence`. |
+| `ConfidenceBreakdown` | class | The signals behind `confidence`, each in `[0.0, 1.0]`. Returned by `confidence_breakdown`. |
 | `G2P` | class | Grapheme→IPA engine for one language. |
 | `TranscriptionResult` | class | Detailed result of `transcribe_detailed`. |
 | `WordTranscription` | class | One word of a transcription, with its alternatives. |

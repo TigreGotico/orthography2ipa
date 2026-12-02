@@ -160,7 +160,7 @@ Several parts of the library read the `SegmentSlot` and `Candidate` shape withou
 | Consumer | What it does | Section |
 | --- | --- | --- |
 | Rescorer | Re-costs the candidates of each slot, given its neighbours, before a path is chosen | [Rescoring the lattice](#rescoring-the-lattice) |
-| Confidence | Reads how sure the engine is about a word from the cost margins and the unmapped characters | [Per-word confidence](#per-word-confidence--oov-signal) |
+| Confidence | Reads the cost margins and the unmapped characters of a word, next to the measured word confidence | [Per-word confidence](#per-word-confidence--oov-signal) |
 | Sentence lattice | Puts the lattices of all words of an utterance in order, with phrase position | [The sentence-context seam](#the-sentence-context-seam) |
 | Feature view | Exports the lattice and the grapheme context as flat records for a learned model | [Feature export for a learned model](#feature-export-for-a-learned-model) |
 | Lattice PER | Scores a phone sequence against every reading the lattice admits | [lattice_per.md](lattice_per.md) |
@@ -270,21 +270,21 @@ Treat each missing capability as a task for this library, not as a reason to for
 
 ## Per-word confidence / OOV signal
 
-The lattice also tells how sure the base engine is about a word. A downstream phonemizer uses this signal to decide where to spend effort. A word with high confidence can keep the base engine's reading. A word with low confidence is where an expensive lexicon lookup, a hand-written rule cascade or a learned model pays off.
+The lattice tells how sure the base engine is about a reading. A downstream phonemizer uses this signal to decide where to spend effort. This section covers the lattice margin and the coverage. The word confidence, `G2P.word_confidence`, is a different number: the measured reliability of the mappings of the word, times its coverage. [confidence.md](../guide/confidence.md) describes it.
 
-The signal is a deterministic read of the lattice, with no global state, so it is thread-safe. It comes in three forms:
+The margin is a deterministic read of the lattice, with no global state, so it is thread-safe. It comes in three forms:
 
 | Where | What |
 | --- | --- |
-| `WordTranscription.confidence` | A float on every word of a `transcribe_detailed(...)` result |
-| `G2P.word_confidence(word, *, beam_width=8)` | The float for one word |
-| `G2P.confidence_breakdown(word, *, beam_width=8)` | A `ConfidenceBreakdown` with the detail per slot, to find the position the engine was unsure about |
+| `WordTranscription.confidence` | The word confidence, a float on every word of a `transcribe_detailed(...)` result |
+| `G2P.word_confidence(word, *, beam_width=8)` | The word confidence for one word |
+| `G2P.confidence_breakdown(word, *, beam_width=8)` | A `ConfidenceBreakdown` with the lattice margin, the detail per slot and the reliability |
 
-`ConfidenceBreakdown` has the fields `value`, `lattice`, `per_slot`, `coverage` and `unmapped`. The functions `slot_confidence(slot)` and `lattice_confidence(slots)` in `orthography2ipa.phonetok` compute the two lattice terms.
+`ConfidenceBreakdown` has the fields `value`, `lattice`, `per_slot`, `coverage`, `reliability` and `unmapped`. `lattice` and `per_slot` hold the margin that this section describes, and `value` is `reliability × coverage`. The functions `slot_confidence(slot)` and `lattice_confidence(slots)` in `orthography2ipa.phonetok` compute the two lattice terms.
 
 ### The formula
 
-Confidence uses only the costs that the lattice already carries (see [How cost works](#how-cost-works)). It combines three signals.
+The lattice margin uses only the costs that the lattice already carries (see [How cost works](#how-cost-works)). It combines two signals per slot.
 
 Ambiguity is the margin between the two best candidates of a slot. Let cost₁ and cost₂ be the two lowest costs, and let m = cost₂ - cost₁. A slot with one candidate has no rival, so m is infinite. The margin maps into [0, 1]:
 
@@ -298,35 +298,37 @@ Rarity is the cost of the winner. A slot whose winner has a high cost, such as a
 rarity = exp(-cost₁)         # cost₁ = 0 gives 1, a larger cost gives less
 ```
 
-Coverage is the fraction of the word's characters that map to a grapheme. An unmapped character means the engine has no opinion at that point. `WordTranscription.coverage` holds this value, and it multiplies straight in.
-
-Each slot multiplies its two lattice factors. Across the word the minimum slot wins, and coverage then multiplies in:
+Each slot multiplies its two factors. Across the word the minimum slot wins:
 
 ```
 slot_confidence = ambiguity × rarity
-word_confidence = min(slot_confidence over all slots) × coverage
+lattice         = min(slot_confidence over all slots)
 ```
 
-The minimum is deliberate. A downstream engine needs to know whether any position is uncertain, not the average. `confidence_breakdown` gives the full `per_slot` tuple, so a caller can compute a mean or find the single hard grapheme instead. A `word_exceptions` override is a certain answer, so its lattice confidence is 1.0, and only coverage can lower it. An empty lattice also has lattice confidence 1.0.
+The minimum is deliberate: it tells whether any position is uncertain, not the average. `confidence_breakdown` gives the full `per_slot` tuple, so a caller can compute a mean or find the single hard grapheme instead. A word that an override gives has no slots, so its lattice margin is 1.0. An empty lattice also has margin 1.0.
+
+Coverage is the fraction of the characters of the word that map to a grapheme. An unmapped character means that the engine has no opinion at that point. `WordTranscription.coverage` holds this value. The word confidence multiplies by it, and the lattice margin does not.
+
+The margin ranks the readings inside one word. It does not rank words well: on the dev split of the words benchmark, it separates right words from wrong ones with an AUROC of 0.546, against 0.770 for the word confidence.
 
 ### Worked example: where a downstream engine spends effort
 
 ```python
 es = G2P("es-ES")
-print(es.word_confidence("luz"), es.word_confidence("gato"))
+print(es.confidence_breakdown("luz").lattice, es.confidence_breakdown("gato").lattice)
 ```
 
 ```text
 1.0 0.6321205588285577
 ```
 
-Every grapheme of Spanish ⟨luz⟩ has one candidate in the engine lattice. Every margin is infinite, so the confidence is 1.0. In ⟨gato⟩, ⟨g⟩ has the rival /x/ and ⟨o⟩ has the rival /ɔ/, each at rank cost 1.0 over a winner that costs 0. Each of those slots scores 1 - exp(-1) ≈ 0.6321, and the weakest slot sets the word. A Spanish phonemizer can skip ⟨luz⟩ and spend its lexicon on words like ⟨gato⟩.
+Every grapheme of Spanish ⟨luz⟩ has one candidate in the engine lattice. Every margin is infinite, so the lattice margin is 1.0. In ⟨gato⟩, ⟨g⟩ has the rival /x/ and ⟨o⟩ has the rival /ɔ/, each at rank cost 1.0 over a winner that costs 0. Each of those slots scores 1 - exp(-1) ≈ 0.6321, and the weakest slot sets the word. A Spanish phonemizer can skip ⟨luz⟩ and spend its lexicon on words like ⟨gato⟩.
 
 A spec with weights gives a graded answer instead of the flat 0.6321 of rank costs:
 
 ```python
 en = G2P("en-GB")
-print(en.word_confidence("bar"), round(en.word_confidence("her"), 4))
+print(en.confidence_breakdown("bar").lattice, round(en.confidence_breakdown("her").lattice, 4))
 print([(c.ipa, round(c.cost, 3)) for c in en.ipa_lattice("her")[1].candidates])
 ```
 
@@ -337,18 +339,18 @@ print([(c.ipa, round(c.cost, 3)) for c in en.ipa_lattice("her")[1].candidates])
 
 In ⟨bar⟩, ⟨b⟩ and ⟨ar⟩ each have one candidate. In ⟨her⟩, the weighted ⟨er⟩ slot has a margin of 1.609 - 0.223 = 1.386, so its ambiguity is 1 - exp(-1.386) = 0.75. The winner does not cost 0, so its rarity is exp(-0.223) = 0.80. The slot, and the word, score 0.75 × 0.80 = 0.60. The probabilistic ambiguity of ⟨er⟩ gives a number between the certain 1.0 and a tie.
 
-An unmapped character lowers confidence through coverage:
+An unmapped character lowers the coverage:
 
 ```python
 b = en.confidence_breakdown("bar你")
-print(b.value, b.lattice, b.per_slot, b.coverage, b.unmapped)
+print(b.lattice, b.per_slot, b.coverage, b.unmapped)
 ```
 
 ```text
-0.75 1.0 (1.0, 1.0) 0.75 ('你',)
+1.0 (1.0, 1.0) 0.75 ('你',)
 ```
 
-Three of the four characters map, so coverage is 0.75. The lattice of ⟨bar⟩ is certain, so the word confidence is 1.0 × 0.75. A word with an unmapped character is the clearest case for a downstream engine, or a person, to handle.
+Three of the four characters map, so coverage is 0.75. The lattice of ⟨bar⟩ is certain, so the margin is 1.0, and the word confidence is the reliability times 0.75. A word with an unmapped character is the clearest case for a downstream engine, or a person, to handle.
 
 ## The sentence-context seam
 
@@ -529,12 +531,12 @@ for wf in en.features("cough"):
 ```
 
 ```text
-cough confidence 0.6321
-{'grapheme': 'c', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'k', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
-{'grapheme': 'ough', 'index': 1, 'position': 'final', 'span_start': 1, 'span_end': 5, 'prev': 'c', 'next': None, 'prev2': None, 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+cough confidence 0.3128
+{'grapheme': 'c', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'k', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.3128413953367993, 'script': 'Latin', 'code': 'en-GB'}
+{'grapheme': 'ough', 'index': 1, 'position': 'final', 'span_start': 1, 'span_end': 5, 'prev': 'c', 'next': None, 'prev2': None, 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.3128413953367993, 'script': 'Latin', 'code': 'en-GB'}
 ```
 
-⟨cough⟩ is one word with two grapheme slots. Its confidence of 0.6321 marks it as ambiguous, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
+⟨cough⟩ is one word with two grapheme slots. Its confidence of 0.3128 is low, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
 
 The `candidates` field of the dataclass holds the full ranked lattice of the slot, the same six options as in [A worked example](#a-worked-example). The dict from `as_dict` leaves it out, so that every value stays a scalar for CRF libraries. A rescorer re-costs exactly these six options. For *cough* /kɒf/ the model must lift `ɒf` to the front, and for *tough* /tʌf/ it must lift `ʌf`.
 

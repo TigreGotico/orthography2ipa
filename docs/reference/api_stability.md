@@ -168,16 +168,16 @@ A word can hold characters that the grapheme table of the spec does not cover, s
 
 ### Per-word confidence
 
-The per-word confidence is a deterministic read off the pronunciation lattice. A downstream phonemizer uses it to spend its lexicon or its rules only where the base engine is unsure.
+The per-word confidence is the measured chance that the transcription of a word matches a gold transcription. A downstream phonemizer uses it to spend its lexicon or its rules only where the base engine is unsure.
 
 | Name | Meaning |
 | :--- | :--- |
-| `WordTranscription.confidence: float = 1.0` | Confidence that `ipa` is the right pronunciation, in `[0.0, 1.0]` |
+| `WordTranscription.confidence: float = 1.0` | Confidence that `ipa` matches a gold transcription, in `[0.0, 1.0]` |
 | `G2P.word_confidence(word, *, beam_width=8) -> float` | The same number for one word |
-| `G2P.confidence_breakdown(word, *, beam_width=8) -> ConfidenceBreakdown` | The detail of each signal: `value`, `lattice`, `per_slot`, `coverage`, `unmapped` |
+| `G2P.confidence_breakdown(word, *, beam_width=8) -> ConfidenceBreakdown` | The detail of each signal: `value`, `lattice`, `per_slot`, `coverage`, `reliability`, `unmapped`, and the property `level` |
 | `ConfidenceBreakdown` | The frozen breakdown dataclass, re-exported from `orthography2ipa` |
 
-The value is the weakest link of three signals, each normalised to `[0, 1]`. The signals are the top-1 to top-2 cost margin of each slot, the rarity of each slot winner, and the word `coverage`. [lattice.md](../engine/lattice.md) gives the formula. A `WordTranscription(word=..., ipa=...)` built without a lattice keeps `confidence == 1.0`, so existing callers see no change.
+The value is the measured `reliability` of the mappings of the word, times the word `coverage`. [confidence.md](../guide/confidence.md) gives the computation. The lattice margin of [lattice.md](../engine/lattice.md) stays in `lattice` and `per_slot`, and is not part of the value. A `WordTranscription(word=..., ipa=...)` built without a lattice keeps `confidence == 1.0`, so existing callers see no change.
 
 ### Finalized top-k readings
 

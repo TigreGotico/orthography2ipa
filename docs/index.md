@@ -120,6 +120,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | :--- | :--- |
 | [getting_started.md](guide/getting_started.md) | The first transcription, the two maps, language lookup, plugins and the explorer |
 | [lexicon.md](guide/lexicon.md) | Lexicon sidecars and caller overrides for words the rules cannot predict |
+| [confidence.md](guide/confidence.md) | What `word_confidence` measures, how to read its levels and where it is weak |
 | [loom_export.md](guide/loom_export.md) | Export the phonemizer of a voice to one loom GGUF, pinned to a release of the spec data |
 | [revisions.md](guide/revisions.md) | Which revision names a phonemizer, what moves it, and how to compare it later |
 | [distance.md](guide/distance.md) | Every relational axis between languages and its API |
