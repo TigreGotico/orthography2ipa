@@ -310,6 +310,26 @@
       "publisher": "CUNY-CL WikiPron scrape, loaded by scripts/benchmark.py",
       "pages": "7 rows containing ⟨گ⟩",
       "notes": "Cited for what the letter reads, from the board's own scoring set rather than from literature. Every ⟨گ⟩ row in this gold transcribes it [ɡ]: تفنگة → t f i n ɡ e, زنگيل → z a n ɡ iː l, لگن → l a ɡ a n, گراماتيك → ɡ r aː m aː t iː k, گراڤات → ɡ r aː v aː t, گرب → ɡ a r r a b, گريب → ɡ r iː b. All seven are loanwords — tfinge from Turkish tüfek, grammatik, cravate — which is the point: the reading is a LOAN phoneme and says nothing about the native qāf reflex. PROVENANCE CAVEAT, per the scoreboard's own legend: a crowd-scraped gold is weaker than a lexicon or an expert annotation, and seven rows is a small n. What carries it is that all seven agree and that the alternative is deleting the consonant."
+    },
+    {
+      "id": "feghali1919",
+      "author": "Feghali, Michel",
+      "year": 1919,
+      "title": "Le parler de Kfar'abida (Liban-Syrie): essai linguistique sur la phonétique et la morphologie d'un parler arabe moderne",
+      "publisher": "Paris (Internet Archive scan)",
+      "url": null,
+      "pages": "94-96, 121",
+      "notes": "Read as page renders (§1-4 imāla conditions, pp. 94-96). §4 b-d, p. 96: r right before ā in the same syllable blocks imāla; r closing the syllable of ā blocks it; r starting the next syllable gives imāla when that syllable has a root i, not a suffix i."
+    },
+    {
+      "id": "wehbe2017",
+      "author": "Wehbe, Reem Hani",
+      "year": 2017,
+      "title": "Raising of [æ] and [æ:] in the Lebanese variety of Mahrouna, Tyre: phonological, morphological, and lexical conditioning",
+      "publisher": "MA thesis, American University of Beirut",
+      "url": null,
+      "pages": "p. vi, 41-42",
+      "notes": "Southern Lebanese variety. p. 42: /æ(ː)/ is realised [a(ː)] whether it precedes or follows r. Cited as a southern variant, not as the model of this spec."
     }
   ],
   "wikipedia": [
@@ -418,7 +438,7 @@
         "q",
         "ʁ"
       ],
-      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]. UNSOURCED: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c blocks imāla only after a preceding emphatic, faucal or gutturo-palatal; no consulted source states the block before a guttural or r."
+      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]. PARTIAL: Feghali (1919), Le parler de Kfár'abîda, §3, p. 95 puts the guttural conditions on the PRECEDING consonant (q and ġ before ā block; after h, ḥ or ʿ imāla needs an i in the word), and the only blocker on the FOLLOWING consonant in §1 is an emphatic. The block before a following guttural has one source: Wehbe (2017), AUB MA thesis on Mahrouna (south Lebanon), p. vi, which blocks raising next to gutturals on both sides; that is a southern variety, not the Beiruti model. Behaviour is kept unchanged and tracked in an issue."
     },
     {
       "id": "LB_IMALA_BLOCK_R_AFTER",
@@ -429,7 +449,7 @@
       "preceded_by_phoneme": [
         "r"
       ],
-      "notes": "Imāla is blocked adjacent to /r/: /aː/ stays [aː] after an /r/ (bukra-type environments). The Beiruti imāla blocking set is emphatic + guttural + /r/; /r/ was absent from the engine's phoneme list so these forms over-fronted. Identity rule ordered before LB_IMALA_RAISE_AA."
+      "notes": "Imāla is blocked when /r/ comes right before /aː/ in the same syllable: /aː/ stays [aː] after /r/. Source: Feghali (1919), Le parler de Kfár'abîda, §4 b, p. 96: 'Précédé immédiatement dans la même syllabe de r, ā en syllabe ouverte garde aussi, en général, son timbre classique (sans imāla)' (ṛāḥa, drāhem, mrākeb). Feghali lists exceptions (mrāyé, šrāyé, qrāyé, krāyé and the participles rākeb, rāked) that the engine does not model. Identity rule ordered before LB_IMALA_RAISE_AA."
     },
     {
       "id": "LB_IMALA_BLOCK_R_BEFORE",
@@ -440,7 +460,20 @@
       "followed_by_phoneme": [
         "r"
       ],
-      "notes": "Imāla blocked before /r/: /aː/ stays [aː] (مْبَارِح mbāriḥ → [mbaːriħ], not [mbeːriħ]). Companion of LB_IMALA_BLOCK_R_AFTER; /r/ added to the blocking set the spec's imāla description names but the engine did not enforce. UNSOURCED: Feghali (1919), Le parler de Kfár'abîda, p. 121 §c blocks imāla only after a preceding emphatic, faucal or gutturo-palatal; no consulted source states the block before a guttural or r."
+      "followed_by_2": "consonant",
+      "notes": "Imāla blocked when /r/ closes the syllable of /aː/ and a consonant follows: بَارْد bārd stays [aː]. Source: Feghali (1919), Le parler de Kfár'abîda, §4 c, p. 96: 'Suivi immédiatement dans la même syllabe fermée de r, ā garde toujours son timbre classique' (bhâr, nâr, ḥmâr). When /r/ instead starts the next syllable (مْبَارِح mbāriḥ, بَارِد bāred, مْدَارِس mdāres) Feghali §4 d gives imāla, so this rule does not fire there (mbāriḥ → [mbeːriħ]). Limit: Feghali §4 d restricts that imāla to a root /i/ and withholds it when the i is a suffix (žārē 'mon voisin', dārē 'ma maison'); the engine cannot tell a root i from a suffix i, so such forms over-front (xfail test, see the linked issue). Wehbe (2017), p. 42: in Mahrouna (south Lebanon) /æ(ː)/ stays [a(ː)] on both sides of r; a southern variant, not the model of this spec."
+    },
+    {
+      "id": "LB_IMALA_BLOCK_R_BEFORE_FINAL",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "aː",
+      "followed_by_phoneme": [
+        "r"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "Imāla blocked when word-final /r/ closes the syllable of /aː/: نَار nār, حْمَار ḥmār, بْحَار bḥār stay [aː]. Same case as LB_IMALA_BLOCK_R_BEFORE: Feghali (1919), Le parler de Kfár'abîda, §4 c, p. 96."
     },
     {
       "id": "LB_IMALA_RAISE_AA",
