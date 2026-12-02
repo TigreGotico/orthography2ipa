@@ -417,7 +417,6 @@ modifiers = {
 
     "\u0329": {0: True},   # syllabic
     "\u030d": {0: True},   # syllabic (vertical line above)
-    "\u032f": {0: False},  # non-syllabic
     "ˠ": {17: True},        # velarised: [+back]
 }
 
@@ -533,7 +532,10 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         else unicodedata.normalize("NFD", c)
         for c in phones
     )
-    if len(phones) == 1:
+    if len(phones) == 1 or (
+        all(c in modifiers for c in phones)
+        and any(c in _TONE_MARKS + _FLIP_MARKS for c in phones)
+    ):
         raise ValueError(f"Unrecognized phone '{phones}'")
 
     if phones in _phone_memory:
@@ -575,7 +577,7 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         raise ValueError(f"Unrecognized phone '{e.args[0]}'")
 
 
-_SYLLABICITY_MARKS = "\u0329\u030d\u032f"
+_SYLLABICITY_MARKS = "\u0329\u030d"
 
 
 def _is_vowel_phone(phone: str) -> bool:

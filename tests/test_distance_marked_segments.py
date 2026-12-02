@@ -100,3 +100,25 @@ def test_quality_mark_is_between_zero_and_a_vowel_contrast():
     assert segment_distance("o", "u") == pytest.approx(4 / 35)
     # a and e differ by 4/35 as well.
     assert 0.0 < segment_distance("ä", "a") < segment_distance("a", "e")
+
+
+def test_a_string_without_a_base_phone_is_not_a_phone():
+    # Tone letters and marks alone name no segment: the feature table raises,
+    # so the vowel test answers False and the inventory skips them.
+    from orthography2ipa.feats import vectorize_phones
+    for text in ("˥˥", "ː˥", "́"):
+        with pytest.raises(ValueError):
+            vectorize_phones(text)
+        assert _is_vowel_phone(text) is False
+
+
+def test_phoneme_inventory_of_ycl_keeps_125_tokens():
+    from orthography2ipa.inventory import phoneme_inventory
+    assert len(phoneme_inventory(orthography2ipa.get("ycl"))) == 125
+
+
+def test_a_marked_affricate_stays_a_stop():
+    from orthography2ipa.vowels import SONORITY_STOP, SONORITY_UNKNOWN, sonority_class
+    assert sonority_class("t̠ʃ") == SONORITY_STOP
+    assert sonority_class("d̠ʒ") == SONORITY_STOP
+    assert sonority_class("˥˥") == SONORITY_UNKNOWN
