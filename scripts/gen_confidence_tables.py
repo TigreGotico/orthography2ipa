@@ -6,20 +6,23 @@ the gold ``ipa`` or one of its ``alternates``. A table holds, for each
 mapping and each pair of adjacent mappings, the count of words right and
 words seen. ``_pooled.json`` holds the counts over all languages.
 
-    python scripts/gen_confidence_tables.py WORDS_DIR
+    python scripts/gen_confidence_tables.py WORDS_DIR [--langs a,b] [--out DIR]
 
 WORDS_DIR holds the ``<lang>.parquet`` files of
-TigreGotico/o2i-words-benchmark at REVISION.
+TigreGotico/o2i-words-benchmark at REVISION. A run over all languages also
+removes tables of languages that lost their rows and writes ``_pooled.json``.
+``--langs`` regenerates only the named languages.
 """
+import argparse
 import collections
+import gc
 import json
 import signal
-import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, registry
 from orthography2ipa.phonemes import segments
 from orthography2ipa.reliability import units
 
@@ -39,22 +42,37 @@ def _timeout(*_):
     raise TimeoutError
 
 
-def write(name: str, data: dict) -> None:
+def write(out: Path, name: str, data: dict) -> None:
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
-    (OUT / f"{name}.json").write_text(text + "\n", encoding="utf-8")
+    (out / f"{name}.json").write_text(text + "\n", encoding="utf-8")
+
+
+def release_caches() -> None:
+    """Drop the spec cache of the language just written."""
+    registry._cache.clear()
+    gc.collect()
 
 
 def main() -> None:
-    words = Path(sys.argv[1])
+    cli = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    cli.add_argument("words", type=Path)
+    cli.add_argument("--langs", help="comma-separated language codes; default all")
+    cli.add_argument("--out", type=Path, default=OUT)
+    args = cli.parse_args()
+    out = args.out
+    wanted = set(args.langs.split(",")) if args.langs else None
     source = f"{DATASET}@{REVISION}, split train"
-    OUT.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True)
     if not (OUT / "_pooled.json").exists():
         # transcribe() reads the pooled rates; the last step writes the real counts.
-        write("_pooled", {"source": source, "words": [1, 2], "override": [1, 2]})
+        write(OUT, "_pooled", {"source": source, "words": [1, 2], "override": [1, 2]})
     signal.signal(signal.SIGALRM, _timeout)
-    rows_in = rows_out = tables = 0
+    rows_in = rows_out = 0
+    written = set()
     all_words, overrides = [0, 0], [0, 0]
-    for path in sorted(words.glob("*.parquet")):
+    for path in sorted(args.words.glob("*.parquet")):
+        if wanted is not None and path.stem not in wanted:
+            continue
         rows = pq.read_table(
             path, columns=["lang", "text", "ipa", "alternates"],
             filters=[("split", "=", "train"), ("tier", "in", sorted(TIERS))]).to_pylist()
@@ -64,11 +82,14 @@ def main() -> None:
         lang = rows[0]["lang"]
         try:
             g = G2P(lang)
-        except Exception:
+        except Exception as exc:
+            print(f"{lang}: no engine, {len(rows)} rows lost ({type(exc).__name__}: {exc})")
             continue
+        g._interpreter  # compile outside the per-word alarm
         lexicon = g._ir_lexicon()
         total = [0, 0]
         counts = collections.defaultdict(lambda: [0, 0])
+        failures = collections.Counter()
         for r in rows:
             try:
                 signal.alarm(WORD_TIMEOUT)
@@ -76,20 +97,30 @@ def main() -> None:
                 override = g._interpreter._override_for(r["text"], lexicon) is not None
                 slots = [] if override else g.ipa_lattice(r["text"])
                 signal.alarm(0)
-            except Exception:
+            except Exception as exc:
                 signal.alarm(0)
+                failures[type(exc).__name__] += 1
                 continue
             right = segments(pred) in [segments(x) for x in (r["ipa"], *r["alternates"])]
             rows_out += 1
             for tally in ((overrides,) if override else (total, all_words, *(counts[u] for u in units(slots)))):
                 tally[0] += right
                 tally[1] += 1
+        if failures:
+            print(f"{lang}: {sum(failures.values())} of {len(rows)} rows failed {dict(failures)}", flush=True)
         if total[1]:
-            write(lang, {"source": source, "words": total,
-                         "units": {u: c for u, c in counts.items() if c[1] >= MIN_SEEN}})
-            tables += 1
-    write("_pooled", {"source": source, "words": all_words, "override": overrides})
-    print(f"rows in {rows_in}, rows scored {rows_out}, tables written {tables}")
+            write(out, lang, {"source": source, "words": total,
+                              "units": {u: c for u, c in counts.items() if c[1] >= MIN_SEEN}})
+            written.add(lang)
+        del g, lexicon, counts
+        release_caches()
+    if wanted is None:
+        write(out, "_pooled", {"source": source, "words": all_words, "override": overrides})
+        for stale in out.glob("*.json"):
+            if stale.stem != "_pooled" and stale.stem not in written:
+                stale.unlink()
+                print(f"removed stale table {stale.name}")
+    print(f"rows in {rows_in}, rows scored {rows_out}, tables written {len(written)}")
 
 
 if __name__ == "__main__":
