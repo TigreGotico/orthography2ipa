@@ -53,6 +53,7 @@ from orthography2ipa.phonetok import (
 )
 from orthography2ipa.phonetok import _PUNCT_RE as _WORD_PUNCT_RE
 from orthography2ipa.pipeline import Pipeline, _check_mark, _cut_marked
+from orthography2ipa.reliability import pooled, word_reliability
 from orthography2ipa.vowels import is_ipa_vowel
 from orthography2ipa.rescorer import (
     LatticeRescorer, RescorerArg, apply_rescorers, normalize_rescorers,
@@ -160,29 +161,46 @@ class WordTranscription:
     built without the lattice."""
 
 
+#: Lower bound of each confidence level on :meth:`G2P.word_confidence`.
+CONFIDENCE_LEVELS = {"low": 0.0, "medium": 0.5, "high": 0.9}
+
+
+def confidence_level(value: float) -> str:
+    """The highest level of :data:`CONFIDENCE_LEVELS` that *value* reaches."""
+    return max((bound, name) for name, bound in CONFIDENCE_LEVELS.items() if value >= bound)[1]
+
+
 @dataclass(frozen=True)
 class ConfidenceBreakdown:
-    """Richer, per-signal view behind :attr:`WordTranscription.confidence`.
-
-    Returned by :meth:`G2P.confidence_breakdown`. All fields are in
-    ``[0.0, 1.0]`` and derived purely from the lattice; :attr:`value` is the
-    single number surfaced on :class:`WordTranscription`."""
+    """The signals behind :attr:`WordTranscription.confidence`, each in
+    ``[0.0, 1.0]``. Returned by :meth:`G2P.confidence_breakdown`."""
 
     value: float
-    """The headline confidence: :attr:`lattice` × :attr:`coverage`."""
+    """The headline confidence: :attr:`reliability` × :attr:`coverage`."""
 
     lattice: float
-    """Weakest-link (minimum) per-slot confidence, before folding coverage."""
+    """Weakest-link (minimum) per-slot margin of the lattice. It ranks the
+    readings inside one word and is not part of :attr:`value`."""
 
     per_slot: Tuple[float, ...] = ()
-    """Each grapheme slot's confidence, in surface order."""
+    """Each grapheme slot's lattice margin, in surface order."""
 
     coverage: float = 1.0
     """The word's grapheme coverage (OOV signal); < 1 when characters were
     unmapped."""
 
+    reliability: float = 1.0
+    """The measured chance that a word with these mappings matches a gold
+    transcription (:func:`orthography2ipa.reliability.word_reliability`).
+    For a lexicon or exception override, the measured rate of overrides."""
+
     unmapped: Tuple[str, ...] = ()
     """The unmapped characters folded into :attr:`coverage`, if any."""
+
+    @property
+    def level(self) -> str:
+        """The level of :attr:`value` in :data:`CONFIDENCE_LEVELS`."""
+        return confidence_level(self.value)
 
 
 @dataclass(frozen=True)
@@ -553,8 +571,12 @@ class G2P:
         unmapped, coverage = self._unmapped_chars(wr.word)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
-        override = wr.forced or wr.override
-        confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(wr.word))
+        if wr.forced:
+            confidence = 1.0
+        elif wr.override:
+            confidence = pooled()["override"]
+        else:
+            confidence = word_reliability(self.spec.code, self.ipa_lattice(wr.word))
         candidates = tuple(IPAPath(segs, cost / 1_000_000) for segs, cost in wr.paths) if width > 1 else ()
         return WordTranscription(word=unicodedata.normalize("NFC", wr.word), ipa=wr.ipa, candidates=candidates,
                                  unmapped=unmapped, coverage=coverage,
@@ -746,12 +768,9 @@ class G2P:
         return list(result)
 
     def word_confidence(self, word: str, *, beam_width: int = 8) -> float:
-        """Per-word confidence for *word*, in ``[0.0, 1.0]`` (Workstream B5).
-
-        The minimum per-slot confidence (top-1 vs top-2 margin and winner
-        cost) times the grapheme ``coverage``. See
-        :func:`orthography2ipa.phonetok.slot_confidence` and
-        ``docs/engine/lattice.md``.
+        """The estimated chance, in ``[0.0, 1.0]``, that the transcription of
+        *word* matches a gold transcription: the measured reliability of its
+        mappings times the grapheme ``coverage``. See ``docs/engine/confidence.md``.
         """
         return self.confidence_breakdown(word, beam_width=beam_width).value
 
@@ -760,23 +779,25 @@ class G2P:
     ) -> ConfidenceBreakdown:
         """Full :class:`ConfidenceBreakdown` behind :meth:`word_confidence`.
 
-        A word with an override has lattice confidence ``1.0``.
+        A word with an override has lattice margin ``1.0`` and no slots.
         """
         override = self._interpreter._override_for(word, self._ir_lexicon())
         unmapped, coverage = self._unmapped_chars(word)
         if override is not None:
-            slots: List[SegmentSlot] = []
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
+            reliability = pooled()["override"]
         else:
             slots = self.ipa_lattice(word, beam_width=beam_width)
             per_slot = tuple(slot_confidence(s) for s in slots)
             lattice = lattice_confidence(slots)
+            reliability = word_reliability(self.spec.code, slots)
         return ConfidenceBreakdown(
-            value=lattice * coverage,
+            value=reliability * coverage,
             lattice=lattice,
             per_slot=per_slot,
             coverage=coverage,
+            reliability=reliability,
             unmapped=unmapped,
         )
 
