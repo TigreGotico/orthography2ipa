@@ -174,3 +174,14 @@ def test_every_registered_code_resolves_in_any_case():
     wrong = [c for c in codes
              if resolve(c.upper()) != c or resolve(c.lower()) != c]
     assert not wrong, wrong[:20]
+
+
+# An individual language with no spec of its own reads its macrolanguage,
+# with the request's script and region: CLDR makes gom the default member of
+# kok, but knn is a member of kok too (IANA), not of gom.
+@pytest.mark.parametrize("tag,code", [
+    ("knn", "kok"), ("knn-US", "kok"), ("knn-IN", "kok"),
+    ("knn-Deva", "kok"), ("knn-Deva-IN", "kok"), ("dhd-Arab", "mve"),
+])
+def test_an_individual_language_without_a_spec_reads_its_macrolanguage(tag, code):
+    assert resolve(tag) == code

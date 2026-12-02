@@ -9,7 +9,7 @@ from functools import lru_cache
 from importlib.metadata import entry_points
 from typing import Dict, List, Optional
 
-from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, parse_tag,
+from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, macrolanguage_members, parse_tag,
                        standardize_lang, with_default_region)
 
 import orthography2ipa.json_loader as json_loader
@@ -457,6 +457,17 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
                 text = "-x-".join([str(replace(parsed, script=None)), *extra])
             match = closest_lang(text, own, lects="standard")
             break
+    # An individual language with no spec of its own reads its macrolanguage,
+    # with the script and region of the request (``knn-US`` is ``kok``).
+    if not match and wanted.language:
+        for macro in sorted({c.split("-")[0].lower() for c in candidates}):
+            if wanted.language in macrolanguage_members(macro):
+                text = "-x-".join([str(replace(wanted, language=macro)), *requested_private])
+                members = [c for c in candidates if c.split("-")[0].lower() == macro]
+                match = (closest_lang(text, members, lects="standard")
+                         or closest_lang(text, candidates, lects="standard"))
+                if match:
+                    break
     match = match or closest_lang(code, candidates, lects="standard")
     if match:
         match = _RENAMED.get(match, match)
