@@ -35,6 +35,7 @@ Feature index layout (0–20):
 The feature system aligns with features used in generative phonology
 and acoustic modeling, but values are hand-curated for each IPA symbol.
 """
+import unicodedata
 from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
@@ -413,7 +414,34 @@ modifiers = {
     "ʼ": {  # ejective: [+constricted_glottis]
         10: True,
     },
+
+    "\u0329": {0: True},   # syllabic
+    "\u030d": {0: True},   # syllabic (vertical line above)
+    "\u032f": {0: False},  # non-syllabic
+    "\u0324": {9: True},   # breathy voice: [+spread_glottis]
+    "\u0330": {10: True},  # creaky voice: [+constricted_glottis]
+    "ˀ": {10: True},        # glottalised: [+constricted_glottis]
+    "ˠ": {17: True},        # velarised: [+back]
 }
+
+# Marks that the binary feature table cannot express. A vowel-quality
+# refinement stays inside its base's feature values, and a tone is
+# suprasegmental. The mark adds no feature and costs nothing.
+_NEUTRAL_MARKS = (
+    # tone: grave, acute, circumflex, macron, double acute, caron, double grave
+    "\u0300\u0301\u0302\u0304\u030b\u030c\u030f"
+    # tone: macron-acute, grave-macron, macron-grave, acute-macron, grave-acute-grave
+    "\u1dc4\u1dc5\u1dc6\u1dc7\u1dc8"
+    # tone letters, raised and lowered tone marks
+    "\u02e5\u02e6\u02e7\u02e8\u02e9\ua71b\ua71c"
+    # vowel quality: lowered, raised, advanced, retracted, less and more
+    # rounded, centralised, mid-centralised, extra-short, half-long,
+    # advanced and retracted tongue root
+    "\u031e\u031d\u031f\u0320\u031c\u0339\u0308\u033d\u0306\u02d1\u0318\u0319"
+    # place refinements: dental, apical, laminal
+    "\u032a\u033a\u033b"
+)
+modifiers.update({mark: {} for mark in _NEUTRAL_MARKS})
 
 # ---------------------------------------------------------------------------
 # Weights used for feature-distance scoring.
@@ -463,6 +491,7 @@ _phone_memory = {}
 # When a phone appears in this map, it should be replaced with the canonical form.
 _bad_phones = {
     "ɝ": "ɜ˞",
+    "ɚ": "ə˞",
 }
 
 
@@ -494,11 +523,18 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         phones = _bad_phones[phones]
 
     # Fast path: a single symbol needs no merging.
+    if len(phones) == 1 and phones in phone_features:
+        return phone_features[phones]
+
+    # A precomposed letter that has no table entry (á, ä, ṳ) splits into its
+    # base and its combining marks. Table entries (ã, ç) stay whole.
+    phones = "".join(
+        c if c in phone_features or c in modifiers
+        else unicodedata.normalize("NFD", c)
+        for c in phones
+    )
     if len(phones) == 1:
-        try:
-            return phone_features[phones]
-        except KeyError:
-            raise ValueError(f"Unrecognized phone '{phones}'")
+        raise ValueError(f"Unrecognized phone '{phones}'")
 
     if phones in _phone_memory:
         return tuple(_phone_memory[phones])
@@ -539,6 +575,9 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         raise ValueError(f"Unrecognized phone '{e.args[0]}'")
 
 
+_SYLLABICITY_MARKS = "\u0329\u030d\u032f"
+
+
 def _is_vowel_phone(phone: str) -> bool:
     """
     Return True if the phone is a vowel, else False.
@@ -551,6 +590,13 @@ def _is_vowel_phone(phone: str) -> bool:
         return vectorize_phones(phone)[0]
     except (ValueError, KeyError, IndexError):
         return False
+
+
+def _is_vowel_class(phone: str) -> bool:
+    """The class that decides which features compare: a syllabic mark does not
+    turn a consonant into a vowel."""
+    plain = "".join(c for c in phone if c not in _SYLLABICITY_MARKS)
+    return _is_vowel_phone(plain or phone)
 
 
 def is_vowel_phone(phone: str) -> bool:
@@ -584,8 +630,8 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
     if phone_a == ' ' or phone_b == ' ':
         return 0.0 if phone_a == phone_b else 1.0
 
-    vowel = _is_vowel_phone(phone_a)
-    if vowel != _is_vowel_phone(phone_b):
+    vowel = _is_vowel_class(phone_a)
+    if vowel != _is_vowel_class(phone_b):
         return 1.0
 
     if vowel:
@@ -608,6 +654,9 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
         for idx in feature_indices
         if vec_a[idx] != vec_b[idx]
     )
+    if not vowel and vec_a[0] != vec_b[0]:
+        # A syllabic consonant differs from its plain base by one binary feature.
+        diff_sum += standard_weights[0]
     return (diff_sum / total_weights) * factor
 
 
