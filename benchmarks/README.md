@@ -19,6 +19,7 @@ here, so never edit one by hand. The procedure is in
 | `comparison.json` | The same gold rows scored by espeak-ng, epitran, gruut and other systems | `scripts/compare_systems.py --scoreboard` |
 | `lexicon_results.json` | Rules-only PER against PER with a lexicon | `scripts/benchmark.py --lexicon-report` |
 | `espeak_agreement.json` | Symbol-level agreement with espeak-ng | `scripts/espeak_agreement.py` |
+| `confidence_reliability.json` | AUROC and cut-off tables of `G2P.word_confidence` on the dev split of the words benchmark, with the lattice margin as the before-row | `scripts/eval_confidence.py` |
 | `latency.py` | A script that times `G2P.transcribe` per utterance | Run it: `python benchmarks/latency.py` |
 
 `docs/evaluation/generated/scoreboard.md`, `docs/evaluation/generated/comparison.md`, `docs/evaluation/generated/lexicon_scoreboard.md` and
