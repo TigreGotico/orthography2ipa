@@ -433,6 +433,21 @@
       "notes": "Emphasis spreading (leftward): long /aː/ backs to [ɑː] before an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
     },
     {
+      "id": "AR_EMPH_BACK_AL_AFTER",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑl",
+      "preceded_by_phoneme": [
+        "tˤ",
+        "dˤ",
+        "sˤ",
+        "ðˤ",
+        "zˤ"
+      ],
+      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286."
+    },
+    {
       "id": "AR_GLIDE_YA_BEFORE_GEMINATE",
       "phonemes": [
         "iː"
