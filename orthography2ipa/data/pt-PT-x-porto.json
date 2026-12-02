@@ -330,6 +330,9 @@
       ],
       "followed_by_2": "consonant",
       "followed_by_3": "word_boundary",
+      "followed_by_phoneme_2": [
+        "m"
+      ],
       "surface": "je",
       "notes": "Overridden for this variety: the close-mid vowel of a stressed ⟨-eem⟩ verb form takes the Baixo-Minho rising diphthong [je] (deem, veem), the same change and the same sources as PT_ER_CLOSE here. The pt-PT rule makes the vowel close, so deem reads like dêem. The rule matches here, rather than being disabled, because the first matching rule fixes the surface and the diphthongisation rule would not run after it."
     },
