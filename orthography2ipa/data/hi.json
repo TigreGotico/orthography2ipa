@@ -409,7 +409,7 @@
     ]
   },
   "inherits": "sa",
-  "notes": "Standard Hindi (Khaṛī Bolī). 4-way laryngeal contrast: voiceless, aspirated, voiced, breathy-voiced. Nukta letters for Perso-Arabic loans may not be distinguished by all speakers. SCHWA DELETION: inherent schwa deleted word-finally and in medial CVC patterns (Pandey 2014). ड/ढ FLAPPING: retroflex stops [ɖ/ɖʱ] become flaps [ɽ/ɽʱ] intervocalically. 4-WAY LARYNGEAL: voiceless unaspirated, voiceless aspirated, voiced, breathy-voiced stops. DENTALS vs RETROFLEXES: dental series (त/थ/द/ध) vs. retroflex (ट/ठ/ड/ढ) fully contrastive. Sources: UNSOURCED Ohala (1983), Pandey (2014), Masica (1991), Shapiro (2003). This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [ɾ] and ⟨ल⟩ [l], because the inventory has no separate phoneme for them. This spec has no ⟨ळ⟩, so ⟨ऴ⟩ takes the value of ⟨ल⟩.",
+  "notes": "Standard Hindi (Khaṛī Bolī). 4-way laryngeal contrast: voiceless, aspirated, voiced, breathy-voiced. Nukta letters for Perso-Arabic loans may not be distinguished by all speakers. SCHWA DELETION: inherent schwa deleted word-finally and in medial CVC patterns (Pandey 2014). ड/ढ FLAPPING: retroflex stops [ɖ/ɖʱ] become flaps [ɽ/ɽʱ] intervocalically. 4-WAY LARYNGEAL: voiceless unaspirated, voiceless aspirated, voiced, breathy-voiced stops. DENTALS vs RETROFLEXES: dental series (त/थ/द/ध) vs. retroflex (ट/ठ/ड/ढ) fully contrastive. Sources: Masica (1991), Shapiro (2003); UNSOURCED: Ohala (1983), Pandey (2014). This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [ɾ] and ⟨ल⟩ [l], because the inventory has no separate phoneme for them. This spec has no ⟨ळ⟩, so ⟨ऴ⟩ takes the value of ⟨ल⟩.",
   "quality": "research",
   "script_type": "abugida",
   "inherent_vowel": "ə",
@@ -456,7 +456,7 @@
       "publisher": "Motilal Banarsidass, Delhi",
       "url": null,
       "pages": null,
-      "notes": "Chapter 5 states the schwa-deletion rule and its VC_CV environment; the source for HI_SCHWA_*."
+      "notes": "Ohala, M. (1983). Aspects of Hindi Phonology. Motilal Banarsidass, Delhi. UNSOURCED: no copy read."
     },
     {
       "id": "ohala1999",
@@ -466,7 +466,7 @@
       "publisher": "in Handbook of the International Phonetic Association, Cambridge University Press",
       "url": null,
       "pages": "100-103",
-      "notes": "IPA illustration of Hindi; the consonant and vowel inventory and the note that the inherent vowel is not pronounced word-finally."
+      "notes": "Ohala, M. (1999). Hindi. Handbook of the International Phonetic Association, pp. 100-103. Cambridge University Press. UNSOURCED: no copy read."
     },
     {
       "id": "narasimhan2004",
@@ -476,7 +476,7 @@
       "publisher": "International Journal of Speech Technology 7(4)",
       "url": null,
       "pages": "319-333",
-      "notes": "Computational statement of the rule used here: delete schwa in VC_CV, applied right-to-left; the source for HI_SCHWA_MEDIAL_* and its HI_SCHWA_KEEP_* guard.",
+      "notes": "Narasimhan, B., Sproat, R. & Kiraz, G. (2004). Schwa-Deletion in Hindi Text-to-Speech Synthesis. International Journal of Speech Technology 7(4), pp. 319-333. UNSOURCED: no copy read.",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Schwa_deletion_in_Indo-Aryan_languages"
     },
     {
