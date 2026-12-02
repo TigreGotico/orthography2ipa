@@ -44,8 +44,10 @@ def _t(code, word):
 def test_madeira_nasal_diphthong_becomes_nasal_plus_n():
     """The salient Madeiran reduction of the plural nasal diphthongs: ⟨-ões⟩ →
     [õns] and ⟨-ães⟩ → [ɐ̃ns], where the continent keeps the diphthong
-    [õj̃ʃ]/[ɐ̃j̃ʃ]. Native attestation: 'leões → leôns', 'cães → câns'
-    (Portuguese With Leo, Madeira deep-dive)."""
+    [õj̃ʃ]/[ɐ̃j̃ʃ]. Native attestation of the ending only: 'leões → leôns',
+    'cães → câns' (Portuguese With Leo, Madeira deep-dive). The source attests
+    the -ões → [õns] ending; the first syllable [lj] of ˈljõns comes from the
+    inherited pt-PT glide rule PT_PRETONIC_E_GLIDE."""
     assert _t("pt-PT-x-madeira", "cães") == "ˈkɐ̃ns"
     assert _t("pt-PT-x-madeira", "leões") == "ˈljõns"
     # the continental base keeps the nasal diphthong
