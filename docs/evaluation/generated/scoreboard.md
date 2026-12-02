@@ -637,9 +637,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT-x-lisbon | portal_lupo | 53145 | 0.0638‡ | 0.9985 | - | 0.0551 | 0.0529 | 0.6158 | 0.6240 | [0.0630, 0.0646] | 0.5721 | research | lupo-derived |
 | pt-PT-x-lisbon | portuguese_tts | 20 | 0.0273‡ | - | - | - | - | - | - | [0.0085, 0.0494] | 0.6500 | research | llm-corrected |
 | pt-PT-x-lisbon | primary_sources | 33 | 0.0288 | 1.0000 | - | 0.0288 | 0.0288 | 0.8788 | 0.8788 | [0.0061, 0.0591] | 0.8788 | research | expert-human |
-| pt-PT-x-madeira | clup_dialect | 4† | 0.3010‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-madeira | ep_dialects | 30 | 0.0736 | - | - | - | - | - | - | [0.0462, 0.1051] | 0.4000 | research | expert-human |
-| pt-PT-x-madeira | portuguese_tts | 20 | 0.0624‡ | - | - | - | - | - | - | [0.0405, 0.0830] | 0.2500 | research | llm-corrected |
+| pt-PT-x-madeira | clup_dialect | 4† | 0.2994‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-madeira | ep_dialects | 30 | 0.0683 | - | - | - | - | - | - | [0.0426, 0.0992] | 0.4000 | research | expert-human |
+| pt-PT-x-madeira | portuguese_tts | 20 | 0.0643‡ | - | - | - | - | - | - | [0.0420, 0.0864] | 0.2500 | research | llm-corrected |
 | pt-PT-x-medieval | portuguese_tts | 20 | 0.2720‡ | - | - | - | - | - | - | [0.2411, 0.3018] | 0.0000 | research | llm-corrected |
 | pt-PT-x-minho | clup_dialect | 9† | 0.2816‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-minho | portuguese_tts | 20 | 0.0560‡ | - | - | - | - | - | - | [0.0358, 0.0790] | 0.3000 | research | llm-corrected |
