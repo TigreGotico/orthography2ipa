@@ -76,7 +76,7 @@ This table lists each source under the spec code its rows carry. A source that c
 | `ars-SA` | Alshammari (2026), *JLTR* 17(4) | Northern Najdi (Ḥāʾil) velar affrication and its loanword exceptions. |
 | `ars-SA-x-qassim` | Alhoody (2019), Newcastle PhD | Qassimi Arabic of the Qaṣīm, with its monophthongs. |
 | `ar-SA-x-rijal-alma` | Watson & Al-Azraqi (2011), *PSAS* 41 | Lateral reflexes of *ḍ and *ẓ in Rijāl Almaʿ. |
-| `ar-SA-x-rijal-alma` | Alfaifi (2024), OBP *Diversity across the Arabian Peninsula*, ch. 5 | Rijāl Almaʿ examples quoted from Asiri (2008): qāf as [ɡ], retained diphthongs. |
+| `ar-SA-x-rijal-alma` | Alfaifi (2024), OBP *Diversity across the Arabian Peninsula*, ch. 5 | Rijāl Almaʿ examples from Asiri (2008) with g for etymological *q and the diphthong written ay (inferred from the forms). |
 | `afb-SA-x-sharqiya` | Al-Taisan (2022), Essex PhD | Hasawi Arabic of al-Hasa (Eastern Province). |
 | `ar-SA-x-tihama-qahtan` | Alqahtani (2015), Essex PhD | Tihami Qahtani. |
 | `apc-SY` | Almbark & Hellmuth (2015), ICPhS | Damascene vowels. |
@@ -104,7 +104,7 @@ This table lists each source under the spec code its rows carry. A source that c
 | `null` | Al Solami (2023), *Lingua Posnaniensis* LXV(1) | Bani Sulaim (Bedouin Hijazi) iambic stress and retained interdentals. |
 | `null` | Al-Rohili (2019), Essex PhD | Ḥarbi of Medina (Bedouin northwest) palatalisation. |
 | `null` | Alfaifi (2024), OBP ch. 5 | Central Faifi. |
-| `null` | Davis, Alshammari, Alahmari & Alhuwaykim (2024), OBP ch. 4 | A southwest Saudi (Northern Tihāmah) variety, after Alahmari (2018). |
+| `null` | Davis, Alshammari, Alahmari & Alhuwaykim (2024), OBP ch. 4 | One Southwestern Saudi Arabian variety of Northern Tihama (Alahmari 2018). |
 | `null` | Alqarni (2025), Essex PhD | Qarni (Balqarn), which has no o2i spec. |
 
 The Bedouin Hijazi rows of Al Solami and Al-Rohili carry `lang: null` on purpose. They document the iambic stress, retained interdentals and palatalisation that the urban `acw-SA` koine does not have. That split is the reason that the bare `ar-SA` code has no spec.
@@ -191,11 +191,11 @@ The broad FSI transcription shortens an unstressed final long vowel: مَرحَ�
 
 ### Rijāl Almaʿ
 
-The `ar-SA-x-rijal-alma` spec reads qāf as [ɡ], with [q] kept only as a candidate for classicisms. Alfaifi (2024: 177-178) quotes the Rijāl Almaʿ examples of Asiri (2008: 72-73) verbatim. In them, historical *q is voiced [ɡ] throughout, with no [q]: `gābalt` 'I met', `im=bagar` 'the cows', `saragu` 'they stole', `gaṭaʕaw` 'they cut'. The neighbouring southwest and Tihāmah lects agree: Davis et al. (2024: 149) give `galam` 'pen', and Central Faifi has `gāma` and `lagīt`.
+The `ar-SA-x-rijal-alma` spec reads qāf as [ɡ], with [q] kept only as a candidate for classicisms. Alfaifi (2024: 177-178) prints Rijāl Almaʿ examples from Asiri (2008: 72-73). The chapter is about relative pronouns and states no qāf rule. The reading [ɡ] is inferred from forms that have g where an etymological *q is expected: `gābalt` 'I met' (ex. 2, p. 177), `gaṭaʿaw` 'they cut' (ex. 5), `saragu` 'they stole' (ex. 6) and `im=bagar` 'the cows' (ex. 7), all on p. 178. Other southwest data are separate sources. Davis et al. (2024: 149, Table 4 (13d)) print `galam` 'your pen' for one variety, the Northern Tihama Southwestern Saudi Arabian variety (Alahmari 2018). Alfaifi (2024: 180, exx. 8, 11, 12) prints the Central Faifi forms `lagīt`, `gāman` and `gāma`.
 
-The same source confirms the diphthong retention that the spec models (`m=bayt`, not *beet).
+The examples write the diphthong as ay (`m=bayt`, ex. 4, p. 178), which agrees with the diphthong retention that the spec models.
 
-Because both lects have [ɡ], qāf is not the split between Rijāl Almaʿ and Tihāmi Qaḥtāni. The split is the reflex of ẓāʾ. Rijāl Almaʿ keeps a distinct voiceless lateral [ɬˤ], and Tihāmi Qaḥtāni merges it with [ðˤ]. The rows of Alfaifi (2024) and Davis et al. (2024) are `arabicist-transliteration`, with `medium` confidence at most and an editor-supplied spelling.
+Because both lects appear to have [ɡ], qāf is not the split between Rijāl Almaʿ and Tihāmi Qaḥtāni. The split is the reflex of ẓāʾ. Rijāl Almaʿ keeps a distinct voiceless lateral [ɬˤ], and Tihāmi Qaḥtāni merges it with [ðˤ]. The rows of Alfaifi (2024) and Davis et al. (2024) are `arabicist-transliteration`, with `medium` confidence at most and an editor-supplied spelling.
 
 ### European Portuguese
 
