@@ -1,5 +1,9 @@
 # Changelog
 
+## [7.144.10a3](https://github.com/TigreGotico/orthography2ipa/tree/7.144.10a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.10a2...7.144.10a3)
+
 ## [7.144.10a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.10a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.10a1...7.144.10a2)
@@ -367,10 +371,6 @@
 ## [7.137.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.5a2...7.137.0a1)
-
-**Merged pull requests:**
-
-- feat\(ir\): the contact fragment part reads a loanword through a donor spec [\#2794](https://github.com/TigreGotico/orthography2ipa/pull/2794) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.136.5a2](https://github.com/TigreGotico/orthography2ipa/tree/7.136.5a2) (2026-11-28)
 
