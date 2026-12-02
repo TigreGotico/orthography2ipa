@@ -371,4 +371,4 @@ The script writes `docs/explorer.html`, with the data embedded in the page. The 
 | Force the pronunciation of a word | [lexicon.md](lexicon.md) |
 
 ---
-[Home](../index.md) · [Lexicons and forced pronunciations →](lexicon.md)
+[Home](../index.md) · [Choose a language and a lect →](lects_and_fallback.md)

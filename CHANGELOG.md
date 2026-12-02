@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.144.6a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.6a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.5a1...7.144.6a1)
+
+## [7.144.5a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.5a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.4a1...7.144.5a1)
+
+**Merged pull requests:**
+
+- fix: accept a Board-Rows row owned through a spec edit [\#2929](https://github.com/TigreGotico/orthography2ipa/pull/2929) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ar\): read the hamza seat as /ʔ/ before a sukūn and word-finally [\#2909](https://github.com/TigreGotico/orthography2ipa/pull/2909) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.4a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.4a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.3a1...7.144.4a1)
@@ -375,10 +388,6 @@
 ## [7.136.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.136.0a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.136.0a1...7.136.0a2)
-
-**Merged pull requests:**
-
-- test\(ir\): regenerate the pt-PT-syllable vectors on dev [\#2776](https://github.com/TigreGotico/orthography2ipa/pull/2776) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.136.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.136.0a1) (2026-11-28)
 

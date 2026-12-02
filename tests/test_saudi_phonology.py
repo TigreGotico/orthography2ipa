@@ -118,9 +118,9 @@ def test_rijal_alma_dha_is_a_voiceless_lateral_emphatic():
 
 
 def test_rijal_alma_qaf_is_voiced_and_interdental_keeping():
-    """Asiri's own Rijāl Almaʿ data (quoted in Alfaifi 2024:177-178) realises
-    historical *q as voiced [ɡ] throughout (gābalt, im=bagar, saragu, gaṭaʕaw),
-    NOT [q]. Interdentals stay (Asiri 2008)."""
+    """[ɡ] for qāf is inferred from the forms with g for etymological *q in
+    Asiri (2008:72-73) as printed in Alfaifi 2024:177-178 (gābalt, im=bagar,
+    saragu, gaṭaʿaw); the chapter states no rule. Interdentals stay."""
     assert RIJ.transcribe_word("قَلْب") == "ˈɡalb"
     assert RIJ.transcribe_word("قَابَلْت") == "ɡaːˈbalt"
     assert RIJ.transcribe_word("ثَلَاثَة") == "θaˈlaːθa"
