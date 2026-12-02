@@ -86,8 +86,7 @@ def test_non_gating_row_is_marked():
     assert rows["kab"][7] == "epitran-derived (does not gate)"
 
 
-def test_mwr_is_unsupported():
+def test_mwr_row_names_its_own_stub():
     row = _rows(leaders.render())["mwr"]
-    assert row[1] == ("unsupported: resolves to the `dhd` stub "
-                      "(a member of the mwr macrolanguage), no phonology")
+    assert row[1] == "`mwr`"
     assert row[3] == "not measured"
