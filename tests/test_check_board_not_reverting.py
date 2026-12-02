@@ -417,6 +417,31 @@ class TestEndToEnd:
         assert guard.check("dev", "HEAD", repo=repo,
                            body="Board-Rows: mr/wikipron, xh/kaikki") == 1
 
+    def test_declared_row_owned_through_a_spec_edit_passes(self, repo, capsys):
+        """The regression gate needs a moved row named on Board-Rows; the
+        branch also edits that language's spec. Naming the row must not be
+        reported as 'no such movement' just because the spec owns it."""
+        write_board(repo, [row("mr", per=0.4351), row("xh", "kaikki", per=0.25)])
+        write_spec(repo, "xh", "nasals")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-qm", "fix(xh): nasals")
+        merge_dev(repo, [row("mr", per=0.0535), row("xh", "kaikki", per=0.25)])
+
+        assert guard.check("dev", "HEAD", repo=repo,
+                           body="Board-Rows: xh/kaikki") == 0, \
+            capsys.readouterr().out
+
+    def test_declared_owned_row_that_did_not_move_still_fails(self, repo, capsys):
+        write_board(repo, [row("mr", per=0.4351), row("xh", "kaikki", per=0.25)])
+        write_spec(repo, "xh", "nasals")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-qm", "fix(xh): nasals")
+        merge_dev(repo, [row("mr", per=0.0535), row("xh", "kaikki", per=0.25)])
+
+        assert guard.check("dev", "HEAD", repo=repo,
+                           body="Board-Rows: xh/kaikki, qu/ipa_childes") == 1
+        assert "qu/ipa_childes" in capsys.readouterr().out
+
     def test_merging_dev_and_keeping_its_rows_passes(self, repo):
         write_board(repo, [row("mr", per=0.4351), row("xh", "kaikki", per=0.25)])
         write_spec(repo, "xh", "nasals")
