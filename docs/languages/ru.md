@@ -203,11 +203,11 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3573 | yes |
+| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3575 | yes |
 | `primary_sources` | `ru` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 36 | 0.1867 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1444 | yes |
-| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2377 | yes |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3462 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1441 | yes |
+| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2380 | yes |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3463 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -294,7 +294,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `RU_HARD_BACK_jɪ` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
+| `RU_HARD_BACK_jɪ MARKED VOWEL BESIDE A VOWEL: a vowel with a written mark is a nucleus of its own, so the mark names a syllable in мои́ [mɐˈi], стои́т [stɐˈit], нау́ка [nɐˈukə]. Vowels are the syllable-forming sounds of Russian (Kamalova, KFU lecture 6, p. 3: «Максимально звучными в русском языке являются гласные, они и бывают слогообразующими»), and Russian has no diphthongs (Kerek and Niemi 2009, Reading in a Foreign Language 21(1), p. 7). Both are a lecture and a journal article, not a grammar of record. Unmarked vowel sequences stay one syllable until a cited syllabification rule exists.` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_je` | /je/ → [ɛ], after [ʐ] [ʂ] [ts] | ⟨жест⟩ [ʐɛst] | [Jones 1969](#src-jones_ward1969), [Timberlake 2004](#src-timberlake2004), [Avanesov 1956](#src-avanesov1956) |
 | `RU_HARD_BACK_ɪ` | /ɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_i` | /i/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |

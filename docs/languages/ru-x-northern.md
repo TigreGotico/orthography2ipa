@@ -149,7 +149,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `RU_HARD_BACK_jɪ` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
+| `RU_HARD_BACK_jɪ MARKED VOWEL BESIDE A VOWEL: a vowel with a written mark is a nucleus of its own, so the mark names a syllable in мои́ [mɐˈi], стои́т [stɐˈit], нау́ка [nɐˈukə]. Vowels are the syllable-forming sounds of Russian (Kamalova, KFU lecture 6, p. 3: «Максимально звучными в русском языке являются гласные, они и бывают слогообразующими»), and Russian has no diphthongs (Kerek and Niemi 2009, Reading in a Foreign Language 21(1), p. 7). Both are a lecture and a journal article, not a grammar of record. Unmarked vowel sequences stay one syllable until a cited syllabification rule exists.` | /jɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_je` | /je/ → [ɛ], after [ʐ] [ʂ] [ts] | ⟨жест⟩ [ʐɛst] | [Timberlake 2004](#src-timberlake2004), Avanesov 1956, Jones & Ward 1969 |
 | `RU_HARD_BACK_ɪ` | /ɪ/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_i` | /i/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
