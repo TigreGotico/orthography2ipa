@@ -1325,8 +1325,6 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "onset_graphemes": sorted(judge.vowel_final_consonants),
             "semivowels": [] if vowel_letters else sorted(_semivowel_roles(spec).items()),
         }
-        if st is not None and st.split_vowel_runs:
-            ir["syllable"]["split_runs"] = 1
         if st is not None and st.written_split:
             ir["syllable"]["written_split"] = sorted({g.lower() for g in st.written_split})
         if st is not None and st.written_join:
@@ -1379,8 +1377,6 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
-        if st.split_vowel_runs:
-            stress["split_runs"] = 1
         if st.ipa_diphthongs is not None:
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:

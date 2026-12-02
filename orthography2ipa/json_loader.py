@@ -466,7 +466,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             diphthongs=tuple(raw_stress.get("diphthongs", ())),
             ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
                             if "ipa_diphthongs" in raw_stress else None),
-            split_vowel_runs=bool(raw_stress.get("split_vowel_runs", False)),
             closed_hiatus=(ClosedHiatus(
                 pairs=tuple(raw_hiatus.get("pairs", ())),
                 onsets=tuple(raw_hiatus.get("onsets", ())),

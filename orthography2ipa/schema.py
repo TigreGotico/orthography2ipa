@@ -449,7 +449,6 @@ class StressRulesModel(_Strict):
     accent2_final_letters: Optional[List[str]] = None
     diphthongs: Optional[List[str]] = None
     ipa_diphthongs: Optional[List[str]] = None
-    split_vowel_runs: bool = False
     closed_hiatus: Optional[ClosedHiatusModel] = None
     final_diphthongs: Optional[FinalDiphthongsModel] = None
     tonic_after_diphthong: Optional[List[str]] = None

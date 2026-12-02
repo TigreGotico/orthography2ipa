@@ -542,7 +542,6 @@
       "ё",
       "́"
     ],
-    "split_vowel_runs": true,
     "cliticless_words": [
       "в",
       "во",
@@ -576,7 +575,7 @@
   },
   "allophone_rules": [
     {
-      "id": "RU_HARD_BACK_jɪ",
+      "id": "RU_HARD_BACK_jɪ MARKED VOWEL BESIDE A VOWEL: a vowel with a written mark is a nucleus of its own, so the mark names a syllable in мои́ [mɐˈi], стои́т [stɐˈit], нау́ка [nɐˈukə]. Vowels are the syllable-forming sounds of Russian (Kamalova, KFU lecture 6, p. 3: «Максимально звучными в русском языке являются гласные, они и бывают слогообразующими»), and Russian has no diphthongs (Kerek and Niemi 2009, Reading in a Foreign Language 21(1), p. 7). Both are a lecture and a journal article, not a grammar of record. Unmarked vowel sequences stay one syllable until a cited syllabification rule exists.",
       "phonemes": [
         "jɪ"
       ],

@@ -103,7 +103,6 @@ beam.tilde: s
 allophone_map: list of pair of s and list of s
 syllable: object
 syllable.diphthongs: list of s
-syllable.split_runs: i
 syllable.onset_graphemes: sset
 syllable.semivowels: list of list of s
 syllable.closed_hiatus: object
@@ -175,7 +174,6 @@ stress.apply: i
 stress.contact_units: list of s
 stress.silent_units: sset
 stress.ipa_diphthongs: list of s
-stress.split_runs: i
 stress.ipa_count: i
 stress.mark_onsets: object
 stress.mark_onsets.max: i
@@ -874,8 +872,8 @@ The rules engine has three splitters. The IR keeps all three as one splitter pri
 written_syllables(word):
   word = word without unknown chars                          # 9.2
   nucleus = nucleus_mask(word)
-  if diphthongs or split_runs: sylls = split_with_diphthongs(word, nucleus, diphthongs, onset_graphemes, hiatus)
-  else: sylls = vowel-group split
+  if diphthongs: sylls = split_with_diphthongs(word, nucleus, diphthongs, onset_graphemes, hiatus)
+  else: sylls = vowel-group split, cut at marked_cuts(word)
   if constrain_onsets: sylls = rebalance(sylls, nucleus, written_onset_table)
 ```
 
@@ -884,6 +882,8 @@ The written splitter never captures coda liquids: no caller passes `coda_liquid_
 `nucleus_mask` reads char bits: `mark` is never a nucleus, `orth_vowel ∪ ipa_vowel` decide the rest, and the semivowel letters get their role (`nucleus`, `margin`, `contextual`) from `_semivowel_roles`, precomputed per IR. A contextual letter is a nucleus only when neither non-mark neighbour is.
 
 When the spec declares `stress.vowel_letters`, the compiler writes the lowercased set as `syllable.vowel_letters` and an empty `syllable.semivowels`, with the semantics version `vowel_letters`. The written splitter then makes a char a nucleus when its lowercase form is in that set, and no other char is a nucleus. The IPA splitters do not read the set.
+
+With no `diphthongs`, a vowel that carries a char of `stress.marked` is a nucleus of its own (`marked_cuts`). The vowel-group split cuts before that vowel and after it when a vowel letter is next to it, so the written mark names a syllable. `_cut_written_syllables` cuts the IPA at the same place: where two vowels belong to consecutive written syllables with no consonant between them, and either syllable holds a marked char, the IPA vowels are two syllables. A spec with `diphthongs` is unchanged. A word with no marked char is unchanged.
 
 `split_with_diphthongs` and `_split_nuclei` are kept: longest diphthong first, no diphthong across a hiatus cut, marks and `ː` join the previous nucleus.
 
@@ -904,7 +904,7 @@ At runtime the splitter segments the consonant run into units by trie match, and
 
 #### 3.7.3 The IPA splitters
 
-`syllabify_for_mark` splits the word's IPA for mark placement: nucleus bits from `ipa_vowel`, `ipa_diphthongs` when declared, else `diphthongs` (with `stress.split_runs` set, every IPA vowel is a nucleus of its own when `diphthongs` is empty), then rebalance with the IPA table when `constrain_mark_onsets` holds, then coda-liquid capture when `stress.coda_liquid` is 1 (`coda_liquid_capture`, semantics version `coda_liquid`). Capture (`_capture_coda_liquids`) walks the syllables after the first. For each, it takes the onset (the leading chars that are combining or not a nucleus) and its chars without bit `combining`. When there are two or more, the first has bit `liquid` (in `_LIQUIDS`), the second lacks bit `glide`, and the previous syllable is not empty, the first char and the combining chars after it move to the end of the previous syllable.
+`syllabify_for_mark` splits the word's IPA for mark placement: nucleus bits from `ipa_vowel`, `ipa_diphthongs` when declared, else `diphthongs`, then rebalance with the IPA table when `constrain_mark_onsets` holds, then coda-liquid capture when `stress.coda_liquid` is 1 (`coda_liquid_capture`, semantics version `coda_liquid`). Capture (`_capture_coda_liquids`) walks the syllables after the first. For each, it takes the onset (the leading chars that are combining or not a nucleus) and its chars without bit `combining`. When there are two or more, the first has bit `liquid` (in `_LIQUIDS`), the second lacks bit `glide`, and the previous syllable is not empty, the first char and the combining chars after it move to the end of the previous syllable.
 
 `syllabify_ipa` serves quantity-sensitive stress. It splits on IPA segments with `max_onset`, length marks and offglides (`_OFFGLIDES`). It segments the word's full IPA with primitive 11 and `atoms.affricates`. The first onset takes every leading consonant, the last coda every trailing one, and a medial cluster gives at most `stress.weight.max_onset` segments to the following onset.
 
@@ -1698,7 +1698,6 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs` | splitter string tables |
-| `split_vowel_runs` | `syllable.split_runs`, `stress.split_runs` |
 | `vowel_letters` | `syllable.vowel_letters` |
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
@@ -1773,7 +1772,6 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
-| `syllable.split_runs`, `stress.split_runs` | `split_runs` |
 | `stress.mark_onsets` | `mark_onsets` |
 | `allophony.geminate` | `allophony_geminate` |
 

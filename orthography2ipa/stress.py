@@ -814,8 +814,7 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     """
     nucleus = _nucleus_mask(ipa, _is_vowel_char)
     if rules.ipa_diphthongs is None:
-        sylls = syllabify(ipa, diphthongs=rules.diphthongs,
-                          split_runs=rules.split_vowel_runs)
+        sylls = syllabify(ipa, diphthongs=rules.diphthongs)
     else:
         sylls = _syllabify_with_diphthongs(ipa, nucleus, rules.ipa_diphthongs)
     if not rules.constrain_mark_onsets:
@@ -828,6 +827,30 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     if rules.coda_liquid_capture:
         sylls = _capture_coda_liquids(sylls, nucleus)
     return sylls
+
+
+def _marked_cuts(word: str, nucleus: Sequence[bool],
+                 marked: Collection[str]) -> FrozenSet[int]:
+    """Offsets where a vowel with a written stress mark opens a nucleus, and
+    where the vowel after it does."""
+    cuts = set()
+    for k, ch in enumerate(word):
+        if ch not in marked:
+            continue
+        base = k
+        while base > 0 and unicodedata.combining(word[base]):
+            base -= 1
+        end = k
+        while end + 1 < len(word) and unicodedata.combining(word[end + 1]):
+            end += 1
+        prev = base - 1
+        while prev >= 0 and unicodedata.combining(word[prev]):
+            prev -= 1
+        if prev >= 0 and nucleus[prev]:
+            cuts.add(base)
+        if end + 1 < len(word) and nucleus[end + 1]:
+            cuts.add(end + 1)
+    return frozenset(cuts)
 
 
 def _split_nuclei(run: str, diphthongs: Sequence[str],
@@ -883,7 +906,7 @@ def syllabify(
     semivowels: Optional[Dict[str, str]] = None,
     onset_graphemes: Sequence[str] = (),
     hiatus: FrozenSet[int] = frozenset(),
-    split_runs: bool = False,
+    marked: Collection[str] = (),
 ) -> List[str]:
     """Split *word* into syllables by vowel groups.
 
@@ -921,15 +944,16 @@ def syllabify(
     their own although a listed diphthong would take them
     (:func:`hiatus_positions`). Read with *diphthongs* only.
 
-    *split_runs* makes every vowel its own nucleus although *diphthongs* is
-    empty (:attr:`~orthography2ipa.types.StressRules.split_vowel_runs`).
+    *marked* holds the written stress marks (``rules.marked_vowels``). Without
+    *diphthongs*, a vowel that carries one is a nucleus of its own, so the mark
+    names a syllable even beside another vowel (Russian ⟨стои́т⟩ is сто-и́т).
     """
     is_vowel_char = (lambda c: c.lower() in vowels) if vowels is not None else _is_vowel_char
     if not word:
         return []
     nucleus = _nucleus_mask(word, is_vowel_char, semivowels)
     judge = _judge_for(spec, max_onset)
-    if diphthongs or split_runs:
+    if diphthongs:
         sylls = _syllabify_with_diphthongs(word, nucleus, diphthongs,
                                            onset_graphemes, hiatus)
         if judge is not None:
@@ -937,6 +961,7 @@ def syllabify(
         if coda_liquid_capture:
             sylls = _capture_coda_liquids(sylls, nucleus)
         return sylls
+    cuts = _marked_cuts(word, nucleus, marked)
     # indices of nucleus starts
     syllables: List[str] = []
     current = ""
@@ -954,7 +979,10 @@ def syllabify(
             current += ch
             continue
         is_vowel = nucleus[i]
-        if is_vowel and not in_nucleus and current and any(
+        if is_vowel and in_nucleus and i in cuts:
+            syllables.append(current)
+            current, current_start = ch, i
+        elif is_vowel and not in_nucleus and current and any(
                 nucleus[current_start:i]):
             # a new nucleus after the previous syllable already has one:
             # close the syllable before this consonant-less transition
@@ -1102,8 +1130,7 @@ def _bundled_syllables(
         semivowels = _semivowel_roles(spec)
     judge = _judge_for(spec)
     onset_graphemes = judge.vowel_final_consonants if judge else frozenset()
-    split_runs = (spec is not None and spec.stress is not None
-                  and spec.stress.split_vowel_runs)
+    marked = spec.stress.marked_vowels if spec is not None and spec.stress is not None else ()
     max_onset = None
     if spec is not None and not spec.constrain_onsets:
         # The spec has not opted in: its onset inventory has not been checked
@@ -1117,7 +1144,7 @@ def _bundled_syllables(
     return syllabify(word, vowels=vowels, diphthongs=diphthongs, spec=spec,
                      max_onset=max_onset, semivowels=semivowels,
                      onset_graphemes=onset_graphemes, hiatus=hiatus,
-                     split_runs=split_runs)
+                     marked=marked)
 
 
 def _closed_hiatus_candidates(
