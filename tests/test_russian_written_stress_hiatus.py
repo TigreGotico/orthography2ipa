@@ -3,10 +3,10 @@
 Russian writes every vowel letter as a syllable nucleus, and a stress mark
 names the stressed vowel of the word: "Максимально звучными в русском языке
 являются гласные, они и бывают слогообразующими" (Kamalova, KFU lecture 6,
-p. 3), and "Russian has no diphthongs" (Kerek and Niemi 2009, Reading in a
-Foreign Language 21(1), p. 7). A vowel with a written mark is therefore a
-nucleus of its own. Unmarked vowel sequences keep their merged syllable until
-a cited syllabification rule exists.
+p. 3), and «В русском языке нет дифтонгов» (MSU, Современный русский язык.
+Фонетика, §28 item 6). A vowel with a written mark is therefore a nucleus of
+its own. No cited rule covers unmarked vowel sequences, so they keep their
+merged syllable; see #2940.
 
 Expected forms follow the WikiPron Russian rows (``rus_cyrl_narrow``): мои
 [m ɐ i], стоит [s t ɐ i t] and [s t o ɪ t], наука [n ɐ u k ə], молоко

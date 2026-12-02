@@ -2,8 +2,8 @@
 
 Russian sets it: every vowel letter is a nucleus (Kamalova, KFU lecture 6,
 p. 3: «Максимально звучными в русском языке являются гласные, они и бывают
-слогообразующими»; Kerek and Niemi 2009, Reading in a Foreign Language
-21(1), p. 7: "Russian has no diphthongs").
+слогообразующими»; MSU, Современный русский язык. Фонетика, §28 item 6:
+«В русском языке нет дифтонгов»).
 
 Greek writes a vowel digraph (⟨ου ει αι ευ⟩) with the tonos on its second
 letter, and the digraph is one syllable. Greek does not set the key, so the
