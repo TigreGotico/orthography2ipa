@@ -546,7 +546,7 @@
       "grapheme": ["i"],
       "word_initial": false,
       "stress": "pretonic",
-      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "g", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
       "followed_by_phoneme": ["a", "ɛ", "e", "ɔ", "o", "ɐ̃", "ẽ", "õ", "ũ"],
       "notes": "A pretonic ⟨i⟩ after a consonant and directly before a stressed vowel or a nasal vowel is the glide [j]: viagem [ˈvjaʒɐ̃j̃], piora [ˈpjɔɾɐ], ambiente [ɐ̃ˈbjẽtɨ], belchior [bɛɫˈʃjɔɾ]. Mateus & d'Andrade 1998, §1.3: '/i/ and /u/ when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel (with some phonetic restrictions).' The four PT_PRETONIC_I_GLIDE rules change 3,322 rows of the Infopédia pt-PT set, and Infopédia gives [j] in 3,209 of them (97%). The rule does not apply after ⟨r l⟩ that follow a consonant: Infopédia keeps [i] in criar [kɾiˈaɾ], cliente [kliˈẽtɨ], triunfo [tɾiˈũfu]; PT_PRETONIC_I_GLIDE_LIQUID covers ⟨r l⟩ after a vowel. Before the reduced [ɐ ɨ] and before [u] from ⟨o⟩ the rule does not apply: bio- keeps [i] in most Infopédia rows (biocenose [biɔsɨˈnɔzɨ])."
     },
@@ -569,7 +569,7 @@
       "grapheme": ["i"],
       "word_initial": false,
       "stress": "pretonic",
-      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "g", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
       "followed_by_phoneme": ["u"],
       "followed_by_grapheme": ["u", "ú"],
       "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Infopédia gives [j] in 36 of 42 rows; the rows with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos."
