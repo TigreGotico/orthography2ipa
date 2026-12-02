@@ -438,8 +438,6 @@ _NEUTRAL_MARKS = (
     # rounded, centralised, mid-centralised, extra-short, half-long,
     # advanced and retracted tongue root
     "\u031e\u031d\u031f\u0320\u031c\u0339\u0308\u033d\u0306\u02d1\u0318\u0319"
-    # place refinements: dental, apical, laminal
-    "\u032a\u033a\u033b"
 )
 modifiers.update({mark: {} for mark in _NEUTRAL_MARKS})
 
@@ -491,7 +489,6 @@ _phone_memory = {}
 # When a phone appears in this map, it should be replaced with the canonical form.
 _bad_phones = {
     "ɝ": "ɜ˞",
-    "ɚ": "ə˞",
 }
 
 

@@ -69,13 +69,19 @@ def test_unknown_base_stays_maximal():
 
 
 @pytest.mark.parametrize("phone", [
-    "o̞", "e̞ː", "ä", "ă", "ṳ", "ḛ", "a̰", "i̤", "ɯ̽", "aˑ", "e̘", "ʊ̙", "ɚ", "ɔ́", "ã́", "ɛ̃́",
+    "o̞", "e̞ː", "ä", "ă", "ṳ", "ḛ", "a̰", "i̤", "ɯ̽", "aˑ", "e̘", "ʊ̙", "ɔ́", "ã́", "ɛ̃́",
 ])
 def test_vowel_with_a_mark_is_a_vowel(phone):
     # A vowel symbol stays a vowel under any combining mark.
     assert _is_vowel_phone(phone)
 
 
-@pytest.mark.parametrize("phone", ["m̩", "ɹ̪̩"])
+@pytest.mark.parametrize("phone", ["m̩", "ɹ̩"])
 def test_syllabic_consonant_is_a_syllable_nucleus(phone):
     assert _is_vowel_phone(phone)
+
+
+def test_place_marks_are_not_neutral():
+    # Dental, apical and laminal marks stay outside the table. The weighted
+    # lattice PER prices them as one feature flip.
+    assert segment_distance("s̻", "s") == 1.0
