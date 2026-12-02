@@ -16,7 +16,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../evaluation/charts/atlas-script.dark.svg">
-  <img alt="Specs per script, 7,404 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77." src="../evaluation/charts/atlas-script.light.svg">
+  <img alt="Specs per script, 7,405 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77." src="../evaluation/charts/atlas-script.light.svg">
 </picture>
 
 `scripts/gen_doc_charts.py` makes this figure from the table under it.
@@ -37,7 +37,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Cypriot syllabary](#cypriot-syllabary) | 1 |
 | [Cyrillic](#cyrillic) | 69 |
 | [Cyrl](#cyrl) | 6 |
-| [Devanagari](#devanagari) | 21 |
+| [Devanagari](#devanagari) | 22 |
 | [Ethiopic](#ethiopic) | 3 |
 | [Ge'ez](#geez) | 1 |
 | [Georgian](#georgian) | 3 |
@@ -321,7 +321,7 @@ Stubs (7): Arkhangelsk Russian `ru-x-arkhange`, Don Cossack Russian `ru-x-don`, 
 | [Sanskrit](sa.md) (page) | `sa` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Vedic Sanskrit](https://tigregotico.github.io/orthography2ipa/#vsn) | `vsn` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 
-Stubs (5): Angika `anp`, Doteli `dty`, Fiji Hindi `hif`, Rajasthani (macrolanguage) `raj`, Yamphu `ybi`.
+Stubs (6): Angika `anp`, Doteli `dty`, Fiji Hindi `hif`, Marwari `mwr`, Rajasthani (macrolanguage) `raj`, Yamphu `ybi`.
 
 ## Ethiopic
 

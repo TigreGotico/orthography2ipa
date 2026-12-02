@@ -25,7 +25,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `kab` | `kab` | research | `vox_communis` | 54545 | 0.2071 | 0.2059 to 0.2083 | epitran-derived (does not gate) | [kab.md](kab.md) |
 | `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1252 | 0.1240 to 0.1263 | crowd-scraped | [hi.md](hi.md) |
 | `bn-IN` | `bn` (no `bn-IN` spec) | research | `wikipron` | 6424 | 0.2390 | 0.2341 to 0.2443 | crowd-scraped | [bn.md](bn.md) |
-| `mwr` | unsupported: resolves to the `dhd` stub (a member of the mwr macrolanguage), no phonology | stub | not measured |  |  |  |  | [`dhd` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dhd) |
+| `mwr` | `mwr` | stub | not measured |  |  |  |  | [`mwr` in the data explorer](https://tigregotico.github.io/orthography2ipa/#mwr) |
 
 Rows with fewer than 20 scored words carry a `†` after `N`, and must never be read as comparable to a row scored on thousands of words.
 
