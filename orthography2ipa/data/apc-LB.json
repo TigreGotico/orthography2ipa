@@ -476,6 +476,23 @@
       "notes": "Imāla blocked when word-final /r/ closes the syllable of /aː/: نَار nār, حْمَار ḥmār, بْحَار bḥār stay [aː]. Same case as LB_IMALA_BLOCK_R_BEFORE: Feghali (1919), Le parler de Kfár'abîda, §4 c, p. 96."
     },
     {
+      "id": "LB_IMALA_BLOCK_R_BEFORE_NONHIGH",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "aː",
+      "followed_by_phoneme": [
+        "r"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "u",
+        "aː",
+        "uː"
+      ],
+      "notes": "When /r/ starts the next syllable, Feghali (1919), Le parler de Kfár'abîda, §4 d, p. 96 gives imāla only when that syllable contains i or ī. With /a/ or /u/ after r the source states no imāla, so /aː/ stays [aː]: أَخْبَارَك ʔaxbārak → [ʔaxˈbaːrak]."
+    },
+    {
       "id": "LB_IMALA_RAISE_AA",
       "phonemes": [
         "aː"

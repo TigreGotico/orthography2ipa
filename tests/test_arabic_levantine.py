@@ -163,6 +163,11 @@ class TestLebaneseBeiruti:
         assert _ipa(self.CODE, "مْدَارِس") == "ˈmdeːris"
         assert _ipa(self.CODE, "مْبَارِح") == "ˈmbeːriħ"
 
+    def test_no_imala_before_r_with_non_high_vowel(self):
+        """Feghali 1919 §4 d, p. 96 gives imāla only when the syllable that
+        starts with r holds i; أَخْبَارَك ʔaxbārak keeps [aː] (gold ar-LB-001)."""
+        assert _ipa(self.CODE, "أَخْبَارَك") == "ʔaxˈbaːrak"
+
     @pytest.mark.xfail(strict=True, reason=(
         "TigreGotico/orthography2ipa#2952: the engine cannot tell a suffix -ī "
         "from a root i, so žārē/dārē (Feghali 1919 §4 d) are raised"))
