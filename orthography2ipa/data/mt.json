@@ -2,6 +2,14 @@
   "code": "mt",
   "allophone_rules": [
     {
+      "id": "AR_EMPH_BACK_AL_AFTER",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "al",
+      "notes": "Maltese writes no ال, so the inherited Arabic rule keeps its input and adds no segment to the inventory."
+    },
+    {
       "id": "AR_SUN_ARTICLE",
       "phonemes": [
         "al"

@@ -213,9 +213,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3129 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3133 | yes |
 | `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1719 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3777 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3779 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
 <!-- atlas:datasets end -->
@@ -510,7 +510,7 @@ Whole-word exceptions (65): ⟨التاع⟩ [iltaːʕa], ⟨التباس⟩ [il
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 36 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 37 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -546,6 +546,7 @@ The spec applies 36 allophone rules after the letters are read. The change colum
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
+| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | [Ryding 2005](#src-ryding2005) |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | [Ryding 2005](#src-ryding2005) |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), [Ryding 2005](#src-ryding2005) |
