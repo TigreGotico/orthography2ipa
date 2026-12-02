@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Proto-Peninsular Arabic is a Central Semitic variety, written in the Arabic script. Glottolog places it in the Eurasia macroarea. The `ar-x-peninsul` spec is at the research tier. It cites 5 sources and has 2 scored datasets.
+Proto-Peninsular Arabic is a Central Semitic variety, written in the Arabic script. Glottolog places it in the Eurasia macroarea. The `ar-x-peninsul` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Proto-Peninsular Arabic, GROUPING NODE (glue node) for the Gulf subtree (afb → afb-AE/afb-BH/afb-KW/afb-QA), Najdi (ars-SA), Hejazi (acw-SA), Yemeni (ayn-YE, Ṣanʿānī reference) and Omani (acx-OM, genetically Peninsular, NOT under the Gulf node).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1975 to 2016. [Sources](#sources) lists them. The spec file writes 42 of the 248 spellings of its letter table and takes the other 206 from [Arabic](ar.md) `ar`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1925 to 2016. [Sources](#sources) lists them. The spec file writes 42 of the 248 spellings of its letter table and takes the other 206 from [Arabic](ar.md) `ar`.
 
 The [spec file](../../orthography2ipa/data/ar-x-peninsul.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -62,13 +62,15 @@ These specs name `ar-x-peninsul` as their parent. They are sorted by country, an
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 0 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 7 works. 0 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press. Cited: 9, 14-17, 273-274, 279-281.
 2. <a id="src-ingham1994"></a>Ingham, B. (1994). *Najdi Arabic: Central Arabian*. John Benjamins (London Oriental and African Language Library 1). Cited: 13-16.
 3. <a id="src-holes2006"></a>Holes, C. (2006). *Gulf Arabic (survey article), in K. Versteegh (ed.), Encyclopedia of Arabic Language and Linguistics, vol. II*. Brill.
 4. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than One Dialect*. Macrolinguistics 4(4). Cited: 80-125.
 5. <a id="src-omar1975"></a>Omar, M.K. (1975). *Saudi Arabic: Urban Hijazi Dialect, Basic Course*. Foreign Service Institute.
+6. <a id="src-gairdner1925"></a>Gairdner, W. H. T. (1925). *The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)*. Oxford University Press (Humphrey Milford), London. Cited: 46-47.
+7. <a id="src-abdelmassih1979"></a>Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M. (1979). *A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)*. Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor. Cited: 36.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -401,19 +403,19 @@ The spec applies 41 allophone rules after the letters are read. The change colum
 | `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_ZAH` | insert [ðˤ] after /ðˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
-| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
+| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), Ryding 2005 |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
-| `AR_PEN_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_PEN_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_PEN_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
+| `AR_PEN_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_PEN_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_PEN_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 

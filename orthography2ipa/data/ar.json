@@ -205,6 +205,26 @@
       "url": null,
       "pages": "15-35",
       "notes": "Ch. 2 'Phonology and script', read for the arbtok engine-improvement work: doubling of consonants (gemination) and the approximants/semivowels waaw & yaa as consonants (pp. 15–16); 'Strong hamza is a regular consonant and is pronounced under all circumstances' (p. 16); long vowels /ii/ /uu/ spelled with yaaʾ/waaw (pp. 25–27); 'Diphthongs and glides' — the diphthongs are /aw/ and /ay/, short-vowel + following semivowel (pp. 29–30). Also MSA emphatic (velarized/pharyngealized) consonants and their backing effect on adjacent vowels; four-emphatic inventory /tˤ dˤ sˤ ðˤ/ (pp. 33–35)."
+    },
+    {
+      "id": "gairdner1925",
+      "author": "Gairdner, W. H. T.",
+      "year": 1925,
+      "title": "The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)",
+      "publisher": "Oxford University Press (Humphrey Milford), London",
+      "url": null,
+      "pages": "46-47",
+      "notes": "Read in the saved page images. Ch. VII, p. 46: the rules hold for classical and colloquial Arabic in almost all respects; Rule 1 (a-phoneme after a modifying consonant gives the backed value); p. 47 Rule 2 (short a before a strongly-modifying consonant) and Rule 3 (long a gives the back long vowel)."
+    },
+    {
+      "id": "abdelmassih1979",
+      "author": "Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M.",
+      "year": 1979,
+      "title": "A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)",
+      "publisher": "Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor",
+      "url": null,
+      "pages": "36",
+      "notes": "Read in the saved page image. Entry ALLOPHONE, p. 36: Egyptian Arabic /a/ has a front and a back allophone in the environments of non-emphatic and emphatic consonants respectively."
     }
   ],
   "wikipedia": [
@@ -385,7 +405,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis (pharyngealization) spreading: short /a/ backs to [ɑ] when it follows an emphatic consonant /tˤ dˤ sˤ ðˤ (zˤ)/. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis (pharyngealization) spreading: short /a/ backs to [ɑ] when it follows an emphatic consonant /tˤ dˤ sˤ ðˤ (zˤ)/. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_A_BEFORE",
@@ -400,7 +420,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading (leftward): short /a/ backs to [ɑ] before an adjacent emphatic consonant. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading (leftward): short /a/ backs to [ɑ] before an adjacent emphatic consonant. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 47, Rule 2: «The strongly-modifying consonants, when preceded by a short a-vowel, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_AA_AFTER",
@@ -415,7 +435,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading: long /aː/ backs to [ɑː] after an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading: long /aː/ backs to [ɑː] after an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_AA_BEFORE",
@@ -430,7 +450,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading (leftward): long /aː/ backs to [ɑː] before an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading (leftward): long /aː/ backs to [ɑː] before an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 47, Rule 3: «The strongly-modifying consonants, when preceded by a long a-vowel, give it the value ɑ:» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_AL_AFTER",
@@ -445,7 +465,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286."
+      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 47, Rule 2: «The strongly-modifying consonants, when preceded by a short a-vowel, give it the value ɒ.» The article rule follows from Gairdner Rule 2, p. 47; no source states it for the article. Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_GLIDE_YA_BEFORE_GEMINATE",
