@@ -1,9 +1,9 @@
-"""Tests for the per-word confidence / OOV signal (Workstream B5).
+"""Tests for the per-word confidence signals.
 
-The confidence is a pure, deterministic read off the pronunciation
-lattice, surfaced as :attr:`WordTranscription.confidence` and via
-:meth:`G2P.word_confidence` / :meth:`G2P.confidence_breakdown`. These tests
-pin the load-bearing contracts:
+:attr:`ConfidenceBreakdown.lattice` is a pure, deterministic read off the
+pronunciation lattice. :meth:`G2P.word_confidence` is the measured
+reliability times the coverage (``tests/test_reliability.py`` pins the
+reliability arithmetic). These tests pin the load-bearing contracts:
 
 * **ordering** — an unambiguous, fully-mapped word scores near ``1.0``; a
   known-ambiguous word scores clearly lower; an OOV-containing word scores
@@ -80,15 +80,19 @@ class TestSlotMath:
 
 # ─── engine-level ordering ───────────────────────────────────────────────
 
+def _margin(engine, word):
+    return engine.confidence_breakdown(word).lattice
+
+
 class TestOrdering:
     def test_unambiguous_word_scores_near_one(self):
         # es-ES "luz" — every grapheme has a single realisation.
-        assert G2P("es-ES").word_confidence("luz") == pytest.approx(1.0)
+        assert _margin(G2P("es-ES"), "luz") == pytest.approx(1.0)
 
     def test_ambiguous_word_scores_clearly_lower(self):
         e = G2P("es-ES")
-        assert e.word_confidence("gato") < e.word_confidence("luz")
-        assert e.word_confidence("gato") < 0.8
+        assert _margin(e, "gato") < _margin(e, "luz")
+        assert _margin(e, "gato") < 0.8
 
     def test_english_th_ambiguity_lowers_confidence(self):
         # en-GB "harm" is unambiguous — every grapheme it uses has exactly
@@ -99,16 +103,16 @@ class TestOrdering:
         # override — a lexicon hit is a certain answer with confidence 1.0
         # by design.)
         e = G2P("en-GB")
-        assert e.word_confidence("harm") == pytest.approx(1.0)
-        assert e.word_confidence("plinth") < e.word_confidence("harm")
-        assert e.word_confidence("myth") < e.word_confidence("harm")
+        assert _margin(e, "harm") == pytest.approx(1.0)
+        assert _margin(e, "plinth") < _margin(e, "harm")
+        assert _margin(e, "myth") < _margin(e, "harm")
 
     def test_weighted_spec_gives_graded_confidence(self):
         # en-GB ⟨er⟩ carries −log P weights (əɹ P=0.8, ɜːɹ P=0.2): the
         # margin is < the flat rank separation and the winner is not free,
         # so "deter" lands strictly between 0 and 1. ("deter" is outside the
         # shipped pilot lexicon, so this reads the rules lattice, not a hit.)
-        c = G2P("en-GB").word_confidence("deter")
+        c = _margin(G2P("en-GB"), "deter")
         assert 0.0 < c < 1.0
 
 
@@ -117,13 +121,12 @@ class TestOrdering:
 class TestOOV:
     def test_oov_char_lowers_confidence_and_reflects_coverage(self):
         e = G2P("en-GB")
-        mapped = e.word_confidence("bar")           # coverage 1.0
         b = e.confidence_breakdown("bar你")           # one OOV char
-        assert b.coverage < 1.0
+        assert b.coverage == pytest.approx(0.75)
         assert b.unmapped == ("你",)
-        assert b.value < mapped
-        # value is the lattice confidence folded with coverage.
-        assert b.value == pytest.approx(b.lattice * b.coverage)
+        assert b.value <= b.coverage
+        # value is the reliability folded with coverage.
+        assert b.value == pytest.approx(b.reliability * b.coverage)
 
     def test_all_oov_word_is_zero_confidence(self):
         # Nothing maps → coverage 0 → confidence 0.
@@ -135,6 +138,25 @@ class TestOOV:
         assert w.coverage < 1.0
         # confidence folds coverage, so it can never exceed it.
         assert w.confidence <= w.coverage
+
+
+# ─── the headline value ──────────────────────────────────────────────────
+
+class TestValue:
+    @pytest.mark.parametrize("lang,word", [("pt-PT", "casa"), ("es-ES", "gato"), ("en-GB", "bar你")])
+    def test_value_is_reliability_times_coverage(self, lang, word):
+        b = G2P(lang).confidence_breakdown(word)
+        assert b.value == b.reliability * b.coverage
+        assert 0.0 < b.reliability < 1.0
+
+    def test_forced_word_has_full_confidence(self):
+        # Markup forces the reading; nothing is estimated.
+        r = G2P("pt-PT").transcribe_detailed('<phoneme ph="ˈɡuɡɫ">Google</phoneme>')
+        assert r.words[0].confidence == 1.0
+
+    def test_value_is_the_word_confidence(self):
+        e = G2P("pt-PT")
+        assert e.transcribe_detailed("casa").words[0].confidence == e.word_confidence("casa")
 
 
 # ─── determinism ─────────────────────────────────────────────────────────

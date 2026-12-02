@@ -4,11 +4,17 @@ The expected values are worked by hand from the counts of a small table:
 prior = (60 + 5 × 0.5) / 105, a unit's rate = (right + 5 × prior) / (seen + 5),
 and the score is the sum of the unit shifts in log-odds.
 """
+import json
+from importlib import resources
+
 import pytest
 
 from orthography2ipa import G2P, reliability
 from orthography2ipa.g2p import CONFIDENCE_LEVELS, confidence_level
 from orthography2ipa.phonetok import Candidate, SegmentSlot
+
+#: MIN_SEEN of scripts/gen_confidence_tables.py.
+MIN_SEEN = 5
 
 TABLES = {
     "_pooled": {"source": "test", "words": [50, 100], "override": [9, 10]},
@@ -80,6 +86,30 @@ def test_breakdown_value_is_reliability_times_coverage():
 
 
 def test_shipped_table_separates_a_regular_word_from_an_irregular_one():
-    # pt-PT: casa has only regular mappings; exame has ⟨x⟩, whose reading is lexical.
+    # pt-PT table: casa uses c→k (211 of 613 words right) and a→ɐ (416 of 1307).
+    # exame uses e→ɨ (126 of 757) and e→e (52 of 197), and its ⟨x⟩→z has no
+    # entry: 0.0235 against 0.2886.
     g = G2P("pt-PT")
     assert g.word_confidence("casa") > g.word_confidence("exame")
+
+
+def _shipped():
+    root = resources.files("orthography2ipa") / "confidence"
+    return {p.name[:-5]: json.loads(p.read_text(encoding="utf-8"))
+            for p in root.iterdir() if p.name.endswith(".json")}
+
+
+def test_every_shipped_table_is_valid():
+    tables = _shipped()
+    pooled_counts = tables.pop("_pooled")
+    for key in ("words", "override"):
+        right, seen = pooled_counts[key]
+        assert 0 < right < seen, key
+    assert tables
+    for code, found in tables.items():
+        assert set(found) == {"source", "words", "units"}, code
+        right, seen = found["words"]
+        assert 0 <= right <= seen and seen > 0, code
+        for key, (right, seen) in found["units"].items():
+            assert 0 <= right <= seen, (code, key)
+            assert seen >= MIN_SEEN, (code, key)

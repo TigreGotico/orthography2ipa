@@ -44,8 +44,11 @@ def test_detailed_matches_the_rules_path(search):
     got = G2P("es-ES").transcribe_detailed("el perro de Ramón", search=search)
     want = FrozenRules("es-ES").transcribe_detailed("el perro de Ramón", search=search)
     assert got.ipa == want.ipa
-    assert [(w.word, w.ipa, w.unmapped, w.coverage, w.confidence) for w in got.words] == \
-        [(w.word, w.ipa, w.unmapped, w.coverage, w.confidence) for w in want.words]
+    assert [(w.word, w.ipa, w.unmapped, w.coverage) for w in got.words] == \
+        [(w.word, w.ipa, w.unmapped, w.coverage) for w in want.words]
+    # The recorded confidence is the lattice margin; the engine now reports the
+    # measured reliability, which the rules engine did not compute.
+    assert all(0.0 <= w.confidence <= w.coverage for w in got.words)
     assert [[c.ipa for c in w.candidates] for w in got.words] == \
         [[c.ipa for c in w.candidates] for w in want.words]
 
