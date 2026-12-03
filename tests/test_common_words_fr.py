@@ -20,7 +20,6 @@ import orthography2ipa as o2i
     ("seconde", "səɡɔ̃d"),
     ("secondement", "səɡɔ̃dmɑ̃"),
     ("pays", "pei"),
-    ("yeux", "jø"),
     ("oeil", "œj"),
     ("œil", "œj"),
     ("fils", "fis"),
@@ -43,10 +42,13 @@ def test_irregular_word_reading(text, expected):
 # makes the final ⟨r⟩ of ⟨-eur⟩ silent in monsieur and messieurs and TLFi
 # (monsieur) gives the plural prefix [me-]; secondaire from second (TLFi,
 # second, feminine [-ɔ̃:d]) with the suffix ⟨-aire⟩ [ɛʁ]. No page lists
-# secondaire, so that row is a derivation and not a citation.
-@pytest.mark.xfail(strict=True, reason="inflected or derived form of a listed word")
+# secondaire, so that row is a derivation and not a citation. yeux is TLFi,
+# œil, plural [jø]; it is no entry, because the numeral liaison rules would
+# lose six yeux [siz‿jø].
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3000: form of a listed word, no entry")
 @pytest.mark.parametrize("text, expected", [
     ("femmes", "fam"),
+    ("yeux", "jø"),
     ("messieurs", "mesjø"),
     ("secondaire", "səɡɔ̃dɛʁ"),
 ])
