@@ -299,6 +299,9 @@ To keep a context from the base file, write it again in the child file.
 | `right_joined_spelling` | string | no | Regex that must also find a match in the joined spelling of the right word. Absent or `null` (default) sets no condition |
 | `obligatory`   | bool   | no       | Whether rule is obligatory (default: true) |
 | `notes`        | string | no       | Optional notes                       |
+| `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
+| `locator` | string | no | Page or section in that source, for example `p. 46` |
+| `citation_status` | string | no | `cited`, `inferred` or `unsourced`. Absent: derived from `notes` |
 
 The IPA contexts cannot tell apart two words that sound the same: French
 ⟨cent⟩ and ⟨sang⟩ are both [sɑ̃], and only ⟨cent ans⟩ links with [t]. A rule
@@ -414,6 +417,9 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `mutates_neighbor` | string | no | An IPA modifier (e.g. `"ʲ"`) this rule ADDS to an adjacent slot's candidate when it fires: paired with `surface: ""` this is the "marker grapheme" pattern: a letter that deletes itself while palatalising (or otherwise mutating) a neighbour, atomically. Requires `mutates_neighbor_side`. See [allophony](../../docs/engine/allophony.md#marker-graphemes-delete-a-vowel-while-mutating-a-neighbour) and the Manx (`gv`) slender-marking rules. |
 | `mutates_neighbor_side` | string | no | `"preceding"` / `"following"`, which adjacent slot, relative to THIS rule's own anchor grapheme, receives `mutates_neighbor`'s feature. Required together with `mutates_neighbor`. |
 | `notes` | string | no | Provenance / convention notes |
+| `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
+| `locator` | string | no | Page or section in that source, for example `p. 46` |
+| `citation_status` | string | no | `cited`, `inferred` or `unsourced`. Absent: derived from `notes` |
 
 All declared conditions are ANDed; an unset condition is "don't care". A rule
 fires for a slot when the slot's chosen phoneme is in `phonemes` **and** every
