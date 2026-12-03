@@ -165,12 +165,16 @@ def test_unstressed_er_is_schwa_a(word, ipa):
 @pytest.mark.parametrize(
     "word, ipa",
     [("abwerfe", "ˈapvɛʁfə"), ("Absperrung", "ˈapspɛʁʊŋ"),
-     ("überlegs", "ˈyːbɛʁləks"), ("Universität", "univɛʁziˈtɛt")],
+     ("überlegs", "ˈyːbɛʁləks"), ("Universität", "univɛʁziˈtɛt"),
+     ("Assertion", "asɛʁˈtsi̯oːn"), ("Bergwerk", "ˈbɛʁkvɛʁk"),
+     ("Feldberg", "ˈfɛldbɛʁk"), ("Kammerherr", "ˈkamɛʁhɛʁ"),
+     ("Kopfschmerz", "ˈkɔpfʃmɛʁts"), ("Gartenzwerg", "ˈɡaʁtəntsvɛʁk")],
 )
 def test_stressed_er_inside_a_word_stays_er(word, ipa):
-    """DWDS Universität [ˌunivɛɐ̯ziˈtɛːt]: ⟨er⟩ is not an unstressed -er at
-    the end of the word, so the rule for [ɐ] does not apply. The short vowel
-    keeps [ʁ] (Duden, printed p. 69)."""
+    """DWDS Universität [ˌunivɛɐ̯ziˈtɛːt]: ⟨er⟩ is not an unstressed -er before
+    a final ⟨n s t⟩, so the rule for [ɐ] does not apply. The short vowel keeps
+    [ʁ] (Duden, printed p. 69). The endings -werk, -berg, -herr, -schmerz and
+    -zwerg end in other letters."""
     assert _t(word) == ipa
 
 
@@ -258,3 +262,57 @@ def test_xfail_unstressed_close_vowel_is_tense(word, start):
 @pytest.mark.parametrize("word, ipa", [("Wandermäuse", "ˈvandɐmɔʏzə"), ("Futterhaus", "ˈfʊtɐhaʊs")])
 def test_xfail_compound_internal_er(word, ipa):
     assert _t(word) == ipa
+
+
+@pytest.mark.parametrize(
+    "word",
+    ["modern", "intern", "extern", "Konzern", "Komintern", "insofern",
+     "inwiefern", "Möchtegern", "divers", "konvers", "pervers", "Dessert",
+     "Kuvert"],
+)
+def test_stressed_final_er_words_keep_er(word):
+    """Each word has [ɛʁ] in the cached wikipron gold and only that."""
+    assert "ɛʁ" in _t(word)
+    assert "ɐ" not in _t(word)
+
+
+@pytest.mark.parametrize(
+    "word, ending",
+    [("Mutter", "tɐ"), ("Federn", "dɐn"), ("Kindern", "dɐn"), ("Mutters", "tɐs")],
+)
+def test_unstressed_final_er_n_s_t_is_a(word, ending):
+    assert _t(word).endswith(ending)
+
+
+@pytest.mark.parametrize("word", ["Handschuh", "Landschaft", "Freundschaft"])
+def test_native_dsch_is_tesh(word):
+    """The gold has [tʃ] for ⟨dsch⟩ in native words (112 words against 23)."""
+    assert "tʃ" in _t(word)
+
+
+@pytest.mark.parametrize("word", ["Fidschi", "Aserbaidschan", "Kambodscha", "Maharadscha"])
+def test_listed_dsch_loans_have_dezh(word):
+    """The gold has [dʒ] for these loans."""
+    assert "dʒ" in _t(word)
+
+
+@pytest.mark.xfail(strict=True, reason="compound that ends in a stressed stem, issue 2997")
+@pytest.mark.parametrize("word", ["Doppelstern", "Mischkonzern", "Zellkern", "Fixstern"])
+def test_xfail_compound_ending_in_stressed_stem(word):
+    assert "ɛʁn" in _t(word)
+
+
+@pytest.mark.xfail(strict=True, reason="dsch in loans that are not listed, issue 2998")
+@pytest.mark.parametrize("word", ["Handschar", "Kambodschaner"])
+def test_xfail_unlisted_dsch_loans(word):
+    assert "dʒ" in _t(word)
+
+
+@pytest.mark.xfail(strict=True, reason="gd and coda fricatives, issue 2999")
+@pytest.mark.parametrize(
+    "word, check",
+    [("Magd", lambda s: s.endswith("kt")), ("Jagd", lambda s: s.endswith("kt")),
+     ("Nervsäge", lambda s: "v" not in s), ("Aktivsatz", lambda s: "v" not in s)],
+)
+def test_xfail_gd_and_coda_fricatives(word, check):
+    assert check(_t(word))
