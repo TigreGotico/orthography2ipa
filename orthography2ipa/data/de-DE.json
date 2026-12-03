@@ -655,6 +655,170 @@
   },
   "allophone_rules": [
     {
+      "id": "DE_CODA_DEVOICE_B",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "p",
+      "word_initial": false,
+      "followed_by_grapheme": [
+        "t",
+        "k",
+        "p",
+        "f",
+        "s",
+        "ß",
+        "z",
+        "w",
+        "st",
+        "sp",
+        "sch",
+        "ch",
+        "pf"
+      ],
+      "grapheme": [
+        "b"
+      ],
+      "notes": "Coda devoicing of ⟨b⟩ before a voiceless obstruent letter, [b] to [p]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda: DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that never begin an onset cluster after a stop are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered."
+    },
+    {
+      "id": "DE_CODA_DEVOICE_D",
+      "phonemes": [
+        "d"
+      ],
+      "surface": "t",
+      "word_initial": false,
+      "followed_by_grapheme": [
+        "t",
+        "k",
+        "p",
+        "f",
+        "s",
+        "ß",
+        "z",
+        "w",
+        "st",
+        "sp",
+        "sch",
+        "ch",
+        "pf"
+      ],
+      "grapheme": [
+        "d"
+      ],
+      "notes": "Coda devoicing of ⟨d⟩ before a voiceless obstruent letter, [d] to [t]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda: DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that never begin an onset cluster after a stop are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered."
+    },
+    {
+      "id": "DE_CODA_DEVOICE_G",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "k",
+      "word_initial": false,
+      "followed_by_grapheme": [
+        "t",
+        "k",
+        "p",
+        "f",
+        "s",
+        "ß",
+        "z",
+        "w",
+        "st",
+        "sp",
+        "sch",
+        "ch",
+        "pf"
+      ],
+      "grapheme": [
+        "g"
+      ],
+      "notes": "Coda devoicing of ⟨g⟩ before a voiceless obstruent letter, [ɡ] to [k]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda: DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that never begin an onset cluster after a stop are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered."
+    },
+    {
+      "id": "DE_NATIVE_V_ER",
+      "phonemes": [
+        "v"
+      ],
+      "surface": "f",
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "er"
+      ],
+      "grapheme": [
+        "v"
+      ],
+      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+    },
+    {
+      "id": "DE_NATIVE_V_IE",
+      "phonemes": [
+        "v"
+      ],
+      "surface": "f",
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "grapheme": [
+        "v"
+      ],
+      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+    },
+    {
+      "id": "DE_NATIVE_V_OE",
+      "phonemes": [
+        "v"
+      ],
+      "surface": "f",
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ö"
+      ],
+      "grapheme": [
+        "v"
+      ],
+      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+    },
+    {
+      "id": "DE_NATIVE_V_O",
+      "phonemes": [
+        "v"
+      ],
+      "surface": "f",
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "o"
+      ],
+      "followed_by_phoneme_2": [
+        "ʁ",
+        "l",
+        "ɡ"
+      ],
+      "grapheme": [
+        "v"
+      ],
+      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+    },
+    {
+      "id": "DE_NATIVE_V_A",
+      "phonemes": [
+        "v"
+      ],
+      "surface": "f",
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_phoneme_2": [
+        "t"
+      ],
+      "grapheme": [
+        "v"
+      ],
+      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+    },
+    {
       "id": "DE_FINAL_IG_SPIRANT",
       "phonemes": [
         "k"
@@ -926,6 +1090,11 @@
     }
   ],
   "word_exceptions": {
+    "fuchs": "ˈfʊks",
+    "lachs": "ˈlaks",
+    "wachs": "ˈvaks",
+    "wachsen": "ˈvaksən",
+    "wechsel": "ˈvɛksəl",
     "schicksal": "ˈʃɪkzaːl",
     "drangsal": "ˈdʁaŋzaːl",
     "trübsal": "ˈtʁyːpzaːl",
