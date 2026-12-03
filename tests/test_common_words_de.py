@@ -162,6 +162,18 @@ def test_unstressed_er_is_schwa_a(word, ipa):
     assert _t(word) == ipa
 
 
+@pytest.mark.parametrize(
+    "word, ipa",
+    [("abwerfe", "ˈapvɛʁfə"), ("Absperrung", "ˈapspɛʁʊŋ"),
+     ("überlegs", "ˈyːbɛʁləks"), ("Universität", "univɛʁziˈtɛt")],
+)
+def test_stressed_er_inside_a_word_stays_er(word, ipa):
+    """DWDS Universität [ˌunivɛɐ̯ziˈtɛːt]: ⟨er⟩ is not an unstressed -er at
+    the end of the word, so the rule for [ɐ] does not apply. The short vowel
+    keeps [ʁ] (Duden, printed p. 69)."""
+    assert _t(word) == ipa
+
+
 @pytest.mark.parametrize("word, ipa", [("Uhr", "ˈuːɐ̯"), ("vier", "ˈfiːɐ̯")])
 def test_r_after_long_vowel_is_nonsyllabic_a(word, ipa):
     """DWDS Uhr [uːɐ̯], vier [fiːɐ̯]."""
@@ -240,3 +252,9 @@ def test_xfail_initial_e_is_not_schwa():
 @pytest.mark.parametrize("word, start", [("mikrometer", "mi"), ("lukrativer", "lu")])
 def test_xfail_unstressed_close_vowel_is_tense(word, start):
     assert _t(word).lstrip("ˈ").startswith(start)
+
+
+@pytest.mark.xfail(strict=True, reason="compound-internal unstressed -er, issue 2997")
+@pytest.mark.parametrize("word, ipa", [("Wandermäuse", "ˈvandɐmɔʏzə"), ("Futterhaus", "ˈfʊtɐhaʊs")])
+def test_xfail_compound_internal_er(word, ipa):
+    assert _t(word) == ipa

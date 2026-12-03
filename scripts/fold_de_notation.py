@@ -2,7 +2,7 @@
 """Attribute the German ``ipa_childes`` PER to this gold's notation, and
 count the one place the gold is wrong about German.
 
-The ``de-DE`` / ``ipa_childes`` row scores PER 0.3948 over 24857 words. The
+The ``de-DE`` / ``ipa_childes`` row scores PER 0.3982 over 24857 words. The
 gold is ``epitran-derived`` (a scored competitor's output: directional signal
 only, never a gate), and it writes German in epitran's conventions:
 
