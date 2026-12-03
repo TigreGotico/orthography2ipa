@@ -16,7 +16,6 @@ Twi is an Atlantic-Congo language, written in the Latin script. Glottolog places
 | Field | Value |
 |:--|:--|
 | Code | `tw` |
-| Aliases | `twi` |
 | ISO 639-3 | [twi](https://iso639-3.sil.org/code/twi), Twi |
 | Glottolog | [akan1250](https://glottolog.org/resource/languoid/id/akan1250), Akan |
 | Wikidata | [Q36850](https://www.wikidata.org/wiki/Q36850) |

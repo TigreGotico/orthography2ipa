@@ -9,8 +9,7 @@ from functools import lru_cache
 from importlib.metadata import entry_points
 from typing import Dict, List, Optional
 
-import langcodes as _langcodes
-from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, parse_tag,
+from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, macrolanguage_members, parse_tag,
                        standardize_lang, with_default_region)
 
 import orthography2ipa.json_loader as json_loader
@@ -50,7 +49,7 @@ def _warn_unknown_variant(code: str, resolved: str, stacklevel: int) -> None:
 
 
 # Fallback alias table for ISO 639-3 → BCP-47 normalisation.
-# When ``langcodes`` is available, standard codes are resolved via that library.
+# ``linguatag`` standardizes the codes that this table does not name.
 # Private-use subtags (e.g. ``ast-PT-x-rionor``) always use this table.
 _ALIASES: Dict[str, str] = {
     "por": "pt-PT", "eng": "en-GB", "spa": "es-ES", "fra": "fr-FR", "deu": "de-DE",
@@ -74,63 +73,11 @@ _ALIASES: Dict[str, str] = {
     "tgk": "tg",   # Tajik ISO 639-3
     # Dari alias
     "prs": "fa-AF",  # Dari ISO 639-3
-    # Individual-code specs that langcodes would otherwise collapse into a
-    # newly-added macrolanguage spec: ``bxr`` (Russia Buriat) standardizes to
-    # ``bua`` (Buriat macrolanguage) and ``diq`` (Dimli) to ``zza`` (Zaza
-    # macrolanguage). Both the individual and the macro spec exist and are
-    # distinct targets, so pin each individual code to itself before the
-    # macro-collapse step can rewrite it.
-    "bxr": "bxr",
-    "diq": "diq",
-    # ``quz`` (Cusco Quechua) and ``quy`` (Ayacucho Quechua) are individual
-    # -language codes that langcodes' macro=True standardisation collapses
-    # into their macrolanguage ``qu`` (Quechua), same class of collision as
-    # bxr/diq above. Both the individual specs and the macro node exist and
-    # are distinct targets — ``qu`` is only a structural adstrate stub.
-    "quz": "quz",
-    "quy": "quy",
-    # ``tw`` (Twi) and ``fat`` (Fante) are individual-language codes that
-    # langcodes' macro=True standardisation collapses into their
-    # macrolanguage ``ak`` (Akan), same class of collision as bxr/diq above.
-    # Both the individual and the macro spec exist and are distinct targets.
-    "tw": "tw",
-    "fat": "fat",
-    # Individual-code specs collapsing into the newly-added Mari macrolanguage
-    # spec: ``mhr`` (Eastern/Meadow Mari) and ``mrj`` (Hill/Western Mari)
-    # standardize to ``chm`` (Mari macrolanguage). Pin each individual code to
-    # itself so the macro-collapse step does not rewrite it.
-    "mhr": "mhr",
-    "mrj": "mrj",
-    # ``aju`` (Judeo-Moroccan Arabic) is an individual-language code that
-    # langcodes' macro=True standardisation collapses into its
-    # macrolanguage ``jrb`` (Judeo-Arabic), same class of collision as
-    # bxr/diq/tw/fat above. Both the individual and the macro spec exist
-    # and are distinct targets.
-    "aju": "aju",
-    # ``als`` (Tosk Albanian) standardizes to ``sq`` (Albanian macrolanguage)
-    # and ``rmy`` (Vlax Romani) standardizes to ``rom`` (Romani macrolanguage).
-    # Both the individual and the macro spec exist and are distinct targets,
-    # so pin each individual code to itself before the macro-collapse step.
-    "als": "als",
-    "rmy": "rmy",
-    # ``src`` (Logudorese Sardinian) standardizes straight to ``sc`` (the
-    # generic Sardinian macrolanguage spec) under ``langcodes``, which would
-    # otherwise shadow the dedicated ``src`` spec. Pin it to itself.
-    "src": "src",
-    # ``oji`` is the Ojibwa macrolanguage spec, ``oj``. ``mnk`` (Mandinka) is
-    # pinned to itself, so standardisation does not rewrite it to ``emk``.
+    # ``oji`` is the Ojibwa macrolanguage spec, ``oj``.
     "oji": "oj",
-    "mnk": "mnk",
     # ``kas`` is the Perso-Arabic Kashmiri spec, ``ks-Arab``; ``ks`` is the
     # Latin transliteration.
     "kas": "ks-Arab",
-    # ``bcc`` (Southern Balochi) is an ISO 639-3 individual code that
-    # langcodes' macro=True standardisation collapses into its
-    # macrolanguage tag ``bal`` (Balochi) — same collision class as
-    # bxr/diq above. ``bal`` is a newly-added macrolanguage-level spec;
-    # ``bcc`` is a distinct, separately-cited individual-variety spec.
-    # Pin it to itself so the macro-collapse step does not shadow it.
-    "bcc": "bcc",
     # Arabic spoken dialects are keyed by their ISO 639-3 individual code
     # (SCHEMA.md, "Minting a private-use lect code"). A bare code resolves to
     # the spec of that code; ``afb`` and ``apc`` name the abstract Gulf and
@@ -157,19 +104,13 @@ _ALIASES: Dict[str, str] = {
     # resolves to the spec of that code.
     "haz": "haz-AF",          # Hazaragi
     "bar": "bar-AT",          # Bavarian
-    # langcodes folds ``pnb`` into its macrolanguage ``lah``, a spec with no
-    # graphemes, so the bare code is pinned.
-    "pnb": "pnb-PK",          # Western Panjabi (Shahmukhi)
     "ajg": "ajg-BJ",          # Aja (Benin)
     "gej": "gej-TG",          # Gen (Mina)
     "cbk": "cbk-PH",          # Chavacano (Zamboangueño)
-    # langcodes folds ``twi`` into its macrolanguage ``ak``; ``tw`` is the spec
-    # that declares the code.
-    "twi": "tw",              # Twi
     # Codes with exactly one declaring spec, whose name is the same language as
     # the code's, and no file of their own to shadow them.
     "xdc": "xda",             # Dacian/Thracian
-    # Dialects named in a private-use subtag. langcodes ignores private-use
+    # Dialects named in a private-use subtag. The language distance ignores private-use
     # content when it measures tag distance, so ``ar-x-najdi`` would otherwise
     # fall to the nearest bare match (``ar``); pin the spoken adjective to the
     # spec it names.
@@ -395,11 +336,11 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
 
     Resolution order:
     1. Manual alias table (handles private-use subtags and ISO 639-3 codes
-       that ``langcodes`` may not round-trip cleanly).
+       that standardization does not reach).
     2. Exact match against the alias keys and registered spec codes, without
        regard to case (``MNK`` → ``mnk``), then
-       ``langcodes.standardize_tag()`` when the
-       code is not a private-use tag.
+       ``linguatag.standardize_lang()`` when the code is not a private-use
+       tag.
     3. Exact match of the standardized code, also with a script subtag
        dropped when it is the likely script of the rest of the tag and the
        language subtag is unchanged (``apc-Arab-SY`` → ``apc-SY``). A
@@ -415,17 +356,17 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
        default region (``fr-SN`` → ``fr-FR``).
     5. Nearest registered code by language distance
        (``en-NZ`` → ``en-GB``), among the codes of the tag's own language
-       first (``sr-Latn-RS`` → ``sr``, not ``cnr``); no usable match leaves
-       *code* unchanged.
+       first (``sr-Latn-RS`` → ``sr``, not ``cnr``). A tag with a script
+       subtag then reads the spec of its own language that reads that script,
+       else a spec of its macrolanguage (``dhd-Arab`` → ``mve``); neither
+       picks a private-use lect unless the tag names one. No usable match
+       leaves *code* unchanged.
     """
     if code in _ALIASES:
         return _ALIASES[code]
     if (cantonese := _ZH_CANTONESE_REGIONS.get(code.lower())) is not None:
         return cantonese
     available = json_loader._index
-    # A registered code names its own spec. ``macro=True`` below folds an
-    # individual language into its macrolanguage (``tl`` → ``fil``,
-    # ``bcl`` → ``bik``), which would miss the spec.
     if code in available:
         return code
     requested = code
@@ -434,10 +375,14 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     if (known := _casefold_lookup(code.lower())) is not None:
         return known
     if not _PRIVATE_USE.search(code) and not code.startswith("x-"):
+        # ``standardize_lang`` salvages a leading tag from junk
+        # (``en-GB.sources`` → ``en-GB``), so only a valid tag is standardized.
         try:
-            code = _langcodes.standardize_tag(code, macro=True)
-        except Exception:
+            parse_tag(code)
+        except LanguageTagError:
             pass
+        else:
+            code = standardize_lang(code)
         if code in _ALIASES:
             return _ALIASES[code]
     if code in available:
@@ -469,8 +414,8 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
                 known := _casefold_lookup(f"{bare}-x-{private[0]}".lower()))
                 is not None):
             return known
-    # A bare tag names its motherland variety, not the most-populous region
-    # langcodes would pick: ``pt`` is ``pt-PT``, not ``pt-BR``.
+    # A bare tag names its motherland variety, not the most-populous region:
+    # ``pt`` is ``pt-PT``, not ``pt-BR``.
     if str(tag) == tag.language and not private and (
             default := with_default_region(code)) in available:
         return default
@@ -500,16 +445,11 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
                                    if c.split("-")[0] == "ar"}):
         return "ar"
     # The primary language subtag names the language. When that language has
-    # a spec, the match stays inside it: ``sr-Latn-RS`` is Serbian, and
-    # langcodes would otherwise pick ``cnr``, whose likely subtags are
-    # ``sr-Latn-ME``. The requested subtag comes first, because the
-    # standardization above folds ``als-AL`` into ``sq``; the standardized
-    # one serves a tag whose own language has no spec, such as ``sh``
-    # (``sr-Latn``). A one-letter subtag (``x-``, ``i-``) is a singleton.
-    # The own-language specs are measured from the tag that names their
-    # language: langcodes folds ``fat-GH`` into ``ak-GH``, and CLDR 49 makes
-    # Fanti a language apart from Akan, so ``ak-GH`` is not near ``fat``.
-    # With no own-language spec near enough, the search covers every spec.
+    # a spec, the match stays inside it: ``sr-Latn-RS`` is Serbian, not
+    # ``cnr``. The requested subtag comes first, because standardization
+    # folds ``als-AL`` into ``sq``; the standardized one serves a tag whose
+    # own language has no spec, such as ``sh`` (``sr-Latn``). With no
+    # own-language spec near enough, the search covers every spec.
     # ``hr-Cyrl`` finds none, since CLDR 49 puts Croatian and Serbian 80
     # apart.
     match = None
@@ -527,6 +467,31 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
                 text = "-x-".join([str(replace(parsed, script=None)), *extra])
             match = closest_lang(text, own, lects="standard")
             break
+    # A private-use lect is reachable by the script and macrolanguage steps
+    # only when the request names one.
+    plain = (candidates if requested_private else
+             [c for c in candidates if not _PRIVATE_USE.search(_RENAMED.get(c, c))])
+    # A spec of the requested language that reads the requested script wins,
+    # with an unmatched region dropped (``pga-Latn-SS`` is ``pga``). A spec
+    # reads a script when CLDR gives it as the spec's likely script.
+    if not match and wanted.language and wanted.script:
+        reading = [c for c in plain if c.split("-")[0].lower() == wanted.language
+                   and likely_script(c) == wanted.script]
+        match = closest_lang("-".join([wanted.language, wanted.script]), reading, lects="standard")
+    # Otherwise an individual language reads its macrolanguage, with the
+    # script and region of the request (``knn-US`` is ``kok``, ``dhd-Arab``
+    # is ``mve``).
+    # Retired keys name no spec of their own, so they do not stand in for one.
+    if not match and wanted.language:
+        specs = [c for c in plain if c in available]
+        for macro in sorted({c.split("-")[0].lower() for c in specs}):
+            if wanted.language in macrolanguage_members(macro):
+                text = "-x-".join([str(replace(wanted, language=macro)), *requested_private])
+                members = [c for c in specs if c.split("-")[0].lower() == macro]
+                match = (closest_lang(text, members, lects="standard")
+                         or closest_lang(text, specs, lects="standard"))
+                if match:
+                    break
     match = match or closest_lang(code, candidates, lects="standard")
     if match:
         match = _RENAMED.get(match, match)

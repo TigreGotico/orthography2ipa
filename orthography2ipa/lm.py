@@ -22,7 +22,7 @@ from orthography2ipa.types import LanguageSpec
 
 
 def phoneme_embeddings(spec: LanguageSpec) -> dict[str, np.ndarray]:
-    """Return a dict mapping each phoneme in *spec* to its 21-feature vector.
+    """Return a dict mapping each phoneme in *spec* to its feature vector.
 
     Unknown phonemes (those not in the feature table) are silently skipped.
 
@@ -35,7 +35,7 @@ def phoneme_embeddings(spec: LanguageSpec) -> dict[str, np.ndarray]:
     Returns
     -------
     dict[str, np.ndarray]
-        Phoneme string → 21-dim float array (None features become 0.5).
+        Phoneme string → float array of length ``NUM_FEATURES`` (None features become 0.5).
     """
     phonemes = {p for ipa_list in spec.graphemes.values() for p in ipa_list}
     embeddings = {}
