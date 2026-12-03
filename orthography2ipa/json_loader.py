@@ -244,7 +244,7 @@ def load_json_spec(code: str) -> LanguageSpec:
                                    weight=ancestor.get("weight", 0.0),
                                    notes=ancestor.get("notes", ""))
                           for ancestor in ancestors)
-    except Exception as e:
+    except (KeyError, TypeError, ValueError) as e:
         raise ValueError(f"Failed to load ancestors for '{code}'") from e
 
     own_sandhi_rules = ()
