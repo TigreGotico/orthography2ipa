@@ -656,14 +656,6 @@ def _get_ancestry_weights_by_code(code: str, max_depth: int = 10) -> Dict[str, f
     return _trace_ancestry_weights(code, max_depth=max_depth)
 
 
-def _get_ancestry_weights(spec: LanguageSpec, max_depth: int = 10) -> Dict[str, float]:
-    """Return the ancestry weight map for *spec*.
-
-    Thin wrapper over the cached ``_get_ancestry_weights_by_code``.
-    """
-    return _get_ancestry_weights_by_code(spec.code, max_depth)
-
-
 def _temporal_decay(
         ancestor_spec: LanguageSpec,
         descendant_spec: LanguageSpec,
@@ -749,8 +741,8 @@ def ancestry_similarity(
         paths_b = _trace_ancestry_weights_temporal(
             spec_b, max_depth=max_depth, decay_halflife=decay_halflife)
     else:
-        paths_a = _get_ancestry_weights(spec_a, max_depth)
-        paths_b = _get_ancestry_weights(spec_b, max_depth)
+        paths_a = _get_ancestry_weights_by_code(spec_a.code, max_depth)
+        paths_b = _get_ancestry_weights_by_code(spec_b.code, max_depth)
 
     # Check if A is a DIRECT parent of B or vice versa
     # (only applies when the path weight is high — not transitive traces)
@@ -1139,8 +1131,7 @@ def positional_divergence(spec_a: LanguageSpec, spec_b: LanguageSpec) -> float:
         for grapheme, pos_map in spec.positional_graphemes.items():
             entry: Dict[str, str] = {}
             for pos, ipa_list in pos_map.items():
-                pos_key = pos.value if hasattr(pos, "value") else str(pos)
-                entry[pos_key] = ipa_list[0] if ipa_list else ""
+                entry[pos.value] = ipa_list[0] if ipa_list else ""
             if entry:
                 result[grapheme] = entry
         return result
