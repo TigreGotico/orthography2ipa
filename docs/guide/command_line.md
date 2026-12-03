@@ -15,7 +15,7 @@ $ orthography2ipa transcribe pt-PT "olá mundo"
 /ɔˈla ˈmũdu/
 ```
 
-The command prints the IPA between slashes. Every subcommand except `syllables` takes `--json` for output that a program can read. [cli.md](../reference/cli.md) holds the exact `--help` text of each subcommand. This page gives one run of each., and its output shape is `orthography2ipa <version>`:
+The command prints the IPA between slashes. Every subcommand except `syllables` takes `--json` for output that a program can read. [cli.md](../reference/cli.md) holds the exact `--help` text of each subcommand. This page gives one run of each. The `--version` option prints the installed version:
 
 ```text
 $ orthography2ipa --version
