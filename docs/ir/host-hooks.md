@@ -56,3 +56,6 @@ grep -rnE "<pattern>" <repo> --include=*.py --exclude-dir=.venv --exclude-dir=.v
 ```
 
 The patterns are `Pipeline\(`, `expand=`, `mark=`, `normalizer=`, `lexicon=`, `syllabifier=`, `rescore=|rescorer=`, `sentence_rescorer=` and `sandhi=`. The entry points are in the `pyproject.toml` files: `grep -n "orthography2ipa\." <repo>/pyproject.toml`.
+
+---
+[← o2i IR v1](o2i-ir-v1.md) · [Home](../index.md) · [Architecture →](../engine/architecture.md)
