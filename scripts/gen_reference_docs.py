@@ -130,9 +130,10 @@ def _help(args: list[str]) -> str:
          *args, "--help"],
         capture_output=True, text=True, env=env, check=True, cwd=REPO_ROOT,
     ).stdout
-    # The top-level description prints the live language count. The page
-    # shows N so that adding a spec does not make it stale.
-    return re.sub(r"tools for \d+ languages", "tools for N languages", out)
+    # The top-level description prints the live counts. The page shows N so
+    # that adding a spec does not make it stale.
+    return re.sub(r"tools for \d+ languages with cited\s+rules, plus \d+ stub",
+                  "tools for N languages with cited rules, plus N stub", out)
 
 
 def _indented(text: str) -> str:

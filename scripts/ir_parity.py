@@ -122,7 +122,7 @@ def gold_words(code: str, limit: int, cache: Optional[str]) -> Tuple[str, List[s
 
 def write_golden(path: str, limit: int, cache: Optional[str]) -> None:
     golden = {}
-    for code in registry.available_codes():
+    for code in registry.available_codes(include_stubs=True):
         try:
             _, words = gold_words(code, limit, cache)
         except Exception as exc:  # a spec that does not load

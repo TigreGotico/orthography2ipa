@@ -23,7 +23,7 @@ Most specs are stubs, and only a few reach `production`. Count the tiers from th
 import collections
 import orthography2ipa as o2i
 
-collections.Counter(o2i.get(c).quality.value for c in o2i.available_codes())
+collections.Counter(o2i.get(c).quality.value for c in o2i.available_codes(include_stubs=True))
 ```
 
 ## `stub`

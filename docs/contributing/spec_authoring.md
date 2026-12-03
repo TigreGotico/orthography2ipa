@@ -18,7 +18,7 @@ A spec does not declare a `family` string. The family comes from the clade nodes
 
 ## Procedure
 
-1. Create `orthography2ipa/data/<code>.json`. Set `code`, `name`, `script` and an honest `quality`. Use `stub` when the spec is a stub ([quality tiers](../specs/quality_tiers.md)). A variety with no [ISO 639-3](https://iso639-3.sil.org) code takes a private-use code ([minting a lect code](../../orthography2ipa/data/SCHEMA.md#minting-a-private-use-lect-code)).
+1. Create `orthography2ipa/data/<code>.json`. Set `code`, `name`, `script` and an honest `quality`. Use `stub` when the spec is a stub ([quality tiers](../specs/quality_tiers.md)). A variety with no [ISO 639-3](https://iso639-3.sil.org) code takes a private-use code ([minting a lect code](../../orthography2ipa/data/SCHEMA.md#minting-a-private-use-lect-code)). Then run `PYTHONPATH=$PWD python scripts/gen_registry_index.py --write`, so that `available_codes()` lists the spec.
 
 2. Declare `graphemes` or `phonemes`.
 

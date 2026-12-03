@@ -80,7 +80,7 @@ def test_lect_doubles_its_own_reflex_of_the_letter(code, word, expected):
 def _specs_with_sun_rules():
     from orthography2ipa import available_codes, get
     codes = []
-    for code in sorted(available_codes()):
+    for code in sorted(available_codes(include_stubs=True)):
         try:
             spec = get(code)
         except Exception:

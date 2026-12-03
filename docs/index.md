@@ -51,8 +51,8 @@ The number of non-stub specs comes from this script:
 from collections import Counter
 import orthography2ipa as o2i
 
-print(Counter(o2i.get(c).quality.value for c in o2i.available_codes()))
-# Counter({'stub': 6296, 'research': 698, 'skeleton': 402, 'production': 8})
+print(Counter(o2i.get(c).quality.value for c in o2i.available_codes(include_stubs=True)))
+# Counter({'stub': 6297, 'research': 698, 'skeleton': 402, 'production': 8})
 ```
 
 ## Quickstart
@@ -65,9 +65,11 @@ print(Counter(o2i.get(c).quality.value for c in o2i.available_codes()))
 'ˈhɛləʊ ˈwɔːld'
 ```
 
-`available_codes()` returns the registered languages, and
+`available_codes()` returns the languages that have cited rules.
+`available_codes(include_stubs=True)` adds the stub specs, and
 `available_codes(include_clades=True)` adds the classification-only clade
-nodes. Run them for the live counts, or run `orthography2ipa list`.
+nodes. Run them for the live counts, or run `orthography2ipa list`, which
+prints both counts.
 
 ## Pick a starting page
 
@@ -204,7 +206,7 @@ model resyllabification or the other sound changes across a syllable
 boundary. Read `orthography2ipa.get(code).notes` before you send raw native
 script to a spec.
 
-Of the registered specs, 6,296 are `stub`, 402 are `skeleton`, 698 are `research` and 8 are `production`. A `production`
+Of the registered specs, 6,297 are `stub`, 402 are `skeleton`, 698 are `research` and 8 are `production`. A `production`
 spec passed the volume and accuracy bar of [quality_tiers.md](specs/quality_tiers.md),
 and a test checks that bar against the board. Check
 `orthography2ipa.get(code).quality` before you depend on a language. This

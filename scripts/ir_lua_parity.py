@@ -291,7 +291,7 @@ def main() -> None:
                 results.append(run(code, lines, workdir, data_ref=args.data_ref, width=args.width,
                                    show=args.show, loom_host=args.loom_host))
         elif args.gold_langs:
-            for code in args.lang or registry.available_codes():
+            for code in args.lang or registry.available_codes(include_stubs=True):
                 try:
                     source, words = gold_words(code, args.limit, args.gold_cache)
                 except Exception as exc:  # a spec that does not load

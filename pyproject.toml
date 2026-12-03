@@ -73,7 +73,7 @@ orthography2ipa = "orthography2ipa.cli:main"
 include = ["orthography2ipa*"]
 
 [tool.setuptools.package-data]
-"orthography2ipa" = ["data/*.json", "data/SCHEMA.md"]
+"orthography2ipa" = ["data/*.json", "data/SCHEMA.md", "registry_index.json"]
 "orthography2ipa.ir" = ["*.lua", "unidata.json", "precompiled/*.json.xz"]
 
 # pytest reads this table whether it runs from the repository root or from
