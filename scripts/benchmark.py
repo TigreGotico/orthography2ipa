@@ -889,7 +889,7 @@ _CLUP_LANGS = sorted(set(_CLUP_DISTRICT_MAP.values()) | set(_CLUP_LOCALITY_MAP.v
 # orthography2ipa language tag → dataset folder (test split only -- the
 # dataset's "split" is train/test, and gold benchmark data is drawn from
 # the held-out test portion, not train). Folder codes are the dataset's own
-# IETF tags (langcodes-normalized, per the dataset card).
+# IETF tags (normalized, per the dataset card).
 #
 # lang column carries the CHILDES orthographic "gloss" (renamed
 # ``sentence``), except for zh-CN: the dataset's own ``sentence`` column is

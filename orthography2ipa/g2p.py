@@ -735,7 +735,14 @@ class G2P:
         return unicodedata.normalize("NFC", ipa) if ipa else ipa
 
     def candidates(self, word: str, *, beam_width: int = 8) -> List[IPAPath]:
-        """All beam candidates for a single *word*, best first."""
+        """Beam candidates for a single *word*, lowest ``score`` first.
+
+        Ties sort by the joined segments. The paths come from the grapheme
+        table alone, before stress marks, context rescoring, allophony,
+        sandhi and word exceptions. The first path need not equal
+        :meth:`transcribe_word`; for pt-PT "exame" the first path is
+        ``eʃamɨ`` and :meth:`transcribe_word` gives ``eˈzɐmɨ``.
+        """
         it = self._interpreter
         width = 2 ** 31 if beam_width < 0 else beam_width
         return [IPAPath(segments=segs, score=cost / 1_000_000, graphemes=graphemes)

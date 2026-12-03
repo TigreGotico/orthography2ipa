@@ -16,7 +16,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../evaluation/charts/atlas-family.dark.svg">
-  <img alt="Specs per top-level family, 7,404 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 746." src="../evaluation/charts/atlas-family.light.svg">
+  <img alt="Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747." src="../evaluation/charts/atlas-family.light.svg">
 </picture>
 
 `scripts/gen_doc_charts.py` makes this figure from the table under it.
@@ -103,7 +103,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Huavean](#huavean) | 4 |
 | [Huitotoan](#huitotoan) | 5 |
 | [Ijoid](#ijoid) | 10 |
-| [Indo-European](#indo-european) | 746 |
+| [Indo-European](#indo-european) | 747 |
 | [Iroquoian](#iroquoian) | 9 |
 | [Isolate](#isolate) | 113 |
 | [Iwaidjan Proper](#iwaidjan-proper) | 3 |
@@ -1496,7 +1496,7 @@ Stubs (2): Mycenaean Greek `gmy`, Yevanic `yej`.
 | [Urdu](ur.md) (page) | `ur` | research | Arabic |
 | [Vedic Sanskrit](https://tigregotico.github.io/orthography2ipa/#vsn) | `vsn` | research | Devanagari |
 
-Stubs (13): Angika `anp`, Andh `anr`, Bishnupriya Manipuri `bpy`, Deccan `dcc`, Doteli `dty`, Fiji Hindi `hif`, Lahnda (Western Punjabi macrolanguage) `lah`, Noakhali `oak`, Rajasthani (macrolanguage) `raj`, Romano-Serbian `rsb`, Surgujia `sgj`, Sylheti `syl`, Bajjika `vjk`.
+Stubs (14): Angika `anp`, Andh `anr`, Bishnupriya Manipuri `bpy`, Deccan `dcc`, Doteli `dty`, Fiji Hindi `hif`, Lahnda (Western Punjabi macrolanguage) `lah`, Marwari `mwr`, Noakhali `oak`, Rajasthani (macrolanguage) `raj`, Romano-Serbian `rsb`, Surgujia `sgj`, Sylheti `syl`, Bajjika `vjk`.
 
 ### Indo-European > Indo-Iranian > Iranian
 

@@ -60,7 +60,7 @@ The spec cites 4 works. 2 of them have a DOI or a URL. The spec file holds a not
 1. <a id="src-basboll2005"></a>Basbøll, H. (2005). *The Phonology of Danish*. Oxford University Press.
 2. <a id="src-gronnum1998"></a>Grønnum, N. (1998). *Danish (Illustrations of the IPA)*. Journal of the International Phonetic Association 28(1-2): 99-105. Cited: 99-105. [doi.org](https://doi.org/10.1017/S0025100300006290)
 3. <a id="src-gronnum2005"></a>Grønnum, N. (2005). *Fonetik og fonologi: Almen og dansk*. Akademisk Forlag. Cited: 308.
-4. <a id="src-puggaardrode2023"></a>Puggaard-Rode, R. (2023). *Stop! Hey, what's that sound? The representation and realization of Danish stops*. LOT dissertation series, LOT, Amsterdam (Leiden University). Cited: 39-41, 45, 46, 58, 64, 111. [hdl.handle.net](https://hdl.handle.net/1887/3505668)
+4. <a id="src-puggaardrode2023"></a>Puggaard-Rode, R. (2023). *Stop! Hey, what's that sound? The representation and realization of Danish stops*. LOT dissertation series, LOT, Amsterdam (Leiden University). Cited: 38-42, 45, 46, 58, 59, 111. [hdl.handle.net](https://hdl.handle.net/1887/3505668)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->

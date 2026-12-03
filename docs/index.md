@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: what the library does, where its accuracy stops and the reading order of every documentation page
-source: `docs/`, `scripts/docs_nav.py:reading_order`, `benchmarks/results.json`
+source: `docs/`, `scripts/docs_nav.py:reading_order`, `benchmarks/results_summary.json`
 generated: no
 verify: `python scripts/docs_nav.py --check`
 see: `docs/guide/getting_started.md`, `AGENTS.md`
@@ -16,6 +16,46 @@ transcriptions, ranked pronunciation lattices and distances. The package
 ships no trained weights and no word lists. A compiler turns each spec into
 a versioned IR, and a small interpreter runs it, in Python or in Lua inside
 loom ([engine/ir.md](engine/ir.md)).
+
+**Headline result.** On the 345 languages whose headline row gates a quality
+decision, the median strict PER is 16.6 %, and 109 languages score 10 % or
+lower. This is agreement with gold sets, and most of them are scraped from
+Wiktionary. It is not accuracy against expert transcription: see
+[the provenance tiers](evaluation/benchmarks.md#provenance-and-reliability-read-this-before-trusting-any-number).
+Of the registered specs, 1,108 are not stubs (698 `research`, 402 `skeleton`
+and 8 `production`). This script gives the PER numbers by provenance tier:
+
+```python
+import json
+from collections import defaultdict
+from statistics import median
+
+rows = json.load(open("benchmarks/results_summary.json"))["rows"]
+rows = [r for r in rows if r["headline"] and r["gating"] and r["strict_per"] is not None]
+tiers = defaultdict(list)
+for r in rows:
+    tiers[r["reliability_tier"]].append(r["strict_per"])
+print(len(rows), f"{median(r['strict_per'] for r in rows):.1%}", sum(r["strict_per"] <= 0.10 for r in rows))
+for tier, pers in tiers.items():
+    print(tier, len(pers), f"{median(pers):.1%}")
+# 345 16.6% 109
+# crowd-scraped 273 18.5%
+# lexicon-derived 48 13.8%
+# expert-human 17 9.5%
+# machine-generated 7 7.8%
+```
+
+The number of non-stub specs comes from this script:
+
+```python
+from collections import Counter
+import orthography2ipa as o2i
+
+print(Counter(o2i.get(c).quality.value for c in o2i.available_codes()))
+# Counter({'stub': 6296, 'research': 698, 'skeleton': 402, 'production': 8})
+```
+
+## Quickstart
 
 ```python
 >>> import orthography2ipa
@@ -34,6 +74,8 @@ nodes. Run them for the live counts, or run `orthography2ipa list`.
 | You want to | Start with | Then read |
 | :--- | :--- | :--- |
 | Turn text into IPA in a TTS or ASR pipeline | [guide/getting_started.md](guide/getting_started.md) | `engine/tokenizer.md`, `engine/lattice.md`, `specs/quality_tiers.md` |
+| Choose a language or a lect, and spot a stub | [guide/lects_and_fallback.md](guide/lects_and_fallback.md) | `reference/registry.md`, `specs/quality_tiers.md` |
+| Compile a spec and run the IR in Lua | [guide/run_ir_in_lua.md](guide/run_ir_in_lua.md) | `engine/ir.md`, `ir/o2i-ir-v1.md` |
 | Add or correct a language | [contributing/spec_authoring.md](contributing/spec_authoring.md) | `contributing/citations.md`, `specs/data_model.md`, `SCHEMA.md` |
 | Build a phonemizer on the engine | [engine/lattice.md](engine/lattice.md) | `engine/architecture.md`, `reference/api.md` |
 | Ship a phonemizer with a voice in loom | [guide/loom_export.md](guide/loom_export.md) | `guide/revisions.md`, `engine/plugins.md` |
@@ -49,61 +91,12 @@ and [euskaphone](https://github.com/TigreGotico/euskaphone) for Basque.
 arbtok and tugaphone each pass their
 steps to the shared engine in a `Pipeline`. arbtok passes `expand`, `mark`,
 `rescore` and `sandhi` steps, and tugaphone passes a lexicon and the `expand`
-and `mark` steps. The [README](../README.md#ecosystem) lists the rest of the
+and `mark` steps. The [ecosystem page](guide/ecosystem.md) lists the rest of the
 ecosystem: lexicons, a syllabifier, script conversion, a TTS engine and the
 C++ ports.
 
 For Barranquenho, use `G2P("ext-PT-x-barranco")`. For Mirandese, use
 `G2P("mwl")`, `G2P("mwl-x-sendim")` or `G2P("mwl-x-ifanes")`.
-
-## Honest limitations (read this before you trust a tier)
-
-The engine ranks the readings of an ambiguous spelling by how common each
-reading is in the language. It does not look at the neighbouring words or the
-meaning. The beam shows the alternatives, but it does not choose between them
-for you. A downstream engine adds that context through a rescorer.
-
-Some specs read an input that is not plain native text. `zh` reads Pinyin,
-and its `orthography_kind` is `ROMANIZATION`. The native `zh-Hani` spec has no
-grapheme map, because a Han character encodes no sound: its reading is a
-dictionary lookup, which this library does not do. `ko` maps Hangul jamo. The
-tokenizer decomposes a precomposed syllable block such as 한 into its
-conjoining jamo by Unicode canonical decomposition, so native Hangul text
-works. The `ko` output is a citation form for each syllable: it does not
-model resyllabification or the other sound changes across a syllable
-boundary. Read `orthography2ipa.get(code).notes` before you send raw native
-script to a spec.
-
-Most specs are `stub` or `skeleton`, and few are `production`. A `production`
-spec passed the volume and accuracy bar of [quality_tiers.md](specs/quality_tiers.md),
-and a test checks that bar against the board. Check
-`orthography2ipa.get(code).quality` before you depend on a language. This
-expression lists the `production` specs:
-
-```python
-import orthography2ipa as o2i
-from orthography2ipa import QualityTier
-
-[c for c in o2i.available_codes() if o2i.get(c).quality is QualityTier.PRODUCTION]
-```
-
-PER is poor for several major languages, English among them. The
-[scoreboard](evaluation/generated/scoreboard.md) shows every row without a filter, and
-`scripts/benchmark.py --scoreboard` reproduces it on the full gold set of each
-dataset. A row's `N` is the number of gold words it scored, not a sample size.
-
-Reliable G2P gold is rare. Most gold sets are extracted from dictionaries,
-scraped from a wiki, or produced by another phonemizer, so read a PER as a
-direction and check its bootstrap confidence interval. A row whose gold is
-espeak-ng or epitran output measures agreement with that tool, and a
-divergence can mean that the spec is right. A row whose gold a language model
-wrote has no error model, so it certifies nothing. Each row in
-[`benchmarks/results.json`](../benchmarks/results.json) carries a `gating`
-flag: a row gates a quality decision only when its provenance tier can gate,
-it scored at least 20 words, and it is not a corrections overlay. The
-scoreboard marks a non-gating PER with `‡`.
-[benchmarks.md](evaluation/benchmarks.md#provenance-and-reliability-read-this-before-trusting-any-number)
-defines the tiers.
 
 ## Reading order
 
@@ -119,6 +112,8 @@ The pages under `evaluation/generated/` are written by scripts.
 | Page | Covers |
 | :--- | :--- |
 | [getting_started.md](guide/getting_started.md) | The first transcription, the two maps, language lookup, plugins and the explorer |
+| [lects_and_fallback.md](guide/lects_and_fallback.md) | Pick a language or a lect, understand the fallback, and spot a stub spec |
+| [run_ir_in_lua.md](guide/run_ir_in_lua.md) | Compile a spec to the IR and run it in Python and in Lua |
 | [lexicon.md](guide/lexicon.md) | Lexicon sidecars and caller overrides for words the rules cannot predict |
 | [confidence.md](guide/confidence.md) | What `word_confidence` measures, how to read its levels and where it is weak |
 | [loom_export.md](guide/loom_export.md) | Export the phonemizer of a voice to one loom GGUF, pinned to a release of the spec data |
@@ -191,3 +186,52 @@ The pages under `evaluation/generated/` are written by scripts.
 | Page | Covers |
 | :--- | :--- |
 | [languages/index.md](languages/index.md) | The per-language pages, by family |
+
+## Honest limitations (read this before you trust a tier)
+
+The engine ranks the readings of an ambiguous spelling by how common each
+reading is in the language. It does not look at the neighbouring words or the
+meaning. The beam shows the alternatives, but it does not choose between them
+for you. A downstream engine adds that context through a rescorer.
+
+Some specs read an input that is not plain native text. `zh` reads Pinyin,
+and its `orthography_kind` is `ROMANIZATION`. The native `zh-Hani` spec has no
+grapheme map, because a Han character encodes no sound: its reading is a
+dictionary lookup, which this library does not do. `ko` maps Hangul jamo. The
+tokenizer decomposes a precomposed syllable block such as 한 into its
+conjoining jamo by Unicode canonical decomposition, so native Hangul text
+works. The `ko` output is a citation form for each syllable: it does not
+model resyllabification or the other sound changes across a syllable
+boundary. Read `orthography2ipa.get(code).notes` before you send raw native
+script to a spec.
+
+Of the registered specs, 6,296 are `stub`, 402 are `skeleton`, 698 are `research` and 8 are `production`. A `production`
+spec passed the volume and accuracy bar of [quality_tiers.md](specs/quality_tiers.md),
+and a test checks that bar against the board. Check
+`orthography2ipa.get(code).quality` before you depend on a language. This
+expression lists the `production` specs:
+
+```python
+import orthography2ipa as o2i
+from orthography2ipa import QualityTier
+
+[c for c in o2i.available_codes() if o2i.get(c).quality is QualityTier.PRODUCTION]
+```
+
+PER is poor for several major languages, English among them. The
+[scoreboard](evaluation/generated/scoreboard.md) shows every row without a filter, and
+`scripts/benchmark.py --scoreboard` reproduces it on the full gold set of each
+dataset. A row's `N` is the number of gold words it scored, not a sample size.
+
+Reliable G2P gold is rare. Most gold sets are extracted from dictionaries,
+scraped from a wiki, or produced by another phonemizer, so read a PER as a
+direction and check its bootstrap confidence interval. A row whose gold is
+espeak-ng or epitran output measures agreement with that tool, and a
+divergence can mean that the spec is right. A row whose gold a language model
+wrote has no error model, so it certifies nothing. Each row in
+[`benchmarks/results.json`](../benchmarks/results.json) carries a `gating`
+flag: a row gates a quality decision only when its provenance tier can gate,
+it scored at least 20 words, and it is not a corrections overlay. The
+scoreboard marks a non-gating PER with `‡`.
+[benchmarks.md](evaluation/benchmarks.md#provenance-and-reliability-read-this-before-trusting-any-number)
+defines the tiers.
