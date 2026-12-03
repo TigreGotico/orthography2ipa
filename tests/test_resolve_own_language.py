@@ -185,3 +185,23 @@ def test_every_registered_code_resolves_in_any_case():
 ])
 def test_an_individual_language_without_a_spec_reads_its_macrolanguage(tag, code):
     assert resolve(tag) == code
+
+
+# A script no spec of the language reads is not bridged by a private-use lect
+# of the macrolanguage: no acm spec and no standard ar spec reads Latin, and
+# the only Latin ar spec is the private-use ``ar-Latn-x-buckwalt``.
+@pytest.mark.parametrize("tag", ["acm-Latn", "ary-Latn", "ayl-Latn-LY", "apc-Latn-LB", "shu-Latn-TD"])
+def test_a_script_no_spec_reads_never_picks_a_private_use_lect(tag):
+    assert resolve(tag) == tag
+
+
+# A Latin-script lect does not read Arabic script, so the tag reads the
+# macrolanguage ``ar``, not a private-use or regional lect of it.
+@pytest.mark.parametrize("tag", ["pga-Arab-SA", "acy-Arab-TR"])
+def test_a_latin_only_language_in_arabic_script_reads_the_macrolanguage(tag):
+    assert resolve(tag) == "ar"
+
+
+@pytest.mark.parametrize("tag", ["en-GB.sources", "fr-FR.sources", "en-GB.foo"])
+def test_a_name_that_is_not_a_language_tag_is_not_salvaged(tag):
+    assert not resolves_exactly(tag)

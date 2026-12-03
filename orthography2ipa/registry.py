@@ -372,7 +372,14 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     if (known := _casefold_lookup(code.lower())) is not None:
         return known
     if not _PRIVATE_USE.search(code) and not code.startswith("x-"):
-        code = standardize_lang(code)
+        # ``standardize_lang`` salvages a leading tag from junk
+        # (``en-GB.sources`` → ``en-GB``), so only a valid tag is standardized.
+        try:
+            parse_tag(code)
+        except LanguageTagError:
+            pass
+        else:
+            code = standardize_lang(code)
         if code in _ALIASES:
             return _ALIASES[code]
     if code in available:
@@ -457,15 +464,29 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
                 text = "-x-".join([str(replace(parsed, script=None)), *extra])
             match = closest_lang(text, own, lects="standard")
             break
-    # An individual language with no spec of its own reads its macrolanguage,
-    # with the script and region of the request (``knn-US`` is ``kok``).
+    # A private-use lect is reachable by the script and macrolanguage steps
+    # only when the request names one.
+    plain = (candidates if requested_private else
+             [c for c in candidates if not _PRIVATE_USE.search(_RENAMED.get(c, c))])
+    # A spec of the requested language that reads the requested script wins,
+    # with an unmatched region dropped (``pga-Latn-SS`` is ``pga``). A spec
+    # reads a script when CLDR gives it as the spec's likely script.
+    if not match and wanted.language and wanted.script:
+        reading = [c for c in plain if c.split("-")[0].lower() == wanted.language
+                   and likely_script(c) == wanted.script]
+        match = closest_lang("-".join([wanted.language, wanted.script]), reading, lects="standard")
+    # Otherwise an individual language reads its macrolanguage, with the
+    # script and region of the request (``knn-US`` is ``kok``, ``dhd-Arab``
+    # is ``mve``).
+    # Retired keys name no spec of their own, so they do not stand in for one.
     if not match and wanted.language:
-        for macro in sorted({c.split("-")[0].lower() for c in candidates}):
+        specs = [c for c in plain if c in available]
+        for macro in sorted({c.split("-")[0].lower() for c in specs}):
             if wanted.language in macrolanguage_members(macro):
                 text = "-x-".join([str(replace(wanted, language=macro)), *requested_private])
-                members = [c for c in candidates if c.split("-")[0].lower() == macro]
+                members = [c for c in specs if c.split("-")[0].lower() == macro]
                 match = (closest_lang(text, members, lects="standard")
-                         or closest_lang(text, candidates, lects="standard"))
+                         or closest_lang(text, specs, lects="standard"))
                 if match:
                     break
     match = match or closest_lang(code, candidates, lects="standard")
