@@ -47,8 +47,7 @@ class FrozenDict(dict):
     ``spec.plugins["stress"] = ...`` on a spec handed out by
     :func:`registry.get`, and because that spec is the single cached instance
     shared by every subsequent caller in the process, one such mutation
-    silently corrupts everyone else's transcriptions. That actually happened
-    and poisoned a measurement run.
+    silently corrupts everyone else's transcriptions.
 
     Freezing the containers closes the gap at the source, at zero per-``get``
     cost: the registry can keep returning the shared instance (callers rely on
@@ -212,7 +211,7 @@ class ValidCeiling:
     (language, dataset) pair, never a language alone; see
     :attr:`LanguageSpec.valid_ceiling`, which keys a mapping of these by
     dataset name so a ceiling is only ever attached to the row it was
-    measured against (issue #1350).
+    measured against.
 
     Record only a ceiling that was actually EXECUTED — rescored after
     folding, not asserted. An unmeasured ceiling is worse than an absent
@@ -246,14 +245,10 @@ class AuditConclusion(str, Enum):
     """Closed set of verdicts a completed audit of a (language, dataset) row
     can reach. This is the load-bearing part of :class:`AuditRecord`: a
     keyword screen over free-text ``notes`` cannot enumerate every phrasing a
-    wave will invent (issue #1369 found eight already-closed rows re-audited
-    from scratch because their conclusions existed only as prose), but a
-    closed enum can always be screened for exactly.
+    wave will invent, but a closed enum can always be screened for exactly.
 
-    The set below is drawn from every conclusion shape actually reached in
-    the rows re-audited for #1369, not invented ahead of the evidence. Do not
-    add a value speculatively; add one only when a real audit reaches a
-    verdict none of these represent.
+    Add a value only when a real audit reaches a verdict that none of these
+    represent.
     """
 
     INPUT_LIMITED = "input_limited"
@@ -290,7 +285,7 @@ class AuditConclusion(str, Enum):
 @dataclass(frozen=True)
 class AuditRecord:
     """The machine-readable trace of a completed audit of one (language,
-    dataset) row — the record #1369 asks for. It exists so a later wave can
+    dataset) row. It lets a later wave
     ask "has this row been audited, and what was decided?" without
     re-deriving the answer from prose.
 
@@ -315,9 +310,7 @@ class AuditRecord:
     reference : str
         Where the full reasoning lives — spec ``notes``, a
         `docs/languages/<code>.md` page, or a PR number. A measurement is
-        not recorded until it is in the tree (issue #1369: ``xh``'s ceiling
-        existed only in a merged PR body and was invisible to anything
-        reading the repository).
+        not recorded until it is in the tree.
     """
 
     conclusion: AuditConclusion
@@ -1908,11 +1901,9 @@ class InheritanceMode(str, Enum):
     modeling choice (documented per-field), not an oversight. Used by
     ``allophone_passes`` and ``grapheme_weights``.
 
-    ``word_exceptions`` moved from this mode to BASE_MERGE: a dialect child
-    that pulls its graphemes from the standard should see the standard's
-    word-level exception overrides too (a child previously dropped ALL of
-    the parent's exceptions silently). Like every BASE_MERGE field it is
-    opt-in via the ``word_exceptions_base`` JSON key, and the child's own
+    ``word_exceptions`` is BASE_MERGE: a dialect child that pulls its
+    graphemes from the standard sees the standard's word-level exception
+    overrides too. Like every BASE_MERGE field it is opt-in via the ``word_exceptions_base`` JSON key, and the child's own
     entries win per word.
 
     ``grapheme_weights`` is own-only for two reasons. First, candidate
@@ -2457,8 +2448,7 @@ class LanguageSpec:
     coda_no_inherent_vowel: bool = False
     codas: Tuple[str, ...] = ()
     """The third Tai abugida mechanism (Iwasaki & Ingkaphirom 2005; Enfield
-    2007), scoped out of ``dependent_vowels``/``preposed_vowels`` (#781) as a
-    follow-up: a bare consonant that CLOSES a syllable already given its
+    2007), separate from ``dependent_vowels``/``preposed_vowels``: a bare consonant that CLOSES a syllable already given its
     nucleus by a preceding dependent vowel sign takes no inherent vowel of
     its own. Thai/Lao write no vowel sign for a syllable coda — ⟨ลาว⟩ (Lao,
     the country) is ⟨ล⟩+⟨า⟩+⟨ว⟩ = /l/ + /aː/ + /w/-as-coda = /laːw/, not
@@ -2484,10 +2474,8 @@ class LanguageSpec:
     letters and no written vowel at all). Telling "coda of an implicit-o
     dead syllable" from "onset of a fresh syllable" there needs real
     syllable-boundary knowledge — a dictionary or a statistical
-    syllabifier — that this engine does not have; #781 named this the same
-    honest limit and it still applies. Such sequences keep their PRE-#781/
-    #TAI-CODA behaviour (inherent vowel surfaces on the first consonant)
-    unchanged.
+    syllabifier — that this engine does not have. Such sequences keep the
+    inherent vowel on the first consonant.
 
     Word-final unreleased stops (Thai/Lao dead syllables surfacing [k̚ t̚
     p̚]) are a separate, orthogonal fact handled by ``allophone_rules``

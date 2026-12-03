@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Russian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 20 countries. The `ru` spec is at the research tier. It cites 7 sources and has 5 scored datasets.
+Russian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 20 countries. The `ru` spec is at the research tier. It cites 9 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -175,7 +175,7 @@ These specs name `ru` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
+The spec cites 9 works. 3 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
 1. <a id="src-jones_ward1969"></a>Jones, D. & Ward, D. (1969). *The Phonetics of Russian*. Cambridge University Press.
 2. <a id="src-timberlake2004"></a>Timberlake, A. (2004). *A Reference Grammar of Russian*. Cambridge University Press.
@@ -183,7 +183,9 @@ The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-comrie_corbett1993"></a>Comrie, B. & Corbett, G. (eds.) (1993). *The Slavonic Languages*. Routledge.
 5. <a id="src-wikipron_lee2020"></a>Lee, J. L., Ashby, L. F. E., Garza, M. E., Lee-Sikka, Y., Miller, S., Wong, A., McCarthy, A. D. & Gorman, K. (2020). *WikiPron: Mining Wiktionary for Massively Multilingual Pronunciation Data*. LREC. [github.com](https://github.com/CUNY-CL/wikipron)
 6. <a id="src-avanesov1956"></a>Avanesov, R. I. (1956). *Russkoe literaturnoe proiznoshenie*. Prosveshchenie.
-7. <a id="src-avanesov1988"></a>Borunova, S. N., Vorontsova, V. L. & Es'kova, N. A., Avanesov, R. I. (ed.) (1988). *Orfoepicheskii slovar' russkogo iazyka: proiznoshenie, udarenie, grammaticheskie formy, 4th ed.*. Russkii iazyk, Moscow. Cited: 12, 198, 310, 523, 635-636, 666, 676, 678. [archive.org](https://archive.org/details/20231109_20231109_1822)
+7. <a id="src-russkaya_grammatika1980"></a>Shvedova, N. Yu. (ed.) (1980). *Russkaya grammatika, vol. 1 (Akademiya nauk SSSR)*. Nauka, Moscow.
+8. <a id="src-msu_segmentnaya_fonetika"></a>Philological Faculty, Lomonosov Moscow State University (author not printed) (2009). *Segmentnaya fonetika (PHON_2_2)*. Moscow State University. [philol.msu.ru](https://www.philol.msu.ru/~ruslang/data/pdf/phon_2_2.pdf)
+9. <a id="src-avanesov1988"></a>Borunova, S. N., Vorontsova, V. L. & Es'kova, N. A., Avanesov, R. I. (ed.) (1988). *Orfoepicheskii slovar' russkogo iazyka: proiznoshenie, udarenie, grammaticheskie formy, 4th ed.*. Russkii iazyk, Moscow. Cited: 12, 198, 310, 523, 635-636, 666, 676, 678. [archive.org](https://archive.org/details/20231109_20231109_1822)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -203,11 +205,11 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3575 | yes |
+| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3573 | yes |
 | `primary_sources` | `ru` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 36 | 0.1867 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1441 | yes |
-| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2380 | yes |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3463 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1444 | yes |
+| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2377 | yes |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3462 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -300,7 +302,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `RU_HARD_BACK_i` | /i/ → [ɨ], after [ʐ] [ʂ] [ts] | - | Yanushevskaya & Bunčić 2015 |
 | `RU_HARD_BACK_e` | /e/ → [ɛ], after [ʐ] [ʂ] [ts] | ⟨жест⟩ [ʐɛst] | [Jones 1969](#src-jones_ward1969), [Timberlake 2004](#src-timberlake2004), [Avanesov 1956](#src-avanesov1956) |
 | `RU_DEVOICE_SOFT_FIN_b` | /b/ → [pʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
-| `RU_DEVOICE_SOFT_FIN_v` | /v/ → [fʲ], before [ʲ], with more context in the spec | ⟨кровь⟩ [krofʲ] | Yanushevskaya & Bunčić 2015 |
+| `RU_DEVOICE_SOFT_FIN_v` | /v/ → [fʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
 | `RU_DEVOICE_SOFT_FIN_d` | /d/ → [tʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
 | `RU_DEVOICE_SOFT_FIN_z` | /z/ → [sʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
 | `RU_DEVOICE_SOFT_FIN_ɡ` | /ɡ/ → [kʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |

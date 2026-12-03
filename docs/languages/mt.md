@@ -72,27 +72,27 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 35 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 62 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | b p |  | d t |  |  | k ɡ |  | ʔ |
+| Plosive | b bː p pː |  | d dː t tː |  |  | k kː ɡ ɡː |  | ʔ ʔː |
 | Affricate |  |  | ts | dʒ tʃ |  |  |  |  |
-| Nasal | m |  | n |  |  |  |  |  |
-| Trill |  |  | r |  |  |  |  |  |
-| Fricative |  | f v | s z | ʃ |  |  | ħ ʕ |  |
-| Approximant |  |  |  |  | j |  |  |  |
-| Lateral approximant |  |  | l |  |  |  |  |  |
+| Nasal | m mː |  | n nː |  |  |  |  |  |
+| Trill |  |  | r rː |  |  |  |  |  |
+| Fricative |  | f fː v vː | s sː z zː | ʃ ʃː ʒː |  |  | ħ ħː ʕ ʕː |  |
+| Approximant |  |  |  |  | j jː |  |  |  |
+| Lateral approximant |  |  | l lː |  |  |  |  |  |
 
 | Vowels | Front | Central | Back |
 |:--|:-:|:-:|:-:|
-| Close | i |  | u |
+| Close | i iː |  | u uː |
 | Near-close | ɪ ɪː |  | ʊ ʊː |
-| Close-mid | e |  | o |
-| Mid |  | ə |  |
-| Open | a |  | ɑ ɑː |
+| Close-mid | e eː |  | o oː |
+| Mid |  | ə əː |  |
+| Open | a aː |  | ɑ ɑː |
 
-Sequences that the spec writes as one unit: [w].
+Sequences that the spec writes as one unit: [w] [wː].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -139,7 +139,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 36 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 38 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -178,6 +178,8 @@ The spec applies 36 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | Watson 2002, Ryding 2005 |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.

@@ -349,6 +349,26 @@
       "wikipedia_url": "https://en.wikipedia.org/wiki/Russian_phonology"
     },
     {
+      "id": "russkaya_grammatika1980",
+      "author": "Shvedova, N. Yu. (ed.)",
+      "year": 1980,
+      "title": "Russkaya grammatika, vol. 1 (Akademiya nauk SSSR)",
+      "publisher": "Nauka, Moscow",
+      "url": null,
+      "pages": null,
+      "notes": "Cited by paragraph (§ 28 final devoicing, § 118)."
+    },
+    {
+      "id": "msu_segmentnaya_fonetika",
+      "author": "Philological Faculty, Lomonosov Moscow State University (author not printed)",
+      "year": 2009,
+      "title": "Segmentnaya fonetika (PHON_2_2)",
+      "publisher": "Moscow State University",
+      "url": "https://www.philol.msu.ru/~ruslang/data/pdf/phon_2_2.pdf",
+      "pages": null,
+      "notes": "Year is the creation date of the PDF; the printed year is not in the file. Cited by PDF page (p. 26, p. 36 = § 47)."
+    },
+    {
       "id": "avanesov1988",
       "author": "Borunova, S. N., Vorontsova, V. L. & Es'kova, N. A.; Avanesov, R. I. (ed.)",
       "year": 1988,
@@ -650,7 +670,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 Source: Русская грамматика (1980), т. 1, § 28: «В конце слова звонкие шумные оглушаются и на их месте выступают глухие шумные: … кро[в']и - кро[ф'] …»; § 118: «кро|ф'| (орфогр. кровь)». Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_v",
@@ -662,7 +682,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 Source: Русская грамматика (1980), т. 1, § 28: «В конце слова звонкие шумные оглушаются и на их месте выступают глухие шумные: … кро[в']и - кро[ф'] …»; § 118: «кро|ф'| (орфогр. кровь)». Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_d",
@@ -674,7 +694,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 Source: Русская грамматика (1980), т. 1, § 28: «В конце слова звонкие шумные оглушаются и на их месте выступают глухие шумные: … кро[в']и - кро[ф'] …»; § 118: «кро|ф'| (орфогр. кровь)». Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_z",
@@ -686,7 +706,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 Source: Русская грамматика (1980), т. 1, § 28: «В конце слова звонкие шумные оглушаются и на их месте выступают глухие шумные: … кро[в']и - кро[ф'] …»; § 118: «кро|ф'| (орфогр. кровь)». Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'."
     },
     {
       "id": "RU_DEVOICE_SOFT_FIN_ɡ",
@@ -698,7 +718,7 @@
         "ʲ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 PARTIAL SOURCE: Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'. No consulted source states that the palatalisation survives (кровь [krofʲ])."
+      "notes": "a voiced obstruent devoices (and palatalises) before a word-final/coda ⟨ь⟩, which is itself silent — the ⟨ь⟩ is looked past with followed_by_2 Source: Русская грамматика (1980), т. 1, § 28: «В конце слова звонкие шумные оглушаются и на их месте выступают глухие шумные: … кро[в']и - кро[ф'] …»; § 118: «кро|ф'| (орфогр. кровь)». Yanushevskaya & Bunčić (2015), 'Russian', JIPA 45(2), p. 223: 'only voiceless but no voiced obstruents occur word-finally'."
     },
     {
       "id": "RU_PALAT_b",
@@ -1077,7 +1097,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_jə",
@@ -1110,7 +1130,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_jʊ",
@@ -1143,7 +1163,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_je",
@@ -1176,7 +1196,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_ja",
@@ -1209,7 +1229,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_ju",
@@ -1242,7 +1262,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_HARD_BACK_jo",
@@ -1285,7 +1305,7 @@
         "ʐj",
         "ʂj"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation and the vowel is centralised between the flanking soft articulations; it survives elsewhere. ⟨ж ш ц⟩ are excluded because they are unpaired HARD — nothing palatalises there, so there is no centralising environment; see RU_HARD_BACK_jo. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. No consulted source states the absorption into palatalisation in phonetic terms."
+      "notes": "after a plain consonant the glide is absorbed into palatalisation and the vowel is centralised between the flanking soft articulations; it survives elsewhere. ⟨ж ш ц⟩ are excluded because they are unpaired HARD — nothing palatalises there, so there is no centralising environment; see RU_HARD_BACK_jo. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: я ю ё е spell j + vowel 'в начале слова и после гласных'. Сегментная фонетика (MSU Philological Faculty), PDF p. 26: «буквы и, ю, я, употребленные после буквы парного по твердости / мягкости согласного, информируют о мягкости этого согласного»; § 47, PDF p. 36: j is pronounced «в начале слова, после гласного и после разделительных ь, ъ». The first passage names и ю я only, so the absorption after ⟨е⟩ and ⟨ё⟩ is not stated in a consulted source."
     },
     {
       "id": "RU_DEIOTA_jo_separative",
