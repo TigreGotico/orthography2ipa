@@ -356,8 +356,11 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
        default region (``fr-SN`` → ``fr-FR``).
     5. Nearest registered code by language distance
        (``en-NZ`` → ``en-GB``), among the codes of the tag's own language
-       first (``sr-Latn-RS`` → ``sr``, not ``cnr``); no usable match leaves
-       *code* unchanged.
+       first (``sr-Latn-RS`` → ``sr``, not ``cnr``). A tag with a script
+       subtag then reads the spec of its own language that reads that script,
+       else a spec of its macrolanguage (``dhd-Arab`` → ``mve``); neither
+       picks a private-use lect unless the tag names one. No usable match
+       leaves *code* unchanged.
     """
     if code in _ALIASES:
         return _ALIASES[code]
