@@ -71,7 +71,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `primary_sources` | `ayn-YE` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 15 | 0.1802 | no |
+| `primary_sources` | `ayn-YE` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 15 | 0.1706 | no |
 | `arabic_tts` | `ayn-YE` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0678 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ayn-YE` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0688 | no |
 <!-- atlas:datasets end -->
@@ -364,7 +364,7 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 41 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 43 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -404,6 +404,8 @@ The spec applies 41 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), Ryding 2005 |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 | `AR_PEN_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
@@ -437,7 +439,7 @@ The next table sets the engine output against worked examples printed in a cited
 | طَبْعًا | ṭabʿan | [ˈtˤɑbʕan] | Watson 2002, p. 280 | no |
 | صَيْف | ṣayf | [ˈsˤɑjf] | Watson 2002, p. 280 | no |
 | طَرِيق | ṭarīg | [tˤɑˈriːɡ] | Watson 2002, p. 281 | no |
-| طَوِيل | ṭawīl | [tˤɑˈwijl] | Watson 2002, p. 281 | no |
+| طَوِيل | ṭawīl | [tˤɑˈwiːl] | Watson 2002, p. 281 | no |
 
 Source: Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press (The Phonology of the World's Languages). DOI [10.1093/oso/9780199257591.001.0001](https://doi.org/10.1093/oso/9780199257591.001.0001)
 <!-- atlas:examples end -->

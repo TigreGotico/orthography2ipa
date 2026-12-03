@@ -983,7 +983,7 @@ def _sonority(ipa: str) -> int:
     seg = _normalize_segment(ipa)
     if not seg:
         return SONORITY_UNKNOWN
-    if seg[:2] in _AFFRICATE_SEQUENCES:
+    if "".join(c for c in seg if not unicodedata.combining(c))[:2] in _AFFRICATE_SEQUENCES:
         return SONORITY_STOP
     head = seg[0]
     if head in _RHOTICS:
