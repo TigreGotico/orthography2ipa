@@ -74,9 +74,9 @@ Between vowels, the retroflex stops ड [ɖ] and ढ [ɖʱ] are flaps [ɽ ɽʱ].
 
 Hindi does not pronounce the inherent vowel in two positions. The spec states both as `allophone_rules`, one rule per consonant phoneme.
 
-The `HI_SCHWA_FINAL_*` rules delete the inherent vowel of a word-final consonant letter. They apply after a cluster too, as in शब्द `ʃəbd̪`. They do not apply at the start of a word, so a monosyllabic one-letter word keeps its only vowel: न gives `nə`. The source is Ohala (1983, ch. 5) and Ohala (1999: 101). The `अ` grapheme also has a `word_final` entry that writes nothing.
+The `HI_SCHWA_FINAL_*` rules delete the inherent vowel of a word-final consonant letter. They apply after a cluster too, as in शब्द `ʃəbd̪`. They do not apply at the start of a word, so a monosyllabic one-letter word keeps its only vowel: न gives `nə`. The source is Narasimhan, Sproat & Kiraz (2004, p. 324): every schwa in the final position of an orthographic word is elided. The one-letter exception has no source. The `अ` grapheme also has a `word_final` entry that writes nothing.
 
-The `HI_SCHWA_MEDIAL_*` rules delete a medial inherent vowel in the context VC_CV, applied from right to left (Narasimhan, Sproat & Kiraz 2004). The `HI_SCHWA_KEEP_*` rules guard that deletion after a consonant (Ohala 1983, ch. 5).
+The `HI_SCHWA_MEDIAL_*` rules delete a medial inherent vowel in the context VC(C)__CV, applied from right to left (Narasimhan, Sproat & Kiraz 2004, p. 326). The consonant after the schwa must carry a vowel, so नमस्ते keeps its second schwa: `nəməst̪eː`. A consonant cluster to the left does not block the deletion, as in जंगली `dʒə̃ɡliː`. Ohala (1986, p. 10) reports that deletion after a cluster varies by speaker. The `HI_SCHWA_NOVOWEL_*` and `HI_SCHWA_CLUSTER3_*` rules keep the schwa when no vowel precedes the cluster or when three consonants precede the schwa, as in प्रकार `pɾəkaːɾ`. The `HI_SCHWA_CLUSTER_*` rules keep the schwa when its deletion would make a cluster that the paper names as unattested (“rgm”, “lgm”, “drk”, “drt”, “rwṭ”, “rkṭ”; pp. 327-328), as in सर्गमे `səɾɡəmeː`. The paper prints only part of its list of illegal clusters, and the spec encodes only the named ones. The spec does not model morpheme boundaries.
 
 | Word | Engine output |
 |:---|:---|

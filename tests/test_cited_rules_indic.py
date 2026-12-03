@@ -6,8 +6,8 @@ takes ONE such claim, quotes it, and proves it on a real word, isolating the
 single segment the claim is about.
 
 Hindi's three schwa-deletion rule families (``HI_SCHWA_FINAL_*``,
-``HI_SCHWA_MEDIAL_*``, ``HI_SCHWA_KEEP_*``, 138 rules, Ohala 1983 / Ohala 1999 /
-Narasimhan, Sproat & Kiraz 2004) and Malayalam's ``TA_VOICE_tɕ*`` overrides
+``HI_SCHWA_MEDIAL_*`` and the ``HI_SCHWA_NOVOWEL_*``, ``HI_SCHWA_CLUSTER3_*`` and
+``HI_SCHWA_CLUSTER_*`` vetoes, Narasimhan, Sproat & Kiraz 2004) and Malayalam's ``TA_VOICE_tɕ*`` overrides
 (Asher & Kumari 1997) are already proven in ``tests/test_indic_allophony.py``
 and are not repeated here; this file covers the claims that file does not.
 """
