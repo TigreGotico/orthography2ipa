@@ -57,6 +57,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from orthography2ipa.g2p import G2P
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir, contact_entries, fragment_digest, fragment_unsupported
+from orthography2ipa.registry import resolve
 from orthography2ipa.version import VERSION_STR
 
 ARCHITECTURE = "o2i"
@@ -248,7 +249,8 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
         HostHooksError: an engine in *engines* has a host hook and
             *allow_host_hooks* is false.
         RuntimeError: *data_ref* is set and orthography2ipa is not a git checkout.
-        ValueError: *expect_revisions* names a language that is not exported,
+        ValueError: an engine in *engines* has a language that *langs* does not hold;
+            *expect_revisions* names a language that is not exported,
             or a revision differs.
     """
     import numpy as np
@@ -259,6 +261,9 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     if data_ref is not None and compiler._checkout() is None:
         raise RuntimeError(f"data_ref={data_ref!r} needs a git checkout of orthography2ipa; "
                            f"an installed package exports only its own data (data_ref=None)")
+    stray = sorted({engine.lang for engine in engines} - {resolve(code) for code in langs})
+    if stray:
+        raise ValueError(f"engines of languages that are not exported: {', '.join(stray)}")
     dropped = [f"{engine.lang} {hook}" for engine in engines for hook in host_hooks(engine)]
     if dropped and not allow_host_hooks:
         raise HostHooksError(
@@ -316,6 +321,29 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     writer.write_tensors_to_file()
     writer.close()
     return meta
+
+
+_COMPILE_DEFAULTS = {"dialect_profile": None, "apply_stress": True, "apply_allophony": True,
+                     "apply_sandhi": True, "expand_allophones": False, "expose_ambiguous_endings": True}
+
+
+def export_engine(engine: G2P, out_path: Path, *, allow_host_hooks: bool = False, **kw) -> dict:
+    """Write the GGUF of the language of *engine* to *out_path*, and return its metadata.
+
+    The bundle holds the IR of the registry spec with the fragments of the
+    engine's pipeline. *kw* goes to :func:`export_to_loom`.
+
+    Raises:
+        HostHooksError: *engine* has a host hook and *allow_host_hooks* is false.
+        ValueError: *engine* has a caller spec or a compile option that is not the
+            default, so the bundle would not stand for it.
+    """
+    changed = [name for name, default in _COMPILE_DEFAULTS.items() if getattr(engine, name) != default]
+    if engine._caller_spec or changed:
+        raise ValueError(f"export_engine: the bundle holds the IR of the registry spec with default options, "
+                         f"and this engine has {'a caller spec' if engine._caller_spec else ', '.join(changed)}")
+    return export_to_loom([engine.lang], out_path, fragments=[*kw.pop("fragments", ()), *engine.pipeline.fragments],
+                          engines=[engine], allow_host_hooks=allow_host_hooks, **kw)
 
 
 def main(argv: Optional[List[str]] = None) -> None:

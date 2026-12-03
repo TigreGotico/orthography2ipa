@@ -12,13 +12,18 @@ A host hook is code that the caller of an engine runs inside the transcription. 
 
 ## The export refuses a hook
 
-`export_to_loom` takes the engines that the bundle stands for in `engines`. It raises `HostHooksError` when one of them has a hook. The message lists each hook with its number and name:
+The command `python -m orthography2ipa.export_to_loom` exports by language code. It carries no engine, so it cannot see a hook. `export_engine(engine, out_path)` exports the language of one `G2P` engine, with the fragments of its pipeline, and it raises `HostHooksError` when the engine has a hook. The message lists each hook with its number and name:
 
-```
-a loom bundle carries no host hook, and these engines have some: ar H5 rescore: DropSchwa. ...
+```python
+>>> from orthography2ipa import G2P, Pipeline
+>>> from orthography2ipa.export_to_loom import export_engine
+>>> export_engine(G2P("ar", pipeline=Pipeline(rescore=(DropSchwa(),))), "ar.gguf")
+HostHooksError: a loom bundle carries no host hook, and these engines have some: ar H5 rescore: DropSchwa. Move the behaviour into a plugin fragment, or pass allow_host_hooks=True to export without it
 ```
 
-`allow_host_hooks=True` exports anyway. The bundle then lists each dropped hook in the GGUF field `loom.phonemizer.dropped_host_hooks`, and the returned metadata lists them under `dropped_host_hooks`. A bundle of engines with no hook has no such field and is byte-equal to the bundle of the language codes alone. `host_hooks(engine)` returns the same list for one engine.
+`allow_host_hooks=True` exports anyway. The bundle then lists each dropped hook in the GGUF field `loom.phonemizer.dropped_host_hooks`, and the returned metadata lists them under `dropped_host_hooks`. A bundle of an engine with no hook has no such field and is byte-equal to `export_to_loom([code], out_path)`. `host_hooks(engine)` returns the same list for one engine.
+
+The bundle holds the IR of the registry spec with default compile options. `export_engine` raises `ValueError` for an engine with a caller spec or with a non-default `dialect_profile`, `apply_stress`, `apply_allophony`, `apply_sandhi`, `expand_allophones` or `expose_ambiguous_endings`. `export_to_loom(langs, ..., engines=[...])` applies the same hook guard to several engines. It raises `ValueError` for an engine whose language is not in `langs`.
 
 ## The hooks
 

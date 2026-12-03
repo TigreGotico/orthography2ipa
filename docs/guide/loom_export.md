@@ -10,6 +10,8 @@ see: docs/guide/revisions.md, docs/engine/ir.md, docs/engine/plugins.md
 
 This page writes the phonemizer of a voice into one GGUF file for [loom.cpp](https://github.com/loom-ai-org/loom.cpp). The file holds the Lua interpreter and the compiled IR of each language you name, and nothing else.
 
+To export the language of one engine and refuse an engine that has host hooks, call `export_engine` ([host-hooks.md](../ir/host-hooks.md)).
+
 ## Before you start
 
 The exporter needs the `loom` extra, which installs `gguf`:
