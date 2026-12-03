@@ -15,7 +15,7 @@ Every spec states how mature its data is, in the `quality` field, as one of the 
 | `stub` | A placeholder with metadata and no phonology of its own | No own letter table, except a delta over an inherited base |
 | `skeleton` | A grapheme and allophone inventory | Content after inheritance, and at least one real source |
 | `research` | A cited description, with stress and a measured gold | The `skeleton` checks |
-| `production` | Measured on a trusted gold of 500 words or more | The `skeleton` checks and the benchmark bar |
+| `production` | Measured on an expert or lexicon gold of 500 words or more | The `skeleton` checks and the benchmark bar |
 
 Most specs are stubs, and only a few reach `production`. Count the tiers from the data, because a printed figure goes stale when a spec changes tier:
 
@@ -52,17 +52,19 @@ A production spec meets every `research` criterion. It also has a row in `benchm
 
 | Check | The rule | Where the code holds it |
 |---|---|---|
-| Size | At least 500 evaluated words (`n`) | `_PRODUCTION_MIN_N` in `tests/test_data_quality.py` |
-| Provenance | The tier of the gold can gate a promotion | `can_gate_promotion()` in `scripts/benchmark.py` |
+| Size | At least 500 evaluated words (`n`) | `MIN_N` in `tests/test_production_tier_is_earned.py` |
+| Provenance | The tier of the gold is `expert-human` or `lexicon-derived` | `CERTIFYING_TIERS` in `tests/test_production_tier_is_earned.py` |
 | Overlay | The dataset is not a corrections overlay | `CORRECTED_DATASETS` in `scripts/benchmark.py` |
-| PER | At or below 0.25 | `_PRODUCTION_DEEP_PER_CEILING` in `tests/test_data_quality.py` |
-| Language | The row's language tag resolves to this spec | `test_production_tier_has_qualifying_benchmark` |
+| PER | At or below 0.25 | `PER_CEILING` in `tests/test_production_tier_is_earned.py` |
+| Language | The row's language tag resolves to this spec | `certifying_rows()` in `tests/test_production_tier_is_earned.py` |
+
+The `quality` label is earned and never granted. Only a row on a gold that a human expert wrote, or that a published lexicon supplies, can certify `production`. A row on any other tier can diagnose a spec and can never certify it: `crowd-scraped`, `machine-generated`, `epitran-derived`, `espeak-derived`, `llm-corrected`, `lupo-derived` and `llm-generated`. `tests/test_production_tier_is_earned.py` fails a production spec that has no certifying row. The tier of a row is the `provenance` value of that row, which can differ from the tier of its dataset when a per-language tier applies.
 
 The language check resolves a row tag the way the engine does. A WikiPron row registered as `es` counts for `es-ES`, because the registry resolves `es` to that spec. A row with no `provenance` field cannot qualify a spec.
 
 ### Which gold can gate
 
-Five provenance tiers can never gate a promotion: `espeak-derived`, `epitran-derived`, `lupo-derived`, `llm-corrected` and `llm-generated`. They are the tiers that follow `GATING_CUTOFF_TIER` (`machine-generated`) in the ordered `RELIABILITY_TIERS` of `scripts/benchmark.py`. `can_gate_promotion()` is the single source of truth for this rule, and `tests/test_competitor_derived_gold.py` tests it. The reason differs for each tier.
+Five provenance tiers can never gate a promotion or a regression check: `espeak-derived`, `epitran-derived`, `lupo-derived`, `llm-corrected` and `llm-generated`. They are the tiers that follow `GATING_CUTOFF_TIER` (`machine-generated`) in the ordered `RELIABILITY_TIERS` of `scripts/benchmark.py`. `can_gate_promotion()` is the single source of truth for this rule, and `tests/test_competitor_derived_gold.py` tests it. The reason differs for each tier.
 
 A gold that a competing G2P system generated measures agreement with that competitor, not correctness. The `espeak-derived` tier is output of [espeak-ng](https://github.com/espeak-ng/espeak-ng), and the `epitran-derived` tier is output of [epitran](https://github.com/dmort27/epitran). This project benchmarks itself against both systems in the [comparison](../evaluation/generated/comparison.md). Their output cannot also be the truth.
 
@@ -95,7 +97,7 @@ A production spec has a page under [`docs/languages/`](../languages). The page c
 
 ## Promotion is a test-gated act
 
-A change of tier to `production` is a claim that a test checks. The benchmark row must exist and pass the checks above, and `test_production_tier_has_qualifying_benchmark` fails every spec that claims `production` without one. For a shallow orthography, a reviewer also confirms the 0.15 target before the tier claim stands.
+A change of tier to `production` is a claim that a test checks. The benchmark row must exist and pass the checks above, and `test_production_tier_is_earned` fails every spec that claims `production` without one. For a shallow orthography, a reviewer also confirms the 0.15 target before the tier claim stands.
 
 ## Who writes the specs
 

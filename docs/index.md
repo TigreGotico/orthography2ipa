@@ -22,8 +22,8 @@ decision, the median strict PER is 16.6 %, and 109 languages score 10 % or
 lower. This is agreement with gold sets, and most of them are scraped from
 Wiktionary. It is not accuracy against expert transcription: see
 [the provenance tiers](evaluation/benchmarks.md#provenance-and-reliability-read-this-before-trusting-any-number).
-Of the registered specs, 1,108 are not stubs (698 `research`, 402 `skeleton`
-and 8 `production`). This script gives the PER numbers by provenance tier:
+Of the registered specs, 1,108 are not stubs (704 `research`, 402 `skeleton`
+and 2 `production`). This script gives the PER numbers by provenance tier:
 
 ```python
 import json
@@ -52,7 +52,7 @@ from collections import Counter
 import orthography2ipa as o2i
 
 print(Counter(o2i.get(c).quality.value for c in o2i.available_codes()))
-# Counter({'stub': 6296, 'research': 698, 'skeleton': 402, 'production': 8})
+# Counter({'stub': 6297, 'research': 704, 'skeleton': 402, 'production': 2})
 ```
 
 ## Quickstart
