@@ -211,7 +211,7 @@ The codepoints `712 112 603 100 638 592` spell `ˈpɛdɾɐ`. With `syllables` in
 >>> out = Path(tempfile.mkdtemp()) / "voice.gguf"
 >>> meta = export_to_loom(["pt-PT", "kab"], out)
 >>> sorted(meta)
-['fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
+['donors', 'dropped_host_hooks', 'fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
 >>> ruleset = GGUFReader(str(out)).fields["loom.phonemizer.ruleset"].contents()
 >>> all(f"{code}={rev}" in ruleset for code, rev in meta["spec_revisions"].items())
 True
