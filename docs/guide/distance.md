@@ -296,7 +296,7 @@ full = w_phonological × phonological_distance.combined + w_ancestry × (1 - anc
 ```python
 from orthography2ipa.distance import full_distance
 
-round(full_distance(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.3647
+round(full_distance(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.3964
 ```
 
 A lower value means a closer pair. The result does not include the orthography. The ancestry term comes from `linguatag.ancestry_similarity` with its default temporal decay, so it is lower than the undecayed `ancestry_similarity` above: 0.4131 against 0.5304 for `es` and `pt`. `weighted_full_distance` and the `"ancestry"` metric of `pairwise_distances` use the same term.
