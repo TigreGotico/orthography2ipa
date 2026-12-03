@@ -172,12 +172,12 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 |:--|:--|:--|:--|
 | `DE_SILENT_H_AFTER_IE_FINAL` | /h/ → ∅, word-finally, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
 | `DE_SILENT_H_AFTER_IE_CODA` | /h/ → ∅, before a consonant, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
-| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, before a consonant, spelled ⟨er⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
+| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, spelled ⟨er⟩, before ⟨n⟩ ⟨s⟩ ⟨t⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
 | `DE_VER_PREFIX_VOCALISED` | /ɛʁ/ → [ɛɐ̯], spelled ⟨er⟩, after ⟨v⟩, with more context in the spec | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | - |
 | `DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL` | /ʁ/ → [ɐ̯], word-finally, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
 | `DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA` | /ʁ/ → [ɐ̯], before a consonant, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
 | `DE_CODA_DEVOICE_B` | /b/ → [p], not word-initially, spelled ⟨b⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Obst⟩ [oːpst] | - |
-| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Mond⟩ [moːnt] | - |
+| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨dsch⟩ [tʃ] | - |
 | `DE_CODA_DEVOICE_G` | /ɡ/ → [k], not word-initially, spelled ⟨g⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Tag⟩ [taːk] | - |
 | `DE_VER_PREFIX_F` | /v/ → [f], word-initially, spelled ⟨v⟩, before ⟨er⟩ | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | Amtliches Regelwerk 2018 |
 | `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |

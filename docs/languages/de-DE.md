@@ -203,9 +203,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2063 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1947 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3982 | no |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2066 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1943 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3979 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -305,7 +305,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. These endings take final stress: ⟨-ion⟩ ⟨-tät⟩ ⟨-ei⟩ ⟨-eur⟩ ⟨-ent⟩ ⟨-ant⟩ ⟨-enz⟩ ⟨-anz⟩ ⟨-ös⟩ ⟨-iv⟩ ⟨-ur⟩ ⟨-al⟩. These endings take the penult: ⟨-ieren⟩ ⟨-ismus⟩.
 
-Whole-word exceptions (48): ⟨achse⟩ [ˈaksə], ⟨achsel⟩ [ˈaksəl], ⟨akkusativ⟩ [ˈakuzatiːf], ⟨büchse⟩ [ˈbʏksə], ⟨dachs⟩ [ˈdaks], ⟨dativ⟩ [ˈdaːtiːf], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨drechseln⟩ [ˈdʁɛksəln], ⟨echse⟩ [ˈɛksə], ⟨flachs⟩ [ˈflaks], ⟨frevel⟩ [ˈfʁeːfəl], ⟨fuchs⟩ [ˈfʊks], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨komparativ⟩ [ˈkɔmparatiːf], ⟨labsal⟩ [ˈlaːpzaːl], ⟨lachs⟩ [ˈlaks], ⟨luchs⟩ [ˈlʊks], ⟨mühsal⟩ [ˈmyːzaːl], ⟨nominativ⟩ [ˈnoːminatiːf], ⟨ochse⟩ [ˈɔksə], ⟨scheusal⟩ [ˈʃɔʏzaːl], ⟨schicksal⟩ [ˈʃɪkzaːl], ⟨sechs⟩ [ˈzɛks], ⟨superlativ⟩ [ˈzuːpɐlatiːf], ⟨trübsal⟩ [ˈtʁyːpzaːl], ⟨vater⟩ [ˈfaːtɐ], ⟨veilchen⟩ [ˈfaɪlçən], ⟨vettel⟩ [ˈfɛtəl], and 18 more in the spec file.
+Whole-word exceptions (73): ⟨achse⟩ [ˈaksə], ⟨achsel⟩ [ˈaksəl], ⟨ahmadinedschad⟩ [ˈaːmadɪnədʒat], ⟨akkusativ⟩ [ˈakuzatiːf], ⟨aserbaidschan⟩ [ˈaːzɛʁbaɪdʒan], ⟨büchse⟩ [ˈbʏksə], ⟨dachs⟩ [ˈdaks], ⟨dativ⟩ [ˈdaːtiːf], ⟨dessert⟩ [ˈdɛsɛʁt], ⟨divers⟩ [ˈdiːvɛʁs], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨drechseln⟩ [ˈdʁɛksəln], ⟨echse⟩ [ˈɛksə], ⟨extern⟩ [ˈɛkstɛʁn], ⟨fidschi⟩ [ˈfɪdʒi], ⟨flachs⟩ [ˈflaks], ⟨frevel⟩ [ˈfʁeːfəl], ⟨fuchs⟩ [ˈfʊks], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨gudscharati⟩ [ˈɡʊdʒaʁati], ⟨hadsch⟩ [ˈhadʒ], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨insofern⟩ [ˈɪnsɔfɛʁn], ⟨intern⟩ [ˈɪntɛʁn], ⟨inwiefern⟩ [ˈɪnviːfɛʁn], ⟨kambodscha⟩ [ˈkambɔdʒa], ⟨kilimandscharo⟩ [ˈkiːlɪmandʒaʁo], ⟨komintern⟩ [ˈkoːmɪntɛʁn], ⟨komparativ⟩ [ˈkɔmparatiːf], and 43 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -317,12 +317,12 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 |:--|:--|:--|:--|
 | `DE_SILENT_H_AFTER_IE_FINAL` | /h/ → ∅, word-finally, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
 | `DE_SILENT_H_AFTER_IE_CODA` | /h/ → ∅, before a consonant, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
-| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, before a consonant, spelled ⟨er⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
+| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, spelled ⟨er⟩, before ⟨n⟩ ⟨s⟩ ⟨t⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
 | `DE_VER_PREFIX_VOCALISED` | /ɛʁ/ → [ɛɐ̯], spelled ⟨er⟩, after ⟨v⟩, with more context in the spec | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | - |
 | `DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL` | /ʁ/ → [ɐ̯], word-finally, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
 | `DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA` | /ʁ/ → [ɐ̯], before a consonant, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
 | `DE_CODA_DEVOICE_B` | /b/ → [p], not word-initially, spelled ⟨b⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Obst⟩ [oːpst] | - |
-| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Mond⟩ [moːnt] | - |
+| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨dsch⟩ [tʃ] | - |
 | `DE_CODA_DEVOICE_G` | /ɡ/ → [k], not word-initially, spelled ⟨g⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Tag⟩ [taːk] | - |
 | `DE_VER_PREFIX_F` | /v/ → [f], word-initially, spelled ⟨v⟩, before ⟨er⟩ | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | Amtliches Regelwerk 2018 |
 | `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |

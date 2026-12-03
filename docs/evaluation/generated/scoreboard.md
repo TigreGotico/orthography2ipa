@@ -229,9 +229,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | da | wikipron | 4331 | 0.3455 | - | - | 0.2917 | 0.2864 | 0.1697 | 0.1718 | [0.3386, 0.3524] | 0.1307 | research | crowd-scraped |
 | dar | northeuralex | 1056 | 0.0691 | - | - | 0.0670 | 0.0670 | 0.6449 | 0.6449 | [0.0626, 0.0757] | 0.6439 | research | lexicon-derived |
 | ddo | northeuralex | 871 | 0.1090 | - | - | 0.1090 | 0.1090 | 0.5649 | 0.5649 | [0.0990, 0.1190] | 0.5649 | research | lexicon-derived |
-| de | wikipron | 53010 | 0.1947 | - | - | 0.1466 | 0.1321 | 0.3470 | 0.3810 | [0.1933, 0.1962] | 0.2649 | research | crowd-scraped |
-| de-DE | ipa_childes | 24857 | 0.3982‡ | - | - | 0.2885 | 0.2672 | 0.1072 | 0.1239 | [0.3961, 0.4003] | 0.0508 | research | epitran-derived |
-| de-DE | ipadict | 777785 | 0.2063 | 0.6107 | - | 0.1678 | 0.1554 | 0.2350 | 0.2607 | [0.2060, 0.2067] | 0.1798 | research | crowd-scraped |
+| de | wikipron | 53010 | 0.1943 | - | - | 0.1459 | 0.1314 | 0.3488 | 0.3830 | [0.1928, 0.1957] | 0.2661 | research | crowd-scraped |
+| de-DE | ipa_childes | 24857 | 0.3979‡ | - | - | 0.2883 | 0.2670 | 0.1072 | 0.1239 | [0.3958, 0.4001] | 0.0508 | research | epitran-derived |
+| de-DE | ipadict | 777785 | 0.2066 | 0.6107 | - | 0.1679 | 0.1554 | 0.2348 | 0.2607 | [0.2063, 0.2070] | 0.1791 | research | crowd-scraped |
 | de-x-alemanni | wikipron | 448 | 0.1733 | - | - | 0.1379 | 0.1291 | 0.5469 | 0.5625 | [0.1549, 0.1915] | 0.4598 | research | crowd-scraped |
 | dga | primary_sources | 35 | 0.1143 | - | - | 0.0500 | 0.0429 | 0.8571 | 0.8857 | [0.0476, 0.1906] | 0.7429 | research | expert-human |
 | dlm | wikipron | 180 | 0.2476 | - | - | 0.2476 | 0.2476 | 0.2000 | 0.2000 | [0.2188, 0.2773] | 0.2000 | research | crowd-scraped |
