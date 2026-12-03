@@ -10767,6 +10767,10 @@
   "level": "language",
   "name": "Kalkoti"
  },
+ "kalm1243": {
+  "level": "language",
+  "name": "Oirad-Kalmyk-Darkhat"
+ },
  "kalm1244": {
   "level": "dialect",
   "name": "Kalmyk"
@@ -17431,6 +17435,10 @@
   "level": "language",
   "name": "Mwimbi-Muthambi"
  },
+ "myce1241": {
+  "level": "language",
+  "name": "Achaean Greek"
+ },
  "myce1242": {
   "level": "dialect",
   "name": "Mycenaean Greek"
@@ -23743,6 +23751,10 @@
   "level": "language",
   "name": "South Saami"
  },
+ "sout2679": {
+  "level": "language",
+  "name": "South Estonian"
+ },
  "sout2689": {
   "level": "language",
   "name": "Southern Nicobarese"
@@ -28974,6 +28986,10 @@
  "yucu1253": {
   "level": "language",
   "name": "Yucuna"
+ },
+ "yuec1235": {
+  "level": "language",
+  "name": "Yue Chinese"
  },
  "yugo1238": {
   "level": "language",
