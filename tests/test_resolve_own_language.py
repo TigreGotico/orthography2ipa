@@ -8,13 +8,13 @@ insensitive".
 So a tag whose own language has a spec near enough resolves inside that
 language, and an upper-case tag names the same spec as its lower-case form.
 The expected languages below are the primary subtags of the tags, or for a
-language with no spec of its own, the language that langcodes standardizes
+language with no spec of its own, the language that linguatag standardizes
 the tag to.
 """
 import warnings
 
-import langcodes
 import pytest
+from linguatag import lang_distance, standardize_lang
 
 from orthography2ipa import G2P, UnknownVariantWarning, get, resolve, resolves_exactly
 from orthography2ipa.registry import available_json_codes
@@ -47,17 +47,15 @@ def test_an_unknown_variant_keeps_its_own_language():
 
 @pytest.mark.parametrize("tag", ["sh", "hbs", "sh-Latn", "hbs-Latn-RS", "sh-ME"])
 def test_a_language_with_no_spec_takes_its_standardized_language(tag):
-    # langcodes standardizes sh and hbs to sr-Latn (the CLDR alias), and
-    # Serbian has a spec.
-    standardized = langcodes.standardize_tag(tag, macro=True)
+    # CLDR aliases sh and hbs to sr-Latn, and Serbian has a spec.
+    standardized = standardize_lang(tag)
     assert _language(standardized) == "sr"
     assert resolve(tag) == "sr"
 
 
 def test_cnr_maximizes_to_serbian_but_is_not_chosen_for_it():
     # The reason for the rule: by distance alone cnr is nearer than sr.
-    assert (langcodes.tag_distance("sr-Latn-RS", "cnr")
-            < langcodes.tag_distance("sr-Latn-RS", "sr"))
+    assert lang_distance("sr-Latn-RS", "cnr") < lang_distance("sr-Latn-RS", "sr")
     assert resolve("sr-Latn-RS") == "sr"
 
 
@@ -136,17 +134,14 @@ def test_only_the_tag_with_no_region_names_the_cdo_spec_exactly():
     assert not resolves_exactly("cdo-Hans-CN")
 
 
-# langcodes 3.5.1 still folds these individual languages into a
-# macrolanguage, from CLDR aliases that CLDR 49 no longer has:
-#   <languageAlias type="fat" replacement="ak" reason="macrolanguage"/>
-#   <languageAlias type="mnk" replacement="man" reason="macrolanguage"/>
-# Each tag names a language that has a spec of its own.
+# Each tag names an individual language that has a spec of its own, inside a
+# macrolanguage (``ak``, ``man``) that CLDR 49 no longer folds it into.
 @pytest.mark.parametrize("tag,code", [
     ("fat-GH", "fat"), ("fat-Latn-GH", "fat"), ("FAT-gh", "fat"),
     ("mnk-GM", "mnk"), ("mnk-SN", "mnk"), ("mnk-Latn-GM", "mnk"),
 ])
 def test_a_folded_tag_is_measured_as_requested(tag, code):
-    assert langcodes.standardize_tag(tag, macro=True).split("-")[0] != code
+    assert standardize_lang(tag).split("-")[0] == code
     assert resolve(tag) == code
 
 
@@ -179,3 +174,34 @@ def test_every_registered_code_resolves_in_any_case():
     wrong = [c for c in codes
              if resolve(c.upper()) != c or resolve(c.lower()) != c]
     assert not wrong, wrong[:20]
+
+
+# An individual language with no spec of its own reads its macrolanguage,
+# with the request's script and region: CLDR makes gom the default member of
+# kok, but knn is a member of kok too (IANA), not of gom.
+@pytest.mark.parametrize("tag,code", [
+    ("knn", "kok"), ("knn-US", "kok"), ("knn-IN", "kok"),
+    ("knn-Deva", "kok"), ("knn-Deva-IN", "kok"), ("dhd-Arab", "mve"),
+])
+def test_an_individual_language_without_a_spec_reads_its_macrolanguage(tag, code):
+    assert resolve(tag) == code
+
+
+# A script no spec of the language reads is not bridged by a private-use lect
+# of the macrolanguage: no acm spec and no standard ar spec reads Latin, and
+# the only Latin ar spec is the private-use ``ar-Latn-x-buckwalt``.
+@pytest.mark.parametrize("tag", ["acm-Latn", "ary-Latn", "ayl-Latn-LY", "apc-Latn-LB", "shu-Latn-TD"])
+def test_a_script_no_spec_reads_never_picks_a_private_use_lect(tag):
+    assert resolve(tag) == tag
+
+
+# A Latin-script lect does not read Arabic script, so the tag reads the
+# macrolanguage ``ar``, not a private-use or regional lect of it.
+@pytest.mark.parametrize("tag", ["pga-Arab-SA", "acy-Arab-TR"])
+def test_a_latin_only_language_in_arabic_script_reads_the_macrolanguage(tag):
+    assert resolve(tag) == "ar"
+
+
+@pytest.mark.parametrize("tag", ["en-GB.sources", "fr-FR.sources", "en-GB.foo"])
+def test_a_name_that_is_not_a_language_tag_is_not_salvaged(tag):
+    assert not resolves_exactly(tag)
