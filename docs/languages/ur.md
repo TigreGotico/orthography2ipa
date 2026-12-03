@@ -174,7 +174,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 195 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 189 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -224,104 +224,52 @@ The spec applies 195 allophone rules after the letters are read. The change colu
 | `HI_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], not word-initially, word-finally | - | Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, word-finally | - | Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], not word-initially, word-finally | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_b` | /bə/ → [bə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_dʒ` | /dʒə/ → [dʒə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_dʒɲ` | /dʒɲə/ → [dʒɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_dʒʱ` | /dʒʱə/ → [dʒʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_d̪` | /d̪ə/ → [d̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_f` | /fə/ → [fə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_j` | /jə/ → [jə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_k` | /kə/ → [kə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_kʃ` | /kʃə/ → [kʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_kʰ` | /kʰə/ → [kʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_l` | /lə/ → [lə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_m` | /mə/ → [mə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_n` | /nə/ → [nə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_p` | /pə/ → [pə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_pʰ` | /pʰə/ → [pʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_q` | /qə/ → [qə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_s` | /sə/ → [sə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_tʃ` | /tʃə/ → [tʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_tʃʰ` | /tʃʰə/ → [tʃʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_t̪` | /t̪ə/ → [t̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_x` | /xə/ → [xə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_z` | /zə/ → [zə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ŋ` | /ŋə/ → [ŋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɖ` | /ɖə/ → [ɖə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɖʱ` | /ɖʱə/ → [ɖʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɡ` | /ɡə/ → [ɡə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɡj` | /ɡjə/ → [ɡjə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɡʱ` | /ɡʱə/ → [ɡʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɣ` | /ɣə/ → [ɣə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɦ` | /ɦə/ → [ɦə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɲ` | /ɲə/ → [ɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɳ` | /ɳə/ → [ɳə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɽ` | /ɽə/ → [ɽə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɽʱ` | /ɽʱə/ → [ɽʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɾ` | /ɾə/ → [ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ɾɪ` | /ɾɪə/ → [ɾɪə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʂ` | /ʂə/ → [ʂə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʃ` | /ʃə/ → [ʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʃɾ` | /ʃɾə/ → [ʃɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʈ` | /ʈə/ → [ʈə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʈʰ` | /ʈʰə/ → [ʈʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_NOVOWEL_ʋ` | /ʋə/ → [ʋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_b` | /bə/ → [bə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_dʒ` | /dʒə/ → [dʒə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_dʒɲ` | /dʒɲə/ → [dʒɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_dʒʱ` | /dʒʱə/ → [dʒʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_d̪` | /d̪ə/ → [d̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_f` | /fə/ → [fə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_j` | /jə/ → [jə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_k` | /kə/ → [kə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_kʃ` | /kʃə/ → [kʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_kʰ` | /kʰə/ → [kʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_l` | /lə/ → [lə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_m` | /mə/ → [mə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_n` | /nə/ → [nə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_p` | /pə/ → [pə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_pʰ` | /pʰə/ → [pʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_q` | /qə/ → [qə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_s` | /sə/ → [sə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_tʃ` | /tʃə/ → [tʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_tʃʰ` | /tʃʰə/ → [tʃʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_t̪` | /t̪ə/ → [t̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_x` | /xə/ → [xə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_z` | /zə/ → [zə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ŋ` | /ŋə/ → [ŋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɖ` | /ɖə/ → [ɖə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɖʱ` | /ɖʱə/ → [ɖʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɡ` | /ɡə/ → [ɡə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɡj` | /ɡjə/ → [ɡjə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɡʱ` | /ɡʱə/ → [ɡʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɣ` | /ɣə/ → [ɣə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɦ` | /ɦə/ → [ɦə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɲ` | /ɲə/ → [ɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɳ` | /ɳə/ → [ɳə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɽ` | /ɽə/ → [ɽə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɽʱ` | /ɽʱə/ → [ɽʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɾ` | /ɾə/ → [ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ɾɪ` | /ɾɪə/ → [ɾɪə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʂ` | /ʂə/ → [ʂə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʃ` | /ʃə/ → [ʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʃɾ` | /ʃɾə/ → [ʃɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʈ` | /ʈə/ → [ʈə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʈʰ` | /ʈʰə/ → [ʈʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER3_ʋ` | /ʋə/ → [ʋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_ɾɡm` | /ɡə/ → [ɡə], after [ɾ], before [m] | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_lɡm` | /ɡə/ → [ɡə], after [l], before [m] | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_d̪ɾk` | /ɾə/ → [ɾə], after [d̪], before [k] | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_d̪ɾt̪` | /ɾə/ → [ɾə], after [d̪], before [t̪] | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_ɾʋʈ` | /ʋə/ → [ʋə], after [ɾ], before [ʈ] | - | Narasimhan, Sproat & Kiraz 2004 |
-| `HI_SCHWA_CLUSTER_ɾkʈ` | /kə/ → [kə], after [ɾ], before [ʈ] | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_b` | /bə/ → [bə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_dʒ` | /dʒə/ → [dʒə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_dʒɲ` | /dʒɲə/ → [dʒɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_dʒʱ` | /dʒʱə/ → [dʒʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_d̪` | /d̪ə/ → [d̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_f` | /fə/ → [fə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_j` | /jə/ → [jə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_k` | /kə/ → [kə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_kʃ` | /kʃə/ → [kʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_kʰ` | /kʰə/ → [kʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_l` | /lə/ → [lə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_m` | /mə/ → [mə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_n` | /nə/ → [nə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_p` | /pə/ → [pə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_pʰ` | /pʰə/ → [pʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_q` | /qə/ → [qə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_s` | /sə/ → [sə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_tʃ` | /tʃə/ → [tʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_tʃʰ` | /tʃʰə/ → [tʃʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_t̪` | /t̪ə/ → [t̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_x` | /xə/ → [xə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_z` | /zə/ → [zə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ŋ` | /ŋə/ → [ŋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɖ` | /ɖə/ → [ɖə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɖʱ` | /ɖʱə/ → [ɖʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɡ` | /ɡə/ → [ɡə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɡj` | /ɡjə/ → [ɡjə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɡʱ` | /ɡʱə/ → [ɡʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɣ` | /ɣə/ → [ɣə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɦ` | /ɦə/ → [ɦə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɲ` | /ɲə/ → [ɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɳ` | /ɳə/ → [ɳə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɽ` | /ɽə/ → [ɽə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɽʱ` | /ɽʱə/ → [ɽʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɾ` | /ɾə/ → [ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ɾɪ` | /ɾɪə/ → [ɾɪə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʂ` | /ʂə/ → [ʂə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʃ` | /ʃə/ → [ʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʃɾ` | /ʃɾə/ → [ʃɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʈ` | /ʈə/ → [ʈə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʈʰ` | /ʈʰə/ → [ʈʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
+| `HI_SCHWA_KEEP_ʋ` | /ʋə/ → [ʋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1986 |
 | `HI_SCHWA_MEDIAL_b` | /bə/ → [b], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004, Ohala 1983, Ohala 1986 |
 | `HI_SCHWA_MEDIAL_bʱ` | /bʱə/ → [bʱ], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_MEDIAL_dʒ` | /dʒə/ → [dʒ], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
@@ -368,6 +316,52 @@ The spec applies 195 allophone rules after the letters are read. The change colu
 | `HI_SCHWA_MEDIAL_ʈ` | /ʈə/ → [ʈ], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_MEDIAL_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_MEDIAL_ʋ` | /ʋə/ → [ʋ], not word-initially, before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_b` | /bə/ → [b], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | - |
+| `HI_SCHWA_MEDIAL_RETAINED_bʱ` | /bʱə/ → [bʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒ` | /dʒə/ → [dʒ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒɲ` | /dʒɲə/ → [dʒɲ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒʱ` | /dʒʱə/ → [dʒʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_d̪` | /d̪ə/ → [d̪], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_d̪ʱ` | /d̪ʱə/ → [d̪ʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_f` | /fə/ → [f], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_j` | /jə/ → [j], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_k` | /kə/ → [k], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_kʃ` | /kʃə/ → [kʃ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_kʰ` | /kʰə/ → [kʰ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_l` | /lə/ → [l], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_m` | /mə/ → [m], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_n` | /nə/ → [n], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_p` | /pə/ → [p], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_pʰ` | /pʰə/ → [pʰ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_q` | /qə/ → [q], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_s` | /sə/ → [s], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_tʃ` | /tʃə/ → [tʃ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_tʃʰ` | /tʃʰə/ → [tʃʰ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪` | /t̪ə/ → [t̪], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪ɾ` | /t̪ɾə/ → [t̪ɾ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪ʰ` | /t̪ʰə/ → [t̪ʰ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_x` | /xə/ → [x], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_z` | /zə/ → [z], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ŋ` | /ŋə/ → [ŋ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɖ` | /ɖə/ → [ɖ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɖʱ` | /ɖʱə/ → [ɖʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡ` | /ɡə/ → [ɡ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡj` | /ɡjə/ → [ɡj], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡʱ` | /ɡʱə/ → [ɡʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɣ` | /ɣə/ → [ɣ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɦ` | /ɦə/ → [ɦ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɲ` | /ɲə/ → [ɲ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɳ` | /ɳə/ → [ɳ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɽ` | /ɽə/ → [ɽ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɽʱ` | /ɽʱə/ → [ɽʱ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɾ` | /ɾə/ → [ɾ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɾɪ` | /ɾɪə/ → [ɾɪ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʂ` | /ʂə/ → [ʂ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʃ` | /ʃə/ → [ʃ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʃɾ` | /ʃɾə/ → [ʃɾ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʈ` | /ʈə/ → [ʈ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʋ` | /ʋə/ → [ʋ], not word-initially, before [bə] [bʱə] [dʒə] [dʒɲə] [dʒʱə] [d̪ə] [d̪ʱə] [fə] and 38 more, with more context in the spec | - | Narasimhan, Sproat & Kiraz 2004 |
 | `UR_CARRIER_DROP_BEFORE_MATER` | /ə/ → ∅, word-initially, spelled ⟨ا⟩ ⟨ع⟩, before ⟨ا⟩ ⟨آ⟩ ⟨ی⟩ ⟨و⟩ | ⟨ایک›⟩ [eːk] | - |
 | `UR_MATER_NUCLEUS_AFTER_DROPPED_CARRIER` | /j/ → [eː], spelled ⟨ی⟩, after ⟨ا⟩, with more context in the spec | - | - |
 | `UR_WAW_NUCLEUS_AFTER_DROPPED_CARRIER` | /ʋ/ → [ɔː], spelled ⟨و⟩, after ⟨ا⟩, with more context in the spec | - | - |
