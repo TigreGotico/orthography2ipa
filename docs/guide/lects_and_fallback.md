@@ -8,7 +8,7 @@ verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_examples.py -k lects_a
 see: `docs/reference/registry.md`, `docs/specs/quality_tiers.md`
 -->
 
-A language code names one spec. A regional or local variety (a lect) has its own spec, whose code adds a region or a `-x-` private-use name, such as `pt-BR` or `pt-PT-x-algarve`. When no spec has the exact code, the registry picks the nearest spec and tells you. This page shows eight tags and what each one gives, then explains the order of the lookup.
+A language code names one spec. A regional or local variety (a lect) has its own spec, whose code adds a region or a `-x-` private-use name, such as `pt-BR` or `pt-PT-x-algarve`. When no spec has the exact code, the registry picks the nearest spec without a warning, and `resolves_exactly(code)` tells you that it guessed. Only an unknown private-use name gives a warning (`UnknownVariantWarning`). This page shows eight tags and what each one gives, then explains the order of the lookup.
 
 ## Eight tags, eight results
 
@@ -43,7 +43,7 @@ Read the rows one at a time:
 - `pt-BR` has a spec with that exact code. Nothing is guessed.
 - `en-GB.sources` is not a valid BCP 47 tag. The registry does not clean it, so the nearest-code step finds `en-GB`.
 - `ar-Latn-FR` names a Latin transliteration of Arabic with a region that no spec has. The nearest spec in Latin script is `ar-Latn-x-buckwalt`.
-- `pga-Arab-SA` names Sudanese Arabic in Arabic script. The `pga` spec reads Latin script, so the registry goes up to the macrolanguage `ar`.
+- `pga-Arab-SA` names Juba Arabic in Arabic script. The `pga` spec reads Latin script, so the registry goes up to the macrolanguage `ar`.
 - `dhd-Arab` names Dhundari in Arabic script. `dhd` is a member of the macrolanguage `mwr`, and `mve` is the nearest spec that reads Arabic script. That spec is a `stub`.
 - `hr-Cyrl` names Croatian in Cyrillic script. The `hr` spec reads Latin script, and the language distance data puts Croatian and Serbian too far apart to guess. The code stays as it is, and `get` raises `KeyError`.
 - `mwr` and `aaa` have exact specs, but both are stubs with no grapheme table. An exact match says nothing about quality.
@@ -91,7 +91,7 @@ flowchart TD
 1. The alias table, then an exact spec code. The table holds ISO 639-3 codes and private-use tags.
 2. The same code without regard to case, then the standardized form of a valid tag.
 3. The tag with its script subtag dropped, when the dropped script is the likely script of the rest of the tag. So `apc-Arab-SY` gives `apc-SY`.
-4. For a bare language code, the spec of its default region. So `pt` gives `pt-PT`.
+4. For a bare language code, the spec of its default region, so `pt` gives `pt-PT`. A region table gives a curated default (`ar-SA` gives `ars-SA`), and for French a region tag reads the default region (`fr-SN` gives `fr-FR`). These count as exact: they run before the `strict` cut, so `get(code, strict=True)` accepts them.
 5. The nearest spec among the codes of the tag's own language, with script and region taken into account. So `en-NZ` gives `en-GB`.
 6. A spec of the same language that reads the requested script.
 7. A spec of the macrolanguage that holds the requested language.
@@ -138,10 +138,10 @@ pt-PT
 
 ## Junk names
 
-A name that is not a language tag at all has no nearest spec. `resolve` returns it unchanged, and `get` and `G2P` raise `KeyError`:
+A name that is not a valid language tag can still resolve. `en-GB.sources` is not a valid tag, the registry does not clean it, and the nearest-code step still finds `en-GB`. A name with no near spec comes back unchanged, and `get` and `G2P` raise `KeyError`:
 
 ```python
-for junk in ["zzzz", "not a tag", ""]:
+for junk in ["en-GB.sources", "zzzz", "not a tag", ""]:
     print(repr(junk), o2i.resolve(junk), o2i.resolves_exactly(junk))
     try:
         o2i.G2P(junk)
@@ -150,12 +150,25 @@ for junk in ["zzzz", "not a tag", ""]:
 ```
 
 ```text
+'en-GB.sources' en-GB False
 'zzzz' zzzz False
   KeyError
 'not a tag' not a tag False
   KeyError
 ''  False
   KeyError
+```
+
+The two region defaults of step 4 resolve exactly, and `strict=True` accepts them:
+
+```python
+for code in ["ar-SA", "fr-SN"]:
+    print(code, o2i.resolve(code), o2i.resolves_exactly(code), o2i.get(code, strict=True).code)
+```
+
+```text
+ar-SA ars-SA True ars-SA
+fr-SN fr-FR True fr-FR
 ```
 
 ## Pick a lect

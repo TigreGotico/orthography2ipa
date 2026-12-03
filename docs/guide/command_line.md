@@ -15,11 +15,11 @@ $ orthography2ipa transcribe pt-PT "olá mundo"
 /ɔˈla ˈmũdu/
 ```
 
-The command prints the IPA between slashes. Every subcommand except `syllables` takes `--json` for output that a program can read. [cli.md](../reference/cli.md) holds the exact `--help` text of each subcommand. This page gives one run of each. The version in these runs is `7.144.11a3`:
+The command prints the IPA between slashes. Every subcommand except `syllables` takes `--json` for output that a program can read. [cli.md](../reference/cli.md) holds the exact `--help` text of each subcommand. This page gives one run of each., and its output shape is `orthography2ipa <version>`:
 
 ```text
 $ orthography2ipa --version
-orthography2ipa 7.144.11a3
+orthography2ipa <version>
 ```
 
 ## transcribe
@@ -113,7 +113,7 @@ ca.rro pa.sso
 
 ## list
 
-`list` prints one registered code on each line. `--json` prints the same codes as a JSON list. `--families` groups the codes by language family, and `--family NAME` keeps one family. The list has 7,405 codes, and the first three are:
+`list` prints one registered code on each line. `--json` prints the same codes as a JSON list. `--families` groups the codes by language family, and `--family NAME` keeps one family. The list has about 7,400 codes, and the first three are:
 
 ```text
 $ orthography2ipa list | head -3
@@ -179,10 +179,10 @@ European Portuguese (pt-PT) ↔ Brazilian Portuguese (pt-BR)
 $ orthography2ipa validate pt-PT
 1 valid, 0 invalid (1 specs checked)
 $ orthography2ipa validate
-7680 valid, 0 invalid (7680 specs checked)
+<N> valid, 0 invalid (<N> specs checked)
 ```
 
-The second count is higher than the length of `list` because the check also covers the clade nodes of the classification. `--json` prints the report as `ok`, `failures`, `passed` and `failed`.
+`<N>` is a count of specs. It is higher than the length of `list` because the check also covers the clade nodes of the classification. `--json` prints the report as `ok`, `failures`, `passed` and `failed`.
 
 ---
 [← Compile a spec and run the IR in Python and in Lua](run_ir_in_lua.md) · [Home](../index.md) · [Lexicons and forced pronunciations →](lexicon.md)

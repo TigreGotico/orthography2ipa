@@ -38,7 +38,7 @@ $ python run.py
 ɔˈla ˈmũdu
 ```
 
-The script also writes the IR document (239,562 bytes for `pt-PT`) and one input line. The Lua interpreter reads text as decimal code points, one text for each line.
+The script also writes the IR document (about 240,000 bytes for `pt-PT`) and one input line. The Lua interpreter reads text as decimal code points, one text for each line.
 
 ## Step 2: run the IR in Lua
 
@@ -96,7 +96,7 @@ obrigado   python=ɔbɾiˈɡadu lua=ɔbɾiˈɡadu same=True
 
 ## Step 4: run the conformance records
 
-The conformance records in `tests/conformance/ir-v1/` hold one file for each language and 201 or fewer texts in each file. The Lua tool checks every record against the expected IPA:
+The conformance records in `tests/conformance/ir-v1/` hold one file for each language and about 200 texts in each file. The Lua tool checks every record against the expected IPA. The counts in the last line change when a spec changes:
 
 ```text
 $ luajit scripts/ir_lua_conformance.lua tests/conformance/ir-v1/*.jsonl
