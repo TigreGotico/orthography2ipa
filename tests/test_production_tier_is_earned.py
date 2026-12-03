@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import sys
+import warnings
 
 import pytest
 
@@ -21,7 +22,11 @@ from benchmark import CORRECTED_DATASETS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).parent.parent
 MIN_N = 500
-PER_CEILING = 0.25
+DEEP_PER_CEILING = 0.25
+SHALLOW_PER_CEILING = 0.15
+# The shallow orthographies that docs/specs/quality_tiers.md lists in
+# "The PER threshold". Every other spec gets the deep ceiling.
+SHALLOW_CODES = frozenset({"es-ES", "fi", "eo"})
 CERTIFYING_TIERS = frozenset({"expert-human", "lexicon-derived"})
 
 RESULTS = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
@@ -36,10 +41,16 @@ _resolved = {}
 def _spec_code(tag):
     if tag not in _resolved:
         try:
-            _resolved[tag] = get(tag).code
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                _resolved[tag] = get(tag).code
         except Exception:
             _resolved[tag] = None
     return _resolved[tag]
+
+
+def per_ceiling(code):
+    return SHALLOW_PER_CEILING if code in SHALLOW_CODES else DEEP_PER_CEILING
 
 
 def certifying_rows(code, rows=RESULTS):
@@ -50,11 +61,11 @@ def certifying_rows(code, rows=RESULTS):
         and r.get("provenance") in CERTIFYING_TIERS
         and r["dataset"] not in CORRECTED_DATASETS
         and r["n"] >= MIN_N
-        and r["per"] <= PER_CEILING
+        and r["per"] <= per_ceiling(code)
     ]
 
 
-def _row(dataset, provenance, n, per, lang="eo"):
+def _row(dataset, provenance, n, per, lang="pt-PT"):
     return {"lang": lang, "dataset": dataset, "provenance": provenance, "n": n, "per": per}
 
 
@@ -72,12 +83,28 @@ def _row(dataset, provenance, n, per, lang="eo"):
 ])
 def test_rule_on_literal_rows(provenance, n, per, certifies):
     rows = [_row("some_gold", provenance, n, per)]
-    assert bool(certifying_rows("eo", rows)) is certifies
+    assert bool(certifying_rows("pt-PT", rows)) is certifies
+
+
+@pytest.mark.parametrize("code,per,certifies", [
+    ("fi", 0.15, True),
+    ("fi", 0.1501, False),
+    ("es-ES", 0.15, True),
+    ("es-ES", 0.1501, False),
+    ("eo", 0.1501, False),
+    ("eo", 0.15, True),
+    ("pt-BR", 0.1501, True),
+    ("pt-BR", 0.25, True),
+    ("pt-BR", 0.2501, False),
+])
+def test_ceiling_depends_on_orthography_depth(code, per, certifies):
+    rows = [_row("some_gold", "lexicon-derived", 1000, per, lang=code)]
+    assert bool(certifying_rows(code, rows)) is certifies
 
 
 def test_overlay_row_never_certifies():
     rows = [_row("portuguese_unified_corrected", "lexicon-derived", 9000, 0.1)]
-    assert certifying_rows("eo", rows) == []
+    assert certifying_rows("pt-PT", rows) == []
 
 
 def test_production_specs_checked():
@@ -93,4 +120,16 @@ def test_production_tier_is_earned(code):
             for r in RESULTS if r["lang"] == code or _spec_code(r["lang"]) == code]
     assert rows, (
         f"{code} is production but no row on an expert-human or lexicon-derived "
-        f"gold has n >= {MIN_N} and PER <= {PER_CEILING}. Rows: {seen}")
+        f"gold has n >= {MIN_N} and PER <= {per_ceiling(code)}. Rows: {seen}")
+
+
+@pytest.mark.parametrize("board", ["results.json", "results_ci_sample.json"])
+def test_board_quality_tier_equals_spec_quality(board):
+    rows = json.loads((ROOT / "benchmarks" / board).read_text(encoding="utf-8"))
+    stale = []
+    for r in rows:
+        code = _spec_code(r["lang"])
+        want = get(code).quality.value if code else None
+        if r["quality_tier"] != want:
+            stale.append((r["lang"], r["dataset"], r["quality_tier"], want))
+    assert stale == []
