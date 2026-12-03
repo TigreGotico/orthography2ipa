@@ -6,8 +6,9 @@ conventions: a stress mark is added, [ʀ] and [ɐ̯] are [ʁ], [g] is [ɡ], [χ]
 [x], [ʦ] is [ts], and a syllabic [n̩] or [l̩] is [ən] or [əl]. DWDS [ɐ̯] stays
 [ɐ̯]. Final devoicing and r-vocalisation are the stated rules of the Wuppertal
 handout (PDF p. 2); ⟨chs⟩ and ⟨v⟩ rest on
-the DWDS examples and a count over the cached wikipron gold (see the rule
-notes in de-DE.json).
+the DWDS examples, the word lists of the Amtliches Regelwerk 2018 (printed
+p. 29-30, § 27, 29, 30, 31) and a count over the cached wikipron gold (see the
+rule notes in de-DE.json).
 """
 import pytest
 
@@ -73,6 +74,17 @@ def test_chs_is_ks_in_the_cited_words(word, ipa):
     assert _t(word) == ipa
 
 
+@pytest.mark.parametrize(
+    "word",
+    ["Achse", "Achsel", "Büchse", "Dachs", "drechseln", "Echse", "Flachs",
+     "Luchs", "Ochse", "sechs", "Weichsel", "wichsen"],
+)
+def test_regelwerk_chs_stems_are_ks(word):
+    """Regelwerk 2018, printed p. 30, § 31 word list."""
+    assert "ks" in _t(word)
+    assert "ç" not in _t(word)
+
+
 def test_chs_exceptions_leave_inflected_stem_alone():
     """wach + st has a morpheme boundary; the entries match whole words."""
     assert "ks" not in _t("wachst")
@@ -80,7 +92,7 @@ def test_chs_exceptions_leave_inflected_stem_alone():
 
 @pytest.mark.parametrize(
     "word, ipa",
-    [("Vater", "ˈfaːtɐ"), ("Vogel", "ˈfoːɡəl"), ("vier", "ˈfiːɐ̯"),
+    [("Vater", "ˈfaːtɐ"), ("Vogel", "ˈfoːɡəl"), ("vier", "ˈfiːɐ̯"), ("vor", "ˈfoːɐ̯"),
      ("Volk", "ˈfɔlk"), ("voll", "ˈfɔl")],
 )
 def test_native_initial_v_is_f(word, ipa):
@@ -99,6 +111,42 @@ def test_ver_prefix_is_f_and_vocalised():
     outside this test. The prefix ver- keeps [ɛ] and takes [ɐ̯], not [fɐ]."""
     assert _t("Verein").startswith("ˈfɛɐ̯")
     assert _t("verstehen").startswith("ˈfɛɐ̯")
+
+
+@pytest.mark.parametrize(
+    "word, start",
+    [("Stelle", "ˈʃt"), ("Stunde", "ˈʃt"), ("spielen", "ˈʃp"),
+     ("starren", "ˈʃt"), ("Stadt", "ˈʃt"), ("Sport", "ˈʃp")],
+)
+def test_word_initial_st_sp_are_esh(word, start):
+    """Regelwerk 2018, printed p. 29, § 27: [ʃ] at the start of the stem before
+    [p] or [t] is written s (spielen, starren, Stelle, Stunde)."""
+    assert _t(word).startswith(start)
+
+
+@pytest.mark.parametrize(
+    "word, part",
+    [("Perspektive", "ˈpɛʁsp"), ("Konstruktion", "nstʁ")],
+)
+def test_loan_internal_sp_st_stay_s(word, part):
+    """Duden Aussprachewörterbuch, printed p. 73: Perspektive
+    [pɛrspɛkˈtiːvə], Konstruktion [kɔnstrʊkˈtsi̯oːn]."""
+    assert part in _t(word)
+
+
+@pytest.mark.parametrize(
+    "word", ["Stuhl", "Zahl", "sehr", "froh", "Vieh", "sieht", "ziehst", "Kuh"]
+)
+def test_dehnungs_h_before_consonant_or_at_the_end_is_silent(word):
+    """Duden Aussprachewörterbuch, printed p. 11: ⟨h⟩ inside a word has no
+    sound of its own (Stuhl [ˈʃtuːl]); DWDS Vieh [fiː]."""
+    assert "h" not in _t(word)
+
+
+@pytest.mark.parametrize("word", ["Gehalt", "behalten", "Uhu"])
+def test_h_at_a_morpheme_start_keeps_its_sound(word):
+    """The h begins a stem or a syllable after a prefix, so it is sounded."""
+    assert "h" in _t(word)
 
 
 @pytest.mark.parametrize(
@@ -127,8 +175,21 @@ def test_r_after_short_vowel_stays_r(word, ipa):
     assert _t(word) == ipa
 
 
-@pytest.mark.parametrize("word", ["Vase", "Klavier", "November"])
+@pytest.mark.parametrize(
+    "word",
+    ["Veilchen", "Vettel", "Vetter", "viel", "vielleicht", "Vlies", "Vogt",
+     "von", "vor", "vorn", "Frevel"],
+)
+def test_regelwerk_listed_native_words_have_f(word):
+    """Amtliches Regelwerk 2018, printed p. 30, § 29 word list."""
+    assert "v" not in _t(word)
+    assert "f" in _t(word)
+
+
+@pytest.mark.parametrize("word", ["Vase", "Klavier", "November", "privat"])
 def test_loan_v_stays_v(word):
+    """Regelwerk § 30: ⟨v⟩ is [v] in loans (privat, Vase). The default stays
+    [v]; only ver- and the listed words are [f]."""
     assert "f" not in _t(word)
     assert "v" in _t(word)
 
@@ -153,13 +214,13 @@ def test_xfail_mond_obst_vowel_length(word, ipa):
 # The cases below come from the ipadict gold (word list of ipadict_de.txt).
 # No rule source is saved yet; each issue names the pending work.
 @pytest.mark.xfail(strict=True, reason="stem-initial st and sp after a prefix, issue 2983")
-@pytest.mark.parametrize("word, cluster", [("anspringe", "ʃp"), ("aufstauet", "ʃt")])
+@pytest.mark.parametrize("word, cluster", [("anspringe", "ʃp"), ("aufstauet", "ʃt"), ("verspotten", "ʃp")])
 def test_xfail_stem_initial_st_sp(word, cluster):
     assert cluster in _t(word)
 
 
 @pytest.mark.xfail(strict=True, reason="silent Dehnungs-h, issue 2984")
-@pytest.mark.parametrize("word", ["Vieh", "ausliehest"])
+@pytest.mark.parametrize("word", ["ausliehest", "gehen", "sehen"])
 def test_xfail_silent_dehnungs_h(word):
     assert "h" not in _t(word)
 

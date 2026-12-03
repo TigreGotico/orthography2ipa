@@ -362,7 +362,7 @@
       "notes": "French adstrate: courtly vocabulary (Abenteuer, Turnier); 17th-18th c. prestige influence"
     }
   ],
-  "notes": "Standard German (Hochdeutsch / Bühnendeutsch). AUSLAUTVERHÄRTUNG: obstruents devoiced word-finally (b→p, d→t, g→k, v→f); the engine only computes WORD_FINAL position (no medial-coda syllabification), so devoicing before a following consonant inside a word, e.g. 'Abschied', is a known engine-limit exception, not a spec gap. SP/ST: [ʃp]/[ʃt] word-initially, [sp]/[st] elsewhere. CH (ich-Laut/ach-Laut): [x] after back vowels a/o/u (and the au/eu-initial diphthong graphemes, whose first letter is a/e), [ç] after front vowels e/i, after consonants, and word-initially before front vowels. The GraphemePosition enum only encodes AFTER_A/E/I/O/U for single-letter vowel graphemes, so ⟨ch⟩ after the umlauts ä/ö/ü or the diphthongs eu/äu falls back to the generic after_vowel bucket, which defaults to the more frequent ich-Laut [ç] — a known engine-limit exception. Glottal stop insertion before vowel-initial syllables (Kohler 1990; Wikipedia German phonology) is attested but not phonemic and frequently absent even in careful speech outside northern varieties, and is not encoded in wikipron-style gold transcriptions used for benchmarking, so it is deliberately not inserted to avoid a spurious PER regression. Vowel length follows the orthographic single/double-consonant and Dehnungs-h/doubled-vowel/⟨ie⟩ conventions described in Wikipedia's German orthography article, consistent with Wiese (1996) and Hall (2003). Sources: Wiese (1996), Hall (2003), Mangold (2005), Wikipedia German phonology, Wikipedia German orthography. Dehnungs-h: a silent ⟨h⟩ after a vowel marks it long (Wiese 1996, ch. 3; the standard orthographic length device): Bahn [baːn], Sohn [zoːn], Uhr [uːɐ̯], ihn [iːn], fährt [fɛːɐ̯t]. Declared as positional vowel+h multigraphs: silent-lengthening before a consonant or word-finally (Bahn, Sohn, Uhr, fährt), but the h is a REAL onset consonant when a vowel follows — loanwords (Ahorn, Uhu, Alkohol) and her-/hin- morpheme boundaries (daher, woher, dahin) — so the before_vowel branch keeps [Vːh]. Syllable-initial ⟨h⟩ (Haus, hinter) is untouched. word_exceptions carry the two closed initial-stress sets the suffix rules would wrongly catch (Wiese 1996 ch. 8; Duden): the native -sal nominalizer (Schicksal, Trübsal...) and the grammatical -tiv terms (Genitiv, Dativ...); genuine -iv/-al loanwords (Motiv, Kanal) keep suffix-final stress.",
+  "notes": "Standard German (Hochdeutsch / Bühnendeutsch). AUSLAUTVERHÄRTUNG: obstruents devoiced word-finally (b→p, d→t, g→k, v→f) by the positional table, and ⟨b d g⟩ before a voiceless obstruent letter by the DE_CODA_DEVOICE_* rules (Abschied, Obst, Handtuch); a boundary before a sonorant (Handlung) is not covered because the engine has no medial syllabification. WORD EXCEPTIONS: the native words with initial [f] written v (Amtliches Regelwerk 2018, printed p. 30, § 29: Vater, Veilchen, Vettel, Vetter, Vieh, viel, vielleicht, vier, Vlies, Vogel, Vogt, Volk, voll, von, vor, vorn) and the stems with ⟨chs⟩ for [ks] (§ 31: Achse, Achsel, Büchse, Dachs, drechseln, Echse, Flachs, Fuchs, Lachs, Luchs, Ochse, sechs, Wachs, wachsen, Wechsel, Weichsel, wichsen); DWDS gives the same [f] and [ks] for the words it lists. The default for ⟨v⟩ stays [v] (§ 30). R-VOCALISATION: unstressed ⟨er⟩ is [ɐ] and ⟨r⟩ after a long vowel in the coda is [ɐ̯] (Duden Aussprachewörterbuch 8th ed. 2023, printed p. 69; DWDS Uhr, vier); short vowel + ⟨r⟩ stays [ʁ]. SP/ST: [ʃp]/[ʃt] word-initially, [sp]/[st] elsewhere. CH (ich-Laut/ach-Laut): [x] after back vowels a/o/u (and the au/eu-initial diphthong graphemes, whose first letter is a/e), [ç] after front vowels e/i, after consonants, and word-initially before front vowels. The GraphemePosition enum only encodes AFTER_A/E/I/O/U for single-letter vowel graphemes, so ⟨ch⟩ after the umlauts ä/ö/ü or the diphthongs eu/äu falls back to the generic after_vowel bucket, which defaults to the more frequent ich-Laut [ç] — a known engine-limit exception. Glottal stop insertion before vowel-initial syllables (Kohler 1990; Wikipedia German phonology) is attested but not phonemic and frequently absent even in careful speech outside northern varieties, and is not encoded in wikipron-style gold transcriptions used for benchmarking, so it is deliberately not inserted to avoid a spurious PER regression. Vowel length follows the orthographic single/double-consonant and Dehnungs-h/doubled-vowel/⟨ie⟩ conventions described in Wikipedia's German orthography article, consistent with Wiese (1996) and Hall (2003). Sources: Wiese (1996), Hall (2003), Mangold (2005), Wikipedia German phonology, Wikipedia German orthography. Dehnungs-h: a silent ⟨h⟩ after a vowel marks it long (Wiese 1996, ch. 3; the standard orthographic length device): Bahn [baːn], Sohn [zoːn], Uhr [uːɐ̯], ihn [iːn], fährt [fɛːɐ̯t]. Declared as positional vowel+h multigraphs: silent-lengthening before a consonant or word-finally (Bahn, Sohn, Uhr, fährt), but the h is a REAL onset consonant when a vowel follows — loanwords (Ahorn, Uhu, Alkohol) and her-/hin- morpheme boundaries (daher, woher, dahin) — so the before_vowel branch keeps [Vːh]. Syllable-initial ⟨h⟩ (Haus, hinter) is untouched. word_exceptions carry the two closed initial-stress sets the suffix rules would wrongly catch (Wiese 1996 ch. 8; Duden): the native -sal nominalizer (Schicksal, Trübsal...) and the grammatical -tiv terms (Genitiv, Dativ...); genuine -iv/-al loanwords (Motiv, Kanal) keep suffix-final stress.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -655,6 +655,36 @@
   },
   "allophone_rules": [
     {
+      "id": "DE_SILENT_H_AFTER_IE_FINAL",
+      "phonemes": [
+        "h"
+      ],
+      "surface": "",
+      "word_final": true,
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "grapheme": [
+        "h"
+      ],
+      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary)."
+    },
+    {
+      "id": "DE_SILENT_H_AFTER_IE_CODA",
+      "phonemes": [
+        "h"
+      ],
+      "surface": "",
+      "followed_by": "consonant",
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "grapheme": [
+        "h"
+      ],
+      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary)."
+    },
+    {
       "id": "DE_UNSTRESSED_ER_BEFORE_CONSONANT",
       "phonemes": [
         "ɛʁ"
@@ -702,7 +732,7 @@
       "grapheme": [
         "r"
       ],
-      "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]), so short vowel + ⟨r⟩ is unchanged."
+      "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]) and the Duden Aussprachewörterbuch (8th ed., printed p. 69, saved as duden_aussprachewoerterbuch_8aufl2023_leseprobe.pdf and duden_aussprachewb_8aufl_leseprobe_p69_r_Berg.png) prints [r] after a short vowel (Herz [hɛrts], Herd [hɛrt]) and [ɐ̯] after a long vowel (sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]), so short vowel + ⟨r⟩ is unchanged. The full vocalisation in the Wuppertal handout and the LMU slides is secondary."
     },
     {
       "id": "DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA",
@@ -724,7 +754,7 @@
       "grapheme": [
         "r"
       ],
-      "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg)."
+      "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg), and Duden printed p. 69 prints [r] (Herz, Berg, wirr)."
     },
     {
       "id": "DE_CODA_DEVOICE_B",
@@ -808,7 +838,7 @@
       "notes": "Coda devoicing of ⟨g⟩ before a voiceless obstruent letter, [ɡ] to [k]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda: DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that never begin an onset cluster after a stop are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered."
     },
     {
-      "id": "DE_NATIVE_V_ER",
+      "id": "DE_VER_PREFIX_F",
       "phonemes": [
         "v"
       ],
@@ -820,75 +850,7 @@
       "grapheme": [
         "v"
       ],
-      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
-    },
-    {
-      "id": "DE_NATIVE_V_IE",
-      "phonemes": [
-        "v"
-      ],
-      "surface": "f",
-      "word_initial": true,
-      "followed_by_grapheme": [
-        "ie"
-      ],
-      "grapheme": [
-        "v"
-      ],
-      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
-    },
-    {
-      "id": "DE_NATIVE_V_OE",
-      "phonemes": [
-        "v"
-      ],
-      "surface": "f",
-      "word_initial": true,
-      "followed_by_grapheme": [
-        "ö"
-      ],
-      "grapheme": [
-        "v"
-      ],
-      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
-    },
-    {
-      "id": "DE_NATIVE_V_O",
-      "phonemes": [
-        "v"
-      ],
-      "surface": "f",
-      "word_initial": true,
-      "followed_by_grapheme": [
-        "o"
-      ],
-      "followed_by_phoneme_2": [
-        "ʁ",
-        "l",
-        "ɡ"
-      ],
-      "grapheme": [
-        "v"
-      ],
-      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
-    },
-    {
-      "id": "DE_NATIVE_V_A",
-      "phonemes": [
-        "v"
-      ],
-      "surface": "f",
-      "word_initial": true,
-      "followed_by_grapheme": [
-        "a"
-      ],
-      "followed_by_phoneme_2": [
-        "t"
-      ],
-      "grapheme": [
-        "v"
-      ],
-      "notes": "Native word-initial ⟨v⟩ is [f]: DWDS Vater [ˈfaːtɐ], Vogel [ˈfoːɡl̩], vier [fiːɐ̯], Volk [fɔlk], Vieh [fiː], voll [fɔl], Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_<word>.html in Papers/Languages/Germanic/German). No saved source states the rule; the environment is INFERRED from the DWDS entries and a count over the cached wikipron German gold (deu_latn_broad.tsv, 2833 distinct word-initial v entries: 2531 start with [f], 302 with [v]). Loans keep [v] (Vase, Klavier, November, Vene), so the rule names native stems and prefixes instead of flipping every initial ⟨v⟩: ver- 1619 [f] against 39 [v], vor- 336 against 2, vie- 279 against 24 (the [v] items are the Vietnam family), vol- 140 against 14 (Volt, Volumen, Volleyball), vog- 36 against 1, vat- 20 against 0, vö- 27 against 2."
+      "notes": "The prefix ver- is written with ⟨v⟩ for [f] (Amtliches Regelwerk 2018, printed p. 30, § 29: «Für den Laut [f] schreibt man v statt f in ver- (wie in verlaufen) sowie am Anfang einiger weiterer Wörter»; saved as Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2018.pdf, PDF p. 28). DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (dwds_Verein.html). The other native words with initial [f] are a closed list in word_exceptions; the default for ⟨v⟩ stays [v], because § 30 (printed p. 30) writes [v] as ⟨v⟩ in loans (privat, Vase). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct word-initial ver- entries): 1619 start with [f], 39 with [v] (Verb, Vers, Version, Veranda, Verona). Those loans are read wrong; § 30 E lists Vers as variable."
     },
     {
       "id": "DE_FINAL_IG_SPIRANT",
@@ -1162,6 +1124,35 @@
     }
   ],
   "word_exceptions": {
+    "frevel": "ˈfʁeːfəl",
+    "vater": "ˈfaːtɐ",
+    "veilchen": "ˈfaɪlçən",
+    "vettel": "ˈfɛtəl",
+    "vetter": "ˈfɛtɐ",
+    "vieh": "ˈfiː",
+    "viel": "ˈfiːl",
+    "vielleicht": "ˈfiːlaɪçt",
+    "vier": "ˈfiːɐ̯",
+    "vlies": "ˈfliːs",
+    "vogel": "ˈfoːɡəl",
+    "vogt": "ˈfɔkt",
+    "volk": "ˈfɔlk",
+    "voll": "ˈfɔl",
+    "von": "ˈfɔn",
+    "vor": "ˈfoːɐ̯",
+    "vorn": "ˈfɔʁn",
+    "achse": "ˈaksə",
+    "achsel": "ˈaksəl",
+    "büchse": "ˈbʏksə",
+    "dachs": "ˈdaks",
+    "drechseln": "ˈdʁɛksəln",
+    "echse": "ˈɛksə",
+    "flachs": "ˈflaks",
+    "luchs": "ˈlʊks",
+    "ochse": "ˈɔksə",
+    "sechs": "ˈzɛks",
+    "weichsel": "ˈvaɪksəl",
+    "wichsen": "ˈvɪksən",
     "fuchs": "ˈfʊks",
     "lachs": "ˈlaks",
     "wachs": "ˈvaks",
