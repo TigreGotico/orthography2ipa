@@ -131,7 +131,7 @@ Each German vowel letter has a short and a long value, and ⟨e⟩ also has schw
 | ö | [œ] / [øː] | short/long | `können` [kœnən] / `hören` [høːʁən] |
 | ü | [ʏ] / [yː] | short/long | `dünn` [dʏn] / `kühn` [kyːn] |
 
-The table gives two forms that the spec does not produce. The spec reads ⟨v⟩ as [v] and gives `ˈvɔl` for `voll`, where the table has [fɔl]. It gives `ˈmɛdçən` for `Mädchen`, with a short vowel before the letters ⟨dch⟩ and a voiced [d], where the table has [mɛːtçən].
+The table gives one form that the spec does not produce. The spec gives `ˈmɛtçən` for `Mädchen`, with a short vowel before the letters ⟨dch⟩, where the table has [mɛːtçən].
 
 The spec lists the short value first. The `DE_OPEN_SYLLABLE_*` allophone rules give the long value to a vowel in an open syllable, before one consonant and a vowel. The `DE_UNSTRESSED_TENSE_*` rules give the tense short value [i o u y] to an unstressed vowel before the stress and at the end of a word (Wiese 1996, ch. 2).
 
