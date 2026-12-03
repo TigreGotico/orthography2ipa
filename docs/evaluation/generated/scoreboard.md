@@ -229,10 +229,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | da | wikipron | 4331 | 0.3455 | - | - | 0.2917 | 0.2864 | 0.1697 | 0.1718 | [0.3386, 0.3524] | 0.1307 | research | crowd-scraped |
 | dar | northeuralex | 1056 | 0.0691 | - | - | 0.0670 | 0.0670 | 0.6449 | 0.6449 | [0.0626, 0.0757] | 0.6439 | research | lexicon-derived |
 | ddo | northeuralex | 871 | 0.1090 | - | - | 0.1090 | 0.1090 | 0.5649 | 0.5649 | [0.0990, 0.1190] | 0.5649 | research | lexicon-derived |
-| de | wikipron | 53010 | 0.2103 | - | - | 0.1567 | 0.1414 | 0.3150 | 0.3453 | [0.2089, 0.2117] | 0.2343 | research | crowd-scraped |
-| de-DE | ipa_childes | 24857 | 0.3948‡ | - | - | 0.2845 | 0.2632 | 0.1080 | 0.1251 | [0.3927, 0.3970] | 0.0513 | research | epitran-derived |
-| de-DE | ipadict | 777785 | 0.2303 | 0.6106 | - | 0.1862 | 0.1724 | 0.1886 | 0.2104 | [0.2300, 0.2307] | 0.1390 | research | crowd-scraped |
-| de-x-alemanni | wikipron | 448 | 0.1736 | - | - | 0.1382 | 0.1291 | 0.5402 | 0.5580 | [0.1555, 0.1924] | 0.4554 | research | crowd-scraped |
+| de | wikipron | 53010 | 0.1947 | - | - | 0.1466 | 0.1321 | 0.3470 | 0.3810 | [0.1933, 0.1962] | 0.2649 | research | crowd-scraped |
+| de-DE | ipa_childes | 24857 | 0.3982‡ | - | - | 0.2885 | 0.2672 | 0.1072 | 0.1239 | [0.3961, 0.4003] | 0.0508 | research | epitran-derived |
+| de-DE | ipadict | 777785 | 0.2063 | 0.6107 | - | 0.1678 | 0.1554 | 0.2350 | 0.2607 | [0.2060, 0.2067] | 0.1798 | research | crowd-scraped |
+| de-x-alemanni | wikipron | 448 | 0.1733 | - | - | 0.1379 | 0.1291 | 0.5469 | 0.5625 | [0.1549, 0.1915] | 0.4598 | research | crowd-scraped |
 | dga | primary_sources | 35 | 0.1143 | - | - | 0.0500 | 0.0429 | 0.8571 | 0.8857 | [0.0476, 0.1906] | 0.7429 | research | expert-human |
 | dlm | wikipron | 180 | 0.2476 | - | - | 0.2476 | 0.2476 | 0.2000 | 0.2000 | [0.2188, 0.2773] | 0.2000 | research | crowd-scraped |
 | dng | wikipron | 269 | 0.4087 | - | 0.0244† (tone) | 0.4087 | 0.4087 | 0.0000 | 0.0000 | [0.4004, 0.4182] | 0.0000 | research | crowd-scraped |
