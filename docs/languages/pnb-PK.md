@@ -16,7 +16,7 @@ Western Punjabi (Shahmukhi) is an Indo-Aryan language, written in the Arabic scr
 | Field | Value |
 |:--|:--|
 | Code | `pnb-PK` |
-| Aliases | `pa-PK`, `pnb` |
+| Aliases | `pa-PK` |
 | ISO 639-3 | [pnb](https://iso639-3.sil.org/code/pnb), Western Panjabi |
 | Glottolog | [west2386](https://glottolog.org/resource/languoid/id/west2386), Western Panjabi |
 | Wikipedia | [Punjabi language](https://en.wikipedia.org/wiki/Punjabi_language) |

@@ -1,9 +1,8 @@
 """Every registered spec code resolves exactly to its own spec.
 
-``langcodes.standardize_tag(code, macro=True)`` replaces an individual
-language with its macrolanguage. Before the exact match, that rewrite sent
-these codes away from their own spec: ``tl`` to ``fil``, ``bcl`` to ``bik``,
-and ``ojg`` through ``oj`` to the ``oji`` spec.
+Rewriting an individual language as its macrolanguage would send these codes
+away from their own spec: ``tl`` to ``fil``, ``bcl`` to ``bik``, and ``ojg``
+through ``oj`` to the ``oji`` spec.
 """
 import warnings
 
