@@ -43,11 +43,11 @@ The first matching line decides.
 
 A source is named by an id, a title or an author from the spec's `sources`. An author and a year also name a source.
 
-Wording that says no citation exists includes "no citation", "not obtainable", "not asserted" and "no source in this spec".
+Wording that says no citation exists includes "no citation", "not obtainable", "not asserted", "no source in this spec" and "no source states".
 
 A locator is one of these forms:
 
-- `p.`, `pp.`, `§`, `page`, `section`, `table`, `ch.` or `chapter`, then a number.
+- `p.`, `pp.`, `§`, `page`, `section`, `table`, `ch.`, `chapter` or `fn.`, then a number.
 - A year, a colon and a page, such as `Keane 2004: 111-116`.
 - A journal volume, issue and page, such as `8(1-2):80`.
 - `Base` and a numeral.
@@ -60,13 +60,25 @@ Counts come from `citation_status.json`. Run `python scripts/citation_report.py 
 
 | Status | Rules |
 | :--- | ---: |
-| `cited` | 1,515 |
-| `inferred` | 883 |
+| `cited` | 1,489 |
+| `inferred` | 852 |
 | `partial` | 0 |
-| `unsourced` | 2,750 |
+| `unsourced` | 2,807 |
 | Total | 5,148 |
 
 The rules belong to 244 specs.
+
+## Limits
+
+The report reads the text of the notes, so it can be wrong for a single rule. The explicit fields override the derivation. Set `source_id`, `locator` and `citation_status` on a rule to correct its status.
+
+These limits are known:
+
+- A source that has no author and year in the note, and is not in the `sources` of the spec, is not recognised. Infopédia is an example.
+- The word `UNSOURCED` in a note wins over a locator in the same note.
+- A phrase such as "no source states" downgrades the rule even when the note says it about a side detail.
+
+Two seeded samples of 20 rules per status, read by hand, gave these worst counts of wrong statuses: `cited` 1, `inferred` 2 and `unsourced` 3. The two `inferred` errors came from a footnote locator and the phrase "no source read", and the report now handles both. The `unsourced` errors came from the Hindi rules, whose notes cite Ohala with a page and also name an unsourced work.
 
 ---
 [← Bibliography](bibliography.md) · [Home](../index.md) · [Writing a language spec →](../contributing/spec_authoring.md)

@@ -66,6 +66,8 @@ _NAMES = report.source_names({"sources": [
         ({"notes": "Wright 2023:59"}, "cited"),
         ({"notes": "Wright, p.1335"}, "cited"),
         ({"notes": "Wright (1925: 46)"}, "cited"),
+        ({"notes": "Wright 2013 states (fn. 7) that the glide is a transition"}, "cited"),
+        ({"notes": "Wright 1896. No source read gives this vowel for the variety."}, "unsourced"),
         ({"notes": "Wright (1978), JIPA 8(1-2):80, records it"}, "cited"),
         # Negatives: a bare year, a time, a ratio are no locator.
         ({"notes": "Wright 2004"}, "inferred"),
@@ -78,7 +80,8 @@ _NAMES = report.source_names({"sources": [
         # No-citation wording.
         ({"notes": "NO citation could be retrieved; Wright is not obtainable."}, "unsourced"),
         ({"notes": "Not asserted. Wright 1896 §6, p. 9 gives the parent rule."}, "inferred"),
-        ({"notes": "Wright 1896 §6, p. 9. No source reports a variety without it."}, "cited"),
+        ({"notes": "Wright 1896 §6, p. 9. No source states this rule for the variety."}, "inferred"),
+        ({"notes": "Wright 1896, p. 231 (edition 1970 not consulted)."}, "cited"),
     ],
 )
 def test_derivation(rule, expected):
@@ -88,10 +91,11 @@ def test_derivation(rule, expected):
 @pytest.mark.parametrize(
     "code, rule_id, expected",
     [
-        # Cites Alshammari 2026 §V p.1337 and Mahzari 2023 Table 4 p.803; the "no source attests" clause is about a trigger list.
-        ("ars-SA", "NAJD_AFFRIC_G_BEFORE", "cited"),
-        # Cites Recasens 1993 §4 and Wheeler 2005 §10.4; "no source reports a variety" describes the process.
-        ("ca-x-medieval", "CA_NASAL_LABIODENTAL", "cited"),
+        # Cites Alshammari 2026 §V p.1337 and Mahzari 2023 Table 4 p.803, but also says "no source attests"
+        # a side detail; a regex cannot read the sentence scope, so the derivation gives "inferred".
+        ("ars-SA", "NAJD_AFFRIC_G_BEFORE", "inferred"),
+        # Cites Recasens 1993 §4 and Wheeler 2005 §10.4; "no source reports a variety" is a side clause (same limit).
+        ("ca-x-medieval", "CA_NASAL_LABIODENTAL", "inferred"),
         # NOT ASSERTED for this creole; only the lexifier's source (Hualde 2005 ch. 9) has a locator.
         ("cbk-PH", "ES_TRILL_AFTER_CORONAL", "inferred"),
         # "no source describes velarization for Santome"; the only locator backs the coda inventory.

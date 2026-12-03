@@ -34,12 +34,13 @@ LOCATOR = re.compile(
     r"|(?:\bpp?\.|\bpages?\b|\bsections?\b|\btables?\b|\bch\.|\bchapters?\b)\s*\d"
     r"|\b(?:1[5-9]|20)\d\d[a-z]?:\s*\d"
     r"|\b\d+\([\d-]+\):\s*\d"
+    r"|\b(?:fn|footnote)\.?\s*\d"
     r"|(?-i:\bBase\s+[IVXL\d]+\b)",
     re.I,
 )
 NO_SUPPORT = re.compile(
-    r"\bno citation\b|\bno source (?:in |for |describes )|\bnot obtainable\b"
-    r"|\bnone is obtainable\b|\bnot consulted\b|\bcould not be (?:retrieved|obtained|found)\b"
+    r"\bno citation\b|\bno source (?:in |for |read|describes|attests|reports|states)|\bnot obtainable\b"
+    r"|\bnone is obtainable\b|\bcould not be (?:retrieved|obtained|found)\b"
     r"|\bnot asserted\b",
     re.I,
 )
