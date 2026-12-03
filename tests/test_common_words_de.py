@@ -1,10 +1,11 @@
-"""de-DE: coda devoicing, ⟨chs⟩ as [ks] and native word-initial ⟨v⟩ as [f].
+"""de-DE: coda devoicing, ⟨chs⟩ as [ks], native word-initial ⟨v⟩ as [f] and r-vocalisation.
 
 Expected values are the DWDS Aussprache entries saved under
 Papers/Languages/Germanic/German/dwds_<word>.html, mapped to the spec's
 conventions: a stress mark is added, [ʀ] and [ɐ̯] are [ʁ], [g] is [ɡ], [χ] is
-[x], [ʦ] is [ts], and a syllabic [n̩] or [l̩] is [ən] or [əl]. Final devoicing
-is the stated rule of the Wuppertal handout (PDF p. 2); ⟨chs⟩ and ⟨v⟩ rest on
+[x], [ʦ] is [ts], and a syllabic [n̩] or [l̩] is [ən] or [əl]. DWDS [ɐ̯] stays
+[ɐ̯]. Final devoicing and r-vocalisation are the stated rules of the Wuppertal
+handout (PDF p. 2); ⟨chs⟩ and ⟨v⟩ rest on
 the DWDS examples and a count over the cached wikipron gold (see the rule
 notes in de-DE.json).
 """
@@ -79,7 +80,7 @@ def test_chs_exceptions_leave_inflected_stem_alone():
 
 @pytest.mark.parametrize(
     "word, ipa",
-    [("Vater", "ˈfaːtɐ"), ("Vogel", "ˈfoːɡəl"), ("vier", "ˈfiːʁ"),
+    [("Vater", "ˈfaːtɐ"), ("Vogel", "ˈfoːɡəl"), ("vier", "ˈfiːɐ̯"),
      ("Volk", "ˈfɔlk"), ("voll", "ˈfɔl")],
 )
 def test_native_initial_v_is_f(word, ipa):
@@ -88,11 +89,42 @@ def test_native_initial_v_is_f(word, ipa):
     assert _t(word) == ipa
 
 
-@pytest.mark.parametrize("word", ["Verein", "Vieh"])
-def test_native_initial_v_is_f_before_er_and_ie(word):
-    """DWDS Verein [fɛɐ̯ˈʔaɪ̯n], Vieh [fiː]. The glottal stop, the secondary
-    stress and the silent ⟨h⟩ of Vieh are outside this test."""
-    assert _t(word).startswith("ˈf")
+def test_native_initial_v_is_f_before_ie():
+    """DWDS Vieh [fiː]. The silent ⟨h⟩ is outside this test (issue 2984)."""
+    assert _t("Vieh").startswith("ˈfiː")
+
+
+def test_ver_prefix_is_f_and_vocalised():
+    """DWDS Verein [fɛɐ̯ˈʔaɪ̯n]. The glottal stop and the secondary stress are
+    outside this test. The prefix ver- keeps [ɛ] and takes [ɐ̯], not [fɐ]."""
+    assert _t("Verein").startswith("ˈfɛɐ̯")
+    assert _t("verstehen").startswith("ˈfɛɐ̯")
+
+
+@pytest.mark.parametrize(
+    "word, ipa",
+    [("Vater", "ˈfaːtɐ"), ("Mutter", "ˈmʊtɐ"), ("besser", "ˈbɛsɐ"),
+     ("Kinder", "ˈkɪndɐ"), ("Keller", "ˈkɛlɐ"), ("Mutters", "ˈmʊtɐs"),
+     ("Federn", "ˈfeːdɐn")],
+)
+def test_unstressed_er_is_schwa_a(word, ipa):
+    """DWDS Mutter [ˈmʊtɐ], besser [ˈbɛsɐ], Vater [ˈfaːtɐ]; the handout gives
+    Keller [kɛlɐ]. Kinder, Mutters and Federn follow the same pattern: no DWDS
+    entry is saved for them."""
+    assert _t(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [("Uhr", "ˈuːɐ̯"), ("vier", "ˈfiːɐ̯")])
+def test_r_after_long_vowel_is_nonsyllabic_a(word, ipa):
+    """DWDS Uhr [uːɐ̯], vier [fiːɐ̯]."""
+    assert _t(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [("Wort", "ˈvɔʁt"), ("Berg", "ˈbɛʁk")])
+def test_r_after_short_vowel_stays_r(word, ipa):
+    """DWDS Wort [vɔʁt], Berg [bɛʁk]. The handout does not limit vocalisation
+    to long vowels; issue 2988 records the conflict."""
+    assert _t(word) == ipa
 
 
 @pytest.mark.parametrize("word", ["Vase", "Klavier", "November"])
@@ -105,7 +137,8 @@ def test_loan_v_stays_v(word):
 @pytest.mark.parametrize(
     "word, ipa",
     [("Tag", "ˈtaːk"), ("Zug", "ˈtsuːk"), ("Buch", "ˈbuːx"),
-     ("Rad", "ˈʁaːt"), ("Weg", "ˈveːk"), ("Bad", "ˈbaːt"), ("Lob", "ˈloːp")],
+     ("Rad", "ˈʁaːt"), ("Weg", "ˈveːk"), ("Bad", "ˈbaːt"), ("Lob", "ˈloːp"),
+     ("Tür", "ˈtyːɐ̯")],
 )
 def test_xfail_stem_vowel_length(word, ipa):
     assert _t(word) == ipa
@@ -115,3 +148,34 @@ def test_xfail_stem_vowel_length(word, ipa):
 @pytest.mark.parametrize("word, ipa", [("Mond", "ˈmoːnt"), ("Obst", "ˈoːpst")])
 def test_xfail_mond_obst_vowel_length(word, ipa):
     assert _t(word) == ipa
+
+
+# The cases below come from the ipadict gold (word list of ipadict_de.txt).
+# No rule source is saved yet; each issue names the pending work.
+@pytest.mark.xfail(strict=True, reason="stem-initial st and sp after a prefix, issue 2983")
+@pytest.mark.parametrize("word, cluster", [("anspringe", "ʃp"), ("aufstauet", "ʃt")])
+def test_xfail_stem_initial_st_sp(word, cluster):
+    assert cluster in _t(word)
+
+
+@pytest.mark.xfail(strict=True, reason="silent Dehnungs-h, issue 2984")
+@pytest.mark.parametrize("word", ["Vieh", "ausliehest"])
+def test_xfail_silent_dehnungs_h(word):
+    assert "h" not in _t(word)
+
+
+@pytest.mark.xfail(strict=True, reason="be- and ge- prefix vowel, issue 2985")
+@pytest.mark.parametrize("word, start", [("begeißelt", "bə"), ("gedorrtes", "ɡə")])
+def test_xfail_prefix_schwa(word, start):
+    assert _t(word).lstrip("ˈ").startswith(start)
+
+
+@pytest.mark.xfail(strict=True, reason="word-initial e read as schwa, issue 2986")
+def test_xfail_initial_e_is_not_schwa():
+    assert not _t("edukation").lstrip("ˈ").startswith("ə")
+
+
+@pytest.mark.xfail(strict=True, reason="unstressed close vowel read lax, issue 2987")
+@pytest.mark.parametrize("word, start", [("mikrometer", "mi"), ("lukrativer", "lu")])
+def test_xfail_unstressed_close_vowel_is_tense(word, start):
+    assert _t(word).lstrip("ˈ").startswith(start)

@@ -655,6 +655,78 @@
   },
   "allophone_rules": [
     {
+      "id": "DE_UNSTRESSED_ER_BEFORE_CONSONANT",
+      "phonemes": [
+        "ɛʁ"
+      ],
+      "surface": "ɐ",
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "grapheme": [
+        "er"
+      ],
+      "notes": "Unstressed ⟨er⟩ before a consonant letter is [ɐ] (Mutters, Federn), as it is word-finally (Mutter [ˈmʊtɐ], besser [ˈbɛsɐ]; DWDS, saved as dwds_Mutter.html and dwds_besser.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). LMU Phonetik und Phonologie slides, PDF p. 96: «<er> wird jedoch nicht [@K], sondern [5] ausgesprochen» (das Lager [das la:g5]). Before a vowel letter the handout allows [ɐʁ] or [əʁ] (Bäckerei), so that case is left unchanged."
+    },
+    {
+      "id": "DE_VER_PREFIX_VOCALISED",
+      "phonemes": [
+        "ɛʁ"
+      ],
+      "surface": "ɛɐ̯",
+      "preceded_by_grapheme": [
+        "v"
+      ],
+      "preceded_by_2": "word_boundary",
+      "grapheme": [
+        "er"
+      ],
+      "notes": "The prefix ver- ends its syllable, so ⟨r⟩ is in the rhyme and is vocalised: DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_Verein.html). The symbol is the DWDS one, [ɐ̯] and not the bare [ɐ] of the handout, and the vowel stays [ɛ]: DWDS prints [fɛɐ̯], not [fɐ]. Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct ver- words with [f] start): 1163 [fɛɐ̯] and 24 [fɛɐ] against 170 [fɛʁ] before a consonant letter and 103 [fɛɐ̯] against 16 [fɛʁ] before a vowel letter. Loans such as Verb and Vera are wrong."
+    },
+    {
+      "id": "DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL",
+      "phonemes": [
+        "ʁ"
+      ],
+      "surface": "ɐ̯",
+      "word_final": true,
+      "preceded_by_phoneme": [
+        "aː",
+        "eː",
+        "iː",
+        "oː",
+        "uː",
+        "yː",
+        "øː",
+        "ɛː"
+      ],
+      "grapheme": [
+        "r"
+      ],
+      "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]), so short vowel + ⟨r⟩ is unchanged."
+    },
+    {
+      "id": "DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA",
+      "phonemes": [
+        "ʁ"
+      ],
+      "surface": "ɐ̯",
+      "followed_by": "consonant",
+      "preceded_by_phoneme": [
+        "aː",
+        "eː",
+        "iː",
+        "oː",
+        "uː",
+        "yː",
+        "øː",
+        "ɛː"
+      ],
+      "grapheme": [
+        "r"
+      ],
+      "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg)."
+    },
+    {
       "id": "DE_CODA_DEVOICE_B",
       "phonemes": [
         "b"
