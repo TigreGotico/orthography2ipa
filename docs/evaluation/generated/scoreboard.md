@@ -389,8 +389,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | haw | wikipron | 2145 | 0.0127 | - | - | 0.0127 | 0.0127 | 0.9562 | 0.9562 | [0.0097, 0.0159] | 0.9562 | research | crowd-scraped |
 | he | primary_sources | 33 | 0.1929 | - | - | 0.0222 | 0.0222 | 0.9091 | 0.9091 | [0.1328, 0.2495] | 0.3636 | research | expert-human |
 | he | wikipron | 2872 | 0.3554 | - | - | 0.3105 | 0.2942 | 0.0665 | 0.0763 | [0.3500, 0.3611] | 0.0380 | research | crowd-scraped |
-| hi | vox_communis | 12478 | 0.2759‡ | - | - | 0.2756 | 0.2756 | 0.1314 | 0.1314 | [0.2728, 0.2791] | 0.1313 | research | epitran-derived |
-| hi | wikipron | 30376 | 0.1252 | - | - | 0.1252 | 0.1252 | 0.2864 | 0.2864 | [0.1240, 0.1263] | 0.2864 | research | crowd-scraped |
+| hi | vox_communis | 12478 | 0.2799‡ | - | - | 0.2795 | 0.2795 | 0.1297 | 0.1297 | [0.2767, 0.2831] | 0.1296 | research | epitran-derived |
+| hi | wikipron | 30376 | 0.1238 | - | - | 0.1238 | 0.1238 | 0.2921 | 0.2921 | [0.1226, 0.1249] | 0.2921 | research | crowd-scraped |
 | hil | wikipron | 466 | 0.0966 | - | - | 0.0966 | 0.0966 | 0.5343 | 0.5343 | [0.0856, 0.1084] | 0.5343 | research | crowd-scraped |
 | hr | ipa_childes | 4769 | 0.2066‡ | - | - | 0.2066 | 0.2066 | 0.2772 | 0.2772 | [0.2012, 0.2114] | 0.2772 | research | epitran-derived |
 | hr | wikipron | 26469 | 0.3000 | - | 0.1733† (four-way pitch-accent diacritics (rising/falling x long/short) + vowel-length mark) | 0.2979 | 0.2979 | 0.0055 | 0.0055 | [0.2985, 0.3015] | 0.0050 | research | crowd-scraped |
