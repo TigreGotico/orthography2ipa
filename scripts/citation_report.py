@@ -1,12 +1,18 @@
 """Citation status of every rule of every non-stub spec.
 
 A rule is an entry of ``allophone_rules`` or ``sandhi_rules``. Its status is
-the explicit ``citation_status`` field, or else derived from its notes:
+the explicit ``citation_status`` field, or else derived from its notes. The
+first line that matches decides:
 
-* ``unsourced``: the notes contain UNSOURCED;
+* ``cited``: the rule sets ``source_id`` and ``locator`` and no status;
+* ``unsourced``: the notes contain UNSOURCED, or name no source;
+* a note that says it has no citation (``NO_SUPPORT``) gives ``inferred`` when
+  it also names a source and a locator, and ``unsourced`` otherwise;
 * ``cited``: the notes name a source of the spec and give a locator;
-* ``inferred``: the notes name a source and give no locator;
-* ``unsourced``: the notes name no source.
+* ``inferred``: the notes name a source and give no locator.
+
+``partial`` (a source reports the change, not its exact value or scope) is
+explicit only and is never derived.
 
 Run: python scripts/citation_report.py --check | --write
 """
@@ -15,38 +21,62 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Dict, Iterable, List
+from typing import Dict
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "orthography2ipa" / "data"
 OUT = ROOT / "docs" / "evaluation" / "generated" / "citation_status.json"
 
-STATES = ("cited", "inferred", "unsourced")
+STATES = ("cited", "inferred", "partial", "unsourced")
 RULE_KEYS = ("allophone_rules", "sandhi_rules")
-LOCATOR = re.compile(r"(?:\bpp?\.|§|\bpages?\b|\bsections?\b|\btables?\b|\bch\.|\bchapters?\b)\s*\d", re.I)
+LOCATOR = re.compile(
+    r"§\s*[\dIVXL]"
+    r"|(?:\bpp?\.|\bpages?\b|\bsections?\b|\btables?\b|\bch\.|\bchapters?\b)\s*\d"
+    r"|\b(?:1[5-9]|20)\d\d[a-z]?:\s*\d"
+    r"|\b\d+\([\d-]+\):\s*\d"
+    r"|(?-i:\bBase\s+[IVXL\d]+\b)",
+    re.I,
+)
+NO_SUPPORT = re.compile(
+    r"\bno citation\b|\bno source (?:in |for |describes )|\bnot obtainable\b"
+    r"|\bnone is obtainable\b|\bnot consulted\b|\bcould not be (?:retrieved|obtained|found)\b"
+    r"|\bnot asserted\b",
+    re.I,
+)
+NOT_A_SOURCE_NAME = {"Portugal", "Brasil", "Brazil"}
 AUTHOR_YEAR = re.compile(r"\b[A-Z][\w'-]+(?: et al\.?)?,? \(?(?:1[5-9]|20)\d\d[a-z]?\b")
 
 
-def source_names(spec: dict) -> List[str]:
-    """Ids and author surnames of the spec's sources."""
-    names = []
+def source_names(spec: dict) -> re.Pattern:
+    """A pattern for the ids, titles and authors of the spec's sources."""
+    words = set()
     for src in spec.get("sources") or ():
-        names.append(src["id"])
-        surname = re.split(r"[,(]", src["author"])[0].strip()
-        if surname:
-            names.append(surname)
-    return names
+        words.add(src["id"])
+        words.add(src["id"].split("_")[0])
+        title = re.split(r"[:,(]", src["title"])[0].strip()
+        if len(title) >= 12 and " " in title:
+            words.add(title)
+        words.add(re.split(r"[,(]", src["author"])[0].strip())
+    words = {w for w in words if len(w) >= 4 and w not in NOT_A_SOURCE_NAME}
+    if not words:
+        return re.compile(r"(?!)")
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(w) for w in sorted(words)) + r")(?!\w)", re.I)
 
 
-def rule_status(rule: dict, names: Iterable[str]) -> str:
+def rule_status(rule: dict, names: re.Pattern) -> str:
     if rule.get("citation_status"):
         return rule["citation_status"]
+    if rule.get("source_id") and rule.get("locator"):
+        return "cited"
     notes = rule.get("notes") or ""
     if "UNSOURCED" in notes:
         return "unsourced"
-    if not (any(n in notes for n in names) or AUTHOR_YEAR.search(notes)):
+    if not (names.search(notes) or AUTHOR_YEAR.search(notes)):
         return "unsourced"
-    return "cited" if LOCATOR.search(notes) else "inferred"
+    located = bool(LOCATOR.search(notes))
+    if NO_SUPPORT.search(notes):
+        return "inferred" if located else "unsourced"
+    return "cited" if located else "inferred"
 
 
 def compute() -> Dict[str, object]:

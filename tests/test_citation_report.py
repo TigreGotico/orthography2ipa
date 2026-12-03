@@ -23,21 +23,29 @@ def test_committed_report_matches_fresh_computation():
 
 def test_totals_are_positive_and_add_up():
     totals = COMMITTED["totals"]
-    assert all(totals[s] > 0 for s in report.STATES)
+    assert all(totals[s] > 0 for s in report.STATES if s != "partial")
     for state in report.STATES:
         assert totals[state] == sum(c[state] for c in COMMITTED["specs"].values())
+    assert set(totals) == set(report.STATES)
 
 
 @pytest.mark.parametrize("spec_code", sorted(COMMITTED["specs"]))
 def test_uncited_rules_never_rise(spec_code):
-    """New rules must carry a citation: unsourced + inferred stays at or below the committed count."""
+    """New rules must carry a citation: unsourced + inferred + partial stays at or below the committed count."""
     now = FRESH["specs"].get(spec_code, dict.fromkeys(report.STATES, 0))
     was = COMMITTED["specs"][spec_code]
-    assert now["unsourced"] + now["inferred"] <= was["unsourced"] + was["inferred"]
+    weak = ("unsourced", "inferred", "partial")
+    assert sum(now[k] for k in weak) <= sum(was[k] for k in weak)
 
 
 def test_new_spec_with_uncited_rules_is_refused():
     assert set(FRESH["specs"]) <= set(COMMITTED["specs"])
+
+
+_NAMES = report.source_names({"sources": [
+    {"id": "wright1896_hamza", "author": "Wright, W.", "title": "A Grammar of the Arabic Language"},
+    {"id": "ao1990_base18", "author": "Academia", "title": "Acordo Ortográfico"},
+]})
 
 
 @pytest.mark.parametrize(
@@ -49,10 +57,55 @@ def test_new_spec_with_uncited_rules_is_refused():
         ({"notes": "Backs the vowel."}, "unsourced"),
         ({"notes": "Backs the vowel.", "citation_status": "cited"}, "cited"),
         ({"notes": "Wright p. 9", "citation_status": "inferred"}, "inferred"),
+        ({"notes": "Backs the vowel.", "citation_status": "partial"}, "partial"),
+        ({"notes": "Backs it.", "source_id": "wright1896_hamza", "locator": "p. 9"}, "cited"),
+        ({"notes": "Backs it.", "source_id": "wright1896_hamza"}, "unsourced"),
+        # Year-colon-page and tight page forms.
+        ({"notes": "Wright 2004: 111-116"}, "cited"),
+        ({"notes": "Wright 1913: 161, 329-331"}, "cited"),
+        ({"notes": "Wright 2023:59"}, "cited"),
+        ({"notes": "Wright, p.1335"}, "cited"),
+        ({"notes": "Wright (1925: 46)"}, "cited"),
+        ({"notes": "Wright (1978), JIPA 8(1-2):80, records it"}, "cited"),
+        # Negatives: a bare year, a time, a ratio are no locator.
+        ({"notes": "Wright 2004"}, "inferred"),
+        ({"notes": "Wright, spoken at 10:30"}, "inferred"),
+        ({"notes": "Wright, a 3:2 ratio"}, "inferred"),
+        # Source named by id, id head or title, not only by surname.
+        ({"notes": "AO1990 Base III lists x"}, "cited"),
+        ({"notes": "The Acordo Ortográfico lists x"}, "inferred"),
+        ({"notes": "Portugal lists x, p. 4"}, "unsourced"),
+        # No-citation wording.
+        ({"notes": "NO citation could be retrieved; Wright is not obtainable."}, "unsourced"),
+        ({"notes": "Not asserted. Wright 1896 §6, p. 9 gives the parent rule."}, "inferred"),
+        ({"notes": "Wright 1896 §6, p. 9. No source reports a variety without it."}, "cited"),
     ],
 )
 def test_derivation(rule, expected):
-    assert report.rule_status(rule, ["wright1896_hamza", "Wright"]) == expected
+    assert report.rule_status(rule, _NAMES) == expected
+
+
+@pytest.mark.parametrize(
+    "code, rule_id, expected",
+    [
+        # Cites Alshammari 2026 §V p.1337 and Mahzari 2023 Table 4 p.803; the "no source attests" clause is about a trigger list.
+        ("ars-SA", "NAJD_AFFRIC_G_BEFORE", "cited"),
+        # Cites Recasens 1993 §4 and Wheeler 2005 §10.4; "no source reports a variety" describes the process.
+        ("ca-x-medieval", "CA_NASAL_LABIODENTAL", "cited"),
+        # NOT ASSERTED for this creole; only the lexifier's source (Hualde 2005 ch. 9) has a locator.
+        ("cbk-PH", "ES_TRILL_AFTER_CORONAL", "inferred"),
+        # "no source describes velarization for Santome"; the only locator backs the coda inventory.
+        ("cri", "PT_CODA_L_DARK", "inferred"),
+        # NO citation retrieved: the named works are not obtainable and carry no locator.
+        ("yo", "YO_NASAL_AFTER_NASAL_ONSET_I_MID", "unsourced"),
+        # Names AO1990 Base III and a word list; no page.
+        ("pt-PT", "PT_X_KS", "cited"),
+    ],
+)
+def test_rules_read_by_hand(code, rule_id, expected):
+    spec = json.loads((report.DATA_DIR / f"{code}.json").read_text(encoding="utf-8"))
+    rule = next(r for key in report.RULE_KEYS for r in spec.get(key, ()) if r["id"] == rule_id)
+    assert report.rule_status(rule, report.source_names(spec)) == expected
 
 
 def test_arabic_worked_example_has_explicit_fields():
@@ -83,6 +136,16 @@ def test_schema_accepts_citation_fields():
 def test_schema_rejects_unknown_source_id():
     with pytest.raises(ValueError, match="source_id 'nope'"):
         LanguageSpecModel.model_validate(_spec(source_id="nope"))
+
+
+def test_schema_accepts_partial():
+    model = LanguageSpecModel.model_validate(_spec(citation_status="partial"))
+    assert model.allophone_rules[0].citation_status == "partial"
+
+
+def test_schema_rejects_cited_without_source_id():
+    with pytest.raises(ValueError, match="needs a source_id"):
+        LanguageSpecModel.model_validate(_spec(citation_status="cited"))
 
 
 def test_schema_rejects_unknown_status():

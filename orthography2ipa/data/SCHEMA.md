@@ -301,7 +301,7 @@ To keep a context from the base file, write it again in the child file.
 | `notes`        | string | no       | Optional notes                       |
 | `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
 | `locator` | string | no | Page or section in that source, for example `p. 46` |
-| `citation_status` | string | no | `cited`, `inferred` or `unsourced`. Absent: derived from `notes` |
+| `citation_status` | string | no | `cited`, `inferred`, `partial` or `unsourced`. `cited` needs a `source_id`. `partial`: a source reports the change, not its exact value or scope. Absent: derived from `notes` |
 
 The IPA contexts cannot tell apart two words that sound the same: French
 ⟨cent⟩ and ⟨sang⟩ are both [sɑ̃], and only ⟨cent ans⟩ links with [t]. A rule
@@ -419,7 +419,7 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `notes` | string | no | Provenance / convention notes |
 | `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
 | `locator` | string | no | Page or section in that source, for example `p. 46` |
-| `citation_status` | string | no | `cited`, `inferred` or `unsourced`. Absent: derived from `notes` |
+| `citation_status` | string | no | `cited`, `inferred`, `partial` or `unsourced`. `cited` needs a `source_id`. `partial`: a source reports the change, not its exact value or scope. Absent: derived from `notes` |
 
 All declared conditions are ANDed; an unset condition is "don't care". A rule
 fires for a slot when the slot's chosen phoneme is in `phonemes` **and** every

@@ -8,7 +8,7 @@ verify: `PYTHONPATH=$PWD python scripts/citation_report.py --check`
 see: `docs/contributing/citations.md`, `docs/specs/bibliography.md`
 -->
 
-Each rule in `allophone_rules` and `sandhi_rules` has a citation status: `cited`, `inferred` or `unsourced`. The status tells a reader whether a source supports the rule. [`scripts/citation_report.py`](../../scripts/citation_report.py) derives the status of every rule of every spec that is not a stub, and writes the counts to [`citation_status.json`](../evaluation/generated/citation_status.json).
+Each rule in `allophone_rules` and `sandhi_rules` has a citation status: `cited`, `inferred`, `partial` or `unsourced`. The status tells a reader whether a source supports the rule. [`scripts/citation_report.py`](../../scripts/citation_report.py) derives the status of every rule of every spec that is not a stub, and writes the counts to [`citation_status.json`](../evaluation/generated/citation_status.json).
 
 ## Fields of a rule
 
@@ -18,19 +18,41 @@ A rule can carry three optional fields. A rule without them stays valid, and the
 | :--- | :--- |
 | `source_id` | The `id` of an entry in the `sources` list of the same spec. The schema rejects any other value |
 | `locator` | The page or section in that source, for example `p. 46` or `§6` |
-| `citation_status` | `cited`, `inferred` or `unsourced` |
+| `citation_status` | `cited`, `inferred`, `partial` or `unsourced`. `cited` needs a `source_id` |
+
+## Statuses
+
+| Status | Meaning |
+| :--- | :--- |
+| `cited` | A source of the spec supports the rule, and the notes give the page or section |
+| `inferred` | A source is named, with no page or section |
+| `partial` | A source reports the change, but not its exact value or scope. Explicit only: the report never derives it |
+| `unsourced` | No source supports the rule |
 
 ## How the report derives a status
 
 The first matching line decides.
 
 1. The rule has a `citation_status`: the report uses it.
-2. The notes contain `UNSOURCED`: `unsourced`.
-3. The notes name no source of the spec, and give no author and year: `unsourced`.
-4. The notes name a source and give a locator (`p.`, `pp.`, `§`, `page`, `section`, `table`, `ch.` or `chapter`, then a number): `cited`.
-5. The notes name a source and give no locator: `inferred`.
+2. The rule has a `source_id` and a `locator`: `cited`.
+3. The notes contain `UNSOURCED`: `unsourced`.
+4. The notes name no source: `unsourced`.
+5. The notes say that no citation exists: `inferred` if they also give a source with a locator, else `unsourced`.
+6. The notes give a locator: `cited`.
+7. Otherwise: `inferred`.
 
-The test in `tests/test_citation_report.py` keeps the number of `unsourced` and `inferred` rules of each spec at or below the committed count. A new rule must carry a citation.
+A source is named by an id, a title or an author from the spec's `sources`. An author and a year also name a source.
+
+Wording that says no citation exists includes "no citation", "not obtainable", "not asserted" and "no source in this spec".
+
+A locator is one of these forms:
+
+- `p.`, `pp.`, `§`, `page`, `section`, `table`, `ch.` or `chapter`, then a number.
+- A year, a colon and a page, such as `Keane 2004: 111-116`.
+- A journal volume, issue and page, such as `8(1-2):80`.
+- `Base` and a numeral.
+
+The test in `tests/test_citation_report.py` keeps the number of `unsourced`, `inferred` and `partial` rules of each spec at or below the committed count. A new rule must carry a citation.
 
 ## Totals
 
@@ -38,9 +60,10 @@ Counts come from `citation_status.json`. Run `python scripts/citation_report.py 
 
 | Status | Rules |
 | :--- | ---: |
-| `cited` | 1,127 |
-| `inferred` | 1,201 |
-| `unsourced` | 2,820 |
+| `cited` | 1,515 |
+| `inferred` | 883 |
+| `partial` | 0 |
+| `unsourced` | 2,750 |
 | Total | 5,148 |
 
 The rules belong to 244 specs.

@@ -143,7 +143,12 @@ class AncestorModel(_Strict):
         return v
 
 
-CitationStatus = Literal["cited", "inferred", "unsourced"]
+CitationStatus = Literal["cited", "inferred", "partial", "unsourced"]
+
+
+def _cited_needs_source(rule) -> None:
+    if rule.citation_status == "cited" and rule.source_id is None:
+        raise ValueError(f"rule '{rule.id}': citation_status 'cited' needs a source_id")
 
 
 class SandhiRuleModel(_Strict):
@@ -177,6 +182,11 @@ class SandhiRuleModel(_Strict):
             except re.error as err:
                 raise ValueError(f"not a valid regex: {v!r} ({err})") from err
         return v
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "SandhiRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _at_least_one_transform(self) -> "SandhiRuleModel":
@@ -251,6 +261,11 @@ class AllophoneRuleModel(_Strict):
     citation_status: Optional[CitationStatus] = None
     mutates_neighbor: Optional[str] = None
     mutates_neighbor_side: Optional[Literal["preceding", "following"]] = None
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "AllophoneRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _surface_or_append(self) -> "AllophoneRuleModel":
