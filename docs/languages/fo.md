@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Faroese is a North Germanic language, written in the Latin script. Glottolog places it in Denmark and Faroe Islands. The `fo` spec is at the production tier. It cites 3 sources and has 1 scored dataset.
+Faroese is a North Germanic language, written in the Latin script. Glottolog places it in Denmark and Faroe Islands. The `fo` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -23,7 +23,7 @@ Faroese is a North Germanic language, written in the Latin script. Glottolog pla
 | Family | [Indo-European](by-family.md#indo-european) > [Germanic > Northwest Germanic > North Germanic](by-family.md#indo-european--germanic--northwest-germanic--north-germanic) |
 | Region | [Eurasia](by-region.md#eurasia) > [Denmark](by-region.md#denmark), [Faroe Islands](by-region.md#faroe-islands) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1400, living |
 | Ancestor | [Old Norse](https://tigregotico.github.io/orthography2ipa/#non) `non` |
 | Explorer | [`fo` in the data explorer](https://tigregotico.github.io/orthography2ipa/#fo) |

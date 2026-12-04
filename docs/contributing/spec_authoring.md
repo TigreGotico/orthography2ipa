@@ -289,4 +289,4 @@ Do not buy accuracy back inside a spec with suffix pseudo-graphemes or a growing
 The specs assume normalised input.
 
 ---
-[← Bibliography](../specs/bibliography.md) · [Home](../index.md) · [Citation honesty →](citations.md)
+[← Citation status](../specs/citations.md) · [Home](../index.md) · [Citation honesty →](citations.md)

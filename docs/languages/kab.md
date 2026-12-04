@@ -304,7 +304,7 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_SPIRANT_B` | /b/ → [β] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_SPIRANT_D` | /d/ → [ð] | ⟨'mountain'⟩ [aðrar] | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_SPIRANT_T` | /t/ → [θ] | ⟨'light'⟩ [θafaθ] | [Kossmann 1997](#src-kossmann_stroomer1997) |
-| `KAB_SPIRANT_G` | /ɡ/ → [ʝ] | ⟨argaz⟩ [arʝaz] | [Kossmann 1997](#src-kossmann_stroomer1997) |
+| `KAB_SPIRANT_G` | /ɡ/ → [ʝ] | ⟨argaz⟩ [arʝaz] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), Chaker 2015 |
 | `KAB_SPIRANT_DH_EMPH` | /dˤ/ → [ðˤ] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_GH_UVULAR_REALIZATION` | /ɣ/ → [ʁ] | ⟨tifinaɣ⟩ [θifinɑʁ] | - |
 | `KAB_GH_GEM_UVULAR_REALIZATION` | /ɣː/ → [ʁː] | - | - |

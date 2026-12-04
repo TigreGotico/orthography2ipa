@@ -34,7 +34,7 @@ from collections import defaultdict
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_PAGE = "docs/reference/api.md"
 CLI_PAGE = "docs/reference/cli.md"
-SUBCOMMANDS = ("list", "info", "transcribe", "distance", "validate")
+SUBCOMMANDS = ("list", "info", "transcribe", "syllables", "distance", "validate")
 REFERENCE_CHECK = "`PYTHONPATH=$PWD python scripts/gen_reference_docs.py --check`"
 
 

@@ -88,3 +88,15 @@ def test_an_error_after_the_reader_closed_still_reports():
         os.close(write_end)
     assert "RuntimeError: boom" in proc.stderr.decode()
     assert proc.returncode != 0
+
+
+def test_reference_page_documents_every_subcommand():
+    """The generated cli.md has one section for each subcommand."""
+    import pathlib
+    from orthography2ipa.cli import _build_parser
+
+    page = (pathlib.Path(__file__).resolve().parent.parent / "docs" / "reference" / "cli.md").read_text(encoding="utf-8")
+    sections = {line.split("`")[1].split()[-1] for line in page.splitlines()
+                if line.startswith("## `orthography2ipa ")}
+    choices = next(a.choices for a in _build_parser()._actions if a.dest == "command")
+    assert sections == set(choices) == {"list", "info", "transcribe", "syllables", "distance", "validate"}
