@@ -24,8 +24,8 @@ from orthography2ipa.types import LanguageSpec, StressRules
 
 CLI = Path(__file__).parent.parent / "scripts" / "ir_lua_cli.lua"
 
-GRAPHEMES = {c: [c] for c in "bdfklmnprstvz"}
-GRAPHEMES.update({"a": ["a"], "e": ["e"], "i": ["i"], "o": ["o"], "u": ["u"], "ia": ["ja"], "ie": ["je"]})
+GRAPHEMES = {c: [c] for c in "bdfgklmnprstvz"}
+GRAPHEMES.update({"a": ["a"], "e": ["e"], "i": ["i"], "o": ["o"], "u": ["u"], "ia": ["ja"], "ie": ["je"], "gi": ["dʒ", "dʒi"]})
 
 
 def build(endings, exceptions=None):
@@ -44,6 +44,25 @@ def test_the_ending_makes_the_last_two_vowels_a_hiatus_and_the_penult_takes_stre
     assert it.syllabify_text("anemia") == ("a.ne.mi.a", [2])
     assert it.transcribe("anemia") == "aneˈmia"
     assert it.transcribe("fobia") == "foˈbia"
+
+
+def test_a_key_that_ends_at_the_cut_loses_its_vowel():
+    it = interpreter(["logia"])
+    assert [t.grapheme for t in it.grapheme_tokens("fonologia")][-3:] == ["g", "i", "a"]
+    assert it.transcribe("fonologia") == "fonoloˈgia"
+    assert interpreter([]).transcribe("fonologia") == "fonoˈlodʒa"
+
+
+def test_the_cut_applies_to_each_hyphen_member():
+    assert interpreter(["emia"]).transcribe("anemia-anemia") == "aneˈmia aneˈmia"
+
+
+def test_a_word_shorter_than_the_ending_cuts_nothing():
+    assert interpreter(["anemia"]).hiatus_positions("emia") == frozenset()
+
+
+def test_an_entry_in_decomposed_form_matches_a_composed_word():
+    assert build(["e\u0301mia"])["syllable"]["hiatus_endings"] == ["\u00e9mia"]
 
 
 def test_the_same_vowels_in_a_word_without_the_ending_stay_a_glide():
@@ -159,10 +178,10 @@ def test_it_it_without_the_key_gives_the_frozen_output():
 
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
 def test_the_lua_interpreter_agrees_with_python(tmp_path):
-    ir = layout.encode(build(["emia", "fobia", "emie"]))
+    ir = layout.encode(build(["emia", "fobia", "emie", "logia"]))
     path = tmp_path / "xx-test.json"
     path.write_text(json.dumps(ir, ensure_ascii=False), encoding="utf-8")
-    words = ["anemia", "fobia", "balia", "anemie", "ANEMIA", "kamia", "a", "ia", "mia"]
+    words = ["anemia", "fobia", "balia", "anemie", "ANEMIA", "kamia", "a", "ia", "mia", "fonologia"]
     stdin = "".join(" ".join(str(ord(c)) for c in w) + "\n" for w in words)
     py = Interpreter(json.loads(path.read_text(encoding="utf-8")))
     for mode in ("1", "syllables"):
