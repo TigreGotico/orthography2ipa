@@ -951,9 +951,22 @@
         "stizza",
         "polizza",
         "aizzo",
-        "arrizzo"
+        "arrizzo",
+        "frizzo",
+        "ghiribizzo",
+        "sghiribizzo",
+        "rubizzo",
+        "sizza",
+        "Erizzo",
+        "Larizza",
+        "Nizza",
+        "nizzarda",
+        "nizzardo",
+        "panizza",
+        "adizzare",
+        "customizzare"
       ],
-      "notes": "The ⟨zz⟩ of these stems stays [tːs] and is read before the ⟨-izzare⟩ rules below. DìPIn (Canepari 2026, §3.6 p. 92 '-zz- (non suff.) /-tts-/: aizzo, arrizzo, attizzo, canizza, cavallerizzo, indirizzo, lizza, pizza, pizzo, raddrizzo, rizzo, schizzo, scugnizzo, serizzo, (s)guizzo, sprizzo, stizza, strizzo, tizzo, vizzo'. The list gives the nouns and the first person of the verbs. The words of this rule are the nouns, and the verb forms in ⟨-are -ato -ata -ati -ate -ando -ano -ante -anti -o -a⟩ of the listed stems with the prefixes ⟨ri- re- r- ra- a- ad-⟩ of the same words (derived from the page, not listed on it). drizzare and lizzare are the stems of raddrizzo and lizza. polizza is the ENI §3.1 exception. schizzare, schizzato, palizzata, Pellizzari and Cannizzaro are word rows."
+      "notes": "The ⟨zz⟩ of these stems stays [tːs] and is read before the ⟨-izzare⟩ rules below. DìPIn (Canepari 2026, §3.6 p. 92 '-zz- (non suff.) /-tts-/: aizzo, arrizzo, attizzo, canizza, cavallerizzo, indirizzo, lizza, pizza, pizzo, raddrizzo, rizzo, schizzo, scugnizzo, serizzo, (s)guizzo, sprizzo, stizza, strizzo, tizzo, vizzo'. The list gives the nouns and the first person of the verbs. The words of this rule are the nouns, and the verb forms in ⟨-are -ato -ata -ati -ate -ando -ano -ante -anti -o -a⟩ of the listed stems with the prefixes ⟨ri- re- r- ra- a- ad-⟩ of the same words (derived from the page, not listed on it). drizzare and lizzare are the stems of raddrizzo and lizza. polizza is the ENI §3.1 exception. schizzare, schizzato, palizzata, Pellizzari and Cannizzaro are word rows. The two entries on p. 92 differ in what they say. The entry '-zz- (non suff.)' gives [tːs] only, and the entry '-zz-' gives '/tsts. dzdz/: (io, un) lazzo, brezza, (un) frizzo, intirizzito, sizza, (s)ghiribizzo, strabuzzo, suzzo' and '/tsts, dzdz/: rubizzo' on the non-suffix line, so [tːs] comes first for frizzo, sizza, ghiribizzo, sghiribizzo and rubizzo. These five stay [tːs] here. The entry that gives [dːz] first lists analizzo, realizzo, organizzano, organizzatore and serizzo. Erizzo, Larizza, Nizza, nizzarda, nizzardo, panizza, adizzare and customizzare have no DìPIn headword that this change read. They stay [tːs], as the it/wikipron gold reads them."
     },
     {
       "id": "IT_Z_VOICED_WORD",
@@ -975,7 +988,7 @@
         "battezzo",
         "battezza"
       ],
-      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/QQ, †qq/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo' and '/QQ÷ qq/: bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza is [tːs] (p. 92 '-zz- (non suff.) /-qq-/') and so are pezzo and bellezza (p. 92 '-zz- /-qq-/')."
+      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/dzdz, ↓tsts/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo' and '/QQ÷ qq/: bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza is [tːs] (p. 92 '-zz- (non suff.) /-qq-/') and so are pezzo and bellezza (p. 92 '-zz- /-qq-/')."
     },
     {
       "id": "IT_Z_VOICED_WORD_SINGLE",
@@ -1031,7 +1044,7 @@
         "n",
         "ts"
       ],
-      "notes": "The ⟨zz⟩ of the verbs in ⟨-izzare⟩ is [ddz]: DìPIn (Canepari 2026, §3.6 p. 92 '/QQ, †qq/: analizzo, realizzo, organizzano, organizzatore' and 'realizzazione /rea&liQQaq'qjone/', where the ⟨-zione⟩ keeps [ts]. The rule reads ⟨izza⟩ before ⟨r t n z⟩: ⟨-izzare -izzato -izzano -izzante -izzando -izzatore -izzazione⟩. The forms ⟨-izzo -izza -izzi -izze⟩ are not read, because the nouns pizzo, lizza and stizza are [tts] (p. 92 '-zz- (non suff.)'). The stems of the non-suffix list (aizzo, attizzo, indirizzo, raddrizzo, rizzo, schizzo, (s)guizzo, sprizzo, strizzo) keep [tːs]: IT_Z_STEMS_TS comes first and lists their verb forms. On the it/wikipron gold this class, IT_Z_VOICED_IZZO and the zz rows above change 1139 words, and 1127 of them have [dz] in a gold form (98.9 %). The exceptions are the names Erizzo, Izzo, Larizza, Nizza, panizza, zizza and tagliapizza, adizzare, customizzare, nizzardo and nizzarda, and demilitarizzazione. word_exceptions rows hold the headwords schizzare p. 842, schizzato p. 843, palizzata p. 719, Pellizzari p. 735 and Cannizzaro p. 357."
+      "notes": "The ⟨zz⟩ of the verbs in ⟨-izzare⟩ is [ddz]: DìPIn (Canepari 2026, §3.6 p. 92 '/dzdz, ↓tsts/: analizzo, realizzo, organizzano, organizzatore' and 'realizzazione /rea&liQQaq'qjone/', where the ⟨-zione⟩ keeps [ts]. The rule reads ⟨izza⟩ before ⟨r t n z⟩: ⟨-izzare -izzato -izzano -izzante -izzando -izzatore -izzazione⟩. The forms ⟨-izzo -izza -izzi -izze⟩ are not read, because the nouns pizzo, lizza and stizza are [tts] (p. 92 '-zz- (non suff.)'). The stems of the non-suffix list (aizzo, attizzo, indirizzo, raddrizzo, rizzo, schizzo, (s)guizzo, sprizzo, strizzo) keep [tːs]: IT_Z_STEMS_TS comes first and lists their verb forms. On the it/wikipron gold this class, IT_Z_VOICED_IZZO and the zz rows above change 1139 words, and 1127 of them have [dz] in a gold form (98.9 %). The exceptions are the names Erizzo, Izzo, Larizza, Nizza, panizza, zizza and tagliapizza, adizzare, customizzare, nizzardo and nizzarda, and demilitarizzazione. word_exceptions rows hold the headwords schizzare p. 842, schizzato p. 843, palizzata p. 719, Pellizzari p. 735 and Cannizzaro p. 357."
     },
     {
       "id": "IT_Z_VOICED_IZZO",
@@ -1050,7 +1063,21 @@
         "o"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The ⟨zz⟩ of the first and third person of the verbs in ⟨-izzare⟩ is [ddz], like the rest of the verb: DìPIn (Canepari 2026, §3.6 p. 92 '/QQ, †qq/: analizzo, realizzo, organizzano, organizzatore'. The rule reads a word that ends in ⟨-izzo⟩ or ⟨-izza⟩; the stems of IT_Z_STEMS_TS come first. On the it/wikipron gold the rule changes 167 words, and 160 of them have [dz] in a gold form (95.8 %). The exceptions are the names Erizzo, Izzo, Larizza, Nizza, panizza, zizza and tagliapizza. The ending ⟨-izzi⟩ is not read: 17 of 20 words (85 %) have [dz] in a gold form."
+      "preceded_by_phoneme_2": [
+        "l",
+        "n",
+        "r",
+        "t",
+        "d",
+        "s",
+        "m",
+        "k",
+        "ɡ",
+        "v",
+        "b",
+        "f"
+      ],
+      "notes": "The ⟨zz⟩ of the first and third person of the verbs in ⟨-izzare⟩ is [ddz], like the rest of the verb: DìPIn (Canepari 2026, §3.6 p. 92 '/dzdz, ↓tsts/: analizzo, realizzo, organizzano, organizzatore'. The rule reads a word that ends in ⟨-izzo⟩ or ⟨-izza⟩; the stems of IT_Z_STEMS_TS come first. The rule does not read a word whose ⟨zz⟩ follows ⟨p⟩ (pizza, tagliapizza): the page lists pizza as [tːs] and the words of that shape stay [tːs]. The names that the gold reads with [tːs] (Erizzo, Larizza, Nizza, panizza) are rows of IT_Z_STEMS_TS. The ending ⟨-izzi⟩ is not read."
     },
     {
       "id": "IT_INHERENT_GEMINATE_GN",
@@ -1192,7 +1219,7 @@
         "o",
         "a"
       ],
-      "notes": "⟨-mente⟩ and ⟨-mento -menti -menta⟩ keep the close [e], so the open-vowel rule for ⟨-ent-⟩ below does not reach them. DìPIn (Canepari 2026, §3.2 p. 81 '-ment- (sost., +) /-'ment-, †E/: sentimento, momento, rammento, (la) menta' and '(avv., -mente) /-'mente, †E/: veramente'. The adjective in an adverb keeps its own vowel (p. 84 'veramente /e/, ardentemente /E/'); the spec does not mark the secondary stress that carries that vowel, so ardentemente is not reached."
+      "notes": "⟨-mente⟩ and ⟨-mento -menti -menta⟩ keep the close [e], so the open-vowel rule for ⟨-ent-⟩ below does not reach them. DìPIn (Canepari 2026, §3.2 p. 81 '-ment- (sost., +) /-'ment-, †E/: sentimento, momento, rammento, (la) menta' and '(avv., -mente) /-'mente, †E/: veramente'. The adjective in an adverb keeps its own vowel (p. 84 'veramente /e/, ardentemente /E/'); the spec does not mark the secondary stress that carries that vowel, so ardentemente is not reached. The same page gives '-mente' adjectives such as demente open first, and the rule does not cover them."
     },
     {
       "id": "IT_E_OPEN_WORD",
@@ -1389,7 +1416,8 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "coda",
-      "notes": "A stressed ⟨e⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (tavola, medico). In a word that ends in a consonant it is the penult before a closed final syllable (Camerun, Oregon, aspettar, creder), and the antepenult rule below does not hold there. These words keep the close [e]. DìPIn (Canepari 2026, p. 82) lists the apocopated forms with the close vowel: '-e–C (: in parole che finiscono in consonante) /-'E-, †e/: ex, neon, rebus, setter, Fred, Tell, Renis, hotel, deficit, cellofan, emmental, festival, Telecom, Senegal ÿ /e, †E/: del, nel, quel, quell', men(o), creder(e), vedon(o), dovesser(o)'. The rule keeps the close vowel for every word of this shape, as the gold does for apocopes. For the loans of the first list (setter, hotel, festival) DìPIn gives the open vowel first, and the spec does not follow it: loans are not in this change. On the it/wikipron gold the rule withholds 239 words from IT_E_OPEN_ANTEPENULT."
+      "citation_status": "partial",
+      "notes": "A stressed ⟨e⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (tavola, medico). In a word that ends in a consonant it is the penult before a closed final syllable (Camerun, Oregon, aspettar, creder), and the antepenult rule below does not hold there. These words keep the close [e]. DìPIn (Canepari 2026, p. 82) gives close first only for the second list of the entry '-e–C (: in parole che finiscono in consonante)': '/-ˈɛ-, ↡e/: ex, neon, rebus, setter, Fred, Tell, Renis, hotel, deficit, cellofan, emmental, epsilon, festival, Telecom, Senegal • /e, ↡ɛ/: del, nel, quel, quell’, men(o), creder(e), vedon(o), dovesser(o)'. The first list is open first, and the second list, with the apocopated and function words, is close first. The guard keeps the close vowel for every word that ends in a consonant. That agrees with the page for the second list and differs from it for the first list. The output for the words of the first list is the same as before this change. On the it/wikipron gold the rule withholds 239 words from IT_E_OPEN_ANTEPENULT."
     },
     {
       "id": "IT_O_KEEP_FINAL_C",
@@ -1405,7 +1433,8 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "coda",
-      "notes": "A stressed ⟨o⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (modulo, popolo). In a word that ends in a consonant it is the penult before a closed final syllable (autobus, domar), and the antepenult rule below does not hold there. These words keep the close [o]. DìPIn (Canepari 2026, p. 86) lists the apocopated forms with the close vowel: '-o–C (: in parole che finiscono in consonante) /-'O-, †o/: nord, color, stop, nobis, monster, plotter, monitor, Robin ÿ /o, †O/: contan(o), romper(e), fosser(o)'. The rule keeps the close vowel for every word of this shape, as the gold does for apocopes. For the loans of the first list (stop, monitor, Robin) DìPIn gives the open vowel first, and the spec does not follow it: loans are not in this change. On the it/wikipron gold the rule withholds 325 words from IT_O_OPEN_ANTEPENULT."
+      "citation_status": "partial",
+      "notes": "A stressed ⟨o⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (modulo, popolo). In a word that ends in a consonant it is the penult before a closed final syllable (autobus, domar), and the antepenult rule below does not hold there. These words keep the close [o]. DìPIn (Canepari 2026, p. 86) gives close first only for the second list of the entry '-o–C (: in parole che finiscono in consonante)': '/-ˈɔ-, ↡o/: nord, color, stop, nobis, monster, plotter, monitor, Robin • /o, ↡ɔ/: contan(o), romper(e), fosser(o) • /ɔ, o/: don'. The first list is open first, and the second list, with the apocopated forms, is close first. The guard keeps the close vowel for every word that ends in a consonant. That agrees with the page for the second list and differs from it for the first list. The output for the words of the first list is the same as before this change. On the it/wikipron gold the rule withholds 325 words from IT_O_OPEN_ANTEPENULT."
     },
     {
       "id": "IT_E_OPEN_ANTEPENULT",
@@ -1424,7 +1453,7 @@
       "followed_by_grapheme_not": [
         "v"
       ],
-      "notes": "A stressed ⟨e⟩ on the antepenult of a word that ends in a vowel is open [ɛ]: DìPIn (Canepari 2026, §3.2 pp. 82-83 '-e(C)Cic- /-'E-, †e/: strategico, psichedelico, accademico, numerico, scheletrico, eretico' and '-e/àà/ (nella maggior parte delle altre parole terzultimali, esclusi plurali verbali e infiniti in -no, -mo, -ro, -re /e, †E/: vedono, credano, fermino, potessimo, poterono, credere) /E, †e/: sedano, secolo, pecora, medico, telegrafo, telefono'. The antepenult stress comes from the stress classes of this spec, and the words that it puts on the antepenult are mostly ⟨-ico⟩ and ⟨-ica⟩ words (611 of the 625 words that this rule alone opens on the it/wikipron gold). The exclusion of the verb forms is not implemented: the spelling does not tell telefono from vedono. It has no effect today, because the spec stresses those verb forms on the penult. It needs a rule when the spec stresses verbs. The source gives the close vowel to ⟨-evol-⟩ ('girevole, servizievole') and to vedova and vescovo (p. 83), so the rule leaves a stressed ⟨ev⟩. The page lists words with a close vowel (domenica, fegato, dimentico, solletico, segnico). The word rows hold domenica, domenico, fegato, solletico and segnico. femmina, sedici, tredici, vergine, vedova and nevica stay close only because the spec stresses them on the penult, and they need a cited row with their stress. On the it/wikipron gold the rule (with the word list above) changes 683 words, and 662 of them have [ɛ] in a gold form (96.9 %). The exceptions are the names and compounds in ⟨-nica -nico -nici⟩ (Pennica, Sebenico, arcinemico), ombellico, parletico and the verbs in ⟨-ellio⟩."
+      "notes": "A stressed ⟨e⟩ on the antepenult of a word that ends in a vowel is open [ɛ]: DìPIn (Canepari 2026, §3.2 pp. 82-83 '-e(C)Cic- /-'E-, †e/: strategico, psichedelico, accademico, numerico, scheletrico, eretico' and '-e… (nella maggior parte delle altre parole terzultimali, esclusi plurali verbali e infiniti in -no, -mo, -ro, -re /e, †E/: vedono, credano, fermino, potessimo, poterono, credere) /E, †e/: sedano, secolo, pecora, medico, telegrafo, telefono'. The antepenult stress comes from the stress classes of this spec, and the words that it puts on the antepenult are mostly ⟨-ico⟩ and ⟨-ica⟩ words (611 of the 625 words that this rule alone opens on the it/wikipron gold). The exclusion of the verb forms is not implemented: the spelling does not tell telefono from vedono. It has no effect today, because the spec stresses those verb forms on the penult. It needs a rule when the spec stresses verbs. The source gives the close vowel to ⟨-evol-⟩ ('girevole, servizievole') and to vedova and vescovo (p. 83), so the rule leaves a stressed ⟨ev⟩. The page lists words with a close vowel (domenica, fegato, dimentico, solletico, segnico). The word rows hold domenica, domenico, fegato, solletico and segnico. femmina, sedici, tredici, vergine, vedova and nevica stay close only because the spec stresses them on the penult, and they need a cited row with their stress. On the it/wikipron gold the rule (with the word list above) changes 683 words, and 662 of them have [ɛ] in a gold form (96.9 %). The exceptions are the names and compounds in ⟨-nica -nico -nici⟩ (Pennica, Sebenico, arcinemico), ombellico, parletico and the verbs in ⟨-ellio⟩."
     },
     {
       "id": "IT_O_OPEN_ANTEPENULT",
@@ -1440,7 +1469,7 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "consonant",
-      "notes": "A stressed ⟨o⟩ on the antepenult of a word that ends in a vowel is open [ɔ]: DìPIn (Canepari 2026, §3.3 pp. 86-87 '-o(C)Cic- /-'O-, †o/: diabolico, anatomico, metaforico' (p. 86) and '-o/àà/ (nella maggior parte delle altre parole terzultimali, esclusi plurali verbali e infiniti in -no, -mo, -ro, -re, con /o/: pongono, montano, tornino, fossimo, corsero) /O, †o/: modulo (p. 86), modico, ottimo, occupo, organo (p. 87)'. The antepenult stress comes from the stress classes of this spec, and the words that it puts on the antepenult are mostly ⟨-ico⟩ and ⟨-ica⟩ words (670 of the 798 words that this rule alone opens on the it/wikipron gold). The exclusion of the verb forms is not implemented: the spelling does not tell microfono from pongono. It has no effect today, because the spec stresses those verb forms on the penult. It needs a rule when the spec stresses verbs. On the it/wikipron gold the rule (with the word list above) changes 796 words, and 793 of them have [ɔ] in a gold form (99.6 %). The three others are anatossico, antipertossico and scotica; the headwords cotica ˈkotika (p. 424) and lorica loˈrika (p. 614) are word rows, and cotico follows cotica. The page lists more close-first words (cocomero, rosico, torbido); rosico is the only one that the rule opens and that has no row (its s is voiced in it-IT and voiceless in the lects)."
+      "notes": "A stressed ⟨o⟩ on the antepenult of a word that ends in a vowel is open [ɔ]: DìPIn (Canepari 2026, §3.3 pp. 86-87 '-o(C)Cic- /-'O-, †o/: diabolico, anatomico, metaforico' (p. 86) and '-o… (nella maggior parte delle altre parole terzultimali, esclusi plurali verbali e infiniti in -no, -mo, -ro, -re, con /o/: pongono, montano, tornino, fossimo, corsero) /O, †o/: modulo (p. 86), modico, ottimo, occupo, organo (p. 87)'. The antepenult stress comes from the stress classes of this spec, and the words that it puts on the antepenult are mostly ⟨-ico⟩ and ⟨-ica⟩ words (670 of the 798 words that this rule alone opens on the it/wikipron gold). The exclusion of the verb forms is not implemented: the spelling does not tell microfono from pongono. It has no effect today, because the spec stresses those verb forms on the penult. It needs a rule when the spec stresses verbs. On the it/wikipron gold the rule (with the word list above) changes 796 words, and 793 of them have [ɔ] in a gold form (99.6 %). The three others are anatossico, antipertossico and scotica; the headwords cotica ˈkotika (p. 424) and lorica loˈrika (p. 614) are word rows, and cotico follows cotica. The page lists more close-first words (cocomero, rosico, torbido); rosico is the only one that the rule opens and that has no row (its s is voiced in it-IT and voiceless in the lects)."
     }
   ],
   "word_exceptions": {

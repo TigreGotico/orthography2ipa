@@ -721,25 +721,7 @@
    "unsourced": 14
   },
   "it-IT": {
-   "cited": 34,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
-  },
-  "it-IT-x-marche": {
-   "cited": 3,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
-  },
-  "it-IT-x-roma": {
-   "cited": 1,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
-  },
-  "it-IT-x-umbria": {
-   "cited": 2,
+   "cited": 13,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -1484,7 +1466,7 @@
   }
  },
  "totals": {
-  "cited": 1516,
+  "cited": 1489,
   "inferred": 852,
   "partial": 0,
   "unsourced": 2807

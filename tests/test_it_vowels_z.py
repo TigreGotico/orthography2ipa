@@ -66,6 +66,22 @@ NON_SUFFIX_Z = [
     ("indirizzi", "indiˈritːsi"), ("guizzare", "ɡwiˈtːsare"),
     ("strizzare", "striˈtːsare"), ("attizzare", "atːiˈtːsare"),
     ("pizzo", "ˈpitːso"), ("stizza", "ˈstitːsa"), ("schizzo", "ˈskitːso"),
+    ("lizza", "ˈlitːsa"), ("tizzo", "ˈtitːso"), ("vizzo", "ˈvitːso"),
+    ("scugnizzo", "skuɲˈɲitːso"),
+    ("polizza", "poˈlitːsa"),     # ENI exception, not on p. 92
+]
+
+# DìPIn p. 92 '-zz-' gives '/tsts. dzdz/: (un) frizzo, sizza, (s)ghiribizzo' and
+# '/tsts, dzdz/: rubizzo': [tːs] first
+TS_FIRST_Z = [
+    ("frizzo", "ˈfritːso"), ("sizza", "ˈsitːsa"), ("ghiribizzo", "ɡiriˈbitːso"),
+    ("sghiribizzo", "zɡiriˈbitːso"), ("rubizzo", "ruˈbitːso"),
+]
+
+# compounds of pizza and names read [tːs] on the it wikipron gold
+GOLD_TS_Z = [
+    ("tagliapizza", "taʎʎaˈpitːsa"), ("panizza", "paˈnitːsa"), ("Nizza", "ˈnitːsa"),
+    ("Larizza", "laˈritːsa"), ("Erizzo", "eˈritːso"),
 ]
 
 # DìPIn p. 92 '/QQ/: analizzo, realizzo, organizzano'
@@ -99,7 +115,8 @@ CONTROLS = [
 
 
 @pytest.mark.parametrize(
-    "word,expected", HEADWORDS + CLASS_WORDS + CONTROLS + NON_SUFFIX_Z + SUFFIX_Z)
+    "word,expected", HEADWORDS + CLASS_WORDS + CONTROLS + NON_SUFFIX_Z + TS_FIRST_Z + GOLD_TS_Z
+    + SUFFIX_Z)
 def test_it_word(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
 
