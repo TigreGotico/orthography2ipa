@@ -97,7 +97,7 @@ flowchart TD
 
 The `grapheme_positions`, `positional_candidates` and `build_branches` steps together are `resolve_branches`. `ipa_lattice`, and `ipa_beam` with a rescorer, reach it through `_grapheme_slots`. Without a rescorer, `ipa_beam` calls `resolve_branches` directly.
 
-Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
+Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8, rescorer=None, stress_context=True)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
 
 The costs of the slots are independent and additive. The lattice and the beam are therefore two views of the same search:
 
@@ -150,6 +150,8 @@ print([c.ipa for c in G2P("en-GB").ipa_lattice("her")[1].candidates])
 ['əɹ', 'ɜːɹ']
 ['ə', 'ɜː']
 ```
+
+`G2P.ipa_lattice(word, stress_context=False)` gives each slot only its neighbours, with no stress or syllable context, so no vowel reduction applies. A `G2P` built with `apply_allophony=False` then returns the lattice of `PhonetokTokenizer.ipa_lattice(word)`. The `rescorer=` argument of `G2P.ipa_lattice` takes one `LatticeRescorer` or a list. The rescorers run in order, before the slots are cut to `beam_width`, and they see neighbour contexts without syllable members. `G2P.unmapped(text)` lists the characters that no grapheme rule consumes, in order. A digit is never in that list.
 
 The engine lattice is the pre-lexical lattice. The engine builds it before it inserts stress marks, before cross-word sandhi, and before any word-level override from `word_exceptions` or `grammatical_endings`. A downstream engine reasons over this object.
 

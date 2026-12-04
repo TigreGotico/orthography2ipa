@@ -74,6 +74,7 @@ nodes. Run them for the live counts, or run `orthography2ipa list`.
 | You want to | Start with | Then read |
 | :--- | :--- | :--- |
 | Turn text into IPA in a TTS or ASR pipeline | [guide/getting_started.md](guide/getting_started.md) | `engine/tokenizer.md`, `engine/lattice.md`, `specs/quality_tiers.md` |
+| Use the command line | [guide/command_line.md](guide/command_line.md) | `reference/cli.md` |
 | Choose a language or a lect, and spot a stub | [guide/lects_and_fallback.md](guide/lects_and_fallback.md) | `reference/registry.md`, `specs/quality_tiers.md` |
 | Compile a spec and run the IR in Lua | [guide/run_ir_in_lua.md](guide/run_ir_in_lua.md) | `engine/ir.md`, `ir/o2i-ir-v1.md` |
 | Add or correct a language | [contributing/spec_authoring.md](contributing/spec_authoring.md) | `contributing/citations.md`, `specs/data_model.md`, `SCHEMA.md` |
@@ -112,8 +113,9 @@ The pages under `evaluation/generated/` are written by scripts.
 | Page | Covers |
 | :--- | :--- |
 | [getting_started.md](guide/getting_started.md) | The first transcription, the two maps, language lookup, plugins and the explorer |
-| [lects_and_fallback.md](guide/lects_and_fallback.md) | Pick a language or a lect, understand the fallback, and spot a stub spec |
-| [run_ir_in_lua.md](guide/run_ir_in_lua.md) | Compile a spec to the IR and run it in Python and in Lua |
+| [lects_and_fallback.md](guide/lects_and_fallback.md) | Pick a language or a lect, follow the order of the lookup, understand the fallback, and spot a stub spec |
+| [run_ir_in_lua.md](guide/run_ir_in_lua.md) | Compile a spec to the IR, run it in Python and in Lua, and compare both |
+| [command_line.md](guide/command_line.md) | One example for each subcommand of the `orthography2ipa` command, `syllables` included |
 | [lexicon.md](guide/lexicon.md) | Lexicon sidecars and caller overrides for words the rules cannot predict |
 | [loom_export.md](guide/loom_export.md) | Export the phonemizer of a voice to one loom GGUF, pinned to a release of the spec data |
 | [revisions.md](guide/revisions.md) | Which revision names a phonemizer, what moves it, and how to compare it later |
@@ -130,6 +132,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [registry.md](reference/registry.md) | Code resolution, the alias table and plugin discovery |
 | [api_stability.md](reference/api_stability.md) | The public, version-guarded surface |
 | [o2i-ir-v1.md](ir/o2i-ir-v1.md) | The format of the compiled IR, the interpreter stages and the versioning rules |
+| [host-hooks.md](ir/host-hooks.md) | The host hooks the IR does not hold, their users, and the export guard |
 
 ### Engine
 
@@ -153,6 +156,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [ancestry.md](specs/ancestry.md) | Ancestor roles, clade nodes, ancestry distance and the Glottolog alignment |
 | [ipa_reference.md](specs/ipa_reference.md) | IPA symbols, code points and common errors |
 | [bibliography.md](specs/bibliography.md) | Reference works by family, and `LinguisticSource` |
+| [citations.md](specs/citations.md) | The `cited`, `inferred` and `unsourced` status of each rule, and the totals |
 
 ### Contributing
 

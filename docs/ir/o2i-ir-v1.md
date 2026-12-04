@@ -1971,4 +1971,4 @@ The estimate for the Lua interpreter is about 3,300 lines for the core stages an
 **11.8 Size.** The target size of the Lua interpreter is about 3,300 lines plus about 150 lines of dialect primitives. `interpreter.lua` is above the target. The two output-changing cuts of section 10 are measured later as ruled changes.
 
 ---
-[← Public API stability](../reference/api_stability.md) · [Home](../index.md) · [Architecture →](../engine/architecture.md)
+[← Public API stability](../reference/api_stability.md) · [Home](../index.md) · [Host hooks of the IR →](host-hooks.md)
