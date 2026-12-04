@@ -62,7 +62,9 @@ jobs:
           .venv/bin/python -I scripts/build_ir_cache.py --jobs 4 --min-seconds 1
       - name: Build Distribution Packages
         run: |
-          uv build
+          # Wheel only: an sdist holds the tests, docs and benchmarks, and
+          # doubles the space that each release takes on PyPI.
+          uv build --wheel
           ls -l dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

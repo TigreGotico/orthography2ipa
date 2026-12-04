@@ -69,6 +69,12 @@ Issues = "https://github.com/TigreGotico/orthography2ipa/issues"
 [project.scripts]
 orthography2ipa = "orthography2ipa.cli:main"
 
+# Only the files of package-data go in the wheel. With the default, setuptools-scm
+# adds every tracked file of the package, and data/gold (test and benchmark
+# data that no module reads) is 13 MB.
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 include = ["orthography2ipa*"]
 
