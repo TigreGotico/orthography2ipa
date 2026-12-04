@@ -29,7 +29,7 @@ jobs:
       publish_prerelease: true
       propose_release: true
       changelog_max_issues: 100
-      # Each PyPI release holds 19 MB against the project limit, so a merge bumps,
+      # PyPI limits the total size of the project, so a merge bumps,
       # tags and logs, and publish_alpha_daily.yml dispatches this workflow to publish.
       publish_pypi: false
       notify_matrix: true
