@@ -20,8 +20,8 @@
   13
  ],
  "apostrophe_elision": [
-  "fr-FR.jsonl",
-  62
+  "it-IT.jsonl",
+  52
  ],
  "beam": [
   "ml.jsonl",
@@ -36,8 +36,8 @@
   49
  ],
  "clitic_marks": [
-  "pt-PT+words.jsonl",
-  200
+  "it-IT.jsonl",
+  54
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -172,8 +172,8 @@
   0
  ],
  "internal_apostrophe": [
-  "it-IT.jsonl",
-  50
+  "en-GB.jsonl",
+  28
  ],
  "ipa_count": [
   "km.jsonl",
