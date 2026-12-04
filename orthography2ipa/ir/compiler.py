@@ -999,18 +999,13 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
     (docs/ir/o2i-ir-v1.md, 3.5.2) as one block: a later fragment's value of a key
     replaces an earlier one's. Every fragment is checked, in scope or not: its keys
     must be keys of the spec ``stress`` block, and ``build_stress_rules`` must accept
-    its values. When pydantic is installed, ``StressRulesModel`` checks them too.
+    its values.
 
     Raises:
         ValueError: a ``stress`` part that is not an object, has an unknown key or
             ``syllable_tables``, no ``langs``, or a value of the wrong shape; the message names the
             fragment index and the key.
     """
-    try:
-        from pydantic import ValidationError
-        from orthography2ipa.schema import StressRulesModel
-    except ImportError:
-        StressRulesModel = None
     merged: dict = {}
     for index, fragment in enumerate(fragments):
         if not isinstance(fragment, dict):
@@ -1031,12 +1026,6 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
             if value is None:
                 raise ValueError(f"fragment {index} stress key {key!r}: "
                                  "null is not a value; give the empty value to clear the key")
-        if StressRulesModel is not None:
-            try:
-                StressRulesModel.model_validate(part)
-            except ValidationError as err:
-                first = err.errors()[0]
-                raise ValueError(f"fragment {index} stress key {first['loc'][0]!r}: {first['msg']}") from err
         for key, value in part.items():
             try:
                 json_loader.build_stress_rules({key: value})

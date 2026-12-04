@@ -3,7 +3,6 @@ import copy
 import dataclasses
 import json
 import shutil
-import sys
 import subprocess
 from pathlib import Path
 
@@ -140,12 +139,6 @@ def test_the_syllable_tables_belong_to_the_syllable_part():
         build_ir("pt-PT", fragments=[FRAGMENT, fragment(syllable_tables={})])
 
 
-@pytest.fixture
-def no_pydantic(monkeypatch):
-    monkeypatch.setitem(sys.modules, "pydantic", None)
-    monkeypatch.setitem(sys.modules, "orthography2ipa.schema", None)
-
-
 SHAPES = [
     ({"noncohering_sufixes": []}, r"fragment 0 stress key 'noncohering_sufixes': not a key of the stress block of a spec"),
     ({"max_onset_declared": True}, r"fragment 0 stress key 'max_onset_declared': not a key"),
@@ -161,28 +154,15 @@ SHAPES = [
     ({"stress_mark": 5}, r"fragment 0 stress key 'stress_mark': a str is required"),
     ({"max_onset": -5}, r"fragment 0 stress key 'max_onset': -5 is outside 1..3"),
     ({"default_position": 0}, r"fragment 0 stress key 'default_position': 0 is outside -4..2 \(0 is not a position\)"),
+    ({"noncohering_suffixes": [""]}, r"fragment 0 stress key 'noncohering_suffixes': an entry must not be an empty string"),
     ({"secondary_stress": "weird"}, r"fragment 0 stress key 'secondary_stress': 'weird' is not one of"),
 ]
 
 
 @pytest.mark.parametrize("stress, message", SHAPES)
-def test_a_wrong_key_or_shape_is_refused_without_pydantic(no_pydantic, stress, message):
+def test_a_wrong_key_or_shape_is_refused(stress, message):
     with pytest.raises(ValueError, match=message):
         build_ir("pt-PT", fragments=[fragment(**stress)])
-
-
-@pytest.mark.parametrize("stress, message", [
-    ({"final_stress_endings": "r"}, r"fragment 0 stress key 'final_stress_endings': Input should be a valid list"),
-    ({"default_position": 0}, r"fragment 0 stress key 'default_position': Value error, default_position"),
-    ({"noncohering_suffixes": [""]}, r"fragment 0 stress key 'noncohering_suffixes': Value error, stress rule entries"),
-])
-def test_pydantic_gives_the_exact_message_when_installed(stress, message):
-    with pytest.raises(ValueError, match=message):
-        build_ir("pt-PT", fragments=[fragment(**stress)])
-
-
-def test_a_valid_part_compiles_without_pydantic(no_pydantic):
-    assert python_reading("rapidamente", FRAGMENT) == "ʁɐpidɐˈmẽtɨ"
 
 
 @pytest.mark.parametrize("bad", [{"ir_version": 1, "langs": [5], "stress": {"default_position": -1}},
@@ -214,11 +194,8 @@ def test_a_null_in_a_part_is_refused():
         build_ir("pt-PT", fragments=[fragment(notes=None)])
 
 
-@pytest.mark.parametrize("no_extra", [False, True])
-def test_a_null_for_an_optional_key_of_a_spec_block_is_an_absent_key(no_extra, request):
+def test_a_null_for_an_optional_key_of_a_spec_block_is_an_absent_key():
     from orthography2ipa.json_loader import build_stress_rules
-    if no_extra:
-        request.getfixturevalue("no_pydantic")
     nulls = {"notes": None, "closed_hiatus": None, "final_diphthongs": None, "ipa_diphthongs": None,
              "final_stress_endings": None}
     assert build_stress_rules({"marked_vowels": ["á"], **nulls}) == build_stress_rules({"marked_vowels": ["á"]})

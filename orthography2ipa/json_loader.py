@@ -97,6 +97,10 @@ _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRule
 _STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
                    "source": ("rules", "plugin")}
 _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
+#: List keys whose entries are non-empty strings.
+_STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
+                              "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
+                              "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
 _STRESS_NULLABLE = _STRESS_LIST_KEYS | {"closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
@@ -113,6 +117,8 @@ def _check_stress_block(raw: dict) -> None:
     for key in _STRESS_LIST_KEYS & raw.keys():
         if not _strings(raw[key]):
             raise ValueError(f"key {key!r}: a list of strings is required")
+        if key in _STRESS_NONEMPTY and "" in raw[key]:
+            raise ValueError(f"key {key!r}: an entry must not be an empty string")
     for key, kind in _STRESS_SCALARS.items():
         if key in raw and type(raw[key]) is not kind:
             raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
