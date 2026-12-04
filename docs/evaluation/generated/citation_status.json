@@ -1153,10 +1153,10 @@
    "unsourced": 88
   },
   "pt-PT": {
-   "cited": 60,
-   "inferred": 12,
+   "cited": 63,
+   "inferred": 17,
    "partial": 0,
-   "unsourced": 43
+   "unsourced": 35
   },
   "pt-PT-x-acores": {
    "cited": 2,
@@ -1466,9 +1466,9 @@
   }
  },
  "totals": {
-  "cited": 1490,
-  "inferred": 852,
+  "cited": 1493,
+  "inferred": 857,
   "partial": 0,
-  "unsourced": 2842
+  "unsourced": 2834
  }
 }
