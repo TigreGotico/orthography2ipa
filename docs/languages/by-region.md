@@ -1346,7 +1346,7 @@ Stubs (13): Aghul `agx`, South Azerbaijani `azb`, Budukh `bdk`, Judeo-Tat `jdt`,
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Assamese](as.md) (page) | `as` | production | Indo-European > Indo-Iranian > Indo-Aryan |
+| [Assamese](as.md) (page) | `as` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Bengali](bn.md) (page) | `bn` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Hakha Chin (Hakha Lai)](cnh.md) (page) | `cnh` | research | Sino-Tibetan |
 | [Khumi Chin](cnk.md) (page) | `cnk` | research | Sino-Tibetan |
@@ -1408,7 +1408,7 @@ Stubs (3): Langue des signes de Belgique Francophone `sfb`, Vlaamse Gebarentaal 
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Assamese](as.md) (page) | `as` | production | Indo-European > Indo-Iranian > Indo-Aryan |
+| [Assamese](as.md) (page) | `as` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Tibetan](bo.md) (page) | `bo` | research | Sino-Tibetan |
 | [Dzongkha](dz.md) (page) | `dz` | research | Sino-Tibetan |
 | [Hindi](hi.md) (page) | `hi` | research | Indo-European > Indo-Iranian > Indo-Aryan |
@@ -1513,6 +1513,7 @@ Stubs (23): Brao `brb`, Western Cham `cja`, Central Mnong `cmo`, Chong `cog`, Ca
 | [Uzbek](uz.md) (page) | `uz` | research | Turkic |
 | [Vietnamese](vi.md) (page) | `vi` | research | Austroasiatic |
 | [Wu Chinese (Shanghainese), Wugniu](wuu-Latn-wugniu.md) (page) | `wuu-Latn-wugniu` | research | Sino-Tibetan > Sinitic |
+| [Kalmyk](xal.md) (page) | `xal` | research | Mongolic |
 | [Cantonese, Jyutping](yue-Latn-jyutping.md) (page) | `yue-Latn-jyutping` | research | Sino-Tibetan |
 | [Zhuang](za.md) (page) | `za` | research | Tai-Kadai |
 | [Mandarin Chinese](zh.md) (page) | `zh` | research | Sino-Tibetan > Sinitic |
@@ -1640,10 +1641,8 @@ Stubs (301): Achang `acn`, Adi `adi`, Amdo Tibetan `adx`, Akeu `aeu`, Akha `ahk`
 | [Swedish (Scanian / Skånska)](https://tigregotico.github.io/orthography2ipa/#sv-x-skanska) | `sv-x-skanska` | skeleton | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Proto-Dravidian](https://tigregotico.github.io/orthography2ipa/#ta-x-proto-dravidia) | `ta-x-proto-dravidia` | research | Dravidian |
 | [Ubykh](uby.md) (page) | `uby` | research | Abkhaz-Adyge |
-| [Võro](vro.md) (page) | `vro` | research | Uralic |
 | [Vedic Sanskrit](https://tigregotico.github.io/orthography2ipa/#vsn) | `vsn` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Middle Welsh](wlm.md) (page) | `wlm` | research | Indo-European > Celtic > Brythonic |
-| [Kalmyk](xal.md) (page) | `xal` | research | Mongolic |
 | [Common Brythonic](https://tigregotico.github.io/orthography2ipa/#xbr) | `xbr` | research | Indo-European > Celtic > Brythonic |
 | [Lolopo](ycl.md) (page) | `ycl` | research | Sino-Tibetan |
 | [Nenets](yrk.md) (page) | `yrk` | research | Uralic |
@@ -1651,7 +1650,7 @@ Stubs (301): Achang `acn`, Adi `adi`, Amdo Tibetan `adx`, Akeu `aeu`, Akha `ahk`
 | [Zou](zom.md) (page) | `zom` | research | Sino-Tibetan |
 | [Zaza](zza.md) (page) | `zza` | research | Indo-European > Indo-Iranian > Iranian |
 
-Stubs (44): Tai Dam `blt`, Nyahkur `cbn`, Proto-Kartvelian (family node) `ccs`, Gallaecian Celtic `cel-x-gallaeci`, Jinyu Chinese `cjy`, Pu-Xian Chinese `cpx`, Southern Pinghua `csp`, Proto-Dravidian (family node) `dra`, Mycenaean Greek `gmy`, Xiang Chinese `hsn`, Jejueo `jje`, Judeo-Arabic `jrb`, Jiarong `jya`, Lü `khb`, S'gaw Karen `ksw`, Western Kayah `kyu`, Limbu `lif`, Leizhou Chinese `luh`, Eastern Lawa `lwl`, Min Bei Chinese `mnp`, Marwari `mwr`, Noakhali `oak`, Middle Korean (10th-16th cent.) `okm`, Digor Ossetic `osd`, Proto-Koreanic (family node) `pko`, Pwo Western Karen `pwo`, Rajasthani (macrolanguage) `raj`, Arkhangelsk Russian `ru-x-arkhange`, Don Cossack Russian `ru-x-don`, Kursk-Orel Russian `ru-x-kursk-orel`, Moscow Russian `ru-x-moscow`, Ural Russian `ru-x-ural`, Vologda Russian `ru-x-vologda`, Shaetlan `scz`, Proto-Sino-Tibetan (family node) `sit`, Proto-Tai-Kadai (family node) `tai`, Tai Nuea `tdd`, Proto-Turkic (family node) `trk`, Proto-Uralic (family node) `urj`, Proto-Mongolic (family node) `xgn`, Kurtokha `xkz`, Median `xme`, Yamphu `ybi`, Chinese (Han script) `zh-Hani`.
+Stubs (43): Tai Dam `blt`, Nyahkur `cbn`, Proto-Kartvelian (family node) `ccs`, Gallaecian Celtic `cel-x-gallaeci`, Jinyu Chinese `cjy`, Pu-Xian Chinese `cpx`, Southern Pinghua `csp`, Proto-Dravidian (family node) `dra`, Xiang Chinese `hsn`, Jejueo `jje`, Judeo-Arabic `jrb`, Jiarong `jya`, Lü `khb`, S'gaw Karen `ksw`, Western Kayah `kyu`, Limbu `lif`, Leizhou Chinese `luh`, Eastern Lawa `lwl`, Min Bei Chinese `mnp`, Marwari `mwr`, Noakhali `oak`, Middle Korean (10th-16th cent.) `okm`, Digor Ossetic `osd`, Proto-Koreanic (family node) `pko`, Pwo Western Karen `pwo`, Rajasthani (macrolanguage) `raj`, Arkhangelsk Russian `ru-x-arkhange`, Don Cossack Russian `ru-x-don`, Kursk-Orel Russian `ru-x-kursk-orel`, Moscow Russian `ru-x-moscow`, Ural Russian `ru-x-ural`, Vologda Russian `ru-x-vologda`, Shaetlan `scz`, Proto-Sino-Tibetan (family node) `sit`, Proto-Tai-Kadai (family node) `tai`, Tai Nuea `tdd`, Proto-Turkic (family node) `trk`, Proto-Uralic (family node) `urj`, Proto-Mongolic (family node) `xgn`, Kurtokha `xkz`, Median `xme`, Yamphu `ybi`, Chinese (Han script) `zh-Hani`.
 
 ### Croatia
 
@@ -1698,7 +1697,7 @@ Stubs (5): Czech Sign Language `cse`, Carpathian Romani `rmc`, Balkan Romani `rm
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [Danish](da.md) (page) | `da` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
-| [Faroese](fo.md) (page) | `fo` | production | Indo-European > Germanic > Northwest Germanic > North Germanic |
+| [Faroese](fo.md) (page) | `fo` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [North Frisian](frr.md) (page) | `frr` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Novial](nov.md) (page) | `nov` | research | Constructed |
 | [Swedish](sv.md) (page) | `sv` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
@@ -1735,12 +1734,13 @@ Stubs (1): Danish Sign Language `dsl`.
 |:--|:--|:--|:--|
 | [Chuvash](cv.md) (page) | `cv` | research | Turkic |
 | [Estonian](et.md) (page) | `et` | research | Uralic > Finnic |
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Ingrian](izh.md) (page) | `izh` | research | Uralic > Finnic |
 | [Latvian](lv.md) (page) | `lv` | research | Indo-European > Balto-Slavic > Eastern Baltic |
 | [Erzya](myv.md) (page) | `myv` | research | Uralic |
 | [Russian](ru.md) (page) | `ru` | research | Indo-European > Balto-Slavic > Slavic > East Slavic |
 | [Tatar](tt.md) (page) | `tt` | research | Turkic |
+| [Võro](vro.md) (page) | `vro` | research | Uralic |
 | [Yiddish](yi.md) (page) | `yi` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 
 Stubs (1): Estonian Sign Language `eso`.
@@ -1750,7 +1750,7 @@ Stubs (1): Estonian Sign Language `eso`.
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [Danish](da.md) (page) | `da` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
-| [Faroese](fo.md) (page) | `fo` | production | Indo-European > Germanic > Northwest Germanic > North Germanic |
+| [Faroese](fo.md) (page) | `fo` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 
 Stubs (1): Danish Sign Language `dsl`.
 
@@ -1758,7 +1758,7 @@ Stubs (1): Danish Sign Language `dsl`.
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Karelian](krl.md) (page) | `krl` | research | Uralic > Finnic |
 | [Norwegian](no.md) (page) | `no` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Livvi-Karelian](olo.md) (page) | `olo` | research | Uralic |
@@ -1781,7 +1781,7 @@ Stubs (8): Tornedalen Finnish `fit`, Kven Finnish `fkv`, Finnish Sign Language `
 | [Breton](br.md) (page) | `br` | research | Indo-European > Celtic > Brythonic |
 | [Catalan](ca.md) (page) | `ca` | research | Indo-European > Italic > Romance |
 | [Corsican](co.md) (page) | `co` | research | Indo-European > Italic > Romance > Italo-Romance |
-| [Basque (Euskara)](eu.md) (page) | `eu` | production | Vasconic |
+| [Basque (Euskara)](eu.md) (page) | `eu` | research | Vasconic |
 | [French](fr-FR.md) (page) | `fr-FR` | research | Indo-European > Italic > Romance > Gallo-Romance |
 | [Southern French (Midi)](https://tigregotico.github.io/orthography2ipa/#fr-FR-x-midi) | `fr-FR-x-midi` | skeleton | Indo-European > Italic > Romance > Gallo-Romance |
 | [Franco-Provençal (Arpitan)](frp.md) (page) | `frp` | research | Indo-European > Italic > Romance > Gallo-Romance |
@@ -1790,7 +1790,6 @@ Stubs (8): Tornedalen Finnish `fit`, Kven Finnish `fkv`, Finnish Sign Language `
 | [Luxembourgish](lb.md) (page) | `lb` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Ligurian](lij.md) (page) | `lij` | research | Indo-European > Italic > Romance > Italo-Romance |
 | [Norman](nrf.md) (page) | `nrf` | research | Indo-European > Italic > Romance > Gallo-Romance |
-| [Norman](nrm.md) (page) | `nrm` | research | Indo-European > Italic > Romance |
 | [Occitan](oc.md) (page) | `oc` | research | Indo-European > Italic > Romance > Gallo-Romance |
 | [Provençal (Occitan)](oc-provenc.md) (page) | `oc-provenc` | research | Indo-European > Italic > Romance > Gallo-Romance |
 | [Picard](pcd.md) (page) | `pcd` | research | Indo-European > Italic > Romance > Gallo-Romance |
@@ -1866,7 +1865,7 @@ Stubs (18): Achterhoeks `act`, Drents `drt`, Eastern Frisian `frs`, Gronings `go
 | [Turkish](tr.md) (page) | `tr` | research | Turkic |
 | [Tsakonian](https://tigregotico.github.io/orthography2ipa/#tsd) | `tsd` | skeleton | Indo-European > Hellenic > Doric Greek |
 
-Stubs (11): Arvanitika `aat`, Balkan Gagauz Turkish `bgx`, Eteocretan `ecr`, Greek Sign Language `gss`, Romano-Greek `rge`, Carpathian Romani `rmc`, Balkan Romani `rmn`, Sinte Romani `rmo`, Megleno Romanian `ruq`, Urum `uum`, Yevanic `yej`.
+Stubs (12): Arvanitika `aat`, Balkan Gagauz Turkish `bgx`, Eteocretan `ecr`, Mycenaean Greek `gmy`, Greek Sign Language `gss`, Romano-Greek `rge`, Carpathian Romani `rmc`, Balkan Romani `rmn`, Sinte Romani `rmo`, Megleno Romanian `ruq`, Urum `uum`, Yevanic `yej`.
 
 ### Greenland
 
@@ -1913,7 +1912,7 @@ Stubs (1): Icelandic Sign Language `icl`.
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Assamese](as.md) (page) | `as` | production | Indo-European > Indo-Iranian > Indo-Aryan |
+| [Assamese](as.md) (page) | `as` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Awadhi](https://tigregotico.github.io/orthography2ipa/#awa) | `awa` | skeleton | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Haryanvi](https://tigregotico.github.io/orthography2ipa/#bgc) | `bgc` | skeleton | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Bhojpuri](bho.md) (page) | `bho` | research | Indo-European > Indo-Iranian > Indo-Aryan |
@@ -2139,6 +2138,7 @@ Stubs (2): North Mesopotamian Arabic `ayp`, Jordanian Sign Language `jos`.
 | [Udmurt](udm.md) (page) | `udm` | research | Uralic |
 | [Uyghur](ug.md) (page) | `ug` | research | Turkic |
 | [Uzbek](uz.md) (page) | `uz` | research | Turkic |
+| [Kalmyk](xal.md) (page) | `xal` | research | Mongolic |
 
 Stubs (5): Daur `dta`, Ili Turki `ili`, Sinte Romani `rmo`, Xibe `sjo`, Tabassaran `tab`.
 
@@ -2316,6 +2316,7 @@ Stubs (2): Balkan Romani `rmn`, Moldova Sign Language `vsi`.
 | [Mongolian](mn.md) (page) | `mn` | research | Mongolic |
 | [Russian](ru.md) (page) | `ru` | research | Indo-European > Balto-Slavic > Slavic > East Slavic |
 | [Uyghur](ug.md) (page) | `ug` | research | Turkic |
+| [Kalmyk](xal.md) (page) | `xal` | research | Mongolic |
 | [Mandarin Chinese](zh.md) (page) | `zh` | research | Sino-Tibetan > Sinitic |
 
 Stubs (7): Mongolia Buriat `bxm`, China Buriat `bxu`, Daur `dta`, Mongolian Sign Language `msr`, Peripheral Mongolian `mvf`, Tuvan `tyv`, Khamnigan Mongol `ykh`.
@@ -2435,7 +2436,7 @@ Stubs (5): Balkan Gagauz Turkish `bgx`, Carpathian Romani `rmc`, Balkan Romani `
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Norwegian Bokmål](nb.md) (page) | `nb` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Norwegian](no.md) (page) | `no` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Old Norse](https://tigregotico.github.io/orthography2ipa/#non) | `non` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
@@ -2504,7 +2505,7 @@ Stubs (68): Aer `aeq`, Southern Balochi `bcc`, Badeshi `bdz`, Balti `bft`, Weste
 | [Belarusian](be.md) (page) | `be` | research | Indo-European > Balto-Slavic > Slavic > East Slavic |
 | [Czech](cs.md) (page) | `cs` | research | Indo-European > Balto-Slavic > Slavic > West Slavic |
 | [Kashubian](csb.md) (page) | `csb` | research | Indo-European > Balto-Slavic > Slavic > West Slavic |
-| [Esperanto](eo.md) (page) | `eo` | production | Constructed |
+| [Esperanto](eo.md) (page) | `eo` | research | Constructed |
 | [Lithuanian](lt.md) (page) | `lt` | research | Indo-European > Balto-Slavic > Eastern Baltic |
 | [Polish](pl.md) (page) | `pl` | research | Indo-European > Balto-Slavic > Slavic > West Slavic |
 | [Vlax Romani](rmy.md) (page) | `rmy` | research | Indo-European > Indo-Iranian > Indo-Aryan |
@@ -2618,7 +2619,7 @@ Stubs (5): Krymchak `jct`, Carpathian Romani `rmc`, Balkan Romani `rmn`, Sinte R
 | [Forest Enets](enf.md) (page) | `enf` | research | Uralic |
 | [Central Siberian Yupik](ess.md) (page) | `ess` | research | Eskimo-Aleut |
 | [Estonian](et.md) (page) | `et` | research | Uralic > Finnic |
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Nanai](gld.md) (page) | `gld` | research | Tungusic |
 | [Ingush](inh.md) (page) | `inh` | research | Nakh-Daghestanian |
 | [Itelmen](itl.md) (page) | `itl` | research | Chukotko-Kamchatkan |
@@ -2662,6 +2663,7 @@ Stubs (5): Krymchak `jct`, Carpathian Romani `rmc`, Balkan Romani `rmn`, Sinte R
 | [Ukrainian](uk.md) (page) | `uk` | research | Indo-European > Balto-Slavic > Slavic > East Slavic |
 | [Veps](vep.md) (page) | `vep` | research | Uralic |
 | [Votic](vot.md) (page) | `vot` | research | Uralic > Finnic |
+| [Kalmyk](xal.md) (page) | `xal` | research | Mongolic |
 | [Yiddish](yi.md) (page) | `yi` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Northern Yukaghir](ykg.md) (page) | `ykg` | research | Yukaghir |
 | [Mandarin Chinese](zh.md) (page) | `zh` | research | Sino-Tibetan > Sinitic |
@@ -2778,7 +2780,7 @@ Stubs (1): Korean Sign Language `kvk`.
 | [Asturian](ast.md) (page) | `ast` | research | Indo-European > Italic > Romance > Ibero-Romance > Asturleonese |
 | [Leonese](ast-ES-x-leon.md) (page) | `ast-ES-x-leon` | research | Indo-European > Italic > Romance > Ibero-Romance > Asturleonese |
 | [Catalan](ca.md) (page) | `ca` | research | Indo-European > Italic > Romance |
-| [Castilian Spanish](es-ES.md) (page) | `es-ES` | production | Indo-European > Italic > Romance > Ibero-Romance |
+| [Castilian Spanish](es-ES.md) (page) | `es-ES` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Eastern Andalusian Spanish](es-ES-x-andalusi-e.md) (page) | `es-ES-x-andalusi-e` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -2786,7 +2788,7 @@ Stubs (1): Korean Sign Language `kvk`.
 | [Extremaduran Spanish (Extremeño)](es-ES-x-extremad.md) (page) | `es-ES-x-extremad` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Castilian](https://tigregotico.github.io/orthography2ipa/#es-ES-x-medieval) | `es-ES-x-medieval` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Murcian Spanish (Panocho)](es-ES-x-murcia.md) (page) | `es-ES-x-murcia` | research | Indo-European > Italic > Romance > Ibero-Romance |
-| [Basque (Euskara)](eu.md) (page) | `eu` | production | Vasconic |
+| [Basque (Euskara)](eu.md) (page) | `eu` | research | Vasconic |
 | [Extremaduran](ext.md) (page) | `ext` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Galician](gl-ES.md) (page) | `gl-ES` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -2834,7 +2836,7 @@ Stubs (3): Sri Lankan Creole Malay `sci`, Sri Lankan Sign Language `sqs`, Veddah
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Norwegian](no.md) (page) | `no` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Vlax Romani](rmy.md) (page) | `rmy` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Romani](rom.md) (page) | `rom` | research | Indo-European > Indo-Iranian > Indo-Aryan |
@@ -3081,7 +3083,7 @@ Stubs (1): Monastic Sign Language `mzg`.
 | [Vietnamese](vi.md) (page) | `vi` | research | Austroasiatic |
 | [Mandarin Chinese](zh.md) (page) | `zh` | research | Sino-Tibetan > Sinitic |
 
-Stubs (105): Arem `aem`, Akha `ahk`, Brao `brb`, Eastern Bru `bru`, Biyo `byo`, Western Cham `cja`, Chru `cje`, Eastern Cham `cjm`, Maa `cma`, Central Mnong `cmo`, Côông `cnc`, Chrau `crw`, Cua `cua`, Northern Dong `doc`, En `enc`, Green Gelao `giq`, Red Gelao `gir`, White Gelao `giw`, Hanoi Sign Language `hab`, Haiphong Sign Language `haf`, Halang `hal`, Halang Doan `hld`, Hmong Don `hmf`, Hmong Dô `hmv`, Hmong Shua `hmz`, Hani `hni`, Hmong Njua `hnj`, Hung `hnu`, Ho Chi Minh City Sign Language `hos`, Hre `hre`, Haroi `hro`, Bih `ibh`, Iu Mien `ium`, Jeh `jeh`, Jarai `jra`, Khmu `kjg`, Kháng `kjm`, Koho `kpm`, Katua `kta`, Eastern Katu `ktv`, Western Katu `kuf`, Kayong `kxy`, Qabiao `laq`, Lachi `lbt`, Laghuu `lgh`, Laha (Viet Nam) `lha`, Lahu `lhu`, Kucong `lkc`, White Lachi `lwh`, Kim Mun `mji`, Cao Lan `mlc`, Eastern Mnong `mng`, Southern Mnong `mnn`, Monom `moo`, Ná-Meo `neo`, Eastern Nisu `nos`, Mantsi `nty`, Nguôn `nuo`, Nung (Viet Nam) `nut`, Pacoh `pac`, Pa Di `pdi`, Pa-Hng `pha`, Phuong `phg`, Phukha `phh`, Phu Thai `pht`, Maleng `pkt`, Phong-Kniang `pnx`, Puoc `puo`, Rade `rad`, Rengao `ren`, Southern Roglai `rgs`, Romam `rmx`, Cacgia Roglai `roc`, Northern Roglai `rog`, Chut `scb`, Sedang `sed`, Sila `slt`, Sô `sss`, Trieng `stg`, Bulo Stieng `sti`, Budeh Stieng `stt`, Sui `swi`, Todrah `tdr`, Tareng `tgr`, Tai Hongjin `tiz`, Takua `tkz`, Tai Thanh `tmm`, Tho `tou`, Ts'ün-Lao `tsl`, Upper Ta'oih `tth`, Tai Dón `twh`, O'du `tyh`, Tai Do `tyj`, Thu Lao `tyl`, Tai Daeng `tyr`, Tày Sa Pa `tys`, Tày Tac `tyt`, Tày `tyz`, Khao `xao`, Khua `xhv`, Dai Zhuang `zhd`, Mang `zng`, Yang Zhuang `zyg`, Yongnan Zhuang `zyn`, Zuojiang Zhuang `zzj`.
+Stubs (106): Arem `aem`, Akha `ahk`, Brao `brb`, Eastern Bru `bru`, Biyo `byo`, Western Cham `cja`, Chru `cje`, Eastern Cham `cjm`, Maa `cma`, Central Mnong `cmo`, Côông `cnc`, Chrau `crw`, Cua `cua`, Northern Dong `doc`, En `enc`, Green Gelao `giq`, Red Gelao `gir`, White Gelao `giw`, Hanoi Sign Language `hab`, Haiphong Sign Language `haf`, Halang `hal`, Halang Doan `hld`, Hmong Don `hmf`, Hmong Dô `hmv`, Hmong Shua `hmz`, Hani `hni`, Hmong Njua `hnj`, Hung `hnu`, Ho Chi Minh City Sign Language `hos`, Hre `hre`, Haroi `hro`, Bih `ibh`, Iu Mien `ium`, Jeh `jeh`, Jarai `jra`, Khmu `kjg`, Kháng `kjm`, Koho `kpm`, Katua `kta`, Eastern Katu `ktv`, Western Katu `kuf`, Kayong `kxy`, Qabiao `laq`, Lachi `lbt`, Laghuu `lgh`, Laha (Viet Nam) `lha`, Lahu `lhu`, Kucong `lkc`, White Lachi `lwh`, Kim Mun `mji`, Cao Lan `mlc`, Eastern Mnong `mng`, Southern Mnong `mnn`, Monom `moo`, Ná-Meo `neo`, Eastern Nisu `nos`, Mantsi `nty`, Nguôn `nuo`, Nung (Viet Nam) `nut`, Pacoh `pac`, Pa Di `pdi`, Pa-Hng `pha`, Phuong `phg`, Phukha `phh`, Phu Thai `pht`, Maleng `pkt`, Phong-Kniang `pnx`, Puoc `puo`, Rade `rad`, Rengao `ren`, Southern Roglai `rgs`, Romam `rmx`, Cacgia Roglai `roc`, Northern Roglai `rog`, Chut `scb`, Sedang `sed`, Sila `slt`, Sô `sss`, Trieng `stg`, Bulo Stieng `sti`, Budeh Stieng `stt`, Sui `swi`, Todrah `tdr`, Tareng `tgr`, Tai Hongjin `tiz`, Takua `tkz`, Tai Thanh `tmm`, Tho `tou`, Ts'ün-Lao `tsl`, Upper Ta'oih `tth`, Tai Dón `twh`, O'du `tyh`, Tai Do `tyj`, Thu Lao `tyl`, Tai Daeng `tyr`, Tày Sa Pa `tys`, Tày Tac `tyt`, Tày `tyz`, Khao `xao`, Khua `xhv`, Cantonese `yue`, Dai Zhuang `zhd`, Mang `zng`, Yang Zhuang `zyg`, Yongnan Zhuang `zyn`, Zuojiang Zhuang `zzj`.
 
 ### Yemen
 
@@ -3154,6 +3156,7 @@ Stubs (1): Virgin Islands Creole English `vic`.
 | [Canadian English](https://tigregotico.github.io/orthography2ipa/#en-CA) | `en-CA` | skeleton | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Canadian French (Laurentian)](https://tigregotico.github.io/orthography2ipa/#fr-CA) | `fr-CA` | skeleton | Indo-European > Italic > Romance > Gallo-Romance |
 | [Iñupiaq](ik.md) (page) | `ik` | research | Eskimo-Aleut |
+| [Inuinnaqtun](https://tigregotico.github.io/orthography2ipa/#ikt) | `ikt` | skeleton | Eskimo-Aleut |
 | [Inuktitut, Eastern Canadian (Latin script)](https://tigregotico.github.io/orthography2ipa/#iu-Latn) | `iu-Latn` | skeleton | Eskimo-Aleut |
 | [Lakota](lkt.md) (page) | `lkt` | research | Siouan |
 | [Mohawk](moh.md) (page) | `moh` | research | Iroquoian |
@@ -3188,7 +3191,6 @@ Stubs (9): Boruca `brn`, Bribri `bzd`, Cabécar `cjp`, Costa Rican Sign Language
 | [Chickasaw](cic.md) (page) | `cic` | research | Muskogean |
 | [Cree](cr.md) (page) | `cr` | research | Algic |
 | [Plains Cree](crk.md) (page) | `crk` | research | Algic |
-| [Inuinnaqtun](https://tigregotico.github.io/orthography2ipa/#ikt) | `ikt` | skeleton | Eskimo-Aleut |
 | [Kwakiutl](kwk.md) (page) | `kwk` | research | Wakashan |
 | [Lushootseed](lut.md) (page) | `lut` | research | Salishan |
 | [Mi'kmaq](mic.md) (page) | `mic` | research | Algic |
@@ -3765,6 +3767,7 @@ Stubs (1): American Sign Language `ase`.
 | [Makasar](mak.md) (page) | `mak` | research | Austronesian |
 | [Maguindanaon](mdh.md) (page) | `mdh` | research | Austronesian > Malayo-Polynesian |
 | [Morisyen](mfe.md) (page) | `mfe` | research | Indo-European > Italic > Romance |
+| [Norman](nrm.md) (page) | `nrm` | research | Indo-European > Italic > Romance |
 | [Nupe](nup.md) (page) | `nup` | research | Atlantic-Congo |
 | [Old Spanish](https://tigregotico.github.io/orthography2ipa/#osp) | `osp` | research | Indo-European > Italic > Romance |
 | [Phalura](phl.md) (page) | `phl` | research | Indo-European > Indo-Iranian |

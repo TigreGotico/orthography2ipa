@@ -29,7 +29,7 @@ from orthography2ipa.allophony import _applied, _is_modifier, _rule_atoms, segme
 from orthography2ipa.g2p import _APOSTROPHES, _EDGE_PUNCT_CHAR, _HYPHENS, _VOWEL_IPA
 from orthography2ipa.phonetok import (
     _DIGIT_RE, _ELISION_APOSTROPHES, _LENGTH_MARKS, _MAX_DECOMPOSED_COMBOS,
-    _NASAL_CARRIERS, _NASAL_TILDE, _PUNCT_RE, _WS_RE, PAUSE_PUNCTUATION, PhonetokTokenizer,
+    _NASAL_CARRIERS, _NASAL_TILDE, _PUNCT_RE, _WS_RE, PAUSE_PUNCTUATION,
     _AR_GEM_BARE, _AR_GEM_HARAKAT_FIRST, _AR_GEM_SHADDA_FIRST, _AR_SHADDA, _GURMUKHI_ADDAK,
     _GURMUKHI_VIRAMA, _ends_in_a_vowel, _is_a_mark, _is_nucleus, _is_subjoined_letter_cluster, _lower, lower_str)
 from orthography2ipa.g2p import _UNSTRESSED_POSITIONS, _vowel_runs
@@ -43,6 +43,7 @@ from orthography2ipa.stress import (
 from orthography2ipa.transforms import (DIALECT_PROFILES, IPAChainShift, IPALexicalRule, IPARule,
                                         PALATAL_SET, VOWEL_SET)
 from orthography2ipa.phonemes import ir_phonemes
+from orthography2ipa.ir.tables import grapheme_tables
 from orthography2ipa.types import GraphemePosition as P
 from orthography2ipa.types import LanguageSpec, ScriptType
 from orthography2ipa.version import VERSION_STR
@@ -1239,9 +1240,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
            expand_allophones) -> Tuple[dict, bool]:
     from orthography2ipa.ir.compile_patterns import compile_pattern, compile_template
     _check_supported(spec)
-    tok = PhonetokTokenizer(spec)
-    table: Dict[str, Tuple[str, ...]] = dict(tok._grapheme_ipa)
-    weights = tok._grapheme_weights
+    table, weights = grapheme_tables(spec)
     positional_vowel_keys = {
         g for g, positions in (spec.positional_graphemes or {}).items()
         if any(is_ipa_vowel(c) for rs in positions.values() for r in rs or () for c in r)}
@@ -1351,6 +1350,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             ir["syllable"]["final_diphthongs"] = {
                 "diphthongs": list(st.final_diphthongs.diphthongs),
                 "finals": list(st.final_diphthongs.finals)}
+        if st.hiatus_endings:
+            ir["syllable"]["hiatus_endings"] = sorted({unicodedata.normalize("NFC", e.lower()) for e in st.hiatus_endings})
         stress = {
             "mark": st.stress_mark, "secondary_mark": SECONDARY_MARK,
             "alternating": int(st.secondary_stress == "alternating"),

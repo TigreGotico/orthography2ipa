@@ -134,7 +134,7 @@ def _line(obj: dict) -> str:
 
 
 def lects() -> Tuple[str, ...]:
-    return tuple(sorted(c for c in registry.available_codes()
+    return tuple(sorted(c for c in registry.available_codes(include_stubs=True)
                         if c.startswith(LECT_PREFIXES) and c not in LEADERS and c not in EXCLUDED))
 
 

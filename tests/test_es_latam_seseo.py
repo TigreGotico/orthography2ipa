@@ -34,7 +34,7 @@ def test_hacer_has_s(code):
 def _latin_american_spanish():
     # Spain (es-ES and its es-ES-x-* dialects) keeps distinción; Equatorial
     # Guinea is variable by the same source (p. 4), so it is not in this set.
-    return sorted(c for c in available_codes()
+    return sorted(c for c in available_codes(include_stubs=True)
                   if c.startswith("es-") and not c.startswith("es-ES")
                   and c != "es-GQ")
 

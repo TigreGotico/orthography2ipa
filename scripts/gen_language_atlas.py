@@ -223,7 +223,7 @@ class Atlas:
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
             self.raw[data["code"]] = data
-        self.codes = sorted(registry.available_codes())
+        self.codes = sorted(registry.available_codes(include_stubs=True))
         self.children: Dict[str, List[str]] = defaultdict(list)
         for code in self.codes:
             parent = self.raw.get(code, {}).get("inherits")
@@ -490,8 +490,8 @@ def _wikipedia(spec) -> Optional[str]:
 
 _TIER_MEANS = {
     "research": "a cited description, with stress and a measured gold",
-    "production": "a cited description, measured on a trusted gold of 500 "
-                  "words or more at the benchmark bar",
+    "production": "a cited description, measured on an expert or lexicon "
+                  "gold of 500 words or more at the benchmark bar",
 }
 
 

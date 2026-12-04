@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Esperanto is a Constructed language, written in the Latin script. Glottolog places it in Poland. The `eo` spec is at the production tier. It cites 2 sources and has 2 scored datasets.
+Esperanto is a Constructed language, written in the Latin script. Glottolog places it in Poland. The `eo` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -23,7 +23,7 @@ Esperanto is a Constructed language, written in the Latin script. Glottolog plac
 | Family | [Constructed](by-family.md#constructed) |
 | Region | [Eurasia](by-region.md#eurasia) > [Poland](by-region.md#poland) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1887, living |
 | Explorer | [`eo` in the data explorer](https://tigregotico.github.io/orthography2ipa/#eo) |
 | Spec file | [`eo.json`](../../orthography2ipa/data/eo.json) |

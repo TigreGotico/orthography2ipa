@@ -16,7 +16,7 @@ from orthography2ipa.inventory import (
     dead_allophone_rules, emission_inventory, phoneme_atoms, phoneme_inventory, tokenize,
 )
 
-ALL_CODES = sorted(available_codes())
+ALL_CODES = sorted(available_codes(include_stubs=True))
 
 #: Specs whose transcription is exercised against the closure invariant. The
 #: sweep runs over every spec; these carry a lexicon worth transcribing.

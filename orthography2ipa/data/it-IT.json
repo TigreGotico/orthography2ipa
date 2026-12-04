@@ -1389,7 +1389,7 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "coda",
-      "notes": "A stressed ⟨e⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (tavola, medico). In a word that ends in a consonant it is the penult before a closed final syllable (Camerun, Oregon, aspettar, creder), and the antepenult rule below does not hold there. These words keep the close [e]. On the it/wikipron gold the rule withholds 239 words from IT_E_OPEN_ANTEPENULT."
+      "notes": "A stressed ⟨e⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (tavola, medico). In a word that ends in a consonant it is the penult before a closed final syllable (Camerun, Oregon, aspettar, creder), and the antepenult rule below does not hold there. These words keep the close [e]. DìPIn (Canepari 2026, p. 82) lists the apocopated forms with the close vowel: '-e–C (: in parole che finiscono in consonante) /-'E-, †e/: ex, neon, rebus, setter, Fred, Tell, Renis, hotel, deficit, cellofan, emmental, festival, Telecom, Senegal ÿ /e, †E/: del, nel, quel, quell', men(o), creder(e), vedon(o), dovesser(o)'. The rule keeps the close vowel for every word of this shape, as the gold does for apocopes. For the loans of the first list (setter, hotel, festival) DìPIn gives the open vowel first, and the spec does not follow it: loans are not in this change. On the it/wikipron gold the rule withholds 239 words from IT_E_OPEN_ANTEPENULT."
     },
     {
       "id": "IT_O_KEEP_FINAL_C",
@@ -1405,7 +1405,7 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "coda",
-      "notes": "A stressed ⟨o⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (modulo, popolo). In a word that ends in a consonant it is the penult before a closed final syllable (color, hotel, autobus, domar), and the antepenult rule below does not hold there. These words keep the close [o]. On the it/wikipron gold the rule withholds 325 words from IT_O_OPEN_ANTEPENULT."
+      "notes": "A stressed ⟨o⟩ followed by consonant, vowel, consonant describes an antepenult only when the word ends in a vowel (modulo, popolo). In a word that ends in a consonant it is the penult before a closed final syllable (autobus, domar), and the antepenult rule below does not hold there. These words keep the close [o]. DìPIn (Canepari 2026, p. 86) lists the apocopated forms with the close vowel: '-o–C (: in parole che finiscono in consonante) /-'O-, †o/: nord, color, stop, nobis, monster, plotter, monitor, Robin ÿ /o, †O/: contan(o), romper(e), fosser(o)'. The rule keeps the close vowel for every word of this shape, as the gold does for apocopes. For the loans of the first list (stop, monitor, Robin) DìPIn gives the open vowel first, and the spec does not follow it: loans are not in this change. On the it/wikipron gold the rule withholds 325 words from IT_O_OPEN_ANTEPENULT."
     },
     {
       "id": "IT_E_OPEN_ANTEPENULT",

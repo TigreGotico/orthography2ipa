@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Castilian Spanish is an Ibero-Romance language, written in the Latin script. Its code names Spain. The `es-ES` spec is at the production tier. It cites 12 sources and has 6 scored datasets.
+Castilian Spanish is an Ibero-Romance language, written in the Latin script. Its code names Spain. The `es-ES` spec is at the research tier. It cites 12 sources and has 6 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -24,7 +24,7 @@ Castilian Spanish is an Ibero-Romance language, written in the Latin script. Its
 | Family | [Indo-European](by-family.md#indo-european) > [Italic > Romance > Ibero-Romance](by-family.md#indo-european--italic--romance--ibero-romance) |
 | Region | [Eurasia](by-region.md#eurasia) > [Spain](by-region.md#spain) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1500, living |
 | Ancestor | [Castilian](https://tigregotico.github.io/orthography2ipa/#es-ES-x-medieval) `es-ES-x-medieval` |
 | Child lects | 34, see [Related lects](#related-lects) |

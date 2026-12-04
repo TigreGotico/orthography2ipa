@@ -1,12 +1,14 @@
 """Language registry with lazy loading and plugin discovery."""
 from __future__ import annotations
 
+import json
 import logging
 import re
 import warnings
 from dataclasses import replace
 from functools import lru_cache
 from importlib.metadata import entry_points
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, macrolanguage_members, parse_tag,
@@ -14,6 +16,7 @@ from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_scrip
 
 import orthography2ipa.json_loader as json_loader
 from orthography2ipa.json_loader import available_json_codes, load_json_spec
+from orthography2ipa.exceptions import StubSpecWarning
 from orthography2ipa.types import LanguageSpec
 from orthography2ipa.version import VERSION_MAJOR
 
@@ -32,6 +35,27 @@ class UnknownVariantWarning(UserWarning):
     The tag resolves to the nearest registered spec instead, which is a
     different variety than the one asked for.
     """
+
+
+#: Requested codes whose stub substitute has already been reported.
+_stub_warned: set = set()
+
+
+def _warn_stub_substitute(code: str, resolved: str, stacklevel: int) -> None:
+    """Warn once per requested *code* that an alias or nearest match is a stub."""
+    if (code in json_loader._index or code in _stub_warned
+            or resolved not in json_loader._index):
+        return
+    index = _code_index()
+    if index["quality"][resolved] != "stub" or resolved in index["clades"]:
+        return
+    _stub_warned.add(code)
+    warnings.warn(
+        f"{code!r} resolves to {resolved!r}, a stub spec with no cited "
+        f"rules; its transcriptions are not a claim about {code!r}",
+        StubSpecWarning,
+        stacklevel=stacklevel,
+    )
 
 
 def _warn_unknown_variant(code: str, resolved: str, stacklevel: int) -> None:
@@ -281,7 +305,7 @@ _ALIASES.update(dict.fromkeys(("zh-TW", "zh-Hant", "zh-Hant-TW", "cmn-TW", "cmn-
 
 # In Hong Kong and Macau most people speak Cantonese (CLDR 49: yue 90% in HK,
 # 86% in MO), so a bare zh tag of those regions names the yue spec, as
-# linguatag.catalog_ids gives cant1236 for it. The match is on the tag as
+# linguatag.catalog_ids gives yuec1235 for it. The match is on the tag as
 # written: standardization turns cmn-HK into zh-HK, and an explicit Mandarin
 # tag must stay Mandarin. A Simplified-script tag points to Mandarin too.
 _ZH_CANTONESE_REGIONS = {f"zh{script}-{region}".lower(): "yue"
@@ -524,6 +548,7 @@ def resolve(code: str) -> str:
     """
     resolved = _resolve_code(code)
     _warn_unknown_variant(code, resolved, stacklevel=3)
+    _warn_stub_substitute(code, resolved, stacklevel=3)
     return resolved
 
 
@@ -550,35 +575,44 @@ def get(code: str, strict: bool = False) -> LanguageSpec:
     code = _resolve_code(code, allow_nearest=not strict)
     if not strict:
         _warn_unknown_variant(requested, code, stacklevel=3)
+        _warn_stub_substitute(requested, code, stacklevel=3)
     if code not in _cache:
         _cache[code] = load_json_spec(code)
     return _cache[code]
 
 
-def available_codes(include_clades: bool = False) -> List[str]:
-    """Return all registered language codes.
-
-    Classification-only clade nodes (``Romance``, ``West Germanic``) are not
-    languages — they carry no phonology and cannot be transcribed — so they
-    are excluded unless *include_clades* is set.
-    """
-    return list(_available_codes(include_clades))
+_CODE_INDEX = Path(__file__).with_name("registry_index.json")
 
 
-# The spec index is built once at import, so the filtered list never changes.
 @lru_cache(maxsize=None)
-def _available_codes(include_clades: bool) -> tuple:
-    codes = sorted(available_json_codes())
-    if include_clades:
-        return tuple(codes)
-    keep: List[str] = []
-    for code in codes:
-        try:
-            if not get(code).clade:
-                keep.append(code)
-        except (KeyError, ValueError, ModuleNotFoundError):
-            keep.append(code)
-    return tuple(keep)
+def _code_index() -> dict:
+    """The committed ``{"quality": {code: tier}, "clades": [code]}`` index.
+
+    ``scripts/gen_registry_index.py`` writes it from the specs, so listing the
+    codes opens no spec.
+    """
+    return json.loads(_CODE_INDEX.read_text(encoding="utf-8"))
+
+
+def available_codes(include_clades: bool = False, include_stubs: bool = False) -> List[str]:
+    """Return the registered language codes, sorted.
+
+    A stub (``quality: stub``) names a language but cites no rules for it, so
+    it is left out unless *include_stubs* is set. Classification-only clade
+    nodes (``Romance``, ``West Germanic``) are not languages and cannot be
+    transcribed, so they are left out unless *include_clades* is set.
+    """
+    return list(_available_codes(include_clades, include_stubs))
+
+
+@lru_cache(maxsize=None)
+def _available_codes(include_clades: bool, include_stubs: bool) -> tuple:
+    index = _code_index()
+    clades = set(index["clades"])
+    return tuple(
+        code for code, tier in index["quality"].items()
+        if code in clades and include_clades
+        or code not in clades and (include_stubs or tier != "stub"))
 
 
 def ancestry_chain(code: str) -> List[str]:
@@ -609,7 +643,7 @@ def available_families() -> Dict[str, List[str]]:
     matches any single step of the path.
     """
     fam: Dict[str, List[str]] = {}
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             spec = get(code)
         except (KeyError, ModuleNotFoundError):

@@ -20,7 +20,7 @@ from orthography2ipa.phonetok import PhonetokTokenizer, _is_virama
 
 
 def _abugida_codes():
-    return sorted(c for c in available_codes()
+    return sorted(c for c in available_codes(include_stubs=True)
                   if get(c).inherent_vowel and get(c).graphemes)
 
 
