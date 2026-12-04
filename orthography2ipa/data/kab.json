@@ -458,8 +458,8 @@
    ],
    "word_final": true,
    "notes": "Spirantization of word-final /t/ is blocked after /l/ (e.g., tamellalt 'egg' → [θaməllalt], not *[θaməllaθ]). Bedar, Quellec & Tifrit (2022) attest /lθ,lð/ → [lt,ld] as a general cluster rule in Chemini Kabyle, not restricted to word-final position; this spec keeps the rule word-final-only pending confirmation that the same blocking holds word-medially. « [t] après /l/ ou /n/ ṯamllalt « œuf » »",
-   "source_id": "chaker2015_kabylie_la_langue",
-   "locator": "Chaker 2015, Kabylie : la langue, §12 (PDF p.5)"
+   "source_id": "chaker2004_kabylie_la_langue",
+   "locator": "Chaker 2004, Kabylie : la langue, §12 (PDF p.4)"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N",
@@ -485,8 +485,8 @@
     "l"
    ],
    "notes": "Spirantization of /d/ is blocked after /l/ (e.g., Ldi 'open' → [ldi], not [lði]). « [d], après /l/ ou /n/ anda « où ? » (comparez avec : aniḏa) aldun « plomb » »",
-   "source_id": "chaker2015_kabylie_la_langue",
-   "locator": "Chaker 2015, Kabylie : la langue, §12 (PDF p.5)"
+   "source_id": "chaker2004_kabylie_la_langue",
+   "locator": "Chaker 2004, Kabylie : la langue, §12 (PDF p.4)"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_T_AFTER_M",
@@ -497,7 +497,7 @@
    "preceded_by_phoneme": [
     "m"
    ],
-   "notes": "Spirantization of /t/ is blocked after /m/ (e.g., tasemmumt → [tasemmumt], not [tasemmumθ]). Attested for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mθ/ → [mt]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mθ]); this spec follows the Chemini/Aït Mengellat pattern. « [θasumta] oreiller »",
+   "notes": "Spirantization of /t/ is blocked after /m/ (e.g., tasemmumt → [tasemmumt], not [tasemmumθ]). Attested for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mθ/ → [mt]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mθ]); this spec follows the Chemini/Aït Mengellat pattern. « [θasumta] oreiller » The saved Bedar, Quellec & Tifrit page gives this datum for one native speaker of Chemini only and says the post-/m/ occlusivisation is variable; the Aït Mengellat, Boghni and Makouda statements are not in the saved page.",
    "source_id": "bedar_quellec_tifrit_2022",
    "locator": "Bedar, Quellec & Tifrit 2022, p.1"
   },
@@ -510,7 +510,7 @@
    "preceded_by_phoneme": [
     "m"
    ],
-   "notes": "Spirantization of /d/ is blocked after /m/ (e.g., θamda 'pond' → [θamda], not [θamða]). Corroborated for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mð/ → [md]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mð]); this spec follows the Chemini/Aït Mengellat pattern. « [θamda] bassin »",
+   "notes": "Spirantization of /d/ is blocked after /m/ (e.g., θamda 'pond' → [θamda], not [θamða]). Corroborated for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mð/ → [md]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mð]); this spec follows the Chemini/Aït Mengellat pattern. « [θamda] bassin » The saved Bedar, Quellec & Tifrit page gives this datum for one native speaker of Chemini only and says the post-/m/ occlusivisation is variable; the Aït Mengellat, Boghni and Makouda statements are not in the saved page.",
    "source_id": "bedar_quellec_tifrit_2022",
    "locator": "Bedar, Quellec & Tifrit 2022, p.1"
   },
@@ -699,7 +699,7 @@
     "ɡ"
    ],
    "surface": "ʝ",
-   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. Chaker (2015) p.4 §12 gives Kabyle g as a stop [g] after /r/ and /n/ (argu 'rêver', ngef 'haleter'), which this rule's blocking rule KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT already implements, and writes the spirant as g > ǥ ([γ]); the spec's ʝ follows Bedar, Quellec & Tifrit (2022) for Chemini Kabyle, so the spirant symbol is a CONFLICT between sources. Kossmann & Stroomer (1997) p.469 lists g → ʝ or j for Riffian but has no argaz → [arʝaz] example (the word argaz occurs only on p.468, in the Tashelhit labialization section), so that example is UNSOURCED. In Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
+   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. Chaker (2004) p.4 §12 gives Kabyle g as a stop [g] after /r/ and /n/ (argu 'rêver', ngef 'haleter'), which this rule's blocking rule KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT already implements, and writes the spirant as g > g̲ ([γ]) (§11); the spec's ʝ follows Bedar, Quellec & Tifrit (2022) for Chemini Kabyle, so the spirant symbol is a CONFLICT between sources. Kossmann & Stroomer (1997) p.469 lists g → ʝ or j for Riffian but has no argaz → [arʝaz] example (the word argaz occurs only on p.468, in the Tashelhit labialization section), so that example is UNSOURCED. In Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
   },
   {
    "id": "KAB_SPIRANT_DH_EMPH",
@@ -726,7 +726,7 @@
     "ɣː"
    ],
    "surface": "ʁː",
-   "notes": "Geminate ⟨ɣɣ⟩ = /ɣː/ is realized as long uvular [ʁː]; see KAB_GH_UVULAR_REALIZATION. UNSOURCED: no saved source states it (Chaker 2015 P33, Bedar 2022, Chaker 2015 Kabylie and Kossmann & Stroomer 1997 were read and do not state it)."
+   "notes": "Geminate ⟨ɣɣ⟩ = /ɣː/ is realized as long uvular [ʁː]; see KAB_GH_UVULAR_REALIZATION. UNSOURCED: no saved source states it (Chaker 2015 P33, Bedar 2022, Chaker 2004 Kabylie and Kossmann & Stroomer 1997 were read and do not state it)."
   },
   {
    "id": "KAB_A_BACKING",
@@ -778,10 +778,7 @@
     "ɣ",
     "ɣː"
    ],
-   "notes": "Vowel backing: /a/ → [ɑ] after emphatic and uvular consonants, singleton or geminate (see KAB_A_BACKING). Chaker (2015, P33) gives one example of a vowel conditioned by a following emphatic consonant (awǝḍ « arriver », réalisé [awŏḍ]); it does not state /a/ → [ɑ] after emphatic and uvular consonants.",
-   "source_id": "chaker2015_p33",
-   "locator": "Chaker 2015, P33, printed p.15 (PDF p.16)",
-   "citation_status": "partial"
+   "notes": "Vowel backing: /a/ → [ɑ] after emphatic and uvular consonants, singleton or geminate (see KAB_A_BACKING). UNSOURCED: no saved source states it. Chaker 2015 P33 (printed p.15) gives only a schwa coloured before a following emphatic ([awŏḍ]), which is another vowel and another direction."
   },
   {
    "id": "KAB_A_DEFAULT",
@@ -798,7 +795,7 @@
    ],
    "surface": "ɪ",
    "followed_by": "consonant_cluster",
-   "notes": "Vowel lowering: /i/ → [ɪ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2015 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /i/)."
+   "notes": "Vowel lowering: /i/ → [ɪ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2004 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /i/)."
   },
   {
    "id": "KAB_U_CLOSED",
@@ -807,7 +804,7 @@
    ],
    "surface": "ʊ",
    "followed_by": "consonant_cluster",
-   "notes": "Vowel lowering: /u/ → [ʊ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2015 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /u/)."
+   "notes": "Vowel lowering: /u/ → [ʊ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2004 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /u/)."
   },
   {
    "id": "KAB_N_VELAR_ASSIM",
@@ -1018,14 +1015,14 @@
    "notes": "Overview of Berber phonology and phonetics; not Kabyle-specific. Read for the spirantization blocking after coronals (printed p.8), the realization of [x] as the devoiced contextual variant of /ɣ/ (printed p.10) and the contextual conditioning of vowels by emphatic consonants (printed p.15)."
   },
   {
-   "id": "chaker2015_kabylie_la_langue",
+   "id": "chaker2004_kabylie_la_langue",
    "author": "Chaker, Salem",
-   "year": 2015,
+   "year": 2004,
    "title": "Kabylie : La langue",
-   "publisher": "Encyclopédie berbère, pp. 4055-4066",
+   "publisher": "Edisud (Encyclopédie berbère 26)",
    "url": "http://encyclopedieberbere.revues.org/1431",
    "pages": "pp. 4055-4066",
-   "notes": "Kabyle description. Read for the stop realizations after /l/ and /n/ in §12 (PDF p.5)."
+   "notes": "Kabyle description. Read for the stop realizations after /l/ and /n/ in §12 (PDF p.4) and the spirant series of §11 (PDF p.4)."
   }
  ],
  "wikipedia": [
