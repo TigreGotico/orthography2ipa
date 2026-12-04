@@ -146,7 +146,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=2000)
     ap.add_argument("--show", type=int, default=10 ** 9)
     ap.add_argument("--report")
-    ap.add_argument("--gold-cache", help="the board's .benchmark_cache directory")
+    ap.add_argument("--gold-cache", help="the board's gold cache directory")
     args = ap.parse_args()
     if args.write_golden:
         write_golden(args.write_golden, args.limit, args.gold_cache)

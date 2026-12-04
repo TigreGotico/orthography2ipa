@@ -1998,7 +1998,7 @@ def lexicon_keys_for(spec: LexiconTierEngine, lang: str,
     if extracted is None:
         return None
     os.makedirs(LEXICON_KEY_CACHE_DIR, exist_ok=True)
-    tmp = path + ".tmp"
+    tmp = path + f".part-{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump({"provenance": extracted.provenance,
                    "keys": sorted(extracted.keys)}, fh, ensure_ascii=False)

@@ -14,6 +14,15 @@ def test_env_override_wins(monkeypatch, tmp_path):
     assert bench_cache.bench_cache_dir() == str(tmp_path / "mine")
 
 
+def test_override_expands_home_and_relative_paths(monkeypatch, tmp_path):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("O2I_BENCH_CACHE", "~/gold")
+    assert bench_cache.bench_cache_dir() == str(tmp_path / "gold")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("O2I_BENCH_CACHE", "rel/gold")
+    assert bench_cache.bench_cache_dir() == str(tmp_path / "rel" / "gold")
+
+
 def test_xdg_cache_home(monkeypatch, tmp_path):
     monkeypatch.delenv("O2I_BENCH_CACHE", raising=False)
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "xdg"))

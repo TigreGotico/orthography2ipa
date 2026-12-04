@@ -24,7 +24,7 @@ PYTHONPATH=$PWD python scripts/benchmark.py --dataset portuguese_unified --lang 
 
 ## Gold cache
 
-The harness keeps downloaded gold files in one directory for the whole machine, so all worktrees of the repository share it. The directory is `$O2I_BENCH_CACHE` when that variable is set. Otherwise it is `$XDG_CACHE_HOME/orthography2ipa/benchmark`, and `~/.cache/orthography2ipa/benchmark` when `XDG_CACHE_HOME` is not set. Each download goes to a temporary file in that directory and is renamed into place, so two runs that write at the same time never leave a partial file.
+The harness keeps downloaded gold files in one directory for the whole machine, so all worktrees of the repository share it. The directory is `$O2I_BENCH_CACHE` when that variable is set. Otherwise it is `$XDG_CACHE_HOME/orthography2ipa/benchmark`, and `~/.cache/orthography2ipa/benchmark` when `XDG_CACHE_HOME` is not set. A leading `~` and a relative path in `O2I_BENCH_CACHE` are expanded to an absolute path. Each download goes to a temporary file in that directory and is renamed into place, so two runs that write at the same time never leave a partial file.
 
 To reuse an existing cache, move the old `.benchmark_cache/` directory of a checkout to the new location, or point `O2I_BENCH_CACHE` at it. Gold files carry no absolute paths, so a moved directory works as is. The `lexicon_keys/` subdirectory names each file with a fingerprint that includes the espeak source path and the installed versions. A checkout with other values misses and extracts again; it never reads a stale file. The IR parity tools accept `--cache DIR` and `--gold-cache DIR` to read another directory.
 
