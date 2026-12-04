@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.147.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.147.1a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.1a1...7.147.1a2)
+
+**Merged pull requests:**
+
+- ci: the language atlas check fails only for pages that the pull request makes stale [\#3028](https://github.com/TigreGotico/orthography2ipa/pull/3028) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.147.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.1a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.0a1...7.147.1a1)
