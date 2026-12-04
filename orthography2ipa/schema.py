@@ -143,6 +143,14 @@ class AncestorModel(_Strict):
         return v
 
 
+CitationStatus = Literal["cited", "inferred", "partial", "unsourced"]
+
+
+def _cited_needs_source(rule) -> None:
+    if rule.citation_status == "cited" and rule.source_id is None:
+        raise ValueError(f"rule '{rule.id}': citation_status 'cited' needs a source_id")
+
+
 class SandhiRuleModel(_Strict):
     """A cross-word-boundary phonological rule (``sandhi_rules[]``)."""
 
@@ -158,6 +166,10 @@ class SandhiRuleModel(_Strict):
     right_joined_spelling: Optional[str] = None
     obligatory: bool = True
     notes: str = ""
+    # Citation metadata. Notes-level: the loader and the IR ignore it.
+    source_id: Optional[str] = Field(default=None, min_length=1)
+    locator: Optional[str] = Field(default=None, min_length=1)
+    citation_status: Optional[CitationStatus] = None
 
     @field_validator("left_context", "right_context", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling")
@@ -170,6 +182,11 @@ class SandhiRuleModel(_Strict):
             except re.error as err:
                 raise ValueError(f"not a valid regex: {v!r} ({err})") from err
         return v
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "SandhiRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _at_least_one_transform(self) -> "SandhiRuleModel":
@@ -238,8 +255,17 @@ class AllophoneRuleModel(_Strict):
     grapheme: Optional[List[str]] = None
     word: Optional[List[str]] = None
     notes: str = ""
+    # Citation metadata. Notes-level: the loader and the IR ignore it.
+    source_id: Optional[str] = Field(default=None, min_length=1)
+    locator: Optional[str] = Field(default=None, min_length=1)
+    citation_status: Optional[CitationStatus] = None
     mutates_neighbor: Optional[str] = None
     mutates_neighbor_side: Optional[Literal["preceding", "following"]] = None
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "AllophoneRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _surface_or_append(self) -> "AllophoneRuleModel":
@@ -639,6 +665,19 @@ class LanguageSpecModel(_Strict):
     def _one_inheritance_key(self) -> "LanguageSpecModel":
         if self.parent is not None and self.inherits is not None:
             raise ValueError(f"spec {self.code!r} sets both inherits and its deprecated spelling parent")
+        return self
+
+    @model_validator(mode="after")
+    def _rule_source_ids_name_a_source(self) -> "LanguageSpecModel":
+        """A rule's ``source_id`` must name an entry of this spec's ``sources``."""
+        known = {src.id for src in self.sources or ()}
+        rules = list(self.allophone_rules or ()) + list(self.sandhi_rules or ())
+        for rule in rules:
+            if rule.source_id is not None and rule.source_id not in known:
+                raise ValueError(
+                    f"rule '{rule.id}': source_id {rule.source_id!r} is not an "
+                    f"id in the sources list of spec {self.code!r}"
+                )
         return self
 
 

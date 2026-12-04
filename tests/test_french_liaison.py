@@ -187,7 +187,7 @@ def test_a_hyphenated_right_word_keeps_its_exclusions(text, expected):
 # Martinon (1913: 390) vingt et un avril; 376 plusieurs ont prétendu and
 # chez vous / entre nous before a subject; 345 the months.
 @pytest.mark.parametrize("text, expected", [
-    ("vingt et un avril", "vɛ̃t‿e œ̃ avʁil"), ("le trente et un août", "lə tʁɑ̃t‿e œ̃ au"),
+    ("vingt et un avril", "vɛ̃t‿e œ̃ avʁil"), ("le trente et un août", "lə tʁɑ̃t‿e œ̃ u"),
     ("certains ont dit", "sɛʁtɛ̃ ɔ̃ di"), ("certains auteurs", "sɛʁtɛ̃z‿otœʁ"),
     ("plusieurs autres", "plyzjœʁz‿otʁ"),
     ("chez vous il fait froid", "ʃe vu il fɛ fʁwa"), ("entre nous on dit", "ɑ̃tʁ nu ɔ̃ di"),

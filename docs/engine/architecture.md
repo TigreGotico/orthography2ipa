@@ -222,4 +222,4 @@ What a package can replace is one step of the pipeline, through the stages above
 [../contributing/spec_authoring.md](../contributing/spec_authoring.md) covers a new language, and [contributing/engine.md](../contributing/engine.md) covers a change to the engine.
 
 ---
-[← o2i IR v1](../ir/o2i-ir-v1.md) · [Home](../index.md) · [Compiler, IR and interpreters →](ir.md)
+[← Host hooks of the IR](../ir/host-hooks.md) · [Home](../index.md) · [Compiler, IR and interpreters →](ir.md)

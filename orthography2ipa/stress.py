@@ -273,19 +273,14 @@ def _capture_coda_liquids(
 #   (c) the universal shapes below, read off the spec's own grapheme→IPA
 #       table through :mod:`orthography2ipa.vowels`.
 #
-# An earlier revision had a third tier between them: onsets harvested from
-# the spec's own ``word_exceptions`` keys, as attested evidence. Measured, it
-# was dead and unsound — Dutch harvested ONE cluster, most languages zero,
-# and Arabic harvested 25 whole WORDS because the harvester's vowel test does
-# not know the Arabic script. A dead tier is worse than no tier, so it is
-# gone; ``lexicon``-driven attestation is the follow-up that would make it
-# real, and it needs script-aware vowel detection first.
+# No tier harvests onsets from the spec's ``word_exceptions`` keys: Dutch
+# yields one cluster, most languages none, and Arabic yields whole words
+# because the vowel test does not know the Arabic script.
 #
 # With no spec in hand (the bare :func:`syllabify` call), or with a spec that
 # has not set ``constrain_onsets``, there is nothing to read and the splitter
-# keeps its historical unconstrained behaviour. The gate is not a formality:
-# the shapes below are calibrated on the Germanic and Romance onset
-# inventories, and Modern Greek ⟨σμ κτ πτ φτ χτ φθ γν μν βγ βδ⟩ — all
+# is unconstrained. The gate is not a formality: the shapes below are
+# calibrated on the Germanic and Romance onset inventories, and Modern Greek ⟨σμ κτ πτ φτ χτ φθ γν μν βγ βδ⟩ — all
 # word-initial in Greek, and so all tautosyllabic — is reachable from none of
 # them. See :attr:`~orthography2ipa.types.LanguageSpec.constrain_onsets`.
 #
@@ -1065,7 +1060,7 @@ def _syllables_for(
     *spec* is the language spec the bundled splitter reads its phonotactics
     from — which consonant clusters may open a syllable. When it is not passed
     but *lang* is, the spec is looked up. Without either, the split is
-    unconstrained (the historical behaviour).
+    unconstrained.
     """
     if syllabifier is not None:
         sylls = plugin_syllables(word, lang, syllabifier)
@@ -1199,10 +1194,10 @@ def hiatus_positions(word: str, spec: LanguageSpec) -> FrozenSet[int]:
 
 def _spec_for(lang: str) -> Optional[LanguageSpec]:
     """The loaded spec for *lang*, or ``None`` if there is none to load."""
+    from orthography2ipa.registry import get
     try:
-        from orthography2ipa.registry import get
         return get(lang)
-    except Exception:
+    except (KeyError, ValueError, ModuleNotFoundError):
         return None
 
 
