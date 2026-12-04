@@ -1,9 +1,10 @@
 """Citation status of every rule of every non-stub spec.
 
-A rule is an entry of ``allophone_rules`` or ``sandhi_rules``. A spec counts a
-rule once, where the rule is defined: an entry whose id is already a rule of
-a spec that this spec inherits from (``inherits`` or a ``*_base`` reference)
-is an override of that rule and is not counted again. Its status is
+A rule is an entry of ``allophone_rules`` or ``sandhi_rules``. An
+allophone rule with an inherited id and no ``phonemes`` only switches the
+inherited rule off, as the engine reads it, so it is not a rule of the spec
+and is not counted. An override with phonemes is a rule of the spec. The
+inherited specs are those of ``inherits`` and of every ``*_base`` reference. Its status is
 the explicit ``citation_status`` field, or else derived from its notes. The
 first line that matches decides:
 
@@ -101,6 +102,11 @@ def inherited_rule_ids(code: str, specs: Dict[str, dict]) -> set:
     return ids
 
 
+def is_counted(key: str, rule: dict, inherited: set) -> bool:
+    switches_off = key == "allophone_rules" and not rule.get("phonemes") and rule["id"] in inherited
+    return not switches_off
+
+
 def compute() -> Dict[str, object]:
     specs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(DATA_DIR.glob("*.json"))}
     per_spec: Dict[str, Dict[str, int]] = {}
@@ -112,7 +118,7 @@ def compute() -> Dict[str, object]:
         counts = dict.fromkeys(STATES, 0)
         for key in RULE_KEYS:
             for rule in spec.get(key) or ():
-                if rule["id"] not in inherited:
+                if is_counted(key, rule, inherited):
                     counts[rule_status(rule, names)] += 1
         if sum(counts.values()):
             per_spec[code] = counts

@@ -58,7 +58,7 @@ The test in `tests/test_citation_report.py` keeps the number of `unsourced`, `in
 
 `citation_status.json` holds the counts of each spec. Run `python scripts/citation_report.py --totals` to print the totals per status and the number of specs.
 
-A spec counts a rule once, where the rule is defined. A rule of a spec with the same id as a rule of a spec that it inherits from (`inherits` or a `*_base` key) is an override. The report counts it in the spec that defines the rule.
+An allophone rule of a spec with the id of a rule of an inherited spec (`inherits` or a `*_base` key) and no `phonemes` only switches that rule off. The report does not count it, because the spec defines no rule. An override that has `phonemes` is a rule of the spec. The report counts it in the spec with its own status.
 
 `python scripts/citation_report.py --write` refuses to raise the `unsourced`, `inferred` or `partial` count of a spec. It prints each rise as `spec: status +n`. Cite the new rules, or pass `--allow-increase` when a rise is intended.
 

@@ -201,16 +201,45 @@ def test_write_accepts_a_fall(tmp_path, monkeypatch):
     assert json.loads(out.read_text(encoding="utf-8")) == falling
 
 
-def test_an_override_of_an_inherited_rule_is_not_counted_in_the_child():
-    rule = {"id": "R", "phonemes": ["a"], "surface": "b", "notes": "UNSOURCED"}
+def _count(specs, code):
+    """Rules of *code* that compute() would count, by id."""
+    inherited = report.inherited_rule_ids(code, specs)
+    return [r["id"] for k in report.RULE_KEYS for r in specs[code].get(k, ()) if report.is_counted(k, r, inherited)]
+
+
+def test_inherited_rule_ids_follow_inherits_and_base_references():
+    rule = {"id": "R", "phonemes": ["a"], "surface": "b"}
     specs = {
         "par": {"allophone_rules": [rule]},
-        "kid": {"inherits": "par", "allophone_rules": [dict(rule, phonemes=[], notes="DISABLED"), {**rule, "id": "OWN"}]},
-        "cousin": {"graphemes_base": "par", "allophone_rules": [rule]},
+        "kid": {"inherits": "par"},
+        "cousin": {"graphemes_base": "par"},
     }
     assert report.inherited_rule_ids("kid", specs) == {"R"}
     assert report.inherited_rule_ids("cousin", specs) == {"R"}
     assert report.inherited_rule_ids("par", specs) == set()
+
+
+@pytest.mark.parametrize("link", ["inherits", "graphemes_base"])
+def test_a_disable_stub_is_skipped_and_a_substantive_override_is_counted(link):
+    rule = {"id": "R", "phonemes": ["a"], "surface": "b"}
+    specs = {
+        "par": {"allophone_rules": [rule]},
+        "kid": {link: "par", "allophone_rules": [
+            {"id": "R", "phonemes": [], "surface": "b", "notes": "UNSOURCED"},
+            {"id": "R2", "phonemes": [], "surface": "b"},
+        ]},
+        "kid2": {link: "par", "allophone_rules": [{"id": "R", "phonemes": ["a"], "surface": "a"}]},
+    }
+    assert _count(specs, "kid") == ["R2"]
+    assert _count(specs, "kid2") == ["R"]
+
+
+def test_a_sandhi_override_is_counted():
+    specs = {
+        "par": {"sandhi_rules": [{"id": "S"}]},
+        "kid": {"inherits": "par", "sandhi_rules": [{"id": "S"}]},
+    }
+    assert _count(specs, "kid") == ["S"]
 
 
 def test_totals_are_computed_from_the_rows_and_not_stored():
