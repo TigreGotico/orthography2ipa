@@ -5,6 +5,7 @@ Resolves the ``*_base`` inheritance edges. ``data/SCHEMA.md`` is the schema.
 from __future__ import annotations
 
 import dataclasses
+import typing
 import json
 import warnings
 from pathlib import Path
@@ -90,23 +91,52 @@ def _syllable_tables(raw_tables: dict) -> dict:
 STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
 _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
                               if isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
-_STRESS_INT_KEYS = ("default_position", "max_onset")
+#: Scalar keys by type, from the field types.
+_STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
+                   if kind in (bool, int, str) and name != "max_onset_declared"}
+_STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
+                   "source": ("rules", "plugin")}
+_STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
+_NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
+                  "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
+
+
+def _strings(value) -> bool:
+    return isinstance(value, (list, tuple)) and all(isinstance(item, str) for item in value)
+
+
+def _check_stress_block(raw: dict) -> None:
+    """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
+    (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
+    for key in _STRESS_LIST_KEYS & raw.keys():
+        if not _strings(raw[key]):
+            raise ValueError(f"key {key!r}: a list of strings is required")
+    for key, kind in _STRESS_SCALARS.items():
+        if key in raw and type(raw[key]) is not kind:
+            raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
+    for key, (low, high) in _STRESS_RANGES.items():
+        if key in raw and (not low <= raw[key] <= high or (key == "default_position" and raw[key] == 0)):
+            raise ValueError(f"key {key!r}: {raw[key]!r} is outside {low}..{high} (0 is not a position)"
+                             if key == "default_position" else f"key {key!r}: {raw[key]!r} is outside {low}..{high}")
+    for key, choices in _STRESS_CHOICES.items():
+        if key in raw and raw[key] not in choices:
+            raise ValueError(f"key {key!r}: {raw[key]!r} is not one of {list(choices)}")
+    for key, (required, lists) in _NESTED_STRESS.items():
+        if key in raw:
+            block = raw[key]
+            if not isinstance(block, dict) or not block.get(required) or not set(block) <= set(lists):
+                raise ValueError(f"key {key!r}: an object with a non-empty {required!r} and the keys {list(lists)} only")
+            if not all(_strings(block[k]) for k in block):
+                raise ValueError(f"key {key!r}: each entry must be a list of strings")
 
 
 def build_stress_rules(raw_stress: dict) -> StressRules:
     """The :class:`StressRules` of one ``stress`` block of a spec.
 
     Raises:
-        ValueError: a list key that is no list of strings (a bare string would split into chars)
-            or an int key that is no int.
+        ValueError: a value of the wrong type, range or shape (:func:`_check_stress_block`).
     """
-    for key in _STRESS_LIST_KEYS & raw_stress.keys():
-        value = raw_stress[key]
-        if not isinstance(value, (list, tuple)) or not all(isinstance(item, str) for item in value):
-            raise ValueError(f"key {key!r}: a list of strings is required")
-    for key in _STRESS_INT_KEYS:
-        if key in raw_stress and type(raw_stress[key]) is not int:
-            raise ValueError(f"key {key!r}: an integer is required")
+    _check_stress_block(raw_stress)
     raw_hiatus = raw_stress.get("closed_hiatus")
     raw_final = raw_stress.get("final_diphthongs")
     return StressRules(

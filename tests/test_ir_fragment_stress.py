@@ -151,8 +151,17 @@ SHAPES = [
     ({"max_onset_declared": True}, r"fragment 0 stress key 'max_onset_declared': not a key"),
     ({"final_stress_endings": "r"}, r"fragment 0 stress key 'final_stress_endings': a list of strings is required"),
     ({"final_stress_endings": ["r", 1]}, r"fragment 0 stress key 'final_stress_endings': a list of strings is required"),
-    ({"default_position": ["r"]}, r"fragment 0 stress key 'default_position': an integer is required"),
-    ({"closed_hiatus": ["ai"]}, r"fragment 0 stress key 'closed_hiatus': a value of the wrong shape"),
+    ({"default_position": ["r"]}, r"fragment 0 stress key 'default_position': an int is required"),
+    ({"closed_hiatus": ["ai"]}, r"fragment 0 stress key 'closed_hiatus': an object with a non-empty 'pairs'"),
+    ({"closed_hiatus": {}}, r"fragment 0 stress key 'closed_hiatus': an object with a non-empty 'pairs'"),
+    ({"closed_hiatus": {"pairs": "ab"}}, r"fragment 0 stress key 'closed_hiatus': each entry must be a list of strings"),
+    ({"final_diphthongs": {"diphthongs": ["iu"], "finals": [1]}},
+     r"fragment 0 stress key 'final_diphthongs': each entry must be a list of strings"),
+    ({"quantity_sensitive": "false"}, r"fragment 0 stress key 'quantity_sensitive': a bool is required"),
+    ({"stress_mark": 5}, r"fragment 0 stress key 'stress_mark': a str is required"),
+    ({"max_onset": -5}, r"fragment 0 stress key 'max_onset': -5 is outside 1..3"),
+    ({"default_position": 0}, r"fragment 0 stress key 'default_position': 0 is outside -4..2 \(0 is not a position\)"),
+    ({"secondary_stress": "weird"}, r"fragment 0 stress key 'secondary_stress': 'weird' is not one of"),
 ]
 
 
@@ -174,6 +183,30 @@ def test_pydantic_gives_the_exact_message_when_installed(stress, message):
 
 def test_a_valid_part_compiles_without_pydantic(no_pydantic):
     assert python_reading("rapidamente", FRAGMENT) == "ʁɐpidɐˈmẽtɨ"
+
+
+@pytest.mark.parametrize("bad", [{"ir_version": 1, "langs": [5], "stress": {"default_position": -1}},
+                                 {"ir_version": 1, "langs": "pt-PT", "stress": {"default_position": -1}}])
+def test_bad_langs_with_a_stress_part_is_a_value_error(bad):
+    with pytest.raises(ValueError, match=r"fragment langs .*: a non-empty list of strings is required"):
+        build_ir("pt-PT", fragments=[bad])
+
+
+def test_a_fragment_that_is_no_object_is_a_value_error():
+    with pytest.raises(ValueError, match=r"fragment 1: an object is required"):
+        build_ir("pt-PT", fragments=[FRAGMENT, ["stress"]])
+
+
+def test_a_stress_part_with_null_langs_is_refused():
+    with pytest.raises(ValueError, match=r"fragment 0 stress: a stress part needs langs"):
+        build_ir("pt-PT", fragments=[{"ir_version": 1, "langs": None, "stress": {"default_position": -1}}])
+
+
+def test_the_syllable_foreign_units_join_the_onset_table_of_the_stress_block():
+    foreign = {"ir_version": 1, "langs": ["pt-PT"], "syllable": {"foreign": {"units": ["sh"]}}}
+    units = build_ir("pt-PT", fragments=[fragment(max_onset=2), foreign])["syllable"]["onsets"]["units"]
+    assert "sh" in units
+    assert "sh" not in build_ir("pt-PT", fragments=[fragment(max_onset=2)])["syllable"]["onsets"]["units"]
 
 
 def test_the_spec_loader_refuses_a_string_for_a_list():

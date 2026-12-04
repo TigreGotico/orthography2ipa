@@ -977,13 +977,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
                              f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
-        langs = fragment.get("langs")
-        if langs is not None and (not isinstance(langs, list) or not langs
-                                  or not all(isinstance(lang, str) for lang in langs)):
-            raise ValueError(f"fragment langs {langs!r}: a non-empty list of strings is required")
-        for lang in langs or ():
-            if not registry.resolves_exactly(lang):
-                raise ValueError(f"fragment langs: {lang!r} names no registered language")
+        _check_langs(fragment)
         for key, ipa in fragment.get("words", {}).items():
             if not isinstance(key, str) or not isinstance(ipa, str):
                 raise ValueError(f"fragment word {key!r}: the key and the value must be strings")
@@ -1019,12 +1013,14 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
         StressRulesModel = None
     merged: dict = {}
     for index, fragment in enumerate(fragments):
+        if not isinstance(fragment, dict):
+            raise ValueError(f"fragment {index}: an object is required")
         part = fragment.get("stress")
         if part is None:
             continue
         if not isinstance(part, dict):
             raise ValueError(f"fragment {index} stress: an object is required")
-        if "langs" not in fragment:
+        if fragment.get("langs") is None:
             raise ValueError(f"fragment {index} stress: a stress part needs langs")
         if "syllable_tables" in part:
             raise ValueError(f"fragment {index} stress key 'syllable_tables': use the 'syllable' part")
@@ -1044,6 +1040,7 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
                 raise ValueError(f"fragment {index} stress {err}") from err
             except (TypeError, KeyError, AttributeError) as err:
                 raise ValueError(f"fragment {index} stress key {key!r}: a value of the wrong shape") from err
+        _check_langs(fragment)
         if in_scope(fragment, code):
             merged.update(part)
     return merged
@@ -1061,6 +1058,16 @@ def _registry_spec(code: str, data_ref: Optional[str]) -> LanguageSpec:
     with _data_at(data_ref):
         resolved = registry.resolve(code)
         return registry.get(resolved) if data_ref is None else json_loader.load_json_spec(resolved)
+
+
+def _check_langs(fragment: dict) -> None:
+    langs = fragment.get("langs")
+    if langs is not None and (not isinstance(langs, list) or not langs
+                              or not all(isinstance(lang, str) for lang in langs)):
+        raise ValueError(f"fragment langs {langs!r}: a non-empty list of strings is required")
+    for lang in langs or ():
+        if not registry.resolves_exactly(lang):
+            raise ValueError(f"fragment langs: {lang!r} names no registered language")
 
 
 def in_scope(fragment: dict, code: str) -> bool:
