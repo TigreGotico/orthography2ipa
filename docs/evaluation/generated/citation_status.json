@@ -325,10 +325,10 @@
    "unsourced": 32
   },
   "de-DE": {
-   "cited": 19,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 7
+   "cited": 20,
+   "inferred": 1,
+   "partial": 5,
+   "unsourced": 0
   },
   "dng": {
    "cited": 3,
@@ -1466,9 +1466,9 @@
   }
  },
  "totals": {
-  "cited": 1493,
-  "inferred": 852,
-  "partial": 0,
-  "unsourced": 2813
+  "cited": 1494,
+  "inferred": 853,
+  "partial": 5,
+  "unsourced": 2806
  }
 }

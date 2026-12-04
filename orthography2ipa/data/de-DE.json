@@ -426,6 +426,52 @@
       "url": "https://en.wikipedia.org/wiki/German_orthography",
       "pages": null,
       "notes": "Cited for the orthographic vowel-length cues: single vs. doubled consonant after a vowel letter, Dehnungs-h, doubled vowel letters (aa/ee/oo), and the <ie> digraph for long /iː/."
+    },
+    {
+      "id": "colomo2024",
+      "author": "Colomo, Katarina",
+      "year": 2024,
+      "title": "Phonologische Regeln & Prozesse",
+      "publisher": "Universität Wuppertal, Germanistik, lecture handout (last changed 5.11.2024)",
+      "url": "https://germanistik.uni-wuppertal.de/fileadmin/germanistik/Teilf%C3%A4cher/Linguistik/Personal/Colomo/Lehre/Einf_-_Lautalternation_und_Regeln.pdf",
+      "pages": "2/4",
+      "notes": "Printed page 2/4 (PDF p. 2): Auslautverhärtung (1) and /ʀ/-Vokalisierung (2). Read in the saved PDF."
+    },
+    {
+      "id": "moiseeva_zangenfeind2018",
+      "author": "Moiseeva, Alena; Zangenfeind, Robert",
+      "year": 2018,
+      "title": "Phonetik und Phonologie - Einführung in die Computerlinguistik",
+      "publisher": "LMU München, CIS, lecture slides",
+      "url": "https://www.cis.lmu.de/~hs/teach/18w/pdf/Phonetik_Phonologie-Final.pdf",
+      "pages": "29, 96",
+      "notes": "PDF p. 29 (slide 11): <er> is [ɐ], not [əʀ]. PDF p. 96 (slide 49): Auslautverhärtung, Tage [ta:gə] and Tag [ta:k]. Read in the saved PDF."
+    },
+    {
+      "id": "duden_aussprachewb8_2023",
+      "author": "Duden-Redaktion",
+      "year": 2023,
+      "title": "Duden: Das Aussprachewörterbuch, 8th ed.",
+      "publisher": "Dudenverlag, Leseprobe",
+      "pages": "11, 69",
+      "notes": "Sample pages only. Printed p. 11 (PDF p. 12): <h> as Dehnungszeichen, Stuhl [ˈʃtuːl]. Printed p. 69 (PDF p. 68): vocalised /r/ after a long vowel, sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]. Both read as 200 dpi page images."
+    },
+    {
+      "id": "rechtschreibrat2018",
+      "author": "Rat für deutsche Rechtschreibung",
+      "year": 2018,
+      "title": "Deutsche Rechtschreibung: Regeln und Wörterverzeichnis (Amtliches Regelwerk, edition 2016, revised 2018)",
+      "url": "https://www.rechtschreibrat.com/DOX/rfdr_Regeln_2016_redigiert_2018.pdf",
+      "pages": "30",
+      "notes": "Printed p. 30 (PDF p. 28): § 29 writes [f] as v in ver-; § 30 writes [v] as v in loans. Read as a 200 dpi page image."
+    },
+    {
+      "id": "dwds",
+      "author": "Digitales Wörterbuch der deutschen Sprache (DWDS), Berlin-Brandenburgische Akademie der Wissenschaften",
+      "year": 2026,
+      "title": "DWDS Wörterbuch, entry pages with IPA",
+      "url": "https://www.dwds.de/wb/",
+      "notes": "Locator is s.v. <headword>. The entry page was saved as dwds_<headword>.html and the IPA read from the saved file."
     }
   ],
   "wikipedia": [
@@ -667,7 +713,9 @@
       "grapheme": [
         "h"
       ],
-      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary)."
+      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary).",
+      "source_id": "duden_aussprachewb8_2023",
+      "locator": "printed p. 11"
     },
     {
       "id": "DE_SILENT_H_AFTER_IE_CODA",
@@ -682,7 +730,9 @@
       "grapheme": [
         "h"
       ],
-      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary)."
+      "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary).",
+      "source_id": "duden_aussprachewb8_2023",
+      "locator": "printed p. 11"
     },
     {
       "id": "DE_UNSTRESSED_ER_BEFORE_CONSONANT",
@@ -700,7 +750,10 @@
       "grapheme": [
         "er"
       ],
-      "notes": "Unstressed ⟨er⟩ before a final ⟨n⟩, ⟨s⟩ or ⟨t⟩ is [ɐ] (Mutters, Federn, Kindern), as it is word-finally (Mutter [ˈmʊtɐ], besser [ˈbɛsɐ]; DWDS, saved as dwds_Mutter.html and dwds_besser.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). LMU Phonetik und Phonologie slides, PDF p. 29: «<er> wird jedoch nicht [@K], sondern [5] ausgesprochen» (das Lager [das la:g5]). Before a vowel letter the handout allows [ɐʁ] or [əʁ] (Bäckerei), so that case is left unchanged. The rule fires only when ⟨n⟩, ⟨s⟩ or ⟨t⟩ ends the word, so a stressed ⟨er⟩ inside a word (abwerfen, Absperrung, Universität) and the endings -werk, -berg, -herr, -schmerz, -zwerg are untouched. Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct word and transcription pairs): -ern 620 [ɐ] against 84 [ɛʁ], -ers 414 against 10, -ert 235 against 12. The stressed minority is a closed list in word_exceptions (modern, intern, extern, Konzern, Komintern, insofern, inwiefern, Möchtegern, divers, konvers, pervers, Dessert, Kuvert). A compound that ends in such a stem (Doppelstern, Zellkern, Mischkonzern) is wrong, and so is a compound-internal -er (Wandermäuse): the spec has no morpheme boundary."
+      "notes": "Unstressed ⟨er⟩ before a final ⟨n⟩, ⟨s⟩ or ⟨t⟩ is [ɐ] (Mutters, Federn, Kindern), as it is word-finally (Mutter [ˈmʊtɐ], besser [ˈbɛsɐ]; DWDS, saved as dwds_Mutter.html and dwds_besser.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). LMU Phonetik und Phonologie slides, PDF p. 29: «<er> wird jedoch nicht [@K], sondern [5] ausgesprochen» (das Lager [das la:g5]). Before a vowel letter the handout allows [ɐʁ] or [əʁ] (Bäckerei), so that case is left unchanged. The rule fires only when ⟨n⟩, ⟨s⟩ or ⟨t⟩ ends the word, so a stressed ⟨er⟩ inside a word (abwerfen, Absperrung, Universität) and the endings -werk, -berg, -herr, -schmerz, -zwerg are untouched. Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct word and transcription pairs): -ern 620 [ɐ] against 84 [ɛʁ], -ers 414 against 10, -ert 235 against 12. The stressed minority is a closed list in word_exceptions (modern, intern, extern, Konzern, Komintern, insofern, inwiefern, Möchtegern, divers, konvers, pervers, Dessert, Kuvert). A compound that ends in such a stem (Doppelstern, Zellkern, Mischkonzern) is wrong, and so is a compound-internal -er (Wandermäuse): the spec has no morpheme boundary.",
+      "source_id": "moiseeva_zangenfeind2018",
+      "locator": "PDF p. 29 (slide 11)",
+      "citation_status": "partial"
     },
     {
       "id": "DE_VER_PREFIX_VOCALISED",
@@ -715,7 +768,10 @@
       "grapheme": [
         "er"
       ],
-      "notes": "The prefix ver- ends its syllable, so ⟨r⟩ is in the rhyme and is vocalised: DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_Verein.html). The symbol is the DWDS one, [ɐ̯] and not the bare [ɐ] of the handout, and the vowel stays [ɛ]: DWDS prints [fɛɐ̯], not [fɐ]. Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct ver- words with [f] start): 1163 [fɛɐ̯] and 24 [fɛɐ] against 170 [fɛʁ] before a consonant letter and 103 [fɛɐ̯] against 16 [fɛʁ] before a vowel letter. Loans such as Verb and Vera are wrong."
+      "notes": "The prefix ver- ends its syllable, so ⟨r⟩ is in the rhyme and is vocalised: DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (saved as dwds_Verein.html). The symbol is the DWDS one, [ɐ̯] and not the bare [ɐ] of the handout, and the vowel stays [ɛ]: DWDS prints [fɛɐ̯], not [fɐ]. Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct ver- words with [f] start): 1163 [fɛɐ̯] and 24 [fɛɐ] against 170 [fɛʁ] before a consonant letter and 103 [fɛɐ̯] against 16 [fɛʁ] before a vowel letter. Loans such as Verb and Vera are wrong.",
+      "source_id": "dwds",
+      "locator": "s.v. Verein",
+      "citation_status": "partial"
     },
     {
       "id": "DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL",
@@ -737,7 +793,9 @@
       "grapheme": [
         "r"
       ],
-      "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]) and the Duden Aussprachewörterbuch (8th ed., printed p. 69, saved as duden_aussprachewoerterbuch_8aufl2023_leseprobe.pdf and duden_aussprachewb_8aufl_leseprobe_p69_r_Berg.png) prints [r] after a short vowel (Herz [hɛrts], Herd [hɛrt]) and [ɐ̯] after a long vowel (sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]), so short vowel + ⟨r⟩ is unchanged. The full vocalisation in the Wuppertal handout and the LMU slides is secondary."
+      "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]) and the Duden Aussprachewörterbuch (8th ed., printed p. 69, saved as duden_aussprachewoerterbuch_8aufl2023_leseprobe.pdf and duden_aussprachewb_8aufl_leseprobe_p69_r_Berg.png) prints [r] after a short vowel (Herz [hɛrts], Herd [hɛrt]) and [ɐ̯] after a long vowel (sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]), so short vowel + ⟨r⟩ is unchanged. The full vocalisation in the Wuppertal handout and the LMU slides is secondary.",
+      "source_id": "duden_aussprachewb8_2023",
+      "locator": "printed p. 69 (sehr)"
     },
     {
       "id": "DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA",
@@ -759,7 +817,9 @@
       "grapheme": [
         "r"
       ],
-      "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg), and Duden printed p. 69 prints [r] (Herz, Berg, wirr)."
+      "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg), and Duden printed p. 69 prints [r] (Herz, Berg, wirr).",
+      "source_id": "duden_aussprachewb8_2023",
+      "locator": "printed p. 69 (Erde)"
     },
     {
       "id": "DE_CODA_DEVOICE_B",
@@ -786,7 +846,10 @@
       "grapheme": [
         "b"
       ],
-      "notes": "Coda devoicing of ⟨b⟩ before a voiceless obstruent letter or ⟨w⟩, [b] to [p]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules."
+      "notes": "Coda devoicing of ⟨b⟩ before a voiceless obstruent letter or ⟨w⟩, [b] to [p]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules.",
+      "source_id": "colomo2024",
+      "locator": "PDF p. 2 (printed 2/4), Auslautverhärtung",
+      "citation_status": "partial"
     },
     {
       "id": "DE_CODA_DEVOICE_D",
@@ -813,7 +876,10 @@
       "grapheme": [
         "d"
       ],
-      "notes": "Coda devoicing of ⟨d⟩ before a voiceless obstruent letter or ⟨w⟩, [d] to [t]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules. ⟨dsch⟩ is [tʃ] in native words (Handschuh, Landschaft, Freundschaft) and [dʒ] in loans (Fidschi, Aserbaidschan, Kambodscha). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct words with ⟨dsch⟩ inside the word): 112 with [tʃ] and 23 with [dʒ]. The loans that the gold shows with [dʒ] are word_exceptions (Aserbaidschan, Fidschi, Kambodscha, Kilimandscharo, Maharadscha, Mandschurei, Tadschikistan, Ahmadinedschad, Hadsch, Mudschahed, Gudscharati). Other loans and inflected forms (Handschar, Kambodschaner) keep [tʃ]."
+      "notes": "Coda devoicing of ⟨d⟩ before a voiceless obstruent letter or ⟨w⟩, [d] to [t]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules. ⟨dsch⟩ is [tʃ] in native words (Handschuh, Landschaft, Freundschaft) and [dʒ] in loans (Fidschi, Aserbaidschan, Kambodscha). Count over the cached wikipron German gold (deu_latn_broad.tsv, distinct words with ⟨dsch⟩ inside the word): 112 with [tʃ] and 23 with [dʒ]. The loans that the gold shows with [dʒ] are word_exceptions (Aserbaidschan, Fidschi, Kambodscha, Kilimandscharo, Maharadscha, Mandschurei, Tadschikistan, Ahmadinedschad, Hadsch, Mudschahed, Gudscharati). Other loans and inflected forms (Handschar, Kambodschaner) keep [tʃ].",
+      "source_id": "colomo2024",
+      "locator": "PDF p. 2 (printed 2/4), Auslautverhärtung",
+      "citation_status": "partial"
     },
     {
       "id": "DE_CODA_DEVOICE_G",
@@ -840,7 +906,10 @@
       "grapheme": [
         "g"
       ],
-      "notes": "Coda devoicing of ⟨g⟩ before a voiceless obstruent letter or ⟨w⟩, [ɡ] to [k]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules."
+      "notes": "Coda devoicing of ⟨g⟩ before a voiceless obstruent letter or ⟨w⟩, [ɡ] to [k]. Rule: in the syllable coda all obstruents are voiceless (Colomo, Phonologische Prozesse, Wuppertal handout, PDF p. 2: «In der Koda werden alle Obstruenten stimmlos artikuliert»; saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). A voiced stop before a voiceless obstruent letter is in the coda, and so is a stop before ⟨w⟩, because no German onset starts with a stop and ⟨w⟩ (Abwehr, Radweg; in the gold 97 of 98 ⟨bw⟩ words and 102 of 113 ⟨dw⟩ words have [p] or [t]): DWDS Obst [oːpst], Mond [moːnt] (saved dwds_Obst.html, dwds_Mond.html). Only letters that cannot follow the stop inside an onset are listed, so ⟨bl br dr gl gr gn⟩ keep the voiced stop (Bruder, Dreck, Glas) and ⟨ng⟩ ⟨gh⟩ are untouched. A vowel-initial suffix leaves the stop voiced (Tage [taːɡə] against Tag [taːk]; LMU Phonetik und Phonologie slides, PDF p. 96, saved as moiseeva_zangenfeind_phonetik_phonologie_lmu_2018w.pdf). The spec does not know morpheme boundaries, so a boundary before a sonorant (Handlung, Abnahme) is not covered. ⟨gd⟩ (Magd, Jagd) and a coda fricative before a consonant letter (Nervsäge, Aktivsatz) are not devoiced by these rules.",
+      "source_id": "colomo2024",
+      "locator": "PDF p. 2 (printed 2/4), Auslautverhärtung",
+      "citation_status": "partial"
     },
     {
       "id": "DE_VER_PREFIX_F",
@@ -855,7 +924,9 @@
       "grapheme": [
         "v"
       ],
-      "notes": "The prefix ver- is written with ⟨v⟩ for [f] (Amtliches Regelwerk 2018, printed p. 30, § 29: «Für den Laut [f] schreibt man v statt f in ver- (wie in verlaufen) sowie am Anfang einiger weiterer Wörter»; saved as Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2018.pdf, PDF p. 28). DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (dwds_Verein.html). The other native words with initial [f] are a closed list in word_exceptions; the default for ⟨v⟩ stays [v], because § 30 (printed p. 30) writes [v] as ⟨v⟩ in loans (privat, Vase). Count over the cached wikipron German gold (deu_latn_broad.tsv): 2838 rows have a word-initial ⟨v⟩ (2594 distinct words); 2535 rows start with [f], 300 with [v] and 3 with another sound. Of the 1653 rows that start with ver-, 1617 have [f] and 35 have [v] (Verb, Vers, Version, Veranda, Verona). Those loans are read wrong; § 30 E lists Vers as variable."
+      "notes": "The prefix ver- is written with ⟨v⟩ for [f] (Amtliches Regelwerk 2018, printed p. 30, § 29: «Für den Laut [f] schreibt man v statt f in ver- (wie in verlaufen) sowie am Anfang einiger weiterer Wörter»; saved as Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2018.pdf, PDF p. 28). DWDS Verein [fɛɐ̯ˈʔaɪ̯n] (dwds_Verein.html). The other native words with initial [f] are a closed list in word_exceptions; the default for ⟨v⟩ stays [v], because § 30 (printed p. 30) writes [v] as ⟨v⟩ in loans (privat, Vase). Count over the cached wikipron German gold (deu_latn_broad.tsv): 2838 rows have a word-initial ⟨v⟩ (2594 distinct words); 2535 rows start with [f], 300 with [v] and 3 with another sound. Of the 1653 rows that start with ver-, 1617 have [f] and 35 have [v] (Verb, Vers, Version, Veranda, Verona). Those loans are read wrong; § 30 E lists Vers as variable.",
+      "source_id": "rechtschreibrat2018",
+      "locator": "§ 29, printed p. 30"
     },
     {
       "id": "DE_FINAL_IG_SPIRANT",

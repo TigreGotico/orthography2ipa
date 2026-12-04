@@ -60,11 +60,11 @@ Counts come from `citation_status.json`. Run `python scripts/citation_report.py 
 
 | Status | Rules |
 | :--- | ---: |
-| `cited` | 1,489 |
-| `inferred` | 852 |
-| `partial` | 0 |
-| `unsourced` | 2,807 |
-| Total | 5,148 |
+| `cited` | 1,494 |
+| `inferred` | 853 |
+| `partial` | 5 |
+| `unsourced` | 2,806 |
+| Total | 5,158 |
 
 The rules belong to 244 specs.
 
