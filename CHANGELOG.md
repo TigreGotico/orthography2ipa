@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.147.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.3a2...7.147.0a1)
+
+**Merged pull requests:**
+
+- feat\(stress\): hiatus by written ending as spec data [\#3017](https://github.com/TigreGotico/orthography2ipa/pull/3017) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.146.3a2](https://github.com/TigreGotico/orthography2ipa/tree/7.146.3a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.3a1...7.146.3a2)
