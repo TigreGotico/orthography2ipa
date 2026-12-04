@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.146.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.146.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.2a1...7.146.3a1)
+
+**Merged pull requests:**
+
+- fix\(kab\): notes and the argaz example follow Kossmann & Stroomer 1997 and Chaker 2015 [\#2981](https://github.com/TigreGotico/orthography2ipa/pull/2981) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.146.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.146.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.1a1...7.146.2a1)
