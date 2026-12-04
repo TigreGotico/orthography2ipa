@@ -22,6 +22,12 @@ PYTHONPATH=$PWD python scripts/benchmark.py --dataset portuguese_unified --lang 
 
 `--list` prints every registered dataset with the languages it covers. The other two commands download the gold file on the first run and read it from the cache after that. They print `n`, `covered`, PER, WER and the `Oracle@3` and `Oracle@5` figures of the row. `--no-topk` skips the oracle, and `--limit N` scores only the first `N` gold pairs.
 
+## Gold cache
+
+The harness keeps downloaded gold files in one directory for the whole machine, so all worktrees of the repository share it. The directory is `$O2I_BENCH_CACHE` when that variable is set. Otherwise it is `$XDG_CACHE_HOME/orthography2ipa/benchmark`, and `~/.cache/orthography2ipa/benchmark` when `XDG_CACHE_HOME` is not set. Each download goes to a temporary file in that directory and is renamed into place, so two runs that write at the same time never leave a partial file.
+
+To reuse an existing cache, move the old `.benchmark_cache/` directory of a checkout to the new location, or point `O2I_BENCH_CACHE` at it. Gold files carry no absolute paths, so a moved directory works as is. The `lexicon_keys/` subdirectory names each file with a fingerprint that includes the espeak source path and the installed versions. A checkout with other values misses and extracts again; it never reads a stale file. The IR parity tools accept `--cache DIR` and `--gold-cache DIR` to read another directory.
+
 ## Provenance and reliability (read this before trusting any number)
 
 Reliable gold for grapheme-to-phoneme conversion barely exists. Most languages here have no large, human-verified word list in IPA. From most to least trusted, the datasets here are curated by phoneticians, collected from native speakers, or extracted from dictionaries. Below those come Wiktionary scrapes, such as [WikiPron](https://github.com/CUNY-CL/wikipron), and the output of a phonemizer reused as a reference. That is the state of the field, and it changes how every number on the [scoreboard](generated/scoreboard.md) must be read.

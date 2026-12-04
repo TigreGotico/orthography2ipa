@@ -207,7 +207,7 @@ Written Arabic omits the short vowels (harakat), and none of the raw WikiPron Ar
 
 Diacritization is input normalization, and it lives in the harness. orthography2ipa does no normalization by design, and a downstream Arabic consumer is expected to supply vocalized text. Both rows are published. The raw row is the floor for bare text, and the diacritized row shows what the rules earn on vowelized input.
 
-`text2tashkeel` is an optional dependency. Without it the row is skipped, never faked, and no CI job installs it, so the row carries `"ci_reproducible": false`. The diacritized words are cached in `.benchmark_cache/wikipron_ar_diacritized.tsv`. Delete that file to diacritize again.
+`text2tashkeel` is an optional dependency. Without it the row is skipped, never faked, and no CI job installs it, so the row carries `"ci_reproducible": false`. The diacritized words are cached in `wikipron_ar_diacritized.tsv` in the [gold cache](benchmarks.md#gold-cache). Delete that file to diacritize again.
 
 ## WikiPron with the display headword restored (`wikipron_restored`)
 

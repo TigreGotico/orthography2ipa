@@ -46,7 +46,7 @@ import benchmark  # noqa: E402
 
 from orthography2ipa.g2p import G2P  # noqa: E402
 
-_CACHE = os.path.join(os.path.dirname(__file__), "..", ".benchmark_cache")
+_CACHE = benchmark.CACHE_DIR
 
 _TONE_COMBINING_MARKS = "́̀̄̌̋̏"  # acute, grave, macron,
 # caron, double-acute, inverted-breve — the tone diacritics these two
