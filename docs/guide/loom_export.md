@@ -10,6 +10,8 @@ see: docs/guide/revisions.md, docs/engine/ir.md, docs/engine/plugins.md
 
 This page writes the phonemizer of a voice into one GGUF file for [loom.cpp](https://github.com/loom-ai-org/loom.cpp). The file holds the Lua interpreter and the compiled IR of each language you name, and nothing else.
 
+To export the language of one engine and refuse an engine that has host hooks, call `export_engine` ([host-hooks.md](../ir/host-hooks.md)).
+
 ## Before you start
 
 The exporter needs the `loom` extra, which installs `gguf`:
@@ -209,7 +211,7 @@ The codepoints `712 112 603 100 638 592` spell `ˈpɛdɾɐ`. With `syllables` in
 >>> out = Path(tempfile.mkdtemp()) / "voice.gguf"
 >>> meta = export_to_loom(["pt-PT", "kab"], out)
 >>> sorted(meta)
-['fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
+['donors', 'dropped_host_hooks', 'fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
 >>> ruleset = GGUFReader(str(out)).fields["loom.phonemizer.ruleset"].contents()
 >>> all(f"{code}={rev}" in ruleset for code, rev in meta["spec_revisions"].items())
 True
