@@ -209,6 +209,29 @@ def test_the_syllable_foreign_units_join_the_onset_table_of_the_stress_block():
     assert "sh" not in build_ir("pt-PT", fragments=[fragment(max_onset=2)])["syllable"]["onsets"]["units"]
 
 
+def test_a_null_in_a_part_is_refused():
+    with pytest.raises(ValueError, match=r"fragment 0 stress key 'notes': null is not a value; give the empty value"):
+        build_ir("pt-PT", fragments=[fragment(notes=None)])
+
+
+@pytest.mark.parametrize("no_extra", [False, True])
+def test_a_null_for_an_optional_key_of_a_spec_block_is_an_absent_key(no_extra, request):
+    from orthography2ipa.json_loader import build_stress_rules
+    if no_extra:
+        request.getfixturevalue("no_pydantic")
+    nulls = {"notes": None, "closed_hiatus": None, "final_diphthongs": None, "ipa_diphthongs": None,
+             "final_stress_endings": None}
+    assert build_stress_rules({"marked_vowels": ["á"], **nulls}) == build_stress_rules({"marked_vowels": ["á"]})
+
+
+@pytest.mark.parametrize("stress", [{"secondary_stress": None}, {"max_onset": 2.0}, {"max_onset": "2"},
+                                    {"quantity_sensitive": 1}, {"quantity_sensitive": "false"}])
+def test_the_spec_loader_stays_stricter_than_the_schema(stress):
+    from orthography2ipa.json_loader import build_stress_rules
+    with pytest.raises(ValueError, match="key '"):
+        build_stress_rules(stress)
+
+
 def test_the_spec_loader_refuses_a_string_for_a_list():
     from orthography2ipa.json_loader import build_stress_rules
     with pytest.raises(ValueError, match="key 'marked_vowels': a list of strings is required"):

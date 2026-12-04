@@ -1027,6 +1027,10 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
         unknown = sorted(set(part) - json_loader.STRESS_KEYS)
         if unknown:
             raise ValueError(f"fragment {index} stress key {unknown[0]!r}: not a key of the stress block of a spec")
+        for key, value in part.items():
+            if value is None:
+                raise ValueError(f"fragment {index} stress key {key!r}: "
+                                 "null is not a value; give the empty value to clear the key")
         if StressRulesModel is not None:
             try:
                 StressRulesModel.model_validate(part)

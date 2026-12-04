@@ -97,6 +97,8 @@ _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRule
 _STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
                    "source": ("rules", "plugin")}
 _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
+#: Keys that the schema declares optional: a null value is an absent key.
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
                   "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
 
@@ -134,8 +136,10 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
     """The :class:`StressRules` of one ``stress`` block of a spec.
 
     Raises:
-        ValueError: a value of the wrong type, range or shape (:func:`_check_stress_block`).
+        ValueError: a value of the wrong type, range or shape (:func:`_check_stress_block`). A null
+            value of an optional key is an absent key.
     """
+    raw_stress = {k: v for k, v in raw_stress.items() if v is not None or k not in _STRESS_NULLABLE}
     _check_stress_block(raw_stress)
     raw_hiatus = raw_stress.get("closed_hiatus")
     raw_final = raw_stress.get("final_diphthongs")
