@@ -78,7 +78,7 @@ PROBES = [
     ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
     ("elettrica", "eˈletːrika"),
     ("storica", "ˈstɔrika"),          # -orica class; follows storico, DìPIn p. 889
-    ("storici", "ˈstoritʃi"),
+    ("storici", "ˈstɔritʃi"),
     ("storiche", "ˈstɔrike"),
     ("tavole", "ˈtavole"),
     ("alberi", "ˈalberi"),

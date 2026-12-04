@@ -51,6 +51,28 @@ HEADWORDS = [
     ("schizzato", "skiˈtːsato"),  # p. 843
     ("palizzata", "paliˈtːsata"), # p. 719
     ("pellizzari", "pelːiˈtːsari"),  # p. 735
+    ("cotico", "ˈkotiko"),        # follows cotica, p. 424
+    ("solletico", "soˈlːetiko"),  # p. 83, close first
+    ("segnico", "ˈseɲɲiko"),      # p. 83, close first
+    ("storici", "ˈstɔritʃi"),     # plural of storico, p. 889
+    ("scendo", "ˈʃendo"),         # p. 81, close first
+    ("rammendo", "raˈmːendo"),    # p. 81, close first
+]
+
+# DìPIn p. 92 '-zz- (non suff.) /-tts-/' stems and their forms keep [tːs]
+NON_SUFFIX_Z = [
+    ("rizzare", "riˈtːsare"), ("drizzare", "driˈtːsare"),
+    ("indirizzare", "indiriˈtːsare"), ("indirizzo", "indiˈritːso"),
+    ("indirizzi", "indiˈritːsi"), ("guizzare", "ɡwiˈtːsare"),
+    ("strizzare", "striˈtːsare"), ("attizzare", "atːiˈtːsare"),
+    ("pizzo", "ˈpitːso"), ("stizza", "ˈstitːsa"), ("schizzo", "ˈskitːso"),
+]
+
+# DìPIn p. 92 '/QQ/: analizzo, realizzo, organizzano'
+SUFFIX_Z = [
+    ("analizzare", "analiˈdːzare"), ("analizzo", "anaˈlidːzo"),
+    ("analizza", "anaˈlidːza"), ("realizzo", "reaˈlidːzo"),
+    ("organizzano", "orɡaniˈdːzano"),
 ]
 
 # gold words, three per kept class
@@ -76,7 +98,8 @@ CONTROLS = [
 ]
 
 
-@pytest.mark.parametrize("word,expected", HEADWORDS + CLASS_WORDS + CONTROLS)
+@pytest.mark.parametrize(
+    "word,expected", HEADWORDS + CLASS_WORDS + CONTROLS + NON_SUFFIX_Z + SUFFIX_Z)
 def test_it_word(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
 
