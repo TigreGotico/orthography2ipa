@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Norman is a Romance language, written in the Latin script. Glottolog places it in France. The `nrm` spec is at the research tier. It cites 3 sources and has 0 scored datasets.
+Norman is a Romance language, written in the Latin script. Glottolog places it in the Africa, Eurasia, North America, Papunesia and South America macroareas. The `nrm` spec is at the research tier. It cites 3 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -17,11 +17,9 @@ Norman is a Romance language, written in the Latin script. Glottolog places it i
 |:--|:--|
 | Code | `nrm` |
 | ISO 639-3 | [nrf](https://iso639-3.sil.org/code/nrf), Jèrriais |
-| Glottolog | [norm1245](https://glottolog.org/resource/languoid/id/norm1245), Normand |
-| Wikidata | [Q33850](https://www.wikidata.org/wiki/Q33850) |
 | Wikipedia | [Norman language](https://en.wikipedia.org/wiki/Norman_language) |
 | Family | [Indo-European](by-family.md#indo-european) > [Italic > Romance](by-family.md#indo-european--italic--romance) |
-| Region | [Eurasia](by-region.md#eurasia) > [France](by-region.md#france) |
+| Region | [Africa](by-region.md#several-macroareas), [Eurasia](by-region.md#several-macroareas), [North America](by-region.md#several-macroareas), [Papunesia](by-region.md#several-macroareas), [South America](by-region.md#several-macroareas) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1000, living |
