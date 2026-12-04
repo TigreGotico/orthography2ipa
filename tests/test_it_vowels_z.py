@@ -89,6 +89,7 @@ SUFFIX_Z = [
     ("analizzare", "analiˈdːzare"), ("analizzo", "anaˈlidːzo"),
     ("analizza", "anaˈlidːza"), ("realizzo", "reaˈlidːzo"),
     ("organizzano", "orɡaniˈdːzano"),
+    ("puzzle", "ˈpazel"),         # p. 783 first value
 ]
 
 # gold words, three per kept class
