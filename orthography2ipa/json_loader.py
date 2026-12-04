@@ -477,6 +477,7 @@ def load_json_spec(code: str) -> LanguageSpec:
                 diphthongs=tuple(raw_final.get("diphthongs", ())),
                 finals=tuple(raw_final.get("finals", ())))
                 if raw_final else None),
+            hiatus_endings=tuple(raw_stress.get("hiatus_endings", ())),
             tonic_after_diphthong=tuple(
                 raw_stress.get("tonic_after_diphthong", ())),
             vowel_letters=tuple(raw_stress.get("vowel_letters", ())),

@@ -1351,6 +1351,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             ir["syllable"]["final_diphthongs"] = {
                 "diphthongs": list(st.final_diphthongs.diphthongs),
                 "finals": list(st.final_diphthongs.finals)}
+        if st.hiatus_endings:
+            ir["syllable"]["hiatus_endings"] = sorted({e.lower() for e in st.hiatus_endings})
         stress = {
             "mark": st.stress_mark, "secondary_mark": SECONDARY_MARK,
             "alternating": int(st.secondary_stress == "alternating"),

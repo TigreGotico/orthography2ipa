@@ -375,6 +375,15 @@ undeclared = dataclasses.replace(pt, stress=dataclasses.replace(pt.stress, final
 G2P("pt-PT", spec=undeclared).transcribe("distraiu")   # 'diʃtɾajˈu'
 ```
 
+`hiatus_endings` lists written word endings that end in a hiatus. A word that ends in one of them has two nuclei in its last two vowel letters, so the default penult rule stresses the first. Italian lists the learned endings of Canepari, DiPIn 2026, p. 99:
+
+```python
+it = registry.get("it-IT")
+spec = dataclasses.replace(it, stress=dataclasses.replace(it.stress, hiatus_endings=("emia", "logia", "fobia")))
+G2P("it-IT", spec=spec).transcribe("anemia")      # 'aneˈmia'
+G2P("it-IT", spec=spec).transcribe("balia")       # 'ˈbalja'
+```
+
 `tonic_after_diphthong` keeps the glide of a diphthong in its own syllable before a stressed ⟨i u⟩. Portuguese writes no acute on such a vowel in a paroxytone (Acordo Ortográfico 1990, Base X, 4.º: baiuca, boiuno), and writes one on a final one (Base X, 5.º: Piauí, teiú). Either way the vowel is a syllable of its own after the diphthong, so *baiuca* is bai-u-ca and the mark follows the glide:
 
 ```python

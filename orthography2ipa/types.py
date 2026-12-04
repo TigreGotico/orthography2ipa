@@ -601,6 +601,12 @@ class StressRules:
         vowel before the diphthong take its first letter as a glide. The
         bundled syllabifier and the grapheme tokenizer read it, as they read
         :attr:`closed_hiatus`.
+    hiatus_endings : Tuple[str, ...]
+        Written word endings, lowercase NFC. A word that ends in one of them
+        has a hiatus before its last letter, when a vowel letter comes
+        first: the two final vowels are separate nuclei and the default
+        stress rule can fall on the first (Italian anemia, ending ``emia``).
+        Empty (the default) leaves the word as the diphthong list reads it.
     written_split : Tuple[str, ...]
         Doubled consonant letters, lowercase, that one phonological onset
         spells and that the written syllable division splits between two
@@ -865,6 +871,7 @@ class StressRules:
     ipa_diphthongs: Optional[Tuple[str, ...]] = None
     closed_hiatus: Optional[ClosedHiatus] = None
     final_diphthongs: Optional[FinalDiphthongs] = None
+    hiatus_endings: Tuple[str, ...] = ()
     tonic_after_diphthong: Tuple[str, ...] = ()
     vowel_letters: Tuple[str, ...] = ()
     quantity_sensitive: bool = False
