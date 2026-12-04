@@ -115,7 +115,6 @@ syllable.closed_hiatus.multi_keys: list of s
 syllable.final_diphthongs: object
 syllable.final_diphthongs.diphthongs: list of s
 syllable.final_diphthongs.finals: list of s
-syllable.hiatus_endings: list of s
 syllable.vowel_letters: sset
 syllable.silent_tail: sset
 syllable.onsets: object
@@ -149,6 +148,7 @@ syllable.foreign: object
 syllable.foreign.pattern: pat
 syllable.foreign.nuclei: list of s
 syllable.foreign.finals: list of pair of s and list of s
+syllable.hiatus_endings: list of s
 stress: object
 stress.mark: s
 stress.secondary_mark: s
