@@ -465,7 +465,10 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» The rule for an article-like ⟨ال⟩ after an emphatic follows from Gairdner Rule 1, p. 46; no source states it for this sequence. Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
+      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» The rule for an article-like ⟨ال⟩ after an emphatic follows from Gairdner Rule 1, p. 46; no source states it for this sequence. Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively».",
+      "source_id": "gairdner1925",
+      "locator": "p. 46, Rule 1",
+      "citation_status": "inferred"
     },
     {
       "id": "AR_GLIDE_YA_BEFORE_GEMINATE",
