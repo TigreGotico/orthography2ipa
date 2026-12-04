@@ -312,6 +312,39 @@
       "notes": "Restricted to POST-tonic syllables in the Minho. A pretonic ⟨en em⟩ before a consonant keeps the reduced vowel, nasalised: [ɨ̃] (pensar [pɨ̃ˈsaɾ], lembrar, pensamento, vender, tendência, entender [ẽtɨ̃ˈdeɾ]). Leite de Vasconcellos 1900 (Estudos de Philologia Mirandesa I, §76, p. 238): 'Este phenomeno é caracteristico da lingoagem do Alto- e Baixo-Minho; toda a gente culta d'estas regiões … diz usualmente lẹmbrar, tẹmporada, intẹndimento, pẹnsamento, vẹnder (ou mesmo bẹnder!), tẹndencia'; the ring below is 'e surdo (= ẹ) nasal' (p. 201, table b, 'Como na pronúncia do Minho, nas palavras pensar, tentar, lembrar'). He cites Dialectos interamnenses VI §3, IX §8-b and Gonçalves Vianna, Essai de phonétique, p. 46, n. A word-initial ⟨en em⟩ takes the base word_initial [e] and is not reduced. The post-tonic ⟨-em -ens⟩ still un-reduces, so homem stays [ˈɔmẽj̃]."
     },
     {
+      "id": "PT_EEM_CLOSE",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_2": "consonant",
+      "followed_by_3": "word_boundary",
+      "followed_by_phoneme_2": [
+        "m"
+      ],
+      "surface": "je",
+      "notes": "Overridden for this variety: the close-mid vowel of a stressed ⟨-eem⟩ verb form takes the Baixo-Minho rising diphthong [je] (deem, veem), the same change and the same sources as PT_ER_CLOSE here. The pt-PT rule makes the vowel close, so deem reads like dêem. The rule matches here, rather than being disabled, because the first matching rule fixes the surface and the diphthongisation rule would not run after it."
+    },
+    {
+      "id": "PT_OA_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED here: this variety diphthongises the stressed mid vowel itself (PT_PORTO_DIPHTHONGISE_O and its open companion), so the inherited close-vowel rule for a word-final ⟨-oa⟩ must not pre-empt it, as for PT_LEX_CLOSE_O."
+    },
+    {
+      "id": "PT_OAS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED here for the same reason as PT_OA_CLOSE."
+    },
+    {
       "id": "PT_ER_CLOSE",
       "phonemes": [
         "e",
