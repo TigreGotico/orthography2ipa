@@ -48,6 +48,7 @@ from enum import Enum, auto
 from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 from orthography2ipa.ir import unidata
+from orthography2ipa.ir.tables import grapheme_tables, normalise
 from orthography2ipa.types import GraphemePosition, LanguageSpec
 from orthography2ipa.vowels import (
     SYLLABIC_MARKS,
@@ -1251,41 +1252,7 @@ class PhonetokTokenizer:
         self.add_bos = add_bos
         self.add_eos = add_eos
         self.collapse_whitespace = collapse_whitespace
-        # Build normalised lookup from the base grapheme table first. A key
-        # takes the form `tokenize` gives the text (lowercase, NFC, folded
-        # diacritics removed), so the trie can reach every key. A key written
-        # in another form yields to its twin written in that form.
-        self._grapheme_ipa: Dict[str, Tuple[str, ...]] = self._normalised_keys(
-            {k: tuple(v) for k, v in spec.graphemes.items()})
-
-        # Per-candidate weights aligned to `_grapheme_ipa` (lowercased
-        # keys). Sparse — only graphemes whose spec used the weighted-object
-        # form appear. Absent → `weights_for` returns None → the beam uses
-        # rank cost (byte-identical to the pre-weights behaviour).
-        self._grapheme_weights: Dict[str, Tuple[float, ...]] = (
-            self._normalised_keys(
-                {k: tuple(w)
-                 for k, w in (spec.grapheme_weights or {}).items()}))
-
-        # Grapheme keys that exist *only* as positional overrides (no entry
-        # in the base `graphemes` table) must still be discoverable by the
-        # maximal-munch trie, otherwise the tokenizer never recognises the
-        # sequence and falls back to matching it character-by-character
-        # (or as UNKNOWN tokens). Seed a fallback IPA value for those keys
-        # from their positional candidates (DEFAULT position preferred,
-        # else the first declared position) so tokenize() always has an
-        # `ipa` value to attach; g2p.py's positional resolution logic
-        # still consults `spec.positional_graphemes` afterwards to pick
-        # the context-correct candidate.
-        if spec.positional_graphemes:
-            for grapheme, pos_map in spec.positional_graphemes.items():
-                key = self._normalise(grapheme.lower())
-                if key in self._grapheme_ipa or not pos_map:
-                    continue
-                candidates = pos_map.get(GraphemePosition.DEFAULT)
-                if candidates is None:
-                    candidates = next(iter(pos_map.values()))
-                self._grapheme_ipa[key] = tuple(candidates)
+        self._grapheme_ipa, self._grapheme_weights = grapheme_tables(spec)
 
         self._trie = _GraphemeTrie(self._grapheme_ipa, spec.code)
 
@@ -1352,34 +1319,8 @@ class PhonetokTokenizer:
         return gkey
 
     def _normalise(self, text: str) -> str:
-        """*text* in NFC, with the spec's segment-less diacritics removed.
-
-        NFC normalization handles combining marks (Arabic harakat, Devanagari
-        matras, accented Latin characters). The diacritics the spec declares
-        as segment-less — the Greek pitch accents and length marks, say — are
-        then folded away: decompose so a precomposed letter exposes its
-        combining marks, drop the listed ones, recompose. ⟨ό⟩ → ⟨ο⟩, which the
-        grapheme table can read, instead of an UNKNOWN token that drops the
-        vowel with it.
-        """
-        text = unicodedata.normalize("NFC", text)
-        if self._fold_diacritics:
-            decomposed = unicodedata.normalize("NFD", text)
-            stripped = "".join(c for c in decomposed
-                               if c not in self._fold_diacritics)
-            text = unicodedata.normalize("NFC", stripped)
-        return text
-
-    def _normalised_keys(self, table: Dict[str, Tuple]) -> Dict[str, Tuple]:
-        """*table* keyed by the lowercase :meth:`_normalise` form of each key.
-
-        A key already in that form wins over a twin that normalises to it.
-        """
-        out = {k.lower(): v for k, v in table.items()
-               if self._normalise(k.lower()) == k.lower()}
-        for k, v in table.items():
-            out.setdefault(self._normalise(k.lower()), v)
-        return out
+        """*text* in NFC, with the spec's segment-less diacritics removed."""
+        return normalise(text, self._fold_diacritics)
 
     def _supplies_vowel_at(self, text: str, pos: int) -> bool:
         """True if the grapheme starting at *pos* supplies a syllable nucleus.
