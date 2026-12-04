@@ -580,7 +580,7 @@
       "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
       "followed_by_phoneme": ["u"],
       "followed_by_grapheme": ["u", "ú"],
-      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Of the 41 Infopédia headwords with ⟨iú⟩ before an oral vowel, not after ⟨r l⟩ that follow a consonant, 35 have [j] (infopedia-pt-ipa rows); the 6 with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos.",
+      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Of the unhyphenated Infopédia headwords with an oral ⟨iú⟩, not after ⟨r l⟩ that follow a consonant, all have [j] but 6 (infopedia-pt-ipa rows); the 6 with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos.",
       "source_id": "infopedia_pt_ipa",
       "locator": "rows 581 (amiúde), 36853 (miúdo), 62141 (viúva) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
       "citation_status": "inferred"
