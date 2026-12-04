@@ -1,0 +1,57 @@
+"""segment_distance is memoised without changing any value or option behaviour.
+
+The literals were computed by the unmemoised code. Language-level sums run over sets,
+so their last bit depends on the hash seed: those values compare with a 1e-12 tolerance.
+"""
+import pytest
+
+import orthography2ipa
+from orthography2ipa.distance import (
+    full_distance,
+    inventory_distance,
+    phonological_distance,
+    segment_distance,
+)
+
+PAIRS = {
+    ("pt-PT", "es-ES"): (0.21661900286704905, 0.05333936375277406, 0.3963726781425662),
+    ("en-US", "ru"): (0.3667524291514025, 0.07926751659913871, 0.5464565817935905),
+}
+
+
+@pytest.mark.parametrize("pair,expected", PAIRS.items())
+def test_language_distances_keep_their_values(pair, expected):
+    a, b = (orthography2ipa.get(c) for c in pair)
+    combined, feature_mean, full = expected
+    pd = phonological_distance(a, b)
+    assert pd.combined == pytest.approx(combined, rel=1e-12)
+    assert pd.inventory.feature_mean == pytest.approx(feature_mean, rel=1e-12)
+    assert inventory_distance(a, b).feature_mean == pytest.approx(feature_mean, rel=1e-12)
+    assert full_distance(a, b) == pytest.approx(full, rel=1e-12)
+
+
+@pytest.mark.parametrize("pair,value", [
+    (("p", "b"), 0.042553191489361715),
+    (("p", "a"), 1.0),
+    (("a", "a"), 0.0),
+    (("p", "∅"), 1.0),
+])
+def test_segment_distance_keeps_its_values(pair, value):
+    assert segment_distance(*pair) == value
+    assert segment_distance(*pair) == value
+
+
+def test_strict_is_not_served_from_the_lenient_entry():
+    assert segment_distance("p", "Q") == 1.0
+    with pytest.raises(ValueError):
+        segment_distance("p", "Q", strict=True)
+    assert segment_distance("p", "Q") == 1.0
+    assert segment_distance("p", "Q", False) == 1.0
+    assert segment_distance("p", "b", strict=True) == segment_distance("p", "b")
+
+
+def test_repeated_pair_is_a_cache_hit():
+    segment_distance("t", "k")
+    hits = segment_distance.cache_info().hits
+    assert segment_distance("t", "k") == segment_distance("t", "k")
+    assert segment_distance.cache_info().hits == hits + 2
