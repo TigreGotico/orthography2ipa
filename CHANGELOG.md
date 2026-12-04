@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.145.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.145.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.145.0a1...7.145.1a1)
+
+**Merged pull requests:**
+
+- fix: the loom export refuses a pipeline with host hooks [\#2979](https://github.com/TigreGotico/orthography2ipa/pull/2979) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.145.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.145.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.12a2...7.145.0a1)
@@ -291,10 +299,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.138.2a1...7.139.0a1)
 
-**Merged pull requests:**
-
-- feat\(loom\): syllables entry point, Python and Lua, with conformance records [\#2822](https://github.com/TigreGotico/orthography2ipa/pull/2822) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.138.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.138.2a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.138.1a1...7.138.2a1)
@@ -371,7 +375,6 @@
 **Merged pull requests:**
 
 - fix\(ne\): ड ढ flap to \[ɽ ɽʱ\] between vowels [\#2829](https://github.com/TigreGotico/orthography2ipa/pull/2829) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: script distance comes from linguatag [\#2824](https://github.com/TigreGotico/orthography2ipa/pull/2824) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.137.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.3a1) (2026-11-29)
 
