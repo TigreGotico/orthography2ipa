@@ -84,6 +84,66 @@ def _syllable_tables(raw_tables: dict) -> dict:
                          for raw_row in raw_table.get("entries", ())], **closed})
     return tables
 
+
+def build_stress_rules(raw_stress: dict) -> StressRules:
+    """The :class:`StressRules` of one ``stress`` block of a spec."""
+    raw_hiatus = raw_stress.get("closed_hiatus")
+    raw_final = raw_stress.get("final_diphthongs")
+    return StressRules(
+        default_position=int(raw_stress.get("default_position", -2)),
+        final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
+        penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
+        antepenult_stress_endings=tuple(
+            raw_stress.get("antepenult_stress_endings", ())),
+        unstressed_prefixes=tuple(
+            raw_stress.get("unstressed_prefixes", ())),
+        schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
+        marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
+        stress_mark=raw_stress.get("stress_mark", "ˈ"),
+        accent2_mark=raw_stress.get("accent2_mark", ""),
+        accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
+        diphthongs=tuple(raw_stress.get("diphthongs", ())),
+        ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
+                        if "ipa_diphthongs" in raw_stress else None),
+        closed_hiatus=(ClosedHiatus(
+            pairs=tuple(raw_hiatus.get("pairs", ())),
+            onsets=tuple(raw_hiatus.get("onsets", ())),
+            codas=tuple(raw_hiatus.get("codas", ())),
+            atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
+            written_codas=tuple(raw_hiatus.get("written_codas", ())))
+            if raw_hiatus else None),
+        final_diphthongs=(FinalDiphthongs(
+            diphthongs=tuple(raw_final.get("diphthongs", ())),
+            finals=tuple(raw_final.get("finals", ())))
+            if raw_final else None),
+        hiatus_endings=tuple(raw_stress.get("hiatus_endings", ())),
+        tonic_after_diphthong=tuple(
+            raw_stress.get("tonic_after_diphthong", ())),
+        vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
+        quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
+        superheavy_final_attracts=bool(
+            raw_stress.get("superheavy_final_attracts", True)),
+        max_onset=int(raw_stress.get("max_onset", 1)),
+        max_onset_declared="max_onset" in raw_stress,
+        onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
+        constrain_mark_onsets=bool(
+            raw_stress.get("constrain_mark_onsets", True)),
+        cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
+        coda_liquid_capture=bool(
+            raw_stress.get("coda_liquid_capture", False)),
+        secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
+        compound_stress=str(raw_stress.get("compound_stress", "") or ""),
+        noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
+        noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
+        iambic_length=bool(raw_stress.get("iambic_length", False)),
+        written_split=tuple(raw_stress.get("written_split", ())),
+        written_join=tuple(raw_stress.get("written_join", ())),
+        syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
+        source=str(raw_stress.get("source", "rules")),
+        notes=raw_stress.get("notes", "") or "",
+    )
+
+
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
     """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
     seen = set()
@@ -448,61 +508,7 @@ def load_json_spec(code: str) -> LanguageSpec:
 
     raw_stress = raw.get("stress")
     if raw_stress and isinstance(raw_stress, dict):
-        raw_hiatus = raw_stress.get("closed_hiatus")
-        raw_final = raw_stress.get("final_diphthongs")
-        stress = StressRules(
-            default_position=int(raw_stress.get("default_position", -2)),
-            final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
-            penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
-            antepenult_stress_endings=tuple(
-                raw_stress.get("antepenult_stress_endings", ())),
-            unstressed_prefixes=tuple(
-                raw_stress.get("unstressed_prefixes", ())),
-            schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
-            marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
-            stress_mark=raw_stress.get("stress_mark", "ˈ"),
-            accent2_mark=raw_stress.get("accent2_mark", ""),
-            accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
-            diphthongs=tuple(raw_stress.get("diphthongs", ())),
-            ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
-                            if "ipa_diphthongs" in raw_stress else None),
-            closed_hiatus=(ClosedHiatus(
-                pairs=tuple(raw_hiatus.get("pairs", ())),
-                onsets=tuple(raw_hiatus.get("onsets", ())),
-                codas=tuple(raw_hiatus.get("codas", ())),
-                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
-                written_codas=tuple(raw_hiatus.get("written_codas", ())))
-                if raw_hiatus else None),
-            final_diphthongs=(FinalDiphthongs(
-                diphthongs=tuple(raw_final.get("diphthongs", ())),
-                finals=tuple(raw_final.get("finals", ())))
-                if raw_final else None),
-            hiatus_endings=tuple(raw_stress.get("hiatus_endings", ())),
-            tonic_after_diphthong=tuple(
-                raw_stress.get("tonic_after_diphthong", ())),
-            vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
-            quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
-            superheavy_final_attracts=bool(
-                raw_stress.get("superheavy_final_attracts", True)),
-            max_onset=int(raw_stress.get("max_onset", 1)),
-            max_onset_declared="max_onset" in raw_stress,
-            onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
-            constrain_mark_onsets=bool(
-                raw_stress.get("constrain_mark_onsets", True)),
-            cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
-            coda_liquid_capture=bool(
-                raw_stress.get("coda_liquid_capture", False)),
-            secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
-            compound_stress=str(raw_stress.get("compound_stress", "") or ""),
-            noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
-            noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
-            iambic_length=bool(raw_stress.get("iambic_length", False)),
-            written_split=tuple(raw_stress.get("written_split", ())),
-            written_join=tuple(raw_stress.get("written_join", ())),
-            syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
-            source=str(raw_stress.get("source", "rules")),
-            notes=raw_stress.get("notes", "") or "",
-        )
+        stress = build_stress_rules(raw_stress)
     elif raw_stress is not False:
         stress_base = base_field_langs.get("graphemes")
         if not stress_base:
