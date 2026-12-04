@@ -177,7 +177,7 @@ Stubs (2): Toba Batak `bbc`, Mandailing Batak `btm`.
 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
-| [Assamese](as.md) (page) | `as` | production | Indo-European > Indo-Iranian > Indo-Aryan |
+| [Assamese](as.md) (page) | `as` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Bengali](bn.md) (page) | `bn` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Chittagonian](https://tigregotico.github.io/orthography2ipa/#ctg) | `ctg` | skeleton | Indo-European |
 
@@ -665,7 +665,7 @@ Stubs (1): Western Kayah `kyu`.
 | [Middle English](https://tigregotico.github.io/orthography2ipa/#enm) | `enm` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Yola](https://tigregotico.github.io/orthography2ipa/#enm-x-yola) | `enm-x-yola` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
 | [Engenni](https://tigregotico.github.io/orthography2ipa/#enn) | `enn` | skeleton | Atlantic-Congo |
-| [Esperanto](eo.md) (page) | `eo` | production | Constructed |
+| [Esperanto](eo.md) (page) | `eo` | research | Constructed |
 | [Latin American Spanish](https://tigregotico.github.io/orthography2ipa/#es-419) | `es-419` | skeleton | Indo-European > Italic > Romance > Ibero-Romance |
 | [Rioplatense Spanish](es-AR.md) (page) | `es-AR` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Bolivian Spanish](https://tigregotico.github.io/orthography2ipa/#es-BO) | `es-BO` | skeleton | Indo-European > Italic > Romance > Ibero-Romance |
@@ -677,7 +677,7 @@ Stubs (1): Western Kayah `kyu`.
 | [Cuban Spanish](es-CU.md) (page) | `es-CU` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Dominican Spanish](es-DO.md) (page) | `es-DO` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Ecuadorian Spanish](https://tigregotico.github.io/orthography2ipa/#es-EC) | `es-EC` | skeleton | Indo-European > Italic > Romance > Ibero-Romance |
-| [Castilian Spanish](es-ES.md) (page) | `es-ES` | production | Indo-European > Italic > Romance > Ibero-Romance |
+| [Castilian Spanish](es-ES.md) (page) | `es-ES` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Eastern Andalusian Spanish](es-ES-x-andalusi-e.md) (page) | `es-ES-x-andalusi-e` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -702,7 +702,7 @@ Stubs (1): Western Kayah `kyu`.
 | [Eton (Vanuatu)](https://tigregotico.github.io/orthography2ipa/#etn) | `etn` | skeleton | Austronesian |
 | [Eton (Cameroon)](https://tigregotico.github.io/orthography2ipa/#eto) | `eto` | skeleton | Atlantic-Congo |
 | [Etruscan](https://tigregotico.github.io/orthography2ipa/#ett-Latn) | `ett-Latn` | skeleton | Tyrsenian |
-| [Basque (Euskara)](eu.md) (page) | `eu` | production | Vasconic |
+| [Basque (Euskara)](eu.md) (page) | `eu` | research | Vasconic |
 | [Biscayan Basque (Bizkaiera)](eu-biscayan.md) (page) | `eu-biscayan` | research | Vasconic |
 | [Gipuzkoan Basque (Gipuzkera)](eu-x-gipuzkoa.md) (page) | `eu-x-gipuzkoa` | research | Vasconic |
 | [Lapurdian Basque (Lapurtera)](eu-x-lapurdi.md) (page) | `eu-x-lapurdi` | research | Vasconic |
@@ -719,13 +719,13 @@ Stubs (1): Western Kayah `kyu`.
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Fula (Fulah / Fulfulde / Pular)](ff.md) (page) | `ff` | research | Atlantic-Congo |
 | [Maasina Fulfulde](https://tigregotico.github.io/orthography2ipa/#ffm) | `ffm` | skeleton | Atlantic-Congo |
-| [Finnish](fi.md) (page) | `fi` | production | Uralic > Finnic |
+| [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |
 | [Nobiin](https://tigregotico.github.io/orthography2ipa/#fia) | `fia` | skeleton | Nubian |
 | [Fijian](fj.md) (page) | `fj` | research | Austronesian > Malayo-Polynesian |
 | [Fuliiru](https://tigregotico.github.io/orthography2ipa/#flr) | `flr` | skeleton | Atlantic-Congo |
 | [Fe'fe'](https://tigregotico.github.io/orthography2ipa/#fmp) | `fmp` | skeleton | Atlantic-Congo |
 | [Fanagalo](https://tigregotico.github.io/orthography2ipa/#fng) | `fng` | skeleton | Pidgin |
-| [Faroese](fo.md) (page) | `fo` | production | Indo-European > Germanic > Northwest Germanic > North Germanic |
+| [Faroese](fo.md) (page) | `fo` | research | Indo-European > Germanic > Northwest Germanic > North Germanic |
 | [Foodo](https://tigregotico.github.io/orthography2ipa/#fod) | `fod` | skeleton | Atlantic-Congo |
 | [Fon](fon.md) (page) | `fon` | research | Atlantic-Congo |
 | [Fernando Po Creole English](fpe.md) (page) | `fpe` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
