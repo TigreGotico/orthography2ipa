@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.147.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.2a1...7.147.3a1)
+
+**Merged pull requests:**
+
+- fix\(citations\): the report counts a rule in the spec that defines it, and no page holds typed totals [\#3030](https://github.com/TigreGotico/orthography2ipa/pull/3030) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.147.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.1a2...7.147.2a1)
@@ -362,10 +370,6 @@
 ## [7.140.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.140.2a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.140.1a1...7.140.2a1)
-
-**Merged pull requests:**
-
-- fix\(pt\): written syllables keep ⟨tl⟩ as one onset \(a.tlas\) [\#2870](https://github.com/TigreGotico/orthography2ipa/pull/2870) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.140.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.140.1a1) (2026-11-29)
 
