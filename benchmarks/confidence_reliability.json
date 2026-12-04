@@ -1,0 +1,1723 @@
+{
+ "exact": 0.5487293215056341,
+ "languages": {
+  "aa": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.47619047619047616,
+   "words": 21
+  },
+  "ab": {
+   "auroc_new": 0.6944444444444444,
+   "auroc_old": 0.6666666666666666,
+   "exact": 0.6666666666666666,
+   "words": 18
+  },
+  "ace": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 2
+  },
+  "acm": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 3
+  },
+  "acm-IQ": {
+   "auroc_new": 0.5925925925925926,
+   "auroc_old": 0.16666666666666666,
+   "exact": 0.25,
+   "words": 12
+  },
+  "acw-SA": {
+   "auroc_new": 0.6783333333333333,
+   "auroc_old": 0.5583333333333333,
+   "exact": 0.5714285714285714,
+   "words": 35
+  },
+  "ady": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "aeb-TN": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5,
+   "exact": 0.1111111111111111,
+   "words": 9
+  },
+  "af": {
+   "auroc_new": 0.8910256410256411,
+   "auroc_old": 0.4342948717948718,
+   "exact": 0.48,
+   "words": 50
+  },
+  "afb": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.0,
+   "exact": 0.5,
+   "words": 2
+  },
+  "afb-SA-x-dawasir": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.625,
+   "exact": 0.8,
+   "words": 5
+  },
+  "afb-SA-x-sharqiya": {
+   "auroc_new": 0.3333333333333333,
+   "auroc_old": 0.6666666666666666,
+   "exact": 0.5,
+   "words": 6
+  },
+  "aii": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 13
+  },
+  "ain": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 2
+  },
+  "ale": {
+   "auroc_new": 0.8,
+   "auroc_old": 0.5,
+   "exact": 0.16666666666666666,
+   "words": 6
+  },
+  "am": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.2,
+   "words": 10
+  },
+  "an": {
+   "auroc_new": 0.9894736842105263,
+   "auroc_old": 0.5578947368421052,
+   "exact": 0.6551724137931034,
+   "words": 29
+  },
+  "ang": {
+   "auroc_new": 0.8366666666666667,
+   "auroc_old": 0.6366666666666667,
+   "exact": 0.1935483870967742,
+   "words": 62
+  },
+  "apc-JO": {
+   "auroc_new": 0.35,
+   "auroc_old": 0.55,
+   "exact": 0.3333333333333333,
+   "words": 15
+  },
+  "apc-PS": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5,
+   "exact": 0.25,
+   "words": 4
+  },
+  "apc-SY": {
+   "auroc_new": 0.6944444444444444,
+   "auroc_old": 0.4166666666666667,
+   "exact": 0.5,
+   "words": 12
+  },
+  "apw": {
+   "auroc_new": 0.41025641025641024,
+   "auroc_old": 0.625,
+   "exact": 0.52,
+   "words": 25
+  },
+  "ar": {
+   "auroc_new": 0.7867724867724868,
+   "auroc_old": 0.7095238095238096,
+   "exact": 0.6818181818181818,
+   "words": 132
+  },
+  "ar-IQ-x-qeltu": {
+   "auroc_new": 0.8888888888888888,
+   "auroc_old": 0.8333333333333334,
+   "exact": 0.25,
+   "words": 12
+  },
+  "ar-LY": {
+   "auroc_new": 0.2,
+   "auroc_old": 0.9,
+   "exact": 0.16666666666666666,
+   "words": 6
+  },
+  "ar-SA-x-rijal-alma": {
+   "auroc_new": 0.5714285714285714,
+   "auroc_old": 0.21428571428571427,
+   "exact": 0.125,
+   "words": 8
+  },
+  "ar-SA-x-tihama-qahtan": {
+   "auroc_new": 0.71875,
+   "auroc_old": 0.3125,
+   "exact": 0.5,
+   "words": 16
+  },
+  "arq-DZ": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "ars-SA": {
+   "auroc_new": 0.5476190476190477,
+   "auroc_old": 0.6410256410256411,
+   "exact": 0.6176470588235294,
+   "words": 34
+  },
+  "ars-SA-x-qassim": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5833333333333334,
+   "exact": 0.5,
+   "words": 12
+  },
+  "ary-MA": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.4166666666666667,
+   "exact": 0.14285714285714285,
+   "words": 7
+  },
+  "arz-EG": {
+   "auroc_new": 0.5952380952380952,
+   "auroc_old": 0.4801587301587302,
+   "exact": 0.28,
+   "words": 25
+  },
+  "as": {
+   "auroc_new": 0.7,
+   "auroc_old": 0.275,
+   "exact": 0.8333333333333334,
+   "words": 24
+  },
+  "ast": {
+   "auroc_new": 0.9862637362637363,
+   "auroc_old": 0.5485347985347986,
+   "exact": 0.6176470588235294,
+   "words": 68
+  },
+  "av": {
+   "auroc_new": 0.6666666666666666,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 6
+  },
+  "ayl": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.6,
+   "words": 5
+  },
+  "ayn-YE": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.6428571428571429,
+   "exact": 0.06666666666666667,
+   "words": 15
+  },
+  "az": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.3333333333333333,
+   "exact": 0.42857142857142855,
+   "words": 7
+  },
+  "ba": {
+   "auroc_new": 0.66,
+   "auroc_old": 0.6,
+   "exact": 0.3333333333333333,
+   "words": 15
+  },
+  "ban": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "bbl": {
+   "auroc_new": 0.72,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 10
+  },
+  "bcl": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "bdq": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "be": {
+   "auroc_new": 0.9885714285714285,
+   "auroc_old": 0.5857142857142857,
+   "exact": 0.875,
+   "words": 40
+  },
+  "bn": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.4583333333333333,
+   "exact": 0.625,
+   "words": 16
+  },
+  "bo": {
+   "auroc_new": 0.71875,
+   "auroc_old": 0.5625,
+   "exact": 0.6153846153846154,
+   "words": 26
+  },
+  "br": {
+   "auroc_new": 0.7257142857142858,
+   "auroc_old": 0.5942857142857143,
+   "exact": 0.21875,
+   "words": 32
+  },
+  "bua": {
+   "auroc_new": 0.9375,
+   "auroc_old": 0.375,
+   "exact": 0.6666666666666666,
+   "words": 6
+  },
+  "ca": {
+   "auroc_new": 0.8552631578947368,
+   "auroc_old": 0.7960526315789473,
+   "exact": 0.8260869565217391,
+   "words": 23
+  },
+  "car": {
+   "auroc_new": 0.7410714285714286,
+   "auroc_old": 0.5625,
+   "exact": 0.4666666666666667,
+   "words": 15
+  },
+  "cho": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.8333333333333334,
+   "exact": 0.35714285714285715,
+   "words": 14
+  },
+  "ckb": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "co": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.9,
+   "exact": 0.7142857142857143,
+   "words": 7
+  },
+  "cop": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 2
+  },
+  "cri": {
+   "auroc_new": 0.8,
+   "auroc_old": 0.45,
+   "exact": 0.23076923076923078,
+   "words": 13
+  },
+  "crk": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 3
+  },
+  "crs": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 10
+  },
+  "csb": {
+   "auroc_new": 0.8222222222222222,
+   "auroc_old": 0.5,
+   "exact": 0.35714285714285715,
+   "words": 14
+  },
+  "cy": {
+   "auroc_new": 0.8159090909090909,
+   "auroc_old": 0.5704545454545454,
+   "exact": 0.36231884057971014,
+   "words": 69
+  },
+  "da": {
+   "auroc_new": 0.7779083431257344,
+   "auroc_old": 0.4797297297297297,
+   "exact": 0.23711340206185566,
+   "words": 97
+  },
+  "de": {
+   "auroc_new": 0.5464676198486123,
+   "auroc_old": 0.4625735912531539,
+   "exact": 0.41414141414141414,
+   "words": 99
+  },
+  "de-x-alemanni": {
+   "auroc_new": 0.4935064935064935,
+   "auroc_old": 0.538961038961039,
+   "exact": 0.6111111111111112,
+   "words": 18
+  },
+  "dga": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.6217948717948718,
+   "exact": 0.7428571428571429,
+   "words": 35
+  },
+  "dng": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 38
+  },
+  "dsb": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.6428571428571429,
+   "words": 14
+  },
+  "dv": {
+   "auroc_new": 0.875,
+   "auroc_old": 0.5,
+   "exact": 0.3333333333333333,
+   "words": 6
+  },
+  "dz": {
+   "auroc_new": 0.7592592592592593,
+   "auroc_old": 0.6388888888888888,
+   "exact": 0.3333333333333333,
+   "words": 27
+  },
+  "ee": {
+   "auroc_new": 0.964769647696477,
+   "auroc_old": 0.573170731707317,
+   "exact": 0.18,
+   "words": 50
+  },
+  "egy": {
+   "auroc_new": 0.8735632183908046,
+   "auroc_old": 0.8160919540229885,
+   "exact": 0.90625,
+   "words": 32
+  },
+  "el": {
+   "auroc_new": 0.7946428571428571,
+   "auroc_old": 0.5684523809523809,
+   "exact": 0.84,
+   "words": 50
+  },
+  "en": {
+   "auroc_new": 0.6340951492537313,
+   "auroc_old": 0.5720874792703151,
+   "exact": 0.34951456310679613,
+   "words": 412
+  },
+  "en-GB": {
+   "auroc_new": 0.6987109072111657,
+   "auroc_old": 0.5679923752907728,
+   "exact": 0.521311475409836,
+   "words": 610
+  },
+  "en-US": {
+   "auroc_new": 0.7189899883398335,
+   "auroc_old": 0.5321710023722408,
+   "exact": 0.5118858954041204,
+   "words": 631
+  },
+  "enf": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "enm": {
+   "auroc_new": 0.7763975155279503,
+   "auroc_old": 0.5854037267080745,
+   "exact": 0.3783783783783784,
+   "words": 37
+  },
+  "eo": {
+   "auroc_new": 0.9895833333333334,
+   "auroc_old": 0.5,
+   "exact": 0.9552238805970149,
+   "words": 67
+  },
+  "es": {
+   "auroc_new": 0.9099661722612542,
+   "auroc_old": 0.5495706479313037,
+   "exact": 0.6853932584269663,
+   "words": 267
+  },
+  "es-419": {
+   "auroc_new": 0.9525987160320113,
+   "auroc_old": 0.5237006419839944,
+   "exact": 0.6227272727272727,
+   "words": 220
+  },
+  "es-AR": {
+   "auroc_new": 0.14285714285714285,
+   "auroc_old": 0.25,
+   "exact": 0.9655172413793104,
+   "words": 29
+  },
+  "es-ES": {
+   "auroc_new": 0.5761904761904761,
+   "auroc_old": 0.43333333333333335,
+   "exact": 0.8536585365853658,
+   "words": 41
+  },
+  "et": {
+   "auroc_new": 0.8095238095238095,
+   "auroc_old": 0.6190476190476191,
+   "exact": 0.19230769230769232,
+   "words": 26
+  },
+  "eu": {
+   "auroc_new": 0.7421875,
+   "auroc_old": 0.6244673295454546,
+   "exact": 0.5925925925925926,
+   "words": 108
+  },
+  "evn": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 2
+  },
+  "ext-PT-x-barranco": {
+   "auroc_new": 0.6527777777777778,
+   "auroc_old": 0.6111111111111112,
+   "exact": 0.6,
+   "words": 30
+  },
+  "fa": {
+   "auroc_new": 0.4666666666666667,
+   "auroc_old": 0.7288888888888889,
+   "exact": 0.2647058823529412,
+   "words": 34
+  },
+  "fa-x-enp": {
+   "auroc_new": 0.625,
+   "auroc_old": 0.9166666666666666,
+   "exact": 0.4,
+   "words": 10
+  },
+  "fax": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "fi": {
+   "auroc_new": 0.9024024024024024,
+   "auroc_old": 0.6388888888888888,
+   "exact": 0.8043478260869565,
+   "words": 92
+  },
+  "fo": {
+   "auroc_new": 0.8118421052631579,
+   "auroc_old": 0.5960526315789474,
+   "exact": 0.6551724137931034,
+   "words": 58
+  },
+  "fpe": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.6666666666666666,
+   "words": 9
+  },
+  "fr": {
+   "auroc_new": 0.7007142857142857,
+   "auroc_old": 0.5343697478991597,
+   "exact": 0.8263888888888888,
+   "words": 288
+  },
+  "fro": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.8333333333333334,
+   "exact": 0.25,
+   "words": 4
+  },
+  "fy": {
+   "auroc_new": 0.9230769230769231,
+   "auroc_old": 0.6423076923076924,
+   "exact": 0.43478260869565216,
+   "words": 23
+  },
+  "ga": {
+   "auroc_new": 0.7827743902439024,
+   "auroc_old": 0.5533536585365854,
+   "exact": 0.6095238095238096,
+   "words": 105
+  },
+  "gd": {
+   "auroc_new": 0.8106508875739645,
+   "auroc_old": 0.5256410256410257,
+   "exact": 0.4,
+   "words": 65
+  },
+  "gl-ES": {
+   "auroc_new": 0.8355800653594772,
+   "auroc_old": 0.5759803921568627,
+   "exact": 0.6530612244897959,
+   "words": 147
+  },
+  "gmh": {
+   "auroc_new": 0.9047619047619048,
+   "auroc_old": 0.5595238095238095,
+   "exact": 0.5384615384615384,
+   "words": 13
+  },
+  "gml": {
+   "auroc_new": 0.8541666666666666,
+   "auroc_old": 0.4166666666666667,
+   "exact": 0.25,
+   "words": 16
+  },
+  "gn": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.8035714285714286,
+   "exact": 0.6363636363636364,
+   "words": 11
+  },
+  "grc": {
+   "auroc_new": 0.8484848484848485,
+   "auroc_old": 0.5,
+   "exact": 0.35294117647058826,
+   "words": 17
+  },
+  "gu": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.75,
+   "words": 4
+  },
+  "gul": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "gur": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "guw": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.7790697674418605,
+   "exact": 0.044444444444444446,
+   "words": 45
+  },
+  "gv": {
+   "auroc_new": 0.8484848484848485,
+   "auroc_old": 0.6363636363636364,
+   "exact": 0.6470588235294118,
+   "words": 17
+  },
+  "gwc": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.8846153846153846,
+   "exact": 0.1875,
+   "words": 16
+  },
+  "ha": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 32
+  },
+  "haw": {
+   "auroc_new": 0.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 2
+  },
+  "he": {
+   "auroc_new": 0.6834677419354839,
+   "auroc_old": 0.748991935483871,
+   "exact": 0.3404255319148936,
+   "words": 47
+  },
+  "hi": {
+   "auroc_new": 0.9122311827956989,
+   "auroc_old": 0.5161290322580645,
+   "exact": 0.4918032786885246,
+   "words": 122
+  },
+  "hr": {
+   "auroc_new": 0.5492788461538461,
+   "auroc_old": 0.6382211538461539,
+   "exact": 0.4482758620689655,
+   "words": 58
+  },
+  "hrx": {
+   "auroc_new": 0.760797342192691,
+   "auroc_old": 0.7308970099667774,
+   "exact": 0.86,
+   "words": 50
+  },
+  "hsb": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5714285714285714,
+   "exact": 0.3,
+   "words": 10
+  },
+  "ht": {
+   "auroc_new": 0.75,
+   "auroc_old": 0.5,
+   "exact": 0.9166666666666666,
+   "words": 24
+  },
+  "hts": {
+   "auroc_new": 0.7397119341563786,
+   "auroc_old": 0.3425925925925926,
+   "exact": 0.75,
+   "words": 72
+  },
+  "hy": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "hyw": {
+   "auroc_new": 0.8,
+   "auroc_old": 0.5,
+   "exact": 0.16666666666666666,
+   "words": 6
+  },
+  "ia": {
+   "auroc_new": 0.72,
+   "auroc_old": 0.75,
+   "exact": 0.6666666666666666,
+   "words": 15
+  },
+  "iba": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "id": {
+   "auroc_new": 0.8469202898550725,
+   "auroc_old": 0.6501358695652174,
+   "exact": 0.676056338028169,
+   "words": 142
+  },
+  "inh": {
+   "auroc_new": 0.55,
+   "auroc_old": 0.225,
+   "exact": 0.5555555555555556,
+   "words": 9
+  },
+  "io": {
+   "auroc_new": 0.8910256410256411,
+   "auroc_old": 0.5,
+   "exact": 0.8666666666666667,
+   "words": 45
+  },
+  "is": {
+   "auroc_new": 0.8806875631951466,
+   "auroc_old": 0.44641051567239637,
+   "exact": 0.38392857142857145,
+   "words": 112
+  },
+  "it": {
+   "auroc_new": 0.8277777777777777,
+   "auroc_old": 0.6224747474747475,
+   "exact": 0.6043956043956044,
+   "words": 91
+  },
+  "izh": {
+   "auroc_new": 0.95,
+   "auroc_old": 0.5,
+   "exact": 0.8333333333333334,
+   "words": 12
+  },
+  "jam": {
+   "auroc_new": 0.9,
+   "auroc_old": 0.6,
+   "exact": 0.4444444444444444,
+   "words": 9
+  },
+  "kas": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.4,
+   "exact": 0.9090909090909091,
+   "words": 11
+  },
+  "kaw": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "ket": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 4
+  },
+  "ki": {
+   "auroc_new": 0.7946428571428571,
+   "auroc_old": 0.6071428571428571,
+   "exact": 0.36363636363636365,
+   "words": 22
+  },
+  "kix": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 15
+  },
+  "kk": {
+   "auroc_new": 0.8125,
+   "auroc_old": 0.75,
+   "exact": 0.6,
+   "words": 10
+  },
+  "kl": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 3
+  },
+  "km": {
+   "auroc_new": 0.753448275862069,
+   "auroc_old": 0.5982758620689655,
+   "exact": 0.7435897435897436,
+   "words": 39
+  },
+  "kn": {
+   "auroc_new": 0.7666666666666667,
+   "auroc_old": 0.5,
+   "exact": 0.375,
+   "words": 8
+  },
+  "koi": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 4
+  },
+  "kok": {
+   "auroc_new": 0.68,
+   "auroc_old": 0.38,
+   "exact": 0.16666666666666666,
+   "words": 30
+  },
+  "krl": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 8
+  },
+  "ku": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.16666666666666666,
+   "words": 12
+  },
+  "kv": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.6363636363636364,
+   "words": 11
+  },
+  "kw": {
+   "auroc_new": 0.6923076923076923,
+   "auroc_old": 0.46153846153846156,
+   "exact": 0.13333333333333333,
+   "words": 15
+  },
+  "kwk": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 2
+  },
+  "ky": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.25,
+   "exact": 0.6666666666666666,
+   "words": 3
+  },
+  "lb": {
+   "auroc_new": 0.7386363636363636,
+   "auroc_old": 0.5965909090909091,
+   "exact": 0.5789473684210527,
+   "words": 19
+  },
+  "lez": {
+   "auroc_new": 0.875,
+   "auroc_old": 0.75,
+   "exact": 0.3333333333333333,
+   "words": 6
+  },
+  "li": {
+   "auroc_new": 0.8260869565217391,
+   "auroc_old": 0.6086956521739131,
+   "exact": 0.11538461538461539,
+   "words": 26
+  },
+  "lij": {
+   "auroc_new": 0.7,
+   "auroc_old": 0.5,
+   "exact": 0.7142857142857143,
+   "words": 7
+  },
+  "liv": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5,
+   "exact": 0.25,
+   "words": 4
+  },
+  "lmo": {
+   "auroc_new": 0.5238095238095238,
+   "auroc_old": 0.36904761904761907,
+   "exact": 0.3684210526315789,
+   "words": 19
+  },
+  "lo": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 73
+  },
+  "lsi": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 45
+  },
+  "lt": {
+   "auroc_new": 0.9444444444444444,
+   "auroc_old": 0.5,
+   "exact": 0.6666666666666666,
+   "words": 9
+  },
+  "lv": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.25,
+   "words": 4
+  },
+  "mch": {
+   "auroc_new": 0.9809523809523809,
+   "auroc_old": 0.5,
+   "exact": 0.6818181818181818,
+   "words": 22
+  },
+  "mcm": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.7781954887218046,
+   "exact": 0.5757575757575758,
+   "words": 33
+  },
+  "mdf": {
+   "auroc_new": 0.56,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 10
+  },
+  "mey-MR": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.4666666666666667,
+   "exact": 0.16666666666666666,
+   "words": 18
+  },
+  "mga": {
+   "auroc_new": 0.8307692307692308,
+   "auroc_old": 0.5679487179487179,
+   "exact": 0.6341463414634146,
+   "words": 41
+  },
+  "mh": {
+   "auroc_new": 0.78,
+   "auroc_old": 0.55,
+   "exact": 0.6666666666666666,
+   "words": 15
+  },
+  "mi": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.475,
+   "exact": 0.9523809523809523,
+   "words": 21
+  },
+  "mic": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 4
+  },
+  "ml": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 14
+  },
+  "mn": {
+   "auroc_new": 0.8099378881987578,
+   "auroc_old": 0.531055900621118,
+   "exact": 0.603448275862069,
+   "words": 58
+  },
+  "mnc": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 4
+  },
+  "mr": {
+   "auroc_new": 0.7801724137931034,
+   "auroc_old": 0.75,
+   "exact": 0.7837837837837838,
+   "words": 37
+  },
+  "ms": {
+   "auroc_new": 0.8696969696969697,
+   "auroc_old": 0.5606060606060606,
+   "exact": 0.7317073170731707,
+   "words": 41
+  },
+  "mt": {
+   "auroc_new": 0.5339366515837104,
+   "auroc_old": 0.5,
+   "exact": 0.5666666666666667,
+   "words": 30
+  },
+  "mwl": {
+   "auroc_new": 0.8830645161290323,
+   "auroc_old": 0.4182027649769585,
+   "exact": 0.8985507246376812,
+   "words": 138
+  },
+  "mwl-x-ifanes": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "mwl-x-sendim": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.42857142857142855,
+   "words": 7
+  },
+  "mww": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.14285714285714285,
+   "exact": 0.7777777777777778,
+   "words": 9
+  },
+  "my": {
+   "auroc_new": 0.7477678571428571,
+   "auroc_old": 0.5,
+   "exact": 0.8205128205128205,
+   "words": 39
+  },
+  "nap": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.6666666666666666,
+   "exact": 0.75,
+   "words": 4
+  },
+  "nb": {
+   "auroc_new": 0.6102403343782654,
+   "auroc_old": 0.46342737722048066,
+   "exact": 0.532258064516129,
+   "words": 62
+  },
+  "nci": {
+   "auroc_new": 0.16666666666666666,
+   "auroc_old": 0.5833333333333334,
+   "exact": 0.3333333333333333,
+   "words": 9
+  },
+  "nds": {
+   "auroc_new": 0.7407407407407407,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 18
+  },
+  "ne": {
+   "auroc_new": 0.8954248366013072,
+   "auroc_old": 0.46895424836601307,
+   "exact": 0.4857142857142857,
+   "words": 35
+  },
+  "new": {
+   "auroc_new": 0.7586206896551724,
+   "auroc_old": 0.5,
+   "exact": 0.9354838709677419,
+   "words": 31
+  },
+  "ngh": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.25,
+   "words": 4
+  },
+  "niv": {
+   "auroc_new": 0.88,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 10
+  },
+  "nl-NL": {
+   "auroc_new": 0.9150526602315794,
+   "auroc_old": 0.526748885026906,
+   "exact": 0.3574561403508772,
+   "words": 456
+  },
+  "nmy": {
+   "auroc_new": 0.9305555555555556,
+   "auroc_old": 0.4166666666666667,
+   "exact": 0.6666666666666666,
+   "words": 18
+  },
+  "nn": {
+   "auroc_new": 0.7999597099113618,
+   "auroc_old": 0.5938759065269944,
+   "exact": 0.6822429906542056,
+   "words": 107
+  },
+  "non": {
+   "auroc_new": 0.6666666666666666,
+   "auroc_old": 0.6666666666666666,
+   "exact": 0.25,
+   "words": 4
+  },
+  "nrf": {
+   "auroc_new": 0.5638888888888889,
+   "auroc_old": 0.5916666666666667,
+   "exact": 0.47368421052631576,
+   "words": 38
+  },
+  "nup": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 6
+  },
+  "nv": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 4
+  },
+  "ny": {
+   "auroc_new": 0.8974358974358975,
+   "auroc_old": 0.3333333333333333,
+   "exact": 0.1875,
+   "words": 16
+  },
+  "oc": {
+   "auroc_new": 0.8566433566433567,
+   "auroc_old": 0.4807692307692308,
+   "exact": 0.4583333333333333,
+   "words": 48
+  },
+  "oji": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 6
+  },
+  "olo": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5,
+   "exact": 0.4,
+   "words": 5
+  },
+  "om": {
+   "auroc_new": 0.8333333333333334,
+   "auroc_old": 0.5,
+   "exact": 0.25,
+   "words": 8
+  },
+  "osx": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.4090909090909091,
+   "exact": 0.15384615384615385,
+   "words": 13
+  },
+  "ota": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 19
+  },
+  "pa": {
+   "auroc_new": 0.6785714285714286,
+   "auroc_old": 0.5,
+   "exact": 0.5185185185185185,
+   "words": 27
+  },
+  "pam": {
+   "auroc_new": 1.0,
+   "auroc_old": 1.0,
+   "exact": 0.5,
+   "words": 2
+  },
+  "pcc": {
+   "auroc_new": 0.6268221574344023,
+   "auroc_old": 0.5,
+   "exact": 0.875,
+   "words": 56
+  },
+  "pdc": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.2,
+   "words": 5
+  },
+  "pl": {
+   "auroc_new": 0.692095885973437,
+   "auroc_old": 0.5599287333981211,
+   "exact": 0.72,
+   "words": 175
+  },
+  "pms": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.0,
+   "exact": 0.6666666666666666,
+   "words": 3
+  },
+  "pox": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "ps": {
+   "auroc_new": 0.6424242424242425,
+   "auroc_old": 0.8666666666666667,
+   "exact": 0.5769230769230769,
+   "words": 26
+  },
+  "pt-BR": {
+   "auroc_new": 0.6843558976334854,
+   "auroc_old": 0.5090947268422109,
+   "exact": 0.6194107452339688,
+   "words": 2885
+  },
+  "pt-PT": {
+   "auroc_new": 0.6954228670363146,
+   "auroc_old": 0.5205034079204015,
+   "exact": 0.5375782881002088,
+   "words": 3832
+  },
+  "pt-PT-x-alentejo": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 5
+  },
+  "pt-PT-x-beira": {
+   "auroc_new": 0.14285714285714285,
+   "auroc_old": 0.5,
+   "exact": 0.125,
+   "words": 8
+  },
+  "pt-PT-x-lisbon": {
+   "auroc_new": 0.5603448275862069,
+   "auroc_old": 0.5517241379310345,
+   "exact": 0.8787878787878788,
+   "words": 33
+  },
+  "pt-PT-x-porto": {
+   "auroc_new": 0.5833333333333334,
+   "auroc_old": 0.5833333333333334,
+   "exact": 0.3333333333333333,
+   "words": 9
+  },
+  "pt-PT-x-sao-miguel": {
+   "auroc_new": 0.6363636363636364,
+   "auroc_old": 0.5,
+   "exact": 0.08333333333333333,
+   "words": 12
+  },
+  "pt-PT-x-terceira": {
+   "auroc_new": 0.9047619047619048,
+   "auroc_old": 0.5,
+   "exact": 0.3,
+   "words": 10
+  },
+  "rif": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 5
+  },
+  "ro": {
+   "auroc_new": 0.9236111111111112,
+   "auroc_old": 0.8854166666666666,
+   "exact": 0.9411764705882353,
+   "words": 51
+  },
+  "ru": {
+   "auroc_new": 0.6494854749112102,
+   "auroc_old": 0.6263546125125217,
+   "exact": 0.6376146788990825,
+   "words": 218
+  },
+  "sa": {
+   "auroc_new": 0.9569377990430622,
+   "auroc_old": 0.5,
+   "exact": 0.6984126984126984,
+   "words": 63
+  },
+  "sah": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5,
+   "exact": 0.3333333333333333,
+   "words": 3
+  },
+  "sc": {
+   "auroc_new": 0.6666666666666666,
+   "auroc_old": 1.0,
+   "exact": 0.75,
+   "words": 12
+  },
+  "sce": {
+   "auroc_new": 0.7619047619047619,
+   "auroc_old": 0.5238095238095238,
+   "exact": 0.7,
+   "words": 10
+  },
+  "scn": {
+   "auroc_new": 0.8125,
+   "auroc_old": 0.875,
+   "exact": 0.5,
+   "words": 8
+  },
+  "se": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.3333333333333333,
+   "words": 6
+  },
+  "sel": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 2
+  },
+  "sga": {
+   "auroc_new": 0.8988095238095238,
+   "auroc_old": 0.40476190476190477,
+   "exact": 0.6363636363636364,
+   "words": 66
+  },
+  "shn": {
+   "auroc_new": 1.0,
+   "auroc_old": 1.0,
+   "exact": 0.5,
+   "words": 4
+  },
+  "shu-NG": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.3333333333333333,
+   "exact": 0.5,
+   "words": 6
+  },
+  "si": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 5
+  },
+  "sia": {
+   "auroc_new": 0.6666666666666666,
+   "auroc_old": 0.5,
+   "exact": 0.14285714285714285,
+   "words": 7
+  },
+  "sjd": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 4
+  },
+  "sk": {
+   "auroc_new": 0.8383838383838383,
+   "auroc_old": 0.5838383838383838,
+   "exact": 0.6707317073170732,
+   "words": 82
+  },
+  "skr": {
+   "auroc_new": 0.7,
+   "auroc_old": 0.5,
+   "exact": 0.11764705882352941,
+   "words": 17
+  },
+  "sl": {
+   "auroc_new": 0.6636904761904762,
+   "auroc_old": 0.6130952380952381,
+   "exact": 0.22580645161290322,
+   "words": 31
+  },
+  "sms": {
+   "auroc_new": 0.6593406593406593,
+   "auroc_old": 0.46153846153846156,
+   "exact": 0.65,
+   "words": 20
+  },
+  "so": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.2857142857142857,
+   "exact": 0.045454545454545456,
+   "words": 22
+  },
+  "sq": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 1
+  },
+  "srn": {
+   "auroc_new": 0.8375,
+   "auroc_old": 0.7,
+   "exact": 0.7619047619047619,
+   "words": 21
+  },
+  "stq": {
+   "auroc_new": 0.9333333333333333,
+   "auroc_old": 0.46111111111111114,
+   "exact": 0.47368421052631576,
+   "words": 19
+  },
+  "sv": {
+   "auroc_new": 0.8076566841617784,
+   "auroc_old": 0.5234640321086755,
+   "exact": 0.6583333333333333,
+   "words": 120
+  },
+  "sw": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.375,
+   "exact": 0.3333333333333333,
+   "words": 12
+  },
+  "szl": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 2
+  },
+  "ta": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 51
+  },
+  "te": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "tet": {
+   "auroc_new": 0.5,
+   "auroc_old": 0.5472756410256411,
+   "exact": 0.7090909090909091,
+   "words": 55
+  },
+  "tew": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 16
+  },
+  "tg": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.4,
+   "exact": 0.8333333333333334,
+   "words": 6
+  },
+  "th": {
+   "auroc_new": 0.7967366557045282,
+   "auroc_old": 0.4956994687579054,
+   "exact": 0.46825396825396826,
+   "words": 126
+  },
+  "tk": {
+   "auroc_new": 0.8011363636363636,
+   "auroc_old": 0.53125,
+   "exact": 0.4074074074074074,
+   "words": 27
+  },
+  "tl": {
+   "auroc_new": 0.9964912280701754,
+   "auroc_old": 0.5403508771929825,
+   "exact": 0.7169811320754716,
+   "words": 53
+  },
+  "tpn": {
+   "auroc_new": 0.7,
+   "auroc_old": 0.6,
+   "exact": 0.8333333333333334,
+   "words": 12
+  },
+  "tr": {
+   "auroc_new": 0.7103448275862069,
+   "auroc_old": 0.7344827586206897,
+   "exact": 0.5797101449275363,
+   "words": 69
+  },
+  "tru": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 5
+  },
+  "tzm": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 1.0,
+   "words": 2
+  },
+  "uby": {
+   "auroc_new": 0.5523809523809524,
+   "auroc_old": 0.5666666666666667,
+   "exact": 0.9210526315789473,
+   "words": 38
+  },
+  "udm": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 1
+  },
+  "ug": {
+   "auroc_new": 0.8690476190476191,
+   "auroc_old": 0.8095238095238095,
+   "exact": 0.84,
+   "words": 25
+  },
+  "uk": {
+   "auroc_new": 0.8115079365079365,
+   "auroc_old": 0.6884920634920635,
+   "exact": 0.631578947368421,
+   "words": 114
+  },
+  "ur": {
+   "auroc_new": 0.8638392857142857,
+   "auroc_old": 0.6785714285714286,
+   "exact": 0.30434782608695654,
+   "words": 46
+  },
+  "uz": {
+   "auroc_new": 0.2222222222222222,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 6
+  },
+  "vep": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 3
+  },
+  "vo": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.8888888888888888,
+   "words": 9
+  },
+  "vot": {
+   "auroc_new": 0.0,
+   "auroc_old": 0.5,
+   "exact": 0.8,
+   "words": 10
+  },
+  "wa": {
+   "auroc_new": 0.9517045454545454,
+   "auroc_old": 0.6306818181818182,
+   "exact": 0.5789473684210527,
+   "words": 38
+  },
+  "wiy": {
+   "auroc_new": 0.5714285714285714,
+   "auroc_old": 0.6964285714285714,
+   "exact": 0.7777777777777778,
+   "words": 18
+  },
+  "xal": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 5
+  },
+  "xh": {
+   "auroc_new": 0.7651515151515151,
+   "auroc_old": 0.49242424242424243,
+   "exact": 0.029411764705882353,
+   "words": 68
+  },
+  "xsl": {
+   "auroc_new": 0.7276785714285714,
+   "auroc_old": 0.5535714285714286,
+   "exact": 0.5,
+   "words": 56
+  },
+  "ycl": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 12
+  },
+  "yi": {
+   "auroc_new": 0.8958333333333334,
+   "auroc_old": 0.6041666666666666,
+   "exact": 0.42857142857142855,
+   "words": 14
+  },
+  "ykg": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.5,
+   "words": 2
+  },
+  "yo": {
+   "auroc_new": 0.9393393393393393,
+   "auroc_old": 0.6531531531531531,
+   "exact": 0.45121951219512196,
+   "words": 82
+  },
+  "yol": {
+   "auroc_new": 0.48,
+   "auroc_old": 0.3,
+   "exact": 0.5,
+   "words": 10
+  },
+  "yrk": {
+   "auroc_new": 0.6071428571428571,
+   "auroc_old": 0.6428571428571429,
+   "exact": 0.2222222222222222,
+   "words": 9
+  },
+  "yux": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 3
+  },
+  "za": {
+   "auroc_new": 1.0,
+   "auroc_old": 0.5,
+   "exact": 0.14285714285714285,
+   "words": 21
+  },
+  "zom": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 21
+  },
+  "zu": {
+   "auroc_new": 0.8345864661654135,
+   "auroc_old": 0.6428571428571429,
+   "exact": 0.15555555555555556,
+   "words": 45
+  },
+  "zza": {
+   "auroc_new": null,
+   "auroc_old": null,
+   "exact": 0.0,
+   "words": 3
+  }
+ },
+ "rows_failed": 0,
+ "rows_in": 16684,
+ "rows_scored": 16684,
+ "scores": {
+  "new": {
+   "auroc": 0.7703254533952424,
+   "cutoffs": {
+    "0.3": {
+     "exact": 0.7683365624135068,
+     "kept": 0.4331095660513066
+    },
+    "0.5": {
+     "exact": 0.8052568697729988,
+     "kept": 0.3010069527691201
+    },
+    "0.7": {
+     "exact": 0.8261633011413521,
+     "kept": 0.20480700071925198
+    },
+    "0.9": {
+     "exact": 0.8512280701754386,
+     "kept": 0.08541117238072404
+    }
+   },
+   "precision": {
+    "0.75": {
+     "cutoff": 0.21570809014661954,
+     "kept": 0.49814193239031407
+    },
+    "0.9": {
+     "cutoff": 0.9882319392797647,
+     "kept": 0.014504914888515944
+    }
+   }
+  },
+  "old": {
+   "auroc": 0.5458337646409126,
+   "cutoffs": {
+    "0.3": {
+     "exact": 0.5505171999037768,
+     "kept": 0.9966434907695996
+    },
+    "0.5": {
+     "exact": 0.5507159186620142,
+     "kept": 0.9962838647806281
+    },
+    "0.7": {
+     "exact": 0.6208387375702551,
+     "kept": 0.2772716374970031
+    },
+    "0.9": {
+     "exact": 0.6221018418201517,
+     "kept": 0.27661232318388873
+    }
+   },
+   "precision": {
+    "0.75": {
+     "cutoff": null,
+     "kept": 0.0
+    },
+    "0.9": {
+     "cutoff": null,
+     "kept": 0.0
+    }
+   }
+  }
+ },
+ "source": "TigreGotico/o2i-words-benchmark@26ebe0b18ce8a2170971ff75c78c7652680f1447, split dev (held out: the tables are fitted on train)",
+ "tiers": [
+  "crowd-scraped",
+  "expert-human",
+  "lexicon-derived",
+  "llm-corrected"
+ ]
+}

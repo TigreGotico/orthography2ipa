@@ -1,0 +1,11 @@
+{
+ "override": [
+  6,
+  7
+ ],
+ "source": "TigreGotico/o2i-words-benchmark@26ebe0b18ce8a2170971ff75c78c7652680f1447, split train",
+ "words": [
+  109136,
+  324756
+ ]
+}

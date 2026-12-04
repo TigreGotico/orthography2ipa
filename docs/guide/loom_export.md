@@ -227,4 +227,4 @@ An installed package that is not a git checkout exports its own spec data only. 
 The file holds no lexicon and no Python extension. A voice trained with a lexicon or a rescorer gets other phonemes in loom ([plugins.md](../engine/plugins.md)).
 
 ---
-[← Lexicons and forced pronunciations](lexicon.md) · [Home](../index.md) · [Revisions and pinning →](revisions.md)
+[← Word confidence](confidence.md) · [Home](../index.md) · [Revisions and pinning →](revisions.md)

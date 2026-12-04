@@ -18,6 +18,7 @@ import unicodedata
 import pytest
 
 import orthography2ipa
+from orthography2ipa.reliability import pooled
 from orthography2ipa import lexicon as lexmod
 
 
@@ -153,12 +154,12 @@ def test_lexicon_entry_gets_stress_applied():
     assert out == "ˈkaza"
 
 
-def test_lexicon_hit_has_full_confidence(en_lexicon):
-    """A lexicon override is a certain answer: confidence == 1.0, like an
-    inline exception (coverage is 1.0 for a fully-mapped word)."""
+def test_lexicon_hit_has_the_measured_override_rate(en_lexicon):
+    """A lexicon override scores the measured rate of overrides (coverage is
+    1.0 for a fully-mapped word)."""
     eng = orthography2ipa.G2P("en-GB")
     detail = eng.transcribe_detailed("nature")
-    assert detail.words[0].confidence == 1.0
+    assert detail.words[0].confidence == pooled()["override"]
 
 
 # ─── byte-identical for languages with no lexicon ───────────────────────────
