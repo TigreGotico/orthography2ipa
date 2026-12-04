@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.145.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.145.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.12a2...7.145.0a1)
+
+**Merged pull requests:**
+
+- feat: G2P gives the word lattice with a caller rescorer and tells which input it cannot map [\#2995](https://github.com/TigreGotico/orthography2ipa/pull/2995) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.12a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.12a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.12a1...7.144.12a2)
