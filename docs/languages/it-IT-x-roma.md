@@ -171,7 +171,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (2): ⟨luigi⟩ [luˈidʒi], ⟨paura⟩ [paˈura].
+Whole-word exceptions (56): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨diagnosi⟩ [diˈaɲɲosi], ⟨dialisi⟩ [diˈalisi], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], ⟨formica⟩ [forˈmika], ⟨formiche⟩ [forˈmike], ⟨genesi⟩ [ˈdʒɛnesi], ⟨glicine⟩ [ˈɡlitʃine], ⟨luigi⟩ [luˈidʒi], ⟨medici⟩ [ˈmɛditʃi], and 26 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

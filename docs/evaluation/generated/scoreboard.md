@@ -417,8 +417,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | ipa_childes | 4106 | 0.3397‡ | - | - | 0.2966 | 0.2907 | 0.1320 | 0.1386 | [0.3328, 0.3459] | 0.1120 | research | espeak-derived |
 | is | ipadict | 60642 | 0.2354 | - | - | 0.2032 | 0.2003 | 0.1551 | 0.1580 | [0.2341, 0.2366] | 0.1117 | research | lexicon-derived |
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2018, 0.2075] | 0.2023 | research | crowd-scraped |
-| it | vox_communis | 48570 | 0.1027‡ | - | - | 0.0761 | 0.0697 | 0.7940 | 0.8396 | [0.0996, 0.1054] | 0.6390 | research | epitran-derived |
-| it | wikipron | 82276 | 0.0435 | - | - | 0.0203 | 0.0125 | 0.8436 | 0.9092 | [0.0429, 0.0440] | 0.6991 | research | crowd-scraped |
+| it | vox_communis | 48570 | 0.1026‡ | - | - | 0.0761 | 0.0697 | 0.7939 | 0.8395 | [0.0995, 0.1054] | 0.6392 | research | epitran-derived |
+| it | wikipron | 82276 | 0.0434 | - | - | 0.0203 | 0.0125 | 0.8437 | 0.9093 | [0.0429, 0.0440] | 0.6993 | research | crowd-scraped |
 | it-IT | ipa_childes | 4583 | 0.2339‡ | - | - | 0.2054 | 0.2010 | 0.2634 | 0.2780 | [0.2288, 0.2390] | 0.1940 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0441, 0.0635] | 0.7894 | research | lexicon-derived |
 | izh | wikipron | 7886 | 0.0092 | - | - | 0.0092 | 0.0092 | 0.9369 | 0.9369 | [0.0083, 0.0103] | 0.9369 | research | crowd-scraped |
@@ -576,7 +576,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ppl | wikipron | 185 | 0.1322 | - | - | 0.1322 | 0.1322 | 0.4486 | 0.4486 | [0.1107, 0.1533] | 0.4486 | research | crowd-scraped |
 | pqm | wikipron | 151 | 0.1759 | - | - | 0.1759 | 0.1759 | 0.1589 | 0.1589 | [0.1590, 0.1925] | 0.1589 | research | crowd-scraped |
 | ps | wikipron | 1075 | 0.2453 | - | - | 0.1938 | 0.1840 | 0.3265 | 0.3433 | [0.2345, 0.2571] | 0.2558 | research | crowd-scraped |
-| pt-AO | portal_lupo | 53144 | 0.2300‡ | 0.9957 | - | 0.1683 | 0.1527 | 0.2133 | 0.2624 | [0.2290, 0.2312] | 0.1055 | research | lupo-derived |
+| pt-AO | portal_lupo | 53144 | 0.2300‡ | 0.9957 | - | 0.1684 | 0.1534 | 0.2133 | 0.2607 | [0.2290, 0.2312] | 0.1055 | research | lupo-derived |
 | pt-AO | portuguese_tts | 20 | 0.1800‡ | - | - | - | - | - | - | [0.1500, 0.2122] | 0.0000 | research | llm-corrected |
 | pt-BR | ipa_childes | 2116 | 0.2066‡ | - | - | 0.1796 | 0.1689 | 0.2888 | 0.3209 | [0.1991, 0.2132] | 0.2476 | production | espeak-derived |
 | pt-BR | ipadict | 95933 | 0.2304 | 0.9905 | - | 0.2267 | 0.2211 | 0.0500 | 0.0516 | [0.2295, 0.2313] | 0.0477 | production | machine-generated |

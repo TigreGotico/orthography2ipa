@@ -148,6 +148,7 @@ syllable.foreign: object
 syllable.foreign.pattern: pat
 syllable.foreign.nuclei: list of s
 syllable.foreign.finals: list of pair of s and list of s
+syllable.hiatus_endings: list of s
 stress: object
 stress.mark: s
 stress.secondary_mark: s
@@ -569,7 +570,7 @@ Then, in the rules-engine order, each branch whose IR data is present:
    - The tokenizer appends a token for the vowel key with no readings, then the host token. After a circumfix tail that stepped over a mark, it also appends a token for the raw span of the tail with the tail entry's readings, and goes on after the span. Else it goes on after the host.
 
    The tokens stay in text order. The silent vowel token is a slot with no candidates, and the positional rule `word_final` reads it (3.4).
-2. **Hiatus prefix** (`_hiatus_prefix`), when `syllable` has `closed_hiatus` or `final_diphthongs` and the key has two or more chars and starts with a char with bit `orth_vowel`. The word is the maximal run of chars with bit `letter_or_mark` around the position. The key becomes its shortest prefix `key[:cut]` that is a trie key and whose cut point is a hiatus position of the word (3.7.4).
+2. **Hiatus prefix** (`_hiatus_prefix`), when `syllable` has `closed_hiatus`, `final_diphthongs` or `hiatus_endings` and the key has two or more chars and starts with a char with bit `orth_vowel`. The word is the maximal run of chars with bit `letter_or_mark` around the position. The key becomes its shortest prefix `key[:cut]` that is a trie key and whose cut point is a hiatus position of the word (3.7.4). With `hiatus_endings`, every multi-char key enters this step, and a key that ends at the ending cut and ends in a char with bit `orth_vowel` loses that last char when the shorter key is a trie key (⟨gi⟩ of *fonologia* becomes ⟨g⟩, ⟨i⟩).
 3. **Prevocalic glide back-off**, for an entry with bit `prevocalic_backoff`. When a char follows the key and has bit `orth_vowel`, drop the key's last char. Limburgish ⟨geweun⟩ reads as ⟨g·e·w·eu·n⟩.
 4. **Final glide back-off**, for an entry with bit `glide_final_key`. Let `next` be the char after the key. When `next` has bit `elision_apostrophe` and the char after it has bit `alpha`, step over the apostrophe; then, when that char is a trie key whose `cands` are exactly `[""]` and the char after it has bit `alpha`, step over it too, and let `next` be the char reached. When `next` is absent or lacks bit `orth_vowel`: drop the key's last char unless the entry has bit `glide_vowel_cons` (when `next` exists) or `glide_vowel_final` (at the end). When `next` has bit `orth_vowel` and its casefold is not one char with bit `front_letter`: drop the key's last char when the previous grapheme token's first reading ends in a char with bit `ipa_vowel`, the entry has bit `glide_marker`, and the key's last char plus the casefold of `next` is a trie key.
 5. **Consonant nuclei** (primitive `consonant_nuclei`). A letter of `consonant_nuclei` that stands between an onset with no vowel and a coda is the syllable's nucleus: Lao ⟨ພວກ⟩ is /pʰuːək̚/. The compiler writes the table with lowercase keys in spec order.
@@ -909,6 +910,8 @@ At runtime the splitter segments the consonant run into units by trie match, and
 #### 3.7.4 Hiatus
 
 `hiatus_positions` has two steps. First it collects candidate cut points: `_closed_hiatus_candidates` tests letter pairs against `closed_hiatus.pairs`, then the rest of the word against `onsets`, `codas` and `atonic_onsets`. A coda letter that the same letter follows does not close the pair (brail.le), and `_final_diphthong_candidates` tests the word end against `final_diphthongs`. Second, it filters them by stress: it splits the word with the written splitter, using the candidates as hiatus cuts, runs the decision of 3.8.1 on that split, and keeps the candidate that opens the stressed syllable. A candidate found by `atonic_onsets` stays also where its vowel is atonic.
+
+`hiatus_endings` is a list of lowercase strings. `_ending_cut` gives the index of the last letter of the lowercased word when the word ends in an entry and the letter before it has bit `orth_vowel`, else none. That index is a candidate that the stress filter keeps where it is atonic, so the last two vowel letters are two nuclei and the decision of 3.8.1 can stress the first (*anemia* is a.ne.mi.a, with the stress on mi). Entries that overlap give the same cut. The mark placement (3.8.3) reads the cut as a `hiatus` contact between the last two written syllables, also when the two letters are in `mark_diphthongs`, so the IPA syllable that holds both vowels splits there. A `words` or `overrides` entry for the word wins over the cut. Each hyphen-separated member of a compound is a word for this test (*anemia-fobia*). A short entry also matches unrelated words (*eria* matches *materia*, *mania* matches *Germania*), so a spec lists entries that are long enough or adds word exceptions. The compiler lowercases each entry and puts it in NFC.
 
 So tokenization depends on the stress decision. The tokenizer calls the filter through `_hiatus_prefix` when it meets a multi-letter vowel key. In the stage order this is a nested call: S4 calls the S5 splitter and decision on the word for this one filter, before S5 runs for the word. The interpreter caches the result per word, as `hiatus_by_word` does in the rules-engine code. The tables are strings over the lowercased word, and the vowel tests read char bit `orth_vowel`.
 
@@ -1695,7 +1698,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `antepenult_stress_endings` | decision list entry |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
-| `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs` | splitter string tables |
+| `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
 | `vowel_letters` | `syllable.vowel_letters` |
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
@@ -1753,7 +1756,7 @@ An optional field that changes output has its own version too. The manifest list
 | `sandhi[].left_joined_spelling`, `sandhi[].right_joined_spelling` | `sandhi_joined` |
 | `sandhi[].pause` | `sandhi_pause` |
 | `allophone_map` | `allophone_map` |
-| `syllable.closed_hiatus`, `syllable.final_diphthongs` | `hiatus` |
+| `syllable.closed_hiatus`, `syllable.final_diphthongs`, `syllable.hiatus_endings` | `hiatus` |
 | `syllable.semivowels` | `semivowels` |
 | `syllable.written_split` | `written_split` |
 | `syllable.written_join` | `written_join` |

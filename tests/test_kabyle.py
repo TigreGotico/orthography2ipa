@@ -53,7 +53,7 @@ class TestRegistry:
         assert kab.iso639_3 == "kab"
 
     def test_in_available_codes(self):
-        assert "kab" in orthography2ipa.available_codes()
+        assert "kab" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_research_tier(self, kab):
         assert kab.quality is QualityTier.RESEARCH

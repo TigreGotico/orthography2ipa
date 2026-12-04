@@ -129,7 +129,7 @@ def build_data():
     bench_by_lang = _load_benchmarks()
     # Clade nodes are included: they are the backbone of the ancestry tree
     # the explorer renders, and the source of every language's family path.
-    codes = sorted(o2i.available_codes(include_clades=True))
+    codes = sorted(o2i.available_codes(include_clades=True, include_stubs=True))
     languages = {}
     for code in codes:
         spec = o2i.get(code)

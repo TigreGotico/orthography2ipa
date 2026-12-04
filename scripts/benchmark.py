@@ -1354,7 +1354,7 @@ _IPADICT_BASE = (
 
 # orthography2ipa language tag → ipa-dict filename.
 #
-# Codes are mapped to the repo's registered specs (``available_codes()``);
+# Codes are mapped to the repo's registered specs (``available_codes(include_stubs=True)``);
 # ipa-dict files with no corresponding spec, or whose orthography the spec
 # cannot read, are NOT registered — see ``_IPADICT_UNWIRED`` for the list and
 # the reason for each.
