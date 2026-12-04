@@ -8,6 +8,11 @@ on both sides is a data release, and the dev regenerate job rewrites it.
 import sys
 
 
+def completed(output: str) -> bool:
+    return any(line.startswith(("stale: ", "atlas up to date"))
+               for line in output.splitlines())
+
+
 def stale_pages(output: str) -> set:
     for line in output.splitlines():
         if line.startswith("stale: "):
@@ -17,9 +22,17 @@ def stale_pages(output: str) -> set:
 
 def main(argv) -> int:
     with open(argv[1], encoding="utf-8") as fh:
-        head = stale_pages(fh.read())
+        head_output = fh.read()
     with open(argv[2], encoding="utf-8") as fh:
-        base = stale_pages(fh.read())
+        base_output = fh.read()
+    if not completed(head_output):
+        print("The head check did not complete. Its output:\n" + head_output)
+        return 1
+    if not completed(base_output):
+        print("::warning::The base check did not complete. "
+              "Its pages count as fresh.")
+    head = stale_pages(head_output)
+    base = stale_pages(base_output)
     caused = sorted(head - base)
     if caused:
         print("This pull request makes these atlas pages stale: "

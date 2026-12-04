@@ -61,9 +61,9 @@ jobs:
       # The base run uses the same linguatag as the head run.
       - name: Check the language atlas
         run: |
-          PYTHONPATH=$PWD .venv/bin/python scripts/gen_language_atlas.py --check > head.out || true
+          PYTHONPATH=$PWD .venv/bin/python scripts/gen_language_atlas.py --check > head.out 2>&1 || true
           cat head.out
-          PYTHONPATH=$PWD/base .venv/bin/python base/scripts/gen_language_atlas.py --check > base.out || true
+          PYTHONPATH=$PWD/base .venv/bin/python base/scripts/gen_language_atlas.py --check > base.out 2>&1 || true
           .venv/bin/python scripts/atlas_stale_diff.py head.out base.out
           PYTHONPATH=$PWD .venv/bin/python -m pytest -q tests/test_language_atlas.py \
             --deselect tests/test_language_atlas.py::test_committed_atlas_is_current
