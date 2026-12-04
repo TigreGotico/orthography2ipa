@@ -281,7 +281,7 @@ _ALIASES.update(dict.fromkeys(("zh-TW", "zh-Hant", "zh-Hant-TW", "cmn-TW", "cmn-
 
 # In Hong Kong and Macau most people speak Cantonese (CLDR 49: yue 90% in HK,
 # 86% in MO), so a bare zh tag of those regions names the yue spec, as
-# linguatag.catalog_ids gives cant1236 for it. The match is on the tag as
+# linguatag.catalog_ids gives yuec1235 for it. The match is on the tag as
 # written: standardization turns cmn-HK into zh-HK, and an explicit Mandarin
 # tag must stay Mandarin. A Simplified-script tag points to Mandarin too.
 _ZH_CANTONESE_REGIONS = {f"zh{script}-{region}".lower(): "yue"
