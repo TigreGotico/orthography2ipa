@@ -1,7 +1,9 @@
 """segment_distance is memoised without changing any value or option behaviour.
 
-The literals were computed by the unmemoised code. Language-level sums run over sets,
-so their last bit depends on the hash seed: those values compare with a 1e-12 tolerance.
+The literals were computed by the unmemoised code. Literals compare with a 1e-12 tolerance:
+language-level sums run over sets, so their last bit depends on the hash seed,
+and the last digit of a segment value depends on the platform. The cached call is
+also compared exactly with the uncached `__wrapped__` call of the same process.
 """
 import pytest
 
@@ -37,8 +39,9 @@ def test_language_distances_keep_their_values(pair, expected):
     (("p", "∅"), 1.0),
 ])
 def test_segment_distance_keeps_its_values(pair, value):
-    assert segment_distance(*pair) == value
-    assert segment_distance(*pair) == value
+    assert segment_distance(*pair) == pytest.approx(value, rel=1e-12)
+    assert segment_distance(*pair) == segment_distance.__wrapped__(*pair)
+    assert segment_distance(*pair) == segment_distance.__wrapped__(*pair)
 
 
 def test_strict_is_not_served_from_the_lenient_entry():
