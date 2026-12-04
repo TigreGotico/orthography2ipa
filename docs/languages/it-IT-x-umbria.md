@@ -170,13 +170,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (56): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨diagnosi⟩ [diˈaɲɲosi], ⟨dialisi⟩ [diˈalisi], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], ⟨formica⟩ [forˈmika], ⟨formiche⟩ [forˈmike], ⟨genesi⟩ [ˈdʒɛnesi], ⟨glicine⟩ [ˈɡlitʃine], ⟨luigi⟩ [luˈidʒi], ⟨medici⟩ [ˈmɛditʃi], and 26 more in the spec file.
+Whole-word exceptions (76): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cotica⟩ [ˈkotika], ⟨diagnosi⟩ [diˈaɲɲosi], ⟨dialisi⟩ [diˈalisi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], ⟨formica⟩ [forˈmika], and 46 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 13 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 31 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -186,6 +186,10 @@ The spec applies 13 allophone rules after the letters are read. The change colum
 | `IT_HIATUS_MONOSYLLABLE_UA` | /wa/ → [ua], before a word boundary, spelled ⟨ua⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 8 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_WORD_SINGLE` | /ts/ → [ddz], spelled ⟨z⟩, in 3 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_ZANZARA` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩, in 1 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | Canepari 2026 |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
@@ -193,6 +197,22 @@ The spec applies 13 allophone rules after the letters are read. The change colum
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | Krämer 2009 |
 | `IT_S_VOICING_BEFORE_VOICED_C` | /s/ → [z], before [b] [d] [ɡ] [v] [m] [n] [ɲ] [l] and 4 more | ⟨sbagliare⟩ [zbaʎʎare] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Krämer 2009 |
+| `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 17 listed words | - | Canepari 2026 |
+| `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 10 listed words | - | Canepari 2026 |
+| `IT_O_OPEN_WORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 7 listed words | - | Canepari 2026 |
+| `IT_E_OPEN_ELL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨ll⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_ENZ` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_ENT` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_END` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_JE_OPEN` | /je/ → [jɛ], stressed, spelled ⟨ie⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_WO_OPEN` | /wo/ → [wɔ], stressed, spelled ⟨uo⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_KEEP_FINAL_C` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | - |
+| `IT_O_KEEP_FINAL_C` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | - |
+| `IT_E_OPEN_ANTEPENULT` | /e ɛ/ → [ɛ], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_O_OPEN_ANTEPENULT` | /o ɔ/ → [ɔ], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
+
+The spec switches off 1 inherited rules: `IT_JE_OPEN_WORD`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
