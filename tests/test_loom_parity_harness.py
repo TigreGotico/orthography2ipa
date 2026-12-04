@@ -28,3 +28,34 @@ def test_plain_file_needs_no_donors():
     assert head is records[0]
     assert needs_donors is False
     assert rows == records[1:]
+
+
+def _result(**vectors):
+    base = {"cases": 10, "returned": 10, "identical": 10, "error_cases": 1, "error_cases_refused": 1}
+    return {"vectors": {**base, **vectors}}
+
+
+def test_a_clean_run_has_no_failure():
+    from loom_parity import failures
+    assert failures(_result()) == []
+    assert failures({**_result(), "gold": {"sentences": 5, "returned": 5, "identical": 5}}) == []
+
+
+def test_each_broken_rule_gives_its_line():
+    from loom_parity import failures
+    assert failures(_result(identical=8)) == ["vectors: 2 of 10 cases differ"]
+    assert failures(_result(error_cases_refused=0)) == ["vectors: 1 of 1 error cases not refused"]
+    assert failures(_result(returned=9, identical=9)) == ["vectors: 10 cases in, 9 outputs out",
+                                                          "vectors: 1 of 10 cases differ"]
+    gold = {"sentences": 5, "returned": 4, "identical": 3}
+    assert failures({**_result(), "gold": gold}) == ["gold: 5 sentences in, 4 outputs out",
+                                                     "gold: 2 of 5 sentences differ"]
+
+
+def test_outputs_counts_only_the_lines_the_host_wrote():
+    import subprocess
+    from loom_parity import outputs
+    done = lambda out: subprocess.CompletedProcess([], 0, stdout=out, stderr="")
+    assert outputs(done("a\nb\n"), 2) == ["a", "b"]
+    assert outputs(done("a\n\n"), 2) == ["a", ""]
+    assert outputs(done("a\n"), 2) == ["a"]
