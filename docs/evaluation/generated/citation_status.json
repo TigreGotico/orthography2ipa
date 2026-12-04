@@ -6,29 +6,17 @@
    "partial": 0,
    "unsourced": 6
   },
-  "abv-BH": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 4
-  },
   "acm-IQ": {
    "cited": 8,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 3
-  },
-  "acq": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 4
+   "unsourced": 0
   },
   "acw-SA": {
    "cited": 0,
    "inferred": 2,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 0
   },
   "acx-OM": {
    "cited": 1,
@@ -40,25 +28,19 @@
    "cited": 2,
    "inferred": 3,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 0
   },
   "af": {
-   "cited": 8,
-   "inferred": 7,
+   "cited": 0,
+   "inferred": 5,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "afb": {
    "cited": 2,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
-  },
-  "aoa": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 78
+   "unsourced": 1
   },
   "apc": {
    "cited": 3,
@@ -70,7 +52,7 @@
    "cited": 3,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 6
+   "unsourced": 4
   },
   "apd-SD": {
    "cited": 0,
@@ -84,41 +66,11 @@
    "partial": 0,
    "unsourced": 14
   },
-  "ar-IQ-x-qeltu": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
-  },
   "ar-LY": {
    "cited": 2,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
-  },
-  "ar-SA-x-rijal-alma": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
-  },
-  "ar-SA-x-tihama-qahtan": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "ar-x-maghrebi": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 3
-  },
-  "ar-x-mashriqi": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 3
   },
   "ar-x-peninsul": {
    "cited": 4,
@@ -142,7 +94,7 @@
    "cited": 8,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "ars-SA-x-shamali": {
    "cited": 3,
@@ -160,7 +112,7 @@
    "cited": 2,
    "inferred": 5,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 0
   },
   "as": {
    "cited": 0,
@@ -180,41 +132,11 @@
    "partial": 0,
    "unsourced": 6
   },
-  "ast-x-cantabri": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "ast-x-leon": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 16
-  },
   "ast-x-occident": {
    "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
-  },
-  "ast-x-pasiego": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "avl-EG": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 4
-  },
-  "ayn-YE": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
   },
   "be": {
    "cited": 0,
@@ -241,7 +163,7 @@
    "unsourced": 1
   },
   "ca": {
-   "cited": 15,
+   "cited": 12,
    "inferred": 1,
    "partial": 0,
    "unsourced": 0
@@ -259,34 +181,28 @@
    "unsourced": 2
   },
   "ca-x-nord": {
-   "cited": 11,
+   "cited": 8,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "ca-x-occident": {
-   "cited": 13,
+   "cited": 9,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 1
   },
   "ca-x-valencia": {
-   "cited": 8,
+   "cited": 7,
    "inferred": 2,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 1
   },
   "cay": {
    "cited": 0,
    "inferred": 2,
    "partial": 0,
    "unsourced": 0
-  },
-  "cbk-PH": {
-   "cited": 0,
-   "inferred": 12,
-   "partial": 0,
-   "unsourced": 1
   },
   "cho": {
    "cited": 0,
@@ -300,23 +216,17 @@
    "partial": 0,
    "unsourced": 0
   },
-  "cop": {
-   "cited": 0,
+  "cri": {
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 7
-  },
-  "cri": {
-   "cited": 6,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 80
+   "unsourced": 2
   },
   "crs": {
    "cited": 0,
-   "inferred": 35,
+   "inferred": 0,
    "partial": 0,
-   "unsourced": 45
+   "unsourced": 4
   },
   "da": {
    "cited": 6,
@@ -354,35 +264,17 @@
    "partial": 0,
    "unsourced": 1
   },
-  "en-CA": {
-   "cited": 1,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 21
-  },
   "en-GB": {
    "cited": 41,
    "inferred": 4,
    "partial": 0,
    "unsourced": 3
   },
-  "en-GB-x-scotland": {
-   "cited": 1,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 21
-  },
-  "en-IE": {
-   "cited": 1,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 21
-  },
   "en-US": {
-   "cited": 16,
-   "inferred": 2,
+   "cited": 11,
+   "inferred": 1,
    "partial": 0,
-   "unsourced": 22
+   "unsourced": 0
   },
   "enm-x-yola": {
    "cited": 0,
@@ -390,71 +282,11 @@
    "partial": 0,
    "unsourced": 0
   },
-  "es-419": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-AR": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-BO": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-CL": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-CO": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
   "es-CO-x-costa": {
    "cited": 0,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 1
-  },
-  "es-CO-x-paisa": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-CR": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-CU": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-DO": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-EC": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "es-ES": {
    "cited": 13,
@@ -466,109 +298,19 @@
    "cited": 0,
    "inferred": 3,
    "partial": 0,
-   "unsourced": 2
-  },
-  "es-ES-x-andalusi-w": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
    "unsourced": 1
   },
   "es-ES-x-canarias": {
-   "cited": 2,
-   "inferred": 2,
+   "cited": 0,
+   "inferred": 1,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "es-ES-x-extremad": {
    "cited": 0,
-   "inferred": 2,
+   "inferred": 1,
    "partial": 0,
-   "unsourced": 1
-  },
-  "es-ES-x-murcia": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-GQ": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-GT": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-MX": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-MX-x-costa": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-MX-x-yucatan": {
-   "cited": 6,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-NI": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-PA": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-PE": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-PE-x-lima": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-PR": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-PY": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-UY": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "es-VE": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "eu": {
    "cited": 16,
@@ -576,23 +318,11 @@
    "partial": 0,
    "unsourced": 0
   },
-  "ext": {
+  "ext-PT-x-barranco": {
    "cited": 0,
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
-  },
-  "ext-PT-x-barranco": {
-   "cited": 4,
-   "inferred": 3,
-   "partial": 0,
-   "unsourced": 80
-  },
-  "fax": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
   },
   "fo": {
    "cited": 0,
@@ -601,16 +331,16 @@
    "unsourced": 0
   },
   "fr-BE": {
-   "cited": 7,
+   "cited": 5,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 1
   },
   "fr-CA": {
-   "cited": 60,
+   "cited": 55,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 7
+   "unsourced": 0
   },
   "fr-CH": {
    "cited": 1,
@@ -625,10 +355,10 @@
    "unsourced": 6
   },
   "fr-FR-x-midi": {
-   "cited": 74,
+   "cited": 61,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 10
+   "unsourced": 5
   },
   "frp": {
    "cited": 0,
@@ -703,10 +433,10 @@
    "unsourced": 0
   },
   "idb": {
-   "cited": 5,
-   "inferred": 3,
+   "cited": 2,
+   "inferred": 0,
    "partial": 0,
-   "unsourced": 75
+   "unsourced": 0
   },
   "ie": {
    "cited": 10,
@@ -742,7 +472,7 @@
    "cited": 1,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 84
+   "unsourced": 5
   },
   "kix": {
    "cited": 0,
@@ -776,7 +506,7 @@
   },
   "kri": {
    "cited": 1,
-   "inferred": 7,
+   "inferred": 0,
    "partial": 0,
    "unsourced": 7
   },
@@ -785,12 +515,6 @@
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
-  },
-  "li-x-rheindok": {
-   "cited": 1,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
   },
   "lij": {
    "cited": 0,
@@ -823,16 +547,10 @@
    "unsourced": 0
   },
   "mcm": {
-   "cited": 5,
+   "cited": 2,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 79
-  },
-  "mey-MR": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 4
+   "unsourced": 0
   },
   "mfe": {
    "cited": 0,
@@ -847,7 +565,7 @@
    "unsourced": 0
   },
   "ml": {
-   "cited": 5,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -864,20 +582,14 @@
    "partial": 0,
    "unsourced": 43
   },
-  "mt": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 15
-  },
   "mwl": {
-   "cited": 25,
+   "cited": 22,
    "inferred": 1,
    "partial": 0,
    "unsourced": 1
   },
   "mwl-x-sendim": {
-   "cited": 2,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -893,12 +605,6 @@
    "inferred": 6,
    "partial": 0,
    "unsourced": 0
-  },
-  "mzs": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 78
   },
   "nan-Latn-pehoeji": {
    "cited": 0,
@@ -924,14 +630,8 @@
    "partial": 0,
    "unsourced": 71
   },
-  "new": {
-   "cited": 0,
-   "inferred": 138,
-   "partial": 0,
-   "unsourced": 0
-  },
   "nl-BE": {
-   "cited": 11,
+   "cited": 3,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -940,16 +640,10 @@
    "cited": 7,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "nl-NL": {
    "cited": 19,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 0
-  },
-  "nl-NL-x-limburg": {
-   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -996,23 +690,11 @@
    "partial": 0,
    "unsourced": 52
   },
-  "pap": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 77
-  },
   "pl": {
    "cited": 29,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
-  },
-  "pln": {
-   "cited": 0,
-   "inferred": 12,
-   "partial": 0,
-   "unsourced": 1
   },
   "pnt": {
    "cited": 9,
@@ -1020,17 +702,11 @@
    "partial": 0,
    "unsourced": 0
   },
-  "pov": {
-   "cited": 0,
-   "inferred": 4,
-   "partial": 0,
-   "unsourced": 75
-  },
   "pre": {
    "cited": 0,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 83
+   "unsourced": 5
   },
   "ps": {
    "cited": 0,
@@ -1039,10 +715,10 @@
    "unsourced": 0
   },
   "pt-AO": {
-   "cited": 4,
-   "inferred": 1,
+   "cited": 1,
+   "inferred": 0,
    "partial": 0,
-   "unsourced": 76
+   "unsourced": 1
   },
   "pt-BR": {
    "cited": 58,
@@ -1063,19 +739,19 @@
    "unsourced": 0
   },
   "pt-BR-x-cuiaba": {
-   "cited": 9,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 1
   },
   "pt-BR-x-floripa": {
-   "cited": 7,
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 4
+   "unsourced": 0
   },
   "pt-BR-x-fluminen": {
-   "cited": 7,
+   "cited": 2,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -1087,70 +763,34 @@
    "unsourced": 0
   },
   "pt-BR-x-norte": {
-   "cited": 3,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
-  },
-  "pt-BR-x-paraiba": {
-   "cited": 7,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
-  "pt-BR-x-pr": {
-   "cited": 3,
+  "pt-BR-x-paraiba": {
+   "cited": 5,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 0
   },
   "pt-BR-x-recife": {
-   "cited": 8,
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 0
   },
   "pt-BR-x-rj": {
-   "cited": 13,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "pt-BR-x-sp": {
-   "cited": 2,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
-  },
-  "pt-BR-x-sul": {
-   "cited": 3,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
-  },
-  "pt-CV": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 81
-  },
-  "pt-GW": {
-   "cited": 0,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 82
-  },
-  "pt-MO": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 76
-  },
-  "pt-MZ": {
-   "cited": 0,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 84
   },
   "pt-PT": {
    "cited": 59,
@@ -1159,55 +799,37 @@
    "unsourced": 40
   },
   "pt-PT-x-acores": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
-  },
-  "pt-PT-x-alentejo": {
-   "cited": 4,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "pt-PT-x-alfena": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "pt-PT-x-algarve": {
-   "cited": 3,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 3
-  },
-  "pt-PT-x-aveiro": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "pt-PT-x-beira": {
-   "cited": 2,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
-  "pt-PT-x-braga": {
-   "cited": 11,
-   "inferred": 2,
-   "partial": 0,
-   "unsourced": 24
-  },
-  "pt-PT-x-coimbra": {
    "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
+  "pt-PT-x-alentejo": {
+   "cited": 3,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "pt-PT-x-algarve": {
+   "cited": 1,
+   "inferred": 1,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "pt-PT-x-beira": {
+   "cited": 2,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "pt-PT-x-braga": {
+   "cited": 3,
+   "inferred": 2,
+   "partial": 0,
+   "unsourced": 0
+  },
   "pt-PT-x-lisbon": {
-   "cited": 4,
+   "cited": 0,
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
@@ -1216,7 +838,7 @@
    "cited": 1,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 0
   },
   "pt-PT-x-medieval": {
    "cited": 0,
@@ -1224,59 +846,35 @@
    "partial": 0,
    "unsourced": 3
   },
-  "pt-PT-x-minho": {
-   "cited": 3,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 1
-  },
   "pt-PT-x-porto": {
-   "cited": 9,
+   "cited": 2,
    "inferred": 3,
    "partial": 0,
-   "unsourced": 24
+   "unsourced": 0
   },
   "pt-PT-x-sao-miguel": {
-   "cited": 7,
+   "cited": 6,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 1
   },
   "pt-PT-x-terceira": {
    "cited": 4,
-   "inferred": 1,
+   "inferred": 0,
    "partial": 0,
-   "unsourced": 28
+   "unsourced": 0
   },
   "pt-PT-x-tras-os-montes": {
-   "cited": 2,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "pt-PT-x-viana": {
-   "cited": 4,
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 1
-  },
-  "pt-ST": {
-   "cited": 0,
-   "inferred": 2,
-   "partial": 0,
-   "unsourced": 81
-  },
-  "pt-TL": {
-   "cited": 2,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 80
-  },
-  "pt-UY": {
-   "cited": 2,
-   "inferred": 17,
-   "partial": 0,
-   "unsourced": 29
+   "unsourced": 0
   },
   "quy": {
    "cited": 0,
@@ -1302,12 +900,6 @@
    "partial": 0,
    "unsourced": 0
   },
-  "ru-x-northern": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 7
-  },
   "sce": {
    "cited": 1,
    "inferred": 0,
@@ -1320,17 +912,11 @@
    "partial": 0,
    "unsourced": 4
   },
-  "shu-NG": {
-   "cited": 0,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 3
-  },
   "shu-TD": {
    "cited": 3,
    "inferred": 2,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 0
   },
   "sia": {
    "cited": 18,
@@ -1349,12 +935,6 @@
    "inferred": 0,
    "partial": 0,
    "unsourced": 2
-  },
-  "ssh": {
-   "cited": 0,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 3
   },
   "sv": {
    "cited": 35,
@@ -1403,12 +983,6 @@
    "inferred": 2,
    "partial": 0,
    "unsourced": 3
-  },
-  "vkp": {
-   "cited": 3,
-   "inferred": 0,
-   "partial": 0,
-   "unsourced": 77
   },
   "wa": {
    "cited": 0,
@@ -1464,11 +1038,5 @@
    "partial": 0,
    "unsourced": 5
   }
- },
- "totals": {
-  "cited": 1489,
-  "inferred": 852,
-  "partial": 0,
-  "unsourced": 2807
  }
 }
