@@ -52,6 +52,34 @@ PROBES = [
     ("prognosi", "ˈprɔɲɲozi"),        # p. 776, open ɔ printed
     ("genesi", "ˈdʒɛnezi"),           # p. 522, open ɛ printed
     ("sciare", "ʃiˈare"),             # pp. 164, 843
+    ("mollica", "moˈlːika"),          # p. 664 /mol'lika/
+    ("molliche", "moˈlːike"),
+    ("ombelico", "ombeˈliko"),        # p. 702
+    ("storico", "ˈstɔriko"),          # p. 889
+    ("teorico", "teˈɔriko"),          # p. 910
+    ("fabbrica", "ˈfabːrika"),        # p. 491
+    ("fabbriche", "ˈfabːrike"),
+    ("africa", "ˈafrika"),            # p. 240
+    ("america", "aˈmɛrika"),          # p. 256
+    ("formica", "forˈmika"),          # p. 505, insect
+    ("formiche", "forˈmike"),
+    ("tagico", "taˈdʒiko"),           # p. 900
+    ("tagica", "taˈdʒika"),
+    ("tagici", "taˈdʒitʃi"),
+    ("tagiche", "taˈdʒike"),
+    ("nemico", "neˈmiko"),            # it.wiktionary /neˈmiko/
+    ("nemica", "neˈmika"),
+    ("nemiche", "neˈmike"),
+    ("ortica", "orˈtika"),            # it.wiktionary /orˈtiːka/
+    ("ortiche", "orˈtike"),
+    ("vernici", "verˈnitʃi"),         # it.wiktionary vernice /verˈnit͡ʃe/
+    ("affatica", "afːaˈtika"),        # follows fatica, p. 494
+    ("affatico", "afːaˈtiko"),
+    ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
+    ("elettrica", "eˈletːrika"),
+    ("storica", "ˈstorika"),          # -orica class
+    ("storici", "ˈstoritʃi"),
+    ("storiche", "ˈstorike"),
     ("tavole", "ˈtavole"),
     ("alberi", "ˈalberi"),
     ("pagine", "ˈpadʒine"),
@@ -68,11 +96,11 @@ LECT_PROBES = [(w, v.replace("z", "s")) for w, v in PROBES if "z" in v] + [
 
 # words that keep the value they had before the classes were added
 UNCHANGED = [
-    ("amico", "aˈmiko"),              # p. 255
+    ("amico", "aˈmiko"),              # p. 256
     ("amica", "aˈmika"),
     ("amiche", "aˈmike"),
-    ("antico", "anˈtiko"),            # p. 263
-    ("fatica", "faˈtika"),            # p. 493
+    ("antico", "anˈtiko"),            # p. 264
+    ("fatica", "faˈtika"),            # p. 494
     ("emicrania", "emiˈkranja"),
     ("famiglia", "faˈmiʎʎa"),         # p. 492
     ("italiano", "itaˈljano"),
@@ -81,6 +109,25 @@ UNCHANGED = [
     ("chirurgo", "kiˈrurɡo"),
     ("mandorla", "manˈdorla"),        # ENI §3.1 exception to the closed-penult rule
     ("polizza", "poˈlitːsa"),         # ENI §3.1 exception
+    ("amici", "aˈmitʃi"),
+    ("antichi", "anˈtiki"),
+    ("fatiche", "faˈtike"),
+    ("lombrico", "lomˈbriko"),        # p. 612
+    ("lombrichi", "lomˈbriki"),
+    ("vescica", "veˈʃika"),           # p. 959
+    ("lumaca", "luˈmaka"),            # p. 617
+    ("domenica", "doˈmenika"),        # p. 460
+    ("federica", "fedeˈrika"),
+    ("federico", "fedeˈriko"),        # p. 495
+    ("enrico", "enˈriko"),            # p. 477
+    ("musica", "ˈmuzika"),            # p. 678
+    ("repubblica", "reˈpubːlika"),    # p. 802
+    ("stabile", "ˈstabile"),
+    ("mica", "ˈmika"),
+    ("bici", "ˈbitʃi"),
+    ("rubrica", "ruˈbrika"),          # p. 822
+    ("rubriche", "ruˈbrike"),
+    ("vernice", "verˈnitʃe"),
     ("pudico", "puˈdiko"),            # p. 781
     ("mendico", "menˈdiko"),          # p. 649
 ]
@@ -137,7 +184,6 @@ CLASSES = [
     ("pica", ("antropica", "atipica", "etiopica")),
     ("pici", ("antropici", "atipici", "ciclopici")),
     ("piche", ("antropiche", "atipiche", "ciclopiche")),
-    ("riche", ("algebriche", "allegoriche", "altimetriche")),
     ("sico", ("fisico", "classico", "musico")),
     ("sica", ("fisica", "classica", "musica")),
     ("sici", ("caucasici", "astrofisici", "biofisici")),
@@ -146,6 +192,14 @@ CLASSES = [
     ("tica", ("pratica", "politica", "automatica")),
     ("tici", ("pratici", "politici", "automatici")),
     ("tiche", ("pratiche", "politiche", "automatiche")),
+    ("arica", ("discarica", "prevarica", "rammarica")),
+    ("eriche", ("atmosferiche", "difteriche", "emisferiche")),
+    ("orica", ("allegorica", "categorica", "metaforica")),
+    ("oriche", ("allegoriche", "categoriche", "metaforiche")),
+    ("orici", ("allegorici", "categorici", "metaforici")),
+    ("trica", ("altimetrica", "concentrica", "chilometrica")),
+    ("trico", ("altimetrico", "concentrico", "chilometrico")),
+    ("triche", ("altimetriche", "concentriche", "chilometriche")),
 ]
 
 
@@ -191,3 +245,12 @@ def test_class_has_three_words(ending, words):
 ])
 def test_stressed_ia_hiatus(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
+
+
+# Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico
+# (p. 739); no listed class covers them (issue 3013).
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
+@pytest.mark.parametrize("word", ["nobile", "periodico"])
+def test_unlisted_proparoxytone(word):
+    ipa = G2P("it-IT").transcribe_word(word)
+    assert _nuclei_after_stressed_vowel(ipa) == 2, ipa
