@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.144.11a4](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a4) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.11a3...7.144.11a4)
+
+**Merged pull requests:**
+
+- docs: state the order of G2P.candidates and the real feature count [\#2959](https://github.com/TigreGotico/orthography2ipa/pull/2959) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.144.11a3](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.11a2...7.144.11a3)
@@ -364,10 +372,6 @@
 ## [7.137.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.137.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.137.1a2...7.137.2a1)
-
-**Merged pull requests:**
-
-- fix\(pt-PT-x-sao-miguel\): every ⟨u⟩ fronts to \[y\], unstressed, nasal and in ⟨ui⟩ [\#2813](https://github.com/TigreGotico/orthography2ipa/pull/2813) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.137.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.137.1a2) (2026-11-28)
 
