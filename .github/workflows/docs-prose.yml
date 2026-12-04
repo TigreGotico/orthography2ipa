@@ -40,6 +40,8 @@ on:
       - "scripts/gen_reference_docs.py"
       - "benchmarks/*.json"
       - "scripts/gen_doc_charts.py"
+      - "scripts/citation_report.py"
+      - "tests/test_citation_report.py"
       - "orthography2ipa/data/gold/primary_sources/**"
       - "orthography2ipa/**"
       - ".github/workflows/docs-prose.yml"
@@ -86,3 +88,9 @@ jobs:
       - name: Check the evaluation charts
         run: |
           PYTHONPATH=$PWD .venv/bin/python scripts/gen_doc_charts.py --check
+
+      # The citation page prints the totals of this report.
+      - name: Check the citation status report
+        run: |
+          .venv/bin/python scripts/citation_report.py --check
+          PYTHONPATH=$PWD .venv/bin/python -m pytest -q tests/test_citation_report.py
