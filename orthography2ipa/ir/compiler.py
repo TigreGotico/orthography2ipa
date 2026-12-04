@@ -1003,16 +1003,20 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
 def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
     """The ``stress`` keys of the *fragments* in scope for the resolved *code*
     (docs/ir/o2i-ir-v1.md, 3.5.2) as one block: a later fragment's value of a key
-    replaces an earlier one's. Every fragment is checked, in scope or not, with
-    the schema of the ``stress`` block of a spec (``StressRulesModel``, which
-    needs the ``validation`` extra).
+    replaces an earlier one's. Every fragment is checked, in scope or not: its keys
+    must be keys of the spec ``stress`` block, and ``build_stress_rules`` must accept
+    its values. When pydantic is installed, ``StressRulesModel`` checks them too.
 
     Raises:
-        ValueError: a ``stress`` part that is not an object, names ``syllable_tables``,
-            or fails the schema; the message names the fragment index and the key.
+        ValueError: a ``stress`` part that is not an object, has an unknown key or
+            ``syllable_tables``, no ``langs``, or a value of the wrong shape; the message names the
+            fragment index and the key.
     """
-    from pydantic import ValidationError
-    from orthography2ipa.schema import StressRulesModel
+    try:
+        from pydantic import ValidationError
+        from orthography2ipa.schema import StressRulesModel
+    except ImportError:
+        StressRulesModel = None
     merged: dict = {}
     for index, fragment in enumerate(fragments):
         part = fragment.get("stress")
@@ -1020,13 +1024,26 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
             continue
         if not isinstance(part, dict):
             raise ValueError(f"fragment {index} stress: an object is required")
+        if "langs" not in fragment:
+            raise ValueError(f"fragment {index} stress: a stress part needs langs")
         if "syllable_tables" in part:
             raise ValueError(f"fragment {index} stress key 'syllable_tables': use the 'syllable' part")
-        try:
-            StressRulesModel.model_validate(part)
-        except ValidationError as err:
-            first = err.errors()[0]
-            raise ValueError(f"fragment {index} stress key {first['loc'][0]!r}: {first['msg']}") from err
+        unknown = sorted(set(part) - json_loader.STRESS_KEYS)
+        if unknown:
+            raise ValueError(f"fragment {index} stress key {unknown[0]!r}: not a key of the stress block of a spec")
+        if StressRulesModel is not None:
+            try:
+                StressRulesModel.model_validate(part)
+            except ValidationError as err:
+                first = err.errors()[0]
+                raise ValueError(f"fragment {index} stress key {first['loc'][0]!r}: {first['msg']}") from err
+        for key, value in part.items():
+            try:
+                json_loader.build_stress_rules({key: value})
+            except ValueError as err:
+                raise ValueError(f"fragment {index} stress {err}") from err
+            except (TypeError, KeyError, AttributeError) as err:
+                raise ValueError(f"fragment {index} stress key {key!r}: a value of the wrong shape") from err
         if in_scope(fragment, code):
             merged.update(part)
     return merged

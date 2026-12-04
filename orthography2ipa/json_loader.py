@@ -4,6 +4,7 @@ Resolves the ``*_base`` inheritance edges. ``data/SCHEMA.md`` is the schema.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import warnings
 from pathlib import Path
@@ -85,8 +86,27 @@ def _syllable_tables(raw_tables: dict) -> dict:
     return tables
 
 
+#: The keys of a ``stress`` block: the fields of ``StressRules`` except the derived one.
+STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
+_STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
+                              if isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
+_STRESS_INT_KEYS = ("default_position", "max_onset")
+
+
 def build_stress_rules(raw_stress: dict) -> StressRules:
-    """The :class:`StressRules` of one ``stress`` block of a spec."""
+    """The :class:`StressRules` of one ``stress`` block of a spec.
+
+    Raises:
+        ValueError: a list key that is no list of strings (a bare string would split into chars)
+            or an int key that is no int.
+    """
+    for key in _STRESS_LIST_KEYS & raw_stress.keys():
+        value = raw_stress[key]
+        if not isinstance(value, (list, tuple)) or not all(isinstance(item, str) for item in value):
+            raise ValueError(f"key {key!r}: a list of strings is required")
+    for key in _STRESS_INT_KEYS:
+        if key in raw_stress and type(raw_stress[key]) is not int:
+            raise ValueError(f"key {key!r}: an integer is required")
     raw_hiatus = raw_stress.get("closed_hiatus")
     raw_final = raw_stress.get("final_diphthongs")
     return StressRules(

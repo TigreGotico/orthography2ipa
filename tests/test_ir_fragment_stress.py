@@ -1,13 +1,18 @@
 """The stress part of a plugin fragment (docs/ir/o2i-ir-v1.md, 3.5.2): each key replaces the spec's key."""
 import copy
+import dataclasses
 import json
 import shutil
+import sys
 import subprocess
 from pathlib import Path
 
 import pytest
+from gguf import GGUFReader
+from tests.lua_host import field, phonemize
 
 from orthography2ipa import registry
+from orthography2ipa.export_to_loom import export_to_loom
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
@@ -84,7 +89,7 @@ def test_a_fragment_with_the_spec_block_gives_the_same_ir():
         block = whole if code == "pt-PT" else {k: v for k, v in json.loads(
             (HERE.parent / "orthography2ipa" / "data" / "it-IT.json").read_text(encoding="utf-8"))["stress"].items()
             if k != "syllable_tables"}
-        assert build_ir(code, fragments=[{"ir_version": 1, "stress": block}]) == build_ir(code)
+        assert build_ir(code, fragments=[{"ir_version": 1, "langs": [code], "stress": block}]) == build_ir(code)
 
 
 def test_the_revision_follows_one_fragment_value():
@@ -104,9 +109,30 @@ def test_an_out_of_scope_fragment_leaves_the_ir_unchanged():
     assert build_ir("es-ES", fragments=[FRAGMENT]) == build_ir("es-ES")
 
 
-def test_a_fragment_without_langs_reaches_every_language():
-    everywhere = {"ir_version": 1, "stress": {"default_position": -1}}
-    assert build_ir("es-ES", fragments=[everywhere]) != build_ir("es-ES")
+def test_a_stress_part_needs_langs():
+    with pytest.raises(ValueError, match=r"fragment 0 stress: a stress part needs langs"):
+        build_ir("es-ES", fragments=[{"ir_version": 1, "stress": {"default_position": -1}}])
+
+
+def test_a_spec_with_no_stress_block_takes_its_rules_from_the_fragment():
+    bare = dataclasses.replace(registry.get("pt-PT"), stress=None)
+    ir = build_ir("pt-PT", spec=bare, fragments=[fragment(final_stress_endings=["r"])])
+    assert ir["stress"]["final"] == ["r"]
+    assert ir["stress"]["mark"] == "ˈ"
+
+
+def syllables(*fragments):
+    return Interpreter(layout.encode(build_ir("pt-PT", fragments=list(fragments)))).syllables
+
+
+def test_stress_diphthongs_and_syllable_glides_both_apply_in_either_order():
+    # The stress part gives the diphthong list "ei" alone, and the glides add "ey" to it.
+    stress, glides = fragment(diphthongs=["ei"]), {"ir_version": 1, "langs": ["pt-PT"], "syllable": {"glides": ["y"]}}
+    for order in ((stress, glides), (glides, stress)):
+        split = syllables(*order)
+        assert [".".join(split(w)) for w in ("pai", "rei", "neymar")] == ["pa.i", "rei", "ney.mar"]
+    assert [".".join(syllables(glides)(w)) for w in ("pai", "neymar")] == ["pai", "ney.mar"]
+    assert [".".join(syllables()(w)) for w in ("pai", "neymar")] == ["pai", "ne.y.mar"]
 
 
 def test_the_syllable_tables_belong_to_the_syllable_part():
@@ -114,14 +140,46 @@ def test_the_syllable_tables_belong_to_the_syllable_part():
         build_ir("pt-PT", fragments=[FRAGMENT, fragment(syllable_tables={})])
 
 
+@pytest.fixture
+def no_pydantic(monkeypatch):
+    monkeypatch.setitem(sys.modules, "pydantic", None)
+    monkeypatch.setitem(sys.modules, "orthography2ipa.schema", None)
+
+
+SHAPES = [
+    ({"noncohering_sufixes": []}, r"fragment 0 stress key 'noncohering_sufixes': not a key of the stress block of a spec"),
+    ({"max_onset_declared": True}, r"fragment 0 stress key 'max_onset_declared': not a key"),
+    ({"final_stress_endings": "r"}, r"fragment 0 stress key 'final_stress_endings': a list of strings is required"),
+    ({"final_stress_endings": ["r", 1]}, r"fragment 0 stress key 'final_stress_endings': a list of strings is required"),
+    ({"default_position": ["r"]}, r"fragment 0 stress key 'default_position': an integer is required"),
+    ({"closed_hiatus": ["ai"]}, r"fragment 0 stress key 'closed_hiatus': a value of the wrong shape"),
+]
+
+
+@pytest.mark.parametrize("stress, message", SHAPES)
+def test_a_wrong_key_or_shape_is_refused_without_pydantic(no_pydantic, stress, message):
+    with pytest.raises(ValueError, match=message):
+        build_ir("pt-PT", fragments=[fragment(**stress)])
+
+
 @pytest.mark.parametrize("stress, message", [
-    ({"noncohering_sufixes": []}, r"fragment 0 stress key 'noncohering_sufixes': Extra inputs"),
     ({"final_stress_endings": "r"}, r"fragment 0 stress key 'final_stress_endings': Input should be a valid list"),
     ({"default_position": 0}, r"fragment 0 stress key 'default_position': Value error, default_position"),
+    ({"noncohering_suffixes": [""]}, r"fragment 0 stress key 'noncohering_suffixes': Value error, stress rule entries"),
 ])
-def test_a_wrong_key_or_shape_is_refused(stress, message):
+def test_pydantic_gives_the_exact_message_when_installed(stress, message):
     with pytest.raises(ValueError, match=message):
-        build_ir("pt-PT", fragments=[{"ir_version": 1, "stress": stress}])
+        build_ir("pt-PT", fragments=[fragment(**stress)])
+
+
+def test_a_valid_part_compiles_without_pydantic(no_pydantic):
+    assert python_reading("rapidamente", FRAGMENT) == "ʁɐpidɐˈmẽtɨ"
+
+
+def test_the_spec_loader_refuses_a_string_for_a_list():
+    from orthography2ipa.json_loader import build_stress_rules
+    with pytest.raises(ValueError, match="key 'marked_vowels': a list of strings is required"):
+        build_stress_rules({"marked_vowels": "áé"})
 
 
 def test_a_part_that_is_no_object_is_refused():
@@ -132,3 +190,13 @@ def test_a_part_that_is_no_object_is_refused():
 def test_an_out_of_scope_fragment_is_still_checked():
     with pytest.raises(ValueError, match="fragment 0 stress key 'default_position'"):
         build_ir("es-ES", fragments=[fragment(default_position=0)])
+
+
+@pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
+def test_the_loom_export_carries_the_stress_part(tmp_path):
+    out = tmp_path / "pt.gguf"
+    export_to_loom(["pt-PT"], out, fragments=(FRAGMENT,))
+    reader = GGUFReader(str(out))
+    assert field(reader, "loom.phonemizer.data.pt-PT") == json.dumps(
+        layout.encode(build_ir("pt-PT", fragments=[FRAGMENT])), ensure_ascii=False, separators=(",", ":"))
+    assert phonemize(reader, "rapidamente", 0, tmp_path)[0] == "ʁɐpidɐˈmẽtɨ"
