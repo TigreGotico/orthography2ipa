@@ -51,7 +51,7 @@ from orthography2ipa.phonetok import (
     lattice_confidence,
     slot_confidence,
 )
-from orthography2ipa.phonetok import _PUNCT_RE as _WORD_PUNCT_RE
+from orthography2ipa.phonetok import _DIGIT_RE, _PUNCT_RE as _WORD_PUNCT_RE
 from orthography2ipa.pipeline import Pipeline, _check_mark, _cut_marked
 from orthography2ipa.vowels import is_ipa_vowel
 from orthography2ipa.rescorer import (
@@ -433,7 +433,7 @@ class G2P:
         # empty tuple means the sentence seam never runs.
         self._sentence_rescorers: Tuple[SentenceRescorer, ...] = (
             normalize_sentence_rescorers(sentence_rescorer))
-        self._lattice_cache: Dict[Tuple[str, int], List[SegmentSlot]] = {}
+        self._lattice_cache: Dict[Tuple[str, bool], Tuple[List[Token], List[SegmentSlot]]] = {}
         self._caller_spec = spec is not None
         self._ir_width = 1
 
@@ -472,26 +472,35 @@ class G2P:
             sandhi=self._ir_sandhi if self._sandhi_plugins or self._sentence_rescorers else None)
         return it if hooks == ir_kinds.Hooks() else it.with_hooks(hooks)
 
+    @staticmethod
+    def _phonetok_tokens(tokens) -> List[Token]:
+        """The interpreter's grapheme *tokens* as tokenizer tokens, the type rescorers read."""
+        return [Token(TokenKind.GRAPHEME, t.grapheme, t.readings, t.position, t.length)
+                for t in tokens]
+
+    def _run_contexts(self, g_tokens) -> List[GraphemeContext]:
+        """Neighbour contexts of *g_tokens*. A gap in the word (an unknown
+        character) ends a run of neighbours, as on the tokenizer beam."""
+        contexts = []
+        start = 0
+        for i, tok in enumerate(g_tokens):
+            if i and tok.position != g_tokens[i - 1].position + g_tokens[i - 1].length:
+                start = i
+            if i == start:
+                run: list = []
+            run.append(GraphemeContext(tok, i, run, i - start, self.spec.vowel_graphemes))
+            contexts.append(run[-1])
+        return contexts
+
     def _ir_rescore(self, word: str, tokens, slots, syllables, stressed):
         """Run the caller's rescorers on the beam slots of *word*. A cost
         crosses from integer micro-units to a float and back by
         ``round(cost * 1_000_000)``, the rule the compiler costs the IR by."""
-        g_tokens = [Token(TokenKind.GRAPHEME, t.grapheme, t.readings, t.position, t.length)
-                    for t in tokens]
+        g_tokens = self._phonetok_tokens(tokens)
         if syllables is not None:
             contexts = flat_contexts(g_tokens, self.spec.vowel_graphemes)
         else:
-            # Without syllable context a gap in the word (an unknown
-            # character) ends a run of neighbours, as on the tokenizer beam.
-            contexts = []
-            start = 0
-            for i, tok in enumerate(g_tokens):
-                if i and tok.position != g_tokens[i - 1].position + g_tokens[i - 1].length:
-                    start = i
-                if i == start:
-                    run: list = []
-                run.append(GraphemeContext(tok, i, run, i - start, self.spec.vowel_graphemes))
-                contexts.append(run[-1])
+            contexts = self._run_contexts(g_tokens)
         seg_slots = [SegmentSlot(grapheme=t.grapheme, span=(t.position, t.position + t.length),
                                  candidates=tuple(Candidate(ipa, cost / 1_000_000) for ipa, cost in slot))
                      for t, slot in zip(g_tokens, slots)]
@@ -728,29 +737,45 @@ class G2P:
                     self._ir_surface(it, word), width, context=False, allophony=False)]
 
     def ipa_lattice(
-        self, word: str, *, beam_width: int = 8
+        self,
+        word: str,
+        *,
+        beam_width: int = 8,
+        rescorer: RescorerArg = None,
+        stress_context: bool = True,
     ) -> List[SegmentSlot]:
         """Structured pronunciation lattice for a single *word*.
 
         One :class:`~orthography2ipa.phonetok.SegmentSlot` per grapheme
-        token, in surface order, with ranked ``-log P`` candidates under
-        stress context. It is built before stress marks, sandhi,
-        ``word_exceptions`` and the ``grammatical_endings`` rewrite.
+        token, in surface order, with ranked ``-log P`` candidates. It is
+        built before stress marks, sandhi, ``word_exceptions`` and the
+        ``grammatical_endings`` rewrite.
+
+        *stress_context* gives the slots the word's stress and syllable
+        context (vowel reduction). With ``False`` each slot reads only its
+        neighbours. *rescorer* is a
+        :class:`~orthography2ipa.rescorer.LatticeRescorer` or a list of them.
+        They re-cost the slots in order, before the lattice keeps
+        *beam_width* candidates, and a slot left with no candidate is dropped.
         """
         keep = 2 ** 31 if beam_width < 0 else beam_width
-        cache_key = (word, keep)
+        cache_key = (word, stress_context)
         cached = self._lattice_cache.get(cache_key)
-        if cached is not None:
-            # A fresh list, so a caller that mutates it cannot change the cache.
-            return list(cached)
-        it = self._interpreter
-        result = [
-            SegmentSlot(grapheme=tok.grapheme, span=(tok.position, tok.position + tok.length),
-                        candidates=tuple(Candidate(ipa=ipa, cost=cost / 1_000_000)
-                                         for ipa, cost in cands[:keep]))
-            for tok, cands in it.lattice(self._ir_surface(it, word))]
-        self._lattice_cache[cache_key] = result
-        return list(result)
+        if cached is None:
+            it = self._interpreter
+            ir_tokens, cands = it._slots(self._ir_surface(it, word), stress_context)
+            cached = self._lattice_cache[cache_key] = (
+                self._phonetok_tokens(ir_tokens),
+                [SegmentSlot(grapheme=tok.grapheme, span=(tok.position, tok.position + tok.length),
+                             candidates=tuple(Candidate(ipa=ipa, cost=cost / 1_000_000)
+                                              for ipa, cost in slot))
+                 for tok, slot in zip(ir_tokens, cands)])
+        g_tokens, slots = cached
+        rescorers = normalize_rescorers(rescorer)
+        if rescorers:
+            slots = apply_rescorers(slots, self._run_contexts(g_tokens), rescorers)
+        return [SegmentSlot(grapheme=s.grapheme, span=s.span, candidates=s.candidates[:keep])
+                for s in slots if s.candidates[:keep]]
 
     def word_confidence(self, word: str, *, beam_width: int = 8) -> float:
         """Per-word confidence for *word*, in ``[0.0, 1.0]`` (Workstream B5).
@@ -906,6 +931,16 @@ class G2P:
                 out.append(final)
         return out
 
+
+    def unmapped(self, text: str) -> Tuple[str, ...]:
+        """The characters of *text* that no grapheme rule consumes, in order.
+
+        A digit counts as mapped, in any script the number token covers
+        (:meth:`transcribe_detailed` lists digits in ``unmapped``).
+        """
+        it = self._interpreter
+        return tuple(tok.grapheme for tok in it.tokenize(self._ir_surface(it, text))
+                     if tok.kind == ir_kinds.UNKNOWN and not _DIGIT_RE.match(tok.grapheme))
 
     def _unmapped_chars(self, word: str) -> Tuple[Tuple[str, ...], float]:
         """The characters of the ``UNKNOWN`` and ``DIGIT`` tokens of *word*,

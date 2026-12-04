@@ -79,6 +79,21 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
                             Dialect transform profile applied to the final IPA.
       --json                Output as JSON.
 
+## `orthography2ipa syllables`
+
+    usage: orthography2ipa syllables [-h] [--mode {written,phonological}]
+                                     code text
+
+    positional arguments:
+      code                  A BCP-47 or ISO-639-3 language code.
+      text                  The text to split.
+
+    options:
+      -h, --help            show this help message and exit
+      --mode {written,phonological}
+                            written: car.ro, pas.so (the default); phonological:
+                            ca.rro, the syllables of the transcription.
+
 ## `orthography2ipa distance`
 
     usage: orthography2ipa distance [-h] [--json] code1 code2
