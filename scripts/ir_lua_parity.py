@@ -257,7 +257,7 @@ def main() -> None:
     ap.add_argument("--data-ref")
     ap.add_argument("--expected", help="JSON list of [text, ipa] rows; the texts are the input")
     ap.add_argument("--gold-langs", action="store_true")
-    ap.add_argument("--gold-cache", help="the board's .benchmark_cache directory")
+    ap.add_argument("--gold-cache", help="the board's gold cache directory")
     ap.add_argument("--limit", type=int, default=2000)
     ap.add_argument("--width", type=int, default=1)
     ap.add_argument("--show", type=int, default=50)

@@ -211,6 +211,7 @@ def feature_names() -> Tuple[str, ...]:
 # Segment-level distance
 # ═══════════════════════════════════════════════════════════════════════════
 
+@functools.lru_cache(maxsize=1 << 18)
 def segment_distance(seg_a: str, seg_b: str, strict: bool = False) -> float:
     """Phonetic distance between two IPA segments, normalised to [0.0, 1.0].
 
@@ -332,8 +333,9 @@ def inventory_distance(spec_a: LanguageSpec, spec_b: LanguageSpec) -> InventoryD
             return 1.0
         total = 0.0
         for s in src:
-            min_d = min(segment_distance(s, t) for t in tgt)
-            total += min_d
+            if s in tgt:
+                continue  # segment_distance(s, s) is 0.0
+            total += min(segment_distance(s, t) for t in tgt)
         return total / len(src)
 
     fwd = _mean_min_dist(set_a, set_b)
