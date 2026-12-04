@@ -68,7 +68,7 @@ No dataset on the board scores this spec. See the [dataset catalogue](../evaluat
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 50 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 51 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -87,7 +87,7 @@ The spec can emit 50 segments. They come from the letter table, the positional r
 | Close-mid | eː øː |  | o oː |
 | Mid |  | ə |  |
 | Open-mid | œ ɛ ɛː |  | ɔ |
-| Near-open |  | ɐ |  |
+| Near-open |  | ɐ ɐ̯ |  |
 | Open | a aː |  |  |
 <!-- atlas:inventory end -->
 
@@ -166,10 +166,20 @@ Stress falls on the first syllable by default. These endings take final stress: 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 16 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 26 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `DE_SILENT_H_AFTER_IE_FINAL` | /h/ → ∅, word-finally, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
+| `DE_SILENT_H_AFTER_IE_CODA` | /h/ → ∅, before a consonant, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
+| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, spelled ⟨er⟩, before ⟨n⟩ ⟨s⟩ ⟨t⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
+| `DE_VER_PREFIX_VOCALISED` | /ɛʁ/ → [ɛɐ̯], spelled ⟨er⟩, after ⟨v⟩, with more context in the spec | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | - |
+| `DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL` | /ʁ/ → [ɐ̯], word-finally, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
+| `DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA` | /ʁ/ → [ɐ̯], before a consonant, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
+| `DE_CODA_DEVOICE_B` | /b/ → [p], not word-initially, spelled ⟨b⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Obst⟩ [oːpst] | - |
+| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨dsch⟩ [tʃ] | - |
+| `DE_CODA_DEVOICE_G` | /ɡ/ → [k], not word-initially, spelled ⟨g⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Tag⟩ [taːk] | - |
+| `DE_VER_PREFIX_F` | /v/ → [f], word-initially, spelled ⟨v⟩, before ⟨er⟩ | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | Amtliches Regelwerk 2018 |
 | `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |
 | `DE_OPEN_SYLLABLE_A` | /a/ → [aː], stressed, in the nucleus, before a consonant, spelled ⟨a⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_E` | /ɛ/ → [eː], stressed, in the nucleus, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
