@@ -479,6 +479,26 @@
       "notes": "Pronouncing dictionary; the reference for the lexically determined mid-vowel aperture and the [ts]/[dz] value of ⟨z⟩."
     },
     {
+      "id": "canepari2026",
+      "author": "Canepari, L.",
+      "year": 2026,
+      "title": "Dizionario di pronuncia italiana neutra (DìPIn)",
+      "publisher": "Canipa",
+      "url": null,
+      "pages": "94-103",
+      "notes": "READ (saved extract and rendered pages). §3.10.1 p. 94 defines /-'-/ as stress on the syllable before the suffix. The suffix lists of pp. 96-103 give -abile, -evole, -ibile, -ico, -logo, -grafo, -metro, -fero, -fono and -issimo as proparoxytone, and p. 99 lists the stressed -ìa endings. The headwords of the word_exceptions rows are cited by page in the stress notes."
+    },
+    {
+      "id": "gili_fivela2010",
+      "author": "Gili Fivela, B.",
+      "year": 2010,
+      "title": "Accento",
+      "publisher": "Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani",
+      "url": "https://www.treccani.it/enciclopedia/accento_(Enciclopedia-dell'Italiano)/",
+      "pages": null,
+      "notes": "READ (saved web page). §3.1 lists the sdrucciole classes -a/igine, -a/iggine, -a/ibile, -évole, -aceo, -ico, -grafo, -logo, -metro, -fero, -fago, -fono, and states that a closed penult blocks stress on the antepenult (mandorla and polizza are exceptions)."
+    },
+    {
       "id": "romito2010",
       "author": "Romito, L.",
       "year": 2010,
@@ -645,6 +665,14 @@
     "default_position": -2,
     "final_stress_endings": ["ai", "ei"],
     "penult_stress_endings": [],
+    "antepenult_stress_endings": [
+      "abile", "abili", "ibile", "ibili", "evole", "evoli", "aceo", "acea", "acee", "aggine",
+      "aggini", "logo", "loga", "grafo", "grafa", "grafi", "metro", "metri", "fono", "ifero",
+      "ifera", "ifere", "iferi", "issimo", "issima", "issimi", "issime", "bica", "bici",
+      "fico", "fica", "fiche", "gico", "gica", "gici", "giche", "lico", "lica", "liche",
+      "mico", "mica", "miche", "nico", "nica", "nici", "niche", "pico", "pica", "pici",
+      "piche", "riche", "sico", "sica", "sici", "siche", "tico", "tica", "tici", "tiche"
+    ],
     "marked_vowels": [
       "à",
       "è",
@@ -657,7 +685,7 @@
     "diphthongs": ["ia", "ie", "io", "iu", "ua", "ue", "uo", "ui", "ià", "iè", "ié", "iò", "ió", "iù", "uà", "uè", "ué", "uì", "uò", "uó", "ai", "ei", "oi", "au", "eu", "ài", "èi", "éi", "òi", "ói", "ùi", "àu", "èu", "éu"],
     "ipa_diphthongs": ["ie", "iɛ", "ia", "iɔ", "io", "iu", "ui", "ue", "uɛ", "ua", "uɔ", "uo", "ei", "ɛi", "ai", "ɔi", "oi", "eu", "ɛu", "au"],
     "stress_mark": "ˈ",
-    "notes": "Italian stress: written accents (à è é ì ò ó ù) always mark the stressed syllable and override position rules. Without an accent mark the default is paroxytone (penultimate). Proparoxytones (tavola, àlbero, pàgina) are lexical and undetectable from orthography alone — a written accent is not compulsory on them in standard Italian; they cannot be reliably predicted by rule. This block therefore uses default -2 (paroxytone) and relies on marked_vowels to handle the accented subset. Unaccented antepenultimate stress is not predicted. FINAL CLOSING DIPHTHONG: a word in ⟨-ai -ei⟩ is oxytone, as the passato remoto endings are: Fornaciari (1882, p. 11) 'nel passato remoto dell'indicativo in -éi, -ésti ... P. es. potéi', and p. 19, §23, 'andái'; Bertinetto & Loporcaro (2005, p. 139) 'potei [poˈtei̯]'. ⟨-oi -ui⟩ nouns (eroi) have no source yet and keep the default. DIPHTHONGS: the list holds the diphthongs of Bertinetto & Loporcaro (2005, JIPA 35(2), Table 2, p. 138): the opening diphthongs with [j] (je jɛ ja jɔ jo ju) and with [w] (wi we wɛ wa wɔ wo), the closing diphthongs with [i̯] (ei ɛi ai ɔi oi ui) and with [u̯] (eu ɛu au). In spelling these are ⟨ia ie io iu ua ue uo ui⟩ and ⟨ai ei oi ui au eu⟩, with the accented forms where the accent falls on the syllabic vowel (più, può, seguì, ài). Every other vowel sequence is a hiatus: two non-high vowels (poeta, teatro, paese, idea) and two equal vowels, which p. 137 describes as 'a quickly rearticulated vowel' (cooperare, linee, zoologia). Stress decides between a diphthong and a hiatus of a high vowel: 'stress is a reliable criterion to distinguish between hiatus and diphthong (cf. Laura [ˈlau̯ra] (person name) vs. paura [paˈuːra] ‘fear’, faida [ˈfai̯da] ‘feud’ vs. faina [faˈiːna] ‘stone-marten’)' (p. 139). An accented high vowel next to a non-high vowel (farmacìa, paùra) is therefore not listed, and an unaccented one is read as a glide. Two cases keep the stressed high vowel as a nucleus: a word whose only vowels are the pair (mio, via, tuo; the IT_HIATUS_MONOSYLLABLE rules), and the words in word_exceptions that no rule reaches (paura, Luigi). The ⟨i⟩ of ⟨ci gi sci gli⟩ before a vowel writes no vowel: cacio [ˈkaːtʃo], aglio [ˈaʎːo], ascia [ˈaʃːa], paglia [ˈpaʎːa] (pp. 133-134). It joins the next vowel in a listed diphthong, so ciao is cia-o and figlio is fi-glio. ⟨qu gu⟩ write [kw ɡw] (guida [ˈɡwiːda], quando [ˈkwando], p. 139), so their ⟨u⟩ is part of the onset. ipa_diphthongs holds the same Table 2 diphthongs in the transcription, with each glide written as its vowel: a transcription that keeps the vowel letters of a diphthong (può [puɔ], or a child spec without the glide graphemes) splits only a hiatus."
+    "notes": "Italian stress: written accents (à è é ì ò ó ù) always mark the stressed syllable and override position rules. Without an accent mark the default is paroxytone (penultimate). Proparoxytones (tavola, àlbero, pàgina) are lexical and undetectable from orthography alone — a written accent is not compulsory on them in standard Italian; they cannot be reliably predicted by rule. This block therefore uses default -2 (paroxytone) and relies on marked_vowels to handle the accented subset. Unaccented antepenultimate stress is not predicted. FINAL CLOSING DIPHTHONG: a word in ⟨-ai -ei⟩ is oxytone, as the passato remoto endings are: Fornaciari (1882, p. 11) 'nel passato remoto dell'indicativo in -éi, -ésti ... P. es. potéi', and p. 19, §23, 'andái'; Bertinetto & Loporcaro (2005, p. 139) 'potei [poˈtei̯]'. ⟨-oi -ui⟩ nouns (eroi) have no source yet and keep the default. DIPHTHONGS: the list holds the diphthongs of Bertinetto & Loporcaro (2005, JIPA 35(2), Table 2, p. 138): the opening diphthongs with [j] (je jɛ ja jɔ jo ju) and with [w] (wi we wɛ wa wɔ wo), the closing diphthongs with [i̯] (ei ɛi ai ɔi oi ui) and with [u̯] (eu ɛu au). In spelling these are ⟨ia ie io iu ua ue uo ui⟩ and ⟨ai ei oi ui au eu⟩, with the accented forms where the accent falls on the syllabic vowel (più, può, seguì, ài). Every other vowel sequence is a hiatus: two non-high vowels (poeta, teatro, paese, idea) and two equal vowels, which p. 137 describes as 'a quickly rearticulated vowel' (cooperare, linee, zoologia). Stress decides between a diphthong and a hiatus of a high vowel: 'stress is a reliable criterion to distinguish between hiatus and diphthong (cf. Laura [ˈlau̯ra] (person name) vs. paura [paˈuːra] ‘fear’, faida [ˈfai̯da] ‘feud’ vs. faina [faˈiːna] ‘stone-marten’)' (p. 139). An accented high vowel next to a non-high vowel (farmacìa, paùra) is therefore not listed, and an unaccented one is read as a glide. Two cases keep the stressed high vowel as a nucleus: a word whose only vowels are the pair (mio, via, tuo; the IT_HIATUS_MONOSYLLABLE rules), and the words in word_exceptions that no rule reaches (paura, Luigi). The ⟨i⟩ of ⟨ci gi sci gli⟩ before a vowel writes no vowel: cacio [ˈkaːtʃo], aglio [ˈaʎːo], ascia [ˈaʃːa], paglia [ˈpaʎːa] (pp. 133-134). It joins the next vowel in a listed diphthong, so ciao is cia-o and figlio is fi-glio. ⟨qu gu⟩ write [kw ɡw] (guida [ˈɡwiːda], quando [ˈkwando], p. 139), so their ⟨u⟩ is part of the onset. ipa_diphthongs holds the same Table 2 diphthongs in the transcription, with each glide written as its vowel: a transcription that keeps the vowel letters of a diphthong (può [puɔ], or a child spec without the glide graphemes) splits only a hiatus. ANTEPENULT. Italian words in the suffix classes below are proparoxytone, and spelling shows the class: DìPIn (Canepari 2026, §3.10.1, p. 94) writes /-'-iko/ for a suffix that puts the stress on the syllable before it, and Gili Fivela (2010, Treccani ENI 'Accento', §3.1) lists the same classes as sdrucciole. Each ending below is kept only where a source names the class and the Italian FESTIVAL lexicon IFD (Cosi et al., ISTC-CNR, GPL; 409,718 forms; used to count, not copied) agrees for at least 95 % of at least 20 words that have one stress reading. The figures are words with the stress on the third syllable from the end, over all such words (a disyllable falls back to its first syllable, as the rule clamps). DìPIn p. 96 and Treccani ENI §3.1 (-a/ibile): abile 407/408, abili 406/409, ibile 230/230, ibili 230/230; DìPIn p. 98 and ENI (-évole): evole 192/192, evoli 191/191; ENI (-aceo): aceo 21/21, acea 20/21, acee 31/32; ENI (-a/iggine): aggine 81/82, aggini 81/82; DìPIn p. 100 and ENI (-logo): logo 65/66, loga 60/61; DìPIn p. 99 and ENI (-grafo): grafo 66/66, grafa 33/33, grafi 68/68; DìPIn p. 100 and ENI (-metro): metro 119/120, metri 121/124; DìPIn p. 99 and ENI (-fono): fono 20/20; DìPIn p. 98 and ENI (-fero, narrowed to -ifero): ifero 58/58, ifera 50/50, ifere 49/49, iferi 62/63; DìPIn p. 100 (-issimo): issimo 6502/6511, issima 5769/5776, issimi 5768/5775, issime 5768/5775; DìPIn p. 99 and ENI (-ico after a consonant): bica 19/20, bici 21/21, fico 175/181, fica 172/175, fiche 104/104, gico 104/106, gica 101/102, gici 104/104, giche 101/102, lico 104/108, lica 103/107, liche 88/90, mico 93/96, mica 97/100, miche 92/95, nico 203/205, nica 200/202, nici 189/196, niche 189/189, pico 46/48, pica 45/47, pici 40/42, piche 37/37, riche 170/174, sico 46/46, sica 39/40, sici 39/39, siche 31/32, tico 715/721, tica 700/710, tici 699/699, tiche 681/688. DìPIn p. 99 states -ico as the class of -cico, -dico, -fico, -gico, -lico, -mico, -nico, -pico, -rico, -sico, -stico, -tico, with -eCico and -oCico apart. A vowel before -ico is a hiatus (arcaico, benzoico), so only the consonant endings are listed. Of these, -rico (196/215), -dico (59/69), -cico, -vico, -zico and the plural -ichi are left out because the count falls below 95 % or 20 words (the exceptions are names such as Enrico and verb forms such as benedico). The plural -ici is left out: the feminine agent nouns in -trici are paroxytone (attrici). -fero (60/77) is narrowed to -ifero because -sfero and verb forms such as profero are paroxytone. -agine (10/11), -igine (9/12), -iggine (3/3), -fago and -fagi (14/14 and 15/15) have fewer than 20 words, and the plural -logi (56/60: orologi, necrologi) falls below 95 %. The 3rd plural verb endings -ano and -ono are not listed: italiano and montano show that spelling does not tell the verb form (ENI §3.1, DìPIn p. 97). The exceptions of a listed ending are word_exceptions rows: amico, antico and fatica with their feminine and plural forms (DìPIn pp. 255, 263, 493). WORD EXCEPTIONS. The rows are the DìPIn headwords that no class covers. DìPIn prints the open vowels of medico /'mEdiko/ (p. 645), stomaco, genesi and prognosi, and the rows follow it; the rows with intervocalic s carry [z] as DìPIn does, and the Italian regional specs that inherit this one restate them with [s]. The inflected rows (tavole, alberi, pagine, medici) keep the stress of the lemma. HIATUS ENDINGS NOT IN THE RULES. DìPIn p. 99 lists the stressed -ìa of -emìa, -erìa, -filìa, -fobìa, -gogìa, -logìa, -manìa, -patìa, -penìa, -pessìa, -plegìa, -rragìa, -stenìa, -stomìa, -terapìa, -tomìa and its own entries -grafìa, -fonìa, -gonìa; spelling writes no accent on them, and the stress keys of the spec cannot make the unaccented ⟨ia⟩ of one ending a hiatus, so the rows farmacia, terapia, emorragia, ecografia and anestesia are word_exceptions."
   },
   "phoible_id": "ital1282",
   "wals_code": "ifi",
@@ -807,7 +835,38 @@
   ],
   "word_exceptions": {
     "paura": "paˈura",
-    "luigi": "luˈidʒi"
+    "luigi": "luˈidʒi",
+    "tavola": "ˈtavola",
+    "tavole": "ˈtavole",
+    "albero": "ˈalbero",
+    "alberi": "ˈalberi",
+    "pagina": "ˈpadʒina",
+    "pagine": "ˈpadʒine",
+    "medico": "ˈmɛdiko",
+    "medici": "ˈmɛditʃi",
+    "stomaco": "ˈstɔmako",
+    "fegato": "ˈfeɡato",
+    "glicine": "ˈɡlitʃine",
+    "farmacia": "farmaˈtʃia",
+    "terapia": "teraˈpia",
+    "emorragia": "emorraˈdʒia",
+    "ecografia": "ekoɡraˈfia",
+    "anestesia": "anesteˈzia",
+    "diagnosi": "diˈaɲɲozi",
+    "dialisi": "diˈalizi",
+    "analisi": "aˈnalizi",
+    "paralisi": "paˈralizi",
+    "prognosi": "ˈprɔɲɲozi",
+    "genesi": "ˈdʒɛnezi",
+    "sciare": "ʃiˈare",
+    "amico": "aˈmiko",
+    "amica": "aˈmika",
+    "amiche": "aˈmike",
+    "antico": "anˈtiko",
+    "antica": "anˈtika",
+    "antiche": "anˈtike",
+    "fatica": "faˈtika",
+    "fatiche": "faˈtike"
   },
   "word_internal_apostrophe": true,
   "apostrophe_elision": true
