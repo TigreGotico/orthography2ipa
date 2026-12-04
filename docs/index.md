@@ -156,6 +156,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [ancestry.md](specs/ancestry.md) | Ancestor roles, clade nodes, ancestry distance and the Glottolog alignment |
 | [ipa_reference.md](specs/ipa_reference.md) | IPA symbols, code points and common errors |
 | [bibliography.md](specs/bibliography.md) | Reference works by family, and `LinguisticSource` |
+| [citations.md](specs/citations.md) | The `cited`, `inferred` and `unsourced` status of each rule, and the totals |
 
 ### Contributing
 
