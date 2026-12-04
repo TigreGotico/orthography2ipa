@@ -23,7 +23,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1803 | 0.1790 to 0.1816 | crowd-scraped | [nl-NL.md](nl-NL.md) |
 | `da-DK` | `da` (no `da-DK` spec) | research | `wikipron` | 4331 | 0.3455 | 0.3386 to 0.3524 | crowd-scraped | [da.md](da.md) |
 | `kab` | `kab` | research | `vox_communis` | 54545 | 0.2071 | 0.2059 to 0.2083 | epitran-derived (does not gate) | [kab.md](kab.md) |
-| `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1252 | 0.1240 to 0.1263 | crowd-scraped | [hi.md](hi.md) |
+| `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1203 | 0.1192 to 0.1215 | crowd-scraped | [hi.md](hi.md) |
 | `bn-IN` | `bn` (no `bn-IN` spec) | research | `wikipron` | 6424 | 0.2390 | 0.2341 to 0.2443 | crowd-scraped | [bn.md](bn.md) |
 | `mwr` | `mwr` | stub | not measured |  |  |  |  | [`mwr` in the data explorer](https://tigregotico.github.io/orthography2ipa/#mwr) |
 

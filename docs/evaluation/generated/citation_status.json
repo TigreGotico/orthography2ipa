@@ -679,10 +679,10 @@
    "unsourced": 4
   },
   "hi": {
-   "cited": 0,
+   "cited": 182,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 138
+   "unsourced": 2
   },
   "hrx": {
    "cited": 8,
@@ -926,7 +926,7 @@
   },
   "new": {
    "cited": 0,
-   "inferred": 138,
+   "inferred": 184,
    "partial": 0,
    "unsourced": 0
   },
@@ -1466,9 +1466,9 @@
   }
  },
  "totals": {
-  "cited": 1489,
-  "inferred": 852,
+  "cited": 1671,
+  "inferred": 898,
   "partial": 0,
-  "unsourced": 2807
+  "unsourced": 2671
  }
 }
