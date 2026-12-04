@@ -1042,7 +1042,7 @@
    "cited": 4,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 76
+   "unsourced": 80
   },
   "pt-BR": {
    "cited": 58,
@@ -1132,31 +1132,31 @@
    "cited": 0,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 81
+   "unsourced": 85
   },
   "pt-GW": {
    "cited": 0,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 82
+   "unsourced": 86
   },
   "pt-MO": {
    "cited": 0,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 76
+   "unsourced": 80
   },
   "pt-MZ": {
    "cited": 0,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 84
+   "unsourced": 88
   },
   "pt-PT": {
-   "cited": 59,
+   "cited": 60,
    "inferred": 12,
    "partial": 0,
-   "unsourced": 40
+   "unsourced": 43
   },
   "pt-PT-x-acores": {
    "cited": 2,
@@ -1216,7 +1216,7 @@
    "cited": 1,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 6
   },
   "pt-PT-x-medieval": {
    "cited": 0,
@@ -1264,13 +1264,13 @@
    "cited": 0,
    "inferred": 2,
    "partial": 0,
-   "unsourced": 81
+   "unsourced": 85
   },
   "pt-TL": {
    "cited": 2,
    "inferred": 1,
    "partial": 0,
-   "unsourced": 80
+   "unsourced": 84
   },
   "pt-UY": {
    "cited": 2,
@@ -1466,9 +1466,9 @@
   }
  },
  "totals": {
-  "cited": 1489,
+  "cited": 1490,
   "inferred": 852,
   "partial": 0,
-  "unsourced": 2807
+  "unsourced": 2842
  }
 }

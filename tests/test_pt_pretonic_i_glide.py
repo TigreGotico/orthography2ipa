@@ -4,9 +4,13 @@ Mateus & d'Andrade 1998, §1.3: "/i/ and /u/ when unstressed and before a
 vowel, have a reduced duration and intensity, and they can be perceived by the
 speakers as belonging to the same syllable as the following vowel."
 
-The rows are Infopédia (Porto Editora) pt-PT pronunciations, quoted exactly.
-Infopédia writes ⟨r ə (ə) ɡ⟩ where the spec writes ⟨ɾ ɨ ɨ g⟩; the fold maps
-the notation only.
+The first two tables are Infopédia (Porto Editora) pt-PT pronunciations,
+quoted exactly. Infopédia writes ⟨r ə (ə) ɡ⟩ where the spec writes ⟨ɾ ɨ ɨ g⟩;
+the fold maps the notation only. The rows of the gu/qu table come from the
+dataset TigreGotico/infopedia-pt-ipa, a derived copy of Infopédia, at revision
+e8f7acad51983577baa894b589ca564251aa0979. They are not folded: the seven rows
+expect the spec's ⟨ɾ⟩ where the source prints ⟨r⟩ (guiar ˈɡjar, aguiar ɐˈɡjar);
+everything else is as printed.
 """
 import pytest
 
