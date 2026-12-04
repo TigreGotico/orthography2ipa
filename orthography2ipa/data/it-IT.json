@@ -771,7 +771,7 @@
         "battezzo",
         "battezza"
       ],
-      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/QQ, †qq/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo, bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza, pezzo and the ⟨-ezza⟩ nouns are [tːs] (p. 92 '-zz- (non suff.)' and '-zz- /-qq-/: stizza, pezzo, bellezza')."
+      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/QQ, †qq/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo' and '/QQ÷ qq/: bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza is [tːs] (p. 92 '-zz- (non suff.) /-qq-/') and so are pezzo and bellezza (p. 92 '-zz- /-qq-/')."
     },
     {
       "id": "IT_Z_VOICED_WORD_SINGLE",
@@ -787,7 +787,7 @@
         "azoto",
         "ozono"
       ],
-      "notes": "A single ⟨z⟩ between two vowels is [ddz] in azalea, azoto and ozono: DìPIn (Canepari 2026, §3.6 p. 92 '-VzV- (tra V semplici) /-QQ-÷ ≠-Q-/: azalea, azoto, bazar, ozono'; headwords azalea p. 289, azoto p. 289, ozono p. 714. The class is not a rule: DìPIn lists bizantino, nazismo and schizofrenico with both values (p. 92), and in the it/wikipron gold 218 of 259 words with a single intervocalic ⟨z⟩ that is not ⟨-zia -zio -zie⟩ have [dz] in a gold form (84.2 %)."
+      "notes": "A single ⟨z⟩ between two vowels is [ddz] in azalea, azoto and ozono: DìPIn (Canepari 2026, §3.6 p. 92 '-VzV- (tra V semplici) /-QQ-÷ ≠-Q-/: azalea, azoto, bazar, ozono'; headwords azalea p. 289, azoto p. 289, ozono p. 714. The class is not a rule: DìPIn lists bizantino, nazismo and schizofrenico with several values (p. 92), and in the it/wikipron gold 218 of 259 words with a single intervocalic ⟨z⟩ that is not ⟨-zia -zio -zie⟩ have [dz] in a gold form (84.2 %)."
     },
     {
       "id": "IT_Z_VOICED_ZANZARA",
@@ -804,7 +804,7 @@
       "word": [
         "zanzara"
       ],
-      "notes": "The second ⟨z⟩ of zanzara is [dz] after the nasal: zanzara *dzanˈdzara (DìPIn (Canepari 2026, p. 983; §3.6 p. 91 lists zanzara among the voiced initial ⟨z⟩). The other ⟨-nz-⟩ words keep [nts] (p. 92 '-nz- (sost., +) /-nq-/: danza, stanza, scienza')."
+      "notes": "The second ⟨z⟩ of zanzara is [dz] after the nasal: zanzara *dzanˈdzara (DìPIn (Canepari 2026, p. 983; §3.6 p. 91 '/*Q-/: zanzara, zebra'). The other ⟨-nz-⟩ words keep [nts] (p. 92 '-nz- (sost., +) /-nq-/: danza, stanza, scienza')."
     },
     {
       "id": "IT_Z_VOICED_IZZARE",
@@ -1068,7 +1068,7 @@
         "e",
         "o"
       ],
-      "notes": "A stressed ⟨e⟩ in ⟨-enza -enze -enzo⟩ is open [ɛ]: DìPIn (Canepari 2026, §3.2 p. 81 '-enz- (sost., +) /-'Enq-, †e/: partenza, sapienza, Firenze, Enzo, Renzo'. On the it/wikipron gold the rule changes 300 words, and 298 of them have [ɛ] in a gold form (99.3 %). The two others are Brienza and Forenza."
+      "notes": "A stressed ⟨e⟩ in ⟨-enza -enze -enzo⟩ is open [ɛ]: DìPIn (Canepari 2026, §3.2 p. 81 '-enz- (sost., +) /-'Enq-, †e/: partenza, sapienza, Enzo, Renzo'. On the it/wikipron gold the rule changes 300 words, and 298 of them have [ɛ] in a gold form (99.3 %). The two others are Brienza and Forenza."
     },
     {
       "id": "IT_E_OPEN_ENT",
@@ -1133,7 +1133,7 @@
         "zz",
         "v"
       ],
-      "notes": "A stressed ⟨ie⟩ is [jɛ]: DìPIn (Canepari 2026, §3.2 p. 83 '-ie- (con suffissi in /E, †e/ +) /jE/: Daniele, succhiello, azienda, compiendo, niente, sapienza' and '/jE, je/: chiedo, dieci, fiele, piede, pietra, Pietro, tiene'. The source gives [je] for the stems with a close suffix vowel, '/je, †jE/: occhieggio, scimmiesco, ateniese, fischietto, Giulietta, doppiezza, scambievole', so the rule leaves ⟨ie⟩ before ⟨gg sc s tt zz v⟩. On the it/wikipron gold the rule changes 612 words, and 583 of them have [jɛ] in a gold form (95.3 %). The exceptions are loans (audience, briefing), the ⟨ri-⟩ prefix words (rientro, riempio, which the tokenizer reads as ⟨ie⟩), ⟨-iere⟩ words after a palatal (Peschiera, chiacchiera) and a few others."
+      "notes": "A stressed ⟨ie⟩ is [jɛ]: DìPIn (Canepari 2026, §3.2 p. 83 '-ie- (con suffissi in /E, †e/ +) /jE/: Daniele, succhiello, azienda, compiendo, niente, sapienza' and '/jE, je/: chiedo, dieci, piede, pietra, Pietro, tiene'. The source gives [je] for the stems with a close suffix vowel, '/je, †jE/: occhieggio, scimmiesco, ateniese, Giulietta, doppiezza, scambievole', so the rule leaves ⟨ie⟩ before ⟨gg sc s tt zz v⟩. On the it/wikipron gold the rule changes 612 words, and 583 of them have [jɛ] in a gold form (95.3 %). The exceptions are loans (audience, briefing), the ⟨ri-⟩ prefix words (rientro, riempio, which the tokenizer reads as ⟨ie⟩), ⟨-iere⟩ words after a palatal (Peschiera, chiacchiera) and a few others."
     },
     {
       "id": "IT_WO_OPEN",
@@ -1148,7 +1148,7 @@
       "followed_by_grapheme_not": [
         "s"
       ],
-      "notes": "A stressed ⟨uo⟩ is [wɔ]: DìPIn (Canepari 2026, §3.3 p. 87 '-uo- /'wO, †'wo, †u'o/: buono, suono, puoi, tuoi, Liguori'. The ⟨-uoso⟩ words have the hiatus '/-u'o-/ (affettuoso, lussuosa, p. 87) and are left out. On the it/wikipron gold the rule changes 175 words, and 168 of them have [wɔ] in a gold form (96.0 %). The seven others are fuochi, vuote, vuoti and four words that are a hiatus in the gold (muone, museruola, vacuolo, vacuoli)."
+      "notes": "A stressed ⟨uo⟩ is [wɔ]: DìPIn (Canepari 2026, §3.3 p. 87 '-uo- /'wO, †'wo, †u'o/: buono, suono, puoi, tuoi, Liguori'. The ⟨-uoso⟩ words have the hiatus '/-u'o-/ (lussuosa, p. 87) and are left out. On the it/wikipron gold the rule changes 175 words, and 168 of them have [wɔ] in a gold form (96.0 %). The seven others are fuochi, vuote, vuoti and four words that are a hiatus in the gold (muone, museruola, vacuolo, vacuoli)."
     },
     {
       "id": "IT_E_KEEP_FINAL_C",
@@ -1199,7 +1199,7 @@
       "followed_by_grapheme_not": [
         "v"
       ],
-      "notes": "A stressed ⟨e⟩ on the antepenult of a word that ends in a vowel is open [ɛ]: DìPIn (Canepari 2026, §3.2 pp. 82-83 '-e(C)Cic- /-'E-, †e/: strategico, psichedelico, accademico, numerico, scheletrico, eretico' and '-e/àà/ (nella maggior parte delle altre parole terzultimali) /E, †e/: sedano, secolo, pecora, medico, telegrafo, telefono'. The antepenult stress comes from the stress classes of this spec. The source gives the close vowel to ⟨-evol-⟩ ('girevole, servizievole') and to nevica, vedova, vescovo, so the rule leaves a stressed ⟨ev⟩. Words in a list of the same page with a close vowel (domenica, fegato, femmina, sedici, vergine) are word rows. On the it/wikipron gold the rule (with the word list above) changes 684 words, and 663 of them have [ɛ] in a gold form (96.9 %). The exceptions are the names and compounds in ⟨-nica -nico -nici⟩ (Pennica, Sebenico, arcinemico), ombellico, parletico and the verbs in ⟨-ellio⟩."
+      "notes": "A stressed ⟨e⟩ on the antepenult of a word that ends in a vowel is open [ɛ]: DìPIn (Canepari 2026, §3.2 pp. 82-83 '-e(C)Cic- /-'E-, †e/: strategico, psichedelico, accademico, numerico, scheletrico, eretico' and '-e/àà/ (nella maggior parte delle altre parole terzultimali) /E, †e/: sedano, secolo, pecora, medico, telegrafo, telefono'. The antepenult stress comes from the stress classes of this spec. The source gives the close vowel to ⟨-evol-⟩ ('girevole, servizievole') and to vedova and vescovo (p. 83), so the rule leaves a stressed ⟨ev⟩. Words in a list of the same page with a close vowel (domenica, fegato, femmina, sedici, vergine) are word rows. On the it/wikipron gold the rule (with the word list above) changes 684 words, and 663 of them have [ɛ] in a gold form (96.9 %). The exceptions are the names and compounds in ⟨-nica -nico -nici⟩ (Pennica, Sebenico, arcinemico), ombellico, parletico and the verbs in ⟨-ellio⟩."
     },
     {
       "id": "IT_O_OPEN_ANTEPENULT",
@@ -1215,7 +1215,7 @@
       "followed_by": "consonant",
       "followed_by_2": "vowel",
       "followed_by_3": "consonant",
-      "notes": "A stressed ⟨o⟩ on the antepenult of a word that ends in a vowel is open [ɔ]: DìPIn (Canepari 2026, §3.3 pp. 86-87 '-o(C)Cic- /-'O-, †o/: prosodico, catastrofico, psicologico, diabolico, anatomico, metaforico' and '-o/àà/ (nella maggior parte delle altre parole terzultimali) /O, †o/: modulo, modico, ottimo, popolo, occupo, organo, microfono, monologo'. On the it/wikipron gold the rule (with the word list above) changes 795 words, and 791 of them have [ɔ] in a gold form (99.5 %). The four others are anatossico, antipertossico, cotico and scotica; the headwords cotica ˈkotika (p. 424) and lorica loˈrika (p. 614) are word rows."
+      "notes": "A stressed ⟨o⟩ on the antepenult of a word that ends in a vowel is open [ɔ]: DìPIn (Canepari 2026, §3.3 pp. 86-87 '-o(C)Cic- /-'O-, †o/: diabolico, anatomico, metaforico' (p. 86) and '-o/àà/ (nella maggior parte delle altre parole terzultimali) /O, †o/: modulo (p. 86), modico, ottimo, occupo, organo (p. 87)'. On the it/wikipron gold the rule (with the word list above) changes 795 words, and 791 of them have [ɔ] in a gold form (99.5 %). The four others are anatossico, antipertossico, cotico and scotica; the headwords cotica ˈkotika (p. 424) and lorica loˈrika (p. 614) are word rows."
     }
   ],
   "word_exceptions": {
