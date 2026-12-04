@@ -490,8 +490,8 @@ def _wikipedia(spec) -> Optional[str]:
 
 _TIER_MEANS = {
     "research": "a cited description, with stress and a measured gold",
-    "production": "a cited description, measured on a trusted gold of 500 "
-                  "words or more at the benchmark bar",
+    "production": "a cited description, measured on an expert or lexicon "
+                  "gold of 500 words or more at the benchmark bar",
 }
 
 
