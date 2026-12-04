@@ -1,5 +1,9 @@
 # Changelog
 
+## [7.144.12a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.12a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.12a1...7.144.12a2)
+
 ## [7.144.12a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.12a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.11a4...7.144.12a1)
@@ -142,10 +146,6 @@
 ## [7.144.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.143.0a1...7.144.0a1)
-
-**Merged pull requests:**
-
-- feat\(bench\): read the board gold from the pinned Hugging Face datasets [\#2817](https://github.com/TigreGotico/orthography2ipa/pull/2817) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.143.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.143.0a1) (2026-12-01)
 
