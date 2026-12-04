@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Võro is an Uralic language, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `vro` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
+Võro is an Uralic language, written in the Latin script. Glottolog places it in Estonia. The `vro` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -17,11 +17,11 @@ Võro is an Uralic language, written in the Latin script. Glottolog places it in
 |:--|:--|
 | Code | `vro` |
 | ISO 639-3 | [vro](https://iso639-3.sil.org/code/vro), Võro |
-| Glottolog | [voro1243](https://glottolog.org/resource/languoid/id/voro1243), Võro |
+| Glottolog | [sout2679](https://glottolog.org/resource/languoid/id/sout2679), South Estonian |
 | Wikidata | [Q32762](https://www.wikidata.org/wiki/Q32762) |
 | Wikipedia | [Võro language](https://en.wikipedia.org/wiki/V%C3%B5ro_language) |
 | Family | [Uralic](by-family.md#uralic) |
-| Region | [Eurasia](by-region.md#eurasia) |
+| Region | [Eurasia](by-region.md#eurasia) > [Estonia](by-region.md#estonia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
