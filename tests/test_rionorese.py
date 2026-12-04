@@ -63,7 +63,7 @@ class TestRegistryLoad:
         assert len(rionor.positional_graphemes) > 0
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-rionor" in orthography2ipa.available_codes()
+        assert "ast-PT-x-rionor" in orthography2ipa.available_codes(include_stubs=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

@@ -98,7 +98,7 @@ Codes are [BCP 47](https://www.rfc-editor.org/info/bcp47) tags (`pt-BR`, `en-GB`
 | Source | What it gives |
 | :--- | :--- |
 | `orthography2ipa list` | Each language code, and `--family <name>` filters by any step of the family path |
-| `orthography2ipa.available_codes()` | The language codes as a sorted list |
+| `orthography2ipa.available_codes()` | The codes of the languages with cited rules, as a sorted list. `include_stubs=True` adds the stub specs |
 | `orthography2ipa.available_families()` | The codes grouped by family path |
 | The [explorer](#browsing-the-specs-in-the-explorer) | One browsable page for each spec |
 | [languages/index.md](../languages/index.md) | The languages that have a page of notes of their own |

@@ -21,7 +21,7 @@ from orthography2ipa.types import LanguageSpec, AncestorRole
 
 def _all_specs():
     """Yield (code, LanguageSpec) for every registered language."""
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             yield code, get(code)
         except (KeyError, ModuleNotFoundError, ImportError):
@@ -45,7 +45,7 @@ def _is_empty_stub(code):
 
 def _all_codes(exclude_proto=False):
     """Return all registered codes."""
-    codes = available_codes()
+    codes = available_codes(include_stubs=True)
     if exclude_proto:
         # TODO - add script+graphemes where available
         codes = [c for c in codes if c not in [

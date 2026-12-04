@@ -70,8 +70,8 @@ def test_clade_is_never_a_data_base(code):
 
 
 def test_clades_are_not_listed_as_languages():
-    assert not set(available_codes()) & set(CLADES)
-    assert set(CLADES) <= set(available_codes(include_clades=True))
+    assert not set(available_codes(include_stubs=True)) & set(CLADES)
+    assert set(CLADES) <= set(available_codes(include_clades=True, include_stubs=True))
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -133,7 +133,7 @@ def test_explicit_family_overrides_the_derived_path():
 
 
 def test_every_language_has_a_family():
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         assert get(code).family, f"{code}: no family"
 
 
@@ -174,6 +174,6 @@ def test_clade_parent_does_not_break_rule_inheritance():
 
 
 def test_ancestry_graph_is_acyclic_through_clades():
-    for code in available_codes(include_clades=True):
+    for code in available_codes(include_clades=True, include_stubs=True):
         chain = ancestry_chain(code)
         assert len(chain) == len(set(chain)), f"{code}: cyclic chain {chain}"

@@ -46,7 +46,7 @@ class TestGuadramilRegistry:
         assert guadramil.inherits == "ast-PT-x-medieval"
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-guadrami" in orthography2ipa.available_codes()
+        assert "ast-PT-x-guadrami" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_rionor_listed_as_ancestor(self, guadramil):
         """Rionorese is in the ancestor list as sister-dialect adstrate."""
@@ -175,7 +175,7 @@ class TestBarrancosRegistry:
         assert barrancos.family == "Mixed Language"
 
     def test_in_available_codes(self):
-        assert "ext-PT-x-barranco" in orthography2ipa.available_codes()
+        assert "ext-PT-x-barranco" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_has_graphemes(self, barrancos):
         assert len(barrancos.graphemes) > 0
