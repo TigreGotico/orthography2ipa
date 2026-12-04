@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Cache the loom host
         id: host
@@ -54,6 +56,7 @@ jobs:
           repository: loom-ai-org/loom.cpp
           ref: ${{ env.LOOM_SHA }}
           path: loom.cpp
+          persist-credentials: false
 
       - name: Build the loom host
         if: steps.host.outputs.cache-hit != 'true'

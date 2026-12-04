@@ -106,6 +106,10 @@ def failures(result: dict) -> list:
     """One line for each rule that *result* breaks; empty when the run passes."""
     out = []
     v = result["vectors"]
+    if v["cases"] == 0:
+        out.append("vectors: no case ran")
+    if v["error_cases"] == 0:
+        out.append("vectors: no error case ran")
     if v["returned"] != v["cases"]:
         out.append(f"vectors: {v['cases']} cases in, {v['returned']} outputs out")
     if v["identical"] != v["cases"]:
@@ -113,6 +117,8 @@ def failures(result: dict) -> list:
     if v["error_cases_refused"] != v["error_cases"]:
         out.append(f"vectors: {v['error_cases'] - v['error_cases_refused']} of {v['error_cases']} error cases not refused")
     g = result.get("gold")
+    if g and g["sentences"] == 0:
+        out.append("gold: no sentence ran")
     if g and g["returned"] != g["sentences"]:
         out.append(f"gold: {g['sentences']} sentences in, {g['returned']} outputs out")
     if g and g["identical"] != g["sentences"]:
@@ -127,11 +133,16 @@ def main() -> None:
     ap.add_argument("--out", default="benchmarks/loom_parity.json")
     ap.add_argument("--skip-gold", action="store_true", help="run the conformance vectors only")
     args = ap.parse_args()
-    with tempfile.TemporaryDirectory() as tmp:
-        result = {"orthography2ipa": o2i.__version__, "loom_commit": args.loom_commit,
-                  "vectors": vectors(args.host, tmp)}
-        if not args.skip_gold:
-            result["gold"] = gold(args.host, tmp)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = {"orthography2ipa": o2i.__version__, "loom_commit": args.loom_commit,
+                      "vectors": vectors(args.host, tmp)}
+            if not args.skip_gold:
+                result["gold"] = gold(args.host, tmp)
+    except (OSError, RuntimeError) as error:
+        # The host is missing, or it stopped on a text that is not an error case.
+        print("FAIL", error, file=sys.stderr)
+        sys.exit(1)
     Path(args.out).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result))
     v = result["vectors"]
