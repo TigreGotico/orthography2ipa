@@ -236,8 +236,8 @@ Compute the coverage from the data. A printed figure goes stale as specs are add
 ```python
 from linguatag import catalog_ids
 
-codes = orthography2ipa.available_codes()                                        # languages
-clades = set(orthography2ipa.available_codes(include_clades=True)) - set(codes)  # clade nodes
+codes = orthography2ipa.available_codes(include_stubs=True)                      # languages
+clades = set(orthography2ipa.available_codes(include_stubs=True, include_clades=True)) - set(codes)  # clade nodes
 with_code = [c for c in codes if catalog_ids(c).get("glottolog_code")]          # languages with a Glottolog code
 families = orthography2ipa.available_families()                                  # codes grouped by family path
 

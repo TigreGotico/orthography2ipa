@@ -206,7 +206,9 @@ class Interpreter:
             self._noncohering = self.stress.get("noncohering")
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
-        self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs"))
+        self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
+        self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs")
+                               or self._hiatus_endings)
         self._semivowels = dict(self.syll.get("semivowels", ()))
         self._vowel_letters = frozenset(self.syll.get("vowel_letters", ())) or None
         self._onsets = self.syll.get("onsets")
@@ -573,7 +575,7 @@ class Interpreter:
 
     def _backoff(self, text: str, pos: int, gkey: str, tokens: List[Token]) -> str:
         n = len(text)
-        if self._hiatus_on and len(gkey) > 1 and self._c(gkey[0], "orth_vowel"):
+        if self._hiatus_on and len(gkey) > 1 and (self._hiatus_endings or self._c(gkey[0], "orth_vowel")):
             gkey = self._hiatus_prefix(text, pos, gkey)
         e = self._key_index[gkey]
         if self._e(e, "prevocalic_backoff") and pos + len(gkey) < n and self._c(text[pos + len(gkey)], "orth_vowel"):
@@ -618,6 +620,9 @@ class Interpreter:
         for cut in range(1, len(gkey)):
             if pos - start + cut in hiatus and gkey[:cut] in self._trie_keys:
                 return gkey[:cut]
+        if (self._hiatus_endings and pos - start + len(gkey) == self._ending_cut(self.lower(word))
+                and self._c(gkey[-1], "orth_vowel") and gkey[:-1] in self._trie_keys):
+            return gkey[:-1]
         return gkey
 
     def grapheme_tokens(self, word: str) -> List[Token]:
@@ -1563,6 +1568,13 @@ class Interpreter:
             return False
         return len(units) == 1 or tuple(self.lower(u) for u in units) in self._onset_table
 
+    def _ending_cut(self, low: str) -> int:
+        """The index of the last letter of *low* when a ``hiatus_endings`` entry ends it after a vowel letter, else -1."""
+        k = len(low) - 1
+        if k >= 1 and self._c(low[k - 1], "orth_vowel") and low.endswith(self._hiatus_endings):
+            return k
+        return -1
+
     def hiatus_positions(self, word: str) -> FrozenSet[int]:
         if self.stress is None:
             return frozenset()
@@ -1590,6 +1602,10 @@ class Interpreter:
                     k = len(lowered) - len(diphthong) - len(final)
                     if k >= 1 and lowered.endswith(diphthong + final) and self._c(lowered[k - 1], "orth_vowel"):
                         found.append(k)
+        k = self._ending_cut(lowered)
+        if k > 0:
+            found.append(k)
+            atonic.append(k)
         if not found:
             return frozenset()
         sylls = self._bundled(word, frozenset(found))
@@ -1886,6 +1902,7 @@ class Interpreter:
         diphthongs = {self.lower(d) for d in self.stress["mark_diphthongs"]}
         silent = set(self.stress["silent_units"])
         contacts: Dict[int, str] = {}
+        ending_hiatus = self._hiatus_endings and self._ending_cut(self.lower("".join(syllables))) > 0
         for i in range(1, len(syllables)):
             before, after = syllables[i - 1], syllables[i]
             if not before or not self._c(before[-1], "basic_vowel"):
@@ -1897,7 +1914,7 @@ class Interpreter:
                 continue
             if j and not all(g in silent for g in self._contact_units(self.casefold(after[:j]))):
                 continue
-            if self.lower(before[-1] + after[j]) not in diphthongs:
+            if (ending_hiatus and i == len(syllables) - 1) or self.lower(before[-1] + after[j]) not in diphthongs:
                 contacts[i] = "hiatus"
             elif j:
                 contacts[i] = "merge"

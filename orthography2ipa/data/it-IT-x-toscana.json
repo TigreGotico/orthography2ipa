@@ -4,6 +4,15 @@
   "script": "Latin",
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
+  "word_exceptions": {
+    "anestesia": "anesteˈsia",
+    "diagnosi": "diˈaɲɲosi",
+    "dialisi": "diˈalisi",
+    "analisi": "aˈnalisi",
+    "paralisi": "paˈralisi",
+    "prognosi": "ˈprɔɲɲosi",
+    "genesi": "ˈdʒɛnesi"
+  },
   "positional_graphemes": {
     "s": {
       "default": [

@@ -478,6 +478,7 @@ class StressRulesModel(_Strict):
     marked_vowel_is_nucleus: bool = False
     closed_hiatus: Optional[ClosedHiatusModel] = None
     final_diphthongs: Optional[FinalDiphthongsModel] = None
+    hiatus_endings: Optional[List[str]] = None
     tonic_after_diphthong: Optional[List[str]] = None
     vowel_letters: Optional[List[str]] = None
     quantity_sensitive: bool = False
@@ -512,7 +513,7 @@ class StressRulesModel(_Strict):
     @field_validator("final_stress_endings", "penult_stress_endings",
                      "antepenult_stress_endings", "unstressed_prefixes", "schwa_rimes",
                      "marked_vowels", "cliticless_words", "noncohering_suffixes",
-                     "noncohering_exceptions")
+                     "noncohering_exceptions", "hiatus_endings")
     @classmethod
     def _non_empty_entries(cls, v: Optional[List[str]]) -> Optional[List[str]]:
         if v is not None and any(not entry for entry in v):

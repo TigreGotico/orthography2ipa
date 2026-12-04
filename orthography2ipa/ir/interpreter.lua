@@ -320,7 +320,7 @@ local LAYOUT = Ob{
                 written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
                 seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET, closed_next = Ob{letters = SSET, vowels = SSET}},
-                foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
+                foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}, hiatus_endings = Lt(S_)},
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
@@ -746,7 +746,8 @@ function M.new(doc, donors)
       for _, t in ipairs(onsets.table) do self._mark_table[concat(t, "\1")] = true end
     end
   end
-  self._hiatus_on = T(self.syll.closed_hiatus) or T(self.syll.final_diphthongs)
+  self._hiatus_endings = self.syll.hiatus_endings or {}
+  self._hiatus_on = T(self.syll.closed_hiatus) or T(self.syll.final_diphthongs) or #self._hiatus_endings > 0
   self._semivowels = {}
   for _, p in ipairs(self.syll.semivowels or {}) do -- the role is a data string: read it as ASCII
     self._semivowels[p[1]] = schar(unpack(to_cps(p[2])))
@@ -1177,7 +1178,7 @@ end
 
 function P:_backoff(text, pos, gkey, tokens)
   local n = slen(text)
-  if self._hiatus_on and slen(gkey) > 1 and self:_c(at(gkey, 0), "orth_vowel") then
+  if self._hiatus_on and slen(gkey) > 1 and (#self._hiatus_endings > 0 or self:_c(at(gkey, 0), "orth_vowel")) then
     gkey = self:_hiatus_prefix(text, pos, gkey)
   end
   local e = self._key_index[gkey]
@@ -1231,6 +1232,10 @@ function P:_hiatus_prefix(text, pos, gkey)
   end
   for cut = 1, slen(gkey) - 1 do
     if hiatus[pos - start + cut] and self._trie_keys[sl(gkey, 0, cut)] then return sl(gkey, 0, cut) end
+  end
+  if #self._hiatus_endings > 0 and pos - start + slen(gkey) == self:_ending_cut(self:lower(word))
+      and self:_c(at(gkey, -1), "orth_vowel") and self._trie_keys[sl(gkey, 0, slen(gkey) - 1)] then
+    return sl(gkey, 0, slen(gkey) - 1)
   end
   return gkey
 end
@@ -2489,6 +2494,16 @@ function P:_licit_written_onset(run)
   return self._onset_table[concat(low, "\1")] == true
 end
 
+function P:_ending_cut(low)
+  local k = slen(low) - 1
+  if k >= 1 and self:_c(at(low, k - 1), "orth_vowel") then
+    for _, ending in ipairs(self._hiatus_endings) do
+      if endswith(low, ending) then return k end
+    end
+  end
+  return -1
+end
+
 function P:hiatus_positions(word)
   if self.stress == nil then return {} end
   local found = {}
@@ -2533,6 +2548,11 @@ function P:hiatus_positions(word)
         end
       end
     end
+  end
+  local cut = self:_ending_cut(lowered)
+  if cut > 0 then
+    found[#found + 1] = cut
+    atonic[cut] = true
   end
   if #found == 0 then return {} end
   local set = {}
@@ -2849,6 +2869,7 @@ function P:_vowel_contacts(syllables)
   for _, d in ipairs(self.stress.mark_diphthongs) do diphthongs[self:lower(d)] = true end
   local silent = setof(self.stress.silent_units)
   local contacts = {}
+  local ending_hiatus = #self._hiatus_endings > 0 and self:_ending_cut(self:lower(concat(syllables))) > 0
   for i = 1, #syllables - 1 do
     local before, after = syllables[i], syllables[i + 1]
     if before ~= "" and self:_c(at(before, -1), "basic_vowel") then
@@ -2862,7 +2883,7 @@ function P:_vowel_contacts(syllables)
           end
         end
         if ok then
-          if not diphthongs[self:lower(at(before, -1) .. at(after, j))] then
+          if (ending_hiatus and i == #syllables - 1) or not diphthongs[self:lower(at(before, -1) .. at(after, j))] then
             contacts[i] = "hiatus"
           elseif j > 0 then
             contacts[i] = "merge"

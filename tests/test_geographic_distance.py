@@ -34,7 +34,7 @@ def test_absent_location_is_none_not_zero():
     not masquerade as proximity."""
     pt = o2i.get("pt-PT")
     unlocated = next(
-        (o2i.get(c) for c in o2i.available_codes() if o2i.get(c).location is None),
+        (o2i.get(c) for c in o2i.available_codes(include_stubs=True) if o2i.get(c).location is None),
         None)
     assert unlocated is not None, "expected at least one spec with no location"
     assert geographic_distance(pt, unlocated) is None
@@ -49,7 +49,7 @@ def test_normalisation_is_bounded():
 def test_locations_are_sourced_never_invented():
     """Every location says where it came from. A point with no provenance is a
     guess, and a guessed coordinate silently corrupts every comparison."""
-    located = [o2i.get(c) for c in o2i.available_codes()
+    located = [o2i.get(c) for c in o2i.available_codes(include_stubs=True)
                if o2i.get(c).location is not None]
     assert located, "expected some specs to carry a location"
     for spec in located:

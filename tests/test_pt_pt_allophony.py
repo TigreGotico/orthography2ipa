@@ -312,7 +312,7 @@ def test_ss_stays_apical_where_the_lect_declares_it(lang):
 
 # ─── a broken vowel is two segments ────────────────────────────────────
 
-_PT_LECTS = sorted(code for code in available_codes() if code.startswith("pt-"))
+_PT_LECTS = sorted(code for code in available_codes(include_stubs=True) if code.startswith("pt-"))
 
 
 @pytest.mark.parametrize("lang", _PT_LECTS)
