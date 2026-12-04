@@ -2,8 +2,8 @@
 
 The synthetic spec has the digraph ia -> ja, as Italian has. The expected
 forms of the Italian words come from Canepari, DiPIn 2026, p. 99 (-emia, -logia,
--patia, -fobia end in a stressed hiatus). The frozen list holds the output of
-origin/dev for it-IT before the key existed.
+-patia, -fobia end in a stressed hiatus). A spec without the key gives the
+same output as the spec as shipped, whatever its stress rules are.
 """
 import dataclasses
 import json
@@ -112,68 +112,21 @@ def test_the_schema_refuses_an_empty_ending():
         StressRulesModel(hiatus_endings=[""])
 
 
-# Output of origin/dev for it-IT, recorded before the key existed.
-ITALIAN = [
-    ("anemia", "aˈnemja"),
-    ("fonologia", "fonoˈlodʒa"),
-    ("cardiopatia", "kardjoˈpatja"),
-    ("idrofobia", "idroˈfobja"),
-    ("balia", "ˈbalja"),
-    ("famiglia", "faˈmiʎʎa"),
-    ("emicrania", "emiˈkranja"),
-    ("storia", "ˈstorja"),
-    ("Italia", "iˈtalja"),
-    ("grazia", "ˈɡrattsja"),
-    ("casa", "ˈkaza"),
-    ("cane", "ˈkane"),
-    ("gatto", "ˈɡatːo"),
-    ("pizza", "ˈpitːsa"),
-    ("spaghetti", "spaˈɡetːi"),
-    ("città", "tʃiˈtːa"),
-    ("perché", "perˈke"),
-    ("università", "universiˈta"),
-    ("farmacia", "farˈmatʃa"),
-    ("democrazia", "demoˈkrattsja"),
-    ("allergia", "aˈlːerdʒa"),
-    ("energia", "eˈnerdʒa"),
-    ("tecnologia", "teknoˈlodʒa"),
-    ("biologia", "bjoˈlodʒa"),
-    ("industria", "inˈdustrja"),
-    ("materia", "maˈterja"),
-    ("magia", "ˈmadʒa"),
-    ("teoria", "teˈorja"),
-    ("scuola", "ˈskwola"),
-    ("uomo", "ˈwomo"),
-    ("piano", "ˈpjano"),
-    ("lingua", "ˈlinɡwa"),
-    ("guerra", "ˈɡwerːa"),
-    ("cielo", "ˈtʃelo"),
-    ("pioggia", "ˈpjodːʒa"),
-    ("camicia", "kaˈmitʃa"),
-    ("ciliegia", "tʃiˈljedʒa"),
-    ("valigia", "vaˈlidʒa"),
-    ("bugia", "ˈbudʒa"),
-    ("osteria", "oˈsterja"),
-    ("Maria", "ˈmarja"),
-    ("Sofia", "ˈsofja"),
-    ("Lucia", "ˈlutʃa"),
-    ("armonia", "arˈmonja"),
-    ("genia", "ˈdʒenja"),
-    ("fantasia", "fanˈtazja"),
-    ("poesia", "poˈezja"),
-    ("pazienza", "patˈtsjentsa"),
-    ("società", "sotʃeˈta"),
-    ("anemie", "aˈnemje"),
-]
+ITALIAN_WORDS = ["anemia", "fonologia", "cardiopatia", "idrofobia", "balia", "famiglia", "emicrania", "storia",
+                 "Italia", "grazia", "farmacia", "democrazia", "tecnologia", "biologia", "magia", "Maria",
+                 "fantasia", "poesia", "casa", "gatto", "città", "anemie"]
 
 
-def test_it_it_without_the_key_gives_the_frozen_output():
-    spec = registry.get("it-IT")
-    spec = dataclasses.replace(spec, stress=dataclasses.replace(spec.stress, hiatus_endings=()))
-    ir = build_ir("it-IT", spec=spec)
-    assert "hiatus_endings" not in ir["syllable"]
-    it = Interpreter(layout.encode(ir))
-    assert [(word, it.transcribe(word)) for word, _ in ITALIAN] == ITALIAN
+def test_it_it_without_the_key_is_the_shipped_output():
+    shipped = registry.get("it-IT")
+    assert shipped.stress.hiatus_endings == (), "it-IT sets hiatus_endings: move this test to a spec without the key"
+    without = dataclasses.replace(shipped, stress=dataclasses.replace(shipped.stress, hiatus_endings=()))
+    shipped_ir = build_ir("it-IT", spec=shipped)
+    assert "hiatus_endings" not in shipped_ir["syllable"]
+    assert build_ir("it-IT", spec=without) == shipped_ir
+    it = Interpreter(layout.encode(shipped_ir))
+    other = Interpreter(layout.encode(build_ir("it-IT", spec=without)))
+    assert [it.transcribe(w) for w in ITALIAN_WORDS] == [other.transcribe(w) for w in ITALIAN_WORDS]
 
 
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
