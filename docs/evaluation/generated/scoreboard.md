@@ -101,8 +101,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | apc-JO | gold20_arabic | 20 | 0.0995‡ | - | - | - | - | - | - | [0.0798, 0.1192] | 0.0500 | research | llm-corrected |
 | apc-JO | primary_sources | 13† | 0.2179‡ | - | - | 0.1833 | 0.1833 | 0.3077 | 0.3077 | n too small | 0.3077 | research | expert-human |
 | apc-JO | wikipron | 2513 | 0.3443 | - | - | 0.3110 | 0.3001 | 0.0871 | 0.0935 | [0.3375, 0.3512] | 0.0569 | research | crowd-scraped |
-| apc-LB | arabic_tts | 20 | 0.1028‡ | - | - | - | - | - | - | [0.0799, 0.1260] | 0.0500 | research | llm-corrected |
-| apc-LB | gold20_arabic | 20 | 0.1062‡ | - | - | - | - | - | - | [0.0794, 0.1338] | 0.0500 | research | llm-corrected |
+| apc-LB | arabic_tts | 20 | 0.1045‡ | - | - | - | - | - | - | [0.0828, 0.1267] | 0.0500 | research | llm-corrected |
+| apc-LB | gold20_arabic | 20 | 0.1079‡ | - | - | - | - | - | - | [0.0814, 0.1343] | 0.0500 | research | llm-corrected |
 | apc-PS | arabic_tts | 20 | 0.1094‡ | - | - | - | - | - | - | [0.0900, 0.1277] | 0.0000 | research | llm-corrected |
 | apc-PS | gold20_arabic | 20 | 0.1106‡ | - | - | - | - | - | - | [0.0909, 0.1297] | 0.0000 | research | llm-corrected |
 | apc-PS | primary_sources | 4† | 0.1667‡ | - | - | 0.1000 | 0.1000 | 0.7500 | 0.7500 | n too small | 0.2500 | research | expert-human |

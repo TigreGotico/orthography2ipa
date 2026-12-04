@@ -49,10 +49,10 @@
    "unsourced": 1
   },
   "afb": {
-   "cited": 2,
+   "cited": 3,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 2
+   "unsourced": 1
   },
   "aoa": {
    "cited": 0,
@@ -67,10 +67,10 @@
    "unsourced": 0
   },
   "apc-LB": {
-   "cited": 3,
+   "cited": 8,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 6
+   "unsourced": 3
   },
   "apd-SD": {
    "cited": 0,
@@ -1466,9 +1466,9 @@
   }
  },
  "totals": {
-  "cited": 1489,
+  "cited": 1495,
   "inferred": 852,
   "partial": 0,
-  "unsourced": 2807
+  "unsourced": 2803
  }
 }
