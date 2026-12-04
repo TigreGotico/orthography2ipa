@@ -80,7 +80,7 @@
   },
   "ar": {
    "cited": 11,
-   "inferred": 0,
+   "inferred": 1,
    "partial": 0,
    "unsourced": 14
   },
@@ -112,7 +112,7 @@
    "cited": 0,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 4
   },
   "ar-x-mashriqi": {
    "cited": 0,
@@ -868,7 +868,7 @@
    "cited": 0,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 15
+   "unsourced": 16
   },
   "mwl": {
    "cited": 25,
@@ -1467,8 +1467,8 @@
  },
  "totals": {
   "cited": 1489,
-  "inferred": 852,
+  "inferred": 853,
   "partial": 0,
-  "unsourced": 2807
+  "unsourced": 2809
  }
 }
