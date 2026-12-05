@@ -3,13 +3,8 @@ on:
   pull_request_target:
     types: [ opened, edited ]
 name: conventional-release-labels
-# One group per head commit, and no cancellation. A cancelled run leaves a
-# cancelled check on the head, and the merge tool refuses such a head. An edit
-# of the title or body after the open event reaches the same head, so the run
-# of the open event must finish.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha }}
-  cancel-in-progress: false
+# No concurrency group: a replaced or cancelled run leaves a cancelled check
+# on the head, and the merge tool refuses such a head. The job is idempotent.
 
 jobs:
   label:
