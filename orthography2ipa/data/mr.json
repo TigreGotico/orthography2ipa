@@ -2855,7 +2855,7 @@
       "notes": "Anusvara before a palatal surfaces as the coronal nasal [n] rather than assimilating to [ɲ]: the Marathi gold writes अंजीर [ənd͡ʑiɾ], and across 4872 words [ɲ] occurs once against 962 [n]. See MR_ANUSVARA_VELAR. Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. The grammar gives the nasal of the same class (the palatal nasal) as the organic sound; the spec outputs the coronal [n], a value the source does not state. §14(1), p. 7, says that the letters ङ and ञ «are never used in Marathi», and §14(2) says that च ज are usually ts, dz; these make a non-palatal nasal plausible, but the grammar does not state it.",
       "source_id": "navalkar1894",
       "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18; §14(1)-(2), p. 7",
-      "citation_status": "partial"
+      "citation_status": "unsourced"
     },
     {
       "id": "MR_ANUSVARA_RETROFLEX",
