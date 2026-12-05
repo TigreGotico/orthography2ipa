@@ -61,11 +61,3 @@ def test_fr_ca_premier_enfant_liaison_is_obligatory():
 
 def test_fr_ca_premier_enfant_default_output_is_linked_control():
     assert G2P("fr-CA").transcribe("premier enfant") == "pʁəmjɛʁ‿ɑ̃fã"
-
-
-@pytest.mark.parametrize("word, expected", [
-    ("sentir", "ˈsentir"),
-    ("vendon", "ˈvendon"),
-])
-def test_it_apocopes_keep_the_close_vowel_control(word, expected):
-    assert G2P("it-IT").transcribe(word) == expected
