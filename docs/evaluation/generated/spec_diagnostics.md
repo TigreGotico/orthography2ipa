@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: the gold characters each spec cannot map, the inheritance that crosses a family line, and the specs whose tables match another language
-source: `scripts/spec_diagnostics.py`, the specs in `orthography2ipa/data/`, the gold cache in `.benchmark_cache/`
+source: `scripts/spec_diagnostics.py`, the specs in `orthography2ipa/data/`, the gold cache (`docs/evaluation/benchmarks.md`, section Gold cache)
 generated: yes, by `scripts/spec_diagnostics.py`. Edit the generator, not the page
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_spec_diagnostics.py`
 see: `docs/guide/known_limitations.md`, `docs/evaluation/gold_defects.md`

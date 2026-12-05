@@ -14,7 +14,7 @@ gold set (order 100 entries) can be dominated by exactly that.
 
 This script does not touch any spec or any board file. It reads the
 already-scored rows in benchmarks/results.json, reloads each row's gold
-from the on-disk ``.benchmark_cache`` (never fetching new data — a cache
+from the on-disk gold cache (never fetching new data — a cache
 miss makes the row unmeasurable and it is skipped, reported separately),
 splits the gold into a "trivial" and a "real-word" subset per the
 definition below, and scores each subset with the harness's own
