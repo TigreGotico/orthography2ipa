@@ -121,11 +121,11 @@
       "id": "tlfi",
       "author": "ATILF (CNRS and Université de Lorraine)",
       "year": 2026,
-      "title": "Trésor de la langue française informatisé (TLFi), entries six, section Prononciation et orthographe",
+      "title": "Trésor de la langue française informatisé (TLFi), entries six and dix, section Prononciation et orthographe",
       "publisher": "CNRTL, online edition",
       "url": "https://www.cnrtl.fr/definition/",
       "pages": null,
-      "notes": "READ (saved entry page). Standard French: six [sis] in final position, [si] before a consonant (six francs [sifʀɑ̃]), [siz] before a vowel (six enfants [sizɑ̃fɑ̃]). It gives no Belgian form."
+      "notes": "READ (saved entry page). Standard French: six [sis] in final position, [si] before a consonant (six francs [sifʀɑ̃]), [siz] before a vowel (six enfants [sizɑ̃fɑ̃]). It gives no Belgian form. dix: [diz-] before a vowel, [di] before a consonant or aspirated h (dix galettes [digalεt])."
     }
   ],
   "ancestors": [
@@ -267,9 +267,9 @@
       "right_context": "^(?!(?:ʒɑ̃vje|fevʁi?je|maʁs|me|sɛptɑ̃bʁ|nɔvɑ̃bʁ|desɑ̃bʁ|ʒɥ(?:ɛ̃|ijɛ)|sɛt|də|dy|de|puʁ|paʁ|syʁ|kɔ̃tʁ|ʃe|pɑ̃dɑ̃|səlɔ̃|dəvɑ̃|deʁjɛʁ|dɛʁjɛʁ|dəpɥi|paʁmi|dyʁɑ̃|malɡʁe|mwɛ̃|plys?|lə|la|le|sə|se|te|mɛ|ni|dɔ̃k|nu|vu|ʒə|kə|ki|nə|ʒwijɛ|dəpwi)$)[pbtdkɡfvszʃʒmnɲlʁ]",
       "transform": "\\1",
       "obligatory": true,
-      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒwijɛ], [dəpwi] (juillet and depuis with the Belgian [w] of FR_BE_UI_W), so le huit juillet keeps [wit]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six and dix then have no final consonant. TLFi six, for standard French: «[sis], [si] devant un mot commençant par une cons.: six francs [sifʀɑ̃]; [siz] devant une voy.: six enfants [sizɑ̃fɑ̃]; [sis] en finale». It gives no Belgian form, and the list of words before which this rule keeps the consonant is not in the entry.",
+      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒwijɛ], [dəpwi] (juillet and depuis with the Belgian [w] of FR_BE_UI_W), so le huit juillet keeps [wit]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six and dix then have no final consonant. TLFi six, for standard French: «[sis], [si] devant un mot commençant par une cons.: six francs [sifʀɑ̃]; [siz] devant une voy.: six enfants [sizɑ̃fɑ̃]; [sis] en finale». TLFi dix: «[di] devant consonne et devant h aspiré; ex. : dix galettes [digalεt]». It gives no Belgian form, and the list of words before which this rule keeps the consonant is not in the entries.",
       "source_id": "tlfi",
-      "locator": "entries SIX, Prononciation et orthographe",
+      "locator": "entries SIX and DIX, Prononciation et orthographe",
       "citation_status": "partial"
     },
     {

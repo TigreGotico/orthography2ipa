@@ -1723,9 +1723,10 @@
       ],
       "surface": "ɑ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written an and lists roman, amant, camp.",
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written an and lists roman, amant, camp. Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
       "source_id": "martinon1913",
-      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)"
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_ə",
@@ -1758,9 +1759,10 @@
       ],
       "surface": "ɔ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written on and lists chiffon, profond, nom.",
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written on and lists chiffon, profond, nom. Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
       "source_id": "martinon1913",
-      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)"
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_y",
@@ -2099,7 +2101,7 @@
         "ai"
       ],
       "followed_by": "word_boundary",
-      "notes": "Word-final ⟨ai⟩ with nothing following is close-mid /e/ (⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke]), against open-mid /ɛ/ whenever a consonant letter follows it (⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ]) — the loi de position stated for the last syllable of the word (Walker 2001; Fouché 1959). The saved sources support the closed vowel for part of the word list only. TLFi quai gives [ke] and [kε] and quotes Straka (1981: 210): «Dans un nombre très limité de substantifs et adjectifs: geai, quai, gai (...) la finale -ai est considérée depuis le xvie siècle par la quasi-totalité des grammairiens (...) comme un [e] fermé». The entries give geai [ʒε] and vrai [vʀε]. Martinon 1913, p. 79 (page image read): «Ai final, sans consonne, était jadis fermé comme é. Il ne l’est plus guère aujourd’hui que dans j’ai», and «A Paris, on continue à fermer la finale dans geai, gai (avec gaie, gaiement, gaieté) et quai, au pluriel comme au singulier ; mais cela n’est point indispensable : cela devient même dialectal». P. 80 calls mai said mé «aussi incorrect que vrai prononcé vré». So the sources speak against [vʁe] for vrai and make [e] for geai, gai and quai optional or dialectal; only j’ai [ʒe] agrees. The names Walker 2001 and Fouché 1959 in the first sentence of this note were not read for this rule.",
+      "notes": "Word-final ⟨ai⟩ with nothing following is close-mid /e/ (⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke]), against open-mid /ɛ/ whenever a consonant letter follows it (⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ]) — the loi de position stated for the last syllable of the word (Walker 2001; Fouché 1959). The saved sources support the closed vowel for part of the word list only. TLFi quai gives [ke] and [kε] and quotes Straka (1981: 210): «Dans un nombre très limité de substantifs et adjectifs: geai, quai, gai (...) la finale -ai est considérée depuis le xvie siècle par la quasi-totalité des grammairiens (...) comme un [e] fermé». The entries give geai [ʒε] and vrai [vʀε]. Martinon 1913, p. 79 (page image read): «Ai final, sans consonne, était jadis fermé comme é. Il ne l’est plus guère aujourd’hui que dans j’ai», and «A Paris, on continue à fermer la finale dans geai, gai (avec gaie, gaiement, gaieté) et quai, au pluriel comme au singulier ; mais cela n’est point indispensable : cela devient même dialectal». P. 80 calls mai said mé «aussi incorrect que vrai prononcé vré». CONTRADICTS: TLFi gives vrai [vʀε], and Martinon p. 80 calls vrai said vré incorrect; the rule gives vrai [vʁe] and mai [me]. The sources also make [e] for geai, gai and quai optional or dialectal; only j’ai [ʒe] agrees. The names Walker 2001 and Fouché 1959 in the first sentence of this note were not read for this rule.",
       "source_id": "tlfi",
       "locator": "entry QUAI, Prononciation et orthographe; entries VRAI and GEAI, same section; Martinon 1913, pp. 79-80",
       "citation_status": "partial"
