@@ -6137,6 +6137,22 @@
   },
   {
     "lang": "it-IT",
+    "dataset": "clips_it",
+    "n": 1000,
+    "per": 0.0302,
+    "per_ci_low": 0.0264,
+    "per_ci_high": 0.0344,
+    "stress_acc": 0.837,
+    "n_stress": 1000,
+    "exact_match": 0.763,
+    "quality_tier": "research",
+    "provenance": "lexicon-unverified",
+    "gating": true,
+    "harness_version": "1.2",
+    "limit": 1000
+  },
+  {
+    "lang": "it-IT",
     "dataset": "ipa_childes",
     "n": 1000,
     "per": 0.2411,

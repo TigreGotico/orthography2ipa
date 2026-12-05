@@ -1,6 +1,6 @@
 {
- "o2i_version": "7.146.0a1",
- "o2i_git_sha": "1d4a61aec96c149d0128078d0d1407938935b881",
+ "o2i_version": "7.148.0a1",
+ "o2i_git_sha": "a345c6cdbdbc1c77213eef876ee4b445e219e6e6",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -4906,13 +4906,26 @@
    "folds": []
   },
   {
+   "dataset": "clips_it",
+   "lang": "it-IT",
+   "gold_source": "CLIPS Italian lexicon, phonetic layer (ILC-CNR), published as TigreGotico/clips-italian-lexicon-ipa",
+   "gold_provenance": "Imported by automatic matching from the DMI lexicon; SAMPA converted from the DMI codes by routine; 648 homograph forms post-edited by hand; the method of the DMI transcriptions is not documented in the sources read. The score measures agreement with this lexicon. CC BY-SA 4.0. Rows whose SAMPA and DMI columns disagree are excluded. 18,504 word forms that write the final accent as an apostrophe are not scored, because the spelling is not standard orthography. The engine output is rewritten toward the notation of the set: a glide after a vowel and before no vowel is written i or u.",
+   "reliability_tier": "lexicon-unverified",
+   "gating": true,
+   "headline": true,
+   "n": 349110,
+   "strict_per": 0.0314,
+   "folded_per": null,
+   "folds": []
+  },
+  {
    "dataset": "ipa_childes",
    "lang": "it-IT",
    "gold_source": "IPA-CHILDES",
    "gold_provenance": "Mixed provenance: the dataset card names a different phonemizer per language (phonemizer/espeak, epitran, pinyin_to_ipa). The tier is set per language in PROVENANCE_BY_LANG. This value is the fallback, and it is a competitor tier, so it cannot gate.",
    "reliability_tier": "espeak-derived",
    "gating": false,
-   "headline": true,
+   "headline": false,
    "n": 4583,
    "strict_per": 0.2339,
    "folded_per": null,
