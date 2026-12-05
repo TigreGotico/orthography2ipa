@@ -23,11 +23,12 @@ asserting they are mentioned in ``notes``, not by transcription.
 """
 from __future__ import annotations
 
+import linguatag
 import pytest
 
 import orthography2ipa
 from orthography2ipa.g2p import G2P
-from orthography2ipa.distance import ancestry_similarity, phonological_distance
+from orthography2ipa.distance import phonological_distance
 
 DIALECTS = [
     "eu-biscayan",
@@ -251,10 +252,10 @@ class TestRoncalese:
 class TestDistance:
     @pytest.mark.parametrize("code", DIALECTS)
     def test_parent_ancestry_similarity(self, code):
-        assert ancestry_similarity(_spec("eu"), _spec(code)) == pytest.approx(0.9)
+        assert linguatag.ancestry_similarity("eu", code, temporal_decay=False) == pytest.approx(0.9)
 
     def test_siblings_share_grandparent(self):
-        sim = ancestry_similarity(_spec("eu-biscayan"), _spec("eu-x-zuberera"))
+        sim = linguatag.ancestry_similarity("eu-biscayan", "eu-x-zuberera", temporal_decay=False)
         assert sim == pytest.approx(0.81)
 
     def test_phonological_distance_nonzero_for_diverging_dialects(self):
