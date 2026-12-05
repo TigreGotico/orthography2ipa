@@ -113,32 +113,32 @@ def _strings(value) -> bool:
     return isinstance(value, (list, tuple)) and all(isinstance(item, str) for item in value)
 
 
-def _check_stress_block(raw: dict) -> None:
+def _check_stress_block(raw_stress: dict) -> None:
     """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
     (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
-    for key in _STRESS_LIST_KEYS & raw.keys():
-        if not _strings(raw[key]):
+    for key in _STRESS_LIST_KEYS & raw_stress.keys():
+        if not _strings(raw_stress[key]):
             raise ValueError(f"key {key!r}: a list of strings is required")
-        if key in _STRESS_NONEMPTY and "" in raw[key]:
+        if key in _STRESS_NONEMPTY and "" in raw_stress[key]:
             raise ValueError(f"key {key!r}: an entry must not be an empty string")
-    words = raw.get("stress_words")
+    words = raw_stress.get("stress_words")
     if words is not None:
         if not isinstance(words, dict) or not all(
                 isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
             raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
     for key, kind in _STRESS_SCALARS.items():
-        if key in raw and type(raw[key]) is not kind:
+        if key in raw_stress and type(raw_stress[key]) is not kind:
             raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
     for key, (low, high) in _STRESS_RANGES.items():
-        if key in raw and (not low <= raw[key] <= high or (key == "default_position" and raw[key] == 0)):
-            raise ValueError(f"key {key!r}: {raw[key]!r} is outside {low}..{high} (0 is not a position)"
-                             if key == "default_position" else f"key {key!r}: {raw[key]!r} is outside {low}..{high}")
+        if key in raw_stress and (not low <= raw_stress[key] <= high or (key == "default_position" and raw_stress[key] == 0)):
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high} (0 is not a position)"
+                             if key == "default_position" else f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high}")
     for key, choices in _STRESS_CHOICES.items():
-        if key in raw and raw[key] not in choices:
-            raise ValueError(f"key {key!r}: {raw[key]!r} is not one of {list(choices)}")
+        if key in raw_stress and raw_stress[key] not in choices:
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is not one of {list(choices)}")
     for key, (required, lists) in _NESTED_STRESS.items():
-        if key in raw:
-            block = raw[key]
+        if key in raw_stress:
+            block = raw_stress[key]
             if not isinstance(block, dict) or not block.get(required) or not set(block) <= set(lists):
                 raise ValueError(f"key {key!r}: an object with a non-empty {required!r} and the keys {list(lists)} only")
             if not all(_strings(block[k]) for k in block):
