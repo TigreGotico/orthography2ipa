@@ -7,6 +7,7 @@ name: IR Guards
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev]
     paths:
       - "orthography2ipa/**"
@@ -97,6 +98,7 @@ jobs:
         run: python3 -I scripts/check_ir_version_doc.py --base "origin/$BASE_REF"
 
   ir-parity:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     # A passing run takes about 2 minutes on a laptop; the English IR
     # compile is the slowest step.
@@ -131,6 +133,7 @@ jobs:
           path: ir-parity-reports/
 
   conformance-vectors:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -160,6 +163,7 @@ jobs:
   # The web build of loom runs PUC Lua 5.1. The interpreter uses no LuaJIT-only
   # construct, so every vector file passes there too.
   conformance-puc-lua:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

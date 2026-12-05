@@ -40,6 +40,21 @@ feature_names()
 #  'click', 'nasal_vowel')
 ```
 
+A feature is boolean where it is defined. `None` marks a feature that is not defined for a phone. The features fall in groups:
+
+| Group | Features |
+| :--- | :--- |
+| Major class | `syllabic`, `sonorant`, `consonantal` |
+| Manner | `continuant`, `delayed_release` (affrication), `lateral`, `nasal`, `strident` |
+| Laryngeal | `voice`, `spread_glottis` (aspiration), `constricted_glottis` (ejective or creaky) |
+| Coronal place | `anterior` (dental or alveolar), `coronal`, `distributed` (blade or tip) |
+| Labial place | `labial` (bilabial or labiodental) |
+| Dorsal and vowel | `high` (high vowel, glide or palatal consonant), `low` (low vowel or pharyngealization), `back` (back vowel or dorsal consonant), `round` (lip rounding or labiovelar), `tense` |
+| Length | `long` (the mark ː) |
+| Extra | `click`, `nasal_vowel` |
+
+The values are hand-curated for each IPA symbol.
+
 The weights in `feats.feature_weights` give the major-class features (syllabic, sonorant, consonantal) the most weight. Each of them weighs eight times as much as the lightest features, such as `strident`, `voice` and `long`.
 
 ## `feature_vector`
@@ -241,6 +256,17 @@ from orthography2ipa.distance import ancestry_similarity
 round(ancestry_similarity(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.5304
 round(ancestry_similarity(orthography2ipa.get("es"), orthography2ipa.get("ja")), 4)   # 0.0015
 ```
+
+The values fall in rough bands:
+
+| Value | Relation |
+| :--- | :--- |
+| 1.0 | The same language |
+| about 0.7 to 0.9 | A dialect of the same language |
+| about 0.4 to 0.7 | The same branch, such as two Romance languages |
+| about 0.2 to 0.4 | The same family, in different branches |
+| about 0.05 to 0.2 | A remote link through a substrate or an adstrate only |
+| 0.0 | No traceable connection |
 
 ## `temporal_distance`
 

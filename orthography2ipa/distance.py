@@ -1,51 +1,12 @@
-"""distance — Phonological distance metrics between languages.
+"""distance — phonological distance metrics between languages.
 
-Measures how "far apart" two languages are based on their phonological
-inventories, grapheme-to-IPA mappings, and allophone systems.
-
-Architecture
-────────────
-1. **Distinctive features**: Every IPA segment is decomposed into a
-   binary/ternary feature vector covering place, manner, voicing,
-   vowel quality, etc.  This is the foundation for all distance metrics.
-
-2. **Segment distance**: The phonetic distance between any two IPA
-   segments = normalised Hamming distance on their feature vectors.
-
-3. **Inventory distance**: Comparison of two phoneme inventories using
-   (a) Jaccard index on raw phoneme sets, (b) feature-weighted distance
-   via optimal bipartite matching (Hungarian algorithm approximation).
-
-4. **Grapheme divergence**: For languages sharing a script, measures
-   how differently the same graphemes map to IPA.  High divergence =
-   same letters, very different sounds (e.g. Latin ⟨c⟩=[k] vs French
-   ⟨c⟩=[s,k]).
-
-5. **Allophone overlap**: How much two languages' allophone systems
-   share surface realisations.
-
-6. **Combined phonological distance**: Weighted combination of the SOUND
-   axes — inventory and allophony — providing a single scalar estimate of
-   phonological relatedness.  Orthography (4) is measured but deliberately
-   excluded: a language's script is not part of its phonology, and mixing it
-   in would put Hindi and Urdu, or Serbian and Croatian, far apart.  To weigh
-   sound and spelling together in one number, use ``weighted_full_distance``.
-
-Usage
-─────
-    >>> from orthography2ipa import get
-    >>> from orthography2ipa.distance import (
-    ...     segment_distance, inventory_distance, grapheme_divergence,
-    ...     phonological_distance, feature_vector,
-    ... )
-    >>> segment_distance("p", "b")      # voicing difference only
-    0.0625
-    >>> segment_distance("p", "a")      # consonant vs vowel
-    0.75
-    >>> inventory_distance(get("es-ES"), get("pt-BR"))
-    InventoryDistance(jaccard=0.23, ...)
-    >>> phonological_distance(get("la"), get("it-IT"))
-    PhonologicalDistance(combined=0.31, ...)
+Segment distance is the normalised Hamming distance on distinctive-feature
+vectors. Inventory distance combines the Jaccard index on phoneme sets with a
+feature-weighted matching. Grapheme divergence compares how languages that share
+a script map the same graphemes to IPA. :func:`phonological_distance` combines
+the sound axes (inventory and allophony) only: script is not phonology, and
+mixing it in would put Hindi and Urdu far apart. Use ``weighted_full_distance``
+to weigh sound and spelling together. Guide: ``docs/guide/distance.md``.
 """
 from __future__ import annotations
 
@@ -215,25 +176,10 @@ def feature_names() -> Tuple[str, ...]:
 def segment_distance(seg_a: str, seg_b: str, strict: bool = False) -> float:
     """Phonetic distance between two IPA segments, normalised to [0.0, 1.0].
 
-    Uses a weighted feature distance, which gives higher
-    weight to major-class features (syllabic, sonorant, consonantal)
-    and lower weight to minor features (strident, distributed, long).
-
-    Vowel↔consonant mismatches always return 1.0.
-
-    Parameters
-    ----------
-    seg_a, seg_b : str
-        IPA segments to compare.
-    strict : bool
-        If ``True``, raise ``ValueError`` when a segment produces an
-        all-0.5 (unknown) feature vector.  Default is ``False`` (degrade
-        gracefully).
-
-    Raises
-    ------
-    ValueError
-        If ``strict=True`` and either segment is unknown.
+    The feature distance weighs the major-class features (syllabic, sonorant,
+    consonantal) above the minor ones (strident, distributed, long). A vowel against a
+    consonant always returns 1.0. With ``strict=True``, a segment that gives an all-0.5
+    (unknown) feature vector raises ``ValueError``. The default degrades gracefully.
     """
     if seg_a == seg_b:
         return 0.0
@@ -484,20 +430,13 @@ def phonological_distance(
 ) -> PhonologicalDistance:
     """Compute a combined phonological distance between two languages.
 
-    The score is built from the phoneme inventories (preferring each spec's declared
-    ``phonemes``, see :func:`_extract_phonemes`) and the allophone systems.  The
-    grapheme mapping is reported on the result but takes no part in the score: how a
-    language is spelled is not part of how it sounds, and two languages with one
-    phonology and two scripts must come out phonologically near-identical.
-
-    For the orthographic side use :func:`grapheme_divergence`,
-    :func:`spelling_divergence` or :func:`orthographic_distance`; to weigh sound and
-    spelling together in one number use :func:`weighted_full_distance`.
-
-    Parameters
-    ----------
-    w_inventory, w_allophone : float
-        Weights for each phonological component (should sum to 1.0).
+    The score uses the phoneme inventories (each spec's declared ``phonemes`` first, see
+    :func:`_extract_phonemes`) and the allophone systems, weighted by *w_inventory* and
+    *w_allophone* (which should sum to 1.0). The grapheme mapping is reported on the
+    result and takes no part in the score, so two languages with one phonology and two
+    scripts come out near-identical. For spelling use :func:`grapheme_divergence`,
+    :func:`spelling_divergence` or :func:`orthographic_distance`, and use
+    :func:`weighted_full_distance` to weigh sound and spelling together.
     """
     inv = inventory_distance(spec_a, spec_b)
     gra = grapheme_divergence(spec_a, spec_b)
@@ -663,25 +602,13 @@ def _temporal_decay(
         descendant_spec: LanguageSpec,
         decay_halflife: float = 1000.0,
 ) -> float:
-    """Exponential weight multiplier based on temporal gap between ancestor and descendant.
+    """Exponential weight multiplier for the temporal gap between ancestor and descendant.
 
-    Returns 1.0 when either language lacks timespan data (no penalty applied).
-    Uses the gap between ancestor's end (or start if no end) and descendant's
-    start to compute: ``exp(-gap / halflife)``.
-
-    Parameters
-    ----------
-    ancestor_spec : LanguageSpec
-        The ancestor language.
-    descendant_spec : LanguageSpec
-        The descendant language.
-    decay_halflife : float
-        Years for weight to decay to ~0.37 (exp(-1)).  Default 1000 years.
-
-    Returns
-    -------
-    float
-        Multiplier in (0.0, 1.0].
+    Returns 1.0 when either language lacks timespan data. Otherwise it returns
+    ``exp(-gap / decay_halflife)``, where the gap runs from the ancestor's end (or start
+    when it has no end) to the descendant's start. *decay_halflife* is the number of
+    years for the weight to fall to about 0.37, and defaults to 1000. The multiplier is in
+    (0.0, 1.0].
     """
     if ancestor_spec.timespan is None or descendant_spec.timespan is None:
         return 1.0
@@ -702,32 +629,14 @@ def ancestry_similarity(
 ) -> float:
     """Compute ancestry-weighted similarity between two languages.
 
-    Traces all ancestor paths for both languages, finds shared ancestors,
-    and computes similarity as the sum of products of weights along the
-    best connecting paths.
+    It traces the ancestor paths of both, finds the shared ancestors, and sums the
+    products of the weights along the best connecting paths. 1.0 is the same language and
+    0.0 is no traceable connection. The bands between are in ``docs/guide/distance.md``.
 
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    max_depth : int
-        Maximum recursion depth for ancestry tracing. ``0`` traces only the
-        direct ancestors of each language, ``1`` adds their ancestors, and
-        so on.
-    temporal_decay : bool
-        If ``True`` and ``timespan`` data is available, multiply each ancestor
-        weight by an exponential decay factor based on the temporal gap between
-        the ancestor's era and the descendant.  Default ``False`` (static weights).
-    decay_halflife : float
-        Years for weight to decay to ~0.37 when ``temporal_decay=True``.
-
-    Returns a value in [0.0, 1.0]:
-    - 1.0: identical language
-    - ~0.7-0.9: dialect of same language
-    - ~0.4-0.7: same branch (e.g., two Romance languages)
-    - ~0.2-0.4: same family, different branches
-    - ~0.05-0.2: remote connection (substrate/adstrate only)
-    - 0.0: no traceable connection
+    *max_depth* limits the tracing: ``0`` traces only the direct ancestors, ``1`` adds
+    theirs, and so on. With *temporal_decay* and ``timespan`` data, each ancestor weight
+    is multiplied by ``exp(-gap / decay_halflife)`` for the gap between the ancestor's era
+    and the descendant (default off, static weights).
     """
     warnings.warn("orthography2ipa.distance.ancestry_similarity is deprecated; use linguatag.ancestry_similarity "
                   "with the spec codes", DeprecationWarning, stacklevel=2)
@@ -825,22 +734,11 @@ def _trace_ancestry_weights_temporal(
         max_depth: int = 10,
         decay_halflife: float = 1000.0,
 ) -> Dict[str, float]:
-    """Like ``_trace_ancestry_weights`` but multiplies each path weight by
-    a temporal decay factor based on the gap between ancestor and descendant.
+    """Like ``_trace_ancestry_weights``, with each path weight multiplied by the temporal
+    decay factor of the gap between ancestor and descendant.
 
-    Parameters
-    ----------
-    spec : LanguageSpec
-        Starting language.
-    max_depth : int
-        Maximum recursion depth.
-    decay_halflife : float
-        Years for weight to halve (exponential decay).
-
-    Returns
-    -------
-    Dict[str, float]
-        Mapping of ancestor code → temporally-decayed max path weight.
+    Returns a mapping of ancestor code to the decayed maximum path weight, tracing to
+    *max_depth* with the exponential decay of *decay_halflife* years.
     """
     from orthography2ipa.registry import get as _get
 
@@ -883,22 +781,10 @@ def full_distance(
 ) -> float:
     """Combined phonological + ancestry distance.
 
-    This is the most complete distance metric, combining:
-    - Phonological distance (inventory + allophone comparisons; no orthography)
-    - Ancestry-weighted phylogenetic distance (traces shared ancestors)
-
-    To factor the writing system in as well, use :func:`weighted_full_distance`,
-    which carries an explicit ``w_grapheme`` term.
-
-    Parameters
-    ----------
-    w_phonological, w_ancestry : float
-        Weights (should sum to 1.0).
-
-    Returns
-    -------
-    float
-        Distance in [0.0, 1.0].
+    It combines :func:`phonological_distance` (inventory and allophones, no orthography)
+    with the ancestry distance, weighted by *w_phonological* and *w_ancestry* (which
+    should sum to 1.0), and lies in [0.0, 1.0]. To include the writing system, use :func:`weighted_full_distance`,
+    which has a ``w_grapheme`` term.
     """
     pd = phonological_distance(spec_a, spec_b)
     anc_sim = linguatag.ancestry_similarity(spec_a.code, spec_b.code)
@@ -999,26 +885,12 @@ def weighted_full_distance(
 ) -> "WeightedDistance":
     """Single configurable entry point combining all distance components.
 
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    w_inventory, w_grapheme, w_allophone, w_ancestry : float
-        Component weights; need not sum to 1.0 (normalised internally).
-    w_temporal : float
-        Weight for temporal distance.  Default ``0.0`` (disabled) to preserve
-        backward compatibility.  Set to a positive value to include
-        :func:`temporal_distance` in the combined score.  If timespan data is
-        missing for either language, this component is excluded and the
-        remaining weights are renormalised.
-    reference_year : int
-        Passed to :func:`temporal_distance` for living languages.
-
-    Returns
-    -------
-    WeightedDistance
-        Frozen dataclass with per-component scores and the weighted ``combined``
-        value in [0.0, 1.0].
+    The weights *w_inventory*, *w_grapheme*, *w_allophone* and *w_ancestry* need not
+    sum to 1.0, because they are normalised. *w_temporal* defaults to ``0.0`` (disabled).
+    A positive value includes :func:`temporal_distance`, with *reference_year* for living
+    languages. When either language lacks timespan data, that component is dropped and
+    the other weights are renormalised. Returns a frozen :class:`WeightedDistance` with the
+    per-component scores and the weighted ``combined`` value in [0.0, 1.0].
     """
     inv = inventory_distance(spec_a, spec_b)
     gra = grapheme_divergence(spec_a, spec_b)
@@ -1059,33 +931,9 @@ def temporal_distance(
     """Jaccard-interval distance between two languages' attestation periods.
 
     Returns ``None`` if either language lacks a :class:`~orthography2ipa.types.TimeSpan`.
-
-    The metric is based on the Jaccard index of the two time intervals.
-    Living languages (``end_year=None``) are treated as ongoing to
-    ``reference_year``.
-
-    Distance values:
-    - ``0.0``: intervals are identical.
-    - ``(0, 1)``: partial temporal overlap (higher = less overlap).
-    - ``1.0``: no temporal overlap (languages lived in completely different eras).
-
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    reference_year : int
-        Year to treat as the current end for living languages.  Default 2025.
-
-    Returns
-    -------
-    Optional[float]
-        Temporal distance in [0.0, 1.0], or ``None`` if data is missing.
-
-    Examples
-    --------
-    >>> from orthography2ipa.types import TimeSpan, LanguageSpec
-    >>> # Languages with full overlap → distance 0.0
-    >>> # Languages in different eras → distance 1.0
+    The distance is 1 minus the Jaccard index of the two intervals: ``0.0`` for identical
+    intervals, ``1.0`` for no overlap. A living language (``end_year=None``) runs to
+    *reference_year* (default 2025).
     """
     warnings.warn("orthography2ipa.distance.temporal_distance is deprecated; use linguatag.temporal_distance "
                   "with the spec codes", DeprecationWarning, stacklevel=2)
@@ -1208,22 +1056,12 @@ def spelling_divergence(
         spec_a: LanguageSpec, spec_b: LanguageSpec) -> SpellingDivergence:
     """Measure how differently two orthographies spell the same phonemes.
 
-    This is the INVERSE of :func:`grapheme_divergence`, and the two answer
-    genuinely different questions:
-
-    - :func:`grapheme_divergence` — *reading*: given the same TEXT, do these two
-      sound alike?  (``j`` is /ʒ/ in Portuguese and /x/ in Spanish.)
-    - :func:`spelling_divergence` — *spelling*: given the same SOUND, do these
-      two write it alike?
-
-    Orthography and phonology are orthogonal, and only this function can see it.
-    Reintegrationist and RAG Galician are the same language with the same
-    phonology: both spell /ɲ/ with a grapheme that maps to /ɲ/, so their
-    *reading* divergence is nil and their graphemes are not even shared — yet one
-    writes ``nh`` (as Portuguese does) and the other ``ñ`` (as Castilian does).
-    That difference is invisible to every other metric here.
-
-    Returns 1.0 (maximal divergence) when the two share no phoneme at all.
+    The inverse of :func:`grapheme_divergence`. That one asks about reading: given the
+    same text, do the two sound alike (``j`` is /ʒ/ in Portuguese and /x/ in Spanish)?
+    This one asks about spelling: given the same sound, do the two write it alike?
+    Reintegrationist and RAG Galician share a phonology and spell /ɲ/ with ``nh`` and
+    ``ñ``, so their reading divergence is nil, and only this function sees the
+    difference. Returns 1.0 (maximal divergence) when the two share no phoneme.
     """
     inv_a = _invert_graphemes(spec_a)
     inv_b = _invert_graphemes(spec_b)

@@ -88,7 +88,13 @@ A vowel grapheme and a grapheme whose first IPA candidate holds a vowel both tak
 
 The enum also holds `onset`, `coda`, `intervocalic_cross_word`, `consonantal` and `vocalic`. The engine never emits these five, so an entry under one of them never fires in a transcription. Only a direct call to `resolve_grapheme` reads them. The test `test_positional_graphemes_never_key_on_inert_coda` in `tests/test_data_quality.py` refuses a spec that keys on `coda`. Use `word_final` or `before_consonant` for a consonant in the coda. Use an allophone rule with `syllable_position: "coda"` for real coda phonology. Cross-word effects belong in `sandhi_rules`.
 
-The docstrings in `orthography2ipa/types.py` carry the citations for each position. Kenstowicz (1994), *Phonology in Generative Grammar*, Hayes (2009), *Introductory Phonology*, and Zsiga (2013), *The Sounds of Language*, describe the general environments.
+The positions are standard environments of phonological description. Kenstowicz (1994), *Phonology in Generative Grammar*, Hayes (2009), *Introductory Phonology*, and Zsiga (2013), *The Sounds of Language*, describe them. Each one has a typical use:
+
+- Word boundaries (`word_initial`, `word_final`): German final devoicing, and the aspiration of English word-initial stops.
+- `intervocalic`: the commonest context of lenition. Spanish /b d ɡ/ become [β ð ɣ] between vowels, Portuguese intervocalic /s/ becomes [z], and Latin intervocalic voicing gave the Romance forms.
+- `intervocalic_cross_word`: a consonant at a word boundary with a vowel on each side, as in French liaison and the Portuguese resyllabification of a final /s/ before a vowel-initial word.
+- Syllable positions (`onset`, `nucleus`, `coda`): English /l/ is clear [l] in an onset and dark [ɫ] in a coda, and Korean neutralises obstruents in a coda.
+- `default`: the fallback, equal to the context-free `graphemes` mapping.
 
 ## Resolution order
 

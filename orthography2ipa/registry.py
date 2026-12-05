@@ -358,33 +358,17 @@ def _casefold_lookup(folded: str) -> Optional[str]:
 def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     """Normalise common aliases to canonical BCP-47 codes.
 
-    Resolution order:
-    1. Manual alias table (handles private-use subtags and ISO 639-3 codes
-       that standardization does not reach).
-    2. Exact match against the alias keys and registered spec codes, without
-       regard to case (``MNK`` → ``mnk``), then
-       ``linguatag.standardize_lang()`` when the code is not a private-use
-       tag.
-    3. Exact match of the standardized code, also with a script subtag
-       dropped when it is the likely script of the rest of the tag and the
-       language subtag is unchanged (``apc-Arab-SY`` → ``apc-SY``). A
-       private-use tag also matches with a Suppress-Script subtag dropped
-       (``pt-Latn-BR-x-sp`` → ``pt-BR-x-sp``).
-    4. The default region of a bare primary-language tag, when that
-       spec is registered (``pt`` → ``pt-PT``), or the curated default
-       variant of a region tag with only sub-regional specs
-       (``ar-SA`` → ``ars-SA``), or the default region of a language in
-       ``_MOTHERLAND_FALLBACK``: a tag whose region subtag has a spec reads
-       that spec whatever its variant or extension subtags
-       (``fr-CA-u-mu-celsius`` → ``fr-CA``), and any other tag reads the
-       default region (``fr-SN`` → ``fr-FR``).
-    5. Nearest registered code by language distance
-       (``en-NZ`` → ``en-GB``), among the codes of the tag's own language
-       first (``sr-Latn-RS`` → ``sr``, not ``cnr``). A tag with a script
-       subtag then reads the spec of its own language that reads that script,
-       else a spec of its macrolanguage (``dhd-Arab`` → ``mve``); neither
-       picks a private-use lect unless the tag names one. No usable match
-       leaves *code* unchanged.
+    The first step that names a registered spec wins: the alias table, an exact code
+    or the same code without regard to case, ``linguatag.standardize_lang()``, the
+    tag with a likely script dropped (``apc-Arab-SY`` gives ``apc-SY``), the default
+    region of a bare tag (``pt`` gives ``pt-PT``), a curated default variant, or the
+    default region in ``_MOTHERLAND_FALLBACK`` (``fr-SN`` gives ``fr-FR``), and then
+    the nearest code by language distance, within the tag's own language first
+    (``sr-Latn-RS`` gives ``sr``, not ``cnr``). A script subtag then picks the spec of
+    its own language that reads the script, else a spec of its macrolanguage
+    (``dhd-Arab`` gives ``mve``). Neither picks a private-use lect unless the tag names
+    one. When nothing matches, *code* is returned unchanged. Each step is in
+    ``docs/reference/registry.md``.
     """
     if code in _ALIASES:
         return _ALIASES[code]
@@ -555,21 +539,14 @@ def resolve(code: str) -> str:
 def get(code: str, strict: bool = False) -> LanguageSpec:
     """Return the :class:`LanguageSpec` for *code*, loading lazily.
 
-    Args:
-        code: BCP-47 language code (e.g. ``'en'``, ``'pt-BR'``) or
-              ISO 639-3 three-letter code (e.g. ``'eng'``, ``'por'``).
-        strict: refuse nearest-language guessing. Aliases, case folding,
-            BCP-47 standardization and the default region of a bare tag
-            still apply — those name a spec deliberately. What is refused is
-            ``closest_lang``, which answers an unregistered code with the
-            nearest thing it can find.
+    *code* is a BCP-47 tag (``'pt-BR'``) or an ISO 639-3 code (``'por'``). With
+    *strict*, nearest-language guessing (``closest_lang``) is refused, while aliases, case
+    folding, standardization and the default region of a bare tag still apply, because
+    they name a spec deliberately. The default guesses and does not say that the result
+    is a substitute, so a caller that must know passes ``strict=True``.
 
-    The default guesses, and the result does not say that it is a substitute
-    spec. ``strict=True`` is for a caller that must know.
-
-    Raises:
-        KeyError: If the language is not registered, or — under *strict* — if it
-            resolves only by nearest-language guessing.
+    Raises ``KeyError`` when the language is not registered, or under *strict* when it
+    resolves only by guessing.
     """
     requested = code
     code = _resolve_code(code, allow_nearest=not strict)
@@ -577,6 +554,8 @@ def get(code: str, strict: bool = False) -> LanguageSpec:
         _warn_unknown_variant(requested, code, stacklevel=3)
         _warn_stub_substitute(requested, code, stacklevel=3)
     if code not in _cache:
+        if code not in json_loader._index:
+            raise json_loader.unknown_code_error(requested)
         _cache[code] = load_json_spec(code)
     return _cache[code]
 
