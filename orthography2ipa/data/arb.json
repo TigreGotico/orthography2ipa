@@ -958,6 +958,17 @@
       "publisher": "Internal dataset; casablanca, omniasr, cv_ar, sada and lahgtna transcripts",
       "pages": "counted 2026-09-17 over 159,638 rows",
       "notes": "A DATASET CITATION, weighed differently from a source: it records what spellings occur, never what they ought to be. Counted over the five named transcript files by sha256 (casablanca-pool-text 91c14879, omniasr-pool-text 31ad39c2, cv_ar-pool-text 93c66122, sada-pool-text da0d77cb, lahgtna-voted-text 9267e43d). ‹ھ› occurs in 16 tokens, 16 distinct, and EVERY ONE is a ‹ه› word: ھل، تجاھل، الاستفھام، اليھم، نسيانھم، مذھولین، زاھد. ‹ڪ› occurs in 7 tokens, 6 distinct, and every one is a ‹ك› word: يمڪن، ڪتابي، ويڪون، لڪن، وڪأنه، بيناتڪم. ‹ٲ› occurs in 3 tokens and every one is an ‹أ› word: ٲعطاني، الٲساتذة، ٲرجعها. The counts are small; the unanimity is the evidence, not the volume."
+    },
+    {
+      "id": "wright1896_sun_letters",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "15",
+      "notes": "§14, p. 15: \"The euphonic tèšdīd always follows a vowelless consonant, which, though expressed in writing, is, to avoid harshness of sound, passed over in pronunciation and assimilated to a following consonant.\" §14(a): \"With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\", with the examples èt-tèmru and èš-šèmsu.",
+      "wikipedia_url": null
     }
   ],
   "wikipedia": [
@@ -1023,6 +1034,73 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The lām of a bare word-initial article assimilates to a following sun letter, and the article is read /a/ (Wright 1896 vol. I §14(a), p. 15: the euphonic tèšdīd is \"passed over in pronunciation and assimilated to a following consonant\", with the letters ت ث د ذ ر ز س ش ص ض ط ظ ل ن after the article). Only an undiacritized word: a written shadda carries the assimilation itself, and a vocalized word without one keeps the lām as written. This rule lists the non-emphatic sun letters. This spec writes no second copy of the sun letter; ar and its lects add it with AR_SUN_GEMINATE_*. ل has no rule: the plain reading of ال+ل already gives ll.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "As AR_SUN_ARTICLE before an emphatic sun letter ص ض ط ظ; the article vowel is backed next to the emphatic.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
     {
       "id": "AR_WASL_EPENTHESIS",
       "phonemes": [

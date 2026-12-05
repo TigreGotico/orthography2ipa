@@ -143,6 +143,8 @@ The spec applies 38 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
 | `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
@@ -156,8 +158,6 @@ The spec applies 38 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
-| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_SUN_GEMINATE_THA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_SUN_GEMINATE_DAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
