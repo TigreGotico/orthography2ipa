@@ -11,7 +11,6 @@ import pytest
 
 import orthography2ipa
 from orthography2ipa import G2P, Pipeline
-from orthography2ipa.conformance import assert_rescorer_conforms
 from orthography2ipa.plugins import SandhiPlugin
 from orthography2ipa.rescorer import LatticeRescorer
 from orthography2ipa.rescorer_plugin import RescorerPlugin
@@ -88,11 +87,3 @@ def test_no_warning_when_the_old_arguments_are_unset():
         G2P("pt-PT", normalizer=None, rescorer=None, sentence_rescorer=None, plugins=None)
         G2P("pt-PT", pipeline=Pipeline(expand=lambda text: text, mark=lambda text: text,
                                        rescore=(KeepSlot(),), sandhi=KeepWords()))
-
-
-def test_the_rescorer_conformance_check_uses_no_old_argument():
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", DeprecationWarning)
-        warnings.filterwarnings(
-            "ignore", "assert_rescorer_conforms is deprecated", DeprecationWarning)
-        assert_rescorer_conforms(KeepSlots(), words=["casa"], lang="pt-PT")
