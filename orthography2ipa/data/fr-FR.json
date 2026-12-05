@@ -978,7 +978,7 @@
       "title": "Comment on prononce le français : traité complet de prononciation pratique avec les noms propres et les mots étrangers",
       "publisher": "Larousse, Paris",
       "url": "https://archive.org/details/commentonprononc00martuoft",
-      "pages": "53, 59, 62, 64, 91, 93, 123, 129, 130, 131, 145, 148, 151, 156, 161, 164, 171, 190, 196, 213, 214, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 284, 285, 328, 329, 330, 331, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
+      "pages": "53, 59, 62, 64, 79, 80, 91, 93, 123, 127, 128, 129, 130, 131, 145, 148, 151, 156, 161, 164, 171, 190, 196, 213, 214, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 284, 285, 328, 329, 330, 331, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
       "notes": "READ (archive.org full scan of the University of Toronto copy; each cited page read in the scan's text). The Paris orthoepic norm of 1913; the allophone rules that cite it give the page and the passage."
     },
     {
@@ -995,11 +995,11 @@
       "id": "tlfi",
       "author": "ATILF (CNRS and Université de Lorraine)",
       "year": 2026,
-      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon and faon, section Prononciation et orthographe",
+      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai and geai, section Prononciation et orthographe",
       "publisher": "CNRTL, online edition",
       "url": "https://www.cnrtl.fr/definition/",
       "pages": null,
-      "notes": "READ (saved entry pages). Gives femme [fam], monsieur [məsjø], second [səɡɔ̃] with feminine [-ɔ̃:d], pays [pei] or [pεi], œil [œj] with plural [jø], août [u] or [ut], paon [pɑ̃] with feminine [pan], and faon [fɑ̃] with the derivatives faonne, faonner, paonneau and faonneau."
+      "notes": "READ (saved entry pages). Gives femme [fam], monsieur [məsjø], second [səɡɔ̃] with feminine [-ɔ̃:d], pays [pei] or [pεi], œil [œj] with plural [jø], août [u] or [ut], paon [pɑ̃] with feminine [pan], and faon [fɑ̃] with the derivatives faonne, faonner, paonneau and faonneau. READ (saved entry pages) quai, vrai and geai: quai [ke], [kε] with a quotation of Straka (1981: 210) on the closed [e] of final -ai in geai, quai and gai, while the entries give vrai [vʀε] and geai [ʒε]."
     },
     {
       "id": "oqlf_h_aspire",
@@ -1723,7 +1723,10 @@
       ],
       "surface": "ɑ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral"
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written an and lists roman, amant, camp. Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_ə",
@@ -1732,7 +1735,10 @@
       ],
       "surface": "ɑ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral"
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 states the general principle (page image read): «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128: «Outre que en se prononce tantôt an, tantôt in»: the page gives two values for ⟨en⟩ and does not say which words take which. Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_i",
@@ -1741,7 +1747,10 @@
       ],
       "surface": "ɛ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral"
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 states the general principle (page image read): «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 lists the spellings of the nasal vowel written in (vin, sain). Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_ɔ",
@@ -1750,7 +1759,10 @@
       ],
       "surface": "ɔ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral"
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 (page image read): «Quand la consonne n (ou m) est entre deux voyelles, elle se groupe naturellement avec la voyelle qui suit, et celle qui précède reste pure.» and «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 names the nasal vowel written on and lists chiffon, profond, nom. Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NASAL_y",
@@ -1759,7 +1771,10 @@
       ],
       "surface": "œ̃",
       "followed_by": "coda_nasal",
-      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral"
+      "notes": "vowel nasalises before a CODA nasal; an onset nasal (⟨canne⟩, ⟨cana⟩) leaves it oral. Martinon 1913, p. 127 states the general principle (page image read): «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)». P. 128 lists the nasal vowel written un (tribun, défunt, parfum). Martinon names the nasal vowels by their spellings and gives no phonetic values, so the mapping from this oral vowel to its nasal vowel is not stated.",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_UM_FINAL_M",
@@ -1796,8 +1811,10 @@
       ],
       "surface": "",
       "syllable_position": "coda",
-      "notes": "the coda nasal is absorbed into the nasal vowel it created; keyed on the nasal vowel so it cannot bleed the rule that makes it",
-      "preceded_by": "vowel"
+      "notes": "the coda nasal is absorbed into the nasal vowel it created; keyed on the nasal vowel so it cannot bleed the rule that makes it. Martinon 1913, p. 127 (page image read): «Mais quand elle s’est trouvée placée dans les mots français à la suite d’une voyelle, devant une consonne autre que m ou n, ou à la fin d’un mot, la voyelle s’est d’abord nasalisée, puis l’n (ou l’m) a peu à peu cessé de se faire entendre (sauf dans le Midi)».",
+      "preceded_by": "vowel",
+      "source_id": "martinon1913",
+      "locator": "p. 127-128, ch. VI § 1 (Comment se prononcent et s’écrivent les voyelles nasales)"
     },
     {
       "id": "FR_E_MUTE_AFTER_SOFT_G",
@@ -2084,7 +2101,10 @@
         "ai"
       ],
       "followed_by": "word_boundary",
-      "notes": "Word-final ⟨ai⟩ with nothing following is close-mid /e/ (⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke]), against open-mid /ɛ/ whenever a consonant letter follows it (⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ]) — the loi de position stated for the last syllable of the word (Walker 2001; Fouché 1959)."
+      "notes": "Word-final ⟨ai⟩ with nothing following is close-mid /e/ (⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke]), against open-mid /ɛ/ whenever a consonant letter follows it (⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ]) — the loi de position stated for the last syllable of the word (Walker 2001; Fouché 1959). The saved sources support the closed vowel for part of the word list only. TLFi quai gives [ke] and [kε] and quotes Straka (1981: 210): «Dans un nombre très limité de substantifs et adjectifs: geai, quai, gai (...) la finale -ai est considérée depuis le xvie siècle par la quasi-totalité des grammairiens (...) comme un [e] fermé». The entries give geai [ʒε] and vrai [vʀε]. Martinon 1913, p. 79 (page image read): «Ai final, sans consonne, était jadis fermé comme é. Il ne l’est plus guère aujourd’hui que dans j’ai», and «A Paris, on continue à fermer la finale dans geai, gai (avec gaie, gaiement, gaieté) et quai, au pluriel comme au singulier ; mais cela n’est point indispensable : cela devient même dialectal». P. 80 calls mai said mé «aussi incorrect que vrai prononcé vré». CONTRADICTS: TLFi gives vrai [vʀε], and Martinon p. 80 calls vrai said vré incorrect; the rule gives vrai [vʁe] and mai [me]. The sources also make [e] for geai, gai and quai optional or dialectal; only j’ai [ʒe] agrees. The names Walker 2001 and Fouché 1959 in the first sentence of this note were not read for this rule.",
+      "source_id": "tlfi",
+      "locator": "entry QUAI, Prononciation et orthographe; entries VRAI and GEAI, same section; Martinon 1913, pp. 79-80",
+      "citation_status": "partial"
     },
     {
       "id": "FR_E_BEFORE_DOUBLED_CONSONANT",
