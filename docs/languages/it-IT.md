@@ -252,7 +252,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (83): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲozi], ⟨dialisi⟩ [diˈalizi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], ⟨formica⟩ [forˈmika], and 53 more in the spec file.
+Whole-word exceptions (84): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cartagena⟩ [kartaˈdʒɛna], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲozi], ⟨dialisi⟩ [diˈalizi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], and 54 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
