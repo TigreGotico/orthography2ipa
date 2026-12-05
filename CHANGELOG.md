@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.148.2a3](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a2...7.148.2a3)
+
+**Merged pull requests:**
+
+- refactor: short docstrings, no changelog comments, dead code removed [\#3073](https://github.com/TigreGotico/orthography2ipa/pull/3073) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.148.2a2](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a1...7.148.2a2)
