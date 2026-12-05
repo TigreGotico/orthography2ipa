@@ -1,49 +1,17 @@
-"""Stress plugins — and the rule that makes any output-changing plugin safe.
+"""Stress plugins, and the rule that makes an output-changing plugin safe.
 
-A stress plugin breaks the tidy story. A caller picks a syllabifier; a rescorer
-exists to change the transcription. Where does stress go? It *changes*
-the transcription — it adds a mark, and it moves the vowel reduction that stress
-conditions — so by that split it looks like a rescorer. But letting an installed
-package decide where the stress falls gives one word two answers: `coelho` reads
-ˈkuɐʎu with one stress and ˈkoɐʎu with the other.
+The transcription is a function of the spec and the input, never of the
+environment. A package that decides where the stress falls would give one word
+two answers (``coelho`` reads ˈkuɐʎu or ˈkoɐʎu). So a plugin that the caller
+passes to an engine is declared at the call site. A plugin that changes the
+transcription is named by the spec, and a spec that names a plugin that is not
+installed raises an error, with no fallback to another answer.
 
-So "does it change the output?" is the wrong axis. The right one is:
-
-    **The transcription is a function of the SPEC and the INPUT.
-    Never of the environment.**
-
-That single rule subsumes both cases and settles this one:
-
-* A plugin that the caller passes to an engine is part of the input to that
-  call, so the call site declares it. A syllabifier works this way.
-* A plugin that **does** change the transcription must be **named by the spec**.
-  Then the output is still determined by the spec plus the input, and *installing
-  something* is no longer a silent switch.
-* And if the spec names a plugin that is not installed, that is an **error** — not
-  a silent fallback to some other answer. A silent fallback is how you get two
-  transcriptions for one word and no way to know which you got.
-
-## So: how a stress plugin fits
-
-The spec opts in. ``StressRules.source`` is ``"rules"`` by default — stress comes
-from the declarative block, which is data a language owner wrote and anyone can
-read, cite and diff. A spec that sets ``source: "plugin"`` is saying *this
-language's stress is not expressible as end-anchored endings or syllable weight,
-and here is the tool that knows*. o2i then requires one, and says so loudly if it
-is missing.
-
-Nothing installs its way into changing a transcription.
-
-## Worth knowing before reaching for one
-
-``silabificador`` computes Portuguese stress (2.x), and on its own 500-word
-held-out gold it agrees with o2i's declarative rules on **every word**. So for
-Portuguese a stress plugin would be a no-op, which is the best possible reason to
-have built the mechanism: the first thing it proves is that it changes nothing.
-
-Reach for it where the declarative model genuinely cannot reach — lexical stress
-that is not predictable from the orthography at all (Russian), or stress that
-needs morphology.
+``StressRules.source`` is ``"rules"`` by default. A spec that sets
+``source: "plugin"`` states that its stress is not expressible as endings or
+syllable weight (lexical stress, as in Russian, or stress that needs
+morphology), and the engine then requires the plugin. The mechanism is
+deprecated. See ``docs/specs/data_model.md`` and ``docs/engine/architecture.md``.
 """
 
 from __future__ import annotations

@@ -212,6 +212,23 @@ The loader derives `family`, and no spec author writes it. It is the chain of cl
 
 `location` is one representative point for the language, with the source that gave it. Most points come from Glottolog. A point from [Wikidata](https://www.wikidata.org) cites its item and property in `notes`, as the `es-ES` point above does.
 
+## Engine options
+
+`G2P(lang, **options)` takes these keyword options. All are optional.
+
+| Option | Behaviour |
+| :--- | :--- |
+| `spec` | Run on this `LanguageSpec` and not on the registry's. Use it for a variation of a shipped spec, such as a `dataclasses.replace` copy. The engine compiles the spec to its IR once and never reads the attribute again. The compiler raises `IRUnsupportedFeature` at the first transcription for a spec that it refuses. The engine never writes to the spec, so the shared registry object is unchanged. `lang` is still resolved, and still names the language of the result |
+| `expand_allophones` | Branch the beam over every allophone in `spec.allophones`, at a cost of `+0.5` per rank after the first. This adds every variant to the search space. It does not pick the variant that fits the context. Independent of `apply_allophony` |
+| `apply_allophony` | Apply the `allophone_rules` of the spec after phoneme selection and the caller's rescorers, and before the stress marks and sandhi (default `True`). `False` gives the broad, phonemic output |
+| `dialect_profile` | A `DIALECT_PROFILES` key that `transcribe` and `transcribe_detailed` apply to the sentence IPA. The word methods do not apply it |
+| `apply_sandhi` | Apply the `sandhi_rules` of the spec (default `True`). `False` does not turn off `Pipeline(sandhi=...)` |
+| `apply_stress` | Insert stress marks when the spec declares stress rules (default `True`) |
+| `allow_undeclared_phonemes` | Accept a forced `<phoneme ph="...">` reading that holds a segment outside the declared inventory. The default `False` raises `MarkupError` for such a reading |
+| `expose_ambiguous_endings` | Let a list-valued `grammatical_endings` entry add its lower-ranked readings to the beam (default `True`). The 1-best output is the same either way. The benchmark scoreboard sets it `False`, so that its oracle columns measure ranking error only |
+| `on_unmapped` | The reaction to a character that the spec does not map. See [api_stability.md](../reference/api_stability.md#unmapped-characters) |
+| `pipeline` | The steps of this engine alone. See the sections below. Another engine in the same process does not see them |
+
 ## Preparing text before the lattice
 
 A `Pipeline` holds two roles that prepare the text. The caller supplies each one, and the library depends on neither.

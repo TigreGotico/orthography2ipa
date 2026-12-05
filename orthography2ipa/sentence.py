@@ -1,75 +1,17 @@
 """sentence — the cross-word (utterance-scope) seam.
 
-The per-word lattice (:mod:`orthography2ipa.phonetok`) and its
-:class:`~orthography2ipa.rescorer.LatticeRescorer` are, by design, strictly
-**word-local**: a rescorer sees one slot and its immediate neighbours
-*within a word*, and never crosses a word boundary. That is the right scope
-for word-internal phonology (assimilation, silent graphemes, reduction), but
-it cannot express the genuinely non-local processes that motivate the
-downstream engines:
+The word lattice and :class:`~orthography2ipa.rescorer.LatticeRescorer` are
+word-local. A process that needs the adjacent word or the phrase position
+(Arabic ``waṣl`` and pausal forms, French liaison, Portuguese external
+``/s/``-sandhi) uses this module: :class:`SentenceLattice` holds the utterance
+as ordered :class:`WordSlot` objects, and :class:`SentenceRescorer` rewrites
+one word at a time with a :class:`SentenceRescoreContext`. The context carries
+no part of speech and no sense, so a homograph choice stays downstream.
 
-- **Arabic** ``waṣl`` (elision of a following word's initial
-  *hamzat al-waṣl* across a boundary) and **pausal** forms (a phrase-final
-  word realises differently — ``tanwīn`` suppression, ``tāʾ marbūṭa`` → [h]);
-- **French liaison** (a latent word-final consonant resyllabifies as the
-  *next* word's onset before a vowel);
-- **Portuguese** external ``/s/``-sandhi across a word boundary.
-
-Each needs two things the word lattice does not provide: **visibility into
-the adjacent word's edge** (its final / initial candidates) and the word's
-**phrase / utterance position** (is it phrase-final? utterance-initial?).
-Today a downstream engine that needs those forks a private sentence
-orchestrator. This module is the shared seam so it does not have to.
-
-What it adds
-------------
-:class:`SentenceLattice` — the whole utterance as an *ordered* list of
-:class:`WordSlot` objects, each carrying that word's per-grapheme lattice
-(:class:`~orthography2ipa.phonetok.SegmentSlot`), its chosen IPA, and its
-phrase / utterance position. A consumer sees the ranked candidates of every
-word in order, not a flattened string.
-
-:class:`SentenceRescorer` — the ABC mirroring
-:class:`~orthography2ipa.rescorer.LatticeRescorer`, but at **sentence
-scope**. It is invoked once per word with a :class:`SentenceRescoreContext`
-that exposes the adjacent words (and their edge slots) plus phrase /
-utterance position, and returns that word's (possibly rewritten) IPA. Because
-it is invoked *per word*, a boundary rewrite that must change **both** words
-(liaison resyllabification, ``waṣl`` elision on the right word) is expressed
-naturally: the left word's invocation rewrites the left, the right word's
-invocation rewrites the right, both seeing the same boundary context. This is
-the bidirectionality the old :class:`~orthography2ipa.sandhi.SandhiEngine`
-lacks (it can only rewrite the left word of a pair).
-
-Opt-in and byte-identical when unused
--------------------------------------
-Nothing here runs unless a caller passes ``sentence_rescorer=`` to
-:class:`~orthography2ipa.g2p.G2P` (or calls
-:meth:`~orthography2ipa.g2p.G2P.sentence_lattice` explicitly).
-``sentence_rescorer=`` is deprecated: a cross-word rule that
-``transcribe`` runs goes in ``Pipeline(sandhi=...)``. With no
-sentence rescorer, :meth:`~orthography2ipa.g2p.G2P.transcribe` is byte-for-byte
-what it was — including the spec's declarative ``sandhi_rules`` via
-:class:`~orthography2ipa.sandhi.SandhiEngine`, which keep working exactly as
-now and **coexist** with this seam (sentence rescorers run first, then the
-spec's sandhi pass).
-
-Composition and determinism
----------------------------
-A *list* of sentence rescorers composes like lattice rescorers: they apply in
-order, and each pass sees the previous pass's rewritten IPA (via
-:attr:`SentenceRescoreContext.prev_word_ipa` /
-:attr:`~SentenceRescoreContext.next_word_ipa`), while *within* a single pass
-every word reads the pre-pass snapshot so the pass is order-independent and
-deterministic. A rescorer that returns ``word.ipa`` unchanged is a no-op.
-
-What is still downstream
-------------------------
-This seam supplies **position and cross-word adjacency**, not **meaning**.
-Homograph disambiguation that needs part-of-speech or semantics (English
-*read* /riːd/ vs /rɛd/, Portuguese *sede* 'thirst' vs 'headquarters') is not
-expressible here and remains a downstream concern — the context carries no
-POS or sense field, deliberately.
+Nothing here runs unless a caller passes ``sentence_rescorer=`` (deprecated:
+use ``Pipeline(sandhi=...)``) or calls ``G2P.sentence_lattice``. Within one
+pass every word reads the pre-pass snapshot, so the pass does not depend on the
+word order. Design and examples: ``docs/engine/lattice.md``.
 """
 from __future__ import annotations
 
@@ -347,25 +289,16 @@ class SentenceRescoreContext:
 class SentenceRescorer(ABC):
     """A pure, composable rewrite pass over one word, with cross-word context.
 
-    The sentence-scope analogue of
-    :class:`~orthography2ipa.rescorer.LatticeRescorer`. Implement
-    :meth:`rescore` to return the word's new IPA string given its
-    :class:`SentenceRescoreContext`. Returning ``word.ipa`` (or
-    ``context.this_word_ipa``) unchanged is a no-op; returning a different
-    string rewrites that word.
+    The sentence-scope analogue of :class:`~orthography2ipa.rescorer.LatticeRescorer`.
+    :meth:`rescore` returns the word's new IPA given its :class:`SentenceRescoreContext`.
+    Returning ``word.ipa`` (or ``context.this_word_ipa``) is a no-op.
 
-    **Bidirectional by construction.** Because :meth:`rescore` is invoked once
-    per word, a boundary process that must change *both* words is expressed by
-    having each word's invocation rewrite its own side while reading the shared
-    boundary. French liaison, for instance: the left word's invocation strips
-    its latent final consonant (or marks the tie), the right word's invocation
-    prepends that consonant as its onset — both keyed off the same
-    ``context.prev_word`` / ``context.next_word`` edge slots. The legacy
-    :class:`~orthography2ipa.sandhi.SandhiEngine` could only rewrite the left
-    word of a pair; this seam lifts that restriction.
-
-    Keep :meth:`rescore` free of global state so a list of rescorers composes
-    deterministically (see :func:`apply_sentence_rescorers`).
+    A boundary process that changes both words works because :meth:`rescore` runs once
+    per word: each invocation rewrites its own side and reads the shared boundary. French
+    liaison is one case. The left word strips its latent consonant or marks the tie, and
+    the right word prepends it as its onset, both from the same ``context.prev_word`` and
+    ``context.next_word`` edge slots. Keep :meth:`rescore` free of global state, so a list
+    composes deterministically (:func:`apply_sentence_rescorers`).
     """
 
     @abstractmethod
@@ -444,13 +377,8 @@ def apply_sentence_rescorers(
 # WordContext — what a word can see of its neighbours
 # ═══════════════════════════════════════════════════════════════════════════
 #
-# Lives here because this is where cross-word context lives. It used to sit in a
-# module called `g2p_plugin`, beside an abstract base class for a plugin system
-# that did not exist: nothing in orthography2ipa ever discovered or called a
-# `G2PPlugin`. The engines that implemented it — arbtok, tugaphone — are not
-# plugins TO this library, they are engines built ON it, which is the opposite
-# direction. The base class is gone; the TYPE is real, and it is shared
-# vocabulary for exactly the thing this module is about.
+# Shared vocabulary for cross-word context. Engines such as arbtok and tugaphone
+# are built on this library, not plugins to it.
 
 @dataclass(frozen=True)
 class WordContext:

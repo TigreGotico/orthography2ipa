@@ -1,57 +1,17 @@
-"""What a plugin is allowed to change — and the kit that proves it doesn't.
+"""What a plugin may change, and the kit that checks it.
 
-A plugin exists so an external tool can **improve one language by improving one
-clearly-defined step**. Not by forking the engine, not by wrapping it — by
-answering *one question* better than the built-in answer.
+A plugin refines an answer and does not redefine the question. A syllabifier
+must meet three rules:
 
-Everything hard about the plugin system follows from one sentence:
+1. Round-trip: ``"".join(syllabify(word)) == word``.
+2. Language claim: it speaks only for the codes it claims.
+3. Downstream neutrality: a corpus transcribes the same with and without it.
+   A better split that moves the stress shows that the built-in split is wrong.
 
-    **A plugin refines an answer. It must not redefine the question.**
-
-A caller names a syllabifier in
-:attr:`Pipeline.syllabifier <orthography2ipa.pipeline.Pipeline.syllabifier>`, so
-the engine never applies one that nobody asked for. This kit answers a narrower
-question for the author of a syllabifier: does it draw better boundaries and
-leave the transcription alone? A better syllabification can change the syllable
-**count**, which moves the **stress**, which changes the **vowel reduction** that
-stress conditions.
-
-## The contract
-
-1. **Round-trip.** A syllabifier splits a word; it does not rewrite it.
-   ``"".join(syllabify(word)) == word``, always.
-2. **Language claim.** A plugin speaks only for the codes it claims.
-3. **Downstream neutrality.** *A plugin must not change any stage it does not
-   own.* Transcribe a corpus with the plugin and without it: the output must be
-   identical.
-
-Rule 3 is the one that matters. Note what it implies, because it is not a
-restriction on plugins so much as a demand on the library:
-
-    **If a better syllabification moves the stress, the syllable count is
-    load-bearing for stress — and that is a bug in the BUILT-IN answer, not a
-    feature of the plugin.**
-
-A plugin that cannot pass rule 3 is not a bad plugin. It is a plugin telling you
-that the built-in answer is wrong. Fix the built-in answer; the plugin should then
-pass unchanged. ``pt-PT`` shows how: it declares its diphthongs, so the bundled
-syllabifier separates the hiatus of ``coelho`` itself.
-
-## Using it
-
-A plugin author runs this in their own CI, against their own plugin::
-
-    from orthography2ipa.conformance import assert_syllabifier_conforms
-
-    def test_conforms():
-        assert_syllabifier_conforms(MySyllabifier())
-
-It will tell them, in words, which rule they broke and what it means.
-
-Both checks are deprecated, and go in the next major release. Each one raises a
-``DeprecationWarning`` that names that release. A caller passes a syllabifier or a
-rescorer to one engine in a :class:`~orthography2ipa.pipeline.Pipeline`, so the
-caller sees the effect in its own output.
+``assert_syllabifier_conforms(MySyllabifier())`` states which rule a plugin
+broke. Both checks are deprecated and go in the next major release; each raises
+a ``DeprecationWarning`` that names it. A caller passes a syllabifier or a
+rescorer to one engine in a :class:`~orthography2ipa.pipeline.Pipeline`.
 """
 
 from __future__ import annotations
