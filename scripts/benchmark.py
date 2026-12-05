@@ -3216,6 +3216,11 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
 #   crowd-scraped    — Wiktionary community edits; uneven per language, and
 #                      some entries are themselves editor-applied rule output
 #                      rather than attested transcriptions.
+#   lexicon-unverified— a published lexicon from an institution whose source
+#                      does not document how the transcriptions were made
+#                      (by hand, by rule, or both). It gates like its
+#                      neighbours but never certifies `production`: only
+#                      `expert-human` and `lexicon-derived` certify.
 #   machine-generated— some other tool's output used as the reference (a
 #                      transliteration table, a research phonemizer we do not
 #                      compete with). Scoring against it measures AGREEMENT
@@ -3260,6 +3265,7 @@ RELIABILITY_TIERS = (
     "expert-human",
     "lexicon-derived",
     "crowd-scraped",
+    "lexicon-unverified",
     "machine-generated",
     "espeak-derived",
     "epitran-derived",
@@ -4696,6 +4702,9 @@ def write_scoreboard(rows: List[dict]) -> None:
         "**expert-human** (phonetician / native-speaker / expert-annotator) > "
         "**lexicon-derived** (dictionary, human lexicographers) > "
         "**crowd-scraped** (Wiktionary) > "
+        "**lexicon-unverified** (a published lexicon whose source does not "
+        "document how the transcriptions were made; never certifies "
+        "`production`) > "
         "**machine-generated** (some other tool's output; agreement-with-tool, "
         "not correctness) > "
         "**espeak-derived** / **epitran-derived** / **lupo-derived** (a "

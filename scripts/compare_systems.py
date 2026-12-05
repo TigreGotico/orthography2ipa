@@ -2218,7 +2218,8 @@ _ARBTOK_SAME_SOURCE_DATASETS = _O2I_SAME_SOURCE_DATASETS
 #: a genuine external reference, not another tool's (or o2i's own) output.
 #: These are the only tiers a "beats espeak" claim can be made from without
 #: a qualifier. See benchmark.RELIABILITY_TIERS for the full tier order.
-_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped"})
+_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped",
+                         "lexicon-unverified"})
 
 #: The remaining tiers: the reference IS another tool's output (or an
 #: LLM's, with no error model at all). A row on one of these measures

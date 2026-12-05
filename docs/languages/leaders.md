@@ -10,7 +10,7 @@ see: `docs/benchmarks.md`, `docs/languages/a-z.md`
 
 The table gives one board row for each leader language tag. The resolved spec is the code that `orthography2ipa.get(tag)` returns. A tag with no spec file of its own resolves to a broader spec, and the table names that spec.
 
-The scoreboard has no rule that marks one row as the primary row of a language. The best gold row is the gating row on the most trusted provenance tier, in the order expert-human, lexicon-derived, crowd-scraped, machine-generated, and then the row with the largest N. Only rows with N of at least 1000 count, unless no row reaches 1000. A tag with no gating row shows its best other row by the same rule, marked "does not gate". A tag with no row shows "not measured".
+The scoreboard has no rule that marks one row as the primary row of a language. The best gold row is the gating row on the most trusted provenance tier, in the order expert-human, lexicon-derived, crowd-scraped, lexicon-unverified, machine-generated, and then the row with the largest N. Only rows with N of at least 1000 count, unless no row reaches 1000. A tag with no gating row shows its best other row by the same rule, marked "does not gate". A tag with no row shows "not measured".
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
