@@ -1212,6 +1212,11 @@ def detect_stress(
         if index is not None:
             return max(0, min(index, n - 1))
 
+    # a listed word has its stress counted from the end
+    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", word.lower()), 0)
+    if 0 < n_from_end <= n:
+        return n - n_from_end
+
     # 1. written accent overrides everything
     if rules.marked_vowels:
         marked = set(rules.marked_vowels)

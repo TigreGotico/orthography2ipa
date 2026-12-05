@@ -107,6 +107,8 @@ FRAGMENT_VECTORS = {
         "acção", "Acção", "phylo", "Phylo", "phyton", "casa", "phylo acção casa")),
     "pt-PT-stress": ("pt-PT", DATA / "ir_fragment_stress.json", (
         "rapidamente", "feliz", "falar", "casa", "rapidamente feliz")),
+    "pt-PT-stress-words": ("pt-PT", DATA / "ir_fragment_stress_words.json", (
+        "campus", "Campus", "internet", "cônjuge", "conjuge", "abut", "campus-internet", "café", "casa")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with

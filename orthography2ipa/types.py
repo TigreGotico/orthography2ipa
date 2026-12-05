@@ -394,6 +394,7 @@ class StressRules:
     onset_clusters: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
+    stress_words: Tuple[Tuple[str, int], ...] = ()
     coda_liquid_capture: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()

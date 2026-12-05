@@ -20,6 +20,7 @@ from typing import Dict, List, Literal, Optional, Tuple, Union
 from pydantic import (
     BaseModel,
     ConfigDict,
+    StrictInt,
     Field,
     ValidationError,
     field_validator,
@@ -474,6 +475,7 @@ class StressRulesModel(_Strict):
     onset_clusters: Optional[List[str]] = None
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
+    stress_words: Optional[Dict[str, StrictInt]] = None
     coda_liquid_capture: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
@@ -495,6 +497,13 @@ class StressRulesModel(_Strict):
                 f"(oxytone..4th-from-last); positive values 1..2 count from the "
                 f"start (1=first syllable, 2=second); 0 is not valid; got {v!r}"
             )
+        return v
+
+    @field_validator("stress_words")
+    @classmethod
+    def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
+        if v is not None and any(not w or n < 1 for w, n in v.items()):
+            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",
