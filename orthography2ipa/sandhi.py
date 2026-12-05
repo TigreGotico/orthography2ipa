@@ -1,75 +1,17 @@
-"""sandhi — Cross-word-boundary phonological rule engine.
+"""sandhi — cross-word-boundary phonological rule engine.
 
-Applies sandhi and liaison rules across word boundaries in an IPA
-token stream.  Rules are defined per-language as ``SandhiRule`` objects
-on the ``LanguageSpec.sandhi_rules`` field and loaded from JSON.
+:class:`SandhiEngine` applies the ``SandhiRule`` objects of
+``LanguageSpec.sandhi_rules`` across word boundaries in an IPA token stream.
+A rule sees both words and rewrites either side. :meth:`SandhiEngine.apply`
+resolves the sides independently, so at most one rule fires per side per
+boundary, and contexts match the original words. A rule with a spelling
+condition fires only when the caller passes the spellings.
 
-Usage
-─────
-    >>> from orthography2ipa.sandhi import SandhiEngine
-    >>> from orthography2ipa.types import SandhiRule
-    >>> rules = (SandhiRule(
-    ...     id="FR_LIAISON_Z", name="z-liaison",
-    ...     left_context=r"z$", right_context=r"^[aeiou]",
-    ...     transform="z‿",
-    ... ),)
-    >>> engine = SandhiEngine(rules)
-    >>> engine.apply(["lez", "ami"])
-    ['lez‿', 'ami']
-
-Scope: both sides, and one rule per side
-────────────────────────────────────────
-A rule sees the IPA of BOTH words at the boundary and may rewrite either
-side (``transform`` for the left word, ``right_transform`` for the right);
-:meth:`SandhiEngine.apply` resolves the two sides independently, so at most
-one rule fires per side per boundary. Nothing restricts a rule to consonant
-edges: VOWEL CONTACT — the deletion or gliding of one of two vowels meeting
-across a boundary (Wheeler 2005, *The Phonology of Catalan*, §10.1;
-Bonet & Lloret 1998 ch. 5) — is expressed with the same two fields, and the
-declared rules of the Catalan branch are the worked example.
-
-Two rules that must never BOTH fire at one boundary are made mutually
-exclusive **in their contexts**, not by any precedence the engine knows: if
-one deletes a left-word final schwa and the other a right-word initial
-vowel, the second declares a left context that excludes schwa, so only one
-vowel is ever lost. Likewise a rule guards against emptying a word by
-requiring a neighbouring segment in its own pattern (a capture group, or a
-lookahead). Contexts are matched against the ORIGINAL words, so a rewrite
-cannot feed another rule at the same boundary.
-
-Spelling conditions
-───────────────────
-A rule may also name ``left_spelling`` and ``right_spelling``, regexes on the
-written form of each word, for words whose IPA is the same and whose sandhi
-differs: French ⟨cent⟩ and ⟨sang⟩ are both [sɑ̃], and only ⟨cent ans⟩ links
-with [t]. The caller passes the spellings to :meth:`SandhiEngine.apply`:
-
-    >>> rule = SandhiRule(id="FR_CENT_T", name="cent ans", left_context=r"$",
-    ...                   right_context=r"^ɑ̃$", transform="t‿", left_spelling=r"^cent$")
-    >>> SandhiEngine((rule,)).apply(["sɑ̃", "ɑ̃"], spellings=["cent", "ans"])
-    ['sɑ̃t‿', 'ɑ̃']
-    >>> SandhiEngine((rule,)).apply(["sɑ̃", "ɑ̃"], spellings=["sang", "ans"])
-    ['sɑ̃', 'ɑ̃']
-
-``left_joined_spelling`` and ``right_joined_spelling`` read the joined
-spelling, which adds the word before and a hyphen when a hyphen joins the two
-(``quatre-vingt`` for the ⟨vingt⟩ of ⟨quatre-vingt-deux⟩). A rule with a
-spelling condition does not fire when the caller passes no spellings.
-
-Domain: the prosodic constituent, not the word pair
-───────────────────────────────────────────────────
-A sandhi rule is defined on a prosodic domain, and no rule reaches outside it
-(Nespor & Vogel 1986, *Prosodic Phonology*, for the hierarchy: phonological
-word < clitic group < phonological phrase φ < intonational phrase IP <
-phonological utterance).
-
-What punctuation writes is the INTONATIONAL PHRASE (IP) break, and that is what
-:meth:`SandhiEngine.apply` blocks at, from the pause flags the tokenizer already
-computes. Most cross-word rules actually take the smaller φ as their domain, and
-φ boundaries also fall clause-internally where nothing is written — so blocking
-at IP boundaries is a LOWER BOUND. It is under-restrictive, never
-over-restrictive: every IP boundary is also a φ boundary, so no rule that should
-fire is blocked here.
+A rule never reaches outside its prosodic domain (Nespor & Vogel 1986,
+*Prosodic Phonology*). ``apply`` blocks at the intonational-phrase breaks that
+the tokenizer's pause flags give. That is a lower bound, because a phonological
+phrase boundary can fall inside a clause. Rule semantics:
+``docs/specs/data_model.md``. Fields: ``orthography2ipa/data/SCHEMA.md``.
 """
 from __future__ import annotations
 
@@ -107,38 +49,19 @@ class SandhiEngine:
         spellings: Optional[Sequence[str]] = None,
         joined_spellings: Optional[Sequence[str]] = None,
     ) -> List[str]:
-        """Apply sandhi rules between adjacent words.
+        """Apply sandhi rules between adjacent words and return the modified IPA word list.
 
-        Parameters
-        ----------
-        words_ipa : list of str
-            IPA transcription of each word.
-        obligatory_only : bool
-            If True, only apply rules marked as obligatory.
-        pausal : sequence of bool, optional
-            ``pausal[i]`` is True when word *i* stands before a pause — the
-            phrase break the tokenizer already read off the punctuation. No
-            rule fires at such a boundary. Omitting it treats the word list
-            as a single phrase.
-        spellings : sequence of str, optional
-            ``spellings[i]`` is the casefolded spelling of word *i*, which the
-            ``left_spelling`` and ``right_spelling`` conditions read.
-        joined_spellings : sequence of str, optional
-            ``joined_spellings[i]`` is the joined spelling of word *i*, which
-            the ``*_joined_spelling`` conditions read: the word before, ``-``
-            and the word, when a hyphen joins them, else the spelling alone.
-            Omitted, it is *spellings*, as for a text with no hyphen.
+        *words_ipa* is the IPA of each word. With *obligatory_only*, only obligatory rules
+        apply. ``pausal[i]`` is True when word *i* stands before a pause, and no rule fires
+        at that boundary. Without it, the list is one phrase. ``spellings[i]`` is the
+        casefolded spelling of word *i*, for the ``left_spelling`` and ``right_spelling``
+        conditions. ``joined_spellings[i]`` is the joined spelling for the
+        ``*_joined_spelling`` conditions, and defaults to *spellings*.
 
-            A rule with a spelling condition never fires when the spelling it
-            reads is not passed. A spec whose spelling-free rules must still
-            run then keeps its spelling conditions in rules of their own, as
-            fr-FR keeps its enchaînement rules spelling-free and states the
-            h aspiré block in one rule ordered before them.
-
-        Returns
-        -------
-        list of str
-            Modified IPA word list with sandhi applied.
+        A rule with a spelling condition never fires when the spelling it reads is not
+        passed. So a spec keeps its spelling conditions in rules of their own, as fr-FR
+        keeps its enchaînement rules spelling-free and states the h aspiré block in one
+        rule ordered before them.
         """
         # Validate BEFORE the early return: a caller that mismatched the two
         # lists has a bug whether or not the utterance happens to be one word.

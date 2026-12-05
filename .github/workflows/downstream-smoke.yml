@@ -7,12 +7,20 @@ name: Downstream Smoke
 # consumer at its default branch, installs it with its test extra, installs this
 # checkout over it, and runs the consumer's own suite. There is no path filter:
 # nearly every change reaches a contract surface, and a filter that misses one
-# is the failure this job exists to catch.
+# is the failure this job exists to catch. So the filter below leaves out only
+# the paths no consumer installs: docs, tests and workflows.
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev]
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!tests/**"
+      - "!.github/**"
+      - ".github/workflows/downstream-smoke.yml"
   push:
     branches: [dev]
   workflow_dispatch: {}

@@ -51,10 +51,10 @@ class TestRegistryGet:
         with pytest.raises(KeyError, match="unsupported language:"):
             get("xx-nonexistent-code")
 
-    def test_keyerror_message_lists_available(self):
+    def test_keyerror_message_names_how_to_list_codes(self):
         with pytest.raises(KeyError) as exc_info:
             get("zzzz")
-        assert "Available" in str(exc_info.value)
+        assert "available_codes" in str(exc_info.value)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

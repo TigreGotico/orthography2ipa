@@ -1,41 +1,12 @@
-"""phonetok — Language-agnostic grapheme tokenizer with IPA beam expansion.
+"""phonetok — language-agnostic grapheme tokenizer with IPA beam expansion.
 
-Tokenises raw text into grapheme tokens using a language's grapheme table
-(maximal-munch / longest-match), then expands those tokens into all
-possible IPA transcription paths via beam search.
-
-Design principles
-─────────────────
-1. **Language-agnostic algorithm**: the tokenizer knows nothing about any
-   specific language.  All linguistic knowledge comes from LanguageSpec.
-2. **Maximal munch**: at each position the longest matching grapheme wins.
-   Ties are impossible because grapheme keys are unique strings.
-3. **Special tokens**: whitespace, punctuation, digits, and unknown
-   characters each get their own token type so downstream consumers
-   can handle them uniformly.
-4. **Beam search IPA expansion**: because a single grapheme can map to
-   multiple IPA values (e.g. English ⟨c⟩ → /k/ or /s/), the full
-   transcription of a word is a combinatorial product.  We provide
-   beam-width-bounded enumeration of all paths, optionally with
-   allophone expansion.
-
-Usage
-─────
-    >>> from orthography2ipa import get
-    >>> from orthography2ipa.phonetok import PhonetokTokenizer
-    >>> tok = PhonetokTokenizer(get("pt-BR"))
-    >>> tokens = tok.tokenize("chuva")
-    >>> [t.grapheme for t in tokens]
-    ['ch', 'u', 'v', 'a']
-    >>> paths = tok.ipa_beam("chuva", beam_width=4)
-    >>> paths[0]
-    ['ʃ', 'u', 'v', 'a']
-
-    >>> tok_en = PhonetokTokenizer(get("en-GB"))
-    >>> tokens = tok_en.tokenize("the cat")
-    >>> [(t.kind.name, t.grapheme) for t in tokens]
-    [('GRAPHEME', 'th'), ('GRAPHEME', 'e'), ('WHITESPACE', ' '),
-     ('GRAPHEME', 'c'), ('GRAPHEME', 'a'), ('GRAPHEME', 't')]
+The tokenizer splits text into grapheme tokens by longest match against a
+language's grapheme table, then expands them into IPA paths by beam search. It
+knows no language: all knowledge comes from the ``LanguageSpec``. Whitespace,
+punctuation, digits and unknown characters each get their own token kind.
+Because one grapheme can map to several IPA values, a word's transcription is a
+product of choices, and the beam bounds the enumeration, optionally with
+allophone expansion. See ``docs/engine/tokenizer.md``.
 """
 from __future__ import annotations
 
@@ -114,20 +85,13 @@ def _carrier_tail(seg: str) -> str:
 def _splice_nasal_tilde(segs: List[str]) -> List[str]:
     """Insert the nasal tilde into its carrier segment in IPA normal form.
 
-    Nasalisation marks the VOWEL, and length is a property that follows
-    it: canonical IPA and every gold this engine is measured against
-    write a long nasalised vowel as ``ũː`` (tilde on the base vowel,
-    length mark after), never as ``uː̃`` (tilde trailing the length
-    mark). Appending the tilde as its own trailing segment — which is
-    what the beam's segment-per-slot bookkeeping does by default —
-    produces the latter, wrong order whenever the carrier is long or
-    otherwise diacritic-marked. This splices the tilde into the last
-    non-empty segment right after its base vowel/glide
-    (:func:`_carrier_split_index`) instead, and appends an empty
-    placeholder for the tilde's own slot so ``segments`` stays one entry
-    per grapheme token. A short, plain vowel (``j == len(seg)``) is
-    unaffected: the tilde simply becomes the segment's last character,
-    same as appending it did before.
+    Nasalisation marks the vowel, and length follows it: canonical IPA and every gold
+    write a long nasal vowel as ``ũː``, never ``uː̃``. Appending the tilde as its own
+    trailing segment, as the beam's segment-per-slot bookkeeping does, gives the wrong
+    order whenever the carrier is long or otherwise marked. This splices the tilde into
+    the last non-empty segment after its base vowel or glide (:func:`_carrier_split_index`)
+    and appends an empty placeholder for the tilde's own slot, so ``segments`` keeps one
+    entry per grapheme token.
     """
     new_segs = list(segs)
     for i in range(len(new_segs) - 1, -1, -1):
@@ -514,8 +478,8 @@ class IPAPath:
     :attr:`segments` and empty when the producer did not record it. A
     reading whose tone is computed from the syllable's shape (see
     :func:`orthography2ipa.tone.assign_computed_tones`) needs to know
-    which letter opened each syllable, and the segment alone no longer
-    says: a slot can spell nothing, and a preposed vowel is read by the
+    which letter opened each syllable, and the segment alone does not
+    say: a slot can spell nothing, and a preposed vowel is read by the
     consonant that follows it."""
 
     @property
@@ -557,22 +521,15 @@ class Candidate:
 class SegmentSlot:
     """One position in the structured pronunciation lattice.
 
-    A slot corresponds to a single GRAPHEME token of the input and carries
-    the ranked IPA options that grapheme may realise as in its context.
-    :meth:`PhonetokTokenizer.ipa_lattice` returns the slots in **surface
-    order**, and concatenating each slot's top (lowest-cost) candidate
-    reproduces :meth:`PhonetokTokenizer.ipa_best` called with default
-    arguments (the lattice has no slots for whitespace, so a non-empty
-    ``word_separator`` or ``include_special=True`` is not reflected). This
-    is the per-position lattice — the structured object downstream engines
-    consume — not a flattened list of whole-word path strings (that is
-    :class:`IPAPath` / :meth:`PhonetokTokenizer.ipa_beam`).
-
-    Extension seams (implemented in later work, noted here so the shape is
-    stable): a *rescorer* (B4) hooks in by adjusting each candidate's
-    ``cost`` given the surrounding slots before a path is chosen; a
-    *confidence* signal (B5) is derived from the top-1 vs top-2 ``cost``
-    margin within a slot. Both read this object without changing it.
+    A slot is one GRAPHEME token of the input with the ranked IPA options that it may
+    realise in its context. :meth:`PhonetokTokenizer.ipa_lattice` returns the slots in
+    surface order, and concatenating each slot's top (lowest-cost) candidate gives
+    :meth:`PhonetokTokenizer.ipa_best` with default arguments (a non-empty
+    ``word_separator`` or ``include_special=True`` is not reflected, because the lattice
+    has no slot for whitespace). Whole-word path strings are :class:`IPAPath` from
+    :meth:`PhonetokTokenizer.ipa_beam`. A rescorer adjusts each ``cost`` before a path
+    is chosen, and the confidence signal reads the top-1 to top-2 ``cost`` margin of a
+    slot. Both leave the slot unchanged.
     """
 
     grapheme: str
@@ -603,7 +560,7 @@ class SegmentSlot:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Per-word confidence / OOV signal (B5)
+# Per-word confidence / OOV signal
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # A pure, deterministic read off the lattice slots — no global state, no
@@ -680,32 +637,18 @@ def lattice_confidence(slots: Sequence["SegmentSlot"]) -> float:
 class GraphemeContext:
     """A context-aware view over one GRAPHEME :class:`Token`.
 
-    Wraps a single grapheme token and exposes what phonemizers built on
-    top of this library otherwise re-roll by hand: access to neighbouring
-    grapheme tokens (``prev``/``next``, arbitrary ``±N`` offsets and a
-    ``neighbors`` window), the grapheme's character span, and
-    phonological-class predicates that delegate to
-    :mod:`orthography2ipa.vowels` (the single source of truth for vowel
-    classification — no vowel set is defined here).
+    It exposes the neighbouring grapheme tokens (``prev``/``next``, ``±N`` offsets and a
+    ``neighbors`` window), the character span, and phonological-class predicates that
+    delegate to :mod:`orthography2ipa.vowels` on the grapheme's first character. A
+    consonant digraph (``ch``, ``qu``) reports as a consonant, and a vowel digraph by its
+    leading vowel.
 
-    Neighbours are **word-local**: they are the nearest GRAPHEME tokens
-    *within the same run of graphemes*, and never cross a WHITESPACE,
-    PUNCTUATION, DIGIT or UNKNOWN token. The first grapheme of a word has
-    ``prev is None``; the last has ``next is None``. Offsets that fall past
-    a word edge return ``None`` (from :meth:`at`) or are omitted (from
-    :meth:`neighbors`).
-
-    Class predicates delegate to :mod:`orthography2ipa.vowels` on the
-    grapheme's first character. For the common single-character vowel
-    graphemes this is exact; for multi-character graphemes (digraphs such
-    as ``ch``/``qu``/``ai``) the leading character is used, so a
-    consonant digraph reports as a consonant and a vowel digraph reports
-    by its leading vowel.
-
-    Instances are cheap flyweights created once per
-    :meth:`PhonetokTokenizer.tokenize_with_context` call (O(n) overall)
-    and hold back-references into their :class:`TokenSequence`; they are
-    not intended to be constructed directly.
+    Neighbours are word-local. They never cross a WHITESPACE, PUNCTUATION, DIGIT or
+    UNKNOWN token. The first grapheme of a word has ``prev is None`` and the last has
+    ``next is None``. An offset past a word edge returns ``None`` (from :meth:`at`) or is
+    omitted (from :meth:`neighbors`). Instances are flyweights that
+    :meth:`PhonetokTokenizer.tokenize_with_context` creates, and they are not constructed
+    directly.
     """
 
     __slots__ = ("token", "index", "_run", "_run_pos", "_vowel_graphemes")
@@ -1128,28 +1071,17 @@ def constrain_nasal_carriers(
 ) -> List[List[Tuple[str, float]]]:
     """Push the nasal-carrier requirement back onto the preceding slot.
 
-    A slot whose only reading is the bare combining tilde (a coda ⟨ں⟩ /
-    ⟨m n⟩ nasalisation slot) needs a preceding oral vowel or glide; the guard
-    in :meth:`PhonetokTokenizer._expand_beam` checks that only once the
-    previous slot is chosen, so a narrow beam can commit to a non-carrier
-    reading and have no legal continuation. Urdu hamza-on-waw plurals show
-    it: ⟨ؤ⟩ resolves to /ʔ/ at cost 0 and to /o/ at cost 1, so greedy search
-    takes /ʔ/ and gets stuck while width 8 returns *aːnsəõ*.
-
-    This function applies the constraint before pruning, so the result does
-    not depend on search width: each predecessor slot loses the readings
-    that cannot carry the tilde, provided it keeps one that can. An empty
-    reading is always kept, so the filter walks back past every deletable
-    slot to the first one that cannot delete itself. A slot with an oral
-    fallback beside the tilde is left alone.
-
-    A chain of two stacked silent letters between the vowel and the tilde
-    is not covered. No shipped spec has that shape.
-
-    The tilde marks the base vowel with any length mark after it (``ũː``);
-    :func:`_splice_nasal_tilde` writes it.
-
-    Mutates and returns *slot_branches*.
+    A slot whose only reading is the bare combining tilde (a coda ⟨ں⟩ or ⟨m n⟩ slot) needs
+    a preceding oral vowel or glide. The guard in :meth:`PhonetokTokenizer._expand_beam`
+    checks that only once the previous slot is chosen, so a narrow beam can commit to a
+    non-carrier reading and get stuck. Urdu ⟨ؤ⟩ is /ʔ/ at cost 0 and /o/ at cost 1, so
+    greedy search takes /ʔ/, while width 8 returns *aːnsəõ*. This applies the constraint
+    before pruning, so the result does not depend on width. Each predecessor slot loses the
+    readings that cannot carry the tilde, provided it keeps one that can. An empty reading is
+    always kept, so the filter walks back past every deletable slot. A slot with an oral
+    fallback beside the tilde is left alone. Two stacked silent letters between the vowel and
+    the tilde are not covered, and no shipped spec has that shape. Mutates and returns
+    *slot_branches*.
     """
     for idx in range(1, len(slot_branches)):
         branches = slot_branches[idx]
@@ -1475,19 +1407,14 @@ class PhonetokTokenizer:
     ) -> bool:
         """True when a preposed vowel makes a digraph's silent head the onset.
 
-        A silent-head digraph (see :meth:`_silent_marker_head`) asserts that
-        its tail opens the syllable. A preposed vowel in front of the head can
-        contradict that: the head can be the onset and the tail the coda. It
-        depends on whether the syllable still has a coda slot for the tail.
-        Thai ⟨ไหม⟩ is /maj/ and ⟨เหลือ⟩ is /lɯːɔː/, where the syllable is
-        already closed or unfinished, so ho nam stands. ⟨โหมด⟩ is /moːt̚/,
-        where ⟨ด⟩ takes the coda. Only when the vowel ends open and nothing
-        follows the tail is the tail the one coda, and the head is the onset:
-        ⟨โหม⟩ is /hoːm/, not */moː/.
-
-        A spec that declares :attr:`LanguageSpec.codas` limits this to codas
-        the language has. Lao ⟨ໂຫລ⟩ has the shape of the Thai case, but /l/
-        closes no Lao syllable, so ho nam stands.
+        A silent-head digraph (:meth:`_silent_marker_head`) asserts that its tail opens the
+        syllable. A preposed vowel before the head can contradict that, depending on whether
+        the syllable still has a coda slot for the tail. Thai ⟨ไหม⟩ /maj/ and ⟨เหลือ⟩
+        /lɯːɔː/ are closed or unfinished, so ho nam stands, and ⟨โหมด⟩ /moːt̚/ gives the coda
+        to ⟨ด⟩. Only when the vowel ends open and nothing follows the tail is the tail the
+        one coda and the head the onset: ⟨โหม⟩ is /hoːm/. A spec that declares
+        :attr:`LanguageSpec.codas` limits this to the codas of the language: Lao ⟨ໂຫລ⟩ has
+        the Thai shape, but /l/ closes no Lao syllable.
         """
         v_ipa = self._grapheme_ipa.get(gkey) or ()
         if not v_ipa or not _ends_in_a_vowel(v_ipa[0]):
@@ -1566,21 +1493,14 @@ class PhonetokTokenizer:
     def _syllable_has_nucleus(self, tokens: Sequence[Token]) -> bool:
         """True if the syllable being built already has its vowel.
 
-        :meth:`_prev_gives_nucleus` reads only the token before. A written
-        coda may be longer: the Tibetan post-suffix ⟨ས⟩ follows the suffix
-        ⟨ག ང བ མ⟩, so in ⟨ཁམས⟩ the nucleus lies one letter further back.
-
-        The walk back stops at any letter the spec does not describe
-        post-vocalically (:meth:`_declares_postvocalic_reading`). Without that
-        bound the test asks whether any vowel lies behind, and in a script
-        that writes no vowel for some syllables it would take the onset of the
-        next syllable for a coda: Thai ⟨เอกชน⟩ and Lao ⟨ພຸດທະ⟩ would lose the
-        implicit vowel of their second syllable. Neither spec declares a
-        post-vocalic reading, so for them the walk stops at the first letter.
-
-        A mark the spec maps to nothing is transparent, as in
-        :meth:`_supplies_vowel_at`: Thai ⟨ยิ้ม⟩ writes the tone mark between
-        the vowel sign and the coda ⟨ม⟩.
+        :meth:`_prev_gives_nucleus` reads only the token before, but a written coda can be
+        longer: the Tibetan post-suffix ⟨ས⟩ follows ⟨ག ང བ མ⟩, so in ⟨ཁམས⟩ the nucleus is one
+        letter further back. The walk back stops at any letter that the spec does not
+        describe post-vocalically (:meth:`_declares_postvocalic_reading`). Without that
+        bound, a script that writes no vowel for some syllables would take the onset of the
+        next syllable for a coda (Thai ⟨เอกชน⟩, Lao ⟨ພຸດທະ⟩). A mark that the spec maps to
+        nothing is transparent, as in :meth:`_supplies_vowel_at`: Thai ⟨ยิ้ม⟩ writes the tone
+        mark between the vowel sign and ⟨ม⟩.
         """
         for tok in reversed(tokens):
             if (tok.kind == TokenKind.GRAPHEME
@@ -2158,68 +2078,17 @@ class PhonetokTokenizer:
             diversity: float = 0.0,
             rescorer: RescorerArg = None,
     ) -> List[IPAPath]:
-        """Expand all possible IPA transcription paths via beam search.
+        """Expand the IPA transcription paths of *text* by beam search.
 
-        For each GRAPHEME token, we branch on every possible IPA value
-        from the grapheme table.  If *expand_allophones* is True, we
-        further branch on every allophone of each phoneme.
+        Each GRAPHEME token branches on every IPA value of the grapheme table, and on
+        every allophone when *expand_allophones* is set. The search keeps the top
+        *beam_width* partial paths (``-1`` keeps all). The parameters are documented
+        in ``docs/engine/tokenizer.md``. ``length_norm`` and ``diversity`` change only
+        the returned scores and their order, never the beam pruning. A rescorer that
+        returns no candidates for a slot deletes it. ``context.is_stressed`` is
+        ``None`` on this path.
 
-        The search is bounded by *beam_width*: at each token we keep
-        only the top-*beam_width* partial paths (ranked by score).
-
-        Parameters
-        ----------
-        text : str
-            Input text to transcribe.
-        beam_width : int
-            Maximum number of concurrent hypotheses (paths) to maintain.
-            Set to -1 or a very large number for exhaustive enumeration.
-        expand_allophones : bool
-            If True, expand each phoneme into its allophonic variants
-            from ``spec.allophones``, multiplying the search space.
-        word_separator : str
-            String to insert between words in the IPA output.  Set to
-            ``""`` for no separator.
-        include_special : bool
-            If True, include whitespace/punct/digit tokens in the IPA
-            path as literal strings instead of ignoring them.
-        length_norm : bool
-            Opt-in scoring quality knob (default ``False`` preserves the
-            exact current ordering). When ``True`` each returned path's
-            :attr:`IPAPath.score` is the **mean per-segment cost**
-            (cumulative cost ÷ number of segments) instead of the raw
-            cumulative cost, and paths are ranked by it. Beam *pruning* is
-            unchanged (still by raw cumulative cost), so a single word's
-            hypotheses — which all share the same segment count — keep
-            their relative order; the normalisation only makes scores
-            comparable across inputs of different length.
-        diversity : float
-            Opt-in diversity penalty (default ``0.0`` = off, preserving the
-            exact current ordering). When ``> 0`` the returned paths are
-            re-ranked with a Maximal-Marginal-Relevance pass: the top path
-            is kept, and each subsequent path is penalised by
-            ``diversity × (fraction of segments it shares with the nearest
-            already-selected path)``. This demotes near-duplicates of the
-            top path (which otherwise dominate a long word's beam, differing
-            in only one grapheme) in favour of genuinely different
-            pronunciations. The top-1 path never changes.
-        rescorer : LatticeRescorer | Iterable[LatticeRescorer] | None
-            Optional lattice rescorer(s) (Workstream B4). When given, each
-            grapheme slot's resolved candidates are re-costed by the
-            rescorer(s), *in order*, **before** beam path selection — the
-            downstream-enablement seam by which a rule cascade (sun-letter
-            assimilation, silent-``e``) refines the shared lattice instead
-            of forking a tokenizer. ``None`` (default) is byte-identical to
-            no rescoring. A rescorer that returns no candidates for a slot
-            deletes it (the grapheme contributes no segment). See
-            :mod:`orthography2ipa.rescorer`. Stress-conditioned context is
-            unavailable on this standalone path (``context.is_stressed`` is
-            ``None``); the full engine supplies it.
-
-        Returns
-        -------
-        List[IPAPath]
-            All paths found within beam width, sorted by score (best first).
+        Returns the paths sorted by score, best first.
         """
         tokens = self.tokenize(text)
         if beam_width < 0:
@@ -2319,7 +2188,7 @@ class PhonetokTokenizer:
         """Return the single best (most canonical) IPA transcription.
 
         Equivalent to ``ipa_beam(..., beam_width=1)[0].ipa``. Accepts the
-        same optional *rescorer* (B4) as :meth:`ipa_beam`.
+        same optional *rescorer* as :meth:`ipa_beam`.
         """
         paths = self.ipa_beam(
             text,
@@ -2343,53 +2212,16 @@ class PhonetokTokenizer:
     ) -> List[SegmentSlot]:
         """Return the structured pronunciation lattice for *text*.
 
-        Unlike :meth:`ipa_beam` (which flattens the search into whole-word
-        :class:`IPAPath` strings), this returns one :class:`SegmentSlot`
-        per GRAPHEME token, **in surface order**, each carrying its source
-        grapheme, character span and the *ranked* IPA
-        :class:`Candidate`\\ s available at that position. Non-grapheme
-        tokens (whitespace/punctuation/digits) produce no slot.
+        Unlike :meth:`ipa_beam`, this returns one :class:`SegmentSlot` per GRAPHEME
+        token in surface order, with the ranked :class:`Candidate` list of that
+        position. Whitespace, punctuation and digits give no slot. The candidates come
+        from the shared branch resolver, so concatenating each slot's
+        :attr:`~SegmentSlot.top` gives :meth:`ipa_best` with default arguments.
 
-        Each slot's candidates come from the *same* shared branch resolver
-        the beam uses (:func:`orthography2ipa.positional.resolve_branches`),
-        so positional overrides — including the vowel-class positions — and
-        per-candidate weights apply here exactly as in
-        :meth:`ipa_beam`/:class:`G2P`. Candidate ``cost`` is therefore a
-        real ``-log P`` for a weighted spec and rank cost for a plain-list
-        spec, and — because costs are additive and independent per slot —
-        concatenating each slot's :attr:`~SegmentSlot.top` candidate
-        reproduces :meth:`ipa_best` called with default arguments (the
-        lattice has no whitespace slots, so a non-empty ``word_separator``
-        or ``include_special=True`` is not reflected); a chosen path's
-        total score is the sum of its per-slot chosen-candidate costs.
-
-        Parameters
-        ----------
-        text : str
-            Input text to build the lattice for.
-        beam_width : int
-            Maximum ranked candidates to keep *per slot*. The canonical
-            candidate is always at index 0, so truncation never changes the
-            top-of-slot concatenation. ``-1`` keeps every candidate.
-        expand_allophones : bool
-            Enumerate surface allophone variants (from ``spec.allophones``)
-            as extra candidates, mirroring :meth:`ipa_beam`.
-        rescorer : LatticeRescorer | Iterable[LatticeRescorer] | None
-            Optional lattice rescorer(s) (Workstream B4). When given, each
-            slot's candidates are re-costed by the rescorer(s), in order,
-            *before truncation*, so the returned lattice reflects the
-            rescored costs. A rescorer that returns no candidates for a slot
-            deletes it (the slot is omitted from the returned list).
-            ``None`` (default) leaves the lattice byte-identical. See
-            :mod:`orthography2ipa.rescorer`.
-
-        Notes
-        -----
-        This is the object downstream engines consume. A *rescorer* (B4)
-        re-costs each slot's candidates given the neighbouring slots before
-        a path is chosen; a per-word *confidence* (B5) is read from the
-        top-1 vs top-2 ``cost`` margin across slots. Neither changes the
-        slot shape returned here.
+        *beam_width* is the number of candidates kept per slot (``-1`` keeps all), and
+        the top candidate always stays. A rescorer runs before the truncation, and a
+        slot whose candidate list is empty is omitted. Details:
+        ``docs/engine/lattice.md``.
         """
         tokens = self.tokenize(text)
         contexts = TokenSequence(tokens, self.spec.vowel_graphemes).graphemes

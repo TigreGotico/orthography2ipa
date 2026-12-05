@@ -51,19 +51,8 @@ def phoneme_embeddings(spec: LanguageSpec) -> dict[str, np.ndarray]:
 def build_ngram_lm(words: list[str], spec: LanguageSpec, n: int = 3) -> dict:
     """Build an n-gram count table over IPA phone sequences.
 
-    Parameters
-    ----------
-    words : list[str]
-        Orthographic word list to phonemize and index.
-    spec : LanguageSpec
-        Language specification used for tokenization.
-    n : int
-        N-gram order (default 3 = trigram).
-
-    Returns
-    -------
-    dict[tuple[str, ...], Counter]
-        Mapping from (n-1)-gram context to a Counter of next phones.
+    *words* are phonemized with *spec* and indexed with order *n* (default 3). Returns a
+    mapping from each (n-1)-gram context to a Counter of next phones.
     """
     tok = PhonetokTokenizer(spec)
     counts: dict = defaultdict(Counter)
@@ -81,24 +70,9 @@ def build_ngram_lm(words: list[str], spec: LanguageSpec, n: int = 3) -> dict:
 def perplexity(lm: dict, test_words: list[str], spec: LanguageSpec, n: int = 3) -> float:
     """Compute perplexity of *test_words* under the phone n-gram *lm*.
 
-    Uses add-1 (Laplace) smoothing.
-
-    Parameters
-    ----------
-    lm : dict
-        N-gram count table from :func:`build_ngram_lm`.
-    test_words : list[str]
-        Orthographic words to evaluate.
-    spec : LanguageSpec
-        Language specification used for tokenization.
-    n : int
-        N-gram order matching *lm* (default 3).
-
-    Returns
-    -------
-    float
-        Perplexity score (lower = better fit). Returns ``inf`` if no
-        tokens were found.
+    *lm* comes from :func:`build_ngram_lm`, and *n* must match its order (default 3). It
+    uses add-1 (Laplace) smoothing. A lower value is a better fit. Returns ``inf`` if no
+    tokens were found.
     """
     tok = PhonetokTokenizer(spec)
     log_prob, total = 0.0, 0
