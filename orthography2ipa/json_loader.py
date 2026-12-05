@@ -298,6 +298,8 @@ def load_json_spec(code: str) -> LanguageSpec:
     )
     raw["graphemes"] = own_graphemes_plain
 
+    if "parent" in raw:
+        raise ValueError(f"{lang_file.name}: the key 'parent' is not a spec key; use 'inherits'")
     parent_lang = raw.get("inherits")
     base_field_langs: Dict[str, Optional[str]] = {
         field: raw.get(f"{field}_base") for field in _BASE_MERGE_FIELDS
