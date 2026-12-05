@@ -34,7 +34,7 @@ HIATUS = [
     ("scopia", "endoscopia", "endoskoˈpia", 476),
     ("terapia", "crioterapia", "krjoteraˈpia", 428),
     ("grafia", "ortografia", "ortoɡraˈfia", 99),
-    ("grafia", "ecografia", "ekoɡraˈfia", 99),
+    ("grafia", "ecografia", "ekoɡraˈfia", 468),
     ("fobia", "idrofobia", "idrofoˈbia", 559),
     ("plasia", "displasia", "displaˈzia", 456),
     ("trofia", "ipertrofia", "ipertroˈfia", "Treccani"),
@@ -74,6 +74,7 @@ COUNTER = [
     ("perimetro", "peˈrimetro", 739), ("sereno", "seˈreno", 855),
     ("ematuria", "emaˈturja", 474), ("storia", "ˈstorja", "Treccani"),
     ("vescica", "veˈʃika", 959), ("venegono", "veneˈɡɔno", 955),
+    ("cartagena", "kartaˈdʒɛna", 367),
 ]
 
 
