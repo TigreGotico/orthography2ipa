@@ -13,7 +13,8 @@ import pytest
 from orthography2ipa.g2p import G2P
 
 MSA_LECTS = ["ar", "ar-x-mashriqi", "ar-x-maghrebi", "aao", "ayn-YE-x-manakha"]
-CLASSICAL_AND_MSA = ["arb"] + MSA_LECTS
+CLASSICAL = ["arb", "jrb", "xaa"]
+CLASSICAL_AND_MSA = CLASSICAL + MSA_LECTS
 
 
 def plain(lang, word):
@@ -45,12 +46,30 @@ def test_lam_stays_before_a_moon_letter(lang):
     assert plain(lang, "القمر").startswith("al")
 
 
-def test_classical_reads_the_article_as_a():
-    assert plain("arb", "الشمس") == "aʃms"
-    assert plain("arb", "الصبر") == "ɑsˤbr"
+@pytest.mark.parametrize("lang", CLASSICAL)
+@pytest.mark.parametrize("word,expected", [
+    ("الشمس", "aʃʃms"),
+    ("التمر", "attmr"),
+    ("الثور", "aθθwr"),
+    ("الذهب", "aððhb"),
+    ("الرجل", "arrdʒl"),
+    ("الزمن", "azzmn"),
+    ("السلم", "asslm"),
+    ("النور", "annwr"),
+    ("الصبر", "ɑsˤsˤbr"),
+    ("الضوء", "ɑɮˤɮˤwʔ"),
+    ("الطب", "ɑtˤtˤb"),
+    ("الظلم", "ɑðˤðˤlm"),
+])
+def test_classical_assimilates_and_doubles(lang, word, expected):
+    """Wright §14: the lām is assimilated and the sun letter takes tèšdīd.
+
+    The letter keeps this spec's own value: ض is the lateral /ɮˤ/ here.
+    """
+    assert plain(lang, word) == expected
 
 
-@pytest.mark.parametrize("lang", MSA_LECTS)
+@pytest.mark.parametrize("lang", CLASSICAL_AND_MSA)
 def test_bare_word_that_opens_on_a_proclitic_letter_keeps_its_lam(lang):
     """والد (father) and كالسيوم (calcium) are not proclitic plus article.
 

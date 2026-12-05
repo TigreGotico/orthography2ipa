@@ -85,9 +85,8 @@ def _specs_with_sun_rules():
             spec = get(code)
         except Exception:
             continue
-        ids = {r.id for r in spec.allophone_rules or ()}
-        if "ال" in (spec.graphemes or {}) and "AR_SUN_ARTICLE" in ids and any(
-                i.startswith("AR_SUN_GEMINATE_") for i in ids):
+        if "ال" in (spec.graphemes or {}) and any(
+                r.id == "AR_SUN_ARTICLE" for r in spec.allophone_rules or ()):
             codes.append(code)
     return codes
 
@@ -109,21 +108,6 @@ def test_sun_rules_match_the_lects_own_letter_values(code):
         value = spec.graphemes[rule.grapheme[0]][0]
         assert tuple(rule.phonemes) == (value,), (code, rule.id)
         assert rule.append == value, (code, rule.id)
-
-
-@pytest.mark.parametrize("code", ["arb", "jrb", "xaa"])
-def test_specs_without_geminate_rules_assimilate_the_article_only(code):
-    # These specs write no second copy of the sun letter: the article loses its
-    # lām and the letter keeps its single value.
-    from orthography2ipa import get
-    spec = get(code)
-    ids = {r.id for r in spec.allophone_rules}
-    assert not any(i.startswith("AR_SUN_GEMINATE_") for i in ids)
-    article = spec.graphemes["ال"][0]
-    for rid in ("AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"):
-        rule = next(r for r in spec.allophone_rules if r.id == rid)
-        assert tuple(rule.phonemes) == (article,), (code, rid)
-        assert rule.surface in (article[0], "ɑ"), (code, rid)
 
 
 def test_vocalized_word_without_shadda_keeps_the_lam(ar):
