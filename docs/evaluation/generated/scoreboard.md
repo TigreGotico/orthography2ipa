@@ -667,11 +667,11 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ro-RO | ipa_childes | 2311 | 0.2644‡ | - | - | 0.2617 | 0.2616 | 0.1939 | 0.1943 | [0.2568, 0.2729] | 0.1900 | production | espeak-derived |
 | ro-RO | ipadict | 72375 | 0.0359 | - | - | 0.0354 | 0.0352 | 0.7367 | 0.7376 | [0.0354, 0.0364] | 0.7344 | production | lexicon-derived |
 | roa-x-galaico-pt | portuguese_tts | 20 | 0.1283‡ | - | - | - | - | - | - | [0.0894, 0.1679] | 0.0500 | research | llm-corrected |
-| ru | alphacep_ru_book | 6175 | 0.2377 | 0.4936 | - | 0.1237 | 0.0835 | 0.3156 | 0.5019 | [0.2349, 0.2403] | 0.0649 | research | machine-generated |
-| ru | coruss_ru | 9527 | 0.3573 | 0.5180 | - | 0.2797 | 0.2653 | 0.1477 | 0.1684 | [0.3531, 0.3615] | 0.0640 | research | expert-human |
+| ru | alphacep_ru_book | 6175 | 0.2380 | 0.4936 | - | 0.1239 | 0.0835 | 0.3151 | 0.5014 | [0.2351, 0.2406] | 0.0640 | research | machine-generated |
+| ru | coruss_ru | 9527 | 0.3575 | 0.5183 | - | 0.2797 | 0.2653 | 0.1477 | 0.1684 | [0.3532, 0.3616] | 0.0638 | research | expert-human |
 | ru | primary_sources | 36 | 0.1867 | - | - | 0.1267 | 0.1267 | 0.5833 | 0.5833 | [0.1297, 0.2475] | 0.3611 | research | expert-human |
-| ru | vox_communis | 50517 | 0.3462‡ | - | - | 0.2412 | 0.1989 | 0.1251 | 0.2154 | [0.3449, 0.3474] | 0.0235 | research | epitran-derived |
-| ru | wikipron | 403870 | 0.1444 | - | - | 0.1083 | 0.1041 | 0.3692 | 0.3709 | [0.1440, 0.1448] | 0.3366 | research | crowd-scraped |
+| ru | vox_communis | 50517 | 0.3463‡ | - | - | 0.2412 | 0.1989 | 0.1251 | 0.2154 | [0.3450, 0.3475] | 0.0235 | research | epitran-derived |
+| ru | wikipron | 403870 | 0.1441 | - | - | 0.1080 | 0.1038 | 0.3693 | 0.3711 | [0.1437, 0.1445] | 0.3367 | research | crowd-scraped |
 | rw | vox_communis | 381086 | 0.1388‡ | - | - | 0.1388 | 0.1388 | 0.3128 | 0.3128 | [0.1383, 0.1393] | 0.3128 | research | epitran-derived |
 | sa | wikipron | 9796 | 0.0161 | - | - | 0.0161 | 0.0161 | 0.9219 | 0.9219 | [0.0148, 0.0174] | 0.9219 | research | crowd-scraped |
 | sah | vox_communis | 11989 | 0.0862‡ | - | - | 0.0862 | 0.0862 | 0.6330 | 0.6330 | [0.0834, 0.0890] | 0.6330 | research | epitran-derived |

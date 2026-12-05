@@ -190,6 +190,8 @@ class Interpreter:
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._marked = (frozenset(self.stress["marked"])
+                        if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
         self._allo = ir.get("allophony")
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
@@ -1382,7 +1384,7 @@ class Interpreter:
                 syllables.append(onset)
         return syllables
 
-    def _vowel_groups(self, word: str, nucleus: Sequence[bool]) -> List[str]:
+    def _vowel_groups(self, word: str, nucleus: Sequence[bool], cuts: FrozenSet[int] = frozenset()) -> List[str]:
         syllables: List[str] = []
         current = ""
         current_start = 0
@@ -1392,7 +1394,10 @@ class Interpreter:
                 current += ch
                 continue
             is_vowel = nucleus[i]
-            if is_vowel and not in_nucleus and current and any(nucleus[current_start:i]):
+            if is_vowel and in_nucleus and i in cuts:
+                syllables.append(current)
+                current, current_start = ch, i
+            elif is_vowel and not in_nucleus and current and any(nucleus[current_start:i]):
                 syllables.append(current)
                 current, current_start = ch, i
             elif not is_vowel and in_nucleus:
@@ -1408,6 +1413,27 @@ class Interpreter:
                 syllables[-1] += current
         return syllables
 
+    def _marked_cuts(self, word: str, nucleus: Sequence[bool]) -> FrozenSet[int]:
+        """Offsets where a vowel with a written stress mark opens a nucleus and where the vowel after it does."""
+        cuts: Set[int] = set()
+        for k, ch in enumerate(word):
+            if ch not in self._marked:
+                continue
+            base = k
+            while base > 0 and self._comb(word[base]):
+                base -= 1
+            end = k
+            while end + 1 < len(word) and self._comb(word[end + 1]):
+                end += 1
+            prev = base - 1
+            while prev >= 0 and self._comb(word[prev]):
+                prev -= 1
+            if prev >= 0 and nucleus[prev]:
+                cuts.add(base)
+            if end + 1 < len(word) and nucleus[end + 1]:
+                cuts.add(end + 1)
+        return frozenset(cuts)
+
     def _bundled(self, word: str, hiatus: FrozenSet[int]) -> List[str]:
         if not word:
             return []
@@ -1418,7 +1444,7 @@ class Interpreter:
             sylls = self._with_diphthongs(word, nucleus, diphthongs,
                                           self.syll.get("onset_graphemes", ()), hiatus | cuts, joins)
         else:
-            sylls = self._vowel_groups(word, nucleus)
+            sylls = self._vowel_groups(word, nucleus, self._marked_cuts(word, nucleus))
         if self._onsets:
             return self._rebalance(sylls, nucleus, self._written_units, self._licit_written_onset, cuts)
         if cuts:
@@ -2132,7 +2158,10 @@ class Interpreter:
                 before, after = syllables[owner[last]], syllables[owner[o]]
                 first = next((c for c in after if self._c(c, "orth_vowel")), "")
                 lead = after[:source[o] - starts[owner[o]]]
-                if any(self._c(c, "alpha") for c in lead) and self.lower(before[-1:] + first) not in diphthongs:
+                if any(self._c(c, "alpha") for c in lead):
+                    if self.lower(before[-1:] + first) not in diphthongs:
+                        cuts.add(o)
+                elif any(c in self._marked for c in before + after):
                     cuts.add(o)
             last = o
         read = {i for token in tokens for i in range(token.position, token.position + token.length)}
