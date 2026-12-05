@@ -560,7 +560,7 @@ class SegmentSlot:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Per-word confidence / OOV signal (B5)
+# Per-word confidence / OOV signal
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # A pure, deterministic read off the lattice slots — no global state, no
@@ -2188,7 +2188,7 @@ class PhonetokTokenizer:
         """Return the single best (most canonical) IPA transcription.
 
         Equivalent to ``ipa_beam(..., beam_width=1)[0].ipa``. Accepts the
-        same optional *rescorer* (B4) as :meth:`ipa_beam`.
+        same optional *rescorer* as :meth:`ipa_beam`.
         """
         paths = self.ipa_beam(
             text,

@@ -190,7 +190,7 @@ Rules are pure data, and specs hold no code. [`data/SCHEMA.md`](../../orthograph
 
 `allophone_rules` inherit by id-keyed overlay (`InheritanceMode.OVERLAY_BY_ID`), as `sandhi_rules` do. A child spec that sets `graphemes_base` inherits the whole rule list of its base, in order. An own rule with a matching `id` replaces the inherited rule in place. An own rule with a new `id` goes to the end of the list.
 
-A post-lexical process is usually a property of the whole language. Catalan final devoicing and nasal assimilation hold in every Catalan variety, so the dialects inherit them and can still override one rule by `id`. A child that lacks a process redeclares the rule `id` with an empty `phonemes` list. Afrikaans (`af`) does this for the Dutch open-syllable lengthening rules it would otherwise inherit. Valencian keeps the word-final ⟨-r⟩ and the final ⟨-nt⟩ stop that Central Catalan deletes, and redeclares those ids with no phonemes.
+A post-lexical process is usually a property of the whole language. Catalan final devoicing and nasal assimilation hold in every Catalan variety, so the dialects inherit them and can still override one rule by `id`. A child that lacks a process redeclares the rule `id` with an empty `phonemes` list. Afrikaans (`af`) does this for the Dutch open-syllable lengthening rules it would otherwise inherit.
 
 ## Worked example: Catalan
 

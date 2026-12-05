@@ -58,7 +58,7 @@ class RescoreContext:
     word-relative arithmetic on ``index`` never crosses a word boundary."""
 
     grapheme: "GraphemeContext"
-    """The B1 context view for this grapheme: word-local ``prev``/``next``
+    """The context view for this grapheme: word-local ``prev``/``next``
     grapheme access and ``is_vowel``/``is_consonant``/``is_front``/
     ``is_back`` predicates (single source of truth =
     :mod:`orthography2ipa.vowels`)."""
