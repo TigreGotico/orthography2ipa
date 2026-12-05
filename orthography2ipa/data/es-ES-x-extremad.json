@@ -62,9 +62,10 @@
         "x"
       ],
       "surface": "h",
-      "notes": "Extremaduran /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is the aspirate [h], not the Castilian velar [x] — a southern/western feature shared with Andalusian: coge [ˈkohe], bajo [ˈbaho], juegan [ˈhweɣan], pájaro [ˈpaharo] (González Salgado 2003, Cartografía lingüística de Extremadura; Penny 2002, A History of the Spanish Language §Southern features). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] is a different phoneme and is untouched. Source check: González Salgado (2003), p. 598, § 3.2 (Aspiración del sonido castellano jota), writes that the sound merged with the aspirate h «y terminaron pronunciándose de igual forma, es decir, como [h]» and «Según nuestra red de puntos, la única localidad extremeña donde se articula la j con el sonido velar fricativo sordo [x] propio del castellano es Campanario». The title that this note gives for the work (Cartografía lingüística de Extremadura) is not the title of the saved article, which is La fonética de las hablas extremeñas.",
+      "notes": "Extremaduran /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is the aspirate [h], not the Castilian velar [x] — a southern/western feature shared with Andalusian: coge [ˈkohe], bajo [ˈbaho], juegan [ˈhweɣan], pájaro [ˈpaharo] (González Salgado 2003, Cartografía lingüística de Extremadura; Penny 2002, A History of the Spanish Language §Southern features). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] is a different phoneme and is untouched. Source check: González Salgado (2003), p. 598, § 3.2 (Aspiración del sonido castellano jota), writes that the sound merged with the aspirate h «y terminaron pronunciándose de igual forma, es decir, como [h]» and «Según nuestra red de puntos, la única localidad extremeña donde se articula la j con el sonido velar fricativo sordo [x] propio del castellano es Campanario». The same page lists exceptions: Campanario with [x], Eljas with a velar sound (note 17), and «Sonidos intermedios entre la aspirada sorda y la fricativa velar» in 16 villages of the two provinces, mostly beside the aspirate. The rule is unconditional. The title that this note gives for the work (Cartografía lingüística de Extremadura) is not the title of the saved article, which is La fonética de las hablas extremeñas.",
       "source_id": "gonzalez_salgado2003",
-      "locator": "p. 598, § 3.2"
+      "locator": "p. 598, § 3.2",
+      "citation_status": "partial"
     },
     {
       "id": "ES_NASAL_VELAR",

@@ -436,16 +436,6 @@
       "url": null,
       "pages": "p. 19",
       "notes": "READ (saved Leseprobe, p. 19 read from a 200 dpi page render). § 2.d.3: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə].»"
-    },
-    {
-      "id": "dwds_koenig",
-      "author": "DWDS (Digitales Wörterbuch der deutschen Sprache)",
-      "year": 2026,
-      "title": "König, Aussprache",
-      "publisher": "Berlin-Brandenburgische Akademie der Wissenschaften",
-      "url": "https://www.dwds.de/wb/K%C3%B6nig",
-      "pages": null,
-      "notes": "READ (saved entry page). The year is the year of access. Aussprache: «ˈkøːnɪç»."
     }
   ],
   "wikipedia": [
@@ -687,9 +677,10 @@
       "grapheme": [
         "g"
       ],
-      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html). Source check: Duden Aussprachewörterbuch (8th ed. 2023), p. 19, § 2.d.3, read from a 200 dpi page render: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə]». DWDS König gives «ˈkøːnɪç».",
+      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html). Source check: Duden Aussprachewörterbuch (8th ed. 2023), p. 19, § 2.d.3, read from a 200 dpi page render: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə]». The passage is a remark on which inflected forms the dictionary lists, with Pfennig as the one example; it is not a statement of the rule for all words in -ig. DWDS König gives «ˈkøːnɪç».",
       "source_id": "duden_aussprachewb2023",
-      "locator": "p. 19, § 2.d.3"
+      "locator": "p. 19, § 2.d.3",
+      "citation_status": "partial"
     },
     {
       "id": "DE_OPEN_SYLLABLE_A",

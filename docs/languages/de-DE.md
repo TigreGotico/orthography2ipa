@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 8 sources and has 3 scored datasets.
+German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 7 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -186,7 +186,7 @@ These specs name `de-DE` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 8 works. 3 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
+The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-wiese1996"></a>Wiese, R. (1996). *The Phonology of German*. Oxford University Press.
 2. <a id="src-hall2003"></a>Hall, T.A. (2003). *Phonologie des Deutschen: eine Einführung*. de Gruyter.
@@ -195,7 +195,6 @@ The spec cites 8 works. 3 of them have a DOI or a URL. The spec file holds a not
 5. <a id="src-wikipedia_german_phonology"></a>Wikipedia contributors (2026). *German phonology*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_phonology)
 6. <a id="src-wikipedia_german_orthography"></a>Wikipedia contributors (2026). *German orthography*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_orthography)
 7. <a id="src-duden_aussprachewb2023"></a>Kleiner, Stefan & Knöbl, Ralf (eds.), with the Dudenredaktion (2023). *Duden, Das Aussprachewörterbuch, 8th ed. (Duden Band 6), Leseprobe*. Dudenverlag, Berlin. Cited: p. 19.
-8. <a id="src-dwds_koenig"></a>DWDS (Digitales Wörterbuch der deutschen Sprache) (2026). *König, Aussprache*. Berlin-Brandenburgische Akademie der Wissenschaften. [dwds.de](https://www.dwds.de/wb/K%C3%B6nig)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->

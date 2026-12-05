@@ -86,16 +86,6 @@
       "notes": "Read. Primarily a MORPHOSYNTACTIC study of the restructured vernacular Angolan Portuguese of Dundo; consulted for the contact/sociolinguistic framing (Bantu substrate, nativisation). Its phonological content is limited to loan-adaptation and is not the source for the vowel model above (see Undolo 2014, Chavagne 2005)."
     },
     {
-      "id": "osorio2022",
-      "author": "Osório, Paulo (coord.) et al.",
-      "year": 2022,
-      "title": "Da Fonologia à Lexicografia: Elementos para uma Gramática do Português de Angola",
-      "publisher": "Edições Húmus, Famalicão",
-      "url": null,
-      "pages": "p. 54",
-      "notes": "READ (saved book, flat text). p. 54: the loss of a coda [ʃ] before [s] in the group <sc> (cre[s]er, na[s]er)."
-    },
-    {
       "id": "portal_fonetica_luanda",
       "author": "Portal da Língua Portuguesa (ILTEC)",
       "year": 2026,
@@ -633,10 +623,8 @@
       "followed_by_phoneme": [
         "s"
       ],
-      "notes": "A coda [s] after a consonant and before another [s] (obsceno, obscenidade, abscesso) is dropped: obsceno [obˈsɛnʊ]. No source read covers this context, because Undolo's glide needs a vowel before it. The rule keeps the dev reading, which the Portal Luanda entry for obscenidade (ɔbsenidˈadɨ) shares. Source check: Osório et al. (2022), p. 54, describe «supressão da consoante fricativa palatal oral /ʃ/ (Coda da sílaba precedente) em contiguidade com a consoante fricativa linguodental /s/», with the examples cre[s]er and na[s]er. The page gives a coda palatal after a vowel. It does not give a coda [s] after a consonant (obsceno, abscesso).",
-      "source_id": "osorio2022",
-      "locator": "p. 54",
-      "citation_status": "partial"
+      "notes": "UNSOURCED: Osório et al. (2022), p. 54, state the loss of a coda [ʃ] before [s] after a vowel, not this rule. A coda [s] after a consonant and before another [s] (obsceno, obscenidade, abscesso) is dropped: obsceno [obˈsɛnʊ]. No source read covers this context, because Undolo's glide needs a vowel before it. The rule keeps the dev reading, which the Portal Luanda entry for obscenidade (ɔbsenidˈadɨ) shares.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_CODA_S_PALATAL",

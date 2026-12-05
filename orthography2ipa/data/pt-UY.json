@@ -152,16 +152,6 @@
       "url": "https://doi.org/10.5007/1984-8420.2024.e100456",
       "pages": "88-111",
       "notes": "Read source. A survey of descriptive studies of the Jaguarão and Rio Branco border variety; p. 99 reports Luzardo (2008) on the realisation of coda /s/ in the DPU."
-    },
-    {
-      "id": "meirelles2006",
-      "author": "Meirelles, Virginia Andrea Garrido",
-      "year": 2006,
-      "title": "Aspectos fonológicos do contato entre o português e o espanhol na cidade de Sant'Ana do Livramento-Rivera",
-      "publisher": "Dissertação de mestrado, Universidade de Brasília",
-      "url": null,
-      "pages": "p. 147 (PDF p. 163)",
-      "notes": "READ (saved dissertation; printed page equals PDF page minus 16)."
     }
   ],
   "ancestors": [
@@ -230,10 +220,8 @@
         "e",
         "ɛ"
       ],
-      "notes": "Kept as in pt-BR before ⟨-en⟩ was added: this rule matches word-final ⟨m⟩ only. No source for ⟨-en⟩ or ⟨-ens⟩ in Uruguayan Portuguese was read, so the output of those endings does not change. Source check: Meirelles (2006), p. 147 (PDF p. 163), writes «no português do Uruguai se realiza a nasal final não explodida, característica do espanhol» and adds that these cases are «limitadas a palavras que pela origem hispânica são pronunciadas com nasal». By implication the other words keep the Brazilian reading. The page does not describe the nasal glide of -em, and it does not cover -en or -ens.",
-      "source_id": "meirelles2006",
-      "locator": "p. 147 (PDF p. 163)",
-      "citation_status": "partial"
+      "notes": "UNSOURCED: Meirelles (2006), p. 147, states an unreleased final [n] in words of Hispanic origin, not this rule. Kept as in pt-BR before ⟨-en⟩ was added: this rule matches word-final ⟨m⟩ only. No source for ⟨-en⟩ or ⟨-ens⟩ in Uruguayan Portuguese was read, so the output of those endings does not change.",
+      "citation_status": "unsourced"
     },
     {
       "id": "BR_FINAL_ENS_GLIDE",

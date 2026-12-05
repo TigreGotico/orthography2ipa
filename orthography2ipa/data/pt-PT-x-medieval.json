@@ -144,15 +144,16 @@
     {"id": "PT_QU_GLIDE_EQUI", "phonemes": ["k"], "surface": "kw", "grapheme": ["qu"],
      "word_contains_grapheme": ["equian", "equiax", "equida", "equide", "equidi", "equifo", "equigr", "equila", "equimol", "equinu", "equipen", "equipr", "equiss", "equitat", "equivalv", "equiân", "equipol", "equipot"],
      "word_contains_grapheme_not": ["tequil", "ressequ", "senequ"],
-     "notes": "The learned prefix equi- 'equal' keeps the glide in a transparent compound: Infopédia equidade [ekwiˈdad], equidistante, equipotente, equivalve. The older lexicalized words have [k]: equilíbrio, equipa, equivalente, equívoco, equinodermo. The class is mixed, so the stems come from the 101 Infopédia equi- rows in the papers library (Languages/Portuguese/Orthography and Dictionaries/infopedia_equi_rows.tsv): each stem matches a [kw] row and no [k] row. equilátero has one record with each reading and is left out. The stems match anywhere in a word, so word_contains_grapheme_not keeps out tequila, ressequido and senequiano, and equipol/equipot replace equipo, which also spells the [k] verb forms of equipar (equipo, equipou). Source check: the saved Infopédia list (101 entries) gives equidade «ekwiˈdad,ikwiˈdad» and equilibrado «ikiliˈbradu,ekiliˈbradu». 17 of the 18 stems of this rule match only rows with [kw]. The stem equigr matches equigranular and equigranularidade, whose rows list both [kw] and [k], so the statement above that no stem matches a [k] row does not hold for it.",
+     "notes": "The learned prefix equi- 'equal' keeps the glide in a transparent compound: Infopédia equidade [ekwiˈdad], equidistante, equipotente, equivalve. The older lexicalized words have [k]: equilíbrio, equipa, equivalente, equívoco, equinodermo. The class is mixed, so the stems come from the 101 Infopédia equi- rows in the papers library (Languages/Portuguese/Orthography and Dictionaries/infopedia_equi_rows.tsv): 17 of the 18 stems match only [kw] rows, and the stem equigr has both readings. equilátero has one record with each reading and is left out. The stems match anywhere in a word, so word_contains_grapheme_not keeps out tequila, ressequido and senequiano, and equipol/equipot replace equipo, which also spells the [k] verb forms of equipar (equipo, equipou). Source check: the saved Infopédia list (101 entries) gives equidade «ekwiˈdad,ikwiˈdad» and equilibrado «ikiliˈbradu,ekiliˈbradu». 17 of the 18 stems of this rule match only rows with [kw]. The stem equigr matches equigranular and equigranularidade, whose rows list both [kw] and [k].",
      "source_id": "infopedia_equi_rows",
      "locator": "saved Infopédia list of equi- entries (TSV rows)",
      "citation_status": "partial"},
     {"id": "PT_QU_GLIDE_EQUINO", "phonemes": ["k"], "surface": "kw", "grapheme": ["qu"],
      "word": ["equino", "equina", "equinos", "equinas", "equídeo", "equídea", "equídeos", "equídeas"],
-     "notes": "equino is two homographs. equino 'equine' (Latin equinus) has the glide: Priberam |qüi|, ABL PVO 1943 eqüino 'cavalar'. equino 'sea urchin' (Latin echinus) has [k]: Priberam |qui|, ABL 1943 equino 'ouriço'. The default is the common sense, 'equine', in both norms. equídeo has the glide (ABL 1943 eqüídeo). equinócio, equinocial and equinodermo keep a silent u. Source: Papers/Languages/Portuguese/Orthography and Dictionaries/priberam_equino.txt. Source check: ABL, Pequeno Vocabulário Ortográfico (1943), p. 558 (PDF p. 604, read from a page render), prints «eqüino, adj.: cavalar.» and «equino, s. m.: ouriço.»; the vocabulary is a Brazilian work. Priberam gives equino1 «|qüi|» and equino2 «|qui|» (saved entry priberam_equino.txt).",
+     "notes": "equino is two homographs. equino 'equine' (Latin equinus) has the glide: Priberam |qüi|, ABL PVO 1943 eqüino 'cavalar'. equino 'sea urchin' (Latin echinus) has [k]: Priberam |qui|, ABL 1943 equino 'ouriço'. The default is the common sense, 'equine', in both norms. equídeo has the glide (ABL 1943 eqüídeo). equinócio, equinocial and equinodermo keep a silent u. Source: Papers/Languages/Portuguese/Orthography and Dictionaries/priberam_equino.txt. Source check: ABL, Pequeno Vocabulário Ortográfico (1943), p. 558 (PDF p. 604, read from a page render), prints «eqüino, adj.: cavalar.» and «equino, s. m.: ouriço.»; the vocabulary is a Brazilian work. The same page lists the bare equino (sea urchin) with [k]. That the bare equino means the equine sense by default is the choice of this spec, not a statement of the page. The page lists headwords only: equina, equinos, equinas, equídea, equídeos and equídeas are not on it. Priberam gives equino1 «|qüi|» and equino2 «|qui|» (saved entry priberam_equino.txt).",
      "source_id": "abl_pvo1943",
-     "locator": "p. 558, entries eqüino and equino (PDF p. 604); Priberam entry equino"}
+     "locator": "p. 558, entries eqüino and equino (PDF p. 604); Priberam entry equino",
+     "citation_status": "partial"}
   ],
   "positional_graphemes_base": "roa-x-galaico-pt",
   "positional_graphemes": {
@@ -297,16 +298,6 @@
       "url": null,
       "pages": "p. 558",
       "notes": "READ (OCR text and a render of PDF p. 604). A Brazilian work. p. 558: \u00abeq\u00fcino, adj.: cavalar.\u00bb and \u00abequino, s. m.: ouri\u00e7o.\u00bb."
-    },
-    {
-      "id": "priberam_equino",
-      "author": "Priberam Inform\u00e1tica",
-      "year": 2026,
-      "title": "Dicion\u00e1rio Priberam da L\u00edngua Portuguesa, entry equino",
-      "publisher": "Priberam",
-      "url": "https://dicionario.priberam.org/equino",
-      "pages": null,
-      "notes": "READ (saved entry page). Two homographs: equino1 |q\u00fci| and equino2 |qui|. The year is the year of access."
     }
   ],
   "wikipedia": [

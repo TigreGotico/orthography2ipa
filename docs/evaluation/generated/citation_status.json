@@ -295,9 +295,9 @@
    "unsourced": 3
   },
   "de-DE": {
-   "cited": 16,
+   "cited": 15,
    "inferred": 0,
-   "partial": 0,
+   "partial": 1,
    "unsourced": 0
   },
   "dng": {
@@ -363,8 +363,8 @@
   "es-ES-x-andalusi-e": {
    "cited": 0,
    "inferred": 0,
-   "partial": 4,
-   "unsourced": 0
+   "partial": 3,
+   "unsourced": 1
   },
   "es-ES-x-canarias": {
    "cited": 2,
@@ -373,9 +373,9 @@
    "unsourced": 0
   },
   "es-ES-x-extremad": {
-   "cited": 1,
+   "cited": 0,
    "inferred": 0,
-   "partial": 1,
+   "partial": 2,
    "unsourced": 0
   },
   "es-GT": {
@@ -849,8 +849,8 @@
   "pt-AO": {
    "cited": 2,
    "inferred": 0,
-   "partial": 2,
-   "unsourced": 0
+   "partial": 1,
+   "unsourced": 1
   },
   "pt-BR": {
    "cited": 58,
@@ -873,8 +873,8 @@
   "pt-BR-x-cuiaba": {
    "cited": 8,
    "inferred": 0,
-   "partial": 1,
-   "unsourced": 0
+   "partial": 0,
+   "unsourced": 1
   },
   "pt-BR-x-floripa": {
    "cited": 5,
@@ -897,8 +897,8 @@
   "pt-BR-x-norte": {
    "cited": 2,
    "inferred": 0,
-   "partial": 2,
-   "unsourced": 0
+   "partial": 0,
+   "unsourced": 2
   },
   "pt-BR-x-paraiba": {
    "cited": 7,
@@ -1009,9 +1009,9 @@
    "unsourced": 0
   },
   "pt-PT-x-medieval": {
-   "cited": 1,
+   "cited": 0,
    "inferred": 0,
-   "partial": 3,
+   "partial": 4,
    "unsourced": 0
   },
   "pt-PT-x-minho": {
@@ -1029,8 +1029,8 @@
   "pt-PT-x-sao-miguel": {
    "cited": 7,
    "inferred": 0,
-   "partial": 1,
-   "unsourced": 1
+   "partial": 0,
+   "unsourced": 2
   },
   "pt-PT-x-terceira": {
    "cited": 4,
@@ -1065,8 +1065,8 @@
   "pt-UY": {
    "cited": 2,
    "inferred": 0,
-   "partial": 1,
-   "unsourced": 0
+   "partial": 0,
+   "unsourced": 1
   },
   "quy": {
    "cited": 0,
