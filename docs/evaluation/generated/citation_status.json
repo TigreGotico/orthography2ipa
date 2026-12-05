@@ -547,10 +547,10 @@
    "unsourced": 0
   },
   "kab": {
-   "cited": 10,
-   "inferred": 7,
-   "partial": 0,
-   "unsourced": 9
+   "cited": 14,
+   "inferred": 0,
+   "partial": 6,
+   "unsourced": 6
   },
   "kea": {
    "cited": 1,
@@ -931,10 +931,10 @@
    "unsourced": 3
   },
   "pt-PT": {
-   "cited": 59,
-   "inferred": 12,
+   "cited": 60,
+   "inferred": 20,
    "partial": 0,
-   "unsourced": 40
+   "unsourced": 35
   },
   "pt-PT-x-acores": {
    "cited": 2,

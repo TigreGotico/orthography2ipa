@@ -241,7 +241,7 @@ SCRAPED_OPEN_ER = {
     "esmoler": "ˈlɛɾ", "clister": "ˈtɛɾ", "alcacer": "ˈsɛɾ",
     "alquicer": "ˈsɛɾ", "belveder": "ˈdɛɾ", "alvener": "ˈnɛɾ",
     "escaler": "ˈlɛɾ", "sumilher": "ˈʎɛɾ", "alter": "ˈtɛɾ",
-    "ecler": "ˈklɛɾ", "xavier": "ˈɛɾ", "freezer": "ˈzɛɾ",
+    "ecler": "ˈklɛɾ", "xavier": "vjɛɾ", "freezer": "ˈzɛɾ",
     "lucifer": "ˈfɛɾ", "salter": "ˈtɛɾ", "paguer": "ˈɡɛɾ",
     "uxiquer": "ˈkɛɾ", "camber": "ˈbɛɾ", "alquiler": "ˈlɛɾ",
 }

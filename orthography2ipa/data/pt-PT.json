@@ -543,6 +543,65 @@
       "notes": "The nasal half of PT_PRETONIC_E_GLIDE: a pretonic ⟨e⟩ before a nasal ⟨en em⟩ is [j] (reencaixar [ʁjẽkajˈʃaɾ]). At this stage the next vowel is still the reduced [ɨ] that PT_NASAL_E_UNRED raises to [ẽ], so the rule reads the coda nasal after it. Source: Mateus & d'Andrade 1998 §1.3, after ex. (8) and (9): the glide occurs 'before either a nasal vowel or a nasal diphthong' (leão)."
     },
     {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "followed_by_phoneme": ["a", "ɛ", "e", "ɔ", "o", "ɐ̃", "ẽ", "õ", "ũ"],
+      "notes": "A pretonic ⟨i⟩ after a consonant and directly before a stressed vowel or a nasal vowel is the glide [j]: viagem [ˈvjaʒɐ̃j̃], piora [ˈpjɔɾɐ], ambiente [ɐ̃ˈbjẽtɨ], belchior [bɛɫˈʃjɔɾ]. Mateus & d'Andrade 1998, §1.3: '/i/ and /u/ when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel (with some phonetic restrictions).' The four PT_PRETONIC_I_GLIDE rules change 3,663 words of the Infopédia pt-PT set, and Infopédia has at least as many [j] as the output in 3,545 of them (97%). The rule does not apply after ⟨r l⟩ that follow a consonant: Infopédia keeps [i] in criar [kɾiˈaɾ], cliente [kliˈẽtɨ], triunfo [tɾiˈũfu]; PT_PRETONIC_I_GLIDE_LIQUID covers ⟨r l⟩ after a vowel. Before the reduced [ɐ ɨ] and before [u] from ⟨o⟩ the rule does not apply: bio- keeps [i] in most Infopédia rows (biocenose [biɔsɨˈnɔzɨ]). The glide is variable. Mateus & d'Andrade 1998, §1.3 also say that 'the [ +high] segment preceding a [ -high] vowel, either stressed or unstressed, is perceived by Portuguese speakers as syllabic, that is, a vowel and not a glide', and the colloquial glide is the variation of that. Ciberdúvidas (10752) gives 'miar' as a monosyllable [mjaɾ] with a rising diphthong or a disyllable [mi aɾ] with hiatus, and ties this to speech rate. Ciberdúvidas 26307 says that 'os ditongos crescentes não são estáveis e podem dissociar-se em fala lenta', so the rising diphthong can split into a hiatus in slow speech. The spec prints the glide: it is the dictionary form (Infopédia) and the reading of normal speech. The ⟨i⟩ is a nucleus at the base level. The examples of the sources are miar and criança; the words after ⟨gu qu⟩ (guiar [ˈɡjaɾ], quiabo [ˈkjabu], quieto [ˈkjɛtu]) follow by analogy and by the Infopédia rows (infopedia-pt-ipa at e8f7acad).",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.3"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["ɾ", "l"],
+      "preceded_by_2": "vowel",
+      "followed_by_phoneme": ["a", "ɛ", "e", "ɔ", "o", "ɐ̃", "ẽ", "õ", "ũ"],
+      "notes": "PT_PRETONIC_I_GLIDE after ⟨r l⟩ that follow a vowel: historial [iʃtuˈɾjaɫ], historiar [iʃtuˈɾjaɾ]. A ⟨r l⟩ after a consonant (criar, cliente) keeps [i]; see PT_PRETONIC_I_GLIDE.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 184 (historial), 185 (historiar) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "followed_by_phoneme": ["u"],
+      "followed_by_grapheme": ["u", "ú"],
+      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Of the unhyphenated Infopédia headwords with an oral ⟨iú⟩, not after ⟨r l⟩ that follow a consonant, all have [j] but 6 (infopedia-pt-ipa rows); the 6 with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 581 (amiúde), 36853 (miúdo), 62141 (viúva) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["ɾ", "l"],
+      "preceded_by_2": "vowel",
+      "followed_by_phoneme": ["u"],
+      "followed_by_grapheme": ["u", "ú"],
+      "notes": "PT_PRETONIC_I_GLIDE_U after ⟨r l⟩ that follow a vowel.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 17103 (bacteriúria), 70184 (poliúrico), 76926 (historiúncula), 78924 (oriundo), 98119 (sucuriúba) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
       "id": "PT_INITIAL_ES_RAISE",
       "phonemes": [
         "e"
@@ -2846,6 +2905,15 @@
       "url": "https://repositorio.ulisboa.pt/server/api/core/bitstreams/2510503a-f7a8-469e-9d1a-40e9d974576f/content",
       "pages": "11",
       "notes": "Strong /r/ after a coda consonant or a nasal vowel (PT_STRONG_R_AFTER_CODA). Page 11 lists the contexts of the strong rhotic in standard European Portuguese and attributes them to Mateus e Andrade (2000: 15) and Mateus, Falé & Freitas (2016: 135-136), which are cited through this page."
+    },
+    {
+      "id": "infopedia_pt_ipa",
+      "author": "Porto Editora (Infopédia)",
+      "year": 2026,
+      "title": "European Portuguese IPA Lexicon (Infopédia), dataset TigreGotico/infopedia-pt-ipa",
+      "publisher": "Hugging Face dataset, revision e8f7acad51983577baa894b589ca564251aa0979",
+      "url": "https://huggingface.co/datasets/TigreGotico/infopedia-pt-ipa/tree/e8f7acad51983577baa894b589ca564251aa0979",
+      "notes": "Derived copy of the Infopédia dictionary pronunciations. A row id is the zero-based line number in infopedia_pt_ipa.jsonl at the pinned revision. Rows were read from the file at that revision."
     }
   ],
   "wikipedia": [

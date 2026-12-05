@@ -23,7 +23,7 @@ PT_PT = [
     ("extra", "ˈejʃtɾɐ"),
     ("explicar", "ejʃpliˈkaɾ"),
     ("excelente", "ejʃsɨˈlẽtɨ"),
-    ("exterior", "ejʃtɨɾiˈoɾ"),
+    ("exterior", "ejʃtɨˈɾjoɾ"),
 ]
 LISBON = [
     ("texto", "ˈtɐjʃtu"),
@@ -33,7 +33,7 @@ LISBON = [
     ("extra", "ˈɐjʃtɾɐ"),
     ("explicar", "ɐjʃpliˈkaɾ"),
     ("excelente", "ɐjʃsɨˈlẽtɨ"),
-    ("exterior", "ɐjʃtɨɾiˈoɾ"),
+    ("exterior", "ɐjʃtɨˈɾjoɾ"),
 ]
 EI_WORDS = ["deixar", "peixe", "primeiro"]
 EX_WORDS = [word for word, _ in PT_PT] + ["textura", "exportar", "experiência"]
