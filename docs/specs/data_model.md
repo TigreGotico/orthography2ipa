@@ -176,7 +176,7 @@ The derivation, the clade node format and the cases where an explicit `family` s
 
 ### `Location`, `OrthographyStandard`, `TimeSpan`
 
-These three types are frozen dataclasses. Each one has the fields of its JSON object: [Location](../../orthography2ipa/data/SCHEMA.md#location-schema), [Orthography Standard](../../orthography2ipa/data/SCHEMA.md#orthography-standard-schema) and [Timespan](../../orthography2ipa/data/SCHEMA.md#timespan-schema). The function `geographic_distance` reads the `Location`, and `temporal_distance` reads the `TimeSpan`.
+These three types are frozen dataclasses. Each one has the fields of its JSON object: [Location](../../orthography2ipa/data/SCHEMA.md#location-schema), [Orthography Standard](../../orthography2ipa/data/SCHEMA.md#orthography-standard-schema) and [Timespan](../../orthography2ipa/data/SCHEMA.md#timespan-schema). The function `linguatag.geographic_distance` reads the `Location`, and `linguatag.temporal_distance` reads the `TimeSpan`.
 
 ```python
 import orthography2ipa
@@ -187,7 +187,7 @@ orthography2ipa.get("ca").location.latitude   # 41.453
 
 ### The `inherits` and `ancestors` fields
 
-`inherits` is the code of the spec whose rules this spec starts from. `ancestors` is the full typed tuple of `Ancestor` objects. If `ancestors` is empty and `inherits` is set, `__post_init__` makes a `PARENT` ancestor with weight 1.0. If `inherits` is empty and `ancestors` holds a `PARENT` entry, `__post_init__` sets `inherits` from it. `LanguageSpec.parent` is a deprecated alias of `inherits`, and a spec file that names the key `parent` loads as `inherits` with a deprecation warning.
+`inherits` is the code of the spec whose rules this spec starts from. `ancestors` is the full typed tuple of `Ancestor` objects. If `ancestors` is empty and `inherits` is set, `__post_init__` makes a `PARENT` ancestor with weight 1.0. If `inherits` is empty and `ancestors` holds a `PARENT` entry, `__post_init__` sets `inherits` from it. `LanguageSpec.parent` is a deprecated alias of `inherits`. A spec file has no `parent` key, and the schema refuses one.
 
 ### Accessor methods and properties
 

@@ -1372,8 +1372,7 @@ class LanguageSpec:
     know which one you got.
 
     ``syllabify`` is deliberately NOT declared here: a syllabifier is a
-    refinement, not a decision. It must reach the same answer by better means, and
-    the conformance kit fails it if it does not. See
+    refinement, not a decision. It must reach the same answer by better means. See
     :mod:`orthography2ipa.plugins`."""
 
     constrain_onsets: bool = False
@@ -1782,10 +1781,7 @@ class LanguageSpec:
     """Attestation period.  ``None`` if unknown.
 
     For living languages, set ``end_year=None``.  For historical/extinct
-    languages, set both ``start_year`` and ``end_year``.  Enables
-    :func:`~orthography2ipa.distance.temporal_distance` and
-    ancestor weight decay in
-    :func:`~orthography2ipa.distance.ancestry_similarity`."""
+    languages, set both ``start_year`` and ``end_year``."""
 
     valid_ceiling: Optional[Dict[str, "ValidCeiling"]] = None
     """Measured PER floors, keyed by the gold **dataset** each was folded
