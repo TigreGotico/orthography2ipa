@@ -277,6 +277,32 @@ class TestAncestryAcyclic:
                 except KeyError:
                     break  # unresolvable ancestor — separate test catches this
 
+    def test_no_cycles_over_all_ancestor_roles(self):
+        """Substrate and adstrate edges count too (th<->km, fi<->sv, tr<->el)."""
+        edges = {}
+        for code in _all_codes():
+            try:
+                edges[code] = [a.code for a in get(code).get_ancestors()]
+            except (KeyError, ModuleNotFoundError, ImportError):
+                continue
+        done = set()
+        for start in edges:
+            path, stack = [], [(start, iter(edges[start]))]
+            on_path = {start}
+            path.append(start)
+            while stack:
+                node, children = stack[-1]
+                child = next((c for c in children if c not in done), None)
+                if child is None:
+                    stack.pop()
+                    done.add(path.pop())
+                    on_path.discard(node)
+                    continue
+                assert child not in on_path, f"ancestor cycle: {' -> '.join(path + [child])}"
+                on_path.add(child)
+                path.append(child)
+                stack.append((child, iter(edges.get(child, ()))))
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # Proto-language roots
