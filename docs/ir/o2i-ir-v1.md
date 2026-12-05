@@ -74,7 +74,7 @@ The canonical document has these top-level fields. `layout.LAYOUT` (`orthography
 | `bits` | The bit names in bit order: `{"char": [...], "entry": [...]}`. The names are fixed (2.4). |
 | `debug` | Readable notes. Interpreters ignore it. Outside the revision hash. |
 
-An object field that a spec does not need is absent, and an interpreter reads an absent object as empty. In the schema below, `s` is a string index, `i` an integer, `sset` a sorted array of distinct string indices, `pat` a compiled pattern (5), `tpl` a template (5), `pred` a slot predicate (2.5), `gate` a spelling gate and `dpred` a dialect predicate (3.10.3), `eset` a sorted array of entry indices, and `opaque` a JSON value written as is. A pair is a two-element array.
+An object field that a spec does not need is absent, and an interpreter reads an absent object as empty. In the canonical form, the decoder ignores a top-level field outside the table above. It refuses an object field that is not in the schema below, and a predicate operator that is not in the tables of 2.5 and 3.10.3, with an error whose text is not fixed. It drops the arguments of a predicate that follow the declared arguments of its operator; `and` and `or` take any number. In the schema below, `s` is a string index, `i` an integer, `sset` a sorted array of distinct string indices, `pat` a compiled pattern (5), `tpl` a template (5), `pred` a slot predicate (2.5), `gate` a spelling gate and `dpred` a dialect predicate (3.10.3), `eset` a sorted array of entry indices, and `opaque` a JSON value written as is. A pair is a two-element array.
 
 <!-- layout-schema:begin -->
 ```
@@ -315,6 +315,8 @@ The table lists the stage primitives. `layout.SEMANTICS` versions every primitiv
 
 Each char and each entry carries an integer of attribute bits. The bit names and their meanings are a fixed contract of IR v1: an interpreter reads a bit by its name, and `bits` gives the bit number of each name in this IR. The compiler writes the names in the order below. A new bit name is a change of the format, with a new semantics version of the stages that read it (8.1). The compiler fills each bit from the rules-engine function named.
 
+Both tables hold more than 32 bits: char bits 0 to 37 and entry bits 0 to 50. A bit field is therefore an integer of at least 51 bits, below 2^51. A port that tests a bit with a 32-bit mask loses the high bits. The Python interpreter uses integers of any size, and the Lua interpreter tests bit n as `floor(x / 2^n) mod 2` on a double, which is exact in this range (2.1).
+
 The compiler always writes every name of both tables below. An interpreter refuses an IR whose `bits.char` or `bits.entry` lacks a name that the interpreter reads, with an error that names the missing bits.
 
 Char bits (`bits.char`):
@@ -479,7 +481,7 @@ interpret(ir, text, hooks):
   H7  host: Pipeline.sandhi or declared sandhi plugins
   S12 join non-empty words with U+0020                                 3.12
   S13 dialect program on the joined string (compile option)          3.10.2
-  S14 NFC by table                                                     3.12
+  S14 remove the space after U+203F, then NFC by table                 3.12
 ```
 
 The steps S9e and S9f do not run for a forced word, for a cliticless word, or when `apply_stress` is false. S7 does not run when `apply_allophony` is false. S11 does not run the spec's rules when `apply_sandhi` is false, and it still runs the rules of a plugin fragment. These three G2P options and `expand_allophones` are compile options: they change the IR, and so the revision. `on_unmapped` is host behaviour: the reference interpreter reports dropped characters (9.3), and the Python wrapper warns, logs or raises as `g2p.py` does.
@@ -559,6 +561,8 @@ The rules-engine tokenizer tries, at each position: a whitespace run (`_WS_RE`),
 ```
 key = trie_longest_match(cps, pos)         # over casefold(c)
 ```
+
+A char whose `char_maps.casefold` image is not exactly one codepoint has no edge in the trie. The plain walk (`_longest_match`) ends at such a char and keeps the longest key that it found before it. The walk of the transparent match (`_match_transparent`, used by the circumfix tail of branch 1) steps over it when the match has begun and the char has bit `mark_spells_nothing`, and ends otherwise.
 
 Then, in the rules-engine order, each branch whose IR data is present:
 
@@ -1433,7 +1437,9 @@ Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is
 
 ### 3.12 Output (S9b, S12, S14)
 
-Geminate collapse (`_collapse_geminates`) merges equal adjacent codepoints except `ipa_vowel`, length marks and space. It does not run on overrides. Non-empty words join with U+0020. The result is NFC by `char_maps`. The output can join codepoints that no single key holds, such as a vowel from one reading and a nasal mark from the next. So `char_maps.compose` holds every primary composite whose two parts the IR can write, closed under composition: a composite joins the set and can be the first part of a further composite. The interpreter returns the IPA string, and the Python reference also returns per-word paths, integer costs, dropped characters and coverage. `confidence` uses `exp` and is computed by the Python wrapper from the costs.
+Geminate collapse (`_collapse_geminates`) merges equal adjacent codepoints, except a codepoint that has char bit `vowel_ipa_set`, `length` or `whitespace`. It does not run on overrides. Non-empty words join with U+0020, and the dialect program (S13) runs on the joined string. A linking tie joins its two words: the interpreter then replaces each U+203F U+0020 pair with U+203F alone, before the NFC step. The result is NFC by `char_maps`. The output can join codepoints that no single key holds, such as a vowel from one reading and a nasal mark from the next. So `char_maps.compose` holds every primary composite whose two parts the IR can write, closed under composition: a composite joins the set and can be the first part of a further composite. The interpreter returns the IPA string, and the Python reference also returns per-word paths, integer costs, dropped characters and coverage. `confidence` uses `exp` and is computed by the Python wrapper from the costs.
+
+The dropped-character report of a text (`unmapped`; `unmapped_cps` in Lua) is a list in text order. The interpreter runs S1 on the text, then NFC, and tokenises the result (3.3). The list holds each char of each UNKNOWN token and each char of each DIGIT token, one item per char. `on_unmapped` is host behaviour over this list (3.1, 9.2, 9.3).
 
 ### 3.13 Literal constants
 
@@ -1447,11 +1453,11 @@ The interpreter holds no phonetic literal. Each IPA string that a rules-engine s
 | `beam.tilde` | U+0303 | The nasal mark that the beam tests on a nasal carrier (3.3.6). |
 | `atoms.mark`, `atoms.affricates` | the rules-engine `_MARK_ATOMS`, `_AFFRICATES` | The atoms of primitive 11 (3.6.3). |
 
-The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state.
+The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state. So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
 
 ## 4. Unicode
 
-The interpreter needs no Unicode database. Text crosses the loom bridge as codepoint arrays. Every Unicode fact is an IR table:
+The interpreter needs no Unicode database. The file `orthography2ipa/ir/unidata.json` is an input of the compiler only: no interpreter reads it or any other Unicode source. Text crosses the loom bridge as codepoint arrays. Every Unicode fact is an IR table:
 
 | Fact | IR table | Built from |
 |---|---|---|
@@ -1495,6 +1501,8 @@ unit    := cp | class                          # lookbehind of exactly one codep
 ### 5.2 Semantics
 
 Matching is on codepoints, with Python `re` semantics: `search` tries each start position from left to right, and the first match wins. Alternation is ordered, quantifiers are greedy, and the matcher backtracks. A class holds single codepoints. A combining mark inside a class is its own member. `.` matches any codepoint except U+000A, as Python does without `DOTALL`. Lookarounds consume nothing. A group captures its last iteration. `sub` replaces all non-overlapping matches from left to right. After an empty match, the next match can start at the same position only when it is not empty, as in Python 3.7 and later.
+
+A template is a list of nodes. The node `["lit", s]` writes the string with index `s` of the canonical form. A node `[kind, n]` with any other `kind`, as `["group", n]`, writes the span that group `n` of the match captured. Group numbers start at 1. A group that took no part in the match writes nothing, and so does group 0, which the matcher never sets.
 
 The compiler refuses a quantifier (`?`, `*`, `+`) whose body can match the empty string: a lookaround, an anchor, a starred or optional item, or an alternation with an empty branch. Python gives such repeats a special treatment of the empty iteration and of the groups inside it, and the subset leaves it out. No pattern in the data uses one.
 
@@ -1821,7 +1829,7 @@ Missing fields: a field that old data lacks takes the current default.
 
 ### 8.3 Compatibility
 
-An interpreter declares the `ir_version` values and the primitive versions it supports. It refuses an IR whose `ir_version` or manifest holds anything else, with an error that names the primitive and both version numbers. It keeps every published `ir_version`. The compiler refuses to emit an IR for a target that lacks a primitive the spec needs, and names the primitive. That replaces the Lua PoC's `error("unported: ...")` checks.
+An interpreter declares the `ir_version` values and the primitive versions it supports. It refuses an IR whose `ir_version` or manifest holds anything else, with an error that names the primitive and both version numbers. The check of `primitives` comes after the `ir_version` check and before the decoding of the IR. The text is `unsupported primitive version: NAME needs V, this interpreter has W`. V is the version in the IR and W is the version in the interpreter's table. When the table has no NAME, W is the null value of the host language: `None` in Python and `nil` in Lua. A runner therefore compares only the text up to `unsupported primitive version` (8.4). It keeps every published `ir_version`. The compiler refuses to emit an IR for a target that lacks a primitive the spec needs, and names the primitive. That replaces the Lua PoC's `error("unported: ...")` checks.
 
 ### 8.4 Conformance vectors
 
@@ -1838,6 +1846,8 @@ The example is pt-PT ⟨os jogos⟩ → `u ˈʒɔɡuʃ`, the output of the engin
 A line with `"kind": "syllables"` holds a word and its written syllables (S5) as a list of codepoint arrays. A runner calls the written splitter on the input and compares the list.
 
 A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A hyphen is a hard boundary: each hyphen-separated part of a word gets its own syllables, and no `.` touches the hyphen. `closed_hiatus.written_codas` cuts a `closed_hiatus.pairs` pair before its second letter when a listed coda letter follows it in the same syllable and no vowel letter comes after that coda, also where the split-off vowel is atonic. The cut does not apply when a consonant letter and the first letter of the pair are together a `closed_hiatus.multi_keys` grapheme (⟨gu⟩ in ⟨guin⟩, ⟨qu⟩ in ⟨quin⟩). Transcription does not read `written_codas`. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
+
+`syllabify_text` takes a `mode` argument. The value `written` is the default: it applies `syllable.written_split` and `syllable.written_join`. The value `phonological` applies neither. Both modes apply the `closed_hiatus.written_codas` cut. Any other value is an error with the text `syllabify_text: unknown mode 'MODE'`.
 
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 
