@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Šiḥḥi Arabic of əlǦēdih, Ruʾūs al-Jibāl, Musandam (Oman). Primary reference Bernabela (2011), A Phonology and Morphology Sketch of the Šiḥḥi Arabic Dialect of əlǦēdih, Leiden MA thesis, read directly, each reflex below is quoted in its grapheme comment with the section and page.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 1 work, from 2011. [Sources](#sources) lists them. The spec file writes 4 of the 248 spellings of its letter table and takes the other 244 from [Omani Arabic](acx-OM.md) `acx-OM`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 1 work, from 2011. [Sources](#sources) lists them. The spec file writes 4 of the 249 spellings of its letter table and takes the other 245 from [Omani Arabic](acx-OM.md) `acx-OM`.
 
 The [spec file](../../orthography2ipa/data/ssh.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -104,6 +104,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |

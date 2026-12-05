@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Proto-Gulf Arabic (Khaleeji), abstract ancestor node for Emirati (afb-AE), Bahraini (afb-BH), Kuwaiti (afb-KW) and Qatari (afb-QA), Omani (acx-OM) is genetically Peninsular and inherits ar-x-peninsul directly.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1977 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 262 spellings of its letter table and takes the other 210 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1977 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 263 spellings of its letter table and takes the other 211 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/afb.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -128,6 +128,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [i] [a] |
 | ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [il] [al] |

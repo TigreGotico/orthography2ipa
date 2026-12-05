@@ -194,6 +194,12 @@
     "إِ": [
       "ʔi"
     ],
+    "أْ": [
+      "ʔ"
+    ],
+    "إْ": [
+      "ʔ"
+    ],
     "ِيَ": [
       "ija"
     ],
@@ -958,6 +964,17 @@
       "publisher": "Internal dataset; casablanca, omniasr, cv_ar, sada and lahgtna transcripts",
       "pages": "counted 2026-09-17 over 159,638 rows",
       "notes": "A DATASET CITATION, weighed differently from a source: it records what spellings occur, never what they ought to be. Counted over the five named transcript files by sha256 (casablanca-pool-text 91c14879, omniasr-pool-text 31ad39c2, cv_ar-pool-text 93c66122, sada-pool-text da0d77cb, lahgtna-voted-text 9267e43d). ‹ھ› occurs in 16 tokens, 16 distinct, and EVERY ONE is a ‹ه› word: ھل، تجاھل، الاستفھام، اليھم، نسيانھم، مذھولین، زاھد. ‹ڪ› occurs in 7 tokens, 6 distinct, and every one is a ‹ك› word: يمڪن، ڪتابي، ويڪون، لڪن، وڪأنه، بيناتڪم. ‹ٲ› occurs in 3 tokens and every one is an ‹أ› word: ٲعطاني، الٲساتذة، ٲرجعها. The counts are small; the unanimity is the evidence, not the volume."
+    },
+    {
+      "id": "wright1896_hamza",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "16-17",
+      "notes": "Hamza on the alif seat. §15, p. 16: \"Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark hèmza\"; the examples include رَأْس and قَرَأَ. §15, rem. c, p. 17: \"Hèmza is written between the elif and the vowel that accompanies it, or the gèzma\". §15, rem. d, p. 17: \"mas-'alatun (not ma-salatun)\", the hamza after a shut syllable. So the seat carries a consonant /ʔ/ with the vowel or the jazma written on it. The text does not say that the seat letter has no sound of its own, and it gives no reading for a final seat with no mark; §17(a) writes a final hamza alone. The أْ rows and the word-final reading of أ are therefore partial: the bare /ʔ/ before a sukūn follows the quoted text, and the bare /ʔ/ at the end of a word is inferred from it. A one-letter أ keeps the word-initial reading /ʔa/.",
+      "wikipedia_url": null
     }
   ],
   "wikipedia": [
@@ -1019,6 +1036,17 @@
       ],
       "default": [
         "a"
+      ]
+    },
+    "أ": {
+      "word_initial": [
+        "ʔa"
+      ],
+      "word_final": [
+        "ʔ"
+      ],
+      "default": [
+        "ʔa"
       ]
     }
   },

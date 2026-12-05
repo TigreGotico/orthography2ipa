@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > The Bahārna (B) dialects of Bahrain -- the Shiʿi sedentary communities -- as against the ʿArab (A) dialects of the Sunni population, which the country spec afb-BH describes. Primary reference Holes (2016), Dialect, Culture and Society in Eastern Arabia vol.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1982 to 2016. [Sources](#sources) lists them. The spec file writes 7 of the 262 spellings of its letter table and takes the other 255 from [Bahraini Arabic](afb-BH.md) `afb-BH`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1982 to 2016. [Sources](#sources) lists them. The spec file writes 7 of the 263 spellings of its letter table and takes the other 256 from [Bahraini Arabic](afb-BH.md) `afb-BH`.
 
 The [spec file](../../orthography2ipa/data/abv-BH.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -105,6 +105,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [i] [a] |
 | ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [il] [al] |

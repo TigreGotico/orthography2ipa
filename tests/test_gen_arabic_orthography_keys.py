@@ -146,11 +146,12 @@ class TestLectWithNoGraphemesBase:
         haraka = {k for k in arb
                   if any(unicodedata.category(c) == "Mn" for c in k)}
         missing = haraka - produced
-        assert len(haraka) == 182 and len(missing) == 16, (
+        assert len(haraka) == 184 and len(missing) == 18, (
             len(haraka), sorted(missing))
         # the primitive vowel-sign layer: bare marks and the matres digraphs
         assert missing == {"َ", "ُ", "ِ", "ً", "ٌ", "ٍ", "ّ", "ْ",
-                           "ُو", "ِي", "َا", "َى", "َو", "َي", "ْو", "ْي"}
+                           "ُو", "ِي", "َا", "َى", "َو", "َي", "ْو", "ْي",
+                           "أْ", "إْ"}
 
     def test_sun_keys_use_the_lects_own_letter_values(self):
         """A lect that reads ض as [dˤ] must not get Classical [ɮˤ]."""
