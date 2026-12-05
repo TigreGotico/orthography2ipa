@@ -38,7 +38,7 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
+  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
               antepenult = Lt(S_), default = I_, cliticless = SSET, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
-              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), ipa_count = I_,
+              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
               noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
@@ -724,6 +724,7 @@ function M.new(doc, donors)
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
   self.stress = ir.stress
+  self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then
@@ -2233,7 +2234,7 @@ local function any_true(mask, i, j) -- any(mask[i:j]), 0-based
   return false
 end
 
-function P:_vowel_groups(word, nucleus)
+function P:_vowel_groups(word, nucleus, cuts)
   local syllables = {}
   local current, current_start = "", 0
   local in_nucleus = false
@@ -2243,7 +2244,10 @@ function P:_vowel_groups(word, nucleus)
       current = current .. ch
     else
       local is_vowel = nucleus[i + 1]
-      if is_vowel and not in_nucleus and current ~= "" and any_true(nucleus, current_start, i) then
+      if is_vowel and in_nucleus and cuts and cuts[i] then
+        syllables[#syllables + 1] = current
+        current, current_start = ch, i
+      elseif is_vowel and not in_nucleus and current ~= "" and any_true(nucleus, current_start, i) then
         syllables[#syllables + 1] = current
         current, current_start = ch, i
       elseif not is_vowel and in_nucleus then
@@ -2265,6 +2269,29 @@ function P:_vowel_groups(word, nucleus)
   return syllables
 end
 
+-- Offsets (0-based) where a vowel with a written stress mark opens a nucleus,
+-- and where the vowel after it does.
+function P:_marked_cuts(word, nucleus)
+  local marked = self._marked
+  local cuts = {}
+  if not marked then return cuts end
+  local cs = chars(word)
+  local n = #cs
+  for k0 = 1, n do
+    if marked[cs[k0]] then
+      local base = k0
+      while base > 1 and self:_comb(cs[base]) do base = base - 1 end
+      local last = k0
+      while last < n and self:_comb(cs[last + 1]) do last = last + 1 end
+      local prev = base - 1
+      while prev >= 1 and self:_comb(cs[prev]) do prev = prev - 1 end
+      if prev >= 1 and nucleus[prev] then cuts[base - 1] = true end
+      if last < n and nucleus[last + 1] then cuts[last] = true end
+    end
+  end
+  return cuts
+end
+
 function P:_bundled(word, hiatus)
   if word == "" then return {} end
   local nucleus = self:_nucleus_mask(word, self._semivowels, self._vowel_letters)
@@ -2278,7 +2305,7 @@ function P:_bundled(word, hiatus)
     for h in pairs(cuts) do both[h] = true end
     sylls = self:_with_diphthongs(word, nucleus, diphthongs, self.syll.onset_graphemes or {}, both, joins)
   else
-    sylls = self:_vowel_groups(word, nucleus)
+    sylls = self:_vowel_groups(word, nucleus, self:_marked_cuts(word, nucleus))
   end
   if T(self._onsets) then
     return self:_rebalance(sylls, nucleus,
@@ -3155,7 +3182,13 @@ function P:_cut_written_syllables(word, ipa, path, syllables, division)
         local lead = sl(after, 0, source[o + 1] - starts[owner[o + 1] + 1])
         local alpha = false
         for _, c in ipairs(chars(lead)) do if self:_c(c, "alpha") then alpha = true; break end end
-        if alpha and not diphthongs[self:lower(sl(before, -1) .. first)] then cuts[o] = true end
+        if alpha then
+          if not diphthongs[self:lower(sl(before, -1) .. first)] then cuts[o] = true end
+        elseif self._marked then
+          for _, c in ipairs(chars(before .. after)) do
+            if self._marked[c] then cuts[o] = true; break end
+          end
+        end
       end
       last = o
     end

@@ -165,6 +165,7 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         diphthongs=tuple(raw_stress.get("diphthongs", ())),
         ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
                         if "ipa_diphthongs" in raw_stress else None),
+        marked_vowel_is_nucleus=bool(raw_stress.get("marked_vowel_is_nucleus", False)),
         closed_hiatus=(ClosedHiatus(
             pairs=tuple(raw_hiatus.get("pairs", ())),
             onsets=tuple(raw_hiatus.get("onsets", ())),

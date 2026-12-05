@@ -382,6 +382,7 @@ class StressRules:
     stress_mark: str = "ˈ"
     diphthongs: Tuple[str, ...] = ()
     ipa_diphthongs: Optional[Tuple[str, ...]] = None
+    marked_vowel_is_nucleus: bool = False
     closed_hiatus: Optional[ClosedHiatus] = None
     final_diphthongs: Optional[FinalDiphthongs] = None
     hiatus_endings: Tuple[str, ...] = ()

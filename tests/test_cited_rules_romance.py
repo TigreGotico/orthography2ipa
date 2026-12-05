@@ -367,7 +367,8 @@ def test_it_intervocalic_s_voices():
     it-IT notes: "INTERVOCALIC s: [z] between vowels in standard Italian (N.
     Italy); [s] word-initially." Rogers & d'Arcangeli (2004).
     """
-    assert _bare("it-IT", "rosa") == "roza"
+    # The stressed vowel is open: DìPIn (Canepari 2026) p. 818, rosa ˈrɔza.
+    assert _bare("it-IT", "rosa") == "rɔza"
     assert _bare("it-IT", "sole").startswith("s")
 
 
