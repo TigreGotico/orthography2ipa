@@ -98,7 +98,9 @@ def test_sun_rules_match_the_lects_own_letter_values(code):
     from orthography2ipa import get
     spec = get(code)
     rules = {r.id: r for r in spec.allophone_rules if r.id.startswith("AR_SUN_")}
-    article = spec.graphemes["ال"][0]
+    from orthography2ipa.types import GraphemePosition
+    initial = (spec.positional_graphemes or {}).get("ال", {}).get(GraphemePosition.WORD_INITIAL)
+    article = (initial or spec.graphemes["ال"])[0]
     for rid in ("AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"):
         assert tuple(rules[rid].phonemes) == (article,), (code, rid)
         assert rules[rid].surface in (article[0], "ɑ"), (code, rid)
