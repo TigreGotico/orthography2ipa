@@ -79,3 +79,19 @@ def test_row_count_is_the_card_count_minus_the_apostrophe_rows():
     published = re.search(r"Rows published in `data/clips_it.tsv` \| ([\d,]+) \|", card)
     assert int(published.group(1).replace(",", "")) == 368_810
     assert len(pairs) == 368_810 - 18_519
+
+
+def test_freshness_rescore_of_the_committed_ci_sample_row_matches():
+    import json
+
+    import check_board_freshness as cbf
+
+    with open(benchmark.CI_SAMPLE_JSON, encoding="utf-8") as fh:
+        row = next(r for r in json.load(fh) if r["dataset"] == "clips_it")
+    try:
+        measured, reason = cbf.rescore(row)
+    except OSError:
+        pytest.skip("Hugging Face is not reachable")
+    if measured is None:
+        pytest.skip(reason)
+    assert measured["per"] == row["per"] == 0.0302

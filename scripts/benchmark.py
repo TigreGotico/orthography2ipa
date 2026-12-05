@@ -3175,7 +3175,7 @@ def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
 #: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
 #: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
 #: DMI columns disagree; the board never reads it.
-CLIPS_IT_REVISION = "c5d89440f8b80f2d6b079661d85a7e4dc35b5072"
+CLIPS_IT_REVISION = "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1"
 CLIPS_IT_URL = ("https://huggingface.co/datasets/"
                 "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
                 "data/clips_it.tsv")
@@ -3979,6 +3979,7 @@ def assert_oracle_self_check(dataset: str, lang: str, per: float,
 def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
                    broad: bool, stress: Optional[StressTally] = None,
                    lexicon: Optional[Mapping[str, str]] = None,
+                   dataset: Optional[str] = None,
                    ) -> Tuple[int, int, List[float], float, float]:
     """Like :func:`evaluate` but also returns the per-word PER list, so
     callers (e.g. :func:`bootstrap_per_ci`) can resample it. The point
@@ -3989,7 +3990,7 @@ def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
     """
     n, covered, pers, per, wer, _oracle = evaluate_words_oracle(
         pairs, lang, strip_stress, broad, oracle_ks=(), stress=stress,
-        lexicon=lexicon)
+        lexicon=lexicon, dataset=dataset)
     return n, covered, pers, per, wer
 
 
@@ -3999,14 +4000,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                           expose_ambiguous_endings: bool = False,
                           stress: Optional[StressTally] = None,
                           lexicon: Optional[Mapping[str, str]] = None,
-                          hyp_fold: Optional[Callable[[str], str]] = None,
+                          dataset: Optional[str] = None,
                           ) -> Tuple[int, int, List[float], float, float,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
 
-    *hyp_fold*, when given, rewrites every engine output toward the notation
-    of one gold set before scoring (see :data:`HYP_FOLDS`). The gold is never
-    touched.
+    *dataset* names the gold set the *pairs* come from. A set that has an
+    entry in :data:`HYP_FOLDS` has every engine output rewritten toward its
+    notation before scoring. The gold is never touched.
 
     One scoring loop, one normalization, one distance function: passing
     an empty *oracle_ks* turns the oracle off and the 1-best numbers are
@@ -4051,6 +4052,7 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
         refs.setdefault(word, []).append(gold)
 
     extra = _prosody_marks(lang)
+    hyp_fold = HYP_FOLDS.get(dataset)
     pers: List[float] = []
     wrong, covered = 0, 0
     ks = sorted({int(k) for k in oracle_ks})
@@ -4160,13 +4162,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
 
 
 def evaluate(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
-             broad: bool) -> Tuple[int, int, float, float]:
+             broad: bool, dataset: Optional[str] = None
+             ) -> Tuple[int, int, float, float]:
     """Score *pairs* and return just the point estimates
     ``(n, covered, per, wer)`` — :func:`evaluate_words` without the per-word
     PER list. Same numbers, one scoring loop; see :func:`evaluate_words_oracle`
     for the single implementation all three wrappers share."""
     n, covered, _pers, per, wer = evaluate_words(
-        pairs, lang, strip_stress, broad)
+        pairs, lang, strip_stress, broad, dataset=dataset)
     return n, covered, per, wer
 
 
@@ -4382,7 +4385,7 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                 oracle_ks=ORACLE_KS if oracle else (),
                 expose_ambiguous_endings=expose_ambiguous_endings,
                 stress=stress,
-                hyp_fold=HYP_FOLDS.get(dataset_name),
+                dataset=dataset_name,
             )
             if covered == 0:
                 # A zero-coverage result is a broken loader, a dead upstream
@@ -5260,7 +5263,7 @@ def main() -> None:
         strip_stress=not args.keep_stress,
         broad=not args.narrow,
         oracle_ks=() if args.no_topk else ORACLE_KS,
-        hyp_fold=HYP_FOLDS.get(args.dataset),
+        dataset=args.dataset,
     )
     line = (f"{args.dataset} lang={lang} n={n} covered={covered} "
             f"PER={per:.4f} WER={wer:.4f}")
