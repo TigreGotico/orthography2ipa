@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.148.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.148.0a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.0a1...7.148.0a2)
+
+**Merged pull requests:**
+
+- docs\(ir\): state the interpreter behaviour that the IR page leaves open [\#3054](https://github.com/TigreGotico/orthography2ipa/pull/3054) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.148.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.148.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.3a5...7.148.0a1)
@@ -324,10 +332,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.142.0a1...7.142.1a1)
 
-**Merged pull requests:**
-
-- fix\(ast-PT-x-rionor\): final -iu, -au stress, -ua nasal and ié per Macias 2003 [\#2890](https://github.com/TigreGotico/orthography2ipa/pull/2890) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.142.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.142.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a5...7.142.0a1)
@@ -339,10 +343,6 @@
 ## [7.141.1a5](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a5) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a4...7.141.1a5)
-
-**Merged pull requests:**
-
-- docs: script distance from linguatag, full author lists in atlas credits [\#2891](https://github.com/TigreGotico/orthography2ipa/pull/2891) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.141.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a4) (2026-12-01)
 
@@ -356,25 +356,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a2...7.141.1a3)
 
-**Merged pull requests:**
-
-- test\(ir\): discriminating Lua written\_codas refusal; fix adleriano stem cuts [\#2888](https://github.com/TigreGotico/orthography2ipa/pull/2888) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.141.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a1...7.141.1a2)
 
-**Merged pull requests:**
-
-- docs: a fragment syllable table replaces the spec table [\#2889](https://github.com/TigreGotico/orthography2ipa/pull/2889) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.141.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.0a1...7.141.1a1)
-
-**Merged pull requests:**
-
-- fix: the noun imbuia keeps its diphthong in written syllables [\#2887](https://github.com/TigreGotico/orthography2ipa/pull/2887) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.141.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.141.0a1) (2026-11-30)
 
