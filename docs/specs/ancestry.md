@@ -185,7 +185,7 @@ import linguatag
 
 linguatag.ancestry_similarity("pt-PT", "pt-PT-x-porto", temporal_decay=False)   # 0.81
 linguatag.ancestry_similarity("es", "pt", temporal_decay=False)                 # 0.5304000000000001
-linguatag.ancestry_similarity("es", "ja", temporal_decay=False)                 # 0.01914744000000001
+linguatag.ancestry_similarity("es", "ja", temporal_decay=False)                 # 0.01723269600000001
 ```
 
 The products shrink fast along a long chain, so distant relatives score low. Two languages whose graphs never meet score 0.0.

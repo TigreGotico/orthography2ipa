@@ -253,7 +253,7 @@ import linguatag
 
 round(linguatag.ancestry_similarity("es", "pt", temporal_decay=False), 4)   # 0.5304
 round(linguatag.ancestry_similarity("es", "pt"), 4)                         # 0.334
-round(linguatag.ancestry_similarity("es", "ja", temporal_decay=False), 4)   # 0.0191
+round(linguatag.ancestry_similarity("es", "ja", temporal_decay=False), 4)   # 0.0172
 ```
 
 The undecayed values fall in rough bands:

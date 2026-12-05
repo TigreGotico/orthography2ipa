@@ -16,7 +16,7 @@ Most features on this page vary in speech. A spec gives one transcription, so it
 
 ## How the dialect specs inherit from pt-BR
 
-Every spec on this page sets `parent` to `pt-BR`. It also sets the three base keys `graphemes_base`, `allophones_base` and `positional_graphemes_base` to `pt-BR`. So each dialect starts from the full standard. None of the specs sets `word_exceptions_base`, so the word exceptions of `pt-BR` do not reach them.
+Every spec on this page sets `inherits` to `pt-BR`. It also sets the three base keys `graphemes_base`, `allophones_base` and `positional_graphemes_base` to `pt-BR`. So each dialect starts from the full standard. None of the specs sets `word_exceptions_base`, so the word exceptions of `pt-BR` do not reach them.
 
 The dictionary fields `graphemes`, `allophones` and `positional_graphemes` merge key by key. An own entry replaces the `pt-BR` entry with the same key, and every other key is inherited. In `positional_graphemes` the key is the grapheme. So an own map for ⟨e⟩ replaces the whole ⟨e⟩ map of `pt-BR`, and it must repeat every context it keeps.
 

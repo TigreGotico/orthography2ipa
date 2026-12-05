@@ -176,7 +176,7 @@ The derivation, the clade node format and the cases where an explicit `family` s
 
 ### `Location`, `OrthographyStandard`, `TimeSpan`
 
-These three types are frozen dataclasses. Each one has the fields of its JSON object: [Location](../../orthography2ipa/data/SCHEMA.md#location-schema), [Orthography Standard](../../orthography2ipa/data/SCHEMA.md#orthography-standard-schema) and [Timespan](../../orthography2ipa/data/SCHEMA.md#timespan-schema). The function `geographic_distance` reads the `Location`, and `temporal_distance` reads the `TimeSpan`.
+These three types are frozen dataclasses. Each one has the fields of its JSON object: [Location](../../orthography2ipa/data/SCHEMA.md#location-schema), [Orthography Standard](../../orthography2ipa/data/SCHEMA.md#orthography-standard-schema) and [Timespan](../../orthography2ipa/data/SCHEMA.md#timespan-schema). The function `linguatag.geographic_distance` reads the `Location`, and `linguatag.temporal_distance` reads the `TimeSpan`.
 
 ```python
 import orthography2ipa
