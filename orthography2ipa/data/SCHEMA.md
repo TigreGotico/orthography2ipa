@@ -74,7 +74,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `orthography_kind`          | string | no       | What kind of writing the graphemes are: `"native"` (default), `"romanization"`, `"transliteration"`. See [Orthography kind](#orthography-kind). |
 | `positional_graphemes`      | object | no       | Position-dependent grapheme mappings         |
 | `inherits`                  | string | no       | Code of the spec whose rules this spec starts from |
-| `parent`                    | string | no       | Deprecated spelling of `inherits`; a spec that sets both is refused |
+| `parent`                    | -      | refused  | Not a spec key: the loader raises `ValueError`. Use `inherits`, or an `ancestors` entry with the role `parent` |
 | `ancestors`                 | array  | no       | Full ancestry specification                  |
 | `notes`                     | string | no       | Free-form notes and sources                  |
 | `graphemes_base`            | string | no       | Code to inherit graphemes from               |
@@ -506,6 +506,7 @@ states its whole block, and its `notes` say how it differs.
 | `syllable_tables` | object | no | Written syllable tables that the bundled syllabifier reads, as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Keys: `stem_cuts` (`source`, `entries`: rows of `stem`, `split`, optional `base`, `source`; `split` is the stem with a `.` at each syllable boundary the stem forces), `prefix_boundaries` (`source`, `entries`: rows of `prefix`, `onset`, `stems`; a boundary after the prefix when the rest of the word starts with an `onset` letter and a listed stem) and `seams` (`stems`: `source`, `entries`, `next`, a boundary after a listed stem when a `next` letter follows; `suffixes`: `source`, `entries` of `pattern` and `cut`, a boundary `cut` letters after the start of the match). The compiler reads them as a fragment placed before every plugin fragment, so a plugin fragment's table replaces the spec's table of the same name. The cuts apply in the bundled syllabifier, so both modes of `syllabify_text` and the syllable count that `detect_stress` reads see them. Portuguese declares the silabificador stems, the latinate prefixes ab- ad- ob- sub- before ⟨l r⟩ (Acordo Ortográfico 1990, Base XX, 1.º: sub-lunar), the vowel-final verb stems before ⟨i⟩ (Base XX, 4.º: flu-idez) and ⟨-uidade⟩ after a letter other than ⟨g q⟩ (Mateus & d'Andrade 1998, pp. 20-21). Absent (the default), the spec adds no table |
 | `noncohering_exceptions` | array of strings | no | Words that end in a `noncohering_suffixes` entry but are one stress domain, because the ending is not the suffix: Portuguese mente, semente, comente |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
+| `stress_words` | object | no | Whole-word stress table `{"<word>": n}`. The key is the whole word in lowercase NFC (each hyphen-separated member of a compound is a word). `n` is an integer of 1 or more: the stressed syllable counted from the end (1 last, 2 penult, 3 antepenult). The table is tested before `marked_vowels` and every ending test. A word with fewer than `n` syllables takes the normal decision. Portuguese `{"campus": 2}` stresses *campus* on the first syllable. A `word_exceptions` entry for the word wins |
 | `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
 | `notes` | string | no | Provenance / convention notes |
 
@@ -520,12 +521,10 @@ states its whole block, and its `notes` say how it differs.
 | `start_year` | int | yes | First year of attestation. A negative year is BCE |
 | `end_year` | int or null | no | Last year of attestation. `null` or absent means the language is still spoken |
 
-The distance metrics read `timespan` to decay ancestry weights over time.
-
 ## Location Schema
 
-Where the variety is spoken: a single representative point, consumed by
-`geographic_distance`.
+Where the variety is spoken: a single representative point, read by
+`linguatag.geographic_distance`.
 
 ```json
 "location": {
@@ -548,7 +547,7 @@ to a region (which is where the geographic axis earns its keep) and close to
 meaningless for a widespread macrolanguage, where the point is arbitrary. Prefer
 a point that describes *this* variety (the centre of the norm, the heart of the
 dialect region) over a generic national point, and say so in `notes`. Omit the
-field entirely rather than guess: `geographic_distance` returns `None` for a spec
+field entirely rather than guess: `linguatag.geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
 
 ## Syllable Tables Schema

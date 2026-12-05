@@ -174,24 +174,23 @@ The ancestry chains of the Iberian Romance languages use these pre-Roman and con
 
 ## Ancestry similarity
 
-`orthography2ipa.distance.ancestry_similarity(spec_a, spec_b)` returns a value from 0.0 to 1.0 that says how strongly the two ancestry graphs connect.
+`linguatag.ancestry_similarity(a, b)` takes two language codes and returns a value from 0.0 to 1.0 that says how strongly the two ancestry graphs connect.
 
-The function first traces every ancestor of each language through all the edges. The weight of a path is the product of the edge weights on it, and when several paths reach one ancestor, the strongest path counts. Clade nodes are skipped, and the trace stops after ten generations.
+The function first traces every ancestor of each language through all the edges. The weight of a path is the product of the edge weights on it, and when several paths reach one ancestor, the strongest path counts. The trace stops after ten generations.
 
 For each ancestor that both languages reach, the function multiplies the two path weights, and the similarity is the largest of these products. When one language is itself an ancestor of the other, the result is the larger of its path weight and that shared-ancestor score. A language compared with itself returns 1.0, and the result is capped at 1.0.
 
 ```python
-from orthography2ipa.distance import ancestry_similarity
+import linguatag
 
-get = orthography2ipa.get
-ancestry_similarity(get("pt-PT"), get("pt-PT-x-porto"))   # 0.9
-ancestry_similarity(get("es"), get("pt"))                 # 0.5304000000000001
-ancestry_similarity(get("es"), get("ja"))                 # 0.0015342500000000005
+linguatag.ancestry_similarity("pt-PT", "pt-PT-x-porto", temporal_decay=False)   # 0.81
+linguatag.ancestry_similarity("es", "pt", temporal_decay=False)                 # 0.5304000000000001
+linguatag.ancestry_similarity("es", "ja", temporal_decay=False)                 # 0.01723269600000001
 ```
 
-The products shrink fast along a long chain, so distant relatives score low. Spanish and Japanese still share a small score, because `ja` has an English adstrate and English reaches `ine` and `gem`. Two languages whose graphs never meet score 0.0.
+The products shrink fast along a long chain, so distant relatives score low. Two languages whose graphs never meet score 0.0.
 
-With `temporal_decay=True`, each edge weight also decays with the time gap between the ancestor and the descendant, when both specs carry a `timespan`. The factor is `exp(-gap / decay_halflife)`, and `decay_halflife` defaults to 1000 years. Despite its name, the parameter is an e-folding time. A gap of `decay_halflife` years leaves a factor of about 0.37, not 0.5. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
+With `temporal_decay=True`, which is the default, each edge weight also decays with the time gap between the ancestor and the descendant. The `temporal_decay` and `decay_halflife` parameters belong to `linguatag`. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
 
 ## Writing ancestry for a language
 

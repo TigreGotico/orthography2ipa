@@ -26,7 +26,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## Parent and ancestry
 
-The spec sets `parent` to `pt-BR` and inherits Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. The read source supports this choice.
+The spec sets `inherits` to `pt-BR`, has an `ancestors` entry for `pt-BR` with the role `parent`, and takes Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. The read source supports this choice.
 
 Carvalho (1998: 646, Figure 1) models the community as a dialect continuum with two poles: Rural Uruguayan Portuguese (RUP) and Urban Brazilian Portuguese (UBP). She states that the variety differs from standard Brazilian "mainly in three respects": retained rural features, Spanish interference and hybrid forms. Rivera speech moves toward urban Brazilian Portuguese as its reference norm.
 
