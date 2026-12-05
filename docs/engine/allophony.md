@@ -68,9 +68,11 @@ The conditions on the neighbours:
 
 The neighbour classes are `vowel`, `consonant`, `consonant_cluster`, `coda`, `coda_nasal`, `front_vowel`, `back_vowel`, `palatal`, `emphatic`, `word_boundary` and `any`. `orthography2ipa.vowels` holds the predicates. `palatal` and `emphatic` read the neighbour's IPA. `word_boundary` matches when no grapheme stands there, and `any` matches when one does.
 
-The offset conditions look past a mute letter. Russian final devoicing reaches the ⟨в⟩ of ⟨любовь⟩ because the silent ⟨ь⟩ after it is word-final (`followed_by_2: "word_boundary"`). English ⟨-ed⟩ uses `preceded_by_3: "any"` to tell a real stem (⟨used⟩) from a monosyllable whose ⟨ed⟩ is the stem (⟨fed⟩). Portuguese plural ⟨-ens⟩ uses `followed_by_3: "word_boundary"` from the ⟨e⟩.
+The offset conditions look past a mute letter. Russian final devoicing reaches the ⟨в⟩ of ⟨любовь⟩ because the silent ⟨ь⟩ after it is word-final (`followed_by_2: "word_boundary"`). English ⟨-ed⟩ uses `preceded_by_3: "any"` to tell a real stem (⟨used⟩) from a monosyllable whose ⟨ed⟩ is the stem (⟨fed⟩), because the suffix ⟨-ed⟩ attaches to a stem (Cruttenden 2014, § 4.3). Portuguese plural ⟨-ens⟩ uses `followed_by_3: "word_boundary"` from the ⟨e⟩.
 
-`preceded_by_phoneme_2` reads the underlying phoneme, which is known before any rule runs. `preceded_by_surface_phoneme_2` reads what the slot resolved to. English ⟨-ed⟩ devoicing needs the second one. The stem of ⟨used⟩ resolves its ⟨s⟩ to [z], but the first declared candidate of ⟨s⟩ is [s].
+`preceded_by_phoneme_2` reads the underlying phoneme, which is known before any rule runs. `preceded_by_surface_phoneme_2` reads what the slot resolved to. English ⟨-ed⟩ devoicing needs the second one. The stems of ⟨used⟩, ⟨closed⟩, ⟨pleased⟩ and ⟨breathed⟩ resolve their ⟨s⟩ or ⟨th⟩ to [z] or [ð], but the first declared candidate is [s] or [θ]. The trigger is the segment that the stem ends in as pronounced (Cruttenden 2014, § 4.3).
+
+`preceded_by_grapheme` names a letter that spells nothing, which the phoneme layer cannot report. English ⟨-ed⟩ devoices to [t] after a voiceless stem (⟨walked⟩). The ⟨d⟩ must see the mute ⟨e⟩ before it, so the rule does not fire in ⟨food⟩.
 
 `word` is the lexeme-level hook. Portuguese ⟨sopa⟩ has close [o] and ⟨sova⟩ has open [ɔ], and only the lexeme decides. A `word` rule pins that one vowel and lets every other process run, so it inherits cleanly to the dialects. A `word_exceptions` entry freezes the whole word instead.
 
@@ -188,7 +190,7 @@ Rules are pure data, and specs hold no code. [`data/SCHEMA.md`](../../orthograph
 
 `allophone_rules` inherit by id-keyed overlay (`InheritanceMode.OVERLAY_BY_ID`), as `sandhi_rules` do. A child spec that sets `graphemes_base` inherits the whole rule list of its base, in order. An own rule with a matching `id` replaces the inherited rule in place. An own rule with a new `id` goes to the end of the list.
 
-A post-lexical process is usually a property of the whole language. Catalan final devoicing and nasal assimilation hold in every Catalan variety, so the dialects inherit them and can still override one rule by `id`. A child that lacks a process redeclares the rule `id` with an empty `phonemes` list. Afrikaans (`af`) does this for the Dutch open-syllable lengthening rules it would otherwise inherit.
+A post-lexical process is usually a property of the whole language. Catalan final devoicing and nasal assimilation hold in every Catalan variety, so the dialects inherit them and can still override one rule by `id`. A child that lacks a process redeclares the rule `id` with an empty `phonemes` list. Afrikaans (`af`) does this for the Dutch open-syllable lengthening rules it would otherwise inherit. Valencian keeps the word-final ⟨-r⟩ and the final ⟨-nt⟩ stop that Central Catalan deletes, and redeclares those ids with no phonemes.
 
 ## Worked example: Catalan
 

@@ -1,52 +1,18 @@
 """Export compiled o2i IRs as one self-contained loom GGUF.
 
-The file carries one compiled IR (docs/ir/o2i-ir-v1.md) per requested
-language and the Lua interpreter that runs it. Nothing else of the spec data
-goes in: the compiler has already resolved inheritance, so the IR of a
-language is its whole closure. A voice exports the languages it was trained
-with, and ``rev`` compiles them from the spec data of that git ref, so the
-file keeps the rules that produced its training phonemes.
-
-The file is a loom phonemizer of kind ``lua``. ``loom.phonemizer.script`` is
-the interpreter, and ``loom.phonemizer.data.<lang>`` is the IR JSON of each
-language. loom passes only numbers between host and script; ``lang`` is a
-0-based index into ``loom.text.languages``:
-
-* the host defines ``phonemizer_data(lang) -> string``, and the script calls it
-  the first time it needs a language;
-* ``phonemize(codepoints, lang) -> ipa, unmapped`` returns the IPA and the
-  codepoints that the transcription drops (``Interpreter.unmapped``);
-* ``syllables(codepoints, lang[, mode]) -> codepoints, stressed, dropped``
-  returns the text with "." between the syllables of each word, the 0-based
-  stressed syllable of each word (-1: no stress), and the dropped codepoints
-  as ``phonemize`` gives them (``Interpreter.syllabify_text``). *mode* is
-  "written" (the default: car.ro, pas.so) or "phonological" (ca.rro, the
-  syllables of the transcription);
-* a language with a ``contact`` part (docs/ir/o2i-ir-v1.md, 3.5.1) reads
-  its loanwords with a donor IR. ``loom.phonemizer.donors`` lists the donor
-  codes, and ``loom.phonemizer.data.<donor>`` holds each donor IR. The
-  ``lang`` of ``phonemizer_data`` counts the languages first, then the donors
-  in list order. A donor is not in ``loom.text.languages``, and the script
-  refuses to phonemize with it. The script holds the index and the
-  ``donor_words`` of each donor;
-* ``set_lexicon(lang, entries)`` merges ``{word codepoints, ipa codepoints}``
-  pairs into the run-time lexicon of the language. The ruleset does not cover
-  it, so the host records it.
+The file holds one compiled IR (docs/ir/o2i-ir-v1.md) per requested language
+and the Lua interpreter that runs it, as a loom phonemizer of kind ``lua``.
+The IR holds the whole inheritance closure, so no other spec data goes in.
+``rev`` compiles the languages from the spec data of that git ref.
 
     python -m orthography2ipa.export_to_loom --langs pt-PT,kab --out X.gguf [--rev REF] [--fragment PATH ...]
 
-A fragment is a JSON file of plugin data (docs/ir/o2i-ir-v1.md, 3.5). The export
-merges each ``--fragment`` into the IR of each language in its scope and records the sha256
-of each fragment in the ruleset through each IR revision. The names that the fragments list as
-``unsupported`` go to ``loom.phonemizer.unsupported``: the rules the plugin still runs as a host hook.
-
 Python callers use :func:`export_to_loom`, which returns the metadata it writes.
-
-A G2P engine can carry host hooks (docs/ir/o2i-ir-v1.md, 3.1), and a bundle
-holds none. ``engines`` names the engines whose pipelines the bundle must
-stand for: the export raises :class:`HostHooksError` when one has a hook, and
-``allow_host_hooks=True`` exports anyway and records the dropped hooks in
-``loom.phonemizer.dropped_host_hooks`` (docs/ir/host-hooks.md).
+A bundle holds no host hook: with ``engines``, the export raises
+:class:`HostHooksError` for an engine that has one, unless
+``allow_host_hooks=True``, which records the dropped hooks in
+``loom.phonemizer.dropped_host_hooks``. The Lua entry points, the donor
+layout and the fragments are in ``docs/guide/loom_export.md``.
 """
 import argparse
 import json
@@ -234,24 +200,18 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
                    allow_host_hooks: bool = False) -> dict:
     """Write the GGUF of *langs* to *out_path* and return the metadata it holds.
 
-    Without a git checkout of orthography2ipa, the export compiles the
-    installed data, and *data_ref* must be ``None``. *expect_revisions* maps a
-    language to its IR revision (``layout.spec_revision``, the value of
-    the ruleset), not to ``orthography2ipa.spec_revision``. A
-    language whose IR revision differs stops the export before any file is
-    written. *fragments* are plugin fragments merged into each language in their scope; the
-    metadata lists their sha256 digests and the rules they name as unsupported.
-    *engines* are the engines that the bundle stands for. A bundle carries no
-    host hook, so an engine with one stops the export, unless *allow_host_hooks*
-    is true: the file then lists each dropped hook in ``dropped_host_hooks``.
+    Without a git checkout, the export compiles the installed data, and *data_ref* must be
+    ``None``. *expect_revisions* maps a language to its IR revision (``layout.spec_revision``,
+    the value of the ruleset), not to ``orthography2ipa.spec_revision``. A differing revision
+    stops the export before any file is written. *fragments* are plugin fragments merged into
+    each language in their scope, and the metadata lists their sha256 digests and the rules
+    they name as unsupported. *engines* are the engines that the bundle stands for. An engine
+    with a host hook stops the export unless *allow_host_hooks* is true, and the file then
+    lists each dropped hook in ``dropped_host_hooks``.
 
-    Raises:
-        HostHooksError: an engine in *engines* has a host hook and
-            *allow_host_hooks* is false.
-        RuntimeError: *data_ref* is set and orthography2ipa is not a git checkout.
-        ValueError: an engine in *engines* has a language that *langs* does not hold;
-            *expect_revisions* names a language that is not exported,
-            or a revision differs.
+    Raises ``HostHooksError`` for such an engine, ``RuntimeError`` when *data_ref* is set and
+    this is not a git checkout, and ``ValueError`` when an engine has a language that *langs*
+    does not hold, or *expect_revisions* names an unexported language or a revision differs.
     """
     import numpy as np
     from gguf import GGUFWriter

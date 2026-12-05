@@ -1,25 +1,13 @@
 """Pydantic v2 validation models for orthography2ipa language specs.
 
-These models mirror the JSON spec schema documented in ``data/SCHEMA.md`` and
-the runtime dataclasses in :mod:`orthography2ipa.types`. They exist purely as a
-validation layer: the runtime loader (:mod:`orthography2ipa.json_loader`) still
-parses specs into the frozen dataclasses. The models here let tests and the
-``orthography2ipa validate`` CLI assert that every ``data/*.json`` file is
-structurally sound and free of unknown keys.
+The models mirror ``data/SCHEMA.md`` and :mod:`orthography2ipa.types`. They only
+validate: the runtime loader parses specs into the frozen dataclasses, and the
+``orthography2ipa validate`` CLI uses these models. Every model sets
+``extra='forbid'``, so an unknown key is reported.
 
-Validation is strict: every model sets ``extra='forbid'`` so unknown keys are
-reported rather than silently ignored. Field validators enforce the constraints
-the schema implies (non-empty codes/identifiers, ancestor weights in ``[0, 1]``,
-plausible publication years).
-
-Notes on intentional permissiveness:
-
-- Grapheme and allophone IPA candidate lists may contain the empty string ``""``.
-  An empty candidate is a meaningful value: a silent grapheme (silent ⟨h⟩,
-  French word-final liaison consonants, the Indic virama deleting an inherent
-  vowel). It is therefore allowed.
-- A grapheme/allophone value of ``None`` is a deletion marker used during
-  ``*_base`` inheritance and is allowed.
+An empty IPA candidate ``""`` is allowed: it is a silent grapheme (silent ⟨h⟩, a
+French liaison consonant, a virama that deletes an inherent vowel). A value of
+``None`` is a deletion marker for ``*_base`` inheritance and is allowed.
 """
 from __future__ import annotations
 
@@ -312,7 +300,7 @@ class AuditRecordModel(_Strict):
     ``audit``'s dataset-keyed mapping). Mirrors ``AuditRecord``. ``conclusion``
     is validated against the closed ``AuditConclusion`` enum — a value outside
     it is rejected rather than silently accepted as free text, since a
-    screenable enum is the entire point of the field (issue #1369)."""
+    screenable enum is the entire point of the field."""
 
     conclusion: AuditConclusion
     measured: str = Field(min_length=1)

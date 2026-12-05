@@ -1,27 +1,16 @@
 """The sandhi contract, and the stage names that discovery used.
 
 The transcription is a function of the spec, the input and the caller's explicit
-configuration. It is never a function of what is installed. So a caller passes
-each step to one engine as an object, in a :class:`~orthography2ipa.pipeline.Pipeline`::
+configuration, never of what is installed. A caller passes each step to one engine
+in a :class:`~orthography2ipa.pipeline.Pipeline`, and another engine in the
+process does not see it. :class:`SandhiPlugin` is the contract for
+``Pipeline(sandhi=...)``: it gets the IPA, the spelling and the pause flag of each
+word, and returns one IPA string per word.
 
-    G2P("ar", pipeline=Pipeline(mark=diacritize, sandhi=MySandhi()))
-
-Another engine in the process does not see these steps.
-
-:class:`SandhiPlugin` is the contract for ``Pipeline(sandhi=...)``. It gets the IPA,
-the spelling and the pause flag of each word, which a cross-word rule needs, and it
-returns one IPA string per word.
-
-The other names here served discovery by entry point. The spec field ``plugins``
-and the deprecated ``G2P(plugins=...)`` name a plugin by its entry-point name, and
-the engine finds it in the group of its stage. A named plugin that is not installed
-raises :class:`~orthography2ipa.registry.MissingPlugin`, and the engine never falls
-back to the built-in answer.
-
+The other names served discovery by entry point. A named plugin that is not
+installed raises :class:`~orthography2ipa.registry.MissingPlugin`, with no fallback.
 :class:`NormalizePlugin`, ``STAGES``, ``OUTPUT_CHANGING_STAGES`` and
-``ENTRY_POINT_GROUPS`` are deprecated, and go in the next major release together
-with that discovery. Each one warns when a caller reads it, and a subclass of
-``NormalizePlugin`` warns when it is defined.
+``ENTRY_POINT_GROUPS`` are deprecated and warn when read.
 """
 
 from __future__ import annotations
@@ -120,26 +109,16 @@ class SandhiPlugin(ABC):
     ) -> List[str]:
         """Rewrite the IPA of each word, given its neighbours.
 
-        Args:
-            words: each word's IPA, in order.
-            surfaces: each word's orthographic form, aligned with *words*. The
-                spelling is not redundant: whether a word ends in a case ending is
-                a fact about the page, and guessing it from the last characters of
-                the IPA confuses an ending with a stem — the ``-in`` of قَاضٍ is an
-                ending and the ``-in`` of مُؤْمِن is the word.
-            pausal: whether each word stands before a pause — punctuation, or the
-                end of the utterance. This has to be given, not inferred: the
-                engine strips punctuation during word splitting, so by the time a
-                plugin sees the words the pause is *gone from the input*, and a
-                pause is precisely what removes a case ending.
-            lang: the resolved code.
+        *words* is each word's IPA. *surfaces* is each word's spelling, aligned with *words*:
+        whether a word ends in a case ending is a fact about the page, and the last IPA
+        characters confuse an ending with a stem (the ``-in`` of قَاضٍ is an ending, and that
+        of مُؤْمِن is the word). *pausal* says whether each word stands before a pause. It is
+        given and not inferred, because the engine strips punctuation during word splitting
+        and a pause removes a case ending. *lang* is the resolved code.
 
-        The IPA may already carry a stress mark: stress is placed per word, before
-        this runs. A plugin matching on the shape of a word must account for that
-        — ``ˈmin`` is still *min*.
-
-        Returns a list of the same length. A plugin that returns a different
-        length has rewritten the sentence, not its sandhi.
+        The IPA may carry a stress mark (``ˈmin`` is still *min*), because stress is placed
+        per word before this runs. Returns a list of the same length: a plugin that returns
+        another length has rewritten the sentence and not its sandhi.
         """
 
     @property
