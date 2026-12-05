@@ -354,7 +354,7 @@ The address bar holds the selected language as a fragment, for example `#eu-x-zu
 To build the page on your machine, run this command from a checkout:
 
 ```bash
-python scripts/gen_explorer.py
+python scripts/gen_explorer.py --write
 ```
 
 The script writes `docs/explorer.html`, with the data embedded in the page. The same specs and the same results file give the same bytes on each run. The file is not in the repository, because `.gitignore` lists it. The workflow `.github/workflows/pages.yml` builds it on each push to `dev` and publishes it to the `gh-pages` branch as `index.html`. [benchmarks.md](../evaluation/benchmarks.md) and [scoreboard.md](../evaluation/generated/scoreboard.md) say how far each PER figure on the page goes.

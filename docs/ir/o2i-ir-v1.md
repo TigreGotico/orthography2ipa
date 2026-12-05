@@ -1858,9 +1858,9 @@ The package must generate vectors from the Python reference interpreter into `te
 **Size budget.** The `ir` line of a file is at most 1 MiB, and the case lines of a file outside the 21 golden specs are at most 48 KiB together. es-PY is not in the corpus, because its IR is 13 MB. A spec PR that changes the output of a spec writes its file again with `--lang`, which keeps the targeted inputs that `features.json` names. Commands:
 
 ```console
-python -I scripts/gen_ir_vectors.py            # write the files
+python -I scripts/gen_ir_vectors.py --write    # write the files
 python -I scripts/gen_ir_vectors.py --check    # compare the files with a new run
-python -I scripts/gen_ir_vectors.py --lang pt-PT  # write the file of one spec
+python -I scripts/gen_ir_vectors.py --write --lang pt-PT  # write the file of one spec
 python -m pytest tests/test_ir_conformance.py  # Python interpreter and Lua
 luajit scripts/ir_lua_conformance.lua tests/conformance/ir-v1/*.jsonl
 ```
