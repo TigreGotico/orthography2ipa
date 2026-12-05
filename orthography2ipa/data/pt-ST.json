@@ -155,6 +155,30 @@
   },
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",
