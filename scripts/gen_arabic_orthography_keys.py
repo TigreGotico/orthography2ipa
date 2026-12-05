@@ -56,7 +56,10 @@ language-agnostic):
 
 Idempotent: re-running produces the same specs. Run after changing any
 Arabic letter mapping so the derived keys stay in sync.
+
+    python scripts/gen_arabic_orthography_keys.py --write | --check
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -369,8 +372,15 @@ def base_keys(letter_ipa, article_vowel=None):
     return out
 
 
-def main():
+def main(argv=None) -> int:
     import orthography2ipa
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec files")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when a spec file differs, write nothing")
+    args = ap.parse_args(argv)
 
     # effective single-letter values per lect (inheritance resolved)
     effective = {}
@@ -444,11 +454,21 @@ def main():
         spec["graphemes"] = graphemes
         after = json.dumps(spec.get("graphemes"), sort_keys=True, ensure_ascii=False)
         if before != after or code in ("arb", "ar"):
-            path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n",
-                            encoding="utf-8")
-            changed.append(code)
+            if args.check:
+                # ar.json keeps compact arrays, so compare parsed content, not text
+                if spec != json.loads(path.read_text(encoding="utf-8")):
+                    changed.append(code)
+            else:
+                path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8")
+                changed.append(code)
+    if args.check:
+        for code in changed:
+            print(f"stale: {DATA / (code + '.json')}")
+        return 1 if changed else 0
     print("updated:", ", ".join(changed))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
