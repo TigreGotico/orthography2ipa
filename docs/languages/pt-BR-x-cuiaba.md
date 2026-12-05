@@ -24,7 +24,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## Parent and ancestry
 
-The spec sets `parent` to `pt-BR` and inherits Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. It declares the consonant differences below. The vowels and the final vowel raising come from `pt-BR`.
+The spec sets `inherits` to `pt-BR` and takes Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. It declares the consonant differences below. The vowels and the final vowel raising come from `pt-BR`.
 
 ## Modelled features
 

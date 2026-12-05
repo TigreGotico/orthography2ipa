@@ -15,7 +15,7 @@ import unicodedata
 from typing import FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
 
 from orthography2ipa.allophony import _is_modifier, segment_ipa
-from orthography2ipa.lexicon import _process_lexicon, _warn_deprecated
+from orthography2ipa.lexicon import _process_lexicon
 from orthography2ipa.phonetok import (
     _AR_SHADDA, _NASAL_CARRIERS, _carrier_split_index, _carrier_tail,
 )
@@ -256,21 +256,15 @@ def _carry(token: str, mark: str) -> str:
     return unicodedata.normalize("NFC", token[:j] + mark + token[j:])
 
 
-def phoneme_atoms(
-    spec: LanguageSpec,
-    lexicon: Optional[Mapping[str, str]] = None,
-) -> List[str]:
+def phoneme_atoms(spec: LanguageSpec) -> List[str]:
     """The multi-character segments *this spec declares*, longest first.
 
     Public because segmentation is not only a tokenizer concern: syllable
     weight has to know that a spec's ``ts`` is one consonant, or it counts the
     coda of ``lidz`` as two and calls the syllable superheavy. The list is
     derived from the spec's own tables, so what counts as a segment is decided
-    by the *data*, exactly as in :func:`phoneme_inventory`. A lexicon holds
-    words, not segments, so *lexicon* has no effect and is deprecated.
+    by the *data*, exactly as in :func:`phoneme_inventory`.
     """
-    if lexicon is not None:
-        _warn_deprecated("the lexicon argument of phoneme_atoms()", "phoneme_atoms(spec)")
     return _atoms(spec)
 
 
@@ -345,11 +339,7 @@ def _one_segment_pair(first: str, second: str) -> bool:
             and place_class(a) == "dorsal" and place_class(b) == "labial")
 
 
-def tokenize(
-    ipa: str,
-    spec: LanguageSpec,
-    lexicon: Optional[Mapping[str, str]] = None,
-) -> List[str]:
+def tokenize(ipa: str, spec: LanguageSpec) -> List[str]:
     """Cut a transcription into the tokens a TTS model consumes.
 
     The counterpart to :func:`phoneme_inventory`: that function says what the
@@ -362,11 +352,8 @@ def tokenize(
     generic IPA segmenter — which treats a spacing modifier as belonging to the
     character before it — would otherwise hand back ``ɐˈ``, a "phoneme" that is
     in no inventory and that a model would have to learn separately from ``ɐ``.
-    Whitespace is dropped; a word boundary is the caller's concern. The segments
-    come from the spec alone, so *lexicon* has no effect and is deprecated.
+    Whitespace is dropped; a word boundary is the caller's concern.
     """
-    if lexicon is not None:
-        _warn_deprecated("the lexicon argument of tokenize()", "tokenize(ipa, spec)")
     return _tokenize(ipa, _atoms(spec))
 
 

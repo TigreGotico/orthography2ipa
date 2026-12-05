@@ -128,9 +128,9 @@ Five stages accept a plugin. All of them can change the transcription, so the sp
 
 The spec names a plugin in its `plugins` field by entry-point name, such as `{"sandhi": "arbtok"}`. The caller overrides it with the `Pipeline` field of the stage, and the engine then does not resolve the name. The caller can also name a plugin with `G2P(lang, plugins={...})`, which is deprecated. A declared plugin that is not installed raises `MissingPlugin`, and the engine never falls back to the built-in answer. The discovery by entry point, the three deprecated base classes and the constants `STAGES`, `OUTPUT_CHANGING_STAGES` and `ENTRY_POINT_GROUPS` go in the next major release. Each one raises a `DeprecationWarning` when a caller uses it.
 
-A rescorer plugin may change the transcription, but it has three limits. It speaks only for the codes that it claims, so a Portuguese rescorer is invisible to Arabic. It emits no symbol outside the inventory of the spec, because a TTS front end builds its embedding table from the declared inventory before training, and a symbol that appears only at inference has no embedding. A plugin that needs a new symbol states it in the spec. Its output is deterministic: the same input gives the same output. `assert_rescorer_conforms` checks these limits.
+A rescorer plugin may change the transcription, but it has three limits. It speaks only for the codes that it claims, so a Portuguese rescorer is invisible to Arabic. It emits no symbol outside the inventory of the spec, because a TTS front end builds its embedding table from the declared inventory before training, and a symbol that appears only at inference has no embedding. A plugin that needs a new symbol states it in the spec. Its output is deterministic: the same input gives the same output.
 
-`plugins.py` states the contract of each stage. `conformance.py` holds the contract checks: `assert_syllabifier_conforms` fails if an installed syllabifier moves the output, and `assert_rescorer_conforms` checks a rescorer. Both checks are deprecated, and go in the next major release. Discovery uses Python [entry points](https://packaging.python.org/en/latest/specifications/entry-points/). [registry.md](../reference/registry.md#plugin-discovery) describes how the registry finds plugins and which one wins.
+`plugins.py` states the contract of each stage. Discovery uses Python [entry points](https://packaging.python.org/en/latest/specifications/entry-points/). [registry.md](../reference/registry.md#plugin-discovery) describes how the registry finds plugins and which one wins.
 
 ## Modules
 
@@ -154,11 +154,10 @@ A rescorer plugin may change the transcription, but it has three limits. It spea
 | `inventory.py`, `underspecification.py` | Emission and phoneme inventories, TTS tokens, and the places where the spelling leaves a reading open | `phoneme_inventory`, `emission_inventory`, `is_underdetermined` |
 | `distance.py` | The relational distance metrics ([distance.md](../guide/distance.md)) | See below |
 | `feats.py` | The distinctive-feature matrix: the 21 SPE and IPA features of [PyPhone](https://github.com/lingz/pyphone) (MIT), plus a click feature and a nasal-vowel feature | `vectorize_phones`, `phonetic_distance` |
-| `script_distance.py` | Deprecated. The two functions warn and return the `linguatag` result. `ScriptFeatures` and `SCRIPT_REGISTRY` are a data copy of `linguatag.script_features` | `ScriptFeatures`, `SCRIPT_REGISTRY`, `script_distance`, `script_distance_by_name` |
 | `lattice_per.py` | Phone error rate against a lattice ([lattice_per.md](lattice_per.md)) | `lattice_per`, `LatticePER` |
 | `transforms.py` | IPA dialect transforms for Portuguese and Ibero-Romance | `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `apply_transform`, `debias_lisbon`, `available_profiles`, `load_clup_profile`, `DIALECT_PROFILES` |
 | `lm.py` | Phoneme n-gram language model utilities | `phoneme_embeddings`, `build_ngram_lm`, `perplexity` |
-| `plugins.py`, `*_plugin.py`, `syllabifiers.py`, `conformance.py` | The pluggable steps, the bundled `silabificador` plugin and the contract checks | `SandhiPlugin`, `SyllabifierPlugin` |
+| `plugins.py`, `*_plugin.py`, `syllabifiers.py` | The pluggable steps and the bundled `silabificador` plugin | `SandhiPlugin`, `SyllabifierPlugin` |
 | `exceptions.py` | Exception and warning types | `UnmappedScriptError`, `UnmappedGraphemeWarning`, `StubSpecWarning` |
 | `ir/compiler.py`, `ir/layout.py` | Spec to IR, the IR schema, the primitive versions and the IR revision ([ir.md](ir.md)) | `compile_spec`, `build_ir`, `SEMANTICS`, `spec_revision` |
 | `ir/interpreter.py`, `ir/interpreter.lua`, `ir/cache.py` | The reference interpreter, the Lua interpreter and the cache of compiled IRs | `Interpreter` |
@@ -172,9 +171,9 @@ A rescorer plugin may change the transcription, but it has three limits. It spea
 
 | Axis | Functions |
 | :--- | :--- |
-| Phonological | `feature_vector`, `feature_names`, `segment_distance`, `inventory_distance`, `allophone_overlap`, `phonological_distance`, `tone_distance`, `phoneme_coverage` |
+| Phonological | `segment_distance`, `inventory_distance`, `allophone_overlap`, `phonological_distance`, `tone_distance`, `phoneme_coverage` |
 | Orthographic | `grapheme_divergence` (same text, same sounds?), `spelling_divergence` (same sounds, same spelling?), `positional_divergence`, `orthographic_distance` |
-| Genealogical, temporal, geographic | `ancestry_similarity`, `temporal_distance`, `geographic_distance` (which returns `None` when a spec has no `location`) |
+| Genealogical, temporal, geographic | `linguatag.ancestry_similarity`, `linguatag.temporal_distance`, `linguatag.geographic_distance` (which returns `None` when a spec has no `location`). `distance.py` calls linguatag for these axes |
 | Combined, for a caller that wants one number | `full_distance`, `weighted_full_distance`, `pairwise_distances` |
 
 ### Dialect transforms
