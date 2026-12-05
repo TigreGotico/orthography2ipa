@@ -18,7 +18,7 @@ Castilian Spanish is an Ibero-Romance language, written in the Latin script. Its
 | Code | `es-ES` |
 | Aliases | `spa` |
 | ISO 639-3 | [spa](https://iso639-3.sil.org/code/spa), Spanish |
-| Glottolog | [cast1244](https://glottolog.org/resource/languoid/id/cast1244), Castilian |
+| Glottolog | [stan1288](https://glottolog.org/resource/languoid/id/stan1288), Spanish |
 | Wikidata | [Q1321](https://www.wikidata.org/wiki/Q1321) |
 | Wikipedia | [Spanish language](https://en.wikipedia.org/wiki/Spanish_language) |
 | Family | [Indo-European](by-family.md#indo-european) > [Italic > Romance > Ibero-Romance](by-family.md#indo-european--italic--romance--ibero-romance) |
