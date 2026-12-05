@@ -5,6 +5,7 @@ Resolves the ``*_base`` inheritance edges. ``data/SCHEMA.md`` is the schema.
 from __future__ import annotations
 
 import dataclasses
+import difflib
 import typing
 import json
 import warnings
@@ -265,6 +266,19 @@ def _parse_wikipedia(raw: object) -> Tuple[str, ...]:
     return tuple(raw)
 
 
+def unknown_code_error(code: str) -> KeyError:
+    """The error for an unregistered *code*: at most 10 close codes, same language first."""
+    primary = code.split("-")[0].lower()
+    codes = sorted(_index)
+    same = sorted((c for c in codes if c.split("-")[0].lower() == primary),
+                  key=lambda c: c.count("-"))
+    close = (same + [c for c in difflib.get_close_matches(code, codes, n=10, cutoff=0.5)
+                     if c not in same])[:10]
+    hint = f" Close codes: {', '.join(close)}." if close else ""
+    return KeyError(f"unsupported language: {code!r} is not a registered code.{hint}"
+                    " List all codes with orthography2ipa.available_codes().")
+
+
 def load_json_spec(code: str) -> LanguageSpec:
     """Load the spec of the file key *code*, resolving inheritance.
 
@@ -274,7 +288,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         return _specs[code]
 
     if code not in _index:
-        raise KeyError(f"unsupported language: '{code}.json' not found. Available: {set(_index.keys())}")
+        raise unknown_code_error(code)
     lang_file: Path = _index[code]
     with lang_file.open() as f:
         raw = json.load(f)
