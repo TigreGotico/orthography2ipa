@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.148.2a5](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a5) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a4...7.148.2a5)
+
+**Merged pull requests:**
+
+- chore: xfail markers are strict by default [\#3078](https://github.com/TigreGotico/orthography2ipa/pull/3078) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.148.2a4](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a4) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a3...7.148.2a4)
@@ -357,17 +365,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.3a1...7.144.4a1)
 
-**Merged pull requests:**
-
-- test\(pt-PT\): cite Infopédia for the pretonic e glide before ú [\#2924](https://github.com/TigreGotico/orthography2ipa/pull/2924) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.144.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.3a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.2a1...7.144.3a1)
-
-**Merged pull requests:**
-
-- fix\(fr-FR-x-midi\): the verbal -ent after ils and elles is the final schwa [\#2921](https://github.com/TigreGotico/orthography2ipa/pull/2921) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.2a1) (2026-12-01)
 
@@ -2559,15 +2559,15 @@
 
 ## [7.93.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.16a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.16a1)
-
-## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.15a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.16a1)
 
 ## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.14a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.14a1)
+
+## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.15a1)
 
 ## [7.93.13a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.13a1) (2026-09-17)
 
