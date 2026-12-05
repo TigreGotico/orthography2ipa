@@ -55,7 +55,10 @@
         "i"
       ],
       "followed_by": "vowel",
-      "notes": "Insular palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], Filipa -> [fiˈʎipɐ]. SOURCING: attested for São Miguel by the 8-accents overview (Portuguese With Leo, native-speaker source, https://www.youtube.com/watch?v=pitj0XxYO7I), which groups São Miguel with Madeira for the /l/->[ʎ] after /i/ (Filipa -> 'Flhipa'). HONESTY: the São Miguel deep-dive (Portuguese With Leo, 'Sotaque e expressões dos Açores - São Miguel', https://www.youtube.com/watch?v=6IqeBcjK_fk) does NOT itself demonstrate this feature; it is modelled here from the overview and CORROBORATED by the Madeira deep-dive (https://www.youtube.com/watch?v=azx_3sbqwEA), where the same '-il -> -ilh' process is strongly and explicitly attested ('sempre que há um -i antes de um -l ... acrescentamos o som de lhe ao -l', quilómetro -> 'quilhómetro'), and by Segura (2013), who describes intervocalic /l/->[ʎ] palatalisation for the Atlantic islands. Same exact gate as pt-PT-x-madeira MAD_L_PALATALISATION: a preceding /i/ and a following vowel (an /l/ after any other front vowel is untouched: teleférico)."
+      "notes": "Insular palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], Filipa -> [fiˈʎipɐ]. SOURCING: attested for São Miguel by the 8-accents overview (Portuguese With Leo, native-speaker source, https://www.youtube.com/watch?v=pitj0XxYO7I), which groups São Miguel with Madeira for the /l/->[ʎ] after /i/ (Filipa -> 'Flhipa'). HONESTY: the São Miguel deep-dive (Portuguese With Leo, 'Sotaque e expressões dos Açores - São Miguel', https://www.youtube.com/watch?v=6IqeBcjK_fk) does NOT itself demonstrate this feature; it is modelled here from the overview and CORROBORATED by the Madeira deep-dive (https://www.youtube.com/watch?v=azx_3sbqwEA), where the same '-il -> -ilh' process is strongly and explicitly attested ('sempre que há um -i antes de um -l ... acrescentamos o som de lhe ao -l', quilómetro -> 'quilhómetro'), and by Segura (2013), who describes intervocalic /l/->[ʎ] palatalisation for the Atlantic islands. Same exact gate as pt-PT-x-madeira MAD_L_PALATALISATION: a preceding /i/ and a following vowel (an /l/ after any other front vowel is untouched: teleférico). Source check: Lipski (2018), ch. 30, p. 503, writes that «The dialects of the Azores and Madeira Islands generally follow southern Portuguese patterns» and «In Madeira, /l/ is palatalized after [i] and [j]». The page states the process for Madeira and does not state it for São Miguel.",
+      "source_id": "lipski2018_dialects",
+      "locator": "ch. 30, p. 503 (the sentence continues on p. 504)",
+      "citation_status": "partial"
     },
     {
       "id": "SM_U_FRONTING",
@@ -101,7 +104,8 @@
         "êi"
       ],
       "followed_by": "coda_nasal",
-      "notes": "Guard for SM_EI_MONOPHTHONG. Before a coda nasal ⟨ei⟩ is nasal (hein, reimplantar), not the oral falling diphthong that the source reduces, so it keeps the pt-PT reading."
+      "notes": "UNSOURCED: no saved source states this guard. Guard for SM_EI_MONOPHTHONG. Before a coda nasal ⟨ei⟩ is nasal (hein, reimplantar), not the oral falling diphthong that the source reduces, so it keeps the pt-PT reading.",
+      "citation_status": "unsourced"
     },
     {
       "id": "SM_EI_MONOPHTHONG",
@@ -265,6 +269,16 @@
       "url": null,
       "pages": "292-293",
       "notes": "§1, p. 292: 'Ao som do u continental, tónico ou atono, oral ou nasal, inicial, medial ou final, simples ou em ditongo, corresponde ü nos Arrifes'; §3, p. 293: the [u] that comes from ⟨o⟩ keeps 'o som português na palavra cru'. One informant from Arrifes."
+    },
+    {
+      "id": "lipski2018_dialects",
+      "author": "Lipski, John M.",
+      "year": 2018,
+      "title": "Dialects of Spanish and Portuguese",
+      "publisher": "In C. Boberg, J. Nerbonne & D. Watt (eds.), The Handbook of Dialectology, ch. 30, Wiley-Blackwell",
+      "url": null,
+      "pages": "pp. 503-504",
+      "notes": "READ (saved chapter). p. 503: «In Madeira, /l/ is palatalized after [i] and [j]»; the sentence continues on p. 504."
     }
   ],
   "wikipedia": [

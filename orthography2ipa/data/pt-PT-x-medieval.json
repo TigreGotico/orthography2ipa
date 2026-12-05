@@ -131,17 +131,28 @@
   "allophone_rules": [
     {"id": "PT_GU_GLIDE", "phonemes": ["ɡ"], "surface": "ɡw", "grapheme": ["gu"],
      "word_contains_grapheme": ["aguent", "anguiform", "argui", "arguem", "argues", "arguent", "lingueta", "linguist", "linguíst", "antiguidad", "linguiç", "pinguim", "pinguins", "pinguinz", "pinguine", "sagui", "bilingu", "bilíngu", "ensanguent", "ambiguidad", "anhanguer"],
-     "notes": "AO1990 Base XIV 1.º: the u of ⟨gu qu⟩ before ⟨e i⟩ is pronounced in the words that Base XIV lists and in others of the same class, written with the trema before 1990 (agüentar, sagüi). Priberam: |güen| aguentar, |àgüí| sagui. The stems match every inflected form. argueiro and equipa keep a silent u."},
+     "notes": "AO1990 Base XIV 1.º: the u of ⟨gu qu⟩ before ⟨e i⟩ is pronounced in the words that Base XIV lists and in others of the same class, written with the trema before 1990 (agüentar, sagüi). Priberam: |güen| aguentar, |àgüí| sagui. The stems match every inflected form. argueiro and equipa keep a silent u. Source check: AO 1990, Base XIV, 1.º, lists «aguentar, anguiforme, arguir, bilíngue (ou bilingue ), lingueta, linguista, linguístico; cinquenta, equestre, frequentar, tranquilo, ubiquidade» as words with a u of gu or qu before e or i that needs no trema. The Nota Explicativa, 2, says that the Brazilian trema was kept for «gu e qu seguidas de e ou i , nas quais u se pronuncia». The two texts give the sounded u for these example words and do not list the other stems of this rule.",
+     "source_id": "acordo1990",
+     "locator": "Base XIV, 1.º; Nota Explicativa, 2 Abolição do trema (base XIV)",
+     "citation_status": "partial"},
     {"id": "PT_QU_GLIDE", "phonemes": ["k"], "surface": "kw", "grapheme": ["qu"],
      "word_contains_grapheme": ["cinquent", "equestr", "frequent", "frequênc", "tranquil", "ubiquidad", "sequênc", "delinquent", "eloquent", "quinquén", "quinquên", "consequent", "consequênc", "aquífer", "antiquíssim"],
-     "notes": "AO1990 Base XIV 1.º: the u of ⟨gu qu⟩ before ⟨e i⟩ is pronounced in the words that Base XIV lists and in others of the same class, written with the trema before 1990 (agüentar, sagüi). Priberam: |güen| aguentar, |àgüí| sagui. The stems match every inflected form. argueiro and equipa keep a silent u."},
+     "notes": "AO1990 Base XIV 1.º: the u of ⟨gu qu⟩ before ⟨e i⟩ is pronounced in the words that Base XIV lists and in others of the same class, written with the trema before 1990 (agüentar, sagüi). Priberam: |güen| aguentar, |àgüí| sagui. The stems match every inflected form. argueiro and equipa keep a silent u. Source check: AO 1990, Base XIV, 1.º, lists «aguentar, anguiforme, arguir, bilíngue (ou bilingue ), lingueta, linguista, linguístico; cinquenta, equestre, frequentar, tranquilo, ubiquidade» as words with a u of gu or qu before e or i that needs no trema. The Nota Explicativa, 2, says that the Brazilian trema was kept for «gu e qu seguidas de e ou i , nas quais u se pronuncia». The two texts give the sounded u for these example words and do not list the other stems of this rule.",
+     "source_id": "acordo1990",
+     "locator": "Base XIV, 1.º; Nota Explicativa, 2 Abolição do trema (base XIV)",
+     "citation_status": "partial"},
     {"id": "PT_QU_GLIDE_EQUI", "phonemes": ["k"], "surface": "kw", "grapheme": ["qu"],
      "word_contains_grapheme": ["equian", "equiax", "equida", "equide", "equidi", "equifo", "equigr", "equila", "equimol", "equinu", "equipen", "equipr", "equiss", "equitat", "equivalv", "equiân", "equipol", "equipot"],
      "word_contains_grapheme_not": ["tequil", "ressequ", "senequ"],
-     "notes": "The learned prefix equi- 'equal' keeps the glide in a transparent compound: Infopédia equidade [ekwiˈdad], equidistante, equipotente, equivalve. The older lexicalized words have [k]: equilíbrio, equipa, equivalente, equívoco, equinodermo. The class is mixed, so the stems come from the 101 Infopédia equi- rows in the papers library (Languages/Portuguese/Orthography and Dictionaries/infopedia_equi_rows.tsv): each stem matches a [kw] row and no [k] row. equilátero has one record with each reading and is left out. The stems match anywhere in a word, so word_contains_grapheme_not keeps out tequila, ressequido and senequiano, and equipol/equipot replace equipo, which also spells the [k] verb forms of equipar (equipo, equipou)."},
+     "notes": "The learned prefix equi- 'equal' keeps the glide in a transparent compound: Infopédia equidade [ekwiˈdad], equidistante, equipotente, equivalve. The older lexicalized words have [k]: equilíbrio, equipa, equivalente, equívoco, equinodermo. The class is mixed, so the stems come from the 101 Infopédia equi- rows in the papers library (Languages/Portuguese/Orthography and Dictionaries/infopedia_equi_rows.tsv): each stem matches a [kw] row and no [k] row. equilátero has one record with each reading and is left out. The stems match anywhere in a word, so word_contains_grapheme_not keeps out tequila, ressequido and senequiano, and equipol/equipot replace equipo, which also spells the [k] verb forms of equipar (equipo, equipou). Source check: the saved Infopédia list (101 entries) gives equidade «ekwiˈdad,ikwiˈdad» and equilibrado «ikiliˈbradu,ekiliˈbradu». 17 of the 18 stems of this rule match only rows with [kw]. The stem equigr matches equigranular and equigranularidade, whose rows list both [kw] and [k], so the statement above that no stem matches a [k] row does not hold for it.",
+     "source_id": "infopedia_equi_rows",
+     "locator": "saved Infopédia list of equi- entries (TSV rows)",
+     "citation_status": "partial"},
     {"id": "PT_QU_GLIDE_EQUINO", "phonemes": ["k"], "surface": "kw", "grapheme": ["qu"],
      "word": ["equino", "equina", "equinos", "equinas", "equídeo", "equídea", "equídeos", "equídeas"],
-     "notes": "equino is two homographs. equino 'equine' (Latin equinus) has the glide: Priberam |qüi|, ABL PVO 1943 eqüino 'cavalar'. equino 'sea urchin' (Latin echinus) has [k]: Priberam |qui|, ABL 1943 equino 'ouriço'. The default is the common sense, 'equine', in both norms. equídeo has the glide (ABL 1943 eqüídeo). equinócio, equinocial and equinodermo keep a silent u. Source: Papers/Languages/Portuguese/Orthography and Dictionaries/priberam_equino.txt."}
+     "notes": "equino is two homographs. equino 'equine' (Latin equinus) has the glide: Priberam |qüi|, ABL PVO 1943 eqüino 'cavalar'. equino 'sea urchin' (Latin echinus) has [k]: Priberam |qui|, ABL 1943 equino 'ouriço'. The default is the common sense, 'equine', in both norms. equídeo has the glide (ABL 1943 eqüídeo). equinócio, equinocial and equinodermo keep a silent u. Source: Papers/Languages/Portuguese/Orthography and Dictionaries/priberam_equino.txt. Source check: ABL, Pequeno Vocabulário Ortográfico (1943), p. 558 (PDF p. 604, read from a page render), prints «eqüino, adj.: cavalar.» and «equino, s. m.: ouriço.»; the vocabulary is a Brazilian work. Priberam gives equino1 «|qüi|» and equino2 «|qui|» (saved entry priberam_equino.txt).",
+     "source_id": "abl_pvo1943",
+     "locator": "p. 558, entries eqüino and equino (PDF p. 604); Priberam entry equino"}
   ],
   "positional_graphemes_base": "roa-x-galaico-pt",
   "positional_graphemes": {
@@ -234,8 +245,8 @@
       "title": "Acordo Ortogr\u00e1fico da L\u00edngua Portuguesa",
       "publisher": "Di\u00e1rio da Rep\u00fablica, I S\u00e9rie-A, n.\u00ba 193 (23-08-1991), Resolu\u00e7\u00e3o da Assembleia da Rep\u00fablica n.\u00ba 26/91",
       "url": "https://pt.wikisource.org/wiki/Acordo_Ortogr%C3%A1fico_da_L%C3%ADngua_Portuguesa_(1990)",
-      "pages": "Bases VIII, IX, X",
-      "notes": "The orthographic standard itself. Base VIII lists the ditongos abertos \u27e8-\u00e9i \u00e9u \u00f3i\u27e9; Base IX explains why paroxytone \u27e8ei oi\u27e9 go unaccented; Base X \u00a71 accents \u27e8i u\u27e9 after a vowel precisely when the two do NOT form a diphthong, which is what makes \u27e8u\u00ed\u27e9 a written hiatus."
+      "pages": "Bases VIII, IX, X, XIV; Nota Explicativa \u00a72",
+      "notes": "The orthographic standard itself. Base VIII lists the ditongos abertos \u27e8-\u00e9i \u00e9u \u00f3i\u27e9; Base IX explains why paroxytone \u27e8ei oi\u27e9 go unaccented; Base X \u00a71 accents \u27e8i u\u27e9 after a vowel precisely when the two do NOT form a diphthong, which is what makes \u27e8u\u00ed\u27e9 a written hiatus. Base XIV \u00a71 lists aguentar, anguiforme, arguir, bil\u00edngue (ou bilingue), lingueta, linguista, lingu\u00edstico, cinquenta, equestre, frequentar, tranquilo and ubiquidade as words with a u of gu or qu before e or i that needs no trema. The Nota Explicativa \u00a72 says that the Brazilian trema was kept for \u00abgu e qu seguidas de e ou i , nas quais u se pronuncia\u00bb."
     },
     {
       "id": "maia1986",
@@ -266,6 +277,36 @@
       "url": null,
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "infopedia_equi_rows",
+      "author": "Porto Editora",
+      "year": 2026,
+      "title": "Infop\u00e9dia, Dicion\u00e1rio da L\u00edngua Portuguesa, 101 entries that begin with equi- (saved list of the IPA of each entry)",
+      "publisher": "Porto Editora",
+      "url": "https://www.infopedia.pt/dicionarios/lingua-portuguesa/equi-",
+      "pages": null,
+      "notes": "READ (saved TSV with the word, the IPA and the entry URL of each row). The year is the year of access."
+    },
+    {
+      "id": "abl_pvo1943",
+      "author": "Academia Brasileira de Letras",
+      "year": 1943,
+      "title": "Pequeno Vocabul\u00e1rio Ortogr\u00e1fico da L\u00edngua Portuguesa",
+      "publisher": "Imprensa Nacional",
+      "url": null,
+      "pages": "p. 558",
+      "notes": "READ (OCR text and a render of PDF p. 604). A Brazilian work. p. 558: \u00abeq\u00fcino, adj.: cavalar.\u00bb and \u00abequino, s. m.: ouri\u00e7o.\u00bb."
+    },
+    {
+      "id": "priberam_equino",
+      "author": "Priberam Inform\u00e1tica",
+      "year": 2026,
+      "title": "Dicion\u00e1rio Priberam da L\u00edngua Portuguesa, entry equino",
+      "publisher": "Priberam",
+      "url": "https://dicionario.priberam.org/equino",
+      "pages": null,
+      "notes": "READ (saved entry page). Two homographs: equino1 |q\u00fci| and equino2 |qui|. The year is the year of access."
     }
   ],
   "wikipedia": [

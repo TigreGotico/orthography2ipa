@@ -9,7 +9,7 @@ see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-Colombian Spanish (Coastal) is an Ibero-Romance variety, written in the Latin script. Its code names Colombia. The `es-CO-x-costa` spec is at the research tier. It cites 5 sources and has 1 scored dataset.
+Colombian Spanish (Coastal) is an Ibero-Romance variety, written in the Latin script. Its code names Colombia. The `es-CO-x-costa` spec is at the research tier. It cites 7 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Colombian coastal (costeño, Cartagena, Barranquilla, Santa Marta). Full Caribbean phonology: aspiration, [ŋ], liquid neutralisation, -d deletion. Phonologically divergent from Bogotá highland.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1986 to 2011. [Sources](#sources) lists them. The spec file writes 3 of the 61 spellings of its letter table and takes the other 58 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1982 to 2011. [Sources](#sources) lists them. The spec file writes 3 of the 61 spellings of its letter table and takes the other 58 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/es-CO-x-costa.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -49,13 +49,15 @@ No spec names `es-CO-x-costa` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 2 of them support.
+The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-hualde2005"></a>Hualde, J.I. (2005). *The Sounds of Spanish*. Cambridge University Press.
 2. <a id="src-fontanella_de_weinberg1992"></a>Fontanella de Weinberg, M.B. (1992). *El español de América*. MAPFRE.
 3. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 4. <a id="src-lipski_overview"></a>Lipski, John M. (2011). *Geographical and Social Varieties of Spanish: An Overview*. In J.I. Hualde, A. Olarrea & E. O'Rourke (eds.), The Handbook of Hispanic Linguistics, Wiley-Blackwell. Cited: pp. 1-26. [johnlipski.github.io](https://johnlipski.github.io/geo.pdf)
 5. <a id="src-lipski1986"></a>Lipski, John M. (1986). *Reduction of Spanish Word-Final /s/ and /n/*. Canadian Journal of Linguistics / Revue canadienne de linguistique 31(2). Cited: p. 140, pp. 146-147.
+6. <a id="src-montes_giraldo1982"></a>Montes Giraldo, José Joaquín (1982). *El español de Colombia: propuesta de clasificación dialectal*. Thesaurus 37(1). Cited: p. 36.
+7. <a id="src-espejo_olaya2007"></a>Espejo Olaya, María Bernarda (2007). *El español de Colombia: variedad de habla posiblemente inigualable en Hispanoamérica*. Actas del III Coloquio Argentino de la IADA, Universidad Nacional de La Plata. Cited: PDF p. 4. [memoria.fahce.unlp.edu.ar](https://www.memoria.fahce.unlp.edu.ar/trab_eventos/ev.14330/ev.14330.pdf)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -179,7 +181,7 @@ The spec applies 7 allophone rules after the letters are read. The change column
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
-| `CODA_S_ASPIRATION` | /s/ → [h], in the coda | - | Lipski's 1994 |
+| `CODA_S_ASPIRATION` | /s/ → [h], in the coda | - | [Montes 1982](#src-montes_giraldo1982), [Espejo 2007](#src-espejo_olaya2007), Lipski's 1994 |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 

@@ -41,6 +41,16 @@
       "url": "https://doi.org/10.35699/2238-3824.2025.61138",
       "pages": "240",
       "notes": "The R-forte after a coda consonant (BR_STRONG_R_AFTER_CODA)."
+    },
+    {
+      "id": "wiktionary_pt_tchau",
+      "author": "Wikcionário contributors",
+      "year": 2026,
+      "title": "tchau (pt.wiktionary, oldid 3216819)",
+      "publisher": "Wikcionário",
+      "url": "https://pt.wiktionary.org/wiki/tchau",
+      "pages": null,
+      "notes": "Tertiary source, read in the saved page. Section Pronúncia: «AFI : /tʃaʊ/». The page names no variety."
     }
   ],
   "wikipedia": [
@@ -137,7 +147,10 @@
       "preceded_by_grapheme": [
         "t"
       ],
-      "notes": "The ⟨ch⟩ of ⟨tch⟩ stays [ʃ], so the ⟨t⟩ and the ⟨ch⟩ give one affricate, as in pt-BR. CUIABA_AFFRIC_SH would make it [t͡ʃ] after the [t] of the ⟨t⟩, a doubled stop. pt.wiktionary gives tchau as '/tʃaʊ/', with one affricate. The rule stands before CUIABA_AFFRIC_SH, and the first rule that matches wins."
+      "notes": "The ⟨ch⟩ of ⟨tch⟩ stays [ʃ], so the ⟨t⟩ and the ⟨ch⟩ give one affricate, as in pt-BR. CUIABA_AFFRIC_SH would make it [t͡ʃ] after the [t] of the ⟨t⟩, a doubled stop. pt.wiktionary gives tchau as '/tʃaʊ/', with one affricate. The rule stands before CUIABA_AFFRIC_SH, and the first rule that matches wins. Source check: pt.wiktionary «tchau», section Pronúncia, gives «AFI : /tʃaʊ/», one affricate, with no variety named. A wiki page is a tertiary source and says nothing of Cuiabá.",
+      "source_id": "wiktionary_pt_tchau",
+      "locator": "section Pronúncia (pt.wiktionary tchau, oldid 3216819)",
+      "citation_status": "partial"
     },
     {
       "id": "CUIABA_AFFRIC_SH",

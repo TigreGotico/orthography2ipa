@@ -455,6 +455,17 @@
       "url": "https://periodicos.ufpe.br/revistas/INV/article/download/348/293/804",
       "pages": "254-265",
       "notes": null
+    },
+    {
+      "id": "lima_scherre2018",
+      "author": "Lima, Jares Gomes & Scherre, Maria Marta Pereira",
+      "year": 2018,
+      "title": "Restrições linguísticas na palatalização do /S/ pós-vocálico seguido de [t] ou [ʧ] na fala de Caravelas – Bahia",
+      "publisher": "Revista da Anpoll 1(45), pp. 30-46",
+      "url": "https://doi.org/10.18309/anp.v1i45.1126",
+      "doi": "10.18309/anp.v1i45.1126",
+      "pages": "p. 32",
+      "notes": "READ (saved article; the PDF page 3 is printed p. 32). p. 32 cites Macedo (2004) for Recife."
     }
   ],
   "wikipedia": [
@@ -556,7 +567,10 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
+      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising. Source check: Lima and Scherre (2018), p. 32 (PDF p. 3), cite Macedo (2004) for palatalisation of the coda /S/ «sem restrição contextual de ocorrência, como Recife–PE». The page supports the palatal coda of Recife. It does not state the raising of final -es or -os.",
+      "source_id": "lima_scherre2018",
+      "locator": "p. 32 (PDF p. 3)",
+      "citation_status": "partial"
     },
     {
       "id": "BR_RAISE_FINAL_OS",
@@ -571,7 +585,10 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
+      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising. Source check: Lima and Scherre (2018), p. 32 (PDF p. 3), cite Macedo (2004) for palatalisation of the coda /S/ «sem restrição contextual de ocorrência, como Recife–PE». The page supports the palatal coda of Recife. It does not state the raising of final -es or -os.",
+      "source_id": "lima_scherre2018",
+      "locator": "p. 32 (PDF p. 3)",
+      "citation_status": "partial"
     },
     {
       "id": "BR_CODA_X",
