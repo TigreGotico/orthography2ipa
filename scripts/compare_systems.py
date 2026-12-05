@@ -4106,7 +4106,7 @@ def _details_block_lines(rows: List[dict], scoreboard_note: str,
     if gold_comparable:
         lines.append(
             f"- **Gold-tier** (expert-human / lexicon-derived / "
-            f"crowd-scraped primary gold): o2i beats espeak on "
+            f"crowd-scraped / lexicon-unverified primary gold): o2i beats espeak on "
             f"{gold_wins} of {len(gold_comparable)} comparable languages."
         )
     else:

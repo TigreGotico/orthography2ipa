@@ -3175,30 +3175,51 @@ def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
 #: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
 #: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
 #: DMI columns disagree; the board never reads it.
-CLIPS_IT_REVISION = "1bf0ea4c00e3e936bbe1b5a84498d1243b0f7dd3"
+CLIPS_IT_REVISION = "c5d89440f8b80f2d6b079661d85a7e4dc35b5072"
 CLIPS_IT_URL = ("https://huggingface.co/datasets/"
                 "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
                 "data/clips_it.tsv")
 
 
 def load_clips_it(lang: str, limit: int) -> List[GoldPair]:
-    """One pair per row of ``data/clips_it.tsv``.
+    """One pair per row of ``data/clips_it.tsv``, without the apostrophe forms.
 
-    The IPA writes geminates as doubled letters and affricates without a tie
-    bar, which is the board's own notation, so no conversion applies. A word
-    with several pronunciations has one pair for each.
+    A word that ends in an apostrophe writes a final accent as ``'``
+    (``perche'`` for ``perché``). That is not standard orthography and the
+    engine cannot read the accent from it, so those word forms are not
+    scored (18,519 rows, 18,504 word forms at the pinned revision). A word with several
+    pronunciations has one pair for each. A *limit* below the row count
+    gives a seeded random sample in file order, not the alphabetical head.
     """
     path = _fetch_file(CLIPS_IT_URL.format(revision=CLIPS_IT_REVISION),
                        f"clips_it_{CLIPS_IT_REVISION}.tsv")
-    pairs: List[GoldPair] = []
     with open(path, encoding="utf-8") as fh:
         next(fh)
-        for line in fh:
-            word, ipa = line.split("\t", 2)[:2]
-            pairs.append((word, ipa))
-            if len(pairs) >= limit:
-                break
+        rows = [line.split("\t", 2)[:2] for line in fh]
+    pairs = [(word, ipa) for word, ipa in rows if not word.endswith("'")]
+    if limit < len(pairs):
+        keep = sorted(random.Random(0).sample(range(len(pairs)), limit))
+        pairs = [pairs[i] for i in keep]
     return pairs
+
+
+#: The CLIPS lexicon writes a falling glide as a vowel letter (``rai``,
+#: ``ˈauto``). The engine writes ``j`` and ``w``.
+_FALLING_GLIDE = re.compile(r"(?<=[aeiouɛɔ])([jw])(?![ˈˌ]?[aeiouɛɔ])")
+
+
+def fold_falling_glides(ipa: str) -> str:
+    """Write ``j`` and ``w`` after a vowel and before no vowel as ``i`` and ``u``.
+
+    Lossy step toward the notation of ``clips_it``: that set does not mark
+    falling glides, so the row cannot test hiatus against diphthong. A glide
+    before a vowel (``ˈjɛri``, ``ˈkwando``, ``ˈajuto``) stays.
+    """
+    return _FALLING_GLIDE.sub(lambda m: "i" if m.group(1) == "j" else "u", ipa)
+
+
+#: Dataset name to a rewrite of the engine output toward that gold's notation.
+HYP_FOLDS: Dict[str, Callable[[str], str]] = {"clips_it": fold_falling_glides}
 
 
 #: THE dataset registry: ``{name: (loader, [language, ...])}``. Every gold
@@ -3978,9 +3999,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                           expose_ambiguous_endings: bool = False,
                           stress: Optional[StressTally] = None,
                           lexicon: Optional[Mapping[str, str]] = None,
+                          hyp_fold: Optional[Callable[[str], str]] = None,
                           ) -> Tuple[int, int, List[float], float, float,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
+
+    *hyp_fold*, when given, rewrites every engine output toward the notation
+    of one gold set before scoring (see :data:`HYP_FOLDS`). The gold is never
+    touched.
 
     One scoring loop, one normalization, one distance function: passing
     an empty *oracle_ks* turns the oracle off and the 1-best numbers are
@@ -4044,6 +4070,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             transcribe = (engine.transcribe if _is_multiword(word)
                           else engine.transcribe_word)
             raw_hyp = transcribe(word)
+            if hyp_fold:
+                raw_hyp = hyp_fold(raw_hyp)
             hyp = normalize(raw_hyp, strip_stress, broad, extra_strip=extra)
         except Exception:
             continue
@@ -4083,7 +4111,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             if not _is_multiword(word):
                 try:
                     cands = [
-                        normalize(c, strip_stress, broad, extra_strip=extra)
+                        normalize(hyp_fold(c) if hyp_fold else c,
+                                  strip_stress, broad, extra_strip=extra)
                         for c in engine.word_candidates(word, k=max(ks))
                     ]
                 except Exception:
@@ -4353,6 +4382,7 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                 oracle_ks=ORACLE_KS if oracle else (),
                 expose_ambiguous_endings=expose_ambiguous_endings,
                 stress=stress,
+                hyp_fold=HYP_FOLDS.get(dataset_name),
             )
             if covered == 0:
                 # A zero-coverage result is a broken loader, a dead upstream
@@ -5230,6 +5260,7 @@ def main() -> None:
         strip_stress=not args.keep_stress,
         broad=not args.narrow,
         oracle_ks=() if args.no_topk else ORACLE_KS,
+        hyp_fold=HYP_FOLDS.get(args.dataset),
     )
     line = (f"{args.dataset} lang={lang} n={n} covered={covered} "
             f"PER={per:.4f} WER={wer:.4f}")

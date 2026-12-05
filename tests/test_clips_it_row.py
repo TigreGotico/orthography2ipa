@@ -23,19 +23,52 @@ def test_registered_with_the_lexicon_unverified_tier():
     assert benchmark.provenance_for("clips_it", "it-IT") == "lexicon-unverified"
 
 
-def test_loader_reads_word_and_ipa_columns(monkeypatch, tmp_path):
+def _tsv(tmp_path, rows):
     tsv = tmp_path / "c.tsv"
-    tsv.write_text("word\tipa\tsampa\tdmi\tsource_id\n"
-                   "pesca\tˈpeska\t'peska\tpe1sca\tPHUpesca\n"
-                   "pesca\tˈpɛska\t'pEska\tpe2sca\tPHUpesca2\n",
-                   encoding="utf-8")
-    monkeypatch.setattr(benchmark, "_fetch_file", lambda url, name: str(tsv))
+    tsv.write_text("word\tipa\tsampa\tdmi\tsource_id\n" + "".join(
+        f"{w}\t{i}\ts\td\tid\n" for w, i in rows), encoding="utf-8")
+    return str(tsv)
+
+
+def test_loader_reads_word_and_ipa_columns(monkeypatch, tmp_path):
+    path = _tsv(tmp_path, [("pesca", "ˈpeska"), ("pesca", "ˈpɛska")])
+    monkeypatch.setattr(benchmark, "_fetch_file", lambda url, name: path)
     assert benchmark.load_clips_it("it-IT", sys.maxsize) == [
         ("pesca", "ˈpeska"), ("pesca", "ˈpɛska")]
-    assert benchmark.load_clips_it("it-IT", 1) == [("pesca", "ˈpeska")]
 
 
-def test_row_count_equals_the_published_count_of_the_card():
+def test_loader_drops_words_that_end_in_an_apostrophe(monkeypatch, tmp_path):
+    path = _tsv(tmp_path, [("perche'", "perˈke"), ("perché", "perˈke"),
+                           ("dell", "dell")])
+    monkeypatch.setattr(benchmark, "_fetch_file", lambda url, name: path)
+    assert benchmark.load_clips_it("it-IT", sys.maxsize) == [
+        ("perché", "perˈke"), ("dell", "dell")]
+
+
+def test_limit_is_a_seeded_sample_in_file_order(monkeypatch, tmp_path):
+    rows = [(f"w{i:03}", f"i{i:03}") for i in range(100)]
+    path = _tsv(tmp_path, rows)
+    monkeypatch.setattr(benchmark, "_fetch_file", lambda url, name: path)
+    first = benchmark.load_clips_it("it-IT", 10)
+    assert first == benchmark.load_clips_it("it-IT", 10)
+    assert first == sorted(first)
+    assert len(first) == 10 and first != rows[:10]
+
+
+@pytest.mark.parametrize("engine,set_notation", [
+    ("raj", "rai"), ("ˈawto", "ˈauto"), ("mɔj", "mɔi"), ("ˈewro", "ˈeuro"),
+    ("ˈjɛri", "ˈjɛri"), ("ˈkwando", "ˈkwando"), ("ˈpjano", "ˈpjano"),
+    ("ˈajuto", "ˈajuto"), ("ajˈuto", "ajˈuto"),
+])
+def test_falling_glides_fold_to_the_set_notation(engine, set_notation):
+    assert benchmark.fold_falling_glides(engine) == set_notation
+
+
+def test_only_clips_it_folds_the_engine_output():
+    assert set(benchmark.HYP_FOLDS) == {"clips_it"}
+
+
+def test_row_count_is_the_card_count_minus_the_apostrophe_rows():
     try:
         card = urllib.request.urlopen(
             CARD_URL.format(revision=benchmark.CLIPS_IT_REVISION),
@@ -44,4 +77,5 @@ def test_row_count_equals_the_published_count_of_the_card():
     except OSError:
         pytest.skip("Hugging Face is not reachable")
     published = re.search(r"Rows published in `data/clips_it.tsv` \| ([\d,]+) \|", card)
-    assert len(pairs) == int(published.group(1).replace(",", ""))
+    assert int(published.group(1).replace(",", "")) == 368_810
+    assert len(pairs) == 368_810 - 18_519
