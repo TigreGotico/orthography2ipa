@@ -535,7 +535,25 @@
    "unsourced": 14
   },
   "it-IT": {
-   "cited": 13,
+   "cited": 31,
+   "inferred": 0,
+   "partial": 3,
+   "unsourced": 0
+  },
+  "it-IT-x-marche": {
+   "cited": 2,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "it-IT-x-roma": {
+   "cited": 1,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "it-IT-x-umbria": {
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0

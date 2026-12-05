@@ -176,6 +176,7 @@ stress.apply: i
 stress.contact_units: list of s
 stress.silent_units: sset
 stress.ipa_diphthongs: list of s
+stress.marked_nucleus: i
 stress.ipa_count: i
 stress.mark_onsets: object
 stress.mark_onsets.max: i
@@ -887,7 +888,7 @@ written_syllables(word):
   word = word without unknown chars                          # 9.2
   nucleus = nucleus_mask(word)
   if diphthongs: sylls = split_with_diphthongs(word, nucleus, diphthongs, onset_graphemes, hiatus)
-  else: sylls = vowel-group split
+  else: sylls = vowel-group split, cut at marked_cuts(word) when stress.marked_nucleus is 1
   if constrain_onsets: sylls = rebalance(sylls, nucleus, written_onset_table)
 ```
 
@@ -896,6 +897,8 @@ The written splitter never captures coda liquids: no caller passes `coda_liquid_
 `nucleus_mask` reads char bits: `mark` is never a nucleus, `orth_vowel ∪ ipa_vowel` decide the rest, and the semivowel letters get their role (`nucleus`, `margin`, `contextual`) from `_semivowel_roles`, precomputed per IR. A contextual letter is a nucleus only when neither non-mark neighbour is.
 
 When the spec declares `stress.vowel_letters`, the compiler writes the lowercased set as `syllable.vowel_letters` and an empty `syllable.semivowels`, with the semantics version `vowel_letters`. The written splitter then makes a char a nucleus when its lowercase form is in that set, and no other char is a nucleus. The IPA splitters do not read the set.
+
+With no `diphthongs` and `stress.marked_nucleus` set to 1 (`marked_vowel_is_nucleus`, semantics version `marked_nucleus`), a vowel that carries a char of `stress.marked` is a nucleus of its own (`marked_cuts`). The vowel-group split cuts before that vowel and after it when a vowel letter is next to it, so the written mark names a syllable. `_cut_written_syllables` cuts the IPA at the same place: where two vowels belong to consecutive written syllables with no consonant between them, and either syllable holds a marked char, the IPA vowels are two syllables. A spec with `diphthongs` is unchanged, and so is a spec without `marked_nucleus`. A word with no marked char is unchanged.
 
 `split_with_diphthongs` and `_split_nuclei` are kept: longest diphthong first, no diphthong across a hiatus cut, marks and `ː` join the previous nucleus.
 
@@ -1720,6 +1723,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
+| `marked_vowel_is_nucleus` | `stress.marked_nucleus` |
 | `vowel_letters` | `syllable.vowel_letters` |
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
@@ -1795,6 +1799,7 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
+| `stress.marked_nucleus` | `marked_nucleus` |
 | `stress.mark_onsets` | `mark_onsets` |
 | `allophony.geminate` | `allophony_geminate` |
 
@@ -1864,9 +1869,9 @@ The package must generate vectors from the Python reference interpreter into `te
 **Size budget.** The `ir` line of a file is at most 1 MiB, and the case lines of a file outside the 21 golden specs are at most 48 KiB together. es-PY is not in the corpus, because its IR is 13 MB. A spec PR that changes the output of a spec writes its file again with `--lang`, which keeps the targeted inputs that `features.json` names. Commands:
 
 ```console
-python -I scripts/gen_ir_vectors.py            # write the files
+python -I scripts/gen_ir_vectors.py --write    # write the files
 python -I scripts/gen_ir_vectors.py --check    # compare the files with a new run
-python -I scripts/gen_ir_vectors.py --lang pt-PT  # write the file of one spec
+python -I scripts/gen_ir_vectors.py --write --lang pt-PT  # write the file of one spec
 python -m pytest tests/test_ir_conformance.py  # Python interpreter and Lua
 luajit scripts/ir_lua_conformance.lua tests/conformance/ir-v1/*.jsonl
 ```

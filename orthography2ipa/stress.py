@@ -802,6 +802,30 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     return sylls
 
 
+def _marked_cuts(word: str, nucleus: Sequence[bool],
+                 marked: Collection[str]) -> FrozenSet[int]:
+    """Offsets where a vowel with a written stress mark opens a nucleus, and
+    where the vowel after it does."""
+    cuts = set()
+    for k, ch in enumerate(word):
+        if ch not in marked:
+            continue
+        base = k
+        while base > 0 and unicodedata.combining(word[base]):
+            base -= 1
+        end = k
+        while end + 1 < len(word) and unicodedata.combining(word[end + 1]):
+            end += 1
+        prev = base - 1
+        while prev >= 0 and unicodedata.combining(word[prev]):
+            prev -= 1
+        if prev >= 0 and nucleus[prev]:
+            cuts.add(base)
+        if end + 1 < len(word) and nucleus[end + 1]:
+            cuts.add(end + 1)
+    return frozenset(cuts)
+
+
 def _split_nuclei(run: str, diphthongs: Sequence[str],
                   hiatus: FrozenSet[int] = frozenset()) -> List[str]:
     """Split a vowel *run* into nuclei using the spec's *diphthongs*.
@@ -855,6 +879,7 @@ def syllabify(
     semivowels: Optional[Dict[str, str]] = None,
     onset_graphemes: Sequence[str] = (),
     hiatus: FrozenSet[int] = frozenset(),
+    marked: Collection[str] = (),
 ) -> List[str]:
     """Split *word* into syllables by vowel groups.
 
@@ -870,6 +895,8 @@ def syllabify(
     ⟨qu gu⟩), which stays in the onset before another vowel when *diphthongs* is set.
     *hiatus* holds the indices of letters that open their own nucleus
     (:func:`hiatus_positions`), and is read with *diphthongs* only.
+    *marked* holds the written stress marks. Without *diphthongs*, a vowel that
+    carries one is its own nucleus (Russian ⟨стои́т⟩ is сто-и́т).
     """
     is_vowel_char = (lambda c: c.lower() in vowels) if vowels is not None else _is_vowel_char
     if not word:
@@ -884,6 +911,7 @@ def syllabify(
         if coda_liquid_capture:
             sylls = _capture_coda_liquids(sylls, nucleus)
         return sylls
+    cuts = _marked_cuts(word, nucleus, marked)
     # indices of nucleus starts
     syllables: List[str] = []
     current = ""
@@ -901,7 +929,10 @@ def syllabify(
             current += ch
             continue
         is_vowel = nucleus[i]
-        if is_vowel and not in_nucleus and current and any(
+        if is_vowel and in_nucleus and i in cuts:
+            syllables.append(current)
+            current, current_start = ch, i
+        elif is_vowel and not in_nucleus and current and any(
                 nucleus[current_start:i]):
             # a new nucleus after the previous syllable already has one:
             # close the syllable before this consonant-less transition
@@ -1049,6 +1080,8 @@ def _bundled_syllables(
         semivowels = _semivowel_roles(spec)
     judge = _judge_for(spec)
     onset_graphemes = judge.vowel_final_consonants if judge else frozenset()
+    marked = (spec.stress.marked_vowels
+              if spec is not None and spec.stress is not None and spec.stress.marked_vowel_is_nucleus else ())
     max_onset = None
     if spec is not None and not spec.constrain_onsets:
         # The spec has not opted in: its onset inventory has not been checked
@@ -1061,7 +1094,8 @@ def _bundled_syllables(
         max_onset = spec.stress.max_onset
     return syllabify(word, vowels=vowels, diphthongs=diphthongs, spec=spec,
                      max_onset=max_onset, semivowels=semivowels,
-                     onset_graphemes=onset_graphemes, hiatus=hiatus)
+                     onset_graphemes=onset_graphemes, hiatus=hiatus,
+                     marked=marked)
 
 
 def _closed_hiatus_candidates(
