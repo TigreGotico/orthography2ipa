@@ -3172,6 +3172,35 @@ def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
     return [(text, reading) for text, word in words for reading in word]
 
 
+#: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
+#: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
+#: DMI columns disagree; the board never reads it.
+CLIPS_IT_REVISION = "1bf0ea4c00e3e936bbe1b5a84498d1243b0f7dd3"
+CLIPS_IT_URL = ("https://huggingface.co/datasets/"
+                "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
+                "data/clips_it.tsv")
+
+
+def load_clips_it(lang: str, limit: int) -> List[GoldPair]:
+    """One pair per row of ``data/clips_it.tsv``.
+
+    The IPA writes geminates as doubled letters and affricates without a tie
+    bar, which is the board's own notation, so no conversion applies. A word
+    with several pronunciations has one pair for each.
+    """
+    path = _fetch_file(CLIPS_IT_URL.format(revision=CLIPS_IT_REVISION),
+                       f"clips_it_{CLIPS_IT_REVISION}.tsv")
+    pairs: List[GoldPair] = []
+    with open(path, encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            word, ipa = line.split("\t", 2)[:2]
+            pairs.append((word, ipa))
+            if len(pairs) >= limit:
+                break
+    return pairs
+
+
 #: THE dataset registry: ``{name: (loader, [language, ...])}``. Every gold
 #: set the harness can score is reachable from here and nowhere else — the
 #: CLI's ``--dataset`` choices, ``build_scoreboard``'s sweep, and
@@ -3185,6 +3214,7 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
     # Sources with no upstream licence stay out of the pinned datasets.
     "mirandese_g2p": (load_mirandese, sorted(_MIRANDESE_DIALECTS)),
     "clup_dialect": (load_clup_dialect, _CLUP_LANGS),
+    "clips_it": (load_clips_it, ["it-IT"]),
     "ipa_babylm": (load_ipa_babylm, ["en-US"]),
     "alphacep_ru_book": (load_alphacep_ru_book, ["ru"]),
     "coruss_ru": (load_coruss_ru, ["ru"]),
@@ -3218,7 +3248,9 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
 #                      rather than attested transcriptions.
 #   lexicon-unverified— a published lexicon from an institution whose source
 #                      does not document how the transcriptions were made
-#                      (by hand, by rule, or both). It gates like its
+#                      (by hand, by rule, or both). Example: the CLIPS Italian
+#                      lexicon, imported by automatic matching from the DMI
+#                      lexicon, whose own method no source documents. It gates like its
 #                      neighbours but never certifies `production`: only
 #                      `expert-human` and `lexicon-derived` certify.
 #   machine-generated— some other tool's output used as the reference (a
