@@ -1,0 +1,95 @@
+name: Loom Parity
+
+# Plain repo-specific CI (not a gh-automations reusable workflow). It exports
+# each conformance IR to a loom GGUF, runs it in a loom.cpp host, and fails
+# when a loom output differs from the expected output.
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - "orthography2ipa/ir/**"
+      - "orthography2ipa/export_to_loom.py"
+      - "orthography2ipa/data/**"
+      - "scripts/loom_parity.py"
+      - "scripts/loom_host/**"
+      - "tests/conformance/ir-v1/**"
+      - ".github/workflows/loom-parity.yml"
+  schedule:
+    # The gold sentences of every lect, once a week.
+    - cron: "17 3 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The loom.cpp commit the host is built from. A bump is one line.
+  LOOM_SHA: 1eb832867c6697accfe2bf6bba811a4bbfbdbc3e
+  # The exported files are not signed.
+  LOOM_VERIFY: warn
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Cache the loom host
+        id: host
+        uses: actions/cache@v6
+        with:
+          path: build/loom_host/o2i_loom
+          key: loom-host-${{ runner.os }}-${{ env.LOOM_SHA }}-${{ hashFiles('scripts/loom_host/**') }}
+
+      - name: Check out loom.cpp
+        if: steps.host.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: loom-ai-org/loom.cpp
+          ref: ${{ env.LOOM_SHA }}
+          path: loom.cpp
+          persist-credentials: false
+
+      - name: Build the loom host
+        if: steps.host.outputs.cache-hit != 'true'
+        run: |
+          cmake -S scripts/loom_host -B build/loom_host -DLOOM_DIR="$PWD/loom.cpp" \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
+          cmake --build build/loom_host -j"$(nproc)" --target o2i_loom
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python --prerelease=allow -e ".[test,loom]"
+
+      - name: Conformance vectors through loom
+        if: github.event_name == 'pull_request'
+        run: >
+          .venv/bin/python -W ignore scripts/loom_parity.py build/loom_host/o2i_loom "$LOOM_SHA"
+          --out loom_parity.json --skip-gold
+
+      - name: Conformance vectors and gold sentences through loom
+        if: github.event_name != 'pull_request'
+        run: >
+          .venv/bin/python -W ignore scripts/loom_parity.py build/loom_host/o2i_loom "$LOOM_SHA"
+          --out loom_parity.json
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: loom-parity
+          path: loom_parity.json
+          if-no-files-found: ignore

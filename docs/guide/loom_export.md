@@ -178,6 +178,10 @@ cmake --build build/loom_host -j4 --target o2i_loom
 PYTHONPATH=$PWD .venv/bin/python scripts/loom_parity.py build/loom_host/o2i_loom "$(git -C ../loom.cpp rev-parse --short HEAD)"
 ```
 
+The script prints the counts and exits with code 1 when a text differs, when an error case is not refused, or when the host returns fewer outputs than it got texts. `--skip-gold` runs the conformance vectors only. The exported files are not signed, and loom refuses an unsigned file unless `LOOM_VERIFY` is `warn`. The script sets that value for the host when the caller does not set the variable.
+
+The `Loom Parity` workflow runs the script in CI against the loom.cpp commit of its `LOOM_SHA` line. A pull request that changes the interpreters, the export, the language data or the vectors runs the conformance vectors. A weekly run adds the gold sentences. The workflow keeps the result as an artifact and does not change `benchmarks/loom_parity.json`.
+
 ## Run the Lua interpreter without loom
 
 `interpreter.lua` also runs under plain LuaJIT. It reads an IR JSON file, then one line of decimal codepoints per text on standard input:
