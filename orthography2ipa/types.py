@@ -707,6 +707,11 @@ class StressRules:
         wrong and whose own inventory is not written down yet — Khmer, whose
         subscript consonants make onsets no sonority scale predicts. The mark
         then falls where a plain vowel-group split puts it.
+    stress_words : Tuple[Tuple[str, int], ...]
+        ``(word, n)`` pairs: the whole word, in lowercase NFC, has its stress on
+        the *n*-th syllable counted from the end (1 = last). The pair is tested
+        before the written accent and every ending rule. A word with fewer than
+        *n* syllables takes the normal decision.
     cliticless_words : Tuple[str, ...]
         Orthographic forms that carry **no lexical stress** of their own —
         prosodic clitics. A clitic is not an independent phonological word: it
@@ -881,6 +886,7 @@ class StressRules:
     onset_clusters: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
+    stress_words: Tuple[Tuple[str, int], ...] = ()
     coda_liquid_capture: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()
