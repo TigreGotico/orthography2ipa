@@ -1,5 +1,32 @@
 {
   "code": "ayn-YE",
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
+    }
+  ],
   "name": "Yemeni Arabic (Ṣanʿānī)",
   "script": "Arabic",
   "graphemes_base": "ar-x-peninsul",
@@ -178,7 +205,7 @@
       "eː"
     ]
   },
-  "parent": "ar-x-peninsul",
+  "inherits": "ar-x-peninsul",
   "ancestors": [
     {
       "code": "ar-x-peninsul",
@@ -233,9 +260,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "sana1295",
   "iso639_3": "ayn",
-  "wikidata_qid": "Q1686766",
   "location": {
     "latitude": 15.6552,
     "longitude": 44.8412,

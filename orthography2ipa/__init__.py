@@ -1,28 +1,15 @@
 """orthography2ipa - Linguistically motivated grapheme→IPA and allophone maps.
 
-The engine (:class:`G2P`, :func:`transcribe`) turns orthographic text into
-IPA by resolving each language's declarative :class:`LanguageSpec` — grapheme
-tables, allophone rules, stress rules, sandhi rules — through a per-word
-candidate lattice (:mod:`~orthography2ipa.phonetok`) that a
-:class:`LatticeRescorer` may re-rank, and, optionally, a cross-word
-:class:`SentenceRescorer` for sandhi that reaches across word boundaries.
-:func:`get` / :func:`resolve` look up a language's spec by code; a lexicon
-overlay, dialect transforms and a battery of phonological distance metrics
-(:mod:`~orthography2ipa.distance`) sit alongside the engine as optional
-tools, not dependencies of it.
-
-Quick start::
+The engine (:class:`G2P`, :func:`transcribe`) turns text into IPA by resolving the
+declarative :class:`LanguageSpec` of a language through a per-word candidate lattice
+that a :class:`LatticeRescorer` may re-rank, and a cross-word
+:class:`SentenceRescorer` may rewrite. :func:`get` and :func:`resolve` look up a spec by
+code. A lexicon overlay, dialect transforms and the distance metrics sit alongside the
+engine as optional tools.
 
     >>> import orthography2ipa
-    >>> en = orthography2ipa.get("en-GB")
-    >>> en.graphemes["th"]
+    >>> orthography2ipa.get("en-GB").graphemes["th"]
     ['θ', 'ð']
-    >>> en.allophones["t"]
-    ['t', 'tʰ', 'ʔ', 'ɾ']
-
-    >>> pt = orthography2ipa.get("pt-BR")
-    >>> pt.graphemes["lh"]
-    ['ʎ']
 """
 from importlib import import_module
 
@@ -54,8 +41,11 @@ from orthography2ipa.g2p import (
 )
 from orthography2ipa.features import GraphemeFeatures, WordFeatures
 from orthography2ipa.lexicon import _warn_deprecated
+from orthography2ipa.exceptions import UnmappedGraphemeWarning
 from orthography2ipa.lexicon import (
     available_lexicon_codes,
+    lexicon_path,
+    parse_lexicon_text,
     clear_lexicons,
     get_lexicon,
     load_lexicon,
@@ -77,6 +67,7 @@ from orthography2ipa.phonetok import (
     Token,
     TokenKind,
     TokenSequence,
+    expand_arabic_gemination,
 )
 from orthography2ipa.rescorer import LatticeRescorer, RescoreContext
 from orthography2ipa.sentence import (
@@ -116,6 +107,7 @@ from orthography2ipa.registry import get_rescorers, who_answers
 from orthography2ipa.plugins import SandhiPlugin
 from orthography2ipa.registry import MissingPlugin, UnknownVariantWarning
 from orthography2ipa.registry import get_stress_plugin
+from orthography2ipa.phonemes import phoneme_set
 from orthography2ipa.inventory import (
     STRESS_MARKS,
     dead_allophone_rules,
@@ -131,11 +123,15 @@ from orthography2ipa.underspecification import (
 from orthography2ipa.stress import (
     apply_stress_mark,
     detect_stress,
+    detect_stress_by_weight,
+    is_cliticless,
     syllabify,
     syllabify_ipa,
 )
+from orthography2ipa.vowels import is_ipa_vowel
+from orthography2ipa.markup import MarkupError, parse_markup
 from orthography2ipa.pipeline import Pipeline
-from orthography2ipa.revision import lexicon_revision, spec_revision
+from orthography2ipa.revision import lexicon_revision, spec_revision, transcription_revision
 from orthography2ipa.syllabifier_plugin import SyllabifierPlugin
 from orthography2ipa.script_distance import (
     SCRIPT_REGISTRY,
@@ -177,6 +173,7 @@ __all__ = [
     "packaged_lexicon_sources",
     "spec_revision",
     "lexicon_revision",
+    "transcription_revision",
     "is_ipa_string",
     "validate_lexicon_text",
     "WordContext",
@@ -209,6 +206,7 @@ __all__ = [
     "get_stress_plugin",
     "emission_inventory",
     "phoneme_inventory",
+    "phoneme_set",
     "tokenize",
     "dead_allophone_rules",
     "STRESS_MARKS",
@@ -226,6 +224,15 @@ __all__ = [
     "script_distance",
     "script_distance_by_name",
     "PhonetokTokenizer",
+    "expand_arabic_gemination",
+    "detect_stress_by_weight",
+    "is_cliticless",
+    "is_ipa_vowel",
+    "MarkupError",
+    "parse_markup",
+    "parse_lexicon_text",
+    "lexicon_path",
+    "UnmappedGraphemeWarning",
     "Token",
     "TokenKind",
     "IPAPath",

@@ -1,45 +1,30 @@
 """The closed set of symbols a spec can emit — the TTS token vocabulary.
 
-A neural TTS frontend needs a **fixed, enumerable symbol set**: the model's
-embedding table is built from it before training, and a symbol that shows up at
-inference time but never at training time has no embedding — the word carrying
-it is mispronounced, permanently and silently. So a phonemizer that can emit a
-symbol nobody enumerated is not safe to train on.
-
-This module answers two questions a consumer must be able to ask:
-
-* :func:`emission_inventory` — every IPA string this spec's tables can put on a
-  slot. This is the honest upper bound: the grapheme readings, the positional
-  readings, the allophone surfaces, and the surfaces of the ``allophone_rules``.
-* :func:`phoneme_inventory` — those emissions cut into **segments**, which is the
-  token set proper. ``ja`` is one *emission* but two tokens; ``aː`` is one of
-  each.
-
-and one a maintainer should:
-
-* :func:`dead_allophone_rules` — rules whose target phoneme no grapheme in this
-  spec can produce. A rule that cannot fire is not a subtle bug, it is a rule
-  written against the wrong symbol, and it is invisible without this check.
-
-## The closure invariant
-
-:func:`emission_inventory` is derived from the same tables that do the emitting,
-so it is closed *by construction* — the point of stating it as an invariant (and
-testing it) is that the derivation must keep pace with the engine. Every place
-the engine can put IPA on a slot has to be a place this function reads. When
-someone adds a new source of IPA and forgets, the closure test is what catches
-it, and a TTS consumer downstream is what would otherwise pay.
+:func:`emission_inventory` returns every IPA string that the tables of a spec
+can put on a slot. :func:`phoneme_inventory` cuts those into segments, the token
+set proper. :func:`dead_allophone_rules` lists the rules whose target phoneme no
+grapheme can produce. The emission inventory reads the same tables that do the
+emitting, and a closure test must keep it in step with the engine. See
+``docs/specs/data_model.md`` (Emission inventory).
 """
 
 from __future__ import annotations
 
 import re
-from typing import Dict, FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
+import unicodedata
+from typing import FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
 
-from orthography2ipa.allophony import segment_ipa
+from orthography2ipa.allophony import _is_modifier, segment_ipa
 from orthography2ipa.lexicon import _process_lexicon, _warn_deprecated
+from orthography2ipa.phonetok import (
+    _AR_SHADDA, _NASAL_CARRIERS, _carrier_split_index, _carrier_tail,
+)
 from orthography2ipa.positional import normalize_ending_value
 from orthography2ipa.types import LanguageSpec
+from orthography2ipa.vowels import (
+    SONORITY_GLIDE, SONORITY_LIQUID, SONORITY_NASAL, SONORITY_STOP, SONORITY_UNKNOWN,
+    is_affricate, place_class, sonority_class,
+)
 
 __all__ = [
     "emission_inventory",
@@ -62,6 +47,7 @@ def _positional_readings(spec: LanguageSpec) -> List[str]:
 
 #: Primary and secondary stress, inserted by ``stress.apply_stress_mark``.
 STRESS_MARKS = ("ˈ", "ˌ")
+_STRESS_SPLIT = re.compile("([ˈˌ])")
 
 #: A regex-substitution backreference — ``\1`` or ``\g<name>`` — inside a sandhi
 #: ``transform``. It re-emits text the input already carried, so it introduces no
@@ -119,17 +105,12 @@ def _word_emissions(
 
     These are emissions, but never segments: a word is cut into the segments
     the slot tables declare, as :func:`tokenize` cuts any transcription."""
-    # Word-level overrides hand the engine whole transcriptions, so their IPA
-    # never passes through the grapheme table at all.
+    # Word overrides and suffix morphology (LanguageSpec.grammatical_endings)
+    # hand the engine whole transcriptions that bypass the grapheme table. An
+    # ambiguous ending lists several candidates and each can surface, so all
+    # are emissions; a deferring rank 1 (``None``) comes from the grapheme
+    # table, which is already counted.
     emissions: Set[str] = set((spec.word_exceptions or {}).values())
-    # Suffix morphology replaces the word's tail wholesale, so its IPA also
-    # bypasses the grapheme table (see LanguageSpec.grammatical_endings).
-    # An ambiguous ending declares an ordered candidate LIST, and every
-    # element of it can surface — the lower-ranked ones through
-    # ``word_candidates``/a rescorer rather than through 1-best — so the
-    # whole list is an emission source. A deferring rank 1 (``None``)
-    # emits nothing of its own: rank 1 comes from the grapheme table,
-    # which is already counted.
     for value in (spec.grammatical_endings or {}).values():
         rank1, alternatives = normalize_ending_value(value)
         if rank1 is not None:
@@ -152,17 +133,13 @@ def _sandhi_emissions(spec: LanguageSpec, atoms: Sequence[str]) -> Set[str]:
     affricate stays whole and the tie stands as its own segment), exactly as
     :func:`tokenize` will cut a real transcription.
     """
-    rules = spec.sandhi_rules or ()
-    if not rules:
-        return set()
     out: Set[str] = set()
-    for rule in rules:
+    for rule in spec.sandhi_rules or ():
         for transform in (rule.transform, rule.right_transform):
             literal = _transform_literals(transform)
             for seg in segment_ipa(literal, atoms):
                 if seg and not seg.isspace():
                     out.add(seg)
-    out.discard("")
     return out
 
 
@@ -172,24 +149,14 @@ def emission_inventory(
 ) -> FrozenSet[str]:
     """Every IPA string *spec* can place on a slot.
 
-    The union of **every** source the engine can take IPA from:
-
-    * the grapheme table and the positional grapheme table;
-    * the allophone map's surfaces, and the ``allophone_rules`` surfaces — a
-      rule is a *new* source of IPA, so an inventory read off the graphemes
-      alone would miss Najdi's ``ts`` entirely;
-    * the cross-word ``sandhi_rules`` surfaces — sandhi fires between words,
-      after the tables, so a linking tie or an assimilated segment it inserts is
-      a source the within-word tables never carried;
-    * the word-level overrides — inline ``word_exceptions`` and the sidecar
-      lexicon (never bundled) — which carry arbitrary IPA per word and bypass
-      the tables completely. The sidecar is *lexicon*, the mapping an engine
-      holds in :attr:`~orthography2ipa.pipeline.Pipeline.lexicon`, and the
-      process-wide lexicon when *lexicon* is ``None``;
-    * the stress marks, when the spec declares stress rules.
-
-    The empty string is excluded: a deleted slot emits nothing, which is the
-    absence of a symbol rather than a symbol.
+    The union of the grapheme and positional tables, the allophone map and
+    ``allophone_rules`` surfaces, the cross-word ``sandhi_rules`` surfaces, the word-level
+    overrides (inline ``word_exceptions`` and the sidecar lexicon, which is *lexicon*, the
+    engine's :attr:`~orthography2ipa.pipeline.Pipeline.lexicon`, or the process-wide one
+    when *lexicon* is ``None``) and the stress marks of a spec that declares stress rules.
+    A rule or a sandhi surface is a source of IPA that the graphemes alone would miss. The
+    empty string is excluded, because a deleted slot emits no symbol. See
+    ``docs/specs/data_model.md``.
     """
     slots = _slot_emissions(spec)
     sandhi = _sandhi_emissions(spec, _atoms_of(spec, slots))
@@ -202,24 +169,91 @@ def phoneme_inventory(
 ) -> FrozenSet[str]:
     """The **token set**: :func:`emission_inventory`, cut into segments.
 
-    An emission is what one slot carries, and it is not always one phoneme —
-    ``ja`` is a glide plus a vowel, ``ʔa`` a stop plus a vowel. A TTS vocabulary
-    wants the segments, so each emission is cut with :func:`~allophony.segment_ipa`.
-
-    Multi-character segments are held together when the spec declares them:
-    the declared ``phonemes`` inventory (and any multi-character emission of a
-    slot table, such as an affricate surface like Najdi ``ts``) is passed as the
-    atom list, so ``ts`` stays one token rather than becoming ``t`` + ``s``. This
-    is the narrow-vs-broad choice, and it is made by the *data*: a spec that
-    declares an affricate gets it as a token, and one that does not, does not.
-    A whole-word reading (a word exception, an ending, a lexicon entry) is an
-    emission but never a segment: it is cut like any other transcription.
+    An emission is what one slot carries and need not be one phoneme (``ja``). Each
+    emission is cut with :func:`~allophony.segment_ipa`. A segment with more than one base
+    letter (``ts``, ``k͡p``, ``ᵐb``) is passed as an atom, so it stays one token, and so is
+    each phoneme in the spec's ``phonemes``. A combining mark that a slot emits before any
+    base letter joins the segment before it, and a bare ``ː`` joins each segment that is
+    not a mark or a tie. Each joined token is cut like any transcription, so the
+    inventory holds only tokens that :func:`tokenize` returns. The joins are listed in
+    ``docs/specs/data_model.md``.
     """
     atoms = _atoms(spec)
     tokens: set = set()
+    marks: Set[str] = set()
+    bare: Set[str] = set()
     for emission in emission_inventory(spec, lexicon):
-        tokens.update(_tokenize(emission, atoms))
+        mark, rest = _split_leading_marks(emission)
+        combining = "".join(ch for ch in mark if unicodedata.combining(ch))
+        if combining:
+            marks.add(combining)
+        bare.update(ch for ch in mark if ch in _SECONDARY_ARTICULATIONS)
+        if rest == _LENGTH:
+            bare.add(rest)
+        else:
+            tokens.update(_tokenize(rest, atoms))
+    consonants = [t for t in tokens if SONORITY_STOP <= sonority_class(t) <= SONORITY_LIQUID
+                  and not any(m in t for m in _SECONDARY_ARTICULATIONS)]
+    for modifier in _SECONDARY_ARTICULATIONS:
+        if modifier in bare:
+            for token in consonants:
+                tokens.update(_tokenize(_add_secondary(token, modifier), atoms))
+    if _LENGTH in bare and not _expands_shadda(spec):
+        for token in tuple(tokens):
+            if _LENGTH not in token and sonority_class(token) != SONORITY_UNKNOWN:
+                tokens.update(_tokenize(token + _LENGTH, atoms))
+    for mark in marks:
+        tokens.update(_carry(token, mark) for token in tuple(tokens)
+                      if _carrier_tail(token) in _NASAL_CARRIERS)
     return frozenset(tokens)
+
+
+_LENGTH = "ː"
+#: Labialization and palatalization. The IPA writes them after their base, so
+#: one that a slot emits before any base letter lands on the segment the slot
+#: before it wrote. A join adds one mark to a plain consonant only: a token with
+#: both marks comes from the spec data, in the order the data writes them.
+_SECONDARY_ARTICULATIONS = ("ʷ", "ʲ")
+_BARE_MODIFIERS = frozenset((*_SECONDARY_ARTICULATIONS, _LENGTH))
+
+
+def _expands_shadda(spec: LanguageSpec) -> bool:
+    """Whether the engine doubles the letter before a shadda, so that no ``ː``
+    from the shadda reading ever follows a letter."""
+    return _AR_SHADDA in spec.graphemes
+
+
+def _add_secondary(token: str, modifier: str) -> str:
+    """*token* with the secondary articulation *modifier* before its trailing
+    length mark."""
+    base = token.rstrip("ːˑ")
+    return base + modifier + token[len(base):]
+
+
+def _split_leading_marks(emission: str) -> Tuple[str, str]:
+    """Split *emission* into the marks before its first base letter and the rest.
+
+    A slot can emit a combining mark with no base: the coda ⟨m n⟩ of
+    Portuguese emits the tilde alone, and PT_FINAL_EM_GLIDE emits ``̃j̃``. A
+    slot can also emit ``ʲ`` or ``ʷ`` before its base letter, as the Mongolian
+    ⟨я⟩ after a consonant emits ``ʲa``. The mark lands on the segment the slot
+    before it wrote, so it is never a token of its own.
+    """
+    i = 0
+    while i < len(emission) and (unicodedata.combining(emission[i])
+                                 or emission[i] in _SECONDARY_ARTICULATIONS):
+        i += 1
+    return emission[:i], emission[i:]
+
+
+def _carry(token: str, mark: str) -> str:
+    """*token* with *mark* after its base letter, where the engine splices the
+    nasal tilde (``aː`` takes it as ``ãː``), in NFC as the engine writes it.
+    A token that already carries *mark* is returned as it is."""
+    if mark in token:
+        return token
+    j = _carrier_split_index(token)
+    return unicodedata.normalize("NFC", token[:j] + mark + token[j:])
 
 
 def phoneme_atoms(
@@ -247,13 +281,68 @@ def _atoms(spec: LanguageSpec) -> List[str]:
 
 
 def _atoms_of(spec: LanguageSpec, emissions: Set[str]) -> List[str]:
-    """The declared phonemes and the multi-character *emissions*, longest first."""
+    """The declared phonemes and the multi-character segments of *emissions*,
+    longest first. A declared phoneme of vowels and glides only (``ai``,
+    ``ia``) is cut like an emission, into one token per vowel or glide. That
+    cut is a choice of this module, not phonology: PHOIBLE lists some such
+    diphthongs as one segment (Norwegian ``æi``, Sakha ``ie``)."""
+    declared: Set[str] = set()
+    for phoneme in spec.phonemes or ():
+        segments = _segments(phoneme)
+        if len(segments) > 1 and all(sonority_class(seg) >= SONORITY_GLIDE
+                                     for seg in segments):
+            declared.update(seg for seg in segments if len(seg) > 1)
+        elif phoneme:
+            declared.add(phoneme)
     return sorted(
-        {p for p in (spec.phonemes or ()) if p}
-        | {e for e in emissions if len(e) > 1 and e not in STRESS_MARKS},
+        declared
+        | {seg for e in emissions if e not in STRESS_MARKS
+           for seg in _segments(_split_leading_marks(e)[1]) if len(seg) > 1},
         key=len,
         reverse=True,
     )
+
+
+#: The tie bars. A tie joins the symbols on either side into one segment.
+_TIES = "\u0361\u035c"
+
+
+def _segments(emission: str) -> List[str]:
+    """Cut one slot emission into its segments.
+
+    A base letter takes its trailing marks, as in :func:`~allophony.segment_ipa`.
+    Three spellings write one segment with two base letters: a tie bar
+    (``t͡s``, ``k͡p``), a modifier letter before its base (prenasalised ``ᵐb``,
+    preaspirated ``ʰt``), and two plain letters that make an affricate
+    (``ts``, ``tʃ``, ``d̠ʒ``) or a labial-velar stop (``kp``, ``ɡb``, ``ŋm``).
+    Everything else is more than one segment: a cluster (``ks``, ``kw``), a
+    diphthong (``aj``) or a syllable (``me``).
+    """
+    segments: List[str] = []
+    pairable = False
+    for seg in segment_ipa(emission):
+        if segments and (segments[-1][-1] in _TIES
+                         or all(_is_modifier(ch) for ch in segments[-1])):
+            segments[-1] += seg
+        elif segments and pairable and _one_segment_pair(segments[-1], seg):
+            segments[-1] += seg
+            pairable = False
+        else:
+            segments.append(seg)
+            pairable = True
+    return segments
+
+
+def _one_segment_pair(first: str, second: str) -> bool:
+    """Whether the segments *first* and *second* write one affricate or one
+    labial-velar stop."""
+    a, b = ("".join(ch for ch in seg if not _is_modifier(ch)) for seg in (first, second))
+    if len(a) != 1 or len(b) != 1:
+        return False
+    if is_affricate(a + b):
+        return True
+    return (sonority_class(a) == sonority_class(b) in (SONORITY_STOP, SONORITY_NASAL)
+            and place_class(a) == "dorsal" and place_class(b) == "labial")
 
 
 def tokenize(
@@ -284,7 +373,7 @@ def tokenize(
 def _tokenize(ipa: str, atoms: Sequence[str]) -> List[str]:
     """:func:`tokenize` with the spec's atoms already computed."""
     tokens: List[str] = []
-    for chunk in _split_on_stress(ipa):
+    for chunk in _STRESS_SPLIT.split(ipa):
         if chunk in STRESS_MARKS:
             tokens.append(chunk)
             continue
@@ -292,44 +381,15 @@ def _tokenize(ipa: str, atoms: Sequence[str]) -> List[str]:
     return tokens
 
 
-def _split_on_stress(ipa: str) -> List[str]:
-    """Split *ipa* so each stress mark stands alone."""
-    out: List[str] = []
-    buf: List[str] = []
-    for ch in ipa:
-        if ch in STRESS_MARKS:
-            if buf:
-                out.append("".join(buf))
-                buf = []
-            out.append(ch)
-        else:
-            buf.append(ch)
-    if buf:
-        out.append("".join(buf))
-    return out
-
-
 def dead_allophone_rules(spec: LanguageSpec) -> Tuple[str, ...]:
     """Ids of ``allophone_rules`` whose target phoneme this spec cannot produce.
 
-    An allophone rule rewrites a phoneme it finds on a slot. If no grapheme,
-    positional reading or other rule can ever *put* that phoneme on a slot, the
-    rule is unreachable — which almost always means it was written against a
-    symbol the spec does not actually use (a plain ``g`` where the table emits
-    ``ɡ``, say). Silent, and invisible without this check.
-
-    Reachability is checked against **both** inventories, because the rescorer
-    matches both ways: it compares a rule's target against a slot's whole IPA
-    *and*, for segmental rules, against the segments within it. So a rule on
-    ``a`` is live in a spec whose only source of ``a`` is the emission ``ja``,
-    and a rule on ``dʒa`` is live only if some slot emits exactly that.
-
-    An abugida adds one more source the tables do not show. A consonant letter
-    carries its inherent vowel unless a matra or a virama cancels it, so a slot
-    can hold ``kə`` in a spec whose grapheme table only ever writes ``k`` — and
-    the inherent vowel is exactly what the schwa-deletion rules of every
-    Devanagari language target. Those rules are reachable, so the check adds
-    reading + inherent vowel to the producible set for an abugida.
+    A rule that no grapheme, positional reading or other rule can put on a slot is
+    unreachable, which usually means a plain ``g`` where the table emits ``ɡ``.
+    Reachability is checked against both inventories, because the rescorer matches a
+    target against a slot's whole IPA and against the segments in it. For an abugida, the
+    producible set adds each reading plus the inherent vowel, which the schwa-deletion
+    rules target. See ``docs/specs/data_model.md``.
     """
     producible = set(phoneme_inventory(spec) | emission_inventory(spec))
     # A silent reading is no symbol, so both inventories leave it out, but a

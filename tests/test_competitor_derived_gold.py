@@ -248,7 +248,7 @@ def test_ipa_babylm_is_espeak_derived():
 def test_ipa_childes_languages_are_real_spec_codes():
     from orthography2ipa import available_codes
 
-    unknown = sorted(set(_IPA_CHILDES_FOLDERS) - set(available_codes()))
+    unknown = sorted(set(_IPA_CHILDES_FOLDERS) - set(available_codes(include_stubs=True)))
     assert not unknown, f"ipa_childes languages with no spec: {unknown}"
 
 

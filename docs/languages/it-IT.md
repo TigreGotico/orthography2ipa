@@ -1,7 +1,15 @@
 # Italian (`it-IT`)
 
+<!-- agent-hint
+covers: what the `it-IT` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/it-IT.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 7 sources and has 3 scored datasets.
+Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 9 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -105,7 +113,7 @@ These specs name `it-IT` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 7 works. 1 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
+The spec cites 9 works. 2 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
 
 1. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
 2. <a id="src-rogers_derosa2004"></a>Rogers, D. & d'Arcangeli, L. (2004). *Italian*. Journal of the International Phonetic Association. Cited: 117-121.
@@ -113,7 +121,9 @@ The spec cites 7 works. 1 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-kramer2009"></a>Krämer, M. (2009). *The Phonology of Italian*. Oxford University Press.
 5. <a id="src-bertinetto_loporcaro2005"></a>Bertinetto, P.M. & Loporcaro, M. (2005). *The sound pattern of Standard Italian, as compared with the varieties spoken in Florence, Milan and Rome*. Journal of the International Phonetic Association. Cited: 131-151.
 6. <a id="src-canepari2009"></a>Canepari, L. (2009). *Dizionario di pronuncia italiana (DiPI)*. Zanichelli.
-7. <a id="src-romito2010"></a>Romito, L. (2010). *Elisione*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/)
+7. <a id="src-canepari2026"></a>Canepari, L. (2026). *Dizionario di pronuncia italiana neutra (DìPIn)*. Canipa. Cited: 94-103.
+8. <a id="src-gili_fivela2010"></a>Gili Fivela, B. (2010). *Accento*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/accento_(Enciclopedia-dell'Italiano)/)
+9. <a id="src-romito2010"></a>Romito, L. (2010). *Elisione*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -130,15 +140,15 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82276 | 0.0441 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2341 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.1031 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82276 | 0.0434 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2339 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.1026 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 80 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 51 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -158,7 +168,7 @@ The spec can emit 80 segments. They come from the letter table, the positional r
 | Open-mid | ɛ | ɔ |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [aj] [aw] [ddz] [dʒi] [dːʒi] [ej] [ew] [ja] [je] [jo] [ju] [ks] [kw] [oj] [sk] [tts] [tʃi] [tːʃi] [uj] [w] [wa] [we] [wo] [ɡl] [ɡw] [ɲɲ] [ʃi] [ʃʃ] [ʎi] [ʎʎ].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -240,18 +250,27 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ó⟩ | [o] |  |
 | ⟨ù⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
+
+Whole-word exceptions (56): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨diagnosi⟩ [diˈaɲɲozi], ⟨dialisi⟩ [diˈalizi], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], ⟨formica⟩ [forˈmika], ⟨formiche⟩ [forˈmike], ⟨genesi⟩ [ˈdʒɛnezi], ⟨glicine⟩ [ˈɡlitʃine], ⟨luigi⟩ [luˈidʒi], ⟨medici⟩ [ˈmɛditʃi], and 26 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 6 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 13 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `IT_HIATUS_MONOSYLLABLE_IA` | /ja/ → [ia], before a word boundary, spelled ⟨ia⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IE` | /je/ → [ie], before a word boundary, spelled ⟨ie⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IO` | /jo/ → [io], before a word boundary, spelled ⟨io⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UA` | /wa/ → [ua], before a word boundary, spelled ⟨ua⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | [Krämer 2009](#src-kramer2009) |
+| `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_SC` | /ʃ/ → [ʃʃ], after a vowel, before a vowel | ⟨pesce⟩ [peʃʃe] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | [Krämer 2009](#src-kramer2009) |

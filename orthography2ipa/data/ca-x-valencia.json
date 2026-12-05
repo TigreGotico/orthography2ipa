@@ -2,9 +2,13 @@
   "code": "ca-x-valencia",
   "name": "Valencian",
   "script": "Latin",
-  "parent": "ca-x-medieval",
+  "inherits": "ca-x-medieval",
   "graphemes_base": "ca-x-medieval",
-  "graphemes": {},
+  "graphemes": {
+    "y": [
+      "j"
+    ]
+  },
   "allophones_base": "ca-x-medieval",
   "allophones": {
     "v": [
@@ -27,6 +31,17 @@
   },
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "e": {
       "default": [
         "e",
@@ -260,9 +275,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "vale1252",
   "iso639_3": "cat",
-  "wikidata_qid": "Q32641",
   "location": {
     "latitude": 39.47,
     "longitude": -0.376389,

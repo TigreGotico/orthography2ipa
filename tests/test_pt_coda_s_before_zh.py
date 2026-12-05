@@ -16,8 +16,8 @@ import pytest
 
 from orthography2ipa import G2P, get
 
-#: Specs whose word-final sibilant is the plain [ʃ]. pt-AO and pt-MZ write
-#: it [s], so the rule, which reads [ʃ], never applies there.
+#: Specs whose word-final sibilant is the plain [ʃ]. pt-MZ writes it [s], so
+#: the rule, which reads [ʃ], never applies there.
 LANGS = ["pt-PT", "pt-PT-x-lisbon", "pt-PT-x-porto", "pt-PT-x-acores"]
 
 BEFORE_ZH = [("os", "jogos"), ("as", "janelas"), ("mais", "giro"),
@@ -99,7 +99,7 @@ MARKS = set("ˈˌ")
 def test_rule_specs_are_every_spec_with_the_rule():
     from orthography2ipa.registry import available_codes
     found = set()
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             rules = get(code).sandhi_rules or ()
         except Exception:

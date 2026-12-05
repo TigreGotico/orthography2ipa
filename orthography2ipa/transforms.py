@@ -1,21 +1,9 @@
 """IPA dialect transform system for Portuguese and Ibero-Romance varieties.
 
-Converts a standard PT-PT IPA phoneme string (from eSpeak-NG or similar) into
-any of the dialect profiles identified in Cintra (1971) and extended to cover
-Galician and Astur-Leonese enclave varieties.
-
-Usage::
-
-    from orthography2ipa.transforms import apply_transform, debias_lisbon
-
-    ipa = "u ˈvɛʎu ˈveɾdɨ foj ˈveɾ ɐ ˈvakɐ"
-    ortho = "O velho verde foi ver a vaca"
-
-    # De-bias eSpeak output to neutral standard
-    neutral = debias_lisbon(ipa, ortho)
-
-    # Apply a dialect transform
-    rionorese = apply_transform(neutral, "rionorese", ortho)
+Converts a standard PT-PT IPA phoneme string (from eSpeak-NG or similar) into a
+dialect profile of Cintra (1971), extended to Galician and Astur-Leonese enclave
+varieties. :func:`debias_lisbon` returns a neutral standard, and
+:func:`apply_transform` applies a profile to it.
 
 Source: Cintra, L.F.L. (1971), "Nova proposta de classificação dos dialectos
 galego-portugueses", Boletim de Filologia 22:81–116.
@@ -24,7 +12,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 from orthography2ipa.vowels import IPA_VOWEL_SYMBOLS
 
@@ -148,12 +136,15 @@ class DialectTransform:
         rules: Ordered list of rules to apply.
         requires_debiasing: If True, debias_lisbon() should be called
             before applying these rules when the input comes from eSpeak.
+        drop_allophone_rules: Ids of base-spec allophone rules that the
+            compiled IR of this profile does not apply.
     """
     profile_code: str
     name: str
     cintra_zone: str
     rules: List[AnyRule] = field(default_factory=list)
     requires_debiasing: bool = True
+    drop_allophone_rules: Tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------
@@ -163,29 +154,10 @@ class DialectTransform:
 def debias_lisbon(ipa: str, ortho: Optional[str] = None) -> str:
     """Convert Lisbon-biased phonemizer output to neutral standard PT-PT.
 
-    eSpeak-NG and most PT phonemizers target the Lisbon prestige norm.
-    This function corrects the most common systematic biases before
-    dialectal transforms are applied.
-
-    Rules applied:
-
-    - DB1: ɐj → ej  (Lisbon lowers /ej/ to [ɐj] — restore)
-    - DB2: o → ow   (Lisbon monophthongizes /ow/ → [o] — restore when
-                     ortho contains ‹ou›)
-    - DB3: ɨ over-reduction — flagged but NOT applied by default (too
-                     context-sensitive to apply blindly)
-    - DB4: β → b    (normalize allophonic spirantization)
-    - DB5: ð → d    (normalize allophonic spirantization)
-    - DB6: ɣ → ɡ   (normalize allophonic spirantization)
-    - DB6b: ɫ → l  (normalize coda-l velarization)
-    - DB7: ʁ kept   (Lisbon uvular is also standard — no change)
-
-    Args:
-        ipa: IPA string from a phonemizer (e.g., eSpeak-NG ``-v pt``).
-        ortho: Optional source orthographic word or phrase for disambiguation.
-
-    Returns:
-        Neutral standard IPA string.
+    eSpeak-NG and most Portuguese phonemizers target the Lisbon norm. This corrects
+    their systematic biases (rules DB1 to DB7, listed in ``docs/guide/lects_and_fallback.md``)
+    before a dialect transform runs. *ortho* is the optional source spelling for
+    disambiguation. Returns the neutral IPA string.
     """
     # DB1: ɐj → ej
     # With ortho: apply wherever word contains ‹ei›
@@ -644,6 +616,9 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         cintra_zone="Galician",
         rules=GALICIAN_EAST,
         requires_debiasing=True,
+        # The Galician vowels do not reduce, and the glide sources cover only
+        # the reduced European Portuguese [ɨ].
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
     ),
     "galician_west": DialectTransform(
         profile_code="galician_west",
@@ -651,6 +626,9 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         cintra_zone="Galician",
         rules=GALICIAN_WEST,
         requires_debiasing=True,
+        # The Galician vowels do not reduce, and the glide sources cover only
+        # the reduced European Portuguese [ɨ].
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
     ),
     # Leonese enclaves
     "leonese": DialectTransform(
@@ -856,29 +834,12 @@ def apply_transform(
 ) -> str:
     """Apply a dialect transform to an IPA string.
 
-    Args:
-        ipa: Phonemized IPA string (e.g., from eSpeak-NG or
-            ``PhonetokTokenizer.ipa_best()``).
-        profile: Dialect profile key from ``DIALECT_PROFILES``
-            (e.g., ``"transmontano"``, ``"rionorese"``).
-        ortho: Optional source orthographic text for disambiguation of
-            context-sensitive rules (e.g., sibilant origin, ‹ou› diphthong).
-        debias: If True and the profile has ``requires_debiasing=True``,
-            apply :func:`debias_lisbon` before the dialect rules.
-            Set to False if your input is already de-biased or comes from
-            a neutral phonemizer.
-        allophone_weights: Optional dict of allophone weight keys (from
-            :func:`load_clup_profile`) for continuous parameterization.
-            When provided, de-biasing of spirants (DB4–DB6) is skipped if
-            ``spirantization_rate > 0.02`` (the region genuinely spirantizes).
-
-    Returns:
-        Dialectally transformed IPA string.
-
-    Raises:
-        KeyError: If ``profile`` is not in :data:`DIALECT_PROFILES`.
-
-    Example::
+    *profile* is a key of ``DIALECT_PROFILES``, and an unknown key raises ``KeyError``.
+    *ortho* is the optional source spelling for context-sensitive rules. With *debias*,
+    a profile that has ``requires_debiasing=True`` runs :func:`debias_lisbon` first.
+    *allophone_weights* (from :func:`load_clup_profile`) skips the spirant de-biasing
+    (DB4 to DB6) when ``spirantization_rate > 0.02``. Arguments in full:
+    ``docs/guide/lects_and_fallback.md``.
 
         >>> apply_transform("ˈvakɐ", "northern")
         'ˈbakɐ'
@@ -970,33 +931,11 @@ def load_clup_profile(
 ) -> Optional[Dict[str, float]]:
     """Load a CLUP allophone profile for a region from the analysis CSV.
 
-    The CLUP analysis CSV (produced by ``ipa_research/clup/analyze_clup_ipa.py``)
-    contains per-region allophone presence flags and counts.  This function
-    normalizes them into a ``Dict[str, float]`` of weight keys suitable for
-    passing to ``apply_transform(..., allophone_weights=...)``.
-
-    Weight keys returned:
-
-    - ``retroflex_sibilant`` — 1.0 if region shows retroflex sibilants, else 0.0
-    - ``uvular_trill`` — 1.0 if ʀ present
-    - ``voiceless_uvular`` — 1.0 if χ present
-    - ``retroflex_tap`` — 1.0 if ɽ present
-    - ``retroflex_lateral`` — 1.0 if ɭ present
-    - ``aspiration`` — 1.0 if aspirated tokens present
-    - ``insular_vowel_shift`` — 1.0 if front-rounded/open-back vowels present
-    - ``vowel_reduction_ratio`` — float (ratio of [ɨ] to total vowels)
-    - ``spirantization_rate`` — float (spirant tokens / total IPA chars)
-    - ``devoicing_rate`` — float (devoicing tokens / total IPA chars)
-    - ``retroflex_sibilant_rate`` — float
-    - ``aspiration_rate`` — float
-
-    Args:
-        region: Region string to match (substring match, case-insensitive).
-        clup_csv: Path to the ``clup_analysis_allophone_flags.csv`` file.
-
-    Returns:
-        Dict of weight keys → float values, or ``None`` if the region is
-        not found in the CSV.
+    *region* matches as a case-insensitive substring in *clup_csv*
+    (``clup_analysis_allophone_flags.csv``, made by ``ipa_research/clup/analyze_clup_ipa.py``).
+    Returns a ``Dict[str, float]`` of weight keys for
+    ``apply_transform(..., allophone_weights=...)``, or ``None`` when the region is not
+    in the CSV. The keys are listed in ``docs/guide/lects_and_fallback.md``.
     """
     import csv as _csv
     from pathlib import Path

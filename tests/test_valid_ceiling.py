@@ -199,7 +199,7 @@ class TestInheritance:
             "name": "Test Child",
             "family": "Test",
             "script": "Latin",
-            "parent": "zzparent",
+            "inherits": "zzparent",
             "graphemes_base": "zzparent",
         }
         parent_file = tmp_path / "zzparent.json"
@@ -415,7 +415,7 @@ class TestSpecCeilingReachesTheBoard:
         rows = self._committed_rows()
         missing = []
         mismatched = []
-        for code in available_codes():
+        for code in available_codes(include_stubs=True):
             try:
                 spec = get(code)
             except Exception:

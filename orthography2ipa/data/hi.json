@@ -164,6 +164,9 @@
     "न": [
       "n"
     ],
+    "ऩ": [
+      "n"
+    ],
     "प": [
       "p"
     ],
@@ -185,7 +188,13 @@
     "र": [
       "ɾ"
     ],
+    "ऱ": [
+      "ɾ"
+    ],
     "ल": [
+      "l"
+    ],
+    "ऴ": [
       "l"
     ],
     "व": [
@@ -399,11 +408,14 @@
       "ɔː"
     ]
   },
-  "parent": "sa",
-  "notes": "Standard Hindi (Khaṛī Bolī). 4-way laryngeal contrast: voiceless, aspirated, voiced, breathy-voiced. Nukta letters for Perso-Arabic loans may not be distinguished by all speakers. SCHWA DELETION: inherent schwa deleted word-finally and in medial CVC patterns (Pandey 2014). ड/ढ FLAPPING: retroflex stops [ɖ/ɖʱ] become flaps [ɽ/ɽʱ] intervocalically. 4-WAY LARYNGEAL: voiceless unaspirated, voiceless aspirated, voiced, breathy-voiced stops. DENTALS vs RETROFLEXES: dental series (त/थ/द/ध) vs. retroflex (ट/ठ/ड/ढ) fully contrastive. Sources: Ohala (1983), Pandey (2014), Masica (1991), Shapiro (2003).",
+  "inherits": "sa",
+  "notes": "Standard Hindi (Khaṛī Bolī). 4-way laryngeal contrast: voiceless, aspirated, voiced, breathy-voiced. Nukta letters for Perso-Arabic loans may not be distinguished by all speakers. SCHWA DELETION: inherent schwa deleted word-finally and in medial CVC patterns (Pandey 2014). ड/ढ FLAPPING: retroflex stops [ɖ/ɖʱ] become flaps [ɽ/ɽʱ] intervocalically. 4-WAY LARYNGEAL: voiceless unaspirated, voiceless aspirated, voiced, breathy-voiced stops. DENTALS vs RETROFLEXES: dental series (त/थ/द/ध) vs. retroflex (ट/ठ/ड/ढ) fully contrastive. Sources: Masica (1991), Shapiro (2003); UNSOURCED: Ohala (1983), Pandey (2014). This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [ɾ] and ⟨ल⟩ [l], because the inventory has no separate phoneme for them. This spec has no ⟨ळ⟩, so ⟨ऴ⟩ takes the value of ⟨ल⟩.",
   "quality": "research",
   "script_type": "abugida",
   "inherent_vowel": "ə",
+  "consonant_marks": [
+    "़"
+  ],
   "sources": [
     {
       "id": "shapiro1989",
@@ -444,7 +456,7 @@
       "publisher": "Motilal Banarsidass, Delhi",
       "url": null,
       "pages": null,
-      "notes": "Chapter 5 states the schwa-deletion rule and its VC_CV environment; the source for HI_SCHWA_*."
+      "notes": "Ohala, M. (1983). Aspects of Hindi Phonology. Motilal Banarsidass, Delhi. UNSOURCED: no copy read."
     },
     {
       "id": "ohala1999",
@@ -454,7 +466,7 @@
       "publisher": "in Handbook of the International Phonetic Association, Cambridge University Press",
       "url": null,
       "pages": "100-103",
-      "notes": "IPA illustration of Hindi; the consonant and vowel inventory and the note that the inherent vowel is not pronounced word-finally."
+      "notes": "Ohala, M. (1999). Hindi. Handbook of the International Phonetic Association, pp. 100-103. Cambridge University Press. UNSOURCED: no copy read."
     },
     {
       "id": "narasimhan2004",
@@ -464,8 +476,38 @@
       "publisher": "International Journal of Speech Technology 7(4)",
       "url": null,
       "pages": "319-333",
-      "notes": "Computational statement of the rule used here: delete schwa in VC_CV, applied right-to-left; the source for HI_SCHWA_MEDIAL_* and its HI_SCHWA_KEEP_* guard.",
+      "notes": "Narasimhan, B., Sproat, R. & Kiraz, G. (2004). Schwa-Deletion in Hindi Text-to-Speech Synthesis. International Journal of Speech Technology 7(4), pp. 319-333. UNSOURCED: no copy read.",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Schwa_deletion_in_Indo-Aryan_languages"
+    },
+    {
+      "id": "ohala1986",
+      "author": "Ohala, M.",
+      "year": 1986,
+      "title": "Schwa Deletion and Vowel Nasalization in Hindi by Linear and Non-Linear Routes: A Reassessment",
+      "publisher": "Paper presented at the South Asian Languages Analysis Roundtable (8th), Urbana, IL, May 29-31, 1986; ERIC ED283389",
+      "url": "https://eric.ed.gov/?id=ED283389",
+      "pages": "2",
+      "notes": "p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]: the rule applies to native and non-native vocabulary; native words always delete the schwa, and loan words do not delete it in derived forms for all speakers in all styles. The saved copy is a faint dot-matrix scan."
+    },
+    {
+      "id": "unicode16_ch12",
+      "author": "The Unicode Consortium",
+      "year": 2024,
+      "title": "The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)",
+      "publisher": "The Unicode Consortium",
+      "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/",
+      "pages": null,
+      "notes": "Rule R5: \"In conformance with the ISCII standard, the half-consonant form RRA h is represented as eyelash-RA. This form of RA is commonly used in writing Marathi and Newari.\" The paragraph before Table 12-8: \"Marathi also makes use of the “eyelash” form of the letter RA, as discussed in rule R5.\""
+    },
+    {
+      "id": "unicode16_nameslist",
+      "author": "The Unicode Consortium",
+      "year": 2024,
+      "title": "Unicode 16.0.0 NamesList.txt",
+      "publisher": "The Unicode Consortium",
+      "url": "https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt",
+      "pages": null,
+      "notes": "U+0929 DEVANAGARI LETTER NNNA: \"for transcribing Dravidian alveolar n\"; U+0931 DEVANAGARI LETTER RRA: \"for transcribing Dravidian alveolar r\", \"half form is represented as \\\"Eyelash RA\\\"\"; U+0934 DEVANAGARI LETTER LLLA: \"for transcribing Dravidian l\". Each letter is canonically equivalent to its base letter plus U+093C (0928, 0930, 0933), and is not a composition exclusion."
     }
   ],
   "wikipedia": [
@@ -505,9 +547,7 @@
     "start_year": 1800,
     "end_year": null
   },
-  "glottolog_code": "hind1269",
   "iso639_3": "hin",
-  "wikidata_qid": "Q1568",
   "phoible_id": "hind1269",
   "wals_code": "hin",
   "location": {
@@ -525,7 +565,7 @@
       "surface": "b",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion. Hindi does not pronounce the inherent vowel of a word-final consonant letter: राम is [ɾaːm], not *[ɾaːmə] (Ohala 1983, ch. 5; Ohala 1999: 101; Wikipedia, 'Schwa deletion in Indo-Aryan languages'). Applies after a cluster too (शब्द [ʃəbd̪]), so it is ordered BEFORE the HI_SCHWA_KEEP_* guard. word_initial=false protects a monosyllabic one-letter word (न [nə]), whose schwa is the only vowel and is never deleted. Sanskrit (sa, vsn) preserves the inherent vowel and declares no such rule — which is why this lives in the Hindi DATA, not in the engine."
+      "notes": "Word-final schwa deletion. Hindi does not pronounce the inherent vowel of a word-final consonant letter: राम is [ɾaːm], not *[ɾaːmə] (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 101; Wikipedia, 'Schwa deletion in Indo-Aryan languages'). Applies after a cluster too (शब्द [ʃəbd̪]), so it is ordered BEFORE the HI_SCHWA_KEEP_* guard. word_initial=false protects a monosyllabic one-letter word (न [nə]), whose schwa is the only vowel and is never deleted. Sanskrit (sa, vsn) preserves the inherent vowel and declares no such rule — which is why this lives in the Hindi DATA, not in the engine."
     },
     {
       "id": "HI_SCHWA_FINAL_bʱ",
@@ -535,7 +575,7 @@
       "surface": "bʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_dʒ",
@@ -545,7 +585,7 @@
       "surface": "dʒ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_dʒɲ",
@@ -555,7 +595,7 @@
       "surface": "dʒɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_dʒʱ",
@@ -565,7 +605,7 @@
       "surface": "dʒʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_d̪",
@@ -575,7 +615,7 @@
       "surface": "d̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_d̪ʱ",
@@ -585,7 +625,7 @@
       "surface": "d̪ʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_f",
@@ -595,7 +635,7 @@
       "surface": "f",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_j",
@@ -605,7 +645,7 @@
       "surface": "j",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_k",
@@ -615,7 +655,7 @@
       "surface": "k",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_kʃ",
@@ -625,7 +665,7 @@
       "surface": "kʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_kʰ",
@@ -635,7 +675,7 @@
       "surface": "kʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_l",
@@ -645,7 +685,7 @@
       "surface": "l",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_m",
@@ -655,7 +695,7 @@
       "surface": "m",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_n",
@@ -665,7 +705,7 @@
       "surface": "n",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_p",
@@ -675,7 +715,7 @@
       "surface": "p",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_pʰ",
@@ -685,7 +725,7 @@
       "surface": "pʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_q",
@@ -695,7 +735,7 @@
       "surface": "q",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_s",
@@ -705,7 +745,7 @@
       "surface": "s",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_tʃ",
@@ -715,7 +755,7 @@
       "surface": "tʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_tʃʰ",
@@ -725,7 +765,7 @@
       "surface": "tʃʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_t̪",
@@ -735,7 +775,7 @@
       "surface": "t̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_t̪ɾ",
@@ -745,7 +785,7 @@
       "surface": "t̪ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_t̪ʰ",
@@ -755,7 +795,7 @@
       "surface": "t̪ʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_x",
@@ -765,7 +805,7 @@
       "surface": "x",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_z",
@@ -775,7 +815,7 @@
       "surface": "z",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ŋ",
@@ -785,7 +825,7 @@
       "surface": "ŋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɖ",
@@ -795,7 +835,7 @@
       "surface": "ɖ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɖʱ",
@@ -805,7 +845,7 @@
       "surface": "ɖʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɡ",
@@ -815,7 +855,7 @@
       "surface": "ɡ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɡj",
@@ -825,7 +865,7 @@
       "surface": "ɡj",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɡʱ",
@@ -835,7 +875,7 @@
       "surface": "ɡʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɣ",
@@ -845,7 +885,7 @@
       "surface": "ɣ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɦ",
@@ -855,7 +895,7 @@
       "surface": "ɦ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɲ",
@@ -865,7 +905,7 @@
       "surface": "ɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɳ",
@@ -875,7 +915,7 @@
       "surface": "ɳ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɽ",
@@ -885,7 +925,7 @@
       "surface": "ɽ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɽʱ",
@@ -895,7 +935,7 @@
       "surface": "ɽʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɾ",
@@ -905,7 +945,7 @@
       "surface": "ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ɾɪ",
@@ -915,7 +955,7 @@
       "surface": "ɾɪ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʂ",
@@ -925,7 +965,7 @@
       "surface": "ʂ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʃ",
@@ -935,7 +975,7 @@
       "surface": "ʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʃɾ",
@@ -945,7 +985,7 @@
       "surface": "ʃɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʈ",
@@ -955,7 +995,7 @@
       "surface": "ʈ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʈʰ",
@@ -965,7 +1005,7 @@
       "surface": "ʈʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_FINAL_ʋ",
@@ -975,7 +1015,7 @@
       "surface": "ʋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
     },
     {
       "id": "HI_SCHWA_KEEP_b",
@@ -1031,7 +1071,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule (Ohala 1983; Narasimhan, Sproat & Kiraz 2004): the schwa is deleted only when a VOWEL precedes the consonant that carries it. This identity rewrite fires first when the previous lattice slot is a vowel-less consonant (a cluster member, i.e. a consonant carrying a virama), and — because the first matching rule wins — blocks HI_SCHWA_MEDIAL_*: प्रकार is [pɾəkaːɾ], never *[pɾkaːɾ]."
+      "notes": "Guard for the VC_CV medial rule (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983; Narasimhan, Sproat & Kiraz 2004): the schwa is deleted only when a VOWEL precedes the consonant that carries it. This identity rewrite fires first when the previous lattice slot is a vowel-less consonant (a cluster member, i.e. a consonant carrying a virama), and — because the first matching rule wins — blocks HI_SCHWA_MEDIAL_*: प्रकार is [pɾəkaːɾ], never *[pɾkaːɾ]."
     },
     {
       "id": "HI_SCHWA_KEEP_bʱ",
@@ -1087,7 +1127,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_dʒ",
@@ -1143,7 +1183,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_dʒɲ",
@@ -1199,7 +1239,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_dʒʱ",
@@ -1255,7 +1295,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_d̪",
@@ -1311,7 +1351,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_d̪ʱ",
@@ -1367,7 +1407,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_f",
@@ -1423,7 +1463,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_j",
@@ -1479,7 +1519,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_k",
@@ -1535,7 +1575,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_kʃ",
@@ -1591,7 +1631,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_kʰ",
@@ -1647,7 +1687,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_l",
@@ -1703,7 +1743,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_m",
@@ -1759,7 +1799,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_n",
@@ -1815,7 +1855,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_p",
@@ -1871,7 +1911,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_pʰ",
@@ -1927,7 +1967,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_q",
@@ -1983,7 +2023,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_s",
@@ -2039,7 +2079,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_tʃ",
@@ -2095,7 +2135,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_tʃʰ",
@@ -2151,7 +2191,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_t̪",
@@ -2207,7 +2247,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_t̪ɾ",
@@ -2263,7 +2303,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_t̪ʰ",
@@ -2319,7 +2359,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_x",
@@ -2375,7 +2415,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_z",
@@ -2431,7 +2471,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ŋ",
@@ -2487,7 +2527,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɖ",
@@ -2543,7 +2583,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɖʱ",
@@ -2599,7 +2639,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɡ",
@@ -2655,7 +2695,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɡj",
@@ -2711,7 +2751,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɡʱ",
@@ -2767,7 +2807,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɣ",
@@ -2823,7 +2863,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɦ",
@@ -2879,7 +2919,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɲ",
@@ -2935,7 +2975,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɳ",
@@ -2991,7 +3031,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɽ",
@@ -3047,7 +3087,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɽʱ",
@@ -3103,7 +3143,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɾ",
@@ -3159,7 +3199,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ɾɪ",
@@ -3215,7 +3255,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʂ",
@@ -3271,7 +3311,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʃ",
@@ -3327,7 +3367,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʃɾ",
@@ -3383,7 +3423,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʈ",
@@ -3439,7 +3479,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʈʰ",
@@ -3495,7 +3535,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_KEEP_ʋ",
@@ -3551,7 +3591,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_b",
@@ -3608,7 +3648,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial schwa deletion in the VC_CV environment, the classic Hindi generalisation (Ohala 1983, ch. 5; Narasimhan, Sproat & Kiraz 2004: 319-333): a schwa is deleted when it is preceded by a vowel-final segment and the FOLLOWING consonant itself carries a vowel — नमकीन [nəmkiːn], सरकार [səɾkaːɾ], एतवार [eːt̪ʋaːɾ]. The condition 'the following consonant carries a vowel of its own' is read straight off the lattice: a consonant whose inherent vowel was cancelled by a following matra surfaces as a BARE consonant phoneme, so followed_by_phoneme = the vowel-less consonant class is exactly that test. A following consonant that still carries its own inherent schwa (कमल: ल = [lə]) does NOT license deletion, which reproduces the right-to-left application of the rule without iterating: कमल [kəməl], not *[kəml] — the neighbour view is the lattice as it stood BEFORE this pass, so the word-final deletion on ल is invisible here."
+      "notes": "Medial schwa deletion in the VC_CV environment, the classic Hindi generalisation (Ohala 1986, ERIC ED283389, p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]; native words always delete the schwa, and loan words do not for all speakers. UNSOURCED: Ohala 1983, ch. 5; Narasimhan, Sproat & Kiraz 2004: 319-333): a schwa is deleted when it is preceded by a vowel-final segment and the FOLLOWING consonant itself carries a vowel — नमकीन [nəmkiːn], सरकार [səɾkaːɾ], एतवार [eːt̪ʋaːɾ]. The condition 'the following consonant carries a vowel of its own' is read straight off the lattice: a consonant whose inherent vowel was cancelled by a following matra surfaces as a BARE consonant phoneme, so followed_by_phoneme = the vowel-less consonant class is exactly that test. A following consonant that still carries its own inherent schwa (कमल: ल = [lə]) does NOT license deletion, which reproduces the right-to-left application of the rule without iterating: कमल [kəməl], not *[kəml] — the neighbour view is the lattice as it stood BEFORE this pass, so the word-final deletion on ल is invisible here."
     },
     {
       "id": "HI_SCHWA_MEDIAL_bʱ",
@@ -3665,7 +3705,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒ",
@@ -3722,7 +3762,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒɲ",
@@ -3779,7 +3819,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒʱ",
@@ -3836,7 +3876,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_d̪",
@@ -3893,7 +3933,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_d̪ʱ",
@@ -3950,7 +3990,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_f",
@@ -4007,7 +4047,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_j",
@@ -4064,7 +4104,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_k",
@@ -4121,7 +4161,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_kʃ",
@@ -4178,7 +4218,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_kʰ",
@@ -4235,7 +4275,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_l",
@@ -4292,7 +4332,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_m",
@@ -4349,7 +4389,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_n",
@@ -4406,7 +4446,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_p",
@@ -4463,7 +4503,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_pʰ",
@@ -4520,7 +4560,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_q",
@@ -4577,7 +4617,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_s",
@@ -4634,7 +4674,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_tʃ",
@@ -4691,7 +4731,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_tʃʰ",
@@ -4748,7 +4788,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪",
@@ -4805,7 +4845,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪ɾ",
@@ -4862,7 +4902,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪ʰ",
@@ -4919,7 +4959,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_x",
@@ -4976,7 +5016,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_z",
@@ -5033,7 +5073,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ŋ",
@@ -5090,7 +5130,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɖ",
@@ -5147,7 +5187,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɖʱ",
@@ -5204,7 +5244,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡ",
@@ -5261,7 +5301,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡj",
@@ -5318,7 +5358,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡʱ",
@@ -5375,7 +5415,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɣ",
@@ -5432,7 +5472,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɦ",
@@ -5489,7 +5529,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɲ",
@@ -5546,7 +5586,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɳ",
@@ -5603,7 +5643,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɽ",
@@ -5660,7 +5700,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɽʱ",
@@ -5717,7 +5757,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɾ",
@@ -5774,7 +5814,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɾɪ",
@@ -5831,7 +5871,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʂ",
@@ -5888,7 +5928,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʃ",
@@ -5945,7 +5985,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʃɾ",
@@ -6002,7 +6042,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʈ",
@@ -6059,7 +6099,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʈʰ",
@@ -6116,7 +6156,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʋ",
@@ -6173,7 +6213,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
     }
   ]
 }

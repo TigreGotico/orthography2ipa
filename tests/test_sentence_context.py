@@ -140,7 +140,7 @@ def test_sentence_lattice_ipa_matches_default_when_no_crossword(lang, text):
     default transcription for specs with no sandhi rules."""
     g = G2P(lang)
     sl = g.sentence_lattice(text)
-    if g._sandhi is None:  # sandhi would legitimately diverge the join
+    if not g.spec.sandhi_rules:  # sandhi would legitimately diverge the join
         assert sl.ipa == g.transcribe(text)
 
 
@@ -233,19 +233,20 @@ def test_arabic_wasl_not_applied_utterance_initial():
 def test_french_liaison_attaches_onset_to_next_word():
     g_plain = G2P("fr")
     g_cross = G2P("fr", sentence_rescorer=FrenchLiaison())
-    text = "les amis"
+    # The engine itself gives no liaison here, so only the rescorer acts.
+    text = "bras ouverts"
 
-    plain = g_plain.transcribe(text)   # "lə ami"
+    plain = g_plain.transcribe(text)   # "bʁa uvɛʁ"
     cross = g_cross.transcribe(text)
     assert plain != cross
 
-    left, right = cross.split(" ")
+    # A liaison tie joins the two words with no space.
+    left, tie, right = cross.partition("‿")
+    assert tie and " " not in cross
     # The RIGHT word gained a /z/ onset — resyllabification across the
     # boundary, exactly what a left-only rewrite cannot express.
     assert right.startswith("z")
     assert not plain.split(" ")[1].lstrip("ˈˌ").startswith("z")
-    # The left word marks the liaison tie.
-    assert "‿" in left
 
 
 def test_french_liaison_no_op_before_consonant():

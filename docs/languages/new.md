@@ -1,5 +1,13 @@
 # Newar (`new`)
 
+<!-- agent-hint
+covers: what the `new` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/new.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Newar is a Sino-Tibetan language, written in the Devanagari script. Glottolog places it in India and Nepal. The `new` spec is at the research tier. It cites 6 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -28,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Newar (Nepal Bhasa) of the Kathmandu Valley, a Sino-Tibetan language written today in Devanagari and historically in the Newar, Ranjana and other Nepalese scripts.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 2003 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 42 of the 80 spellings of its letter table and takes the other 38 from [Hindi](hi.md) `hi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 2003 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 45 of the 86 spellings of its letter table and takes the other 41 from [Hindi](hi.md) `hi`.
 
 The [spec file](../../orthography2ipa/data/new.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -65,29 +73,29 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 122 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 164 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
-| Consonants | Bilabial | Labiodental | Alveolar | Retroflex | Palatal | Velar | Uvular | Glottal |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | b p pʰ |  | d t tʰ | ɖ ʈ ʈʰ |  | k kʰ ɡ | q |  |
-| Affricate |  |  | d̠z̠ t̠s̠ |  | d͡ʑ t͡ɕ t͡ɕʰ |  |  |  |
-| Nasal | m |  | n |  | ɲ | ŋ |  |  |
-| Tap |  |  | ɾ | ɽ |  |  |  |  |
-| Fricative |  | f | s z |  | ɕ | x ɣ |  | h |
-| Approximant |  |  |  |  | j |  |  |  |
-| Lateral approximant |  |  | l |  |  |  |  |  |
+| Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Retroflex | Palatal | Velar | Uvular | Glottal |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Plosive | b bː p pʰ pʰː pː |  | d dː d̠ d̪ d̪ː d͡ t tʰ tʰː tː t̠ t̪ t̪ʰ t̪ʰː t̪ː t͡ |  | ɖ ɖː ʈ ʈʰ ʈʰː ʈː |  | k kʰ kʰː kː ɡ ɡː | q qː |  |
+| Affricate |  |  | d̠z̠ t̠s̠ | dʒ tʃ tʃʰ |  | d͡ʑ t͡ɕ t͡ɕʰ |  |  |  |
+| Nasal | m mː |  | n nː |  | ɳ ɳː | ɲ ɲː | ŋ ŋː |  |  |
+| Tap |  |  | ɾ ɾː |  | ɽ ɽː |  |  |  |  |
+| Fricative |  | f fː | s sː s̠ː z zː z̠ː | ʃ ʃʰː ʃː ʒː | ʂ ʂː | ɕ ɕʰː ɕː ʑː | x xː ɣ ɣː |  | h hː ɦ ɦː |
+| Approximant |  | ʋ ʋː |  |  |  | j jː j̃ j̃ː |  |  |  |
+| Lateral approximant |  |  | l lː |  |  |  |  |  |  |
 
 | Vowels | Front | Central | Back |
 |:--|:-:|:-:|:-:|
-| Close | i iː |  | u uː |
-| Near-close |  |  | ʊ |
-| Close-mid | e eː |  | o oː |
-| Mid |  | ə əː |  |
-| Open-mid | ɛː ɛ̃ː |  | ɔ ɔː |
+| Close | i iː ĩ ĩː |  | u uː ũ ũː |
+| Near-close | ɪ ɪː ɪ̃ ɪ̃ː |  | ʊ ʊː ʊ̃ ʊ̃ː |
+| Close-mid | e eː ẽ ẽː |  | o oː õ õː |
+| Mid |  | ə əː ə̃ ə̃ː |  |
+| Open-mid | ɛː ɛ̃ː |  | ɔ ɔː ɔ̃ ɔ̃ː |
 | Near-open | æː æ̃ː |  |  |
-| Open | a aː |  |  |
+| Open | a aː ã ãː |  |  |
 
-Sequences that the spec writes as one unit: [bə] [bʱ] [bʱə] [dʒə] [dʒɲ] [dʒɲə] [dʒʱə] [dʱ] [d̪ə] [d̪ʱə] [d͡ʑʱ] [fə] [jə] [jʱ] [kə] [kʃ] [kʃə] [kʰə] [lə] [lʱ] [mə] [mʱ] [nə] [nʱ] [pə] [pʰə] [qə] [sə] [tɾ] [tʃə] [tʃʰə] [t̪ə] [t̪ɾə] [t̪ʰə] [w] [wʱ] [xə] [zə] [ŋə] [ɖə], and 30 more.
+Sequences that the spec writes as one unit: [bʱ] [bʱː] [dʒʱ] [dʱ] [dʱː] [d̪ʱ] [d̪ʱː] [d͡ʑʱ] [jʱ] [jʱː] [lʱ] [lʱː] [mʱ] [mʱː] [nʱ] [nʱː] [w] [wʱ] [wʱː] [wː] [w̃] [w̃ː] [ɖʱ] [ɖʱː] [ɡʱ] [ɡʱː] [ɽʱ] [ɽʱː] [ɾʱ] [ɾʱː] [ʑʱː] [ʒʱː].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -144,6 +152,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ध⟩ | [dʱ] |  |
 | ⟨न⟩ | [n] |  |
 | ⟨न्ह⟩ | [nʱ] |  |
+| ⟨ऩ⟩ | [n] |  |
+| ⟨ऩ्ह⟩ | [nʱ] |  |
 | ⟨प⟩ | [p] |  |
 | ⟨फ⟩ | [pʰ] |  |
 | ⟨फ़⟩ | [f] |  |
@@ -155,8 +165,12 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨य्⟩ | [ɛː] |  |
 | ⟨र⟩ | [ɾ] |  |
 | ⟨र्ह⟩ | [ɾʱ] |  |
+| ⟨ऱ⟩ | [ɾ] |  |
+| ⟨ऱ्ह⟩ | [ɾʱ] |  |
 | ⟨ल⟩ | [l] |  |
 | ⟨ल्ह⟩ | [lʱ] |  |
+| ⟨ऴ⟩ | [l] |  |
+| ⟨ऴ्ह⟩ | [lʱ] |  |
 | ⟨व⟩ | [w] |  |
 | ⟨श⟩ | [s] |  |
 | ⟨श्र⟩ | [ʃɾ] |  |
@@ -234,98 +248,98 @@ The spec applies 138 allophone rules after the letters are read. The change colu
 | `HI_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈə], not word-initially, word-finally | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006) |
 | `HI_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰə], not word-initially, word-finally | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006) |
 | `HI_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋə], not word-initially, word-finally | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006) |
-| `HI_SCHWA_KEEP_b` | /bə/ → [bə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_dʒ` | /dʒə/ → [dʒə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_dʒɲ` | /dʒɲə/ → [dʒɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_dʒʱ` | /dʒʱə/ → [dʒʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_d̪` | /d̪ə/ → [d̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_f` | /fə/ → [fə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_j` | /jə/ → [jə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_k` | /kə/ → [kə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_kʃ` | /kʃə/ → [kʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_kʰ` | /kʰə/ → [kʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_l` | /lə/ → [lə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_m` | /mə/ → [mə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_n` | /nə/ → [nə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_p` | /pə/ → [pə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_pʰ` | /pʰə/ → [pʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_q` | /qə/ → [qə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_s` | /sə/ → [sə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_tʃ` | /tʃə/ → [tʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_tʃʰ` | /tʃʰə/ → [tʃʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_t̪` | /t̪ə/ → [t̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_x` | /xə/ → [xə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_z` | /zə/ → [zə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ŋ` | /ŋə/ → [ŋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɖ` | /ɖə/ → [ɖə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɖʱ` | /ɖʱə/ → [ɖʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɡ` | /ɡə/ → [ɡə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɡj` | /ɡjə/ → [ɡjə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɡʱ` | /ɡʱə/ → [ɡʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɣ` | /ɣə/ → [ɣə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɦ` | /ɦə/ → [ɦə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɲ` | /ɲə/ → [ɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɳ` | /ɳə/ → [ɳə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɽ` | /ɽə/ → [ɽə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɽʱ` | /ɽʱə/ → [ɽʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɾ` | /ɾə/ → [ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ɾɪ` | /ɾɪə/ → [ɾɪə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʂ` | /ʂə/ → [ʂə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʃ` | /ʃə/ → [ʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʃɾ` | /ʃɾə/ → [ʃɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʈ` | /ʈə/ → [ʈə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʈʰ` | /ʈʰə/ → [ʈʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_KEEP_ʋ` | /ʋə/ → [ʋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_b` | /bə/ → [bə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_bʱ` | /bʱə/ → [bʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_dʒ` | /dʒə/ → [dʒə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_dʒɲ` | /dʒɲə/ → [dʒɲə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_dʒʱ` | /dʒʱə/ → [dʒʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_d̪` | /d̪ə/ → [d̪ə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_f` | /fə/ → [fə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_j` | /jə/ → [jə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_k` | /kə/ → [kə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_kʃ` | /kʃə/ → [kʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_kʰ` | /kʰə/ → [kʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_l` | /lə/ → [lə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_m` | /mə/ → [mə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_n` | /nə/ → [nə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_p` | /pə/ → [pə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_pʰ` | /pʰə/ → [pʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_q` | /qə/ → [qə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_s` | /sə/ → [sə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_tʃ` | /tʃə/ → [tʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_tʃʰ` | /tʃʰə/ → [tʃʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_t̪` | /t̪ə/ → [t̪ə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_x` | /xə/ → [xə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_z` | /zə/ → [zə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ŋ` | /ŋə/ → [ŋə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɖ` | /ɖə/ → [ɖə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɖʱ` | /ɖʱə/ → [ɖʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɡ` | /ɡə/ → [ɡə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɡj` | /ɡjə/ → [ɡjə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɡʱ` | /ɡʱə/ → [ɡʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɣ` | /ɣə/ → [ɣə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɦ` | /ɦə/ → [ɦə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɲ` | /ɲə/ → [ɲə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɳ` | /ɳə/ → [ɳə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɽ` | /ɽə/ → [ɽə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɽʱ` | /ɽʱə/ → [ɽʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɾ` | /ɾə/ → [ɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ɾɪ` | /ɾɪə/ → [ɾɪə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʂ` | /ʂə/ → [ʂə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʃ` | /ʃə/ → [ʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʃɾ` | /ʃɾə/ → [ʃɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʈ` | /ʈə/ → [ʈə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʈʰ` | /ʈʰə/ → [ʈʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
-| `HI_SCHWA_MEDIAL_ʋ` | /ʋə/ → [ʋə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_b` | /bə/ → [bə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_bʱ` | /bʱə/ → [bʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_dʒ` | /dʒə/ → [dʒə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_dʒɲ` | /dʒɲə/ → [dʒɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_dʒʱ` | /dʒʱə/ → [dʒʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_d̪` | /d̪ə/ → [d̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_f` | /fə/ → [fə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_j` | /jə/ → [jə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_k` | /kə/ → [kə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_kʃ` | /kʃə/ → [kʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_kʰ` | /kʰə/ → [kʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_l` | /lə/ → [lə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_m` | /mə/ → [mə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_n` | /nə/ → [nə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_p` | /pə/ → [pə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_pʰ` | /pʰə/ → [pʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_q` | /qə/ → [qə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_s` | /sə/ → [sə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_tʃ` | /tʃə/ → [tʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_tʃʰ` | /tʃʰə/ → [tʃʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_t̪` | /t̪ə/ → [t̪ə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_x` | /xə/ → [xə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_z` | /zə/ → [zə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ŋ` | /ŋə/ → [ŋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɖ` | /ɖə/ → [ɖə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɖʱ` | /ɖʱə/ → [ɖʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɡ` | /ɡə/ → [ɡə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɡj` | /ɡjə/ → [ɡjə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɡʱ` | /ɡʱə/ → [ɡʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɣ` | /ɣə/ → [ɣə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɦ` | /ɦə/ → [ɦə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɲ` | /ɲə/ → [ɲə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɳ` | /ɳə/ → [ɳə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɽ` | /ɽə/ → [ɽə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɽʱ` | /ɽʱə/ → [ɽʱə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɾ` | /ɾə/ → [ɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ɾɪ` | /ɾɪə/ → [ɾɪə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʂ` | /ʂə/ → [ʂə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʃ` | /ʃə/ → [ʃə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʃɾ` | /ʃɾə/ → [ʃɾə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʈ` | /ʈə/ → [ʈə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʈʰ` | /ʈʰə/ → [ʈʰə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_KEEP_ʋ` | /ʋə/ → [ʋə], after [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_b` | /bə/ → [bə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_bʱ` | /bʱə/ → [bʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_dʒ` | /dʒə/ → [dʒə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_dʒɲ` | /dʒɲə/ → [dʒɲə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_dʒʱ` | /dʒʱə/ → [dʒʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_d̪` | /d̪ə/ → [d̪ə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_d̪ʱ` | /d̪ʱə/ → [d̪ʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_f` | /fə/ → [fə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_j` | /jə/ → [jə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_k` | /kə/ → [kə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_kʃ` | /kʃə/ → [kʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_kʰ` | /kʰə/ → [kʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_l` | /lə/ → [lə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_m` | /mə/ → [mə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_n` | /nə/ → [nə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_p` | /pə/ → [pə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_pʰ` | /pʰə/ → [pʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_q` | /qə/ → [qə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_s` | /sə/ → [sə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_tʃ` | /tʃə/ → [tʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_tʃʰ` | /tʃʰə/ → [tʃʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_t̪` | /t̪ə/ → [t̪ə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_t̪ɾ` | /t̪ɾə/ → [t̪ɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_x` | /xə/ → [xə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_z` | /zə/ → [zə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ŋ` | /ŋə/ → [ŋə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɖ` | /ɖə/ → [ɖə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɖʱ` | /ɖʱə/ → [ɖʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɡ` | /ɡə/ → [ɡə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɡj` | /ɡjə/ → [ɡjə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɡʱ` | /ɡʱə/ → [ɡʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɣ` | /ɣə/ → [ɣə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɦ` | /ɦə/ → [ɦə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɲ` | /ɲə/ → [ɲə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɳ` | /ɳə/ → [ɳə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɽ` | /ɽə/ → [ɽə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɽʱ` | /ɽʱə/ → [ɽʱə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɾ` | /ɾə/ → [ɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ɾɪ` | /ɾɪə/ → [ɾɪə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʂ` | /ʂə/ → [ʂə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʃ` | /ʃə/ → [ʃə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʃɾ` | /ʃɾə/ → [ʃɾə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʈ` | /ʈə/ → [ʈə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʈʰ` | /ʈʰə/ → [ʈʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_ʋ` | /ʋə/ → [ʋə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

@@ -6,15 +6,36 @@ name: Build Tests
 # the run never starts, expires, and reports "workflow file issue". The
 # release head is the dev tip, which the dev pull requests already test.
 on:
-  pull_request:
+  push:
     branches: [dev]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [dev]
+    # A pull request that changes only documentation or workflows does not
+    # run the suite. This workflow's own file still does.
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!.github/**"
+      - ".github/workflows/build-tests.yml"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    # A draft pull request waits for ready_for_review.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     uses: OpenVoiceOS/gh-automations/.github/workflows/build-tests.yml@dev
     with:
-      python_versions: '["3.11", "3.12", "3.13"]'
+      # Code Coverage runs the same suite on 3.11, so a pull request skips 3.11
+      # here. A push to dev and a manual run keep all three.
+      python_versions: ${{ github.event_name == 'pull_request' && '["3.12", "3.13"]' || '["3.11", "3.12", "3.13"]' }}
       install_extras: 'test'
+      system_deps: 'luajit'
       test_path: 'tests'
-      pytest_args: '--durations=25'
+      # The language-atlas workflow checks that the committed atlas is current.
+      pytest_args: '-n auto --durations=25 --deselect tests/test_language_atlas.py::test_committed_atlas_is_current'

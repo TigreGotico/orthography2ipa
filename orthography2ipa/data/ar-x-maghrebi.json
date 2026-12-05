@@ -1,5 +1,83 @@
 {
   "code": "ar-x-maghrebi",
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "t"
+      ],
+      "append": "t",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_THA in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "d"
+      ],
+      "append": "d",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DHAL in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "dˤ"
+      ],
+      "append": "dˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
+    }
+  ],
+  "drop_sandhi": ["AR_HAMZAT_WASL_WORD"],
   "name": "Proto-Maghrebi Arabic",
   "script": "Arabic",
   "graphemes_base": "ar",
@@ -191,7 +269,7 @@
       "v"
     ]
   },
-  "parent": "arb",
+  "inherits": "arb",
   "ancestors": [
     {
       "code": "arb",
@@ -294,9 +372,7 @@
     "start_year": 1000,
     "end_year": null
   },
-  "glottolog_code": "nort3191",
   "iso639_3": "ara",
-  "wikidata_qid": "Q1194795",
   "location": {
     "latitude": 26.132563,
     "longitude": 14.573491,

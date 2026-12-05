@@ -1,0 +1,20 @@
+{
+ "orthography2ipa": "7.138.0a1",
+ "loom_commit": "4ef50a3f47cc2d7908c1e608cb628dd85d186a81",
+ "vectors": {
+  "files": 151,
+  "cases": 6307,
+  "identical": 6307,
+  "syllables_cases_skipped": 36,
+  "contact_files_skipped": 1,
+  "contact_cases_skipped": 21,
+  "error_files": 1,
+  "error_cases": 1,
+  "error_cases_refused": 1
+ },
+ "gold": {
+  "lects": 188,
+  "sentences": 6369,
+  "identical": 6369
+ }
+}

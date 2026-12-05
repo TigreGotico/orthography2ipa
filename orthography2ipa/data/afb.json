@@ -230,6 +230,31 @@
   },
   "allophone_rules": [
     {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
+    },
+    {
       "id": "GULF_K_AFFRICATION",
       "phonemes": [
         "k"
@@ -254,7 +279,7 @@
       "notes": "Velar affrication of /ɡ/ (< Old Arabic *q, realised [ɡ] in Bedouin/sedentary Gulf) → [dʒ] adjacent to a high front vowel /i, iː/. Alshammari 2026 abstract (p.1333) and p.1335: 'the affrication of /g/ to [dz] coincides with what has been reported in other Arabic dialects, where the conditioning environment is strictly limited to high front vowels', and /ɡ/ 'requires a higher degree of vocalic frontness and height to undergo affrication, compared to its voiceless counterpart /k/'. Matar (1969), as reported there, finds Kuwaiti /ɡ/ → [dʒ] adjacent to front vowels, including the emphatic context ðˤiːg → ðˤiːdʒ 'tightness'. LIMITATIONS: Matar's non-adjacent trigger (a front vowel across an intervening /r, l/, e.g. qariːb → dʒiriːb) and emphatic/OCP effects are not modelled — only the adjacent following high-front-vowel case."
     }
   ],
-  "parent": "ar-x-peninsul",
+  "inherits": "ar-x-peninsul",
   "ancestors": [
     {
       "code": "ar-x-peninsul",
@@ -378,7 +403,6 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": "gulf1241",
   "iso639_3": "afb",
   "location": {
     "latitude": 30.17,
@@ -503,7 +527,7 @@
       "transform": null,
       "right_transform": "",
       "obligatory": true,
-      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched."
+      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched. UNSOURCED: no consulted source states this elision for Gulf Arabic. Holes (1990) and Qafisheh (1977) have no open copy, and Qafisheh (1970: 20-21) gives only the base form 'al- and i after a consonant (#2803)."
     }
   ],
   "audit": {

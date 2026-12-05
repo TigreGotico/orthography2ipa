@@ -145,3 +145,73 @@ def test_it_declares_table_2_diphthongs():
             assert set(d) <= {"i", "u", "ì", "ù"}, d
     for code in CHILDREN:
         assert get(code).stress.diphthongs == rules.diphthongs
+
+
+def _nuclei(ipa: str) -> int:
+    s = unicodedata.normalize("NFD", ipa)
+    return sum(1 for i, c in enumerate(s)
+               if c in _VOWELS and s[i + 1:i + 2] != _NON_SYLLABIC)
+
+
+# A stressed high vowel beside another vowel is a nucleus of its own:
+# "stress is a reliable criterion to distinguish between hiatus and
+# diphthong (cf. Laura [ˈlau̯ra] ... vs. paura [paˈuːra] ...)" and
+# "il mio/tuo libro [il ˈmiːo/ˈtuːo ˈliːbro]" (p. 139). Luigi is lu-I-gi.
+STRESSED_HIGH_HIATUS = [
+    ("paura", "paˈuːra"),
+    ("mio", "ˈmiːo"),
+    ("tuo", "ˈtuːo"),
+    ("Luigi", "luˈiːdʒi"),
+    ("via", "ˈviːa"),
+    ("zio", "ˈtsiːo"),
+]
+
+# An unstressed high vowel beside another vowel stays a glide (p. 139:
+# fiore [ˈfjoːre], pieno [ˈpjɛːno], Laura [ˈlau̯ra], auto [ˈau̯to]).
+UNSTRESSED_GLIDE = [
+    ("fiore", "ˈfjoːre"),
+    ("pieno", "ˈpjɛːno"),
+    ("Laura", "ˈlau̯ra"),
+    ("auto", "ˈau̯to"),
+    ("piano", "ˈpjaːno"),
+    ("buono", "ˈbwɔːno"),
+    ("aiuto", "aˈjuːto"),
+    ("causa", "ˈkau̯za"),
+    ("Europa", "eu̯ˈrɔːpa"),
+    ("studio", "ˈstuːdjo"),
+]
+
+
+@pytest.mark.parametrize("lang", ["it-IT"] + CHILDREN)
+@pytest.mark.parametrize("word,expected", STRESSED_HIGH_HIATUS)
+def test_it_stressed_high_vowel_is_a_nucleus(lang, word, expected):
+    got = _ipa(lang, word)
+    assert (_nuclei(got), _nuclei_before_mark(got)) == \
+        (_nuclei(expected), _nuclei_before_mark(expected)), got
+
+
+@pytest.mark.parametrize("word,expected", UNSTRESSED_GLIDE)
+def test_it_unstressed_high_vowel_stays_a_glide(word, expected):
+    got = _ipa("it-IT", word)
+    assert (_nuclei(got), _nuclei_before_mark(got)) == \
+        (_nuclei(expected), _nuclei_before_mark(expected)), got
+
+
+# The passato remoto ending of a closing diphthong carries the stress:
+# Fornaciari (1882, p. 11) "nel passato remoto dell'indicativo in -éi,
+# -ésti ... P. es. potéi", and p. 19, §23, "andái"; Bertinetto & Loporcaro
+# (2005, p. 139) "potei [poˈtei̯]".
+FINAL_CLOSING_DIPHTHONG = [
+    ("potei", "poˈtei̯"),
+    ("andai", "anˈdai̯"),
+    ("temei", "teˈmei̯"),
+    ("parlai", "parˈlai̯"),
+]
+
+
+@pytest.mark.parametrize("lang", ["it-IT"] + CHILDREN)
+@pytest.mark.parametrize("word,expected", FINAL_CLOSING_DIPHTHONG)
+def test_it_final_closing_diphthong_is_stressed(lang, word, expected):
+    got = _ipa(lang, word)
+    assert (_nuclei(got), _nuclei_before_mark(got)) == \
+        (_nuclei(expected), _nuclei_before_mark(expected)), got

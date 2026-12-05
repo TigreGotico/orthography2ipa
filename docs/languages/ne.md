@@ -1,7 +1,15 @@
 # Nepali (`ne`)
 
+<!-- agent-hint
+covers: what the `ne` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ne.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/sa.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 6 sources and has 1 scored dataset.
+Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 10 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Standard (eastern) Nepali, the variety of the national media.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1971 to 2009. [Sources](#sources) lists them. The spec file writes all 62 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1931 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 65 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/ne.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -43,14 +51,18 @@ No spec names `ne` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 1 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 10 works. 5 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
 
-1. <a id="src-khatiwada2009"></a>Khatiwada, R. (2009). *Nepali (Illustrations of the IPA)*. Journal of the International Phonetic Association 39(3). Cited: 373-380. [doi.org](https://doi.org/10.1017/S0025100309990181)
-2. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
-3. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
-4. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
-5. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
-6. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
+1. <a id="src-turner1931"></a>Turner, R. L. (1931). *A Comparative and Etymological Dictionary of the Nepali Language*. Kegan Paul, Trench, Trubner. Cited: xvii, 18, 189, 203, 208, 273. [dsal.uchicago.edu](https://dsal.uchicago.edu/dictionaries/turner/)
+2. <a id="src-khatiwada2009"></a>Khatiwada, R. (2009). *Nepali (Illustrations of the IPA)*. Journal of the International Phonetic Association 39(3). Cited: 373-380. [doi.org](https://doi.org/10.1017/S0025100309990181)
+3. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
+4. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
+5. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
+6. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
+7. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
+8. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
+9. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
+10. <a id="src-wikipedia_devanagari"></a>Wikipedia contributors (2024). *Devanagari*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Devanagari)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -60,13 +72,13 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1191 | yes |
+| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `ne` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2052 | 0.1153 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 85 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 52 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Alveolar | Retroflex | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -76,17 +88,17 @@ The spec can emit 85 segments. They come from the letter table, the positional r
 | Trill |  | r |  |  |  |  |
 | Tap |  | ɾ | ɽ ɽ̃ |  |  |  |
 | Fricative | ɸ β | s |  |  | x ɣ | h ɦ |
-| Approximant |  |  |  | j |  |  |
+| Approximant |  |  |  | j j̃ |  |  |
 | Lateral approximant |  | l |  |  |  |  |
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
-| Close | i | u |
-| Close-mid | e | o |
-| Open-mid |  | ʌ |
+| Close | i ĩ | u ũ |
+| Close-mid | e ẽ | o õ |
+| Open-mid |  | ʌ ʌ̃ |
 | Open | ä |  |
 
-Sequences that the spec writes as one unit: [bʌ] [bʱ] [bʱʌ] [dzʌ] [dzʱ] [dzʱʌ] [d̪ʌ] [d̪ʱ] [d̪ʱʌ] [jʌ] [ktsʰ] [ktsʰʌ] [kʌ] [kʰʌ] [lʌ] [mʌ] [nʌ] [pʌ] [pʰʌ] [ri] [rʌ] [sʌ] [tsʌ] [tsʰʌ] [t̪ʌ] [t̪ʰʌ] [w] [wʌ] [ŋʌ] [ɖʌ] [ɖʱ] [ɖʱʌ] [ɡj] [ɡjʌ] [ɡʌ] [ɡʱ] [ɡʱʌ] [ɦʌ] [ɳʌ] [ɽʌ], and 7 more.
+Sequences that the spec writes as one unit: [bʱ] [dzʱ] [d̪ʱ] [w] [w̃] [ɖʱ] [ɡʱ] [ɽʱ].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -134,6 +146,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨द⟩ | [d̪] |  |
 | ⟨ध⟩ | [d̪ʱ] |  |
 | ⟨न⟩ | [n] |  |
+| ⟨ऩ⟩ | [n] |  |
 | ⟨प⟩ | [p] |  |
 | ⟨फ⟩ | [pʰ] |  |
 | ⟨ब⟩ | [b] |  |
@@ -141,7 +154,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨म⟩ | [m] |  |
 | ⟨य⟩ | [j] |  |
 | ⟨र⟩ | [r] |  |
+| ⟨ऱ⟩ | [r] |  |
 | ⟨ल⟩ | [l] |  |
+| ⟨ऴ⟩ | [l] |  |
 | ⟨व⟩ | [w] |  |
 | ⟨श⟩ | [s] |  |
 | ⟨ष⟩ | [s] |  |
@@ -165,7 +180,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 71 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 79 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -206,6 +221,10 @@ The spec applies 71 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_KEEP_ɽʱ` | /ɽʱʌ/ → [ɽʱʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ʈ` | /ʈʌ/ → [ʈʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ʈʰ` | /ʈʰʌ/ → [ʈʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
+| `NE_VERB_FINAL_tsʰ` | /tsʰʌ/ → [tsʰʌ], word-finally | ⟨हुनेछ⟩ [ɦunetsʰʌ] | [Turner 1931](#src-turner1931) |
+| `NE_VERB_FINAL_NEG_n` | /nʌ/ → [nʌ], word-finally, after ⟨ै⟩ | ⟨हुँदैन⟩ [ɦũd̪ʌinʌ] | [Turner 1931](#src-turner1931) |
+| `NE_LEX_FINAL_b` | /bʌ/ → [bʌ], word-finally, in 2 listed words | - | [Turner 1931](#src-turner1931) |
+| `NE_LEX_FINAL_r` | /rʌ/ → [rʌ], word-finally, in 1 listed words | - | [Turner 1931](#src-turner1931) |
 | `NE_SCHWA_FINAL_b` | /bʌ/ → [b], not word-initially, word-finally | ⟨stays⟩ [kinʌbʱʌne] | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_FINAL_bʱ` | /bʱʌ/ → [bʱ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_dz` | /dzʌ/ → [dz], not word-initially, word-finally | - | - |
@@ -240,6 +259,10 @@ The spec applies 71 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_FINAL_ɽʱ` | /ɽʱʌ/ → [ɽʱ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_ʈ` | /ʈʌ/ → [ʈ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_ʈʰ` | /ʈʰʌ/ → [ʈʰ], not word-initially, word-finally | - | - |
+| `NE_FLAP_ɖ` | /ɖ/ → [ɽ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | [Khatiwada 2009](#src-khatiwada2009) |
+| `NE_FLAP_ɖʌ` | /ɖʌ/ → [ɽʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
+| `NE_FLAP_ɖʱ` | /ɖʱ/ → [ɽʱ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | - |
+| `NE_FLAP_ɖʱʌ` | /ɖʱʌ/ → [ɽʱʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

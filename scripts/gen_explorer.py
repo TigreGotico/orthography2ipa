@@ -15,6 +15,8 @@ Usage::
 """
 from __future__ import annotations
 
+from linguatag import catalog_ids
+
 import dataclasses
 import json
 import os
@@ -105,9 +107,9 @@ def _spec_to_dict(spec, bench_by_lang):
         "script": spec.script,
         "script_type": spec.script_type.value if spec.script_type else None,
         "quality": spec.quality.value if spec.quality else None,
-        "parent": spec.parent,
+        "parent": spec.inherits,
         "ancestors": ancestors,
-        "glottolog_code": spec.glottolog_code,
+        "glottolog_code": catalog_ids(spec.code).get("glottolog_code"),
         "iso639_3": spec.iso639_3,
         "graphemes": dict(sorted((spec.graphemes or {}).items())),
         "allophones": dict(sorted((spec.allophones or {}).items())),
@@ -127,7 +129,7 @@ def build_data():
     bench_by_lang = _load_benchmarks()
     # Clade nodes are included: they are the backbone of the ancestry tree
     # the explorer renders, and the source of every language's family path.
-    codes = sorted(o2i.available_codes(include_clades=True))
+    codes = sorted(o2i.available_codes(include_clades=True, include_stubs=True))
     languages = {}
     for code in codes:
         spec = o2i.get(code)

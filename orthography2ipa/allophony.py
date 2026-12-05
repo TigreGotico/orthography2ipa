@@ -1,43 +1,23 @@
-"""allophony — the post-lexical allophone rule layer (Workstream B8).
-
-The engine models the PRE-lexical map (orthography → phoneme) richly:
-``positional_graphemes``, the vowel-class positions and per-candidate
-weights all condition which phoneme a grapheme selects. The POST-lexical
-map (phoneme → surface allophone) is what this module makes *live*.
+"""allophony — the post-lexical allophone rule layer.
 
 A spec declares an ordered list of :class:`~orthography2ipa.types.AllophoneRule`
-objects — declarative, pure-data ``phoneme → surface`` rewrites keyed on
-phonological context (syllable position, stress, word position, and
-neighbouring grapheme/phoneme class). :func:`compile_allophone_rescorer`
-compiles that list into an :class:`AllophoneRescorer`, a
-:class:`~orthography2ipa.rescorer.LatticeRescorer` (the Workstream B4
-seam). Because it *is* a rescorer, it runs at exactly the right pipeline
-position — after positional/weight phoneme selection, composed after any
-user rescorer, and before beam path selection (hence before stress-mark
-insertion and cross-word sandhi, which act on the whole utterance). This
-is the "second stage" of the lattice: phoneme lattice → allophone lattice.
+objects, which are pure-data ``phoneme → surface`` rewrites keyed on phonological
+context. :func:`compile_allophone_rescorer` compiles them into an
+:class:`AllophoneRescorer`, a :class:`~orthography2ipa.rescorer.LatticeRescorer`
+that runs after phoneme selection, after any user rescorer and before beam path
+selection, so before the stress mark and cross-word sandhi.
 
-Realisation, not search-space inflation
-----------------------------------------
-Unlike ``expand_allophones`` (which enumerates *every* variant of
-``spec.allophones`` into the beam at a flat ``+0.5`` cost — useful for
-"give me all surface variants", useless for picking the correct one), an
-allophone rule is a **deterministic rewrite**: it replaces a slot's chosen
-phoneme with its single context-correct surface form at the *same* beam
-cost, so the winner changes but the search space does not grow.
-
-Stress availability
--------------------
-Stress- and syllable-conditioned rules need the engine's stress context.
-On the standalone tokenizer path (:meth:`PhonetokTokenizer.ipa_beam`) that
-context is ``None``, so a ``stress=…`` rule simply does not fire there —
-identical to how the stress-conditioned positional rules behave. Word
-position and neighbour conditions work on both paths.
+A rule is a deterministic rewrite at the same beam cost, so it changes the winner
+and does not grow the search space. ``expand_allophones`` differs: it adds every
+variant at a flat ``+0.5`` cost. A ``stress`` rule needs the engine's stress
+context and does not fire on the standalone tokenizer path. See
+``docs/engine/allophony.md``.
 """
 from __future__ import annotations
 
 import unicodedata
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import AbstractSet, List, Optional, Sequence, Tuple
 
 from orthography2ipa.phonetok import Candidate, GraphemeContext, SegmentSlot, _is_a_mark
@@ -94,16 +74,28 @@ def _match_atom(ipa: str, start: int, atoms: Sequence[str]) -> Optional[str]:
     modifier — ``k`` must not steal the base of ``k͈`` (tense) or ``kʰ``
     (aspirated), which are different phonemes.
     """
+    node = _atom_trie(tuple(atoms))
     longest = None
-    for atom in atoms:
-        end = start + len(atom)
-        if not ipa.startswith(atom, start):
-            continue
-        if end < len(ipa) and _is_modifier(ipa[end]):
-            continue
-        if longest is None or len(atom) > len(longest):
-            longest = atom
+    n = len(ipa)
+    for end in range(start, n):
+        node = node.get(ipa[end])
+        if node is None:
+            break
+        if "" in node and not (end + 1 < n and _is_modifier(ipa[end + 1])):
+            longest = node[""]
     return longest
+
+
+@lru_cache(maxsize=256)
+def _atom_trie(atoms: Tuple[str, ...]) -> dict:
+    root: dict = {}
+    for atom in atoms:
+        if atom:
+            node = root
+            for c in atom:
+                node = node.setdefault(c, {})
+            node[""] = atom
+    return root
 
 
 @dataclass(frozen=True)
@@ -175,19 +167,12 @@ _NASALS = frozenset("mnɲŋɳɴ")
 def _begins_consonant_cluster(gctx: GraphemeContext, step: int) -> bool:
     """Whether *gctx* starts a consonant cluster, reading in *step* direction.
 
-    A cluster is two or more consonant segments in a row, counted away from
-    the anchor (``step`` is ``+1`` for a following neighbour, ``-1`` for a
-    preceding one). Three ways to qualify, all decided phonemically:
-
-    * the neighbour realises a long/geminate consonant (``tː``) — moraic on
-      its own;
-    * the neighbour is a single grapheme spelling several consonants (⟨x⟩
-      → /ks/);
-    * the grapheme beyond it is also a consonant (⟨s⟩⟨t⟩).
-
-    This is what closed-syllable shortening and complementary quantity need
-    (Riad 2014; Kristoffersen 2000; Basbøll 2005), and it is stated over
-    phonological classes only — no language, script or code is consulted.
+    A cluster is two or more consonant segments in a row, counted away from the anchor
+    (``step`` is ``+1`` for a following neighbour and ``-1`` for a preceding one), decided
+    phonemically: the neighbour realises a long consonant (``tː``), or it is one grapheme
+    that spells several consonants (⟨x⟩ /ks/), or the grapheme beyond it is also a
+    consonant. Closed-syllable shortening and complementary quantity need it (Riad 2014;
+    Kristoffersen 2000; Basbøll 2005). No language, script or code is consulted.
     """
     if not gctx.is_consonant:
         return False
@@ -363,25 +348,16 @@ class AllophoneRescorer(LatticeRescorer):
         return new if new is not None else slot.candidates
 
     def _neighbor_mutation(self, context: RescoreContext) -> Optional[str]:
-        """The IPA feature (e.g. ``"ʲ"``) THIS slot gains from an adjacent
-        marker grapheme that deletes itself while mutating its neighbour —
-        the ``mutates_neighbor`` / ``mutates_neighbor_side`` rule pair (see
-        :class:`~orthography2ipa.types.AllophoneRule`).
+        """The IPA feature (e.g. ``"ʲ"``) that THIS slot gains from an adjacent marker grapheme
+        that deletes itself while mutating its neighbour (``mutates_neighbor`` and
+        ``mutates_neighbor_side``, see :class:`~orthography2ipa.types.AllophoneRule`).
 
-        Evaluated from the AFFECTED slot's own ``rescore()`` call by
-        re-running the *marker's* rule-matching logic against a
-        reconstruction of the marker's own context. This is safe and
-        order-independent: every rescorer sees pre-pass slot state (the
-        module docstring, "Neighbour lookups read the original slots"), so
-        it does not matter whether this slot or the marker's slot is
-        processed first — both read the same unmutated ``context.slots``.
-
-        Stress is approximated from THIS slot's own stress context (not the
-        marker's), since a per-grapheme stress array is not available at
-        this layer — an acceptable approximation for an adjacent grapheme,
-        almost always in the same syllable, and irrelevant to the motivating
-        Goidelic/Slavic marker-grapheme cases, none of which condition on
-        stress.
+        It runs from the affected slot's own ``rescore()`` call, and re-runs the marker's
+        rule matching against a reconstruction of the marker's context. That is
+        order-independent, because every rescorer reads the pre-pass ``context.slots``.
+        Stress comes from this slot's own stress context and not the marker's, because no
+        per-grapheme stress array exists at this layer. That is acceptable for an adjacent
+        grapheme, and no marker-grapheme case conditions on stress.
         """
         for step, wanted_side in ((1, "preceding"), (-1, "following")):
             j = context.index + step
@@ -414,24 +390,14 @@ class AllophoneRescorer(LatticeRescorer):
     ) -> Optional[int]:
         """Which side this slot's written-geminate twin lies on, or ``None``.
 
-        ``+1`` when the twin follows (this slot is the first half of the
-        doubled unit), ``-1`` when it precedes.
-
-        A geminate is a single long consonant that the input spells — and the
-        tokenizer's shadda expansion realises — as two identical, contiguous,
-        same-grapheme slots. The twin is an immediately adjacent slot whose
-        source grapheme is the same (case-insensitively), whose span abuts this
-        slot's, and whose pre-rescorer top candidate is the same consonant
-        *ipa*. Read from the slot layer, so the comparison is on underlying
-        phonemes, before any rewrite.
-
-        The doubled phoneme must be a **bare consonant** — no vowel in it. A
-        true written geminate is a doubled consonant with no vowel between its
-        halves (Arabic shadda expansion gives two bare ⟨ق⟩ /ɡ/ slots). Two
-        adjacent identical CV units of an abugida (Tamil ⟨கக⟩ = /kaka/, each
-        slot carrying its inherent /a/) are two syllables, not a geminate, and
-        must not be swept up — so a slot whose phoneme contains a vowel is
-        never a geminate half.
+        ``+1`` when the twin follows (this slot is the first half) and ``-1`` when it
+        precedes. A written geminate is a single long consonant that the input spells (and the
+        shadda expansion realises) as two identical, contiguous, same-grapheme slots. The twin
+        is an adjacent slot with the same source grapheme (case-insensitively), a span that
+        abuts this slot's, and the same pre-rescorer top candidate. The comparison is on
+        underlying phonemes, before any rewrite. The doubled phoneme must be a bare consonant:
+        two adjacent identical CV units of an abugida (Tamil ⟨கக⟩ /kaka/) are two syllables, so
+        a slot whose phoneme contains a vowel is never a geminate half.
         """
         if not self._doubling_is_geminate:
             return None
@@ -519,7 +485,7 @@ class AllophoneRescorer(LatticeRescorer):
     def _holds_vowel(self, gctx: GraphemeContext) -> bool:
         """Whether a reading of *gctx* holds a vowel: a value of its grapheme
         table entry, or a positional value. The test is the one the stress
-        mark uses to find an inserted nucleus (``G2P._fold_inserted_nuclei``).
+        mark uses to find an inserted nucleus (``Interpreter._fold_inserted_nuclei``).
         """
         return any(is_ipa_vowel(c) for reading in gctx.ipa for c in reading) \
             or gctx.grapheme in self._positional_vowel_graphemes
@@ -643,7 +609,7 @@ class AllophoneRescorer(LatticeRescorer):
             if nxt is not None and nxt.grapheme and \
                     nxt.grapheme.lower() in rule.followed_by_grapheme_not:
                 return False
-        if rule.preceded_by_phoneme_2 or rule.followed_by_phoneme_2:
+        if rule.preceded_by_phoneme_2 or rule.followed_by_phoneme_2 or rule.followed_by_phoneme_3:
             # The grapheme TWO away, by its first IPA candidate. Read from the
             # grapheme layer (not the slot), so it is the underlying phoneme —
             # which is the point: ⟨с⟩ of ⟨гости⟩ palatalises because the ⟨т⟩
@@ -661,6 +627,10 @@ class AllophoneRescorer(LatticeRescorer):
             if rule.followed_by_phoneme_2:
                 n2 = _phoneme_at(2)
                 if n2 is None or n2 not in rule.followed_by_phoneme_2:
+                    return False
+            if rule.followed_by_phoneme_3:
+                n3 = _phoneme_at(3)
+                if n3 is None or n3 not in rule.followed_by_phoneme_3:
                     return False
         if rule.preceded_by_2 is not None:
             if not _neighbor_is(rule.preceded_by_2, ctx.grapheme.at(-2), -1):
@@ -863,6 +833,7 @@ def _rule_atoms(rules: Sequence[AllophoneRule]) -> Tuple[str, ...]:
         atoms.update(rule.followed_by_phoneme or ())
         atoms.update(rule.preceded_by_phoneme_2 or ())
         atoms.update(rule.followed_by_phoneme_2 or ())
+        atoms.update(rule.followed_by_phoneme_3 or ())
         atoms.update(rule.preceded_by_surface_phoneme_2 or ())
         if rule.surface:
             atoms.add(rule.surface)

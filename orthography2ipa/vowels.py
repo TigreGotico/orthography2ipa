@@ -1,75 +1,22 @@
 """vowels — single shared owner of vowel-character classification.
 
-Three modules (``g2p``, ``phonetok``, ``stress``) previously each defined
-their own "is this character a vowel" set, and those sets had already
-drifted apart: a word could syllabify correctly using one module's
-(broader) vowel set while failing positional grapheme conditioning under
-another module's (narrower) set. This module consolidates all of that
-into two predicates, kept separate because they answer genuinely
-different questions:
+:func:`is_orthographic_vowel` (a written vowel letter) and :func:`is_ipa_vowel`
+(an IPA vocoid) answer different questions, so a character such as ``ø`` may
+satisfy both. Callers match on the lowercased character.
 
-- :func:`is_orthographic_vowel` — is *ch* a written vowel letter
-  (Latin, including accented/diacritic forms, or Greek)?
-- :func:`is_ipa_vowel` — is *ch* an IPA vowel symbol (vocoid)?
-
-Both sets are the union of everything the three previous call sites
-recognised; no character any of them classified as a vowel was dropped.
-Some characters legitimately belong to both sets (e.g. ``ø``/``œ``/``æ``
-are both Scandinavian orthographic letters and IPA symbols) — that
-overlap is real, not a modelling mistake, so both predicates may return
-``True`` for the same character.
-
-Callers should always match on the lowercased character; both sets are
-defined in terms of lowercase codepoints only (matching every original
-call site, which lowercased before comparing).
-
-Front/back classification
-──────────────────────────
-:func:`is_front_vowel` / :func:`is_back_vowel` split the Latin
-orthographic vowels into the two articulatory classes that condition the
-most common context-sensitive rule cross-linguistically: Romance c/g
-softening (soft before front vowels, hard before back vowels). The split
-is orthographic, not strictly phonetic — it answers "which vowel *letter*
-class does this written character belong to" so specs can write a single
-``BEFORE_FRONT_VOWEL`` rule instead of enumerating ``BEFORE_E`` +
-``BEFORE_I`` + every accented ⟨e⟩/⟨i⟩ variant.
-
-Classification rule (not a hand-list):
-
-The base letters ``e i y`` are **front** and ``a o u`` are **back**. A
-character carrying diacritics is NFD-decomposed to its base letter and
-classified by that base **only when every combining mark preserves the
-front/back axis** — acute, grave, circumflex, caron, macron, breve,
-ogonek, dot-above/below and tilde all preserve it, so ``é è ê ě ē ę ĕ``
-are front and ``á à â ã ā ą ā`` are back with no per-form listing. This is
-why the "``e/i/y`` plus accented forms" claim holds for caron/macron/
-ogonek/breve/dotless variants (``ě ī į ŭ ı``), not only acute/grave/
-circumflex.
-
-Marks that CHANGE the axis are never stripped and are handled explicitly:
-
-- **Diaeresis / umlaut** (U+0308) fronts a back vowel: ``ä ö ü`` (and the
-  already-front ``ë ï ÿ``) are **front**.
-- **Dotless ``ı``** does not decompose to a base ⟨i⟩; it is classed
-  **front** (patterns with ⟨i⟩ — Italian/French ⟨cy⟩ softens like ⟨ci⟩,
-  and dotless i behaves the same).
-- **Non-decomposing** ``ø œ æ`` are classed **front** (front / front
-  rounded).
-- **Ring** ``å`` (U+030A) genuinely straddles the axis — Scandinavian ⟨å⟩
-  ≈ /ɔ o/ is back-leaning yet spelled from ⟨a⟩ — so it is left out of
-  **both** classes rather than forced into one.
-
-Characters neither rule reaches (e.g. Greek and other non-Latin vowels)
-return ``False`` from both predicates; front/back softening is not a rule
-those scripts use. The two classes are intentionally disjoint — no
-character is both front and back.
+:func:`is_front_vowel` and :func:`is_back_vowel` classify a letter by its base
+after NFD decomposition (``e i y`` front, ``a o u`` back), when every
+diacritic preserves the axis. A diaeresis fronts a back vowel, dotless ``ı``
+and ``ø œ æ`` are front, and ``å`` is in neither class. Other scripts return
+``False`` from both, and no character is both. See
+``orthography2ipa/data/SCHEMA.md`` (positional graphemes).
 """
 from __future__ import annotations
 
 from typing import Optional
 import unicodedata
 
-from orthography2ipa.feats import is_vowel_phone
+from phonematcher import is_vowel_phone
 
 __all__ = [
     "IPA_VOWEL_SYMBOLS",
@@ -121,7 +68,7 @@ __all__ = [
 LATIN_VOWEL_LETTERS = frozenset("aeiou")
 
 _ORTHOGRAPHIC_VOWELS = LATIN_VOWEL_LETTERS | frozenset(
-    # Latin accented forms (formerly g2p._VOWEL_CHARS / stress._VOWELS)
+    # Latin accented forms
     "áéíóúàèìòùâêîôûãõäëïöüåæø"
     # Precomposed nasal vowels: ã and õ arrived with the accented forms
     # above; ẽ (U+1EBD), ĩ (U+0129) and ũ (U+0169) complete the set so the
@@ -129,10 +76,9 @@ _ORTHOGRAPHIC_VOWELS = LATIN_VOWEL_LETTERS | frozenset(
     # downstream). Their front/back axis is handled by _vowel_axis, where
     # the combining tilde is axis-preserving (ẽ ĩ front; ũ back).
     "ẽĩũ"
-    # Extended Latin diacritics (formerly stress._VOWELS only)
+    # Extended Latin diacritics
     "ąęėįųūīāēőűýěůŏŭıå"
     # Greek vowels: monotonic + accented + dialytika-tonos
-    # (formerly stress._VOWELS only)
     "αεηιουωάέήίόύώΐΰ"
     # Arabic short-vowel diacritics (harakat) and their nunation forms,
     # plus the superscript (dagger) alif. These combining marks ARE the
@@ -207,12 +153,11 @@ SEMIVOWEL_CONTEXTUAL = "contextual"
 
 _IPA_VOWELS = frozenset(
     "aeiou"
-    # Core IPA vowel symbols (formerly phonetok._vowels)
+    # Core IPA vowel symbols
     "ɛɔəɨʉɯæɐʌɒœøɪʏʊɤɵɞɑ"
-    # Additional IPA vowel symbols (formerly stress._VOWELS only)
+    # Additional IPA vowel symbols
     "ɘɚɜɝɶy"
     # Precomposed nasal vowels used as IPA transcription output
-    # (formerly stress._VOWELS only)
     "ãẽĩõũ"
     # Combining diacritics stress._VOWELS treated as part of a vowel
     # nucleus: combining tilde (nasalization) and combining inverted
@@ -345,30 +290,19 @@ def _vowel_axis(ch: str):
 
 
 def is_orthographic_vowel(ch: str) -> bool:
-    """Return True if *ch* is a written (Latin or Greek) vowel letter.
+    """Return True if *ch* is a written (Latin or Greek) vowel letter, case-insensitively.
 
-    Comparison is case-insensitive: *ch* is lowercased before the
-    lookup, so callers do not need to lowercase it themselves.
+    A vowel letter with a diacritic is the same vowel letter (⟨ư⟩ is ⟨u⟩ with a horn,
+    ⟨ế⟩ is ⟨e⟩ under a circumflex and a tone mark). The table cannot list every
+    precomposed form (Vietnamese writes sixty-seven), so a character outside it is
+    decomposed and its base retried, as :func:`is_ipa_vowel` does. The retry runs on
+    any base that the table names, in any script (Cyrillic ⟨ӧ⟩, Greek ⟨ᾱ⟩). That matters
+    for Cyrillic and Greek, whose letters :func:`grapheme_is_vowel` treats as a closed
+    inventory, where a missed vowel letter is called a consonant.
 
-    A Latin vowel letter carrying a diacritic is the same vowel letter:
-    ⟨ư⟩ (U+01B0) is ⟨u⟩ with a horn and ⟨ế⟩ (U+1EBF) is ⟨e⟩ under a
-    circumflex and a tone mark. The membership table cannot enumerate
-    every precomposed form — Vietnamese alone writes sixty-seven of them —
-    so a character outside it is canonically decomposed and its base
-    retried, the same fallback :func:`is_ipa_vowel` already applies.
-
-    The retry runs on any base the table already names, in any script, so
-    Cyrillic ⟨ӧ⟩ (⟨о⟩ under a diaeresis) and Greek ⟨ᾱ⟩ (⟨α⟩ under a macron)
-    resolve by the same rule that resolves ⟨ế⟩. This matters most for
-    Cyrillic and Greek, whose letters :func:`grapheme_is_vowel` treats as a
-    closed inventory: a vowel letter the table misses there is not left
-    undecided but positively called a consonant, and the spec's own IPA is
-    never consulted.
-
-    Two guards keep the retry honest. Every mark stripped must be a combining
-    mark, so a letter is only ever reduced to its own base. And the glides
-    ⟨й⟩ and ⟨ў⟩, which decompose to ⟨и⟩ and ⟨у⟩ under a breve but write /j/
-    and /w/, are refused outright.
+    Two guards keep the retry honest. Every mark stripped must be a combining mark, and
+    the glides ⟨й⟩ and ⟨ў⟩, which decompose to ⟨и⟩ and ⟨у⟩ but write /j/ and /w/, are
+    refused.
     """
     if not ch:
         return False
@@ -407,29 +341,18 @@ def semivowel_role(letter: str, graphemes,
                    conditioned: bool = False) -> Optional[str]:
     """How a :data:`SEMIVOWEL_LETTERS` letter takes part in syllables of a spec.
 
-    *graphemes* is the spec's flat grapheme table, and *conditioned* tells
-    whether the spec's positional rules choose among the letter's readings.
-    The answer comes from what the spec says the letter writes:
+    *graphemes* is the flat grapheme table, and *conditioned* tells whether the positional
+    rules choose among the letter's readings. From its entry:
 
-    - its own entry lists only vowels: :data:`SEMIVOWEL_NUCLEUS`, the letter
-      is a vowel letter (Finnish ⟨y⟩ /y/, Welsh ⟨y⟩ /ə ɨ/);
-    - its own entry lists only consonants or glides, or the letter has no
-      entry and occurs only inside multigraph entries: :data:`SEMIVOWEL_MARGIN`,
-      the letter is never a nucleus (Indonesian ⟨y⟩ /j/, Catalan ⟨ny⟩ /ɲ/);
-    - its own entry lists both, and a positional rule or a consonant first
-      reading lets the context choose: :data:`SEMIVOWEL_CONTEXTUAL`, the
-      neighbouring letters decide (Spanish ⟨y⟩ /ʝ i/ is a consonant in
-      ⟨mayo⟩, a glide in ⟨rey⟩ and the only possible nucleus in ⟨rugby⟩);
-    - its own entry lists both, a vowel first, and no positional rule:
-      :data:`SEMIVOWEL_NUCLEUS`, because the transcription writes that first
-      vowel next to another vowel too (Portuguese ⟨y⟩ /i j/);
-    - the table does not mention the letter at all: ``None``. The
-      transcription drops such a letter, so the table gives no answer, and
-      the caller keeps its letter-shape test.
+    - only vowels: :data:`SEMIVOWEL_NUCLEUS` (Finnish ⟨y⟩ /y/);
+    - only consonants or glides, or only inside multigraphs: :data:`SEMIVOWEL_MARGIN`
+      (Indonesian ⟨y⟩ /j/, Catalan ⟨ny⟩ /ɲ/);
+    - both, with a positional rule or a consonant first: :data:`SEMIVOWEL_CONTEXTUAL`
+      (Spanish ⟨y⟩ in ⟨mayo⟩, ⟨rey⟩, ⟨rugby⟩);
+    - both, a vowel first and no positional rule: :data:`SEMIVOWEL_NUCLEUS` (Portuguese ⟨y⟩);
+    - not in the table: ``None``, and the caller keeps its letter-shape test.
 
-    A reading writes a vowel when its first segment, with the combining marks
-    on it, is [+syllabic] in the feature table: /ʏ/ and /əi/ do, /i̯/ and /wa/
-    do not.
+    A reading writes a vowel when its first segment is [+syllabic] (/ʏ/, /əi/; not /i̯/, /wa/).
     """
     readings = graphemes.get(letter)
     if readings is None:
@@ -543,19 +466,11 @@ _PHARYNGEALIZATION = "ˤ"
 def is_pharyngealized_consonant(ipa: str) -> bool:
     """Return True if *ipa* denotes a pharyngealized ("emphatic") consonant.
 
-    Purely a feature test: any IPA string carrying the pharyngealization
-    diacritic ``ˤ`` (U+02E4) qualifies, regardless of which base consonant it
-    modifies or which language uses it — Arabic's ``sˤ dˤ tˤ ðˤ`` (and the
-    dialectal lateral fricative ``ɮˤ``) are the best-known instance (Watson
-    2002; Davis 1995), but the predicate itself is language-agnostic: any
-    spec that marks pharyngealized consonants with ``ˤ`` gets the class for
-    free. This is the consonant-side mirror of :func:`is_palatal_consonant`:
-    both classify the *sound* a grapheme maps to, not the script or
-    language, and both back the ``"palatal"`` / ``"emphatic"``
-    allophone-rule neighbour classes.
-
-    Only the first (base) segment plus its diacritics matter, so a phoneme
-    string carrying a further length mark still classifies correctly.
+    A feature test: any IPA string with the diacritic ``ˤ`` (U+02E4) qualifies, for any
+    base consonant and any language (Arabic ``sˤ dˤ tˤ ðˤ``, Watson 2002; Davis 1995). It
+    mirrors :func:`is_palatal_consonant`, and both back the ``"palatal"`` and
+    ``"emphatic"`` allophone-rule neighbour classes. Only the first segment with its
+    diacritics matters, so a further length mark does not change the answer.
     """
     if not ipa:
         return False
@@ -635,25 +550,16 @@ SYLLABIC_MARKS = "̩̍"
 
 
 def is_nucleus_only(ipa: str) -> bool:
-    """True if *ipa* is **nothing but** syllable nucleus.
+    """True if *ipa* is nothing but syllable nucleus.
 
-    A nucleus is a vowel or a syllabic consonant (/r̩/, /l̩/). Every segment must
-    be one — a grapheme is a written vowel only when its realisation carries no
-    consonant. Length, nasality, tone and other diacritics ride along with their
-    base (``aː``, ``ẽ``) and do not disqualify it.
-
-    Both halves of "every" matter, in both directions:
-
-    - an abugida consonant carrying a vowel (⟨क⟩ → /kə/) is NOT a vowel — were
-      the leading segment alone inspected it would pass on its vowel tail and
-      every consonant in the script would become a vowel;
-    - a multigraph realised as a whole syllable (Arabic ⟨ال⟩ → /al/) is NOT a
-      vowel either — it ends in a consonant, and treating it as one makes the
-      grapheme after it wrongly ``AFTER_VOWEL``.
-
-    The single exception is a **leading on-glide**: the iotated Cyrillic vowel
-    letters ⟨я е ё ю⟩ realise as /ja je jo ju/ and are vowel letters all the
-    same. A bare glide (⟨й⟩ → /j/, ⟨य⟩ → /j/) is not.
+    A nucleus is a vowel or a syllabic consonant (/r̩/, /l̩/), and every segment must be
+    one. Length, nasality, tone and other diacritics ride with their base (``aː``, ``ẽ``).
+    An abugida consonant with a vowel (⟨क⟩ /kə/) is not a vowel: inspecting only the
+    leading segment would make every consonant of the script a vowel. A multigraph that
+    is a whole syllable (Arabic ⟨ال⟩ /al/) is not a vowel either, because treating it as
+    one makes the next grapheme wrongly ``AFTER_VOWEL``. The one exception is a leading
+    on-glide: the iotated Cyrillic letters ⟨я е ё ю⟩ (/ja je jo ju/) are vowel letters. A
+    bare glide (⟨й⟩, ⟨य⟩ /j/) is not.
     """
     if not ipa:
         return False
@@ -747,20 +653,13 @@ def _unicode_says_vowel(ch: str) -> bool:
 def grapheme_is_vowel(grapheme: str, ipa=(), vowel_overrides=frozenset()) -> bool:
     """True if *grapheme* is an orthographic vowel, in any script.
 
-    *ipa* is the grapheme's **flat-table** candidate list (``spec.graphemes``),
-    never its positionally-resolved realisation — positional resolution asks
-    this question, so answering it from a positional result would be circular.
-
-    *vowel_overrides* is a spec's ``vowel_graphemes`` declaration: whole
-    grapheme strings (matched in full, never by first character) that the
-    spec says are vowel letters regardless of what the closed-inventory
-    letter sets say. It is checked FIRST, before the closed-inventory
-    early-out, because it exists precisely to override that answer — Hmong
-    RPA ⟨w⟩ = /ɨ/, a Latin letter the closed inventory would otherwise call
-    a consonant. Without an override, resolution order is: the Latin/Greek/
-    harakat letter sets (authoritative for the inventories they close), then
-    the spec's own IPA (nucleus-initial → vowel), then the character's
-    Unicode name. See the section comment above.
+    *ipa* is the grapheme's flat-table candidate list (``spec.graphemes``), never its
+    positionally resolved realisation, because positional resolution asks this question.
+    *vowel_overrides* is the spec's ``vowel_graphemes``: whole grapheme strings that are
+    vowel letters whatever the closed-inventory letter sets say (Hmong RPA ⟨w⟩ /ɨ/). It is
+    checked first. Without an override the order is the Latin, Greek and harakat letter
+    sets, then the spec's own IPA (nucleus-initial means vowel), then the Unicode name of
+    the character.
     """
     if not grapheme:
         return False
@@ -964,20 +863,14 @@ def is_affricate(ipa: str) -> bool:
 def sonority_class(ipa: str) -> int:
     """Sonority tier of the IPA segment *ipa* on the universal scale.
 
-    Returns one of :data:`SONORITY_STOP` … :data:`SONORITY_VOWEL`, or
-    :data:`SONORITY_UNKNOWN` when the segment is not a phone this engine
-    knows (an empty realisation, a symbol outside the feature table).
-
-    The tier is *derived*, never listed: a vocoid — or any segment carrying a
-    syllabicity mark, since /n̩/ is a nucleus — is a vowel; a sonorant that is
-    not consonantal is a glide; a nasal sonorant is a nasal; any other
-    sonorant is a liquid; an obstruent is a fricative if it is continuant and
-    a stop otherwise. That is the standard coarse sonority hierarchy (Blevins
-    1995, § 2; Vennemann, *Preference Laws for Syllable Structure*, Mouton de
-    Gruyter 1988, ch. 1, where the same ordering appears inverted as
-    Consonantal Strength). The four classes the feature table gets wrong for
-    this purpose — affricates, rhotics, glottals, prenasalized stops — are
-    named above with their citations.
+    Returns one of :data:`SONORITY_STOP` to :data:`SONORITY_VOWEL`, or
+    :data:`SONORITY_UNKNOWN` for an empty realisation or a symbol outside the feature
+    table. The tier is derived: a vocoid or a segment with a syllabicity mark is a vowel,
+    a sonorant that is not consonantal is a glide, a nasal sonorant is a nasal, any other
+    sonorant is a liquid, and an obstruent is a fricative if continuant and a stop
+    otherwise (Blevins 1995, § 2; Vennemann 1988, ch. 1). The classes that the feature
+    table gets wrong for this purpose (affricates, rhotics, glottals, prenasalized stops)
+    are named above with their citations.
     """
     if not ipa:
         return SONORITY_UNKNOWN
@@ -993,7 +886,7 @@ def _sonority(ipa: str) -> int:
     seg = _normalize_segment(ipa)
     if not seg:
         return SONORITY_UNKNOWN
-    if seg[:2] in _AFFRICATE_SEQUENCES:
+    if "".join(c for c in seg if not unicodedata.combining(c))[:2] in _AFFRICATE_SEQUENCES:
         return SONORITY_STOP
     head = seg[0]
     if head in _RHOTICS:

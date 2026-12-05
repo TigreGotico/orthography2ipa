@@ -44,7 +44,7 @@ class TestRegistry:
         assert {"Indo-European", "Romance"} <= set(lij.family_path)
 
     def test_in_available_codes(self):
-        assert "lij" in orthography2ipa.available_codes()
+        assert "lij" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_research_tier(self, lij):
         assert lij.quality is QualityTier.RESEARCH

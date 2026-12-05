@@ -2,7 +2,7 @@
   "code": "ca",
   "name": "Catalan",
   "script": "Latin",
-  "parent": "ca-x-medieval",
+  "inherits": "ca-x-medieval",
   "ancestors": [
     {
       "code": "ca-x-medieval",
@@ -13,6 +13,9 @@
   ],
   "graphemes_base": "ca-x-medieval",
   "graphemes": {
+    "y": [
+      "j"
+    ],
     "v": [
       "b"
     ],
@@ -31,6 +34,17 @@
   "allophones": {},
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "a": {
       "default": [
         "a"
@@ -506,9 +520,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "stan1289",
   "iso639_3": "cat",
-  "wikidata_qid": "Q7026",
   "phoible_id": "stan1289",
   "wals_code": "ctl",
   "location": {

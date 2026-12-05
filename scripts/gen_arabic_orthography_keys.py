@@ -253,12 +253,22 @@ VOWELS = {"\u064e": "a", "\u064f": "u", "\u0650": "i"}
 # grouping nodes are untouched.
 ARTICLE_VOWEL = {
     "apc-LB": "i",
+    # Cairene: /il-/ everywhere, before a sun letter and before a guttural too.
+    # Willmore (1905): "the definite article il ..., which is indeclinable";
+    # il 'arab "the Arabs", il 'arabiya, il hamdu li llah; 12 forms of il 'arab
+    # in the book and none of al 'arab. Abdel-Massih et al. (1979, vol. 3,
+    # "Definite article: form"): "In EA, the definite article is /il-/".
+    "arz-EG": "i",
 }
+# Lects whose article keeps its own vowel before a guttural onset, as the
+# ARTICLE_GUTT_ONSET comment above describes for other /il/ dialects.
+ARTICLE_NO_GUTTURAL_A = frozenset({"arz-EG"})
 # Lects that also raise the vowel of the SUN-assimilated article (اِسّوق /issuːʔ/,
 # اِدّكّان /iddukkaːn/). Beiruti and Emirati keep /a/ before a sun letter even
 # though their moon article is /il/ (النّور /annuːr/, السّوق /assuːɡ/), so only
 # lects with a fully raised article are listed.
 ARTICLE_SUN_VOWEL = {
+    "arz-EG": "i",
 }
 # Guttural/laryngeal onset letters that keep the article's low /a/.
 ARTICLE_GUTT_ONSET = {
@@ -267,7 +277,7 @@ ARTICLE_GUTT_ONSET = {
 }
 
 
-def article_keys(vowel):
+def article_keys(vowel, guttural_a=True):
     """Definite-article grapheme keys for a lect whose article vowel is *vowel*.
 
     Emits the bare article before a moon letter (\u0627\u064e\u0644/\u0627\u0644/\u0627\u0650\u0644 \u2192 /Vl/) and the
@@ -282,7 +292,7 @@ def article_keys(vowel):
         # both the bare and the suk\u016bn-bearing forms are keyed.
         for lam in (orth, orth + SUKUN):
             for g, onset in ARTICLE_GUTT_ONSET.items():
-                out[lam + g] = ["al" + onset]
+                out[lam + g] = [("a" if guttural_a else vowel) + "l" + onset]
     return out
 
 
@@ -375,10 +385,10 @@ def main():
         spec = orthography2ipa.get(code)
         chain = []
         cur = spec
-        while getattr(cur, "parent", None):
-            chain.append(cur.parent)
+        while cur.inherits:
+            chain.append(cur.inherits)
             try:
-                cur = orthography2ipa.get(cur.parent)
+                cur = orthography2ipa.get(cur.inherits)
             except Exception:
                 break
         return chain
@@ -417,7 +427,8 @@ def main():
                 if diff:
                     graphemes.update(sun_keys(diff))
             if code in ARTICLE_VOWEL:
-                graphemes.update(article_keys(ARTICLE_VOWEL[code]))
+                graphemes.update(article_keys(ARTICLE_VOWEL[code],
+                                              guttural_a=code not in ARTICLE_NO_GUTTURAL_A))
             if code in ARTICLE_SUN_VOWEL:
                 graphemes.update(
                     sun_keys(effective[code],

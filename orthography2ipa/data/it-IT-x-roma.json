@@ -3,6 +3,16 @@
   "name": "Romanesco",
   "script": "Latin",
   "graphemes_base": "it-IT",
+  "word_exceptions_base": "it-IT",
+  "word_exceptions": {
+    "anestesia": "anesteˈsia",
+    "diagnosi": "diˈaɲɲosi",
+    "dialisi": "diˈalisi",
+    "analisi": "aˈnalisi",
+    "paralisi": "paˈralisi",
+    "prognosi": "ˈprɔɲɲosi",
+    "genesi": "ˈdʒɛnesi"
+  },
   "positional_graphemes": {
     "s": {
       "default": [
@@ -166,7 +176,7 @@
       "dːz"
     ]
   },
-  "parent": "it-IT",
+  "inherits": "it-IT",
   "ancestors": [
     {
       "code": "it-IT",
@@ -228,9 +238,7 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": null,
   "iso639_3": "ita",
-  "wikidata_qid": "Q1231625",
   "location": {
     "latitude": 41.893056,
     "longitude": 12.482778,
