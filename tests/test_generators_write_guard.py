@@ -1,7 +1,7 @@
 """A generator script writes only when it is run with ``--write``.
 
 Importing the module, ``--help`` and a run with no flag must leave every file
-of the tree as it was, mtimes included.
+that git tracks or would add as it was, mtimes included.
 """
 import os
 import subprocess
@@ -25,20 +25,23 @@ SCRIPTS = [
     "gen_tibetan.py",
     "gen_vietnamese.py",
 ]
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", ".worktrees"}
 PATHS = [str(ROOT), str(ROOT / "scripts"), *filter(None, [os.environ.get("PYTHONPATH")])]
 ENV = {**os.environ, "PYTHONPATH": os.pathsep.join(PATHS)}
 
 
 def snapshot() -> dict:
-    """Map every file of the tree to its mtime and size."""
+    """Map every file that git tracks, or would add, to its mtime and size.
+
+    Ignored files are left out: other test workers write caches at the same time.
+    """
+    names = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           cwd=ROOT, capture_output=True, text=True, check=True).stdout
     files = {}
-    for base, dirs, names in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-        for name in names:
-            path = os.path.join(base, name)
-            st = os.stat(path)
-            files[path] = (st.st_mtime_ns, st.st_size)
+    for name in filter(None, names.split("\0")):
+        path = ROOT / name
+        if path.exists():
+            st = path.stat()
+            files[name] = (st.st_mtime_ns, st.st_size)
     return files
 
 
@@ -46,7 +49,9 @@ def run(*args: str) -> subprocess.CompletedProcess:
     before = snapshot()
     done = subprocess.run([sys.executable, *args], cwd=ROOT, env=ENV,
                           capture_output=True, text=True)
-    assert snapshot() == before, f"{args} changed the tree\n{done.stdout}{done.stderr}"
+    after = snapshot()
+    changed = sorted(n for n in before.keys() | after.keys() if before.get(n) != after.get(n))
+    assert not changed, f"{args} changed {changed}\n{done.stdout}{done.stderr}"
     return done
 
 
