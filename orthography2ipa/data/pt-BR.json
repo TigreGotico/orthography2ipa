@@ -2083,7 +2083,7 @@
         "transpor"
       ],
       "citation_status": "unsourced",
-      "notes": "CONTRADICTS: no saved source states that the final R of pôr, its compounds or for drops. Bertani (Análise Fonológica do Infinitivo na Fala de Porto Alegre, Revista Língua & Literatura, URI, p. 16; VARSUL Porto Alegre, 5 tokens of pôr and its derivatives) says the opposite: «Nessas ocorrências o /R/ foi mantido categoricamente no verbo 'pôr' e seus derivados». Bertani calls the question a theoretical supposition because the data are few. The Mattoso Câmara passage that Bertani quotes (pp. 6-7: pôr has no thematic vowel, pô + r) says nothing on the R drop. The rule is unchanged. Earlier note: The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
+      "notes": "CONTRADICTS: no saved source states that the final R of pôr, its compounds or for drops. Bertani (Análise Fonológica do Infinitivo na Fala de Porto Alegre, Revista Língua & Literatura, URI, https://revistas.fw.uri.br/revistalinguaeliteratura/article/download/1/2/5, p. 16; VARSUL Porto Alegre, 5 tokens of pôr and its derivatives) says the opposite: «Nessas ocorrências o /R/ foi mantido categoricamente no verbo 'pôr' e seus derivados». Bertani calls the question a theoretical supposition because the data are few. The Mattoso Câmara passage that Bertani quotes (pp. 6-7: pôr has no thematic vowel, pô + r) says nothing on the R drop. The rule is unchanged. Earlier note: The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
     },
     {
       "id": "BR_GEMINATE_P",
@@ -2814,7 +2814,7 @@
       "source_id": "galastri2011",
       "locator": "sec. 9.2.2, rule g, printed p. 25 (PDF p. 26)",
       "citation_status": "partial",
-      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI. PARTIAL: Galastri (2011, sec. 9.2.2 Ditongos nasais, rule g, printed p. 25, PDF p. 26) states: «A palavra muito foi transcrita como ['mũĩtʊ].» This is a transcription guide for the São Paulo (paulista) dialect, one word only. It does not list muita, muitos, muitas, muitíssimo or mui, and it does not describe any other dialect."
+      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI. PARTIAL: Galastri (2011, sec. 9.2.2 Ditongos nasais, rule g, printed p. 25, PDF p. 26) states: «A palavra muito foi transcrita como ['mũĩtʊ].» This is a transcription guide for the São Paulo (paulista) dialect, one word only. It does not list muita, muitos, muitas, muitíssimo or mui, and it does not describe any other dialect. The guide writes the nasal glide as [ĩ]; this spec writes it as [j̃]."
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
@@ -3087,7 +3087,7 @@
       "year": 2015,
       "title": "Redução segmental em encontros consonantais heterossilábicos no português brasileiro",
       "publisher": "Revele (Belo Horizonte) 9: 38-51",
-      "url": "https://doi.org/10.17851/2317-4242.9.38-51",
+      "url": "https://doi.org/10.17851/2317-4242.9.0.38-51",
       "pages": "44",
       "notes": "READ (PDF p. 7 = journal p. 44). States that Brazilian Portuguese admits no sequence of geminate consonants, by the Obligatory Contour Principle (BR_GEMINATE_*)."
     },
