@@ -74,7 +74,6 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `orthography_kind`          | string | no       | What kind of writing the graphemes are: `"native"` (default), `"romanization"`, `"transliteration"`. See [Orthography kind](#orthography-kind). |
 | `positional_graphemes`      | object | no       | Position-dependent grapheme mappings         |
 | `inherits`                  | string | no       | Code of the spec whose rules this spec starts from |
-| `parent`                    | string | no       | Deprecated spelling of `inherits`; a spec that sets both is refused |
 | `ancestors`                 | array  | no       | Full ancestry specification                  |
 | `notes`                     | string | no       | Free-form notes and sources                  |
 | `graphemes_base`            | string | no       | Code to inherit graphemes from               |

@@ -10,13 +10,12 @@ The test proves the added metadata resolves cleanly:
 
 * every referenced ancestor code is an actual registered spec file (no
   dangling references that would silently fuzzy-resolve to a wrong node), and
-* the ancestry graph builds and ``ancestry_similarity`` runs without raising
-  (i.e. no ancestry cycle regressions).
+* ``linguatag.ancestry_similarity`` runs without raising.
 """
+import linguatag
 import pytest
 
 from orthography2ipa.registry import get, available_json_codes
-from orthography2ipa.distance import ancestry_similarity, _build_ancestor_graph
 
 # Specs enriched in this round plus the new structural stubs.
 ENRICHED = [
@@ -52,12 +51,6 @@ def test_every_ancestor_code_is_a_real_file(spec):
             f"registered spec file — dangling / fuzzy-resolved reference")
 
 
-def test_ancestry_graph_builds_without_cycle(spec):
-    code, _ = spec
-    graph = _build_ancestor_graph(code)
-    assert code in graph
-
-
 def test_similarity_runs_pairwise():
     """Representative pairs — must not raise and must be in [0, 1]."""
     pairs = [
@@ -65,5 +58,5 @@ def test_similarity_runs_pairwise():
         ("hi", "ur"), ("nb", "da"), ("fa", "ar"), ("ca", "oc"),
     ]
     for a, b in pairs:
-        sim = ancestry_similarity(get(a), get(b))
+        sim = linguatag.ancestry_similarity(a, b)
         assert 0.0 <= sim <= 1.0

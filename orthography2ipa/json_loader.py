@@ -36,7 +36,6 @@ from orthography2ipa.types import (
     ValidCeiling,
 )
 from orthography2ipa.positional import normalize_ending_value
-from orthography2ipa.version import VERSION_MAJOR
 from orthography2ipa.weights import split_weighted_graphemes
 
 _BASE_SCALAR_FIELDS: tuple = tuple(
@@ -298,17 +297,6 @@ def load_json_spec(code: str) -> LanguageSpec:
         raw.get("graphemes", {}) or {}
     )
     raw["graphemes"] = own_graphemes_plain
-
-    if "parent" in raw:
-        if "inherits" in raw:
-            raise ValueError(f"spec '{code}' sets both 'parent' and 'inherits'; keep 'inherits'")
-        warnings.warn(
-            f"the 'parent' key of spec '{code}' is deprecated and will be removed in "
-            f"{VERSION_MAJOR + 1}.0.0; rename it to 'inherits'.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        raw["inherits"] = raw.pop("parent")
 
     parent_lang = raw.get("inherits")
     base_field_langs: Dict[str, Optional[str]] = {
