@@ -14,7 +14,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## How the dialect specs inherit from pt-PT
 
-Every spec on this page sets `parent` to `pt-PT`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `pt-PT`. So each dialect starts from the full standard. It gets the vowel reduction, the coda nasalisation, the dark coda /l/, the coda *chiado*, the external /s/-sandhi and the word lists. It also gets what `pt-PT` itself takes from its own base, `pt-PT-x-medieval`.
+Every spec on this page sets `inherits` to `pt-PT`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `pt-PT`. So each dialect starts from the full standard. It gets the vowel reduction, the coda nasalisation, the dark coda /l/, the coda *chiado*, the external /s/-sandhi and the word lists. It also gets what `pt-PT` itself takes from its own base, `pt-PT-x-medieval`.
 
 The dictionary fields `graphemes`, `allophones`, `positional_graphemes` and `word_exceptions` merge key by key (`InheritanceMode.BASE_MERGE`). An own entry replaces the `pt-PT` entry with the same key, and every other key is inherited. In `positional_graphemes` the key is the grapheme. So an own map for ⟨s⟩ replaces the whole ⟨s⟩ map of `pt-PT`. A position that the dialect leaves out of that map falls back to the grapheme table, not to the `pt-PT` value for that position.
 

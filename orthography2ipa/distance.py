@@ -10,18 +10,14 @@ to weigh sound and spelling together. Guide: ``docs/guide/distance.md``.
 """
 from __future__ import annotations
 
-import math
-
 import functools
-import warnings
 
 import linguatag
-from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Set, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Set, Tuple
 
 from orthography2ipa.feats import NUM_FEATURES, phonetic_distance, vectorize_phones
-from orthography2ipa.types import Ancestor, LanguageSpec, WeightedDistance
-from orthography2ipa.version import VERSION_MAJOR
+from orthography2ipa.types import LanguageSpec, WeightedDistance
 
 __all__ = [
     "Feature",
@@ -30,21 +26,18 @@ __all__ = [
     "InventoryDistance",
     "GraphemeDivergence",
     "PhonologicalDistance",
-    "feature_vector",
     "segment_distance",
     "inventory_distance",
     "grapheme_divergence",
     "allophone_overlap",
     "phonological_distance",
     "pairwise_distances",
-    "ancestry_similarity",
     "full_distance",
     "tone_distance",
     "orthographic_distance",
     "phoneme_coverage",
     "weighted_full_distance",
     "positional_divergence",
-    "temporal_distance",
     "WeightedDistance",
 ]
 
@@ -109,23 +102,6 @@ def _pm_vec_to_floats(vec: List) -> FeatureVector:
 # Feature lookup
 # ═══════════════════════════════════════════════════════════════════════════
 
-def feature_vector(segment: str) -> FeatureVector:
-    """Deprecated layout: return the 23-feature vector of an IPA *segment*.
-
-    From the next major release this returns the feature layout of
-    phonematcher, which ``phonematcher.vectorize_phones`` gives now.
-    """
-    warnings.warn(
-        "orthography2ipa.distance.feature_vector returns the 23-feature layout "
-        f"of a vendored table. From {VERSION_MAJOR + 1}.0.0 it returns the "
-        "feature layout of phonematcher. phonematcher.vectorize_phones and "
-        "phonematcher.FEATURES give that layout now.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return _feature_vector(segment)
-
-
 def _feature_vector(segment: str) -> FeatureVector:
     """Return the 23-feature vector of the vendored table for *segment*.
 
@@ -149,23 +125,6 @@ def _feature_vector(segment: str) -> FeatureVector:
             except (ValueError, KeyError):
                 pass
         return _NEUTRAL
-
-
-def feature_names() -> Tuple[str, ...]:
-    """Deprecated layout: return the 23 feature names, one per phone feature.
-
-    From the next major release this returns the feature names of
-    phonematcher, which ``phonematcher.FEATURES`` gives now.
-    """
-    warnings.warn(
-        "orthography2ipa.distance.feature_names returns the 23-feature layout "
-        f"of a vendored table. From {VERSION_MAJOR + 1}.0.0 it returns the "
-        "feature layout of phonematcher. phonematcher.vectorize_phones and "
-        "phonematcher.FEATURES give that layout now.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return _FEATURE_NAMES
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -505,273 +464,6 @@ def pairwise_distances(
     return matrix
 
 
-# ═══════════════════════════════════════════════════════════════════════════
-# Ancestry-weighted phylogenetic distance
-# ═══════════════════════════════════════════════════════════════════════════
-
-def _data_ancestors(spec: LanguageSpec) -> Tuple[Ancestor, ...]:
-    """Return *spec*'s ancestors with classification-only clade nodes skipped.
-
-    A clade (``Romance``, ``West Germanic``) is a step in the classification
-    chain, not a language: it has no phonology, so it contributes nothing to a
-    genealogical distance. Each clade ancestor is therefore replaced by the
-    nearest data-bearing ancestor above it (dropped when there is none), which
-    keeps ancestry weights identical to a graph with no clade nodes in it.
-    """
-    from orthography2ipa.registry import get as _get
-
-    resolved: List[Ancestor] = []
-    for ancestor in spec.get_ancestors():
-        code: Optional[str] = ancestor.code
-        seen: Set[str] = set()
-        while code and code not in seen:
-            seen.add(code)
-            try:
-                candidate = _get(code)
-            except KeyError:
-                code = None
-                break
-            if not candidate.clade:
-                break
-            code = candidate.inherits
-        if code and code != ancestor.code:
-            resolved.append(replace(ancestor, code=code))
-        elif code:
-            resolved.append(ancestor)
-    return tuple(resolved)
-
-
-def _build_ancestor_graph(
-        code: str,
-        _visited: Optional[Set[str]] = None,
-        _registry: Optional[Dict[str, List[Tuple[str, float]]]] = None,
-        _path: Optional[List[str]] = None,
-) -> Dict[str, List[Tuple[str, float]]]:
-    """Build a directed graph {code: [(ancestor_code, weight), ...]}
-    by recursively following all ancestor links.
-
-    Returns a graph covering the full ancestry of *code*.
-
-    Raises
-    ------
-    ValueError
-        If a circular ancestry reference is detected.
-    """
-    from orthography2ipa.registry import get as _get
-
-    if _visited is None:
-        _visited = set()
-    if _registry is None:
-        _registry = {}
-    if _path is None:
-        _path = []
-
-    if code in _path:
-        raise ValueError(f"Circular ancestry detected: {code!r} already visited")
-
-    if code in _visited:
-        return _registry
-
-    _visited.add(code)
-    _path = _path + [code]
-
-    try:
-        spec = _get(code)
-    except KeyError:
-        return _registry
-
-    ancestors = _data_ancestors(spec)
-    if ancestors:
-        _registry[code] = [(a.code, a.weight) for a in ancestors]
-        for a in ancestors:
-            _build_ancestor_graph(a.code, _visited, _registry, _path)
-    else:
-        _registry[code] = []
-
-    return _registry
-
-
-@functools.lru_cache(maxsize=256)
-def _get_ancestry_weights_by_code(code: str, max_depth: int = 10) -> Dict[str, float]:
-    """Return the ancestry weight map for *code*, cached by code and depth."""
-    return _trace_ancestry_weights(code, max_depth=max_depth)
-
-
-def _temporal_decay(
-        ancestor_spec: LanguageSpec,
-        descendant_spec: LanguageSpec,
-        decay_halflife: float = 1000.0,
-) -> float:
-    """Exponential weight multiplier for the temporal gap between ancestor and descendant.
-
-    Returns 1.0 when either language lacks timespan data. Otherwise it returns
-    ``exp(-gap / decay_halflife)``, where the gap runs from the ancestor's end (or start
-    when it has no end) to the descendant's start. *decay_halflife* is the number of
-    years for the weight to fall to about 0.37, and defaults to 1000. The multiplier is in
-    (0.0, 1.0].
-    """
-    if ancestor_spec.timespan is None or descendant_spec.timespan is None:
-        return 1.0
-    anc_end = ancestor_spec.timespan.end_year if ancestor_spec.timespan.end_year is not None \
-        else ancestor_spec.timespan.start_year
-    gap = descendant_spec.timespan.start_year - anc_end
-    if gap <= 0:
-        return 1.0
-    return math.exp(-gap / decay_halflife)
-
-
-def ancestry_similarity(
-        spec_a: LanguageSpec,
-        spec_b: LanguageSpec,
-        max_depth: int = 10,
-        temporal_decay: bool = False,
-        decay_halflife: float = 1000.0,
-) -> float:
-    """Compute ancestry-weighted similarity between two languages.
-
-    It traces the ancestor paths of both, finds the shared ancestors, and sums the
-    products of the weights along the best connecting paths. 1.0 is the same language and
-    0.0 is no traceable connection. The bands between are in ``docs/guide/distance.md``.
-
-    *max_depth* limits the tracing: ``0`` traces only the direct ancestors, ``1`` adds
-    theirs, and so on. With *temporal_decay* and ``timespan`` data, each ancestor weight
-    is multiplied by ``exp(-gap / decay_halflife)`` for the gap between the ancestor's era
-    and the descendant (default off, static weights).
-    """
-    warnings.warn("orthography2ipa.distance.ancestry_similarity is deprecated; use linguatag.ancestry_similarity "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    from orthography2ipa.registry import get as _get
-
-    if spec_a.code == spec_b.code:
-        return 1.0
-
-    # Build weighted paths from each language to all reachable ancestors.
-    if temporal_decay:
-        paths_a = _trace_ancestry_weights_temporal(
-            spec_a, max_depth=max_depth, decay_halflife=decay_halflife)
-        paths_b = _trace_ancestry_weights_temporal(
-            spec_b, max_depth=max_depth, decay_halflife=decay_halflife)
-    else:
-        paths_a = _get_ancestry_weights_by_code(spec_a.code, max_depth)
-        paths_b = _get_ancestry_weights_by_code(spec_b.code, max_depth)
-
-    # Check if A is a DIRECT parent of B or vice versa
-    # (only applies when the path weight is high — not transitive traces)
-    if spec_a.code in paths_b:
-        direct_weight = paths_b[spec_a.code]
-        # Also check shared-ancestor path; return whichever is higher
-        shared = set(paths_a) & set(paths_b)
-        shared_best = max(
-            (paths_a[a] * paths_b[a] for a in shared), default=0.0
-        )
-        return max(direct_weight, shared_best)
-
-    if spec_b.code in paths_a:
-        direct_weight = paths_a[spec_b.code]
-        shared = set(paths_a) & set(paths_b)
-        shared_best = max(
-            (paths_a[a] * paths_b[a] for a in shared), default=0.0
-        )
-        return max(direct_weight, shared_best)
-
-    # Find shared ancestors and compute similarity through each
-    shared = set(paths_a) & set(paths_b)
-    if not shared:
-        return 0.0
-
-    # For each shared ancestor, the connection strength is
-    # weight_A_to_ancestor * weight_B_to_ancestor
-    # (product of the path weights = how strongly connected via this ancestor)
-    # Take the maximum across all shared ancestors (best connection).
-    best = 0.0
-    for ancestor in shared:
-        strength = paths_a[ancestor] * paths_b[ancestor]
-        if strength > best:
-            best = strength
-
-    return min(best, 1.0)
-
-
-def _trace_ancestry_weights(
-        code: str,
-        max_depth: int = 10,
-) -> Dict[str, float]:
-    """Trace all ancestry paths from *code*, returning {ancestor: max_weight}.
-
-    The weight to an ancestor is the PRODUCT of weights along the path.
-    If multiple paths reach the same ancestor, the maximum weight wins.
-    """
-    from orthography2ipa.registry import get as _get
-
-    result: Dict[str, float] = {}
-    # BFS with weight propagation
-    # Queue: (code_to_visit, accumulated_weight, depth)
-    queue: List[Tuple[str, float, int]] = [(code, 1.0, 0)]
-
-    while queue:
-        current, weight, depth = queue.pop(0)
-        if depth > max_depth:
-            continue
-
-        try:
-            spec = _get(current)
-        except KeyError:
-            continue
-
-        ancestors = _data_ancestors(spec)
-        for a in ancestors:
-            path_weight = weight * a.weight
-            # Only keep the strongest path to each ancestor
-            if a.code not in result or path_weight > result[a.code]:
-                result[a.code] = path_weight
-                queue.append((a.code, path_weight, depth + 1))
-
-    return result
-
-
-def _trace_ancestry_weights_temporal(
-        spec: LanguageSpec,
-        max_depth: int = 10,
-        decay_halflife: float = 1000.0,
-) -> Dict[str, float]:
-    """Like ``_trace_ancestry_weights``, with each path weight multiplied by the temporal
-    decay factor of the gap between ancestor and descendant.
-
-    Returns a mapping of ancestor code to the decayed maximum path weight, tracing to
-    *max_depth* with the exponential decay of *decay_halflife* years.
-    """
-    from orthography2ipa.registry import get as _get
-
-    result: Dict[str, float] = {}
-    # Queue: (code_to_visit, accumulated_weight, depth, last_spec_with_timespan)
-    queue: List[Tuple[str, float, int, LanguageSpec]] = [(spec.code, 1.0, 0, spec)]
-
-    while queue:
-        current, weight, depth, descendant_spec = queue.pop(0)
-        if depth > max_depth:
-            continue
-        try:
-            current_spec = _get(current)
-        except KeyError:
-            continue
-
-        ancestors = _data_ancestors(current_spec)
-        for a in ancestors:
-            try:
-                anc_spec = _get(a.code)
-            except KeyError:
-                anc_spec = None
-
-            decay = _temporal_decay(anc_spec, descendant_spec, decay_halflife) if anc_spec else 1.0
-            path_weight = weight * a.weight * decay
-            if a.code not in result or path_weight > result[a.code]:
-                result[a.code] = path_weight
-                next_descendant = anc_spec if anc_spec else descendant_spec
-                queue.append((a.code, path_weight, depth + 1, next_descendant))
-
-    return result
-
-
 def full_distance(
         spec_a: LanguageSpec,
         spec_b: LanguageSpec,
@@ -887,7 +579,7 @@ def weighted_full_distance(
 
     The weights *w_inventory*, *w_grapheme*, *w_allophone* and *w_ancestry* need not
     sum to 1.0, because they are normalised. *w_temporal* defaults to ``0.0`` (disabled).
-    A positive value includes :func:`temporal_distance`, with *reference_year* for living
+    A positive value includes ``linguatag.temporal_distance``, with *reference_year* for living
     languages. When either language lacks timespan data, that component is dropped and
     the other weights are renormalised. Returns a frozen :class:`WeightedDistance` with the
     per-component scores and the weighted ``combined`` value in [0.0, 1.0].
@@ -917,42 +609,6 @@ def weighted_full_distance(
         combined=combined,
         weights=(w_inventory, w_grapheme, w_allophone, w_ancestry, w_temporal),
     )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Temporal distance
-# ═══════════════════════════════════════════════════════════════════════════
-
-def temporal_distance(
-        spec_a: LanguageSpec,
-        spec_b: LanguageSpec,
-        reference_year: int = 2025,
-) -> Optional[float]:
-    """Jaccard-interval distance between two languages' attestation periods.
-
-    Returns ``None`` if either language lacks a :class:`~orthography2ipa.types.TimeSpan`.
-    The distance is 1 minus the Jaccard index of the two intervals: ``0.0`` for identical
-    intervals, ``1.0`` for no overlap. A living language (``end_year=None``) runs to
-    *reference_year* (default 2025).
-    """
-    warnings.warn("orthography2ipa.distance.temporal_distance is deprecated; use linguatag.temporal_distance "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    if spec_a.timespan is None or spec_b.timespan is None:
-        return None
-
-    start_a = spec_a.timespan.start_year
-    end_a = spec_a.timespan.end_year if spec_a.timespan.end_year is not None else reference_year
-    start_b = spec_b.timespan.start_year
-    end_b = spec_b.timespan.end_year if spec_b.timespan.end_year is not None else reference_year
-
-    overlap = max(0, min(end_a, end_b) - max(start_a, start_b))
-    union_span = max(end_a, end_b) - min(start_a, start_b)
-
-    if union_span <= 0:
-        return 0.0
-
-    jaccard = overlap / union_span
-    return 1.0 - jaccard
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1093,49 +749,3 @@ def spelling_divergence(
         identical_spellings=identical,
         disjoint_spellings=disjoint,
     )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Geographic distance — where the languages are
-# ═══════════════════════════════════════════════════════════════════════════
-
-_EARTH_RADIUS_KM = 6371.0088
-
-
-def geographic_distance(
-        spec_a: LanguageSpec, spec_b: LanguageSpec,
-        normalize: bool = True) -> Optional[float]:
-    """Great-circle distance between two languages' representative points.
-
-    Kilometres when ``normalize`` is False; otherwise scaled by half the Earth's
-    circumference, the furthest two points can be. Returns ``None`` when either
-    spec has no location — absence, not zero, because two languages of unknown
-    position are not thereby neighbours.
-
-    READ THIS BEFORE TRUSTING THE NUMBER. A point is a crude proxy for an AREA,
-    and the crudeness is not uniform. It is a fair summary for a dialect anchored
-    to a region — which is where this metric earns its keep, measuring a dialect
-    continuum — and close to meaningless for a widespread language, where a single
-    point is arbitrary (Spanish spans two hemispheres). A family node's point is a
-    computed centroid and is weaker still. Weight this axis low, or off, when
-    comparing macrolanguages.
-    """
-    warnings.warn("orthography2ipa.distance.geographic_distance is deprecated; use linguatag.geographic_distance "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    loc_a, loc_b = spec_a.location, spec_b.location
-    if loc_a is None or loc_b is None:
-        return None
-
-    lat1, lon1, lat2, lon2 = map(
-        math.radians,
-        (loc_a.latitude, loc_a.longitude, loc_b.latitude, loc_b.longitude))
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    # Haversine formula: great-circle distance on a sphere from two points'
-    # latitude/longitude, robust to the small-angle error that a plain
-    # law-of-cosines formula suffers near-antipodal or nearby points.
-    haversine = (math.sin(dlat / 2) ** 2
-                 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2)
-    km = 2 * _EARTH_RADIUS_KM * math.asin(math.sqrt(haversine))
-    if not normalize:
-        return km
-    return km / (math.pi * _EARTH_RADIUS_KM)
