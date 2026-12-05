@@ -116,6 +116,16 @@
       "url": "https://libra.unine.ch/bitstreams/3df8bd50-3e1c-46c7-998c-a092269763b6/download",
       "pages": "113-117",
       "notes": "READ (open access, CC BY-SA 4.0). pp. 115-116: the quantity contrast of nu/nue, mettre/maître and bout/boue still holds fairly well in French-speaking Switzerland, whatever the canton; in Vaud (and parts of Geneva and Lower Valais) the long vowel can take a palatal off-glide (année [-eːj]), and n. 8 adds a diphthong after [i] and a schwa after [u] or [y]. p. 114: patte ~ pâte is kept by length. p. 117: vingt is said with a final -t 'dans toute la Suisse, comme en Belgique et dans le grand est de la France'."
+    },
+    {
+      "id": "tlfi",
+      "author": "ATILF (CNRS and Université de Lorraine)",
+      "year": 2026,
+      "title": "Trésor de la langue française informatisé (TLFi), entries six, section Prononciation et orthographe",
+      "publisher": "CNRTL, online edition",
+      "url": "https://www.cnrtl.fr/definition/",
+      "pages": null,
+      "notes": "READ (saved entry page). Standard French: six [sis] in final position, [si] before a consonant (six francs [sifʀɑ̃]), [siz] before a vowel (six enfants [sizɑ̃fɑ̃]). It gives no Belgian form."
     }
   ],
   "ancestors": [
@@ -152,7 +162,10 @@
         "e"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "FR_BE_FINAL_E_LONG and FR_BE_UI_W together, for ⟨ui⟩ before a word-final mute ⟨e⟩ (pluie [plwiː], suie). It stands first because one slot takes only the first rule that matches."
+      "notes": "FR_BE_FINAL_E_LONG and FR_BE_UI_W together, for ⟨ui⟩ before a word-final mute ⟨e⟩ (pluie [plwiː], suie). It stands first because one slot takes only the first rule that matches. PFC, section Français de Suisse et de Belgique: «ce e subsiste sous la forme d’un allongement de la voyelle précédente», with ami [ami] vs amie [ami:], joué [ʒue] vs jouée [ʒue:], bleu [blø] vs bleue [blø:]. The page does not mention ⟨ui⟩ or a Belgian [w].",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français de Suisse et de Belgique",
+      "citation_status": "partial"
     },
     {
       "id": "FR_BE_UI_W",
@@ -254,7 +267,10 @@
       "right_context": "^(?!(?:ʒɑ̃vje|fevʁi?je|maʁs|me|sɛptɑ̃bʁ|nɔvɑ̃bʁ|desɑ̃bʁ|ʒɥ(?:ɛ̃|ijɛ)|sɛt|də|dy|de|puʁ|paʁ|syʁ|kɔ̃tʁ|ʃe|pɑ̃dɑ̃|səlɔ̃|dəvɑ̃|deʁjɛʁ|dɛʁjɛʁ|dəpɥi|paʁmi|dyʁɑ̃|malɡʁe|mwɛ̃|plys?|lə|la|le|sə|se|te|mɛ|ni|dɔ̃k|nu|vu|ʒə|kə|ki|nə|ʒwijɛ|dəpwi)$)[pbtdkɡfvszʃʒmnɲlʁ]",
       "transform": "\\1",
       "obligatory": true,
-      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒwijɛ], [dəpwi] (juillet and depuis with the Belgian [w] of FR_BE_UI_W), so le huit juillet keeps [wit]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six and dix then have no final consonant."
+      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒwijɛ], [dəpwi] (juillet and depuis with the Belgian [w] of FR_BE_UI_W), so le huit juillet keeps [wit]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six and dix then have no final consonant. TLFi six, for standard French: «[sis], [si] devant un mot commençant par une cons.: six francs [sifʀɑ̃]; [siz] devant une voy.: six enfants [sizɑ̃fɑ̃]; [sis] en finale». It gives no Belgian form, and the list of words before which this rule keeps the consonant is not in the entry.",
+      "source_id": "tlfi",
+      "locator": "entries SIX, Prononciation et orthographe",
+      "citation_status": "partial"
     },
     {
       "id": "FR_BE_QUATRE_VINGT_MUTE_T",
