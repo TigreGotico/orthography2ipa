@@ -134,6 +134,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [registry.md](reference/registry.md) | Code resolution, the alias table and plugin discovery |
 | [api_stability.md](reference/api_stability.md) | The public, version-guarded surface |
 | [o2i-ir-v1.md](ir/o2i-ir-v1.md) | The format of the compiled IR, the interpreter stages and the versioning rules |
+| [vectors.md](ir/vectors.md) | The format of the conformance vector files that every IR interpreter must pass |
 | [host-hooks.md](ir/host-hooks.md) | The host hooks the IR does not hold, their users, and the export guard |
 
 ### Engine
