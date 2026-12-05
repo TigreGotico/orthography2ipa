@@ -1,5 +1,9 @@
 # Changelog
 
+## [7.148.2a4](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a4) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a3...7.148.2a4)
+
 ## [7.148.2a3](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a2...7.148.2a3)
@@ -328,7 +332,6 @@
 
 - docs: index, navigation, agent hints and STE on the hand-written pages [\#2939](https://github.com/TigreGotico/orthography2ipa/pull/2939) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - ci: run build tests on push to dev [\#2937](https://github.com/TigreGotico/orthography2ipa/pull/2937) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(pt\): read the grave ⟨è ò⟩ as an open unstressed vowel [\#2920](https://github.com/TigreGotico/orthography2ipa/pull/2920) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.7a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.7a1) (2026-12-02)
 
@@ -3000,15 +3003,15 @@
 
 ## [7.82.41a1](https://github.com/TigreGotico/orthography2ipa/tree/7.82.41a1) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.41a1)
-
-## [7.82.40a5](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a5) (2026-08-26)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.40a5)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.41a1)
 
 ## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a6)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.40a6)
+
+## [7.82.40a5](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a5) (2026-08-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a5)
 
 ## [7.82.40a4](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a4) (2026-08-26)
 
