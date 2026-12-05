@@ -384,10 +384,8 @@
         "ɛ",
         "ɨ"
       ],
-      "notes": "Palatal offglide of word-final ⟨-ens⟩, the plural of the ⟨-em⟩ diphthong (see PT_FINAL_ENS_NUCLEUS and PT_FINAL_EM_GLIDE): the coda ⟨n⟩ before a word-final ⟨s⟩ after a mid front vowel is [̃j̃] (homens [ˈɔmɐ̃j̃ʃ]). Gated on the original nucleus, read before PT_FINAL_ENS_NUCLEUS rewrites it, so ⟨-ins -ons -uns⟩ keep a plain nasal monophthong (jardins, bombons, atuns). Source check: the Portal writes the singular homem «ˈɔ.mɐ̃j», a nasal diphthong with a palatal offglide. Cruz-Ferreira (1999: 128) lists the nasal diphthong ẽi in cem. The Portal has no entry for homens (0 results), so no saved source gives the plural -ens.",
-      "source_id": "portal_fonetica",
-      "locator": "entry homem; Cruz-Ferreira 1999: 128, row ẽi",
-      "citation_status": "partial"
+      "notes": "Palatal offglide of word-final ⟨-ens⟩, the plural of the ⟨-em⟩ diphthong (see PT_FINAL_ENS_NUCLEUS and PT_FINAL_EM_GLIDE): the coda ⟨n⟩ before a word-final ⟨s⟩ after a mid front vowel is [̃j̃] (homens [ˈɔmɐ̃j̃ʃ]). Gated on the original nucleus, read before PT_FINAL_ENS_NUCLEUS rewrites it, so ⟨-ins -ons -uns⟩ keep a plain nasal monophthong (jardins, bombons, atuns). Source check: the Portal writes the singular homem «ˈɔ.mɐ̃j», a nasal diphthong with a palatal offglide. Cruz-Ferreira (1999: 128) lists the nasal diphthong ẽi in cem. The Portal has no entry for homens (0 results), so no saved source gives the plural -ens. UNSOURCED: the saved pages show the singular -em only.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_FINAL_EN_NUCLEUS",
@@ -1944,8 +1942,9 @@
       "followed_by_grapheme_not": [
         "x"
       ],
-      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [e]. The rule does not change the transcription. See PT_INITIAL_E_OPEN. Source check: Vigário (2003: 93): «Non-central low vowels may surface either as mid or low, and mid vowels may surface either as high or mid (see 136)». Ex. (136) gives errar and erguer as [e]/[i], and ex. (144a) gives ervilha and ermida as [e]/[i].",
+      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [e]. The rule does not change the transcription. See PT_INITIAL_E_OPEN. Source check: Vigário (2003: 93): «Non-central low vowels may surface either as mid or low, and mid vowels may surface either as high or mid (see 136)». Ex. (136) gives errar and erguer as [e]/[i], and ex. (144a) gives ervilha and ermida as [e]/[i]. The statement has no condition on the syllable, and erguer and ervilha have a coda r, so the source does not state the open-syllable context of the rule.",
       "source_id": "vigario2003",
+      "citation_status": "partial",
       "locator": "§10, ex. (136), p. 93; ex. (144a), p. 96"
     },
     {
@@ -2826,8 +2825,9 @@
                 "auxíli",
         "auxili"
       ],
-      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio).",
+      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio). The pages state the four words. No saved page gives auxiliar or another word of these stems.",
       "source_id": "infopedia_dlp",
+      "citation_status": "partial",
       "locator": "entries sintaxe, máximo, próximo, auxílio"
     }
   ],
