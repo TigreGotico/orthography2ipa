@@ -577,6 +577,8 @@ def get(code: str, strict: bool = False) -> LanguageSpec:
         _warn_unknown_variant(requested, code, stacklevel=3)
         _warn_stub_substitute(requested, code, stacklevel=3)
     if code not in _cache:
+        if code not in json_loader._index:
+            raise json_loader.unknown_code_error(requested)
         _cache[code] = load_json_spec(code)
     return _cache[code]
 

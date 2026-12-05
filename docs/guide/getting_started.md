@@ -117,7 +117,7 @@ orthography2ipa.resolve("en-NZ")  # 'en-GB'
 try:
     orthography2ipa.get("xx")
 except KeyError as e:
-    print(e)  # "unsupported language: 'xx.json' not found. Available: {...}"
+    print(e)  # "unsupported language: 'xx' is not a registered code. Close codes: ... List all codes with orthography2ipa.available_codes()."
 ```
 
 An unregistered regional tag such as `en-NZ` reaches the nearest registered variety. Pass `strict=True` to `get()` to refuse that guess and get the `KeyError`. [registry.md](../reference/registry.md) gives the resolution order, the curated defaults and the alias table.
