@@ -2546,7 +2546,7 @@ function P:detect_stress(word, sylls)
   if n <= 1 then return 0 end
   local st = self.stress
   local n_from_end = self._stress_words[self:nfc(self:lower(word))]
-  if n_from_end ~= nil and n_from_end <= n then return n - n_from_end end
+  if n_from_end ~= nil and n_from_end >= 1 and n_from_end <= n then return n - n_from_end end
   if T(st.marked) then
     local marked = setof(st.marked)
     for idx, syllable in ipairs(sylls) do
