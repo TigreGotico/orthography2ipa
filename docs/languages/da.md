@@ -226,8 +226,8 @@ The spec applies 49 allophone rules after the letters are read. The change colum
 | `DA_DEGEM_S` | /sː/ → [s] | ⟨type⟩ [ˈhussalˀ] | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |
 | `DA_DEGEM_T` | /tː/ → [t] | - | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |
 | `DA_DEGEM_V` | /vː/ → [v] | - | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |
-| `DA_DEGEM_CK` | /kː/ → [k] | - | [Grønnum 1998](#src-gronnum1998) |
-| `DA_SOFT_D` | /d/ → [ð], not word-initially, after a vowel | - | [Puggaard-Rode 2023](#src-puggaardrode2023), [Horslund 2022](#src-horslund2022) |
+| `DA_DEGEM_CK` | /kː/ → [k] | - | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |
+| `DA_SOFT_D` | /d/ → [ð], not word-initially, after a vowel | - | [Grønnum 1998](#src-gronnum1998), [Puggaard-Rode 2023](#src-puggaardrode2023), [Horslund 2022](#src-horslund2022) |
 | `DA_SILENT_D` | /d/ → ∅, after [n] [l] [ʁ] | - | [Grønnum 2024](#src-gronnum2024) |
 | `DA_LEXICAL_LOWER_TIL` | /iː i/ → [e], stressed, in 1 listed words | ⟨til⟩ [ˈtel] | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023) |
 | `DA_LEXICAL_LOWER_NUL` | /uː u/ → [o], stressed, in 1 listed words | ⟨nul⟩ [ˈnol] | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005) |
