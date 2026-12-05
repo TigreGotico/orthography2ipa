@@ -324,7 +324,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), default = I_, cliticless = SSET, compound_last = I_,
+              antepenult = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -740,6 +740,8 @@ function M.new(doc, donors)
   self._seg_cache = setmetatable({}, {__mode = "k"})
   if T(self.stress) then
     self._cliticless = setof(self.stress.cliticless)
+    self._stress_words = {}
+    for _, pair in ipairs(self.stress.words or {}) do self._stress_words[pair[1]] = pair[2] end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
@@ -2570,6 +2572,8 @@ function P:detect_stress(word, sylls)
   local n = #sylls
   if n <= 1 then return 0 end
   local st = self.stress
+  local n_from_end = self._stress_words[self:nfc(self:lower(word))]
+  if n_from_end ~= nil and n_from_end >= 1 and n_from_end <= n then return n - n_from_end end
   if T(st.marked) then
     local marked = setof(st.marked)
     for idx, syllable in ipairs(sylls) do
