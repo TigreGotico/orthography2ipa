@@ -50,7 +50,7 @@ The `donor` lines come first because the interpreter reads the donors when it lo
 
 ## The error record
 
-A record with `expect_error` passes when the interpreter raises an error whose message contains the `expect_error` text. The Lua runner searches the message for the text. The Python test checks that the message starts with the text. Neither compares the error class. When the interpreter refuses the `ir` line, the error counts as the error of each record of the file that follows.
+A record with `expect_error` passes when the interpreter raises an error whose message starts with the `expect_error` text. The Python test checks the start of the message. The Lua runner searches the message for the text. No runner compares the name of the error class. When the interpreter refuses the `ir` line, the error counts as the error of each record of the file that follows.
 
 `unknown-version.jsonl` is the file of the error record. It holds the IR of `cop` with one primitive version raised by one, and one record with an empty `input` that expects `unsupported primitive version`.
 
@@ -76,14 +76,12 @@ The first command runs the Python interpreter and the Lua interpreter. The secon
 ```bash
 python -I scripts/gen_ir_vectors.py
 python -I scripts/gen_ir_vectors.py --check
-python -I scripts/gen_ir_vectors.py --lang pt-PT
+python -I scripts/gen_ir_vectors.py --lang de-DE
 ```
 
 The first command writes every file. `--check` compiles and transcribes in memory, compares the result with the files on disk, prints `STALE <file>` for each difference, and exits with code 1 when one exists. `--lang` writes the file of one stem and keeps the targeted cases that `features.json` names.
 
-`features.json` maps the name of each IR feature to the file and the 0-based index, among the records after the `ir` line, of the first case that needs it.
-
----
+`features.json` maps the name of each IR feature to the file and the 0-based index, among the records after the `ir` line, of the first record that needs it.
 
 ---
 [← o2i IR v1](o2i-ir-v1.md) · [Home](../index.md) · [Host hooks of the IR →](host-hooks.md)
