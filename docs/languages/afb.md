@@ -70,7 +70,7 @@ The spec cites 12 works. 8 of them have a DOI or a URL. The spec file holds a no
 8. <a id="src-mater_lectionis_wiki"></a>Wikipedia contributors (2026). *Mater lectionis*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Mater_lectionis)
 9. <a id="src-khalifa2016"></a>Khalifa, S., Habash, N., Abdulrahim, D. & Hassan, S. (2016). *A Large Scale Corpus of Gulf Arabic*. Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC 2016), Portorož, Slovenia. Cited: §3, §4 Orthography Guidelines, Table 3. [arxiv.org](https://arxiv.org/abs/1609.02960)
 10. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
-11. <a id="src-qafisheh1970"></a>Qafisheh, Hamdi A. (1970). *A Basic Course in Gulf Arabic*. University of Arizona Press (ERIC ED057688 scan, Abu Dhabi Arabic). Cited: 7.
+11. <a id="src-qafisheh1970"></a>Qafisheh, Hamdi A. (1970). *Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic*. University of Arizona Environmental Research Laboratory, Tucson (ERIC ED 070 357). Cited: 7.
 12. <a id="src-feghali2008"></a>Feghali, Habaka J. (2008). *Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman. Grammar, Dialogues, and Lexicon*. Dunwoody Press. Cited: 64-65.
 <!-- atlas:sources end -->
 
