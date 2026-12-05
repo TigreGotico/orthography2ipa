@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.148.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.148.1a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.1a1...7.148.1a2)
+
+## [7.148.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.148.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.0a2...7.148.1a1)
+
+**Merged pull requests:**
+
+- ci: publish a smaller alpha and fail the daily job when the upload fails [\#3047](https://github.com/TigreGotico/orthography2ipa/pull/3047) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(pt-PT\): pretonic i before a stressed vowel is the glide \[j\] [\#2928](https://github.com/TigreGotico/orthography2ipa/pull/2928) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.148.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.148.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.0a1...7.148.0a2)
@@ -324,10 +337,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.142.1a1...7.142.2a1)
 
-**Merged pull requests:**
-
-- fix: split a deverbal i suffix from the stem vowel in pt written syllables [\#2896](https://github.com/TigreGotico/orthography2ipa/pull/2896) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.142.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.142.1a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.142.0a1...7.142.1a1)
@@ -347,10 +356,6 @@
 ## [7.141.1a4](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a4) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.141.1a3...7.141.1a4)
-
-**Merged pull requests:**
-
-- docs\(pt-PT-x-acores\): state one role, coverage and gold for the node [\#2892](https://github.com/TigreGotico/orthography2ipa/pull/2892) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.141.1a3](https://github.com/TigreGotico/orthography2ipa/tree/7.141.1a3) (2026-12-01)
 
@@ -2942,15 +2947,15 @@
 
 ## [7.82.41a1](https://github.com/TigreGotico/orthography2ipa/tree/7.82.41a1) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.41a1)
-
-## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.40a6)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.41a1)
 
 ## [7.82.40a5](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a5) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a5)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.40a5)
+
+## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a4...7.82.40a6)
 
 ## [7.82.40a4](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a4) (2026-08-26)
 
@@ -3290,15 +3295,15 @@
 
 ## [7.79.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.16a1) (2026-08-24)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.15a1...7.79.16a1)
-
-## [7.79.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.15a1) (2026-08-24)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.14a3...7.79.15a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.14a3...7.79.16a1)
 
 ## [7.79.14a3](https://github.com/TigreGotico/orthography2ipa/tree/7.79.14a3) (2026-08-24)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.14a2...7.79.14a3)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.15a1...7.79.14a3)
+
+## [7.79.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.15a1) (2026-08-24)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.14a2...7.79.15a1)
 
 ## [7.79.14a2](https://github.com/TigreGotico/orthography2ipa/tree/7.79.14a2) (2026-08-24)
 
