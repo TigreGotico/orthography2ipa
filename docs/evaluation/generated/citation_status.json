@@ -417,32 +417,32 @@
   "fr-BE": {
    "cited": 7,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 2
+   "partial": 2,
+   "unsourced": 0
   },
   "fr-CA": {
    "cited": 60,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 7
+   "partial": 7,
+   "unsourced": 0
   },
   "fr-CH": {
    "cited": 1,
-   "inferred": 2,
-   "partial": 0,
+   "inferred": 0,
+   "partial": 2,
    "unsourced": 0
   },
   "fr-FR": {
-   "cited": 93,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 6
+   "cited": 94,
+   "inferred": 0,
+   "partial": 6,
+   "unsourced": 0
   },
   "fr-FR-x-midi": {
-   "cited": 74,
+   "cited": 75,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 9
+   "partial": 8,
+   "unsourced": 0
   },
   "frp": {
    "cited": 0,

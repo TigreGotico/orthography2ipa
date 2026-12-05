@@ -149,7 +149,10 @@
         "e"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "A vowel before a word-final mute ⟨e⟩ is long, the vowel of a unit such as ⟨oi⟩ [wa] included (joie [ʒwaː], soie): the ⟨e⟩ survives as the length of the vowel before it (PFC, Le e caduc : variation géographique, section 'Français de Suisse et de Belgique': ami [ami] vs amie [amiː], joué [ʒue] vs jouée [ʒueː], bleu [blø] vs bleue [bløː]; Avanzi 2024, Sprachenräume der Schweiz: 115-116: the quantity contrast of nu/nue and bout/boue holds fairly well in every canton; the PFC vowel page, d) 4), gives nu ~ nue and vit ~ vie at Neuchâtel). The ⟨e⟩ must end the word, so a plural ⟨-es⟩ keeps the short vowel here (NOT MODELLED)."
+      "notes": "A vowel before a word-final mute ⟨e⟩ is long, the vowel of a unit such as ⟨oi⟩ [wa] included (joie [ʒwaː], soie): the ⟨e⟩ survives as the length of the vowel before it (PFC, Le e caduc : variation géographique, section 'Français de Suisse et de Belgique': ami [ami] vs amie [amiː], joué [ʒue] vs jouée [ʒueː], bleu [blø] vs bleue [bløː]; Avanzi 2024, Sprachenräume der Schweiz: 115-116: the quantity contrast of nu/nue and bout/boue holds fairly well in every canton; the PFC vowel page, d) 4), gives nu ~ nue and vit ~ vie at Neuchâtel). The ⟨e⟩ must end the word, so a plural ⟨-es⟩ keeps the short vowel here (NOT MODELLED). PFC, section Français de Suisse et de Belgique: «ce e subsiste sous la forme d’un allongement de la voyelle précédente», with ami [ami] vs amie [ami:], joué [ʒue] vs jouée [ʒue:], bleu [blø] vs bleue [blø:]. The PFC pages exemplify i, e, ø and (page Prononciation, I.d, point 4) y; the other vowels and units of the rule (u, ɛ, wa, ɥi) are not exemplified there.",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français de Suisse et de Belgique",
+      "citation_status": "partial"
     },
     {
       "id": "FR_CH_CIRC_E_LONG",
@@ -181,7 +184,10 @@
         "ʁ"
       ],
       "followed_by_nucleus": false,
-      "notes": "⟨ê⟩ is long [ɛː] in a final syllable closed by a pronounced consonant (PFC vowel page, d) 4): faites [fɛt] ≠ fête [fɛːt] and belle ≠ bêle at Neuchâtel; Avanzi (2024, Sprachenräume der Schweiz: 115): mettre ~ maître). The sources give the length only in such a final syllable, so ⟨ê⟩ elsewhere keeps the fr-FR [ɛ]: fêter [fɛte], bêtise, forêt [fɔʁɛ]."
+      "notes": "⟨ê⟩ is long [ɛː] in a final syllable closed by a pronounced consonant (PFC vowel page, d) 4): faites [fɛt] ≠ fête [fɛːt] and belle ≠ bêle at Neuchâtel; Avanzi (2024, Sprachenräume der Schweiz: 115): mettre ~ maître). The sources give the length only in such a final syllable, so ⟨ê⟩ elsewhere keeps the fr-FR [ɛ]: fêter [fɛte], bêtise, forêt [fɔʁɛ]. PFC: «Ces oppositions restent toutefois très usuelles dans certaines régions, tant en syllabe fermée (ex. faites [fɛt] vs fête [fɛ:t] ou patte vs pâte dans certaines régions, voir ci-dessus) qu’en syllabe ouverte (ex. vit [vi] vs vie [vi:])», with the examples «faites – fête : Suisse : Neuchâtel (vs France : Grenoble)» and «belle – bêle : Suisse : Neuchâtel». The page names one Swiss survey point and says «dans certaines régions»; it does not say that ⟨ê⟩ elsewhere keeps [ɛ]. The Swiss-wide scope of the rule rests on the Avanzi 2024 entries of this spec, not on this page.",
+      "source_id": "pfc_voyelles",
+      "locator": "Prononciation du français, page 2, I.d) Variation, point 4) L’opposition de longueur",
+      "citation_status": "partial"
     }
   ],
   "word_exceptions": {
