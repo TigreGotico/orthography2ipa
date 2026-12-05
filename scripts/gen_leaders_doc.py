@@ -136,15 +136,17 @@ def render() -> str:
     return "\n".join(lines) + docs_nav.footer(REL)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the page")
+    mode.add_argument("--check", action="store_true", help="exit 1 when the page differs, write nothing")
+    args = parser.parse_args(argv)
     text = render()
     if args.check:
         with open(PATH, encoding="utf-8") as f:
             if f.read() != text:
-                print(f"{PATH} is stale: run scripts/gen_leaders_doc.py")
+                print(f"{PATH} is stale: run scripts/gen_leaders_doc.py --write")
                 return 1
         return 0
     with open(PATH, "w", encoding="utf-8") as f:
