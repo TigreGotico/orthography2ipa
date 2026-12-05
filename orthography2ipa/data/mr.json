@@ -505,6 +505,16 @@
       "wikipedia_url": "https://en.wikipedia.org/wiki/Marathi_phonology",
       "pages": null,
       "notes": "\"palatalization is only denoted for र (r) in writing through the usage of the eyelash reph/raphar\"; the page lists दर्या [d̪əɾ.jaː] against दऱ्या [d̪əɾʲaː]. The spec writes the phoneme /ɾ/ for ऱ and does not write the palatalised release."
+    },
+    {
+      "id": "navalkar1894",
+      "author": "Navalkar, G. R.",
+      "year": 1894,
+      "title": "The Student's Marathi Grammar (3rd edition)",
+      "publisher": "Education Society's Press, Bombay",
+      "url": "https://archive.org/details/studentsmarathig0000nava",
+      "pages": "7, 17-19",
+      "notes": "Read from 200 dpi page renders: §14 (p. 7), §35 (pp. 17-18), §§36-38 (pp. 18-19). The scan's Devanagari text layer is garbled; quotes come from the page images."
     }
   ],
   "wikipedia": [
@@ -583,7 +593,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_bʱ",
@@ -640,7 +653,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_dz",
@@ -697,7 +713,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_dzʱ",
@@ -754,7 +773,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_dʑ",
@@ -811,7 +833,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_dʑʱ",
@@ -868,7 +893,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_d̪",
@@ -925,7 +953,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_d̪ʱ",
@@ -982,7 +1013,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_j",
@@ -1039,7 +1073,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_k",
@@ -1096,7 +1133,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion, restricted to the post-vocalic case. Marathi deletes the inherent vowel of a word-final consonant letter -- अंगण [əŋɡəɳ], अंकुश [əŋkuɕ] -- but, unlike Hindi, it KEEPS that vowel when deleting it would leave a word-final consonant cluster: शब्द is [ɕəbdə], not *[ɕəbd]. The condition is stated as preceded_by_phoneme = the vowels, which is the same statement read off the slot to the left: the schwa survives exactly when the preceding slot ends in a consonant, whether that consonant is written with a virama (अंतरिक्ष [ənt̪əɾikʂə]) or is the homorganic nasal an anusvara writes (अंक [əŋkə], अंत [ənt̪ə]). Requiring a preceding slot at all also protects a one-letter word, whose inherent vowel is its only nucleus (न [nə]). Sanskrit keeps the inherent vowel unconditionally and declares no such rule, which is why this lives in the Marathi data and not in the engine. (Masica, The Indo-Aryan Languages, 1991, on schwa deletion in modern Indo-Aryan; Wikipedia, 'Marathi phonology', for the Marathi cluster exception: 'it has conserved the schwas after consonant clusters in words like शब्द'.) The nasalization mark is deliberately absent from the list, so an anusvara always blocks the deletion. Before a stop it is a homorganic nasal; before a continuant it is a nasalized approximant, which the gold writes as a segment of its own (गांव, नांव, मांस all keep their final schwa there). Either way the preceding slot is consonantal and the cluster condition holds. This also sidesteps a limit of the rule language: the anusvara slot still reads as the bare nasalization mark when the schwa rules are evaluated, so a guard on the preceding slot could not tell the homorganic nasal MR_ANUSVARA_* produces from plain vowel nasalization."
+      "notes": "Word-final schwa deletion, restricted to the post-vocalic case. Marathi deletes the inherent vowel of a word-final consonant letter -- अंगण [əŋɡəɳ], अंकुश [əŋkuɕ] -- but, unlike Hindi, it KEEPS that vowel when deleting it would leave a word-final consonant cluster: शब्द is [ɕəbdə], not *[ɕəbd]. The condition is stated as preceded_by_phoneme = the vowels, which is the same statement read off the slot to the left: the schwa survives exactly when the preceding slot ends in a consonant, whether that consonant is written with a virama (अंतरिक्ष [ənt̪əɾikʂə]) or is the homorganic nasal an anusvara writes (अंक [əŋkə], अंत [ənt̪ə]). Requiring a preceding slot at all also protects a one-letter word, whose inherent vowel is its only nucleus (न [nə]). Sanskrit keeps the inherent vowel unconditionally and declares no such rule, which is why this lives in the Marathi data and not in the engine. (Masica, The Indo-Aryan Languages, 1991, on schwa deletion in modern Indo-Aryan; Wikipedia, 'Marathi phonology', for the Marathi cluster exception: 'it has conserved the schwas after consonant clusters in words like शब्द'.) The nasalization mark is deliberately absent from the list, so an anusvara always blocks the deletion. Before a stop it is a homorganic nasal; before a continuant it is a nasalized approximant, which the gold writes as a segment of its own (गांव, नांव, मांस all keep their final schwa there). Either way the preceding slot is consonantal and the cluster condition holds. This also sidesteps a limit of the rule language: the anusvara slot still reads as the bare nasalization mark when the schwa rules are evaluated, so a guard on the preceding slot could not tell the homorganic nasal MR_ANUSVARA_* produces from plain vowel nasalization. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_kʰ",
@@ -1153,7 +1193,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_l",
@@ -1210,7 +1253,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_m",
@@ -1267,7 +1313,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_n",
@@ -1324,7 +1373,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_p",
@@ -1381,7 +1433,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_pʰ",
@@ -1438,7 +1493,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_s",
@@ -1495,7 +1553,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ts",
@@ -1552,7 +1613,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_tɕ",
@@ -1609,7 +1673,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_tɕʰ",
@@ -1666,7 +1733,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_t̪",
@@ -1723,7 +1793,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_t̪ʰ",
@@ -1780,7 +1853,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɕ",
@@ -1837,7 +1913,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɖ",
@@ -1894,7 +1973,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɖʱ",
@@ -1951,7 +2033,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɡ",
@@ -2008,7 +2093,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɡʱ",
@@ -2065,7 +2153,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɦ",
@@ -2122,7 +2213,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɭ",
@@ -2179,7 +2273,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɭ̆",
@@ -2236,7 +2333,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɲ",
@@ -2293,7 +2393,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɳ",
@@ -2350,7 +2453,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɽ",
@@ -2407,7 +2513,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ɾ",
@@ -2464,7 +2573,9 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. The example घर ghar ends in the letter र, the segment of this rule.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18"
     },
     {
       "id": "MR_SCHWA_FINAL_ʂ",
@@ -2521,7 +2632,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ʈ",
@@ -2578,7 +2692,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ʈʰ",
@@ -2635,7 +2752,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_SCHWA_FINAL_ʋ",
@@ -2692,7 +2812,10 @@
         "ʈʰə",
         "ʋə"
       ],
-      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k."
+      "notes": "Word-final schwa deletion; see MR_SCHWA_FINAL_k. Navalkar 1894, §35 rule 1, p. 17: «The final अ is always silent, and the initial fully sounded: घर ghar, a house.» The source states this for every final consonant letter and gives no exception for a final cluster; the spec keeps the final schwa after a cluster (as in शब्द), so the source is unconditional where the spec is conditional. Obs., p. 18: «In the Dakhan, every inherent अ is fully sounded, and even, the educated classes, unless they have long resided in Poona and its vicinity, are prone to do the same»; the grammar describes the Poona pronunciation of its day. No printed example ends in the letter of this segment in a way that the romanisation can tell apart from the rest.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §35 rule 1, p. 17; Obs., p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_ANUSVARA_VELAR",
@@ -2709,7 +2832,10 @@
         "ग",
         "घ"
       ],
-      "notes": "An anusvara before a stop writes the nasal of a nasal+stop cluster, not nasalization of the preceding vowel, and that nasal takes the stop's place of articulation: अंक [əŋkə], अंत [əntə], अंड [əɳɖə], आंबा [amba]. Only before a non-stop, or at a word edge, does the sign surface as vowel nasalization. The Marathi gold bears this out: the homorganic consonants outnumber the nasalized vowels by more than an order of magnitude (ŋ 166, n 962, m 781, ɳ 1361 against ẽ 5, ĩ 2, ũ 1, ə̃ 1 in 4872 words). (Masica, The Indo-Aryan Languages, 1991, on the anusvara and homorganic nasals in modern Indo-Aryan Devanagari orthography.)"
+      "notes": "An anusvara before a stop writes the nasal of a nasal+stop cluster, not nasalization of the preceding vowel, and that nasal takes the stop's place of articulation: अंक [əŋkə], अंत [əntə], अंड [əɳɖə], आंबा [amba]. Only before a non-stop, or at a word edge, does the sign surface as vowel nasalization. The Marathi gold bears this out: the homorganic consonants outnumber the nasalized vowels by more than an order of magnitude (ŋ 166, n 962, m 781, ɳ 1361 against ẽ 5, ĩ 2, ũ 1, ə̃ 1 in 4872 words). (Masica, The Indo-Aryan Languages, 1991, on the anusvara and homorganic nasals in modern Indo-Aryan Devanagari orthography.). Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. Before ग घ the nasal is the organic one; before क ख only after a short letter (example डंका).",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_ANUSVARA_PALATAL",
@@ -2726,7 +2852,10 @@
         "ज",
         "झ"
       ],
-      "notes": "Anusvara before a palatal surfaces as the coronal nasal [n] rather than assimilating to [ɲ]: the Marathi gold writes अंजीर [ənd͡ʑiɾ], and across 4872 words [ɲ] occurs once against 962 [n]. See MR_ANUSVARA_VELAR."
+      "notes": "Anusvara before a palatal surfaces as the coronal nasal [n] rather than assimilating to [ɲ]: the Marathi gold writes अंजीर [ənd͡ʑiɾ], and across 4872 words [ɲ] occurs once against 962 [n]. See MR_ANUSVARA_VELAR. Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. The grammar gives the nasal of the same class (the palatal nasal) as the organic sound; the spec outputs the coronal [n], a value the source does not state. §14(1), p. 7, says that the letters ङ and ञ «are never used in Marathi», and §14(2) says that च ज are usually ts, dz; these make a non-palatal nasal plausible, but the grammar does not state it.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18; §14(1)-(2), p. 7",
+      "citation_status": "partial"
     },
     {
       "id": "MR_ANUSVARA_RETROFLEX",
@@ -2743,7 +2872,10 @@
         "ड",
         "ढ"
       ],
-      "notes": "Anusvara -> homorganic retroflex nasal; see MR_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic retroflex nasal; see MR_ANUSVARA_VELAR. Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. Before ड ढ and, after a short letter, before ट ठ the nasal is the organic one; the example «mándi» (मांडी, a thigh) is romanised with a plain n, which does not tell [ɳ] from [n].",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_ANUSVARA_DENTAL",
@@ -2760,7 +2892,10 @@
         "द",
         "ध"
       ],
-      "notes": "Anusvara -> homorganic dental nasal; see MR_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic dental nasal; see MR_ANUSVARA_VELAR. Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. The Sanskrit example अंत is romanised «anta, an end» with n.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_ANUSVARA_LABIAL",
@@ -2777,7 +2912,10 @@
         "ब",
         "भ"
       ],
-      "notes": "Anusvara -> homorganic labial nasal; see MR_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic labial nasal; see MR_ANUSVARA_VELAR. Navalkar 1894, §38, p. 19: «When the Anusvára is followed by a sonant mute» it «assumes the organic sound, i.e., the sound of the nasal corresponding to the class of that mute». Before a surd mute: «(a) It assumes the organic sound if it is placed over a short letter» and «(b) It takes the násikya sound, if it is placed over a long vowel» (a pure nasal, not the homorganic nasal); the Note on the same page says that in Sanskrit words the Anusvára always takes the nasal of the class of the following mute. The spec rule does not state vowel length and applies the homorganic nasal in every case. The example «dambha» (Sanskrit, hypocrisy) shows m before भ; before प फ the organic nasal applies only after a short letter.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §38 rules 1-2, p. 19; §37, p. 18",
+      "citation_status": "partial"
     },
     {
       "id": "MR_AFFRICATE_PALATAL_ts",
@@ -2791,7 +2929,10 @@
         "æ",
         "j"
       ],
-      "notes": "Marathi's defining split: ⟨च ज झ⟩ stand for an alveolar affricate series [t͡s d͡z d͡zʱ] as well as the palato-alveolar [t͡ɕ d͡ʑ d͡ʑʱ]. Before a front vowel or the glide [j] only the palato-alveolar member occurs; before a non-front vowel the choice is lexical (broadly, native vocabulary takes the alveolar series and Sanskrit or Perso-Arabic loans the palato-alveolar one), so it cannot be read off the spelling and both readings stay in the lattice there. The one-directional part is what this rule states, and the gold is categorical about it: before a front vowel [t͡ɕ] outnumbers [t͡s] 77 to 1 and [d͡ʑ] outnumbers [d͡z] 53 to 4. (Wikipedia, 'Marathi language', listing च as /t͡ɕə/ or /t͡sə/ and ज as /d͡ʑə/ or /d͡zə/; Dhongde & Wali, Marathi, John Benjamins, 2009 -- edition not consulted, the split is quoted at second hand.)"
+      "notes": "Marathi's defining split: ⟨च ज झ⟩ stand for an alveolar affricate series [t͡s d͡z d͡zʱ] as well as the palato-alveolar [t͡ɕ d͡ʑ d͡ʑʱ]. Before a front vowel or the glide [j] only the palato-alveolar member occurs; before a non-front vowel the choice is lexical (broadly, native vocabulary takes the alveolar series and Sanskrit or Perso-Arabic loans the palato-alveolar one), so it cannot be read off the spelling and both readings stay in the lattice there. The one-directional part is what this rule states, and the gold is categorical about it: before a front vowel [t͡ɕ] outnumbers [t͡s] 77 to 1 and [d͡ʑ] outnumbers [d͡z] 53 to 4. (Wikipedia, 'Marathi language', listing च as /t͡ɕə/ or /t͡sə/ and ज as /d͡ʑə/ or /d͡zə/; Dhongde & Wali, Marathi, John Benjamins, 2009 -- edition not consulted, the split is quoted at second hand.). Navalkar 1894, §14(2), p. 7: «they are usually pronounced in Marathi as tsa, tsha, dza, and dzha. The letters assume their classical or fully palatal sound in words of Sanskrit origin as well as when they are combined with इ, ई and ए, otherwise they invariably have the dento-palatal sound». The examples चिमटा chimtá and चेंगट chengat show the palatal sound before i and e. The page does not state the palatal sound before æ or before the glide j, and it names the 'classical or fully palatal sound', not the output symbol of the spec.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §14(2), p. 7",
+      "citation_status": "partial"
     },
     {
       "id": "MR_AFFRICATE_PALATAL_dz",
@@ -2805,7 +2946,10 @@
         "æ",
         "j"
       ],
-      "notes": "See MR_AFFRICATE_PALATAL_ts."
+      "notes": "See MR_AFFRICATE_PALATAL_ts. Navalkar 1894, §14(2), p. 7: «they are usually pronounced in Marathi as tsa, tsha, dza, and dzha. The letters assume their classical or fully palatal sound in words of Sanskrit origin as well as when they are combined with इ, ई and ए, otherwise they invariably have the dento-palatal sound». The examples चिमटा chimtá and चेंगट chengat show the palatal sound before i and e. The page does not state the palatal sound before æ or before the glide j, and it names the 'classical or fully palatal sound', not the output symbol of the spec.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §14(2), p. 7",
+      "citation_status": "partial"
     },
     {
       "id": "MR_AFFRICATE_PALATAL_dzʱ",
@@ -2819,7 +2963,10 @@
         "æ",
         "j"
       ],
-      "notes": "See MR_AFFRICATE_PALATAL_ts."
+      "notes": "See MR_AFFRICATE_PALATAL_ts. Navalkar 1894, §14(2), p. 7: «they are usually pronounced in Marathi as tsa, tsha, dza, and dzha. The letters assume their classical or fully palatal sound in words of Sanskrit origin as well as when they are combined with इ, ई and ए, otherwise they invariably have the dento-palatal sound». The examples चिमटा chimtá and चेंगट chengat show the palatal sound before i and e. The page does not state the palatal sound before æ or before the glide j, and it names the 'classical or fully palatal sound', not the output symbol of the spec.",
+      "source_id": "navalkar1894",
+      "locator": "Navalkar 1894, §14(2), p. 7",
+      "citation_status": "partial"
     }
   ]
 }
