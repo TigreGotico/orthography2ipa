@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Tunisian Arabic (Derja تونسية, ISO 639-3 aeb), Tunis (Medina) baseline. Sedentary pre-Hilalian phonology.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1980 to 2026. [Sources](#sources) lists them. The spec file writes 36 of the 256 spellings of its letter table and takes the other 220 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1980 to 2026. [Sources](#sources) lists them. The spec file writes 36 of the 257 spellings of its letter table and takes the other 221 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/aeb-TN.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -127,6 +127,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |
