@@ -74,7 +74,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `orthography_kind`          | string | no       | What kind of writing the graphemes are: `"native"` (default), `"romanization"`, `"transliteration"`. See [Orthography kind](#orthography-kind). |
 | `positional_graphemes`      | object | no       | Position-dependent grapheme mappings         |
 | `inherits`                  | string | no       | Code of the spec whose rules this spec starts from |
-| `parent`                    | string | no       | Deprecated spelling of `inherits`; a spec that sets both is refused |
+| `parent`                    | -      | refused  | Not a spec key: the loader raises `ValueError`. Use `inherits`, or an `ancestors` entry with the role `parent` |
 | `ancestors`                 | array  | no       | Full ancestry specification                  |
 | `notes`                     | string | no       | Free-form notes and sources                  |
 | `graphemes_base`            | string | no       | Code to inherit graphemes from               |
@@ -520,12 +520,10 @@ states its whole block, and its `notes` say how it differs.
 | `start_year` | int | yes | First year of attestation. A negative year is BCE |
 | `end_year` | int or null | no | Last year of attestation. `null` or absent means the language is still spoken |
 
-The distance metrics read `timespan` to decay ancestry weights over time.
-
 ## Location Schema
 
-Where the variety is spoken: a single representative point, consumed by
-`geographic_distance`.
+Where the variety is spoken: a single representative point, read by
+`linguatag.geographic_distance`.
 
 ```json
 "location": {
@@ -548,7 +546,7 @@ to a region (which is where the geographic axis earns its keep) and close to
 meaningless for a widespread macrolanguage, where the point is arbitrary. Prefer
 a point that describes *this* variety (the centre of the norm, the heart of the
 dialect region) over a generic national point, and say so in `notes`. Omit the
-field entirely rather than guess: `geographic_distance` returns `None` for a spec
+field entirely rather than guess: `linguatag.geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
 
 ## Syllable Tables Schema
