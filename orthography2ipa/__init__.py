@@ -1,28 +1,15 @@
 """orthography2ipa - Linguistically motivated grapheme→IPA and allophone maps.
 
-The engine (:class:`G2P`, :func:`transcribe`) turns orthographic text into
-IPA by resolving each language's declarative :class:`LanguageSpec` — grapheme
-tables, allophone rules, stress rules, sandhi rules — through a per-word
-candidate lattice (:mod:`~orthography2ipa.phonetok`) that a
-:class:`LatticeRescorer` may re-rank, and, optionally, a cross-word
-:class:`SentenceRescorer` for sandhi that reaches across word boundaries.
-:func:`get` / :func:`resolve` look up a language's spec by code; a lexicon
-overlay, dialect transforms and a battery of phonological distance metrics
-(:mod:`~orthography2ipa.distance`) sit alongside the engine as optional
-tools, not dependencies of it.
-
-Quick start::
+The engine (:class:`G2P`, :func:`transcribe`) turns text into IPA by resolving the
+declarative :class:`LanguageSpec` of a language through a per-word candidate lattice
+that a :class:`LatticeRescorer` may re-rank, and a cross-word
+:class:`SentenceRescorer` may rewrite. :func:`get` and :func:`resolve` look up a spec by
+code. A lexicon overlay, dialect transforms and the distance metrics sit alongside the
+engine as optional tools.
 
     >>> import orthography2ipa
-    >>> en = orthography2ipa.get("en-GB")
-    >>> en.graphemes["th"]
+    >>> orthography2ipa.get("en-GB").graphemes["th"]
     ['θ', 'ð']
-    >>> en.allophones["t"]
-    ['t', 'tʰ', 'ʔ', 'ɾ']
-
-    >>> pt = orthography2ipa.get("pt-BR")
-    >>> pt.graphemes["lh"]
-    ['ʎ']
 """
 from importlib import import_module
 

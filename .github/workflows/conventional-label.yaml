@@ -3,9 +3,8 @@ on:
   pull_request_target:
     types: [ opened, edited ]
 name: conventional-release-labels
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No concurrency group: a replaced or cancelled run leaves a cancelled check
+# on the head, and the merge tool refuses such a head. The job is idempotent.
 
 jobs:
   label:

@@ -154,22 +154,13 @@ def _module_source(name: str) -> bytes:
 def engine_fingerprint() -> str:
     """sha256 over the Unicode database version and the :data:`ENGINE_MODULES` source.
 
-    The engine normalises and classifies text with :mod:`unicodedata`, so a
-    Python with another ``unicodedata.unidata_version`` can give other output
-    from the same spec. The source counts as the tokens of each module file.
-    Comments, blank lines and the width of an indent do not count. Statement
-    ends, block edges and docstrings do. The package version does not count,
-    because an alpha release changes it with no change to the engine.
-
-    The files are read at the first call in a process, and the value is kept.
-    A process whose package files change on disk before that first call
-    reports the files on disk, not the code it runs.
-
-    Raises
-    ------
-    EngineSourceUnavailable
-        The source of an engine module cannot be read, as in an install that
-        ships only byte code.
+    A Python with another ``unicodedata.unidata_version`` can give other output from the
+    same spec. The source counts as the tokens of each module file: comments, blank lines
+    and the width of an indent do not count, and statement ends, block edges and
+    docstrings do. The package version does not count. The files are read at the first
+    call in a process and the value is kept, so a process whose files change before that
+    call reports the files on disk. Raises ``EngineSourceUnavailable`` when the source
+    cannot be read, as in an install that ships only byte code.
     """
     digest = hashlib.sha256(f"unicodedata:{unicodedata.unidata_version}\n".encode())
     digest.update(_fingerprint((f"orthography2ipa/{name}.py", _module_source(name))
@@ -227,28 +218,15 @@ def _spec_dependencies(code: str) -> List[str]:
 def spec_revision(code: str) -> str:
     """sha256 over the IR that ``G2P(code)`` runs.
 
-    It is the ``spec_revision`` of section 8.1 of docs/ir/o2i-ir-v1.md. The
-    IR holds the spec data with its parent chain, the compile options and
-    the interpreter primitives.
-    *code* resolves as :class:`~orthography2ipa.g2p.G2P` resolves it, so an
-    alias and its canonical code give one revision. An engine change that
-    leaves the IR of *code* equal leaves the revision equal.
+    It is the ``spec_revision`` of section 8.1 of docs/ir/o2i-ir-v1.md. *code* resolves as
+    :class:`~orthography2ipa.g2p.G2P` resolves it, so an alias and its canonical code give
+    one revision, and an engine change that leaves the IR equal leaves the revision equal.
+    The IR is read from the precompiled documents or the user cache
+    (:mod:`orthography2ipa.ir.cache`), and compiled once if absent. Returns ``"sha256:"``
+    and the hex digest.
 
-    The IR is read from the precompiled documents of the package or from the
-    user cache (see :mod:`orthography2ipa.ir.cache`), so a revision costs no
-    compile when the document exists. Otherwise the spec is compiled once and
-    the document is cached.
-
-    Returns ``"sha256:"`` and the hex digest.
-
-    Raises
-    ------
-    KeyError
-        *code* resolves to no registered spec.
-    EngineSourceUnavailable
-        The engine source cannot be read, as in an install that ships only
-        byte code. The cached documents are keyed on that source, so no
-        document can be trusted.
+    Raises ``KeyError`` when *code* resolves to no spec. Raises ``EngineSourceUnavailable``
+    when the engine source cannot be read, because the cached documents are keyed on it.
     """
     resolved = resolve(code)
     if resolved not in _index:
