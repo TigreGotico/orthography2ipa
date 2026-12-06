@@ -1,5 +1,9 @@
 # Changelog
 
+## [9.0.0a2](https://github.com/TigreGotico/orthography2ipa/tree/9.0.0a2) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.0a1...9.0.0a2)
+
 ## [9.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.2.2a1...9.0.0a1)
@@ -325,10 +329,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.3a1...7.146.3a2)
 
-**Merged pull requests:**
-
-- refactor\(ir\): the compiler builds its grapheme tables without the legacy tokenizer [\#2991](https://github.com/TigreGotico/orthography2ipa/pull/2991) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.146.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.146.3a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.2a1...7.146.3a1)
@@ -336,10 +336,6 @@
 ## [7.146.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.146.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.146.1a1...7.146.2a1)
-
-**Merged pull requests:**
-
-- fix: a production spec needs an expert or lexicon gold row [\#2990](https://github.com/TigreGotico/orthography2ipa/pull/2990) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.146.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.146.1a1) (2026-12-04)
 
