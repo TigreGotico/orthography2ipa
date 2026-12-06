@@ -16,6 +16,7 @@ import pytest
 
 import orthography2ipa
 from orthography2ipa import get, phonological_distance
+from orthography2ipa.registry import UnknownVariantWarning
 from orthography2ipa.types import QualityTier, AncestorRole
 
 ADSTRATE_STUBS = ["gn", "qu", "ay", "nah", "arn", "yua", "quc"]
@@ -88,7 +89,10 @@ class TestNodesResolve:
         assert get("es-CL-x-norte").code == "es-CL-x-norte"
 
     def test_old_northern_chile_code_has_no_spec_of_its_own(self):
-        assert get("es-CL-x-andino").code != "es-CL-x-andino"
+        with pytest.warns(UnknownVariantWarning):
+            assert get("es-CL-x-andino").code == "es-CL"
+        with pytest.raises(KeyError):
+            get("es-CL-x-andino", strict=True)
 
     @pytest.mark.parametrize(
         "code",
