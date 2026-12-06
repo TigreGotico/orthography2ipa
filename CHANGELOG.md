@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.0a4](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a4) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.0a3...8.1.0a4)
+
+**Merged pull requests:**
+
+- docs\(pa\): record the citation status of 52 rules from the saved sources [\#3109](https://github.com/TigreGotico/orthography2ipa/pull/3109) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.1.0a3](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a3) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.0a2...8.1.0a3)
@@ -331,10 +339,6 @@
 ## [7.144.11a4](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a4) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.11a3...7.144.11a4)
-
-**Merged pull requests:**
-
-- docs: state the order of G2P.candidates and the real feature count [\#2959](https://github.com/TigreGotico/orthography2ipa/pull/2959) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.11a3](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a3) (2026-12-03)
 
