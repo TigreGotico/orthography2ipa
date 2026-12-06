@@ -48,8 +48,8 @@ The [spec file](../../orthography2ipa/data/es-CL.json) holds the full notes, wit
 
 These specs name `es-CL` as their parent. They are sorted by country, and a lect with no recorded country comes last.
 
-- [Northern Andean Chilean Spanish](https://tigregotico.github.io/orthography2ipa/#es-CL-x-andino) `es-CL-x-andino`: Chile, stub tier
 - [Chilote Spanish](https://tigregotico.github.io/orthography2ipa/#es-CL-x-chilote) `es-CL-x-chilote`: Chile, stub tier
+- [Northern Chilean Spanish](https://tigregotico.github.io/orthography2ipa/#es-CL-x-norte) `es-CL-x-norte`: Chile, stub tier
 <!-- atlas:lects end -->
 
 <!-- atlas:sources begin -->

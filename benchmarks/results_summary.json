@@ -1,6 +1,6 @@
 {
- "o2i_version": "8.0.0a1",
- "o2i_git_sha": "13ee34fba5b46bf79b2c0668fcc6a84bd3f64f4f",
+ "o2i_version": "8.1.0a3",
+ "o2i_git_sha": "737ec996306fb4c9b13de927dcf49fbd49b04ab6",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -2996,19 +2996,6 @@
   },
   {
    "dataset": "spain_romance_tts",
-   "lang": "es-CL-x-andino",
-   "gold_source": "LLM-generated Spain Romance TTS sentences, scored against their llm-corrected file",
-   "gold_provenance": "Same correction process as arabic_tts. The source rows were also pinned to the output of the engine.",
-   "reliability_tier": "llm-corrected",
-   "gating": false,
-   "headline": true,
-   "n": 20,
-   "strict_per": 0.0795,
-   "folded_per": null,
-   "folds": []
-  },
-  {
-   "dataset": "spain_romance_tts",
    "lang": "es-CL-x-chilote",
    "gold_source": "LLM-generated Spain Romance TTS sentences, scored against their llm-corrected file",
    "gold_provenance": "Same correction process as arabic_tts. The source rows were also pinned to the output of the engine.",
@@ -3017,6 +3004,19 @@
    "headline": true,
    "n": 20,
    "strict_per": 0.062,
+   "folded_per": null,
+   "folds": []
+  },
+  {
+   "dataset": "spain_romance_tts",
+   "lang": "es-CL-x-norte",
+   "gold_source": "LLM-generated Spain Romance TTS sentences, scored against their llm-corrected file",
+   "gold_provenance": "Same correction process as arabic_tts. The source rows were also pinned to the output of the engine.",
+   "reliability_tier": "llm-corrected",
+   "gating": false,
+   "headline": true,
+   "n": 20,
+   "strict_per": 0.0795,
    "folded_per": null,
    "folds": []
   },

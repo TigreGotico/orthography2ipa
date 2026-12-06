@@ -438,8 +438,8 @@ es-AR-x-patagoni | Indo-European > Italic > Romance > Ibero-Romance | 3 | 29 | 1
 es-BO | Indo-European > Italic > Romance > Ibero-Romance | 3 | 30 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.0757
 es-BO-x-andino | Indo-European > Italic > Romance > Ibero-Romance | 3 | 30 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.0776
 es-BO-x-camba | Indo-European > Italic > Romance > Ibero-Romance | 3 | 28 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.0512
-es-CL-x-andino | Indo-European > Italic > Romance > Ibero-Romance | 3 | 27 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.0795
 es-CL-x-chilote | Indo-European > Italic > Romance > Ibero-Romance | 3 | 28 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.062
+es-CL-x-norte | Indo-European > Italic > Romance > Ibero-Romance | 3 | 27 | 1 | 5.0% | yes | 0 |  | 1 | 20 | 0.0795
 es-CO | Indo-European > Italic > Romance > Ibero-Romance | 3 | 30 | 1 | 20.0% | yes | 0 |  | 1 | 20 | 0.012
 es-CO-x-costa | Indo-European > Italic > Romance > Ibero-Romance | 3 | 29 | 1 | 20.0% | yes | 0 |  | 1 | 20 | 0.0228
 es-CO-x-llanero | Indo-European > Italic > Romance > Ibero-Romance | 3 | 28 | 1 | 10.0% | yes | 0 |  | 1 | 20 | 0.0808

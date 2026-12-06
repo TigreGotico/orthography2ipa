@@ -246,7 +246,7 @@ PLACES: dict[str, dict] = {
     "es-BO-x-camba": dict(
         qid="Q170688", label="Santa Cruz de la Sierra", country="Bolivia",
         note="Santa Cruz de la Sierra — the centre of the Camba eastern lowlands."),
-    "es-CL-x-andino": dict(
+    "es-CL-x-norte": dict(
         qid="Q2203", label="Arica", country="Chile",
         note="Arica — the northern Chilean city at the Andean/Altiplano edge."),
     "es-CL-x-chilote": dict(

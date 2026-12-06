@@ -82,7 +82,7 @@ LECTS = [
     "es-AR-x-norte", "es-AR-x-patagoni", "es-UY", "es-PY",
     # American Spanish — Bolivian and Chilean varieties (own morphosyntax/lexicon)
     "es-BO", "es-BO-x-andino", "es-BO-x-camba",
-    "es-CL", "es-CL-x-andino", "es-CL-x-chilote",
+    "es-CL", "es-CL-x-norte", "es-CL-x-chilote",
     # Central American and Equatoguinean Spanish (Americas/Africa extension)
     "es-GT", "es-HN", "es-SV", "es-NI", "es-CR", "es-PA", "es-GQ",
     # Latin American Spanish cover + Mexican varieties (Americas extension)

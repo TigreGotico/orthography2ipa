@@ -272,8 +272,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | es-BO-x-andino | spain_romance_tts | 20 | 0.0776‡ | - | - | - | - | - | - | [0.0610, 0.0951] | 0.0000 | stub | llm-corrected |
 | es-BO-x-camba | spain_romance_tts | 20 | 0.0512‡ | - | - | - | - | - | - | [0.0372, 0.0652] | 0.1500 | stub | llm-corrected |
 | es-CL | spain_romance_tts | 20 | 0.0176‡ | - | - | - | - | - | - | [0.0088, 0.0274] | 0.5500 | research | llm-corrected |
-| es-CL-x-andino | spain_romance_tts | 20 | 0.0795‡ | - | - | - | - | - | - | [0.0637, 0.0942] | 0.0500 | stub | llm-corrected |
 | es-CL-x-chilote | spain_romance_tts | 20 | 0.0620‡ | - | - | - | - | - | - | [0.0451, 0.0799] | 0.1000 | stub | llm-corrected |
+| es-CL-x-norte | spain_romance_tts | 20 | 0.0795‡ | - | - | - | - | - | - | [0.0637, 0.0942] | 0.0500 | stub | llm-corrected |
 | es-CO | spain_romance_tts | 20 | 0.0120‡ | - | - | - | - | - | - | [0.0042, 0.0202] | 0.7000 | skeleton | llm-corrected |
 | es-CO-x-costa | spain_romance_tts | 20 | 0.0228‡ | - | - | - | - | - | - | [0.0102, 0.0366] | 0.6000 | research | llm-corrected |
 | es-CO-x-llanero | spain_romance_tts | 20 | 0.0808‡ | - | - | - | - | - | - | [0.0640, 0.0975] | 0.0500 | stub | llm-corrected |

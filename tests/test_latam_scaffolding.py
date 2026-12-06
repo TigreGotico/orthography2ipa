@@ -41,7 +41,7 @@ REGIONAL_STUBS = [
     "es-MX-x-norte",
     "es-CO-x-santande", "es-CO-x-valluno", "es-CO-x-llanero", "es-CO-x-pacifico",
     "es-PE-x-andino", "es-PE-x-amazonia",
-    "es-CL-x-andino", "es-CL-x-chilote",
+    "es-CL-x-norte", "es-CL-x-chilote",
     "es-VE-x-zulia", "es-VE-x-andino", "es-VE-x-llanero",
     "es-BO-x-andino", "es-BO-x-camba",
     "es-EC-x-andino", "es-EC-x-costa",
@@ -66,7 +66,7 @@ REGION_ADSTRATE = {
     "es-AR-x-litoral": {"gn"},
     "es-MX-x-yucatan": {"yua"},
     "es-PE-x-andino": {"qu", "ay"},
-    "es-CL-x-andino": {"ay"},
+    "es-CL-x-norte": {"ay"},
     "es-CL-x-chilote": {"arn"},
     "es-BO-x-andino": {"qu", "ay"},
     "es-BO-x-camba": {"gn"},
@@ -83,6 +83,12 @@ class TestNodesResolve:
         spec = get(code)
         assert spec is not None
         assert spec.code == code
+
+    def test_northern_chile_code(self):
+        assert get("es-CL-x-norte").code == "es-CL-x-norte"
+
+    def test_old_northern_chile_code_has_no_spec_of_its_own(self):
+        assert get("es-CL-x-andino").code != "es-CL-x-andino"
 
     @pytest.mark.parametrize(
         "code",

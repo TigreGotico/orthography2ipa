@@ -1,6 +1,6 @@
 {
-  "code": "es-CL-x-andino",
-  "name": "Northern Andean Chilean Spanish",
+  "code": "es-CL-x-norte",
+  "name": "Northern Chilean Spanish",
   "script": "Latin",
   "graphemes_base": "es-ES",
   "graphemes": {
@@ -48,7 +48,7 @@
       "notes": "Aymara indigenous adstrate (regional contact influence; see stub ay.json)."
     }
   ],
-  "notes": "STRUCTURAL STUB. Northern Andean Chilean Spanish (Arica / Altiplano) — the north-east highlands that Lipski (1994) attaches to the Andean zone ('northeast Chile'); Aymara adstrate. Only the pan-Latin-American baseline (seseo: c/z->/s/, yeismo: ll->/ʝ/; Lipski 1994) is modelled here; the dialect-specific phonology is deliberately not yet described (stub tier). Ancestry: es-ES-x-medieval -> es-ES -> es-419 -> es-CL -> es-CL-x-andino, with the indigenous adstrate(s) Aymara.",
+  "notes": "STRUCTURAL STUB. Northern Chilean Spanish (Arica / Altiplano and the north) — the north-east highlands that Lipski (1994) attaches to the Andean zone ('northeast Chile'); Aymara adstrate. The lect name follows linguatag (places CL-AP, CL-TA, CL-AN, CL-AT, CL-CO); the name 'norte' is UNSOURCED here, because no saved copy of Wagner (2017) or Oroz (1966) is in the papers library. Only the pan-Latin-American baseline (seseo: c/z->/s/, yeismo: ll->/ʝ/; Lipski 1994) is modelled here; the dialect-specific phonology is deliberately not yet described (stub tier). Ancestry: es-ES-x-medieval -> es-ES -> es-419 -> es-CL -> es-CL-x-norte, with the indigenous adstrate(s) Aymara.",
   "quality": "stub",
   "script_type": "alphabet",
   "iso639_3": "spa",

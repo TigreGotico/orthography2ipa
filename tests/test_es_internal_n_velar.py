@@ -38,7 +38,7 @@ NAVARRO_ES_ES = [
 INHERIT = [
     "es-ES", "es-419", "es-AR", "es-AR-x-cordoba", "es-AR-x-cuyo",
     "es-AR-x-litoral", "es-AR-x-norte", "es-AR-x-patagoni", "es-BO",
-    "es-BO-x-andino", "es-BO-x-camba", "es-CL", "es-CL-x-andino",
+    "es-BO-x-andino", "es-BO-x-camba", "es-CL", "es-CL-x-norte",
     "es-CL-x-chilote", "es-CO", "es-CO-x-costa", "es-CO-x-paisa",
     "es-CO-x-santande", "es-CO-x-valluno", "es-CR", "es-CU", "es-DO", "es-EC",
     "es-EC-x-andino", "es-EC-x-costa", "es-ES-x-andalusi-e",

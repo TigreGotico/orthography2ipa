@@ -3934,7 +3934,7 @@ Stubs (182): Anambé `aan`, Pará Arára `aap`, Amundava `adw`, Akawaio `ake`, A
 | [Mapudungun](arn.md) (page) | `arn` | research | Araucanian |
 | [Chilean Spanish](es-CL.md) (page) | `es-CL` | research | Indo-European > Italic > Romance > Ibero-Romance |
 
-Stubs (8): Qawasqar `alc`, Southern Aymara `ayc`, Chilean Sign Language `csg`, Northern Andean Chilean Spanish `es-CL-x-andino`, Chilote Spanish `es-CL-x-chilote`, Huilliche `huh`, South Bolivian Quechua `quh`, Yámana `yag`.
+Stubs (8): Qawasqar `alc`, Southern Aymara `ayc`, Chilean Sign Language `csg`, Chilote Spanish `es-CL-x-chilote`, Northern Chilean Spanish `es-CL-x-norte`, Huilliche `huh`, South Bolivian Quechua `quh`, Yámana `yag`.
 
 ### Colombia
 

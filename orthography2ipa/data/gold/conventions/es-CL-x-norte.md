@@ -1,4 +1,4 @@
-# Transcription conventions: Northern Andean Chilean Spanish (es-CL-x-andino)
+# Transcription conventions: Northern Chilean Spanish (es-CL-x-norte)
 
 Every pass of `scripts/correct_silver_ipa.py` reads this sheet. Correct it before the run. A change to the text changes the cache key, so the rows of the lect run again.
 

@@ -46,7 +46,7 @@ LATAM_STUBS = [
     "es-AR-x-cordoba", "es-AR-x-cuyo", "es-AR-x-litoral", "es-AR-x-norte",
     "es-AR-x-patagoni",
     "es-BO-x-andino", "es-BO-x-camba",
-    "es-CL-x-andino", "es-CL-x-chilote",
+    "es-CL-x-norte", "es-CL-x-chilote",
     "es-CO-x-llanero", "es-CO-x-pacifico", "es-CO-x-santande", "es-CO-x-valluno",
     "es-EC-x-andino", "es-EC-x-costa",
     "es-MX-x-norte", "es-MX-x-yucatan",
