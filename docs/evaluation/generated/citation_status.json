@@ -602,9 +602,9 @@
   },
   "kok": {
    "cited": 3,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 118
+   "inferred": 0,
+   "partial": 81,
+   "unsourced": 38
   },
   "kri": {
    "cited": 1,
@@ -685,10 +685,10 @@
    "unsourced": 0
   },
   "mr": {
-   "cited": 0,
-   "inferred": 3,
-   "partial": 0,
-   "unsourced": 43
+   "cited": 1,
+   "inferred": 0,
+   "partial": 44,
+   "unsourced": 1
   },
   "mt": {
    "cited": 0,
@@ -739,10 +739,10 @@
    "unsourced": 14
   },
   "ne": {
-   "cited": 7,
+   "cited": 10,
    "inferred": 1,
-   "partial": 0,
-   "unsourced": 71
+   "partial": 8,
+   "unsourced": 60
   },
   "new": {
    "cited": 0,
@@ -805,10 +805,10 @@
    "unsourced": 3
   },
   "pa": {
-   "cited": 2,
+   "cited": 44,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 52
+   "partial": 10,
+   "unsourced": 0
   },
   "pl": {
    "cited": 29,
@@ -1183,10 +1183,10 @@
    "unsourced": 6
   },
   "uk": {
-   "cited": 0,
-   "inferred": 5,
-   "partial": 0,
-   "unsourced": 38
+   "cited": 24,
+   "inferred": 0,
+   "partial": 17,
+   "unsourced": 2
   },
   "ur": {
    "cited": 0,
