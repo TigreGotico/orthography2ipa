@@ -460,6 +460,16 @@
       "url": "https://www.unicode.org/versions/latest/core-spec/chapter-12/",
       "pages": null,
       "notes": "Read: \"U+0A71 GURMUKHI ADDAK is a special sign to indicate that the following consonant is geminate. ISCII-1991 does not have a specific code point for addak and encodes it as a cluster. For example, the word ਪੱਗ pagg, 'turban,' can be represented with the sequence <0A2A ਪ, 0A71 ੱ, 0A17 ਗ> in Unicode, while in ISCII-1991 it would be <pa, ga, virama, ga>.\" The names list entry for U+0A71 reads 'doubles following consonant'."
+    },
+    {
+      "id": "gill_gleason2013",
+      "author": "Gill, H. S. & Gleason, H. A., Jr.",
+      "year": 2013,
+      "title": "A Reference Grammar of Punjabi",
+      "publisher": "Punjabi University, Patiala (2013 revised edition by Mukhtiar Singh Gill; first published as Hartford Studies in Linguistics 3, 1962)",
+      "url": "https://pt.learnpunjabi.org/assets/A%20Reference%20Grammar_Final.pdf",
+      "pages": "48, 51-52",
+      "notes": "Read from the saved copy as page images: §4.6 rule 2 (p. 48), §4.7 intro paragraph and rules 1-2 (pp. 51-52)."
     }
   ],
   "wikipedia": [
@@ -503,7 +513,9 @@
       ],
       "surface": "k˩",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_dʒ˩_0",
@@ -512,7 +524,9 @@
       ],
       "surface": "tʃ˩ə",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_dʒ˩_1",
@@ -521,7 +535,9 @@
       ],
       "surface": "tʃ˩",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_ɖ˩_0",
@@ -530,7 +546,9 @@
       ],
       "surface": "ʈ˩ə",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_ɖ˩_1",
@@ -539,7 +557,9 @@
       ],
       "surface": "ʈ˩",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_d̪˩_0",
@@ -548,7 +568,9 @@
       ],
       "surface": "t̪˩ə",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_d̪˩_1",
@@ -557,7 +579,9 @@
       ],
       "surface": "t̪˩",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_b˩_0",
@@ -566,7 +590,9 @@
       ],
       "surface": "p˩ə",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_DH_INITIAL_b˩_1",
@@ -575,7 +601,9 @@
       ],
       "surface": "p˩",
       "word_initial": true,
-      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0."
+      "notes": "Word-initial *DH > T; see PA_DH_INITIAL_ɡ˩_0. Gill & Gleason 2013, §4.7, p. 51: «The consonantal values of ‘‘gh jh ḍh dh bh’’ are /k c ṭ t p/ when initial and /g j ḍ d b/ when medial or final.» Rule 1: «In initial position in the word, the ‘voiced aspirates’ indicate low tone on the first syllable.» The grammar puts the tone on the vowel; the spec marks it on the consonant (the tone letter after the consonant), which is a notation choice of the spec.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.7, p. 51, intro paragraph and rule 1"
     },
     {
       "id": "PA_SCHWA_FINAL_b",
@@ -595,7 +623,10 @@
       "surface": "b˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. For a final ਘ ਝ ਢ ਧ ਭ, §4.7 rule 2 (p. 52) gives «In final position, the ‘voiced aspirates’ indicate high tone on the preceding vowel (the last syllable).» with the plain voiced value /g j ḍ d b/; the grammar does not state the low tone letter that the output keeps on the final consonant.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_dʒ",
@@ -605,7 +636,9 @@
       "surface": "dʒ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_dʒ˩",
@@ -615,7 +648,10 @@
       "surface": "dʒ˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. For a final ਘ ਝ ਢ ਧ ਭ, §4.7 rule 2 (p. 52) gives «In final position, the ‘voiced aspirates’ indicate high tone on the preceding vowel (the last syllable).» with the plain voiced value /g j ḍ d b/; the grammar does not state the low tone letter that the output keeps on the final consonant.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_d̪",
@@ -625,7 +661,9 @@
       "surface": "d̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_d̪˩",
@@ -635,7 +673,10 @@
       "surface": "d̪˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. For a final ਘ ਝ ਢ ਧ ਭ, §4.7 rule 2 (p. 52) gives «In final position, the ‘voiced aspirates’ indicate high tone on the preceding vowel (the last syllable).» with the plain voiced value /g j ḍ d b/; the grammar does not state the low tone letter that the output keeps on the final consonant.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_f",
@@ -645,7 +686,9 @@
       "surface": "f",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_j",
@@ -655,7 +698,9 @@
       "surface": "j",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_k",
@@ -665,7 +710,9 @@
       "surface": "k",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_kʰ",
@@ -675,7 +722,9 @@
       "surface": "kʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_k˩",
@@ -685,7 +734,10 @@
       "surface": "k˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. The output keeps a low tone letter on a voiceless consonant; the grammar states low tone only for the word-initial voiced aspirates (§4.7 rule 1) and states nothing for a final consonant that carries it.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_l",
@@ -695,7 +747,9 @@
       "surface": "l",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_m",
@@ -705,7 +759,9 @@
       "surface": "m",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_n",
@@ -715,7 +771,9 @@
       "surface": "n",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_p",
@@ -725,7 +783,9 @@
       "surface": "p",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_pʰ",
@@ -735,7 +795,9 @@
       "surface": "pʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_p˩",
@@ -745,7 +807,10 @@
       "surface": "p˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. The output keeps a low tone letter on a voiceless consonant; the grammar states low tone only for the word-initial voiced aspirates (§4.7 rule 1) and states nothing for a final consonant that carries it.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_q",
@@ -755,7 +820,9 @@
       "surface": "q",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_s",
@@ -765,7 +832,9 @@
       "surface": "s",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_tʃ",
@@ -775,7 +844,9 @@
       "surface": "tʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_tʃʰ",
@@ -785,7 +856,9 @@
       "surface": "tʃʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_tʃ˩",
@@ -795,7 +868,10 @@
       "surface": "tʃ˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. The output keeps a low tone letter on a voiceless consonant; the grammar states low tone only for the word-initial voiced aspirates (§4.7 rule 1) and states nothing for a final consonant that carries it.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_t̪",
@@ -805,7 +881,9 @@
       "surface": "t̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_t̪ʰ",
@@ -815,7 +893,9 @@
       "surface": "t̪ʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_t̪˩",
@@ -825,7 +905,10 @@
       "surface": "t̪˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. The output keeps a low tone letter on a voiceless consonant; the grammar states low tone only for the word-initial voiced aspirates (§4.7 rule 1) and states nothing for a final consonant that carries it.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_x",
@@ -835,7 +918,9 @@
       "surface": "x",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_z",
@@ -845,7 +930,9 @@
       "surface": "z",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ŋ",
@@ -855,7 +942,9 @@
       "surface": "ŋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɖ",
@@ -865,7 +954,9 @@
       "surface": "ɖ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɖ˩",
@@ -875,7 +966,10 @@
       "surface": "ɖ˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. For a final ਘ ਝ ਢ ਧ ਭ, §4.7 rule 2 (p. 52) gives «In final position, the ‘voiced aspirates’ indicate high tone on the preceding vowel (the last syllable).» with the plain voiced value /g j ḍ d b/; the grammar does not state the low tone letter that the output keeps on the final consonant.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_ɡ",
@@ -885,7 +979,9 @@
       "surface": "ɡ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɡ˩",
@@ -895,7 +991,10 @@
       "surface": "ɡ˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. For a final ਘ ਝ ਢ ਧ ਭ, §4.7 rule 2 (p. 52) gives «In final position, the ‘voiced aspirates’ indicate high tone on the preceding vowel (the last syllable).» with the plain voiced value /g j ḍ d b/; the grammar does not state the low tone letter that the output keeps on the final consonant.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_ɣ",
@@ -905,7 +1004,9 @@
       "surface": "ɣ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɦ",
@@ -915,7 +1016,9 @@
       "surface": "ɦ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɭ",
@@ -925,7 +1028,9 @@
       "surface": "ɭ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɲ",
@@ -935,7 +1040,9 @@
       "surface": "ɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɳ",
@@ -945,7 +1052,9 @@
       "surface": "ɳ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɽ",
@@ -955,7 +1064,9 @@
       "surface": "ɽ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ɾ",
@@ -965,7 +1076,9 @@
       "surface": "ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ʃ",
@@ -975,7 +1088,9 @@
       "surface": "ʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ʈ",
@@ -985,7 +1100,9 @@
       "surface": "ʈ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ʈʰ",
@@ -995,7 +1112,9 @@
       "surface": "ʈʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     },
     {
       "id": "PA_SCHWA_FINAL_ʈ˩",
@@ -1005,7 +1124,10 @@
       "surface": "ʈ˩",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ. The output keeps a low tone letter on a voiceless consonant; the grammar states low tone only for the word-initial voiced aspirates (§4.7 rule 1) and states nothing for a final consonant that carries it.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48",
+      "citation_status": "partial"
     },
     {
       "id": "PA_SCHWA_FINAL_ʋ",
@@ -1015,7 +1137,9 @@
       "surface": "ʋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see PA_SCHWA_FINAL_b. Gill & Gleason 2013, §4.6, rule 2, p. 48: «All final vowelless letters are to be read without /a/.» The rule covers every final vowelless letter and is not specific to this segment; rule 1 keeps /a/ in the two one-letter words ਕ and ਚ.",
+      "source_id": "gill_gleason2013",
+      "locator": "Gill & Gleason 2013, §4.6, rule 2, p. 48"
     }
   ],
   "audit": {

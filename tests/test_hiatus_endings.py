@@ -1,7 +1,7 @@
 """stress.hiatus_endings: a written ending that makes its last two vowel letters a hiatus.
 
 The synthetic spec has the digraph ia -> ja, as Italian has. The expected
-forms of the Italian words come from Canepari, DiPIn 2026, p. 99 (-emia, -logia,
+forms of the synthetic words follow Canepari, DiPIn 2026, p. 99 (-emia, -logia,
 -patia, -fobia end in a stressed hiatus). A spec without the key gives the
 same output as the spec as shipped, whatever its stress rules are.
 """
@@ -112,21 +112,26 @@ def test_the_schema_refuses_an_empty_ending():
         StressRulesModel(hiatus_endings=[""])
 
 
-ITALIAN_WORDS = ["anemia", "fonologia", "cardiopatia", "idrofobia", "balia", "famiglia", "emicrania", "storia",
-                 "Italia", "grazia", "farmacia", "democrazia", "tecnologia", "biologia", "magia", "Maria",
-                 "fantasia", "poesia", "casa", "gatto", "città", "anemie"]
+SPANISH_WORDS = ["anemia", "fonología", "cardiopatía", "hidrofobia", "familia", "historia", "Italia", "gracia",
+                 "farmacia", "democracia", "tecnología", "magia", "María", "fantasía", "poesía", "casa", "gato"]
 
 
-def test_it_it_without_the_key_is_the_shipped_output():
-    shipped = registry.get("it-IT")
-    assert shipped.stress.hiatus_endings == (), "it-IT sets hiatus_endings: move this test to a spec without the key"
+def test_a_spec_without_the_key_is_the_shipped_output():
+    shipped = registry.get("es-ES")
+    assert shipped.stress.hiatus_endings == (), "es-ES sets hiatus_endings: move this test to a spec without the key"
     without = dataclasses.replace(shipped, stress=dataclasses.replace(shipped.stress, hiatus_endings=()))
-    shipped_ir = build_ir("it-IT", spec=shipped)
+    shipped_ir = build_ir("es-ES", spec=shipped)
     assert "hiatus_endings" not in shipped_ir["syllable"]
-    assert build_ir("it-IT", spec=without) == shipped_ir
-    it = Interpreter(layout.encode(shipped_ir))
-    other = Interpreter(layout.encode(build_ir("it-IT", spec=without)))
-    assert [it.transcribe(w) for w in ITALIAN_WORDS] == [other.transcribe(w) for w in ITALIAN_WORDS]
+    assert build_ir("es-ES", spec=without) == shipped_ir
+    es = Interpreter(layout.encode(shipped_ir))
+    other = Interpreter(layout.encode(build_ir("es-ES", spec=without)))
+    assert [es.transcribe(w) for w in SPANISH_WORDS] == [other.transcribe(w) for w in SPANISH_WORDS]
+
+
+def test_it_it_carries_its_endings_in_the_ir():
+    shipped = registry.get("it-IT")
+    assert "ologia" in shipped.stress.hiatus_endings
+    assert "ologia" in build_ir("it-IT", spec=shipped)["syllable"]["hiatus_endings"]
 
 
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
