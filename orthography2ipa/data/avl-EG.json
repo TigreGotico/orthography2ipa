@@ -3,7 +3,7 @@
   "name": "Eastern Egyptian Bedawi Arabic",
   "script": "Arabic",
   "script_type": "abjad",
-  "parent": "arz-EG",
+  "inherits": "arz-EG",
   "graphemes_base": "arz-EG",
   "allophones_base": "arz-EG",
   "graphemes": {
@@ -67,10 +67,109 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": "east2690",
   "iso639_3": "avl",
-  "allophone_rules": [],
-  "wikidata_qid": null,
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "θ"
+      ],
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_THA in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "ð"
+      ],
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DHAL in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
+    }
+  ],
   "location": {
     "latitude": 29.5,
     "longitude": 34.0,

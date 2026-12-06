@@ -51,7 +51,7 @@ class TestRegistryLoad:
         assert {"Indo-European", "Romance", "Ibero-Romance"} <= set(rionor.family_path)
 
     def test_parent(self, rionor):
-        assert rionor.parent == "ast-PT-x-medieval"
+        assert rionor.inherits == "ast-PT-x-medieval"
 
     def test_has_graphemes(self, rionor):
         assert len(rionor.graphemes) > 0
@@ -63,7 +63,7 @@ class TestRegistryLoad:
         assert len(rionor.positional_graphemes) > 0
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-rionor" in orthography2ipa.available_codes()
+        assert "ast-PT-x-rionor" in orthography2ipa.available_codes(include_stubs=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -352,9 +352,8 @@ class TestTokenizerTranscription:
         assert "aw" in result
 
     def test_riu(self, tok):
-        """riu → ɾju (iu→ju)."""
-        result = tok.ipa_best("riu")
-        assert "ju" in result
+        """Final ⟨iu⟩ is [iw] (Macias 2003, pp. 24-25)."""
+        assert tok.ipa_best("riu") == "riw"
 
     def test_puarta(self, tok):
         """puârta → pwɐɾta (uâ→wɐ, Macias 2003, p. 26)."""
@@ -415,12 +414,38 @@ class TestAncestry:
 
     def test_rionor_related_to_es(self, rionor):
         """Rionorese is related to Spanish (Castilian adstrate, shared features)."""
-        from orthography2ipa.distance import ancestry_similarity
-        es = orthography2ipa.get("es-ES")
-        sim = ancestry_similarity(rionor, es)
+        import linguatag
+        sim = linguatag.ancestry_similarity(rionor.code, "es-ES", temporal_decay=False)
         assert sim >= 0.0  # some ancestry through Leonese trunk
 
     def test_rionor_has_medieval_parent(self, rionor):
         """Rionorese primary ancestor is ast-PT-x-medieval."""
         codes = [a.code for a in rionor.ancestors]
         assert "ast-PT-x-medieval" in codes
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Word forms that Macias (2003) prints (issue #2853). The rules and their
+# quotes are in the spec notes and the stress notes.
+# ═══════════════════════════════════════════════════════════════════════════
+
+MACIAS_FORMS = [
+    # final ⟨iu⟩ is one stressed syllable [iw]
+    ("riu", "ˈriw"),
+    ("tiu", "ˈtiw"),
+    ("friu", "ˈfɾiw"),
+    # -au from -ado and -ão is the tonic syllable
+    ("pasmau", "pasˈmaw"),
+    ("tchamau", "tʃaˈmaw"),
+    ("irmau", "iɾˈmaw"),
+    # -uma > -ua with the nasality on [u]
+    ("algua", "alˈɡũa"),
+    ("ua", "ˈũa"),
+    # ⟨ié⟩ is the diphthong [jɛ]
+    ("iérades", "ˈjɛɾaðes"),
+]
+
+
+@pytest.mark.parametrize("word,expected", MACIAS_FORMS)
+def test_macias_2003_forms(word, expected):
+    assert orthography2ipa.G2P("ast-PT-x-rionor").transcribe(word) == expected

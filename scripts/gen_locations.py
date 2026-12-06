@@ -23,10 +23,12 @@ and would silently corrupt every geographic comparison.
 
 Usage::
 
-    python scripts/gen_locations.py            # write locations
+    python scripts/gen_locations.py --write    # write locations
     python scripts/gen_locations.py --check    # fail if any spec is stale or unsound
 """
 from __future__ import annotations
+
+from linguatag import catalog_ids
 
 import argparse
 import csv
@@ -241,7 +243,7 @@ def location_for(spec: dict, glottolog: dict, places: dict) -> dict | None:
     if anchored:
         return anchored
 
-    code = spec.get("glottolog_code")
+    code = catalog_ids(spec["code"]).get("glottolog_code")
     if not code:
         return None
     entry = glottolog.get(code)
@@ -281,11 +283,13 @@ def _place_location(code: str, places: dict) -> dict | None:
     }
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true",
-                    help="exit non-zero if any spec's location is stale or unsound")
-    args = ap.parse_args()
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the locations")
+    mode.add_argument("--check", action="store_true",
+                      help="exit non-zero if any spec's location is stale or unsound")
+    args = ap.parse_args(argv)
 
     glottolog = load_glottolog()
     places = load_wikidata_places()
@@ -308,7 +312,7 @@ def main() -> int:
 
         wanted = location_for(spec, glottolog, places)
         current = spec.get("location")
-        parents[spec["code"]] = spec.get("parent")
+        parents[spec["code"]] = spec.get("inherits")
 
         if wanted is None:
             unlocated.append(spec["code"])
@@ -345,7 +349,7 @@ def main() -> int:
                   f"claims", file=sys.stderr)
         if stale:
             print(f"{stale} spec(s) have a stale location — "
-                  f"run scripts/gen_locations.py", file=sys.stderr)
+                  f"run scripts/gen_locations.py --write", file=sys.stderr)
         if problems or stale:
             return 1
         print(f"locations up to date ({len(located)} located, "

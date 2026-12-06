@@ -1,5 +1,13 @@
 # Umbrian dialect (`it-IT-x-umbria`)
 
+<!-- agent-hint
+covers: what the `it-IT-x-umbria` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/it-IT-x-umbria.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/it-IT.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Umbrian dialect is an Italo-Romance variety, written in the Latin script. Its code names Italy. The `it-IT-x-umbria` spec is at the research tier. It cites 4 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -27,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Umbrian dialect (modern Romance, NOT the ancient Italic language). Central Italian of Umbria. Transitional between Tuscan and Southern varieties. Key features: (1) No gorgia. (2) Some assimilatory processes (ND→nn, MB→mm) shared with Roman.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 71 from [Italian](it-IT.md) `it-IT`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 74 from [Italian](it-IT.md) `it-IT`.
 
 The [spec file](../../orthography2ipa/data/it-IT-x-umbria.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -58,7 +66,7 @@ No dataset on the board scores this spec. See the [dataset catalogue](../evaluat
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 78 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 49 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -78,7 +86,7 @@ The spec can emit 78 segments. They come from the letter table, the positional r
 | Open-mid | ɛ | ɔ |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [aj] [aw] [ddz] [dʒi] [dːʒi] [ej] [ew] [ja] [je] [jo] [ju] [ks] [kw] [oj] [sk] [tts] [tʃi] [tːʃi] [uj] [w] [wa] [we] [wo] [ɡl] [ɡw] [ɲɲ] [ʃi] [ʃʃ] [ʎi] [ʎʎ].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -132,6 +140,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨oi⟩ | [oj] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨pp⟩ | [pː] |  |
+| ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [kw] |  |
 | ⟨r⟩ | [r] |  |
 | ⟨rr⟩ | [rː] |  |
@@ -156,26 +165,59 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [e] |  |
 | ⟨ì⟩ | [i] |  |
+| ⟨í⟩ | [i] |  |
 | ⟨ò⟩ | [ɔ] |  |
 | ⟨ó⟩ | [o] |  |
 | ⟨ù⟩ | [u] |  |
+| ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
+
+Whole-word exceptions (141): ⟨adenoidectomia⟩ [adenoidektoˈmia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨alcaloide⟩ [alkaˈlɔide], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨androide⟩ [anˈdrɔide], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨aristocrazia⟩ [aristokratˈtsia], ⟨armonia⟩ [armoˈnia], ⟨asteroide⟩ [asteˈrɔide], ⟨batteria⟩ [batːeˈria], ⟨bugia⟩ [buˈdʒia], ⟨bulimia⟩ [buliˈmia], ⟨burocrazia⟩ [burokratˈtsia], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cartagena⟩ [kartaˈdʒɛna], ⟨categoria⟩ [kateɡoˈria], and 111 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 6 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 33 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `IT_HIATUS_MONOSYLLABLE_IA` | /ja/ → [ia], before a word boundary, spelled ⟨ia⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IE` | /je/ → [ie], before a word boundary, spelled ⟨ie⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_IO` | /jo/ → [io], before a word boundary, spelled ⟨io⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UA` | /wa/ → [ua], before a word boundary, spelled ⟨ua⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_Z_STEMS_TS` | /tːs/ → [tːs], spelled ⟨zz⟩, in 204 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 8 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_WORD_SINGLE` | /ts/ → [ddz], spelled ⟨z⟩, in 3 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_ZANZARA` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩, in 1 listed words | - | Canepari 2026 |
+| `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_Z_VOICED_IZZO` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩ ⟨o⟩, with more context in the spec | - | Canepari 2026 |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | Krämer 2009 |
+| `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_SC` | /ʃ/ → [ʃʃ], after a vowel, before a vowel | ⟨pesce⟩ [peʃʃe] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | Krämer 2009 |
 | `IT_S_VOICING_BEFORE_VOICED_C` | /s/ → [z], before [b] [d] [ɡ] [v] [m] [n] [ɲ] [l] and 4 more | ⟨sbagliare⟩ [zbaʎʎare] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Krämer 2009 |
+| `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 19 listed words | - | Canepari 2026 |
+| `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 10 listed words | - | Canepari 2026 |
+| `IT_O_OPEN_WORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 7 listed words | - | Canepari 2026 |
+| `IT_E_OPEN_ELL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨ll⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_ENZ` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_ENT` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_END` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_JE_OPEN` | /je/ → [jɛ], stressed, spelled ⟨ie⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_WO_OPEN` | /wo/ → [wɔ], stressed, spelled ⟨uo⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_KEEP_FINAL_C` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_O_KEEP_FINAL_C` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_E_OPEN_ANTEPENULT` | /e ɛ/ → [ɛ], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_O_OPEN_ANTEPENULT` | /o ɔ/ → [ɔ], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
+
+The spec switches off 1 inherited rules: `IT_JE_OPEN_WORD`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

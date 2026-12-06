@@ -1,11 +1,10 @@
 {
   "code": "pt-GW",
-  "glottolog_code": null,
   "name": "Guinea-Bissau Portuguese",
   "script": "Latin",
   "quality": "research",
   "script_type": "alphabet",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
@@ -154,6 +153,42 @@
   },
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. No source for the vowel of ⟨ex⟩ before a consonant in this variety was read, so its output stays what it was. The pt-PT rule gives ⟨ex⟩ the diphthong of the pt-PT ⟨ei⟩, [ej]."
+    },
+    {
+      "id": "PT_INITIAL_EX_VOICED",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. No source for the reading of word-initial ⟨ex⟩ before a vowel in this variety was read, so its output stays what it was. The pt-PT rule gives the ⟨x⟩ the value [z]."
+    },
+    {
       "id": "PT_LEX_REDUCED_O",
       "phonemes": [],
       "surface": "u",
@@ -280,7 +315,8 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "UNSOURCED: no saved source states the coda sibilant of this variety. Guinea-Bissau Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -289,7 +325,8 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Guinea-Bissau Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "UNSOURCED: no saved source states the coda sibilant of this variety. Guinea-Bissau Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -652,5 +689,6 @@
     "source": "wikidata",
     "notes": "Bissau. Portuguese here is an elite L1/official register — the capital stands in for the country. [Wikidata Q3739 P625]"
   },
-  "word_exceptions_base": "pt-PT"
+  "word_exceptions_base": "pt-PT",
+  "collapse_geminates": true
 }

@@ -35,7 +35,7 @@ PRIVATE_USE_CODES = sorted(
     and not _has_script(c))
 
 #: Alias keys of the same kind. Some have a private-use subtag longer
-#: than 8 characters (``ar-x-levantine``), which langcodes rejects, so the
+#: than 8 characters (``ar-x-levantine``), which ``parse_tag`` rejects, so the
 #: private-use part must never reach it.
 PRIVATE_USE_ALIASES = sorted(
     k for k in _ALIASES

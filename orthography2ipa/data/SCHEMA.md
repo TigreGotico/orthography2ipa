@@ -1,5 +1,13 @@
 # Language JSON Schema
 
+<!-- agent-hint
+covers: every JSON key that the loader reads from a spec, with its type, default and meaning
+source: `orthography2ipa/types.py`, `orthography2ipa/json_loader.py`, `orthography2ipa/schema.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_schema_documents_loader_keys.py`
+see: `docs/specs/data_model.md`, `docs/contributing/spec_authoring.md`
+-->
+
 Each `.json` file in this directory defines one or more `LanguageSpec` entries.
 Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 
@@ -38,7 +46,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
       ]
     }
   },
-  "parent": "la-x-hispania",
+  "inherits": "la-x-hispania",
   "ancestors": [
     {
       "code": "la-x-hispania",
@@ -65,7 +73,8 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `phonemes`                  | array  | see note | The phoneme inventory, stated directly and independently of `graphemes` (`["p", "t", "k", ...]`). **A spec must declare `graphemes` or `phonemes`; it may not be silent about both.** See [The inventory](#phonemes-the-inventory-stated-directly). |
 | `orthography_kind`          | string | no       | What kind of writing the graphemes are: `"native"` (default), `"romanization"`, `"transliteration"`. See [Orthography kind](#orthography-kind). |
 | `positional_graphemes`      | object | no       | Position-dependent grapheme mappings         |
-| `parent`                    | string | no       | Primary parent language code                 |
+| `inherits`                  | string | no       | Code of the spec whose rules this spec starts from |
+| `parent`                    | -      | refused  | Not a spec key: the loader raises `ValueError`. Use `inherits`, or an `ancestors` entry with the role `parent` |
 | `ancestors`                 | array  | no       | Full ancestry specification                  |
 | `notes`                     | string | no       | Free-form notes and sources                  |
 | `graphemes_base`            | string | no       | Code to inherit graphemes from               |
@@ -78,6 +87,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `inherent_vowel`            | string | no       | For abugidas: vowel assumed when no vowel mark (e.g. `"ə"`) |
 | `inherent_vowel_final`      | string | no       | What `inherent_vowel` becomes on a word-final consonant letter. Several Indo-Aryan orthographies write the inherent vowel on every consonant letter but do not pronounce it at the end of a word: Assamese ⟨বছৰ⟩ is /bɔsɔɹ/, not \*/bɔsɔɹɔ/ (Roy & Mahanta 2018). `""` deletes it; any other string substitutes that vowel. Unset (default) leaves it standing. The substitution is skipped unless the syllable being closed already has a nucleus, so it neither empties a word of its only syllable (⟨ক⟩ stays /kɔ/) nor manufactures a complex coda (⟨অংক⟩ stays /ɔŋkɔ/): the floor `requires_other_nucleus` puts under a vowel-deleting rule, applied where the vowel is unwritten and so has no slot to target |
 | `virama_final_vowel`        | string | no       | What an ABSOLUTE word-final virama-marked consonant is realised with, instead of true deletion. A virama elsewhere still deletes the inherent vowel to form its conjunct (C+virama+C). Malayalam's word-final consonant+chandrakkala is not mute but carries the non-phonemic "enunciative" [ɨ] (samvrutokaram): ⟨അത്⟩ /ɐd̪ɨ/ 'that', not */ɐd̪/ (Valentine 1976; Mohanan 1986; Asher & Kumari 1997; Namboodiripad & Garellek 2017: 115). Unset (default) leaves virama-final deletion in place. |
+| `consonant_marks`           | array  | no       | Combining marks that stay part of the consonant letter before them in an abugida, one codepoint per entry, such as the nukta (`["\u093c"]` for Hindi). A grapheme key made of a letter followed only by listed marks takes the inherent vowel as the plain letter does: ⟨क़लम⟩ is /qələm/, as ⟨कलम⟩ is /kələm/. Any other key that ends in a combining mark reads as that mark and takes no inherent vowel. Empty (default) lists no mark. |
 | `vowel_graphemes`           | array  | no       | Whole grapheme strings this spec declares vowel letters, overriding the closed Latin/Greek/harakat inventory (e.g. `["w"]` for Hmong RPA ⟨w⟩ = /ɨ/). Empty (default) keeps the closed-inventory answer. See [data_model.md](../../docs/specs/data_model.md#vowel_graphemes-overriding-a-closed-inventory-consonant-letter). |
 | `trailing_vowel_axis_digraphs` | array | no    | Multi-letter vowel graphemes (matched case-insensitively) for which the AFTER_FRONT_VOWEL/AFTER_BACK_VOWEL axis for a FOLLOWING grapheme is read off the digraph's trailing letter rather than its opening one, e.g. `["ía", "úa"]` for Old Irish, where quality under *caol le caol* is set by the digraph's closing letter. Empty (default) keeps the opening-letter (`grapheme[0]`) reading every other spec uses. |
 | `prevocalic_glide_backoff` | array | no | Multigraphs (matched case-insensitively) whose last letter is a glide that opens the next syllable when a vowel letter follows, e.g. `["ew"]` for Limburgish, where ⟨geweun⟩ is ⟨g·e·w·eu·n⟩. Before a vowel letter the tokenizer backs off to the multigraph without its last letter, when that shorter key and the last letter are both graphemes of the spec. Before a consonant or at the end of a word the multigraph is kept (⟨kew⟩). Empty (default) cuts no multigraph. |
@@ -97,6 +107,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `plugins`                   | object | no       | Deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. The plugin to use for a pipeline stage, keyed by stage (`normalize`, `stress`, `rescore`, `sandhi`) and naming an entry point: `{"sandhi": "arbtok"}`. A named plugin that is not installed raises `MissingPlugin`. No shipped spec declares it. The `Pipeline` field of a stage overrides the plugin named here. The deprecated `G2P(code, plugins=...)` takes the same mapping. See `orthography2ipa/plugins.py`. |
 | `iso639_3`                  | string | no       | ISO 639-3 three-letter code for cross-referencing |
 | `sandhi_rules`              | array  | no       | Cross-word-boundary phonological rules       |
+| `drop_sandhi`               | array  | no       | Ids of inherited `sandhi_rules` that the spec does not apply. Its children inherit the list without them. An id that names no inherited rule raises `ValueError` at load. Example: a colloquial Arabic root drops the MSA rule `AR_HAMZAT_WASL_WORD`. |
 | `stress`                    | object or `false` | no | Declarative stress placement (see [Stress Schema](#stress-schema)); `false` opts out of an inherited block |
 | `word_exceptions`           | object | no       | Whole-word overrides for a closed irregular set (`{"one": "wʌn"}`); beats the lexicon of the engine (`Pipeline(lexicon=...)`) and the rules ([lexicon.md](../../docs/guide/lexicon.md)) |
 | `grammatical_endings`       | object | no       | Suffix morphology: orthographic ending → IPA at the effective word end (`{"tion": "ʃən"}`), or an ordered candidate list for an ending that is genuinely ambiguous (`{"ent": [null, ""]}`); see [Grammatical endings](#grammatical-endings) |
@@ -105,8 +116,6 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `tone_inventory`            | object | no       | IPA tone mark → label (e.g. `{"˥": "high"}`) |
 | `tone_marks_syllable_final` | bool   | no       | Dock every tone mark at the end of its syllable. Set it when the orthography writes tone on the nucleus letter, so that ⟨ōng⟩ comes out `oŋ³³` and not `o³³ŋ` |
 | `sources`                   | array  | no       | Works consulted for the phonological claims in this spec (see Sources Schema below). A Wikipedia article is not a source; see `wikipedia` below |
-| `glottolog_code`            | string | no       | Glottolog languoid code (e.g. `"cast1244"`): genealogical classification |
-| `wikidata_qid`              | string | no       | Wikidata item id (e.g. `"Q1321"`): the linked-data hub; one QID resolves this language's Glottolog, ISO 639-3, PHOIBLE, WALS and Wikipedia articles in every edition |
 | `phoible_id`                | string | no       | PHOIBLE identifier: attested phoneme inventories, the reference a spec's emitted phoneme set can be validated against |
 | `wals_code`                 | string | no       | WALS (World Atlas of Language Structures) code: typological cross-reference |
 | `wikipedia`                 | array  | no       | Wikipedia article URLs (`https://<lang>.wikipedia.org/wiki/…`): a reading path into the literature, not itself a citation; see Sources Schema below |
@@ -122,7 +131,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 
 A language family is a **clade node**: a spec file whose JSON sets
 `"clade": true` and carries classification and nothing else: a `name`, a
-`parent` pointing at the next clade up, and (optionally) sources, identifiers and
+`inherits` pointing at the next clade up, and (optionally) sources, identifiers and
 a centroid `location`. It has no graphemes and no allophones, is never inherited
 from, is never a data source, and is excluded from `available_codes()` unless
 `include_clades=True` is passed.
@@ -136,17 +145,17 @@ from, is never a data source, and is excluded from `available_codes()` unless
   "quality": "stub",
   "graphemes": {},
   "allophones": {},
-  "parent": "la-x-hispania",
+  "inherits": "la-x-hispania",
   "notes": "Classification-only clade node for the Ibero-Romance branch."
 }
 ```
 
 Clade files are named `x-clade-{slug}.json`, use `Zyyy` (undetermined) as their
-script, and sit at `quality: "stub"` with empty maps. A clade's `parent` is
+script, and sit at `quality: "stub"` with empty maps. A clade's `inherits` is
 whatever comes next up the chain: another clade, or the ancestral language the
 branch descends from (`la-x-hispania` here).
 
-The loader derives each spec's `family_path` by walking `parent` upwards and
+The loader derives each spec's `family_path` by walking `inherits` upwards and
 collecting the clade names it passes, broadest first; `family` is that path joined
 with `" > "`:
 
@@ -155,7 +164,7 @@ get("pt-BR").family_path   # ('Indo-European', 'Italic', 'Romance', 'Ibero-Roman
 get("pt-BR").family        # 'Indo-European > Italic > Romance > Ibero-Romance'
 ```
 
-So a language is classified by pointing its `parent` at the right node, never by
+So a language is classified by pointing its `inherits` at the right node, never by
 authoring a `family` string. If the clade does not exist yet, add the node. The
 CLI filter matches any single step of the path, so `--family Romance` and
 `--family Ibero-Romance` both return `pt-BR`.
@@ -284,8 +293,51 @@ To keep a context from the base file, write it again in the child file.
 | `right_context`| string | yes      | Regex on next-word-initial IPA       |
 | `transform`    | string | no       | Replacement for the `left_context` match in the left word. Absent or `null` leaves the left word unchanged. `""` deletes the match |
 | `right_transform` | string | no    | Replacement for the `right_context` match in the right word. Absent or `null` (default) leaves the right word unchanged. Use it when the next word changes, as in Catalan spirantization of a word-initial /b d ɡ/ after a continuant |
+| `left_spelling` | string | no     | Regex that must also find a match in the spelling of the left word. Absent or `null` (default) sets no spelling condition |
+| `right_spelling` | string | no    | Regex that must also find a match in the spelling of the right word. Absent or `null` (default) sets no spelling condition |
+| `left_joined_spelling` | string | no | Regex that must also find a match in the joined spelling of the left word. Absent or `null` (default) sets no condition |
+| `right_joined_spelling` | string | no | Regex that must also find a match in the joined spelling of the right word. Absent or `null` (default) sets no condition |
 | `obligatory`   | bool   | no       | Whether rule is obligatory (default: true) |
 | `notes`        | string | no       | Optional notes                       |
+| `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
+| `locator` | string | no | Page or section in that source, for example `p. 46` |
+| `citation_status` | string | no | `cited`, `inferred`, `partial` or `unsourced`. `cited` needs a `source_id`. `partial`: a source reports the change, not its exact value or scope. Absent: derived from `notes` |
+
+The IPA contexts cannot tell apart two words that sound the same: French
+⟨cent⟩ and ⟨sang⟩ are both [sɑ̃], and only ⟨cent ans⟩ links with [t]. A rule
+then adds a spelling condition, and it fires only when its IPA contexts and
+its spelling conditions all hold. The spelling of a word is its written form,
+casefolded and without the punctuation around it, so a pattern names
+lowercase letters. A hyphen ends a word: in ⟨vingt-deux⟩ the spellings are
+`vingt` and `deux`. The joined spelling of a word joined to the one before
+by a hyphen is that word, `-` and the word; for any other word it is the
+spelling. It spans at most two words. In ⟨quatre-vingt-deux⟩ the joined
+spellings are `quatre`, `quatre-vingt` and `vingt-deux`, so
+`"left_joined_spelling": "^(?!quatre-vingt$)"` tells ⟨vingt-deux⟩ from
+⟨quatre-vingt-deux⟩. An anchored word list in a joined spelling also says
+that the word is not joined: `"left_joined_spelling": "^(?:les|des)$"` holds
+for ⟨les amis⟩ and not for ⟨donne-les à⟩.
+
+A rule with a spelling condition does not fire when the caller of
+`SandhiEngine.apply` passes no spellings. Keep a rule that must run without
+them free of spelling conditions, and state a spelling exception as a rule of
+its own, ordered before it.
+
+```json
+{
+  "id": "FR_NEUF_V_BEFORE_ANS",
+  "name": "neuf ans",
+  "left_context": "^nœf$",
+  "right_context": "^ɑ̃$",
+  "right_spelling": "^ans$",
+  "transform": "nœv‿"
+}
+```
+
+Sandhi rules inherit by id, like allophone rules. A child spec switches off
+an inherited sandhi rule by redeclaring its `id` with the context `(?!)`, a
+pattern that never matches, and `transform` `""`. The language atlas lists
+such a rule as switched off, not as a rule the spec applies.
 
 A sandhi rule applies only within its prosodic domain (Nespor & Vogel 1986,
 *Prosodic Phonology*). Punctuation that writes a pause (a comma, a full stop,
@@ -351,6 +403,7 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `followed_by_3` | string | no | The `followed_by` class, tested three slots ahead. Portuguese ⟨homens⟩ uses it to find a word-final ⟨-ens⟩ |
 | `preceded_by_phoneme_2` | array | no | The underlying phoneme two slots back must be one of these. The engine reads the first declared candidate of that grapheme, before any rule runs |
 | `followed_by_phoneme_2` | array | no | The underlying phoneme two slots ahead must be one of these. Russian ⟨гости⟩ softens ⟨с⟩ because the ⟨т⟩ after it stands before a soft vowel |
+| `followed_by_phoneme_3` | array | no | The underlying phoneme three slots ahead must be one of these, read like `followed_by_phoneme_2`: the first segment of the grapheme's first declared candidate. fr-FR-x-midi closes ⟨o⟩ in ⟨cobra⟩ [kobʁa] because a full vowel, not a schwa, follows the onset [bʁ] |
 | `preceded_by_surface_phoneme_2` | array | no | The surface candidate two slots back must be one of these. The engine reads the lattice slot as earlier passes left it, not the declared order |
 | `preceded_by_grapheme` | array | no | Previous slot's source grapheme must be one of these (case-insensitive). The backward twin of `followed_by_grapheme`, for a trigger letter that spells nothing |
 | `followed_by_grapheme` | array | no | Next slot's source grapheme must be one of these (case-insensitive). For processes a letter group triggers while its phoneme hides the cluster (Swedish short vowel before ⟨ng⟩ ⟨nk⟩ ⟨sk⟩) |
@@ -364,6 +417,9 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `mutates_neighbor` | string | no | An IPA modifier (e.g. `"ʲ"`) this rule ADDS to an adjacent slot's candidate when it fires: paired with `surface: ""` this is the "marker grapheme" pattern: a letter that deletes itself while palatalising (or otherwise mutating) a neighbour, atomically. Requires `mutates_neighbor_side`. See [allophony](../../docs/engine/allophony.md#marker-graphemes-delete-a-vowel-while-mutating-a-neighbour) and the Manx (`gv`) slender-marking rules. |
 | `mutates_neighbor_side` | string | no | `"preceding"` / `"following"`, which adjacent slot, relative to THIS rule's own anchor grapheme, receives `mutates_neighbor`'s feature. Required together with `mutates_neighbor`. |
 | `notes` | string | no | Provenance / convention notes |
+| `source_id` | string | no | The `id` of an entry in this spec's `sources`. Citation metadata, ignored by the loader and the IR. See [citations](../../docs/specs/citations.md) |
+| `locator` | string | no | Page or section in that source, for example `p. 46` |
+| `citation_status` | string | no | `cited`, `inferred`, `partial` or `unsourced`. `cited` needs a `source_id`. `partial`: a source reports the change, not its exact value or scope. Absent: derived from `notes` |
 
 All declared conditions are ANDed; an unset condition is "don't care". A rule
 fires for a slot when the slot's chosen phoneme is in `phonemes` **and** every
@@ -381,7 +437,7 @@ from one base, in this order:
 
 1. The resolved block of its `graphemes_base`.
 2. Without a `graphemes_base`, the resolved block of the nearest data ancestor
-   on `parent` (clade nodes are skipped). The loader takes it only when that
+   on `inherits` (clade nodes are skipped). The loader takes it only when that
    ancestor is the same language: the spec's `iso639_3` is unset, or it is
    equal to the ancestor's `iso639_3`.
 
@@ -397,7 +453,7 @@ language, and the accent marks that override it (`marked_vowels`) are graphemes
 of its orthography. A regional variety that has no ISO 639-3 code of its own
 shares them with its language: `el-CY` takes the block of `el`, and
 `it-IT-x-toscana` (`iso639_3` `ita`) takes the block of `it-IT`. A language
-with its own code that keeps `parent` only for its genealogy has its own stress
+with its own code that sets `inherits` only for its genealogy has its own stress
 system. Angolar (`aoa`, under `pt-PT`) and A Fala (`fax`, under `gl-ES`) do not
 take their parent's block. Such a spec states its own block, with a citation,
 or has none.
@@ -424,11 +480,13 @@ states its whole block, and its `notes` say how it differs.
 | `unstressed_prefixes` | array | no | Word-initial prefixes that never take the default stress, such as Dutch-type `ge`, `be`, `ver`. When `default_position` puts the stress on a syllable that lies wholly inside a listed prefix, the stress moves to the first syllable after the prefix. A word that is the prefix alone keeps it. The stress never moves onto a final syllable that ends in a vowel letter. This guards against a false match on the spelling: an unprefixed disyllable with a final schwa (Limburgish `geve`, `beste`) starts with the same letters as a prefix, and keeps its default. Written accents and the ending lists still win. The match is on the spelling only, so a stem that starts with the same letters moves too. Empty (default) changes nothing |
 | `schwa_rimes` | array | no | Spelt rimes (the letters from the vowel on) of a word-final syllable whose vowel is a schwa, such as Dutch `en`, `er`, `el`, `em`. A schwa takes no stress, so when the rest of the word after an `unstressed_prefixes` match is one such syllable, the word has no prefix and keeps its default (`geven` is ge+ven). The match is on the spelling only, so a prefixed stem with a full vowel spelt the same way (`gezel`) keeps the default too. Empty (default) changes nothing |
 | `marked_vowels` | array | no | Orthographic vowels whose diacritic marks stress directly |
+| `marked_vowel_is_nucleus` | bool | no | A vowel that carries a mark from `marked_vowels` is a nucleus of its own, even beside another vowel letter (default `false`). It acts where `diphthongs` is empty: the written splitter cuts before and after the marked vowel, so Russian стои́т is сто-и́т and the mark names the second vowel. A word with no mark keeps its merged vowel run. Set it only where a source says that every vowel of the language is a nucleus. Greek writes a vowel digraph with the tonos on its second letter, so Greek leaves it off |
 | `stress_mark` | string | no | IPA mark to insert (default `"ˈ"`) |
 | `diphthongs` | array | no | Orthographic vowel sequences that form ONE syllable nucleus. The bundled syllabifier splits a vowel run into nuclei with this list, longest first, and every other vowel letter is a nucleus of its own, so Catalan ⟨tenia⟩ is te-ni-a and ⟨ciutat⟩ keeps ciu-tat. Empty (the default) merges each vowel run into one nucleus |
 | `ipa_diphthongs` | array | no | IPA vowel sequences that form ONE nucleus in the TRANSCRIPTION, read only where the stress mark is placed. Left undeclared, the transcription is split with `diphthongs`. Declare it where the spelling writes a diphthong as two vowel letters but the transcription writes it with a glide: Portuguese ⟨ui⟩ is [uj], so an IPA [ui] comes only from a hiatus such as ⟨uí⟩, and the orthographic entry would merge ⟨proíbe⟩ into two syllables. An empty list makes every IPA vowel its own nucleus |
-| `closed_hiatus` | object | no | Where a written vowel pair is two nuclei because a consonant closes the syllable of its second letter. Keys: `pairs` (the written vowel pairs the rule splits; the second letter becomes a nucleus of its own), `onsets` (consonant graphemes that split the pair wherever they follow it) and `codas` (consonant letters that split it when no vowel letter follows them and they do not start a longer grapheme). The split holds only where the split-off vowel is the stressed one. Both the bundled syllabifier and the grapheme tokenizer read it, so the vowel is a nucleus in the transcription too. Portuguese declares `{"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"]}` for Acordo Ortográfico 1990, Base X, 2.º: ra-i-nha, Ra-ul, ju-iz. Absent (the default), every listed pair is one nucleus |
+| `closed_hiatus` | object | no | Where a written vowel pair is two nuclei because a consonant closes the syllable of its second letter. Keys: `pairs` (the written vowel pairs the rule splits; the second letter becomes a nucleus of its own), `onsets` (consonant graphemes that split the pair wherever they follow it) `codas` (consonant letters that split it when no vowel letter follows them and they do not start a longer grapheme), `atonic_onsets` (consonant graphemes that split the pair wherever they follow it, also where the split-off vowel is atonic) and `written_codas` (coda letters that split the pair in the written syllables of `syllabify_text` also where the split-off vowel is atonic: the pair, the coda and no vowel letter after it are one syllable; the transcription does not read it). Except after an `atonic_onsets` grapheme, the split holds only where the split-off vowel is the stressed one. Both the bundled syllabifier and the grapheme tokenizer read it, so the vowel is a nucleus in the transcription too. pt-PT declares `{"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "atonic_onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"], "written_codas": ["m", "n"]}` for Acordo Ortográfico 1990, Base X, 2.º: ra-i-nha, Ra-ul, ju-iz, and em-ba-i-nhar (Infopédia ẽbɐiˈɲar); `written_codas` gives the Infopédia division a-gro-in-dus-tri-al, ba-in-guis. Absent (the default), every listed pair is one nucleus |
 | `final_diphthongs` | object | no | Written diphthongs that end a word as one stressed nucleus after a vowel. Keys: `diphthongs` (the written diphthongs; a vowel letter before one is a nucleus of its own and does not take its first letter as a glide) and `finals` (letters that may follow the diphthong at the end of the word). The split holds only where the diphthong is the stressed syllable. The bundled syllabifier and the grapheme tokenizer read it, as they read `closed_hiatus`. Portuguese declares `{"diphthongs": ["iu", "ui"], "finals": ["s"]}` for Acordo Ortográfico 1990, Base X, 6.º: dis-tra-iu, ins-tru-iu, pa-uis. Absent (the default), the vowel before the diphthong may form a diphthong with its first letter |
+| `hiatus_endings` | array | no | Lowercase written word endings. A word that ends in one of them has a hiatus before its last letter when a vowel letter comes first: the last two vowel letters are two nuclei, no glide forms between them, and the default stress rule can fall on the first. Italian lists the learned endings with a stressed hiatus, for example `emia`, `logia`, `fobia` (anemia [aneˈmia], fonologia [fonoloˈdʒia]), while balia [ˈbalja] keeps its glide. Overlapping entries give one cut. A `word_exceptions` entry for the word wins. Absent (the default), every word is read as the diphthong lists read it |
 | `tonic_after_diphthong` | array | no | Vowel letters, with their accented forms, that open a stressed syllable of their own after a written diphthong. Where the stressed written syllable starts with one of them and the syllable before it ends in one of `diphthongs`, the glide of that diphthong stays in the syllable before, and the stress mark is written after it. Portuguese declares `["i", "u", "í", "ú"]` for Acordo Ortográfico 1990, Base X, 4.º and 5.º: bai-u-ca [bajˈukɐ], tei-ú. Empty (the default), the mark is written before the glide, as the transcription's division puts the glide in the onset of the next vowel |
 | `vowel_letters` | array | no | The letters this orthography uses as syllable NUCLEI, for the bundled syllabifier. Left undeclared, the splitter uses a cross-linguistic test that reads a letter's shape, and it reads ⟨y⟩ and ⟨w⟩ from the spec's grapheme table: a letter that writes only a vowel is a nucleus, one that writes only a consonant or a glide is not, and one that writes both is a nucleus only where no vowel letter is beside it (Spanish ⟨y⟩ /ʝ i/: ma-yo, rey, ru-gby). Declaring the set states the language's own answer: the listed letters are nuclei, no other letter is. Inert for any spec that does not declare it |
 | `accent2_mark` | string | no | Scandinavian pitch-accent 2 marker (e.g. `"²"`). When set, a penult-stressed word ending in one of `accent2_final_letters` takes this mark instead of `stress_mark` (Riad 2014); empty = no pitch accent |
@@ -442,7 +500,13 @@ states its whole block, and its `notes` say how it differs.
 | `coda_liquid_capture` | bool | no | A liquid that begins a medial cluster closes the syllable before it (default `false`), so the mark falls at buɾˈmejʎu, not buˈɾmejʎu. It moves only where the mark is drawn, never which nucleus has the stress |
 | `iambic_length` | bool | no | Prominent syllables have a long nucleus, apart from where the accent mark goes (default `false`). Galibi Carib lengthens syllables by a weight-alternating foot rule (Courtz 2008, §2.3.1) |
 | `compound_stress` | string | no | How the words of a hyphen-joined group share the main stress. `""` (default) = each element keeps its own main stress mark. `"last"` = the group is one prosodic word: the last marked element keeps `stress_mark` and every earlier one is written with `ˌ`. Elements that `cliticless_words` leaves unmarked stay unmarked. `transcribe_word` also reads a hyphenated word element by element and returns one token with the same marks. Portuguese guarda-chuva is gwˌaɾdɐˈʃuvɐ |
+| `noncohering_suffixes` | array of strings | no | Suffixes that form a prosodic word of their own. A word that ends in one, after a base that ends in a vowel letter, is read as two stress domains: the base is transcribed as a word alone, its main mark becomes `ˌ`, and the suffix carries the main stress. A base that ends in a consonant stays joined, because a base read alone loses the assimilation to the suffix onset. The first entry that matches wins. A lexicon or `word_exceptions` entry for the whole word wins over the split. Portuguese claramente is ˌklaɾɐˈmẽtɨ |
+| `written_split` | array of strings | no | Doubled consonant letters that the written syllable division splits between two syllables, though they spell one onset: Portuguese ⟨rr ss⟩, car.ro, pas.so (Acordo Ortográfico 1990, Base XX, 2.º). Only the written mode of `syllabify_text` reads them; the transcription keeps the onset whole |
+| `written_join` | array of strings | no | Two-letter consonant clusters that the written syllable division keeps as one onset before a vowel, though the transcription splits them: Portuguese ⟨tl⟩, a.tlas (Acordo Ortográfico 1990, Base XX, 1.º). Only the written mode of `syllabify_text` reads them |
+| `syllable_tables` | object | no | Written syllable tables that the bundled syllabifier reads, as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Keys: `stem_cuts` (`source`, `entries`: rows of `stem`, `split`, optional `base`, `source`; `split` is the stem with a `.` at each syllable boundary the stem forces), `prefix_boundaries` (`source`, `entries`: rows of `prefix`, `onset`, `stems`; a boundary after the prefix when the rest of the word starts with an `onset` letter and a listed stem) and `seams` (`stems`: `source`, `entries`, `next`, a boundary after a listed stem when a `next` letter follows; `suffixes`: `source`, `entries` of `pattern` and `cut`, a boundary `cut` letters after the start of the match). The compiler reads them as a fragment placed before every plugin fragment, so a plugin fragment's table replaces the spec's table of the same name. The cuts apply in the bundled syllabifier, so both modes of `syllabify_text` and the syllable count that `detect_stress` reads see them. Portuguese declares the silabificador stems, the latinate prefixes ab- ad- ob- sub- before ⟨l r⟩ (Acordo Ortográfico 1990, Base XX, 1.º: sub-lunar), the vowel-final verb stems before ⟨i⟩ (Base XX, 4.º: flu-idez) and ⟨-uidade⟩ after a letter other than ⟨g q⟩ (Mateus & d'Andrade 1998, pp. 20-21). Absent (the default), the spec adds no table |
+| `noncohering_exceptions` | array of strings | no | Words that end in a `noncohering_suffixes` entry but are one stress domain, because the ending is not the suffix: Portuguese mente, semente, comente |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
+| `stress_words` | object | no | Whole-word stress table `{"<word>": n}`. The key is the whole word in lowercase NFC (each hyphen-separated member of a compound is a word). `n` is an integer of 1 or more: the stressed syllable counted from the end (1 last, 2 penult, 3 antepenult). The table is tested before `marked_vowels` and every ending test. A word with fewer than `n` syllables takes the normal decision. Portuguese `{"campus": 2}` stresses *campus* on the first syllable. A `word_exceptions` entry for the word wins |
 | `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
 | `notes` | string | no | Provenance / convention notes |
 
@@ -457,12 +521,10 @@ states its whole block, and its `notes` say how it differs.
 | `start_year` | int | yes | First year of attestation. A negative year is BCE |
 | `end_year` | int or null | no | Last year of attestation. `null` or absent means the language is still spoken |
 
-The distance metrics read `timespan` to decay ancestry weights over time.
-
 ## Location Schema
 
-Where the variety is spoken: a single representative point, consumed by
-`geographic_distance`.
+Where the variety is spoken: a single representative point, read by
+`linguatag.geographic_distance`.
 
 ```json
 "location": {
@@ -485,8 +547,33 @@ to a region (which is where the geographic axis earns its keep) and close to
 meaningless for a widespread macrolanguage, where the point is arbitrary. Prefer
 a point that describes *this* variety (the centre of the norm, the heart of the
 dialect region) over a generic national point, and say so in `notes`. Omit the
-field entirely rather than guess: `geographic_distance` returns `None` for a spec
+field entirely rather than guess: `linguatag.geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
+
+## Syllable Tables Schema
+
+`stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`. A plugin fragment table of the same name replaces the spec table as a whole, with no warning: the spec rows of that table do not apply, so a fragment that adds rows must repeat them. The spec tables that the fragment does not name stay.
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `stem_cuts` | object | no | Stems that force syllable boundaries: `source` and `entries`. Each entry has `stem`, `split`, `base` and `source` |
+| `prefix_boundaries` | object | no | Prefixes that end a syllable before some stems: `source` and `entries`. Each entry has `prefix`, `onset` and `stems` |
+| `seams` | object | no | Boundaries after a stem or inside a suffix: `stems`, `suffixes` and `closed_next` |
+| `source` | string | yes | The source of the table or of the row |
+| `entries` | array | yes | The rows of the table |
+| `stem` | string | yes | A stem row: the letters that the row matches anywhere in the word, lowercase |
+| `split` | string | yes | A stem row: the stem with a `.` at each syllable boundary that the stem forces. The dots give the cut offsets |
+| `base` | string | no | A stem row: the word that the stem comes from |
+| `prefix` | string | yes | A prefix row: the letters at the start of the word |
+| `onset` | array | no | A prefix row: the letters that the stem after the prefix must start with |
+| `stems` | array or object | no | A prefix row: the stems after the prefix that take the boundary. In `seams`: an object of `source`, `entries` (stems) and `next`; a boundary goes after a listed stem when a `next` letter follows |
+| `next` | array | yes | In `seams.stems`: the letters that must follow the stem |
+| `suffixes` | object | no | In `seams`: `source` and `entries`. Each entry has `pattern` and `cut` |
+| `pattern` | string | yes | A suffix row: the IR pattern that the word must match |
+| `cut` | int | no | A suffix row: the boundary is this number of letters after the start of the match (default `0`) |
+| `closed_next` | object | no | In `seams`: `source`, `letters` and `vowels`. A stem boundary before a letter of `letters` does not apply when the letter after that letter is in `vowels` (im.bui.a, but dis.tri.bu.i.dor) |
+| `letters` | array | yes | In `seams.closed_next`: the `next` letters that the check applies to |
+| `vowels` | array | yes | In `seams.closed_next`: the letters that stop the boundary when they follow a letter of `letters` |
 
 ## Tone Rules Schema
 
@@ -905,8 +992,8 @@ its first 8 characters (`ext-PT-x-barranco`). A transliteration or
 romanization after the script subtag is a variant that IANA registers
 (`nan-Latn-pehoeji`), or it goes after the `x` (`ar-Latn-x-buckwalt`). The
 prefix is not a label of convenience: it must agree with the spec's
-own `parent` and with the heaviest-weighted entry in `ancestors`. A spec whose
-`parent` is `pt-PT` cannot be keyed under a Castilic prefix, and a mismatch
+own `inherits` and with the heaviest-weighted entry in `ancestors`. A spec whose
+`inherits` is `pt-PT` cannot be keyed under a Castilic prefix, and a mismatch
 between the code and those two fields is a defect in the code, not in the
 fields. A parentless mixed language is the one exception: its private-use key
 takes its prefix from its documented external classification and need not
@@ -914,9 +1001,9 @@ match its heaviest-weighted ancestor, and the loader's `family_path` is empty
 for it, so the spec sets `family` itself.
 
 Glottolog is the authority consulted for the genealogy. Where it carries a
-languoid for the variety, its code goes in `glottolog_code` and its classification
-settles the prefix. Where it carries none (the usual case for a small contact
-variety or a recently codified vernacular), `glottolog_code` is `null`, and that
+languoid for the variety, linguatag holds its code (`linguatag.catalog_ids`) and
+its classification settles the prefix. Where it carries none (the usual case for
+a small contact variety or a recently codified vernacular), there is no code, and that
 is a legitimate and final state, not a placeholder: borrowing a neighbouring
 languoid's code to fill the field asserts a classification no authority makes.
 `iso639_3` follows the same rule and stays `null` when ISO 639-3 has no code for
@@ -932,8 +1019,8 @@ is not kept: a code that is the ISO 639-3 code of another living language. That
 code resolves to its own language or to nothing, because an alias would send
 that language's users to the wrong spec. `aja`, the old key of Aja (Benin),
 is the code of Aja (South Sudan), so it is not kept for `ajg-BJ`. When
-`langcodes` folds the bare code into a macrolanguage, as it folds `pnb` into
-`lah`, the alias of the bare code is what keeps it on the spec.
+the bare code names no spec file, as `pnb` names `pnb-PK`, the alias of the
+bare code keeps it on the spec.
 
 ## File Organisation
 

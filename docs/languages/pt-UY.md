@@ -1,5 +1,13 @@
 # Uruguayan Portuguese (pt-UY)
 
+<!-- agent-hint
+covers: how the Uruguayan Portuguese spec differs from `pt-BR`
+source: `orthography2ipa/data/pt-UY.json`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_uruguayan_portuguese.py tests/test_docs_engine_forms.py`
+see: `docs/languages/pt-BR.md`
+-->
+
 | Field | Value |
 |:---|:---|
 | Code | `pt-UY` |
@@ -18,7 +26,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## Parent and ancestry
 
-The spec sets `parent` to `pt-BR` and inherits Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. The read source supports this choice.
+The spec sets `inherits` to `pt-BR`, has an `ancestors` entry for `pt-BR` with the role `parent`, and takes Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. The read source supports this choice.
 
 Carvalho (1998: 646, Figure 1) models the community as a dialect continuum with two poles: Rural Uruguayan Portuguese (RUP) and Urban Brazilian Portuguese (UBP). She states that the variety differs from standard Brazilian "mainly in three respects": retained rural features, Spanish interference and hybrid forms. Rivera speech moves toward urban Brazilian Portuguese as its reference norm.
 
@@ -55,7 +63,7 @@ A word-initial ⟨r⟩ and ⟨rr⟩ are the alveolar trill [r], not the uvular [
 
 ## What the spec does not model
 
-The coda /s/ stays the alveolar [s] of `pt-BR` (`mesmo` [ˈmesmu]). Carvalho's quantitative work on /s/ aspiration concerns border Spanish, and it is not clear that it applies to the Portuguese variety. So the spec imposes no [h] without a primary source for the Portuguese.
+The coda /s/ stays alveolar, as in `pt-BR`, and the spec gives `ˈmesmu` for `mesmo`. It does not voice the coda /s/ before a voiced consonant, which `pt-BR` does: `pt-BR` gives `ˈmezmu`. Carvalho's quantitative work on /s/ aspiration concerns border Spanish, and it is not clear that it applies to the Portuguese variety. So the spec imposes no [h] without a primary source for the Portuguese.
 
 The `pt-BR` raising of a word-initial pretonic ⟨en em⟩ (`BR_INITIAL_EN_RAISE`) rests on a study of the northwest of São Paulo state. No source on the border variety states it, so the spec switches it off: `então` [ẽˈtɐ̃w̃]. The same holds for the raising before a coda sibilant (`BR_INITIAL_ES_RAISE`): `estar` [esˈtaɾ].
 

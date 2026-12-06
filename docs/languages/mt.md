@@ -1,5 +1,13 @@
 # Maltese (`mt`)
 
+<!-- agent-hint
+covers: what the `mt` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/mt.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/ar.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Maltese is a Central Semitic language, written in the Latin script. Glottolog places it in Malta. The `mt` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
@@ -64,26 +72,27 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 37 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 62 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | b p |  | d t |  |  | k ɡ |  | ʔ |
+| Plosive | b bː p pː |  | d dː t tː |  |  | k kː ɡ ɡː |  | ʔ ʔː |
 | Affricate |  |  | ts | dʒ tʃ |  |  |  |  |
-| Nasal | m |  | n |  |  |  |  |  |
-| Trill |  |  | r |  |  |  |  |  |
-| Fricative |  | f v | s z | ʃ |  |  | ħ ʕ |  |
-| Approximant |  |  |  |  | j |  |  |  |
-| Lateral approximant |  |  | l |  |  |  |  |  |
+| Nasal | m mː |  | n nː |  |  |  |  |  |
+| Trill |  |  | r rː |  |  |  |  |  |
+| Fricative |  | f fː v vː | s sː z zː | ʃ ʃː ʒː |  |  | ħ ħː ʕ ʕː |  |
+| Approximant |  |  |  |  | j jː |  |  |  |
+| Lateral approximant |  |  | l lː |  |  |  |  |  |
 
-| Vowels | Front | Back |
-|:--|:-:|:-:|
-| Close |  | u |
-| Near-close | ɪ ɪː | ʊ ʊː |
-| Close-mid | e | o |
-| Open | a | ɑ ɑː |
+| Vowels | Front | Central | Back |
+|:--|:-:|:-:|:-:|
+| Close | i iː |  | u uː |
+| Near-close | ɪ ɪː |  | ʊ ʊː |
+| Close-mid | e eː |  | o oː |
+| Mid |  | ə əː |  |
+| Open | a aː |  | ɑ ɑː |
 
-Sequences that the spec writes as one unit: [ij] [uw] [w] [ɪə] [ʔi].
+Sequences that the spec writes as one unit: [w] [wː].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -130,7 +139,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 21 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 38 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -147,6 +156,21 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
+| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_THA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DHAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_RA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_ZAY` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SHIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_SAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_DAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_TAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_ZAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
+| `AR_SUN_GEMINATE_NUN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
@@ -154,6 +178,8 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | Watson 2002, Ryding 2005 |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.

@@ -47,8 +47,38 @@
     ]
   },
   "positional_graphemes_base": "pt-PT",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_E_GLIDE",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "word_initial": false,
+      "stress": "pretonic",
+      "followed_by_phoneme": [
+        "a",
+        "ɐ",
+        "u",
+        "ɐ̃",
+        "ẽ",
+        "ĩ",
+        "õ",
+        "ũ"
+      ],
+      "notes": "UNSOURCED: no saved source states this restriction. Restricted in this variety: the glide does not form before a mid vowel [e ɛ o ɔ]. A stressed mid vowel here takes the rising onglide of PT_PORTO_DIPHTHONGISE_* ([wɔ], [jɛ]), and no source attests a [jw] or [jj] onset (Geórgia stays [ʒɨˈwɔɾʒiɐ], not [ˈʒjwɔɾʒiɐ]). An unstressed mid vowel is already reduced to [u] or [ɨ]. The glide before [a ɐ u] and the nasal vowels is inherited from pt-PT.",
+      "citation_status": "unsourced"
+    },
+    {
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Porto Portuguese. The stressed ⟨e⟩ keeps its Baixo-Minho rising diphthong from the diphthongisation rule of this spec (texto [ˈtjɛʃtu]), which the pt-PT rule would replace. No source for the unstressed initial ⟨ex⟩ of this variety (explicar [eʃpliˈkaɾ]) was read, so that reading stays what it was."
+    },
     {
       "id": "PT_LEX_OPEN_E_SUFFIX",
       "phonemes": [],
@@ -121,7 +151,10 @@
         "v"
       ],
       "surface": "b",
-      "notes": "Northern betacism: the /v/ ~ /b/ phonological opposition is lost and both merge into a single phoneme /b/, realised [b] in all positions (vinho -> [ˈbiɲu], vaca -> [ˈbakɐ], estava -> [ʃˈtabɐ]). This is the primary trait separating Northern from Central-Southern European Portuguese. Cintra (1971; Boletim de Filologia 22:81-116): 'o desaparecimento da oposição fonológica entre os fonemas /v/ e /b/ e a sua fusão num fonema único /b/'; corroborated by Segura (2013). Modelled as a post-lexical phoneme-side rewrite (the phoneme /v/, produced by the inherited pt-PT grapheme map, is realised [b]) rather than a grapheme substitution, so the merger applies uniformly however /v/ arises."
+      "notes": "Northern betacism: the /v/ ~ /b/ phonological opposition is lost and both merge into a single phoneme /b/, realised [b] in all positions (vinho -> [ˈbiɲu], vaca -> [ˈbakɐ], estava -> [ʃˈtabɐ]). This is the primary trait separating Northern from Central-Southern European Portuguese. Cintra (1971; Boletim de Filologia 22:81-116): 'o desaparecimento da oposição fonológica entre os fonemas /v/ e /b/ e a sua fusão num fonema único /b/'; corroborated by Segura (2013). Modelled as a post-lexical phoneme-side rewrite (the phoneme /v/, produced by the inherited pt-PT grapheme map, is realised [b]) rather than a grapheme substitution, so the merger applies uniformly however /v/ arises. Source check: Cintra (1971), p. 8 of the saved PDF, gives as the first trait of the Northern Portuguese speaker «o desaparecimento da oposição fonológica entre os fonemas /v/ e /b/ e a sua fusão num fonema único /b/, realizado ora como oclusiva, ora como fricativa». The page says this of the North and does not name Porto. It gives the merged phoneme as a stop or a fricative, so [b] in all positions is not stated.",
+      "source_id": "cintra1971",
+      "locator": "p. 8 of the saved PDF (Boletim de Filologia 22:81-116)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_STRESSED_E_PREPALATAL_CLOSE",
@@ -149,7 +182,9 @@
       "surface": "je",
       "stress": "stressed",
       "syllable_position": "nucleus",
-      "notes": "Diphthongisation of the tonic CLOSE-mid front vowel: stressed close [e] -> rising diphthong [je] (mês -> [ˈmjeʃ], ele -> [ˈjelɨ]). Cintra (1971) isolates this as the defining, 'tão caracterizadora' feature of the Baixo-Minho / Douro-Litoral (Porto) area: 'a ditongação, tão caracterizadora, das vogais tónicas fechadas [e] em [je], [o] em [wo] (por vezes [wɔ])'; corroborated by Segura (2013), who names diphthongisation of stressed vowels the characteristic trait of the north-western variety. Gated to the CLOSE [e] only: genuinely open tonic [ɛ] (pé, café) does NOT diphthongise. LIMIT: the inherited pt-PT grapheme map selects the OPEN allophone for spelling-unmarked stressed <e> (open/close is lexical, not predictable from orthography), so words whose standard value is close [e] but which the base engine transcribes [ɛ] (e.g. cedo, medo) are not reached by this rule; forcing them would wrongly diphthongise true open vowels. The rule fires wherever the engine does yield close [e] in a stressed nucleus (mês, ele, este, pêlo). Brissos (2018; Brissos & Rodrigues 2016) shows the OPEN mids diphthongize too — see the companion *_DIPHTHONGISE_E_OPEN/_O_OPEN rules; the earlier 'genuinely open [ɛ]/[ɔ] does NOT diphthongise' caution is superseded by that stronger acoustic source."
+      "notes": "Diphthongisation of the tonic CLOSE-mid front vowel: stressed close [e] -> rising diphthong [je] (mês -> [ˈmjeʃ], ele -> [ˈjelɨ]). Cintra (1971) isolates this as the defining, 'tão caracterizadora' feature of the Baixo-Minho / Douro-Litoral (Porto) area: 'a ditongação, tão caracterizadora, das vogais tónicas fechadas [e] em [je], [o] em [wo]'; corroborated by Segura (2013), who names diphthongisation of stressed vowels the characteristic trait of the north-western variety. Gated to the CLOSE [e] only: genuinely open tonic [ɛ] (pé, café) does NOT diphthongise. LIMIT: the inherited pt-PT grapheme map selects the OPEN allophone for spelling-unmarked stressed <e> (open/close is lexical, not predictable from orthography), so words whose standard value is close [e] but which the base engine transcribes [ɛ] (e.g. cedo, medo) are not reached by this rule; forcing them would wrongly diphthongise true open vowels. The rule fires wherever the engine does yield close [e] in a stressed nucleus (mês, ele, este, pêlo). Brissos (2018; Brissos & Rodrigues 2016) shows the OPEN mids diphthongize too — see the companion *_DIPHTHONGISE_E_OPEN/_O_OPEN rules; the earlier 'genuinely open [ɛ]/[ɔ] does NOT diphthongise' caution is superseded by that stronger acoustic source. Source check: Cintra (1971), p. 13 of the saved PDF: «a ditongação, tão caracterizadora, das vogais tónicas fechadas [e] em [je], [o] em [wo]» is the base that isolates the variety of the Baixo-Minho and Douro Litoral, «que tem como centro urbano mais importante - o Porto». After [wo] the page prints the variant as «(por vezes [w6])», not as [wɔ].",
+      "source_id": "cintra1971",
+      "locator": "p. 13 of the saved PDF (Boletim de Filologia 22:81-116)"
     },
     {
       "id": "PT_PORTO_DIPHTHONGISE_O",
@@ -159,7 +194,9 @@
       "surface": "wo",
       "stress": "stressed",
       "syllable_position": "nucleus",
-      "notes": "Diphthongisation of the tonic CLOSE-mid back vowel: stressed close [o] -> rising diphthong [wo] (por vezes [wɔ]) (avô -> [ɐˈbwo], pôr -> [ˈpwoɾ], ovo -> [ˈwobu]; the emblematic Porto -> [ˈpwoɾtu]). Same Cintra (1971) passage as PT_PORTO_DIPHTHONGISE_E; Segura (2013). Gated to CLOSE [o]; genuinely open tonic [ɔ] (avó, só) does not diphthongise. Same open/close pre-lexical LIMIT as the /e/ rule: 'Porto' has an underlying close /o/ but the base engine mis-selects open [ɔ], so the emblematic [ˈpwoɾtu] is only produced once the pre-lexical vowel is close; the rule is deliberately not widened to [ɔ] because that would diphthongise true open vowels (café, avó, só). Brissos (2018; Brissos & Rodrigues 2016) shows the OPEN mids diphthongize too — see the companion *_DIPHTHONGISE_E_OPEN/_O_OPEN rules; the earlier 'genuinely open [ɛ]/[ɔ] does NOT diphthongise' caution is superseded by that stronger acoustic source."
+      "notes": "Diphthongisation of the tonic CLOSE-mid back vowel: stressed close [o] -> rising diphthong [wo] (avô -> [ɐˈbwo], pôr -> [ˈpwoɾ], ovo -> [ˈwobu]; the emblematic Porto -> [ˈpwoɾtu]). Same Cintra (1971) passage as PT_PORTO_DIPHTHONGISE_E; Segura (2013). Gated to CLOSE [o]; genuinely open tonic [ɔ] (avó, só) does not diphthongise. Same open/close pre-lexical LIMIT as the /e/ rule: 'Porto' has an underlying close /o/ but the base engine mis-selects open [ɔ], so the emblematic [ˈpwoɾtu] is only produced once the pre-lexical vowel is close; the rule is deliberately not widened to [ɔ] because that would diphthongise true open vowels (café, avó, só). Brissos (2018; Brissos & Rodrigues 2016) shows the OPEN mids diphthongize too — see the companion *_DIPHTHONGISE_E_OPEN/_O_OPEN rules; the earlier 'genuinely open [ɛ]/[ɔ] does NOT diphthongise' caution is superseded by that stronger acoustic source. Source check: Cintra (1971), p. 13 of the saved PDF: «a ditongação, tão caracterizadora, das vogais tónicas fechadas [e] em [je], [o] em [wo]» is the base that isolates the variety of the Baixo-Minho and Douro Litoral, «que tem como centro urbano mais importante - o Porto». After [wo] the page prints the variant as «(por vezes [w6])», not as [wɔ].",
+      "source_id": "cintra1971",
+      "locator": "p. 13 of the saved PDF (Boletim de Filologia 22:81-116)"
     },
     {
       "id": "PT_PORTO_DIPHTHONGISE_E_OPEN",
@@ -284,7 +321,8 @@
       "followed_by_2": "consonant",
       "followed_by_3": "word_boundary",
       "surface": "e",
-      "notes": "Overridden for this northern variety with PT_FINAL_EM_NUCLEUS: the nucleus of the plural ⟨-ens⟩ is the close-mid [e], so it is [ẽj̃ʃ]. The sources are under PT_FINAL_EM_NUCLEUS in this spec."
+      "notes": "UNSOURCED: no saved source states the nucleus of the plural -ens for this variety. Overridden for this northern variety with PT_FINAL_EM_NUCLEUS: the nucleus of the plural ⟨-ens⟩ is the close-mid [e], so it is [ẽj̃ʃ]. The sources are under PT_FINAL_EM_NUCLEUS in this spec.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_ER_CLOSE",
@@ -464,5 +502,6 @@
       "measured": "The clup_dialect row holds 17 scored sentences (clup_dialect is sentence-level: each gold entry is one interview sentence, scored as a single unit against the engine's whole-sentence transcription, so the bootstrap resamples across only 17 sentence-level PER values, not across words), per=0.4223, per_ci_low=0.3919, per_ci_high=0.4499 (benchmarks/results.json). At n=17 sentences the bootstrap interval is already collapsing toward a point for the same reason (few distinct values to resample), so its narrow width reflects the small sample, not precision; see docs/evaluation/generated/scoreboard.md's `95% CI` note and the THIN_ROW_MARK cutoff (rows under 20 scored items). This row cannot gate a production promotion on its own strength.",
       "reference": "spec notes"
     }
-  }
+  },
+  "collapse_geminates": true
 }

@@ -1,16 +1,22 @@
 """Language registry with lazy loading and plugin discovery."""
 from __future__ import annotations
 
+import json
 import logging
 import re
 import warnings
+from dataclasses import replace
 from functools import lru_cache
 from importlib.metadata import entry_points
+from pathlib import Path
 from typing import Dict, List, Optional
 
-from linguatag import closest_lang, with_default_region
+from linguatag import (LanguageTag, LanguageTagError, closest_lang, likely_script, macrolanguage_members, parse_tag,
+                       standardize_lang, with_default_region)
 
+import orthography2ipa.json_loader as json_loader
 from orthography2ipa.json_loader import available_json_codes, load_json_spec
+from orthography2ipa.exceptions import StubSpecWarning
 from orthography2ipa.types import LanguageSpec
 from orthography2ipa.version import VERSION_MAJOR
 
@@ -31,9 +37,30 @@ class UnknownVariantWarning(UserWarning):
     """
 
 
+#: Requested codes whose stub substitute has already been reported.
+_stub_warned: set = set()
+
+
+def _warn_stub_substitute(code: str, resolved: str, stacklevel: int) -> None:
+    """Warn once per requested *code* that an alias or nearest match is a stub."""
+    if (code in json_loader._index or code in _stub_warned
+            or resolved not in json_loader._index):
+        return
+    index = _code_index()
+    if index["quality"][resolved] != "stub" or resolved in index["clades"]:
+        return
+    _stub_warned.add(code)
+    warnings.warn(
+        f"{code!r} resolves to {resolved!r}, a stub spec with no cited "
+        f"rules; its transcriptions are not a claim about {code!r}",
+        StubSpecWarning,
+        stacklevel=stacklevel,
+    )
+
+
 def _warn_unknown_variant(code: str, resolved: str, stacklevel: int) -> None:
     parts = _PRIVATE_USE.split(code, maxsplit=1)
-    if (len(parts) == 1 or resolved not in available_json_codes()
+    if (len(parts) == 1 or resolved not in json_loader._index
             or resolves_exactly(code)):
         return
     discarded = parts[1]
@@ -46,7 +73,7 @@ def _warn_unknown_variant(code: str, resolved: str, stacklevel: int) -> None:
 
 
 # Fallback alias table for ISO 639-3 → BCP-47 normalisation.
-# When ``langcodes`` is available, standard codes are resolved via that library.
+# ``linguatag`` standardizes the codes that this table does not name.
 # Private-use subtags (e.g. ``ast-PT-x-rionor``) always use this table.
 _ALIASES: Dict[str, str] = {
     "por": "pt-PT", "eng": "en-GB", "spa": "es-ES", "fra": "fr-FR", "deu": "de-DE",
@@ -70,70 +97,11 @@ _ALIASES: Dict[str, str] = {
     "tgk": "tg",   # Tajik ISO 639-3
     # Dari alias
     "prs": "fa-AF",  # Dari ISO 639-3
-    # Individual-code specs that langcodes would otherwise collapse into a
-    # newly-added macrolanguage spec: ``bxr`` (Russia Buriat) standardizes to
-    # ``bua`` (Buriat macrolanguage) and ``diq`` (Dimli) to ``zza`` (Zaza
-    # macrolanguage). Both the individual and the macro spec exist and are
-    # distinct targets, so pin each individual code to itself before the
-    # macro-collapse step can rewrite it.
-    "bxr": "bxr",
-    "diq": "diq",
-    # ``quz`` (Cusco Quechua) and ``quy`` (Ayacucho Quechua) are individual
-    # -language codes that langcodes' macro=True standardisation collapses
-    # into their macrolanguage ``qu`` (Quechua), same class of collision as
-    # bxr/diq above. Both the individual specs and the macro node exist and
-    # are distinct targets — ``qu`` is only a structural adstrate stub.
-    "quz": "quz",
-    "quy": "quy",
-    # ``tw`` (Twi) and ``fat`` (Fante) are individual-language codes that
-    # langcodes' macro=True standardisation collapses into their
-    # macrolanguage ``ak`` (Akan), same class of collision as bxr/diq above.
-    # Both the individual and the macro spec exist and are distinct targets.
-    "tw": "tw",
-    "fat": "fat",
-    # Individual-code specs collapsing into the newly-added Mari macrolanguage
-    # spec: ``mhr`` (Eastern/Meadow Mari) and ``mrj`` (Hill/Western Mari)
-    # standardize to ``chm`` (Mari macrolanguage). Pin each individual code to
-    # itself so the macro-collapse step does not rewrite it.
-    "mhr": "mhr",
-    "mrj": "mrj",
-    # ``aju`` (Judeo-Moroccan Arabic) is an individual-language code that
-    # langcodes' macro=True standardisation collapses into its
-    # macrolanguage ``jrb`` (Judeo-Arabic), same class of collision as
-    # bxr/diq/tw/fat above. Both the individual and the macro spec exist
-    # and are distinct targets.
-    "aju": "aju",
-    # ``als`` (Tosk Albanian) standardizes to ``sq`` (Albanian macrolanguage)
-    # and ``rmy`` (Vlax Romani) standardizes to ``rom`` (Romani macrolanguage).
-    # Both the individual and the macro spec exist and are distinct targets,
-    # so pin each individual code to itself before the macro-collapse step.
-    "als": "als",
-    "rmy": "rmy",
-    # ``src`` (Logudorese Sardinian) standardizes straight to ``sc`` (the
-    # generic Sardinian macrolanguage spec) under ``langcodes``, which would
-    # otherwise shadow the dedicated ``src`` spec. Pin it to itself.
-    "src": "src",
-    # ``oji`` (Ojibwa macrolanguage) and ``mnk`` (Mandinka) gained real specs
-    # while the registry also carries their langcodes-preferred siblings
-    # (``ojg`` Eastern Ojibwa, ``emk`` Eastern Maninkakan). Pin each to itself
-    # so standardisation does not rewrite an exact-file hit, same class of
-    # collision as bxr/diq above.
-    "oji": "oji",
-    "mnk": "mnk",
-    # ``kas`` (Kashmiri) is an ISO 639-3 individual code that langcodes'
-    # macro=True standardisation collapses into its macrolanguage tag ``ks``
-    # (Kashmiri, ISO 639-1) — same collision class as bxr/diq above. ``ks``
-    # already carries a Latin-transliteration research-tier spec; ``kas``
-    # is a distinct, separately-cited spec for the Perso-Arabic native
-    # script. Pin it to itself so the macro-collapse step does not shadow it.
-    "kas": "kas",
-    # ``bcc`` (Southern Balochi) is an ISO 639-3 individual code that
-    # langcodes' macro=True standardisation collapses into its
-    # macrolanguage tag ``bal`` (Balochi) — same collision class as
-    # bxr/diq above. ``bal`` is a newly-added macrolanguage-level spec;
-    # ``bcc`` is a distinct, separately-cited individual-variety spec.
-    # Pin it to itself so the macro-collapse step does not shadow it.
-    "bcc": "bcc",
+    # ``oji`` is the Ojibwa macrolanguage spec, ``oj``.
+    "oji": "oj",
+    # ``kas`` is the Perso-Arabic Kashmiri spec, ``ks-Arab``; ``ks`` is the
+    # Latin transliteration.
+    "kas": "ks-Arab",
     # Arabic spoken dialects are keyed by their ISO 639-3 individual code
     # (SCHEMA.md, "Minting a private-use lect code"). A bare code resolves to
     # the spec of that code; ``afb`` and ``apc`` name the abstract Gulf and
@@ -160,19 +128,13 @@ _ALIASES: Dict[str, str] = {
     # resolves to the spec of that code.
     "haz": "haz-AF",          # Hazaragi
     "bar": "bar-AT",          # Bavarian
-    # langcodes folds ``pnb`` into its macrolanguage ``lah``, a spec with no
-    # graphemes, so the bare code is pinned.
-    "pnb": "pnb-PK",          # Western Panjabi (Shahmukhi)
     "ajg": "ajg-BJ",          # Aja (Benin)
     "gej": "gej-TG",          # Gen (Mina)
     "cbk": "cbk-PH",          # Chavacano (Zamboangueño)
-    # langcodes folds ``twi`` into its macrolanguage ``ak``; ``tw`` is the spec
-    # that declares the code.
-    "twi": "tw",              # Twi
     # Codes with exactly one declaring spec, whose name is the same language as
     # the code's, and no file of their own to shadow them.
     "xdc": "xda",             # Dacian/Thracian
-    # Dialects named in a private-use subtag. langcodes ignores private-use
+    # Dialects named in a private-use subtag. The language distance ignores private-use
     # content when it measures tag distance, so ``ar-x-najdi`` would otherwise
     # fall to the nearest bare match (``ar``); pin the spoken adjective to the
     # spec it names.
@@ -189,16 +151,26 @@ _ALIASES: Dict[str, str] = {
     # region and lose the lect.
     "pt-BR-x-sao-paulo": "pt-BR-x-sp",
     "pt-BR-x-rio-janeiro": "pt-BR-x-rj",
+    # The state code of Paraíba. The spec key spells the state out, because
+    # "PB" also abbreviates "português brasileiro" in Brazilian linguistics.
+    "pt-BR-x-pb": "pt-BR-x-paraiba",
     # Brasília speech shows no feature that separates it from the pt-BR base
     # in the opened sources (alveolar coda /S/, 97 %: Hora 1999: 35), so the
     # code reads the base.
     "pt-BR-x-brasilia": "pt-BR",
     "pt-PT-x-lisboa": "pt-PT-x-lisbon",
+    # Retired key of the Latin-script Etruscan spec. ISO 639-3 etr is Edolo;
+    # Etruscan is ett. Kept for one stable cycle.
+    "etr": "ett-Latn",
     # The cnr spec reads both Montenegrin alphabets. Standardization folds
     # cnr into sr, so only an alias names it without a nearest match, and
     # these tags keep resolving under ``strict=True``.
     "cnr-Cyrl": "cnr", "cnr-Cyrl-BA": "cnr", "cnr-Cyrl-HR": "cnr",
     "cnr-Cyrl-ME": "cnr", "cnr-Cyrl-RS": "cnr", "cnr-Cyrl-XK": "cnr",
+    # The bs spec reads both Bosnian alphabets. The tag distance reads no
+    # spec data, so it puts ``bs-Cyrl`` nearer to ``sr`` than to ``bs``.
+    # These are the two Bosnian Cyrillic locales of CLDR.
+    "bs-Cyrl": "bs", "bs-Cyrl-BA": "bs",
     # Galician has one standard spec, ``gl-ES``, and its varieties carry the
     # region. These are the retired codes of the same varieties.
     "gl-x-central": "gl-ES-x-central",
@@ -316,20 +288,33 @@ _RENAMED: Dict[str, str] = {
     "sc-x-logudorese":      "sc-x-logudoro",
     "sv-x-rikssvenska":     "sv-x-rikssven",
     "ta-x-proto-dravidian": "ta-x-proto-dravidia",
-    # SIL retired ``bbz`` as non-existent and names no replacement, so Babalia
-    # Creole Arabic takes a private-use key. ``bbz`` is no other language's code.
-    "bbz":                  "ar-TD-x-babalia",
+    # IANA deprecates ``ajt`` (preferred ``aeb``) and ``yol`` (preferred
+    # ``enm``), so each variety takes a private-use key under its preferred code.
+    "ajt":                  "aeb-x-judeo",
+    "yol":                  "enm-x-yola",
+    # CLDR gives swc the canonical tag sw-CD.
+    "swc":                  "sw-CD",
 }
 _ALIASES.update(_RENAMED)
 
-# Default variety for a region tag whose specs are all sub-regional, so a bare
-# region has no exact spec and langcodes' nearest match would pick whichever
-# private-use sibling sorts first. This is an explicit editorial convention,
-# not a claim in the spec data: Saudi Arabia has several documented varieties
-# (Najdi, Hejazi, ...) and no single standard spoken form, so ``ar-SA`` is
-# steered to Najdi — the variety of the capital region (Riyadh) and the most
-# widely spoken (Ingham, Najdi Arabic, 1994) — rather than asserting that
-# Saudi Arabic *is* Najdi anywhere in the data.
+# Chinese tags with no spec of their own. Taiwan (CLDR 49 territoryInfo:
+# zh_Hant 95%) and the Traditional script name the Mandarin spec: the script
+# is a spelling difference, not another language.
+_ALIASES.update(dict.fromkeys(("zh-TW", "zh-Hant", "zh-Hant-TW", "cmn-TW", "cmn-Hant-TW",
+                               "cmn-HK", "cmn-MO", "cmn-Hant-HK", "cmn-Hant-MO"), "zh"))
+
+# In Hong Kong and Macau most people speak Cantonese (CLDR 49: yue 90% in HK,
+# 86% in MO), so a bare zh tag of those regions names the yue spec, as
+# linguatag.catalog_ids gives yuec1235 for it. The match is on the tag as
+# written: standardization turns cmn-HK into zh-HK, and an explicit Mandarin
+# tag must stay Mandarin. A Simplified-script tag points to Mandarin too.
+_ZH_CANTONESE_REGIONS = {f"zh{script}-{region}".lower(): "yue"
+                         for script in ("", "-Hant") for region in ("HK", "MO")}
+
+# Editorial default variety for a region tag whose specs are all sub-regional;
+# without it the nearest match picks the sibling that sorts first. ``ar-SA`` is
+# Najdi, the variety of Riyadh and the most widely spoken (Ingham, Najdi
+# Arabic, 1994).
 _REGION_DEFAULTS: Dict[str, str] = {
     "ar-SA": "ars-SA",
 }
@@ -343,10 +328,11 @@ _MOTHERLAND_FALLBACK = frozenset({"fr"})
 
 
 def _region_subtag(code: str) -> Optional[str]:
-    """The region subtag of *code* in upper case, or None (RFC 5646 §2.2.4).
+    """The region subtag of the spec key *code* in upper case, or None.
 
-    A region is two letters or three digits after the language and script.
-    A singleton starts the extensions, so nothing after it is a region.
+    Some legacy keys are not well-formed tags (``ar-Latn-buckwalter``), which
+    ``linguatag.parse_tag`` rejects, so keys are read here and a caller's
+    tag is read with ``parse_tag``.
     """
     for subtag in code.split("-")[1:]:
         if len(subtag) == 1:
@@ -355,11 +341,6 @@ def _region_subtag(code: str) -> Optional[str]:
             return subtag.upper()
     return None
 
-try:
-    import langcodes as _langcodes
-    _HAS_LANGCODES = True
-except ImportError:
-    _HAS_LANGCODES = False
 
 
 def _casefold_lookup(folded: str) -> Optional[str]:
@@ -377,35 +358,23 @@ def _casefold_lookup(folded: str) -> Optional[str]:
 def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     """Normalise common aliases to canonical BCP-47 codes.
 
-    Resolution order:
-    1. Manual alias table (handles private-use subtags and ISO 639-3 codes
-       that ``langcodes`` may not round-trip cleanly).
-    2. Exact match against the alias keys and registered spec codes, without
-       regard to case (``MNK`` → ``mnk``), then
-       ``langcodes.standardize_tag()`` when the library is available and the
-       code is not a private-use subtag (``x-`` extension).
-    3. Exact match of the standardized code. A private-use tag also matches
-       with a Suppress-Script subtag dropped (``pt-Latn-BR-x-sp`` →
-       ``pt-BR-x-sp``).
-    4. The default region of a bare primary-language tag, when that
-       spec is registered (``pt`` → ``pt-PT``), or the curated default
-       variant of a region tag with only sub-regional specs
-       (``ar-SA`` → ``ars-SA``), or the default region of a language in
-       ``_MOTHERLAND_FALLBACK``: a tag whose region subtag has a spec reads
-       that spec whatever its variant or extension subtags
-       (``fr-CA-u-mu-celsius`` → ``fr-CA``), and any other tag reads the
-       default region (``fr-SN`` → ``fr-FR``).
-    5. Nearest registered code by language distance
-       (``en-NZ`` → ``en-GB``), among the codes of the tag's own language
-       first (``sr-Latn-RS`` → ``sr``, not ``cnr``); no usable match leaves
-       *code* unchanged.
+    The first step that names a registered spec wins: the alias table, an exact code
+    or the same code without regard to case, ``linguatag.standardize_lang()``, the
+    tag with a likely script dropped (``apc-Arab-SY`` gives ``apc-SY``), the default
+    region of a bare tag (``pt`` gives ``pt-PT``), a curated default variant, or the
+    default region in ``_MOTHERLAND_FALLBACK`` (``fr-SN`` gives ``fr-FR``), and then
+    the nearest code by language distance, within the tag's own language first
+    (``sr-Latn-RS`` gives ``sr``, not ``cnr``). A script subtag then picks the spec of
+    its own language that reads the script, else a spec of its macrolanguage
+    (``dhd-Arab`` gives ``mve``). Neither picks a private-use lect unless the tag names
+    one. When nothing matches, *code* is returned unchanged. Each step is in
+    ``docs/reference/registry.md``.
     """
     if code in _ALIASES:
         return _ALIASES[code]
-    available = available_json_codes()
-    # A registered code names its own spec. ``macro=True`` below folds an
-    # individual language into its macrolanguage (``tl`` → ``fil``,
-    # ``bcl`` → ``bik``), which would miss the spec.
+    if (cantonese := _ZH_CANTONESE_REGIONS.get(code.lower())) is not None:
+        return cantonese
+    available = json_loader._index
     if code in available:
         return code
     requested = code
@@ -413,41 +382,57 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     # ``mnk`` before macrolanguage folding can turn it into ``man``.
     if (known := _casefold_lookup(code.lower())) is not None:
         return known
-    if (_HAS_LANGCODES and not _PRIVATE_USE.search(code)
-            and not code.startswith("x-")):
+    if not _PRIVATE_USE.search(code) and not code.startswith("x-"):
+        # ``standardize_lang`` salvages a leading tag from junk
+        # (``en-GB.sources`` → ``en-GB``), so only a valid tag is standardized.
         try:
-            code = _langcodes.standardize_tag(code, macro=True)
-        except Exception:
+            parse_tag(code)
+        except LanguageTagError:
             pass
+        else:
+            code = standardize_lang(code)
         if code in _ALIASES:
             return _ALIASES[code]
     if code in available:
         return code
-    if _HAS_LANGCODES and _PRIVATE_USE.search(code):
+    # Legacy keys carry private-use subtags of more than 8 characters, which
+    # ``parse`` rejects, so the private use is split off before the rest is read.
+    requested_head, *requested_private = _PRIVATE_USE.split(requested, maxsplit=1)
+    code_head, *private = _PRIVATE_USE.split(code, maxsplit=1)
+    try:
+        wanted = parse_tag(requested_head)
+        tag = parse_tag(code_head)
+    except LanguageTagError:
+        wanted = tag = LanguageTag()
+    # A script subtag that linguatag gives as the likely script of the rest of
+    # the tag adds nothing to it, so ``apc-Arab-SY`` names ``apc-SY``. Left in,
+    # it ties ``apc-SY`` with bare ``apc``, which maximizes to ``apc-Arab-SY``.
+    # The language must be the one the tag gives: ``kas-Arab`` standardizes to
+    # ``ks-Arab``, and the own-language search below keeps it on ``kas``.
+    if tag.script and tag.language == wanted.language:
+        unscripted = "-x-".join([str(replace(tag, script=None)), *private])
+        if unscripted in available and likely_script(unscripted) == tag.script:
+            return unscripted
+    if private:
         # A script subtag that is the language's IANA Suppress-Script adds
         # no information (RFC 5646 §3.1.9), so ``pt-Latn-BR-x-sp`` names
-        # ``pt-BR-x-sp``. Only the part before the private use goes to
-        # langcodes, unnormalized, so no macrolanguage folding happens.
-        head, private = _PRIVATE_USE.split(code, maxsplit=1)
-        try:
-            bare = _langcodes.Language.get(
-                head, normalize=False).simplify_script().to_tag()
-        except Exception:
-            bare = None
-        if (bare and bare.lower() != head.lower() and (
-                known := _casefold_lookup(f"{bare}-x-{private}".lower()))
+        # ``pt-BR-x-sp``.
+        bare = standardize_lang(code_head)
+        if (bare.lower() != code_head.lower() and (
+                known := _casefold_lookup(f"{bare}-x-{private[0]}".lower()))
                 is not None):
             return known
-    # A bare tag names its motherland variety, not the most-populous region
-    # langcodes would pick: ``pt`` is ``pt-PT``, not ``pt-BR``.
-    if "-" not in code and (default := with_default_region(code)) in available:
+    # A bare tag names its motherland variety, not the most-populous region:
+    # ``pt`` is ``pt-PT``, not ``pt-BR``.
+    if str(tag) == tag.language and not private and (
+            default := with_default_region(code)) in available:
         return default
     if code in _REGION_DEFAULTS:
         return _REGION_DEFAULTS[code]
-    language = code.split("-")[0].lower()
-    if language in _MOTHERLAND_FALLBACK and not _PRIVATE_USE.search(code):
-        if (region := _region_subtag(code)) and f"{language}-{region}" in available:
-            return f"{language}-{region}"
+    language = tag.language
+    if language in _MOTHERLAND_FALLBACK and not private:
+        if tag.region and f"{language}-{tag.region}" in available:
+            return f"{language}-{tag.region}"
         if (default := with_default_region(language)) in available:
             return default
     if not allow_nearest:
@@ -455,26 +440,66 @@ def _resolve_code(code: str, *, allow_nearest: bool = True) -> str:
     # An unknown variant falls back to the standard variety, not to whichever
     # sibling lect ties with it: private use counts for nothing in the distance.
     candidates = sorted({*available, *_RENAMED})
+    # The bs spec reads Cyrillic too, so a Bosnian Cyrillic tag of any region
+    # or private use is Bosnian. Left to the distance it finds no near spec.
+    if language == "bs" and tag.script == "Cyrl":
+        return "bs"
+    # Likely subtags make bare ``ar`` Egyptian, so the distance puts a region
+    # no Arabic spec names beside whichever dialect spec sorts first
+    # (``ar-ZZ`` → ``arz-EG``, ``ar-FR`` → ``afb-AE``). No source states a
+    # difference from Modern Standard Arabic for such a region.
+    if (language == "ar" and tag.script in (None, "Arab") and tag.region
+            and tag.region not in {_region_subtag(c) for c in candidates
+                                   if c.split("-")[0] == "ar"}):
+        return "ar"
     # The primary language subtag names the language. When that language has
-    # a spec, the match stays inside it: ``sr-Latn-RS`` is Serbian, and
-    # langcodes would otherwise pick ``cnr``, whose likely subtags are
-    # ``sr-Latn-ME``. The requested subtag comes first, because the
-    # standardization above folds ``als-AL`` into ``sq``; the standardized
-    # one serves a tag whose own language has no spec, such as ``sh``
-    # (``sr-Latn``). A one-letter subtag (``x-``, ``i-``) is a singleton.
-    # The own-language specs are measured from the tag that names their
-    # language: langcodes folds ``fat-GH`` into ``ak-GH``, and CLDR 49 makes
-    # Fanti a language apart from Akan, so ``ak-GH`` is not near ``fat``.
-    # With no own-language spec near enough, the search is as wide as
-    # before, so no tag that resolved stops resolving.
+    # a spec, the match stays inside it: ``sr-Latn-RS`` is Serbian, not
+    # ``cnr``. The requested subtag comes first, because standardization
+    # folds ``als-AL`` into ``sq``; the standardized one serves a tag whose
+    # own language has no spec, such as ``sh`` (``sr-Latn``). With no
+    # own-language spec near enough, the search covers every spec.
+    # ``hr-Cyrl`` finds none, since CLDR 49 puts Croatian and Serbian 80
+    # apart.
     match = None
-    for tag in (requested, code):
-        language = tag.split("-")[0].lower()
+    for text, parsed, extra in ((requested, wanted, requested_private),
+                                (code, tag, private)):
+        language = parsed.language
         own = [c for c in candidates
-               if len(language) > 1 and c.split("-")[0].lower() == language]
+               if language and c.split("-")[0].lower() == language]
         if own:
-            match = closest_lang(tag, own, lects="standard")
+            # CLDR lists no likely script for a language it does not name
+            # (``fat``), so ``Latn`` has nothing to be measured against and
+            # would put every own-language spec out of reach. Another script
+            # stays, so it does not fall to a spec of a different script.
+            if parsed.script == "Latn" and not likely_script(language):
+                text = "-x-".join([str(replace(parsed, script=None)), *extra])
+            match = closest_lang(text, own, lects="standard")
             break
+    # A private-use lect is reachable by the script and macrolanguage steps
+    # only when the request names one.
+    plain = (candidates if requested_private else
+             [c for c in candidates if not _PRIVATE_USE.search(_RENAMED.get(c, c))])
+    # A spec of the requested language that reads the requested script wins,
+    # with an unmatched region dropped (``pga-Latn-SS`` is ``pga``). A spec
+    # reads a script when CLDR gives it as the spec's likely script.
+    if not match and wanted.language and wanted.script:
+        reading = [c for c in plain if c.split("-")[0].lower() == wanted.language
+                   and likely_script(c) == wanted.script]
+        match = closest_lang("-".join([wanted.language, wanted.script]), reading, lects="standard")
+    # Otherwise an individual language reads its macrolanguage, with the
+    # script and region of the request (``knn-US`` is ``kok``, ``dhd-Arab``
+    # is ``mve``).
+    # Retired keys name no spec of their own, so they do not stand in for one.
+    if not match and wanted.language:
+        specs = [c for c in plain if c in available]
+        for macro in sorted({c.split("-")[0].lower() for c in specs}):
+            if wanted.language in macrolanguage_members(macro):
+                text = "-x-".join([str(replace(wanted, language=macro)), *requested_private])
+                members = [c for c in specs if c.split("-")[0].lower() == macro]
+                match = (closest_lang(text, members, lects="standard")
+                         or closest_lang(text, specs, lects="standard"))
+                if match:
+                    break
     match = match or closest_lang(code, candidates, lects="standard")
     if match:
         match = _RENAMED.get(match, match)
@@ -492,7 +517,7 @@ def resolves_exactly(code: str) -> bool:
     separates the two, so a caller can tell "this code is registered" from
     "something vaguely like it is".
     """
-    return _resolve_code(code, allow_nearest=False) in available_json_codes()
+    return _resolve_code(code, allow_nearest=False) in json_loader._index
 
 
 def resolve(code: str) -> str:
@@ -507,81 +532,82 @@ def resolve(code: str) -> str:
     """
     resolved = _resolve_code(code)
     _warn_unknown_variant(code, resolved, stacklevel=3)
+    _warn_stub_substitute(code, resolved, stacklevel=3)
     return resolved
 
 
 def get(code: str, strict: bool = False) -> LanguageSpec:
     """Return the :class:`LanguageSpec` for *code*, loading lazily.
 
-    Args:
-        code: BCP-47 language code (e.g. ``'en'``, ``'pt-BR'``) or
-              ISO 639-3 three-letter code (e.g. ``'eng'``, ``'por'``).
-        strict: refuse nearest-language guessing. Aliases, case folding,
-            BCP-47 standardization and the default region of a bare tag
-            still apply — those name a spec deliberately. What is refused is
-            ``closest_lang``, which answers an unregistered code with the
-            nearest thing it can find.
+    *code* is a BCP-47 tag (``'pt-BR'``) or an ISO 639-3 code (``'por'``). With
+    *strict*, nearest-language guessing (``closest_lang``) is refused, while aliases, case
+    folding, standardization and the default region of a bare tag still apply, because
+    they name a spec deliberately. The default guesses and does not say that the result
+    is a substitute, so a caller that must know passes ``strict=True``.
 
-    The default is the guess, because callers depend on it. It is worth knowing
-    what it costs: before ``ar-BH-x-baharna`` had a spec, ``get`` answered it with
-    a 261-grapheme table and plausible Arabic output — the Bahraini Sunni one —
-    with nothing in the result saying a substitution had happened. A reviewer
-    reading a baseline that way got a complete, confident column from the wrong
-    spec. ``strict=True`` is for any caller that would rather be told.
-
-    Raises:
-        KeyError: If the language is not registered, or — under *strict* — if it
-            resolves only by nearest-language guessing.
+    Raises ``KeyError`` when the language is not registered, or under *strict* when it
+    resolves only by guessing.
     """
     requested = code
     code = _resolve_code(code, allow_nearest=not strict)
     if not strict:
         _warn_unknown_variant(requested, code, stacklevel=3)
+        _warn_stub_substitute(requested, code, stacklevel=3)
     if code not in _cache:
+        if code not in json_loader._index:
+            raise json_loader.unknown_code_error(requested)
         _cache[code] = load_json_spec(code)
     return _cache[code]
 
 
-def available_codes(include_clades: bool = False) -> List[str]:
-    """Return all registered language codes.
-
-    Classification-only clade nodes (``Romance``, ``West Germanic``) are not
-    languages — they carry no phonology and cannot be transcribed — so they
-    are excluded unless *include_clades* is set.
-    """
-    return list(_available_codes(include_clades))
+_CODE_INDEX = Path(__file__).with_name("registry_index.json")
 
 
-# The spec index is built once at import, so the filtered list never changes.
 @lru_cache(maxsize=None)
-def _available_codes(include_clades: bool) -> tuple:
-    codes = sorted(available_json_codes())
-    if include_clades:
-        return tuple(codes)
-    keep: List[str] = []
-    for code in codes:
-        try:
-            if not get(code).clade:
-                keep.append(code)
-        except (KeyError, ValueError, ModuleNotFoundError):
-            keep.append(code)
-    return tuple(keep)
+def _code_index() -> dict:
+    """The committed ``{"quality": {code: tier}, "clades": [code]}`` index.
+
+    ``scripts/gen_registry_index.py`` writes it from the specs, so listing the
+    codes opens no spec.
+    """
+    return json.loads(_CODE_INDEX.read_text(encoding="utf-8"))
+
+
+def available_codes(include_clades: bool = False, include_stubs: bool = False) -> List[str]:
+    """Return the registered language codes, sorted.
+
+    A stub (``quality: stub``) names a language but cites no rules for it, so
+    it is left out unless *include_stubs* is set. Classification-only clade
+    nodes (``Romance``, ``West Germanic``) are not languages and cannot be
+    transcribed, so they are left out unless *include_clades* is set.
+    """
+    return list(_available_codes(include_clades, include_stubs))
+
+
+@lru_cache(maxsize=None)
+def _available_codes(include_clades: bool, include_stubs: bool) -> tuple:
+    index = _code_index()
+    clades = set(index["clades"])
+    return tuple(
+        code for code, tier in index["quality"].items()
+        if code in clades and include_clades
+        or code not in clades and (include_stubs or tier != "stub"))
 
 
 def ancestry_chain(code: str) -> List[str]:
-    """Return the ``parent`` chain above *code*, nearest ancestor first.
+    """Return the ``inherits`` chain above *code*, nearest ancestor first.
 
     Includes the classification-only clade nodes the chain passes through
     (``["ber", "x-clade-berb1260", "afa", "x-clade-afro1255"]``).
     """
     chain: List[str] = []
     seen = {resolve(code)}
-    parent = get(code).parent
+    parent = get(code).inherits
     while parent and parent not in seen:
         chain.append(parent)
         seen.add(parent)
         try:
-            parent = get(parent).parent
+            parent = get(parent).inherits
         except KeyError:
             break
     return chain
@@ -596,7 +622,7 @@ def available_families() -> Dict[str, List[str]]:
     matches any single step of the path.
     """
     fam: Dict[str, List[str]] = {}
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             spec = get(code)
         except (KeyError, ModuleNotFoundError):
@@ -735,12 +761,7 @@ def _get_stress_plugin(code: str) -> Optional["StressPlugin"]:
 class MissingStressPlugin(RuntimeError):
     """A spec asked for a stress plugin and none is registered.
 
-    Deliberately fatal. A spec that sets ``stress.source = "plugin"`` is saying its
-    stress cannot be expressed by the declarative rules — so falling back to them
-    would not be a graceful degradation, it would be a DIFFERENT ANSWER, silently.
-    The transcription must be a function of the spec and the input; quietly
-    substituting a different stress model makes it a function of what happens to
-    be installed, which is the bug this rule exists to prevent.
+    Fatal, because the declarative rules give a different answer.
     """
 
 
@@ -751,10 +772,7 @@ class MissingStressPlugin(RuntimeError):
 class MissingPlugin(RuntimeError):
     """A spec named a plugin and it is not installed.
 
-    Deliberately fatal. The spec asked for this plugin because the built-in answer
-    is not the answer it wants — so falling back to the built-in would not be a
-    graceful degradation, it would be a DIFFERENT TRANSCRIPTION, silently, with no
-    way for the caller to know which one they got.
+    Fatal, because the built-in stage gives a different transcription.
     """
 
 
@@ -762,12 +780,7 @@ _declared: Dict[str, Dict[str, object]] = {}
 
 
 def _discover_stage(stage: str) -> Dict[str, object]:
-    """Every plugin registered for *stage*, keyed by its ENTRY-POINT NAME.
-
-    The name is the plugin's identity, and it is what a spec names. That makes the
-    declaration readable and greppable — and it means two packages cannot fight
-    over a language, because the spec already said which one it wanted.
-    """
+    """Every plugin registered for *stage*, keyed by the entry-point name a spec uses."""
     from orthography2ipa.plugins import _ENTRY_POINT_GROUPS
 
     found: Dict[str, object] = {}

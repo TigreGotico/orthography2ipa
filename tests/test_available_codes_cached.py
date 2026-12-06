@@ -12,8 +12,8 @@ def test_a_caller_changing_the_list_does_not_change_the_next_call():
 
 
 def test_clades_are_left_out_unless_asked_for():
-    every = available_codes(include_clades=True)
+    every = available_codes(include_clades=True, include_stubs=True)
     assert every == sorted(available_json_codes())
     clades = {code for code in every if load_json_spec(code).clade}
     assert clades
-    assert available_codes() == [code for code in every if code not in clades]
+    assert available_codes(include_stubs=True) == [code for code in every if code not in clades]

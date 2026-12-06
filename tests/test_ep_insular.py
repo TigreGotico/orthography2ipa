@@ -43,7 +43,7 @@ def test_islands_inherit_base_coda_rules():
 def test_islands_declare_their_own_rules():
     aco = [r.id for r in get("pt-PT-x-acores").allophone_rules]
     assert "ACO_STRESSED_U_FRONTING" in aco
-    assert "ACO_U_KEEP_BEFORE_CODA" in aco
+    assert "ACO_U_KEEP_BEFORE_CODA" not in aco
     mad = [r.id for r in get("pt-PT-x-madeira").allophone_rules]
     assert "MAD_L_PALATALISATION" in mad
 
@@ -58,11 +58,10 @@ def test_acores_fronts_stressed_open_u():
     assert "y" in _t("pt-PT-x-acores", "tu")
 
 
-def test_acores_fronting_blocked_before_coda():
-    # a stressed /u/ before a tautosyllabic coda liquid stays [u]
-    assert "y" not in _t("pt-PT-x-acores", "azul")
-    assert _t("pt-PT-x-acores", "azul") == "ɐˈzuɫ"
-    assert "y" not in _t("pt-PT-x-acores", "Furnas")
+def test_acores_fronts_before_coda():
+    # Silva (2008: 4): [ɐ'zyl] azul, [kryʃ] cruz
+    assert _t("pt-PT-x-acores", "azul") == "ɐˈzyɫ"
+    assert _t("pt-PT-x-acores", "cruz") == "ˈkɾyʃ"
 
 
 def test_acores_fronting_needs_stress():

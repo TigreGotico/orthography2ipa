@@ -1,7 +1,15 @@
 # German (`de-DE`)
 
+<!-- agent-hint
+covers: what the `de-DE` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/de-DE.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 6 sources and has 3 scored datasets.
+German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 11 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -60,6 +68,8 @@ The spec states the rule as a `word_final` entry on ⟨b d g v⟩ in `positional
 
 The rule covers only the absolute end of the word. The engine has a `coda` position, but the spec does not use it for these letters. So a coda inside a word keeps its voiced value. The spec gives `ˈabʃiːt` for `Abschied` and `ˈjaɡt` for `Jagd`, where the grammars have [p] and [k].
 
+A single vowel letter before one final consonant letter stays short in the spec. The `DE_OPEN_SYLLABLE_*` rules lengthen a vowel only in an open syllable, and these words have a closed one. So the spec gives `ˈɡʁap` for `Grab`, `ˈtak` for `Tag` and `ˈbʁaf` for `brav`, where the table above has [aː].
+
 The spec gives ⟨s⟩ the value [z] at the start of a word and between vowels, as in `sagen` [zaːɡən] and `lesen`. The `word_initial` entry does not check the next letter, so it also voices ⟨s⟩ before a consonant. The spec gives `ˈzkat` for `Skat`.
 
 ### Ach-Laut and ich-Laut
@@ -89,6 +99,8 @@ The spec states this in `positional_graphemes`:
 
 The `after_a` to `after_u` positions exist only for the five plain vowel letters. After ⟨ä ö ü⟩, ⟨ch⟩ takes the generic `after_vowel` entry, which ranks [ç] first. That is correct, because the umlaut vowels are front vowels (`Bücher`, `Löcher`). A diphthong grapheme counts by its first letter. So ⟨au⟩ selects `after_a` and gives [x] in `Bauch`, and ⟨eu⟩ selects `after_e` and gives [ç] in `euch`.
 
+The table gives two forms that the spec does not produce. The spec gives `ˈbʊx` for `Buch`, with a short vowel, where the table has [buːx]. It gives `ˈkɔʁ` for `Chor`. The `word_initial` entry gives the [k], but the vowel is short and the final ⟨r⟩ is [ʁ], where the table has [koːɐ̯].
+
 ### Initial sp and st
 
 At the start of a word, ⟨sp⟩ is [ʃp] and ⟨st⟩ is [ʃt]. In other positions they are [sp] and [st]. The spec has a `word_initial` entry for each digraph.
@@ -97,6 +109,8 @@ At the start of a word, ⟨sp⟩ is [ʃp] and ⟨st⟩ is [ʃt]. In other positi
 |:---|:---:|:---:|:---|
 | Word-initial | [ʃp] | [ʃt] | `spielen` [ʃpiːlən], `stark` [ʃtaʁk] |
 | Not initial | [sp] | [st] | `Wespe` [vɛspə], `Fenster` [fɛnstɐ] |
+
+The spec gives `ˈveːspə` for `Wespe`, with a long vowel, where the table has [ɛ]. The digraph ⟨sp⟩ is one grapheme, so the `DE_OPEN_SYLLABLE_*` rules see one consonant before a vowel and lengthen the ⟨e⟩. The digraph ⟨st⟩ has the same effect: the spec gives `ˈkaːstən` for `Kasten` and `ˈliːstə` for `Liste`, where the vowel is short.
 
 ### Final -ig
 
@@ -116,6 +130,8 @@ Each German vowel letter has a short and a long value, and ⟨e⟩ also has schw
 | ä | [ɛ] / [ɛː] | short/long | `Männer` [mɛnɐ] / `Mädchen` [mɛːtçən] |
 | ö | [œ] / [øː] | short/long | `können` [kœnən] / `hören` [høːʁən] |
 | ü | [ʏ] / [yː] | short/long | `dünn` [dʏn] / `kühn` [kyːn] |
+
+The table gives one form that the spec does not produce. The spec gives `ˈmɛtçən` for `Mädchen`, with a short vowel before the letters ⟨dch⟩, where the table has [mɛːtçən].
 
 The spec lists the short value first. The `DE_OPEN_SYLLABLE_*` allophone rules give the long value to a vowel in an open syllable, before one consonant and a vowel. The `DE_UNSTRESSED_TENSE_*` rules give the tense short value [i o u y] to an unstressed vowel before the stress and at the end of a word (Wiese 1996, ch. 2).
 
@@ -170,7 +186,7 @@ These specs name `de-DE` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 11 works. 6 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
 1. <a id="src-wiese1996"></a>Wiese, R. (1996). *The Phonology of German*. Oxford University Press.
 2. <a id="src-hall2003"></a>Hall, T.A. (2003). *Phonologie des Deutschen: eine Einführung*. de Gruyter.
@@ -178,6 +194,11 @@ The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-kohler1990"></a>Kohler, K. J. (1990). *Illustrations of the IPA: German*. Journal of the International Phonetic Association 20(1).
 5. <a id="src-wikipedia_german_phonology"></a>Wikipedia contributors (2026). *German phonology*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_phonology)
 6. <a id="src-wikipedia_german_orthography"></a>Wikipedia contributors (2026). *German orthography*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_orthography)
+7. <a id="src-colomo2024"></a>Colomo, Katarina (2024). *Phonologische Regeln & Prozesse*. Universität Wuppertal, Germanistik, lecture handout (last changed 5.11.2024). Cited: 2/4. [germanistik.uni-wuppertal.de](https://germanistik.uni-wuppertal.de/fileadmin/germanistik/Teilf%C3%A4cher/Linguistik/Personal/Colomo/Lehre/Einf_-_Lautalternation_und_Regeln.pdf)
+8. <a id="src-moiseeva_zangenfeind2018"></a>Moiseeva, Alena, Zangenfeind, Robert (2018). *Phonetik und Phonologie - Einführung in die Computerlinguistik*. LMU München, CIS, lecture slides. Cited: 29, 96. [cis.lmu.de](https://www.cis.lmu.de/~hs/teach/18w/pdf/Phonetik_Phonologie-Final.pdf)
+9. <a id="src-rechtschreibrat2018"></a>Rat für deutsche Rechtschreibung (2018). *Deutsche Rechtschreibung: Regeln und Wörterverzeichnis (Amtliches Regelwerk, edition 2016, revised 2018)*. Cited: 30. [rechtschreibrat.com](https://www.rechtschreibrat.com/DOX/rfdr_Regeln_2016_redigiert_2018.pdf)
+10. <a id="src-dwds"></a>Digitales Wörterbuch der deutschen Sprache (DWDS), Berlin-Brandenburgische Akademie der Wissenschaften (2026). *DWDS Wörterbuch, entry pages with IPA*. [dwds.de](https://www.dwds.de/wb/)
+11. <a id="src-duden_aussprachewb2023"></a>Kleiner, Stefan & Knöbl, Ralf (eds.), with the Dudenredaktion (2023). *Duden, Das Aussprachewörterbuch, 8th ed. (Duden Band 6), Leseprobe*. Dudenverlag, Berlin. Cited: p. 11, p. 19, p. 69.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -187,15 +208,15 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2303 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.2103 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3948 | no |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2066 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1943 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3979 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 70 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 51 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -209,15 +230,13 @@ The spec can emit 70 segments. They come from the letter table, the positional r
 
 | Vowels | Front | Central | Back |
 |:--|:-:|:-:|:-:|
-| Close | i iː y yː |  | u uː |
+| Close | i iː i̯ y yː |  | u uː |
 | Near-close | ɪ ʏ |  | ʊ |
 | Close-mid | eː øː |  | o oː |
 | Mid |  | ə |  |
 | Open-mid | œ ɛ ɛː |  | ɔ |
 | Near-open |  | ɐ ɐ̯ |  |
 | Open | a aː |  |  |
-
-Sequences that the spec writes as one unit: [aɪ] [aʊ] [aːh] [eːh] [iːh] [ks] [kv] [oːh] [sp] [st] [tsi̯oːn] [uːh] [yːh] [øːh] [ŋk] [ɔʏ] [ɛʁ] [ɛːh] [ʃp] [ʃt].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -291,17 +310,27 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. These endings take final stress: ⟨-ion⟩ ⟨-tät⟩ ⟨-ei⟩ ⟨-eur⟩ ⟨-ent⟩ ⟨-ant⟩ ⟨-enz⟩ ⟨-anz⟩ ⟨-ös⟩ ⟨-iv⟩ ⟨-ur⟩ ⟨-al⟩. These endings take the penult: ⟨-ieren⟩ ⟨-ismus⟩.
 
-Whole-word exceptions (14): ⟨akkusativ⟩ [ˈakuzatiːf], ⟨dativ⟩ [ˈdaːtiːf], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨komparativ⟩ [ˈkɔmparatiːf], ⟨labsal⟩ [ˈlaːpzaːl], ⟨mühsal⟩ [ˈmyːzaːl], ⟨nominativ⟩ [ˈnoːminatiːf], ⟨scheusal⟩ [ˈʃɔʏzaːl], ⟨schicksal⟩ [ˈʃɪkzaːl], ⟨superlativ⟩ [ˈzuːpɐlatiːf], ⟨trübsal⟩ [ˈtʁyːpzaːl].
+Whole-word exceptions (73): ⟨achse⟩ [ˈaksə], ⟨achsel⟩ [ˈaksəl], ⟨ahmadinedschad⟩ [ˈaːmadɪnədʒat], ⟨akkusativ⟩ [ˈakuzatiːf], ⟨aserbaidschan⟩ [ˈaːzɛʁbaɪdʒan], ⟨büchse⟩ [ˈbʏksə], ⟨dachs⟩ [ˈdaks], ⟨dativ⟩ [ˈdaːtiːf], ⟨dessert⟩ [ˈdɛsɛʁt], ⟨divers⟩ [ˈdiːvɛʁs], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨drechseln⟩ [ˈdʁɛksəln], ⟨echse⟩ [ˈɛksə], ⟨extern⟩ [ˈɛkstɛʁn], ⟨fidschi⟩ [ˈfɪdʒi], ⟨flachs⟩ [ˈflaks], ⟨frevel⟩ [ˈfʁeːfəl], ⟨fuchs⟩ [ˈfʊks], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨gudscharati⟩ [ˈɡʊdʒaʁati], ⟨hadsch⟩ [ˈhadʒ], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨insofern⟩ [ˈɪnsɔfɛʁn], ⟨intern⟩ [ˈɪntɛʁn], ⟨inwiefern⟩ [ˈɪnviːfɛʁn], ⟨kambodscha⟩ [ˈkambɔdʒa], ⟨kilimandscharo⟩ [ˈkiːlɪmandʒaʁo], ⟨komintern⟩ [ˈkoːmɪntɛʁn], ⟨komparativ⟩ [ˈkɔmparatiːf], and 43 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 16 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 26 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |
+| `DE_SILENT_H_AFTER_IE_FINAL` | /h/ → ∅, word-finally, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
+| `DE_SILENT_H_AFTER_IE_CODA` | /h/ → ∅, before a consonant, spelled ⟨h⟩, after ⟨ie⟩ | ⟨Vieh⟩ [fiː] | - |
+| `DE_UNSTRESSED_ER_BEFORE_CONSONANT` | /ɛʁ/ → [ɐ], unstressed, spelled ⟨er⟩, before ⟨n⟩ ⟨s⟩ ⟨t⟩, with more context in the spec | ⟨Mutter⟩ [ˈmʊtɐ] | - |
+| `DE_VER_PREFIX_VOCALISED` | /ɛʁ/ → [ɛɐ̯], spelled ⟨er⟩, after ⟨v⟩, with more context in the spec | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | - |
+| `DE_R_VOCALISED_AFTER_LONG_VOWEL_FINAL` | /ʁ/ → [ɐ̯], word-finally, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
+| `DE_R_VOCALISED_AFTER_LONG_VOWEL_CODA` | /ʁ/ → [ɐ̯], before a consonant, after [aː] [eː] [iː] [oː] [uː] [yː] [øː] [ɛː], spelled ⟨r⟩ | ⟨Uhr⟩ [uːɐ̯] | - |
+| `DE_CODA_DEVOICE_B` | /b/ → [p], not word-initially, spelled ⟨b⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Obst⟩ [oːpst] | - |
+| `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨dsch⟩ [tʃ] | - |
+| `DE_CODA_DEVOICE_G` | /ɡ/ → [k], not word-initially, spelled ⟨g⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Tag⟩ [taːk] | - |
+| `DE_VER_PREFIX_F` | /v/ → [f], word-initially, spelled ⟨v⟩, before ⟨er⟩ | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | Amtliches Regelwerk 2018 |
+| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | ⟨Pfennig⟩ [ˈpfɛnɪç] | - |
 | `DE_OPEN_SYLLABLE_A` | /a/ → [aː], stressed, in the nucleus, before a consonant, spelled ⟨a⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_E` | /ɛ/ → [eː], stressed, in the nucleus, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_I` | /ɪ/ → [iː], stressed, in the nucleus, before a consonant, spelled ⟨i⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |

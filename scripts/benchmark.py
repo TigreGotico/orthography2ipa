@@ -61,14 +61,17 @@ The module reads top to bottom as fetch -> load -> provenance -> score ->
 render. Each section carries a ``# ─── name ───`` header:
 
 ``dataset loaders``
-    One ``load_<name>(lang, limit) -> [GoldPair, ...]`` per gold source.
-    Uniform signature on purpose: that is what lets :data:`DATASETS`
-    register them all interchangeably. Each loader's docstring records
-    where its IPA came from — that provenance is the reason to trust or
-    distrust every number derived from it, so it belongs with the loader.
+    ``load_<name>(lang, limit) -> [GoldPair, ...]`` reads one upstream gold
+    source. The board reads most sources from the pinned Hugging Face
+    datasets through :func:`load_pinned_gold`. The upstream loaders build
+    those datasets and feed the fold and correction tools. Five sources
+    that have no upstream licence stay out of the datasets, and the board
+    reads them through their own loaders. Each loader's docstring records
+    where its IPA came from.
 ``DATASETS``
-    The registry. Adding a gold set = write a loader + add one entry here
-    + record its :data:`PROVENANCE` tier. Nothing else needs to change.
+    The registry: every source of ``benchmarks/gold_pins.json`` through
+    :func:`load_pinned_gold`, and the five unlicensed sources through their
+    loaders. Each entry needs a :data:`PROVENANCE` tier.
 ``provenance / reliability tiers``
     :data:`RELIABILITY_TIERS`, :data:`PROVENANCE`, and
     :func:`can_gate_promotion` — which golds are trustworthy enough to FAIL
@@ -118,13 +121,14 @@ GoldPair = Tuple[str, str]
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from docs_nav import footer  # noqa: E402
+from bench_cache import bench_cache_dir  # noqa: E402
+from docs_nav import agent_hint, footer  # noqa: E402
 from orthography2ipa.vowels import is_ipa_vowel  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE_DIR = os.path.join(os.path.dirname(__file__), "..", ".benchmark_cache")
+CACHE_DIR = bench_cache_dir()
 
-HARNESS_VERSION = "1.1"
+HARNESS_VERSION = "1.2"
 
 # Fixed seed for the bootstrap confidence-interval resampling below --
 # never randomized, so the same per-word PER list always yields the same
@@ -234,6 +238,11 @@ _CLICK_ACCOMPANIMENT_SUPERSCRIPTS = {"ᵏ": "k", "ᵑ": "ŋ"}
 #: rows write the SAME segment tie-barred as c͜ʎ̥˔ (see the "hts" registry
 #: comment below) -- so the fold target is ʎ̥˔, not ǁ.
 _NOTATIONAL_LETTER_ALIASES = {"𝼆": "ʎ̥˔"}
+# Chao pitch numerals and Chao tone letters write the same pitch levels, and
+# gold sets use either. Folding the numerals keeps a spec that writes IPA tone
+# letters from scoring against a gold that writes numerals. Six is a level some
+# Yi and Tai descriptions add above five; IPA tone letters stop at ˥.
+_CHAO_NUMERALS = str.maketrans("¹²³⁴⁵⁶", "˩˨˧˦˥˥")
 
 #: ASCII "g" (U+0067, keyboard Latin) vs the official IPA voiced velar
 #: plosive ɡ (U+0261, LATIN SMALL LETTER SCRIPT G) — a Unicode confusable,
@@ -716,7 +725,7 @@ _MIRANDESE_DICT_DIALECTS: Dict[str, set] = {
 _PT_UNIFIED_URL = (
     "https://huggingface.co/datasets/TigreGotico/"
     "portuguese-unified-pronunciation-lexicon"
-    "/resolve/main/portuguese_pronunciation_lexicon.jsonl"
+    "/resolve/23898e1437dc77e84681bb7ce5580a9b3e2d04ba/portuguese_pronunciation_lexicon.jsonl"
 )
 #: orthography2ipa language tag -> dataset region tag, for the human rows
 #: (Infopédia, Michaelis and pt.wiktionary). Only regions with a matching o2i
@@ -878,14 +887,10 @@ _CLUP_LOCALITY_MAP: Dict[str, str] = {
 }
 _CLUP_LANGS = sorted(set(_CLUP_DISTRICT_MAP.values()) | set(_CLUP_LOCALITY_MAP.values()))
 
-_IPA_CHILDES_BASE = (
-    "https://huggingface.co/datasets/fdemelo/ipa-childes-split/resolve/main/"
-    "test/{folder}/data.csv"
-)
 # orthography2ipa language tag → dataset folder (test split only -- the
 # dataset's "split" is train/test, and gold benchmark data is drawn from
 # the held-out test portion, not train). Folder codes are the dataset's own
-# IETF tags (langcodes-normalized, per the dataset card).
+# IETF tags (normalized, per the dataset card).
 #
 # lang column carries the CHILDES orthographic "gloss" (renamed
 # ``sentence``), except for zh-CN: the dataset's own ``sentence`` column is
@@ -968,8 +973,6 @@ _IPA_CHILDES_FOLDERS: Dict[str, str] = {
     "tr": "tr-TR",
     "zh": "zh-CN",
 }
-_IPA_CHILDES_STEM_COLUMN = {"zh"}
-
 # The TOOL that produced each language's ``ipa_g2p_plus`` column, verbatim from
 # the IPA-CHILDES dataset card's own per-language table
 # (https://huggingface.co/datasets/phonemetransformers/IPA-CHILDES). The tool is
@@ -1025,52 +1028,6 @@ _IPA_CHILDES_PROVENANCE: Dict[str, str] = {
 }
 
 
-def load_ipa_childes(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """IPA-CHILDES split (fdemelo/ipa-childes-split on Hugging Face):
-    a postprocessed version of IPA-CHILDES, the CHILDES child-language
-    corpus with automatic phonemic transcriptions ("G2P+"). Sentence-level,
-    CSV, one file per language/test-split. The ``ipa_g2p_plus`` column is
-    pipe-(" | ")-delimited with one segment per orthographic word, aligned
-    positionally with the whitespace-tokenized orthographic sentence, so
-    rows are split into word-level (word, IPA) pairs the same way
-    ``load_hitz_basque`` derives word pairs from paragraph-level text; rows
-    whose token counts don't match are skipped rather than guessed at.
-    Only the ``test`` split is used (held out from training the G2P+
-    model). Under the full ``--scoreboard`` run (``limit`` unset) the whole
-    test split is read and de-duplicated; ``--limit N`` reads only the first
-    N de-duplicated pairs.
-    """
-    folder = _IPA_CHILDES_FOLDERS[lang]
-    url = _IPA_CHILDES_BASE.format(folder=folder)
-    text = _fetch(url, f"ipa_childes_{folder}.csv")
-    text_col = "stem" if lang in _IPA_CHILDES_STEM_COLUMN else "sentence"
-    pairs: List[Tuple[str, str]] = []
-    seen = set()
-    reader = csv.DictReader(text.splitlines())
-    for row in reader:
-        sentence = (row.get(text_col) or "").strip()
-        ipa = (row.get("ipa_g2p_plus") or "").strip()
-        if not sentence or not ipa:
-            continue
-        words = sentence.split()
-        phones = [p.strip() for p in ipa.split(" | ")]
-        if len(words) != len(phones):
-            continue
-        for word, phone in zip(words, phones):
-            if not word or not phone:
-                continue
-            key = word.lower()
-            if key in seen:
-                continue
-            seen.add(key)
-            pairs.append((word, phone))
-            if len(pairs) >= limit:
-                break
-        if len(pairs) >= limit:
-            break
-    return pairs
-
-
 _IPA_BABYLM_BASE = (
     "https://huggingface.co/datasets/phonemetransformers/IPA-BabyLM/"
     "resolve/main/dev/{shard}.csv"
@@ -1112,7 +1069,7 @@ def load_ipa_babylm(lang: str, limit: int) -> List[Tuple[str, str]]:
     between words. Rows are split into word-level (word, IPA) pairs by aligning
     the whitespace-tokenized text against the WORD_BOUNDARY-delimited phoneme
     groups; rows whose token counts disagree are skipped rather than guessed
-    at, the same way ``load_ipa_childes`` does.
+    at.
     """
     pairs: List[Tuple[str, str]] = []
     seen = set()
@@ -1224,96 +1181,6 @@ def _load_lexibank(repo: str, language_id: str, limit: int) -> List[Tuple[str, s
         if len(pairs) >= limit:
             break
     return pairs
-
-
-# orthography2ipa language tag -> NorthEuraLex Language_ID (its own code,
-# which happens to equal the ISO 639-3 code for every language wired here).
-# Restricted to languages whose o2i spec (a) is registered and (b) is a
-# `stub`/`skeleton`-tier spec with a NON-EMPTY grapheme table that the
-# gold can actually exercise — this loader targets the stub-promotion
-# path, not already-`research`/`production` languages. Every entry was
-# smoke-checked: the engine produces non-empty output for a large majority
-# of the language's sampled forms (see docs/evaluation/benchmarks.md).
-#
-# Excluded despite an ISO/registry match: `yux` (Southern Yukaghir) has a
-# non-empty grapheme table but scored 0/913 non-empty — a script/transliteration
-# mismatch between the spec's grapheme inventory and NorthEuraLex's Cyrillic
-# orthography for this variety, not something a gold row can fix.
-_NORTHEURALEX_LANGS: Dict[str, str] = {
-    "liv": "liv",   # Livonian (skeleton)
-    "sms": "sms",   # Skolt Sami (skeleton)
-    "sjd": "sjd",   # Kildin Sami (skeleton)
-    "yrk": "yrk",   # Tundra Nenets (skeleton)
-    "bua": "bua",   # Buryat (skeleton)
-    "evn": "evn",   # Evenki (skeleton)
-    "niv": "niv",   # Nivkh (skeleton)
-    "ale": "ale",   # Aleut (skeleton)
-    "ain": "ain",   # Hokkaido Ainu (stub)
-    # 2026-08 registration wave: 9 languages with ZERO gold anywhere and a
-    # non-empty grapheme table, each verified against cldf/languages.csv
-    # (not a naive ISO 639-3 lookup — two of these need a code translation,
-    # see below) and smoke-checked at 100/100 non-empty engine output:
-    "udm": "udm",   # Udmurt (research)
-    "ady": "ady",   # Adyghe (research)
-    # o2i `av` is the macrolanguage code; NEL's own Language_ID for Avar is
-    # its ISO 639-3 code "ava" (languages.csv: avar1256, "Avar"), not "av".
-    "av": "ava",    # Avar (research)
-    "lbe": "lbe",   # Lak (research)
-    # NEL's `dar` row is glottocode darg1241, "North-Central Dargwa" — the
-    # same Akusha-based variety the o2i `dar` spec targets ("the literary
-    # standard is based on the Akusha dialect ... this spec targets the
-    # literary Akusha-based standard only"), not a different Dargwa lect.
-    # This gold row completes `dar`'s promotion from `skeleton` to `research`
-    # (sources + a documented stress exemption were already in place).
-    "dar": "dar",   # Dargwa (research, promoted by this wave)
-    "lez": "lez",   # Lezgian (research)
-    # o2i `lv` is the ISO 639-1 code; NEL's own Language_ID for Latvian is
-    # its ISO 639-3 code "lav" (languages.csv: latv1249, "Latvian").
-    "lv": "lav",    # Latvian (research)
-    "smn": "smn",   # Inari Sami (research)
-    "vep": "vep",   # Veps (research)
-    # 2026-08 "Siberian double-win" wave: 8 Uralic (+1 Yukaghir) REGISTRY STUBs
-    # that were empty-grapheme placeholders with a cited PHOIBLE phoneme
-    # inventory already in place; this wave adds cited Cyrillic orthographies
-    # (Alhoniemi 1985, Kangasmaa-Minn 1998, Nikolaeva 1999, Riese 2001,
-    # Helimski 1998, Wagner-Nagy 2018, Siegl 2013, Maslova 2003 — see each
-    # spec's `sources`) and reconciles them against the existing PHOIBLE
-    # inventories. Language_ID in cldf/languages.csv equals the o2i code for
-    # all eight (no av->ava-style translation needed here); each smoke-checked
-    # at 150/150 non-empty engine output on a NorthEuraLex sample.
-    "mhr": "mhr",   # Meadow (Eastern) Mari (research)
-    "mrj": "mrj",   # Hill (Western) Mari (research)
-    "kca": "kca",   # Northern Khanty (research)
-    "mns": "mns",   # Northern Mansi (research)
-    "sel": "sel",   # Northern Selkup (research)
-    "nio": "nio",   # Nganasan (research)
-    "enf": "enf",   # Forest Enets (research)
-    "ykg": "ykg",   # Northern Yukaghir (research)
-    # 2026-08 Siberian double-win batch B: Paleosiberian/Tungusic/isolate stubs
-    # promoted from empty REGISTRY STUBs to Cyrillic (mnc: Moellendorff Latin
-    # romanization — see mnc.json notes) grapheme tables, each verified against
-    # cldf/languages.csv (Language_ID == o2i code for all of these) and
-    # smoke-checked for non-empty engine output. `bsk` (Burushaski) was
-    # evaluated and deliberately excluded: its NEL Value column is Berger
-    # (1998) scholarly transcription, not a community orthography — see
-    # bsk.json notes.
-    "ckt": "ckt",   # Chukchi (skeleton)
-    "itl": "itl",   # Itelmen (skeleton)
-    "ket": "ket",   # Ket (skeleton)
-    "gld": "gld",   # Nanai (skeleton)
-    "mnc": "mnc",   # Manchu, Moellendorff romanization (skeleton)
-    "ddo": "ddo",   # Tsez (skeleton)
-    "ess": "ess",   # Central Siberian Yupik (skeleton)
-}
-
-
-def load_northeuralex(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """NorthEuraLex (lexibank/northeuralex, Dellert et al. 2020): a
-    100+-language comparative wordlist of Northern Eurasia, CLDF ``Value``
-    (dictionary orthography) + ``Segments`` (IPA-ish phonemic transcription,
-    cited per row to its source dictionary in ``Source``). See
-    ``_NORTHEURALEX_LANGS`` for the wired subset and why."""
-    return _load_lexibank("northeuralex", _NORTHEURALEX_LANGS[lang], limit)
 
 
 # orthography2ipa language tag -> WOLD Language_ID (the dataset's own
@@ -1488,7 +1355,7 @@ _IPADICT_BASE = (
 
 # orthography2ipa language tag → ipa-dict filename.
 #
-# Codes are mapped to the repo's registered specs (``available_codes()``);
+# Codes are mapped to the repo's registered specs (``available_codes(include_stubs=True)``);
 # ipa-dict files with no corresponding spec, or whose orthography the spec
 # cannot read, are NOT registered — see ``_IPADICT_UNWIRED`` for the list and
 # the reason for each.
@@ -2113,7 +1980,7 @@ def load_vox_communis(lang: str, limit: int) -> List[Tuple[str, str]]:
     The ``phonemized_sentence`` column is space-separated phones with ``|``
     between words, aligned with the whitespace-tokenized
     ``aligned_sentence``; rows are split into word-level (word, IPA) pairs
-    the same way ``load_ipa_childes`` does, skipping rows whose token counts
+    skipping rows whose token counts
     do not match. Alignment artifacts (underscores, stray apostrophes) are
     stripped from the phone side.
 
@@ -2312,87 +2179,12 @@ def apply_gold_corrections(
     return out, applied, len(overlay) - applied
 
 
-def load_vox_communis_corrected(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """``vox_communis`` with its committed corrections overlay applied.
-
-    Registered as a SEPARATE dataset so the uncorrected row stays on the board
-    beside it: the difference between the two rows is the measurement of the
-    upstream defect, and it can only be read if both numbers are published.
-
-    For ``vi`` the defect is a lost tone contrast. The upstream phone tier
-    writes the same Chao tone letter ˨˨ for *ngang* (A1, unmarked) and *huyền*
-    (A2), which Kirby (2011: 386) tabulates as separate categories on the
-    minimal pair ⟨ma⟩ 'ghost' vs ⟨mà⟩ 'but, yet'. Vietnamese orthography writes
-    huyền with a combining grave accent, so which of the two merged tones a
-    syllable carries is recoverable from the SPELLING, and the overlay rewrites
-    those readings to ˧˩ ("mid falling", Kirby's label, and above hỏi's "low
-    falling" ˨˩˨). See ``scripts/build_gold_corrections.py``.
-
-    PROVENANCE — a corrected gold is never MORE trustworthy than its base. This
-    one keeps its base's ``epitran-derived`` tier: the corrections touch one
-    feature of 16% of the rows and the other 84% are the competitor's output
-    untouched. It is also itself the product of an automated process. It cannot
-    gate a promotion, and neither can any overlay (``CORRECTED_DATASETS``).
-    """
-    pairs = load_vox_communis(lang, sys.maxsize)
-    pairs, applied, unmatched = apply_gold_corrections(pairs, "vox_communis", lang)
-    if unmatched:
-        print(f"warning: {unmatched} vox_communis/{lang} corrections matched "
-              f"no upstream row (applied {applied})", file=sys.stderr)
-    return pairs[:limit]
-
-
-def load_ipadict_corrected(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """``ipadict`` with its committed corrections overlay applied.
-
-    Registered as a SEPARATE dataset so the uncorrected row stays on the board
-    beside it, exactly as ``vox_communis_corrected`` is.
-
-    For ``pt-BR`` the defect is the place of the one primary stress the gold
-    writes on a hyphenated word. In enclisis it stresses the penultimate
-    syllable of host and clitic as one string (*acusa-o* ``a.ku.ˈza.ʊ``); in a
-    compound it stresses an element before the last (*pós-ditadura*). The
-    overlay moves the mark to the host's stressed syllable and to the last
-    element's, read from the spelling by the Acordo Ortográfico 1990 accent
-    rules. Every segment is kept. See ``scripts/build_gold_corrections.py``.
-
-    PROVENANCE — the row keeps the tier of the base file. It never gates,
-    because it is in ``CORRECTED_DATASETS``.
-    """
-    pairs = load_ipadict(lang, sys.maxsize)
-    pairs, applied, unmatched = apply_gold_corrections(pairs, "ipadict", lang)
-    if unmatched:
-        print(f"warning: {unmatched} ipadict/{lang} corrections matched "
-              f"no upstream row (applied {applied})", file=sys.stderr)
-    return pairs[:limit]
-
-
 def read_pt_unified_corrections() -> List[Dict[str, Optional[str]]]:
     """The ``portuguese_unified`` overlay rows. See
     ``scripts/build_gold_corrections.py`` for the rules that produce them."""
     path = os.path.join(_GOLD_CORRECTIONS_DIR, f"{PT_UNIFIED_CORRECTIONS}.jsonl")
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
-
-
-def load_portuguese_unified_corrected(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """``portuguese_unified`` with its committed corrections overlay applied.
-
-    Registered as a SEPARATE dataset so the uncorrected row stays on the board
-    beside it, exactly as ``vox_communis_corrected`` is. The overlay moves or
-    adds a primary stress mark where a written accent or the Acordo
-    Ortográfico 1990 accent rules settle the stressed syllable, and drops rows
-    that transcribe another headword or end in mis-encoded text. The words
-    scored are the same words the base row scores.
-
-    PROVENANCE — the row keeps the tier of the base gold. It never gates,
-    because it is in ``CORRECTED_DATASETS``.
-    """
-    overlay = {(r["word"], r["region"], r["source"], r["pos"], r["field"],
-                r["original_reading"]): r["corrected_reading"]
-               for r in read_pt_unified_corrections()
-               if r["field"] == "ipa_narrow"}
-    return _sample_portuguese_unified(lang, limit, overlay)
 
 
 def load_4catac(lang: str, limit: int) -> List[Tuple[str, str]]:
@@ -2686,7 +2478,7 @@ _EP_DIALECT_LANGS = sorted(_EP_DIALECT_MAP.values())
 # Two sibling gold sets of full sentences, one TSV per lect, each row an
 # orthographic sentence paired with a hand-written broad IPA transcription.
 # The loaders below read the source rows, which scripts/correct_silver_ipa.py
-# corrects; the board scores the llm-corrected file (see load_llm_corrected).
+# corrects; the board scores the llm-corrected rows of the pinned gold.
 # They are LLM-authored (see the provenance note on ``arabic_tts`` /
 # ``portuguese_tts`` in ``PROVENANCE`` and docs/evaluation/benchmarks.md): every
 # transcription was drafted by a language model, then engine-pinned and
@@ -2780,7 +2572,7 @@ def load_spain_romance_tts(lang: str, limit: int) -> List[Tuple[str, str]]:
     The ``ipa`` column of these source rows is ENGINE-PINNED: the authoring
     tool drafts each row with ``transcribe(sentence, lect)``. Scored against
     it, o2i can only return PER 0. The board therefore scores the set
-    against its llm-corrected file (:func:`load_llm_corrected`), and this
+    against its llm-corrected rows in the pinned gold, and this
     loader feeds the correction tool. ``compare_systems._O2I_SAME_SOURCE_DATASETS``
     keeps the rows out of every ranking and every "beats espeak" claim.
     """
@@ -3327,28 +3119,108 @@ def llm_corrected_path(dataset: str) -> str:
     return os.path.join(_GOLD_DIR, f"{dataset}.llm-corrected.jsonl")
 
 
-@functools.lru_cache(maxsize=None)
-def _llm_corrected_rows(dataset: str) -> Dict[str, Tuple[GoldPair, ...]]:
-    by_lang: Dict[str, List[GoldPair]] = {}
-    with open(llm_corrected_path(dataset), encoding="utf-8") as fh:
-        for line in fh:
-            row = json.loads(line)
-            by_lang.setdefault(row["lect"], []).append(
-                (row["sentence"], row["ipa"]))
-    return {lang: tuple(rows) for lang, rows in by_lang.items()}
-
-
-def load_llm_corrected(dataset: str, lang: str,
-                       limit: int) -> List[GoldPair]:
-    """The ``(sentence, ipa)`` rows of *lang* in the llm-corrected file of
-    *dataset*, in file order (lect, then id). Tier ``llm-corrected``."""
-    return list(_llm_corrected_rows(dataset).get(lang, ())[:limit])
-
-
 #: A dataset loader: ``loader(lang, limit) -> [GoldPair, ...]``. ``limit``
 #: is a row cap (``sys.maxsize`` for "no cap"); a loader that cannot serve
 #: *lang* returns an empty list rather than raising.
 DatasetLoader = Callable[[str, int], List[GoldPair]]
+
+#: The pinned gold: two Hugging Face datasets at a full commit sha, and the
+#: languages each ``source`` has there. ``scripts/pin_gold.py --write`` writes
+#: the source index. A pin moves only in a PR that regenerates the board.
+GOLD_PINS_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_pins.json")
+with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
+    GOLD_PINS = json.load(_fh)
+
+
+PINNED_GOLD_URL = "https://huggingface.co/datasets/{repo}/resolve/{revision}/data/{lang}.jsonl"
+
+
+def read_pinned_gold(source: str, lang: str,
+                     columns: Sequence[str] = ("id", "text", "ipa", "alternates")
+                     ) -> List[Dict[str, object]]:
+    """The rows of *source* in the *lang* file of its pinned dataset.
+
+    Only the *lang* file is downloaded, once per revision, into the cache.
+    """
+    pin = GOLD_PINS["collections"][GOLD_PINS["sources"][source]["collection"]]
+    path = _fetch_file(PINNED_GOLD_URL.format(lang=lang, **pin),
+                       f"gold_{pin['revision']}_{lang}.jsonl")
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            row = json.loads(line)
+            if row["source"] == source:
+                rows.append({column: row[column] for column in columns})
+    return rows
+
+
+def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
+    """One pair per reading of the first *limit* words of *source* for *lang*.
+
+    A text that occurs in several rows scores once, against every reading of
+    every row (``ipa`` and ``alternates``). Words are taken in the order of
+    their lowest row id: the id is a hash, so the first *limit* words are a
+    fixed sample that does not follow the alphabet.
+    """
+    readings: Dict[str, List[str]] = {}
+    for row in sorted(read_pinned_gold(source, lang), key=lambda r: r["id"]):
+        word = readings.setdefault(row["text"], [])
+        for reading in (row["ipa"], *(row["alternates"] or ())):
+            if reading and reading not in word:
+                word.append(reading)
+    words = list(readings.items())[:limit]
+    return [(text, reading) for text, word in words for reading in word]
+
+
+#: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
+#: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
+#: DMI columns disagree; the board never reads it.
+CLIPS_IT_REVISION = "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1"
+CLIPS_IT_URL = ("https://huggingface.co/datasets/"
+                "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
+                "data/clips_it.tsv")
+
+
+def load_clips_it(lang: str, limit: int) -> List[GoldPair]:
+    """One pair per row of ``data/clips_it.tsv``, without the apostrophe forms.
+
+    A word that ends in an apostrophe writes a final accent as ``'``
+    (``perche'`` for ``perché``). That is not standard orthography and the
+    engine cannot read the accent from it, so those word forms are not
+    scored (18,519 rows, 18,504 word forms at the pinned revision). A word with several
+    pronunciations has one pair for each. A *limit* below the row count
+    gives a seeded random sample in file order, not the alphabetical head.
+    """
+    path = _fetch_file(CLIPS_IT_URL.format(revision=CLIPS_IT_REVISION),
+                       f"clips_it_{CLIPS_IT_REVISION}.tsv")
+    with open(path, encoding="utf-8") as fh:
+        next(fh)
+        rows = [line.split("\t", 2)[:2] for line in fh]
+    pairs = [(word, ipa) for word, ipa in rows if not word.endswith("'")]
+    if limit < len(pairs):
+        keep = sorted(random.Random(0).sample(range(len(pairs)), limit))
+        pairs = [pairs[i] for i in keep]
+    return pairs
+
+
+#: The CLIPS lexicon writes a falling glide as a vowel letter (``rai``,
+#: ``ˈauto``). The engine writes ``j`` and ``w``.
+_FALLING_GLIDE = re.compile(r"(?<=[aeiouɛɔ])([jw])(?![ˈˌ]?[aeiouɛɔ])")
+
+
+def fold_falling_glides(ipa: str) -> str:
+    """Write ``j`` and ``w`` after a vowel and before no vowel as ``i`` and ``u``.
+
+    Lossy step toward the notation of ``clips_it``: that set does not mark
+    falling glides, so the row cannot test hiatus against diphthong. A glide
+    before a vowel (``ˈjɛri``, ``ˈkwando``, ``ˈajuto``) stays.
+    """
+    return _FALLING_GLIDE.sub(lambda m: "i" if m.group(1) == "j" else "u", ipa)
+
+
+#: Dataset name to a rewrite of the engine output toward that gold's notation.
+HYP_FOLDS: Dict[str, Callable[[str], str]] = {"clips_it": fold_falling_glides}
+
 
 #: THE dataset registry: ``{name: (loader, [language, ...])}``. Every gold
 #: set the harness can score is reachable from here and nowhere else — the
@@ -3358,49 +3230,13 @@ DatasetLoader = Callable[[str, int], List[GoldPair]]
 #: entry must also have a ``PROVENANCE`` tier (enforced below): a gold with
 #: no recorded provenance cannot be read honestly.
 DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
-    "primary_sources": (load_primary_sources, _primary_source_langs()),
-    "arabic_tts": (functools.partial(load_llm_corrected,
-                                     "arabic_tts"),
-                   _ARABIC_TTS_LANGS),
-    "gold20_arabic": (functools.partial(load_llm_corrected,
-                                        "gold20_arabic"),
-                      _GOLD20_ARABIC_LANGS),
-    "portuguese_tts": (functools.partial(load_llm_corrected,
-                                         "portuguese_tts"),
-                       _PORTUGUESE_TTS_LANGS),
-    "spain_romance_tts": (functools.partial(load_llm_corrected,
-                                            "spain_romance_tts"),
-                          _SPAIN_ROMANCE_TTS_LANGS),
-    "ep_dialects": (load_ep_dialects, _EP_DIALECT_LANGS),
-    "wikipron": (load_wikipron, sorted(_WIKIPRON_FILES)),
-    "wikipron_ar_diacritized": (load_wikipron_ar_diacritized, ["ar"]),
-    "wikipron_nor": (load_wikipron_nor, sorted(_WIKIPRON_FILES_MACRO)),
-    "wikipron_restored": (load_wikipron_restored,
-                          sorted(_WIKIPRON_RESTORED_LANGS)),
+    **{source: (functools.partial(load_pinned_gold, source), entry["langs"])
+       for source, entry in GOLD_PINS["sources"].items()},
+    # Sources with no upstream licence stay out of the pinned datasets.
     "mirandese_g2p": (load_mirandese, sorted(_MIRANDESE_DIALECTS)),
-    "barranquenho_dict": (functools.partial(load_llm_corrected,
-                                            "barranquenho_dict"),
-                          ["ext-PT-x-barranco"]),
-    "mirandese_dict": (functools.partial(load_llm_corrected, "mirandese_dict"),
-                       sorted(_MIRANDESE_DICT_DIALECTS)),
-    "portuguese_unified": (load_portuguese_unified, sorted(_PT_UNIFIED_REGIONS)),
-    "portuguese_unified_corrected": (load_portuguese_unified_corrected,
-                                     PT_UNIFIED_CORRECTED_LANGS),
-    "portal_lupo": (load_portal_lupo, sorted(_PORTAL_LUPO_REGIONS)),
-    "4catac": (load_4catac, sorted(_4CATAC_FILES)),
-    "hitz_basque_ipa": (load_hitz_basque, ["eu"]),
     "clup_dialect": (load_clup_dialect, _CLUP_LANGS),
-    "cmudict": (load_cmudict, ["en-US"]),
-    "ipadict": (load_ipadict, sorted(_IPADICT_FILES)),
-    "ipa_childes": (load_ipa_childes, sorted(_IPA_CHILDES_FOLDERS)),
-    "vox_communis": (load_vox_communis, sorted(_VOX_COMMUNIS_FILES)),
-    "vox_communis_corrected": (load_vox_communis_corrected,
-                               GOLD_CORRECTIONS["vox_communis"]),
-    "ipadict_corrected": (load_ipadict_corrected, GOLD_CORRECTIONS["ipadict"]),
+    "clips_it": (load_clips_it, ["it-IT"]),
     "ipa_babylm": (load_ipa_babylm, ["en-US"]),
-    "northeuralex": (load_northeuralex, sorted(_NORTHEURALEX_LANGS)),
-    "wold": (load_wold, sorted(_WOLD_LANGS)),
-    "kaikki": (load_kaikki, sorted(_KAIKKI_LANGS)),
     "alphacep_ru_book": (load_alphacep_ru_book, ["ru"]),
     "coruss_ru": (load_coruss_ru, ["ru"]),
 }
@@ -3431,6 +3267,13 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
 #   crowd-scraped    — Wiktionary community edits; uneven per language, and
 #                      some entries are themselves editor-applied rule output
 #                      rather than attested transcriptions.
+#   lexicon-unverified— a published lexicon from an institution whose source
+#                      does not document how the transcriptions were made
+#                      (by hand, by rule, or both). Example: the CLIPS Italian
+#                      lexicon, imported by automatic matching from the DMI
+#                      lexicon, whose own method no source documents. It gates like its
+#                      neighbours but never certifies `production`: only
+#                      `expert-human` and `lexicon-derived` certify.
 #   machine-generated— some other tool's output used as the reference (a
 #                      transliteration table, a research phonemizer we do not
 #                      compete with). Scoring against it measures AGREEMENT
@@ -3475,6 +3318,7 @@ RELIABILITY_TIERS = (
     "expert-human",
     "lexicon-derived",
     "crowd-scraped",
+    "lexicon-unverified",
     "machine-generated",
     "espeak-derived",
     "epitran-derived",
@@ -3536,135 +3380,15 @@ def can_gate_promotion(tier: str) -> bool:
         raise ValueError(f"unknown reliability tier: {tier!r}")
     return tier not in NON_QUALIFYING_TIERS
 
-# Every key in DATASETS MUST appear here (a test enforces it, so a new
-# dataset cannot be registered without an explicit, evidence-based
-# reliability classification). Classifications are justified per-dataset in
-# docs/evaluation/benchmarks.md "Provenance and reliability".
-PROVENANCE: Dict[str, str] = {
-    # The transcriptions are the published examples of the phonologists and
-    # dialectologists the specs cite — the most authoritative gold in the
-    # harness, and the only one whose every row names the page it came from.
-    # Still small-n, still bound by each source's own conventions (and by the
-    # editor-supplied Arabic ḥarakāt: see the dataset README), so it diagnoses
-    # rules rather than certifying a language on its own.
-    "primary_sources": "expert-human",
-    # The LLM-generated sets score against their llm-corrected file (see
-    # load_llm_corrected). The source rows were drafted by a language model,
-    # and spain_romance_tts was also pinned to the engine's own output. The
-    # correction tool wrote a new label for every row: two blind passes from
-    # the text and the lect's cited sources, and a third that decides where
-    # they differ, with the engine output in view. The label is still a
-    # language model's, with no lexicon and no rule system behind it, so a
-    # disagreement cannot be attributed to anything. The tier is
-    # `llm-corrected`: silver, never `expert-human`, and it gates no quality
-    # decision (docs/specs/quality_tiers.md). gold20_arabic was also
-    # spot-checked by a native speaker, which raises confidence, not tier.
-    "arabic_tts": "llm-corrected",
-    "gold20_arabic": "llm-corrected",
-    "portuguese_tts": "llm-corrected",
-    "spain_romance_tts": "llm-corrected",
-    # phonetician / native-speaker / expert-annotator curated IPA
-    "ep_dialects": "expert-human",       # TigreGotico team, manual, unvalidated, small-n
-    "mirandese_g2p": "expert-human",     # TigreGotico/mirandese_g2p; native-speaker collected; small-n
-    "4catac": "expert-human",            # expert annotators, IEC guidelines, consensus review
-    "clup_dialect": "expert-human",      # U.Porto CLUP dialect archive; see note (IPA-column provenance undocumented, many rows n=1-17)
-    # human lexicographers via dictionary notation conventions
-    "cmudict": "lexicon-derived",             # CMU hand-curated ARPABET, mechanically mapped to IPA
-    # ipa-dict is MIXED-PROVENANCE and is classified PER LANGUAGE in
-    # PROVENANCE_BY_LANG below (human dictionaries, Wiktionary scrapes, rule
-    # scripts, and — for en-GB — espeak output all live in the same project).
-    # This dataset-wide value is only the fallback for a language with no
-    # explicit classification, so it is the most pessimistic tier, never an
-    # average: an unclassified ipa-dict file is not to be trusted. A test
-    # forbids leaving a registered ipadict language unclassified.
-    "ipadict": "machine-generated",
-    # community-scraped Wiktionary
-    "wikipron": "crowd-scraped",
-    # Infopédia + pt.wiktionary, classified per region in
-    # _PT_UNIFIED_PROVENANCE. The fallback is the more pessimistic tier.
-    "portuguese_unified": "crowd-scraped",
-    # The SAME gold with the committed stress and headword overlay applied
-    # (see load_portuguese_unified_corrected). It keeps the base tier, per
-    # language through PROVENANCE_BY_LANG as the base does, and never gates
-    # because it is in CORRECTED_DATASETS.
-    "portuguese_unified_corrected": "crowd-scraped",
-    # The Portal da Língua Portuguesa Dicionário Fonético rows: the output of
-    # the LUPo rule-based generator (Ashby et al. 2012). See load_portal_lupo.
-    "portal_lupo": "lupo-derived",
-    # SAME crowd-scraped WikiPron ar gold; only the INPUT word is
-    # machine-diacritized (text2tashkeel, ~2% DER), which adds a small
-    # machine noise floor on top of the gold's own tier. Diagnostic for
-    # the vowelized-Arabic rules; certifies nothing beyond the raw row.
-    "wikipron_ar_diacritized": "crowd-scraped",
-    # Same crowd-scraped WikiPron tier as ``wikipron``; a different file,
-    # scraped under the Norwegian MACROLANGUAGE code (see load_wikipron_nor).
-    "wikipron_nor": "crowd-scraped",
-    # The gold IPA is byte-identical to ``wikipron`` and the input word
-    # comes from the same Wiktionary page, read from the headword line
-    # instead of the page title. No new annotator and no machine
-    # transcription enter, so the tier does not move.
-    "wikipron_restored": "crowd-scraped",
-    # A COMPETITOR'S OUTPUT reused as a reference. These phonemes come from the
-    # espeak-ng-backed phonemizer, so this row measures AGREEMENT WITH ESPEAK,
-    # not correctness — and espeak is a system we benchmark ourselves *against*
-    # (docs/evaluation/generated/comparison.md). Diverging from it can mean we are right and it is
-    # wrong, which would show here as a *worse* score. Quality also varies by
-    # language. Never gate a quality decision on this row; judge any divergence
-    # against a cited source instead. Kept because it is broad coverage and a
-    # useful directional signal.
-    # IPA-BabyLM: G2P+ (github.com/codebyzeb/g2p-plus) with the `phonemizer`
-    # backend, language en-us — i.e. espeak-ng output. espeak output can
-    # never qualify or block a spec: a disagreement measures divergence
-    # from espeak, which may be exactly what the cited source demands.
-    "ipa_babylm": "espeak-derived",
-    # VoxCommunis lexicons are built with Epitran (a scored competitor),
-    # XPF and Charsiu; partially hand-corrected, but not attributably so.
-    "vox_communis": "epitran-derived",
-    # The SAME gold with the committed corrections overlay applied (see
-    # load_vox_communis_corrected). A corrected gold inherits its base's tier
-    # and can never rise above it: repairing one derivable defect does not make
-    # the untouched majority of the rows anything other than the competitor's
-    # output, and the repair itself was applied by an automated process. Every
-    # overlay therefore lands on a non-gating tier by construction — a test
-    # asserts can_gate_promotion is False for it.
-    "vox_communis_corrected": "epitran-derived",
-    # ipa-dict with the committed pt-BR stress overlay applied. The tier is
-    # resolved per language through PROVENANCE_BY_LANG, from the same table as
-    # the base `ipadict` row; this fallback mirrors the base fallback.
-    "ipadict_corrected": "machine-generated",
-    # IPA-CHILDES is MIXED-PROVENANCE and is classified PER LANGUAGE in
-    # PROVENANCE_BY_LANG below: its dataset card names a DIFFERENT phonemizing
-    # tool per language (phonemizer/espeak for most, epitran for six,
-    # pinyin_to_ipa for Mandarin). The dataset-wide value here is only the
-    # fallback for an unclassified language and is deliberately pessimistic —
-    # every classified language is either espeak- or epitran-derived, so an
-    # unclassified one is assumed competitor-derived and cannot gate.
-    "ipa_childes": "epitran-derived",
-    "hitz_basque_ipa": "machine-generated",     # HiTZ ahoNT automatic phonemizer
-    # LLM-generated (Claude, research-conditioned) IPA dictionaries, scored
-    # against their llm-corrected file like the sentence sets above. NO ERROR
-    # MODEL: an LLM has no lexicon and no rules, so a disagreement cannot be
-    # attributed to anything. Silver; can never gate a promotion.
-    "barranquenho_dict": "llm-corrected",
-    "mirandese_dict": "llm-corrected",
-    # Lexibank/CLDF wordlists: every row is compiled from, and cites, a
-    # published source dictionary (the CLDF `Source` column) — human
-    # lexicographers via a published notation, the same class of gold as
-    # `cmudict`/`portuguese_unified`, not a phonemizer's own output.
-    "northeuralex": "lexicon-derived",  # Dellert et al. 2020, NorthEuraLex
-    "wold": "lexicon-derived",          # Haspelmath & Tadmor 2009, WOLD
-    "kaikki": "crowd-scraped",          # kaikki.org Wiktextract (Wiktionary)
-    # alphacep/biggest-ru-book-cleanup: automatic accentuator/G2P annotation
-    # over its5Q/biggest-ru-book, not hand-transcribed or lexicon-derived.
-    # Also morphophonemic (no vowel reduction, ⟨г⟩=[g]) rather than
-    # surface-phonetic — see load_alphacep_ru_book's docstring.
-    "alphacep_ru_book": "machine-generated",
-    # CoRuSS: expert phonetic transcription of recorded speech by the SPbU
-    # phonetics lab, no engine in the loop. Surface-phonetic and
-    # colloquial, so its PER floor is far above a careful-speech gold's --
-    # see load_coruss_ru's docstring.
-    "coruss_ru": "expert-human",
-}
+#: One table defines every gold dataset: its reliability tier, where the gold
+#: comes from, and how it was made. Every key in DATASETS must appear in it (a
+#: test enforces it). The classifications are justified per dataset in
+#: docs/evaluation/benchmarks.md "Provenance and reliability".
+GOLD_SOURCES_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_sources.json")
+with open(GOLD_SOURCES_JSON, encoding="utf-8") as _fh:
+    GOLD_SOURCES: Dict[str, Dict[str, str]] = json.load(_fh)
+PROVENANCE: Dict[str, str] = {name: entry["tier"]
+                              for name, entry in GOLD_SOURCES.items()}
 
 # portuguese_unified reads Infopédia, Michaelis and pt.wiktionary rows, and the
 # mix differs by region. 94% of the pt-PT rows are Infopédia entries and 86% of
@@ -3770,7 +3494,8 @@ def _prosody_marks(lang: str) -> str:
     A spec that declares ``stress.accent2_mark`` (Scandinavian pitch accent)
     makes ¹/² prosody for that language, unscored on both sides — exactly
     like the universal stress marks. For every other language the digits are
-    left alone (they are lexical tone in e.g. Yi gold).
+    lexical tone (as in Yi gold): ``normalize`` folds them into Chao tone
+    letters and scores them.
     """
     try:
         from orthography2ipa import get
@@ -3801,6 +3526,7 @@ def normalize(ipa: str, strip_stress: bool, broad: bool,
         s = s.replace(ch, "")
     for alt, canon in _NOTATIONAL_LETTER_ALIASES.items():
         s = s.replace(alt, canon)
+    s = s.translate(_CHAO_NUMERALS)
     s = _expand_consonant_length(s)
     if broad:
         decomposed = unicodedata.normalize("NFD", s)
@@ -3840,6 +3566,60 @@ def levenshtein(a: str, b: str) -> int:
                             prev[j - 1] + (ca != cb)))
         prev = curr
     return prev[-1]
+
+
+_SEG_LIGATURES = (("ʧ", "t\u0361ʃ"), ("ʤ", "d\u0361ʒ"), ("ʦ", "t\u0361s"), ("ʣ", "d\u0361z"))
+_SEG_TIES = "\u0361\u035c"
+_SEG_MODIFIERS = "ʰʲʷˠˤːˑ"
+_SEG_DROP = "ˈˌ.·|‿'"
+
+
+def segments(ipa: str) -> List[str]:
+    """The phone segments of *ipa*, by the shared segment rule of the PER
+    board: NFD; ʧ ʤ ʦ ʣ become their tied forms; stress marks, syllable
+    dots, joiners and spaces drop; a segment is one base symbol with its
+    combining marks and modifier letters, and a tie bar joins the next base
+    into the same segment."""
+    s = unicodedata.normalize("NFD", ipa)
+    for lig, tied in _SEG_LIGATURES:
+        s = s.replace(lig, tied)
+    out: List[str] = []
+    join = False
+    for ch in s:
+        if ch in _SEG_DROP or ch.isspace():
+            continue
+        if ch in _SEG_TIES:
+            join = bool(out)
+            if out:
+                out[-1] += "\u0361"
+        elif out and (join or unicodedata.combining(ch) or ch in _SEG_MODIFIERS):
+            out[-1] += ch
+            join = False
+        else:
+            out.append(ch)
+    return out
+
+
+def segment_per(pairs: Sequence[GoldPair], lang: str) -> Tuple[int, float]:
+    """Micro segment PER of the rules on *pairs*: the edits over the closest
+    gold variant of each word, summed, over the summed gold segments. A word
+    with an empty transcription counts as the deletion of its gold.
+    Returns ``(words scored, PER)``."""
+    from orthography2ipa import G2P, Pipeline
+
+    engine = G2P(lang, pipeline=Pipeline(lexicon=None))
+    refs: Dict[str, List[str]] = {}
+    for word, gold in pairs:
+        refs.setdefault(word, []).append(gold)
+    edits = total = scored = 0
+    for word, golds in refs.items():
+        transcribe = engine.transcribe if _is_multiword(word) else engine.transcribe_word
+        hyp = segments(transcribe(word))
+        cost, size = min((levenshtein(hyp, segments(g)), len(segments(g))) for g in golds)
+        edits += cost
+        total += size
+        scored += 1
+    return scored, (edits / total if total else 1.0)
 
 
 def align(a: str, b: str) -> List[Tuple[Optional[str], Optional[str]]]:
@@ -4199,6 +3979,7 @@ def assert_oracle_self_check(dataset: str, lang: str, per: float,
 def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
                    broad: bool, stress: Optional[StressTally] = None,
                    lexicon: Optional[Mapping[str, str]] = None,
+                   dataset: Optional[str] = None,
                    ) -> Tuple[int, int, List[float], float, float]:
     """Like :func:`evaluate` but also returns the per-word PER list, so
     callers (e.g. :func:`bootstrap_per_ci`) can resample it. The point
@@ -4209,7 +3990,7 @@ def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
     """
     n, covered, pers, per, wer, _oracle = evaluate_words_oracle(
         pairs, lang, strip_stress, broad, oracle_ks=(), stress=stress,
-        lexicon=lexicon)
+        lexicon=lexicon, dataset=dataset)
     return n, covered, pers, per, wer
 
 
@@ -4219,9 +4000,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                           expose_ambiguous_endings: bool = False,
                           stress: Optional[StressTally] = None,
                           lexicon: Optional[Mapping[str, str]] = None,
+                          dataset: Optional[str] = None,
                           ) -> Tuple[int, int, List[float], float, float,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
+
+    *dataset* names the gold set the *pairs* come from. A set that has an
+    entry in :data:`HYP_FOLDS` has every engine output rewritten toward its
+    notation before scoring. The gold is never touched.
 
     One scoring loop, one normalization, one distance function: passing
     an empty *oracle_ks* turns the oracle off and the 1-best numbers are
@@ -4266,6 +4052,7 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
         refs.setdefault(word, []).append(gold)
 
     extra = _prosody_marks(lang)
+    hyp_fold = HYP_FOLDS.get(dataset)
     pers: List[float] = []
     wrong, covered = 0, 0
     ks = sorted({int(k) for k in oracle_ks})
@@ -4285,6 +4072,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             transcribe = (engine.transcribe if _is_multiword(word)
                           else engine.transcribe_word)
             raw_hyp = transcribe(word)
+            if hyp_fold:
+                raw_hyp = hyp_fold(raw_hyp)
             hyp = normalize(raw_hyp, strip_stress, broad, extra_strip=extra)
         except Exception:
             continue
@@ -4324,7 +4113,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             if not _is_multiword(word):
                 try:
                     cands = [
-                        normalize(c, strip_stress, broad, extra_strip=extra)
+                        normalize(hyp_fold(c) if hyp_fold else c,
+                                  strip_stress, broad, extra_strip=extra)
                         for c in engine.word_candidates(word, k=max(ks))
                     ]
                 except Exception:
@@ -4372,13 +4162,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
 
 
 def evaluate(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
-             broad: bool) -> Tuple[int, int, float, float]:
+             broad: bool, dataset: Optional[str] = None
+             ) -> Tuple[int, int, float, float]:
     """Score *pairs* and return just the point estimates
     ``(n, covered, per, wer)`` — :func:`evaluate_words` without the per-word
     PER list. Same numbers, one scoring loop; see :func:`evaluate_words_oracle`
     for the single implementation all three wrappers share."""
     n, covered, _pers, per, wer = evaluate_words(
-        pairs, lang, strip_stress, broad)
+        pairs, lang, strip_stress, broad, dataset=dataset)
     return n, covered, per, wer
 
 
@@ -4436,6 +4227,25 @@ def _quality_tier(lang: str) -> Optional[str]:
         return get(lang).quality.value
     except Exception:
         return None
+
+
+def refresh_quality_tier() -> None:
+    """Rewrite ``quality_tier`` of both committed board files from the specs.
+    Nothing is rescored, and the layout of each file is kept."""
+    for path, indent in ((SCOREBOARD_JSON, SCOREBOARD_JSON_INDENT),
+                         (CI_SAMPLE_JSON, 2)):
+        with open(path, encoding="utf-8") as fh:
+            rows = json.load(fh)
+        changed = 0
+        for row in rows:
+            tier = _quality_tier(row["lang"])
+            changed += row["quality_tier"] != tier
+            row["quality_tier"] = tier
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, indent=indent, ensure_ascii=False)
+            fh.write("\n")
+        print(f"{os.path.relpath(path, REPO_ROOT)}: {len(rows)} rows, "
+              f"{changed} quality_tier values changed")
 
 
 #: The deep-orthography PER gate documented in ``docs/specs/quality_tiers.md``
@@ -4575,6 +4385,7 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                 oracle_ks=ORACLE_KS if oracle else (),
                 expose_ambiguous_endings=expose_ambiguous_endings,
                 stress=stress,
+                dataset=dataset_name,
             )
             if covered == 0:
                 # A zero-coverage result is a broken loader, a dead upstream
@@ -4781,6 +4592,144 @@ def read_ci_sample_rows() -> List[dict]:
 SCOREBOARD_JSON_INDENT = 1
 
 
+NOTATION_FOLDS_JSON = os.path.join(REPO_ROOT, "benchmarks", "notation_folds.json")
+
+
+def notation_fold_section() -> List[str]:
+    """The scoreboard section of the per-source notation-fold rows that
+    ``scripts/source_notation_per.py --write`` commits. They are reported and
+    never gate."""
+    if not os.path.exists(NOTATION_FOLDS_JSON):
+        return []
+    with open(NOTATION_FOLDS_JSON, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    lines = [
+        "## Per-source notation folds (reported, not gated)", "",
+        "Each fold applies only to a gold reading from a source whose own rows "
+        "show no contrast for it (`scripts/source_notation_per.py`). The Michaelis "
+        "folds rest on counts of its rows, not on its transcription key, so the "
+        "folded numbers never gate. The section is a list, not a table, because "
+        "the board checks read every table row of this page as a board row.", "",
+    ]
+    for r in rows:
+        lines.append(
+            f"- {r['lang']} {r['dataset']} ({r['words']} words): PER {r['per']:.4f}, "
+            f"folded {r['folded_per']:.4f}. Segment PER {r['segment_per']:.4f}, "
+            f"folded {r['folded_segment_per']:.4f}. Folds: "
+            f"{', '.join(f'`{f}`' for f in r['folds'])}.")
+    return lines + [""]
+
+
+#: The label of every notation fold, keyed on the fold name. The fold scripts
+#: read their fold names from it.
+FOLD_LABELS_JSON = os.path.join(REPO_ROOT, "benchmarks", "fold_labels.json")
+
+#: One row per dataset and language, for consumers that copy board numbers.
+RESULTS_SUMMARY_JSON = os.path.join(
+    REPO_ROOT, "benchmarks", "results_summary.json")
+
+#: A row with a smaller N has a CI too wide to stand for a language.
+MIN_N = 1000
+
+
+def headline_row(rows: Sequence[dict]) -> Optional[dict]:
+    """The row that stands for one language, from that language's rows.
+
+    Gating rows go first, if the language has one. Then rows with N of at
+    least ``MIN_N``, if one reaches it. Of those, the row on the most trusted
+    reliability tier wins, then the row with the largest N, then the first
+    dataset name.
+    """
+    if not rows:
+        return None
+    rows = [r for r in rows if r["gating"]] or list(rows)
+    rows = [r for r in rows if r["n"] >= MIN_N] or rows
+    return min(rows, key=lambda r: (RELIABILITY_TIERS.index(r["provenance"]),
+                                    -r["n"], r["dataset"]))
+
+
+def _git_sha() -> Optional[str]:
+    import subprocess
+    try:
+        return subprocess.run(
+            ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"], check=True,
+            capture_output=True, text=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def results_summary(rows: Sequence[dict], folded: Sequence[dict],
+                    version: str, sha: Optional[str]) -> dict:
+    """The results summary of the board *rows*.
+
+    *folded* holds the rows of ``notation_folds.json``. A row with no fold
+    has ``folded_per`` None and an empty ``folds`` list.
+    """
+    folds = {(r["lang"], r["dataset"]): r for r in folded}
+    by_lang: Dict[str, List[dict]] = {}
+    for r in rows:
+        by_lang.setdefault(r["lang"], []).append(r)
+    headlines = {id(headline_row(group)) for group in by_lang.values()}
+    out = []
+    for r in sorted(rows, key=lambda r: (r["lang"], r["dataset"])):
+        fold = folds.get((r["lang"], r["dataset"]))
+        gold = GOLD_SOURCES[r["dataset"]]
+        out.append({
+            "dataset": r["dataset"],
+            "lang": r["lang"],
+            "gold_source": gold["source"],
+            "gold_provenance": gold["provenance"],
+            "reliability_tier": r["provenance"],
+            "gating": r["gating"],
+            "headline": id(r) in headlines,
+            "n": r["n"],
+            "strict_per": r["per"],
+            "folded_per": fold["folded_per"] if fold else None,
+            "folds": list(fold["folds"]) if fold else [],
+        })
+    return {"o2i_version": version, "o2i_git_sha": sha,
+            "harness_version": HARNESS_VERSION, "min_n": MIN_N, "rows": out}
+
+
+def write_results_summary(rows: Sequence[dict]) -> None:
+    from orthography2ipa import __version__
+    folded: List[dict] = []
+    if os.path.exists(NOTATION_FOLDS_JSON):
+        with open(NOTATION_FOLDS_JSON, encoding="utf-8") as fh:
+            folded = json.load(fh)
+    summary = results_summary(rows, folded, __version__, _git_sha())
+    with open(RESULTS_SUMMARY_JSON, "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=SCOREBOARD_JSON_INDENT,
+                  ensure_ascii=False)
+        fh.write("\n")
+
+
+def report_row_changes(old: Sequence[dict], new: Sequence[dict],
+                       written: Sequence[dict]) -> List[str]:
+    """Lines that give the rows in and out of a regenerate, and a diff of
+    each changed row. *old* is the committed set, *new* the rescored rows
+    and *written* the set that goes to the file."""
+    committed = {(r["lang"], r["dataset"]): r for r in old}
+    lines = [f"rows in: {len(old)} committed, {len(new)} rescored; "
+             f"rows out: {len(written)}"]
+    changed = 0
+    for row in sorted(new, key=lambda r: (r["lang"], r["dataset"])):
+        before = committed.get((row["lang"], row["dataset"]))
+        if before == row:
+            continue
+        changed += 1
+        name = f"{row['dataset']}/{row['lang']}"
+        if before is None:
+            lines.append(f"  + {name}: new row")
+            continue
+        for key in sorted(set(before) | set(row)):
+            if before.get(key) != row.get(key):
+                lines.append(f"  ~ {name}: {key} {before.get(key)!r} -> "
+                             f"{row.get(key)!r}")
+    lines.insert(1, f"rows changed: {changed}")
+    return lines
+
+
 def write_scoreboard(rows: List[dict]) -> None:
     os.makedirs(os.path.dirname(SCOREBOARD_JSON), exist_ok=True)
     with open(SCOREBOARD_JSON, "w", encoding="utf-8") as fh:
@@ -4789,6 +4738,18 @@ def write_scoreboard(rows: List[dict]) -> None:
 
     lines = [
         "# Scoreboard",
+        "",
+        agent_hint(
+            covers="the committed PER, exact-match rate and provenance of every "
+                   "gold dataset and language row the harness scores",
+            source="`benchmarks/results.json`, `scripts/benchmark.py` "
+                   "(`DATASETS`, `write_scoreboard`)",
+            generated="yes, by `scripts/benchmark.py --scoreboard`. Edit the "
+                      "generator, not the page",
+            verify="`PYTHONPATH=$PWD python -m pytest "
+                   "tests/test_thin_row_marker.py`",
+            see="`docs/evaluation/benchmarks.md`, "
+                "`docs/evaluation/datasets.md`, `docs/contributing/board.md`"),
         "",
         "**Grain of salt — read this first.** Reliable G2P \"gold\" barely "
         "exists. Most datasets below are semi-automated, dictionary-extracted, "
@@ -4806,6 +4767,9 @@ def write_scoreboard(rows: List[dict]) -> None:
         "**expert-human** (phonetician / native-speaker / expert-annotator) > "
         "**lexicon-derived** (dictionary, human lexicographers) > "
         "**crowd-scraped** (Wiktionary) > "
+        "**lexicon-unverified** (a published lexicon whose source does not "
+        "document how the transcriptions were made; never certifies "
+        "`production`) > "
         "**machine-generated** (some other tool's output; agreement-with-tool, "
         "not correctness) > "
         "**espeak-derived** / **epitran-derived** / **lupo-derived** (a "
@@ -4997,6 +4961,7 @@ def write_scoreboard(rows: List[dict]) -> None:
             f"| {'-' if em is None else f'{em:.4f}'} | {tier} | {prov} |"
         )
     lines.append("")
+    lines += notation_fold_section()
     os.makedirs(os.path.dirname(SCOREBOARD_MD), exist_ok=True)
     with open(SCOREBOARD_MD, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines).rstrip() + footer("evaluation/generated/scoreboard.md"))
@@ -5087,6 +5052,17 @@ def write_lexicon_report(rows: List[dict]) -> None:
     lines = [
         "# Lexicon-overlay scoreboard",
         "",
+        agent_hint(
+            covers="the PER of each gold set with and without a "
+                   "caller-supplied lexicon",
+            source="`scripts/benchmark.py` (`--lexicon-report`), "
+                   "`orthography2ipa/lexicon.py`",
+            generated="yes, by `scripts/benchmark.py --lexicon-report`. Edit "
+                      "the generator, not the page",
+            verify="`PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py`",
+            see="`docs/guide/lexicon.md`, "
+                "`docs/evaluation/generated/scoreboard.md`"),
+        "",
         "Rules-only against with-lexicon PER for each language with a "
         "caller-supplied lexicon. The package bundles no lexicon: see "
         "[`docs/guide/lexicon.md`](../../guide/lexicon.md) and `orthography2ipa/lexicon.py`. "
@@ -5147,6 +5123,8 @@ def main() -> None:
                          "report which ones upstream has changed. Scoring "
                          "otherwise uses the cached copy, so a row measured "
                          "against a stale snapshot is invisible.")
+    ap.add_argument("--segment-per", action="store_true",
+                    help="also print the micro segment PER of the shared board rule")
     ap.add_argument("--scoreboard", action="store_true",
                     help="Run every registered gold dataset/language "
                          "combination and write docs/evaluation/generated/scoreboard.md + "
@@ -5173,7 +5151,25 @@ def main() -> None:
                          "{code}.tsv file in DIR and "
                          "write docs/evaluation/generated/lexicon_scoreboard.md + "
                          "benchmarks/lexicon_results.json")
+    ap.add_argument("--results-summary", action="store_true",
+                    help="Write benchmarks/results_summary.json from the "
+                         "committed benchmarks/results.json, with no scoring")
+    ap.add_argument("--refresh-quality-tier", action="store_true",
+                    help="Rewrite quality_tier in benchmarks/results.json and "
+                         "benchmarks/results_ci_sample.json from the specs, "
+                         "with no scoring")
     args = ap.parse_args()
+
+    if args.refresh_quality_tier:
+        refresh_quality_tier()
+        return
+
+    if args.results_summary:
+        rows = read_scoreboard_rows()
+        write_results_summary(rows)
+        print(f"wrote {len(rows)} rows to "
+              f"{os.path.relpath(RESULTS_SUMMARY_JSON, REPO_ROOT)}")
+        return
 
     global REFRESH_CACHE
     REFRESH_CACHE = args.refresh_cache
@@ -5202,10 +5198,12 @@ def main() -> None:
             committed, rows, "CI sample",
             [args.lang] if args.lang else None,
             [args.dataset] if args.dataset else None)
+        rescored = rows
         if subset:
             print(f"merging {len(rows)} rescored rows into the committed "
                   f"CI sample", file=sys.stderr)
             rows = merge_scoreboard_rows(committed, rows)
+        print("\n".join(report_row_changes(committed, rescored, rows)))
         os.makedirs(os.path.dirname(CI_SAMPLE_JSON), exist_ok=True)
         with open(CI_SAMPLE_JSON, "w", encoding="utf-8") as fh:
             json.dump(rows, fh, indent=2, ensure_ascii=False)
@@ -5233,16 +5231,20 @@ def main() -> None:
             committed, rows, "scoreboard",
             [args.lang] if args.lang else None,
             [args.dataset] if args.dataset else None)
+        rescored = rows
         if subset:
             print(f"merging {len(rows)} rescored rows into the committed "
                   f"scoreboard", file=sys.stderr)
             rows = merge_scoreboard_rows(committed, rows)
         else:
             write_environment()
+        print("\n".join(report_row_changes(committed, rescored, rows)))
         write_scoreboard(rows)
+        write_results_summary(rows)
         print(f"wrote {len(rows)} rows to "
-              f"{os.path.relpath(SCOREBOARD_MD, REPO_ROOT)} and "
-              f"{os.path.relpath(SCOREBOARD_JSON, REPO_ROOT)}")
+              f"{os.path.relpath(SCOREBOARD_MD, REPO_ROOT)}, "
+              f"{os.path.relpath(SCOREBOARD_JSON, REPO_ROOT)} and "
+              f"{os.path.relpath(RESULTS_SUMMARY_JSON, REPO_ROOT)}")
         return
 
     if args.list or not args.dataset:
@@ -5261,9 +5263,13 @@ def main() -> None:
         strip_stress=not args.keep_stress,
         broad=not args.narrow,
         oracle_ks=() if args.no_topk else ORACLE_KS,
+        dataset=args.dataset,
     )
     line = (f"{args.dataset} lang={lang} n={n} covered={covered} "
             f"PER={per:.4f} WER={wer:.4f}")
+    if args.segment_per:
+        seg_n, seg = segment_per(pairs, lang)
+        line += f" segPER={seg:.4f} (micro, {seg_n} words)"
     if oracle_res is not None:
         line += "".join(f" oracle@{k}={oracle_res.oracle_per[k]:.4f}"
                         f"/x{oracle_res.oracle_exact[k]:.4f}"

@@ -48,7 +48,7 @@ def test_wo_that_is_an_onset_or_has_its_own_vowel_is_unchanged(
 
 def test_only_thai_and_lao_declare_the_field():
     declared = {
-        code for code in registry.available_codes()
+        code for code in registry.available_codes(include_stubs=True)
         if registry.get(code).consonant_nuclei
     }
     assert declared == {"th", "lo"}

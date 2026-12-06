@@ -29,7 +29,7 @@ def _extract_data(html: str) -> dict:
 def test_render_html_contains_every_registered_code():
     data = gen_explorer.build_data()
     html = gen_explorer.render_html(data)
-    all_codes = set(o2i.available_codes(include_clades=True))
+    all_codes = set(o2i.available_codes(include_clades=True, include_stubs=True))
     assert set(data["codes"]) == all_codes
     for code in all_codes:
         assert json.dumps(code) in html
@@ -41,7 +41,7 @@ def test_embedded_data_is_valid_json_and_matches_registry():
     embedded = _extract_data(html)
     assert embedded["codes"] == data["codes"]
     assert set(embedded["languages"].keys()) == set(
-        o2i.available_codes(include_clades=True))
+        o2i.available_codes(include_clades=True, include_stubs=True))
 
 
 def test_no_external_resource_references_in_html_tags():

@@ -76,7 +76,10 @@
         "x"
       ],
       "surface": "h",
-      "notes": "Canarian /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is a glottal/pharyngeal aspirate [h], never the Castilian velar [x] — a defining Atlantic feature shared with Andalusian and Caribbean Spanish: cojo [ˈkoho], trabajo [tɾaˈβaho], coge [ˈkohe] (Hualde 2005, The Sounds of Spanish, ch. on Canarian and Caribbean varieties; Zamora Vicente 1960, Dialectología española §El español de Canarias). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] (which is a different phoneme) is untouched."
+      "notes": "Canarian /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is a glottal/pharyngeal aspirate [h], never the Castilian velar [x] — a defining Atlantic feature shared with Andalusian and Caribbean Spanish: cojo [ˈkoho], trabajo [tɾaˈβaho], coge [ˈkohe] (Hualde 2005, The Sounds of Spanish, ch. on Canarian and Caribbean varieties; Zamora Vicente 1960, Dialectología española §El español de Canarias). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] (which is a different phoneme) is untouched. Source check: Díaz Alayón (1990), p. 57, a survey of earlier studies, writes that in Santa Cruz de Tenerife there is more advance of «la sonorización y debilitamiento de la aspirada -/X/-». The page calls the Canarian /x/ an aspirate. It gives no [h] value and no rule for ⟨j⟩ and ⟨g⟩. This check did not read Hualde (2005) or Zamora Vicente (1960).",
+      "source_id": "diaz_alayon1990",
+      "locator": "p. 57",
+      "citation_status": "partial"
     },
     {
       "id": "ES_NASAL_VELAR",
@@ -91,10 +94,19 @@
         "w"
       ],
       "syllable_position": "coda",
-      "notes": "Overrides the es-ES rule without /x/. Here /x/ is the glottal [h] (CANARIAS_X_TO_H), not a velar consonant. Navarro Tomás (1918, § 133, pp. 111-112) gives [ŋ] before a velar consonant, and no source in this spec gives [ŋ] before [h]. ES_EXT_FINAL_N_VELAR also leaves a nasal unchanged before [h]. So a coda nasal is [ŋ] only before k ɡ ɣ w."
+      "notes": "Overrides the es-ES rule without /x/. Here /x/ is the glottal [h] (CANARIAS_X_TO_H), not a velar consonant. Navarro Tomás (1918, § 133, pp. 111-112) gives [ŋ] before a velar consonant, and no source in this spec gives [ŋ] before [h]. ES_EXT_FINAL_N_VELAR also leaves a nasal unchanged before [h]. So a coda nasal is [ŋ] only before k ɡ ɣ w. Source check: Navarro Tomás (1918), § 133, pp. 111-112: «La n final de sílaba, en contacto con una consonante velar siguiente, se asimila» to the velar articulation; the contact is complete before g and k, but it «no suele serlo ante la fricativa x y mucho menos ante la semiconsonante w». The page gives [ŋ] before velar consonants. It does not mention [h], and it gives [ŋ] before w as rarer than before g and k.",
+      "source_id": "navarro1918",
+      "locator": "§ 133, pp. 111-112",
+      "citation_status": "partial"
+    },
+    {
+      "id": "ES_S_VOICING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: ES_S_VOICING voices a coda /s/ before a voiced consonant. This spec aspirates or deletes its coda /s/, and the voicing rule of es-ES would take the segment first, so it is switched off here and the coda keeps the reading of this spec."
     }
   ],
-  "parent": "es-ES",
+  "inherits": "es-ES",
   "notes": "Canarian Spanish (Islas Canarias). Systematic seseo (no /θ/), yeísmo, coda /s/ aspiration (less extreme than Andalusian), partial /x/ aspiration. Strong historical connections to Andalusian and Caribbean Spanish. Conservative affricate [tʃ] preservation. -d deletion in participial -ado. WORD-FINAL /n/ IS VELAR [ŋ]: pan [ˈpaŋ], un otro [uŋ ˈotɾo]. Lipski (2011, p. 7): «Velarization of phrase-final /n/ is the rule in Galicia and parts of Asturias, Extremadura, Andalusia, the Canary Islands, all Caribbean and Central American dialects, along the Pacific coast of Colombia, Peru, and Ecuador, and sporadically in the Andean highlands. Word-final prevocalic nasals are typically also velarized in these dialects, although with generally lower rates than for phrase-final /n/ (Lipski 1986): un otro [uŋ.ˈo.tɾo]».",
   "quality": "research",
   "script_type": "alphabet",
@@ -157,8 +169,18 @@
       "title": "Manual de pronunciación española",
       "publisher": "Centro de Estudios Históricos, Madrid",
       "url": "https://archive.org/details/manualdepronunci00navauoft",
-      "pages": "§ 87 p. 66",
-      "notes": "First edition, read in the archive.org scan. § 87: word-final n before a word-initial p or b is [m] (un buen baile, en pie, sin par)."
+      "pages": "§ 87 p. 66; § 133 pp. 111-112",
+      "notes": "First edition, read in the archive.org scan. § 87: word-final n before a word-initial p or b is [m] (un buen baile, en pie, sin par). § 133 (pp. 111-112): word-final n before a velar consonant takes the velar articulation."
+    },
+    {
+      "id": "diaz_alayon1990",
+      "author": "Díaz Alayón, Carmen",
+      "year": 1990,
+      "title": "Los estudios del español de Canarias",
+      "publisher": "Thesaurus 45(1)",
+      "url": null,
+      "pages": "p. 57",
+      "notes": "READ (saved article). A survey of earlier studies, so a secondary source. p. 57 reports that in Santa Cruz de Tenerife «la sonorización y debilitamiento de la aspirada -/X/-» is more advanced."
     }
   ],
   "wikipedia": [
@@ -169,9 +191,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "cana1269",
   "iso639_3": "spa",
-  "wikidata_qid": "Q957764",
   "wals_code": "spc",
   "location": {
     "latitude": 28,

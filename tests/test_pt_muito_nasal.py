@@ -54,7 +54,8 @@ def test_pt_br_reads_the_nasal_diphthong(word, ipa):
 @pytest.mark.parametrize("word", WORDS)
 def test_every_inheriting_spec_reads_the_nasal_diphthong(lang, word):
     ipa = G2P(lang).transcribe_word(word)
-    assert "mũj̃" in ipa, (lang, word, ipa)
+    # São Miguel fronts the ⟨u⟩ (Vasconcellos 1890, §1): mỹj̃.
+    assert "mũj̃" in ipa or (lang == "pt-PT-x-sao-miguel" and "mỹj̃" in ipa), (lang, word, ipa)
     assert "muj" not in ipa, (lang, word, ipa)
 
 

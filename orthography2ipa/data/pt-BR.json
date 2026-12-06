@@ -22,11 +22,19 @@
   "code": "pt-BR",
   "name": "Brazilian Portuguese",
   "script": "Latin",
-  "parent": "pt-PT-x-medieval",
+  "inherits": "pt-PT-x-medieval",
   "graphemes_base": "pt-PT-x-medieval",
   "allophones_base": "pt-PT-x-medieval",
   "positional_graphemes_base": "pt-PT-x-medieval",
   "graphemes": {
+    "gü": ["ɡw"],
+    "qü": ["kw"],
+    "ü": ["u"],
+    "ë": ["e", "ɛ"],
+    "è": ["ɛ"],
+    "ò": ["ɔ"],
+    "ì": ["i"],
+    "ï": ["i"],
     "ã": [
       "ɐ̃"
     ],
@@ -589,7 +597,26 @@
       "followed_by_phoneme": [
         "s"
       ],
-      "notes": "⟨xc⟩ before a front vowel is one /s/: exceção [eseˈsɐ̃w̃], excesso [eˈsesu]. Vasilévski (2012: 55, Table 1) gives 'xc /s/ exceção'. Foigel & Roos (2021: 26) list ⟨xc⟩ under [S]: 'em palavras com o dígrafo ”XC”: excelente, exceção, exceto'. LIMIT: Table 1 is the rule set of the Nhenhém decoder, which targets the phonological level. It is not a study of speech. ⟨c⟩ before a consonant or a back vowel is [k], so excluir has no digraph and BR_CODA_X reads its ⟨x⟩. pt-BR-x-rj, pt-BR-x-norte, pt-BR-x-recife, pt-BR-x-floripa and pt-BR-x-cuiaba switch this rule off: the table gives /s/ and no opened source gives the value of ⟨xc⟩ in a spec with a palatal coda."
+      "notes": "⟨xc⟩ before a front vowel is one /s/: exceção [eseˈsɐ̃w̃], excesso [eˈsesu]. Vasilévski (2012: 55, Table 1) gives 'xc /s/ exceção'. Foigel & Roos (2021: 26) list ⟨xc⟩ under [S]: 'em palavras com o dígrafo ”XC”: excelente, exceção, exceto'. LIMIT: Table 1 is the rule set of the Nhenhém decoder, which targets the phonological level. It is not a study of speech. ⟨c⟩ before a consonant or a back vowel is [k], so excluir has no digraph and BR_CODA_X reads its ⟨x⟩. The table writes ⟨xc⟩ as the phoneme /s/ and the coda as the archiphoneme |S|, so ⟨xc⟩ has no coda to palatalise: every spec that inherits the rule, the chiado specs too, reads one [s]. A coda ⟨x⟩ before a consonant stays in each spec's own coda value (BR_CODA_X)."
+    },
+    {
+      "id": "BR_SC_ONE_S",
+      "phonemes": [
+        "s",
+        "ʃ"
+      ],
+      "surface": "",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "c",
+        "ç"
+      ],
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "notes": "⟨sc⟩ before a front vowel and ⟨sç⟩ are one /s/: nascer [naˈse], crescer [kɾeˈse], descer [deˈse], cresça [ˈkɾesɐ]. Vasilévski (2012: 55, Table 1) gives 'sc /s/ fascinante' and 'sç /s/ cresça' as digraphs of the phoneme /s/, apart from 's |S| mosca, lesma', the coda archiphoneme. A digraph /s/ is no coda |S|, so a spec with a palatal coda sibilant (pt-BR-x-rj and the other chiado specs) reads nascer [naˈseh] and not [naʃˈseh]. LIMIT: Table 1 is the rule set of the Nhenhém decoder, which targets the phonological level. It is not a study of speech, and no opened source measures ⟨sc⟩ in Rio de Janeiro speech. ⟨c⟩ before a consonant or a back vowel is [k], so escola and escada have no digraph and the coda ⟨s⟩ keeps its value in the spec. In the base the rule changes nothing, because the geminate collapse already writes one [s]."
     },
     {
       "id": "BR_CODA_X",
@@ -2055,7 +2082,8 @@
         "supôr",
         "transpor"
       ],
-      "notes": "The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
+      "citation_status": "unsourced",
+      "notes": "CONTRADICTS: no saved source states that the final R of pôr, its compounds or for drops. Bertani (Análise Fonológica do Infinitivo na Fala de Porto Alegre, Revista Língua & Literatura, URI, https://revistas.fw.uri.br/revistalinguaeliteratura/article/download/1/2/5, p. 16; VARSUL Porto Alegre, 5 tokens of pôr and its derivatives) says the opposite: «Nessas ocorrências o /R/ foi mantido categoricamente no verbo 'pôr' e seus derivados». Bertani calls the question a theoretical supposition because the data are few. The Mattoso Câmara passage that Bertani quotes (pp. 6-7: pôr has no thematic vowel, pô + r) says nothing on the R drop. The rule is unchanged. Earlier note: The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
     },
     {
       "id": "BR_GEMINATE_P",
@@ -2070,7 +2098,7 @@
         "p"
       ],
       "followed_by_phoneme": ["p"],
-      "notes": "Blocks BR_EPENTHESIS between the two halves of a doubled consonant letter, which only loans spell: buffer [bufˈfeɾ], buffet, Zotti, Uppsala. The rule rewrites the first half to itself, and it stands before BR_EPENTHESIS, so the first rule that matches is this one. It names the second half in followed_by_phoneme, so the engine's geminate protection lets it act on the first half. Curioletti & Sandri (2019, Cadernos do IL 59, PDF p. 6): 'Daí decorre a epêntese, que só se aplica em sequências não-homorgânicas, como em capto [kapitu], e não em geminadas subjacentes (carro) ou de superfície (carta) (MONARETTO, 1997, p. 188)'. Monaretto (1997) was not opened. A doubled ⟨t d⟩ is gated before any vowel, because [t t͡ʃ] and [d d͡ʒ] are homorganic. A doubled ⟨c g⟩ is gated only where both letters spell the same stop: ⟨cc⟩ before ⟨e i⟩ is [ks] (occipital) and ⟨gg⟩ before ⟨e i⟩ is [ɡʒ], two non-homorganic obstruents, which the rule still breaks."
+      "notes": "Blocks BR_EPENTHESIS between the two halves of a doubled consonant letter, which only loans spell: buffer, buffet, Zotti, Uppsala. The collapse_geminates pass then reads the two halves as one consonant: buffer [buˈfeɾ]. The rule rewrites the first half to itself, and it stands before BR_EPENTHESIS, so the first rule that matches is this one. It names the second half in followed_by_phoneme, so the engine's geminate protection lets it act on the first half. Curioletti & Sandri (2019, Cadernos do IL 59, PDF p. 6): 'Daí decorre a epêntese, que só se aplica em sequências não-homorgânicas, como em capto [kapitu], e não em geminadas subjacentes (carro) ou de superfície (carta) (MONARETTO, 1997, p. 188)'. Monaretto (1997) was not opened. A doubled ⟨t d⟩ is gated before any vowel, because [t t͡ʃ] and [d d͡ʒ] are homorganic. A doubled ⟨c g⟩ is gated only where both letters spell the same stop: ⟨cc⟩ before ⟨e i⟩ is [ks] (occipital) and ⟨gg⟩ before ⟨e i⟩ is [ɡʒ], two non-homorganic obstruents, which the rule still breaks."
     },
     {
       "id": "BR_GEMINATE_B",
@@ -2085,7 +2113,10 @@
         "b"
       ],
       "followed_by_phoneme": ["b"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_T",
@@ -2100,7 +2131,10 @@
         "t"
       ],
       "followed_by_phoneme": ["t", "t͡ʃ"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_D",
@@ -2115,7 +2149,10 @@
         "d"
       ],
       "followed_by_phoneme": ["d", "d͡ʒ"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_C",
@@ -2133,7 +2170,10 @@
       "followed_by_phoneme": [
         "k"
       ],
-      "notes": "See BR_GEMINATE_P. The loan spelling ⟨ck⟩ (hockey, jockey) writes two [k] in a row, a homorganic sequence like ⟨cc⟩ before ⟨a o u⟩, so the gate covers it too."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. The loan spelling ⟨ck⟩ (hockey, jockey) writes two [k] in a row, a homorganic sequence like ⟨cc⟩ before ⟨a o u⟩, so the gate covers it too. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant. It says nothing on the loan spelling ⟨ck⟩ (hockey, jockey)."
     },
     {
       "id": "BR_GEMINATE_K",
@@ -2148,7 +2188,10 @@
         "k"
       ],
       "followed_by_phoneme": ["k"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_G",
@@ -2165,7 +2208,10 @@
       "followed_by_phoneme": [
         "ɡ"
       ],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_F",
@@ -2180,7 +2226,10 @@
         "f"
       ],
       "followed_by_phoneme": ["f"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_V",
@@ -2195,7 +2244,10 @@
         "v"
       ],
       "followed_by_phoneme": ["v"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_TCH_AFFRICATE",
@@ -2248,7 +2300,7 @@
       "m",
       "n"
       ],
-      "notes": "Vowel epenthesis after a stop or labiodental fricative, before an obstruent or a nasal: advogado [ad͡ʒivoˈɡadu], absurdo [abiˈsuɾdu], opção [opiˈsɐ̃w̃], obter [obiˈteɾ], psicologia [pisikoloˈʒiɐ], hipnose [ipiˈnozi], etnia [et͡ʃiˈniɐ]. Barbosa & Albano (2004: 227): 'By contrast, BP exhibits vowel epenthesis, breaking most two-obstruent sequences. For phonotactic reasons common to both BP and EP, one of the consonants is always an apical: psicologia pisɪkoloʒiɐ or pɪsikoloʒiɐ ‘psychology’ in BP vs. psɪkoloʒiɐ in EP. The epenthetic vowel is always [i] or [ɪ]'. The inserted vowel is [i], so a preceding /t d/ affricates on the second allophone pass (advogado). Scope: a stop or labiodental fricative before an obstruent or /m n/. A coda sibilant is an archiphoneme /S/ and is not a target (festa). Collischonn (2004: 68, Tabela 2) measures the nasal context on VARSUL speech of Porto Alegre, Florianópolis and Curitiba: 'Oclusiva Nasal (mogno) 116/151 77 0,74' against 'Oclusiva não nasal (rapto) 34/78 44 0,47'. She writes that 'a nasal favorece significativamente mais a epêntese do que a oclusiva não-nasal' (p. 68), and her hypothesis names hipnose: 'quando a consoante seguinte for uma oclusiva, como em espectro, ou uma nasal, como em hipnose, esperamos maiores taxas de ocorrência da epêntese' (p. 66). The vowel is [i], as Barbosa & Albano state for every epenthetic vowel. Romano & Seabra (2017: 286) find [e] in pneu in most ALiB responses from Paraná and São Paulo: 'em pneu, no qual se verifica a predominância da vogal média alta anterior [e] em 80,37% das respostas'. The spec keeps [i]. A nasal before the nasal is not a target (amnésia): Collischonn (2004: 69, note 7) found no token of it, 'Não houve ocorrência de forma em que a consoante perdida fosse uma nasal labial, como em amnésia ou Kremlin'. A liquid after the stop is outside both statements. The rule is held to an unstressed syllable that has a nucleus after it. A stop after the stressed vowel is BR_EPENTHESIS_POSTTONIC, and a word-initial cluster before the stressed nucleus is BR_EPENTHESIS_ONSET. The process varies with position and context. Collischonn (2004: 67-68), on southern Brazilian speech, measures epenthesis in 69% of pretonic and 24% of post-tonic tokens, and by following consonant 89% before a non-sibilant fricative (advogado), 77% before a nasal (mogno), 44% before a stop (rapto) and 34% before a sibilant (opção). Tabela 2 does not split the following context by position, so the nasal row counts pretonic and post-tonic tokens together, and its label mogno is post-tonic. The base follows the São Paulo description of Barbosa & Albano."
+      "notes": "Vowel epenthesis after a stop or labiodental fricative, before an obstruent or a nasal: advogado [ad͡ʒivoˈɡadu], absurdo [abiˈsuɾdu], opção [opiˈsɐ̃w̃], obter [obiˈteɾ], psicologia [pisikoloˈʒiɐ], hipnose [ipiˈnozi], etnia [et͡ʃiˈniɐ]. Barbosa & Albano (2004: 227): 'By contrast, BP exhibits vowel epenthesis, breaking most two-obstruent sequences. For phonotactic reasons common to both BP and EP, one of the consonants is always an apical: psicologia pisɪkoloʒiɐ or pɪsikoloʒiɐ ‘psychology’ in BP vs. psɪkoloʒiɐ in EP. The epenthetic vowel is always [i] or [ɪ]'. The inserted vowel is [i], so a preceding /t d/ affricates on the second allophone pass (advogado). Scope: a stop or labiodental fricative before an obstruent or /m n/. A coda sibilant is an archiphoneme /S/ and is not a target (festa). Collischonn (2004: 68, Tabela 2) measures the nasal context on VARSUL speech of Porto Alegre, Florianópolis and Curitiba: 'Oclusiva Nasal (mogno) 116/151 77 0,74' against 'Oclusiva não nasal (rapto) 34/78 44 0,47'. She writes that 'a nasal favorece significativamente mais a epêntese do que a oclusiva não-nasal' (p. 68), and her hypothesis names hipnose: 'quando a consoante seguinte for uma oclusiva, como em espectro, ou uma nasal, como em hipnose, esperamos maiores taxas de ocorrência da epêntese' (p. 66). The vowel is [i], as Barbosa & Albano state for every epenthetic vowel. Romano & Seabra (2017: 286) find [e] in pneu in most ALiB responses from Paraná and São Paulo: 'em pneu, no qual se verifica a predominância da vogal média alta anterior [e] em 80,37% das respostas'. The spec keeps [i]. A nasal before the nasal is not a target (amnésia): Collischonn (2004: 69, note 7) found no token of it, 'Não houve ocorrência de forma em que a consoante perdida fosse uma nasal labial, como em amnésia ou Kremlin'. A liquid after the stop is outside both statements. The rule is held to an unstressed syllable that has a nucleus after it. A stop after the stressed vowel is BR_EPENTHESIS_POSTTONIC, and a word-initial cluster before the stressed nucleus is BR_EPENTHESIS_ONSET. The process varies with position and context. Collischonn (2004: 67-68), on southern Brazilian speech, measures epenthesis in 69% of pretonic and 24% of post-tonic tokens, and by following consonant 89% before a non-sibilant fricative (advogado), 77% before a nasal (mogno), 44% before a stop (rapto) and 34% before a sibilant (opção). Tabela 2 does not split the following context by position, so the nasal row counts pretonic and post-tonic tokens together, and its label mogno is post-tonic. The base follows the São Paulo description of Barbosa & Albano. A ⟨b⟩ before ⟨s⟩ and a stop (obstáculo) takes the same vowel: Barbosa & Albano say BP breaks 'most two-obstruent sequences'. A corpus that reads no vowel there does not settle the case against that statement."
     },
     {
       "id": "BR_EPENTHESIS_POSTTONIC",
@@ -2511,6 +2563,190 @@
       "notes": "A stressed word-final ⟨ol⟩ has the open [ɔ]. Battisti & Moras (2016: 100, Quadro 1): 'Vogal média baixa posterior: futebol, lençol', against 'Vogal média-alta posterior: voltar, moldura'. Bagno (2012: 148) transcribes [sɔli] for sol. Base VIII, 1.º d) of the Acordo Ortográfico 1990 writes the plural with the open diphthong: 'os ditongos abertos grafados -éi, éu ou ói [...] herói(s) [...] sóis'. The rule stands after PT_LEX_CLOSE_O, which lists gol: Bagno (2012: 148) transcribes gol [goʊ]. The rule reads the stress, so unstressed álcool keeps its close [o]. The same reasoning as BR_FINAL_EL_OPEN explains the close default. This rule rests on word classes: the sources list the words above and give no general statement for final ⟨ol⟩, as Bagno (2012: 191) does for final ⟨el⟩."
     },
     {
+      "id": "BR_LEX_CLOSE_E_SUFFIX",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "word": [
+        "estrela",
+        "estrelas",
+        "antiestrela",
+        "antiestrelas",
+        "protoestrela",
+        "protoestrelas",
+        "barrela",
+        "barrelas",
+        "camela",
+        "camelas",
+        "seca",
+        "secas",
+        "enxaqueca",
+        "enxaquecas",
+        "anurese"
+      ],
+      "citation_status": "unsourced",
+      "notes": "Words that end in ⟨-ela⟩, ⟨-elas⟩, ⟨-eca⟩, ⟨-ecas⟩ or ⟨-ese⟩ and keep the close [e], listed before the open suffix rules (BR_SUFFIX_ELA_OPEN, BR_SUFFIX_ELAS_OPEN, BR_SUFFIX_ECA_OPEN, BR_SUFFIX_ECAS_OPEN, BR_SUFFIX_ESE_OPEN). Every WikiPron pt-BR reading of antiestrela, protoestrela, barrela, camela, estrelas, enxaqueca and anurese has the close vowel. Each singular is listed with its plural, because the plural rules would otherwise open the plural. estrela and seca are homographs, and WikiPron lists both vowels for each. estrela is the noun [isˈtɾelɐ] and the verb estrelar [isˈtɾɛlɐ]; the Michaelis rows of the unified lexicon and the pt-PT rows read the noun with the close vowel. seca is the adjective 'dry' [ˈsekɐ] and a form of secar [ˈsɛkɐ]. The Michaelis row reads the noun seca (drought) as [ˈsɛkɐ]. The list keeps the close vowel, the reading of the adjective, which is the common reading of the homograph; the noun reading differs. A dictionary transcription is the evidence for each entry. barrela rests on one close WikiPron reading, and Infopédia (pt-PT) reads it open. pela, the contraction of por and a, is an unstressed clitic that the stressed suffix rules never reach, so it has no entry. pt-UY disables this rule with the suffix rules. UNSOURCED: no saved grammar or paper states the close vowel for these words. The only evidence is WikiPron pt-BR readings, a dataset whose IPA a tool generated."
+    },
+    {
+      "id": "BR_SUFFIX_ELA_OPEN",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The stressed ⟨e⟩ of word-final ⟨-ela⟩ is open [ɛ]: janela [ʒaˈnɛlɐ], tela, vela, ela, dela, aquela, mortadela. Cunha & Cintra (Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon; archive.org OCR, p. 105) list '-ela' among the diminutive suffixes with the examples 'ruela, viela'; the page says nothing about the vowel. Stressed mid-vowel height is lexical in Portuguese. Barbosa & Albano (2004: 229, JIPA 34(2)): 'Portuguese phonemically contrasts seven oral vowels in stressed position: /i e E a O o u/', with the pair seco [sekU] 'dry' against seco [sEkU] '(I) dry' (their ASCII notation). No spelling rule gives the height, so a dictionary transcription is the only evidence for a suffix: it is evidence of what a speaker says, not a statement of a phonological rule. Measured on three lists. WikiPron pt-BR (por_latn_bz_broad, the Wiktionary readings; its transcriptions carry no stress mark, so the vowel is read at the suffix): 152 forms end in ⟨-ela⟩ with a readable vowel; 146 have only the open vowel, 4 only the close vowel (antiestrela, barrela, camela, protoestrela) and 2 list both (estrela, and pela, an unstressed clitic that the rule never reaches); BR_LEX_CLOSE_E_SUFFIX lists the five that it can reach. The pt-BR rows of the unified pronunciation lexicon, counted by source: Michaelis 75 of 78 open, with the close vowel in cancela, estrela and pela; Wiktionary 9 of 9 open. WikiPron and Infopédia (pt-PT) read cancela open, and the rule follows them. The pt-PT rows of the same lexicon (Infopédia and Wiktionary), as a cross-check from another dictionary: 458 of 463 open. The ipadict pt-BR list is not used: it writes the close vowel for words that all three lists above write open (cela, mortadela, boneca), so its [e] is not a reading of the vowel. The rule reads the spelling, so it also matches every word with this ending. Exceptions are listed in BR_LEX_CLOSE_E_SUFFIX. pt-UY disables this rule."
+    },
+    {
+      "id": "BR_SUFFIX_ELAS_OPEN",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "notes": "The plural ⟨-elas⟩ takes the vowel of the singular (BR_SUFFIX_ELA_OPEN): janelas [ʒaˈnɛlɐs]. The rule puts no condition on what follows ⟨-ela⟩, because the engine cannot see the word edge after the ⟨s⟩. It also matches the third person plural ⟨-elam⟩ of the verbs in ⟨-elar⟩ (cancelam, revelam, apelam). Cunha & Cintra (Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon; archive.org OCR, p. 429, 'Verbos com alternância vocálica'): 'Muitos verbos da língua portuguesa apresentam diferenças de timbre na vogal do radical conforme nele recaia ou não o acento tônico', and for Brazil 'levamos e levais [...] contrapõem-se a levo, levas, leva e levam, com e semiaberto'. The general statement is on p. 431, Observações 1: 'Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que' the ⟨e⟩ is in ⟨ei⟩, before a nasal or before a palatal; chegar keeps the close [e] in every rhizotonic form (Observações 2). A stem ⟨e⟩ before ⟨l⟩ falls under none of these exceptions. WikiPron pt-BR (read at the suffix): 26 plural forms in ⟨-elas⟩; 24 have only the open vowel, 1 only the close vowel (estrelas) and 1 lists both (pelas, the contraction of por and as, an unstressed clitic that the rule never reaches). pt-BR rows of the unified lexicon, by source: Michaelis none; Wiktionary 2 of 2 open. pt-PT rows: 8 of 8 open. WikiPron and the unified lexicon hold no form in ⟨-elam⟩. The ipadict pt-BR list, which is not used elsewhere because it is unreliable, is mixed on them: open for celam and selam, close for apelam, cancelam, congelam, estrelam, modelam, rebelam, revelam, tutelam. For these verb forms the rule follows the grammar and no dictionary confirms it. pt-UY disables this rule."
+    },
+    {
+      "id": "BR_SUFFIX_ECA_OPEN",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The stressed ⟨e⟩ of word-final ⟨-eca⟩ is open [ɛ]: boneca [boˈnɛkɐ], careca, peteca, perereca, biblioteca. Cunha & Cintra (Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon; archive.org OCR, p. 105) list '-eco, -a' among the diminutive suffixes with the examples 'livreco, soneca'; the page says nothing about the vowel. Stressed mid-vowel height is lexical in Portuguese. Barbosa & Albano (2004: 229, JIPA 34(2)): 'Portuguese phonemically contrasts seven oral vowels in stressed position: /i e E a O o u/', with the pair seco [sekU] 'dry' against seco [sEkU] '(I) dry' (their ASCII notation). No spelling rule gives the height, so a dictionary transcription is the only evidence for a suffix: it is evidence of what a speaker says, not a statement of a phonological rule. Measured on three lists. WikiPron pt-BR (por_latn_bz_broad, the Wiktionary readings; its transcriptions carry no stress mark, so the vowel is read at the suffix): 66 forms end in ⟨-eca⟩ with a readable vowel; 64 have only the open vowel, 1 only the close vowel (enxaqueca) and 1 lists both (seca). The pt-BR rows of the unified pronunciation lexicon, counted by source: Michaelis 19 of 23 open (0.83, below the 0.95 bar), with the close vowel in beca, jeca, munheca and enxaqueca; Wiktionary 1 of 1 open. The rule keeps the ending open, and this is an evidence judgement, not a statement of any source: WikiPron pt-BR reads beca, jeca and munheca open, and so do the Infopédia rows (pt-PT). enxaqueca is close in WikiPron and in Michaelis, and the close list holds it. The Michaelis row of seca (a noun) is open; see BR_LEX_CLOSE_E_SUFFIX. The pt-PT rows of the same lexicon (Infopédia and Wiktionary), as a cross-check from another dictionary: 108 of 108 open. The ipadict pt-BR list is not used: it writes the close vowel for words that all three lists above write open (cela, mortadela, boneca), so its [e] is not a reading of the vowel. Exceptions are listed in BR_LEX_CLOSE_E_SUFFIX. The suffix ⟨-eco⟩ is not covered: pt-PT rows give 65 open of 75, too low for a rule. pt-UY disables this rule."
+    },
+    {
+      "id": "BR_SUFFIX_ECAS_OPEN",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "notes": "The plural ⟨-ecas⟩ takes the vowel of the singular (BR_SUFFIX_ECA_OPEN): bonecas [boˈnɛkɐs]. The rule puts no condition on what follows ⟨-eca⟩, because the engine cannot see the word edge after the ⟨s⟩, and it also matches the third person plural ⟨-ecam⟩ of the verbs in ⟨-ecar⟩ (secam, pecam, defecam). Cunha & Cintra (Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon; archive.org OCR, p. 429) give the verb forms of this kind the open vowel in Brazil: 'levo, levas, leva e levam, com e semiaberto'. The general statement is on p. 431, Observações 1: 'Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que' the ⟨e⟩ is in ⟨ei⟩, before a nasal or before a palatal; chegar keeps the close [e] in every rhizotonic form (Observações 2). A stem ⟨e⟩ before ⟨c⟩ falls under none of these exceptions. WikiPron pt-BR (read at the suffix): 4 of 4 plural forms in ⟨-ecas⟩ open. pt-BR rows of the unified lexicon, by source: Michaelis 1 of 1 open; Wiktionary 1 of 1 open. pt-PT rows: 5 of 5 open. WikiPron and the unified lexicon hold no form in ⟨-ecam⟩; the ipadict pt-BR list writes the open vowel for secam, pecam and defecam, and the rule follows the grammar for these verb forms. pt-UY disables this rule."
+    },
+    {
+      "id": "BR_SUFFIX_ESE_OPEN",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_phoneme_2": [
+        "e",
+        "ɪ",
+        "i"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The stressed ⟨e⟩ of word-final ⟨-ese⟩ is open [ɛ]: tese [ˈtɛzi], diocese, maionese. No grammar that was read names ⟨-ese⟩ as a suffix, so this rule rests on dictionary transcriptions alone. Stressed mid-vowel height is lexical in Portuguese. Barbosa & Albano (2004: 229, JIPA 34(2)): 'Portuguese phonemically contrasts seven oral vowels in stressed position: /i e E a O o u/', with the pair seco [sekU] 'dry' against seco [sEkU] '(I) dry' (their ASCII notation). No spelling rule gives the height, so a dictionary transcription is the only evidence for a suffix: it is evidence of what a speaker says, not a statement of a phonological rule. Measured on three lists. WikiPron pt-BR (por_latn_bz_broad, the Wiktionary readings; its transcriptions carry no stress mark, so the vowel is read at the suffix): 27 forms end in ⟨-ese⟩ with a readable vowel; 26 have only the open vowel and 1 only the close vowel (anurese). The pt-BR rows of the unified pronunciation lexicon, counted by source: Michaelis 5 of 5 open; Wiktionary 4 of 4 open. The pt-PT rows of the same lexicon (Infopédia and Wiktionary), as a cross-check from another dictionary: 64 of 64 open. The ipadict pt-BR list is not used: it writes the close vowel for words that all three lists above write open (cela, mortadela, boneca), so its [e] is not a reading of the vowel. The plural ⟨-eses⟩ is not covered: its WikiPron forms are the gentilic plurals (franceses, ingleses, portugueses), which are close. The exception is listed in BR_LEX_CLOSE_E_SUFFIX. pt-UY disables this rule."
+    },
+    {
+      "id": "BR_SUFFIX_OSA_OPEN",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "preceded_by_2": "any",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "notes": "The stressed ⟨o⟩ of the feminine adjective suffix ⟨-osa⟩, ⟨-osas⟩ is open [ɔ]: gostosa [ɡosˈtɔzɐ], famosas [faˈmɔzɐs]. The masculine singular ⟨-oso⟩ keeps the close [o]. Belando, Seara & Agostinho (2019, Gradus 4.2, p. 35), after Cavacas (1920): 'o fenômeno metafônico se observa, portanto, na forma feminina, tornando mais aberto o timbre da vogal tônica por influência da vogal a final'. The rule puts no condition on what follows ⟨-osa⟩, because the engine cannot see the word edge after the ⟨s⟩. The rule needs a grapheme two places before the ⟨o⟩, so a word whose first syllable is ⟨Cos⟩ (rosa, cosa, tosa) is not matched: such a word is not the suffix. Measured on WikiPron pt-BR (por_latn_bz_broad, the Wiktionary readings), types that end in ⟨-osa⟩ or ⟨-osas⟩ after a stem with a vowel: 87 have only the open vowel, 5 only the close vowel (acetosa, comatosa, comatosas, mariposa, tortuosa), 3 list both (esposa, esposas, raposa), and 1 has another reading. The stems of one consonant cluster that the rule also matches are open in WikiPron: glosa, grosa, prosa."
+    },
+    {
+      "id": "BR_SUFFIX_OSOS_OPEN",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "preceded_by_2": "any",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_phoneme_2": [
+        "o",
+        "u",
+        "ʊ"
+      ],
+      "followed_by_3": "consonant",
+      "notes": "The stressed ⟨o⟩ of the masculine plural ⟨-osos⟩ is open [ɔ]: gostosos [ɡosˈtɔzus], caprichosos [kapɾiˈʃɔzus]. Belando, Seara & Agostinho (2019, Gradus 4.2, p. 35), after Cavacas (1920): 'por ser a forma do masculino plural a mais tardia na língua, sofreu influência analógica das formas femininas'. In Brazilian speech the open plural varies, and it is the majority form. The same paper (p. 46) counts the open forms [ɔzʊs] and [ɔzs] at '75,52% do total das emissões' of its speakers. The open vowel is the only output, as with the other majority forms of this spec. The consonant after the final ⟨o⟩ is the plural ⟨s⟩, so the singular ⟨-oso⟩ keeps the close [o]. The rule needs a grapheme two places before the ⟨o⟩, as BR_SUFFIX_OSA_OPEN does. Measured on WikiPron pt-BR (por_latn_bz_broad): of 30 types that end in ⟨-osos⟩, 28 have only the open vowel, and 2 only the close vowel (comatosos, dolorosos)."
+    },
+    {
+      "id": "BR_LEX_OPEN_E",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "word": [
+        "sete",
+        "pele",
+        "segue"
+      ],
+      "notes": "Words whose stressed ⟨e⟩ is open [ɛ] and that no rule reaches: sete [ˈsɛt͡ʃi], pele [ˈpɛli], segue [ˈsɛɡi]. Stressed mid-vowel height is lexical in Portuguese (Barbosa & Albano 2004: 229: 'Portuguese phonemically contrasts seven oral vowels in stressed position: /i e E a O o u/'). Each word has the open vowel in every WikiPron pt-BR reading (sete s ɛ t͡ʃ i, pele p ɛ l i, segue s ɛ ɡ i), and the pt-BR rows of the unified lexicon (Wiktionary) read sete [ˈsɛtʃi] and pele [ˈpɛli]. These are dictionary transcriptions, not a phonological statement. segue is a form of seguir. The infinitive seguir has the close vowel in WikiPron (s e ɡ i ɾ), and the rule does not touch it, because the word list matches the whole word. The list is the three words of the reported failure; the long tail of lexical open ⟨e⟩ is not listed. pt-UY disables this rule."
+    },
+    {
       "id": "PT_LEX_X_S",
       "phonemes": [
         "ʃ"
@@ -2534,7 +2770,10 @@
         "trouxermos",
         "trouxerem"
       ],
-      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual."
+      "source_id": "foigel_roos2021",
+      "locator": "p. 26 (exception to [ʃ] after a falling diphthong); p. 29, sentence 5 (answer key)",
+      "citation_status": "partial",
+      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual. PARTIAL, secondary: Foigel & Roos (2021, Ideas Suplemento II, 6, a teaching article for learners, not a phonological description) list trouxe as an exception to the value [ʃ] of ⟨x⟩ after a falling diphthong: «Exceções: auxílio, trouxe (e suas derivadas).» (p. 26). The answer key of the test sentences marks «trouXe [s]» (p. 29, sentence 5). The source gives the value [s] for the form trouxe only in that sentence. It does not list the other forms of the rule. The Cunha & Cintra (1984) section named above was not read."
     },
     {
       "id": "PT_LEX_NASAL_UI",
@@ -2572,7 +2811,10 @@
         "muitíssimo",
         "mui"
       ],
-      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI."
+      "source_id": "galastri2011",
+      "locator": "sec. 9.2.2, rule g, printed p. 25 (PDF p. 26)",
+      "citation_status": "partial",
+      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI. PARTIAL: Galastri (2011, sec. 9.2.2 Ditongos nasais, rule g, printed p. 25, PDF p. 26) states: «A palavra muito foi transcrita como ['mũĩtʊ].» This is a transcription guide for the São Paulo (paulista) dialect, one word only. It does not list muita, muitos, muitas, muitíssimo or mui, and it does not describe any other dialect. The guide writes the nasal glide as [ĩ]; this spec writes it as [j̃]."
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
@@ -2589,12 +2831,12 @@
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
-      "notes": "Word-initial ⟨ex-⟩ before a vowel is [ez]: exame [eˈzami], exemplo [eˈzẽplu], existir [ezisˈt͡ʃiɾ], êxito [ˈezitu], exército [eˈzɛɾsitu] (Cunha & Cintra 1984, ch. 'Fonética': ⟨x⟩ 'soa como z' in the prefix ex- before a vowel; Mateus & d'Andrade 2000: ch.2, the voiced reading of ⟨x⟩ in exame/exemplo). The grapheme ⟨x⟩ carries five lexical readings and the beam takes the first, [ʃ], which is right after a diphthong (baixo, deixar) and word-initially (xadrez) but never in this prefix. Measured on the vox_communis pt-BR gold: 125 words start with ⟨ex⟩ plus a vowel letter and the gold writes [z] in all 125, [ʃ] in 0 (scripts/fold_pt_br_notation.py prints the count); 9 more start with ⟨hex⟩ and are also [z] in the gold. Gated to the ⟨x⟩ slot (grapheme), to a word-initial ⟨e/ê⟩ before it (preceded_by_grapheme plus preceded_by_2 = word_boundary) and to a vowel after it, so ⟨ex⟩ before a consonant (extra, exclusivo), a medial ⟨-ex-⟩ (sexo [ks], inexato) and the ⟨hex-⟩ words are untouched. The prefix inside a word (inexato, reexame) is also [z] but is not reachable by a neighbour condition without a morphological cut, and is left as documented residue."
+      "notes": "Word-initial ⟨ex-⟩ before a vowel is [ez]: exame [eˈzami], exemplo [eˈzẽplu], existir [ezisˈt͡ʃiɾ], êxito [ˈezitu], exército [eˈzɛɾsitu] (Cunha & Cintra 1984, ch. 'Fonética': ⟨x⟩ 'soa como z' in the prefix ex- before a vowel; Mateus & d'Andrade 2000: ch.2, the voiced reading of ⟨x⟩ in exame/exemplo). The grapheme ⟨x⟩ carries five lexical readings and the beam takes the first, [ʃ], which is right after a diphthong (baixo, deixar) and word-initially (xadrez) but never in this prefix. Measured on the vox_communis pt-BR gold: 125 words start with ⟨ex⟩ plus a vowel letter and the gold writes [z] in all 125, [ʃ] in 0 (scripts/fold_pt_br_notation.py prints the count); 9 more start with ⟨hex⟩ and are also [z] in the gold. Gated to the ⟨x⟩ slot (grapheme), to a word-initial ⟨e/ê⟩ before it (preceded_by_grapheme plus preceded_by_2 = word_boundary) and to a vowel after it, so ⟨ex⟩ before a consonant (extra, exclusivo), a medial ⟨-ex-⟩ (sexo [ks], inexato) and the ⟨hex-⟩ words are untouched. The prefix inside a word (inexato, reexame) is also [z] but is not reachable by a neighbour condition without a morphological cut, and is left as documented residue. The same holds for ⟨ex⟩ after a prefix and for ⟨hex-⟩: coexistir and hexágono read [ʃ] here. Foigel & Roos (2021: 26) state the [z] value for words that begin with 'EX+Vogal' and for the prefix 'EX+Vogal' (ex-aluno), and no opened source covers a medial prefix or a silent ⟨h⟩."
     }
   ],
   "quality": "production",
   "script_type": "alphabet",
-  "notes": "Brazilian Portuguese. Based directly on late Old Portuguese diaspora phonology. Key innovations: (1) Loss of coda R (ɾ→∅; later urban ɦ/ʁ in some dialects). (2) Coda sibilants remain alveolar (s, z), no universal palato-alveolar outcome. (3) L-vocalisation (l→w) strong and categorical in coda. (4) Palatalisation of /t, d/ > [t͡ʃ, d͡ʒ] before /i/. (5) Much weaker vowel reduction; loss of ɨ. (6) Final /e/→/i/ and /o/→/u/. (7) /rr/ is a posterior fricative, written [ʁ] (Barbosa & Albano 2004: 228 describe a velar fricative, voiced between voiced sounds). (8) Nasal vowel system preserved but with characteristic BR realisation. POST-LEXICAL ALLOPHONY (allophone_rules, base for the BR dialect specs via OVERLAY_BY_ID): final unstressed vowel raising — the near-close [ɪ]/[ʊ] selected word-finally by the positional map is realised as the standard BP close [i]/[u] (gato→[ˈɡatu], leite→[ˈlejt͡ʃi]). Targeting the reduced [ɪ]/[ʊ] (not underlying /e o/) leaves conservative dialects that retain a final [e]/[o] untouched, so the rule inherits cleanly. Deliberately kept in the positional map, NOT duplicated as allophone_rules to avoid double-application: /t d/ affrication before front vowels (grapheme-⟨i⟩ handled by the before_i positional rule) and coda /l/ vocalisation (l→w). The phoneme-conditioned refinement of affrication before a raised final ⟨e⟩ (dente→[ˈdẽt͡ʃi]) is left to the dialect-delta wave, where the non-palatalising nordeste varieties (recife/norte/ce) can opt out by rule id — expressing it in the base would silently re-impose affrication on those inheritors. Deliberately NOT modelled in the base: strong EP-style pretonic reduction (BP keeps distinct pretonic /e o/); coda /s/→[ʃ] chiado (a carioca/RJ dialect delta, not general BP — base stays alveolar [s]/[z]); coda /r/→[h~x] weak fricative (highly variable and, since the broad wikipron pt-BR gold transcribes coda /r/ as [ʁ], adding [h~x] regresses the only pt-BR gold — held as a dialect delta rather than shipped in the base). SIBILANTS ARE PLAIN ALVEOLAR. BP has one sibilant pair /s z/ (Barbosa & Albano 2004: 228, consonant chart, Alveolar column: saca [ˈsakɐ] / zaca [ˈzakɐ]). The apico-alveolar [s̺ z̺] belongs to the Galician-Portuguese four-sibilant system that roa-x-galaico-pt and pt-PT-x-medieval model, and to the northern EP dialects that retain it; it reached BP only by inheritance, because the base declared ⟨s c ç z⟩ but not the ⟨ss⟩ digraph and not positional ⟨c⟩ before ⟨e i⟩, so galaicopt ⟨ss⟩→[s̺] and medieval ⟨ce ci⟩→[s̺] fell through. Both are now declared here, matching the value all twelve pt-BR-x-* dialects already carry. ⟨ss⟩ and ⟨rr⟩ are DIGRAPHS, not geminates: Portuguese has no contrastive consonant length, ⟨ss⟩ spells /s/ where an intervocalic single ⟨s⟩ would be /z/ (isso [ˈisu]) and ⟨rr⟩ spells the strong rhotic (carro [ˈkaʁu] vs caro [ˈkaɾu], Barbosa & Albano 2004: 228), so there is no geminate for a collapse pass to remove and collapse_geminates stays unset. ⟨w⟩ occurs only in loans and names but is not silent — [w] in English loans, [v] in Germanic names — and without an entry the letter was deleted outright (web→[ˈeb], show→[ˈsu]). APOSTROPHE: the 1990 orthographic agreement (Base XVIII 1º a), p. 18, and 1º b)-c), p. 19, of the APEL text) writes the contractions d'Ele, n'Ela, pel'A, lh'O and the elisions Sant'Ana and Nun'Álvares with an apostrophe, and states that the graphic split 'nunca impede na leitura a combinação fonética'. The two parts are read as one word, so word_internal_apostrophe is true. apostrophe_elision is true, so the word takes the host's clitic status and whole-word entry, and d'Os reads as the contraction dos. The agreement does not list ⟨d'água⟩, and it is not claimed here.",
+  "notes": "Brazilian Portuguese. Based directly on late Old Portuguese diaspora phonology. Key innovations: (1) Loss of coda R (ɾ→∅; later urban ɦ/ʁ in some dialects). (2) Coda sibilants remain alveolar (s, z), no universal palato-alveolar outcome. (3) L-vocalisation (l→w) strong and categorical in coda. (4) Palatalisation of /t, d/ > [t͡ʃ, d͡ʒ] before /i/. (5) Much weaker vowel reduction; loss of ɨ. (6) Final /e/→/i/ and /o/→/u/. (7) /rr/ is a posterior fricative, written [ʁ] (Barbosa & Albano 2004: 228 describe a velar fricative, voiced between voiced sounds). (8) Nasal vowel system preserved but with characteristic BR realisation. POST-LEXICAL ALLOPHONY (allophone_rules, base for the BR dialect specs via OVERLAY_BY_ID): final unstressed vowel raising — the near-close [ɪ]/[ʊ] selected word-finally by the positional map is realised as the standard BP close [i]/[u] (gato→[ˈɡatu], leite→[ˈlejt͡ʃi]). Targeting the reduced [ɪ]/[ʊ] (not underlying /e o/) leaves conservative dialects that retain a final [e]/[o] untouched, so the rule inherits cleanly. Deliberately kept in the positional map, NOT duplicated as allophone_rules to avoid double-application: /t d/ affrication before front vowels (grapheme-⟨i⟩ handled by the before_i positional rule) and coda /l/ vocalisation (l→w). The phoneme-conditioned refinement of affrication before a raised final ⟨e⟩ (dente→[ˈdẽt͡ʃi]) is left to the dialect-delta wave, where the non-palatalising nordeste varieties (recife/norte/ce) can opt out by rule id — expressing it in the base would silently re-impose affrication on those inheritors. Deliberately NOT modelled in the base: strong EP-style pretonic reduction (BP keeps distinct pretonic /e o/); coda /s/→[ʃ] chiado (a carioca/RJ dialect delta, not general BP — base stays alveolar [s]/[z]); coda /r/→[h~x] weak fricative (highly variable and, since the broad wikipron pt-BR gold transcribes coda /r/ as [ʁ], adding [h~x] regresses the only pt-BR gold — held as a dialect delta rather than shipped in the base). SIBILANTS ARE PLAIN ALVEOLAR. BP has one sibilant pair /s z/ (Barbosa & Albano 2004: 228, consonant chart, Alveolar column: saca [ˈsakɐ] / zaca [ˈzakɐ]). The apico-alveolar [s̺ z̺] belongs to the Galician-Portuguese four-sibilant system that roa-x-galaico-pt and pt-PT-x-medieval model, and to the northern EP dialects that retain it; it reached BP only by inheritance, because the base declared ⟨s c ç z⟩ but not the ⟨ss⟩ digraph and not positional ⟨c⟩ before ⟨e i⟩, so galaicopt ⟨ss⟩→[s̺] and medieval ⟨ce ci⟩→[s̺] fell through. Both are now declared here, matching the value all twelve pt-BR-x-* dialects already carry. ⟨ss⟩ and ⟨rr⟩ are DIGRAPHS, not geminates: Portuguese has no contrastive consonant length, ⟨ss⟩ spells /s/ where an intervocalic single ⟨s⟩ would be /z/ (isso [ˈisu]) and ⟨rr⟩ spells the strong rhotic (carro [ˈkaʁu] vs caro [ˈkaɾu], Barbosa & Albano 2004: 228). The collapse pass leaves them alone, because each digraph writes one consonant. ⟨w⟩ occurs only in loans and names but is not silent — [w] in English loans, [v] in Germanic names — and without an entry the letter was deleted outright (web→[ˈeb], show→[ˈsu]). APOSTROPHE: the 1990 orthographic agreement (Base XVIII 1º a), p. 18, and 1º b)-c), p. 19, of the APEL text) writes the contractions d'Ele, n'Ela, pel'A, lh'O and the elisions Sant'Ana and Nun'Álvares with an apostrophe, and states that the graphic split 'nunca impede na leitura a combinação fonética'. The two parts are read as one word, so word_internal_apostrophe is true. apostrophe_elision is true, so the word takes the host's clitic status and whole-word entry, and d'Os reads as the contraction dos. The agreement does not list ⟨d'água⟩, and it is not claimed here. DOUBLED LETTERS: collapse_geminates is true. Brazilian Portuguese has no geminate consonants: 'consoantes geminadas não ocorrem nessa língua', because 'dois segmentos idênticos com a propriedade [consonantal] não são permitidos' (Carvalho 2015, Revele 9: 44). Two native speakers read the doubled letter of an English loan as one consonant: hippie [ˈhipi], lobby [ˈlɔbɪ] (Assis 2007, UNESP master's thesis, Quadro 3.3, p. 143). The same holds for the ⟨sc⟩ of nascer: its coda [s] meets the [s] of ⟨c⟩, and the pair is one [s], [naˈse]. The flag is not inherited, so every pt-BR child spec sets it. The ⟨zz⟩ of an Italian loan (pizza, Priberam |pitsa|) is [ts], which no spelling rule gives; it reads one [z]. FOREIGN LETTERS ⟨ü ë ï⟩ AND ⟨ä ö⟩. AO1990 Base I, 3.º: \"Em congruência com o número anterior, mantém-se nos vocábulos derivados eruditamente de nomes próprios estrangeiros quaisquer combinações gráficas ou sinais diacríticos não peculiares à nossa escrita que figurem nesses nomes: comtista, de Comte; garrettiano, de Garrett; jeffersónia/ jeffersônia, de Jefferson; mülleriano, de Müller; shakesperiano, de Shakespeare.\" The Obs. to Base XIV: \"Conserva-se, no entanto, o trema, de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros: hübneriano, de Hübner, mülleriano, de Müller, etc.\" The norm keeps the letters and gives no reading. Priberam divides mülleriano as mül·le·ri·a·no, five syllables, and gives no IPA. (1) German ⟨ü⟩ in names (Müller, Hübner, Zürich): read [u]. Source: Miro (TigreGotico, native speaker): \"other than ü→u i suppose\"; citation pending. The Portuguese exonyms Zurique (Zürich) and Munique (München) adapt ⟨ü⟩ as ⟨u⟩; they are remembered, and neither the VOP nor Priberam holds an entry, so no source for them was opened. (2) German and Nordic ⟨ö ä⟩ (Köln, Göteborg, Bärbel): no rows. The Portuguese reading is not cited. The tests hold expected values of o and ɛ as strict xfails until a citation exists. (3) French diaeresis ⟨ë ï⟩ and ⟨ü⟩ after a vowel (Noël, Israël, maïs, capharnaüm). The OQLF Banque de dépannage linguistique, \"Tréma sur les voyelles i, u et e\", gives the function: \"pour signifier que deux voyelles qui se suivent se prononcent séparément, l'une après l'autre\". On ⟨ë⟩ it says \"Le tréma sur le e est rare, lui aussi\", \"surtout lorsque cette voyelle est précédée d'un a ou d'un o\", with Israël and Noël as examples. On ⟨ï⟩ it says \"On prononcera donc maïs [mais], (ma-is) en séparant les deux voyelles\". On ⟨ü⟩ it says \"Le tréma sur le u est très rare, mais il permet de séparer les lettres a et u de façon qu'elles se prononcent séparément, et non comme la lettre o\", with capharnaüm as the example. So the base vowel is a nucleus of its own. (4) Portuguese ⟨gü qü⟩ are a separate case: the trema marks a pronounced ⟨u⟩ (AO1990 Base XX, 5.º) and the rows read [ɡw kw]. The Acordo of 1945, item 27, says the trema as diérese separated two vowels in poetry before its suppression: \"Nem sequer se emprega na poesia, mesmo que haja separação de duas vogais que normalmente formam ditongo: saudade, e não saüdade\". The Formulário of 1911 (Portal da Língua Portuguesa text) holds no clause on the trema. The vowel-height and reduction rules name the graphemes ⟨e o u i⟩, so ⟨ü ë ï⟩ take their listed value and none of those rules. GRAVE ⟨è ò ì⟩: an unreduced unstressed vowel. AO1990 keeps the grave only on ⟨à⟩ and its contractions, so ⟨è ò ì⟩ are not valid spelling. o2i reads them because the orthoepy respellings of the Priberam dictionary use the grave for an open vowel that takes no stress: exabyte |ècsabáite|, póster |pósstèr|, sweater |suétèr|, backup |bècâp|, kilobit |quilòbíte|. They write a final unstressed ⟨ì⟩ for a full [i]: buggy |bâguì|, cookie |cúquì|, husky |âskì|, zombie |zômbì|. They write ⟨à⟩ inside a word for an unreduced [a]: cartoon |càrtúne|, marshmallow |màrchemélau|, apartheid |àpàrtáide|. ⟨è⟩ reads [ɛ], ⟨ò⟩ reads [ɔ] and ⟨ì⟩ reads [i]; the inherited ⟨à⟩ row already reads [a]. They are not marked_vowels, so they do not move the stress; a written acute elsewhere in the word keeps it. The older orthographic grave gets the same reading. The 1945 Acordo (Decreto 35 228), Base XXIII, writes it on the subtonic syllable of adverbs in -mente: \"Escrevem-se com acento grave, na parte anterior ao sufixo, os advérbios em mente que provêm de formas marcadas com acento agudo\" (sòmente, benèficamente). For derivatives in z-suffixes it says: \"Do mesmo modo, escrevem-se com acento grave, na parte anterior à terminação, os derivados em que entram sufixos precedidos do infixo z\" (\"pèzudo, santa-fèzal, sòzinho\"). Decreto-Lei 32/73 removed it: \"São eliminados da ortografia oficial portuguesa os acentos circunflexos e os acentos graves com que se assinalam as sílabas subtónicas dos vocábulos derivados com o sufixo mente e com os sufixos iniciados por z.\" Brazil removed it by Lei 5.765/1971, Art. 1.º: \"o acento circunflexo e o grave com que se assinala a sílaba subtônica dos vocábulos derivados em que figura o sufixo mente ou sufixos iniciados por z\". The 1945 Acordo summary, point 26, calls the grave \"deste acento, normalmente indicativo de abertura vocálica\". ⟨è⟩ is [ɛ] and ⟨ò⟩ is [ɔ], not the reduced value.",
   "sandhi_rules": [
     {
       "id": "BR_FINAL_S_VOICING",
@@ -2616,6 +2858,29 @@
     }
   ],
   "sources": [
+    {
+      "id": "acordo_1945_base_xxiii",
+      "author": "Portugal",
+      "year": 1945,
+      "title": "Acordo Ortográfico de 1945 (Decreto 35 228), Base XXIII; Decreto-Lei 32/73",
+      "publisher": "Diário do Governo"
+    },
+    {
+      "id": "lei_5765_1971",
+      "author": "Brasil",
+      "year": 1971,
+      "title": "Lei 5.765, de 18 de dezembro de 1971, Art. 1.º",
+      "publisher": "Diário Oficial da União",
+      "url": null
+    },
+    {
+      "id": "priberam_grave_respellings",
+      "author": "Priberam Informática",
+      "year": 2026,
+      "title": "Dicionário Priberam da Língua Portuguesa: exabyte |ècsabáite|, póster |pósstèr|, sweater |suétèr|, cookie |cúquì|, cartoon |càrtúne|",
+      "publisher": "Priberam",
+      "url": "https://dicionario.priberam.org/"
+    },
     {
       "id": "barbosa_albano2004",
       "author": "Barbosa, P.A. & Albano, E.C.",
@@ -2663,8 +2928,8 @@
       "title": "Nova Gramática do Português Contemporâneo",
       "publisher": "Sá da Costa",
       "url": null,
-      "pages": null,
-      "notes": null
+      "pages": "105, 429, 431",
+      "notes": "Page locators are those of the 7th edition (Lexikon, 2017), read from the archive.org OCR. p. 105: the diminutive suffixes '-eco, -a' (livreco, soneca) and '-ela' (ruela, viela). p. 429: the verb forms with a vowel alternation in the stem, which are open in Brazil (levo, levas, leva, levam). p. 431, Observações 1: the first-conjugation verbs with a stem ⟨e⟩ follow levar, except before ⟨ei⟩, a nasal or a palatal. Observações 2: chegar keeps the close [e] in every rhizotonic form. The OCR drops the IPA symbols, so the open vowel is read from the words 'e semiaberto'."
     },
     {
       "id": "vigario2003",
@@ -2803,8 +3068,8 @@
       "title": "Efeitos das intervenções didáticas na produção oral dos valores fonéticos da letra “X”",
       "publisher": "SUPLEMENTO Ideas II, 6 (Actas II Jornadas Internacionales de Lenguas Modernas), Universidad del Salvador",
       "url": "https://p3.usal.edu.ar/index.php/ideassup/article/view/5598",
-      "pages": "25-26",
-      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads."
+      "pages": "25-26, 29",
+      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads. p. 26 also lists trouxe as an exception to [∫] after a falling diphthong, and p. 29 holds the answer key of the test sentences (trouXe [s], PT_LEX_X_S)."
     },
     {
       "id": "ao1990_base18",
@@ -2815,6 +3080,26 @@
       "url": "https://www.apel.pt/wp-content/uploads/2023/02/AcordoOrtogrLinguaPortug.pdf",
       "pages": "18-19",
       "notes": "READ (open PDF). Base XVIII 1º a) on p. 18, 1º b)-c) on p. 19: the apostrophe splits a contraction in writing (d'Os Lusíadas, n'Os Sertões, pel'Os Lusíadas) and 'a dissolução gráfica nunca impede na leitura a combinação fonética'; it marks a pronoun contraction given a capital (d'Ele, n'Ela, pel'A, lh'O) and the elision of a final vowel in Sant'Ana, Nun'Álvares, Pedr'Eanes."
+    },
+    {
+      "id": "carvalho2015",
+      "author": "Carvalho, I.R. de",
+      "year": 2015,
+      "title": "Redução segmental em encontros consonantais heterossilábicos no português brasileiro",
+      "publisher": "Revele (Belo Horizonte) 9: 38-51",
+      "url": "https://doi.org/10.17851/2317-4242.9.0.38-51",
+      "pages": "44",
+      "notes": "READ (PDF p. 7 = journal p. 44). States that Brazilian Portuguese admits no sequence of geminate consonants, by the Obligatory Contour Principle (BR_GEMINATE_*)."
+    },
+    {
+      "id": "galastri2011",
+      "author": "Galastri, E. de O.",
+      "year": 2011,
+      "title": "Guia para a transcrição fonética do dialeto paulista",
+      "publisher": "UNESP Araraquara (TCC)",
+      "url": "https://repositorio.unesp.br/server/api/core/bitstreams/070c9b8b-f9bd-4682-92a7-bf862e081c06/content",
+      "pages": "25",
+      "notes": "READ (printed p. 25 = PDF p. 26, sec. 9.2.2). Transcription guide for the paulista dialect. It transcribes muito as the nasal diphthong with nasal glide (PT_LEX_NASAL_UI_GLIDE)."
     }
   ],
   "wikipedia": [
@@ -2830,11 +3115,11 @@
     "start_year": 1700,
     "end_year": null
   },
-  "glottolog_code": "braz1246",
   "iso639_3": "por",
   "constrain_onsets": true,
   "word_exceptions": {
-    "e": "i"
+    "e": "i",
+    "maillot": "maˈjo"
   },
   "stress": {
     "onset_clusters": [
@@ -3003,8 +3288,82 @@
       "ã",
       "õ"
     ],
+    "written_split": ["rr", "ss"],
+    "written_join": ["tl"],
+    "syllable_tables": {
+      "stem_cuts": {
+        "source": "silabificador/data/stems.csv @ a3d0a0b; per-row source column",
+        "entries": [
+          {"stem": "adleriano", "split": "ad.le.ri.a.no", "base": "Adler", "source": "Infopédia ad.le.ri.a.no"},
+          {"stem": "fluidez", "split": "flu.i.dez", "base": "fluido", "source": "AO90 Base XX 4 \"flu-idez\""},
+          {"stem": "itajai", "split": "i.ta.ja.i", "base": "Itajaí", "source": "Itajaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.ja.i.en.se"},
+          {"stem": "itaióp", "split": "i.ta.i.óp", "base": "Itaí", "source": "Itaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.i.ó.po.lis"},
+          {"stem": "alaudar", "split": "a.la.u.dar", "base": "alaúde", "source": "alaúde (AO90 Base X 1); Infopédia, en.wiktionary: a.la.u.dar"},
+          {"stem": "alaudi", "split": "a.la.udi", "base": "alaúde", "source": "alaúde (AO90 Base X 1); Infopédia: a.la.u.di.na"},
+          {"stem": "altruist", "split": "al.tru.ist", "base": "altruísta", "source": "altruísta (AO90 Base X 1); Infopédia, pt.wiktionary: al.tru.is.ta.men.te"},
+          {"stem": "açaiz", "split": "a.ça.iz", "base": "açaí", "source": "açaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: a.ça.i.zei.ro"},
+          {"stem": "carnaub", "split": "car.na.ub", "base": "carnaúba", "source": "carnaúba (AO90 Base X 1); Infopédia, pt.wiktionary: car.na.u.bal"},
+          {"stem": "cocain", "split": "co.ca.in", "base": "cocaína", "source": "cocaína (AO90 Base X 1); Infopédia, en.wiktionary: co.ca.i.nó.ma.no"},
+          {"stem": "deicid", "split": "de.icid", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.ci.da"},
+          {"stem": "deicíd", "split": "de.icíd", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.cí.di.o"},
+          {"stem": "deif", "split": "de.if", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: de.i.fi.car"},
+          {"stem": "egoist", "split": "e.go.ist", "base": "egoísta", "source": "egoísta (AO90 Base X 1); en.wiktionary, pt.wiktionary: e.go.is.ta.men.te"},
+          {"stem": "faisc", "split": "fa.isc", "base": "faísca", "source": "faísca (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: fa.is.car"},
+          {"stem": "gauch", "split": "ga.uch", "base": "gaúcho", "source": "gaúcho (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: ga.u.chis.mo"},
+          {"stem": "graud", "split": "gra.ud", "base": "graúdo", "source": "graúdo (AO90 Base X 1); Infopédia, pt.wiktionary: a.gra.u.dar"},
+          {"stem": "heroicid", "split": "he.ro.icid", "base": "heroísmo", "source": "heroísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: he.ro.i.ci.da.de"},
+          {"stem": "jesuit", "split": "je.su.it", "base": "jesuíta", "source": "jesuíta (AO90 Base X 1); en.wiktionary, pt.wiktionary: je.su.i.tis.mo"},
+          {"stem": "judaiz", "split": "ju.da.iz", "base": "judaísmo", "source": "judaísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: ju.da.i.zar"},
+          {"stem": "paraisó", "split": "pa.ra.i.só", "base": "paraíso", "source": "paraíso (AO90 Base X 1); en.wiktionary, pt.wiktionary: pa.ra.i.só.po.lis"},
+          {"stem": "pituit", "split": "pi.tu.it", "base": "pituíta", "source": "pituíta (AO90 Base X 1); Infopédia, en.wiktionary: pi.tu.i.tá.ri.o"},
+          {"stem": "raiz", "split": "ra.iz", "base": "raízes", "source": "raízes (AO90 Base X 1); Infopédia, pt.wiktionary: de.sen.ra.i.za.men.to"},
+          {"stem": "ruidoso", "split": "ru.i.do.so", "base": "ruído", "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so"},
+          {"stem": "ruidosa", "split": "ru.i.do.sa", "base": "ruído", "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so; pt.wiktionary: ru.i.do.sa"},
+          {"stem": "ruin", "split": "ru.in", "base": "ruína", "source": "ruína (AO90 Base X 1); Infopédia, en.wiktionary: ar.ru.i.na.do"},
+          {"stem": "sanduich", "split": "san.du.ich", "base": "sanduíche", "source": "sanduíche (AO90 Base X 1); Infopédia, pt.wiktionary: en.san.du.i.char"},
+          {"stem": "saidei", "split": "sa.idei", "base": "saída", "source": "saída (AO90 Base X 1); Infopédia, pt.wiktionary: sa.i.dei.ra"},
+          {"stem": "saidinh", "split": "sa.idinh", "base": "saída", "source": "saída (AO90 Base X 1); en.wiktionary: sa.i.di.nha"},
+          {"stem": "suin", "split": "su.in", "base": "suíno", "source": "suíno (AO90 Base X 1); en.wiktionary, pt.wiktionary: su.i.ni.cul.tu.ra; Mateus & d'Andrade 1998 p. 20 ex. 8b: suinicultura"},
+          {"stem": "coib", "split": "co.ib", "base": "coíbe", "source": "coíbe (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: co.i.bir"},
+          {"stem": "proib", "split": "pro.ib", "base": "proíbe", "source": "proíbe (AO90 Base X 1); en.wiktionary, pt.wiktionary: pro.i.bi.da"},
+          {"stem": "tuitar", "split": "tu.itar", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: tu.i.tar"},
+          {"stem": "tuitei", "split": "tu.itei", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, pt.wiktionary: tu.i.tei.ro"},
+          {"stem": "ijui", "split": "i.ju.i", "base": "Ijuí", "source": "Ijuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Ijuí; pt.wiktionary: i.ju.i.en.se; silabificador 9e595f13"},
+          {"stem": "pirajui", "split": "pi.ra.ju.i", "base": "Pirajuí", "source": "Pirajuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Pirajuí; pt.wiktionary: pi.ra.ju.i.en.se; silabificador 9e595f13"},
+          {"stem": "trujuia", "split": "tru.ju.i.a", "base": "trujuiano", "source": "pt.wiktionary: tru.ju.i.a.na; silabificador 9e595f13"}
+        ]
+      },
+      "prefix_boundaries": {
+        "source": "silabificador/morphology.py @ origin/dev a3d0a0b LATINATE_PREFIX_STEMS; class: AO1990 Base XX 1.º (ab-legação, ad-ligar, sub-lunar); members: en.wiktionary sub.li.nhar, Portal da Língua Portuguesa sub.li.ne.ar, Infopédia sub.lu.xa.ção; rule: prefix + stem starting with l/r: boundary after prefix",
+        "entries": [
+          {"prefix": "ab", "onset": ["l", "r"], "stems": ["leg", "loc", "rog"]},
+          {"prefix": "ad", "onset": ["l", "r"], "stems": ["leg", "lig"]},
+          {"prefix": "ob", "onset": ["l", "r"], "stems": ["rog"]},
+          {"prefix": "sub", "onset": ["l", "r"], "stems": ["limin", "loc", "lig", "lunar", "lacustre", "lamelar", "lenhoso", "licenc", "licenç", "linh", "linear", "lux"]}
+        ]
+      },
+      "seams": {
+        "stems": {
+          "source": "silabificador/morphology.py @ origin/dev a3d0a0b VOWEL_FINAL_STEMS; seam hiatus before suffix i (dis.tri.bu.i.dor), AO1990 Base XX 4.º flu-idez; rule: stem anywhere in word + following i: hiatus",
+          "entries": ["distribu", "contribu", "retribu", "atribu", "destru", "constru", "instru", "substitu", "constitu", "restitu", "institu", "prostitu", "polu", "dilu", "inclu", "conclu", "exclu", "diminu", "imbu", "possu", "continu", "abstra", "distra", "subtra", "retra", "ju"],
+          "next": ["i", "í"]
+        },
+        "closed_next": {
+          "source": "silabificador/morphology.py @ 9e595f13 _PLAIN_VOWELS (TigreGotico/silabificador#88); AO1990 Base X 1.º accents a tonic i in hiatus after a vowel (imbuía, possuía), so an unaccented seam i before a vowel is no seam: im.bui.a (Priberam; VOP im.bu.i.a is Brasil only)",
+          "letters": ["i"],
+          "vowels": ["a", "e", "i", "o", "u", "ã", "õ", "â", "ê", "ô"]
+        },
+        "suffixes": {
+          "source": "silabificador/morphology.py @ origin/dev a3d0a0b _UO_IDADE; Mateus & d'Andrade 1998 pp. 20-21; AO1990 Base XX 4.º/5.º; rule: (?<=[^gq]u)idades?$ : u.i hiatus. The IR pattern matches the letter before ⟨u⟩ too, so the cut is 2 letters after the match start. Deverbal i suffixes (silabificador/morphology.py @ origin/dev d7fe7a2 _DEVERBAL_SEAM, _DIPHTHONG_KEPT): after the u of a -uir verb, AO1990 Base VIII 2 b) separates u-i (fluídico, fluidez) and Base XX 4.º divides flu-idez: a.flu.i.men.to, in.tu.i.ção, in.flu.i.dor. After the a or o of a -air/-oer verb only -mento splits: Priberam and Michaelis de·ca·i·men·to, ca·i·men·to, Michaelis de·po·i·men·to, AO1990 Base XIV 1.º lists depoimento; the same dictionaries print trai·dor and trai·ção. puimento and circuição keep the diphthong (Infopédia pui.men.to, cir.cui.ção): the first row matches them, cuts at the word start (no effect) and stops the other rows",
+          "entries": [{"pattern": "[^gq]uidades?$", "cut": 2},
+            {"pattern": "^(?:puimento|circuição)$", "cut": 0},
+            {"pattern": "[^gq]ui(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?|diç[oa]s?|douros?|tiv[oa]s?)$", "cut": 2},
+            {"pattern": "[^gq][ao]imentos?$", "cut": 2}]
+        }
+      }
+    },
     "stress_mark": "ˈ",
-    "notes": "Acordo Ortográfico 1990 conventions: paroxytone default; written accents override; final -i/-u/-r/-l/-z/-x/-im/-om/-um/-ins/-ons/-uns and nasal diphthongs attract final stress. Unmarked -em/-ens/-am stay paroxytone (homem, homens, falam): an oxytone of more than one syllable in -em or -ens is written with an acute (Acordo Ortográfico 1990, Base VIII, 1.º c: deténs, haréns, provéns, também). DIPHTHONGS: declared so the bundled syllabifier counts nuclei correctly — without them every vowel run merges into one nucleus and co-e-lho is read as coe-lho, one syllable short, putting the stress and its vowel reduction on the wrong vowel. ⟨oe⟩ is hiatus, not a diphthong (Cunha & Cintra, §Ditongos). ⟨ü⟩ and the vowel after it are one syllable, in the spellings that keep the trema: 'Os digramas gu e qu, em que o u se não pronuncia, nunca se separam da vogal ou ditongo imediato (ne-gue, ne-guei; pe-que, pe-quei), do mesmo modo que as combinações gu e qu em que o u se pronuncia' (Acordo Ortográfico 1990, Base XX, 5.º). So lin-güis-ta and tran-qüi-lo have the syllable count of their unmarked spellings. COMPOUNDS: a hyphenated compound is one prosodic word. Each element keeps its own stress and the last is the strongest (Bechara, Moderna Gramática Portuguesa, p. 340, quoted in Ciberdúvidas, resposta 28042), so compound_stress is \"last\". IPA_DIPHTHONGS is empty: the grapheme table writes every diphthong with a glide ([aj], [uj], [ɐ̃w̃]), so two full vowels side by side in the transcription are always a hiatus, and the stress mark is placed with each IPA vowel as a nucleus of its own. Read with the orthographic list, the IPA [ui] of ⟨proíbe⟩ /pɾuibɨ/ and [iu] of ⟨viúva⟩ merge into one syllable and the mark lands a syllable early. The acute on a tonic ⟨i u⟩ after a vowel marks exactly this hiatus (Acordo Ortográfico 1990, Base X, 1.º: juízes, ruína, ciúme, miúdo, saída, baú). ONSETS: constrain_onsets is set, and onset_clusters names the complex onsets, so the bundled syllabifier divides a word as the silabificador plugin does and the transcription does not depend on whether the plugin is installed. A complex onset has two segments and the second is a non-nasal sonorant: 'No ataque podem se apresentar dois segmentos, dos quais o segundo é uma soante não nasal' (Curioletti & Sandri 2019, Cadernos do IL 59, PDF p. 6, citing Bisol 2013, not opened). Collischonn (2004: 66) says the same of a stop before a stop or a nasal (espectro, hipnose): 'a seqüência resultante não é admitida nem como ataque, nem como coda + ataque, pela estrutura canônica da sílaba em português'. So the first stop of ⟨pacto apto opção⟩ closes the syllable before it (pac.to, ap.to, op.ção), and BR_EPENTHESIS reads its stress there. ⟨st⟩ and ⟨dv⟩ have no sonorant second member, so escola is es.co.la and advogado is ad.vo.ga.do. CLOSED HIATUS: a tonic ⟨i u⟩ after a vowel takes no acute when it forms a syllable with the next consonant, and it is still a nucleus in hiatus: \"As vogais tónicas/tônicas grafadas i e u das palavras oxítonas e paroxítonas não levam acento agudo quando, antecedidas de vogal com que não formam ditongo, constituem sílaba com a consoante seguinte, como é o caso de nh, l, m, n, r e z: bainha, moinho, rainha; adail, paul, Raul; Aboim, Coimbra, ruim; ainda, constituinte, oriundo, ruins, triunfo; atrair, demiurgo, influir, influirmos; juiz, raiz, etc.\" (Acordo Ortográfico 1990, Base X, 2.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). closed_hiatus states it: the ⟨i u⟩ of ⟨ai au ei eu iu oi ui⟩ is split off before ⟨nh⟩, or before l m n r z when no vowel follows and the letter does not start ⟨lh rr⟩. ⟨ou⟩ is left out: Base X, 2.º gives no ⟨ou⟩ example, and the ⟨ou⟩ words of this shape are loans and foreign names (Lourdes, gourmet, tour). A following ⟨s⟩ is excluded (Base X, 1.º: \"excetuando o caso de s\"), so animais keeps its diphthong. The split holds only where the ⟨i u⟩ is stressed: Base XIV, 1.º says the spelling does not tell an atonic ⟨i u⟩ in hiatus from a diphthong (arruinar, faiscar), so an atonic one keeps the diphthong reading. FINAL DIPHTHONGS: a final ⟨iu ui⟩ after a vowel is one stressed diphthong, and the vowel before it is a nucleus of its own: \"Prescinde-se do acento agudo nos ditongos tónicos/tônicos grafados iu e ui, quando precedidos de vogal: distraiu, instruiu, pauis (pl. de paul).\" (Acordo Ortográfico 1990, Base X, 6.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So distraiu is dis-tra-iu and pauis is pa-uis, not dis-trai-u and pau-is. final_diphthongs states it for a word-final ⟨iu ui⟩, alone or before ⟨s⟩. A medial ⟨iu ui⟩ after a vowel is outside it: Base X, 4.º reads a tonic ⟨i u⟩ after a diphthong there (baiuca, cauila). A final one cannot have that reading unwritten, because Base X, 5.º writes the acute on a final tonic ⟨i u⟩ after a diphthong (Piauí, teiú, teiús). The split holds only where the diphthong is stressed. Barbosa & Albano (2004: 230): \"A large list of oral diphthongs can be formed by combining the stressed oral vowels above with the offglides [ɪ̯] and [ʊ̯], *[iɪ̯] being the only impossible diphthong\", so [iʊ̯] is a falling diphthong, and the transcribed passage gives desistiu [dʒizisˈtʃiʊ̯] with the stress on it (p. 231). TONIC AFTER DIPHTHONG: a stressed ⟨i u⟩ after a diphthong is a syllable of its own, and the diphthong keeps its glide: \"Prescinde-se do acento agudo nas vogais tónicas/tônicas grafadas i e u das palavras paroxítonas, quando elas estão precedidas de ditongo: baiuca, boiuno, cauila (var. cauira), cheiinho (de cheio), saiinha (de saia).\" (Acordo Ortográfico 1990, Base X, 4.º) and \"Levam, porém, acento agudo as vogais tónicas/tônicas grafadas i e u quando, precedidas de ditongo, pertencem a palavras oxítonas e estão em posição final ou seguidas de s: Piauí, teiú, teiús, tuiuiú, tuiuiús. Obs.: Se, neste caso, a consoante final for diferente de s, tais vogais dispensam o acento agudo: cauim.\" (Base X, 5.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So baiuca is bai-u-ca and teiú is tei-ú. tonic_after_diphthong states it: where the stressed written syllable starts with ⟨i u í ú⟩ after a syllable that ends in a listed diphthong, the glide stays in the syllable before and the mark follows it. The rule reads only the place of the mark: the transcription already writes the glide and the vowel. An unstressed ⟨i u⟩ after a diphthong is outside it. NASAL DIPHTHONG ⟨ãi⟩: \"Os ditongos representados por vogal com til e semivogal são quatro, considerando-se apenas a língua padrão contemporânea: ãe (usado em vocábulos oxítonos e derivados), ãi (usado em vocábulos anoxítonos e derivados), ão e õe. Exemplos: cães, Guimarães, mãe, mãezinha; cãibas, cãibeiro, cãibra, zãibo; [...]\" (Acordo Ortográfico 1990, Base VII, 3 a), Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So ⟨ãi⟩ is one nucleus, the diphthong of ⟨ãe⟩, and the grapheme table gives it the reading of ⟨ãe⟩. It is not in final_stress_endings, because Base VII, 3 a) uses it in anoxytones: cãibra is cãi-bra, stressed on the diphthong. Barbosa & Albano (2004: 230): \"Nasalised diphthongs are formed by combining [ẽ ɐ̃ õ ũ] with the offglide [ɪ̯̃]\", so [ɐ̃ɪ̯̃] is the nasal diphthong of both ⟨ãe⟩ and ⟨ãi⟩. NAME IN FINAL ⟨an⟩: final_stress_endings lists the whole name ⟨djavan⟩, so the mark moves and each spec keeps its own segments. Collischonn (1996: 151), read only through Nascimento (2015: 62), gives \"Djavan [dʒiʒa'vã]\". Final ⟨an⟩ is not listed as a class. Wetzels (2007: 37) says a final heavy syllable in a foreign name \"is usually stressed\", and also says: \"Foreign nouns do not always adapt automatically to the phonotactic requirements of the borrowing language\". The spelling does not separate the two groups: Priberam gives barman |bárman|, stressed on the penult.",
+    "notes": "Acordo Ortográfico 1990 conventions: paroxytone default; written accents override; final -i/-u/-r/-l/-z/-x/-im/-om/-um/-ins/-ons/-uns and nasal diphthongs attract final stress. Unmarked -em/-ens/-am stay paroxytone (homem, homens, falam): an oxytone of more than one syllable in -em or -ens is written with an acute (Acordo Ortográfico 1990, Base VIII, 1.º c: deténs, haréns, provéns, também). DIPHTHONGS: declared so the bundled syllabifier counts nuclei correctly — without them every vowel run merges into one nucleus and co-e-lho is read as coe-lho, one syllable short, putting the stress and its vowel reduction on the wrong vowel. ⟨oe⟩ is hiatus, not a diphthong (Cunha & Cintra, §Ditongos). ⟨ü⟩ and the vowel after it are one syllable, in the spellings that keep the trema: 'Os digramas gu e qu, em que o u se não pronuncia, nunca se separam da vogal ou ditongo imediato (ne-gue, ne-guei; pe-que, pe-quei), do mesmo modo que as combinações gu e qu em que o u se pronuncia' (Acordo Ortográfico 1990, Base XX, 5.º). So lin-güis-ta and tran-qüi-lo have the syllable count of their unmarked spellings. COMPOUNDS: a hyphenated compound is one prosodic word. Each element keeps its own stress and the last is the strongest (Bechara, Moderna Gramática Portuguesa, p. 340, quoted in Ciberdúvidas, resposta 28042), so compound_stress is \"last\". IPA_DIPHTHONGS is empty: the grapheme table writes every diphthong with a glide ([aj], [uj], [ɐ̃w̃]), so two full vowels side by side in the transcription are always a hiatus, and the stress mark is placed with each IPA vowel as a nucleus of its own. Read with the orthographic list, the IPA [ui] of ⟨proíbe⟩ /pɾuibɨ/ and [iu] of ⟨viúva⟩ merge into one syllable and the mark lands a syllable early. The acute on a tonic ⟨i u⟩ after a vowel marks exactly this hiatus (Acordo Ortográfico 1990, Base X, 1.º: juízes, ruína, ciúme, miúdo, saída, baú). ONSETS: constrain_onsets is set, and onset_clusters names the complex onsets, so the bundled syllabifier divides a word as the silabificador plugin does and the transcription does not depend on whether the plugin is installed. A complex onset has two segments and the second is a non-nasal sonorant: 'No ataque podem se apresentar dois segmentos, dos quais o segundo é uma soante não nasal' (Curioletti & Sandri 2019, Cadernos do IL 59, PDF p. 6, citing Bisol 2013, not opened). Collischonn (2004: 66) says the same of a stop before a stop or a nasal (espectro, hipnose): 'a seqüência resultante não é admitida nem como ataque, nem como coda + ataque, pela estrutura canônica da sílaba em português'. So the first stop of ⟨pacto apto opção⟩ closes the syllable before it (pac.to, ap.to, op.ção), and BR_EPENTHESIS reads its stress there. ⟨st⟩ and ⟨dv⟩ have no sonorant second member, so escola is es.co.la and advogado is ad.vo.ga.do. CLOSED HIATUS: a tonic ⟨i u⟩ after a vowel takes no acute when it forms a syllable with the next consonant, and it is still a nucleus in hiatus: \"As vogais tónicas/tônicas grafadas i e u das palavras oxítonas e paroxítonas não levam acento agudo quando, antecedidas de vogal com que não formam ditongo, constituem sílaba com a consoante seguinte, como é o caso de nh, l, m, n, r e z: bainha, moinho, rainha; adail, paul, Raul; Aboim, Coimbra, ruim; ainda, constituinte, oriundo, ruins, triunfo; atrair, demiurgo, influir, influirmos; juiz, raiz, etc.\" (Acordo Ortográfico 1990, Base X, 2.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). closed_hiatus states it: the ⟨i u⟩ of ⟨ai au ei eu iu oi ui⟩ is split off before ⟨nh⟩, or before l m n r z when no vowel follows and the letter does not start ⟨lh rr⟩. ⟨ou⟩ is left out: Base X, 2.º gives no ⟨ou⟩ example, and the ⟨ou⟩ words of this shape are loans and foreign names (Lourdes, gourmet, tour). A following ⟨s⟩ is excluded (Base X, 1.º: \"excetuando o caso de s\"), so animais keeps its diphthong. The split holds only where the ⟨i u⟩ is stressed: Base XIV, 1.º says the spelling does not tell an atonic ⟨i u⟩ in hiatus from a diphthong (arruinar, faiscar), so an atonic one keeps the diphthong reading. FINAL DIPHTHONGS: a final ⟨iu ui⟩ after a vowel is one stressed diphthong, and the vowel before it is a nucleus of its own: \"Prescinde-se do acento agudo nos ditongos tónicos/tônicos grafados iu e ui, quando precedidos de vogal: distraiu, instruiu, pauis (pl. de paul).\" (Acordo Ortográfico 1990, Base X, 6.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So distraiu is dis-tra-iu and pauis is pa-uis, not dis-trai-u and pau-is. final_diphthongs states it for a word-final ⟨iu ui⟩, alone or before ⟨s⟩. A medial ⟨iu ui⟩ after a vowel is outside it: Base X, 4.º reads a tonic ⟨i u⟩ after a diphthong there (baiuca, cauila). A final one cannot have that reading unwritten, because Base X, 5.º writes the acute on a final tonic ⟨i u⟩ after a diphthong (Piauí, teiú, teiús). The split holds only where the diphthong is stressed. Barbosa & Albano (2004: 230): \"A large list of oral diphthongs can be formed by combining the stressed oral vowels above with the offglides [ɪ̯] and [ʊ̯], *[iɪ̯] being the only impossible diphthong\", so [iʊ̯] is a falling diphthong, and the transcribed passage gives desistiu [dʒizisˈtʃiʊ̯] with the stress on it (p. 231). TONIC AFTER DIPHTHONG: a stressed ⟨i u⟩ after a diphthong is a syllable of its own, and the diphthong keeps its glide: \"Prescinde-se do acento agudo nas vogais tónicas/tônicas grafadas i e u das palavras paroxítonas, quando elas estão precedidas de ditongo: baiuca, boiuno, cauila (var. cauira), cheiinho (de cheio), saiinha (de saia).\" (Acordo Ortográfico 1990, Base X, 4.º) and \"Levam, porém, acento agudo as vogais tónicas/tônicas grafadas i e u quando, precedidas de ditongo, pertencem a palavras oxítonas e estão em posição final ou seguidas de s: Piauí, teiú, teiús, tuiuiú, tuiuiús. Obs.: Se, neste caso, a consoante final for diferente de s, tais vogais dispensam o acento agudo: cauim.\" (Base X, 5.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So baiuca is bai-u-ca and teiú is tei-ú. tonic_after_diphthong states it: where the stressed written syllable starts with ⟨i u í ú⟩ after a syllable that ends in a listed diphthong, the glide stays in the syllable before and the mark follows it. The rule reads only the place of the mark: the transcription already writes the glide and the vowel. An unstressed ⟨i u⟩ after a diphthong is outside it. NASAL DIPHTHONG ⟨ãi⟩: \"Os ditongos representados por vogal com til e semivogal são quatro, considerando-se apenas a língua padrão contemporânea: ãe (usado em vocábulos oxítonos e derivados), ãi (usado em vocábulos anoxítonos e derivados), ão e õe. Exemplos: cães, Guimarães, mãe, mãezinha; cãibas, cãibeiro, cãibra, zãibo; [...]\" (Acordo Ortográfico 1990, Base VII, 3 a), Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). So ⟨ãi⟩ is one nucleus, the diphthong of ⟨ãe⟩, and the grapheme table gives it the reading of ⟨ãe⟩. It is not in final_stress_endings, because Base VII, 3 a) uses it in anoxytones: cãibra is cãi-bra, stressed on the diphthong. Barbosa & Albano (2004: 230): \"Nasalised diphthongs are formed by combining [ẽ ɐ̃ õ ũ] with the offglide [ɪ̯̃]\", so [ɐ̃ɪ̯̃] is the nasal diphthong of both ⟨ãe⟩ and ⟨ãi⟩. NAME IN FINAL ⟨an⟩: final_stress_endings lists the whole name ⟨djavan⟩, so the mark moves and each spec keeps its own segments. Collischonn (1996: 151), read only through Nascimento (2015: 62), gives \"Djavan [dʒiʒa'vã]\". Final ⟨an⟩ is not listed as a class. Wetzels (2007: 37) says a final heavy syllable in a foreign name \"is usually stressed\", and also says: \"Foreign nouns do not always adapt automatically to the phonotactic requirements of the borrowing language\". The spelling does not separate the two groups: Priberam gives barman |bárman|, stressed on the penult. WRITTEN SPLIT: the written syllable division splits ⟨rr ss⟩: \"São divisíveis no interior da palavra as sucessões de duas consoantes que não constituem propriamente grupos [...]: bir-reme, cor-roer, pror-rogar; as-segurar, bis-secular, sos-segar\" (Acordo Ortográfico 1990, Base XX, 2.º, Portal da Língua Portuguesa, acordo.php?action=acordo&version=1990). written_split lists them. Only the written mode of syllabify_text reads it: the digraph spells one onset, and the transcription keeps it whole (ca.rro). WRITTEN JOIN: \"São indivisíveis no interior de palavra, tal como inicialmente, e formam, portanto, sílaba para a frente as sucessões de duas consoantes que constituem perfeitos grupos, ou sejam (com exceção apenas de vários compostos cujos prefixos terminam em b ou d: ab- legação, ad- ligar, sub- lunar, etc. [...]) aquelas sucessões em que a primeira consoante é uma labial, uma velar, uma dental ou uma labiodental e a segunda um l ou um r: [...] a-tlético [...]\" (Acordo Ortográfico 1990, Base XX, 1.º). written_join lists ⟨tl⟩: the written mode of syllabify_text keeps it as one onset before a vowel (a.tlas, a.tlân.ti.co), and the transcription splits it (at.las). ⟨dl⟩ is not listed: the prefix ad- of the same clause splits it (ad-ligar).",
     "diphthongs": [
       "ãe",
       "ãi",
@@ -3033,11 +3392,10 @@
       "üí"
     ],
     "ipa_diphthongs": [],
-    "closed_hiatus": {"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"]},
+    "closed_hiatus": {"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"], "written_codas": ["m", "n"]},
     "final_diphthongs": {"diphthongs": ["iu", "ui"], "finals": ["s"]},
     "tonic_after_diphthong": ["i", "u", "í", "ú"]
   },
-  "wikidata_qid": "Q750553",
   "location": {
     "latitude": -14,
     "longitude": -53,
@@ -3045,5 +3403,6 @@
     "notes": "Brazil's representative point. A national variety spanning a continent: weak — but Glottolog placed Brazilian Portuguese in PORTUGAL, which is worse than weak. [Wikidata Q155 P625]"
   },
   "word_internal_apostrophe": true,
-  "apostrophe_elision": true
+  "apostrophe_elision": true,
+  "collapse_geminates": true
 }

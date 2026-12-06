@@ -1,35 +1,26 @@
 """Pydantic v2 validation models for orthography2ipa language specs.
 
-These models mirror the JSON spec schema documented in ``data/SCHEMA.md`` and
-the runtime dataclasses in :mod:`orthography2ipa.types`. They exist purely as a
-validation layer: the runtime loader (:mod:`orthography2ipa.json_loader`) still
-parses specs into the frozen dataclasses. The models here let tests and the
-``orthography2ipa validate`` CLI assert that every ``data/*.json`` file is
-structurally sound and free of unknown keys.
+The models mirror ``data/SCHEMA.md`` and :mod:`orthography2ipa.types`. They only
+validate: the runtime loader parses specs into the frozen dataclasses, and the
+``orthography2ipa validate`` CLI uses these models. Every model sets
+``extra='forbid'``, so an unknown key is reported.
 
-Validation is strict: every model sets ``extra='forbid'`` so unknown keys are
-reported rather than silently ignored. Field validators enforce the constraints
-the schema implies (non-empty codes/identifiers, ancestor weights in ``[0, 1]``,
-plausible publication years).
-
-Notes on intentional permissiveness:
-
-- Grapheme and allophone IPA candidate lists may contain the empty string ``""``.
-  An empty candidate is a meaningful value: a silent grapheme (silent ⟨h⟩,
-  French word-final liaison consonants, the Indic virama deleting an inherent
-  vowel). It is therefore allowed.
-- A grapheme/allophone value of ``None`` is a deletion marker used during
-  ``*_base`` inheritance and is allowed.
+An empty IPA candidate ``""`` is allowed: it is a silent grapheme (silent ⟨h⟩, a
+French liaison consonant, a virama that deletes an inherent vowel). A value of
+``None`` is a deletion marker for ``*_base`` inheritance and is allowed.
 """
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Literal, Optional, Tuple, Union
 
 from pydantic import (
     BaseModel,
     ConfigDict,
+    StrictInt,
     Field,
     ValidationError,
     field_validator,
@@ -141,6 +132,14 @@ class AncestorModel(_Strict):
         return v
 
 
+CitationStatus = Literal["cited", "inferred", "partial", "unsourced"]
+
+
+def _cited_needs_source(rule) -> None:
+    if rule.citation_status == "cited" and rule.source_id is None:
+        raise ValueError(f"rule '{rule.id}': citation_status 'cited' needs a source_id")
+
+
 class SandhiRuleModel(_Strict):
     """A cross-word-boundary phonological rule (``sandhi_rules[]``)."""
 
@@ -150,8 +149,33 @@ class SandhiRuleModel(_Strict):
     right_context: str
     transform: Optional[str] = None
     right_transform: Optional[str] = None
+    left_spelling: Optional[str] = None
+    right_spelling: Optional[str] = None
+    left_joined_spelling: Optional[str] = None
+    right_joined_spelling: Optional[str] = None
     obligatory: bool = True
     notes: str = ""
+    # Citation metadata. Notes-level: the loader and the IR ignore it.
+    source_id: Optional[str] = Field(default=None, min_length=1)
+    locator: Optional[str] = Field(default=None, min_length=1)
+    citation_status: Optional[CitationStatus] = None
+
+    @field_validator("left_context", "right_context", "left_spelling", "right_spelling",
+                     "left_joined_spelling", "right_joined_spelling")
+    @classmethod
+    def _valid_regex(cls, v: Optional[str]) -> Optional[str]:
+        """A context or spelling condition must be a regex that compiles."""
+        if v is not None:
+            try:
+                re.compile(v)
+            except re.error as err:
+                raise ValueError(f"not a valid regex: {v!r} ({err})") from err
+        return v
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "SandhiRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _at_least_one_transform(self) -> "SandhiRuleModel":
@@ -206,6 +230,7 @@ class AllophoneRuleModel(_Strict):
         "front_vowel", "back_vowel", "palatal", "emphatic", "word_boundary", "any"]] = None
     preceded_by_phoneme_2: Optional[List[str]] = None
     followed_by_phoneme_2: Optional[List[str]] = None
+    followed_by_phoneme_3: Optional[List[str]] = None
     preceded_by_surface_phoneme_2: Optional[List[str]] = None
     requires_other_nucleus: Optional[bool] = None
     followed_by_nucleus: Optional[bool] = None
@@ -219,8 +244,17 @@ class AllophoneRuleModel(_Strict):
     grapheme: Optional[List[str]] = None
     word: Optional[List[str]] = None
     notes: str = ""
+    # Citation metadata. Notes-level: the loader and the IR ignore it.
+    source_id: Optional[str] = Field(default=None, min_length=1)
+    locator: Optional[str] = Field(default=None, min_length=1)
+    citation_status: Optional[CitationStatus] = None
     mutates_neighbor: Optional[str] = None
     mutates_neighbor_side: Optional[Literal["preceding", "following"]] = None
+
+    @model_validator(mode="after")
+    def _cited_has_source(self) -> "AllophoneRuleModel":
+        _cited_needs_source(self)
+        return self
 
     @model_validator(mode="after")
     def _surface_or_append(self) -> "AllophoneRuleModel":
@@ -267,7 +301,7 @@ class AuditRecordModel(_Strict):
     ``audit``'s dataset-keyed mapping). Mirrors ``AuditRecord``. ``conclusion``
     is validated against the closed ``AuditConclusion`` enum — a value outside
     it is rejected rather than silently accepted as free text, since a
-    screenable enum is the entire point of the field (issue #1369)."""
+    screenable enum is the entire point of the field."""
 
     conclusion: AuditConclusion
     measured: str = Field(min_length=1)
@@ -334,6 +368,8 @@ class ClosedHiatusModel(_Strict):
     pairs: List[str] = Field(min_length=1)
     onsets: List[str] = Field(default_factory=list)
     codas: List[str] = Field(default_factory=list)
+    atonic_onsets: List[str] = Field(default_factory=list)
+    written_codas: List[str] = Field(default_factory=list)
 
 
 class FinalDiphthongsModel(_Strict):
@@ -342,6 +378,75 @@ class FinalDiphthongsModel(_Strict):
 
     diphthongs: List[str] = Field(min_length=1)
     finals: List[str] = Field(default_factory=list)
+
+
+class StemCutModel(_Strict):
+    """One ``stress.syllable_tables.stem_cuts`` row: *split* is *stem* with a
+    "." at each written syllable boundary that the stem forces."""
+
+    stem: str = Field(min_length=2)
+    split: str
+    base: Optional[str] = None
+    source: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _split_spells_stem(self):
+        if self.split.replace(".", "") != self.stem or "." not in self.split.strip("."):
+            raise ValueError(f"stem_cuts {self.stem!r}: split {self.split!r} must be the stem with inner dots")
+        return self
+
+
+class StemCutsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[StemCutModel] = Field(min_length=1)
+
+
+class PrefixBoundaryModel(_Strict):
+    prefix: str = Field(min_length=1)
+    onset: List[str] = Field(default_factory=list)
+    stems: List[str] = Field(default_factory=list)
+
+
+class PrefixBoundariesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[PrefixBoundaryModel] = Field(min_length=1)
+
+
+class SeamStemsModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[str] = Field(min_length=1)
+    next: List[str] = Field(min_length=1)
+
+
+class SeamSuffixModel(_Strict):
+    pattern: str = Field(min_length=1)
+    cut: int = Field(ge=0)
+
+
+class SeamSuffixesModel(_Strict):
+    source: str = Field(min_length=1)
+    entries: List[SeamSuffixModel] = Field(min_length=1)
+
+
+class SeamClosedNextModel(_Strict):
+    source: str = Field(min_length=1)
+    letters: List[str] = Field(min_length=1)
+    vowels: List[str] = Field(min_length=1)
+
+
+class SeamsModel(_Strict):
+    stems: Optional[SeamStemsModel] = None
+    suffixes: Optional[SeamSuffixesModel] = None
+    closed_next: Optional[SeamClosedNextModel] = None
+
+
+class SyllableTablesModel(_Strict):
+    """Written syllable tables of a spec (``stress.syllable_tables``). They
+    compile into the IR fields of a fragment's ``syllable`` part."""
+
+    stem_cuts: Optional[StemCutsModel] = None
+    prefix_boundaries: Optional[PrefixBoundariesModel] = None
+    seams: Optional[SeamsModel] = None
 
 
 class StressRulesModel(_Strict):
@@ -359,8 +464,10 @@ class StressRulesModel(_Strict):
     accent2_final_letters: Optional[List[str]] = None
     diphthongs: Optional[List[str]] = None
     ipa_diphthongs: Optional[List[str]] = None
+    marked_vowel_is_nucleus: bool = False
     closed_hiatus: Optional[ClosedHiatusModel] = None
     final_diphthongs: Optional[FinalDiphthongsModel] = None
+    hiatus_endings: Optional[List[str]] = None
     tonic_after_diphthong: Optional[List[str]] = None
     vowel_letters: Optional[List[str]] = None
     quantity_sensitive: bool = False
@@ -369,10 +476,16 @@ class StressRulesModel(_Strict):
     onset_clusters: Optional[List[str]] = None
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
+    stress_words: Optional[Dict[str, StrictInt]] = None
     coda_liquid_capture: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
+    noncohering_suffixes: Optional[List[str]] = None
+    noncohering_exceptions: Optional[List[str]] = None
     iambic_length: bool = False
+    written_split: Optional[List[str]] = None
+    written_join: Optional[List[str]] = None
+    syllable_tables: Optional[SyllableTablesModel] = None
     source: Literal["rules", "plugin"] = "rules"
     notes: Optional[str] = None
 
@@ -387,9 +500,17 @@ class StressRulesModel(_Strict):
             )
         return v
 
+    @field_validator("stress_words")
+    @classmethod
+    def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
+        if v is not None and any(not w or n < 1 for w, n in v.items()):
+            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+        return v
+
     @field_validator("final_stress_endings", "penult_stress_endings",
                      "antepenult_stress_endings", "unstressed_prefixes", "schwa_rimes",
-                     "marked_vowels", "cliticless_words")
+                     "marked_vowels", "cliticless_words", "noncohering_suffixes",
+                     "noncohering_exceptions", "hiatus_endings")
     @classmethod
     def _non_empty_entries(cls, v: Optional[List[str]]) -> Optional[List[str]]:
         if v is not None and any(not entry for entry in v):
@@ -438,7 +559,7 @@ class LanguageSpecModel(_Strict):
     grammatical_endings_base: Optional[str] = None
 
     # ─── ancestry ───────────────────────────────────────────────────
-    parent: Optional[str] = None
+    inherits: Optional[str] = None  # the spec whose rules this spec starts from
     ancestors: Optional[List[AncestorModel]] = None
 
     # ─── metadata ───────────────────────────────────────────────────
@@ -458,19 +579,20 @@ class LanguageSpecModel(_Strict):
     codas: Optional[List[str]] = None
     inherent_vowel_final: Optional[str] = None
     virama_final_vowel: Optional[str] = None
+    consonant_marks: Optional[List[str]] = None
     collapse_geminates: Optional[bool] = None
     doubled_letters_geminate: Optional[bool] = None
     constrain_onsets: Optional[bool] = None
     word_internal_apostrophe: Optional[bool] = None
     apostrophe_elision: Optional[bool] = None
     iso639_3: Optional[str] = Field(default=None, pattern=r"^[a-z]{3}$")
-    glottolog_code: Optional[str] = Field(default=None, pattern=r"^[a-z0-9]{4}\d{4}$")
-    wikidata_qid: Optional[str] = Field(default=None, pattern=r"^Q[1-9]\d*$")
     phoible_id: Optional[str] = Field(default=None, min_length=1)
     wals_code: Optional[str] = Field(default=None, min_length=1)
 
     # ─── extended structures ────────────────────────────────────────
     sandhi_rules: Optional[List[SandhiRuleModel]] = None
+    # Ids of inherited sandhi rules that this spec and its children do not apply.
+    drop_sandhi: Optional[List[str]] = None
     allophone_rules: Optional[List[AllophoneRuleModel]] = None
     allophone_passes: int = Field(default=1, ge=1, le=4)
     # ``false`` takes no block: the spec opts out of the inherited one.
@@ -525,6 +647,30 @@ class LanguageSpecModel(_Strict):
                 if not key:
                     raise ValueError("grapheme/allophone keys must be non-empty")
         return v
+
+    @field_validator("consonant_marks")
+    @classmethod
+    def _one_combining_mark_each(cls, v):
+        """Each entry is one combining codepoint: the engine compares the
+        characters of a grapheme key with the entries one by one."""
+        for mark in v or ():
+            if len(mark) != 1 or unicodedata.category(mark) not in ("Mn", "Mc"):
+                raise ValueError(
+                    f"consonant_marks entries must be one combining mark, got {mark!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _rule_source_ids_name_a_source(self) -> "LanguageSpecModel":
+        """A rule's ``source_id`` must name an entry of this spec's ``sources``."""
+        known = {src.id for src in self.sources or ()}
+        rules = list(self.allophone_rules or ()) + list(self.sandhi_rules or ())
+        for rule in rules:
+            if rule.source_id is not None and rule.source_id not in known:
+                raise ValueError(
+                    f"rule '{rule.id}': source_id {rule.source_id!r} is not an "
+                    f"id in the sources list of spec {self.code!r}"
+                )
+        return self
 
 
 # ═══════════════════════════════════════════════════════════════════════════

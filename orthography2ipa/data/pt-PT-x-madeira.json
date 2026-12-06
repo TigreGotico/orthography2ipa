@@ -17,8 +17,38 @@
   "allophones_base": "pt-PT",
   "allophones": {},
   "positional_graphemes_base": "pt-PT",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Madeiran Portuguese. No source for the vowel of ⟨ex⟩ before a consonant in this variety was read, so its output stays what it was. The pt-PT rule gives ⟨ex⟩ the diphthong of the pt-PT ⟨ei⟩, [ej]."
+    },
     {
       "id": "MAD_L_PALATALISATION",
       "phonemes": [
@@ -29,7 +59,7 @@
         "i"
       ],
       "followed_by": "vowel",
-      "notes": "The diagnostic Madeiran palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], vila -> [ˈviʎɐ]. Conditioned on the preceding lattice slot's phoneme being /i/ and the following grapheme being a vowel (so the /l/ is an onset between /i/ and another vowel), which is exactly the environment reported for the feature and correctly leaves an /l/ after other front vowels untouched (teleférico -> [tɨlɨˈfɛɾiku], /l/ after reduced [ɨ]). Source: Segura (2013: §on the Madeiran dialect)."
+      "notes": "The diagnostic Madeiran palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], vila -> [ˈviʎɐ]. Conditioned on the preceding lattice slot's phoneme being /i/ and the following grapheme being a vowel (so the /l/ is an onset between /i/ and another vowel), which is exactly the environment reported for the feature and correctly leaves an /l/ after other front vowels untouched (teleférico -> [tɨlɨˈfɛɾiku], /l/ after reduced [ɨ]). Source: Pereira (2017: 48, 53, 63, 112)."
     },
     {
       "id": "PT_STRESSED_A_BEFORE_NASAL",
@@ -61,7 +91,7 @@
       "publisher": "In E. B. P. Raposo et al. (eds.), Gramática do Português, vol. I, cap. 3, 85-142, Fundação Calouste Gulbenkian, Lisboa",
       "url": null,
       "pages": "85-142",
-      "notes": "Standard reference chapter on European Portuguese dialect variation; describes the Madeiran intervocalic /l/ -> [ʎ] palatalisation and the nasal-diphthong patterns of the Atlantic islands."
+      "notes": "Standard reference chapter on European Portuguese dialect variation. Not consulted: no locator, and no wording is quoted from it."
     },
     {
       "id": "mateus_dandrade2000",
@@ -82,6 +112,16 @@
       "url": "https://www.youtube.com/watch?v=azx_3sbqwEA",
       "pages": null,
       "notes": "Native-speaker Madeira (Funchal) deep-dive (NOT academic). Validates the modelled /l/->[ʎ] after /i/ ('-il -> -ilh', quilómetro->'quilhómetro') and the nasal-diphthong->nasal+N reduction (leões->'leôns', cães->'câns'); documents the unmodelled extreme final-vowel reduction (sentimento->'sentmente') and the deferred Madeiran 'coâlho' pre-palatal centralisation (see notes)."
+    },
+    {
+      "id": "pereira2017",
+      "author": "Pereira, B. M. F.",
+      "year": 2017,
+      "title": "Estudo Linguístico e Sociocultural da Emigração Madeirense para a África do Sul",
+      "publisher": "MA dissertation, Universidade da Madeira",
+      "url": null,
+      "pages": "48, 53, 63, 112",
+      "notes": "p. 53, 'Palatalização da consoante lateral [l], quando precedida da vogal palatal [i]': aquilho, naquilho, famílhia, in all 14 informants; p. 112: present in both genders, all ages and all schooling levels. The process is stated by context. The p. 53 section attests aquilo and família; the transcripts also have bailhinho (p. 63) and Brasilhe (p. 48). Leite de Vasconcelos (1901, Esquisse §89, p. 134) words it as lexical ('des mots ... comme grilo')."
     }
   ],
   "wikipedia": [
@@ -92,7 +132,6 @@
     "end_year": null
   },
   "iso639_3": "por",
-  "wikidata_qid": "Q10266005",
   "location": {
     "latitude": 32.75,
     "longitude": -17,
@@ -106,5 +145,6 @@
       "measured": "The clup_dialect row holds 4 scored sentences (clup_dialect is sentence-level: each gold entry is one interview sentence, scored as a single unit against the engine's whole-sentence transcription, so the bootstrap resamples across only 4 sentence-level PER values, not across words), per=0.325, per_ci_low=0.2852, per_ci_high=0.3653 (benchmarks/results.json). At n=4 sentences the bootstrap interval is already collapsing toward a point for the same reason (few distinct values to resample), so its narrow width reflects the small sample, not precision; see docs/evaluation/generated/scoreboard.md's `95% CI` note and the THIN_ROW_MARK cutoff (rows under 20 scored items). This row cannot gate a production promotion on its own strength.",
       "reference": "spec notes"
     }
-  }
+  },
+  "collapse_geminates": true
 }

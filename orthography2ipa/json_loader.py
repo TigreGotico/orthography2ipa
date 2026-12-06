@@ -1,21 +1,12 @@
-"""JSON-based language data loader for orthography2ipa.
+"""Load ``LanguageSpec`` objects from the JSON files in ``data/``.
 
-Reads LanguageSpec definitions from JSON files, resolving inheritance
-chains (``graphemes_base``, ``allophones_base``, ``positional_graphemes_base``)
-and converting plain JSON values into typed Python objects (``Ancestor``,
-``AncestorRole``, ``GraphemePosition``, ``LanguageSpec``).
-
-Usage
------
->>> from orthography2ipa.json_loader import load_json_spec, load_all_json_specs
->>> spec = load_json_spec("es-ES")
->>> specs = load_all_json_specs()
-
-The JSON files live under ``orthography2ipa/data/`` organised by family.
-See ``data/SCHEMA.md`` for the JSON schema reference.
+Resolves the ``*_base`` inheritance edges. ``data/SCHEMA.md`` is the schema.
 """
 from __future__ import annotations
 
+import dataclasses
+import difflib
+import typing
 import json
 import warnings
 from pathlib import Path
@@ -30,7 +21,6 @@ from orthography2ipa.types import (
     ClosedHiatus,
     FinalDiphthongs,
     FIELD_INHERITANCE,
-    GraphemePosition,
     InheritanceMode,
     LanguageSpec,
     LinguisticSource,
@@ -48,8 +38,6 @@ from orthography2ipa.types import (
 from orthography2ipa.positional import normalize_ending_value
 from orthography2ipa.weights import split_weighted_graphemes
 
-# Fields resolved via the ``{field}_base`` JSON key + ``{**base, **own}``
-# dict merge (graphemes, allophones, positional_graphemes).
 _BASE_SCALAR_FIELDS: tuple = tuple(
     f for f, mode in FIELD_INHERITANCE.items()
     if mode is InheritanceMode.BASE_SCALAR
@@ -59,36 +47,180 @@ _BASE_MERGE_FIELDS: tuple = tuple(
     f for f, mode in FIELD_INHERITANCE.items() if mode is InheritanceMode.BASE_MERGE
 )
 
-# Fields resolved via id-keyed overlay (sandhi_rules). These have no
-# dedicated ``{field}_base`` JSON key of their own — the schema doesn't
-# declare one per rule-bearing field — so they inherit through the same
-# structural base edge as ``graphemes`` (the primary data-inheritance
-# pointer), falling back to the ancestry ``parent`` when no explicit
-# ``graphemes_base`` is set (e.g. Arabic dialects that only set
-# ``graphemes_base`` and leave ``parent`` empty).
+# Id-keyed fields have no ``*_base`` key: they follow ``graphemes_base``,
+# else the nearest data ancestor on ``inherits``.
 _OVERLAY_BY_ID_FIELDS: tuple = tuple(
     f for f, mode in FIELD_INHERITANCE.items() if mode is InheritanceMode.OVERLAY_BY_ID
 )
 
 
-def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
-    """Return the nearest ancestor of *code* (itself included) that can carry
-    data, skipping classification-only clade nodes.
+def _stem_offsets(split: str) -> list:
+    offsets, at = [], 0
+    for piece in split.split(".")[:-1]:
+        at += len(piece)
+        offsets.append(at)
+    return offsets
 
-    A clade (``Romance``, ``West Germanic``) has no phonology and must never
-    act as a data-inheritance source. Splicing one into the ancestry chain
-    between a spec and its data-bearing parent would otherwise silently strip
-    the spec's inherited ``sandhi_rules`` / ``allophone_rules``; walking
-    through clades keeps the inheritance edge pointing at the same language it
-    pointed at before the clade existed.
+
+def _syllable_tables(raw_tables: dict) -> dict:
+    """``stress.syllable_tables`` in the shape of a fragment ``syllable`` part:
+    each stem_cuts row gives the offsets of the dots in its ``split``."""
+    tables: dict = {}
+    if "stem_cuts" in raw_tables:
+        tables.update(stem_cuts={raw_row["stem"]: _stem_offsets(raw_row["split"])
+                                 for raw_row in raw_tables["stem_cuts"]["entries"]})
+    if "prefix_boundaries" in raw_tables:
+        tables.update(prefix_boundaries=[
+            {"prefix": raw_row["prefix"], "onset": list(raw_row.get("onset", ())),
+             "stems": list(raw_row.get("stems", ()))}
+            for raw_row in raw_tables["prefix_boundaries"]["entries"]])
+    if "seams" in raw_tables:
+        raw_stems = raw_tables["seams"].get("stems") or {}
+        raw_table = raw_tables["seams"].get("suffixes") or {}
+        raw_closed = raw_tables["seams"].get("closed_next")
+        closed = {"closed_next": {"letters": list(raw_closed["letters"]),
+                                  "vowels": list(raw_closed["vowels"])}} if raw_closed else {}
+        tables.update(seams={
+            "stems": list(raw_stems.get("entries", ())), "next": list(raw_stems.get("next", ())),
+            "suffixes": [{"pattern": raw_row["pattern"], "cut": raw_row.get("cut", 0)}
+                         for raw_row in raw_table.get("entries", ())], **closed})
+    return tables
+
+
+#: The keys of a ``stress`` block: the fields of ``StressRules`` except the derived one.
+STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
+_STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
+                              if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
+                              and f.name != "stress_words")
+#: Scalar keys by type, from the field types.
+_STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
+                   if kind in (bool, int, str) and name != "max_onset_declared"}
+_STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
+                   "source": ("rules", "plugin")}
+_STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
+#: List keys whose entries are non-empty strings.
+_STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
+                              "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
+                              "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
+#: Keys that the schema declares optional: a null value is an absent key.
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
+                  "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
+
+
+def _strings(value) -> bool:
+    return isinstance(value, (list, tuple)) and all(isinstance(item, str) for item in value)
+
+
+def _check_stress_block(raw_stress: dict) -> None:
+    """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
+    (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
+    for key in _STRESS_LIST_KEYS & raw_stress.keys():
+        if not _strings(raw_stress[key]):
+            raise ValueError(f"key {key!r}: a list of strings is required")
+        if key in _STRESS_NONEMPTY and "" in raw_stress[key]:
+            raise ValueError(f"key {key!r}: an entry must not be an empty string")
+    words = raw_stress.get("stress_words")
+    if words is not None:
+        if not isinstance(words, dict) or not all(
+                isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
+            raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
+    for key, kind in _STRESS_SCALARS.items():
+        if key in raw_stress and type(raw_stress[key]) is not kind:
+            raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
+    for key, (low, high) in _STRESS_RANGES.items():
+        if key in raw_stress and (not low <= raw_stress[key] <= high or (key == "default_position" and raw_stress[key] == 0)):
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high} (0 is not a position)"
+                             if key == "default_position" else f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high}")
+    for key, choices in _STRESS_CHOICES.items():
+        if key in raw_stress and raw_stress[key] not in choices:
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is not one of {list(choices)}")
+    for key, (required, lists) in _NESTED_STRESS.items():
+        if key in raw_stress:
+            block = raw_stress[key]
+            if not isinstance(block, dict) or not block.get(required) or not set(block) <= set(lists):
+                raise ValueError(f"key {key!r}: an object with a non-empty {required!r} and the keys {list(lists)} only")
+            if not all(_strings(block[k]) for k in block):
+                raise ValueError(f"key {key!r}: each entry must be a list of strings")
+
+
+def build_stress_rules(raw_stress: dict) -> StressRules:
+    """The :class:`StressRules` of one ``stress`` block of a spec.
+
+    Raises:
+        ValueError: a value of the wrong type, range or shape (:func:`_check_stress_block`). A null
+            value of an optional key is an absent key.
     """
+    raw_stress = {k: v for k, v in raw_stress.items() if v is not None or k not in _STRESS_NULLABLE}
+    _check_stress_block(raw_stress)
+    raw_hiatus = raw_stress.get("closed_hiatus")
+    raw_final = raw_stress.get("final_diphthongs")
+    return StressRules(
+        default_position=int(raw_stress.get("default_position", -2)),
+        final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
+        penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
+        antepenult_stress_endings=tuple(
+            raw_stress.get("antepenult_stress_endings", ())),
+        unstressed_prefixes=tuple(
+            raw_stress.get("unstressed_prefixes", ())),
+        schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
+        marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
+        stress_mark=raw_stress.get("stress_mark", "ˈ"),
+        accent2_mark=raw_stress.get("accent2_mark", ""),
+        accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
+        diphthongs=tuple(raw_stress.get("diphthongs", ())),
+        ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
+                        if "ipa_diphthongs" in raw_stress else None),
+        marked_vowel_is_nucleus=bool(raw_stress.get("marked_vowel_is_nucleus", False)),
+        closed_hiatus=(ClosedHiatus(
+            pairs=tuple(raw_hiatus.get("pairs", ())),
+            onsets=tuple(raw_hiatus.get("onsets", ())),
+            codas=tuple(raw_hiatus.get("codas", ())),
+            atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
+            written_codas=tuple(raw_hiatus.get("written_codas", ())))
+            if raw_hiatus else None),
+        final_diphthongs=(FinalDiphthongs(
+            diphthongs=tuple(raw_final.get("diphthongs", ())),
+            finals=tuple(raw_final.get("finals", ())))
+            if raw_final else None),
+        hiatus_endings=tuple(raw_stress.get("hiatus_endings", ())),
+        tonic_after_diphthong=tuple(
+            raw_stress.get("tonic_after_diphthong", ())),
+        vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
+        quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
+        superheavy_final_attracts=bool(
+            raw_stress.get("superheavy_final_attracts", True)),
+        max_onset=int(raw_stress.get("max_onset", 1)),
+        max_onset_declared="max_onset" in raw_stress,
+        onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
+        constrain_mark_onsets=bool(
+            raw_stress.get("constrain_mark_onsets", True)),
+        cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
+        stress_words=tuple((raw_stress.get("stress_words") or {}).items()),
+        coda_liquid_capture=bool(
+            raw_stress.get("coda_liquid_capture", False)),
+        secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
+        compound_stress=str(raw_stress.get("compound_stress", "") or ""),
+        noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
+        noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
+        iambic_length=bool(raw_stress.get("iambic_length", False)),
+        written_split=tuple(raw_stress.get("written_split", ())),
+        written_join=tuple(raw_stress.get("written_join", ())),
+        syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
+        source=str(raw_stress.get("source", "rules")),
+        notes=raw_stress.get("notes", "") or "",
+    )
+
+
+def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
+    """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
     seen = set()
     while code and code in _specs and code not in seen:
         seen.add(code)
         spec = _specs[code]
         if not spec.clade:
             return code
-        code = spec.parent
+        code = spec.inherits
     return None
 
 
@@ -108,15 +240,8 @@ def _derive_family_path(parent_code: Optional[str]) -> Tuple[str, ...]:
 
 
 def _overlay_by_id(base_items: tuple, own_items: tuple) -> tuple:
-    """Merge two sequences of id-keyed objects (``.id`` attribute).
-
-    The base sequence's order and members are inherited in full; any own
-    item whose ``id`` matches a base item replaces it in-place (same
-    position), and any own item with a new ``id`` is appended. This avoids
-    both silently dropping the base's rules (a blind own-only read) and
-    silently duplicating a rule the leaf re-declares to override it (a
-    blind concatenation).
-    """
+    """*base_items* with each own item replacing the base item of its ``id`` in
+    place, and own items with a new ``id`` appended."""
     merged: List = list(base_items)
     index = {item.id: i for i, item in enumerate(merged)}
     for item in own_items:
@@ -127,22 +252,8 @@ def _overlay_by_id(base_items: tuple, own_items: tuple) -> tuple:
             merged.append(item)
     return tuple(merged)
 
-# ═══════════════════════════════════════════════════════════════════════════
-# Constants
-# ═══════════════════════════════════════════════════════════════════════════
 
 _DATA_DIR = Path(__file__).parent / "data"
-
-# Map JSON string keys → GraphemePosition enum values
-_POSITION_MAP: Dict[str, GraphemePosition] = {
-    pos.value: pos for pos in GraphemePosition
-}
-
-# Map JSON string keys → AncestorRole enum values
-_ROLE_MAP: Dict[str, AncestorRole] = {
-    role.value: role for role in AncestorRole
-}
-
 _index: Dict[str, Path] = {}
 _specs: Dict[str, LanguageSpec] = {}
 
@@ -153,18 +264,8 @@ def _index_files():
         _index[lang_code] = lang_file
 
 
-# ═══════════════════════════════════════════════════════════════════════════
-# Helpers
-# ═══════════════════════════════════════════════════════════════════════════
-
 def _parse_wikipedia(raw: object) -> Tuple[str, ...]:
-    """Normalise the JSON ``wikipedia`` field to a tuple of strings.
-
-    Accepts:
-    - ``None`` / missing → ``()``
-    - ``"https://…"`` (legacy single string) → ``("https://…",)``
-    - ``["https://…", …]`` (list) → tuple of those strings
-    """
+    """The ``wikipedia`` field, a string or a list, as a tuple."""
     if raw is None:
         return ()
     if isinstance(raw, str):
@@ -172,120 +273,83 @@ def _parse_wikipedia(raw: object) -> Tuple[str, ...]:
     return tuple(raw)
 
 
-# ═══════════════════════════════════════════════════════════════════════════
-# Public API
-# ═══════════════════════════════════════════════════════════════════════════
+def unknown_code_error(code: str) -> KeyError:
+    """The error for an unregistered *code*: at most 10 close codes, same language first."""
+    primary = code.split("-")[0].lower()
+    codes = sorted(_index)
+    same = sorted((c for c in codes if c.split("-")[0].lower() == primary),
+                  key=lambda c: c.count("-"))
+    close = (same + [c for c in difflib.get_close_matches(code, codes, n=10, cutoff=0.5)
+                     if c not in same])[:10]
+    hint = f" Close codes: {', '.join(close)}." if close else ""
+    return KeyError(f"unsupported language: {code!r} is not a registered code.{hint}"
+                    " List all codes with orthography2ipa.available_codes().")
+
 
 def load_json_spec(code: str) -> LanguageSpec:
-    """Load a single ``LanguageSpec`` from JSON, resolving inheritance.
+    """Load the spec of the file key *code*, resolving inheritance.
 
-    Parameters
-    ----------
-    code : str
-        BCP-47 or ISO 639 language code.
-
-    Returns
-    -------
-    LanguageSpec
-        Fully resolved, immutable language specification.
-
-    Raises
-    ------
-    KeyError
-        If the code is not found in any JSON file.
-    ValueError
-        If the JSON is malformed or contains invalid enum values.
+    Raises ``KeyError`` for an unknown key and ``ValueError`` for bad data.
     """
-    # retrieve from cache
     if code in _specs:
         return _specs[code]
 
-    # load json
     if code not in _index:
-        raise KeyError(f"unsupported language: '{code}.json' not found. Available: {set(_index.keys())}")
+        raise unknown_code_error(code)
     lang_file: Path = _index[code]
     with lang_file.open() as f:
         raw = json.load(f)
 
-    # Normalise the two accepted grapheme JSON shapes (plain list and the
-    # weighted-object ``{"ipa": [...], "weights": [...]}`` form) into one
-    # internal representation: plain IPA lists in ``raw["graphemes"]`` (so
-    # the base-merge below and every downstream consumer keep seeing plain
-    # ``list[str]``) plus a sparse own-only weights table. Weights are NOT
-    # inherited (FIELD_INHERITANCE) — they come from this spec's own file
-    # only — so a child pulling graphemes via ``graphemes_base`` keeps the
-    # parent's IPA lists but its own (absent) weights, i.e. rank ordering.
+    # Weights are not inherited: a child keeps the base IPA lists in rank order.
     own_graphemes_plain, own_grapheme_weights = split_weighted_graphemes(
         raw.get("graphemes", {}) or {}
     )
     raw["graphemes"] = own_graphemes_plain
 
-    # ensure all related languages also loaded
-    parent_lang = raw.get("parent")
-    # base_field_langs[field] = the code declared in the JSON's
-    # "{field}_base" key, driven by FIELD_INHERITANCE's BASE_MERGE fields
-    # rather than a hand-listed set of 3 — a new BASE_MERGE field picked up
-    # automatically here.
+    if "parent" in raw:
+        raise ValueError(f"{lang_file.name}: the key 'parent' is not a spec key; use 'inherits'")
+    parent_lang = raw.get("inherits")
     base_field_langs: Dict[str, Optional[str]] = {
         field: raw.get(f"{field}_base") for field in _BASE_MERGE_FIELDS
     }
-    # ``positional_graphemes`` refine the grapheme table they belong to: a
-    # positional entry keys the *same* grapheme, narrowing its reading by
-    # position (word-final ي as /iː/ rather than /j/). Inheriting a grapheme
-    # table without its positional refinements yields half a table — the
-    # graphemes read, but every position-conditioned reading silently
-    # reverts to the default. So when a spec declares no
-    # ``positional_graphemes_base`` of its own, it follows ``graphemes_base``.
-    # Phonological layers (``allophones_base``) are a different stratum and
-    # keep requiring their own explicit edge.
+    # Positional graphemes refine the grapheme table, so they follow
+    # ``graphemes_base`` by default. ``allophones_base`` has no default.
     if base_field_langs.get("positional_graphemes") is None:
         base_field_langs["positional_graphemes"] = base_field_langs.get("graphemes")
 
     ancestors = raw.get("ancestors", [])
     ancestor_langs = [ancestor["code"] for ancestor in ancestors]
-    # Base specs (graphemes_base etc.) MUST be loadable — they provide data.
-    # Ancestor-only references are best-effort (ancestors may be proto-languages
-    # that exist only as stubs or not at all).
+    # A base spec must load; an ancestor-only reference may be missing.
     _base_parents = {v for v in base_field_langs.values() if v}
 
     for parent in (parent_lang, *base_field_langs.values(), *ancestor_langs):
         if parent == code:
-            continue  # Skip self-reference cycles (parent == code); invalid per schema
+            continue
         if parent and parent not in _specs:
             try:
                 _specs[parent] = load_json_spec(parent)
             except (KeyError, ValueError) as e:
-                is_base_dep = parent in _base_parents
-                if is_base_dep:
-                    # Base dependency is required for data inheritance — clear it
+                if parent in _base_parents:
                     warnings.warn(f"Could not load base '{parent}' (requested by '{code}'): {e}")
                     for field, lang in list(base_field_langs.items()):
                         if lang == parent:
                             base_field_langs[field] = None
                             raw[f"{field}_base"] = None
                 elif parent == parent_lang:
-                    # Parent language is needed for ancestry but not data — tolerate
                     parent_lang = None
-                # else: ancestor-only reference — silently skip
 
-    # merge base_merge fields (graphemes, allophones, positional_graphemes)
     merged_base_fields: Dict[str, dict] = {}
     for field in _BASE_MERGE_FIELDS:
         own_value = raw.get(field, {}) or {}
         base_lang = base_field_langs.get(field)
         if base_lang and base_lang in _specs:
             merged_base_fields[field] = {
-                # a base spec may hold None for an optional dict field
-                # (word_exceptions) — treat that as empty, not an error
                 **(getattr(_specs[base_lang], field) or {}),
                 **own_value,
             }
         else:
             merged_base_fields[field] = own_value
-    # BASE_SCALAR fields follow the graphemes_base edge: a spec that does not
-    # state one takes the value of the spec whose grapheme table it pulls in.
-    # Resolution is transitive because the base spec was itself resolved when
-    # it was loaded (bar-AT → de-AT → de-DE).
+    # BASE_SCALAR fields follow graphemes_base, transitively.
     base_scalars: Dict[str, object] = {}
     _grapheme_base_lang = base_field_langs.get("graphemes")
     for field in _BASE_SCALAR_FIELDS:
@@ -298,9 +362,7 @@ def load_json_spec(code: str) -> LanguageSpec:
     allophones = merged_base_fields["allophones"]
     positional_graphemes = merged_base_fields["positional_graphemes"]
 
-    # Ending values are normalised on every match, so a malformed one
-    # would otherwise surface as a transcription-time error on whichever
-    # word happens to end that way. Fail at load, where the spec is.
+    # Fail at load, not on the first word that ends that way.
     for ending, value in (merged_base_fields["grammatical_endings"] or {}).items():
         try:
             normalize_ending_value(value)
@@ -308,17 +370,15 @@ def load_json_spec(code: str) -> LanguageSpec:
             raise ValueError(
                 f"'{code}': grammatical_endings[{ending!r}]: {e}") from e
 
-    # parse ancestors
     try:
         ancestors = tuple(Ancestor(code=ancestor["code"],
-                                   role=ancestor["role"],  # will auto cast to enum
+                                   role=ancestor["role"],
                                    weight=ancestor.get("weight", 0.0),
                                    notes=ancestor.get("notes", ""))
                           for ancestor in ancestors)
-    except Exception as e:
+    except (KeyError, TypeError, ValueError) as e:
         raise ValueError(f"Failed to load ancestors for '{code}'") from e
 
-    # Parse sandhi rules (OVERLAY_BY_ID — see _overlay_by_id / FIELD_INHERITANCE)
     own_sandhi_rules = ()
     raw_sandhi = raw.get("sandhi_rules", [])
     if raw_sandhi:
@@ -330,16 +390,17 @@ def load_json_spec(code: str) -> LanguageSpec:
                 right_context=sr["right_context"],
                 transform=sr.get("transform"),
                 right_transform=sr.get("right_transform"),
+                left_spelling=sr.get("left_spelling"),
+                right_spelling=sr.get("right_spelling"),
+                left_joined_spelling=sr.get("left_joined_spelling"),
+                right_joined_spelling=sr.get("right_joined_spelling"),
                 obligatory=sr.get("obligatory", True),
                 notes=sr.get("notes", ""),
             )
             for sr in raw_sandhi
         )
 
-    # Parse allophone rules (OVERLAY_BY_ID, like sandhi_rules — see
-    # AllophoneRule / FIELD_INHERITANCE). Each entry is a declarative
-    # phoneme→surface rewrite; unknown keys are ignored so the schema can
-    # grow without breaking older data.
+    # Unknown keys are ignored.
     own_allophone_rules: tuple = ()
     raw_allophone = raw.get("allophone_rules", [])
     if raw_allophone:
@@ -373,6 +434,7 @@ def load_json_spec(code: str) -> LanguageSpec:
                     ar.get("word_contains_grapheme_not", ())),
                 preceded_by_phoneme_2=tuple(ar.get("preceded_by_phoneme_2", ())),
                 followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
+                followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
                 preceded_by_surface_phoneme_2=tuple(
                     ar.get("preceded_by_surface_phoneme_2", ())),
                 requires_other_nucleus=ar.get("requires_other_nucleus"),
@@ -388,9 +450,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             for ar in raw_allophone
         )
 
-    # Resolve every OVERLAY_BY_ID field through the same structural base edge
-    # (graphemes_base, else ancestry parent), id-keyed so a child overrides a
-    # single inherited rule by id and appends new ones.
     _own_overlay = {
         "sandhi_rules": own_sandhi_rules,
         "allophone_rules": own_allophone_rules,
@@ -405,9 +464,15 @@ def load_json_spec(code: str) -> LanguageSpec:
                 _own_overlay[field],
             )
     sandhi_rules = _resolved_overlay["sandhi_rules"]
+    drop_sandhi = set(raw.get("drop_sandhi", ()))
+    if drop_sandhi:
+        unknown = drop_sandhi - {rule.id for rule in sandhi_rules}
+        if unknown:
+            raise ValueError(f"drop_sandhi of spec '{code}' names no inherited "
+                             f"sandhi rule: {sorted(unknown)}")
+        sandhi_rules = tuple(r for r in sandhi_rules if r.id not in drop_sandhi)
     allophone_rules = _resolved_overlay["allophone_rules"]
 
-    # Parse sources
     sources_raw = raw.get("sources", [])
     sources = tuple(
         LinguisticSource(
@@ -425,7 +490,6 @@ def load_json_spec(code: str) -> LanguageSpec:
         for s in sources_raw
     )
 
-    # Parse timespan
     timespan: Optional[TimeSpan] = None
     raw_timespan = raw.get("timespan")
     if raw_timespan and isinstance(raw_timespan, dict):
@@ -434,7 +498,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             end_year=int(raw_timespan["end_year"]) if raw_timespan.get("end_year") is not None else None,
         )
 
-    # Parse the representative point for where the language is spoken
     location: Optional[Location] = None
     raw_loc = raw.get("location")
     if raw_loc and isinstance(raw_loc, dict):
@@ -445,7 +508,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             notes=raw_loc.get("notes", "") or "",
         )
 
-    # Parse the official orthography standard, when the language has one
     orthography_standard: Optional[OrthographyStandard] = None
     raw_ortho = raw.get("orthography_standard")
     if raw_ortho and isinstance(raw_ortho, dict):
@@ -457,13 +519,7 @@ def load_json_spec(code: str) -> LanguageSpec:
             notes=raw_ortho.get("notes", "") or "",
         )
 
-    # Parse the measured valid-ceilings, keyed by the gold dataset each was
-    # folded against — a fold is defined relative to one gold's notation
-    # conventions, so the measurement is scoped to (language, dataset), never
-    # to the language alone (issue #1350). The pre-#1350 shape was a single
-    # {per, folded, citation} object hung directly off the language; that
-    # shape spread one gold's measurement across every row of the language
-    # and is rejected here rather than silently reinterpreted.
+    # A fold is measured against one gold, so ceilings are keyed by dataset.
     valid_ceiling: Optional[Dict[str, ValidCeiling]] = None
     raw_ceiling = raw.get("valid_ceiling")
     if raw_ceiling:
@@ -487,9 +543,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             for dataset_name, raw_c in raw_ceiling.items()
         }
 
-    # Parse the machine-readable audit conclusions, keyed by gold dataset —
-    # mirrors valid_ceiling's shape exactly (issue #1369): a row's audit
-    # verdict is only ever meaningful against the gold it was reached about.
     audit: Optional[Dict[str, AuditRecord]] = None
     raw_audit = raw.get("audit")
     if raw_audit:
@@ -506,17 +559,10 @@ def load_json_spec(code: str) -> LanguageSpec:
             for dataset_name, raw_a in raw_audit.items()
         }
 
-    # Parse stress rules (InheritanceMode.BASE_BLOCK). A spec's own ``stress``
-    # block wins whole. A spec that declares none takes the resolved block of
-    # its ``graphemes_base``, else of the nearest data ancestor on ``parent``
-    # when that ancestor is the same language: the child's ``iso639_3`` is
-    # unset or equal to the ancestor's. Stress placement and the accent marks
-    # that override it belong to one language and its orthography, so a
-    # variety with no code of its own (``el-CY`` under ``el``) shares them,
-    # while a language with its own code that keeps ``parent`` for its
-    # genealogy (a creole such as Angolar ``aoa`` under ``pt-PT``, A Fala
-    # ``fax`` under ``gl-ES``) declares its own block or has none. A spec that
-    # states ``"stress": false`` takes no block at all.
+    # Stress (BASE_BLOCK): the own block wins whole. Else the block of
+    # graphemes_base, else of the nearest data ancestor when the child's
+    # iso639_3 is unset or the same (el-CY under el, not aoa under pt-PT).
+    # ``"stress": false`` takes no block.
     stress: Optional[StressRules] = None
     raw_tone = raw.get("tone_rules")
     tone_rules = None
@@ -534,53 +580,7 @@ def load_json_spec(code: str) -> LanguageSpec:
 
     raw_stress = raw.get("stress")
     if raw_stress and isinstance(raw_stress, dict):
-        raw_hiatus = raw_stress.get("closed_hiatus")
-        raw_final = raw_stress.get("final_diphthongs")
-        stress = StressRules(
-            default_position=int(raw_stress.get("default_position", -2)),
-            final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
-            penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
-            antepenult_stress_endings=tuple(
-                raw_stress.get("antepenult_stress_endings", ())),
-            unstressed_prefixes=tuple(
-                raw_stress.get("unstressed_prefixes", ())),
-            schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
-            marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
-            stress_mark=raw_stress.get("stress_mark", "ˈ"),
-            accent2_mark=raw_stress.get("accent2_mark", ""),
-            accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
-            diphthongs=tuple(raw_stress.get("diphthongs", ())),
-            ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
-                            if "ipa_diphthongs" in raw_stress else None),
-            closed_hiatus=(ClosedHiatus(
-                pairs=tuple(raw_hiatus.get("pairs", ())),
-                onsets=tuple(raw_hiatus.get("onsets", ())),
-                codas=tuple(raw_hiatus.get("codas", ())))
-                if raw_hiatus else None),
-            final_diphthongs=(FinalDiphthongs(
-                diphthongs=tuple(raw_final.get("diphthongs", ())),
-                finals=tuple(raw_final.get("finals", ())))
-                if raw_final else None),
-            tonic_after_diphthong=tuple(
-                raw_stress.get("tonic_after_diphthong", ())),
-            vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
-            quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
-            superheavy_final_attracts=bool(
-                raw_stress.get("superheavy_final_attracts", True)),
-            max_onset=int(raw_stress.get("max_onset", 1)),
-            max_onset_declared="max_onset" in raw_stress,
-            onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
-            constrain_mark_onsets=bool(
-                raw_stress.get("constrain_mark_onsets", True)),
-            cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
-            coda_liquid_capture=bool(
-                raw_stress.get("coda_liquid_capture", False)),
-            secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
-            compound_stress=str(raw_stress.get("compound_stress", "") or ""),
-            iambic_length=bool(raw_stress.get("iambic_length", False)),
-            source=str(raw_stress.get("source", "rules")),
-            notes=raw_stress.get("notes", "") or "",
-        )
+        stress = build_stress_rules(raw_stress)
     elif raw_stress is not False:
         stress_base = base_field_langs.get("graphemes")
         if not stress_base:
@@ -591,10 +591,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         if stress_base and stress_base in _specs:
             stress = _specs[stress_base].stress
 
-    # Derive the classification path from the ancestry chain. The chain is
-    # walked through ``parent``; a spec that declares its genetic parent only
-    # in ``ancestors`` (PARENT role) is classified through that instead, so a
-    # spec never has to be re-parented just to be classifiable.
+    # With no ``inherits``, the PARENT-role ancestor classifies the spec.
     classification_parent = parent_lang
     if not classification_parent:
         for ancestor in ancestors:
@@ -607,9 +604,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         except (KeyError, ValueError):
             classification_parent = None
     family_path = _derive_family_path(classification_parent)
-    # An explicit ``family`` string wins over the derived path: it is the
-    # escape hatch for groupings that are not genetic clades (creoles,
-    # constructed languages, isolates, unclassified languages).
+    # An explicit ``family`` names a grouping that is not a clade.
     family = raw.get("family") or " > ".join(family_path)
 
     spec = LanguageSpec(
@@ -623,8 +618,8 @@ def load_json_spec(code: str) -> LanguageSpec:
         phonemes=tuple(raw.get("phonemes") or ()),
         orthography_kind=OrthographyKind(raw.get("orthography_kind") or "native"),
         allophones=allophones,
-        positional_graphemes=positional_graphemes or {},  # will auto cast to enum
-        parent=parent_lang,
+        positional_graphemes=positional_graphemes or {},
+        inherits=parent_lang,
         ancestors=ancestors,
         notes=raw.get("notes", ""),
         quality=raw.get("quality", QualityTier.RESEARCH),
@@ -648,6 +643,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         codas=tuple(raw.get("codas") or ()),
         inherent_vowel_final=raw.get("inherent_vowel_final"),
         virama_final_vowel=raw.get("virama_final_vowel"),
+        consonant_marks=tuple(raw.get("consonant_marks", ()) or ()),
         collapse_geminates=bool(raw.get("collapse_geminates", False)),
         doubled_letters_geminate=bool(
             raw.get("doubled_letters_geminate", True)),
@@ -656,8 +652,6 @@ def load_json_spec(code: str) -> LanguageSpec:
             base_scalars.get("word_internal_apostrophe", False)),
         apostrophe_elision=bool(base_scalars.get("apostrophe_elision", False)),
         iso639_3=raw.get("iso639_3"),
-        glottolog_code=raw.get("glottolog_code"),
-        wikidata_qid=raw.get("wikidata_qid"),
         phoible_id=raw.get("phoible_id"),
         wals_code=raw.get("wals_code"),
         sandhi_rules=sandhi_rules,
@@ -682,24 +676,16 @@ def load_json_spec(code: str) -> LanguageSpec:
     )
 
     _specs[code] = spec
-
     return spec
 
 
 def load_all_json_specs() -> Dict[str, LanguageSpec]:
-    """Load all LanguageSpecs from the data directory.
-
-    Returns
-    -------
-    Dict[str, LanguageSpec]
-        Mapping of language codes to their specs.
-    """
+    """Load every spec in the data directory; a bad file only warns."""
     for code in _index:
         if code not in _specs:
             try:
                 _specs[code] = load_json_spec(code)
             except (KeyError, ValueError) as e:
-                # Log but don't crash — allows partial loading
                 warnings.warn(f"Failed to load '{code}': {e}")
     return _specs
 

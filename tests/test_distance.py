@@ -11,19 +11,17 @@ Validates:
 - Full distance: combined phonological + ancestry
 - Pairwise distance matrices
 """
-import math
 
+import linguatag
 import pytest
 
 import orthography2ipa
 from orthography2ipa.distance import (
-    feature_vector,
     segment_distance,
     inventory_distance,
     grapheme_divergence,
     allophone_overlap,
     phonological_distance,
-    ancestry_similarity,
     full_distance,
     pairwise_distances,
     phoneme_coverage,
@@ -83,45 +81,6 @@ def ja():
     # Arabic (Semitic) shares no ancestry with Romance languages and has a
     # distinct phoneme inventory.
     return orthography2ipa.get("arb")
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Feature vectors
-# ═══════════════════════════════════════════════════════════════════════════
-
-class TestFeatureVector:
-    """Tests for feature_vector()."""
-
-    def test_returns_tuple(self):
-        vec = feature_vector("p")
-        assert isinstance(vec, tuple)
-
-    def test_dimensionality(self):
-        """Feature vectors should have NUM_FEATURES features."""
-        vec = feature_vector("p")
-        assert len(vec) == 23
-
-    def test_values_in_range(self):
-        """All features should be 0.0, 0.5, or 1.0."""
-        for segment in ["p", "a", "t", "s", "n", "ʃ", "ŋ"]:
-            vec = feature_vector(segment)
-            for v in vec:
-                assert v in (0.0, 0.5, 1.0), f"Unexpected value {v} for {segment}"
-
-    def test_deterministic(self):
-        """Same segment → same vector every time."""
-        v1 = feature_vector("p")
-        v2 = feature_vector("p")
-        assert v1 == v2
-
-    def test_different_segments_differ(self):
-        """p and a should have different feature vectors."""
-        assert feature_vector("p") != feature_vector("a")
-
-    def test_unknown_segment_returns_neutral(self):
-        """Unknown segments should get the neutral vector (all 0.5)."""
-        vec = feature_vector("§")
-        assert all(v == 0.5 for v in vec)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -440,15 +399,15 @@ class TestPhonologyIsNotOrthography:
 # Ancestry similarity
 # ═══════════════════════════════════════════════════════════════════════════
 class TestAncestrySimilarity:
-    """Tests for ancestry_similarity()."""
+    """Tests for linguatag.ancestry_similarity() on the spec ancestry data."""
 
     def test_self_similarity_high(self, es):
-        sim = ancestry_similarity(es, es)
+        sim = linguatag.ancestry_similarity(es.code, es.code, temporal_decay=False)
         assert sim >= 0.5
 
     def test_related_languages_high(self, es, pt):
         """Spanish and Portuguese share Latin ancestry → high similarity."""
-        sim = ancestry_similarity(es, pt)
+        sim = linguatag.ancestry_similarity(es.code, pt.code, temporal_decay=False)
         assert sim > 0.2
 
     def test_unrelated_languages_zero(self, es, ja):
@@ -458,26 +417,26 @@ class TestAncestrySimilarity:
         ancestry_similarity is small but non-zero. The assertion checks that
         the value is well below what genuinely related languages score.
         """
-        sim = ancestry_similarity(es, ja)
+        sim = linguatag.ancestry_similarity(es.code, ja.code, temporal_decay=False)
         assert sim < 0.2
 
     def test_symmetry(self, es, pt):
-        sim_ab = ancestry_similarity(es, pt)
-        sim_ba = ancestry_similarity(pt, es)
+        sim_ab = linguatag.ancestry_similarity(es.code, pt.code, temporal_decay=False)
+        sim_ba = linguatag.ancestry_similarity(pt.code, es.code, temporal_decay=False)
         assert sim_ab == pytest.approx(sim_ba, abs=1e-10)
 
     def test_range(self, es, fr):
-        sim = ancestry_similarity(es, fr)
+        sim = linguatag.ancestry_similarity(es.code, fr.code, temporal_decay=False)
         assert 0.0 <= sim <= 1.0
 
     def test_dialect_very_similar(self, pt, pt_br):
         """pt-BR is a child of pt → very high ancestry similarity."""
-        sim = ancestry_similarity(pt, pt_br)
+        sim = linguatag.ancestry_similarity(pt.code, pt_br.code, temporal_decay=False)
         assert sim > 0.4
 
     def test_different_family_low(self, en, ja):
         """Romance (Occitan) vs Semitic (Arabic) → zero shared ancestry."""
-        sim = ancestry_similarity(en, ja)
+        sim = linguatag.ancestry_similarity(en.code, ja.code, temporal_decay=False)
         assert sim < 0.1
 
     # The weights below are the ``ancestors`` entries of it-IT.json,
@@ -490,16 +449,10 @@ class TestAncestrySimilarity:
     # reach and gem (the best shared direct ancestor) is the connection.
 
     def test_full_depth_connects_through_la(self, it, fr):
-        assert ancestry_similarity(it, fr) == pytest.approx(0.85 * 0.82 * 0.72 * 0.80)
+        assert linguatag.ancestry_similarity(it.code, fr.code, temporal_decay=False) == pytest.approx(0.85 * 0.82 * 0.72 * 0.80)
 
     def test_max_depth_zero_stops_at_direct_ancestors(self, it, fr):
-        assert ancestry_similarity(it, fr, max_depth=0) == pytest.approx(0.05 * 0.18)
-
-    def test_max_depth_zero_with_temporal_decay(self, it, fr):
-        """gem ends in 200; it-IT and fr-FR start in 1300; the half-life is 1000."""
-        decay = math.exp(-(1300 - 200) / 1000)
-        sim = ancestry_similarity(it, fr, max_depth=0, temporal_decay=True)
-        assert sim == pytest.approx(0.05 * decay * 0.18 * decay)
+        assert linguatag.ancestry_similarity(it.code, fr.code, max_depth=0, temporal_decay=False) == pytest.approx(0.05 * 0.18)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

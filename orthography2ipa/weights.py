@@ -1,61 +1,16 @@
 """Per-spec candidate weights → probabilistic beam costs.
 
-This module is the single, shared home for two concerns that would
-otherwise be duplicated between :mod:`orthography2ipa.phonetok` (the
-standalone tokenizer beam) and :mod:`orthography2ipa.g2p` (the full
-engine's positional beam):
+The shared home of two concerns for :mod:`orthography2ipa.phonetok` and
+:mod:`orthography2ipa.g2p`: :func:`normalize_grapheme_value` collapses the plain
+list and the weighted-object forms of a grapheme value into
+``(ipa_list, weights_or_None)``, and :func:`candidate_base_costs` derives the
+additive beam cost. Without weights the cost is the rank (0.0, 1.0, …). With
+weights it is ``-log(p)``, where ``p`` is the weight over the entry's sum.
 
-1. **Normalisation** of the two accepted JSON shapes for a grapheme's
-   value into one internal representation (:func:`normalize_grapheme_value`
-   / :func:`split_weighted_graphemes`).
-2. **Cost derivation** for beam branches (:func:`candidate_base_costs`):
-   the mapping from a candidate's rank/weight to the additive beam cost
-   used by ``_expand_beam``.
-
-The two JSON shapes
-───────────────────
-A grapheme's value in a language spec may be either
-
-* the **plain list** form (today's shape)::
-
-      "c": ["k", "s"]
-
-* the **weighted object** form::
-
-      "c": {"ipa": ["k", "s"], "weights": [0.9, 0.1]}
-
-:func:`normalize_grapheme_value` collapses both to
-``(ipa_list, weights_or_None)``. The plain list yields
-``weights=None``, which :func:`candidate_base_costs` renders as the
-*uniform-descending rank* cost (candidate[0] → 0.0, candidate[1] → 1.0,
-…) — i.e. byte-identical to the behaviour that predates weights. No
-existing spec (all plain lists) changes any score.
-
-Cost ↔ weight
-─────────────
-When weights are present, a candidate's beam cost is ``-log(p)`` where
-``p`` is that candidate's weight normalised over the entry's weight sum
-(the weights become a probability distribution). Lower weight → higher
-cost → later in the beam. Because cost is additive over a word's
-graphemes, ``-log`` makes a path's total cost the negative log of the
-product of its candidate probabilities — a proper (unnormalised)
-sequence log-probability, which is what turns the rank-sum beam into a
-probabilistic lattice.
-
-Malformed weights (documented rule)
-───────────────────────────────────
-Weights are validated *defensively*; any of the following makes the
-whole entry fall back to plain rank behaviour (with a warning), so a bad
-weight can never crash transcription or silently drop a candidate:
-
-* ``weights`` length ≠ ``ipa`` length,
-* any weight is negative or non-numeric,
-* the weight sum is ``0`` (no usable distribution).
-
-A single **zero** weight (with a positive sum elsewhere) is *kept*: its
-probability is floored to :data:`WEIGHT_FLOOR` so its cost is large but
-finite — the candidate is strongly disfavoured yet still reachable,
-never dropped from the beam.
+A malformed entry (length mismatch, a negative or non-numeric weight, a zero
+sum) falls back to rank costs with a warning. A single zero weight is floored
+to :data:`WEIGHT_FLOOR`, so its candidate stays reachable. See
+``docs/engine/lattice.md``.
 """
 from __future__ import annotations
 
@@ -150,23 +105,11 @@ def candidate_base_costs(
 ) -> List[float]:
     """Return the additive beam cost for each candidate in *ipa*.
 
-    With ``weights is None`` (or malformed weights) the result is the
-    *rank* cost ``[0.0, 1.0, 2.0, …]`` — byte-identical to the behaviour
-    that predates candidate weights, so plain-list specs never change.
-
-    With valid weights the result is ``[-log(p_i), …]`` where ``p_i`` is
-    candidate *i*'s weight normalised over the weight sum, with a
-    :data:`WEIGHT_FLOOR` applied so a zero weight stays finite.
-
-    Parameters
-    ----------
-    ipa
-        The candidate IPA strings, in declared order.
-    weights
-        Optional per-candidate weights (candidate frequencies). ``None``
-        for plain-list graphemes.
-    grapheme
-        Only used to make a malformed-weights warning actionable.
+    Without weights, or with malformed weights, the cost is the rank ``[0.0, 1.0, 2.0, …]``,
+    so plain-list specs never change. With valid weights it is ``[-log(p_i), …]``, where
+    ``p_i`` is the weight of candidate *i* over the weight sum, floored by
+    :data:`WEIGHT_FLOOR` so that a zero weight stays finite. *grapheme* only makes a
+    malformed-weights warning actionable.
     """
     n = len(ipa)
     if not _valid_weights(weights, n):
