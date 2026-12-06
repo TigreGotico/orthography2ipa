@@ -37,6 +37,8 @@ coronal, distributed, labial, high, low, back, round, tense, long,
 click, nasal_vowel
 ```
 
+`orthography2ipa.feats.FEATURE_NAMES` holds these names as a tuple, in vector order.
+
 A feature is boolean where it is defined. `None` marks a feature that is not defined for a phone. The features fall in groups:
 
 | Group | Features |
