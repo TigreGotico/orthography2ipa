@@ -14,7 +14,8 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "README.md", *sorted((ROOT / "docs" / "guide").glob("*.md")),
-         *sorted((ROOT / "docs" / "engine").glob("*.md"))]
+         *sorted((ROOT / "docs" / "engine").glob("*.md")),
+         *(ROOT / "docs" / "ir" / name for name in ("embed.md", "fragments.md", "compatibility.md"))]
 BLOCK = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
 
 

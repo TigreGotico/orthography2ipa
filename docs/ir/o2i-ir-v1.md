@@ -10,6 +10,29 @@ see: docs/engine/ir.md, docs/contributing/behaviour_is_data.md, docs/guide/revis
 
 This page is the format reference of the IR. [ir.md](../engine/ir.md) explains the design with a worked example.
 
+Other pages and other repositories cite the sections in this table. A section keeps its number and its anchor.
+
+| Section | Topic | Cited as |
+| :--- | :--- | :--- |
+| 2.2 | The fields of the IR document | `#22-top-level` |
+| 3.1 | The order of the stages and the host hooks | `#31-stage-order-and-host-hooks` |
+| 3.2.1 | The respell part of a fragment and its stage | `#321-respell-s2b` |
+| 3.5 | Overrides, grammatical endings and the fragment parts | `#35-overrides-and-grammatical-endings-s3-s8b` |
+| 3.5.1 | The contact part of a fragment | `#351-contact` |
+| 3.5.2 | The stress part of a fragment | `#352-stress` |
+| 3.7.5 | The host syllabifier | `#375-host-syllabifier` |
+| 3.7.6 | The syllable part of a fragment | `#376-fragment-syllable-tables` |
+| 3.8.1 | The stress decision | `#381-the-decision` |
+| 3.10 | Sandhi and dialect profiles | `#310-sandhi-s11-and-dialect-profiles-s13` |
+| 3.10.1 | The sandhi rules | `#3101-sandhi` |
+| 3.10.2 | Dialect profiles | `#3102-dialect-profiles` |
+| 3.13 | Literal constants | `#313-literal-constants` |
+| 5.1 | The grammar of the pattern subset | `#51-grammar` |
+| 7.2 | Fields added since tag 7.30.0 | `#72-test-every-field-added-since-tag-7300` |
+| 8.1 | IR versions, semantics versions and the revision | `#81-versions-and-the-revision` |
+| 8.2 | Compiling older spec data | `#82-compiling-older-spec-data` |
+| 8.4 | The conformance vectors | `#84-conformance-vectors` |
+
 ## 1. Scope and principles
 
 The IR is a JSON document that holds everything one language needs to turn text into IPA. The Python compiler makes it from a resolved `LanguageSpec`. The compiler reads the spec, its inheritance chain and the engine's phonetic knowledge, and writes plain tables, attribute bits, predicate expressions and ordered rule lists. Nothing in the IR is implied.
@@ -484,6 +507,23 @@ interpret(ir, text, hooks):
   S13 dialect program on the joined string (compile option)          3.10.2
   S14 remove the space after U+203F, then NFC by table                 3.12
 ```
+
+```mermaid
+flowchart LR
+    subgraph text["Text"]
+        S1["S1 prepare<br/>3.2"] --> S2["S2 group words<br/>3.11"]
+    end
+    subgraph word["Each word"]
+        S2b["S2b respell<br/>3.2.1"] --> S3["S3 override<br/>3.5"] --> S4["S4 tokenise<br/>3.3"] --> S5["S5 syllables and stress index<br/>3.7, 3.8"] --> S6["S6 positional readings<br/>3.4"] --> S7["S7 allophony<br/>3.6"] --> S8["S8 beam<br/>3.3"] --> S8b["S8b grammatical endings<br/>3.5"] --> S9["S9 word finalisation<br/>3.8, 3.9, 3.12"]
+    end
+    subgraph sentence["Sentence"]
+        S10["S10 compound stress<br/>3.11"] --> S11["S11 sandhi<br/>3.10"] --> S12["S12 join<br/>3.12"] --> S13["S13 dialect program<br/>3.10.2"] --> S14["S14 clean-up<br/>3.12"]
+    end
+    S2 --> S2b
+    S9 --> S10
+```
+
+A forced word goes from S2 to S9. A word that S3 resolves goes from S3 to S9.
 
 The steps S9e and S9f do not run for a forced word, for a cliticless word, or when `apply_stress` is false. S7 does not run when `apply_allophony` is false. S11 does not run the spec's rules when `apply_sandhi` is false, and it still runs the rules of a plugin fragment. These three G2P options and `expand_allophones` are compile options: they change the IR, and so the revision. `on_unmapped` is host behaviour: the reference interpreter reports dropped characters (9.3), and the Python wrapper warns, logs or raises as `g2p.py` does.
 
@@ -2001,4 +2041,4 @@ The estimate for the Lua interpreter is about 3,300 lines for the core stages an
 **11.8 Size.** The target size of the Lua interpreter is about 3,300 lines plus about 150 lines of dialect primitives. `interpreter.lua` is above the target. The two output-changing cuts of section 10 are measured later as ruled changes.
 
 ---
-[← Public API stability](../reference/api_stability.md) · [Home](../index.md) · [Conformance vectors →](vectors.md)
+[← The o2i IR](index.md) · [Home](../index.md) · [Embed an IR in a host →](embed.md)

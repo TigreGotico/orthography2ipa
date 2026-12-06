@@ -5,10 +5,10 @@ covers: where the IR conformance vector files are, the fields of each record, th
 source: `scripts/gen_ir_vectors.py`, `tests/test_ir_conformance.py`, `scripts/ir_lua_conformance.lua`
 generated: no
 verify: `python -I scripts/gen_ir_vectors.py --check`
-see: `docs/ir/o2i-ir-v1.md`, `docs/guide/run_ir_in_lua.md`, `docs/guide/loom_export.md`
+see: `docs/ir/o2i-ir-v1.md`, `docs/ir/embed.md`, `docs/guide/run_ir_in_lua.md`, `docs/guide/loom_export.md`
 -->
 
-A conformance vector file holds one IR and the expected output of that IR for a list of inputs. The Python interpreter writes the expected output. An interpreter in another language passes when it gives that output for every record. [o2i-ir-v1.md](o2i-ir-v1.md#84-conformance-vectors) states the rules for the corpus and the targeted cases. This page states the file format.
+A conformance vector file holds one IR and the expected output of that IR for a list of inputs. The Python interpreter writes the expected output. An interpreter in another language passes when it gives that output for every record. [o2i-ir-v1.md](o2i-ir-v1.md#84-conformance-vectors) states the rules for the corpus and the targeted cases. This page states the file format. [embed.md](embed.md) says how to use the files as the acceptance test of an interpreter in another language.
 
 ## Where the files are
 
@@ -74,14 +74,14 @@ The first command runs the Python interpreter and the Lua interpreter. The secon
 ## Regenerate and check
 
 ```bash
-python -I scripts/gen_ir_vectors.py
+python -I scripts/gen_ir_vectors.py --write
 python -I scripts/gen_ir_vectors.py --check
-python -I scripts/gen_ir_vectors.py --lang de-DE
+python -I scripts/gen_ir_vectors.py --write --lang de-DE
 ```
 
-The first command writes every file. `--check` compiles and transcribes in memory, compares the result with the files on disk, prints `STALE <file>` for each difference, and exits with code 1 when one exists. `--lang` writes the file of one stem and keeps the targeted cases that `features.json` names.
+The first command writes every file. `--check` compiles and transcribes in memory, compares the result with the files on disk, prints `STALE <file>` for each difference, and exits with code 1 when one exists. Each command first prints the counts of specs, files and cases. `--lang` writes the file of one stem and keeps the targeted cases that `features.json` names.
 
 `features.json` maps the name of each IR feature to the file and the 0-based index, among the records after the `ir` line, of the first record that needs it.
 
 ---
-[← o2i IR v1](o2i-ir-v1.md) · [Home](../index.md) · [Host hooks of the IR →](host-hooks.md)
+[← o2i-IR compatibility](compatibility.md) · [Home](../index.md) · [Host hooks of the IR →](host-hooks.md)
