@@ -47,7 +47,7 @@ LAYOUT = O(
                seams=O(suffixes=L(O(pattern=PAT, cut=I)), stems=L(S), next=SSET, closed_next=O(letters=SSET, vowels=SSET)),
                foreign=O(pattern=PAT, nuclei=L(S), finals=L(("pair", S, L(S)))), hiatus_endings=L(S)),
     stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S),
-             default=I, cliticless=SSET, compound_last=I, mark_diphthongs=L(S),
+             default=I, cliticless=SSET, words=L(("pair", S, I)), compound_last=I, mark_diphthongs=L(S),
              tonic_after_diphthong=L(S), stand_in=S, apply=I, contact_units=L(S),
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
              mark_onsets=O(max=I, velar=S, table=L(L(S))),
