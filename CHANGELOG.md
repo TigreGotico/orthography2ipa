@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.1a3](https://github.com/TigreGotico/orthography2ipa/tree/8.1.1a3) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a2...8.1.1a3)
+
+**Merged pull requests:**
+
+- docs\(uk\): record the citation status of 41 rules from the saved sources [\#3115](https://github.com/TigreGotico/orthography2ipa/pull/3115) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.1.1a2](https://github.com/TigreGotico/orthography2ipa/tree/8.1.1a2) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a1...8.1.1a2)
@@ -364,10 +372,6 @@
 ## [7.144.11a3](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.144.11a2...7.144.11a3)
-
-**Merged pull requests:**
-
-- refactor\(registry\): resolve tags with linguatag only, drop langcodes [\#2969](https://github.com/TigreGotico/orthography2ipa/pull/2969) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.11a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a2) (2026-12-03)
 
