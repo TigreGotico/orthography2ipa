@@ -80,4 +80,7 @@ jobs:
         working-directory: consumer
         run: |
           ../.venv/bin/python -I -c "import orthography2ipa; print(orthography2ipa.__file__)"
-          ../.venv/bin/python -m pytest tests
+          # arbtok's tests/test_ipa_golden.py pins the IPA of one released
+          # engine, so a cited reading change in this repo is red there by
+          # design. arbtok's own CI runs that file against each release.
+          ../.venv/bin/python -m pytest tests --ignore=tests/test_ipa_golden.py
