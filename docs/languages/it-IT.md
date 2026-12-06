@@ -140,9 +140,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82276 | 0.0354 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82276 | 0.0348 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2289 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0950 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0948 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -252,7 +252,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (81): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲozi], ⟨dialisi⟩ [diˈalizi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], and 51 more in the spec file.
+Whole-word exceptions (84): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cartagena⟩ [kartaˈdʒɛna], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲozi], ⟨dialisi⟩ [diˈalizi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], and 54 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
