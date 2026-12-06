@@ -1,5 +1,9 @@
 # Changelog
 
+## [9.0.3a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.3a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.2a2...9.0.3a1)
+
 ## [9.0.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.0.2a2) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.2a1...9.0.2a2)
@@ -316,10 +320,6 @@
 ## [7.147.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.1a2...7.147.2a1)
-
-**Merged pull requests:**
-
-- fix\(it\): cited stress classes and proparoxytone words [\#3014](https://github.com/TigreGotico/orthography2ipa/pull/3014) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.147.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.147.1a2) (2026-12-04)
 

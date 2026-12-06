@@ -614,7 +614,7 @@
       "transform": null,
       "right_transform": "",
       "obligatory": true,
-      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched. UNSOURCED: no consulted source states this elision for Gulf Arabic. Holes (1990) and Qafisheh (1977) have no open copy, and Qafisheh (1970: 20-21) gives only the base form 'al- and i after a consonant (#2803)."
+      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched. SUPPORTED: Qafisheh (1970), Basic Gulf Arabic, Unit 2 §VI.2, p. 22: 'If the article prefix 'al- is preceded by a vowel, 'al- is reduced to l- or an assimilated consonant only'; p. 23 haaδi l-mudiira; drill fii l-madrasa."
     }
   ],
   "audit": {
