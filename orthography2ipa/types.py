@@ -439,6 +439,12 @@ class GraphemePosition(str, Enum):
     E.g., Spanish ⟨b⟩ → [β] intervocalically (lenition);
     Portuguese ⟨s⟩ → [z] between vowels; American English ⟨t⟩ → [ɾ]."""
 
+    STEM_INITIAL = "stem_initial"
+    """The first letter of the slot is the first letter of the second part of a
+    compound or prefixed word, as the spec's ``composition`` table finds it. It
+    ranks before ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
+    E.g., Italian ⟨s⟩ → [s] in *girasole*, against [z] in *casa*."""
+
     INTERVOCALIC_CROSS_WORD = "intervocalic_cross_word"
     """Between vowels across a word boundary (V#_V or V_#V).
     E.g., French liaison ⟨s⟩ → [z] before vowel-initial word;
@@ -888,6 +894,8 @@ class AllophoneRule:
     mutates_neighbor_side: Optional[str] = None
     # last, so that a positional argument keeps the field it had before
     followed_by_phoneme_3: Tuple[str, ...] = ()
+    stem_initial: Optional[bool] = None
+    stem_final: Optional[bool] = None
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -1169,6 +1177,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     # block of its own takes its graphemes_base's block, else its parent's
     # when the parent is the same language (same or no iso639_3).
     "stress": InheritanceMode.BASE_BLOCK,
+    "composition": InheritanceMode.BASE_BLOCK,
     "word_exceptions": InheritanceMode.BASE_MERGE,
     # Suffix morphology is shared by a dialect that shares its graphemes —
     # en-US palatalizes ⟨-tion⟩ exactly as en-GB does — so a child opts in
@@ -1820,6 +1829,15 @@ class LanguageSpec:
     unless it states ``"stress": false`` (see :attr:`InheritanceMode.BASE_BLOCK`);
     consumed by
     :func:`orthography2ipa.stress.detect_stress`."""
+
+    composition: Optional[Mapping[str, Any]] = None
+    """The morpheme-boundary table: ``first`` rows (``element``, optional
+    ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
+    The IR route reads it: it lets the position ``stem_initial`` and the rule
+    conditions ``stem_initial`` and ``stem_final`` see a compound or prefix
+    boundary. A spec with no block of its own takes the block of its
+    ``graphemes_base``, else of the same-language ``inherits`` spec
+    (:attr:`InheritanceMode.BASE_BLOCK`)."""
 
     grapheme_weights: Optional[GraphemeWeights] = None
     """Optional per-candidate weights for :attr:`graphemes`.

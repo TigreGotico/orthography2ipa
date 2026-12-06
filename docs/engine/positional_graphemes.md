@@ -49,6 +49,7 @@ These positions describe the word edges and the neighbours:
 |---|---|---|
 | `word_initial` | first grapheme of the word | Spanish ⟨r⟩ is the trill [r] |
 | `word_final` | last grapheme of the word | Spanish ⟨d⟩ is [ð] |
+| `stem_initial` | first letter of the slot starts the second part of a compound or prefixed word, as the `composition` table finds it. It ranks before `intervocalic`, and the IR route (`G2P`) only emits it | Italian ⟨s⟩ is [s] in *girasole*, against [z] in *casa* |
 | `intervocalic` | between two vowel graphemes of one word | Spanish ⟨b d g⟩ lenite to [β ð ɣ] |
 | `before_vowel`, `after_vowel` | next to any vowel grapheme | Brazilian ⟨l⟩ stays [l] before a vowel |
 | `before_consonant`, `after_consonant` | next to any consonant grapheme | Brazilian ⟨l⟩ is [w] before a consonant |

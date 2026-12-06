@@ -118,6 +118,7 @@ class _Ctx:
     aperture: Optional[List[Optional[bool]]] = None
     cands: Optional[List[List[Tuple[str, int]]]] = None
     source: str = ""
+    bounds: FrozenSet[int] = frozenset()
 
 
 class Interpreter:
@@ -193,6 +194,8 @@ class Interpreter:
         self._marked = (frozenset(self.stress["marked"])
                         if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
+        self._composition = ir.get("composition")
+        self._bounds_cache: Dict[str, FrozenSet[int]] = {}
         self._allo = ir.get("allophony")
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
         self._mark_atoms = tuple(ir["atoms"]["mark"])
@@ -788,6 +791,44 @@ class Interpreter:
         return elided and any(self._is_cliticless(host, elided=False)
                               for _, host in self._elided_hosts(word))
 
+    # ─── composition (3.4.1) ─────────────────────────────────────────
+    def _boundaries(self, text: str) -> FrozenSet[int]:
+        """The offsets of *text* where a second part of a compound or prefixed word starts."""
+        if self._composition is None:
+            return frozenset()
+        hit = self._bounds_cache.get(text)
+        if hit is None:
+            if len(self._bounds_cache) >= 65536:
+                self._bounds_cache.clear()
+            word = "".join(m if len(m := self._lower.get(c, c)) == 1 else c for c in text)
+            found, at = [], 0
+            while (at := self._composition_step(word, at)) is not None:
+                found.append(at)
+            hit = self._bounds_cache[text] = frozenset(found)
+        return hit
+
+    def _composition_step(self, word: str, at: int) -> Optional[int]:
+        """The end of the longest first element at *at* whose continuation qualifies, or ``None``."""
+        second = self._composition["second"]
+        for row in self._composition["first"]:
+            element = row["element"]
+            if not word.startswith(element, at):
+                continue
+            end = at + len(element)
+            if end == len(word):
+                continue
+            onset = row.get("onset")
+            if onset and not any(word.startswith(o, end) for o in onset):
+                continue
+            stems = row.get("stems")
+            if stems:
+                ok = any(word.startswith(t, end) for t in stems)
+            else:
+                ok = any(word.startswith(t, end) for t in second) or self._composition_step(word, end) is not None
+            if ok:
+                return end
+        return None
+
     # ─── predicates (primitive 5) ────────────────────────────────────
     def _eval(self, p: list, ctx: _Ctx, i: int) -> bool:
         op = p[0]
@@ -810,6 +851,9 @@ class Interpreter:
         if op == "entry_in":
             j = i + p[1]
             return 0 <= j < n and self.entries[ctx.entries[j]]["key"] in p[2]
+        if op == "boundary":
+            j = i + p[1]
+            return 0 <= j < n and ctx.tokens[j].position in ctx.bounds
         if op == "syll":
             return self._syll(p[1], ctx, i)
         if op == "syllpos":
@@ -918,12 +962,14 @@ class Interpreter:
 
     # ─── S7: allophony ───────────────────────────────────────────────
     def _rescore_pass(self, runs: List[Tuple[int, int]], tokens: List[Token], entries: List[int],
-                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary) -> List[list]:
+                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary,
+                      bounds: FrozenSet[int]) -> List[list]:
         out = list(cands)
         for start, end in runs:
             ctx = _Ctx(entries[start:end], tokens[start:end],
                        syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
-                       cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]))
+                       cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]),
+                       bounds=bounds)
             for local in range(end - start):
                 new = self._rescore_slot(ctx, local)
                 if new is not None:
@@ -1162,6 +1208,7 @@ class Interpreter:
         tokens = self.tokenize(word)
         g_tokens = [t for t in tokens if t.kind == WORD]
         entries = [t.entry for t in g_tokens]
+        bounds = self._boundaries(word)
         syll_idx = None
         stressed: Optional[int] = None
         secondary: FrozenSet[int] = frozenset()
@@ -1195,7 +1242,7 @@ class Interpreter:
         for start, end in runs:
             ctx = _Ctx(entries[start:end], g_tokens[start:end],
                        syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
-                       aperture[start:end] if aperture is not None else None)
+                       aperture[start:end] if aperture is not None else None, bounds=bounds)
             for local in range(end - start):
                 cands[start + local] = self._branches(ctx, local, g_tokens[start + local])
         if self.hooks.rescore is not None and g_tokens:
@@ -1203,7 +1250,7 @@ class Interpreter:
                      for slot in self.hooks.rescore(word, g_tokens, cands, syll_idx, stressed)]
         if self._allo and allophony:
             for _ in range(self._allo["passes"]):
-                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary)
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
         return g_tokens, cands
 
     def lattice(self, word: str) -> List[Tuple[Token, List[Tuple[str, int]]]]:

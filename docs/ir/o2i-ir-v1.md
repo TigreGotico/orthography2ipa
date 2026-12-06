@@ -60,6 +60,7 @@ The canonical document has these top-level fields. `layout.LAYOUT` (`orthography
 | `syllable` | Splitter data (3.7). Present when the spec has stress rules or an aperture position. |
 | `stress` | Decision and mark placement data (3.8). Absent when the spec has no stress rules. |
 | `atoms` | The mark-placement atoms and `_AFFRICATES` (3.6.3, 3.7.3). |
+| `composition` | The morpheme-boundary table (3.4.1). Present when a positional entry or an allophone rule reads a boundary. |
 | `allophony` | The allophone rules, their atoms and pass count (3.6). |
 | `sandhi` | Cross-word rules (3.10.1). |
 | `dialect` | The dialect program (3.10.2). |
@@ -100,6 +101,12 @@ word.silent_stress_marks: sset
 word.virama_final: s
 beam: object
 beam.tilde: s
+composition: object
+composition.first: list of object
+composition.first[].element: s
+composition.first[].stems: list of s
+composition.first[].onset: list of s
+composition.second: list of s
 allophone_map: list of pair of s and list of s
 syllable: object
 syllable.diphthongs: list of s
@@ -426,6 +433,7 @@ A predicate is a JSON array tree. The interpreter evaluates it over a slot conte
 | `["syllpos", k, pos]` | Slot i+k exists and its position is `pos`, one of `onset`, `nucleus` and `coda`. A slot whose entry has bit `vowel` is the nucleus. Else, skip the later slots whose entry has bit `spells_nothing`: when the next slot after them has bit `vowel`, the slot is an onset, and else it is a coda. |
 | `["reading_vowel", k]` | Slot i+k exists and the first reading of its token has a char with bit `ipa_vowel`. The reading includes an inherent vowel (3.3.2). An abugida spec lowers "after a consonant letter that carries its inherent vowel" to this node. |
 | `["top_nucleus", scope]` | With scope `other`, some slot other than i, and with scope `later`, some slot after i, has a top candidate that holds a nucleus segment. Primitive 11 splits the candidate with no atoms. A segment is a nucleus when its first char has bit `nucleus_base` (the first char of its NFD form is in `IPA_VOWEL_SYMBOLS`) or one of its chars has bit `syllabic` (it is in `SYLLABIC_MARKS`), as `_is_nucleus_segment` does. |
+| `["boundary", k]` | Slot i+k exists and its first letter is at an offset of the boundary set of the word (3.4.1). With no `composition` table the set is empty. |
 | `["word_final"]` | Slot i is the last slot, or the top candidate of every later slot is the empty string or absent. A context with no candidate lists (S6) has no top candidates, so there the node holds only on the last slot. |
 | `["word_in", set]` | The word, lowercased with `char_maps.plain_lower`, is in a sorted set of strings. |
 | `["word_has_entry", set]` | Some slot of the word has an entry in the set. |
@@ -650,7 +658,7 @@ positional(slot i):
   return build(flat cands, entry costs)
 ```
 
-Lowering of the 40 emitted positions, in emission order:
+Lowering of the 41 emitted positions, in emission order:
 
 | Position | Predicate |
 |---|---|
@@ -660,6 +668,7 @@ Lowering of the 40 emitted positions, in emission order:
 | `before_palatal` | `["ebit",1,palatal]` |
 | `word_initial` | `["not",["exists",-1]]` |
 | `word_final` (first rule) | `["not",["exists",1]]`, and for a spec with `preposed_vowels` `["and",["not",["exists",1]],["not",["and",["ebit",-1,preposed],["not",["reading_vowel",-1]]]]]`. A slot after a silent preposed vowel token is an onset, so a coda reading does not reach it. |
+| `stem_initial` | `["boundary",0]` |
 | `intervocalic` | `["and",["ebit",-1,vowel],["ebit",1,vowel]]` |
 | `nucleus_stressed_open` etc. (4) | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],["syll","idx_eq_stressed"\|...]]` |
 | `open_syllable` / `closed_syllable` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"]]` |
@@ -676,6 +685,20 @@ Lowering of the 40 emitted positions, in emission order:
 The five positions the rules-engine function never emits (`intervocalic_cross_word`, `onset`, `coda`, `consonantal`, `vocalic`) are inert: the compiler writes no rule for them, and lists them in `debug.inert_positions`. This is ruled change 9.4.
 
 The stress context of S5 comes before this stage. The interpreter runs the decision list of 3.8 on the written syllables: one syllable gives index 0, a cliticless word gives the no-stress sentinel, and `secondary_stress_positions` gives the secondary set. When `stress.alternating` is 1 (spec `secondary_stress = "alternating"`, semantics version `secondary`), the set holds `stressed % 2, stressed % 2 + 2, …` below `stressed - 1`, and it is empty for a word of fewer than 3 syllables or with no stress.
+
+#### 3.4.1 Composition boundaries
+
+The `composition` table lets a rule see the start of the second part of a compound or of a prefixed word. It is data: `first` rows (`element`, optional `stems`, optional `onset`) and a `second` list of stems. The compiler writes the rows longest element first, and writes the table only when a positional entry or an allophone rule reads a boundary. A boundary is an offset of the lowercased word (`char_maps.plain_lower`, one letter per letter) where a second part starts. The interpreter finds the boundary set of a word once, before S6, with these steps:
+
+1. Set `k` to 0 and the boundary set to empty.
+2. Take the first row, in table order, whose `element` the word has at offset `k`, and whose end `e = k + len(element)` is before the end of the word.
+3. When the row has `onset`, the word at `e` must start with a string of `onset`.
+4. When the row has `stems`, the word at `e` must start with one of them. Else the word at `e` must start with a string of `second`, or step 2 must find a row at `e` (chaining: `dermato|mio|sarcoma`). A row with `stems` does not chain.
+5. When a row qualifies, add `e` to the set, set `k` to `e` and go to step 2. When no row qualifies, stop.
+
+A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads. A grapheme that covers the boundary, such as a digraph, is neither.
+
+Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
 ### 3.5 Overrides and grammatical endings (S3, S8b)
 
@@ -1737,6 +1760,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `tone_rules` (`tones`, `classes`, `marks`, `table`, `dead_codas`, `no_mark`), `tone_marks_syllable_final` | tone table and bits |
 | `stress: false` | compiler emits no `stress` object |
 | `audit`, `valid_ceiling` | metadata: inert |
+| `composition`, position `stem_initial`, rule conditions `stem_initial` and `stem_final` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
 
 Result: one field in the diff did not fit the first draft of the primitive set. `word_contains_grapheme` is a substring test over the word, and no predicate over slots expresses it, because the data uses substrings that are not entries (pt-PT ⟨oicamente⟩, `ie` ⟨arch⟩). IR v1 adds primitive 12 for it. Every other field lowers to the primitives of 2.3. Four fields needed a mechanism the 7.30.0 engine did not have, and v1 carries each as a primitive: the tokenizer branches for preposed vowels and consonant nuclei, the tone stage and the neighbour mutation. The test shows that new fields mostly need only a compiler change, and that a field which reads a new kind of fact (here, the spelling as a string) still needs a new primitive.
 
@@ -1897,6 +1921,17 @@ These names keep their meaning, because outside code depends on them:
 | `allophony.segment_ipa` | IPA utility; stays in Python, and interpreter primitive 11 implements the same rule |
 
 Every method of `G2P` runs the IR; `G2P` has no other runtime. A spec that the compiler refuses raises `IRUnsupportedFeature`, and no shipped spec is refused. Spec loading, the registry and the inventory stay compile-time Python. The lattice and candidate views are Python host reads of the interpreter's slots; the IR holds nothing for them, and the Lua interpreter does not offer them.
+
+### 8.6 Spec versions
+
+The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` is the IR as it stood before any minor. A new minor only adds: a primitive, a predicate node, a table or a field. An IR that uses no name of a later minor runs on an older interpreter unchanged, and the IR and the `spec_revision` of such a spec do not change. An IR that uses a name of a later minor is refused by an older interpreter with the error of 8.3. A change that is not additive needs a new `ir_version` (8.1).
+
+`layout.SPEC_VERSION` holds the version of the interpreters, and `interpreter.lua` holds the same constant. `layout.INTRODUCED` maps a manifest name to the minor that introduced it, and a name that is not in the table is minor 0. `layout.min_spec_version(ir)` returns `1.<largest minor among the names of the manifest of ir>`. It adds no key to the IR and changes no revision. A loom bundle records the version of its interpreter and the minimum version of each language (see [loom_export.md](../guide/loom_export.md)). Each change that adds a name raises the minor by one and adds one row to this table.
+
+| Version | Adds | Manifest names |
+|---|---|---|
+| 1.0 | The IR of 8.1 to 8.5 | all names of `layout.SEMANTICS` before 1.1 |
+| 1.1 | The table `composition`, the predicate node `boundary`, the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` (3.4.1) | `composition`, `node.boundary` |
 
 ## 9. Semantic changes from the rules engine
 
