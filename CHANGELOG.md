@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.0a2](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a2) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.0a1...8.1.0a2)
+
+**Merged pull requests:**
+
+- docs\(hi\): record the citation status of 138 rules from the saved sources [\#3107](https://github.com/TigreGotico/orthography2ipa/pull/3107) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.0.0a1...8.1.0a1)
@@ -328,7 +336,6 @@
 **Merged pull requests:**
 
 - refactor\(registry\): resolve tags with linguatag only, drop langcodes [\#2969](https://github.com/TigreGotico/orthography2ipa/pull/2969) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ar\): read a bare yāʾ or wāw after a vowelled glide as a long vowel [\#2948](https://github.com/TigreGotico/orthography2ipa/pull/2948) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.11a2](https://github.com/TigreGotico/orthography2ipa/tree/7.144.11a2) (2026-12-03)
 
@@ -349,7 +356,6 @@
 **Merged pull requests:**
 
 - docs: cite verified sources in ru and be rule notes [\#2956](https://github.com/TigreGotico/orthography2ipa/pull/2956) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: source notes for Recife final raising, Lisbon stressed e and pt-CV coda sibilants [\#2954](https://github.com/TigreGotico/orthography2ipa/pull/2954) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.144.10a1](https://github.com/TigreGotico/orthography2ipa/tree/7.144.10a1) (2026-12-02)
 
