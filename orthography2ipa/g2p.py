@@ -57,11 +57,7 @@ from orthography2ipa.registry import _get_declared_plugins, get, resolve
 from orthography2ipa.sentence import (
     Position,
     SentenceLattice,
-    SentenceRescorer,
-    SentenceRescorerArg,
     WordSlot,
-    apply_sentence_rescorers,
-    normalize_sentence_rescorers,
     span_position,
 )
 from orthography2ipa.stress import plugin_syllables
@@ -213,8 +209,7 @@ _STAGE_FIELDS = {
 _STAGE_FIELDS_TEXT = ", ".join(f"{field} for {stage!r}" for stage, field in _STAGE_FIELDS.items())
 
 
-def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer,
-                  sentence_rescorer) -> Tuple[str, ...]:
+def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer) -> Tuple[str, ...]:
     """The plugin stages that *pipeline*'s fields take over.
 
     Raises :class:`ValueError` when a caller also passes the old argument for a
@@ -224,13 +219,12 @@ def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer,
         ("normalize", pipeline.expand is not None or pipeline.mark is not None,
          "normalizer=", normalizer is not None),
         ("rescore", bool(pipeline.rescore), "rescorer=", rescorer is not None),
-        ("sandhi", pipeline.sandhi is not None, "sentence_rescorer=",
-         sentence_rescorer is not None),
+        ("sandhi", pipeline.sandhi is not None, "", False),
     )
     for stage, field_set, old, old_set in pairs:
         if field_set and (old_set or named.get(stage)):
             raise ValueError(
-                f"{old} and plugins={{{stage!r}: ...}} cannot run with "
+                f"{old + ' and ' if old else ''}plugins={{{stage!r}: ...}} cannot run with "
                 f"{_STAGE_FIELDS[stage]}: pass the field")
     return tuple(stage for stage, field_set, *_ in pairs if field_set)
 
@@ -257,7 +251,7 @@ class G2P:
 
     ``lang`` resolves like :func:`orthography2ipa.get`. The keyword options are
     documented in ``docs/guide/getting_started.md`` (Engine options). ``normalizer``,
-    ``rescorer``, ``sentence_rescorer`` and ``plugins`` are deprecated in favour of
+    ``rescorer`` and ``plugins`` are deprecated in favour of
     ``Pipeline`` fields, and an old argument for a stage whose ``Pipeline`` field
     is also set raises :class:`ValueError`.
     """
@@ -277,13 +271,11 @@ class G2P:
         pipeline: Optional[Pipeline] = None,
         on_unmapped: str = "warn",
         rescorer: RescorerArg = None,
-        sentence_rescorer: SentenceRescorerArg = None,
         allow_undeclared_phonemes: bool = False,
         expose_ambiguous_endings: bool = True,
     ) -> None:
         for name, value, stage in (("normalizer", normalizer, "normalize"),
-                                   ("rescorer", rescorer, "rescore"),
-                                   ("sentence_rescorer", sentence_rescorer, "sandhi")):
+                                   ("rescorer", rescorer, "rescore")):
             if value is not None:
                 _warn_deprecated(f"G2P({name}=...)", _STAGE_FIELDS[stage])
         if plugins is not None:
@@ -292,7 +284,7 @@ class G2P:
         self.pipeline: Pipeline = pipeline or Pipeline()
         named = _as_names(plugins or {})
         field_stages = _field_stages(
-            self.pipeline, named, normalizer, rescorer, sentence_rescorer)
+            self.pipeline, named, normalizer, rescorer)
         #: Whether a list-valued ``grammatical_endings`` entry adds its
         #: lower-ranked readings to the beam. 1-best is unaffected.
         self.expose_ambiguous_endings = expose_ambiguous_endings
@@ -339,13 +331,8 @@ class G2P:
         self.on_unmapped = on_unmapped
         self._warned_unmapped: Set[Tuple[str, str]] = set()
         self._warned_graphemes: Set[str] = set()
-        # Sentence-scope (cross-word) rescorers are caller-supplied only; an
-        # empty tuple means the sentence seam never runs.
-        self._sentence_rescorers: Tuple[SentenceRescorer, ...] = (
-            normalize_sentence_rescorers(sentence_rescorer))
         self._lattice_cache: Dict[Tuple[str, bool], Tuple[List[Token], List[SegmentSlot]]] = {}
         self._caller_spec = spec is not None
-        self._ir_width = 1
 
     @cached_property
     def _interpreter(self):
@@ -379,7 +366,7 @@ class G2P:
             rescore=self._ir_rescore if self._host_rescorers else None,
             syllables=(lambda word: plugin_syllables(word, self.lang, self.pipeline.syllabifier))
             if self.pipeline.syllabifier is not None else None,
-            sandhi=self._ir_sandhi if self._sandhi_plugins or self._sentence_rescorers else None)
+            sandhi=self._ir_sandhi if self._sandhi_plugins else None)
         return it if hooks == ir_kinds.Hooks() else it.with_hooks(hooks)
 
     @staticmethod
@@ -420,12 +407,7 @@ class G2P:
 
     def _ir_sandhi(self, ipa_words: List[str], surfaces: List[str],
                    pausal: List[bool]) -> List[str]:
-        """The sentence rescorers, then the sandhi plugins."""
-        if self._sentence_rescorers:
-            words = [ir_kinds._Word(s, pausal=p) for s, p in zip(surfaces, pausal)]
-            transcribed = [WordTranscription(word=s, ipa=ipa) for s, ipa in zip(surfaces, ipa_words)]
-            lattice = self._build_sentence_lattice(words, transcribed, self._ir_width)
-            ipa_words = apply_sentence_rescorers(lattice, self._sentence_rescorers)
+        """The sandhi plugins, in order."""
         for plugin in self._sandhi_plugins:
             rewritten = plugin.apply(list(ipa_words), surfaces, pausal, self.lang)
             if len(rewritten) != len(ipa_words):
@@ -451,7 +433,6 @@ class G2P:
 
     def _transcribe_ir(self, it, text: str, width: int) -> TranscriptionResult:
         lexicon = self._ir_lexicon()
-        self._ir_width = width
         result = it.transcribe_runs(self._ir_runs(text), width=width, lexicon=lexicon)
         words = tuple(self._ir_word(it, wr, width, lexicon) for wr in result.words)
         return TranscriptionResult(ipa=result.ipa, words=words, lang=self.lang)
@@ -540,7 +521,7 @@ class G2P:
     ) -> SentenceLattice:
         """The whole utterance as an ordered :class:`~orthography2ipa.sentence.SentenceLattice`.
 
-        It applies no sentence rescorer and no sandhi: its ``ipa`` is the
+        It applies no sandhi: its ``ipa`` is the
         per-word reading after stress.
         """
         width = self._width(search, beam_width)

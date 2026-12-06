@@ -2,8 +2,7 @@
 
 The engine (:class:`G2P`, :func:`transcribe`) turns text into IPA by resolving the
 declarative :class:`LanguageSpec` of a language through a per-word candidate lattice
-that a :class:`LatticeRescorer` may re-rank, and a cross-word
-:class:`SentenceRescorer` may rewrite. :func:`get` and :func:`resolve` look up a spec by
+that a :class:`LatticeRescorer` may re-rank. :func:`get` and :func:`resolve` look up a spec by
 code. A lexicon overlay, dialect transforms and the distance metrics sit alongside the
 engine as optional tools.
 
@@ -69,8 +68,6 @@ from orthography2ipa.sentence import (
     WordContext,
     Position,
     SentenceLattice,
-    SentenceRescoreContext,
-    SentenceRescorer,
     WordSlot,
 )
 from orthography2ipa.allophony import (
@@ -226,8 +223,6 @@ __all__ = [
     "Position",
     "WordSlot",
     "SentenceLattice",
-    "SentenceRescorer",
-    "SentenceRescoreContext",
     "segment_distance",
     "inventory_distance",
     "grapheme_divergence",

@@ -479,7 +479,6 @@ interpret(ir, text, hooks):
         f stress: weight branch or decision list, then mark placement  3.8
   S10 compound stress                                                  3.11
   S11 sandhi rules                                                     3.10
-  H6  host: sentence rescorers
   H7  host: Pipeline.sandhi or declared sandhi plugins
   S12 join non-empty words with U+0020                                 3.12
   S13 dialect program on the joined string (compile option)          3.10.2
@@ -1674,22 +1673,21 @@ Each row says how IR v1 carries a behaviour or field. "IR" means a table or rule
 | 46 | `normalizer`, normalize plugins | `g2p.py` | Host H3 |
 | 47 | Pipeline expand, mark | `pipeline.py` | Host H1, H2 |
 | 48 | Pipeline rescore, declared rescorers | `g2p.py` | Host H5 |
-| 49 | Sentence rescorers | `g2p.py` | Host H6 |
-| 50 | Pipeline sandhi | `g2p.py` | Host H7 |
-| 51 | `<phoneme>` markup | `markup.py` | Host H0 |
-| 52 | Sandhi contexts and templates | `sandhi.py` | IR: patterns |
-| 53 | Beam: empty slots, nasal pre-pass, final sort | `g2p.py`, `phonetok.py` | IR |
-| 54 | Costs and floor | `weights.py` | Compile: integers (9.7) |
-| 55 | Confidence | `phonetok.py` | Host |
-| 56 | Unknown chars and digits in a word | `g2p.py`, `stress.py` | Change 9.2 |
-| 57 | Character name and category tests | `vowels.py`, `phonetok.py` | Compile: bits |
-| 58 | Distinctive features | `feats.py` | Compile |
-| 59 | Spec inheritance | `json_loader.py`, `FIELD_INHERITANCE` | Compile |
-| 60 | Token positions | `phonetok.py` | IR: offsets (9.8) |
-| 61 | `sentence_lattice`, `features` outputs | `g2p.py` | Host: Python over the reference interpreter's paths |
-| 62 | Metadata fields (17) and `tone_inventory` | audit key scan | Inert: no effect on output |
+| 49 | Pipeline sandhi | `g2p.py` | Host H7 |
+| 50 | `<phoneme>` markup | `markup.py` | Host H0 |
+| 51 | Sandhi contexts and templates | `sandhi.py` | IR: patterns |
+| 52 | Beam: empty slots, nasal pre-pass, final sort | `g2p.py`, `phonetok.py` | IR |
+| 53 | Costs and floor | `weights.py` | Compile: integers (9.7) |
+| 54 | Confidence | `phonetok.py` | Host |
+| 55 | Unknown chars and digits in a word | `g2p.py`, `stress.py` | Change 9.2 |
+| 56 | Character name and category tests | `vowels.py`, `phonetok.py` | Compile: bits |
+| 57 | Distinctive features | `feats.py` | Compile |
+| 58 | Spec inheritance | `json_loader.py`, `FIELD_INHERITANCE` | Compile |
+| 59 | Token positions | `phonetok.py` | IR: offsets (9.8) |
+| 60 | `sentence_lattice`, `features` outputs | `g2p.py` | Host: Python over the reference interpreter's paths |
+| 61 | Metadata fields (17) and `tone_inventory` | audit key scan | Inert: no effect on output |
 
-Counts: 62 rows. IR 41, compile 8, host 10, inert 2, ruled change 1 (row 56). Rows 27, 54 and 60 also carry a ruled change of section 9.
+Counts: 61 rows. IR 41, compile 8, host 9, inert 2, ruled change 1 (row 55). Rows 27, 53 and 59 also carry a ruled change of section 9.
 
 ## 7. Growth without interpreter changes
 

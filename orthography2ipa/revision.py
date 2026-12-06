@@ -50,7 +50,6 @@ ENGINE_MODULES: Tuple[str, ...] = (
     "ir",
     "json_loader",
     "lexicon",
-    "lm",
     "markup",
     "phonemes",
     "phonetok",

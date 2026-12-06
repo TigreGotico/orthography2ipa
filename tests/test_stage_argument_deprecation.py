@@ -14,7 +14,6 @@ from orthography2ipa import G2P, Pipeline
 from orthography2ipa.plugins import SandhiPlugin
 from orthography2ipa.rescorer import LatticeRescorer
 from orthography2ipa.rescorer_plugin import RescorerPlugin
-from orthography2ipa.sentence import SentenceRescorer
 
 VERSION = Path(orthography2ipa.__file__).parent / "version.py"
 
@@ -22,11 +21,6 @@ VERSION = Path(orthography2ipa.__file__).parent / "version.py"
 class KeepSlot(LatticeRescorer):
     def rescore(self, slot, context):
         return slot.candidates
-
-
-class KeepWord(SentenceRescorer):
-    def rescore(self, word, context):
-        return context.this_word_ipa
 
 
 class KeepWords(SandhiPlugin):
@@ -53,7 +47,6 @@ def removal_version() -> str:
 OLD_ARGUMENTS = [
     ("normalizer", lambda text: text, "Pipeline(expand=...) or Pipeline(mark=...)"),
     ("rescorer", KeepSlot(), "Pipeline(rescore=...)"),
-    ("sentence_rescorer", KeepWord(), "Pipeline(sandhi=...)"),
     ("plugins", {"sandhi": "not-installed"},
      "Pipeline(expand=...) or Pipeline(mark=...) for 'normalize', "
      "Pipeline(rescore=...) for 'rescore', Pipeline(sandhi=...) for 'sandhi'"),
@@ -84,6 +77,6 @@ def test_no_warning_when_the_old_arguments_are_unset():
     with warnings.catch_warnings():
         warnings.simplefilter("error", DeprecationWarning)
         G2P("pt-PT")
-        G2P("pt-PT", normalizer=None, rescorer=None, sentence_rescorer=None, plugins=None)
+        G2P("pt-PT", normalizer=None, rescorer=None, plugins=None)
         G2P("pt-PT", pipeline=Pipeline(expand=lambda text: text, mark=lambda text: text,
                                        rescore=(KeepSlot(),), sandhi=KeepWords()))
