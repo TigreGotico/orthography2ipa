@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.0.4a2](https://github.com/TigreGotico/orthography2ipa/tree/9.0.4a2) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.4a1...9.0.4a2)
+
+**Merged pull requests:**
+
+- ci: the downstream job skips arbtok's pinned IPA golden [\#3157](https://github.com/TigreGotico/orthography2ipa/pull/3157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.0.4a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.4a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.3a1...9.0.4a1)
