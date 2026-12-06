@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.2.0a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a4...8.2.0a1)
+
+**Merged pull requests:**
+
+- feat\(feats\): FEATURE\_NAMES, the names of the feature vector in order [\#3130](https://github.com/TigreGotico/orthography2ipa/pull/3130) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.1.1a4](https://github.com/TigreGotico/orthography2ipa/tree/8.1.1a4) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a3...8.1.1a4)
@@ -332,10 +340,6 @@
 ## [7.145.1a3](https://github.com/TigreGotico/orthography2ipa/tree/7.145.1a3) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.145.1a2...7.145.1a3)
-
-**Merged pull requests:**
-
-- docs: lect choice and fallback, Lua IR walk-through, CLI syllables [\#2977](https://github.com/TigreGotico/orthography2ipa/pull/2977) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.145.1a2](https://github.com/TigreGotico/orthography2ipa/tree/7.145.1a2) (2026-12-04)
 
