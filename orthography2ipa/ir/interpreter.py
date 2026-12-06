@@ -203,6 +203,7 @@ class Interpreter:
         self.hooks = Hooks()
         if self.stress:
             self._cliticless = frozenset(self.stress["cliticless"])
+            self._stress_words = dict(self.stress.get("words", ()))
             self._noncohering = self.stress.get("noncohering")
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
@@ -1623,6 +1624,9 @@ class Interpreter:
         if n <= 1:
             return 0
         st = self.stress
+        n_from_end = self._stress_words.get(self.nfc(self.lower(word)), 0)
+        if 0 < n_from_end <= n:
+            return n - n_from_end
         if st["marked"]:
             marked = set(st["marked"])
             for idx, syllable in enumerate(sylls):
