@@ -426,6 +426,16 @@
       "url": "https://en.wikipedia.org/wiki/German_orthography",
       "pages": null,
       "notes": "Cited for the orthographic vowel-length cues: single vs. doubled consonant after a vowel letter, Dehnungs-h, doubled vowel letters (aa/ee/oo), and the <ie> digraph for long /iː/."
+    },
+    {
+      "id": "duden_aussprachewb2023",
+      "author": "Kleiner, Stefan & Knöbl, Ralf (eds.), with the Dudenredaktion",
+      "year": 2023,
+      "title": "Duden, Das Aussprachewörterbuch, 8th ed. (Duden Band 6), Leseprobe",
+      "publisher": "Dudenverlag, Berlin",
+      "url": null,
+      "pages": "p. 19",
+      "notes": "READ (saved Leseprobe, p. 19 read from a 200 dpi page render). § 2.d.3: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə].»"
     }
   ],
   "wikipedia": [
@@ -667,7 +677,10 @@
       "grapheme": [
         "g"
       ],
-      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html)."
+      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html). Source check: Duden Aussprachewörterbuch (8th ed. 2023), p. 19, § 2.d.3, read from a 200 dpi page render: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə]». The passage is a remark on which inflected forms the dictionary lists, with Pfennig as the one example; it is not a statement of the rule for all words in -ig. DWDS König gives «ˈkøːnɪç».",
+      "source_id": "duden_aussprachewb2023",
+      "locator": "p. 19, § 2.d.3",
+      "citation_status": "partial"
     },
     {
       "id": "DE_OPEN_SYLLABLE_A",
