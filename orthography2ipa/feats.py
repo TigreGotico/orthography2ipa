@@ -11,7 +11,13 @@ from typing import Dict, List, Optional, Union
 
 import numpy as np
 
-NUM_FEATURES = 23
+FEATURE_NAMES = (
+    "syllabic", "sonorant", "consonantal", "continuant", "delayed_release", "lateral",
+    "nasal", "strident", "voice", "spread_glottis", "constricted_glottis", "anterior",
+    "coronal", "distributed", "labial", "high", "low", "back", "round", "tense", "long",
+    "click", "nasal_vowel",
+)
+NUM_FEATURES = len(FEATURE_NAMES)
 
 # ---------------------------------------------------------------------------
 # phone_features:
