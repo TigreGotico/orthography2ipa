@@ -86,6 +86,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.superheavy_final_attracts": {"context": {"quantity_sensitive": True}},
     "StressRules.max_onset": {"context": {"quantity_sensitive": True}},
     "StressRules.accent2_final_letters": {"context": {"accent2_mark": "ˋ"}},
+    "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
 }
 

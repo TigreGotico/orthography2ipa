@@ -476,7 +476,7 @@
       "publisher": "International Journal of Speech Technology 7(4)",
       "url": null,
       "pages": "319-333",
-      "notes": "Narasimhan, B., Sproat, R. & Kiraz, G. (2004). Schwa-Deletion in Hindi Text-to-Speech Synthesis. International Journal of Speech Technology 7(4), pp. 319-333. UNSOURCED: no copy read.",
+      "notes": "Narasimhan, B., Sproat, R. & Kiraz, G. (2004). Schwa-Deletion in Hindi Text-to-Speech Synthesis. International Journal of Speech Technology 7(4), pp. 319-333. Read from the saved copy: §2 p. 324 (word-final deletion), §3.3 p. 326 (word-internal rule 2), p. 322 (report of Bhaskararao and Mathew 1992).",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Schwa_deletion_in_Indo-Aryan_languages"
     },
     {
@@ -486,8 +486,8 @@
       "title": "Schwa Deletion and Vowel Nasalization in Hindi by Linear and Non-Linear Routes: A Reassessment",
       "publisher": "Paper presented at the South Asian Languages Analysis Roundtable (8th), Urbana, IL, May 29-31, 1986; ERIC ED283389",
       "url": "https://eric.ed.gov/?id=ED283389",
-      "pages": "2",
-      "notes": "p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]: the rule applies to native and non-native vocabulary; native words always delete the schwa, and loan words do not delete it in derived forms for all speakers in all styles. The saved copy is a faint dot-matrix scan."
+      "pages": "2, 10",
+      "notes": "p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]: the rule applies to native and non-native vocabulary; native words always delete the schwa, and loan words do not delete it in derived forms for all speakers in all styles. The saved copy is a faint dot-matrix scan. p. 10 states that the same speaker deletes the schwa after a cluster depending on sociolinguistic variables."
     },
     {
       "id": "unicode16_ch12",
@@ -565,7 +565,9 @@
       "surface": "b",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion. Hindi does not pronounce the inherent vowel of a word-final consonant letter: राम is [ɾaːm], not *[ɾaːmə] (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 101; Wikipedia, 'Schwa deletion in Indo-Aryan languages'). Applies after a cluster too (शब्द [ʃəbd̪]), so it is ordered BEFORE the HI_SCHWA_KEEP_* guard. word_initial=false protects a monosyllabic one-letter word (न [nə]), whose schwa is the only vowel and is never deleted. Sanskrit (sa, vsn) preserves the inherent vowel and declares no such rule — which is why this lives in the Hindi DATA, not in the engine."
+      "notes": "Word-final schwa deletion. Hindi does not pronounce the inherent vowel of a word-final consonant letter: राम is [ɾaːm], not *[ɾaːmə] (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 101; Wikipedia, 'Schwa deletion in Indo-Aryan languages'). Applies after a cluster too (शब्द [ʃəbd̪]), so it is ordered BEFORE the HI_SCHWA_KEEP_* guard. word_initial=false protects a monosyllabic one-letter word (न [nə]), whose schwa is the only vowel and is never deleted. Sanskrit (sa, vsn) preserves the inherent vowel and declares no such rule — which is why this lives in the Hindi DATA, not in the engine. Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_bʱ",
@@ -575,7 +577,9 @@
       "surface": "bʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_dʒ",
@@ -585,7 +589,9 @@
       "surface": "dʒ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_dʒɲ",
@@ -595,7 +601,10 @@
       "surface": "dʒɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit dʒɲ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_dʒʱ",
@@ -605,7 +614,9 @@
       "surface": "dʒʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_d̪",
@@ -615,7 +626,9 @@
       "surface": "d̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_d̪ʱ",
@@ -625,7 +638,9 @@
       "surface": "d̪ʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_f",
@@ -635,7 +650,9 @@
       "surface": "f",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_j",
@@ -645,7 +662,9 @@
       "surface": "j",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_k",
@@ -655,7 +674,9 @@
       "surface": "k",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_kʃ",
@@ -665,7 +686,10 @@
       "surface": "kʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit kʃ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_kʰ",
@@ -675,7 +699,9 @@
       "surface": "kʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_l",
@@ -685,7 +711,9 @@
       "surface": "l",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_m",
@@ -695,7 +723,9 @@
       "surface": "m",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_n",
@@ -705,7 +735,9 @@
       "surface": "n",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_p",
@@ -715,7 +747,9 @@
       "surface": "p",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_pʰ",
@@ -725,7 +759,9 @@
       "surface": "pʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_q",
@@ -735,7 +771,9 @@
       "surface": "q",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_s",
@@ -745,7 +783,9 @@
       "surface": "s",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_tʃ",
@@ -755,7 +795,9 @@
       "surface": "tʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_tʃʰ",
@@ -765,7 +807,9 @@
       "surface": "tʃʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_t̪",
@@ -775,7 +819,9 @@
       "surface": "t̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_t̪ɾ",
@@ -785,7 +831,10 @@
       "surface": "t̪ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit t̪ɾ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_t̪ʰ",
@@ -795,7 +844,9 @@
       "surface": "t̪ʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_x",
@@ -805,7 +856,9 @@
       "surface": "x",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_z",
@@ -815,7 +868,9 @@
       "surface": "z",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ŋ",
@@ -825,7 +880,9 @@
       "surface": "ŋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɖ",
@@ -835,7 +892,9 @@
       "surface": "ɖ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɖʱ",
@@ -845,7 +904,9 @@
       "surface": "ɖʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɡ",
@@ -855,7 +916,9 @@
       "surface": "ɡ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɡj",
@@ -865,7 +928,10 @@
       "surface": "ɡj",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit ɡj is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_ɡʱ",
@@ -875,7 +941,9 @@
       "surface": "ɡʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɣ",
@@ -885,7 +953,9 @@
       "surface": "ɣ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɦ",
@@ -895,7 +965,9 @@
       "surface": "ɦ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɲ",
@@ -905,7 +977,9 @@
       "surface": "ɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɳ",
@@ -915,7 +989,9 @@
       "surface": "ɳ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɽ",
@@ -925,7 +1001,9 @@
       "surface": "ɽ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɽʱ",
@@ -935,7 +1013,9 @@
       "surface": "ɽʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɾ",
@@ -945,7 +1025,9 @@
       "surface": "ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ɾɪ",
@@ -955,7 +1037,10 @@
       "surface": "ɾɪ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit ɾɪ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_ʂ",
@@ -965,7 +1050,9 @@
       "surface": "ʂ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ʃ",
@@ -975,7 +1062,9 @@
       "surface": "ʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ʃɾ",
@@ -985,7 +1074,10 @@
       "surface": "ʃɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment. The unit ʃɾ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_FINAL_ʈ",
@@ -995,7 +1087,9 @@
       "surface": "ʈ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ʈʰ",
@@ -1005,7 +1099,9 @@
       "surface": "ʈʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_FINAL_ʋ",
@@ -1015,7 +1111,9 @@
       "surface": "ʋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103)."
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (UNSOURCED: Ohala 1983, ch. 5; Ohala 1999: 100-103). Narasimhan, Sproat & Kiraz 2004, §2, p. 324: «every schwa in the final position of orthographic words is elided in Hindi». The page states final deletion for every orthographic word; it does not state the exception for a one-letter word that word_initial=false encodes, and it gives no list per segment.",
+      "source_id": "narasimhan2004",
+      "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324"
     },
     {
       "id": "HI_SCHWA_KEEP_b",
@@ -1071,7 +1169,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983; Narasimhan, Sproat & Kiraz 2004): the schwa is deleted only when a VOWEL precedes the consonant that carries it. This identity rewrite fires first when the previous lattice slot is a vowel-less consonant (a cluster member, i.e. a consonant carrying a virama), and — because the first matching rule wins — blocks HI_SCHWA_MEDIAL_*: प्रकार is [pɾəkaːɾ], never *[pɾkaːɾ]."
+      "notes": "Guard for the VC_CV medial rule (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983; Narasimhan, Sproat & Kiraz 2004): the schwa is deleted only when a VOWEL precedes the consonant that carries it. This identity rewrite fires first when the previous lattice slot is a vowel-less consonant (a cluster member, i.e. a consonant carrying a virama), and — because the first matching rule wins — blocks HI_SCHWA_MEDIAL_*: प्रकार is [pɾəkaːɾ], never *[pɾkaːɾ]. Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_bʱ",
@@ -1127,7 +1228,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_dʒ",
@@ -1183,7 +1287,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_dʒɲ",
@@ -1239,7 +1346,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_dʒʱ",
@@ -1295,7 +1405,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_d̪",
@@ -1351,7 +1464,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_d̪ʱ",
@@ -1407,7 +1523,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_f",
@@ -1463,7 +1582,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_j",
@@ -1519,7 +1641,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_k",
@@ -1575,7 +1700,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_kʃ",
@@ -1631,7 +1759,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_kʰ",
@@ -1687,7 +1818,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_l",
@@ -1743,7 +1877,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_m",
@@ -1799,7 +1936,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_n",
@@ -1855,7 +1995,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_p",
@@ -1911,7 +2054,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_pʰ",
@@ -1967,7 +2113,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_q",
@@ -2023,7 +2172,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_s",
@@ -2079,7 +2231,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_tʃ",
@@ -2135,7 +2290,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_tʃʰ",
@@ -2191,7 +2349,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_t̪",
@@ -2247,7 +2408,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_t̪ɾ",
@@ -2303,7 +2467,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_t̪ʰ",
@@ -2359,7 +2526,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_x",
@@ -2415,7 +2585,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_z",
@@ -2471,7 +2644,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ŋ",
@@ -2527,7 +2703,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɖ",
@@ -2583,7 +2762,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɖʱ",
@@ -2639,7 +2821,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɡ",
@@ -2695,7 +2880,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɡj",
@@ -2751,7 +2939,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɡʱ",
@@ -2807,7 +2998,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɣ",
@@ -2863,7 +3057,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɦ",
@@ -2919,7 +3116,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɲ",
@@ -2975,7 +3175,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɳ",
@@ -3031,7 +3234,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɽ",
@@ -3087,7 +3293,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɽʱ",
@@ -3143,7 +3352,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɾ",
@@ -3199,7 +3411,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ɾɪ",
@@ -3255,7 +3470,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʂ",
@@ -3311,7 +3529,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʃ",
@@ -3367,7 +3588,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʃɾ",
@@ -3423,7 +3647,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʈ",
@@ -3479,7 +3706,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʈʰ",
@@ -3535,7 +3765,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_KEEP_ʋ",
@@ -3591,7 +3824,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5)."
+      "notes": "Guard for the VC_CV medial rule; see HI_SCHWA_KEEP_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Ohala 1983, ch. 5). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Ohala 1986, p. 10: «the fact is the same speaker deletes the schwa depending on these sociolinguistic variables», so deletion after a cluster is attested and not blocked. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The sources disagree, so the fixed keep is one attested variant.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_MEDIAL_b",
@@ -3648,7 +3884,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial schwa deletion in the VC_CV environment, the classic Hindi generalisation (Ohala 1986, ERIC ED283389, p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]; native words always delete the schwa, and loan words do not for all speakers. UNSOURCED: Ohala 1983, ch. 5; Narasimhan, Sproat & Kiraz 2004: 319-333): a schwa is deleted when it is preceded by a vowel-final segment and the FOLLOWING consonant itself carries a vowel — नमकीन [nəmkiːn], सरकार [səɾkaːɾ], एतवार [eːt̪ʋaːɾ]. The condition 'the following consonant carries a vowel of its own' is read straight off the lattice: a consonant whose inherent vowel was cancelled by a following matra surfaces as a BARE consonant phoneme, so followed_by_phoneme = the vowel-less consonant class is exactly that test. A following consonant that still carries its own inherent schwa (कमल: ल = [lə]) does NOT license deletion, which reproduces the right-to-left application of the rule without iterating: कमल [kəməl], not *[kəml] — the neighbour view is the lattice as it stood BEFORE this pass, so the word-final deletion on ल is invisible here."
+      "notes": "Medial schwa deletion in the VC_CV environment, the classic Hindi generalisation (Ohala 1986, ERIC ED283389, p. 2, rule (2) ə → Ø / VC__CV, with [nəmək] → [nəmkin]; native words always delete the schwa, and loan words do not for all speakers. UNSOURCED: Ohala 1983, ch. 5; Narasimhan, Sproat & Kiraz 2004: 319-333): a schwa is deleted when it is preceded by a vowel-final segment and the FOLLOWING consonant itself carries a vowel — नमकीन [nəmkiːn], सरकार [səɾkaːɾ], एतवार [eːt̪ʋaːɾ]. The condition 'the following consonant carries a vowel of its own' is read straight off the lattice: a consonant whose inherent vowel was cancelled by a following matra surfaces as a BARE consonant phoneme, so followed_by_phoneme = the vowel-less consonant class is exactly that test. A following consonant that still carries its own inherent schwa (कमल: ल = [lə]) does NOT license deletion, which reproduces the right-to-left application of the rule without iterating: कमल [kəməl], not *[kəml] — the neighbour view is the lattice as it stood BEFORE this pass, so the word-final deletion on ल is invisible here. Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_bʱ",
@@ -3705,7 +3943,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒ",
@@ -3762,7 +4002,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒɲ",
@@ -3819,7 +4061,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit dʒɲ.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_dʒʱ",
@@ -3876,7 +4120,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_d̪",
@@ -3933,7 +4179,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_d̪ʱ",
@@ -3990,7 +4238,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_f",
@@ -4047,7 +4297,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_j",
@@ -4104,7 +4356,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_k",
@@ -4161,7 +4415,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_kʃ",
@@ -4218,7 +4474,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit kʃ.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_kʰ",
@@ -4275,7 +4533,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_l",
@@ -4332,7 +4592,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_m",
@@ -4389,7 +4651,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_n",
@@ -4446,7 +4710,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_p",
@@ -4503,7 +4769,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_pʰ",
@@ -4560,7 +4828,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_q",
@@ -4617,7 +4887,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_s",
@@ -4674,7 +4946,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_tʃ",
@@ -4731,7 +5005,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_tʃʰ",
@@ -4788,7 +5064,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪",
@@ -4845,7 +5123,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪ɾ",
@@ -4902,7 +5182,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit t̪ɾ.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_t̪ʰ",
@@ -4959,7 +5241,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_x",
@@ -5016,7 +5300,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_z",
@@ -5073,7 +5359,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ŋ",
@@ -5130,7 +5418,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɖ",
@@ -5187,7 +5477,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɖʱ",
@@ -5244,7 +5536,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡ",
@@ -5301,7 +5595,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡj",
@@ -5358,7 +5654,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit ɡj.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɡʱ",
@@ -5415,7 +5713,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɣ",
@@ -5472,7 +5772,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɦ",
@@ -5529,7 +5831,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɲ",
@@ -5586,7 +5890,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɳ",
@@ -5643,7 +5949,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɽ",
@@ -5700,7 +6008,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɽʱ",
@@ -5757,7 +6067,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɾ",
@@ -5814,7 +6126,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ɾɪ",
@@ -5871,7 +6185,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. The unit ɾɪ (the vocalic r letter) is not named as a consonant by either page.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "citation_status": "partial"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʂ",
@@ -5928,7 +6245,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʃ",
@@ -5985,7 +6304,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʃɾ",
@@ -6042,7 +6363,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule. Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit ʃɾ.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʈ",
@@ -6099,7 +6422,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʈʰ",
@@ -6156,7 +6481,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
     {
       "id": "HI_SCHWA_MEDIAL_ʋ",
@@ -6213,7 +6540,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333)."
+      "notes": "Medial VC_CV schwa deletion; see HI_SCHWA_MEDIAL_b (Ohala 1986, p. 2, rule (2); UNSOURCED: Narasimhan, Sproat & Kiraz 2004: 319-333). Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV». Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The right context of this rule specifies that schwa deletion only occurs before a consonant followed by a (non-schwa) vowel.» Ohala limits the rule to native words and familiar loans: «while the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking»; the spec has no such condition. Neither page treats a following consonant that keeps its own schwa (as in कमल); the spec reads that case as the right-to-left application of the rule.",
+      "source_id": "ohala1986",
+      "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     }
   ]
 }
