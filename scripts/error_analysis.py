@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from benchmark import (  # noqa: E402
-    DATASETS, align, normalize, levenshtein, _is_multiword)
+    DATASETS, HYP_FOLDS, align, normalize, levenshtein, _is_multiword)
 
 TOP_N = 20
 MIN_GRAPHEME_OCCURRENCES = 3
@@ -87,6 +87,7 @@ def analyze(lang: str, dataset: str, limit: int) -> dict:
         refs.setdefault(word, []).append(gold)
 
     engine = G2P(lang)
+    fold = HYP_FOLDS.get(dataset, str)
 
     confusion: Dict[Tuple[Optional[str], Optional[str]], int] = defaultdict(int)
     worst_words: List[Tuple[float, str, str, str]] = []  # per, word, gold, hyp
@@ -102,7 +103,7 @@ def analyze(lang: str, dataset: str, limit: int) -> dict:
             # boundaries vanish and the alignment/blame below is garbage.
             transcribe = (engine.transcribe if _is_multiword(word)
                           else engine.transcribe_word)
-            raw_hyp = transcribe(word)
+            raw_hyp = fold(transcribe(word))
         except Exception:
             continue
         hyp = normalize(raw_hyp, strip_stress=True, broad=True)

@@ -50,7 +50,6 @@ ENGINE_MODULES: Tuple[str, ...] = (
     "ir",
     "json_loader",
     "lexicon",
-    "lm",
     "markup",
     "phonemes",
     "phonetok",
@@ -184,9 +183,8 @@ def _data_parent(raw: dict) -> Optional[str]:
     with no ``inherits``, or with a dropped one, then takes its first
     ``parent``-role ancestor, as :class:`~orthography2ipa.types.LanguageSpec`
     sets it, and the loader walks through a clade to the nearest spec with data.
-    A spec file that still names it ``parent`` counts the same.
     """
-    parent = raw.get("inherits", raw.get("parent"))
+    parent = raw.get("inherits")
     if parent in _index or not raw.get("clade"):
         return parent
     return next((a.get("code") for a in raw.get("ancestors") or ()

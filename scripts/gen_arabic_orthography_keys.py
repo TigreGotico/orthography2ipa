@@ -34,8 +34,8 @@ language-agnostic):
    IPA-only ``sandhi_rules`` that see the left word's IPA but not that its final
    /a/ came from ``ة`` — cannot distinguish it from a lexical final /a/
    (``أَنَا الْوَلَد``), so a boundary [t]-rule there would over-generate. The
-   grapheme-aware construct detection lives in the opt-in ``SentenceRescorer``
-   seam (``orthography2ipa.sentence``), not on the default ``transcribe`` path.
+   grapheme-aware construct detection needs a ``Pipeline(sandhi=...)`` plugin,
+   which gets the spelling of each word.
    Honest scope: vocalise the construct's case vowel to trigger the liaison.
 4. **Tanwīn fatḥ + silent alif/ʼalif maqṣūra** (Ryding 2005 §2.4): the alif
    written after ً is a spelling seat, not /aː/ — ``جِدًّا`` → /dʒiddan/.

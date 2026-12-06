@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="766" height="632" viewBox="0 0 766 632" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Board rows per gold dataset</title><desc>wikipron 279, spain_romance_tts 96, vox_communis 69, portuguese_tts 46, primary_sources 37, and more</desc>
-<text x="20" y="26" font-size="16" text-anchor="start" font-weight="bold" fill="#f0efec">Board rows per gold dataset (743 rows, 30 datasets)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="650" viewBox="0 0 766 650" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Board rows per gold dataset</title><desc>wikipron 279, spain_romance_tts 96, vox_communis 69, portuguese_tts 46, primary_sources 37, and more</desc>
+<text x="20" y="26" font-size="16" text-anchor="start" font-weight="bold" fill="#f0efec">Board rows per gold dataset (744 rows, 31 datasets)</text>
 <text x="20" y="46" font-size="12" text-anchor="start" font-weight="normal" fill="#c3c2b7">One row is one language scored on one dataset.</text>
-<line x1="190" y1="58" x2="190" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="190" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">0</text>
-<line x1="283.19" y1="58" x2="283.19" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="283.19" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">50</text>
-<line x1="376.38" y1="58" x2="376.38" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="376.38" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">100</text>
-<line x1="469.57" y1="58" x2="469.57" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="469.57" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">150</text>
-<line x1="562.76" y1="58" x2="562.76" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="562.76" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">200</text>
-<line x1="655.95" y1="58" x2="655.95" y2="602" stroke="#262c33" stroke-width="1"/>
-<text x="655.95" y="616" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">250</text>
+<line x1="190" y1="58" x2="190" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="190" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">0</text>
+<line x1="283.19" y1="58" x2="283.19" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="283.19" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">50</text>
+<line x1="376.38" y1="58" x2="376.38" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="376.38" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">100</text>
+<line x1="469.57" y1="58" x2="469.57" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="469.57" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">150</text>
+<line x1="562.76" y1="58" x2="562.76" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="562.76" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">200</text>
+<line x1="655.95" y1="58" x2="655.95" y2="620" stroke="#262c33" stroke-width="1"/>
+<text x="655.95" y="634" font-size="11" text-anchor="middle" font-weight="normal" fill="#c3c2b7">250</text>
 <text x="182" y="74" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">wikipron</text>
 <path d="M190 62H706Q710 62 710 66V74Q710 78 706 78H190Z" fill="#3987e5"/>
 <text x="716" y="74" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">279</text>
@@ -79,29 +79,32 @@
 <text x="182" y="452" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">barranquenho_dict</text>
 <path d="M190 440H187.86Q191.86 440 191.86 444V452Q191.86 456 187.86 456H190Z" fill="#3987e5"/>
 <text x="197.86" y="452" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="470" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">cmudict</text>
+<text x="182" y="470" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">clips_it</text>
 <path d="M190 458H187.86Q191.86 458 191.86 462V470Q191.86 474 187.86 474H190Z" fill="#3987e5"/>
 <text x="197.86" y="470" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="488" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">coruss_ru</text>
+<text x="182" y="488" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">cmudict</text>
 <path d="M190 476H187.86Q191.86 476 191.86 480V488Q191.86 492 187.86 492H190Z" fill="#3987e5"/>
 <text x="197.86" y="488" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="506" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">hitz_basque_ipa</text>
+<text x="182" y="506" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">coruss_ru</text>
 <path d="M190 494H187.86Q191.86 494 191.86 498V506Q191.86 510 187.86 510H190Z" fill="#3987e5"/>
 <text x="197.86" y="506" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="524" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">ipa_babylm</text>
+<text x="182" y="524" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">hitz_basque_ipa</text>
 <path d="M190 512H187.86Q191.86 512 191.86 516V524Q191.86 528 187.86 528H190Z" fill="#3987e5"/>
 <text x="197.86" y="524" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="542" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">ipadict_corrected</text>
+<text x="182" y="542" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">ipa_babylm</text>
 <path d="M190 530H187.86Q191.86 530 191.86 534V542Q191.86 546 187.86 546H190Z" fill="#3987e5"/>
 <text x="197.86" y="542" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="560" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">vox_communis_corrected</text>
+<text x="182" y="560" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">ipadict_corrected</text>
 <path d="M190 548H187.86Q191.86 548 191.86 552V560Q191.86 564 187.86 564H190Z" fill="#3987e5"/>
 <text x="197.86" y="560" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="578" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">wikipron_ar_diacritized</text>
+<text x="182" y="578" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">vox_communis_corrected</text>
 <path d="M190 566H187.86Q191.86 566 191.86 570V578Q191.86 582 187.86 582H190Z" fill="#3987e5"/>
 <text x="197.86" y="578" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<text x="182" y="596" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">wikipron_nor</text>
+<text x="182" y="596" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">wikipron_ar_diacritized</text>
 <path d="M190 584H187.86Q191.86 584 191.86 588V596Q191.86 600 187.86 600H190Z" fill="#3987e5"/>
 <text x="197.86" y="596" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
-<line x1="190" y1="58" x2="190" y2="602" stroke="#4a5159" stroke-width="1"/>
+<text x="182" y="614" font-size="12" text-anchor="end" font-weight="normal" fill="#f0efec">wikipron_nor</text>
+<path d="M190 602H187.86Q191.86 602 191.86 606V614Q191.86 618 187.86 618H190Z" fill="#3987e5"/>
+<text x="197.86" y="614" font-size="11" text-anchor="start" font-weight="normal" fill="#c3c2b7">1</text>
+<line x1="190" y1="58" x2="190" y2="620" stroke="#4a5159" stroke-width="1"/>
 </svg>

@@ -20,8 +20,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `DIALECT_PROFILES` | constant | A `dict` |
 | `Grapheme2IPA` | type alias | `Dict[str, List[str]]` |
 | `PositionalGrapheme2IPA` | type alias | `Dict[str, Dict[GraphemePosition, List[str]]]` |
-| `SCRIPT_REGISTRY` | constant | A `dict` |
-| `STAGES` | constant | A `tuple` |
 | `STRESS_MARKS` | constant | A `tuple` |
 
 ## `orthography2ipa.allophony`
@@ -40,10 +38,7 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `PhonologicalDistance` | class | Combined phonological distance between two languages. |
 | `SpellingDivergence` | class | How differently two orthographies WRITE the same sounds. |
 | `allophone_overlap` | function | Jaccard similarity (0-1) of the allophone surface-form inventories. |
-| `ancestry_similarity` | function | Compute ancestry-weighted similarity between two languages. |
-| `feature_vector` | function | Deprecated layout: return the 23-feature vector of an IPA *segment*. |
 | `full_distance` | function | Combined phonological + ancestry distance. |
-| `geographic_distance` | function | Great-circle distance between two languages' representative points. |
 | `grapheme_divergence` | function | Measure how differently two languages map shared graphemes to IPA. |
 | `inventory_distance` | function | Compare the phoneme inventories of two languages. |
 | `pairwise_distances` | function | Compute a symmetric distance matrix for a list of languages. |
@@ -139,7 +134,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 
 | Name | Kind | Summary |
 | --- | --- | --- |
-| `NormalizePlugin` | class | Deprecated: decides what the input *is*, canonically, before anything reads it. |
 | `SandhiPlugin` | class | What happens between words. |
 
 ## `orthography2ipa.registry`
@@ -166,12 +160,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `LatticeRescorer` | class | A pure, composable re-costing pass over one lattice slot. |
 | `RescoreContext` | class | Everything a `LatticeRescorer` sees about one slot's context. |
 
-## `orthography2ipa.rescorer_plugin`
-
-| Name | Kind | Summary |
-| --- | --- | --- |
-| `RescorerPlugin` | class | Deprecated: contributes lattice rescorers (phonology) for one or more languages. |
-
 ## `orthography2ipa.revision`
 
 | Name | Kind | Summary |
@@ -186,22 +174,12 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | --- | --- | --- |
 | `SandhiEngine` | class | Applies sandhi rules across word boundaries in a token stream. |
 
-## `orthography2ipa.script_distance`
-
-| Name | Kind | Summary |
-| --- | --- | --- |
-| `ScriptFeatures` | class | Typological feature bundle for a writing system. |
-| `script_distance` | function | Deprecated: use `linguatag.script_distance`. |
-| `script_distance_by_name` | function | Deprecated: use `linguatag.script_distance_by_name`. |
-
 ## `orthography2ipa.sentence`
 
 | Name | Kind | Summary |
 | --- | --- | --- |
 | `Position` | class | Where a word sits inside a bounded span (a phrase, or the utterance). |
 | `SentenceLattice` | class | The whole utterance as an ordered list of `WordSlot`. |
-| `SentenceRescoreContext` | class | Everything a `SentenceRescorer` sees about one word's place in the utterance. |
-| `SentenceRescorer` | class | A pure, composable rewrite pass over one word, with cross-word context. |
 | `WordContext` | class | Context for a word in a sentence, enabling sandhi/liaison. |
 | `WordSlot` | class | One word's place in a `SentenceLattice`. |
 
@@ -215,12 +193,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `is_cliticless` | function | Whether *word* is a declared prosodic clitic that takes no word stress. |
 | `syllabify` | function | Split *word* into syllables by vowel groups. |
 | `syllabify_ipa` | function | Split an IPA word into syllables, dividing clusters by *max_onset*. |
-
-## `orthography2ipa.stress_plugin`
-
-| Name | Kind | Summary |
-| --- | --- | --- |
-| `StressPlugin` | class | Deprecated: decides which syllable carries primary stress, for the languages it claims. |
 
 ## `orthography2ipa.syllabifier_plugin`
 

@@ -161,7 +161,7 @@ The nasal vowels, the metaphony and the syncope are historical or morphological 
 
 ## Ancestry and distance
 
-Every dialect spec declares `parent: eu` with an ancestor weight of 0.9. So `ancestry_similarity(get("eu"), get("eu-x-zuberera"))` returns 0.9, and two sibling dialects score 0.81.
+Every dialect spec names `eu` as its parent with an ancestor weight of 0.9. So `linguatag.ancestry_similarity("eu", "eu-x-zuberera", temporal_decay=False)` returns 0.9, and two sibling dialects score 0.81.
 
 ## Reference data and tools
 

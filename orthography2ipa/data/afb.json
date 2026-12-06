@@ -230,6 +230,73 @@
   },
   "allophone_rules": [
     {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The lām of the bare word-initial article il assimilates to a following sun letter; AR_SUN_GEMINATE_* doubles the letter. A vocalized word keeps the lām as written. Qafisheh 1970 p. 7 (Abu Dhabi Arabic) states «The l of the article is assimilated to dental and front palatal consonants» (as-salaam) and that the article vowel is i after a consonant (is-salaam). Feghali 2008 §2.7.3 p. 64 states «The definite article is totally assimilated to dental and front palatal consonants» and lists the sun letters, emphatics included; p. 65 gives (ʔa)ʃʃarikah, (ʔa)ddars. Neither page states the assimilation for a word-initial bare article read il-; the il vowel is the lect's own reading and is not the subject of this rule.",
+      "source_id": "qafisheh1970",
+      "locator": "p. 7 (§3, The Definite Article); Feghali 2008 §2.7.3, p. 64",
+      "citation_status": "partial"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The lām of the bare word-initial article il assimilates to a following sun letter; AR_SUN_GEMINATE_* doubles the letter. A vocalized word keeps the lām as written. The page lists the emphatic sun letters ṣ ḍ ṭ ẓ. Qafisheh 1970 p. 7 (Abu Dhabi Arabic) states «The l of the article is assimilated to dental and front palatal consonants» (as-salaam) and that the article vowel is i after a consonant (is-salaam). Feghali 2008 §2.7.3 p. 64 states «The definite article is totally assimilated to dental and front palatal consonants» and lists the sun letters, emphatics included; p. 65 gives (ʔa)ʃʃarikah, (ʔa)ddars. Neither page states the assimilation for a word-initial bare article read il-; the il vowel is the lect's own reading and is not the subject of this rule.",
+      "source_id": "qafisheh1970",
+      "locator": "p. 7 (§3, The Definite Article); Feghali 2008 §2.7.3, p. 64",
+      "citation_status": "partial"
+    },
+    {
       "id": "AR_SUN_GEMINATE_DAD",
       "phonemes": [
         "ðˤ"
@@ -393,6 +460,26 @@
       "url": "https://www.unicode.org/charts/PDF/U0600.pdf",
       "pages": null,
       "notes": "Read (chart PDF and the matching NamesList.txt). U+0686 is named ARABIC LETTER TCHEH and annotated 'Persian, Urdu, ...'; U+06AF is ARABIC LETTER GAF, same annotation. The names are normative. Cited for the identity of the letters — the Perso-Arabic characters that write /tʃ/ and /ɡ/ — and for nothing about which Arabic variety spells with them."
+    },
+    {
+      "id": "qafisheh1970",
+      "author": "Qafisheh, Hamdi A.",
+      "year": 1970,
+      "title": "Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic",
+      "publisher": "University of Arizona Environmental Research Laboratory, Tucson (ERIC ED 070 357)",
+      "url": null,
+      "pages": "7",
+      "notes": "Read page 7 from a 200 dpi render. §3: the article 'al, the l assimilated to dental and front palatal consonants ('as-salaam), and 'a becomes i after a consonant ('aleek is-salaam, keef il-haal)."
+    },
+    {
+      "id": "feghali2008",
+      "author": "Feghali, Habaka J.",
+      "year": 2008,
+      "title": "Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman. Grammar, Dialogues, and Lexicon",
+      "publisher": "Dunwoody Press",
+      "url": null,
+      "pages": "64-65",
+      "notes": "Read §2.7.3 (pp. 64-65) from a 200 dpi render. The article is //ʔal-//, //il-// after a consonant, and totally assimilated to the sun letters, emphatics included; examples (ʔa)ddars, (ʔa)ʃʃarikah."
     }
   ],
   "wikipedia": [
@@ -527,7 +614,7 @@
       "transform": null,
       "right_transform": "",
       "obligatory": true,
-      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched. UNSOURCED: no consulted source states this elision for Gulf Arabic. Holes (1990) and Qafisheh (1977) have no open copy, and Qafisheh (1970: 20-21) gives only the base form 'al- and i after a consonant (#2803)."
+      "notes": "The Gulf article vowel elides after a vowel-final word exactly as the MSA /a/ does: فِي الْمَدِينَة → fiː lmaˈdiːna. The inherited arb rule AR_HAMZAT_WASL_ARTICLE only matches an /a/ seat, so the /il-/ article needs its own; the /i/ is deleted only before the article's /l/, which leaves i-initial words such as [ism] untouched. SUPPORTED: Qafisheh (1970), Basic Gulf Arabic, Unit 2 §VI.2, p. 22: 'If the article prefix 'al- is preceded by a vowel, 'al- is reduced to l- or an assimilated consonant only'; p. 23 haaδi l-mudiira; drill fii l-madrasa."
     }
   ],
   "audit": {

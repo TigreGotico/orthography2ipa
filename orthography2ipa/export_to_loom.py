@@ -64,7 +64,6 @@ def host_hooks(engine: G2P) -> List[str]:
     if pipeline.syllabifier is not None:
         found.append(("S5", "syllables", _label(pipeline.syllabifier)))
     found += [("H5", "rescore", _label(r)) for r in engine._host_rescorers]
-    found += [("H6", "sentence rescore", _label(r)) for r in engine._sentence_rescorers]
     sandhi = [pipeline.sandhi] if pipeline.sandhi is not None else stages.get("sandhi")
     found += [("H7", "sandhi", _label(p)) for p in sandhi]
     return [f"{h} {stage}: {name}" for h, stage, name in found]

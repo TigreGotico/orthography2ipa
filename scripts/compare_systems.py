@@ -2218,7 +2218,8 @@ _ARBTOK_SAME_SOURCE_DATASETS = _O2I_SAME_SOURCE_DATASETS
 #: a genuine external reference, not another tool's (or o2i's own) output.
 #: These are the only tiers a "beats espeak" claim can be made from without
 #: a qualifier. See benchmark.RELIABILITY_TIERS for the full tier order.
-_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped"})
+_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped",
+                         "lexicon-unverified"})
 
 #: The remaining tiers: the reference IS another tool's output (or an
 #: LLM's, with no error model at all). A row on one of these measures
@@ -4105,7 +4106,7 @@ def _details_block_lines(rows: List[dict], scoreboard_note: str,
     if gold_comparable:
         lines.append(
             f"- **Gold-tier** (expert-human / lexicon-derived / "
-            f"crowd-scraped primary gold): o2i beats espeak on "
+            f"crowd-scraped / lexicon-unverified primary gold): o2i beats espeak on "
             f"{gold_wins} of {len(gold_comparable)} comparable languages."
         )
     else:
