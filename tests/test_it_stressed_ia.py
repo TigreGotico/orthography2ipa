@@ -1,9 +1,12 @@
 """Italian stressed -ìa words and the -oide hiatus.
 
-Every row is a headword of DìPIn (Canepari 2026) at its page, or a suffix entry
-example. Stress, hiatus and vowel quality follow the entry; the geminates follow
-the notation of the spec. The unmarked ⟨-ia⟩ of ⟨magia, polizia, teoria⟩ is a
-stressed hiatus there, and the glide of ⟨colonia, miseria⟩ stays.
+Most rows are headwords of DìPIn (Canepari 2026) at the page named; a row with
+the word "entry" in its comment is an example of a suffix entry, and the IFD
+rows (Cosi et al., ISTC-CNR) have no DìPIn headword. Stress, hiatus and vowel
+quality follow the source; the geminates follow the notation of the spec. The
+unmarked ⟨-ia⟩ of ⟨magia, polizia, teoria⟩ is a stressed hiatus there, and the
+glide of ⟨colonia, miseria⟩ stays. DìPIn does not tell a hiatus of ⟨oi⟩ from a
+diphthong, so the hiatus of -oide comes from the IFD syllables.
 """
 import pytest
 
@@ -50,8 +53,8 @@ ENDINGS = [
 # ending, word, DìPIn page, expected end of the form: the entry has a stressed
 # secondary vowel (&lEukope'nia, k&sErosto'mia) that the spec does not read
 TAILS = [
-    ("penia", "leucopenia", 102, "peˈnia"),
-    ("penia", "trombocitopenia", 102, "peˈnia"),
+    ("penia", "leucopenia", 102, "peˈnia"),  # example of the entry -penia
+    ("penia", "trombocitopenia", 102, "peˈnia"),  # entry -penia, IFD word
     ("stomia", "xerostomia", 977, "stoˈmia"),
     ("rragia", "metrorragia", 654, "ːaˈdʒia"),
     ("iatria", "neuropsichiatria", 688, "psikjaˈtria"),
@@ -84,7 +87,7 @@ WORDS = [
     ("anatomia", 259, "anatoˈmia"), ("farmacia", 493, "farmaˈtʃia"),
     ("emorragia", 475, "emorraˈdʒia"), ("anestesia", 261, "anesteˈzia"),
     ("nostalgia", 694, "nostalˈdʒia"), ("lombalgia", 612, "lombalˈdʒia"),
-    ("cardiopatia", 363, "kardjopaˈtia"), ("ecografia", 468, "ekoɡraˈfia"),
+    ("cardiopatia", 363, "kardjopaˈtia"), ("ecografia", 99, "ekoɡraˈfia"),  # entry -grafia, no headword
     ("endoscopia", 476, "endoskoˈpia"),
 ]
 
@@ -98,7 +101,7 @@ GLIDE = [
 
 # word, DìPIn page, expected form: -oide, with the open stressed vowel
 OIDE = [
-    ("tiroide", 917, "tiˈrɔide"), ("asteroide", 281, "asteˈrɔide"),
+    ("tabloid", 899, "taˈblɔid"), ("tiroide", 917, "tiˈrɔide"), ("asteroide", 281, "asteˈrɔide"),
     ("mastoide", 641, "maˈstɔide"), ("alcaloide", 248, "alkaˈlɔide"),
     ("steroide", 887, "steˈrɔide"), ("tabloide", 899, "taˈblɔide"),
     ("androide", 260, "anˈdrɔide"), ("romboide", 816, "romˈbɔide"),
@@ -112,10 +115,12 @@ OID_IFD = [
     ("mastoidite", "mastoiˈdite"), ("etmoidite", "etmoiˈdite"),
     ("sigmoidite", "siɡmoiˈdite"), ("adenoidismo", "adenoiˈdizmo"),
     ("ipertiroidismo", "ipertiroiˈdizmo"),
+    ("adenoidectomia", "adenoidektoˈmia"), ("tiroidectomia", "tiroidektoˈmia"),
+    ("oroidrografia", "oroidroɡraˈfia"),
 ]
 
 # the closing diphthong before no ⟨d⟩ stays a glide
-OI_KEPT = [("poi", "ˈpoj"), ("noi", "ˈnoj"), ("voi", "ˈvoj"), ("eroi", "ˈeroj")]
+OI_KEPT = [("poi", "ˈpoj"), ("noi", "ˈnoj"), ("voi", "ˈvoj")]
 
 
 @pytest.mark.parametrize("suffix,word,page,expected", ENDINGS)

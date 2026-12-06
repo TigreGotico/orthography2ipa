@@ -8341,7 +8341,7 @@
   "dataset": "wikipron",
   "n": 82278,
   "per": 0.0347,
-  "per_ci_low": 0.0342,
+  "per_ci_low": 0.0341,
   "per_ci_high": 0.0352,
   "stress_acc": null,
   "n_stress": 0,
@@ -8354,7 +8354,7 @@
   "oracle_per_top3": 0.0179,
   "oracle_exact_top3": 0.864,
   "oracle_per_top5": 0.0117,
-  "oracle_exact_top5": 0.9153,
+  "oracle_exact_top5": 0.9152,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 82278
  },
