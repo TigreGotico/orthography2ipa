@@ -3172,6 +3172,56 @@ def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
     return [(text, reading) for text, word in words for reading in word]
 
 
+#: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
+#: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
+#: DMI columns disagree; the board never reads it.
+CLIPS_IT_REVISION = "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1"
+CLIPS_IT_URL = ("https://huggingface.co/datasets/"
+                "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
+                "data/clips_it.tsv")
+
+
+def load_clips_it(lang: str, limit: int) -> List[GoldPair]:
+    """One pair per row of ``data/clips_it.tsv``, without the apostrophe forms.
+
+    A word that ends in an apostrophe writes a final accent as ``'``
+    (``perche'`` for ``perché``). That is not standard orthography and the
+    engine cannot read the accent from it, so those word forms are not
+    scored (18,519 rows, 18,504 word forms at the pinned revision). A word with several
+    pronunciations has one pair for each. A *limit* below the row count
+    gives a seeded random sample in file order, not the alphabetical head.
+    """
+    path = _fetch_file(CLIPS_IT_URL.format(revision=CLIPS_IT_REVISION),
+                       f"clips_it_{CLIPS_IT_REVISION}.tsv")
+    with open(path, encoding="utf-8") as fh:
+        next(fh)
+        rows = [line.split("\t", 2)[:2] for line in fh]
+    pairs = [(word, ipa) for word, ipa in rows if not word.endswith("'")]
+    if limit < len(pairs):
+        keep = sorted(random.Random(0).sample(range(len(pairs)), limit))
+        pairs = [pairs[i] for i in keep]
+    return pairs
+
+
+#: The CLIPS lexicon writes a falling glide as a vowel letter (``rai``,
+#: ``ˈauto``). The engine writes ``j`` and ``w``.
+_FALLING_GLIDE = re.compile(r"(?<=[aeiouɛɔ])([jw])(?![ˈˌ]?[aeiouɛɔ])")
+
+
+def fold_falling_glides(ipa: str) -> str:
+    """Write ``j`` and ``w`` after a vowel and before no vowel as ``i`` and ``u``.
+
+    Lossy step toward the notation of ``clips_it``: that set does not mark
+    falling glides, so the row cannot test hiatus against diphthong. A glide
+    before a vowel (``ˈjɛri``, ``ˈkwando``, ``ˈajuto``) stays.
+    """
+    return _FALLING_GLIDE.sub(lambda m: "i" if m.group(1) == "j" else "u", ipa)
+
+
+#: Dataset name to a rewrite of the engine output toward that gold's notation.
+HYP_FOLDS: Dict[str, Callable[[str], str]] = {"clips_it": fold_falling_glides}
+
+
 #: THE dataset registry: ``{name: (loader, [language, ...])}``. Every gold
 #: set the harness can score is reachable from here and nowhere else — the
 #: CLI's ``--dataset`` choices, ``build_scoreboard``'s sweep, and
@@ -3185,6 +3235,7 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
     # Sources with no upstream licence stay out of the pinned datasets.
     "mirandese_g2p": (load_mirandese, sorted(_MIRANDESE_DIALECTS)),
     "clup_dialect": (load_clup_dialect, _CLUP_LANGS),
+    "clips_it": (load_clips_it, ["it-IT"]),
     "ipa_babylm": (load_ipa_babylm, ["en-US"]),
     "alphacep_ru_book": (load_alphacep_ru_book, ["ru"]),
     "coruss_ru": (load_coruss_ru, ["ru"]),
@@ -3216,6 +3267,13 @@ DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
 #   crowd-scraped    — Wiktionary community edits; uneven per language, and
 #                      some entries are themselves editor-applied rule output
 #                      rather than attested transcriptions.
+#   lexicon-unverified— a published lexicon from an institution whose source
+#                      does not document how the transcriptions were made
+#                      (by hand, by rule, or both). Example: the CLIPS Italian
+#                      lexicon, imported by automatic matching from the DMI
+#                      lexicon, whose own method no source documents. It gates like its
+#                      neighbours but never certifies `production`: only
+#                      `expert-human` and `lexicon-derived` certify.
 #   machine-generated— some other tool's output used as the reference (a
 #                      transliteration table, a research phonemizer we do not
 #                      compete with). Scoring against it measures AGREEMENT
@@ -3260,6 +3318,7 @@ RELIABILITY_TIERS = (
     "expert-human",
     "lexicon-derived",
     "crowd-scraped",
+    "lexicon-unverified",
     "machine-generated",
     "espeak-derived",
     "epitran-derived",
@@ -3920,6 +3979,7 @@ def assert_oracle_self_check(dataset: str, lang: str, per: float,
 def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
                    broad: bool, stress: Optional[StressTally] = None,
                    lexicon: Optional[Mapping[str, str]] = None,
+                   dataset: Optional[str] = None,
                    ) -> Tuple[int, int, List[float], float, float]:
     """Like :func:`evaluate` but also returns the per-word PER list, so
     callers (e.g. :func:`bootstrap_per_ci`) can resample it. The point
@@ -3930,7 +3990,7 @@ def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
     """
     n, covered, pers, per, wer, _oracle = evaluate_words_oracle(
         pairs, lang, strip_stress, broad, oracle_ks=(), stress=stress,
-        lexicon=lexicon)
+        lexicon=lexicon, dataset=dataset)
     return n, covered, pers, per, wer
 
 
@@ -3940,9 +4000,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                           expose_ambiguous_endings: bool = False,
                           stress: Optional[StressTally] = None,
                           lexicon: Optional[Mapping[str, str]] = None,
+                          dataset: Optional[str] = None,
                           ) -> Tuple[int, int, List[float], float, float,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
+
+    *dataset* names the gold set the *pairs* come from. A set that has an
+    entry in :data:`HYP_FOLDS` has every engine output rewritten toward its
+    notation before scoring. The gold is never touched.
 
     One scoring loop, one normalization, one distance function: passing
     an empty *oracle_ks* turns the oracle off and the 1-best numbers are
@@ -3987,6 +4052,7 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
         refs.setdefault(word, []).append(gold)
 
     extra = _prosody_marks(lang)
+    hyp_fold = HYP_FOLDS.get(dataset)
     pers: List[float] = []
     wrong, covered = 0, 0
     ks = sorted({int(k) for k in oracle_ks})
@@ -4006,6 +4072,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             transcribe = (engine.transcribe if _is_multiword(word)
                           else engine.transcribe_word)
             raw_hyp = transcribe(word)
+            if hyp_fold:
+                raw_hyp = hyp_fold(raw_hyp)
             hyp = normalize(raw_hyp, strip_stress, broad, extra_strip=extra)
         except Exception:
             continue
@@ -4045,7 +4113,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             if not _is_multiword(word):
                 try:
                     cands = [
-                        normalize(c, strip_stress, broad, extra_strip=extra)
+                        normalize(hyp_fold(c) if hyp_fold else c,
+                                  strip_stress, broad, extra_strip=extra)
                         for c in engine.word_candidates(word, k=max(ks))
                     ]
                 except Exception:
@@ -4093,13 +4162,14 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
 
 
 def evaluate(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
-             broad: bool) -> Tuple[int, int, float, float]:
+             broad: bool, dataset: Optional[str] = None
+             ) -> Tuple[int, int, float, float]:
     """Score *pairs* and return just the point estimates
     ``(n, covered, per, wer)`` — :func:`evaluate_words` without the per-word
     PER list. Same numbers, one scoring loop; see :func:`evaluate_words_oracle`
     for the single implementation all three wrappers share."""
     n, covered, _pers, per, wer = evaluate_words(
-        pairs, lang, strip_stress, broad)
+        pairs, lang, strip_stress, broad, dataset=dataset)
     return n, covered, per, wer
 
 
@@ -4315,6 +4385,7 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                 oracle_ks=ORACLE_KS if oracle else (),
                 expose_ambiguous_endings=expose_ambiguous_endings,
                 stress=stress,
+                dataset=dataset_name,
             )
             if covered == 0:
                 # A zero-coverage result is a broken loader, a dead upstream
@@ -4696,6 +4767,9 @@ def write_scoreboard(rows: List[dict]) -> None:
         "**expert-human** (phonetician / native-speaker / expert-annotator) > "
         "**lexicon-derived** (dictionary, human lexicographers) > "
         "**crowd-scraped** (Wiktionary) > "
+        "**lexicon-unverified** (a published lexicon whose source does not "
+        "document how the transcriptions were made; never certifies "
+        "`production`) > "
         "**machine-generated** (some other tool's output; agreement-with-tool, "
         "not correctness) > "
         "**espeak-derived** / **epitran-derived** / **lupo-derived** (a "
@@ -5189,6 +5263,7 @@ def main() -> None:
         strip_stress=not args.keep_stress,
         broad=not args.narrow,
         oracle_ks=() if args.no_topk else ORACLE_KS,
+        dataset=args.dataset,
     )
     line = (f"{args.dataset} lang={lang} n={n} covered={covered} "
             f"PER={per:.4f} WER={wer:.4f}")
