@@ -94,4 +94,4 @@ def test_freshness_rescore_of_the_committed_ci_sample_row_matches():
         pytest.skip("Hugging Face is not reachable")
     if measured is None:
         pytest.skip(reason)
-    assert measured["per"] == row["per"] == 0.0256
+    assert measured["per"] == row["per"] == 0.0255
