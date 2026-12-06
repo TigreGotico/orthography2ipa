@@ -1,6 +1,6 @@
 {
  "o2i_version": "9.0.0a1",
- "o2i_git_sha": "0aec1470c666dd7a81a7138b75c503b3663e9707",
+ "o2i_git_sha": "f4e23ab13e4fa1b26faae6611a6a3af698bc8d18",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
