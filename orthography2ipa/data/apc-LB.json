@@ -438,7 +438,10 @@
         "q",
         "ʁ"
       ],
-      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]. PARTIAL: Feghali (1919), Le parler de Kfár'abîda, §3, p. 95 puts the guttural conditions on the PRECEDING consonant (q and ġ before ā block; after h, ḥ or ʿ imāla needs an i in the word), and the only blocker on the FOLLOWING consonant in §1 is an emphatic. The block before a following guttural has one source: Wehbe (2017), AUB MA thesis on Mahrouna (south Lebanon), p. vi, which blocks raising next to gutturals on both sides; that is a southern variety, not the Beiruti model. Behaviour is kept unchanged and tracked in an issue."
+      "notes": "Imāla blocked before a guttural consonant: /aː/ stays [aː]. Companion of LB_IMALA_BLOCK_GUTT_AFTER. Emphatic environments are already handled by the inherited AR_LEV_EMPH_BACK_AA_* rules (ordered earlier), which back /aː/→[ɑː]. PARTIAL: Feghali (1919), Le parler de Kfár'abîda, §3, p. 95 puts the guttural conditions on the PRECEDING consonant (q and ġ before ā block; after h, ḥ or ʿ imāla needs an i in the word), and the only blocker on the FOLLOWING consonant in §1 is an emphatic. The block before a following guttural has one source: Wehbe (2017), AUB MA thesis on Mahrouna (south Lebanon), p. vi, which blocks raising next to gutturals on both sides; that is a southern variety, not the Beiruti model. Behaviour is kept unchanged and tracked in an issue.",
+      "source_id": "feghali1919",
+      "locator": "§3, p. 95; Wehbe (2017), p. vi",
+      "citation_status": "partial"
     },
     {
       "id": "LB_IMALA_BLOCK_R_AFTER",

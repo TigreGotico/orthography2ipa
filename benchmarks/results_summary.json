@@ -1,6 +1,6 @@
 {
- "o2i_version": "7.146.3a2",
- "o2i_git_sha": "9780bd068d5d652794c9c3c01c262d4d82d742f3",
+ "o2i_version": "9.0.2a2",
+ "o2i_git_sha": "73c48ec7de472b8c13cab52a2124482aec4cc897",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -286,7 +286,7 @@
    "gating": true,
    "headline": true,
    "n": 614,
-   "strict_per": 0.3786,
+   "strict_per": 0.3782,
    "folded_per": null,
    "folds": []
   },
@@ -2444,7 +2444,7 @@
    "gating": true,
    "headline": true,
    "n": 53010,
-   "strict_per": 0.2103,
+   "strict_per": 0.1943,
    "folded_per": null,
    "folds": []
   },
@@ -2457,7 +2457,7 @@
    "gating": false,
    "headline": false,
    "n": 24857,
-   "strict_per": 0.3948,
+   "strict_per": 0.3979,
    "folded_per": null,
    "folds": []
   },
@@ -2470,7 +2470,7 @@
    "gating": true,
    "headline": true,
    "n": 777785,
-   "strict_per": 0.2303,
+   "strict_per": 0.2066,
    "folded_per": null,
    "folds": []
   },
@@ -2483,7 +2483,7 @@
    "gating": true,
    "headline": true,
    "n": 448,
-   "strict_per": 0.1736,
+   "strict_per": 0.1733,
    "folded_per": null,
    "folds": []
   },
@@ -4888,7 +4888,7 @@
    "gating": false,
    "headline": false,
    "n": 48570,
-   "strict_per": 0.1027,
+   "strict_per": 0.0946,
    "folded_per": null,
    "folds": []
   },
@@ -4900,8 +4900,21 @@
    "reliability_tier": "crowd-scraped",
    "gating": true,
    "headline": true,
-   "n": 82276,
-   "strict_per": 0.0435,
+   "n": 82278,
+   "strict_per": 0.0347,
+   "folded_per": null,
+   "folds": []
+  },
+  {
+   "dataset": "clips_it",
+   "lang": "it-IT",
+   "gold_source": "CLIPS Italian lexicon, phonetic layer (ILC-CNR), published as TigreGotico/clips-italian-lexicon-ipa",
+   "gold_provenance": "Imported by automatic matching from the DMI lexicon; SAMPA converted from the DMI codes by routine; 648 homograph forms post-edited by hand; the method of the DMI transcriptions is not documented in the sources read. The score measures agreement with this lexicon. CC BY-SA 4.0. Rows whose SAMPA and DMI columns disagree are excluded. 18,504 word forms that write the final accent as an apostrophe are not scored, because the spelling is not standard orthography. The engine output is rewritten toward the notation of the set: a glide after a vowel and before no vowel is written i or u.",
+   "reliability_tier": "lexicon-unverified",
+   "gating": true,
+   "headline": true,
+   "n": 349110,
+   "strict_per": 0.0263,
    "folded_per": null,
    "folds": []
   },
@@ -4912,9 +4925,9 @@
    "gold_provenance": "Mixed provenance: the dataset card names a different phonemizer per language (phonemizer/espeak, epitran, pinyin_to_ipa). The tier is set per language in PROVENANCE_BY_LANG. This value is the fallback, and it is a competitor tier, so it cannot gate.",
    "reliability_tier": "espeak-derived",
    "gating": false,
-   "headline": true,
+   "headline": false,
    "n": 4583,
-   "strict_per": 0.2339,
+   "strict_per": 0.2284,
    "folded_per": null,
    "folds": []
   },
@@ -7366,7 +7379,7 @@
    "gating": true,
    "headline": false,
    "n": 30,
-   "strict_per": 0.0645,
+   "strict_per": 0.0661,
    "folded_per": null,
    "folds": []
   },
@@ -7379,7 +7392,7 @@
    "gating": false,
    "headline": false,
    "n": 3846,
-   "strict_per": 0.2284,
+   "strict_per": 0.2299,
    "folded_per": null,
    "folds": []
   },
@@ -7405,7 +7418,7 @@
    "gating": true,
    "headline": true,
    "n": 105553,
-   "strict_per": 0.1829,
+   "strict_per": 0.1792,
    "folded_per": null,
    "folds": []
   },
@@ -7418,7 +7431,7 @@
    "gating": false,
    "headline": false,
    "n": 105534,
-   "strict_per": 0.1828,
+   "strict_per": 0.1791,
    "folded_per": null,
    "folds": []
   },
@@ -7431,7 +7444,7 @@
    "gating": true,
    "headline": false,
    "n": 56979,
-   "strict_per": 0.0543,
+   "strict_per": 0.0506,
    "folded_per": null,
    "folds": []
   },
@@ -7444,7 +7457,7 @@
    "gating": false,
    "headline": false,
    "n": 2,
-   "strict_per": 0.3071,
+   "strict_per": 0.3051,
    "folded_per": null,
    "folds": []
   },
@@ -7457,7 +7470,7 @@
    "gating": true,
    "headline": true,
    "n": 29,
-   "strict_per": 0.1021,
+   "strict_per": 0.1047,
    "folded_per": null,
    "folds": []
   },
@@ -7470,7 +7483,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.1077,
+   "strict_per": 0.1097,
    "folded_per": null,
    "folds": []
   },
@@ -7483,7 +7496,7 @@
    "gating": false,
    "headline": false,
    "n": 1,
-   "strict_per": 0.2494,
+   "strict_per": 0.2469,
    "folded_per": null,
    "folds": []
   },
@@ -7535,7 +7548,7 @@
    "gating": false,
    "headline": true,
    "n": 1,
-   "strict_per": 0.3042,
+   "strict_per": 0.3063,
    "folded_per": null,
    "folds": []
   },
@@ -7548,7 +7561,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0519,
+   "strict_per": 0.0552,
    "folded_per": null,
    "folds": []
   },
@@ -7561,7 +7574,7 @@
    "gating": false,
    "headline": false,
    "n": 3,
-   "strict_per": 0.3175,
+   "strict_per": 0.3167,
    "folded_per": null,
    "folds": []
   },
@@ -7574,7 +7587,7 @@
    "gating": true,
    "headline": true,
    "n": 30,
-   "strict_per": 0.0947,
+   "strict_per": 0.0965,
    "folded_per": null,
    "folds": []
   },
@@ -7600,7 +7613,7 @@
    "gating": false,
    "headline": true,
    "n": 6,
-   "strict_per": 0.2725,
+   "strict_per": 0.2723,
    "folded_per": null,
    "folds": []
   },
@@ -7626,7 +7639,7 @@
    "gating": false,
    "headline": true,
    "n": 8,
-   "strict_per": 0.2972,
+   "strict_per": 0.297,
    "folded_per": null,
    "folds": []
   },
@@ -7639,7 +7652,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0659,
+   "strict_per": 0.0676,
    "folded_per": null,
    "folds": []
   },
@@ -7652,7 +7665,7 @@
    "gating": false,
    "headline": false,
    "n": 8,
-   "strict_per": 0.4327,
+   "strict_per": 0.4149,
    "folded_per": null,
    "folds": []
   },
@@ -7665,7 +7678,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.0562,
+   "strict_per": 0.0549,
    "folded_per": null,
    "folds": []
   },
@@ -7678,7 +7691,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.0541,
+   "strict_per": 0.056,
    "folded_per": null,
    "folds": []
   },
@@ -7691,7 +7704,7 @@
    "gating": false,
    "headline": false,
    "n": 5,
-   "strict_per": 0.2678,
+   "strict_per": 0.2681,
    "folded_per": null,
    "folds": []
   },
@@ -7717,7 +7730,7 @@
    "gating": false,
    "headline": false,
    "n": 53145,
-   "strict_per": 0.0678,
+   "strict_per": 0.0638,
    "folded_per": null,
    "folds": []
   },
@@ -7730,7 +7743,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0238,
+   "strict_per": 0.0273,
    "folded_per": null,
    "folds": []
   },
@@ -7808,7 +7821,7 @@
    "gating": false,
    "headline": true,
    "n": 9,
-   "strict_per": 0.2818,
+   "strict_per": 0.2816,
    "folded_per": null,
    "folds": []
   },
@@ -7821,7 +7834,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0544,
+   "strict_per": 0.056,
    "folded_per": null,
    "folds": []
   },
@@ -7834,7 +7847,7 @@
    "gating": false,
    "headline": false,
    "n": 17,
-   "strict_per": 0.3931,
+   "strict_per": 0.3928,
    "folded_per": null,
    "folds": []
   },
@@ -7860,7 +7873,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0491,
+   "strict_per": 0.0465,
    "folded_per": null,
    "folds": []
   },
@@ -7886,7 +7899,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0427,
+   "strict_per": 0.0406,
    "folded_per": null,
    "folds": []
   },
@@ -7912,7 +7925,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0708,
+   "strict_per": 0.0689,
    "folded_per": null,
    "folds": []
   },
@@ -7951,7 +7964,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0802,
+   "strict_per": 0.0785,
    "folded_per": null,
    "folds": []
   },
@@ -7964,7 +7977,7 @@
    "gating": false,
    "headline": true,
    "n": 4,
-   "strict_per": 0.3257,
+   "strict_per": 0.3248,
    "folded_per": null,
    "folds": []
   },
@@ -7977,7 +7990,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0716,
+   "strict_per": 0.0681,
    "folded_per": null,
    "folds": []
   },
@@ -8146,7 +8159,7 @@
    "gating": true,
    "headline": false,
    "n": 6175,
-   "strict_per": 0.2377,
+   "strict_per": 0.238,
    "folded_per": null,
    "folds": []
   },
@@ -8159,7 +8172,7 @@
    "gating": true,
    "headline": true,
    "n": 9527,
-   "strict_per": 0.3573,
+   "strict_per": 0.3575,
    "folded_per": null,
    "folds": []
   },
@@ -8185,7 +8198,7 @@
    "gating": false,
    "headline": false,
    "n": 50517,
-   "strict_per": 0.3462,
+   "strict_per": 0.3463,
    "folded_per": null,
    "folds": []
   },
@@ -8198,7 +8211,7 @@
    "gating": true,
    "headline": false,
    "n": 403870,
-   "strict_per": 0.1444,
+   "strict_per": 0.1441,
    "folded_per": null,
    "folds": []
   },

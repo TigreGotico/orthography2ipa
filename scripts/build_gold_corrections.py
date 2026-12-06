@@ -83,7 +83,10 @@ Usage::
 Rewrites every file under ``orthography2ipa/data/gold/corrections/``. The build
 is deterministic: rerunning it on an unchanged upstream cache reproduces the
 committed bytes.
+
+    python scripts/build_gold_corrections.py --write | --check
 """
+import argparse
 import json
 import os
 import re
@@ -92,6 +95,8 @@ import unicodedata
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+STALE: List[str] = []  # overlay files that differ from a check run
 
 CORRECTIONS_DIR = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..",
@@ -461,12 +466,19 @@ def build_pt_stress_rows(
     return rows, stats
 
 
-def write_overlay(name: str, rows: List[Dict]) -> str:
-    os.makedirs(CORRECTIONS_DIR, exist_ok=True)
+def write_overlay(name: str, rows: List[Dict], check: bool = False) -> str:
+    """Write one overlay file, or with ``check`` only report a stale one."""
     path = os.path.join(CORRECTIONS_DIR, f"{name}.jsonl")
-    with open(path, "w", encoding="utf-8") as fh:
-        for row in rows:
-            fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    text = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
+    if check:
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() != text:
+                print(f"stale: {os.path.normpath(path)}")
+                STALE.append(path)
+        return path
+    os.makedirs(CORRECTIONS_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
     return path
 
 # ─── portuguese_unified ─────────────────────────────────────────────────────
@@ -1135,20 +1147,26 @@ def build_pt_unified_rows(rows: List[Dict]) -> Tuple[List[Dict], Dict[str, int]]
     return out, stats
 
 
-def main_portuguese_unified() -> None:
+def main_portuguese_unified(check: bool) -> None:
     import benchmark  # the BASE gold file only; never the o2i engine
 
     text = benchmark._fetch(benchmark._PT_UNIFIED_URL,
                             "portuguese_pronunciation_lexicon.jsonl")
     rows = [json.loads(line) for line in text.splitlines() if line.strip()]
     overlay, stats = build_pt_unified_rows(rows)
-    path = write_overlay(PT_UNIFIED_OVERLAY, overlay)
+    path = write_overlay(PT_UNIFIED_OVERLAY, overlay, check)
     for key, value in sorted(stats.items()):
         print(f"  {key}: {value}")
     print(f"wrote {len(overlay)} rows to {os.path.relpath(path, os.getcwd())}")
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Regenerate the committed gold-correction overlays.")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the overlay files")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when an overlay file differs, write nothing")
+    args = ap.parse_args(argv)
     import benchmark  # the BASE gold loader only; never the o2i engine
 
     upstream_file = benchmark._IPADICT_FILES["pt-BR"]
@@ -1160,13 +1178,14 @@ def main() -> None:
     ]
     for name, pairs, build in builds:
         rows, stats = build(pairs)
-        path = write_overlay(name, rows)
+        path = write_overlay(name, rows, args.check)
         print(f"{name}: read {len(pairs)} upstream pairs")
         for key, value in sorted(stats.items()):
             print(f"  {key}: {value}")
         print(f"wrote {len(rows)} rows to {os.path.relpath(path, os.getcwd())}")
-    main_portuguese_unified()
+    main_portuguese_unified(args.check)
+    return 1 if STALE else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

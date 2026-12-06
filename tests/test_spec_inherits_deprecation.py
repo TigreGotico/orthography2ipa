@@ -1,5 +1,5 @@
-"""``LanguageSpec.parent`` and the ``parent`` key of a spec file are deprecated
-aliases of ``inherits``.
+"""``LanguageSpec.parent`` is a deprecated alias of ``inherits``. A spec file
+has no ``parent`` key.
 
 The removal version comes from ``version.py``, read as text, so the expected
 message does not depend on the code that writes the warning.
@@ -57,25 +57,8 @@ def test_the_parent_attribute_returns_inherits_and_warns():
     assert caught[0].filename == __file__
 
 
-def test_a_spec_file_with_the_parent_key_loads_as_inherits(specs_in):
-    specs_in(BASE, {**KID, "parent": "zi-BASE"})
-    spec, caught = deprecations(lambda: load_json_spec("zi-BASE-x-kid"))
-    assert spec.inherits == "zi-BASE"
-    assert [a.code for a in spec.ancestors] == ["zi-BASE"]
-    assert len(caught) == 1
-    assert str(caught[0].message) == (
-        f"the 'parent' key of spec 'zi-BASE-x-kid' is deprecated and will be removed in "
-        f"{removal_version()}; rename it to 'inherits'.")
-
-
 def test_a_spec_file_with_the_inherits_key_does_not_warn(specs_in):
     specs_in(BASE, {**KID, "inherits": "zi-BASE"})
     spec, caught = deprecations(lambda: load_json_spec("zi-BASE-x-kid"))
     assert spec.inherits == "zi-BASE"
     assert caught == []
-
-
-def test_a_spec_file_with_both_keys_is_refused_by_name(specs_in):
-    specs_in(BASE, {**KID, "parent": "zi-BASE", "inherits": "zi-BASE"})
-    with pytest.raises(ValueError, match="spec 'zi-BASE-x-kid' sets both 'parent' and 'inherits'"):
-        load_json_spec("zi-BASE-x-kid")

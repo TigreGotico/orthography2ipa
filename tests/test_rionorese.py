@@ -63,7 +63,7 @@ class TestRegistryLoad:
         assert len(rionor.positional_graphemes) > 0
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-rionor" in orthography2ipa.available_codes()
+        assert "ast-PT-x-rionor" in orthography2ipa.available_codes(include_stubs=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -414,9 +414,8 @@ class TestAncestry:
 
     def test_rionor_related_to_es(self, rionor):
         """Rionorese is related to Spanish (Castilian adstrate, shared features)."""
-        from orthography2ipa.distance import ancestry_similarity
-        es = orthography2ipa.get("es-ES")
-        sim = ancestry_similarity(rionor, es)
+        import linguatag
+        sim = linguatag.ancestry_similarity(rionor.code, "es-ES", temporal_decay=False)
         assert sim >= 0.0  # some ancestry through Leonese trunk
 
     def test_rionor_has_medieval_parent(self, rionor):

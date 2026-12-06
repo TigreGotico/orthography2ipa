@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure the gold-defect counts of ``docs/evaluation/gold_defects.md``.
 
-The script reads the cached gold in ``.benchmark_cache/`` and writes
+The script reads the cached gold in the benchmark cache and writes
 ``benchmarks/gold_defects.json``. ``scripts/gen_doc_charts.py`` draws the
 figure of the page from that file.
 
@@ -26,6 +26,8 @@ import argparse
 import json
 import os
 from collections import Counter
+
+from bench_cache import bench_cache_dir
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO_ROOT, "benchmarks", "gold_defects.json")
@@ -63,7 +65,7 @@ def fa(path: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cache", default=os.path.join(REPO_ROOT, ".benchmark_cache"))
+    ap.add_argument("--cache", default=bench_cache_dir())
     args = ap.parse_args()
     data = {"pt_tl": pt_tl(os.path.join(args.cache, "portuguese_pronunciation_lexicon.jsonl")),
             "fa": fa(os.path.join(args.cache, "fas_arab_broad.tsv"))}

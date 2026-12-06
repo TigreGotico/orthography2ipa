@@ -259,7 +259,8 @@ def rescore(row: dict) -> Tuple[Optional[dict], Optional[str]]:
         return None, f"gold unavailable ({exc!r})"
     stress = StressTally()
     n, covered, _pers, per, _wer = evaluate_words(
-        pairs, lang, strip_stress=True, broad=True, stress=stress)
+        pairs, lang, strip_stress=True, broad=True, stress=stress,
+        dataset=dataset)
     if covered == 0:
         raise RuntimeError(
             f"{dataset} lang={lang}: loader returned {n} pairs but scored "

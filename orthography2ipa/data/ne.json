@@ -367,7 +367,18 @@
       "publisher": "Journal of the International Phonetic Association 39(3)",
       "url": "https://doi.org/10.1017/S0025100309990181",
       "pages": "373-380",
-      "notes": "The IPA Illustration of Nepali: consonant and vowel charts, the alveolar affricates, the two-fricative inventory, the absence of a length contrast, and the [ʌ] value of the inherent vowel."
+      "notes": "The IPA Illustration of Nepali: consonant and vowel charts, the alveolar affricates, the two-fricative inventory, the absence of a length contrast, and the [ʌ] value of the inherent vowel. Pages read as images: 374 (retroflex flap), 377 (nasals), 379 (recorded-passage transcription and orthographic version)."
+    },
+    {
+      "id": "khatiwada_gipan4",
+      "author": "Khatiwada, R.",
+      "year": 2019,
+      "title": "Retroflexion in Nepali",
+      "publisher": "Gipan 4: 19-29",
+      "url": "https://www.nepjol.info/index.php/gipan/article/download/35453/27733",
+      "doi": "10.3126/gipan.v4i0.35453",
+      "pages": "21",
+      "notes": "Read from the saved copy: §3.1, p. 21 (the voiced retroflex stops are systematically produced as flaps in the aCa corpus)."
     },
     {
       "id": "bandhu1971",
@@ -506,7 +517,7 @@
         "m",
         "w"
       ],
-      "notes": "Homorganic anusvara before a labial; see NE_ANUSVARA_VELAR."
+      "notes": "Homorganic anusvara before a labial; see NE_ANUSVARA_VELAR. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 377): anusvara is not mentioned; no statement that a nasal takes the place of articulation of a following labial; the page states only that /m n ŋ/ are phonologically pertinent."
     },
     {
       "id": "NE_ANUSVARA_RETROFLEX",
@@ -524,7 +535,10 @@
         "ɖʱ",
         "ɳ"
       ],
-      "notes": "Homorganic anusvara before a retroflex; see NE_ANUSVARA_VELAR."
+      "notes": "Homorganic anusvara before a retroflex; see NE_ANUSVARA_VELAR. Khatiwada 2009, Nasals, p. 377: «A retroflex nasal flap realization [ɽ̃] of the retroflex nasal <ɳ> is found phonetically before homorganic consonants and in spelling pronunciations of some Sanskrit loanwords.» The page concerns the letter ण, not anusvara, and it does not state the output [ɳ] that the spec gives.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), Nasals, p. 377",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_KEEP_b",
@@ -612,7 +626,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is bʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_dz",
@@ -656,7 +670,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is dz; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_dzʱ",
@@ -700,7 +714,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is dzʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_d̪",
@@ -744,7 +758,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is d̪; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_d̪ʱ",
@@ -788,7 +802,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is d̪ʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_j",
@@ -832,7 +846,10 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. Khatiwada 2009, p. 379, transcribed passage: «surjʌ» (सूर्य): the final य after the conjunct र्य keeps the schwa. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_KEEP_k",
@@ -876,7 +893,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is k; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ktsʰ",
@@ -920,7 +937,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ktsʰ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_kʰ",
@@ -964,7 +981,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is kʰ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_l",
@@ -1008,7 +1025,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is l; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_m",
@@ -1052,7 +1069,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is m; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_n",
@@ -1096,7 +1113,10 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. Khatiwada 2009, p. 379, transcribed passage: «tsʌlnʌ» (चल्न) and «mãnnã» (मान्न): the final न after a conjunct keeps its vowel. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_KEEP_p",
@@ -1140,7 +1160,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is p; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_pʰ",
@@ -1184,7 +1204,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is pʰ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_r",
@@ -1228,7 +1248,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is r; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_s",
@@ -1272,7 +1292,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is s; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ts",
@@ -1316,7 +1336,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ts; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_tsʰ",
@@ -1360,7 +1380,10 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. Khatiwada 2009, p. 379, transcribed passage: खसालिदिन्छ is transcribed with a final «…intsʌ»: the final छ after the conjunct न्छ keeps the schwa, but the passage transcribes it unaspirated [ts]. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_KEEP_t̪",
@@ -1404,7 +1427,10 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. Khatiwada 2009, p. 379, transcribed passage: तुरुन्त is transcribed with a final «…ũntʌ»: the final त after the conjunct न्त keeps the schwa. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_KEEP_t̪ʰ",
@@ -1448,7 +1474,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is t̪ʰ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_w",
@@ -1492,7 +1518,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is w; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ŋ",
@@ -1536,7 +1562,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ŋ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɖ",
@@ -1580,7 +1606,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɖ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɖʱ",
@@ -1624,7 +1650,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɖʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɡ",
@@ -1668,7 +1694,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɡ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɡj",
@@ -1712,7 +1738,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɡj; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɡʱ",
@@ -1756,7 +1782,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɡʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɦ",
@@ -1800,7 +1826,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɦ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɳ",
@@ -1844,7 +1870,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɳ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɽ",
@@ -1888,7 +1914,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɽ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ɽʱ",
@@ -1932,7 +1958,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ɽʱ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ʈ",
@@ -1976,7 +2002,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ʈ; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_KEEP_ʈʰ",
@@ -2020,7 +2046,7 @@
         "ʈ",
         "ʈʰ"
       ],
-      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b."
+      "notes": "Conjunct-final schwa retention; see NE_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a conjunct whose last member is ʈʰ; nothing stated for this segment."
     },
     {
       "id": "NE_VERB_FINAL_tsʰ",
@@ -2071,7 +2097,7 @@
       "surface": "bʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter bʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_dz",
@@ -2081,7 +2107,7 @@
       "surface": "dz",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter dz without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_dzʱ",
@@ -2091,7 +2117,7 @@
       "surface": "dzʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter dzʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_d̪",
@@ -2101,7 +2127,7 @@
       "surface": "d̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter d̪ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_d̪ʱ",
@@ -2111,7 +2137,7 @@
       "surface": "d̪ʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter d̪ʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_j",
@@ -2121,7 +2147,7 @@
       "surface": "j",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter j without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_k",
@@ -2131,7 +2157,10 @@
       "surface": "k",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. Khatiwada 2009, p. 379, transcribed passage: «surje ek apʌsmã» (एक): the final क has no schwa. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_FINAL_ktsʰ",
@@ -2141,7 +2170,7 @@
       "surface": "ktsʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ktsʰ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_kʰ",
@@ -2151,7 +2180,7 @@
       "surface": "kʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter kʰ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_l",
@@ -2161,7 +2190,7 @@
       "surface": "l",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter l without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_m",
@@ -2171,7 +2200,7 @@
       "surface": "m",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter m without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_n",
@@ -2191,7 +2220,7 @@
       "surface": "p",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter p without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_pʰ",
@@ -2201,7 +2230,7 @@
       "surface": "pʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter pʰ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_r",
@@ -2211,7 +2240,10 @@
       "surface": "r",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. Khatiwada 2009, p. 379, transcribed passage: «sʌɾiɾ» (शरीर) has no final schwa, but «lieɾʌ» (लिएर), ओढेर, जतिखेर and तर keep it, so the passage does not support deletion for every final र that is not part of a conjunct. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_FINAL_s",
@@ -2221,7 +2253,10 @@
       "surface": "s",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. Khatiwada 2009, p. 379, transcribed passage: «uttʌri bʌtas ɾʌ surjʌ» (बतास) and «pᵊɾjas» (प्रयास): the final स has no schwa. The passage transcription is an instance in one recording; the page states no rule.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), p. 379, recorded-passage transcription and orthographic version",
+      "citation_status": "partial"
     },
     {
       "id": "NE_SCHWA_FINAL_ts",
@@ -2231,7 +2266,7 @@
       "surface": "ts",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ts without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_tsʰ",
@@ -2241,7 +2276,7 @@
       "surface": "tsʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): every final छ of the passage keeps the schwa (रहेछ [ɾʌetsʌ], मानिनेछ [manĩnẽtsʰʌ], खसालिदिन्छ [kʰʌsaliɖintsʌ]); the spec handles these by NE_VERB_FINAL_tsʰ, so no deleting instance exists."
     },
     {
       "id": "NE_SCHWA_FINAL_t̪",
@@ -2251,7 +2286,7 @@
       "surface": "t̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter t̪ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_t̪ʰ",
@@ -2261,7 +2296,7 @@
       "surface": "t̪ʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter t̪ʰ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_w",
@@ -2271,7 +2306,7 @@
       "surface": "w",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter w without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ŋ",
@@ -2281,7 +2316,7 @@
       "surface": "ŋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ŋ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɖ",
@@ -2291,7 +2326,7 @@
       "surface": "ɖ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɖ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɖʱ",
@@ -2301,7 +2336,7 @@
       "surface": "ɖʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɖʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɡ",
@@ -2311,7 +2346,7 @@
       "surface": "ɡ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɡ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɡj",
@@ -2321,7 +2356,7 @@
       "surface": "ɡj",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɡj without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɡʱ",
@@ -2331,7 +2366,7 @@
       "surface": "ɡʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɡʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɦ",
@@ -2351,7 +2386,7 @@
       "surface": "ɳ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɳ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɽ",
@@ -2361,7 +2396,7 @@
       "surface": "ɽ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɽ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ɽʱ",
@@ -2371,7 +2406,7 @@
       "surface": "ɽʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ɽʱ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_SCHWA_FINAL_ʈ",
@@ -2391,7 +2426,7 @@
       "surface": "ʈʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see NE_SCHWA_FINAL_b. UNSOURCED: no saved source states this rule for this segment. Khatiwada 2009 (p. 379): no word of the passage ends in a consonant letter ʈʰ without halanta; nothing stated for this segment."
     },
     {
       "id": "NE_FLAP_ɖ",
@@ -2506,7 +2541,9 @@
         "ʈʌ",
         "ʈʰʌ"
       ],
-      "notes": "Intervocalic flapping before the inherent vowel; see NE_FLAP_ɖ."
+      "notes": "Intervocalic flapping before the inherent vowel; see NE_FLAP_ɖ. Khatiwada 2009, p. 374, Retroflex: «When preceded by a vowel, a voiced retroflex is produced as a retroflex flap». The examples show /ɖa/ and /ɖnu/, none with /ɖʌ/, and the page states nothing for a slot that follows a consonant plus schwa.",
+      "source_id": "khatiwada2009",
+      "locator": "Khatiwada 2009, Nepali (JIPA 39(3)), Retroflex, p. 374"
     },
     {
       "id": "NE_FLAP_ɖʱ",
@@ -2568,7 +2605,9 @@
         "ʌi",
         "ʌu"
       ],
-      "notes": "Intervocalic flapping; see NE_FLAP_ɖ."
+      "notes": "Intervocalic flapping; see NE_FLAP_ɖ. Khatiwada, Gipan 4, §3.1, p. 21: «consonants /ɖ/ and /ɖʱ/ are systematically produced as retroflex flap [ɽ] and [ɽʱ].» The corpus is the pattern aCa only (gaɽʱa), so other vowel contexts are untested.",
+      "source_id": "khatiwada_gipan4",
+      "locator": "Khatiwada, Retroflexion in Nepali, Gipan 4, §3.1, p. 21"
     },
     {
       "id": "NE_FLAP_ɖʱʌ",
@@ -2621,7 +2660,9 @@
         "ʈʌ",
         "ʈʰʌ"
       ],
-      "notes": "Intervocalic flapping before the inherent vowel; see NE_FLAP_ɖ."
+      "notes": "Intervocalic flapping before the inherent vowel; see NE_FLAP_ɖ. Khatiwada, Gipan 4, §3.1, p. 21: «consonants /ɖ/ and /ɖʱ/ are systematically produced as retroflex flap [ɽ] and [ɽʱ].» The corpus is the pattern aCa only (gaɽʱa), so other vowel contexts are untested.",
+      "source_id": "khatiwada_gipan4",
+      "locator": "Khatiwada, Retroflexion in Nepali, Gipan 4, §3.1, p. 21"
     }
   ],
   "positional_graphemes": {

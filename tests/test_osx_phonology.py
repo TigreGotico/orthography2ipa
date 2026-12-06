@@ -2,7 +2,7 @@
 """Old Saxon (osx).
 
 Every expectation below is read off the cached wikipron gold
-(.benchmark_cache/osx_latn_broad.tsv) or Gallée (1910) *Altsächsische
+(osx_latn_broad.tsv in the gold cache) or Gallée (1910) *Altsächsische
 Grammatik* (archive.org/details/altschsischegram00gall), never off the
 engine's own output.
 """

@@ -13,10 +13,10 @@ import pytest
 from orthography2ipa import available_codes, get
 from orthography2ipa.g2p import G2P
 from orthography2ipa.inventory import (
-    dead_allophone_rules, emission_inventory, phoneme_atoms, phoneme_inventory, tokenize,
+    dead_allophone_rules, emission_inventory, phoneme_inventory, tokenize,
 )
 
-ALL_CODES = sorted(available_codes())
+ALL_CODES = sorted(available_codes(include_stubs=True))
 
 #: Specs whose transcription is exercised against the closure invariant. The
 #: sweep runs over every spec; these carry a lexicon worth transcribing.
@@ -131,14 +131,6 @@ def test_a_segment_only_a_word_exception_emits_is_declared():
     assert spec.word_exceptions["أَعْرِف"] == "ʔaʕʁif"
     assert "ʁ" in phoneme_inventory(spec)
     assert G2P("ar-IQ-x-qeltu").transcribe('<phoneme ph="ʁa">x</phoneme>') == "ʁa"
-
-
-def test_the_lexicon_argument_of_tokenize_and_phoneme_atoms_is_deprecated():
-    spec = get("pt-PT")
-    with pytest.warns(DeprecationWarning, match="lexicon argument of tokenize"):
-        assert tokenize("ˈkazɐ", spec, {}) == tokenize("ˈkazɐ", spec)
-    with pytest.warns(DeprecationWarning, match="lexicon argument of phoneme_atoms"):
-        assert phoneme_atoms(spec, {}) == phoneme_atoms(spec)
 
 
 # ─── the dead-rule lint ─────────────────────────────────────────────────

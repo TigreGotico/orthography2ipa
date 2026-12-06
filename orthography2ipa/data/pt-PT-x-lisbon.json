@@ -89,7 +89,10 @@
       ],
       "surface": "ɐ",
       "followed_by": "palatal",
-      "notes": "Estremenho/Lisbon centralisation of the stressed front mid vowel to [ɐ] before a palatal consonant (coelho, espelho, fecho, venho, abelha). Runs as a post-lexical rescorer AFTER positional reduction, so it fires only where the vowel still surfaces as [e]/[ɛ] — i.e. the STRESSED (or word-initial) realisation. Unstressed pretonic/final /e/ has already reduced to [ɨ] before this stage, so reduced pre-palatal vowels (melhor, fechar, mexer -> [ɨ]) are correctly left untouched. The conservative/central (Coimbra-type) norm keeps [e]/[ɛ] here. PARTIAL SOURCE: Leite de Vasconcelos (1901), Esquisse §44-g, p. 95: '-âlh- à Lisbonne: abâlha, ispâlho' covers ⟨elh⟩, and §44-h, p. 95: '-ânh- … à Lisbonne' (lânha) covers ⟨enh⟩. Cruz-Ferreira (1999: 128) gives vowels before palatals as 'higher and more advanced', with no [ɐ]. Priberam lists a pt-PT variant timbre '|â| ou |ê|' for espelho, abelha, coelho and fecho, so [ɐ] is a listed variant beside [e]; venho has no mark. Cruz-Ferreira does not support [ɐ]. The ⟨venho⟩ context is UNSOURCED."
+      "notes": "Estremenho/Lisbon centralisation of the stressed front mid vowel to [ɐ] before a palatal consonant (coelho, espelho, fecho, venho, abelha). Runs as a post-lexical rescorer AFTER positional reduction, so it fires only where the vowel still surfaces as [e]/[ɛ] — i.e. the STRESSED (or word-initial) realisation. Unstressed pretonic/final /e/ has already reduced to [ɨ] before this stage, so reduced pre-palatal vowels (melhor, fechar, mexer -> [ɨ]) are correctly left untouched. The conservative/central (Coimbra-type) norm keeps [e]/[ɛ] here. PARTIAL SOURCE: Leite de Vasconcelos (1901), Esquisse §44-g, p. 95: '-âlh- à Lisbonne: abâlha, ispâlho' covers ⟨elh⟩, and §44-h, p. 95: '-ânh- … à Lisbonne' (lânha) covers ⟨enh⟩. Cruz-Ferreira (1999: 128) gives vowels before palatals as 'higher and more advanced', with no [ɐ]. Priberam lists a pt-PT variant timbre '|â| ou |ê|' for espelho, abelha, coelho and fecho, so [ɐ] is a listed variant beside [e]; venho has no mark. Cruz-Ferreira does not support [ɐ]. The ⟨venho⟩ context is UNSOURCED. Source check: the only saved page is en.wikipedia «Portuguese phonology», a tertiary source: «In Greater Lisbon (except by Setúbal ) /e, ɛ/ can be centralized to [ ɐ ] before palatals». Its examples show the centralised vowel beside the other one, for example coelho [kuˈeʎu - kuˈɐ(j)ʎu]. The page gives no stress condition. This check did not read the Leite de Vasconcelos pages that this note names.",
+      "source_id": "wikipedia_en_portuguese_phonology",
+      "locator": "section Vowels, row ei/éi/êi (English edition)",
+      "citation_status": "partial"
     }
   ],
   "positional_graphemes_base": "pt-PT",
@@ -174,6 +177,15 @@
       "url": "https://www.youtube.com/watch?v=KDvKQuEUBhI",
       "pages": null,
       "notes": "Native-speaker cross-reference (NOT academic). The Coimbra (R4yUi68VHFg) and Trás-os-Montes (70a_vNEa_aw) deep-dives single out the Lisbon stressed <e> -> [ɐ] before a palatal ('vermalho' for vermelho, 'coâlho') as the feature distinguishing their conservative [e], corroborating the modelled LX_STRESSED_E_PREPALATAL rule; they also attest the Lisbon unstressed-/i/ deletion ('Flipa') and the [z] prevocalic sandhi."
+    },
+    {
+      "id": "wikipedia_en_portuguese_phonology",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "title": "Portuguese phonology",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portuguese_phonology",
+      "notes": "Tertiary source, English edition, read in the saved page. Section Vowels, row ei/éi/êi: «In Greater Lisbon (except by Setúbal ) /e, ɛ/ can be centralized to [ ɐ ] before palatals»."
     }
   ],
   "wikipedia": [

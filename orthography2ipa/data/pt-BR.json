@@ -2082,7 +2082,8 @@
         "supôr",
         "transpor"
       ],
-      "notes": "The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
+      "citation_status": "unsourced",
+      "notes": "CONTRADICTS: no saved source states that the final R of pôr, its compounds or for drops. Bertani (Análise Fonológica do Infinitivo na Fala de Porto Alegre, Revista Língua & Literatura, URI, https://revistas.fw.uri.br/revistalinguaeliteratura/article/download/1/2/5, p. 16; VARSUL Porto Alegre, 5 tokens of pôr and its derivatives) says the opposite: «Nessas ocorrências o /R/ foi mantido categoricamente no verbo 'pôr' e seus derivados». Bertani calls the question a theoretical supposition because the data are few. The Mattoso Câmara passage that Bertani quotes (pp. 6-7: pôr has no thematic vowel, pô + r) says nothing on the R drop. The rule is unchanged. Earlier note: The drop of BR_INFINITIVE_R_DROP for the infinitive ⟨-or⟩: pôr [ˈpo], compor [kõˈpo], propor [pɾoˈpo], and for the future subjunctive for [ˈfo] (se eu for). Same sources. A final ⟨-or⟩ is otherwise a noun or an adjective (amor, maior, vapor), so the rule names the words. The list holds the ⟨-or -ôr⟩ words that the English Wiktionary (kaikki.org Portuguese extract) gives as an infinitive or a future subjunctive."
     },
     {
       "id": "BR_GEMINATE_P",
@@ -2112,7 +2113,10 @@
         "b"
       ],
       "followed_by_phoneme": ["b"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_T",
@@ -2127,7 +2131,10 @@
         "t"
       ],
       "followed_by_phoneme": ["t", "t͡ʃ"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_D",
@@ -2142,7 +2149,10 @@
         "d"
       ],
       "followed_by_phoneme": ["d", "d͡ʒ"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_C",
@@ -2160,7 +2170,10 @@
       "followed_by_phoneme": [
         "k"
       ],
-      "notes": "See BR_GEMINATE_P. The loan spelling ⟨ck⟩ (hockey, jockey) writes two [k] in a row, a homorganic sequence like ⟨cc⟩ before ⟨a o u⟩, so the gate covers it too."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. The loan spelling ⟨ck⟩ (hockey, jockey) writes two [k] in a row, a homorganic sequence like ⟨cc⟩ before ⟨a o u⟩, so the gate covers it too. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant. It says nothing on the loan spelling ⟨ck⟩ (hockey, jockey)."
     },
     {
       "id": "BR_GEMINATE_K",
@@ -2175,7 +2188,10 @@
         "k"
       ],
       "followed_by_phoneme": ["k"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_G",
@@ -2192,7 +2208,10 @@
       "followed_by_phoneme": [
         "ɡ"
       ],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_F",
@@ -2207,7 +2226,10 @@
         "f"
       ],
       "followed_by_phoneme": ["f"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_GEMINATE_V",
@@ -2222,7 +2244,10 @@
         "v"
       ],
       "followed_by_phoneme": ["v"],
-      "notes": "See BR_GEMINATE_P."
+      "source_id": "carvalho2015",
+      "locator": "p. 44 (PDF p. 7)",
+      "citation_status": "partial",
+      "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
       "id": "BR_TCH_AFFRICATE",
@@ -2562,7 +2587,8 @@
         "enxaquecas",
         "anurese"
       ],
-      "notes": "Words that end in ⟨-ela⟩, ⟨-elas⟩, ⟨-eca⟩, ⟨-ecas⟩ or ⟨-ese⟩ and keep the close [e], listed before the open suffix rules (BR_SUFFIX_ELA_OPEN, BR_SUFFIX_ELAS_OPEN, BR_SUFFIX_ECA_OPEN, BR_SUFFIX_ECAS_OPEN, BR_SUFFIX_ESE_OPEN). Every WikiPron pt-BR reading of antiestrela, protoestrela, barrela, camela, estrelas, enxaqueca and anurese has the close vowel. Each singular is listed with its plural, because the plural rules would otherwise open the plural. estrela and seca are homographs, and WikiPron lists both vowels for each. estrela is the noun [isˈtɾelɐ] and the verb estrelar [isˈtɾɛlɐ]; the Michaelis rows of the unified lexicon and the pt-PT rows read the noun with the close vowel. seca is the adjective 'dry' [ˈsekɐ] and a form of secar [ˈsɛkɐ]. The Michaelis row reads the noun seca (drought) as [ˈsɛkɐ]. The list keeps the close vowel, the reading of the adjective, which is the common reading of the homograph; the noun reading differs. A dictionary transcription is the evidence for each entry. barrela rests on one close WikiPron reading, and Infopédia (pt-PT) reads it open. pela, the contraction of por and a, is an unstressed clitic that the stressed suffix rules never reach, so it has no entry. pt-UY disables this rule with the suffix rules."
+      "citation_status": "unsourced",
+      "notes": "Words that end in ⟨-ela⟩, ⟨-elas⟩, ⟨-eca⟩, ⟨-ecas⟩ or ⟨-ese⟩ and keep the close [e], listed before the open suffix rules (BR_SUFFIX_ELA_OPEN, BR_SUFFIX_ELAS_OPEN, BR_SUFFIX_ECA_OPEN, BR_SUFFIX_ECAS_OPEN, BR_SUFFIX_ESE_OPEN). Every WikiPron pt-BR reading of antiestrela, protoestrela, barrela, camela, estrelas, enxaqueca and anurese has the close vowel. Each singular is listed with its plural, because the plural rules would otherwise open the plural. estrela and seca are homographs, and WikiPron lists both vowels for each. estrela is the noun [isˈtɾelɐ] and the verb estrelar [isˈtɾɛlɐ]; the Michaelis rows of the unified lexicon and the pt-PT rows read the noun with the close vowel. seca is the adjective 'dry' [ˈsekɐ] and a form of secar [ˈsɛkɐ]. The Michaelis row reads the noun seca (drought) as [ˈsɛkɐ]. The list keeps the close vowel, the reading of the adjective, which is the common reading of the homograph; the noun reading differs. A dictionary transcription is the evidence for each entry. barrela rests on one close WikiPron reading, and Infopédia (pt-PT) reads it open. pela, the contraction of por and a, is an unstressed clitic that the stressed suffix rules never reach, so it has no entry. pt-UY disables this rule with the suffix rules. UNSOURCED: no saved grammar or paper states the close vowel for these words. The only evidence is WikiPron pt-BR readings, a dataset whose IPA a tool generated."
     },
     {
       "id": "BR_SUFFIX_ELA_OPEN",
@@ -2744,7 +2770,10 @@
         "trouxermos",
         "trouxerem"
       ],
-      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual."
+      "source_id": "foigel_roos2021",
+      "locator": "p. 26 (exception to [ʃ] after a falling diphthong); p. 29, sentence 5 (answer key)",
+      "citation_status": "partial",
+      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual. PARTIAL, secondary: Foigel & Roos (2021, Ideas Suplemento II, 6, a teaching article for learners, not a phonological description) list trouxe as an exception to the value [ʃ] of ⟨x⟩ after a falling diphthong: «Exceções: auxílio, trouxe (e suas derivadas).» (p. 26). The answer key of the test sentences marks «trouXe [s]» (p. 29, sentence 5). The source gives the value [s] for the form trouxe only in that sentence. It does not list the other forms of the rule. The Cunha & Cintra (1984) section named above was not read."
     },
     {
       "id": "PT_LEX_NASAL_UI",
@@ -2782,7 +2811,10 @@
         "muitíssimo",
         "mui"
       ],
-      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI."
+      "source_id": "galastri2011",
+      "locator": "sec. 9.2.2, rule g, printed p. 25 (PDF p. 26)",
+      "citation_status": "partial",
+      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo, mui. See PT_LEX_NASAL_UI. PARTIAL: Galastri (2011, sec. 9.2.2 Ditongos nasais, rule g, printed p. 25, PDF p. 26) states: «A palavra muito foi transcrita como ['mũĩtʊ].» This is a transcription guide for the São Paulo (paulista) dialect, one word only. It does not list muita, muitos, muitas, muitíssimo or mui, and it does not describe any other dialect. The guide writes the nasal glide as [ĩ]; this spec writes it as [j̃]."
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
@@ -3036,8 +3068,8 @@
       "title": "Efeitos das intervenções didáticas na produção oral dos valores fonéticos da letra “X”",
       "publisher": "SUPLEMENTO Ideas II, 6 (Actas II Jornadas Internacionales de Lenguas Modernas), Universidad del Salvador",
       "url": "https://p3.usal.edu.ar/index.php/ideassup/article/view/5598",
-      "pages": "25-26",
-      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads."
+      "pages": "25-26, 29",
+      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads. p. 26 also lists trouxe as an exception to [∫] after a falling diphthong, and p. 29 holds the answer key of the test sentences (trouXe [s], PT_LEX_X_S)."
     },
     {
       "id": "ao1990_base18",
@@ -3048,6 +3080,26 @@
       "url": "https://www.apel.pt/wp-content/uploads/2023/02/AcordoOrtogrLinguaPortug.pdf",
       "pages": "18-19",
       "notes": "READ (open PDF). Base XVIII 1º a) on p. 18, 1º b)-c) on p. 19: the apostrophe splits a contraction in writing (d'Os Lusíadas, n'Os Sertões, pel'Os Lusíadas) and 'a dissolução gráfica nunca impede na leitura a combinação fonética'; it marks a pronoun contraction given a capital (d'Ele, n'Ela, pel'A, lh'O) and the elision of a final vowel in Sant'Ana, Nun'Álvares, Pedr'Eanes."
+    },
+    {
+      "id": "carvalho2015",
+      "author": "Carvalho, I.R. de",
+      "year": 2015,
+      "title": "Redução segmental em encontros consonantais heterossilábicos no português brasileiro",
+      "publisher": "Revele (Belo Horizonte) 9: 38-51",
+      "url": "https://doi.org/10.17851/2317-4242.9.0.38-51",
+      "pages": "44",
+      "notes": "READ (PDF p. 7 = journal p. 44). States that Brazilian Portuguese admits no sequence of geminate consonants, by the Obligatory Contour Principle (BR_GEMINATE_*)."
+    },
+    {
+      "id": "galastri2011",
+      "author": "Galastri, E. de O.",
+      "year": 2011,
+      "title": "Guia para a transcrição fonética do dialeto paulista",
+      "publisher": "UNESP Araraquara (TCC)",
+      "url": "https://repositorio.unesp.br/server/api/core/bitstreams/070c9b8b-f9bd-4682-92a7-bf862e081c06/content",
+      "pages": "25",
+      "notes": "READ (printed p. 25 = PDF p. 26, sec. 9.2.2). Transcription guide for the paulista dialect. It transcribes muito as the nasal diphthong with nasal glide (PT_LEX_NASAL_UI_GLIDE)."
     }
   ],
   "wikipedia": [

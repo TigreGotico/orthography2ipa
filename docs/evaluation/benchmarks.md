@@ -22,6 +22,12 @@ PYTHONPATH=$PWD python scripts/benchmark.py --dataset portuguese_unified --lang 
 
 `--list` prints every registered dataset with the languages it covers. The other two commands download the gold file on the first run and read it from the cache after that. They print `n`, `covered`, PER, WER and the `Oracle@3` and `Oracle@5` figures of the row. `--no-topk` skips the oracle, and `--limit N` scores only the first `N` gold pairs.
 
+## Gold cache
+
+The harness keeps downloaded gold files in one directory for the whole machine, so all worktrees of the repository share it. The directory is `$O2I_BENCH_CACHE` when that variable is set. Otherwise it is `$XDG_CACHE_HOME/orthography2ipa/benchmark`, and `~/.cache/orthography2ipa/benchmark` when `XDG_CACHE_HOME` is not set. A leading `~` and a relative path in `O2I_BENCH_CACHE` are expanded to an absolute path. Each download goes to a temporary file in that directory and is renamed into place, so two runs that write at the same time never leave a partial file.
+
+To reuse an existing cache, move the old `.benchmark_cache/` directory of a checkout to the new location, or point `O2I_BENCH_CACHE` at it. Gold files carry no absolute paths, so a moved directory works as is. The `lexicon_keys/` subdirectory names each file with a fingerprint that includes the espeak source path and the installed versions. A checkout with other values misses and extracts again; it never reads a stale file. The IR parity tools accept `--cache DIR` and `--gold-cache DIR` to read another directory.
+
 ## Provenance and reliability (read this before trusting any number)
 
 Reliable gold for grapheme-to-phoneme conversion barely exists. Most languages here have no large, human-verified word list in IPA. From most to least trusted, the datasets here are curated by phoneticians, collected from native speakers, or extracted from dictionaries. Below those come Wiktionary scrapes, such as [WikiPron](https://github.com/CUNY-CL/wikipron), and the output of a phonemizer reused as a reference. That is the state of the field, and it changes how every number on the [scoreboard](generated/scoreboard.md) must be read.
@@ -55,6 +61,7 @@ Such a dataset has a tier per language in `PROVENANCE_BY_LANG`, and `provenance_
 | `expert-human` | IPA curated by phoneticians, trained annotators or native speakers. | Bound by the notation of the team. Often small and not peer-validated here. |
 | `lexicon-derived` | Human lexicographers, through the notation of a published dictionary. | Dictionary conventions are not surface phonetics. A mechanical transform, such as ARPABET to IPA, can add its own errors. |
 | `crowd-scraped` | Community edits on Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron) or [Wiktextract](https://github.com/tatuylonen/wiktextract). | Quality is uneven per language. Some entries are the output of an editor's rule or a Wiktionary module. |
+| `lexicon-unverified` | A published lexicon from an institution whose source does not document how the transcriptions were made: by hand, by rule or both. | The method is unknown, so a divergence can be an error of the lexicon. It gates like its neighbours and never certifies `production`. |
 | `machine-generated` | The output of a tool that this project does not compete with. | A low PER means agreement with that tool, not correctness. |
 | `espeak-derived` | The output of [espeak-ng](https://github.com/espeak-ng/espeak-ng), directly or through a wrapper such as [phonemizer](https://github.com/bootphon/phonemizer) or [G2P+](https://github.com/codebyzeb/g2p-plus). | Never gates. This project scores itself against espeak-ng, so a divergence can mean that this engine is right. |
 | `epitran-derived` | The output of [epitran](https://github.com/dmort27/epitran). | Never gates, for the same reason as `espeak-derived`. Still diagnostic, because epitran is a rule system. |

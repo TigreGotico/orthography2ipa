@@ -656,7 +656,7 @@ Whether the `o2i PER` column here still matches [`benchmarks/results.json`](../.
 
 Counted over distinct LANGUAGES (one row per language: its configured primary gold dataset, see `_primary_rows`), never over table rows, split by whether the primary gold is an independent reference or another tool's/LLM's output:
 
-- **Gold-tier** (expert-human / lexicon-derived / crowd-scraped primary gold): o2i beats espeak on 17 of 24 comparable languages.
+- **Gold-tier** (expert-human / lexicon-derived / crowd-scraped / lexicon-unverified primary gold): o2i beats espeak on 17 of 24 comparable languages.
 - **Agreement-tier** (machine-generated / espeak-derived / epitran-derived / llm-generated primary gold, measures agreement with the generating tool, not accuracy): o2i beats espeak on 1 of 1 comparable languages.
 
 ### Regenerate

@@ -9,7 +9,7 @@ see: `docs/languages/ar-x-peninsul.md`, `docs/languages/a-z.md`, `docs/specs/qua
 -->
 
 <!-- atlas:summary begin -->
-Proto-Gulf Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 9 countries. The `afb` spec is at the research tier. It cites 10 sources and has 3 scored datasets.
+Proto-Gulf Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 9 countries. The `afb` spec is at the research tier. It cites 12 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Proto-Gulf Arabic (Khaleeji), abstract ancestor node for Emirati (afb-AE), Bahraini (afb-BH), Kuwaiti (afb-KW) and Qatari (afb-QA), Omani (acx-OM) is genetically Peninsular and inherits ar-x-peninsul directly.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1977 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 262 spellings of its letter table and takes the other 210 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1970 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 262 spellings of its letter table and takes the other 210 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/afb.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -58,7 +58,7 @@ These specs name `afb` as their parent. They are sorted by country, and a lect w
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 10 works. 8 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 12 works. 8 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
 2. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
@@ -70,6 +70,8 @@ The spec cites 10 works. 8 of them have a DOI or a URL. The spec file holds a no
 8. <a id="src-mater_lectionis_wiki"></a>Wikipedia contributors (2026). *Mater lectionis*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Mater_lectionis)
 9. <a id="src-khalifa2016"></a>Khalifa, S., Habash, N., Abdulrahim, D. & Hassan, S. (2016). *A Large Scale Corpus of Gulf Arabic*. Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC 2016), Portorož, Slovenia. Cited: §3, §4 Orthography Guidelines, Table 3. [arxiv.org](https://arxiv.org/abs/1609.02960)
 10. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
+11. <a id="src-qafisheh1970"></a>Qafisheh, Hamdi A. (1970). *Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic*. University of Arizona Environmental Research Laboratory, Tucson (ERIC ED 070 357). Cited: 7.
+12. <a id="src-feghali2008"></a>Feghali, Habaka J. (2008). *Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman. Grammar, Dialogues, and Lexicon*. Dunwoody Press. Cited: 64-65.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -79,7 +81,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3786 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3782 | yes |
 | `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0650 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0538 | no |
 <!-- atlas:datasets end -->
@@ -405,8 +407,8 @@ The spec applies 44 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
-| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Wright 1896 |
-| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
+| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -442,7 +444,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | Qafisheh 1970 |
+| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | [Qafisheh 1970](#src-qafisheh1970) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

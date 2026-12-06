@@ -47,7 +47,7 @@ The interpreter has four fixed hooks, the fields of `orthography2ipa.ir.interpre
 | `text(run) -> run` | on each plain run of the input, before the interpreter prepares it | the normalize plugins, then the deprecated `normalizer` |
 | `rescore(word, tokens, slots, syllables, stressed) -> slots` | on the beam slots of each word, before the allophony pass of the IR | `Pipeline(rescore=...)` and the rescore plugins |
 | `syllables(word) -> syllables or None` | in place of the written syllable division of the IR | `Pipeline(syllabifier=...)` |
-| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | the sentence rescorers, then `Pipeline(sandhi=...)` or the sandhi plugins |
+| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | `Pipeline(sandhi=...)` or the sandhi plugins |
 
 The sentence stage runs in this order: the words, the IR sandhi, the `sandhi` hook, the dialect program, NFC.
 
@@ -105,7 +105,6 @@ The `spec` argument of `G2P` is compiled with `build_ir(code, spec=...)` for tha
 | Rescorer | `Pipeline(rescore=...)`, a plugin of the `orthography2ipa.rescore` entry points | `rescore` |
 | Syllabifier | `Pipeline(syllabifier=...)` | `syllables` |
 | Sandhi | `Pipeline(sandhi=...)`, a plugin of the `orthography2ipa.sandhi` entry points | `sandhi` |
-| Sentence rescorer | the `sentence_rescorer` argument | `sandhi` |
 | Forced pronunciation | `<phoneme ph="...">` markup in the text | interpreter argument |
 | Caller spec | the `spec` argument of `G2P` | compile option |
 | Board option | `expose_ambiguous_endings=False` | compile option |

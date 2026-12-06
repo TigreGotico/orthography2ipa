@@ -1,38 +1,17 @@
-"""allophony — the post-lexical allophone rule layer (Workstream B8).
-
-The engine models the PRE-lexical map (orthography → phoneme) richly:
-``positional_graphemes``, the vowel-class positions and per-candidate
-weights all condition which phoneme a grapheme selects. The POST-lexical
-map (phoneme → surface allophone) is what this module makes *live*.
+"""allophony — the post-lexical allophone rule layer.
 
 A spec declares an ordered list of :class:`~orthography2ipa.types.AllophoneRule`
-objects — declarative, pure-data ``phoneme → surface`` rewrites keyed on
-phonological context (syllable position, stress, word position, and
-neighbouring grapheme/phoneme class). :func:`compile_allophone_rescorer`
-compiles that list into an :class:`AllophoneRescorer`, a
-:class:`~orthography2ipa.rescorer.LatticeRescorer` (the Workstream B4
-seam). Because it *is* a rescorer, it runs at exactly the right pipeline
-position — after positional/weight phoneme selection, composed after any
-user rescorer, and before beam path selection (hence before stress-mark
-insertion and cross-word sandhi, which act on the whole utterance). This
-is the "second stage" of the lattice: phoneme lattice → allophone lattice.
+objects, which are pure-data ``phoneme → surface`` rewrites keyed on phonological
+context. :func:`compile_allophone_rescorer` compiles them into an
+:class:`AllophoneRescorer`, a :class:`~orthography2ipa.rescorer.LatticeRescorer`
+that runs after phoneme selection, after any user rescorer and before beam path
+selection, so before the stress mark and cross-word sandhi.
 
-Realisation, not search-space inflation
-----------------------------------------
-Unlike ``expand_allophones`` (which enumerates *every* variant of
-``spec.allophones`` into the beam at a flat ``+0.5`` cost — useful for
-"give me all surface variants", useless for picking the correct one), an
-allophone rule is a **deterministic rewrite**: it replaces a slot's chosen
-phoneme with its single context-correct surface form at the *same* beam
-cost, so the winner changes but the search space does not grow.
-
-Stress availability
--------------------
-Stress- and syllable-conditioned rules need the engine's stress context.
-On the standalone tokenizer path (:meth:`PhonetokTokenizer.ipa_beam`) that
-context is ``None``, so a ``stress=…`` rule simply does not fire there —
-identical to how the stress-conditioned positional rules behave. Word
-position and neighbour conditions work on both paths.
+A rule is a deterministic rewrite at the same beam cost, so it changes the winner
+and does not grow the search space. ``expand_allophones`` differs: it adds every
+variant at a flat ``+0.5`` cost. A ``stress`` rule needs the engine's stress
+context and does not fire on the standalone tokenizer path. See
+``docs/engine/allophony.md``.
 """
 from __future__ import annotations
 
@@ -188,19 +167,12 @@ _NASALS = frozenset("mnɲŋɳɴ")
 def _begins_consonant_cluster(gctx: GraphemeContext, step: int) -> bool:
     """Whether *gctx* starts a consonant cluster, reading in *step* direction.
 
-    A cluster is two or more consonant segments in a row, counted away from
-    the anchor (``step`` is ``+1`` for a following neighbour, ``-1`` for a
-    preceding one). Three ways to qualify, all decided phonemically:
-
-    * the neighbour realises a long/geminate consonant (``tː``) — moraic on
-      its own;
-    * the neighbour is a single grapheme spelling several consonants (⟨x⟩
-      → /ks/);
-    * the grapheme beyond it is also a consonant (⟨s⟩⟨t⟩).
-
-    This is what closed-syllable shortening and complementary quantity need
-    (Riad 2014; Kristoffersen 2000; Basbøll 2005), and it is stated over
-    phonological classes only — no language, script or code is consulted.
+    A cluster is two or more consonant segments in a row, counted away from the anchor
+    (``step`` is ``+1`` for a following neighbour and ``-1`` for a preceding one), decided
+    phonemically: the neighbour realises a long consonant (``tː``), or it is one grapheme
+    that spells several consonants (⟨x⟩ /ks/), or the grapheme beyond it is also a
+    consonant. Closed-syllable shortening and complementary quantity need it (Riad 2014;
+    Kristoffersen 2000; Basbøll 2005). No language, script or code is consulted.
     """
     if not gctx.is_consonant:
         return False
@@ -376,25 +348,16 @@ class AllophoneRescorer(LatticeRescorer):
         return new if new is not None else slot.candidates
 
     def _neighbor_mutation(self, context: RescoreContext) -> Optional[str]:
-        """The IPA feature (e.g. ``"ʲ"``) THIS slot gains from an adjacent
-        marker grapheme that deletes itself while mutating its neighbour —
-        the ``mutates_neighbor`` / ``mutates_neighbor_side`` rule pair (see
-        :class:`~orthography2ipa.types.AllophoneRule`).
+        """The IPA feature (e.g. ``"ʲ"``) that THIS slot gains from an adjacent marker grapheme
+        that deletes itself while mutating its neighbour (``mutates_neighbor`` and
+        ``mutates_neighbor_side``, see :class:`~orthography2ipa.types.AllophoneRule`).
 
-        Evaluated from the AFFECTED slot's own ``rescore()`` call by
-        re-running the *marker's* rule-matching logic against a
-        reconstruction of the marker's own context. This is safe and
-        order-independent: every rescorer sees pre-pass slot state (the
-        module docstring, "Neighbour lookups read the original slots"), so
-        it does not matter whether this slot or the marker's slot is
-        processed first — both read the same unmutated ``context.slots``.
-
-        Stress is approximated from THIS slot's own stress context (not the
-        marker's), since a per-grapheme stress array is not available at
-        this layer — an acceptable approximation for an adjacent grapheme,
-        almost always in the same syllable, and irrelevant to the motivating
-        Goidelic/Slavic marker-grapheme cases, none of which condition on
-        stress.
+        It runs from the affected slot's own ``rescore()`` call, and re-runs the marker's
+        rule matching against a reconstruction of the marker's context. That is
+        order-independent, because every rescorer reads the pre-pass ``context.slots``.
+        Stress comes from this slot's own stress context and not the marker's, because no
+        per-grapheme stress array exists at this layer. That is acceptable for an adjacent
+        grapheme, and no marker-grapheme case conditions on stress.
         """
         for step, wanted_side in ((1, "preceding"), (-1, "following")):
             j = context.index + step
@@ -427,24 +390,14 @@ class AllophoneRescorer(LatticeRescorer):
     ) -> Optional[int]:
         """Which side this slot's written-geminate twin lies on, or ``None``.
 
-        ``+1`` when the twin follows (this slot is the first half of the
-        doubled unit), ``-1`` when it precedes.
-
-        A geminate is a single long consonant that the input spells — and the
-        tokenizer's shadda expansion realises — as two identical, contiguous,
-        same-grapheme slots. The twin is an immediately adjacent slot whose
-        source grapheme is the same (case-insensitively), whose span abuts this
-        slot's, and whose pre-rescorer top candidate is the same consonant
-        *ipa*. Read from the slot layer, so the comparison is on underlying
-        phonemes, before any rewrite.
-
-        The doubled phoneme must be a **bare consonant** — no vowel in it. A
-        true written geminate is a doubled consonant with no vowel between its
-        halves (Arabic shadda expansion gives two bare ⟨ق⟩ /ɡ/ slots). Two
-        adjacent identical CV units of an abugida (Tamil ⟨கக⟩ = /kaka/, each
-        slot carrying its inherent /a/) are two syllables, not a geminate, and
-        must not be swept up — so a slot whose phoneme contains a vowel is
-        never a geminate half.
+        ``+1`` when the twin follows (this slot is the first half) and ``-1`` when it
+        precedes. A written geminate is a single long consonant that the input spells (and the
+        shadda expansion realises) as two identical, contiguous, same-grapheme slots. The twin
+        is an adjacent slot with the same source grapheme (case-insensitively), a span that
+        abuts this slot's, and the same pre-rescorer top candidate. The comparison is on
+        underlying phonemes, before any rewrite. The doubled phoneme must be a bare consonant:
+        two adjacent identical CV units of an abugida (Tamil ⟨கக⟩ /kaka/) are two syllables, so
+        a slot whose phoneme contains a vowel is never a geminate half.
         """
         if not self._doubling_is_geminate:
             return None

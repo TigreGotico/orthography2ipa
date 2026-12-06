@@ -199,7 +199,10 @@
       ],
       "followed_by": "consonant",
       "followed_by_2": "word_boundary",
-      "notes": "The ⟨n⟩ of the verb ending ⟨-ent⟩ after ⟨ai⟩ or ⟨oi⟩ (étaient, voient) is silent, not a nasal appendix: fr-FR mutes the ⟨e⟩ there (FR_ENT_MUTE_AFTER_AI_OI) and absorbs the ⟨n⟩ with FR_NASAL_ABSORB, which this spec disables. The rule reads the vowel two slots back by its underlying phoneme ([ɛ] for ⟨ai⟩, [w] at the start of ⟨oi⟩)."
+      "notes": "The ⟨n⟩ of the verb ending ⟨-ent⟩ after ⟨ai⟩ or ⟨oi⟩ (étaient, voient) is silent, not a nasal appendix: fr-FR mutes the ⟨e⟩ there (FR_ENT_MUTE_AFTER_AI_OI) and absorbs the ⟨n⟩ with FR_NASAL_ABSORB, which this spec disables. The rule reads the vowel two slots back by its underlying phoneme ([ɛ] for ⟨ai⟩, [w] at the start of ⟨oi⟩). Martinon 1913, p. 161 (page image read) states for the Paris norm of his time: «Ajoutons que la présence d’un s après l’e muet ne change rien à l’élision, et pas davantage celle de nt dans les troisièmes personnes du pluriel : j’aim(e) bien, tu aim(es) bien ou ils aime(nt) bien, la ru(e) de Paris ou les ru(es) de Paris, tombait dru ou tombai(en)t dru, ont des prononciations identiques». It says nothing about the Midi and does not speak of a silent ⟨n⟩ after the spellings ⟨ai⟩ and ⟨oi⟩. No saved source states the Midi rule.",
+      "source_id": "martinon1913",
+      "locator": "p. 161 (Dans les polysyllabes)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_MIDI_APPENDIX_BEFORE_NASAL",
@@ -541,7 +544,10 @@
         "ij"
       ],
       "requires_other_nucleus": true,
-      "notes": "The mute final ⟨e⟩ of a polysyllable is pronounced after a consonant (PFC, Le e caduc : variation géographique, section 'Français méridional': 'le e caduc est normalement prononcé en fin de polysyllabe (sauf s'il est suivi d'une voyelle) : le mot patte est ainsi prononcé [patə] avec une voyelle finale'; seul vs seule, Michel vs Michèle). The page gives a vowel close to [ø] or [œ] and a true neutral [ə] as its usual values; the spec writes [ə]. The condition is the pronounced consonant before the ⟨e⟩, whatever letters spell it, so a unit that starts with a vowel letter and ends in a consonant counts too (fille [fijə], ville, Marseille [maʁsɛjə], aime [ɛmə], semaine [sømɛnə]; the units fr-FR denasalises before a vowel, ⟨ain⟩ [ɛn], ⟨aim⟩ [ɛm], ⟨ien⟩ [jɛn], ⟨oin⟩ [wɛn], ⟨uin⟩ [ɥin] (ruine [ʁɥinə]), are listed whole because the engine reads them as one segment, as are the units in [j] of ⟨eill⟩, ⟨euill⟩, ⟨aill⟩, ⟨ouill⟩ and ⟨ill⟩ once a rule names them). A silent plural ⟨-s⟩ after the ⟨e⟩ leaves it final (pattes [patə]). Its deletion before a vowel-initial word is a matter of the phrase."
+      "notes": "The mute final ⟨e⟩ of a polysyllable is pronounced after a consonant (PFC, Le e caduc : variation géographique, section 'Français méridional': 'le e caduc est normalement prononcé en fin de polysyllabe (sauf s'il est suivi d'une voyelle) : le mot patte est ainsi prononcé [patə] avec une voyelle finale'; seul vs seule, Michel vs Michèle). The page gives a vowel close to [ø] or [œ] and a true neutral [ə] as its usual values; the spec writes [ə]. The condition is the pronounced consonant before the ⟨e⟩, whatever letters spell it, so a unit that starts with a vowel letter and ends in a consonant counts too (fille [fijə], ville, Marseille [maʁsɛjə], aime [ɛmə], semaine [sømɛnə]; the units fr-FR denasalises before a vowel, ⟨ain⟩ [ɛn], ⟨aim⟩ [ɛm], ⟨ien⟩ [jɛn], ⟨oin⟩ [wɛn], ⟨uin⟩ [ɥin] (ruine [ʁɥinə]), are listed whole because the engine reads them as one segment, as are the units in [j] of ⟨eill⟩, ⟨euill⟩, ⟨aill⟩, ⟨ouill⟩ and ⟨ill⟩ once a rule names them). A silent plural ⟨-s⟩ after the ⟨e⟩ leaves it final (pattes [patə]). Its deletion before a vowel-initial word is a matter of the phrase. The page states the rule in part. PFC, section Français méridional: «le e caduc est normalement prononcé en fin de polysyllabe (sauf s’il est suivi d’une voyelle) : le mot patte est ainsi prononcé [patə] avec une voyelle finale». It says «normalement», not always; it gives the timbre as «une voyelle proche de [ø] ou [œ] ou une véritable voyelle neutre [ə]», with [ʌ], [e] and [ɐ] from contact with Occitan, while the spec writes [ə] each time; it says the contrast weakens among young speakers. It does not list the consonant contexts of the rule (glides, units that start with a vowel letter).",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français méridional, first paragraph",
+      "citation_status": "partial"
     },
     {
       "id": "FR_MIDI_SCHWA_INITIAL",
@@ -555,7 +561,9 @@
       "preceded_by": "consonant",
       "preceded_by_2": "word_boundary",
       "followed_by_nucleus": true,
-      "notes": "Schwa in the first syllable of a polysyllable is [ø] (PFC, Le e caduc : variation géographique, section 'Français méridional', section 'Timbre': 'En position initiale de polysyllabe (ex : chemise, petit) ... la voyelle se prononce [ø] (ex : petit [pøti])'). This rule covers one consonant letter or digraph before the ⟨e⟩; a medial schwa, which the page says varies between [ø], [œ] and [ə], stays [ə]."
+      "notes": "Schwa in the first syllable of a polysyllable is [ø] (PFC, Le e caduc : variation géographique, section 'Français méridional', section 'Timbre': 'En position initiale de polysyllabe (ex : chemise, petit) ... la voyelle se prononce [ø] (ex : petit [pøti])'). This rule covers one consonant letter or digraph before the ⟨e⟩; a medial schwa, which the page says varies between [ø], [œ] and [ə], stays [ə]. PFC, section Timbre: «En position initiale de polysyllabe (ex : chemise, petit) et dans les monosyllabes (sauf s’ils sont en position enclitique), la voyelle se prononce [ø] (ex : petit [pøti])».",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français méridional, Timbre"
     },
     {
       "id": "FR_MIDI_SCHWA_INITIAL_CC",
@@ -570,7 +578,10 @@
       "preceded_by_2": "consonant",
       "preceded_by_3": "word_boundary",
       "followed_by_nucleus": true,
-      "notes": "FR_MIDI_SCHWA_INITIAL after a word-initial two-consonant onset (premier, gredin) (PFC, Le e caduc : variation géographique, section 'Français méridional', section 'Timbre')."
+      "notes": "FR_MIDI_SCHWA_INITIAL after a word-initial two-consonant onset (premier, gredin) (PFC, Le e caduc : variation géographique, section 'Français méridional', section 'Timbre'). The page names the initial position of a polysyllable, with chemise and petit as examples (one consonant before the e): «En position initiale de polysyllabe (ex : chemise, petit) […] la voyelle se prononce [ø]». A word-initial two-consonant onset (premier, gredin) is not mentioned.",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français méridional, Timbre",
+      "citation_status": "partial"
     },
     {
       "id": "FR_MIDI_LDP_OPEN_FINAL_ɛ",
@@ -1599,7 +1610,10 @@
       "right_context": "^(?!(?:ʒɑ̃vje|fevʁi?je|maʁs|me|sɛptɑ̃bʁ|nɔvɑ̃bʁ|desɑ̃bʁ|ʒɥ(?:ɛ̃|ijɛ)|sɛt|də|dy|de|puʁ|paʁ|syʁ|kɔ̃tʁ|ʃe|pɑ̃dɑ̃|səlɔ̃|dəvɑ̃|deʁjɛʁ|dɛʁjɛʁ|dəpɥi|paʁmi|dyʁɑ̃|malɡʁe|mwɛ̃|plys?|lə|la|le|sə|se|te|mɛ|ni|dɔ̃k|nu|vu|ʒə|kə|ki|nə|ʒaɱvje|sɛptambʁə|nɔvambʁə|desambʁə|ʒɥɛŋ|ʒɥije|dø|kɔntʁə|pandaŋ|sølɔŋ|døvaŋ|deʁjɛʁə|døpɥi|dyʁaŋ|mwɛŋ|lø|sø|ʒø|kø|nø|dɔŋk)$)[pbtdkɡfvszʃʒmnɲlʁ]",
       "transform": "\\1",
       "obligatory": true,
-      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒaɱvje], [sɛptambʁə], [nɔvambʁə], [desambʁə], [ʒɥɛŋ], [ʒɥije], [dø], [kɔntʁə], [pandaŋ], [sølɔŋ], [døvaŋ], [deʁjɛʁə], [døpɥi], [dyʁaŋ], [mwɛŋ], [lø], [sø], [ʒø], [kø], [nø], [dɔŋk] (the months in ⟨-embre⟩ end in the Midi final schwa and carry the nasal appendix, de is [dø], donc is [dɔŋk]): le dix novembre [lø dis nɔvambʁə]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six, dix and huit then have no final consonant."
+      "notes": "fr-FR's FR_NUMERAL_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒaɱvje], [sɛptambʁə], [nɔvambʁə], [desambʁə], [ʒɥɛŋ], [ʒɥije], [dø], [kɔntʁə], [pandaŋ], [sølɔŋ], [døvaŋ], [deʁjɛʁə], [døpɥi], [dyʁaŋ], [mwɛŋ], [lø], [sø], [ʒø], [kø], [nø], [dɔŋk] (the months in ⟨-embre⟩ end in the Midi final schwa and carry the nasal appendix, de is [dø], donc is [dɔŋk]): le dix novembre [lø dis nɔvambʁə]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six, dix and huit then have no final consonant. TLFi six, for standard French: «[sis], [si] devant un mot commençant par une cons.: six francs [sifʀɑ̃]; [siz] devant une voy.: six enfants [sizɑ̃fɑ̃]; [sis] en finale». TLFi dix: «[di] devant consonne et devant h aspiré; ex. : dix galettes [digalεt]». It gives no Midi form, and the list of words before which this rule keeps the consonant is not in the entries.",
+      "source_id": "tlfi",
+      "locator": "entries SIX and DIX, Prononciation",
+      "citation_status": "partial"
     },
     {
       "id": "FR_HUIT_MUTE_BEFORE_CONSONANT",
@@ -1608,7 +1622,10 @@
       "right_context": "^(?!(?:ʒɑ̃vje|fevʁi?je|maʁs|me|sɛptɑ̃bʁ|nɔvɑ̃bʁ|desɑ̃bʁ|ʒɥ(?:ɛ̃|ijɛ)|sɛt|də|dy|de|puʁ|paʁ|syʁ|kɔ̃tʁ|ʃe|pɑ̃dɑ̃|səlɔ̃|dəvɑ̃|deʁjɛʁ|dɛʁjɛʁ|dəpɥi|paʁmi|dyʁɑ̃|malɡʁe|mwɛ̃|plys?|lə|la|le|sə|se|te|mɛ|ni|dɔ̃k|nu|vu|ʒə|kə|ki|nə|ʒaɱvje|sɛptambʁə|nɔvambʁə|desambʁə|ʒɥɛŋ|ʒɥije|dø|kɔntʁə|pandaŋ|sølɔŋ|døvaŋ|deʁjɛʁə|døpɥi|dyʁaŋ|mwɛŋ|lø|sø|ʒø|kø|nø|dɔŋk)$)[pbtdkɡfvszʃʒmnɲlʁ]",
       "transform": "\\1",
       "obligatory": true,
-      "notes": "fr-FR's FR_HUIT_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒaɱvje], [sɛptambʁə], [nɔvambʁə], [desambʁə], [ʒɥɛŋ], [ʒɥije], [dø], [kɔntʁə], [pandaŋ], [sølɔŋ], [døvaŋ], [deʁjɛʁə], [døpɥi], [dyʁaŋ], [mwɛŋ], [lø], [sø], [ʒø], [kø], [nø], [dɔŋk] (the months in ⟨-embre⟩ end in the Midi final schwa and carry the nasal appendix, de is [dø], donc is [dɔŋk]): le dix novembre [lø dis nɔvambʁə]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six, dix and huit then have no final consonant."
+      "notes": "fr-FR's FR_HUIT_MUTE_BEFORE_CONSONANT (PR #2710), restated by id. The right context is fr-FR's list (PR #2710) of the words before which the consonant is kept (months, sept, the prepositions, determiners and pronouns that open a phrase, juin and juillet as whole words), with this spec's own readings of those words added: [ʒaɱvje], [sɛptambʁə], [nɔvambʁə], [desambʁə], [ʒɥɛŋ], [ʒɥije], [dø], [kɔntʁə], [pandaŋ], [sølɔŋ], [døvaŋ], [deʁjɛʁə], [døpɥi], [dyʁaŋ], [mwɛŋ], [lø], [sø], [ʒø], [kø], [nø], [dɔŋk] (the months in ⟨-embre⟩ end in the Midi final schwa and carry the nasal appendix, de is [dø], donc is [dɔŋk]): le dix novembre [lø dis nɔvambʁə]. On a base without the fr-FR rule it is this spec's own rule and matches nothing, since six, dix and huit then have no final consonant. Académie française, 9e édition, entry HUIT, for standard French: «t ne se prononce pas devant une consonne ou un h aspiré ; il se fait entendre en liaison devant une voyelle ou un h non aspiré, et en finale ; h n'est pas aspiré dans dix-huit, vingt-huit». It gives no Midi form, and the list of words before which this rule keeps the consonant is not in the entry.",
+      "source_id": "academie9_huit",
+      "locator": "entry HUIT, header",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NUMERAL_Z_BEFORE_VOWEL",
@@ -1617,7 +1634,10 @@
       "right_context": "^(?!(?:avʁil|au|ut|u|ɔktɔbʁ|e|a|ɔktɔbʁə)$)[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]",
       "transform": "\\1z‿",
       "obligatory": true,
-      "notes": "fr-FR's FR_NUMERAL_Z_BEFORE_VOWEL (PR #2710), restated by id with the Midi octobre [ɔktɔbʁə], whose final schwa FR_MIDI_FINAL_SCHWA writes, among the dates before which six and dix keep [s]: le dix octobre [lø dis ɔktɔbʁə], but six enfants [siz‿aɱfaŋ]. On a base without the fr-FR rule it is this spec's own rule and matches nothing."
+      "notes": "fr-FR's FR_NUMERAL_Z_BEFORE_VOWEL (PR #2710), restated by id with the Midi octobre [ɔktɔbʁə], whose final schwa FR_MIDI_FINAL_SCHWA writes, among the dates before which six and dix keep [s]: le dix octobre [lø dis ɔktɔbʁə], but six enfants [siz‿aɱfaŋ]. On a base without the fr-FR rule it is this spec's own rule and matches nothing. TLFi dix, for standard French: «[diz-] devant voyelle e h non aspiré; ex. : dix arbres [dizaʀbʀ̥]»; and «Devant un nom de mois. α) Commençant par une voyelle : l'usage recommande la prononc. [dis]; ex. : dix avril [disavʀil]». It covers the z-liaison and the month exception of dix for avril only; it does not give the Midi forms, août or octobre, or six.",
+      "source_id": "tlfi",
+      "locator": "entry DIX, Prononciation, 2 a) and 3 b) α)",
+      "citation_status": "partial"
     },
     {
       "id": "FR_NEUF_V_BEFORE_HEURES",
@@ -1626,7 +1646,10 @@
       "right_context": "^œʁə?$",
       "transform": "nœv‿",
       "obligatory": true,
-      "notes": "fr-FR's FR_NEUF_V_BEFORE_HEURES (PR #2710), restated by id for the Midi heures [œʁə] with its final schwa (FR_MIDI_FINAL_SCHWA): neuf heures [nœv‿œʁə]. Placed before FR_MIDI_SCHWA_ELISION. On a base without the fr-FR rule it is this spec's own rule and gives the same reading."
+      "notes": "fr-FR's FR_NEUF_V_BEFORE_HEURES (PR #2710), restated by id for the Midi heures [œʁə] with its final schwa (FR_MIDI_FINAL_SCHWA): neuf heures [nœv‿œʁə]. Placed before FR_MIDI_SCHWA_ELISION. On a base without the fr-FR rule it is this spec's own rule and gives the same reading. TLFi neuf, for standard French: «Liaison devant voyelle ou h muet initial pour qq. mots seulement (ans, heures, hommes et parfois autres) [noevā], [noevoe:ʀ], [noevɔm]». It gives no Midi form with the final schwa of heures.",
+      "source_id": "tlfi",
+      "locator": "entry NEUF, Prononciation et orthographe",
+      "citation_status": "partial"
     },
     {
       "id": "FR_MIDI_APPENDIX_LABIAL_ACROSS_WORDS",
@@ -1662,7 +1685,10 @@
       "right_context": "^[aeiouyɛɔɑøœ]",
       "transform": "‿",
       "obligatory": true,
-      "notes": "The final schwa of a polysyllable is not pronounced when the next word begins with a vowel (PFC, Le e caduc : variation géographique, section 'Français méridional': 'le e caduc est normalement prononcé en fin de polysyllabe (sauf s'il est suivi d'une voyelle)'): quatre heures [katʁ‿œʁə]. The consonant before it links to the next word, written with the link mark of fr-FR's FR_ENCHAÎNEMENT (une école [yn‿ekɔlə]). The vowel class is the oral vowels; in this spec a nasal vowel is written as an oral vowel plus its appendix."
+      "notes": "The final schwa of a polysyllable is not pronounced when the next word begins with a vowel (PFC, Le e caduc : variation géographique, section 'Français méridional': 'le e caduc est normalement prononcé en fin de polysyllabe (sauf s'il est suivi d'une voyelle)'): quatre heures [katʁ‿œʁə]. The consonant before it links to the next word, written with the link mark of fr-FR's FR_ENCHAÎNEMENT (une école [yn‿ekɔlə]). The vowel class is the oral vowels; in this spec a nasal vowel is written as an oral vowel plus its appendix. The page gives the exception in the same sentence as the rule. PFC, section Français méridional: «le e caduc est normalement prononcé en fin de polysyllabe (sauf s’il est suivi d’une voyelle) : le mot patte est ainsi prononcé [patə] avec une voyelle finale». It covers polysyllables only, says «normalement», gives no example before a vowel and does not say that the elision is obligatory or that the consonant links to the next word.",
+      "source_id": "pfc_schwa_geo",
+      "locator": "section Français méridional, first paragraph",
+      "citation_status": "partial"
     }
   ],
   "grammatical_endings": {
@@ -1737,6 +1763,26 @@
       "url": "https://archive.org/details/commentonprononc00martuoft",
       "pages": "161",
       "notes": "READ (archive.org full scan of the University of Toronto copy; the OCR text layer of page 161 is garbled, so the page image was read). p. 161: « la présence d'un s après l'e muet ne change rien à l'élision, et pas davantage celle de nt dans les troisièmes personnes du pluriel : j'aim(e) bien, tu aim(es) bien ou ils aime(nt) bien … ont des prononciations identiques »: the verbal -ent adds nothing to the mute e before it, so where the Midi pronounces that e (Eychenne 2006: 180, 186), it pronounces the e of -ent too. p. 161, fn. 1: « Cette finale muette -ent nous a conservé toute une série de formes verbales dont l'orthographe est identique (sauf parfois l'accent) à celle de mots en -ent tonique : […] résident et président […] »: a noun such as président keeps its tonic -ent."
+    },
+    {
+      "id": "tlfi",
+      "author": "ATILF (CNRS and Université de Lorraine)",
+      "year": 2026,
+      "title": "Trésor de la langue française informatisé (TLFi), entries neuf, six and dix, section Prononciation et orthographe",
+      "publisher": "CNRTL, online edition",
+      "url": "https://www.cnrtl.fr/definition/",
+      "pages": null,
+      "notes": "READ (saved entry pages). Standard French. neuf: liaison before a vowel or mute h for a few words only (ans, heures, hommes), [noevoe:ʀ] for neuf heures. six: [sis] in final position, [si] before a consonant, [siz] before a vowel. dix: [diz-] before a vowel, [di] before a consonant, and [dis] before a month name that starts with a vowel (dix avril [disavʀil]). It gives no Midi form."
+    },
+    {
+      "id": "academie9_huit",
+      "author": "Académie française",
+      "year": 2026,
+      "title": "Dictionnaire de l’Académie française, 9e édition, entry HUIT (CNRTL online copy)",
+      "publisher": "Académie française; copy at CNRTL",
+      "url": "https://www.cnrtl.fr/definition/academie9/huit",
+      "pages": null,
+      "notes": "READ (saved entry page). The year is that of the saved online copy (© 2026 ATILF), not of the edition. The header of the entry says that t of huit is silent before a consonant or an aspirated h and is heard in liaison before a vowel or a non-aspirated h and in final position. It describes standard French and gives no Midi form."
     }
   ],
   "ancestors": [

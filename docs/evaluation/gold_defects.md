@@ -10,7 +10,7 @@ see: `docs/evaluation/benchmarks.md`, `docs/evaluation/datasets.md`
 
 A [provenance tier](benchmarks.md#reliability-tiers) says where a gold transcription came from, not whether it is right about the language. This page is the registry of measured defects in individual gold rows. In each case the gold merges a contrast, marks something impossible, describes another lect, mixes conventions, or comes from the system it scores.
 
-The figures were measured against the cached gold in `.benchmark_cache/`, with the loaders that the scoreboard uses, so each one can be reproduced. They count words and symbols in the gold files that the harness reads. Where a figure is a count of raw file lines, the text says so, because the board's `N` counts distinct words.
+The figures were measured against the cached gold in the [gold cache](benchmarks.md#gold-cache), with the loaders that the scoreboard uses, so each one can be reproduced. They count words and symbols in the gold files that the harness reads. Where a figure is a count of raw file lines, the text says so, because the board's `N` counts distinct words.
 
 These findings decide what a reader may conclude from a score. A high PER on a row whose gold merges two tones says nothing about the spec. A spec change toward such a gold is gold-fitting, and the harness rules forbid it.
 
@@ -253,7 +253,7 @@ The effect on gating is nil, because `epitran-derived` and the tiers that could 
 
 The [scoreboard](generated/scoreboard.md) gives one PER per gold row. That number says something about running text only if the gold is running text. WikiPron scrapes Wiktionary headwords. For a small language, a Wiktionary edition often lists the whole alphabet as ordinary headwords: single letters, names of digraphs, and letters with diacritics. They sit in the same TSV as real words. A grapheme table transcribes those entries by construction, because they are the table read back. A row can therefore look excellent while its gold says little about real sentences.
 
-[`scripts/gold_composition.py`](../../scripts/gold_composition.py) measures this. It reads each row of `benchmarks/results.json`, loads its gold from `.benchmark_cache/`, and splits it into a trivial subset and a subset of real words. It scores each subset with `evaluate_words` from `scripts/benchmark.py`, with stress stripped and broad normalization. `trivial_per` and `real_per` are therefore in the units of the board's PER column. The script never changes a spec or a board file.
+[`scripts/gold_composition.py`](../../scripts/gold_composition.py) measures this. It reads each row of `benchmarks/results.json`, loads its gold from the gold cache, and splits it into a trivial subset and a subset of real words. It scores each subset with `evaluate_words` from `scripts/benchmark.py`, with stress stripped and broad normalization. `trivial_per` and `real_per` are therefore in the units of the board's PER column. The script never changes a spec or a board file.
 
 ### What counts as trivial
 
