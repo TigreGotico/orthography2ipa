@@ -180,7 +180,7 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `DE_CODA_DEVOICE_D` | /d/ → [t], not word-initially, spelled ⟨d⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨dsch⟩ [tʃ] | - |
 | `DE_CODA_DEVOICE_G` | /ɡ/ → [k], not word-initially, spelled ⟨g⟩, before ⟨t⟩ ⟨k⟩ ⟨p⟩ ⟨f⟩ ⟨s⟩ ⟨ß⟩ ⟨z⟩ ⟨w⟩ and 5 more | ⟨Tag⟩ [taːk] | - |
 | `DE_VER_PREFIX_F` | /v/ → [f], word-initially, spelled ⟨v⟩, before ⟨er⟩ | ⟨Verein⟩ [fɛɐ̯ˈʔaɪ̯n] | Amtliches Regelwerk 2018 |
-| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |
+| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | ⟨Pfennig⟩ [ˈpfɛnɪç] | - |
 | `DE_OPEN_SYLLABLE_A` | /a/ → [aː], stressed, in the nucleus, before a consonant, spelled ⟨a⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_E` | /ɛ/ → [eː], stressed, in the nucleus, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_I` | /ɪ/ → [iː], stressed, in the nucleus, before a consonant, spelled ⟨i⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |

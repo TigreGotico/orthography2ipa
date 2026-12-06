@@ -1,7 +1,7 @@
 # Host hooks of the IR
 
 <!-- agent-hint
-covers: the host hooks H0 to H7 and the syllables hook, what each does, who uses it in the TigreGotico repos, which fragment part replaces it, and the export guard
+covers: the host hooks H0 to H5 and H7, and the syllables hook, what each does, who uses it in the TigreGotico repos, which fragment part replaces it, and the export guard
 source: orthography2ipa/export_to_loom.py:host_hooks, orthography2ipa/ir/interpreter.py:Hooks, docs/ir/o2i-ir-v1.md section 3.1
 generated: no
 verify: .venv312/bin/python -m pytest tests/test_export_host_hooks.py
@@ -37,7 +37,6 @@ The stage order is in section 3.1 of [o2i-ir-v1.md](o2i-ir-v1.md). The column "U
 | H3 `normalizer=`, declared `normalize` plugins | Rewrites the text of a run before the engine prepares it | euskaphone `lattice_core.py` (1); arbtok entry point `orthography2ipa.normalize` (1) | `respell` for a spelling rewrite; none yet for diacritization |
 | H4 `Pipeline.lexicon` | Gives the IPA of a whole word before the rules run | tugaphone `lattice_core.py` (1); o2i-lexicons entry points `lexicons` and `lexicon_patches` (6 lines) | `words` |
 | H5 `Pipeline.rescore`, declared `rescore` plugins | Re-costs the candidates of a word before the allophone rules | arbtok entry point `orthography2ipa.rescore` (1) | none yet |
-| H6 `sentence_rescorer=` | Re-costs a whole sentence after the sandhi rules | none | none yet |
 | H7 `Pipeline.sandhi`, declared `sandhi` plugins | Changes the IPA between words | arbtok entry point `orthography2ipa.sandhi` (1) | `sandhi` for rules of the spec kind; none yet for the rest |
 | S5 `Pipeline.syllabifier` | Replaces the written syllable splitter | none | `syllable` |
 
@@ -55,7 +54,7 @@ The commands count lines in `*.py` files, without virtual environments, build fo
 grep -rnE "<pattern>" <repo> --include=*.py --exclude-dir=.venv --exclude-dir=.venv312 --exclude-dir=.worktrees --exclude-dir=.claude --exclude-dir=build --exclude-dir=.git
 ```
 
-The patterns are `Pipeline\(`, `expand=`, `mark=`, `normalizer=`, `lexicon=`, `syllabifier=`, `rescore=|rescorer=`, `sentence_rescorer=` and `sandhi=`. The entry points are in the `pyproject.toml` files: `grep -n "orthography2ipa\." <repo>/pyproject.toml`.
+The patterns are `Pipeline\(`, `expand=`, `mark=`, `normalizer=`, `lexicon=`, `syllabifier=`, `rescore=|rescorer=` and `sandhi=`. The entry points are in the `pyproject.toml` files: `grep -n "orthography2ipa\." <repo>/pyproject.toml`.
 
 ---
-[← o2i IR v1](o2i-ir-v1.md) · [Home](../index.md) · [Architecture →](../engine/architecture.md)
+[← Conformance vectors](vectors.md) · [Home](../index.md) · [Architecture →](../engine/architecture.md)

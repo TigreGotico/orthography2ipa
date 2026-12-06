@@ -1039,7 +1039,8 @@ class TestAsturianOccidental:
     def test_h_allophone_inherited(self):
         """h allophone is inherited from base ast (not locally overridden)."""
         # No local allophones block in occidental — inherited silently
-        pass
+        assert _allophone(self.spec, "h") == ["h"]
+        assert _allophone(self.spec, "h") == _allophone(_load("ast"), "h")
 
     def test_ll_dot_che_vaqueira(self):
         """ḷḷ notation for che vaqueira is now deprecated in spec; only l.l and ts are encoded.

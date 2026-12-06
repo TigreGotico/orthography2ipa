@@ -19,7 +19,7 @@ The top level of `orthography2ipa` exports each of these functions.
 | `get(code, strict=False)` | The `LanguageSpec` for the resolved code. It raises `KeyError` when no spec matches, and under `strict` when only the nearest-language step finds one. |
 | `resolve(code)` | The registered code that `get()` would load, as a string. A code with no usable match comes back in its standardised spelling, such as `qqq-ZZ` for `qqq-zz`. |
 | `resolves_exactly(code)` | `True` when the code names a spec without the nearest-language guess, and `False` otherwise. |
-| `available_codes(include_clades=False)` | A sorted list of the registered language codes. The clade nodes are in it only with `include_clades=True`. |
+| `available_codes(include_clades=False, include_stubs=False)` | A sorted list of the registered language codes that have cited rules. The stub specs are in it only with `include_stubs=True`, and the clade nodes only with `include_clades=True`. |
 | `available_families()` | A dict from each family path to the list of its language codes. |
 | `ancestry_chain(code)` | The list of `inherits` codes above the spec, nearest first, with the clade nodes that the chain passes through. |
 | `get_syllabifier(code)` | Deprecated. `None` for every code, because discovery finds no syllabifier. A caller passes one in `Pipeline(syllabifier=...)`. |
@@ -30,8 +30,9 @@ The top level of `orthography2ipa` exports each of these functions.
 ```python
 import orthography2ipa
 spec = orthography2ipa.get("pt-BR")                          # fetch a spec by code
-codes = orthography2ipa.available_codes()                    # every registered language code
-all_codes = orthography2ipa.available_codes(include_clades=True)   # adds the clade nodes
+codes = orthography2ipa.available_codes()                    # the languages with cited rules
+every = orthography2ipa.available_codes(include_stubs=True)  # adds the stub specs
+all_codes = orthography2ipa.available_codes(include_stubs=True, include_clades=True)   # adds the clade nodes
 families = orthography2ipa.available_families()              # codes grouped by derived family path
 families["Indo-European > Italic > Romance > Ibero-Romance"][:4]
 # ['an', 'an-x-ansotano', 'an-x-belsetan', 'an-x-benasque']
@@ -42,6 +43,8 @@ orthography2ipa.resolve("en-NZ")                             # the code get() wo
 ```
 
 A clade node is for classification only. It carries no phoneme data, no spec inherits data from it, and `available_codes()` leaves it out by default. The loader derives `family` from the clade nodes ([ancestry.md](../specs/ancestry.md#clade-nodes-and-the-derived-family)). `available_families()` keys each language by that full path, and `orthography2ipa list --family Romance` matches any single step of it.
+
+A stub spec names a language and cites no rules for it. When an alias or the nearest-language step resolves a code to a stub, `resolve()` and `get()` emit `StubSpecWarning` once for that code. The message names the requested code and the resolved code. A request for the stub by its own code emits no registry warning.
 
 ## Code resolution
 

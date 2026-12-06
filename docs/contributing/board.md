@@ -138,6 +138,11 @@ in between.
 | Language atlas | An atlas block or index that differs from what the specs and `results.json` render | `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check` |
 | Evaluation charts | A chart that differs from what the board files render | `PYTHONPATH=$PWD python scripts/gen_doc_charts.py --check` |
 
+The language atlas check in CI fails only for a page that your pull request
+makes stale. A page that is stale on the base branch too, for example after a
+linguatag release, passes with a notice, and the `Language Atlas` workflow
+rewrites it on `dev`.
+
 The CI workflow `.github/workflows/benchmark-regression.yml` runs the first
 four guards. `board-not-reverting` runs the copy of the script on the base
 branch, so a branch cannot weaken the guard that judges it.

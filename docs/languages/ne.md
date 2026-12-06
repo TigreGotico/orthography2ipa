@@ -9,7 +9,7 @@ see: `docs/languages/sa.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 10 sources and has 1 scored dataset.
+Nepali is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in Nepal. The `ne` spec is at the research tier. It cites 11 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Standard (eastern) Nepali, the variety of the national media.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1931 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 65 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1931 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 65 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/ne.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,18 +51,19 @@ No spec names `ne` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 10 works. 5 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
+The spec cites 11 works. 6 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
 1. <a id="src-turner1931"></a>Turner, R. L. (1931). *A Comparative and Etymological Dictionary of the Nepali Language*. Kegan Paul, Trench, Trubner. Cited: xvii, 18, 189, 203, 208, 273. [dsal.uchicago.edu](https://dsal.uchicago.edu/dictionaries/turner/)
 2. <a id="src-khatiwada2009"></a>Khatiwada, R. (2009). *Nepali (Illustrations of the IPA)*. Journal of the International Phonetic Association 39(3). Cited: 373-380. [doi.org](https://doi.org/10.1017/S0025100309990181)
-3. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
-4. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
-5. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
-6. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
-7. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
-8. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
-9. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
-10. <a id="src-wikipedia_devanagari"></a>Wikipedia contributors (2024). *Devanagari*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Devanagari)
+3. <a id="src-khatiwada_gipan4"></a>Khatiwada, R. (2019). *Retroflexion in Nepali*. Gipan 4: 19-29. Cited: 21. DOI [10.3126/gipan.v4i0.35453](https://doi.org/10.3126/gipan.v4i0.35453) · [nepjol.info](https://www.nepjol.info/index.php/gipan/article/download/35453/27733)
+4. <a id="src-bandhu1971"></a>Bandhu, C., Dahal, B. M., Holzhausen, A. & Hale, A. (1971). *Nepali segmental phonology*. Summer Institute of Linguistics / Tribhuvan University.
+5. <a id="src-pokharel1989"></a>Pokharel, M. P. (1989). *Experimental analysis of Nepali sound system*. Ph.D. dissertation, University of Pune.
+6. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
+7. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
+8. <a id="src-matthews1984"></a>Matthews, D.J. (1984). *A Course in Nepali*. SOAS.
+9. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
+10. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
+11. <a id="src-wikipedia_devanagari"></a>Wikipedia contributors (2024). *Devanagari*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Devanagari)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -186,27 +187,27 @@ The spec applies 79 allophone rules after the letters are read. The change colum
 |:--|:--|:--|:--|
 | `NE_ANUSVARA_VELAR` | /n/ → [ŋ], before [k] [kʰ] [ɡ] [ɡʱ] [ŋ], spelled ⟨ं⟩ | ⟨संगीत⟩ [sʌŋɡit̪] | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_ANUSVARA_LABIAL` | /n/ → [m], before [p] [pʰ] [b] [bʱ] [m] [w], spelled ⟨ं⟩ | - | - |
-| `NE_ANUSVARA_RETROFLEX` | /n/ → [ɳ], before [ʈ] [ʈʰ] [ɖ] [ɖʱ] [ɳ], spelled ⟨ं⟩ | - | - |
+| `NE_ANUSVARA_RETROFLEX` | /n/ → [ɳ], before [ʈ] [ʈʰ] [ɖ] [ɖʱ] [ɳ], spelled ⟨ं⟩ | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_KEEP_b` | /bʌ/ → [bʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_bʱ` | /bʱʌ/ → [bʱʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_dz` | /dzʌ/ → [dzʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_dzʱ` | /dzʱʌ/ → [dzʱʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_d̪` | /d̪ʌ/ → [d̪ʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_d̪ʱ` | /d̪ʱʌ/ → [d̪ʱʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
-| `NE_SCHWA_KEEP_j` | /jʌ/ → [jʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
+| `NE_SCHWA_KEEP_j` | /jʌ/ → [jʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_KEEP_k` | /kʌ/ → [kʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ktsʰ` | /ktsʰʌ/ → [ktsʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_kʰ` | /kʰʌ/ → [kʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_l` | /lʌ/ → [lʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_m` | /mʌ/ → [mʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
-| `NE_SCHWA_KEEP_n` | /nʌ/ → [nʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
+| `NE_SCHWA_KEEP_n` | /nʌ/ → [nʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_KEEP_p` | /pʌ/ → [pʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_pʰ` | /pʰʌ/ → [pʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_r` | /rʌ/ → [rʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_s` | /sʌ/ → [sʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ts` | /tsʌ/ → [tsʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
-| `NE_SCHWA_KEEP_tsʰ` | /tsʰʌ/ → [tsʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
-| `NE_SCHWA_KEEP_t̪` | /t̪ʌ/ → [t̪ʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
+| `NE_SCHWA_KEEP_tsʰ` | /tsʰʌ/ → [tsʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | [Khatiwada 2009](#src-khatiwada2009) |
+| `NE_SCHWA_KEEP_t̪` | /t̪ʌ/ → [t̪ʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_KEEP_t̪ʰ` | /t̪ʰʌ/ → [t̪ʰʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_w` | /wʌ/ → [wʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
 | `NE_SCHWA_KEEP_ŋ` | /ŋʌ/ → [ŋʌ], after [b] [bʱ] [dz] [dzʱ] [d̪] [d̪ʱ] [j] [k] and 26 more | - | - |
@@ -232,7 +233,7 @@ The spec applies 79 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_FINAL_d̪` | /d̪ʌ/ → [d̪], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_d̪ʱ` | /d̪ʱʌ/ → [d̪ʱ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_j` | /jʌ/ → [j], not word-initially, word-finally | - | - |
-| `NE_SCHWA_FINAL_k` | /kʌ/ → [k], not word-initially, word-finally | - | - |
+| `NE_SCHWA_FINAL_k` | /kʌ/ → [k], not word-initially, word-finally | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_FINAL_ktsʰ` | /ktsʰʌ/ → [ktsʰ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_kʰ` | /kʰʌ/ → [kʰ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_l` | /lʌ/ → [l], not word-initially, word-finally | - | - |
@@ -240,10 +241,10 @@ The spec applies 79 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_FINAL_n` | /nʌ/ → [n], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_p` | /pʌ/ → [p], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_pʰ` | /pʰʌ/ → [pʰ], not word-initially, word-finally | - | - |
-| `NE_SCHWA_FINAL_r` | /rʌ/ → [r], not word-initially, word-finally | - | - |
-| `NE_SCHWA_FINAL_s` | /sʌ/ → [s], not word-initially, word-finally | - | - |
+| `NE_SCHWA_FINAL_r` | /rʌ/ → [r], not word-initially, word-finally | - | [Khatiwada 2009](#src-khatiwada2009) |
+| `NE_SCHWA_FINAL_s` | /sʌ/ → [s], not word-initially, word-finally | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_SCHWA_FINAL_ts` | /tsʌ/ → [ts], not word-initially, word-finally | - | - |
-| `NE_SCHWA_FINAL_tsʰ` | /tsʰʌ/ → [tsʰ], not word-initially, word-finally | - | - |
+| `NE_SCHWA_FINAL_tsʰ` | /tsʰʌ/ → [tsʰ], not word-initially, word-finally | ⟨मानिनेछ⟩ [manĩnẽtsʰʌ] | - |
 | `NE_SCHWA_FINAL_t̪` | /t̪ʌ/ → [t̪], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_t̪ʰ` | /t̪ʰʌ/ → [t̪ʰ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_w` | /wʌ/ → [w], not word-initially, word-finally | - | - |
@@ -260,7 +261,7 @@ The spec applies 79 allophone rules after the letters are read. The change colum
 | `NE_SCHWA_FINAL_ʈ` | /ʈʌ/ → [ʈ], not word-initially, word-finally | - | - |
 | `NE_SCHWA_FINAL_ʈʰ` | /ʈʰʌ/ → [ʈʰ], not word-initially, word-finally | - | - |
 | `NE_FLAP_ɖ` | /ɖ/ → [ɽ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | [Khatiwada 2009](#src-khatiwada2009) |
-| `NE_FLAP_ɖʌ` | /ɖʌ/ → [ɽʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
+| `NE_FLAP_ɖʌ` | /ɖʌ/ → [ɽʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | [Khatiwada 2009](#src-khatiwada2009) |
 | `NE_FLAP_ɖʱ` | /ɖʱ/ → [ɽʱ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more, before [ä] [i] [u] [e] [o] [ʌi] [ʌu] | - | - |
 | `NE_FLAP_ɖʱʌ` | /ɖʱʌ/ → [ɽʱʌ], after [ʌ] [ä] [i] [u] [e] [o] [ʌi] [ʌu] and 35 more | - | - |
 <!-- atlas:rules end -->

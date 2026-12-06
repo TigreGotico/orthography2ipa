@@ -448,15 +448,6 @@
       "notes": "PDF p. 29 (slide 11): <er> is [ɐ], not [əʀ]. PDF p. 96 (slide 49): Auslautverhärtung, Tage [ta:gə] and Tag [ta:k]. Read in the saved PDF."
     },
     {
-      "id": "duden_aussprachewb8_2023",
-      "author": "Duden-Redaktion",
-      "year": 2023,
-      "title": "Duden: Das Aussprachewörterbuch, 8th ed.",
-      "publisher": "Dudenverlag, Leseprobe",
-      "pages": "11, 69",
-      "notes": "Sample pages only. Printed p. 11 (PDF p. 12): <h> as Dehnungszeichen, Stuhl [ˈʃtuːl]. Printed p. 69 (PDF p. 68): vocalised /r/ after a long vowel, sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]. Both read as 200 dpi page images."
-    },
-    {
       "id": "rechtschreibrat2018",
       "author": "Rat für deutsche Rechtschreibung",
       "year": 2018,
@@ -472,6 +463,16 @@
       "title": "DWDS Wörterbuch, entry pages with IPA",
       "url": "https://www.dwds.de/wb/",
       "notes": "Locator is s.v. <headword>. The entry page was saved as dwds_<headword>.html and the IPA read from the saved file."
+    },
+    {
+      "id": "duden_aussprachewb2023",
+      "author": "Kleiner, Stefan & Knöbl, Ralf (eds.), with the Dudenredaktion",
+      "year": 2023,
+      "title": "Duden, Das Aussprachewörterbuch, 8th ed. (Duden Band 6), Leseprobe",
+      "publisher": "Dudenverlag, Berlin",
+      "url": null,
+      "pages": "p. 11, p. 19, p. 69",
+      "notes": "READ (saved Leseprobe, pages read from 200 dpi page renders). Printed p. 11 (PDF p. 12): <h> as Dehnungszeichen, Stuhl [ˈʃtuːl]. Printed p. 19, § 2.d.3: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə].» Printed p. 69 (PDF p. 68): vocalised /r/ after a long vowel, sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]."
     }
   ],
   "wikipedia": [
@@ -714,7 +715,7 @@
         "h"
       ],
       "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary).",
-      "source_id": "duden_aussprachewb8_2023",
+      "source_id": "duden_aussprachewb2023",
       "locator": "printed p. 11"
     },
     {
@@ -731,7 +732,7 @@
         "h"
       ],
       "notes": "⟨h⟩ after ⟨ie⟩ at the end of a word or before a consonant letter has no sound: Vieh [fiː] (DWDS, saved as dwds_Vieh.html), sieht, ziehst. Duden Aussprachewörterbuch (8th ed.), printed p. 11 (saved as duden_aussprachewb_8aufl_leseprobe_p11_Stuhl_v.png): ⟨h⟩ inside a word «wie in Stuhl [ˈʃtuːl], keinen eigenen Lautwert hat, sondern als Dehnungszeichen die Länge des vorhergehenden Vokals bezeichnet». The ⟨ah eh ih oh uh äh öh üh⟩ graphemes carry the same silent ⟨h⟩ before a consonant letter and at a word end. ⟨h⟩ before a vowel letter is not covered (gehen, sehen are silent, Gehalt and behalten are not; the spec has no morpheme boundary).",
-      "source_id": "duden_aussprachewb8_2023",
+      "source_id": "duden_aussprachewb2023",
       "locator": "printed p. 11"
     },
     {
@@ -794,7 +795,7 @@
         "r"
       ],
       "notes": "Word-final ⟨r⟩ after a long vowel is the non-syllabic [ɐ̯]: DWDS Uhr [uːɐ̯], vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). After a short vowel DWDS keeps [ʁ] (Wort [vɔʁt], Berg [bɛʁk]) and the Duden Aussprachewörterbuch (8th ed., printed p. 69, saved as duden_aussprachewoerterbuch_8aufl2023_leseprobe.pdf and duden_aussprachewb_8aufl_leseprobe_p69_r_Berg.png) prints [r] after a short vowel (Herz [hɛrts], Herd [hɛrt]) and [ɐ̯] after a long vowel (sehr [ˈzeːɐ̯], Erde [ˈeːɐ̯də]), so short vowel + ⟨r⟩ is unchanged. The full vocalisation in the Wuppertal handout and the LMU slides is secondary.",
-      "source_id": "duden_aussprachewb8_2023",
+      "source_id": "duden_aussprachewb2023",
       "locator": "printed p. 69 (sehr)"
     },
     {
@@ -818,7 +819,7 @@
         "r"
       ],
       "notes": "⟨r⟩ after a long vowel and before a consonant letter is the non-syllabic [ɐ̯] (Uhrzeit, Fahrt). Source: Colomo, Phonologische Regeln und Prozesse, Wuppertal handout, PDF p. 2 (printed 2/4): «/ʀ/ wird im Reim vokalisiert gesprochen: [ɐ].» with /tyːʀ/ → [tyːɐ] and /bɛkəʀ/ → [bɛkɐ], and «Im Onset passiert das nicht» (saved as Papers/Languages/Germanic/German/colomo_phonologische_regeln_prozesse_wuppertal.pdf). DWDS prints [ɐ̯] after a long vowel in Uhr [uːɐ̯] and vier [fiːɐ̯] (saved as dwds_Uhr.html and dwds_vier.html). After a short vowel DWDS keeps [ʁ] (Wort, Berg), and Duden printed p. 69 prints [r] (Herz, Berg, wirr).",
-      "source_id": "duden_aussprachewb8_2023",
+      "source_id": "duden_aussprachewb2023",
       "locator": "printed p. 69 (Erde)"
     },
     {
@@ -941,7 +942,10 @@
       "grapheme": [
         "g"
       ],
-      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html)."
+      "notes": "word-final ⟨-ig⟩ is [ɪç] (König, ewig). Keyed on the ⟨g⟩ grapheme after final devoicing, so ⟨-ik⟩ (Musik) is untouched. Source: DWDS König, Aussprache [ˈkøːnɪç] (dwds.de/wb/König; saved in Papers/Languages/Germanic/German/dwds_koenig.html). Source check: Duden Aussprachewörterbuch (8th ed. 2023), p. 19, § 2.d.3, read from a 200 dpi page render: «Der Wechsel [ɡ/ç] bei der Endung -ig/-ige, z. B. Pfennig [ˈpfɛnɪç], -e […ɪɡə]». The passage is a remark on which inflected forms the dictionary lists, with Pfennig as the one example; it is not a statement of the rule for all words in -ig. DWDS König gives «ˈkøːnɪç».",
+      "source_id": "duden_aussprachewb2023",
+      "locator": "p. 19, § 2.d.3",
+      "citation_status": "partial"
     },
     {
       "id": "DE_OPEN_SYLLABLE_A",

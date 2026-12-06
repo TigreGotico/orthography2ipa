@@ -156,7 +156,7 @@ class TestRevision:
 class TestPatterns:
     def _sandhi_patterns(self):
         seen = set()
-        for code in available_codes():
+        for code in available_codes(include_stubs=True):
             try:
                 spec = get(code)
             except Exception:

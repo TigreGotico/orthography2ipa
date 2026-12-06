@@ -248,10 +248,10 @@ Their precedence is `register_lexicon()`, then the directory, then an enabled pa
 `scripts/build_en_lexicon.py` builds an English lexicon that you can load. Run it from a checkout:
 
 ```bash
-O2I_LEXICON_OUT=/data/en-GB.tsv python scripts/build_en_lexicon.py
+O2I_LEXICON_OUT=/data/en-GB.tsv python scripts/build_en_lexicon.py --write
 ```
 
-The script downloads its two sources, keeps the 5,000 most frequent words that CMUdict covers, and writes a sorted NFC file. With no `O2I_LEXICON_OUT`, it writes `en-GB.tsv` at the root of the checkout, outside the package. The same sources give the same file on each run.
+The script downloads its two sources, keeps the 5,000 most frequent words that CMUdict covers, and writes a sorted NFC file. Use `--check` in place of `--write` to compare the file with a new build. It writes nothing and exits 1 when the file differs. With no `O2I_LEXICON_OUT`, it writes `en-GB.tsv` at the root of the checkout, outside the package. The same sources give the same file on each run.
 
 | Source | Licence | Use |
 | :--- | :--- | :--- |

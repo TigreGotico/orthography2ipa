@@ -21,11 +21,9 @@ def test_committed_report_matches_fresh_computation():
     assert report.OUT.read_text(encoding="utf-8") == report.render(FRESH)
 
 
-def test_totals_are_positive_and_add_up():
-    totals = COMMITTED["totals"]
+def test_totals_of_the_committed_file_are_positive():
+    totals = report.totals(COMMITTED)
     assert all(totals[s] > 0 for s in report.STATES if s != "partial")
-    for state in report.STATES:
-        assert totals[state] == sum(c[state] for c in COMMITTED["specs"].values())
     assert set(totals) == set(report.STATES)
 
 
@@ -157,9 +155,93 @@ def test_schema_rejects_unknown_status():
         LanguageSpecModel.model_validate(_spec(citation_status="maybe"))
 
 
-def test_docs_page_prints_the_committed_totals():
-    page = (_ROOT / "docs" / "specs" / "citations.md").read_text(encoding="utf-8")
-    totals = COMMITTED["totals"]
-    for state in report.STATES:
-        assert f"| `{state}` | {totals[state]:,} |" in page
-    assert f"| Total | {sum(totals.values()):,} |" in page
+_SYNTHETIC = {"specs": {
+    "xx": {"cited": 3, "inferred": 2, "partial": 0, "unsourced": 1},
+    "yy": {"cited": 1, "inferred": 0, "partial": 4, "unsourced": 1000},
+}}
+
+
+def test_totals_option_prints_the_table_of_the_committed_file(tmp_path, monkeypatch, capsys):
+    out = tmp_path / "citation_status.json"
+    out.write_text(report.render(_SYNTHETIC), encoding="utf-8")
+    monkeypatch.setattr(report, "OUT", out)
+    assert report.main(["--totals"]) == 0
+    assert capsys.readouterr().out == (
+        "| Status | Rules |\n| :--- | ---: |\n| `cited` | 4 |\n| `inferred` | 2 |\n"
+        "| `partial` | 4 |\n| `unsourced` | 1,001 |\n| Total | 1,011 |\n\n"
+        "The rules belong to 2 specs.\n")
+
+
+def test_write_refuses_a_rise_and_allow_increase_overrides(tmp_path, monkeypatch, capsys):
+    out = tmp_path / "citation_status.json"
+    out.write_text(report.render(_SYNTHETIC), encoding="utf-8")
+    monkeypatch.setattr(report, "OUT", out)
+    rising = {"specs": {
+        "xx": {"cited": 9, "inferred": 2, "partial": 0, "unsourced": 4},
+        "yy": {"cited": 1, "inferred": 0, "partial": 4, "unsourced": 1000},
+        "zz": {"cited": 0, "inferred": 1, "partial": 0, "unsourced": 0},
+    }}
+    monkeypatch.setattr(report, "compute", lambda: rising)
+    assert report.main(["--write"]) == 1
+    err = capsys.readouterr().err
+    assert "  xx: unsourced +3\n  zz: inferred +1\n" in err
+    assert "yy" not in err and "cited +" not in err
+    assert json.loads(out.read_text(encoding="utf-8")) == _SYNTHETIC
+    assert report.main(["--write", "--allow-increase"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == rising
+
+
+def test_write_accepts_a_fall(tmp_path, monkeypatch):
+    out = tmp_path / "citation_status.json"
+    out.write_text(report.render(_SYNTHETIC), encoding="utf-8")
+    monkeypatch.setattr(report, "OUT", out)
+    falling = {"specs": {"xx": {"cited": 6, "inferred": 0, "partial": 0, "unsourced": 0}}}
+    monkeypatch.setattr(report, "compute", lambda: falling)
+    assert report.main(["--write"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == falling
+
+
+def _count(specs, code):
+    """Rules of *code* that compute() would count, by id."""
+    inherited = report.inherited_rule_ids(code, specs)
+    return [r["id"] for k in report.RULE_KEYS for r in specs[code].get(k, ()) if report.is_counted(k, r, inherited)]
+
+
+def test_inherited_rule_ids_follow_inherits_and_base_references():
+    rule = {"id": "R", "phonemes": ["a"], "surface": "b"}
+    specs = {
+        "par": {"allophone_rules": [rule]},
+        "kid": {"inherits": "par"},
+        "cousin": {"graphemes_base": "par"},
+    }
+    assert report.inherited_rule_ids("kid", specs) == {"R"}
+    assert report.inherited_rule_ids("cousin", specs) == {"R"}
+    assert report.inherited_rule_ids("par", specs) == set()
+
+
+@pytest.mark.parametrize("link", ["inherits", "graphemes_base"])
+def test_a_disable_stub_is_skipped_and_a_substantive_override_is_counted(link):
+    rule = {"id": "R", "phonemes": ["a"], "surface": "b"}
+    specs = {
+        "par": {"allophone_rules": [rule]},
+        "kid": {link: "par", "allophone_rules": [
+            {"id": "R", "phonemes": [], "surface": "b", "notes": "UNSOURCED"},
+            {"id": "R2", "phonemes": [], "surface": "b"},
+        ]},
+        "kid2": {link: "par", "allophone_rules": [{"id": "R", "phonemes": ["a"], "surface": "a"}]},
+    }
+    assert _count(specs, "kid") == ["R2"]
+    assert _count(specs, "kid2") == ["R"]
+
+
+def test_a_sandhi_override_is_counted():
+    specs = {
+        "par": {"sandhi_rules": [{"id": "S"}]},
+        "kid": {"inherits": "par", "sandhi_rules": [{"id": "S"}]},
+    }
+    assert _count(specs, "kid") == ["S"]
+
+
+def test_totals_are_computed_from_the_rows_and_not_stored():
+    assert "totals" not in COMMITTED
+    assert report.totals(_SYNTHETIC) == {"cited": 4, "inferred": 2, "partial": 4, "unsourced": 1001}

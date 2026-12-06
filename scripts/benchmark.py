@@ -121,11 +121,12 @@ GoldPair = Tuple[str, str]
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bench_cache import bench_cache_dir  # noqa: E402
 from docs_nav import agent_hint, footer  # noqa: E402
 from orthography2ipa.vowels import is_ipa_vowel  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE_DIR = os.path.join(os.path.dirname(__file__), "..", ".benchmark_cache")
+CACHE_DIR = bench_cache_dir()
 
 HARNESS_VERSION = "1.2"
 
@@ -1354,7 +1355,7 @@ _IPADICT_BASE = (
 
 # orthography2ipa language tag → ipa-dict filename.
 #
-# Codes are mapped to the repo's registered specs (``available_codes()``);
+# Codes are mapped to the repo's registered specs (``available_codes(include_stubs=True)``);
 # ipa-dict files with no corresponding spec, or whose orthography the spec
 # cannot read, are NOT registered — see ``_IPADICT_UNWIRED`` for the list and
 # the reason for each.

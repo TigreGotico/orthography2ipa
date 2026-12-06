@@ -11,12 +11,13 @@ and the same results file, the output is byte-identical across runs.
 
 Usage::
 
-    python scripts/gen_explorer.py
+    python scripts/gen_explorer.py --write | --check
 """
 from __future__ import annotations
 
 from linguatag import catalog_ids
 
+import argparse
 import dataclasses
 import json
 import os
@@ -129,7 +130,7 @@ def build_data():
     bench_by_lang = _load_benchmarks()
     # Clade nodes are included: they are the backbone of the ancestry tree
     # the explorer renders, and the source of every language's family path.
-    codes = sorted(o2i.available_codes(include_clades=True))
+    codes = sorted(o2i.available_codes(include_clades=True, include_stubs=True))
     languages = {}
     for code in codes:
         spec = o2i.get(code)
@@ -946,14 +947,26 @@ def render_html(data: dict) -> str:
     return PAGE_TEMPLATE.replace("__DATA_JSON__", data_json)
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the page")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the page is missing or differs, write nothing")
+    args = ap.parse_args(argv)
     data = build_data()
     html = render_html(data)
+    if args.check:
+        if not os.path.exists(OUTPUT_PATH) or open(OUTPUT_PATH, encoding="utf-8").read() != html:
+            print(f"stale: {OUTPUT_PATH}")
+            return 1
+        return 0
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(html)
     print(f"wrote {OUTPUT_PATH} ({len(html)} bytes, {len(data['codes'])} languages)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

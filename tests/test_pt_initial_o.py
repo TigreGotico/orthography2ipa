@@ -38,7 +38,7 @@ def _first_slot(word: str, lang: str = "pt-PT") -> list:
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("obter", "ɔbˈteɾ"), ("ovelha", "ɔˈveʎɐ"), ("opinião", "ɔpiniˈɐ̃w̃"),
+    ("obter", "ɔbˈteɾ"), ("ovelha", "ɔˈveʎɐ"), ("opinião", "ɔpiˈnjɐ̃w̃"),
     ("obrigado", "ɔbɾiˈɡadu"), ("oceano", "ɔˈsjɐnu"), ("ocidental", "ɔsidẽˈtaɫ"),
     ("omitir", "ɔmiˈtiɾ"), ("oração", "ɔɾɐˈsɐ̃w̃"), ("objecto", "ɔbˈʒɛktu"),
 ])
@@ -108,7 +108,7 @@ def test_o_after_initial_h_before_a_coda_nasal_stays_nasal(word, ipa):
 
 
 def test_o_after_a_medial_h_keeps_its_lattice():
-    assert G2P("pt-PT").transcribe("dehoniano") == "dɨuniˈɐnu"
+    assert G2P("pt-PT").transcribe("dehoniano") == "dɨuˈnjɐnu"
     assert [c.ipa for c in G2P("pt-PT").ipa_lattice("dehoniano")[3].candidates] == ["u", "o", "ɔ"]
 
 
@@ -117,7 +117,7 @@ def test_second_element_of_a_compound_takes_the_open_vowel():
 
 
 def test_sentence():
-    assert G2P("pt-PT").transcribe("obter a opinião do oceano") == "ɔbˈteɾ ɐ ɔpiniˈɐ̃w̃ du ɔˈsjɐnu"
+    assert G2P("pt-PT").transcribe("obter a opinião do oceano") == "ɔbˈteɾ ɐ ɔpiˈnjɐ̃w̃ du ɔˈsjɐnu"
 
 
 def test_word_initial_value_of_the_o_row_is_unchanged():

@@ -1,46 +1,17 @@
-"""positional — Shared positional grapheme→IPA resolution.
+"""positional — shared positional grapheme→IPA resolution.
 
-The engine (:mod:`orthography2ipa.g2p`) and the standalone tokenizer
-beam (:mod:`orthography2ipa.phonetok`) must agree, per word, on which
-IPA candidate a grapheme takes in context. Both consult a spec's
-``positional_graphemes`` overrides (context-sensitive grapheme→IPA
-mappings, including the vowel-class positions from the
-``GraphemePosition`` redesign). This module is the **single** home for
-that resolution so the two beams cannot drift apart.
+The engine and the standalone tokenizer beam must agree, per word, on the IPA
+candidate that a grapheme takes in context, so both call :func:`resolve_branches`.
+:func:`grapheme_positions` returns the positions to try, most specific first:
+exact letter (``BEFORE_E``), then vowel class (``BEFORE_FRONT_VOWEL``), then
+generic (``BEFORE_VOWEL``), then ``DEFAULT``. :func:`positional_candidates`
+returns the first matching override of ``spec.positional_graphemes``, or ``None``
+so the flat table with its weights applies. :func:`build_branches` turns
+candidates into ``(ipa, cost)`` branches.
 
-Three concerns live here:
-
-1. :func:`grapheme_positions` — given a grapheme's context (a
-   :class:`~orthography2ipa.phonetok.GraphemeContext`, duck-typed: it
-   only needs ``grapheme``/``prev``/``next``/``is_vowel``/``is_front``/
-   ``is_back``/``is_palatal``), return the ordered list of :class:`GraphemePosition`
-   values to try, **most specific first**. Exact-letter positions
-   (``BEFORE_E``) precede their vowel *class* (``BEFORE_FRONT_VOWEL``),
-   which precede the generic (``BEFORE_VOWEL``) and finally
-   ``DEFAULT`` — this ordering is the exact>class>default precedence.
-   :func:`effective_word_end` answers, once, the "is this slot
-   effectively word-final?" question that several of those positions
-   depend on.
-
-2. :func:`positional_candidates` — consult ``spec.positional_graphemes``
-   for a grapheme with a pre-computed position list, returning the first
-   matching position's candidates (or ``None`` when the grapheme has no
-   positional override at all, so the caller falls back to the flat
-   ``graphemes`` table where per-candidate weights apply).
-
-3. :func:`build_branches` / :func:`resolve_branches` — turn candidates
-   into ``(ipa, cost)`` beam branches (weights → ``-log p`` cost,
-   allophone expansion, dedup), and the top-level
-   :func:`resolve_branches` that wires 1→2→3 together for one grapheme
-   context. Both beams call :func:`resolve_branches`.
-
-Stress/syllable-conditioned positions (``NUCLEUS_STRESSED`` etc.) need
-sentence-level stress detection that only the engine computes; callers
-pass ``syll_idx``/``stressed_syll_idx`` when they have them and ``None``
-otherwise. With ``stressed_syll_idx is None`` the stress-conditioned
-positions are simply omitted — which is why the standalone tokenizer
-(no stress context) still agrees with the engine on every
-non-stress-conditioned position.
+The stress-conditioned positions need ``syll_idx`` and ``stressed_syll_idx``,
+which only the engine computes. When ``stressed_syll_idx`` is ``None``, they are
+omitted. See ``docs/engine/positional_graphemes.md``.
 """
 from __future__ import annotations
 
@@ -213,23 +184,16 @@ _NO_WORD_END = WordEnd(final_slot=False, last_audible_slot=False,
 def effective_word_end(ctx, spec: Optional[LanguageSpec]) -> WordEnd:
     """Classify how the word ends at the slot *ctx*, under *spec*.
 
-    This is the one place that answers "is this slot effectively
-    word-final?"; the linguistic distinctions live inside it as the named
-    cases of :class:`WordEnd`:
+    The one place that answers "is this slot effectively word-final?":
 
-    * a **transparent grammatical suffix** (⟨s⟩/⟨x⟩, Tranel 1987 §3) that
-      the spec silences word-finally leaves the preceding slot audibly
-      final — ``last_audible_slot``. A root-final silenced consonant
-      (⟨pied⟩'s ⟨d⟩) is NOT transparent: the nucleus was fixed by the root
-      before that consonant dropped out, which is the ⟨pied⟩/⟨vies⟩
-      minimal pair the narrow suffix set exists for.
-    * a spec-silenced final **vowel** (e-caduc) is the nucleus-loss case —
-      ``silent_final_vowel`` — as opposed to a pronounced terminal vowel,
-      which carries the nucleus itself.
+    * a transparent grammatical suffix (⟨s⟩/⟨x⟩, Tranel 1987 §3) that the spec
+      silences word-finally leaves the preceding slot audibly final
+      (``last_audible_slot``). A root-final silenced consonant (⟨pied⟩'s ⟨d⟩) is not
+      transparent: the root fixed the nucleus before the consonant dropped.
+    * a spec-silenced final vowel (e-caduc) is ``silent_final_vowel``.
 
-    Only ``spec``'s declared ``word_final`` overrides are read, never a
-    resolved positional result, so there is no recursion and no ordering
-    dependency on the caller.
+    Only the declared ``word_final`` overrides of *spec* are read, never a resolved
+    positional result, so there is no recursion and no ordering dependency.
     """
     if ctx is None:
         return _NO_WORD_END
@@ -296,23 +260,17 @@ def normalize_ending_value(
 ) -> Tuple[Optional[str], Tuple[str, ...]]:
     """Normalise one ``grammatical_endings`` value to ``(rank1, alts)``.
 
-    Three accepted JSON shapes, in increasing order of what they claim:
+    Three JSON shapes are accepted:
 
-    * ``"tion": "ʃən"`` — a **string**: one realisation, which rewrites
-      the matched tail. Today's shape, and the only shape that existed
-      before ambiguous endings; unchanged in every respect.
-    * ``"tion": ["ʃən"]`` — a **one-element list**, exactly equivalent
-      to the string. This is the identity that makes the list form a
-      pure superset.
-    * ``"ent": [null, ""]`` — a list whose FIRST element is ``null``:
-      the ending **defers** rank 1 to the grapheme tables and only adds
-      the remaining elements as lower-ranked candidates.
+    * ``"tion": "ʃən"``: one realisation that rewrites the matched tail.
+    * ``"tion": ["ʃən"]``: a one-element list, equal to the string.
+    * ``"ent": [null, ""]``: a list whose first element is ``null``. The ending
+      defers rank 1 to the grapheme tables and adds the rest as lower-ranked
+      candidates.
 
-    ``rank1`` is ``None`` exactly for the deferring shape. ``alts`` is
-    everything after element 0, in declared order.
-
-    Only element 0 may be ``null`` — a null alternative would mean "and
-    also this ending may be silent", which is spelled ``""``.
+    ``rank1`` is ``None`` only for the deferring shape. ``alts`` is everything after
+    element 0. Only element 0 may be ``null``: "this ending may also be silent" is
+    spelled ``""``.
     """
     if isinstance(value, str):
         return value, ()
@@ -352,46 +310,19 @@ def match_grammatical_ending(
 ) -> Optional[GrammaticalEnding]:
     """Longest ``spec.grammatical_endings`` entry sitting at the word end.
 
-    *graphemes* are the word's grapheme-token keys, in order. A match
-    requires all three of:
+    *graphemes* are the word's grapheme-token keys. A match needs all three:
 
-    1. **Effectively word-final.** The ending occupies the word's last
-       tokens, or its last tokens before a *transparent grammatical
-       suffix* — the ⟨s⟩/⟨x⟩ the spec already silences word-finally, per
-       :func:`effective_word_end`, which is the single owner of that
-       question. French ``boulangers`` therefore matches ⟨-er⟩ — and so
-       does ``vers``, purely orthographically: this matcher never looks
-       at the lexicon, only at grapheme tokens. ``vers`` keeps /vɛʁ/
-       anyway because ``spec.word_exceptions`` outranks
-       ``grammatical_endings`` and lists ``vers`` explicitly; the matcher
-       itself has no notion of "root" versus "suffix" for a given word.
-    2. **Matched on surface letters, replaced by whole tokens.** The
-       ending is looked for in the word's trailing *letters*, then the
-       span it occupies is rounded OUTWARD to whole grapheme tokens.
-       Matching on tokens alone silently missed every ending that starts
-       inside a digraph: French ⟨mm⟩ is one token, so ``comment`` and the
-       whole ⟨-amment⟩/⟨-emment⟩ adverb class could never match ⟨-ment⟩
-       even though the letters are plainly there. Rounding outward keeps
-       the invariant that matters — a match still replaces whole tokens,
-       still never re-tokenizes, and the word's interior is tokenized
-       exactly as it was without this table. It also means a straddling
-       ending's declared IPA stands for the ROUNDED span, i.e. for the
-       straddled token as well; declare such an ending only when that is
-       what you mean (French ⟨-ment⟩ over a degeminating ⟨mm⟩:
-       ``comment`` → [kɔ] + [mɑ̃], not [kɔm] + [mɑ̃]).
-    3. **Leaving a head.** At least one token must precede the rounded
-       span; a word that *is* its ending is a word, not a suffix.
+    1. The ending is effectively word-final: it holds the last tokens, or the last tokens
+       before a transparent suffix (⟨s⟩/⟨x⟩ that the spec silences, per
+       :func:`effective_word_end`). The matcher reads tokens, never the lexicon, so French
+       ``vers`` matches ⟨-er⟩, and ``word_exceptions`` outranks it.
+    2. It is matched on letters and replaced by whole tokens: the span is rounded outward, so
+       an ending that starts inside a digraph still matches (⟨-ment⟩ in ``comment``, where
+       ⟨mm⟩ is one token). The declared IPA stands for the rounded span: [kɔ] + [mɑ̃].
+    3. At least one token precedes the span.
 
-    Longest match wins, which is how a more specific ending (English
-    ⟨-stion⟩) overrides the general one (⟨-tion⟩) it contains — and how
-    a longer *deferring* ending (French ⟨-ment⟩, declared ``[null]``)
-    shields its class from a shorter ambiguous one (⟨-ent⟩).
-
-    The matched entry's value is normalised by
-    :func:`normalize_ending_value`, so the returned
-    :class:`GrammaticalEnding` carries a rank-1 realisation (possibly
-    ``None``, meaning "defer to the grapheme tables") plus any
-    lower-ranked alternatives the spec declares.
+    The longest match wins, so ⟨-stion⟩ overrides ⟨-tion⟩, and a deferring ending (French
+    ⟨-ment⟩, ``[null]``) shields its class from ⟨-ent⟩. See :func:`normalize_ending_value`.
     """
     endings = spec.grammatical_endings if spec else None
     if not endings or len(graphemes) < 2:
@@ -440,20 +371,16 @@ def match_grammatical_ending(
 def _silent_word_finally(spec: Optional[LanguageSpec], letters: str) -> bool:
     """Does *spec* emit nothing for the grapheme *letters* at a word end?
 
-    Two ways a spec can say "mute here", and the engine honours both, so
-    this must too:
+    The engine honours two ways to say "mute here", so this does too:
 
-    * a ``positional_graphemes`` ``word_final`` entry whose FIRST
-      (canonical) candidate is the empty string — French ⟨s⟩, ⟨t⟩, ⟨x⟩;
-    * a flat ``graphemes`` entry whose first candidate is empty, i.e. the
-      letter is mute *unconditionally* — French ⟨h⟩. Reading only the
-      positional table missed these and made ``beuh``/``chleuh`` look
-      like closed syllables ([bœ] for [bø]).
+    * a ``positional_graphemes`` ``word_final`` entry whose first candidate is the
+      empty string (French ⟨s⟩, ⟨t⟩, ⟨x⟩);
+    * a flat ``graphemes`` entry whose first candidate is empty, so the letter is
+      mute unconditionally (French ⟨h⟩). Reading only the positional table made
+      ``beuh`` look closed ([bœ] for [bø]).
 
-    A grapheme whose word-final reading is merely *optionally* silent (the
-    empty string ranked second, French ⟨r⟩ since it is pronounced by
-    default) is pronounced by the engine, so it is not silent here either
-    — the two answers cannot drift apart.
+    A word-final reading that is only optionally silent (``""`` ranked second,
+    French ⟨r⟩) is pronounced by the engine, so it is not silent here.
     """
     if not spec:
         return False
@@ -500,33 +427,18 @@ def merge_nucleusless_final_syllable(
 ) -> List[str]:
     """Fold a final syllable with no audible nucleus into the one before.
 
-    A syllabifier works on LETTERS, so it happily emits a final syllable
-    whose only vowel letter the spec itself silences — French *jeu·ne*,
-    *eu·re*, *ho·no·re*, where the ⟨e⟩ is mute. That string is not a
-    syllable: with no nucleus to carry, its consonants are the CODA of the
-    syllable before it, which is therefore CLOSED. Left unmerged it looks
-    open, and the mid-vowel alternations keyed on
-    :attr:`~orthography2ipa.types.GraphemePosition.OPEN_SYLLABLE` read it
-    the wrong way round — *jeune* came out [ʒøn] for [ʒœn], *heure* [øʁ]
-    for [œʁ] (the *loi de position*: Fougeron & Smith 1993; Tranel 1987
-    ch. 3-4, which state the alternation over PHONETIC syllable shape).
+    A syllabifier works on letters, so it can emit a final syllable whose only vowel letter
+    the spec silences (French *jeu·ne*). Its consonants are the coda of the syllable before,
+    which is closed. Unmerged, that syllable looks open and the ``OPEN_SYLLABLE``
+    alternations read it wrongly: *jeune* [ʒøn] for [ʒœn] (loi de position: Fougeron & Smith
+    1993; Tranel 1987 ch. 3-4). Silence is asked of the spec (:func:`_strip_silent_tail`).
 
-    Silence is asked of the spec (:func:`_strip_silent_tail`), so a
-    language that pronounces its final vowels is never touched and no
-    language is named here.
-
-    THE APPROXIMATION, stated plainly: this is orthographic bookkeeping,
-    not a phonetic coda test. What comes off is what the spec calls mute
-    WORD-FINALLY, and :func:`_is_open_syllable` then applies that same
-    strip a second time to the merged string — to letters that are no
-    longer word-final once the syllables are joined. French *meute* [møt]
-    and *heureuse* [øʁøz] therefore strip back to an open *meu*/*reu* and
-    get the right vowel for the wrong reason, since /t/ and /z/ are both
-    pronounced there. A pronounced coda that the spec does not silence
-    still closes (*neutre* → *neutr*), which is right for *jeune* and
-    wrong for the obstruent+liquid class the *loi de position* exempts.
-
-    Returns a new list; the input is not modified.
+    This is orthographic bookkeeping, not a phonetic coda test. :func:`_is_open_syllable`
+    strips the merged string again, though its letters are no longer word-final. French
+    *meute* and *heureuse* strip back to an open *meu*/*reu* and get the right vowel for the
+    wrong reason. A pronounced coda that the spec does not silence still closes (*neutre*),
+    which is wrong for the obstruent+liquid class that the loi de position exempts. Returns
+    a new list.
     """
     result = list(syllables)
     if len(result) < 2:
@@ -548,28 +460,18 @@ def _is_open_syllable(
 ) -> Optional[bool]:
     """Is *syllable* open (no coda)? ``None`` when it cannot be decided.
 
-    Decided orthographically, on the syllable the spec's own syllabifier
-    produced: a syllable is OPEN when its last character is a vowel
-    letter, CLOSED when it is not. This is the same level of description
-    the rest of ``positional_graphemes`` works at (grapheme tokens and
-    their neighbours), and it needs no phonological analysis of the
-    output. A syllable with no vowel letter at all (a syllabified
-    consonant run, or a token the syllabifier could not place) is
-    undecidable and returns ``None`` so no aperture position is emitted.
+    Decided orthographically, on the syllable of the spec's own syllabifier: open
+    when its last character is a vowel letter, closed when it is not. A syllable
+    with no vowel letter is undecidable and returns ``None``, so no aperture position
+    is emitted.
 
-    Aperture is about a PRONOUNCED coda, and the closest this can get to
-    one without a phonological analysis is to drop what the spec itself
-    calls mute: in the word's last syllable the trailing graphemes the
-    spec emits nothing for are stripped before the question is asked
-    (:func:`_strip_silent_tail`). It is an approximation of the coda, not
-    the coda — see :func:`merge_nucleusless_final_syllable` for where it
-    is known to give the right answer for the wrong reason. French
-    *heureux*
-    is heu·reux with a mute ⟨x⟩, an OPEN final syllable ([øʁø], not
-    *[øʁœ]); *beuh* is open too, over a mute ⟨h⟩; and *chanteurs* is
-    chan·teurs with a mute ⟨s⟩ over a pronounced ⟨r⟩, still CLOSED. Only
-    the last syllable is treated this way — that is the only place a
-    spec's ``word_final`` entry applies.
+    Aperture concerns a pronounced coda, so in the word's last syllable the
+    trailing graphemes that the spec emits nothing for are stripped first
+    (:func:`_strip_silent_tail`). It approximates the coda (see
+    :func:`merge_nucleusless_final_syllable`). French *heureux* is heu·reux with a
+    mute ⟨x⟩ and an open final syllable ([øʁø]); *chanteurs* has a mute ⟨s⟩ over a
+    pronounced ⟨r⟩ and stays closed. Only the last syllable gets this treatment,
+    because only there does a ``word_final`` entry apply.
     """
     if not syllable:
         return None
@@ -619,43 +521,19 @@ def grapheme_positions(
     syllable: Optional[str] = None,
     syllable_final: Optional[bool] = None,
 ) -> List[GraphemePosition]:
-    """Ordered positions to try for the grapheme wrapped by *ctx*.
+    """Ordered positions to try for the grapheme wrapped by *ctx*, most specific first.
 
-    Most-specific first, so a caller consulting ``positional_graphemes``
-    in this order gets exact>class>default precedence for free.
+    A caller that consults ``positional_graphemes`` in this order gets the exact>class>default
+    precedence. *ctx* is a :class:`~orthography2ipa.phonetok.GraphemeContext`: ``prev is None``
+    marks the word-initial grapheme and ``next is None`` the word-final one. ``syll_idx`` and
+    ``stressed_syll_idx`` add the stress-conditioned nucleus positions, omitted when
+    ``stressed_syll_idx is None``. ``secondary_syll_idxs`` get ``nucleus_secondary``, not
+    ``nucleus_unstressed``.
 
-    *ctx* is any object exposing ``grapheme``, ``prev``/``next`` (each a
-    context or ``None``) and ``is_vowel``/``is_front``/``is_back``/
-    ``is_palatal`` predicates — i.e. a
-    :class:`~orthography2ipa.phonetok.GraphemeContext`. Neighbours are
-    word-local for the standalone tokenizer and word-flat for the engine
-    (which strips punctuation before this stage); either way ``prev is
-    None`` marks the word-initial grapheme and ``next is None`` the
-    word-final one.
-
-    ``syll_idx``/``stressed_syll_idx`` add the stress-conditioned
-    nucleus positions; when ``stressed_syll_idx is None`` (no stress
-    context, e.g. the standalone tokenizer) those are omitted.
-    ``secondary_syll_idxs`` are the syllables carrying SECONDARY stress
-    (see :func:`~orthography2ipa.stress.secondary_stress_positions`); they
-    get ``nucleus_secondary`` instead of ``nucleus_unstressed``, so a
-    spec's reduction entry no longer reaches them. Empty by default, so a
-    spec that does not declare ``stress.secondary_stress`` is unaffected.
-
-    ``syllable``/``syllable_final`` are the aperture context, and the
-    caller owns both: ``syllable`` is the string this grapheme's syllable
-    contributes a nucleus to, ``syllable_final`` says whether that string
-    ends the word (so its silent tail comes off — see
-    :func:`_is_open_syllable`). ``syllable=None`` means "no
-    syllabification", and no aperture position is emitted. Callers that
-    merge syllables for aperture (:func:`merge_nucleusless_final_syllable`)
-    must report finality in the MERGED list, which is why this is a flag
-    and not an index comparison the callee could do itself.
-
-    When ``syllable`` is given, the aperture positions
-    (:attr:`~orthography2ipa.types.GraphemePosition.OPEN_SYLLABLE` /
-    ``CLOSED_SYLLABLE`` and their stress-crossed variants) are emitted
-    too; without it they are omitted, exactly like the stress positions.
+    ``syllable`` is the string that this grapheme's syllable contributes a nucleus to, and
+    ``syllable_final`` says whether it ends the word. The caller owns both, because a caller
+    that merges syllables must report finality in the merged list. ``syllable=None`` emits no
+    aperture position (``OPEN_SYLLABLE``, ``CLOSED_SYLLABLE`` and their stress variants).
     """
     pos: List[GraphemePosition] = []
     grapheme = ctx.grapheme
@@ -944,35 +822,17 @@ def resolve_branches(
     syllable: Optional[str] = None,
     syllable_final: Optional[bool] = None,
 ) -> List[Tuple[str, float]]:
-    """The full per-grapheme branch resolution both beams share.
+    """The full per-grapheme branch resolution that both beams share.
 
-    Consults ``positional_graphemes`` in most-specific-first order; when a
-    positional override fires its candidates are ranked first and the flat
-    table's remaining candidates are appended (so the beam space is
-    preserved). When no override fires the flat table is used with its
-    per-candidate weights.
+    Consults ``positional_graphemes`` most-specific-first. When an override fires,
+    its candidates rank first and the remaining flat-table candidates follow, so the
+    beam space is kept. Otherwise the flat table applies with its per-candidate
+    weights.
 
-    Parameters
-    ----------
-    spec
-        The language spec.
-    ctx
-        The grapheme's :class:`~orthography2ipa.phonetok.GraphemeContext`.
-        Its ``ipa`` tuple is the flat-table base candidate list.
-    weights_for
-        Callable mapping a grapheme string to its per-candidate weights or
-        ``None`` (typically ``PhonetokTokenizer.weights_for``).
-    allophone_map
-        Optional phoneme→allophones map for allophone expansion.
-    syll_idx, stressed_syll_idx, secondary_syll_idxs
-        Stress context for nucleus positions; ``None`` when unavailable.
-        ``secondary_syll_idxs`` is empty unless the spec declares
-        ``stress.secondary_stress``. See :func:`grapheme_positions`.
-    syllable, syllable_final
-        Aperture context, both owned by the caller: the syllable string
-        this grapheme sits in, and whether that string ends the word.
-        ``syllable=None`` means "no syllabification" and emits no aperture
-        position. See :func:`grapheme_positions`.
+    *ctx* is the grapheme's :class:`~orthography2ipa.phonetok.GraphemeContext`, and its
+    ``ipa`` tuple is the flat-table candidate list. *weights_for* maps a grapheme to
+    its weights or ``None``. *allophone_map* enables allophone expansion. The stress
+    and aperture arguments are those of :func:`grapheme_positions`.
     """
     grapheme = ctx.grapheme
     base_candidates = list(ctx.ipa)
