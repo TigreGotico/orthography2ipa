@@ -154,7 +154,7 @@ The spec cites 9 works. 3 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-ohala1983"></a>Ohala, M. (1983). *Aspects of Hindi Phonology*. Motilal Banarsidass, Delhi.
 5. <a id="src-ohala1999"></a>Ohala, M. (1999). *Hindi*. in Handbook of the International Phonetic Association, Cambridge University Press. Cited: 100-103.
 6. <a id="src-narasimhan2004"></a>Narasimhan, B., Sproat, R. & Kiraz, G. (2004). *Schwa-Deletion in Hindi Text-to-Speech Synthesis*. International Journal of Speech Technology 7(4). Cited: 319-333.
-7. <a id="src-ohala1986"></a>Ohala, M. (1986). *Schwa Deletion and Vowel Nasalization in Hindi by Linear and Non-Linear Routes: A Reassessment*. Paper presented at the South Asian Languages Analysis Roundtable (8th), Urbana, IL, May 29-31, 1986, ERIC ED283389. Cited: 2. [eric.ed.gov](https://eric.ed.gov/?id=ED283389)
+7. <a id="src-ohala1986"></a>Ohala, M. (1986). *Schwa Deletion and Vowel Nasalization in Hindi by Linear and Non-Linear Routes: A Reassessment*. Paper presented at the South Asian Languages Analysis Roundtable (8th), Urbana, IL, May 29-31, 1986, ERIC ED283389. Cited: 2, 10. [eric.ed.gov](https://eric.ed.gov/?id=ED283389)
 8. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
 9. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
 <!-- atlas:sources end -->
