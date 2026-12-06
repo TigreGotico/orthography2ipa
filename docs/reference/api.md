@@ -180,8 +180,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | --- | --- | --- |
 | `Position` | class | Where a word sits inside a bounded span (a phrase, or the utterance). |
 | `SentenceLattice` | class | The whole utterance as an ordered list of `WordSlot`. |
-| `SentenceRescoreContext` | class | Everything a `SentenceRescorer` sees about one word's place in the utterance. |
-| `SentenceRescorer` | class | A pure, composable rewrite pass over one word, with cross-word context. |
 | `WordContext` | class | Context for a word in a sentence, enabling sandhi/liaison. |
 | `WordSlot` | class | One word's place in a `SentenceLattice`. |
 

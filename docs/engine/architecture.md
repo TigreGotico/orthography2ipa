@@ -30,7 +30,7 @@ The compiler in `orthography2ipa/ir/compiler.py` lowers the stages below into th
 | 8 | Finalize the word | Computed tone, geminate collapse, the word-final virama vowel, tone-mark docking, iambic lengthening and the stress mark apply in that order. |
 | 9 | Compound stress | A spec with `compound_stress == "last"` marks hyphen-joined compounds. A word that ends in a `noncohering_suffixes` entry is two stress domains, marked the same way. |
 | 10 | Sandhi | The declarative `sandhi_rules` of the spec run. |
-| 11 | Sentence rescorers and sandhi plugin | A `SentenceRescorer` that the caller passes in the deprecated `sentence_rescorer=` argument sees the whole utterance and can rewrite across words. Then `Pipeline.sandhi` runs. With no `Pipeline.sandhi`, a declared sandhi plugin runs in its place. |
+| 11 | Sandhi plugin | `Pipeline.sandhi` sees the whole utterance and can rewrite across words. With no `Pipeline.sandhi`, a declared sandhi plugin runs in its place. |
 | 12 | Dialect transform | An optional `dialect_profile` rewrites the final IPA. |
 | 13 | NFC | The engine normalises the output to Unicode [Normalization Form C](https://unicode.org/reports/tr15/). |
 
@@ -112,7 +112,7 @@ A caller that is sensitive to quantity has already divided the transcription, be
 
 `sandhi.SandhiEngine` applies the `SandhiRule` objects of a spec across word boundaries. A rule can rewrite the left word, the right word or both, and the first matching rule wins on each side ([data_model.md](../specs/data_model.md#sandhirule)). The punctuation between words marks a pause, and a rule applies only inside its prosodic domain.
 
-`sentence.py` holds the cross-word context: `SentenceLattice`, `SentenceRescorer`, `WordSlot`, `Position` and `WordContext`, the context an engine passes down. [The sentence-context seam](lattice.md#the-sentence-context-seam) describes it.
+`sentence.py` holds the cross-word context: `SentenceLattice`, `WordSlot`, `Position` and `WordContext`, the context an engine passes down. [The sentence-context seam](lattice.md#the-sentence-context-seam) describes it.
 
 ## Pluggable steps
 
@@ -146,7 +146,7 @@ A rescorer plugin may change the transcription, but it has three limits. It spea
 | `vowels.py` | Phonological classes of graphemes and segments | `grapheme_is_vowel`, `is_ipa_vowel` |
 | `rescorer.py`, `allophony.py` | The rescorer seam and the allophone rules compiled onto it | `LatticeRescorer`, `RescoreContext`, `AllophoneRescorer`, `compile_allophone_rescorer` |
 | `stress.py`, `tone.py` | Syllabification, stress placement and tone marks | `syllabify`, `syllabify_ipa`, `detect_stress`, `apply_stress_mark` |
-| `sandhi.py`, `sentence.py` | Cross-word rules and the sentence lattice | `SandhiEngine`, `SentenceLattice`, `SentenceRescorer`, `WordContext` |
+| `sandhi.py`, `sentence.py` | Cross-word rules and the sentence lattice | `SandhiEngine`, `SentenceLattice`, `WordContext` |
 | `pipeline.py` | The configuration that a caller gives to one engine | `Pipeline` |
 | `lexicon.py`, `markup.py` | The lexicon overlay and the `<phoneme>` markup | `load_lexicon`, `packaged_lexicon`, `MarkupError` |
 | `revision.py` | Content hashes of the IR of a spec and of a packaged lexicon ([api_stability.md](../reference/api_stability.md#spec-revisions)) | `spec_revision`, `lexicon_revision`, `ENGINE_MODULES`, `SPEC_FORMAT_VERSION` |
@@ -156,7 +156,6 @@ A rescorer plugin may change the transcription, but it has three limits. It spea
 | `feats.py` | The distinctive-feature matrix: the 21 SPE and IPA features of [PyPhone](https://github.com/lingz/pyphone) (MIT), plus a click feature and a nasal-vowel feature | `vectorize_phones`, `phonetic_distance` |
 | `lattice_per.py` | Phone error rate against a lattice ([lattice_per.md](lattice_per.md)) | `lattice_per`, `LatticePER` |
 | `transforms.py` | IPA dialect transforms for Portuguese and Ibero-Romance | `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `apply_transform`, `debias_lisbon`, `available_profiles`, `load_clup_profile`, `DIALECT_PROFILES` |
-| `lm.py` | Phoneme n-gram language model utilities | `phoneme_embeddings`, `build_ngram_lm`, `perplexity` |
 | `plugins.py`, `*_plugin.py`, `syllabifiers.py` | The pluggable steps and the bundled `silabificador` plugin | `SandhiPlugin`, `SyllabifierPlugin` |
 | `exceptions.py` | Exception and warning types | `UnmappedScriptError`, `UnmappedGraphemeWarning`, `StubSpecWarning` |
 | `ir/compiler.py`, `ir/layout.py` | Spec to IR, the IR schema, the primitive versions and the IR revision ([ir.md](ir.md)) | `compile_spec`, `build_ir`, `SEMANTICS`, `spec_revision` |

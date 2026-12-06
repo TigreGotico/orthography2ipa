@@ -270,20 +270,20 @@ The two functions stand in for a number expander and a diacritic marker, such as
 
 `Pipeline(sandhi=...)` holds a `SandhiPlugin` instance. Its `apply` method gets the IPA, the spelling and the pause flag of each word, after the `sandhi_rules` of the spec, and it returns one IPA string per word. A different length raises `ValueError`. `apply_sandhi=False` turns off the rules of the spec, not this field.
 
-`rescorer=` or `plugins={"rescore": ...}` with `rescore`, and `sentence_rescorer=` or `plugins={"sandhi": ...}` with `sandhi`, raise `ValueError`. A field replaces a plugin of that stage that the spec names.
+`rescorer=` or `plugins={"rescore": ...}` with `rescore`, and `plugins={"sandhi": ...}` with `sandhi`, raise `ValueError`. A field replaces a plugin of that stage that the spec names.
 
 ## The deprecated stage arguments
 
-The `G2P` arguments `normalizer=`, `rescorer=`, `sentence_rescorer=` and `plugins=` are deprecated. They keep working for one stable cycle. Each one raises a `DeprecationWarning` that names the release that removes it and the field to use.
+The `G2P` arguments `normalizer=`, `rescorer=` and `plugins=` are deprecated. They keep working for one stable cycle. Each one raises a `DeprecationWarning` that names the release that removes it and the field to use.
 
 | Deprecated argument | Use in its place |
 | :--- | :--- |
 | `normalizer=` | `Pipeline(expand=...)`, and `Pipeline(mark=...)` for the marks that it adds |
 | `plugins={"normalize": name}` | `Pipeline(expand=...)` or `Pipeline(mark=...)`, by what the plugin does |
 | `rescorer=`, `plugins={"rescore": name}` | `Pipeline(rescore=...)` |
-| `sentence_rescorer=`, `plugins={"sandhi": name}` | `Pipeline(sandhi=...)` |
+| `plugins={"sandhi": name}` | `Pipeline(sandhi=...)` |
 
-A `SentenceRescorer` runs before the `sandhi_rules` of the spec, and `Pipeline(sandhi=...)` runs after them. A `SandhiPlugin` gets the spelling and the pause flag of each word, which a cross-word rule needs.
+`Pipeline(sandhi=...)` runs after the `sandhi_rules` of the spec. A `SandhiPlugin` gets the spelling and the pause flag of each word, which a cross-word rule needs.
 
 ## Installing and writing a plugin
 
