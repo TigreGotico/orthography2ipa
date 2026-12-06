@@ -601,7 +601,7 @@
       "surface": "dʒɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit dʒɲ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -686,7 +686,7 @@
       "surface": "kʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit kʃ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -831,7 +831,7 @@
       "surface": "t̪ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit t̪ɾ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -928,7 +928,7 @@
       "surface": "ɡj",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit ɡj is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -1037,7 +1037,7 @@
       "surface": "ɾɪ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit ɾɪ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -1074,7 +1074,7 @@
       "surface": "ʃɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324).",
+      "notes": "Word-final schwa deletion; see HI_SCHWA_FINAL_b (Narasimhan, Sproat & Kiraz 2004, p. 324). The unit ʃɾ is a conjunct or vowel-letter unit that the page does not name. The same paper, p. 322, reports for Bhaskararao and Mathew (1992) the rule «If the word ends in a consonant cluster, then the schwa is retained».",
       "source_id": "narasimhan2004",
       "locator": "Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §2, p. 324",
       "citation_status": "partial"
@@ -1169,7 +1169,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules: the schwa after a consonant cluster stays, so प्रकार is [pɾəkaːɾ]. Narasimhan, Sproat & Kiraz 2004, p. 326: «any consonant cluster created as a result of schwa deletion must satisfy the phonotactic constraints on consonant clusters in Hindi». The paper prints only part of its list of illegal clusters. It names “rgm”, “lgm”, “drk” and “drt” (pp. 327-328), “rwṭ” and “rkṭ” (p. 328) and “bt” (the filter expression, p. 328). Ohala 1986, p. 10, says deletion after a cluster varies by speaker: «the same speaker deletes the schwa depending on these sociolinguistic variables». The spec keeps the schwa after every cluster. This under-deletes where the new cluster is legal (the paper's jangalii → janglii, p. 326); it is an approximation, status inferred. जंगली already deletes: the anusvara counts as a vowel, not as a cluster member.",
+      "notes": "Guard for the medial rules: the schwa after a consonant cluster stays, so प्रकार is [pɾəkaːɾ]. Narasimhan, Sproat & Kiraz 2004, p. 326: «any consonant cluster created as a result of schwa deletion must satisfy the phonotactic constraints on consonant clusters in Hindi». The paper prints only part of its list of illegal clusters. It names “rgm”, “lgm”, “drk” and “drt” (pp. 327-328), “rwṭ” and “rkṭ” (p. 328) and “bt” (the filter expression, p. 328). Ohala 1986, p. 10, says deletion after a cluster varies by speaker: «the same speaker deletes the schwa depending on these sociolinguistic variables». Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The spec keeps the schwa after every cluster. This under-deletes where the new cluster is legal (the paper's jangalii → janglii, p. 326); it is an approximation that the sources support only in part, so the status is partial. जंगली already deletes: the anusvara counts as a vowel, not as a cluster member.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1228,7 +1228,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1287,7 +1287,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1346,7 +1346,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1405,7 +1405,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1464,7 +1464,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1523,7 +1523,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1582,7 +1582,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1641,7 +1641,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1700,7 +1700,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1759,7 +1759,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1818,7 +1818,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1877,7 +1877,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1936,7 +1936,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -1995,7 +1995,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2054,7 +2054,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2113,7 +2113,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2172,7 +2172,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2231,7 +2231,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2290,7 +2290,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2349,7 +2349,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2408,7 +2408,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2467,7 +2467,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2526,7 +2526,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2585,7 +2585,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2644,7 +2644,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2703,7 +2703,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2762,7 +2762,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2821,7 +2821,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2880,7 +2880,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2939,7 +2939,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -2998,7 +2998,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3057,7 +3057,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3116,7 +3116,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3175,7 +3175,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3234,7 +3234,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3293,7 +3293,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3352,7 +3352,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3411,7 +3411,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3470,7 +3470,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3529,7 +3529,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3588,7 +3588,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3647,7 +3647,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3706,7 +3706,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3765,7 +3765,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3824,7 +3824,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -3885,7 +3885,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion, Narasimhan, Sproat & Kiraz 2004, p. 326, schwa-replacement rule 2: a → ∅ / VC(C)? __ [++]? C [++]? V, applied right to left (after Ohala 1983: 139–140, cited only through this paper). «schwa deletion only occurs before a consonant followed by a (non-schwa) vowel»: the next slot is a consonant with no vowel of its own (followed_by_phoneme) and the slot after it is a vowel (followed_by_2). नमकीन is [nəmkiːn] and मज़बूत is [məzbuːt̪]. नमस्ते is [nəməst̪eː]: the consonant after म is स, and स is followed by a consonant, not a vowel. The left context of the rule is covered by HI_SCHWA_KEEP_* (no deletion after a cluster). Ohala 1986, p. 2, says the rule applies to native and non-native words: «the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking». The spec does not model morpheme boundaries, so it cannot apply the block of p. 326: «Any morpheme boundary to the immediate left of the context for schwa-deletion blocks the application of the rule». The shape V C ə C ə C# is covered by HI_SCHWA_MEDIAL_RETAINED_*.",
+      "notes": "Medial schwa deletion, Narasimhan, Sproat & Kiraz 2004, p. 326, schwa-replacement rule 2: a → ∅ / VC(C)? __ [++]? C [++]? V, applied right to left (after Ohala 1983: 139–140, cited only through this paper). «schwa deletion only occurs before a consonant followed by a (non-schwa) vowel»: the next slot is a consonant with no vowel of its own (followed_by_phoneme) and the slot after it is a vowel (followed_by_2). नमकीन is [nəmkiːn] and मज़बूत is [məzbuːt̪]. नमस्ते is [nəməst̪eː]: the consonant after म is स, and स is followed by a consonant, not a vowel. The left context of the rule is covered by HI_SCHWA_KEEP_* (no deletion after a cluster). Ohala 1986, p. 2, says the rule applies to native and non-native words: «the schwa is always deleted in such native words, in the loans it is not deleted in the derived forms by all speakers in all styles of speaking». The spec does not model morpheme boundaries, so it cannot apply the block of p. 326: «Any morpheme boundary to the immediate left of the context for schwa-deletion blocks the application of the rule». The shape V C ə C ə C# is covered by HI_SCHWA_MEDIAL_RETAINED_*. Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV».",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -3945,7 +3945,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4005,7 +4005,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4065,7 +4065,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit dʒɲ.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4125,7 +4125,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4185,7 +4185,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4245,7 +4245,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4305,7 +4305,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4365,7 +4365,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4425,7 +4425,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4485,7 +4485,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit kʃ.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4545,7 +4545,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4605,7 +4605,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4665,7 +4665,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4725,7 +4725,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4785,7 +4785,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4845,7 +4845,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4905,7 +4905,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -4965,7 +4965,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5025,7 +5025,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5085,7 +5085,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5145,7 +5145,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5205,7 +5205,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit t̪ɾ.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5265,7 +5265,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5325,7 +5325,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5385,7 +5385,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5445,7 +5445,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5505,7 +5505,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5565,7 +5565,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5625,7 +5625,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5685,7 +5685,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit ɡj.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5745,7 +5745,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5805,7 +5805,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5865,7 +5865,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5925,7 +5925,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -5985,7 +5985,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6045,7 +6045,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6105,7 +6105,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6165,7 +6165,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6225,7 +6225,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). The unit ɾɪ (the vocalic r letter) is not named as a consonant by either page.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
       "citation_status": "partial"
@@ -6286,7 +6286,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6346,7 +6346,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6406,7 +6406,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)). Ohala's rule (2) has one consonant before the schwa; Narasimhan rule 2 has VC(C), which covers the cluster unit ʃɾ.",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6466,7 +6466,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6526,7 +6526,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
@@ -6586,7 +6586,7 @@
         "ʋ"
       ],
       "followed_by_2": "vowel",
-      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326).",
+      "notes": "Medial schwa deletion; see HI_SCHWA_MEDIAL_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, p. 2, rule (2)).",
       "source_id": "ohala1986",
       "locator": "Ohala 1986, p. 2, rule (2); Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326"
     },
