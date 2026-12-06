@@ -1,4 +1,4 @@
-"""Italian stressed -ìa words and the -oide hiatus.
+"""Italian stressed -ìa words and the -oide diphthong.
 
 Most rows are headwords of DìPIn (Canepari 2026) at the page named; a row with
 the word "entry" in its comment is an example of a suffix entry, and the IFD
@@ -6,7 +6,8 @@ rows (Cosi et al., ISTC-CNR) have no DìPIn headword. Stress, hiatus and vowel
 quality follow the source; the geminates follow the notation of the spec. The
 unmarked ⟨-ia⟩ of ⟨magia, polizia, teoria⟩ is a stressed hiatus there, and the
 glide of ⟨colonia, miseria⟩ stays. DìPIn does not tell a hiatus of ⟨oi⟩ from a
-diphthong, so the hiatus of -oide comes from the IFD syllables.
+diphthong; the ⟨oi⟩ of -oide is a diphthong by the division of De Mauro
+(ti | ròi | de), and tests/test_it_oide_plurals.py pins it.
 """
 import pytest
 
@@ -99,24 +100,24 @@ GLIDE = [
     ("memoria", 648, "meˈmorja"), ("vittoria", 967, "viˈtːorja"),
 ]
 
-# word, DìPIn page, expected form: -oide, with the open stressed vowel
+# word, DìPIn page, expected form: -oide, a diphthong with the open stressed vowel
 OIDE = [
-    ("tabloid", 899, "taˈblɔid"), ("tiroide", 917, "tiˈrɔide"), ("asteroide", 281, "asteˈrɔide"),
-    ("mastoide", 641, "maˈstɔide"), ("alcaloide", 248, "alkaˈlɔide"),
-    ("steroide", 887, "steˈrɔide"), ("tabloide", 899, "taˈblɔide"),
-    ("androide", 260, "anˈdrɔide"), ("romboide", 816, "romˈbɔide"),
-    ("trapezoide", 928, "trapetˈtsɔide"), ("ellissoide", 473, "elːiˈsːɔide"),
-    ("deltoide", 445, "delˈtɔide"), ("schizoide", 842, "skidˈdzɔide"),
-    ("celluloide", 380, "tʃelːuˈlɔide"), ("emorroidi", 475, "emoˈrːɔidi"),
+    ("tabloid", 899, "taˈblɔjd"), ("tiroide", 917, "tiˈrɔjde"), ("asteroide", 281, "asteˈrɔjde"),
+    ("mastoide", 641, "maˈstɔjde"), ("alcaloide", 248, "alkaˈlɔjde"),
+    ("steroide", 887, "steˈrɔjde"), ("tabloide", 899, "taˈblɔjde"),
+    ("androide", 260, "anˈdrɔjde"), ("romboide", 816, "romˈbɔjde"),
+    ("trapezoide", 928, "trapetˈtsɔjde"), ("ellissoide", 473, "elːiˈsːɔjde"),
+    ("deltoide", 445, "delˈtɔjde"), ("schizoide", 842, "skidˈdzɔjde"),
+    ("celluloide", 380, "tʃelːuˈlɔjde"), ("emorroidi", 475, "emoˈrːɔjdi"),
 ]
 
-# IFD syllables: o and i are two nuclei, the stress on the syllable shown
+# the unstressed ⟨oi⟩ is the closing diphthong of B&L p. 138; the IFD splits these words
 OID_IFD = [
-    ("mastoidite", "mastoiˈdite"), ("etmoidite", "etmoiˈdite"),
-    ("sigmoidite", "siɡmoiˈdite"), ("adenoidismo", "adenoiˈdizmo"),
-    ("ipertiroidismo", "ipertiroiˈdizmo"),
-    ("adenoidectomia", "adenoidektoˈmia"), ("tiroidectomia", "tiroidektoˈmia"),
-    ("oroidrografia", "oroidroɡraˈfia"),
+    ("mastoidite", "mastojˈdite"), ("etmoidite", "etmojˈdite"),
+    ("sigmoidite", "siɡmojˈdite"), ("adenoidismo", "adenojˈdizmo"),
+    ("ipertiroidismo", "ipertirojˈdizmo"),
+    ("adenoidectomia", "adenojdektoˈmia"), ("tiroidectomia", "tirojdektoˈmia"),
+    ("oroidrografia", "orojdroɡraˈfia"),
 ]
 
 # the closing diphthong before no ⟨d⟩ stays a glide
@@ -151,7 +152,7 @@ def test_oide(word, page, expected):
 
 
 @pytest.mark.parametrize("word,expected", OID_IFD)
-def test_oid_hiatus_ifd(word, expected):
+def test_oid_unstressed_diphthong(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
 
 
@@ -168,4 +169,4 @@ def test_lect_voiceless_s_rows(lect):
     assert g.transcribe_word("eresia") == "ereˈsia"
     assert g.transcribe_word("ipocrisia") == "ipokriˈsia"
     assert g.transcribe_word("magia") == "maˈdʒia"
-    assert g.transcribe_word("tiroide") == "tiˈrɔide"
+    assert g.transcribe_word("tiroide") == "tiˈrɔjde"
