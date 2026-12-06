@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Umbrian dialect (modern Romance, NOT the ancient Italic language). Central Italian of Umbria. Transitional between Tuscan and Southern varieties. Key features: (1) No gorgia. (2) Some assimilatory processes (ND→nn, MB→mm) shared with Roman.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 71 from [Italian](it-IT.md) `it-IT`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 74 from [Italian](it-IT.md) `it-IT`.
 
 The [spec file](../../orthography2ipa/data/it-IT-x-umbria.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -140,6 +140,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨oi⟩ | [oj] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨pp⟩ | [pː] |  |
+| ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [kw] |  |
 | ⟨r⟩ | [r] |  |
 | ⟨rr⟩ | [rː] |  |
@@ -164,11 +165,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [e] |  |
 | ⟨ì⟩ | [i] |  |
+| ⟨í⟩ | [i] |  |
 | ⟨ò⟩ | [ɔ] |  |
 | ⟨ó⟩ | [o] |  |
 | ⟨ù⟩ | [u] |  |
+| ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
 Whole-word exceptions (81): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲosi], ⟨dialisi⟩ [diˈalisi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], and 51 more in the spec file.
 <!-- atlas:spelling end -->
