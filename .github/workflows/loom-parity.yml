@@ -68,7 +68,7 @@ jobs:
           cmake --build build/loom_host -j"$(nproc)" --target o2i_loom
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.11"
 
