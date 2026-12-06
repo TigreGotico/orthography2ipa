@@ -205,11 +205,11 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3573 | yes |
+| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3575 | yes |
 | `primary_sources` | `ru` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 36 | 0.1867 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1444 | yes |
-| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2377 | yes |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3462 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1441 | yes |
+| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2380 | yes |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3463 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

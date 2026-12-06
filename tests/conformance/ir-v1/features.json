@@ -172,8 +172,8 @@
   0
  ],
  "internal_apostrophe": [
-  "it-IT.jsonl",
-  50
+  "en-GB.jsonl",
+  28
  ],
  "ipa_count": [
   "km.jsonl",
@@ -190,6 +190,10 @@
  "mark_placement": [
   "el.jsonl",
   0
+ ],
+ "marked_nucleus": [
+  "ru.jsonl",
+  5
  ],
  "mutate": [
   "gv.jsonl",

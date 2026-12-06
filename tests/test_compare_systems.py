@@ -3650,6 +3650,24 @@ class TestLexiconKeysCaching:
         # be able to name the exact lexicon version it was filtered against.
         assert second.provenance["version"] == "1.2.3"
 
+    def test_write_goes_through_a_per_process_temp_file(
+            self, monkeypatch, tmp_path):
+        monkeypatch.setattr(cs, "LEXICON_KEY_CACHE_DIR", str(tmp_path))
+        monkeypatch.setattr(cs, "_fixture_keys", lambda lang, cfg: cs.LexiconKeys(
+            frozenset({"casa"}), {"engine": "fake"}), raising=False)
+        sources = []
+        real_replace = os.replace
+        monkeypatch.setattr(cs.os, "replace", lambda src, dst: (
+            sources.append(src), real_replace(src, dst))[1])
+        spec = cs.LexiconTierEngine("espeak", "fake (stock)",
+                                     "_fixture_keys", "_nfc_lower_keyed")
+
+        cs.lexicon_keys_for(spec, "pt-PT", {})
+
+        assert len(sources) == 1
+        assert sources[0].endswith(f".part-{os.getpid()}")
+        assert [p.suffix for p in tmp_path.iterdir()] == [".json"]
+
     def test_absent_source_is_not_cached_as_an_empty_lexicon(
             self, monkeypatch, tmp_path):
         monkeypatch.setattr(cs, "LEXICON_KEY_CACHE_DIR", str(tmp_path))

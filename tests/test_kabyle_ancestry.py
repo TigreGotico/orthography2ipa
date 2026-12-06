@@ -12,15 +12,11 @@ structural STUB specs (no invented phonology).
 from linguatag import catalog_ids
 import pytest
 
+import linguatag
 import orthography2ipa
 from orthography2ipa.registry import ancestry_chain
 from orthography2ipa import phonological_distance
 from orthography2ipa.types import QualityTier, AncestorRole
-from orthography2ipa.distance import (
-    ancestry_similarity,
-    _build_ancestor_graph,
-    _get_ancestry_weights_by_code,
-)
 
 
 @pytest.fixture(scope="module")
@@ -88,16 +84,21 @@ class TestKabAncestry:
 
 class TestAncestryGraph:
     def test_graph_covers_full_chain(self):
-        graph = _build_ancestor_graph("kab")
-        for node in ("kab", "ber-x-kabyle-atlas", "ber", "afa", "ar"):
-            assert node in graph
-        assert ("ber-x-kabyle-atlas", 0.85) in graph["kab"]
-        assert ("ber", 0.9) in graph["ber-x-kabyle-atlas"]
-        assert ("afa", 0.85) in graph["ber"]
-        assert graph["afa"] == []
+        edges = {
+            node: [(a.code, a.weight) for a in orthography2ipa.get(node).get_ancestors()]
+            for node in ("kab", "ber-x-kabyle-atlas", "ber", "afa")
+        }
+        assert ("ber-x-kabyle-atlas", 0.85) in edges["kab"]
+        assert ("ber", 0.9) in edges["ber-x-kabyle-atlas"]
+        assert ("afa", 0.85) in edges["ber"]
+        # afa has no data-bearing ancestor: its only ancestor is a classification clade.
+        assert [c for c, _ in edges["afa"] if not orthography2ipa.get(c).clade] == []
 
     def test_weights_propagate_transitively(self):
-        weights = _get_ancestry_weights_by_code("kab")
+        weights = {
+            node: linguatag.ancestry_similarity("kab", node, temporal_decay=False)
+            for node in ("ber-x-kabyle-atlas", "ber", "afa", "ar")
+        }
         # direct parent
         assert weights["ber-x-kabyle-atlas"] == pytest.approx(0.85)
         # transitive: 0.85 * 0.9
@@ -121,15 +122,15 @@ class TestDistanceMetrics:
         assert isinstance(d.allophone_sim, float)
 
     def test_ancestry_similarity_immediate_parent(self, kab):
-        sim = ancestry_similarity(kab, orthography2ipa.get("ber-x-kabyle-atlas"))
+        sim = linguatag.ancestry_similarity(kab.code, "ber-x-kabyle-atlas", temporal_decay=False)
         assert sim == pytest.approx(0.85)
 
     def test_ancestry_similarity_transitive_grandparent(self, kab):
-        sim = ancestry_similarity(kab, orthography2ipa.get("ber"))
+        sim = linguatag.ancestry_similarity(kab.code, "ber", temporal_decay=False)
         assert sim == pytest.approx(0.765)
 
     def test_ancestry_similarity_adstrate(self, kab):
-        sim = ancestry_similarity(kab, orthography2ipa.get("ar"))
+        sim = linguatag.ancestry_similarity(kab.code, "ar", temporal_decay=False)
         assert sim == pytest.approx(0.12)
 
     def test_unrelated_language_zero_ancestry(self, kab):
@@ -139,10 +140,10 @@ class TestDistanceMetrics:
         Romance/Andalusi-Arabic adstrate that faintly touches the Semitic node
         shared with Kabyle's Arabic adstrate — Finnish's ancestry tree
         (Proto-Uralic, Russian) never intersects Kabyle's."""
-        assert ancestry_similarity(kab, orthography2ipa.get("fi")) == pytest.approx(0.0)
+        assert linguatag.ancestry_similarity(kab.code, "fi", temporal_decay=False) == pytest.approx(0.0)
 
     def test_closer_ancestry_than_unrelated(self, kab):
         """kab is ancestrally closer to Berber than to Basque."""
-        to_ber = ancestry_similarity(kab, orthography2ipa.get("ber"))
-        to_eu = ancestry_similarity(kab, orthography2ipa.get("eu"))
+        to_ber = linguatag.ancestry_similarity(kab.code, "ber", temporal_decay=False)
+        to_eu = linguatag.ancestry_similarity(kab.code, "eu", temporal_decay=False)
         assert to_ber > to_eu

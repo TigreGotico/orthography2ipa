@@ -195,6 +195,23 @@ print([c for c in o2i.available_codes() if c.startswith("pt-PT-x")][:4])
 ['pt-PT-x-acores', 'pt-PT-x-alentejo', 'pt-PT-x-alfena', 'pt-PT-x-algarve']
 ```
 
+## Dialect transforms
+
+`apply_transform(ipa, profile, ortho=None, debias=True, allophone_weights=None)` turns a standard pt-PT IPA string into one dialect profile of Cintra (1971). `profile` is a key of `DIALECT_PROFILES`, such as `"transmontano"` or `"rionorese"`, and an unknown key raises `KeyError`. `ortho` is the source spelling, which settles context-sensitive rules such as the origin of a sibilant and the ⟨ou⟩ diphthong. With `debias=True`, a profile that has `requires_debiasing=True` first runs `debias_lisbon`. Pass `debias=False` for input that is already neutral.
+
+eSpeak-NG and most Portuguese phonemizers target the Lisbon norm. `debias_lisbon(ipa, ortho=None)` corrects these systematic biases before a dialect rule runs:
+
+| Rule | Change |
+| :--- | :--- |
+| DB1 | `ɐj` becomes `ej`, because Lisbon lowers /ej/ |
+| DB2 | `o` becomes `ow` when `ortho` holds ⟨ou⟩, because Lisbon monophthongizes /ow/ |
+| DB3 | Over-reduction of `ɨ` is flagged and not applied, because it is too context-sensitive |
+| DB4, DB5, DB6 | `β ð ɣ` become `b d ɡ`, which normalizes allophonic spirantization |
+| DB6b | `ɫ` becomes `l`, which normalizes coda velarization |
+| DB7 | `ʁ` stays, because the Lisbon uvular is also standard |
+
+`load_clup_profile(region, clup_csv)` reads the CLUP allophone analysis. It matches `region` as a case-insensitive substring and returns `None` when the region is absent. Otherwise it returns weight keys for `allophone_weights`. The flags are 1.0 when the region shows the allophone and 0.0 when it does not: `retroflex_sibilant`, `uvular_trill` (ʀ), `voiceless_uvular` (χ), `retroflex_tap` (ɽ), `retroflex_lateral` (ɭ), `aspiration` and `insular_vowel_shift` (front-rounded or open-back vowels). The ratios are `vowel_reduction_ratio` ([ɨ] over all vowels), `spirantization_rate`, `devoicing_rate` (each over all IPA characters), `retroflex_sibilant_rate` and `aspiration_rate`. When `allophone_weights` is given, the de-biasing of spirants (DB4 to DB6) is skipped if `spirantization_rate` is above 0.02, because that region does spirantize.
+
 ## Check the quality of a spec first
 
 The `quality` tier of a spec and the warning of `transcribe` are two separate things. `StubSpecWarning` and an empty string happen only when the resolved spec has no grapheme table at all. A spec that has the tier `stub` but inherits a table transcribes with no warning.

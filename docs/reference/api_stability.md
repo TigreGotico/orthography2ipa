@@ -72,8 +72,6 @@ Downstream code also imports these public names straight from their submodules. 
 
 `expand_arabic_gemination` is public. Its private name `phonetok._expand_arabic_gemination`, which arbtok imports, is an alias of it until the next stable release.
 
-`assert_syllabifier_conforms` and `assert_rescorer_conforms` in `orthography2ipa.conformance` are deprecated. No downstream repository calls them. They go in the next major release, and until then each call raises a `DeprecationWarning` that names that release. A caller tests a step in its own suite: it compares `G2P(lang)` with `G2P(lang, pipeline=Pipeline(...))`, and for a rescorer it checks the output against `phoneme_inventory(spec)`.
-
 ## Other names in `__all__`
 
 These names are public and importable, but no downstream repository uses them. They can change more freely. Treat a dependency on them from outside this repository as unsupported until a consumer joins the inventory above.
@@ -87,11 +85,10 @@ These names are public and importable, but no downstream repository uses them. T
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
 | `inventory` | `emission_inventory`, `dead_allophone_rules`, `STRESS_MARKS` |
-| `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `ancestry_similarity`, `geographic_distance`, `full_distance`, `pairwise_distances`, `feature_vector`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
-| `script_distance` | Deprecated: use `linguatag.script_distance` and `linguatag.script_distance_by_name`. `ScriptFeatures` and `SCRIPT_REGISTRY` are a data copy of `linguatag.script_features` and go away after the consumers move to linguatag |
+| `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `full_distance`, `pairwise_distances`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
 | `transforms` | `apply_transform`, `debias_lisbon`, `available_profiles`, `DIALECT_PROFILES`, `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `load_clup_profile` |
 | `revision` | `spec_revision`, `lexicon_revision`: the format is covered by the commitment, see below |
-| `sentence`, `features` | `SentenceLattice`, `SentenceRescorer`, `SentenceRescoreContext`, `WordSlot`, `Position`, `WordFeatures`, `GraphemeFeatures`: covered by the commitment, see below |
+| `sentence`, `features` | `SentenceLattice`, `WordSlot`, `Position`, `WordFeatures`, `GraphemeFeatures`: covered by the commitment, see below |
 
 The exception types `UnmappedScriptError`, `UnmappedGraphemeWarning`, `StubSpecWarning` and `EngineSourceUnavailable` live in `orthography2ipa.exceptions` and are not re-exported at the top level. `slot_confidence` and `lattice_confidence` live in `orthography2ipa.phonetok` only.
 
@@ -113,7 +110,7 @@ The code resolves as `G2P` resolves it, so an alias and its canonical code give 
 
 ## Deprecated names
 
-These names served plugin discovery by entry point, or a lexicon for the whole process. A caller passes each step and each lexicon to one engine in a `Pipeline` field, so they go in the next major release. The three language-model functions of `feats` moved to `lm`, and their old names go in the same release. `feature_vector` and `feature_names` are the exception: they stay, and only the layout of their result changes in that release. Until then they keep working, and the commitment covers them. Each one raises a `DeprecationWarning` that names the release that removes it and the name to use. A function warns when a caller calls it, and a constant warns when a caller reads it. A class warns when a caller reads it from `orthography2ipa`, and when a subclass of it is defined.
+These names served plugin discovery by entry point, or a lexicon for the whole process. A caller passes each step and each lexicon to one engine in a `Pipeline` field, so they go in the next major release. Until then they keep working, and the commitment covers them. Each one raises a `DeprecationWarning` that names the release that removes it and the name to use. A function warns when a caller calls it, and a constant warns when a caller reads it. A class warns when a caller reads it from `orthography2ipa`, and when a subclass of it is defined.
 
 | Name | Module | Use in its place | Used by |
 | :--- | :--- | :--- | :--- |
@@ -130,16 +127,11 @@ These names served plugin discovery by entry point, or a lexicon for the whole p
 | `set_lexicon_dir`, `$ORTHOGRAPHY2IPA_LEXICON_DIR` | `lexicon` | `Pipeline(lexicon=load_lexicon(path))` | None |
 | `use_packaged_lexicons` | `lexicon` | `Pipeline(lexicon=packaged_lexicon(code))` | None |
 | `get_lexicon` | `lexicon` | `Pipeline.lexicon` | None |
-| The `lexicon` argument of `phoneme_atoms` and `tokenize` | `inventory` | No argument: the atoms come from the spec alone | None |
 | `G2P(normalizer=...)` | `g2p` | `Pipeline(expand=...)` or `Pipeline(mark=...)` | None |
 | `G2P(rescorer=...)` | `g2p` | `Pipeline(rescore=...)` | None |
-| `G2P(sentence_rescorer=...)` | `g2p` | `Pipeline(sandhi=...)` | None |
 | `G2P(plugins=...)` | `g2p` | The `Pipeline` field of each stage | arbtok (tests) |
-| `feature_vector`, `feature_names` (the 23-feature layout) | `distance` | `phonematcher.vectorize_phones` and `phonematcher.FEATURES` | None |
-| `is_vowel_phone` | `feats` | `phonematcher.is_vowel_phone` | None |
-| `phoneme_embeddings`, `build_ngram_lm`, `perplexity` | `feats` | The same name in `orthography2ipa.lm` | None |
 
-`feature_vector` and `feature_names` stay, and the layout of their result changes in the next major release. Until then they return the 23-feature layout of the vendored `feats` table. Each call raises a `DeprecationWarning` that names the release and names `phonematcher.vectorize_phones` and `phonematcher.FEATURES`, which give the feature layout of [phonematcher](https://github.com/TigreGotico/phonematcher). At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
+At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 
 `SyllabifierPlugin` and `SandhiPlugin` stay, because `Pipeline.syllabifier` and `Pipeline.sandhi` take them. Their `language_codes` property defaults to an empty list, and the engine does not read it.
 
@@ -206,15 +198,14 @@ A caller that assumes `word_candidates` returns only readings that the grapheme 
 
 ### Sentence-context seam
 
-`G2P` and the `orthography2ipa.sentence` module give a cross-word surface. A downstream engine uses it in place of a sentence orchestrator of its own. The seam runs only when a caller calls `sentence_lattice`, or passes the deprecated `sentence_rescorer=`.
+`G2P` and the `orthography2ipa.sentence` module give a cross-word surface. A downstream engine uses it in place of a sentence orchestrator of its own. The seam runs only when a caller calls `sentence_lattice`.
 
 | Name | Meaning |
 | :--- | :--- |
-| `G2P(..., sentence_rescorer=None)` | Deprecated: use `Pipeline(sandhi=...)`. A `SentenceRescorer`, an iterable of them, or `None` (the default). Rescorers run before the declarative `sandhi_rules` of the spec |
 | `G2P.sentence_lattice(text, *, search="greedy", beam_width=8) -> SentenceLattice` | A pure read of the lattice, IPA, and phrase and utterance position of each word, in order |
-| `SentenceLattice`, `WordSlot`, `Position`, `SentenceRescorer`, `SentenceRescoreContext` | The shape a cross-word rule reads and rewrites, re-exported from `orthography2ipa` |
+| `SentenceLattice`, `WordSlot`, `Position` | The shape a cross-word rule reads, re-exported from `orthography2ipa` |
 
-`WordSlot.slots` is the `SegmentSlot` lattice of the word, and `WordSlot.initial_slot` and `final_slot` are its edge candidates. `Position` is an enum with the values `INITIAL`, `MEDIAL`, `FINAL` and `SOLE`. `SentenceRescoreContext.prev_word` and `next_word` give the adjacent words, and `phrase_position` and `utterance_position` give the position. The stability commitment covers these names. The seam adds no `LanguageSpec` field, because a cross-word rule is a plugin object that the caller supplies. [../engine/lattice.md](../engine/lattice.md#the-sentence-context-seam) documents the seam.
+`WordSlot.slots` is the `SegmentSlot` lattice of the word, and `WordSlot.initial_slot` and `final_slot` are its edge candidates. `Position` is an enum with the values `INITIAL`, `MEDIAL`, `FINAL` and `SOLE`. `WordSlot.phrase_position` and `utterance_position` give the position. The stability commitment covers these names. The seam adds no `LanguageSpec` field, because a cross-word rule is a plugin object that the caller supplies. [../engine/lattice.md](../engine/lattice.md#the-sentence-context-seam) documents the seam.
 
 ### Feature export
 

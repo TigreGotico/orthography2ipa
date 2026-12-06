@@ -63,7 +63,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | af | wikipron | 2076 | 0.1653 | - | - | 0.1394 | 0.1373 | 0.4711 | 0.4783 | [0.1575, 0.1738] | 0.4220 | research | crowd-scraped |
 | afb | arabic_tts | 20 | 0.0650‡ | - | - | - | - | - | - | [0.0417, 0.0914] | 0.2500 | research | llm-corrected |
 | afb | gold20_arabic | 20 | 0.0538‡ | - | - | - | - | - | - | [0.0334, 0.0761] | 0.2500 | research | llm-corrected |
-| afb | wikipron | 614 | 0.3786 | - | - | 0.3336 | 0.3195 | 0.0879 | 0.0928 | [0.3641, 0.3936] | 0.0521 | research | crowd-scraped |
+| afb | wikipron | 614 | 0.3782 | - | - | 0.3336 | 0.3197 | 0.0879 | 0.0928 | [0.3637, 0.3933] | 0.0521 | research | crowd-scraped |
 | afb-AE | arabic_tts | 20 | 0.0765‡ | - | - | - | - | - | - | [0.0567, 0.0969] | 0.1000 | research | llm-corrected |
 | afb-AE | gold20_arabic | 20 | 0.0765‡ | - | - | - | - | - | - | [0.0577, 0.0974] | 0.1000 | research | llm-corrected |
 | afb-BH | arabic_tts | 20 | 0.1147‡ | - | - | - | - | - | - | [0.0852, 0.1442] | 0.0500 | research | llm-corrected |
@@ -154,8 +154,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | arz-EG | gold20_arabic | 20 | 0.1015‡ | - | - | - | - | - | - | [0.0822, 0.1229] | 0.0000 | research | llm-corrected |
 | arz-EG | primary_sources | 18† | 0.2267‡ | - | - | 0.1782 | 0.1782 | 0.3333 | 0.3333 | n too small | 0.1111 | research | expert-human |
 | arz-EG | wikipron | 590 | 0.3249 | - | - | 0.2932 | 0.2862 | 0.1559 | 0.1576 | [0.3095, 0.3410] | 0.1153 | research | crowd-scraped |
-| as | vox_communis | 5328 | 0.2451‡ | - | - | 0.2447 | 0.2447 | 0.2992 | 0.2992 | [0.2383, 0.2515] | 0.2988 | production | epitran-derived |
-| as | wikipron | 2981 | 0.0915 | - | - | 0.0859 | 0.0858 | 0.6458 | 0.6461 | [0.0865, 0.0967] | 0.6327 | production | crowd-scraped |
+| as | vox_communis | 5328 | 0.2451‡ | - | - | 0.2447 | 0.2447 | 0.2992 | 0.2992 | [0.2383, 0.2515] | 0.2988 | research | epitran-derived |
+| as | wikipron | 2981 | 0.0915 | - | - | 0.0859 | 0.0858 | 0.6458 | 0.6461 | [0.0865, 0.0967] | 0.6327 | research | crowd-scraped |
 | ast | spain_romance_tts | 20 | 0.0334‡ | - | - | - | - | - | - | [0.0199, 0.0473] | 0.4000 | research | llm-corrected |
 | ast | wikipron | 4169 | 0.0696 | - | - | 0.0696 | 0.0696 | 0.6004 | 0.6004 | [0.0667, 0.0725] | 0.6004 | research | crowd-scraped |
 | ast-ES-x-leon | spain_romance_tts | 20 | 0.0503‡ | - | - | - | - | - | - | [0.0338, 0.0671] | 0.2000 | research | llm-corrected |
@@ -255,10 +255,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | en-US | ipadict | 125925 | 0.2902 | 0.6174 | - | 0.2287 | 0.2052 | 0.2553 | 0.2853 | [0.2890, 0.2914] | 0.1879 | research | lexicon-derived |
 | enf | northeuralex | 838 | 0.0892 | - | - | 0.0888 | 0.0888 | 0.5346 | 0.5346 | [0.0819, 0.0968] | 0.5346 | research | lexicon-derived |
 | enm | wikipron | 6466 | 0.2620 | - | 0.2163† (vowel length mark ː) | 0.2270 | 0.1924 | 0.1681 | 0.2505 | [0.2582, 0.2660] | 0.1174 | research | crowd-scraped |
-| eo | ipadict | 23245 | 0.0120 | - | - | 0.0120 | 0.0120 | 0.9039 | 0.9039 | [0.0115, 0.0125] | 0.9039 | production | machine-generated |
-| eo | wikipron | 41245 | 0.0328 | - | - | 0.0328 | 0.0328 | 0.7491 | 0.7491 | [0.0322, 0.0334] | 0.7491 | production | crowd-scraped |
-| es | vox_communis | 48067 | 0.0612‡ | - | - | 0.0596 | 0.0596 | 0.6576 | 0.6578 | [0.0603, 0.0621] | 0.6492 | production | epitran-derived |
-| es | wikipron | 132189 | 0.0802 | - | - | 0.0800 | 0.0800 | 0.4513 | 0.4514 | [0.0797, 0.0807] | 0.4511 | production | crowd-scraped |
+| eo | ipadict | 23245 | 0.0120 | - | - | 0.0120 | 0.0120 | 0.9039 | 0.9039 | [0.0115, 0.0125] | 0.9039 | research | machine-generated |
+| eo | wikipron | 41245 | 0.0328 | - | - | 0.0328 | 0.0328 | 0.7491 | 0.7491 | [0.0322, 0.0334] | 0.7491 | research | crowd-scraped |
+| es | vox_communis | 48067 | 0.0612‡ | - | - | 0.0596 | 0.0596 | 0.6576 | 0.6578 | [0.0603, 0.0621] | 0.6492 | research | epitran-derived |
+| es | wikipron | 132189 | 0.0802 | - | - | 0.0800 | 0.0800 | 0.4513 | 0.4514 | [0.0797, 0.0807] | 0.4511 | research | crowd-scraped |
 | es-419 | spain_romance_tts | 20 | 0.0013‡ | - | - | - | - | - | - | [0.0000, 0.0038] | 0.9500 | skeleton | llm-corrected |
 | es-419 | wikipron | 131506 | 0.0779 | - | - | 0.0778 | 0.0777 | 0.4616 | 0.4618 | [0.0775, 0.0784] | 0.4614 | skeleton | crowd-scraped |
 | es-AR | primary_sources | 29 | 0.0069 | 0.9655 | - | 0.0069 | 0.0069 | 0.9655 | 0.9655 | [0.0000, 0.0207] | 0.9655 | research | expert-human |
@@ -287,10 +287,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | es-EC | spain_romance_tts | 20 | 0.0438‡ | - | - | - | - | - | - | [0.0298, 0.0581] | 0.2000 | skeleton | llm-corrected |
 | es-EC-x-andino | spain_romance_tts | 20 | 0.0343‡ | - | - | - | - | - | - | [0.0225, 0.0471] | 0.2500 | stub | llm-corrected |
 | es-EC-x-costa | spain_romance_tts | 20 | 0.0201‡ | - | - | - | - | - | - | [0.0107, 0.0306] | 0.5000 | stub | llm-corrected |
-| es-ES | ipa_childes | 13155 | 0.0871‡ | - | - | 0.0814 | 0.0793 | 0.5844 | 0.5926 | [0.0851, 0.0891] | 0.5660 | production | epitran-derived |
-| es-ES | ipadict | 595896 | 0.0092 | 0.9969 | - | 0.0081 | 0.0081 | 0.9211 | 0.9211 | [0.0091, 0.0093] | 0.9085 | production | machine-generated |
-| es-ES | primary_sources | 41 | 0.0232 | 1.0000 | - | 0.0232 | 0.0232 | 0.9024 | 0.9024 | [0.0041, 0.0496] | 0.9024 | production | expert-human |
-| es-ES | spain_romance_tts | 20 | 0.0029‡ | - | - | - | - | - | - | [0.0000, 0.0073] | 0.9000 | production | llm-corrected |
+| es-ES | ipa_childes | 13155 | 0.0871‡ | - | - | 0.0814 | 0.0793 | 0.5844 | 0.5926 | [0.0851, 0.0891] | 0.5660 | research | epitran-derived |
+| es-ES | ipadict | 595896 | 0.0092 | 0.9969 | - | 0.0081 | 0.0081 | 0.9211 | 0.9211 | [0.0091, 0.0093] | 0.9085 | research | machine-generated |
+| es-ES | primary_sources | 41 | 0.0232 | 1.0000 | - | 0.0232 | 0.0232 | 0.9024 | 0.9024 | [0.0041, 0.0496] | 0.9024 | research | expert-human |
+| es-ES | spain_romance_tts | 20 | 0.0029‡ | - | - | - | - | - | - | [0.0000, 0.0073] | 0.9000 | research | llm-corrected |
 | es-ES-x-andalusi-e | spain_romance_tts | 20 | 0.0991‡ | - | - | - | - | - | - | [0.0704, 0.1320] | 0.1500 | research | llm-corrected |
 | es-ES-x-andalusi-w | spain_romance_tts | 20 | 0.0504‡ | - | - | - | - | - | - | [0.0368, 0.0647] | 0.1500 | research | llm-corrected |
 | es-ES-x-canarias | spain_romance_tts | 20 | 0.0000‡ | - | - | - | - | - | - | [0.0000, 0.0000] | 1.0000 | research | llm-corrected |
@@ -325,11 +325,11 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | et | vox_communis | 35140 | 0.2121‡ | - | - | 0.1593 | 0.1491 | 0.1869 | 0.2026 | [0.2103, 0.2139] | 0.1141 | research | epitran-derived |
 | et | wikipron | 2763 | 0.1587 | - | - | 0.1177 | 0.1144 | 0.3815 | 0.3815 | [0.1528, 0.1653] | 0.3815 | research | crowd-scraped |
 | ett | wikipron | 207 | 0.1444 | - | - | 0.1444 | 0.1444 | 0.5217 | 0.5217 | [0.1207, 0.1707] | 0.5217 | research | crowd-scraped |
-| eu | hitz_basque_ipa | 3113 | 0.0984 | 0.8677 | - | 0.0981 | 0.0981 | 0.4616 | 0.4616 | [0.0944, 0.1022] | 0.4600 | production | machine-generated |
-| eu | ipa_childes | 3969 | 0.0821‡ | - | - | 0.0820 | 0.0820 | 0.6130 | 0.6130 | [0.0783, 0.0860] | 0.6127 | production | espeak-derived |
-| eu | spain_romance_tts | 26 | 0.0436‡ | - | - | - | - | - | - | [0.0238, 0.0652] | 0.5000 | production | llm-corrected |
-| eu | vox_communis | 63415 | 0.0429‡ | - | - | 0.0395 | 0.0395 | 0.6841 | 0.6841 | [0.0423, 0.0434] | 0.6617 | production | epitran-derived |
-| eu | wikipron | 12008 | 0.0546 | - | - | 0.0545 | 0.0545 | 0.6084 | 0.6084 | [0.0531, 0.0562] | 0.6081 | production | crowd-scraped |
+| eu | hitz_basque_ipa | 3113 | 0.0984 | 0.8677 | - | 0.0981 | 0.0981 | 0.4616 | 0.4616 | [0.0944, 0.1022] | 0.4600 | research | machine-generated |
+| eu | ipa_childes | 3969 | 0.0821‡ | - | - | 0.0820 | 0.0820 | 0.6130 | 0.6130 | [0.0783, 0.0860] | 0.6127 | research | espeak-derived |
+| eu | spain_romance_tts | 26 | 0.0436‡ | - | - | - | - | - | - | [0.0238, 0.0652] | 0.5000 | research | llm-corrected |
+| eu | vox_communis | 63415 | 0.0429‡ | - | - | 0.0395 | 0.0395 | 0.6841 | 0.6841 | [0.0423, 0.0434] | 0.6617 | research | epitran-derived |
+| eu | wikipron | 12008 | 0.0546 | - | - | 0.0545 | 0.0545 | 0.6084 | 0.6084 | [0.0531, 0.0562] | 0.6081 | research | crowd-scraped |
 | eu-biscayan | spain_romance_tts | 20 | 0.0935‡ | - | - | - | - | - | - | [0.0641, 0.1247] | 0.1000 | research | llm-corrected |
 | eu-x-gipuzkoa | spain_romance_tts | 20 | 0.0250‡ | - | - | - | - | - | - | [0.0129, 0.0385] | 0.5500 | research | llm-corrected |
 | eu-x-lapurdi | spain_romance_tts | 20 | 0.0654‡ | - | - | - | - | - | - | [0.0447, 0.0860] | 0.1500 | research | llm-corrected |
@@ -348,10 +348,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | fa-x-enp | wikipron | 9279 | 0.2381 | - | - | 0.2121 | 0.2064 | 0.1230 | 0.1258 | [0.2353, 0.2410] | 0.1024 | research | crowd-scraped |
 | fax | spain_romance_tts | 20 | 0.0358‡ | - | - | - | - | - | - | [0.0168, 0.0572] | 0.5000 | research | llm-corrected |
 | fax | wikipron | 655 | 0.0932 | - | - | 0.0573 | 0.0565 | 0.7023 | 0.7053 | [0.0835, 0.1027] | 0.5435 | research | crowd-scraped |
-| fi | ipadict | 92836 | 0.0609 | 1.0000 | - | 0.0609 | 0.0609 | 0.5012 | 0.5012 | [0.0604, 0.0614] | 0.5012 | production | machine-generated |
-| fi | vox_communis | 13324 | 0.0037‡ | - | - | 0.0037 | 0.0037 | 0.9678 | 0.9678 | [0.0033, 0.0041] | 0.9678 | production | epitran-derived |
-| fi | wikipron | 168808 | 0.0184 | - | - | 0.0184 | 0.0184 | 0.8173 | 0.8173 | [0.0182, 0.0186] | 0.8171 | production | crowd-scraped |
-| fo | wikipron | 2957 | 0.1674 | - | - | 0.1504 | 0.1474 | 0.4156 | 0.4231 | [0.1618, 0.1735] | 0.3842 | production | crowd-scraped |
+| fi | ipadict | 92836 | 0.0609 | 1.0000 | - | 0.0609 | 0.0609 | 0.5012 | 0.5012 | [0.0604, 0.0614] | 0.5012 | research | machine-generated |
+| fi | vox_communis | 13324 | 0.0037‡ | - | - | 0.0037 | 0.0037 | 0.9678 | 0.9678 | [0.0033, 0.0041] | 0.9678 | research | epitran-derived |
+| fi | wikipron | 168808 | 0.0184 | - | - | 0.0184 | 0.0184 | 0.8173 | 0.8173 | [0.0182, 0.0186] | 0.8171 | research | crowd-scraped |
+| fo | wikipron | 2957 | 0.1674 | - | - | 0.1504 | 0.1474 | 0.4156 | 0.4231 | [0.1618, 0.1735] | 0.3842 | research | crowd-scraped |
 | fpe | wikipron | 261 | 0.0301 | - | - | 0.0301 | 0.0301 | 0.8544 | 0.8544 | [0.0212, 0.0385] | 0.8544 | research | crowd-scraped |
 | fr | wikipron | 85500 | 0.0507 | - | - | 0.0402 | 0.0380 | 0.7807 | 0.7874 | [0.0500, 0.0514] | 0.7562 | research | crowd-scraped |
 | fr-FR | ipa_childes | 9446 | 0.0775‡ | - | - | 0.0533 | 0.0499 | 0.8083 | 0.8214 | [0.0744, 0.0811] | 0.7313 | research | espeak-derived |
@@ -417,9 +417,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | ipa_childes | 4106 | 0.3397‡ | - | - | 0.2966 | 0.2907 | 0.1320 | 0.1386 | [0.3328, 0.3459] | 0.1120 | research | espeak-derived |
 | is | ipadict | 60642 | 0.2354 | - | - | 0.2032 | 0.2003 | 0.1551 | 0.1580 | [0.2341, 0.2366] | 0.1117 | research | lexicon-derived |
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2018, 0.2075] | 0.2023 | research | crowd-scraped |
-| it | vox_communis | 48570 | 0.1027‡ | - | - | 0.0761 | 0.0697 | 0.7940 | 0.8396 | [0.0996, 0.1054] | 0.6390 | research | epitran-derived |
-| it | wikipron | 82276 | 0.0435 | - | - | 0.0203 | 0.0125 | 0.8436 | 0.9092 | [0.0429, 0.0440] | 0.6991 | research | crowd-scraped |
-| it-IT | ipa_childes | 4583 | 0.2339‡ | - | - | 0.2054 | 0.2010 | 0.2634 | 0.2780 | [0.2288, 0.2390] | 0.1940 | research | espeak-derived |
+| it | vox_communis | 48570 | 0.0946‡ | - | - | 0.0736 | 0.0684 | 0.8141 | 0.8502 | [0.0915, 0.0974] | 0.6956 | research | epitran-derived |
+| it | wikipron | 82278 | 0.0347 | - | - | 0.0179 | 0.0117 | 0.8640 | 0.9152 | [0.0341, 0.0352] | 0.7616 | research | crowd-scraped |
+| it-IT | ipa_childes | 4583 | 0.2284‡ | - | - | 0.2031 | 0.1992 | 0.2684 | 0.2817 | [0.2233, 0.2335] | 0.2088 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0441, 0.0635] | 0.7894 | research | lexicon-derived |
 | izh | wikipron | 7886 | 0.0092 | - | - | 0.0092 | 0.0092 | 0.9369 | 0.9369 | [0.0083, 0.0103] | 0.9369 | research | crowd-scraped |
 | ja | ipadict | 115500 | 0.3276 | - | - | 0.3276 | 0.3276 | 0.2845 | 0.2845 | [0.3259, 0.3294] | 0.2845 | research | lexicon-derived |
@@ -607,54 +607,54 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-MO | portuguese_tts | 20 | 0.1146‡ | - | - | - | - | - | - | [0.0873, 0.1407] | 0.1000 | skeleton | llm-corrected |
 | pt-MZ | portal_lupo | 53143 | 0.1662‡ | 0.9981 | - | 0.1427 | 0.1272 | 0.3292 | 0.3833 | [0.1650, 0.1675] | 0.2625 | research | lupo-derived |
 | pt-MZ | portuguese_tts | 20 | 0.2095‡ | - | - | - | - | - | - | [0.1890, 0.2318] | 0.0000 | research | llm-corrected |
-| pt-PT | ep_dialects | 30 | 0.0645 | - | - | - | - | - | - | [0.0454, 0.0840] | 0.3000 | research | expert-human |
-| pt-PT | ipa_childes | 3846 | 0.2284‡ | - | - | 0.1758 | 0.1652 | 0.3770 | 0.4004 | [0.2212, 0.2355] | 0.2793 | research | espeak-derived |
+| pt-PT | ep_dialects | 30 | 0.0661 | - | - | - | - | - | - | [0.0470, 0.0864] | 0.3000 | research | expert-human |
+| pt-PT | ipa_childes | 3846 | 0.2299‡ | - | - | 0.1773 | 0.1667 | 0.3734 | 0.3965 | [0.2229, 0.2370] | 0.2769 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0264‡ | - | - | - | - | - | - | [0.0129, 0.0423] | 0.5500 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1829 | 0.9907 | - | 0.1741 | 0.1716 | 0.2207 | 0.2246 | [0.1821, 0.1838] | 0.2040 | research | lexicon-derived |
-| pt-PT | portuguese_unified_corrected | 105534 | 0.1828‡ | 0.9913 | - | 0.1740 | 0.1716 | 0.2208 | 0.2247 | [0.1820, 0.1838] | 0.2040 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0543 | - | - | 0.0455 | 0.0429 | 0.7109 | 0.7237 | [0.0535, 0.0551] | 0.6752 | research | crowd-scraped |
-| pt-PT-x-acores | clup_dialect | 2† | 0.3071‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-acores | ep_dialects | 29 | 0.1021 | - | - | - | - | - | - | [0.0759, 0.1301] | 0.1379 | research | expert-human |
-| pt-PT-x-acores | portuguese_tts | 20 | 0.1077‡ | - | - | - | - | - | - | [0.0824, 0.1344] | 0.0000 | research | llm-corrected |
-| pt-PT-x-alentejo | clup_dialect | 1† | 0.2494‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT | portuguese_unified | 105553 | 0.1792 | 0.9907 | - | 0.1704 | 0.1679 | 0.2300 | 0.2340 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
+| pt-PT | portuguese_unified_corrected | 105534 | 0.1791‡ | 0.9914 | - | 0.1703 | 0.1678 | 0.2301 | 0.2341 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
+| pt-PT | wikipron | 56979 | 0.0506 | - | - | 0.0418 | 0.0392 | 0.7332 | 0.7463 | [0.0499, 0.0515] | 0.6965 | research | crowd-scraped |
+| pt-PT-x-acores | clup_dialect | 2† | 0.3051‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-acores | ep_dialects | 29 | 0.1047 | - | - | - | - | - | - | [0.0767, 0.1338] | 0.1379 | research | expert-human |
+| pt-PT-x-acores | portuguese_tts | 20 | 0.1097‡ | - | - | - | - | - | - | [0.0834, 0.1381] | 0.0000 | research | llm-corrected |
+| pt-PT-x-alentejo | clup_dialect | 1† | 0.2469‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-alentejo | ep_dialects | 30 | 0.2190 | - | - | - | - | - | - | [0.1626, 0.2805] | 0.0333 | research | expert-human |
 | pt-PT-x-alentejo | portuguese_tts | 20 | 0.1220‡ | - | - | - | - | - | - | [0.0886, 0.1570] | 0.1000 | research | llm-corrected |
 | pt-PT-x-alentejo | primary_sources | 5† | 0.3000‡ | - | - | 0.2333 | 0.2333 | 0.2000 | 0.2000 | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-alfena | clup_dialect | 1† | 0.3042‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-alfena | portuguese_tts | 20 | 0.0519‡ | - | - | - | - | - | - | [0.0339, 0.0704] | 0.2500 | research | llm-corrected |
-| pt-PT-x-algarve | clup_dialect | 3† | 0.3175‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-algarve | ep_dialects | 30 | 0.0947 | - | - | - | - | - | - | [0.0668, 0.1240] | 0.2667 | research | expert-human |
+| pt-PT-x-alfena | clup_dialect | 1† | 0.3063‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-alfena | portuguese_tts | 20 | 0.0552‡ | - | - | - | - | - | - | [0.0374, 0.0738] | 0.2000 | research | llm-corrected |
+| pt-PT-x-algarve | clup_dialect | 3† | 0.3167‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-algarve | ep_dialects | 30 | 0.0965 | - | - | - | - | - | - | [0.0687, 0.1245] | 0.2333 | research | expert-human |
 | pt-PT-x-algarve | portuguese_tts | 20 | 0.0804‡ | - | - | - | - | - | - | [0.0609, 0.1015] | 0.0000 | research | llm-corrected |
-| pt-PT-x-aveiro | clup_dialect | 6† | 0.2725‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-aveiro | clup_dialect | 6† | 0.2723‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-aveiro | portuguese_tts | 20 | 0.0498‡ | - | - | - | - | - | - | [0.0318, 0.0694] | 0.3000 | research | llm-corrected |
-| pt-PT-x-beira | clup_dialect | 8† | 0.2972‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-beira | portuguese_tts | 20 | 0.0659‡ | - | - | - | - | - | - | [0.0473, 0.0881] | 0.1000 | research | llm-corrected |
-| pt-PT-x-beira | primary_sources | 8† | 0.4327‡ | - | - | 0.4327 | 0.4327 | 0.1250 | 0.1250 | n too small | 0.1250 | research | expert-human |
-| pt-PT-x-braga | portuguese_tts | 20 | 0.0562‡ | - | - | - | - | - | - | [0.0412, 0.0708] | 0.0500 | research | llm-corrected |
-| pt-PT-x-coimbra | portuguese_tts | 20 | 0.0541‡ | - | - | - | - | - | - | [0.0351, 0.0728] | 0.3000 | research | llm-corrected |
-| pt-PT-x-lisbon | clup_dialect | 5† | 0.2678‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-beira | clup_dialect | 8† | 0.2970‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-beira | portuguese_tts | 20 | 0.0676‡ | - | - | - | - | - | - | [0.0480, 0.0892] | 0.1000 | research | llm-corrected |
+| pt-PT-x-beira | primary_sources | 8† | 0.4149‡ | - | - | 0.4149 | 0.4149 | 0.1250 | 0.1250 | n too small | 0.1250 | research | expert-human |
+| pt-PT-x-braga | portuguese_tts | 20 | 0.0549‡ | - | - | - | - | - | - | [0.0395, 0.0702] | 0.1000 | research | llm-corrected |
+| pt-PT-x-coimbra | portuguese_tts | 20 | 0.0560‡ | - | - | - | - | - | - | [0.0370, 0.0752] | 0.3000 | research | llm-corrected |
+| pt-PT-x-lisbon | clup_dialect | 5† | 0.2681‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-lisbon | ep_dialects | 45 | 0.0560 | - | - | - | - | - | - | [0.0404, 0.0727] | 0.3333 | research | expert-human |
-| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0678‡ | 0.9985 | - | 0.0592 | 0.0569 | 0.5900 | 0.5981 | [0.0671, 0.0686] | 0.5477 | research | lupo-derived |
-| pt-PT-x-lisbon | portuguese_tts | 20 | 0.0238‡ | - | - | - | - | - | - | [0.0080, 0.0439] | 0.6500 | research | llm-corrected |
+| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0638‡ | 0.9985 | - | 0.0551 | 0.0529 | 0.6159 | 0.6241 | [0.0630, 0.0645] | 0.5722 | research | lupo-derived |
+| pt-PT-x-lisbon | portuguese_tts | 20 | 0.0273‡ | - | - | - | - | - | - | [0.0085, 0.0494] | 0.6500 | research | llm-corrected |
 | pt-PT-x-lisbon | primary_sources | 33 | 0.0288 | 1.0000 | - | 0.0288 | 0.0288 | 0.8788 | 0.8788 | [0.0061, 0.0591] | 0.8788 | research | expert-human |
 | pt-PT-x-madeira | clup_dialect | 4† | 0.2994‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-madeira | ep_dialects | 30 | 0.0683 | - | - | - | - | - | - | [0.0426, 0.0992] | 0.4000 | research | expert-human |
 | pt-PT-x-madeira | portuguese_tts | 20 | 0.0643‡ | - | - | - | - | - | - | [0.0420, 0.0864] | 0.2500 | research | llm-corrected |
 | pt-PT-x-medieval | portuguese_tts | 20 | 0.2720‡ | - | - | - | - | - | - | [0.2411, 0.3018] | 0.0000 | research | llm-corrected |
-| pt-PT-x-minho | clup_dialect | 9† | 0.2818‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-minho | portuguese_tts | 20 | 0.0544‡ | - | - | - | - | - | - | [0.0353, 0.0761] | 0.3000 | research | llm-corrected |
-| pt-PT-x-porto | clup_dialect | 17† | 0.3931‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-minho | clup_dialect | 9† | 0.2816‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-minho | portuguese_tts | 20 | 0.0560‡ | - | - | - | - | - | - | [0.0358, 0.0790] | 0.3000 | research | llm-corrected |
+| pt-PT-x-porto | clup_dialect | 17† | 0.3928‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-porto | ep_dialects | 40 | 0.1500 | - | - | - | - | - | - | [0.1236, 0.1764] | 0.0750 | research | expert-human |
-| pt-PT-x-porto | portuguese_tts | 20 | 0.0491‡ | - | - | - | - | - | - | [0.0309, 0.0696] | 0.3000 | research | llm-corrected |
+| pt-PT-x-porto | portuguese_tts | 20 | 0.0465‡ | - | - | - | - | - | - | [0.0296, 0.0646] | 0.3000 | research | llm-corrected |
 | pt-PT-x-porto | primary_sources | 5† | 0.1000‡ | - | - | 0.0667 | 0.0667 | 0.8000 | 0.8000 | n too small | 0.6000 | research | expert-human |
-| pt-PT-x-sao-miguel | portuguese_tts | 20 | 0.0427‡ | - | - | - | - | - | - | [0.0227, 0.0627] | 0.4000 | research | llm-corrected |
+| pt-PT-x-sao-miguel | portuguese_tts | 20 | 0.0406‡ | - | - | - | - | - | - | [0.0224, 0.0593] | 0.4000 | research | llm-corrected |
 | pt-PT-x-sao-miguel | primary_sources | 12† | 0.3917‡ | - | - | 0.3917 | 0.3917 | 0.0833 | 0.0833 | n too small | 0.0833 | research | expert-human |
-| pt-PT-x-terceira | portuguese_tts | 20 | 0.0708‡ | - | - | - | - | - | - | [0.0429, 0.0995] | 0.3500 | research | llm-corrected |
+| pt-PT-x-terceira | portuguese_tts | 20 | 0.0689‡ | - | - | - | - | - | - | [0.0425, 0.0961] | 0.3500 | research | llm-corrected |
 | pt-PT-x-terceira | primary_sources | 10† | 0.2179‡ | - | - | 0.1369 | 0.1369 | 0.4000 | 0.4000 | n too small | 0.3000 | research | expert-human |
 | pt-PT-x-tras-os-montes | clup_dialect | 6† | 0.2961‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-tras-os-montes | portuguese_tts | 20 | 0.0802‡ | - | - | - | - | - | - | [0.0517, 0.1134] | 0.1500 | research | llm-corrected |
-| pt-PT-x-viana | clup_dialect | 4† | 0.3257‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-viana | portuguese_tts | 20 | 0.0716‡ | - | - | - | - | - | - | [0.0458, 0.1011] | 0.2000 | research | llm-corrected |
+| pt-PT-x-tras-os-montes | portuguese_tts | 20 | 0.0785‡ | - | - | - | - | - | - | [0.0510, 0.1117] | 0.1500 | research | llm-corrected |
+| pt-PT-x-viana | clup_dialect | 4† | 0.3248‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-viana | portuguese_tts | 20 | 0.0681‡ | - | - | - | - | - | - | [0.0424, 0.0978] | 0.2000 | research | llm-corrected |
 | pt-ST | portuguese_tts | 20 | 0.2796‡ | - | - | - | - | - | - | [0.2455, 0.3126] | 0.0000 | research | llm-corrected |
 | pt-TL | portal_lupo | 53142 | 0.3620‡ | 0.9947 | - | 0.3371 | 0.3192 | 0.0190 | 0.0239 | [0.3608, 0.3631] | 0.0152 | research | lupo-derived |
 | pt-TL | portuguese_tts | 20 | 0.1651‡ | - | - | - | - | - | - | [0.1377, 0.1948] | 0.0000 | research | llm-corrected |
@@ -667,11 +667,11 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ro-RO | ipa_childes | 2311 | 0.2644‡ | - | - | 0.2617 | 0.2616 | 0.1939 | 0.1943 | [0.2568, 0.2729] | 0.1900 | production | espeak-derived |
 | ro-RO | ipadict | 72375 | 0.0359 | - | - | 0.0354 | 0.0352 | 0.7367 | 0.7376 | [0.0354, 0.0364] | 0.7344 | production | lexicon-derived |
 | roa-x-galaico-pt | portuguese_tts | 20 | 0.1283‡ | - | - | - | - | - | - | [0.0894, 0.1679] | 0.0500 | research | llm-corrected |
-| ru | alphacep_ru_book | 6175 | 0.2377 | 0.4936 | - | 0.1237 | 0.0835 | 0.3156 | 0.5019 | [0.2349, 0.2403] | 0.0649 | research | machine-generated |
-| ru | coruss_ru | 9527 | 0.3573 | 0.5180 | - | 0.2797 | 0.2653 | 0.1477 | 0.1684 | [0.3531, 0.3615] | 0.0640 | research | expert-human |
+| ru | alphacep_ru_book | 6175 | 0.2380 | 0.4936 | - | 0.1239 | 0.0835 | 0.3151 | 0.5014 | [0.2351, 0.2406] | 0.0640 | research | machine-generated |
+| ru | coruss_ru | 9527 | 0.3575 | 0.5183 | - | 0.2797 | 0.2653 | 0.1477 | 0.1684 | [0.3532, 0.3616] | 0.0638 | research | expert-human |
 | ru | primary_sources | 36 | 0.1867 | - | - | 0.1267 | 0.1267 | 0.5833 | 0.5833 | [0.1297, 0.2475] | 0.3611 | research | expert-human |
-| ru | vox_communis | 50517 | 0.3462‡ | - | - | 0.2412 | 0.1989 | 0.1251 | 0.2154 | [0.3449, 0.3474] | 0.0235 | research | epitran-derived |
-| ru | wikipron | 403870 | 0.1444 | - | - | 0.1083 | 0.1041 | 0.3692 | 0.3709 | [0.1440, 0.1448] | 0.3366 | research | crowd-scraped |
+| ru | vox_communis | 50517 | 0.3463‡ | - | - | 0.2412 | 0.1989 | 0.1251 | 0.2154 | [0.3450, 0.3475] | 0.0235 | research | epitran-derived |
+| ru | wikipron | 403870 | 0.1441 | - | - | 0.1080 | 0.1038 | 0.3693 | 0.3711 | [0.1437, 0.1445] | 0.3367 | research | crowd-scraped |
 | rw | vox_communis | 381086 | 0.1388‡ | - | - | 0.1388 | 0.1388 | 0.3128 | 0.3128 | [0.1383, 0.1393] | 0.3128 | research | epitran-derived |
 | sa | wikipron | 9796 | 0.0161 | - | - | 0.0161 | 0.0161 | 0.9219 | 0.9219 | [0.0148, 0.0174] | 0.9219 | research | crowd-scraped |
 | sah | vox_communis | 11989 | 0.0862‡ | - | - | 0.0862 | 0.0862 | 0.6330 | 0.6330 | [0.0834, 0.0890] | 0.6330 | research | epitran-derived |

@@ -1,25 +1,13 @@
 """Pydantic v2 validation models for orthography2ipa language specs.
 
-These models mirror the JSON spec schema documented in ``data/SCHEMA.md`` and
-the runtime dataclasses in :mod:`orthography2ipa.types`. They exist purely as a
-validation layer: the runtime loader (:mod:`orthography2ipa.json_loader`) still
-parses specs into the frozen dataclasses. The models here let tests and the
-``orthography2ipa validate`` CLI assert that every ``data/*.json`` file is
-structurally sound and free of unknown keys.
+The models mirror ``data/SCHEMA.md`` and :mod:`orthography2ipa.types`. They only
+validate: the runtime loader parses specs into the frozen dataclasses, and the
+``orthography2ipa validate`` CLI uses these models. Every model sets
+``extra='forbid'``, so an unknown key is reported.
 
-Validation is strict: every model sets ``extra='forbid'`` so unknown keys are
-reported rather than silently ignored. Field validators enforce the constraints
-the schema implies (non-empty codes/identifiers, ancestor weights in ``[0, 1]``,
-plausible publication years).
-
-Notes on intentional permissiveness:
-
-- Grapheme and allophone IPA candidate lists may contain the empty string ``""``.
-  An empty candidate is a meaningful value: a silent grapheme (silent ⟨h⟩,
-  French word-final liaison consonants, the Indic virama deleting an inherent
-  vowel). It is therefore allowed.
-- A grapheme/allophone value of ``None`` is a deletion marker used during
-  ``*_base`` inheritance and is allowed.
+An empty IPA candidate ``""`` is allowed: it is a silent grapheme (silent ⟨h⟩, a
+French liaison consonant, a virama that deletes an inherent vowel). A value of
+``None`` is a deletion marker for ``*_base`` inheritance and is allowed.
 """
 from __future__ import annotations
 
@@ -32,6 +20,7 @@ from typing import Dict, List, Literal, Optional, Tuple, Union
 from pydantic import (
     BaseModel,
     ConfigDict,
+    StrictInt,
     Field,
     ValidationError,
     field_validator,
@@ -312,7 +301,7 @@ class AuditRecordModel(_Strict):
     ``audit``'s dataset-keyed mapping). Mirrors ``AuditRecord``. ``conclusion``
     is validated against the closed ``AuditConclusion`` enum — a value outside
     it is rejected rather than silently accepted as free text, since a
-    screenable enum is the entire point of the field (issue #1369)."""
+    screenable enum is the entire point of the field."""
 
     conclusion: AuditConclusion
     measured: str = Field(min_length=1)
@@ -475,8 +464,10 @@ class StressRulesModel(_Strict):
     accent2_final_letters: Optional[List[str]] = None
     diphthongs: Optional[List[str]] = None
     ipa_diphthongs: Optional[List[str]] = None
+    marked_vowel_is_nucleus: bool = False
     closed_hiatus: Optional[ClosedHiatusModel] = None
     final_diphthongs: Optional[FinalDiphthongsModel] = None
+    hiatus_endings: Optional[List[str]] = None
     tonic_after_diphthong: Optional[List[str]] = None
     vowel_letters: Optional[List[str]] = None
     quantity_sensitive: bool = False
@@ -485,6 +476,7 @@ class StressRulesModel(_Strict):
     onset_clusters: Optional[List[str]] = None
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
+    stress_words: Optional[Dict[str, StrictInt]] = None
     coda_liquid_capture: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
@@ -508,10 +500,17 @@ class StressRulesModel(_Strict):
             )
         return v
 
+    @field_validator("stress_words")
+    @classmethod
+    def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
+        if v is not None and any(not w or n < 1 for w, n in v.items()):
+            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+        return v
+
     @field_validator("final_stress_endings", "penult_stress_endings",
                      "antepenult_stress_endings", "unstressed_prefixes", "schwa_rimes",
                      "marked_vowels", "cliticless_words", "noncohering_suffixes",
-                     "noncohering_exceptions")
+                     "noncohering_exceptions", "hiatus_endings")
     @classmethod
     def _non_empty_entries(cls, v: Optional[List[str]]) -> Optional[List[str]]:
         if v is not None and any(not entry for entry in v):
@@ -561,7 +560,6 @@ class LanguageSpecModel(_Strict):
 
     # ─── ancestry ───────────────────────────────────────────────────
     inherits: Optional[str] = None  # the spec whose rules this spec starts from
-    parent: Optional[str] = None  # deprecated spelling of inherits
     ancestors: Optional[List[AncestorModel]] = None
 
     # ─── metadata ───────────────────────────────────────────────────
@@ -660,12 +658,6 @@ class LanguageSpecModel(_Strict):
                 raise ValueError(
                     f"consonant_marks entries must be one combining mark, got {mark!r}")
         return v
-
-    @model_validator(mode="after")
-    def _one_inheritance_key(self) -> "LanguageSpecModel":
-        if self.parent is not None and self.inherits is not None:
-            raise ValueError(f"spec {self.code!r} sets both inherits and its deprecated spelling parent")
-        return self
 
     @model_validator(mode="after")
     def _rule_source_ids_name_a_source(self) -> "LanguageSpecModel":

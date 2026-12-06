@@ -29,7 +29,7 @@ from orthography2ipa.allophony import _applied, _is_modifier, _rule_atoms, segme
 from orthography2ipa.g2p import _APOSTROPHES, _EDGE_PUNCT_CHAR, _HYPHENS, _VOWEL_IPA
 from orthography2ipa.phonetok import (
     _DIGIT_RE, _ELISION_APOSTROPHES, _LENGTH_MARKS, _MAX_DECOMPOSED_COMBOS,
-    _NASAL_CARRIERS, _NASAL_TILDE, _PUNCT_RE, _WS_RE, PAUSE_PUNCTUATION, PhonetokTokenizer,
+    _NASAL_CARRIERS, _NASAL_TILDE, _PUNCT_RE, _WS_RE, PAUSE_PUNCTUATION,
     _AR_GEM_BARE, _AR_GEM_HARAKAT_FIRST, _AR_GEM_SHADDA_FIRST, _AR_SHADDA, _GURMUKHI_ADDAK,
     _GURMUKHI_VIRAMA, _ends_in_a_vowel, _is_a_mark, _is_nucleus, _is_subjoined_letter_cluster, _lower, lower_str)
 from orthography2ipa.g2p import _UNSTRESSED_POSITIONS, _vowel_runs
@@ -43,8 +43,9 @@ from orthography2ipa.stress import (
 from orthography2ipa.transforms import (DIALECT_PROFILES, IPAChainShift, IPALexicalRule, IPARule,
                                         PALATAL_SET, VOWEL_SET)
 from orthography2ipa.phonemes import ir_phonemes
+from orthography2ipa.ir.tables import grapheme_tables
 from orthography2ipa.types import GraphemePosition as P
-from orthography2ipa.types import LanguageSpec, ScriptType
+from orthography2ipa.types import LanguageSpec, ScriptType, StressRules
 from orthography2ipa.version import VERSION_STR
 from orthography2ipa.vowels import (
     base_vowel_letter, grapheme_is_vowel, grapheme_vowel_axis, is_back_vowel,
@@ -766,15 +767,18 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     drops = DIALECT_PROFILES[dialect_profile].drop_allophone_rules if dialect_profile else ()
     if drops:
         if spec is None:
-            with _data_at(data_ref):
-                resolved = registry.resolve(code)
-                spec = registry.get(resolved) if data_ref is None else json_loader.load_json_spec(resolved)
+            spec = _registry_spec(code, data_ref)
         unknown = set(drops) - {rule.id for rule in spec.allophone_rules}
         if unknown:
             raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
                              f"allophone rule of '{code}': {sorted(unknown)}")
         spec = dataclasses.replace(spec, allophone_rules=tuple(
             r for r in spec.allophone_rules if r.id not in drops))
+    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
+    if stress_part:
+        if spec is None:
+            spec = _registry_spec(code, data_ref)
+        spec = dataclasses.replace(spec, stress=_with_stress_part(spec.stress, stress_part))
     if spec is None:
         base, spec, elision = _base_ir(code, data_ref, apply_stress, apply_allophony, apply_sandhi,
                                        expand_allophones)
@@ -942,7 +946,8 @@ def fragment_digest(fragment: dict) -> str:
                                      ensure_ascii=False).encode()).hexdigest()
 
 
-_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell"}
+_FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell",
+                   "stress"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -969,16 +974,10 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
-        langs = fragment.get("langs")
-        if langs is not None and (not isinstance(langs, list) or not langs
-                                  or not all(isinstance(lang, str) for lang in langs)):
-            raise ValueError(f"fragment langs {langs!r}: a non-empty list of strings is required")
-        for lang in langs or ():
-            if not registry.resolves_exactly(lang):
-                raise ValueError(f"fragment langs: {lang!r} names no registered language")
+        _check_langs(fragment)
         for key, ipa in fragment.get("words", {}).items():
             if not isinstance(key, str) or not isinstance(ipa, str):
                 raise ValueError(f"fragment word {key!r}: the key and the value must be strings")
@@ -993,6 +992,75 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         words.update(fragment.get("words", {}))
         sandhi += rules
     return words, sandhi
+
+
+def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
+    """The ``stress`` keys of the *fragments* in scope for the resolved *code*
+    (docs/ir/o2i-ir-v1.md, 3.5.2) as one block: a later fragment's value of a key
+    replaces an earlier one's. Every fragment is checked, in scope or not: its keys
+    must be keys of the spec ``stress`` block, and ``build_stress_rules`` must accept
+    its values.
+
+    Raises:
+        ValueError: a ``stress`` part that is not an object, has an unknown key or
+            ``syllable_tables``, no ``langs``, or a value of the wrong shape; the message names the
+            fragment index and the key.
+    """
+    merged: dict = {}
+    for index, fragment in enumerate(fragments):
+        if not isinstance(fragment, dict):
+            raise ValueError(f"fragment {index}: an object is required")
+        part = fragment.get("stress")
+        if part is None:
+            continue
+        if not isinstance(part, dict):
+            raise ValueError(f"fragment {index} stress: an object is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"fragment {index} stress: a stress part needs langs")
+        if "syllable_tables" in part:
+            raise ValueError(f"fragment {index} stress key 'syllable_tables': use the 'syllable' part")
+        unknown = sorted(set(part) - json_loader.STRESS_KEYS)
+        if unknown:
+            raise ValueError(f"fragment {index} stress key {unknown[0]!r}: not a key of the stress block of a spec")
+        for key, value in part.items():
+            if value is None:
+                raise ValueError(f"fragment {index} stress key {key!r}: "
+                                 "null is not a value; give the empty value to clear the key")
+        for key, value in part.items():
+            try:
+                json_loader.build_stress_rules({key: value})
+            except ValueError as err:
+                raise ValueError(f"fragment {index} stress {err}") from err
+            except (TypeError, KeyError, AttributeError) as err:
+                raise ValueError(f"fragment {index} stress key {key!r}: a value of the wrong shape") from err
+        _check_langs(fragment)
+        if in_scope(fragment, code):
+            merged.update(part)
+    return merged
+
+
+def _with_stress_part(stress: Optional[StressRules], part: dict) -> StressRules:
+    """*stress* with the value of each key of *part* in place of its own."""
+    rules = json_loader.build_stress_rules(part)
+    keys = set(part) | {"max_onset_declared"} if "max_onset" in part else set(part)
+    values = {key: getattr(rules, key) for key in keys}
+    return dataclasses.replace(stress, **values) if stress is not None else rules
+
+
+def _registry_spec(code: str, data_ref: Optional[str]) -> LanguageSpec:
+    with _data_at(data_ref):
+        resolved = registry.resolve(code)
+        return registry.get(resolved) if data_ref is None else json_loader.load_json_spec(resolved)
+
+
+def _check_langs(fragment: dict) -> None:
+    langs = fragment.get("langs")
+    if langs is not None and (not isinstance(langs, list) or not langs
+                              or not all(isinstance(lang, str) for lang in langs)):
+        raise ValueError(f"fragment langs {langs!r}: a non-empty list of strings is required")
+    for lang in langs or ():
+        if not registry.resolves_exactly(lang):
+            raise ValueError(f"fragment langs: {lang!r} names no registered language")
 
 
 def in_scope(fragment: dict, code: str) -> bool:
@@ -1239,9 +1307,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
            expand_allophones) -> Tuple[dict, bool]:
     from orthography2ipa.ir.compile_patterns import compile_pattern, compile_template
     _check_supported(spec)
-    tok = PhonetokTokenizer(spec)
-    table: Dict[str, Tuple[str, ...]] = dict(tok._grapheme_ipa)
-    weights = tok._grapheme_weights
+    table, weights = grapheme_tables(spec)
     positional_vowel_keys = {
         g for g, positions in (spec.positional_graphemes or {}).items()
         if any(is_ipa_vowel(c) for rs in positions.values() for r in rs or () for c in r)}
@@ -1351,6 +1417,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             ir["syllable"]["final_diphthongs"] = {
                 "diphthongs": list(st.final_diphthongs.diphthongs),
                 "finals": list(st.final_diphthongs.finals)}
+        if st.hiatus_endings:
+            ir["syllable"]["hiatus_endings"] = sorted({unicodedata.normalize("NFC", e.lower()) for e in st.hiatus_endings})
         stress = {
             "mark": st.stress_mark, "secondary_mark": SECONDARY_MARK,
             "alternating": int(st.secondary_stress == "alternating"),
@@ -1374,9 +1442,16 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.stress_words:
+            words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
+            if len(words) != len(st.stress_words):
+                raise ValueError("stress_words: two keys are the same word in lowercase NFC")
+            stress["words"] = [[w, n] for w, n in sorted(words.items())]
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
+        if st.marked_vowel_is_nucleus:
+            stress["marked_nucleus"] = 1
         if st.ipa_diphthongs is not None:
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:

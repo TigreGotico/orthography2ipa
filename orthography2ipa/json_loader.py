@@ -4,6 +4,9 @@ Resolves the ``*_base`` inheritance edges. ``data/SCHEMA.md`` is the schema.
 """
 from __future__ import annotations
 
+import dataclasses
+import difflib
+import typing
 import json
 import warnings
 from pathlib import Path
@@ -33,7 +36,6 @@ from orthography2ipa.types import (
     ValidCeiling,
 )
 from orthography2ipa.positional import normalize_ending_value
-from orthography2ipa.version import VERSION_MAJOR
 from orthography2ipa.weights import split_weighted_graphemes
 
 _BASE_SCALAR_FIELDS: tuple = tuple(
@@ -83,6 +85,132 @@ def _syllable_tables(raw_tables: dict) -> dict:
             "suffixes": [{"pattern": raw_row["pattern"], "cut": raw_row.get("cut", 0)}
                          for raw_row in raw_table.get("entries", ())], **closed})
     return tables
+
+
+#: The keys of a ``stress`` block: the fields of ``StressRules`` except the derived one.
+STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
+_STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
+                              if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
+                              and f.name != "stress_words")
+#: Scalar keys by type, from the field types.
+_STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
+                   if kind in (bool, int, str) and name != "max_onset_declared"}
+_STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
+                   "source": ("rules", "plugin")}
+_STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
+#: List keys whose entries are non-empty strings.
+_STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
+                              "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
+                              "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
+#: Keys that the schema declares optional: a null value is an absent key.
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
+                  "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
+
+
+def _strings(value) -> bool:
+    return isinstance(value, (list, tuple)) and all(isinstance(item, str) for item in value)
+
+
+def _check_stress_block(raw_stress: dict) -> None:
+    """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
+    (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
+    for key in _STRESS_LIST_KEYS & raw_stress.keys():
+        if not _strings(raw_stress[key]):
+            raise ValueError(f"key {key!r}: a list of strings is required")
+        if key in _STRESS_NONEMPTY and "" in raw_stress[key]:
+            raise ValueError(f"key {key!r}: an entry must not be an empty string")
+    words = raw_stress.get("stress_words")
+    if words is not None:
+        if not isinstance(words, dict) or not all(
+                isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
+            raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
+    for key, kind in _STRESS_SCALARS.items():
+        if key in raw_stress and type(raw_stress[key]) is not kind:
+            raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
+    for key, (low, high) in _STRESS_RANGES.items():
+        if key in raw_stress and (not low <= raw_stress[key] <= high or (key == "default_position" and raw_stress[key] == 0)):
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high} (0 is not a position)"
+                             if key == "default_position" else f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high}")
+    for key, choices in _STRESS_CHOICES.items():
+        if key in raw_stress and raw_stress[key] not in choices:
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is not one of {list(choices)}")
+    for key, (required, lists) in _NESTED_STRESS.items():
+        if key in raw_stress:
+            block = raw_stress[key]
+            if not isinstance(block, dict) or not block.get(required) or not set(block) <= set(lists):
+                raise ValueError(f"key {key!r}: an object with a non-empty {required!r} and the keys {list(lists)} only")
+            if not all(_strings(block[k]) for k in block):
+                raise ValueError(f"key {key!r}: each entry must be a list of strings")
+
+
+def build_stress_rules(raw_stress: dict) -> StressRules:
+    """The :class:`StressRules` of one ``stress`` block of a spec.
+
+    Raises:
+        ValueError: a value of the wrong type, range or shape (:func:`_check_stress_block`). A null
+            value of an optional key is an absent key.
+    """
+    raw_stress = {k: v for k, v in raw_stress.items() if v is not None or k not in _STRESS_NULLABLE}
+    _check_stress_block(raw_stress)
+    raw_hiatus = raw_stress.get("closed_hiatus")
+    raw_final = raw_stress.get("final_diphthongs")
+    return StressRules(
+        default_position=int(raw_stress.get("default_position", -2)),
+        final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
+        penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
+        antepenult_stress_endings=tuple(
+            raw_stress.get("antepenult_stress_endings", ())),
+        unstressed_prefixes=tuple(
+            raw_stress.get("unstressed_prefixes", ())),
+        schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
+        marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
+        stress_mark=raw_stress.get("stress_mark", "ˈ"),
+        accent2_mark=raw_stress.get("accent2_mark", ""),
+        accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
+        diphthongs=tuple(raw_stress.get("diphthongs", ())),
+        ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
+                        if "ipa_diphthongs" in raw_stress else None),
+        marked_vowel_is_nucleus=bool(raw_stress.get("marked_vowel_is_nucleus", False)),
+        closed_hiatus=(ClosedHiatus(
+            pairs=tuple(raw_hiatus.get("pairs", ())),
+            onsets=tuple(raw_hiatus.get("onsets", ())),
+            codas=tuple(raw_hiatus.get("codas", ())),
+            atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
+            written_codas=tuple(raw_hiatus.get("written_codas", ())))
+            if raw_hiatus else None),
+        final_diphthongs=(FinalDiphthongs(
+            diphthongs=tuple(raw_final.get("diphthongs", ())),
+            finals=tuple(raw_final.get("finals", ())))
+            if raw_final else None),
+        hiatus_endings=tuple(raw_stress.get("hiatus_endings", ())),
+        tonic_after_diphthong=tuple(
+            raw_stress.get("tonic_after_diphthong", ())),
+        vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
+        quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
+        superheavy_final_attracts=bool(
+            raw_stress.get("superheavy_final_attracts", True)),
+        max_onset=int(raw_stress.get("max_onset", 1)),
+        max_onset_declared="max_onset" in raw_stress,
+        onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
+        constrain_mark_onsets=bool(
+            raw_stress.get("constrain_mark_onsets", True)),
+        cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
+        stress_words=tuple((raw_stress.get("stress_words") or {}).items()),
+        coda_liquid_capture=bool(
+            raw_stress.get("coda_liquid_capture", False)),
+        secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
+        compound_stress=str(raw_stress.get("compound_stress", "") or ""),
+        noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
+        noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
+        iambic_length=bool(raw_stress.get("iambic_length", False)),
+        written_split=tuple(raw_stress.get("written_split", ())),
+        written_join=tuple(raw_stress.get("written_join", ())),
+        syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
+        source=str(raw_stress.get("source", "rules")),
+        notes=raw_stress.get("notes", "") or "",
+    )
+
 
 def _nearest_data_ancestor(code: Optional[str]) -> Optional[str]:
     """The nearest non-clade spec on the ``inherits`` chain of *code*, itself included."""
@@ -145,6 +273,19 @@ def _parse_wikipedia(raw: object) -> Tuple[str, ...]:
     return tuple(raw)
 
 
+def unknown_code_error(code: str) -> KeyError:
+    """The error for an unregistered *code*: at most 10 close codes, same language first."""
+    primary = code.split("-")[0].lower()
+    codes = sorted(_index)
+    same = sorted((c for c in codes if c.split("-")[0].lower() == primary),
+                  key=lambda c: c.count("-"))
+    close = (same + [c for c in difflib.get_close_matches(code, codes, n=10, cutoff=0.5)
+                     if c not in same])[:10]
+    hint = f" Close codes: {', '.join(close)}." if close else ""
+    return KeyError(f"unsupported language: {code!r} is not a registered code.{hint}"
+                    " List all codes with orthography2ipa.available_codes().")
+
+
 def load_json_spec(code: str) -> LanguageSpec:
     """Load the spec of the file key *code*, resolving inheritance.
 
@@ -154,7 +295,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         return _specs[code]
 
     if code not in _index:
-        raise KeyError(f"unsupported language: '{code}.json' not found. Available: {set(_index.keys())}")
+        raise unknown_code_error(code)
     lang_file: Path = _index[code]
     with lang_file.open() as f:
         raw = json.load(f)
@@ -166,16 +307,7 @@ def load_json_spec(code: str) -> LanguageSpec:
     raw["graphemes"] = own_graphemes_plain
 
     if "parent" in raw:
-        if "inherits" in raw:
-            raise ValueError(f"spec '{code}' sets both 'parent' and 'inherits'; keep 'inherits'")
-        warnings.warn(
-            f"the 'parent' key of spec '{code}' is deprecated and will be removed in "
-            f"{VERSION_MAJOR + 1}.0.0; rename it to 'inherits'.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        raw["inherits"] = raw.pop("parent")
-
+        raise ValueError(f"{lang_file.name}: the key 'parent' is not a spec key; use 'inherits'")
     parent_lang = raw.get("inherits")
     base_field_langs: Dict[str, Optional[str]] = {
         field: raw.get(f"{field}_base") for field in _BASE_MERGE_FIELDS
@@ -448,60 +580,7 @@ def load_json_spec(code: str) -> LanguageSpec:
 
     raw_stress = raw.get("stress")
     if raw_stress and isinstance(raw_stress, dict):
-        raw_hiatus = raw_stress.get("closed_hiatus")
-        raw_final = raw_stress.get("final_diphthongs")
-        stress = StressRules(
-            default_position=int(raw_stress.get("default_position", -2)),
-            final_stress_endings=tuple(raw_stress.get("final_stress_endings", ())),
-            penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
-            antepenult_stress_endings=tuple(
-                raw_stress.get("antepenult_stress_endings", ())),
-            unstressed_prefixes=tuple(
-                raw_stress.get("unstressed_prefixes", ())),
-            schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),
-            marked_vowels=tuple(raw_stress.get("marked_vowels", ())),
-            stress_mark=raw_stress.get("stress_mark", "ˈ"),
-            accent2_mark=raw_stress.get("accent2_mark", ""),
-            accent2_final_letters=tuple(raw_stress.get("accent2_final_letters", ())),
-            diphthongs=tuple(raw_stress.get("diphthongs", ())),
-            ipa_diphthongs=(tuple(raw_stress["ipa_diphthongs"])
-                            if "ipa_diphthongs" in raw_stress else None),
-            closed_hiatus=(ClosedHiatus(
-                pairs=tuple(raw_hiatus.get("pairs", ())),
-                onsets=tuple(raw_hiatus.get("onsets", ())),
-                codas=tuple(raw_hiatus.get("codas", ())),
-                atonic_onsets=tuple(raw_hiatus.get("atonic_onsets", ())),
-                written_codas=tuple(raw_hiatus.get("written_codas", ())))
-                if raw_hiatus else None),
-            final_diphthongs=(FinalDiphthongs(
-                diphthongs=tuple(raw_final.get("diphthongs", ())),
-                finals=tuple(raw_final.get("finals", ())))
-                if raw_final else None),
-            tonic_after_diphthong=tuple(
-                raw_stress.get("tonic_after_diphthong", ())),
-            vowel_letters=tuple(raw_stress.get("vowel_letters", ())),
-            quantity_sensitive=bool(raw_stress.get("quantity_sensitive", False)),
-            superheavy_final_attracts=bool(
-                raw_stress.get("superheavy_final_attracts", True)),
-            max_onset=int(raw_stress.get("max_onset", 1)),
-            max_onset_declared="max_onset" in raw_stress,
-            onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
-            constrain_mark_onsets=bool(
-                raw_stress.get("constrain_mark_onsets", True)),
-            cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
-            coda_liquid_capture=bool(
-                raw_stress.get("coda_liquid_capture", False)),
-            secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
-            compound_stress=str(raw_stress.get("compound_stress", "") or ""),
-            noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
-            noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
-            iambic_length=bool(raw_stress.get("iambic_length", False)),
-            written_split=tuple(raw_stress.get("written_split", ())),
-            written_join=tuple(raw_stress.get("written_join", ())),
-            syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
-            source=str(raw_stress.get("source", "rules")),
-            notes=raw_stress.get("notes", "") or "",
-        )
+        stress = build_stress_rules(raw_stress)
     elif raw_stress is not False:
         stress_base = base_field_langs.get("graphemes")
         if not stress_base:

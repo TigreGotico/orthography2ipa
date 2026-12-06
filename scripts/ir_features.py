@@ -208,7 +208,8 @@ ABLATIONS: Dict[str, Callable[[dict], None]] = {
     "consonant_nuclei": lambda ir: _clear(ir, "consonant_nuclei"),
     "computed_tone": lambda ir: ir.pop("tone", None),
     "hiatus": _all(lambda ir: _drop(ir, "syllable", "closed_hiatus"),
-                   lambda ir: _drop(ir, "syllable", "final_diphthongs")),
+                   lambda ir: _drop(ir, "syllable", "final_diphthongs"),
+                   lambda ir: _drop(ir, "syllable", "hiatus_endings")),
     "allophone_map": lambda ir: ir.pop("allophone_map", None),
 }
 for _path, _name in layout.FIELD_SEMANTICS.items():

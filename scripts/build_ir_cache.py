@@ -58,7 +58,7 @@ def main() -> None:
     ap.add_argument("--min-seconds", type=float, default=1.0,
                     help="write the document of a spec that compiles at least this slowly; 0 writes all")
     args = ap.parse_args()
-    codes = [registry.resolve(c) for c in args.lang] or registry.available_codes()
+    codes = [registry.resolve(c) for c in args.lang] or registry.available_codes(include_stubs=True)
     counts = {"written": 0, "fast": 0, "stub": 0, "refused": 0, "failed": 0}
     timed = []
     for code in codes:

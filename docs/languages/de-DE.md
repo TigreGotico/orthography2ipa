@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 6 sources and has 3 scored datasets.
+German is a West Germanic language, written in the Latin script. Its code names Germany. The `de-DE` spec is at the research tier. It cites 7 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -186,7 +186,7 @@ These specs name `de-DE` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-wiese1996"></a>Wiese, R. (1996). *The Phonology of German*. Oxford University Press.
 2. <a id="src-hall2003"></a>Hall, T.A. (2003). *Phonologie des Deutschen: eine Einführung*. de Gruyter.
@@ -194,6 +194,7 @@ The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-kohler1990"></a>Kohler, K. J. (1990). *Illustrations of the IPA: German*. Journal of the International Phonetic Association 20(1).
 5. <a id="src-wikipedia_german_phonology"></a>Wikipedia contributors (2026). *German phonology*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_phonology)
 6. <a id="src-wikipedia_german_orthography"></a>Wikipedia contributors (2026). *German orthography*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/German_orthography)
+7. <a id="src-duden_aussprachewb2023"></a>Kleiner, Stefan & Knöbl, Ralf (eds.), with the Dudenredaktion (2023). *Duden, Das Aussprachewörterbuch, 8th ed. (Duden Band 6), Leseprobe*. Dudenverlag, Berlin. Cited: p. 19.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -315,7 +316,7 @@ The spec applies 16 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | - | - |
+| `DE_FINAL_IG_SPIRANT` | /k/ → [ç], word-finally, after [ɪ], spelled ⟨g⟩ | ⟨Pfennig⟩ [ˈpfɛnɪç] | - |
 | `DE_OPEN_SYLLABLE_A` | /a/ → [aː], stressed, in the nucleus, before a consonant, spelled ⟨a⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_E` | /ɛ/ → [eː], stressed, in the nucleus, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |
 | `DE_OPEN_SYLLABLE_I` | /ɪ/ → [iː], stressed, in the nucleus, before a consonant, spelled ⟨i⟩, with more context in the spec | - | [Wiese 1996](#src-wiese1996) |

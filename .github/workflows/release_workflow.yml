@@ -29,7 +29,7 @@ jobs:
       publish_prerelease: true
       propose_release: true
       changelog_max_issues: 100
-      # Each PyPI release holds 19 MB against the project limit, so a merge bumps,
+      # PyPI limits the total size of the project, so a merge bumps,
       # tags and logs, and publish_alpha_daily.yml dispatches this workflow to publish.
       publish_pypi: false
       notify_matrix: true
@@ -62,7 +62,9 @@ jobs:
           .venv/bin/python -I scripts/build_ir_cache.py --jobs 4 --min-seconds 1
       - name: Build Distribution Packages
         run: |
-          uv build
+          # Wheel only: an sdist holds the tests, docs and benchmarks, and
+          # doubles the space that each release takes on PyPI.
+          uv build --wheel
           ls -l dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

@@ -9,10 +9,16 @@ on:
   push:
     branches: [dev]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [dev]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
+    # A pull request that changes only documentation or workflows does not
+    # run the suite. This workflow's own file still does.
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!.github/**"
+      - ".github/workflows/build-tests.yml"
   workflow_dispatch:
 
 concurrency:
@@ -21,9 +27,13 @@ concurrency:
 
 jobs:
   build:
+    # A draft pull request waits for ready_for_review.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     uses: OpenVoiceOS/gh-automations/.github/workflows/build-tests.yml@dev
     with:
-      python_versions: '["3.11", "3.12", "3.13"]'
+      # Code Coverage runs the same suite on 3.11, so a pull request skips 3.11
+      # here. A push to dev and a manual run keep all three.
+      python_versions: ${{ github.event_name == 'pull_request' && '["3.12", "3.13"]' || '["3.11", "3.12", "3.13"]' }}
       install_extras: 'test'
       system_deps: 'luajit'
       test_path: 'tests'

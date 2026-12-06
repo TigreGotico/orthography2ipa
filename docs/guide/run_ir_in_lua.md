@@ -10,7 +10,9 @@ see: `docs/engine/ir.md`, `docs/ir/o2i-ir-v1.md`, `docs/guide/loom_export.md`
 
 The IR is the compiled form of a spec. The Python interpreter and the Lua interpreter read the same IR document and agree on its output. This page compiles `pt-PT`, runs the IR in both interpreters and compares the results. You need `luajit` on your path, and you run every command from the repository root.
 
-The Lua interpreter has no host hooks and no lexicon. It runs no normaliser, plugin rescorer, plugin syllabifier or sentence plugin, and it gives no phoneme markup, no per-word confidence and no lattice or candidate view. [plugins.md](../engine/plugins.md) lists what stays in the Python host.
+The Lua interpreter has no host hooks. It runs no normaliser, plugin rescorer, plugin syllabifier or sentence plugin, and it gives no phoneme markup, no per-word confidence and no lattice or candidate view. [plugins.md](../engine/plugins.md) lists what stays in the Python host.
+
+The IR holds no lexicon. The Lua interpreter starts with an empty one, and the host adds entries at run time with `set_lexicon`, as step 6 shows. The export to loom stops with `HostHooksError` for an engine whose pipeline has a lexicon or any other host hook, unless the caller passes `allow_host_hooks=True`. The exported file then lists the dropped hooks and still holds no lexicon, markup or confidence ([host-hooks.md](../ir/host-hooks.md)).
 
 The Python blocks on this page use the fence `py`, so the test of the examples does not run them. They write files into the current directory.
 
@@ -96,12 +98,12 @@ obrigado   python=ɔbɾiˈɡadu lua=ɔbɾiˈɡadu same=True
 
 ## Step 4: run the conformance records
 
-The conformance records in `tests/conformance/ir-v1/` hold one file for each language and about 200 texts in each file. The Lua tool checks every record against the expected IPA. The counts in the last line change when a spec changes:
+The conformance records in `tests/conformance/ir-v1/` hold one file for each spec, lect or dialect profile ([vectors.md](../ir/vectors.md)). The Lua tool checks every record against the expected output. The counts in the last line change when the files change:
 
 ```text
 $ luajit scripts/ir_lua_conformance.lua tests/conformance/ir-v1/*.jsonl
 ...
-total: files 152, N in 6411, N pass 6411, N fail 0
+total: files 153, N in 6435, N pass 6435, N fail 0
 ```
 
 `python -m pytest tests/test_ir_conformance.py` runs the same records through the Python interpreter and the Lua interpreter. `python -I scripts/gen_ir_vectors.py --check` compares the record files with a fresh run.
@@ -124,7 +126,32 @@ $ python -I scripts/ir_lua_parity.py --lang pt-PT --corpus corpus.txt
 pt-PT: N in 3, N out 3, N identical 3, mismatches 0 (errors py 0 lua 0; python 488 texts/s, lua 200 texts/s)
 ```
 
-The speeds vary with the machine and its load. The first command reads one text for each line of `FILE`. The tool needs no lexicon, as loom has none. [loom_export.md](loom_export.md) shows how a voice ships the same IR to loom. The format is in [o2i-ir-v1.md](../ir/o2i-ir-v1.md).
+The speeds vary with the machine and its load. The first command reads one text for each line of `FILE`. The tool runs with an empty lexicon. [loom_export.md](loom_export.md) shows how a voice ships the same IR to loom. The format is in [o2i-ir-v1.md](../ir/o2i-ir-v1.md).
+
+## Step 6: add a lexicon entry
+
+`set_lexicon` takes a list of pairs. Each pair holds the code points of a word and the code points of its IPA. The interpreter NFC-normalises the word to make the key, so give the word in lowercase: the lookup uses the lowercase form of each text word. A later pair replaces an earlier pair with the same key. The lookup runs after the `exceptions` of the spec and before the fragment words, and a hit replaces the rules for that word. Save this as `lex.lua`:
+
+```lua
+local M = dofile("orthography2ipa/ir/interpreter.lua")
+local f = assert(io.open(arg[1], "rb"))
+local it = M.new(M.json_decode(f:read("*a")))
+f:close()
+local text = {111, 108, 225, 32, 109, 117, 110, 100, 111}  -- olá mundo
+print(table.concat(it:transcribe_cps(text, 1), " "))
+it:set_lexicon({{{109, 117, 110, 100, 111}, {712, 109, 117, 331, 100, 111}}})  -- mundo -> ˈmuŋdo
+print(table.concat(it:transcribe_cps(text, 1), " "))
+```
+
+Run it from the repository root with the IR file of step 1. Each line holds code points. The first line is the output of the rules, and the second line is the output with the entry:
+
+```text
+$ luajit lex.lua pt-PT.ir.json
+596 712 108 97 32 712 109 361 100 117
+596 712 108 97 32 712 109 117 331 100 111
+```
+
+Decoded, the lines are `ɔˈla ˈmũdu` and `ɔˈla ˈmuŋdo`. In a loom bundle, the script of the export defines `set_lexicon(lang, entries)` with the same pairs. The ruleset does not hold the entries, so the host calls it.
 
 ---
 [← Choose a language and a lect](lects_and_fallback.md) · [Home](../index.md) · [Use the command line →](command_line.md)

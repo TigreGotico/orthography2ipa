@@ -67,7 +67,7 @@ def test_every_shipped_spec_uses_the_declarative_rules():
     """No spec opts in yet, so nothing moves."""
     from orthography2ipa import available_codes
     opted_in = [
-        code for code in available_codes()
+        code for code in available_codes(include_stubs=True)
         if (get(code).stress and get(code).stress.source != "rules")
     ]
     assert opted_in == []

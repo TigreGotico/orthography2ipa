@@ -1521,12 +1521,11 @@ def build_espeak_lexicon_tsv(o2i_lang: str) -> Optional[str]:
 # and every extraction is cached WITH its provenance.
 
 #: Where extracted lexicon key sets are cached, one JSON per
-#: (engine, language, source fingerprint). Under ``.benchmark_cache``
-#: (gitignored) because some of these key sets are derived from data this
-#: repo must never carry: espeak-ng's GPL dictsource wordlists, and
+#: (engine, language, source fingerprint). Under the benchmark cache,
+#: outside the repository, because some of these key sets are derived from
+#: data this repo must never carry: espeak-ng's GPL dictsource wordlists, and
 #: arbtok's corpus-mined HF stem lexicon.
-LEXICON_KEY_CACHE_DIR = os.path.join(REPO_ROOT, ".benchmark_cache",
-                                     "lexicon_keys")
+LEXICON_KEY_CACHE_DIR = os.path.join(benchmark.CACHE_DIR, "lexicon_keys")
 
 #: Below this many residual gold words, a tier row is reported as
 #: "insufficient residual gold" instead of ranked: a PER over a couple of
@@ -1999,7 +1998,7 @@ def lexicon_keys_for(spec: LexiconTierEngine, lang: str,
     if extracted is None:
         return None
     os.makedirs(LEXICON_KEY_CACHE_DIR, exist_ok=True)
-    tmp = path + ".tmp"
+    tmp = path + f".part-{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump({"provenance": extracted.provenance,
                    "keys": sorted(extracted.keys)}, fh, ensure_ascii=False)

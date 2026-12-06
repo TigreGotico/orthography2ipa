@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Basque (Euskara) is a Vasconic language, written in the Latin script. Glottolog places it in France and Spain. The `eu` spec is at the production tier. It cites 10 sources and has 5 scored datasets.
+Basque (Euskara) is a Vasconic language, written in the Latin script. Glottolog places it in France and Spain. The `eu` spec is at the research tier. It cites 10 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -24,7 +24,7 @@ Basque (Euskara) is a Vasconic language, written in the Latin script. Glottolog 
 | Family | [Vasconic](by-family.md#vasconic) |
 | Region | [Eurasia](by-region.md#eurasia) > [France](by-region.md#france), [Spain](by-region.md#spain) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1500, living |
 | Ancestor | [Aquitanian (Proto-Basque)](https://tigregotico.github.io/orthography2ipa/#xaq) `xaq` |
 | Child lects | 7, see [Related lects](#related-lects) |
@@ -161,7 +161,7 @@ The nasal vowels, the metaphony and the syncope are historical or morphological 
 
 ## Ancestry and distance
 
-Every dialect spec declares `parent: eu` with an ancestor weight of 0.9. So `ancestry_similarity(get("eu"), get("eu-x-zuberera"))` returns 0.9, and two sibling dialects score 0.81.
+Every dialect spec names `eu` as its parent with an ancestor weight of 0.9. So `linguatag.ancestry_similarity("eu", "eu-x-zuberera", temporal_decay=False)` returns 0.9, and two sibling dialects score 0.81.
 
 ## Reference data and tools
 

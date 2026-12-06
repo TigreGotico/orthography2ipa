@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Kabyle is a Berber language, written in the Latin script. Glottolog places it in Algeria. The `kab` spec is at the research tier. It cites 12 sources and has 1 scored dataset.
+Kabyle is a Berber language, written in the Latin script. Glottolog places it in Algeria. The `kab` spec is at the research tier. It cites 14 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -143,7 +143,7 @@ No spec names `kab` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 12 works. 10 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 14 works. 12 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-kossmann_stroomer1997"></a>Kossmann, Maarten G. & Stroomer, Harry J. (1997). *Berber Phonology*. In A. S. Kaye (ed.), Phonologies of Asia and Africa, vol. 1, Eisenbrauns. Cited: pp. 461-475. [hdl.handle.net](https://hdl.handle.net/1887/4150)
 2. <a id="src-karaoui2024_fricatives"></a>Karaoui, Fazia, Djeradi, Amar, Djeradi, Rachida (2024). *Acoustic Characterization of the Noise Sources for the Kabyle Fricatives Consonants (abstract, ICAECE'2023, DOI is for the edited abstracts volume)*. AIJR (ICAECE'2023 abstracts), DOI 10.21467/abstracts.163. Cited: pp. 123-125. DOI [10.21467/abstracts.163](https://doi.org/10.21467/abstracts.163) · [books.aijr.org](https://books.aijr.org/index.php/press/catalog/download/163/81/3171-1)
@@ -157,6 +157,8 @@ The spec cites 12 works. 10 of them have a DOI or a URL. The spec file holds a n
 10. <a id="src-wang2020_syllabification"></a>Wang, Beini (2020). *Syllabification and Schwa Epenthesis in Kabyle*. McGill Working Papers in Linguistics 26.1 ('Topics in Kabyle Linguistics'), McGill University. [people.linguistics.mcgill.ca](http://people.linguistics.mcgill.ca/~mcgwpl/McGWPL/2020v26n01/2020_26_1_Wang.pdf)
 11. <a id="src-mokraoui2026_native_verification"></a>MOKRAOUI, Athmane (boffire) (2026). *Native-speaker verification sessions for the Kabyle orthography2ipa spec*.
 12. <a id="src-corpus_audit_2026_07_17"></a>MOKRAOUI, Athmane (boffire) (2026). *Kabyle corpus audit for cluster attestation and orthographic contamination*. [huggingface.co](https://huggingface.co/boffire)
+13. <a id="src-chaker2015_p33"></a>Chaker, Salem (2015). *P33. Phonologie & Phonétique*. Encyclopédie Berbère (HAL hal-01780808). [amu.hal.science](https://amu.hal.science/hal-01780808v1)
+14. <a id="src-chaker2004_kabylie_la_langue"></a>Chaker, Salem (2004). *Kabylie : La langue*. Edisud (Encyclopédie berbère 26). Cited: pp. 4055-4066. [encyclopedieberbere.revues.org](http://encyclopedieberbere.revues.org/1431)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -294,7 +296,7 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_BLOCK_SPIRANT_D_AFTER_N` | /d/ → [d], after [n] | ⟨'where'⟩ [anda] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_BLOCK_SPIRANT_T_AFTER_N` | /t/ → [t], after [n] | ⟨'⟩ [anta] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_BLOCK_SPIRANT_T_AFTER_L_FINAL` | /t/ → [t], word-finally, after [l] | ⟨'egg'⟩ [θaməllalt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
-| `KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N` | /dˤ/ → [dˤ], after [n] | - | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
+| `KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N` | /dˤ/ → [dˤ], after [n] | - | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), [Chaker 2015](#src-chaker2015_p33) |
 | `KAB_BLOCK_SPIRANT_D_AFTER_L` | /d/ → [d], after [l] | ⟨'open'⟩ [ldi] | - |
 | `KAB_BLOCK_SPIRANT_T_AFTER_M` | /t/ → [t], after [m] | ⟨tasemmumt⟩ [tasemmumt] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_BLOCK_SPIRANT_D_AFTER_M` | /d/ → [d], after [m] | ⟨'pond'⟩ [θamda] | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
@@ -304,9 +306,9 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_SPIRANT_B` | /b/ → [β] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_SPIRANT_D` | /d/ → [ð] | ⟨'mountain'⟩ [aðrar] | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_SPIRANT_T` | /t/ → [θ] | ⟨'light'⟩ [θafaθ] | [Kossmann 1997](#src-kossmann_stroomer1997) |
-| `KAB_SPIRANT_G` | /ɡ/ → [ʝ] | ⟨argaz⟩ [arʝaz] | [Kossmann 1997](#src-kossmann_stroomer1997) |
+| `KAB_SPIRANT_G` | /ɡ/ → [ʝ] | ⟨argaz⟩ [arʝaz] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), [Chaker 2004](#src-chaker2004_kabylie_la_langue) |
 | `KAB_SPIRANT_DH_EMPH` | /dˤ/ → [ðˤ] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
-| `KAB_GH_UVULAR_REALIZATION` | /ɣ/ → [ʁ] | ⟨tifinaɣ⟩ [θifinɑʁ] | - |
+| `KAB_GH_UVULAR_REALIZATION` | /ɣ/ → [ʁ] | ⟨tifinaɣ⟩ [θifinɑʁ] | [Chaker 2015](#src-chaker2015_p33) |
 | `KAB_GH_GEM_UVULAR_REALIZATION` | /ɣː/ → [ʁː] | - | - |
 | `KAB_A_BACKING` | /a/ → [ɑ], before [rˤ] [rˤː] [sˤ] [sˤː] [dˤ] [dˤː] [tˤ] [tˤː] and 8 more | ⟨'house'⟩ [ɑχːɑm] | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_A_BACKING_PRECEDING` | /a/ → [ɑ], after [rˤ] [rˤː] [sˤ] [sˤː] [dˤ] [dˤː] [tˤ] [tˤː] and 8 more | - | - |
@@ -314,7 +316,7 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_I_CLOSED` | /i/ → [ɪ], before a consonant cluster | - | - |
 | `KAB_U_CLOSED` | /u/ → [ʊ], before a consonant cluster | - | - |
 | `KAB_N_VELAR_ASSIM` | /n/ → [ŋ], before [k] [ɡ] [kː] [ɡː] [q] [qː] [χ] [ɣ] and 2 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
-| `KAB_N_LABIAL_ASSIM` | /n/ → [m], before [b] [bː] [p] [f] [m] [mː] | - | - |
+| `KAB_N_LABIAL_ASSIM` | /n/ → [m], before [b] [bː] [p] [f] [m] [mː] | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_N_PALATAL_ASSIM` | /n/ → [ɲ], before [j] [jː] | - | - |
 <!-- atlas:rules end -->
 

@@ -2,7 +2,7 @@
 
 Sourced against Paul, Hermann (rev. Klein, Solms & Wegera), *Mittelhochdeutsche
 Grammatik* (25th ed., Niemeyer 2007) — the standard MHG reference grammar, and
-against the shipped wikipron gold (``benchmarks``/``.benchmark_cache``
+against the shipped wikipron gold (``benchmarks``/the gold cache
 ``gmh_latn_broad.tsv``), whose 1516 scored words were used to verify these
 patterns hold at the token level, not just for the single example word below.
 """

@@ -1006,7 +1006,7 @@ Stubs (8): Cocopa `coc`, Kumiai `dih`, Kiliwa `klb`, Mohave `mov`, Maricopa `mrc
 | Spec | Code | Tier | Script |
 |:--|:--|:--|:--|
 | [Kotava](avk.md) (page) | `avk` | research | Latin |
-| [Esperanto](eo.md) (page) | `eo` | production | Latin |
+| [Esperanto](eo.md) (page) | `eo` | research | Latin |
 | [Interlingua](ia.md) (page) | `ia` | research | Latin |
 | [Interlingue (Occidental)](ie.md) (page) | `ie` | research | Latin |
 | [Ido](io.md) (page) | `io` | research | Latin |
@@ -1379,7 +1379,7 @@ Stubs (3): Colognian (Kölsch) `ksh`, Palatine German `pfl`, Zeelandic `zea`.
 |:--|:--|:--|:--|
 | [Danish](da.md) (page) | `da` | research | Latin |
 | [Danish (Copenhagen / Rigsdansk)](https://tigregotico.github.io/orthography2ipa/#da-x-copenhag) | `da-x-copenhag` | skeleton | Latin |
-| [Faroese](fo.md) (page) | `fo` | production | Latin |
+| [Faroese](fo.md) (page) | `fo` | research | Latin |
 | [Proto-North Germanic (Proto-Norse)](https://tigregotico.github.io/orthography2ipa/#gem-x-north) | `gem-x-north` | research | IPA-reconstruction |
 | [Icelandic](is.md) (page) | `is` | research | Latin |
 | [Norwegian Bokmål](nb.md) (page) | `nb` | research | Latin |
@@ -1464,7 +1464,7 @@ Stubs (2): Mycenaean Greek `gmy`, Yevanic `yej`.
 
 | Spec | Code | Tier | Script |
 |:--|:--|:--|:--|
-| [Assamese](as.md) (page) | `as` | production | Bengali |
+| [Assamese](as.md) (page) | `as` | research | Bengali |
 | [Awadhi](https://tigregotico.github.io/orthography2ipa/#awa) | `awa` | skeleton | Devanagari |
 | [Haryanvi](https://tigregotico.github.io/orthography2ipa/#bgc) | `bgc` | skeleton | Devanagari |
 | [Bhojpuri](bho.md) (page) | `bho` | research | Devanagari |
@@ -1628,7 +1628,7 @@ Stubs (1): Istro-Romanian `ruo`.
 | [Cuban Spanish](es-CU.md) (page) | `es-CU` | research | Latin |
 | [Dominican Spanish](es-DO.md) (page) | `es-DO` | research | Latin |
 | [Ecuadorian Spanish](https://tigregotico.github.io/orthography2ipa/#es-EC) | `es-EC` | skeleton | Latin |
-| [Castilian Spanish](es-ES.md) (page) | `es-ES` | production | Latin |
+| [Castilian Spanish](es-ES.md) (page) | `es-ES` | research | Latin |
 | [Eastern Andalusian Spanish](es-ES-x-andalusi-e.md) (page) | `es-ES-x-andalusi-e` | research | Latin |
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Latin |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Latin |
@@ -2649,7 +2649,7 @@ Stubs (9): Tundra Enets `enh`, Tornedalen Finnish `fit`, Kven Finnish `fkv`, Pit
 | Spec | Code | Tier | Script |
 |:--|:--|:--|:--|
 | [Estonian](et.md) (page) | `et` | research | Latin |
-| [Finnish](fi.md) (page) | `fi` | production | Latin |
+| [Finnish](fi.md) (page) | `fi` | research | Latin |
 | [Ingrian](izh.md) (page) | `izh` | research | Latin |
 | [Karelian](krl.md) (page) | `krl` | research | Latin |
 | [Ludic](https://tigregotico.github.io/orthography2ipa/#lud) | `lud` | skeleton | Latin |
@@ -2692,7 +2692,7 @@ Stubs (50): Eastern Durango Nahuatl `azd`, Western Durango Nahuatl `azn`, Highla
 
 | Spec | Code | Tier | Script |
 |:--|:--|:--|:--|
-| [Basque (Euskara)](eu.md) (page) | `eu` | production | Latin |
+| [Basque (Euskara)](eu.md) (page) | `eu` | research | Latin |
 | [Biscayan Basque (Bizkaiera)](eu-biscayan.md) (page) | `eu-biscayan` | research | Latin |
 | [Gipuzkoan Basque (Gipuzkera)](eu-x-gipuzkoa.md) (page) | `eu-x-gipuzkoa` | research | Latin |
 | [Lapurdian Basque (Lapurtera)](eu-x-lapurdi.md) (page) | `eu-x-lapurdi` | research | Latin |

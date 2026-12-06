@@ -97,7 +97,7 @@ flowchart TD
 
 The `grapheme_positions`, `positional_candidates` and `build_branches` steps together are `resolve_branches`. `ipa_lattice`, and `ipa_beam` with a rescorer, reach it through `_grapheme_slots`. Without a rescorer, `ipa_beam` calls `resolve_branches` directly.
 
-Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8, rescorer=None, stress_context=True)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
+Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8, rescorer=None, stress_context=True)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate, and a rescorer runs before it, so the lattice shows the rescored costs. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
 
 The costs of the slots are independent and additive. The lattice and the beam are therefore two views of the same search:
 
@@ -264,7 +264,7 @@ The cost is that you implement and maintain tokenization yourself: the maximal-m
 
 ### In practice: hybrid, and push gaps upstream
 
-Most engines become a hybrid. Phonology inside the word runs as rescorers over the shared lattice. Cross-word sandhi and pausal forms run as sentence rescorers over the shared sentence lattice. Lexical exceptions, and any representation that neither layer expresses, run on a small private layer that calls the lattice. A downstream engine such as [arbtok](https://github.com/TigreGotico/arbtok) can move waṣl, pausal forms and assimilation onto these seams. It then keeps private only the stages that are truly its own. [tugaphone](https://github.com/TigreGotico/tugaphone) (Portuguese) and [euskaphone](https://github.com/TigreGotico/euskaphone) (Basque) build on the same lattice.
+Most engines become a hybrid. Phonology inside the word runs as rescorers over the shared lattice. Cross-word sandhi and pausal forms run as the spec's `sandhi_rules`, or as a `Pipeline(sandhi=...)` plugin. Lexical exceptions, and any representation that neither layer expresses, run on a small private layer that calls the lattice. A downstream engine such as [arbtok](https://github.com/TigreGotico/arbtok) can move waṣl, pausal forms and assimilation onto these seams. It then keeps private only the stages that are truly its own. [tugaphone](https://github.com/TigreGotico/tugaphone) (Portuguese) and [euskaphone](https://github.com/TigreGotico/euskaphone) (Basque) build on the same lattice.
 
 Enforce the boundary between the layers in code. A word that needs context must go to the layer that has that context, never silently through a layer that does not.
 
@@ -385,40 +385,16 @@ bonito buˈnitu sole final
 | `WordSlot` member | Meaning |
 | --- | --- |
 | `surface` | The normalised spelling of the word |
-| `ipa` | The word's IPA in isolation, after stress and before any sentence rescorer or sandhi, not yet NFC-composed |
+| `ipa` | The word's IPA in isolation, after stress and before sandhi, not yet NFC-composed |
 | `slots` | The word's lattice, equal to `G2P.ipa_lattice(w.surface)`, and empty for a `word_exceptions` override or a word with no mapped grapheme |
 | `index` | The position of the word in the utterance |
 | `phrase_position`, `utterance_position` | The `Position` of the word in its phrase and in the utterance |
 | `pausal` | True when the word stands before a pause, equal to `phrase_position.is_final()` |
 | `initial_slot`, `final_slot` | The first and last lattice slots, the onset and coda edges that a cross-word rule inspects, or `None` with no lattice |
 
-A consumer sees the ranked candidates of every word in order, not a flattened string. The lattice iterates and indexes over its words. Its `ipa` property joins the per-word IPA with spaces. `sentence_lattice` only reads: it applies no sentence rescorer and no sandhi, and it never changes `transcribe`.
+A consumer sees the ranked candidates of every word in order, not a flattened string. The lattice iterates and indexes over its words. Its `ipa` property joins the per-word IPA with spaces. `sentence_lattice` only reads: it applies no sandhi, and it never changes `transcribe`.
 
 The `search` argument works as in `transcribe`. With the default `"greedy"`, each slot keeps only its top candidate. Pass `search="beam"` to keep up to `beam_width` candidates per slot.
-
-### `SentenceRescorer`: the boundary-aware rewrite
-
-`SentenceRescorer` is the counterpart of `LatticeRescorer` at sentence scope. The engine calls it once per word with a `SentenceRescoreContext`, and it returns that word's IPA, rewritten or not:
-
-```python
-from abc import ABC
-from orthography2ipa.sentence import WordSlot, SentenceRescoreContext
-
-class SentenceRescorer(ABC):
-    def rescore(self, word: WordSlot, context: SentenceRescoreContext) -> str: ...
-```
-
-The context gives a cross-word rule what the word lattice cannot:
-
-| Member | Meaning |
-| --- | --- |
-| `prev_word`, `next_word` | The adjacent `WordSlot`, with its `final_slot` or `initial_slot`, or `None` at an utterance edge |
-| `this_word_ipa`, `prev_word_ipa`, `next_word_ipa` | The current IPA of each word in the chain, which includes the rewrites of earlier rescorers |
-| `phrase_position`, `utterance_position` | The `Position` of the word |
-| `is_phrase_initial`, `is_phrase_final`, `is_utterance_initial`, `is_utterance_final` | Shortcuts over the two positions |
-| `word`, `index`, `words`, `lang` | The word, its index, all words and the resolved language code |
-
-Return `context.this_word_ipa` for a no-op. A process can change both words at a boundary. Each word's call rewrites its own side while it reads the shared boundary. That is how resyllabification and waṣl elision on the right word work.
 
 ### Phrase and utterance position
 
@@ -426,82 +402,14 @@ A phrase is a run of words between two pauses, or between a pause and an utteran
 
 `Position` is computed for the phrase and for the whole utterance. The first word of a span is `INITIAL`, the last is `FINAL` and the words between are `MEDIAL`. A span of one word is `SOLE`, and `SOLE` counts as both initial and final for `is_initial()` and `is_final()`.
 
-### Example: Arabic waṣl and pausal forms
-
-These two rescorers are toys that show the seam. The library does not ship them as language data. They show that the seam gives the cross-word view and the phrase position that an Arabic engine needs.
-
-```python
-from orthography2ipa.sentence import SentenceRescorer, apply_sentence_rescorers
-
-class WaslElision(SentenceRescorer):        # rewrites the right word of a boundary
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        onset = word.initial_slot
-        if context.prev_word is not None and onset is not None and onset.grapheme == "ال":
-            return ipa.replace("a", "", 1)  # elide the vowel of the article
-        return ipa
-
-class PausalForm(SentenceRescorer):         # driven by phrase position
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        if context.is_phrase_final and ipa and not ipa.endswith("ʔ"):
-            return ipa + "ʔ"                # toy pausal citation form
-        return ipa
-
-text = "الكتاب الجديد"
-print(G2P("ar").transcribe(text))
-lattice = G2P("ar").sentence_lattice(text)
-print(" ".join(apply_sentence_rescorers(lattice, [WaslElision(), PausalForm()])))
-```
-
-```text
-alkˈtaːb ˈaldʒdjd
-alkˈtaːb ˈldʒdjdʔ
-```
-
-The first word opens the utterance, so waṣl has no preceding word and does nothing. On the second word, the article's vowel elides across the boundary, and the pausal form then applies because the word ends the phrase. The adjacent word (`prev_word`), the edge slot (`initial_slot`) and the phrase position (`is_phrase_final`) drove both edits.
-
-### Example: French liaison
-
-```python
-VOWELS = set("aeiouyɛɔøœɑ")
-
-class FrenchLiaison(SentenceRescorer):
-    LATENT = {"s", "x", "z"}
-
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        prev = context.prev_word
-        if prev and prev.surface[-1:] in self.LATENT and ipa[:1] in VOWELS:
-            return "z" + ipa                # the right word gains the /z/ onset
-        if (context.next_word and word.surface[-1:] in self.LATENT
-                and (context.next_word_ipa or "")[:1] in VOWELS):
-            return ipa + "‿"                # the left word marks the liaison tie
-        return ipa
-
-print(G2P("fr").transcribe("pas encore"))
-lattice = G2P("fr").sentence_lattice("pas encore")
-print(" ".join(apply_sentence_rescorers(lattice, [FrenchLiaison()])))
-```
-
-```text
-pa ɑ̃kɔʁ
-pa‿ zɑ̃kɔʁ
-```
-
-The latent final consonant of *pas* becomes the onset of *encore*. The right word gains /z/, and the left word marks the tie. A rewrite of the left word only cannot move a segment onto the next word, and this seam can. The fr-FR spec writes the obligatory liaisons itself with spelling-conditioned `sandhi_rules`, as in `nuz‿avɔ̃` for *nous avons*, with the link on the left word. The liaison after *pas* is optional (Martinon 1913: 374), so the spec leaves it out, and a sentence rescorer such as this one is where a caller adds it.
-
 ### How it composes with sandhi
 
-The sentence seam sits above the word lattice. Each `WordSlot.slots` is the word's `ipa_lattice`. A `SentenceRescorer` reads the edge slots and rewrites at the level of the word's IPA.
+The sentence seam sits above the word lattice. Each `WordSlot.slots` is the word's `ipa_lattice`.
 
-`apply_sentence_rescorers` returns the IPA of each word, and it runs no `sandhi_rules`. In `transcribe`, the spec's declarative `sandhi_rules` run first, as the sandhi rules of the IR ([IR spec 3.10](../ir/o2i-ir-v1.md#310-sandhi-s11-and-dialect-profiles-s13)). The deprecated `G2P(sentence_rescorer=...)` then runs the same rescorers, with a view of the whole utterance, on the output of the `sandhi_rules`. A cross-word rule in code goes in `Pipeline(sandhi=...)`, which runs last. A list of sentence rescorers composes like lattice rescorers: each pass sees the rewrites of the pass before it. Inside one pass, every word reads the same snapshot taken before the pass, so the order of the words does not change the result.
+`sentence_lattice` runs no `sandhi_rules`. In `transcribe`, the spec's declarative `sandhi_rules` run as the sandhi rules of the IR ([IR spec 3.10](../ir/o2i-ir-v1.md#310-sandhi-s11-and-dialect-profiles-s13)). A cross-word rule in code goes in `Pipeline(sandhi=...)`, which runs last.
 
-The interpreter gives the sandhi rules the pause flag of each word, so a declarative rule stays inside its prosodic domain. No rule joins two words that a pause separates (Nespor & Vogel 1986, *Prosodic Phonology*). The blocked boundary is the intonational phrase, which is what punctuation writes. Some rules have the smaller phonological phrase as their real domain. Such a rule still applies at a phonological-phrase edge inside a clause, so the pause flags give a lower bound only. A sentence rescorer sees the same positions through `WordSlot.phrase_position`.
+The interpreter gives the sandhi rules the pause flag of each word, so a declarative rule stays inside its prosodic domain. No rule joins two words that a pause separates (Nespor & Vogel 1986, *Prosodic Phonology*). The blocked boundary is the intonational phrase, which is what punctuation writes. Some rules have the smaller phonological phrase as their real domain. Such a rule still applies at a phonological-phrase edge inside a clause, so the pause flags give a lower bound only. `WordSlot.phrase_position` gives the same positions to a reader of the lattice.
 
-### Off by default
-
-Nothing in this seam runs unless a caller calls `sentence_lattice`, or passes the deprecated `sentence_rescorer=` to `G2P`. Without a sentence rescorer, `transcribe` does not use the seam, and the scoring of single words and the benchmark board do not change. A spec's `sandhi_rules` work the same either way. The seam adds no spec field: cross-word rules are plugin objects that the caller supplies, so the spec data surface stays the same.
 
 ### Still downstream: semantic and part-of-speech disambiguation
 

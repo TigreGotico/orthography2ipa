@@ -40,7 +40,6 @@ PATCH_GROUP = "orthography2ipa.lexicon_patches"
 NOT_ENGINE = {
     "distance": "distance metrics between languages; the package imports it, "
                 "transcription never calls it",
-    "script_distance": "distance between writing systems; not called by transcription",
     "underspecification": "reports where a reading is underdetermined; changes no output",
     "revision": "computes the revisions themselves",
     "version": "the release number; an alpha bumps it with no engine change",

@@ -121,11 +121,12 @@ GoldPair = Tuple[str, str]
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bench_cache import bench_cache_dir  # noqa: E402
 from docs_nav import agent_hint, footer  # noqa: E402
 from orthography2ipa.vowels import is_ipa_vowel  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE_DIR = os.path.join(os.path.dirname(__file__), "..", ".benchmark_cache")
+CACHE_DIR = bench_cache_dir()
 
 HARNESS_VERSION = "1.2"
 
@@ -1354,7 +1355,7 @@ _IPADICT_BASE = (
 
 # orthography2ipa language tag → ipa-dict filename.
 #
-# Codes are mapped to the repo's registered specs (``available_codes()``);
+# Codes are mapped to the repo's registered specs (``available_codes(include_stubs=True)``);
 # ipa-dict files with no corresponding spec, or whose orthography the spec
 # cannot read, are NOT registered — see ``_IPADICT_UNWIRED`` for the list and
 # the reason for each.
@@ -4158,6 +4159,25 @@ def _quality_tier(lang: str) -> Optional[str]:
         return None
 
 
+def refresh_quality_tier() -> None:
+    """Rewrite ``quality_tier`` of both committed board files from the specs.
+    Nothing is rescored, and the layout of each file is kept."""
+    for path, indent in ((SCOREBOARD_JSON, SCOREBOARD_JSON_INDENT),
+                         (CI_SAMPLE_JSON, 2)):
+        with open(path, encoding="utf-8") as fh:
+            rows = json.load(fh)
+        changed = 0
+        for row in rows:
+            tier = _quality_tier(row["lang"])
+            changed += row["quality_tier"] != tier
+            row["quality_tier"] = tier
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, indent=indent, ensure_ascii=False)
+            fh.write("\n")
+        print(f"{os.path.relpath(path, REPO_ROOT)}: {len(rows)} rows, "
+              f"{changed} quality_tier values changed")
+
+
 #: The deep-orthography PER gate documented in ``docs/specs/quality_tiers.md``
 #: ("Quality tiers" -> "production"). Used here ONLY to decide whether the
 #: scoreboard's `Ceiling` column visibly marks a row as proved
@@ -5060,7 +5080,15 @@ def main() -> None:
     ap.add_argument("--results-summary", action="store_true",
                     help="Write benchmarks/results_summary.json from the "
                          "committed benchmarks/results.json, with no scoring")
+    ap.add_argument("--refresh-quality-tier", action="store_true",
+                    help="Rewrite quality_tier in benchmarks/results.json and "
+                         "benchmarks/results_ci_sample.json from the specs, "
+                         "with no scoring")
     args = ap.parse_args()
+
+    if args.refresh_quality_tier:
+        refresh_quality_tier()
+        return
 
     if args.results_summary:
         rows = read_scoreboard_rows()

@@ -1,33 +1,16 @@
 """Syllabifier plugins that ship with orthography2ipa.
 
-The bundled splitter counts nuclei; it does not draw boundaries a phonologist
-would sign off on. That is enough for the end-anchored stress systems it exists
-to serve, and it is not enough for everything.
-
-So a caller may supply a real one. This module holds the plugins
-orthography2ipa itself can offer when the underlying package is present —
-installed via an extra, never a hard dependency, because a G2P library has no
-business pulling a Portuguese syllabifier into an Arabic install::
-
-    pip install orthography2ipa[portuguese]
-
-Installing the extra changes no transcription. The caller builds the plugin and
-passes it to one engine::
+The bundled splitter counts nuclei and draws no boundary that a phonologist would sign
+off on. A caller may supply a real syllabifier. This module holds the plugins that the
+package offers when the underlying package is present, through an extra and never a
+hard dependency (``pip install orthography2ipa[portuguese]``). The extra changes no
+transcription. The caller builds the plugin and passes it to one engine::
 
     G2P("pt-PT", pipeline=Pipeline(syllabifier=SilabificadorSyllabifier()))
 
-## What a syllabifier supplies
-
-A plugin supplies **syllables**. It does not supply stress.
-
-Stress here is declarative — it comes from the spec's
-:class:`~orthography2ipa.types.StressRules`, which is data a language owner wrote
-and can be read, cited and diffed. The syllable count still reaches the stress
-step, so a syllabifier can move the output of the engine it was passed to.
-
-``silabificador`` *does* compute stress (2.x), and on its own 500-word held-out
-gold its answer agrees with the spec's declarative rules on **every word**. So
-nothing is lost by not asking it.
+A plugin supplies syllables and no stress. Stress comes from the spec's
+:class:`~orthography2ipa.types.StressRules`, but the syllable count reaches the stress
+step, so a syllabifier can move the output of its engine.
 """
 
 from __future__ import annotations
