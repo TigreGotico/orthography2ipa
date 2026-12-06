@@ -10,7 +10,7 @@ see: `docs/benchmarks.md`, `docs/languages/a-z.md`
 
 The table gives one board row for each leader language tag. The resolved spec is the code that `orthography2ipa.get(tag)` returns. A tag with no spec file of its own resolves to a broader spec, and the table names that spec.
 
-The scoreboard has no rule that marks one row as the primary row of a language. The best gold row is the gating row on the most trusted provenance tier, in the order expert-human, lexicon-derived, crowd-scraped, machine-generated, and then the row with the largest N. Only rows with N of at least 1000 count, unless no row reaches 1000. A tag with no gating row shows its best other row by the same rule, marked "does not gate". A tag with no row shows "not measured".
+The scoreboard has no rule that marks one row as the primary row of a language. The best gold row is the gating row on the most trusted provenance tier, in the order expert-human, lexicon-derived, crowd-scraped, lexicon-unverified, machine-generated, and then the row with the largest N. Only rows with N of at least 1000 count, unless no row reaches 1000. A tag with no gating row shows its best other row by the same rule, marked "does not gate". A tag with no row shows "not measured".
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
@@ -18,7 +18,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1420 | 0.1402 to 0.1440 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0572 to 0.0581 | machine-generated | [fr-FR.md](fr-FR.md) |
-| `it-IT` | `it-IT` | research | `ipa_childes` | 4583 | 0.2284 | 0.2233 to 0.2335 | espeak-derived (does not gate) | [it-IT.md](it-IT.md) |
+| `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0263 | 0.0261 to 0.0265 | lexicon-unverified | [it-IT.md](it-IT.md) |
 | `de-DE` | `de-DE` | research | `ipadict` | 777785 | 0.2066 | 0.2063 to 0.2070 | crowd-scraped | [de-DE.md](de-DE.md) |
 | `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1803 | 0.1790 to 0.1816 | crowd-scraped | [nl-NL.md](nl-NL.md) |
 | `da-DK` | `da` (no `da-DK` spec) | research | `wikipron` | 4331 | 0.3455 | 0.3386 to 0.3524 | crowd-scraped | [da.md](da.md) |
