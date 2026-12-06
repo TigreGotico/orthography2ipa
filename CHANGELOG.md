@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.1a4](https://github.com/TigreGotico/orthography2ipa/tree/8.1.1a4) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a3...8.1.1a4)
+
+**Merged pull requests:**
+
+- docs\(kok\): record the citation status of 119 weak rules from the saved sources [\#3116](https://github.com/TigreGotico/orthography2ipa/pull/3116) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.1.1a3](https://github.com/TigreGotico/orthography2ipa/tree/8.1.1a3) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.1a2...8.1.1a3)
