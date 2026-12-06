@@ -49,10 +49,10 @@
    "unsourced": 0
   },
   "afb": {
-   "cited": 2,
+   "cited": 3,
    "inferred": 0,
    "partial": 2,
-   "unsourced": 2
+   "unsourced": 1
   },
   "apc": {
    "cited": 3,
@@ -61,10 +61,10 @@
    "unsourced": 0
   },
   "apc-LB": {
-   "cited": 3,
+   "cited": 7,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 6
+   "partial": 1,
+   "unsourced": 3
   },
   "apd-SD": {
    "cited": 0,

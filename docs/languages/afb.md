@@ -444,7 +444,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | - |
+| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | [Qafisheh 1970](#src-qafisheh1970) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

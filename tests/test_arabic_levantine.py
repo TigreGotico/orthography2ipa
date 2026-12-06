@@ -145,14 +145,35 @@ class TestLebaneseBeiruti:
     def test_mono_inherited(self):
         assert _ipa(self.CODE, "بَيْت") == "ˈbeːt"
 
-    def test_imala_blocked_by_r(self):
-        """مْبَارِح mbāriḥ → [mbaːriħ] — imāla blocked adjacent to /r/.
-
-        The Beiruti blocking set is emphatic + guttural + /r/; /r/ was missing
-        from the engine's block, so the /aː/ over-fronted (Cowell 1964)."""
+    def test_imala_blocked_by_r_in_same_syllable(self):
+        """Feghali 1919 §4 b-c, p. 96: r closing the syllable of ā blocks imāla
+        (bhār, nār, ḥmār), and so does r right before ā."""
         ids = {r.id for r in self.spec.allophone_rules}
-        assert {"LB_IMALA_BLOCK_R_BEFORE", "LB_IMALA_BLOCK_R_AFTER"} <= ids
-        assert _ipa(self.CODE, "مْبَارِح") == "ˈmbaːriħ"
+        assert {"LB_IMALA_BLOCK_R_BEFORE", "LB_IMALA_BLOCK_R_BEFORE_FINAL",
+                "LB_IMALA_BLOCK_R_AFTER"} <= ids
+        assert _ipa(self.CODE, "نَار") == "ˈnaːr"
+        assert _ipa(self.CODE, "حْمَار") == "ˈħmaːr"
+        assert _ipa(self.CODE, "بْحَار") == "ˈbħaːr"
+        assert _ipa(self.CODE, "بَارْد") == "ˈbaːrd"
+
+    def test_imala_before_r_starting_next_syllable(self):
+        """Feghali 1919 §4 d, p. 96: ā before an r that starts the next syllable
+        is raised when the syllable has a root i: bārẹd, mdārẹs, šārē."""
+        assert _ipa(self.CODE, "بَارِد") == "ˈbeːrid"
+        assert _ipa(self.CODE, "مْدَارِس") == "ˈmdeːris"
+        assert _ipa(self.CODE, "مْبَارِح") == "ˈmbeːriħ"
+
+    def test_no_imala_before_r_with_non_high_vowel(self):
+        """Feghali 1919 §4 d, p. 96 gives imāla only when the syllable that
+        starts with r holds i; أَخْبَارَك ʔaxbārak keeps [aː] (gold ar-LB-001)."""
+        assert _ipa(self.CODE, "أَخْبَارَك") == "ʔaxˈbaːrak"
+
+    @pytest.mark.xfail(strict=True, reason=(
+        "TigreGotico/orthography2ipa#2952: the engine cannot tell a suffix -ī "
+        "from a root i, so žārē/dārē (Feghali 1919 §4 d) are raised"))
+    def test_no_imala_before_r_with_suffix_i(self):
+        assert _ipa(self.CODE, "جَارِي") == "ˈʒaːriː"
+        assert _ipa(self.CODE, "دَارِي") == "ˈdaːriː"
 
     def test_tamarbuta_imala_blocked_by_guttural(self):
         """طَالْعَة ṭālʕa → [tˤɑːlʕa] — final -a imāla blocked after guttural /ʕ/."""
