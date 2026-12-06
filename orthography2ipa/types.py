@@ -41,20 +41,13 @@ from orthography2ipa.version import VERSION_MAJOR
 class FrozenDict(dict):
     """A ``dict`` that refuses in-place mutation.
 
-    A ``LanguageSpec`` is a ``frozen`` dataclass, so its attributes cannot be
-    rebound — but ``frozen`` does not reach inside a mutable field. Nothing
-    stopped a caller from writing ``spec.graphemes["aqui"] = [...]`` or
-    ``spec.plugins["stress"] = ...`` on a spec handed out by
-    :func:`registry.get`, and because that spec is the single cached instance
-    shared by every subsequent caller in the process, one such mutation
-    silently corrupts everyone else's transcriptions.
-
-    Freezing the containers closes the gap at the source, at zero per-``get``
-    cost: the registry can keep returning the shared instance (callers rely on
-    ``get(alias) is get(canonical)``) because the instance can no longer be
-    mutated. It is a real ``dict`` subclass, so reads, ``dataclasses.replace``,
-    ``dataclasses.asdict`` and ``copy.deepcopy`` all keep working — only the
-    mutating methods are blocked.
+    ``frozen`` does not reach inside a mutable field of ``LanguageSpec``, and the
+    registry hands every caller the same cached spec, so ``spec.graphemes["aqui"] = [...]``
+    would corrupt the transcriptions of every other caller. Freezing the containers
+    closes that gap at no per-``get`` cost, and ``get(alias) is get(canonical)`` still
+    holds. It is a real ``dict`` subclass, so reads, ``dataclasses.replace``,
+    ``dataclasses.asdict`` and ``copy.deepcopy`` work. Only the mutating methods are
+    blocked.
     """
 
     __slots__ = ()
@@ -159,27 +152,9 @@ class OrthographyKind(str, Enum):
 class OrthographyStandard:
     """The official, publicly published orthography of a language.
 
-    Many languages are governed by a named spelling norm issued by a language
-    academy or state body — the *Acordo Ortográfico da Língua Portuguesa*
-    (1990), the Real Academia Galega's *Normas ortográficas*, the RAE's
-    *Ortografía de la lengua española*. Where such a norm exists and is public,
-    it is the primary authority for what a grapheme *is* in that language, so
-    it is recorded as a first-class reference rather than as one link among
-    many in :attr:`LanguageSpec.urls`.
-
-    Parameters
-    ----------
-    name : str
-        Title of the standard, in the language's own naming where sensible.
-    authority : Optional[str]
-        The academy or body that issues it.
-    year : Optional[int]
-        Year of the edition referenced.
-    url : Optional[str]
-        Public link to the standard itself.
-    notes : str
-        Anything a consumer needs to know (e.g. a variety that does not follow
-        it, or a competing norm).
+    Where a public spelling norm exists, it is the primary authority for what a grapheme
+    is, so it is recorded here and not among :attr:`LanguageSpec.urls`. The fields are
+    documented in ``orthography2ipa/data/SCHEMA.md`` (Orthography Standard Schema).
     """
 
     name: str
@@ -195,41 +170,18 @@ class OrthographyStandard:
 
 @dataclass(frozen=True)
 class ValidCeiling:
-    """The best PER a row can reach once a contrast the orthography does not
-    write is folded out of BOTH the prediction and the gold before rescoring.
+    """The best PER a row can reach once a contrast that the orthography does not write
+    is folded out of both the prediction and the gold before rescoring.
 
-    This is the instrument that separates a defective row (the engine is
-    wrong about something the orthography does encode) from an
-    input-limited one (the gold distinguishes something the spelling
-    genuinely cannot signal, e.g. tone or vowel length written nowhere in
-    the script). A row whose raw PER is high but whose ceiling is low is
-    proved input-limited, not broken.
-
-    A fold is defined relative to ONE gold's notation conventions — the
-    contrast folded, and the number that comes out, depend on how that
-    particular gold marks it. A ``ValidCeiling`` therefore measures a
-    (language, dataset) pair, never a language alone; see
-    :attr:`LanguageSpec.valid_ceiling`, which keys a mapping of these by
-    dataset name so a ceiling is only ever attached to the row it was
-    measured against.
-
-    Record only a ceiling that was actually EXECUTED — rescored after
-    folding, not asserted. An unmeasured ceiling is worse than an absent
-    field: it invites treating a guess as proof the row is fine.
-
-    Parameters
-    ----------
-    per : float
-        The measured PER after folding :attr:`folded` out of both sides.
-    folded : str
-        The contrast(s) folded to obtain this number, e.g. ``"tone"``,
-        ``"vowel length"``, or ``"tone+length"``. These give DIFFERENT
-        numbers on the same row and must never be conflated — state
-        exactly what was folded, not just "the ceiling".
-    citation : str
-        Why this contrast is unwritten in the orthography, and where the
-        measurement is published (a reference grammar, a PR number, a
-        `docs/languages/<code>.md` page). Prose, not a bare URL.
+    It separates a defective row from an input-limited one (tone or vowel length
+    written nowhere). A fold depends on the notation of one gold, so a ``ValidCeiling``
+    measures a (language, dataset) pair, and :attr:`LanguageSpec.valid_ceiling` keys it
+    by dataset name. Record only a ceiling that was executed: an unmeasured ceiling
+    invites treating a guess as proof. ``per`` is the PER after folding ``folded`` out of
+    both sides. ``folded`` names the contrast (``"tone"``, ``"vowel length"``,
+    ``"tone+length"``), and different folds give different numbers. ``citation`` says why
+    the contrast is unwritten and where the measurement is published, in prose. See
+    ``orthography2ipa/data/SCHEMA.md``.
     """
 
     per: float
@@ -284,33 +236,15 @@ class AuditConclusion(str, Enum):
 
 @dataclass(frozen=True)
 class AuditRecord:
-    """The machine-readable trace of a completed audit of one (language,
-    dataset) row. It lets a later wave
-    ask "has this row been audited, and what was decided?" without
-    re-deriving the answer from prose.
+    """The machine-readable trace of a completed audit of one (language, dataset) row.
 
-    Like :class:`ValidCeiling`, an ``AuditRecord`` measures a
-    (language, dataset) pair, never a language alone, and is keyed the same
-    way in :attr:`LanguageSpec.audit`: what a wave measured and concluded
-    for one gold does not transfer to a different gold of the same
-    language, which may carry different transcription conventions and has
-    not itself been examined.
-
-    Record only a conclusion actually reached by looking at the row — an
-    invented record is worse than a missing one, exactly as an unmeasured
-    ``ValidCeiling`` would be.
-
-    Parameters
-    ----------
-    conclusion : AuditConclusion
-        The closed verdict — the part a screen can search for exactly.
-    measured : str
-        What was actually looked at or computed to reach the conclusion
-        (free text; the enum is what makes this screenable, not this field).
-    reference : str
-        Where the full reasoning lives — spec ``notes``, a
-        `docs/languages/<code>.md` page, or a PR number. A measurement is
-        not recorded until it is in the tree.
+    A later wave reads it to learn whether the row was audited and what was decided.
+    Like :class:`ValidCeiling`, it measures a (language, dataset) pair and is keyed the
+    same way in :attr:`LanguageSpec.audit`, because a conclusion for one gold does not
+    transfer to another. Record only a conclusion that was reached by looking at the row.
+    ``conclusion`` is the closed, screenable verdict, ``measured`` is what was computed,
+    and ``reference`` is where the reasoning lives (spec ``notes``, a
+    ``docs/languages/<code>.md`` page or a PR number), and it must be in the tree.
     """
 
     conclusion: AuditConclusion
@@ -352,19 +286,10 @@ class Location:
 class TimeSpan:
     """The attestation period during which a language was spoken.
 
-    Parameters
-    ----------
-    start_year : int
-        Year the language variety is first attested or conventionally begins.
-        Use negative values for BCE (e.g. ``-200`` = 200 BCE).
-    end_year : Optional[int]
-        Year the language variety ceased being spoken / merged into a successor.
-        ``None`` indicates a living language (ongoing).
-
-    Examples
-    --------
-    Old English: ``TimeSpan(450, 1150)``
-    Modern Spanish: ``TimeSpan(1500, None)``
+    ``start_year`` is the year the variety is first attested or conventionally begins
+    (negative for BCE). ``end_year`` is the year it ceased or merged into a successor,
+    and ``None`` marks a living language. Old English: ``TimeSpan(450, 1150)``. Modern
+    Spanish: ``TimeSpan(1500, None)``.
     """
     start_year: int
     end_year: Optional[int]  # None = living / ongoing
@@ -378,24 +303,11 @@ class TimeSpan:
 class ToneRules:
     """How an orthography that does not spell tone directly encodes it.
 
-    In a Tai-style writing system the tone of a syllable is not written by
-    any one grapheme. It follows from four things the spelling states
-    jointly: the CLASS its initial consonant belongs to, whether the rime
-    is checked (dead) or not (live), the length of the vowel, and which
-    of the tone marks — if any — rides the initial. Every one of those is
-    recoverable from the written word, so the tone is too, but only once
-    the syllable has been assembled: a grapheme table cannot hold it.
-
-    This block states the system as data. :func:`orthography2ipa.tone.
-    assign_computed_tones` reads it and names no language.
-
-    ``classes`` maps a consonant letter to its class name, ``marks`` maps
-    a tone mark to its name, and ``tones`` maps a tone's name to the IPA
-    it is transcribed with. ``table`` is the system itself, read
-    ``table[class][shape][mark]`` where *shape* is ``live``,
-    ``dead_short`` or ``dead_long`` — plus the pseudo-shape ``any`` for
-    the marks whose reading does not depend on the shape of the rime.
-    ``dead_codas`` are the coda phonemes that check a syllable.
+    In a Tai-style system the tone follows from the class of the initial consonant,
+    whether the rime is checked or live, the vowel length, and the tone mark on the
+    initial. The tone is recoverable only once the syllable is assembled, so a grapheme
+    table cannot hold it. :func:`orthography2ipa.tone.assign_computed_tones` reads this
+    block and names no language. Fields: ``orthography2ipa/data/SCHEMA.md``.
     """
 
     classes: Mapping[str, str] = field(default_factory=dict)
@@ -416,40 +328,17 @@ class ToneRules:
 class ClosedHiatus:
     """Where a written diphthong is two nuclei because a consonant closes it.
 
-    An orthography may leave a hiatus unmarked where its syllable shape
-    already shows it. Portuguese writes the acute on a tonic ⟨i u⟩ after a
-    vowel (saída, baú), but not when the ⟨i u⟩ "constituem sílaba com a
-    consoante seguinte, como é o caso de nh, l, m, n, r e z" (Acordo
-    Ortográfico 1990, Base X, 2.º): ra-i-nha, Ra-ul, ju-iz.
+    Portuguese writes no acute on a tonic ⟨i u⟩ that forms a syllable with the next
+    consonant ("nh, l, m, n, r e z", Acordo Ortográfico 1990, Base X, 2.º): ra-i-nha,
+    Ra-ul, ju-iz. The fields ``pairs``, ``onsets``, ``codas``, ``atonic_onsets`` and
+    ``written_codas`` are documented in ``orthography2ipa/data/SCHEMA.md`` (Stress
+    Schema, ``closed_hiatus``). A ``codas`` letter splits the pair only when no vowel
+    letter follows it and it does not start a longer grapheme (⟨lh rr⟩ open the next
+    syllable).
 
-    Parameters
-    ----------
-    pairs : Tuple[str, ...]
-        The written vowel pairs the rule splits, lowercase: the second letter
-        becomes a nucleus of its own (Portuguese ⟨ai au ei eu iu oi ui⟩).
-    onsets : Tuple[str, ...]
-        Consonant graphemes that split the pair wherever they follow it
-        (Portuguese ⟨nh⟩).
-    codas : Tuple[str, ...]
-        Consonant letters that split the pair when they close its syllable:
-        no vowel letter follows them, and they do not start a longer
-        grapheme of the spec (⟨lh rr⟩ are onsets of the next syllable).
-    atonic_onsets : Tuple[str, ...]
-        Consonant graphemes that split the pair wherever they follow it, also
-        where the split-off vowel is atonic. Portuguese ⟨nh⟩: the hiatus of
-        ra-i-nha stays in em-ba-i-nhar (Infopédia ẽbɐiˈɲar).
-    written_codas : Tuple[str, ...]
-        Coda letters that split the pair also where the split-off vowel is
-        atonic, only in :meth:`Interpreter.syllabify_text`: the pair, the coda
-        and no vowel letter after it in one syllable. Portuguese ⟨m n⟩:
-        a-gro-in-dus-tri-al, ba-in-guis (Infopédia). The transcription does
-        not read it.
-
-    Except after an ``atonic_onsets`` grapheme, the split holds only where
-    the split-off vowel is the stressed one, as
-    the stress rules place it over the split syllables. Base X, 2.º is about
-    tonic vowels, and the spelling does not tell an atonic ⟨i u⟩ in hiatus
-    from a diphthong (Base XIV, 1.º: arruinar, faiscar).
+    Except after an ``atonic_onsets`` grapheme, the split holds only where the split-off
+    vowel is stressed. Base X, 2.º concerns tonic vowels, and the spelling does not tell
+    an atonic ⟨i u⟩ in hiatus from a diphthong (Base XIV, 1.º: arruinar, faiscar).
     """
     pairs: Tuple[str, ...] = ()
     onsets: Tuple[str, ...] = ()
@@ -462,23 +351,11 @@ class ClosedHiatus:
 class FinalDiphthongs:
     """Written diphthongs that end a word as one nucleus after a vowel.
 
-    Portuguese writes no acute on a tonic ⟨iu ui⟩ after a vowel:
-    "Prescinde-se do acento agudo nos ditongos tónicos/tônicos grafados iu e
-    ui, quando precedidos de vogal: distraiu, instruiu, pauis" (Acordo
-    Ortográfico 1990, Base X, 6.º). So distraiu is dis-tra-iu: the ⟨a⟩ before
-    the diphthong is a nucleus of its own, and ⟨ai⟩ is not a diphthong there.
-
-    Parameters
-    ----------
-    diphthongs : Tuple[str, ...]
-        The written diphthongs, lowercase (Portuguese ⟨iu ui⟩). The diphthong
-        is the last nucleus of the word, and a vowel letter stands before it.
-    finals : Tuple[str, ...]
-        Letters that may follow the diphthong at the end of the word
-        (Portuguese ⟨s⟩: pauis).
-
-    The split holds only where the diphthong is the stressed syllable, as the
-    stress rules place it over the split syllables.
+    Portuguese writes no acute on a tonic ⟨iu ui⟩ after a vowel (Acordo Ortográfico
+    1990, Base X, 6.º), so distraiu is dis-tra-iu: the ⟨a⟩ before the diphthong is a
+    nucleus of its own. ``diphthongs`` are the written diphthongs, lowercase, and the
+    diphthong is the last nucleus of the word. ``finals`` are the letters that may follow
+    it (⟨s⟩: pauis). The split holds only where the diphthong is the stressed syllable.
     """
     diphthongs: Tuple[str, ...] = ()
     finals: Tuple[str, ...] = ()
@@ -488,376 +365,12 @@ class FinalDiphthongs:
 class StressRules:
     """Declarative rules for primary word-stress placement.
 
-    Captures the semi-predictable, orthography-driven stress systems of
-    languages like Portuguese, Spanish or Italian: a default syllable
-    position, ending patterns that shift it, and accented vowels that
-    override everything.
+    Every field is documented in ``orthography2ipa/data/SCHEMA.md`` (Stress
+    Schema). ``docs/specs/data_model.md`` states the detection order and how the
+    fields combine. :func:`orthography2ipa.stress.detect_stress` reads the block.
 
-    Detection precedence (see :func:`orthography2ipa.stress.detect_stress`):
-
-    1. A syllable containing a ``marked_vowels`` character is stressed.
-    2. A word ending in one of ``final_stress_endings`` is oxytone.
-    3. A word ending in one of ``penult_stress_endings`` is paroxytone.
-    4. A word ending in one of ``antepenult_stress_endings`` is
-       proparoxytone.
-    5. Otherwise ``default_position`` applies.
-    6. Where that default falls on a syllable lying wholly inside one of
-       ``unstressed_prefixes`` at the start of the word, the stress moves to
-       the first syllable after the prefix, unless that is a final open
-       syllable or a final syllable whose rime is one of ``schwa_rimes``.
-
-    Parameters
-    ----------
-    default_position : int
-        Stressed syllable position. Negative values count from the end:
-        ``-1`` final (oxytone), ``-2`` penultimate (paroxytone),
-        ``-3`` antepenultimate. Positive values count from the start:
-        ``1`` = first syllable (initial stress), ``2`` = second syllable.
-        ``0`` is not valid. Range: ``-4`` to ``2`` (excluding ``0``).
-    final_stress_endings : Tuple[str, ...]
-        Orthographic word endings that attract final stress
-        (Portuguese ``-r``, ``-l``, ``-z``, ``-im``, ``-ão`` …).
-    penult_stress_endings : Tuple[str, ...]
-        Endings that force penultimate stress when the default differs.
-    antepenult_stress_endings : Tuple[str, ...]
-        Endings that force ANTEPENULTIMATE stress — the third syllable from
-        the end. The end-anchored twin of :attr:`penult_stress_endings`, for
-        the suffix classes whose stress lands two syllables before the word
-        edge rather than one: English ``-ity`` (aˈbility), ``-ify``
-        (ˈclassify), ``-ography`` (phoˈtography), ``-ology`` (biˈology).
-        These are two-syllable suffixes whose stress-attracting behaviour is
-        the SAME "one syllable before the suffix" relation the one-syllable
-        suffixes in :attr:`penult_stress_endings` express — the position
-        differs only because the suffix is longer (Fudge 1984, *English
-        Word-Stress*, ch. 3-4, on pre-stressed suffix classes). Clamped into
-        the word, so a disyllable that matches falls back to its first
-        syllable.
-    unstressed_prefixes : Tuple[str, ...]
-        Word-initial prefixes that never take the default stress, such as the
-        schwa prefixes of the Dutch type (``ge-``, ``be-``, ``ver-``). When
-        :attr:`default_position` puts the stress on a syllable that lies
-        wholly inside a listed prefix, the stress moves to the first syllable
-        after the prefix; a word that is the prefix alone keeps it. The stress
-        never moves onto a final syllable that ends in a vowel letter. This
-        guards against a false match on the spelling, not a claim about the
-        language: an unprefixed disyllable with a final schwa (Limburgish
-        ⟨geve⟩, ⟨beste⟩) starts with the letters of a prefix and keeps its
-        default. Written accents and the ending lists
-        still win. The match is on the lowercased spelling only, so a word
-        that is not prefixed but starts with the same letters moves too.
-        Empty (the default) leaves every spec unchanged.
-    schwa_rimes : Tuple[str, ...]
-        Spelt rimes (the letters from the vowel on) of a word-final syllable
-        whose vowel is a schwa, such as Dutch ⟨en er el em⟩. A schwa takes
-        no stress, so a word whose rest after an
-        :attr:`unstressed_prefixes` match is one such syllable has no
-        prefix and keeps its default: ⟨geven⟩ is ge+ven, not a prefixed
-        stem. The match is on the spelling only, so a prefixed word whose
-        stem has a full vowel spelt like a schwa rime (⟨gezel⟩) keeps the
-        default too. Empty (the default) leaves the prefix test unchanged.
-    marked_vowels : Tuple[str, ...]
-        Vowel characters whose written accent marks the stressed
-        syllable (``á é í ó ú â ê ô ã õ``).
-    stress_mark : str
-        IPA symbol inserted before the stressed syllable (``ˈ``).
-    diphthongs : Tuple[str, ...]
-        Orthographic vowel sequences that form a SINGLE syllable nucleus.
-        The bundled syllabifier counts each maximal run of vowel letters as
-        one nucleus, which is right for a language whose vowel runs are all
-        diphthongs but wrong wherever the orthography also writes hiatus:
-        Catalan ``tenia`` is te-ni-a, not te-nia, and mis-counting its
-        syllables puts the stress (and therefore the unstressed-vowel
-        reduction it conditions) on the wrong vowel.
-
-        When this tuple is non-empty the syllabifier splits a vowel run into
-        nuclei, consuming a listed sequence (longest first) as one nucleus and
-        every other vowel letter as a nucleus of its own — so Catalan's
-        ``("ai", "au", "ei", "eu", "iu", "oi", "ou", "ui", "ua", "ue", "uo")``
-        keeps ``ciu-tat`` and ``ai-gua`` intact while splitting ``te-ni-a``.
-        Empty (the default) preserves the merge-the-whole-run behaviour, so
-        every spec that does not declare it is unaffected.
-    ipa_diphthongs : Optional[Tuple[str, ...]]
-        IPA vowel sequences that form a SINGLE nucleus in the transcription,
-        read only where the stress mark is placed. ``None`` (the default)
-        splits the transcription with :attr:`diphthongs`, as the spelling is
-        split. That is wrong for a language whose spelling writes a diphthong
-        as two vowel letters but whose transcription writes it with a glide:
-        Portuguese ⟨ui⟩ is [uj], so an IPA [ui] comes only from a hiatus
-        such as ⟨uí⟩, and reading it with the orthographic ⟨ui⟩ entry merges
-        ⟨proíbe⟩ /pɾuibɨ/ into two syllables and marks ˈpɾuibɨ.
-
-        A declared tuple replaces :attr:`diphthongs` for the transcription. An
-        empty tuple makes every IPA vowel its own nucleus.
-    closed_hiatus : Optional[ClosedHiatus]
-        Written vowel pairs that are two nuclei where a following consonant
-        closes the syllable of the second letter (see
-        :class:`ClosedHiatus`). ``None`` (the default) leaves every listed
-        pair one nucleus. Both the bundled syllabifier and the grapheme
-        tokenizer read it, so the split vowel is a nucleus in the
-        transcription too, and not the glide of a vowel digraph.
-    final_diphthongs : Optional[FinalDiphthongs]
-        Written diphthongs that end a word as one stressed nucleus after a
-        vowel (see :class:`FinalDiphthongs`). ``None`` (the default) lets the
-        vowel before the diphthong take its first letter as a glide. The
-        bundled syllabifier and the grapheme tokenizer read it, as they read
-        :attr:`closed_hiatus`.
-    hiatus_endings : Tuple[str, ...]
-        Written word endings, lowercase NFC. A word that ends in one of them
-        has a hiatus before its last letter, when a vowel letter comes
-        first: the two final vowels are separate nuclei and the default
-        stress rule can fall on the first (Italian anemia, ending ``emia``).
-        Empty (the default) leaves the word as the diphthong list reads it.
-    written_split : Tuple[str, ...]
-        Doubled consonant letters, lowercase, that one phonological onset
-        spells and that the written syllable division splits between two
-        syllables. Portuguese ⟨rr ss⟩: car-ro, pas-so (Acordo Ortográfico
-        1990, Base XX 2). Only :meth:`Interpreter.syllabify_text` in the
-        written mode reads it; the transcription keeps the onset whole.
-    written_join : Tuple[str, ...]
-        Two-letter consonant clusters, lowercase, that the written syllable
-        division keeps as one onset before a vowel where the transcription
-        splits them. Portuguese ⟨tl⟩: a-tlas, a-tlético (Acordo Ortográfico
-        1990, Base XX 1). Only :meth:`Interpreter.syllabify_text` in the
-        written mode reads it.
-    syllable_tables : Mapping[str, Any]
-        The ``stem_cuts``, ``prefix_boundaries`` and ``seams`` tables of
-        ``stress.syllable_tables``, in the shape of a fragment's ``syllable``
-        part (docs/ir/o2i-ir-v1.md, 3.7.6). The IR compiler reads them as a
-        fragment placed before every plugin fragment. Empty (the default)
-        adds no table.
-    tonic_after_diphthong : Tuple[str, ...]
-        Vowel letters that open a stressed syllable of their own after a
-        written diphthong, lowercase, with their accented forms. Where the
-        stressed written syllable starts with one of them and the syllable
-        before it ends in one of :attr:`diphthongs`, the glide of that
-        diphthong stays in the syllable before, and the mark is written after
-        it. Portuguese ⟨baiuca⟩ is bai-u-ca (Acordo Ortográfico 1990, Base X,
-        4.º) and [bajˈukɐ], not [baˈjukɐ]. Empty (the default) puts the glide
-        in the onset of the stressed syllable, as the IPA division puts any
-        consonant before a vowel.
-    vowel_letters : Tuple[str, ...]
-        The letters this orthography uses as syllable NUCLEI, for the bundled
-        syllabifier. Left empty (the default) the splitter falls back to a
-        cross-linguistic vowel test that reads a letter's shape. That test
-        reads ⟨y⟩ and ⟨w⟩ from the spec's own grapheme table
-        (:func:`~orthography2ipa.vowels.semivowel_role`): a letter that writes
-        only a vowel is a nucleus, a letter that writes only a consonant or a
-        glide is not, and a letter that writes both is a nucleus only where no
-        vowel letter is beside it. Spanish ⟨y⟩ /ʝ i/ is then the onset of
-        ⟨mayo⟩, the off-glide of ⟨rey⟩ and the nucleus of ⟨rugby⟩.
-
-        Declaring the set states the language's own answer and nothing else
-        changes: the letters listed are nuclei, every other letter is not.
-    quantity_sensitive : bool
-        Stress is placed by **syllable weight**, not by an orthographic
-        ending. A quantity-sensitive system reads the *transcription* — a
-        syllable is heavy because its vowel is long or it has a coda — so no
-        ending table can express it, and the four detection rules above do not
-        apply. This is the Arabic and Latin system.
-
-        When set, stress is computed from the IPA by
-        :func:`~orthography2ipa.stress.detect_stress_by_weight`:
-
-        1. the final syllable, if it is **superheavy** (CVːC / CVCC) and
-           :attr:`superheavy_final_attracts` is set;
-        2. otherwise the penult, if it is **heavy** (CVː / CVC);
-        3. otherwise :attr:`default_position` (the antepenult, for Arabic).
-
-        Weight is only recoverable when the transcription is complete — for an
-        abjad that means the input must be diacritized. An undiacritized
-        skeleton has no vowels to weigh.
-    superheavy_final_attracts : bool
-        A superheavy final syllable takes the stress (Arabic ``kiˈtaːb``).
-        Unset for a system that never stresses the final syllable regardless of
-        its weight — the Latin rule. Only read when
-        :attr:`quantity_sensitive` is set.
-    max_onset : int
-        The most consonants a syllable may take as its onset, used to divide a
-        medial cluster between the previous syllable's coda and the next one's
-        onset. Weight depends entirely on where that boundary falls: with an
-        onset-maximising split, ``mudarris`` is ``mu-da-rris`` and its penult is
-        light; with Arabic's obligatory single onset it is ``mu-dar-ris``, the
-        penult is heavy, and the stress lands there — ``muˈdarris``, which is
-        the correct form.
-
-        Read by the quantity-sensitive cascade, and — when the spec actually
-        declares it (:attr:`max_onset_declared`) — as a hard cap on the
-        orthographic syllabifier's onsets too. The cap outranks the sonority
-        reasoning that otherwise derives the licit onsets: a language owner who
-        writes ``max_onset`` has stated the language's onset size, and that is
-        not something to second-guess.
-    max_onset_declared : bool
-        Whether :attr:`max_onset` came from the spec or is merely the default.
-        The two must be told apart: the default 1 is a *placeholder* and
-        applying it as a cap would force every language to a single-consonant
-        onset, splitting ⟨tr⟩ and ⟨bl⟩. Set by the loader, never by hand.
-    onset_clusters : Tuple[str, ...]
-        The language's complex onsets, in IPA. Declared, they decide every
-        complex onset the stress marker judges, and every one the bundled
-        syllabifier judges for a spec that sets ``constrain_onsets``, in
-        place of the built-in sonority shapes — which are calibrated on Germanic, Slavic and Romance
-        and are wrong in both directions elsewhere: Greek opens words with
-        ⟨κτ πτ σμ⟩, which no shape licenses, and Spanish opens none with /s/ +
-        stop, which the sibilant appendix licenses for everyone. A simple
-        onset and a rise onto a glide stay licit under any inventory and need
-        no entry here. Left empty, the built-in shapes decide.
-    constrain_mark_onsets : bool
-        Whether the stress mark's syllable division consults onset
-        phonotactics at all. Clear it for a language the built-in shapes get
-        wrong and whose own inventory is not written down yet — Khmer, whose
-        subscript consonants make onsets no sonority scale predicts. The mark
-        then falls where a plain vowel-group split puts it.
-    cliticless_words : Tuple[str, ...]
-        Orthographic forms that carry **no lexical stress** of their own —
-        prosodic clitics. A clitic is not an independent phonological word: it
-        leans on an adjacent host and falls inside the host's stress domain, so
-        it is never assigned a word stress (Watson 2002, *The Phonology and
-        Morphology of Arabic*, ch. 3, on stress domains; a clitic attaches to a
-        host and the host bears the stress). The four end-anchored rules and the
-        quantity-sensitive cascade both assume the word is a full prosodic word
-        and place a stress on it; for a listed form that assumption is wrong, and
-        this class turns the placement off so the form surfaces unstressed.
-
-        The forms are matched against the input word language-aware-lowercased
-        and NFC-normalized — the same key an inline ``word_exceptions`` entry
-        uses — so a spec lists them in the orthography of its input contract (for
-        Arabic, the diacritized function words ``مَا فِي مِن يَا …``). The class is
-        opt-in: a spec that does not declare it is unaffected. It is a purely
-        orthographic rule and cannot see syntax, so a homograph that is a clitic
-        in one reading and a full word in another (Gulf ``يَا`` — vocative
-        particle vs. the verb *yā* 'came') is destressed in every occurrence.
-
-        A written stress mark outranks the class: where the spec declares a
-        silent stress mark and the input carries it, the caller has named the
-        stressed syllable outright and the form keeps that stress (Russian во́
-        against clitic во). This is the one whole-word lookup matched on the
-        raw word rather than the mark-stripped key, because it is the one that
-        answers the same question the mark does.
-    coda_liquid_capture : bool
-        Opt-in sonority-based syllabification for the stress-mark splitter. The
-        bundled splitter is onset-maximising and hands a whole medial consonant
-        cluster forward as the next onset; for a ``liquid + consonant`` cluster
-        that is wrong (a liquid cannot open a rising onset), so the mark lands
-        one segment early — ``buˈɾmejʎu`` instead of ``buɾˈmejʎu``. With this set,
-        a leading liquid of a medial cluster closes the preceding syllable as its
-        coda, so the mark lands on the true onset. Default off: it changes only
-        where an existing stress mark is *drawn* (never which nucleus is
-        stressed, nor the segments), and only for specs that opt in.
-    accent2_mark : str
-        Pitch-accent 2 marker for the Scandinavian tonal word accents
-        (Swedish/Norwegian). When non-empty, a word whose stress falls on
-        the penult and whose final orthographic letter is in
-        :attr:`accent2_final_letters` is marked with this character instead
-        of :attr:`stress_mark` — the citable first approximation of the
-        accent-2 distribution (Riad 2014: accent 2 needs a post-stress
-        syllable; disyllabic trochees in ⟨-a⟩/⟨-e⟩ are its core class,
-        while antepenult-stressed words keep accent 1). Empty (the
-        default) = no pitch accent, plain stress marking.
-    accent2_final_letters : Tuple[str, ...]
-        The final orthographic letters that select :attr:`accent2_mark`.
-    secondary_stress : str
-        Whether the language has a SECOND degree of prominence below the main
-        word stress, and by which rule it is placed. Word stress is not a
-        binary stressed/unstressed switch: a metrical grid has levels, and a
-        syllable can be metrically strong (a foot head) without carrying the
-        word's main accent (Liberman & Prince 1977, *On Stress and Linguistic
-        Rhythm*, LI 8; Hayes 1995, *Metrical Stress Theory*, ch. 2-3).
-
-        Values:
-
-        ``""``
-            (default) no second level. The engine's prominence stays binary
-            and nothing changes for the spec.
-        ``"alternating"``
-            binary feet built LEFTWARD from the main stress: the second
-            syllable before it, the fourth, and so on, are foot heads and
-            carry secondary stress (Hayes 1995 ch. 3 on binary, quantity-
-            insensitive foot construction; ˌcombiˈnation, ˌrepreˈsentative).
-            A main stress on the first or second syllable leaves nothing to
-            build, so nothing is marked.
-
-        What the level *does* is not cosmetic. A secondary-stressed syllable
-        is **not unstressed**, so it stops matching the spec's
-        ``nucleus_unstressed`` (and ``nucleus_unstressed_open`` /
-        ``nucleus_unstressed_closed``) entries and matches
-        ``nucleus_secondary`` instead; a reduction rule written for weak
-        syllables therefore no longer reduces it. Position relative to the
-        main stress (``pretonic`` / ``posttonic``) is a different fact and is
-        still emitted. When a spec declares this,
-        :func:`~orthography2ipa.stress.apply_stress_mark` also writes the
-        secondary mark ``ˌ`` before those syllables.
-    compound_stress : str
-        How the words of a hyphen-joined group share the main stress.
-        :meth:`~orthography2ipa.g2p.G2P.transcribe` reads a hyphen as a word
-        break, so each element is transcribed, and marked, as a word of its
-        own.
-
-        Values:
-
-        ``""``
-            (default) every element keeps its own main stress mark.
-        ``"last"``
-            the group is one prosodic word whose last marked element carries
-            the main stress: every earlier element's :attr:`stress_mark` is
-            written as the secondary mark ``ˌ`` instead. An element that
-            :attr:`cliticless_words` leaves unmarked stays unmarked. Each
-            element's segments are those of the word alone.
-            :meth:`~orthography2ipa.g2p.G2P.transcribe_word` also reads a
-            hyphenated word element by element: it gives the same marks and
-            returns one token, with no space between the elements.
-    noncohering_suffixes : Tuple[str, ...]
-        Suffixes that form a prosodic word of their own. A word that ends in
-        one, after a base that ends in a vowel letter, is transcribed as two
-        stress domains: the base is read as a word alone, its main stress
-        mark becomes the secondary mark ``ˌ``, and the suffix carries the
-        main stress. A base that ends in a consonant stays joined, because a
-        base read alone loses the assimilation to the suffix onset. The
-        first listed suffix that matches wins.
-    noncohering_exceptions : Tuple[str, ...]
-        Words that end in a :attr:`noncohering_suffixes` entry but are read
-        as one stress domain, because the ending is not that suffix.
-    iambic_length : bool
-        Whether prominent syllables of a word are realised with a LONG
-        nucleus, independently of where the word-accent mark
-        (:attr:`stress_mark`) is written. Some languages accent an
-        end-anchored syllable for the accent mark, yet lengthen a
-        *different* syllable of the word by a weight-alternating footing
-        rule (Courtz 2008, *A Carib Grammar and Dictionary*, §2.3.1
-        "even syllables ... if the word initial syllable is light [...] odd
-        syllables ... [if it is] heavy" and §2.4.1 "All vowels may be
-        pronounced a little longer ... when stressed" — a description of
-        Eastern Surinamese Carib the author states explicitly differs from
-        Hoff 1968's Western Surinamese Carib stress system, so Hoff is not a
-        source for this rule even where a spec also cites Hoff for its
-        end-anchored accent mark). The rule
-        (:func:`~orthography2ipa.stress.iambic_length_positions`): a word of
-        fewer than three syllables is unaffected; otherwise every other
-        syllable is a foot head, starting from the first syllable if it is
-        HEAVY (a diphthong or a coda) or from the second if the first is
-        LIGHT (an open short-vowel syllable) — the word-final syllable is
-        never a foot head. A foot head lengthens only if it is itself light:
-        a syllable already closed or diphthongal is not further lengthened.
-        Weight is read off the resolved IPA (a property of the
-        transcription, like :attr:`quantity_sensitive`), so it runs before
-        the stress mark is written and never moves it.
-    source : str
-        Where the stress comes from. ``"rules"`` (the default) means this block —
-        declarative data a language owner wrote, that anyone can read, cite and
-        diff. ``"plugin"`` means *this language's stress is not expressible here*,
-        and a registered :class:`~orthography2ipa.stress_plugin.StressPlugin` must
-        supply it.
-
-        A spec has to opt in, because a plugin that places the stress **changes
-        the transcription**, and the transcription must be a function of the spec
-        and the input — never of what happens to be installed. If a spec asks for
-        a plugin and none is registered, that is an error, not a quiet fallback to
-        a different answer.
-
-        ``"plugin"`` is deprecated. ``G2P`` raises a ``DeprecationWarning`` when
-        it builds an engine on a spec that sets it, once per engine. No shipped
-        spec sets it.
-    notes : str
-        Free-form provenance / convention notes.
+    ``max_onset_declared`` is set by the loader, never by hand. ``source`` is
+    ``"rules"`` for this block; ``"plugin"`` is deprecated.
     """
     default_position: int = -2
     final_stress_endings: Tuple[str, ...] = ()
@@ -869,6 +382,7 @@ class StressRules:
     stress_mark: str = "ˈ"
     diphthongs: Tuple[str, ...] = ()
     ipa_diphthongs: Optional[Tuple[str, ...]] = None
+    marked_vowel_is_nucleus: bool = False
     closed_hiatus: Optional[ClosedHiatus] = None
     final_diphthongs: Optional[FinalDiphthongs] = None
     hiatus_endings: Tuple[str, ...] = ()
@@ -881,6 +395,7 @@ class StressRules:
     onset_clusters: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
+    stress_words: Tuple[Tuple[str, int], ...] = ()
     coda_liquid_capture: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()
@@ -903,36 +418,11 @@ class StressRules:
 class GraphemePosition(str, Enum):
     """Positional context in which a grapheme occurs.
 
-    These positions are standard in phonological descriptions and cover
-    the major environments where grapheme-to-phoneme mappings diverge.
-    They correspond to well-established concepts in phonology:
-
-    - **Word boundaries** (WORD_INITIAL, WORD_FINAL): Documented in
-      virtually every phonology textbook. E.g., German Auslautverhärtung
-      (final devoicing), English aspiration of word-initial stops.
-
-    - **Intervocalic** (INTERVOCALIC): The V_V environment is the most
-      important single context for lenition processes cross-linguistically.
-      E.g., Spanish /b d ɡ/ → [β ð ɣ] between vowels; Portuguese
-      intervocalic /s/ → [z]; Latin intervocalic voicing > Romance.
-
-    - **Cross-word intervocalic** (INTERVOCALIC_CROSS_WORD): Sandhi
-      environments where a consonant at a word boundary is flanked by
-      vowels across words. E.g., French liaison, Portuguese resyllabification
-      of final /s/ before a vowel-initial word.
-
-    - **Syllable positions** (ONSET, NUCLEUS, CODA): The three structural
-      positions of a syllable. E.g., English /l/ is clear [l] in onset
-      but dark [ɫ] in coda; Korean obstruent neutralisation in coda.
-
-    - **DEFAULT**: Fallback when no specific positional context applies.
-      Equivalent to the existing context-free ``graphemes`` mapping.
-
-    References
-    ----------
-    - Kenstowicz, M. (1994). *Phonology in Generative Grammar*. Blackwell.
-    - Hayes, B. (2009). *Introductory Phonology*. Wiley-Blackwell.
-    - Zsiga, E. (2013). *The Sounds of Language*. Wiley-Blackwell.
+    The positions are standard environments of phonological description: word
+    boundaries, ``INTERVOCALIC`` and ``INTERVOCALIC_CROSS_WORD``, the syllable positions,
+    the vowel-class, stress and aperture positions, and ``DEFAULT``, which equals the
+    context-free ``graphemes`` mapping. ``docs/engine/positional_graphemes.md`` lists each
+    position with its use and its references (Kenstowicz 1994; Hayes 2009; Zsiga 2013).
     """
     WORD_INITIAL = "word_initial"
     """Absolute word-initial position (#_).
@@ -1275,20 +765,11 @@ class ScriptType(str, Enum):
 class WeightedDistance:
     """Result of ``weighted_full_distance()`` with all component scores visible.
 
-    Attributes
-    ----------
-    inventory : float
-        Feature-mean inventory distance in [0, 1].
-    grapheme : float
-        Mean IPA distance for shared graphemes in [0, 1].
-    allophone : float
-        Jaccard allophone *similarity* in [0, 1] (higher = more overlap).
-    ancestry : float
-        Ancestry *similarity* in [0, 1] (higher = more related).
-    combined : float
-        Weighted combined *distance* in [0, 1].
-    weights : Tuple[float, float, float, float]
-        The component weights used: ``(w_inventory, w_grapheme, w_allophone, w_ancestry)``.
+    ``inventory`` is the feature-mean inventory distance and ``grapheme`` the mean IPA
+    distance for shared graphemes, both in [0, 1]. ``allophone`` is the Jaccard
+    allophone similarity and ``ancestry`` the ancestry similarity (higher means more
+    overlap or kinship). ``combined`` is the weighted distance in [0, 1].
+    ``weights`` is ``(w_inventory, w_grapheme, w_allophone, w_ancestry)``.
     """
 
     inventory: float
@@ -1306,31 +787,9 @@ class WeightedDistance:
 class LinguisticSource:
     """A bibliographic reference for a phonological decision.
 
-    Parameters
-    ----------
-    id : str
-        Short cite key, e.g. ``"wells1982"``.
-    author : str
-        Author(s), e.g. ``"Wells, J.C."``.
-    year : int
-        Publication year.
-    title : str
-        Full title of the work.
-    publisher : Optional[str]
-        Publisher name, if applicable.
-    url : Optional[str]
-        URL or DOI for online resources; ``None`` for print-only works.
-    doi : Optional[str]
-        Digital Object Identifier, e.g. ``"10.1017/S0025100323000105"``. The
-        preferred stable identifier for a citation: it resolves for as long
-        as the publisher exists, unlike a `url`, which rots.
-    wikipedia_url : Optional[str]
-        Wikipedia article URL for this source or the phenomenon it describes;
-        intended as a quick human reference, not a citable source.
-    pages : Optional[str]
-        Specific page range referenced, e.g. ``"pp. 45-72"``.
-    notes : Optional[str]
-        Optional annotation about what this source supports.
+    The fields are documented in ``orthography2ipa/data/SCHEMA.md`` (Sources Schema) and
+    ``docs/specs/bibliography.md``. ``doi`` is the preferred stable identifier, and
+    ``wikipedia_url`` is a human reference and not a citable source.
     """
 
     id: str
@@ -1353,64 +812,11 @@ class LinguisticSource:
 class SandhiRule:
     """A single sandhi / liaison rule applied across word boundaries.
 
-    Parameters
-    ----------
-    id : str
-        Unique identifier (e.g. ``"FR_LIAISON_Z"``).
-    name : str
-        Human-readable description.
-    left_context : str
-        Regex on IPA of word-final segment(s).
-    right_context : str
-        Regex on IPA of next-word-initial segment(s).
-    transform : Optional[str]
-        Replacement pattern substituted for the ``left_context`` match in the
-        LEFT word. ``None`` leaves the left word untouched (a right-only
-        rule); ``""`` deletes the match.
-    right_transform : Optional[str]
-        Replacement pattern substituted for the ``right_context`` match in the
-        RIGHT word. ``None`` (the default) leaves the right word untouched, so
-        a rule that declares only ``transform`` behaves exactly as it always
-        has. This is the mirror of :attr:`transform`: it is what a rule needs
-        when the TARGET of the change is the right word, whatever conditions
-        it. Catalan phrase-level spirantization is the case in point — a
-        PROGRESSIVE (left-conditioned) process, continuant-spreading rightwards
-        across the boundary: the *following* word's initial /b d ɡ/ lenites
-        because the *preceding* word ends in a continuant (``de`` → [ðə] in
-        ``la seva germana … de decidir``). The same shape covers
-        Spanish/Galician phrase-level lenition. Nothing in the field is tied to
-        the direction of conditioning: a genuinely regressive rule (right
-        context conditioning the left word) is expressed with ``transform``.
-
-        A single boundary may need both halves (``els dos`` → [əlz ðos]:
-        the left ⟨s⟩ voices *and* the right ⟨d⟩ lenites), so the two sides are
-        resolved independently — see :meth:`~orthography2ipa.sandhi.SandhiEngine.apply`.
-    left_spelling : Optional[str]
-        Regex that must also find a match in the SPELLING of the left word.
-        ``None`` (the default) sets no spelling condition. It is the spelling
-        mirror of :attr:`left_context`: what a rule needs when two words with
-        the same IPA take different sandhi, because only the written form
-        tells them apart (French ⟨cent⟩ and ⟨sang⟩ are both [sɑ̃], and only
-        ⟨cent ans⟩ links with [t]). The spelling is the casefolded text of the
-        word without the punctuation around it, and a hyphen ends it: in
-        ⟨vingt-deux⟩ the two words read ``vingt`` and ``deux``.
-    right_spelling : Optional[str]
-        The same condition on the spelling of the right word.
-    left_joined_spelling : Optional[str]
-        Regex that must find a match in the JOINED spelling of the left word:
-        for a word joined to the word before it by a hyphen, the spelling of
-        that word, ``-`` and its own spelling; for any other word, its own
-        spelling. It spans at most two words. In ⟨quatre-vingt-deux⟩ the
-        joined spellings are ``quatre``, ``quatre-vingt`` and ``vingt-deux``,
-        so ``^(?!quatre-vingt$)`` tells ⟨vingt-deux⟩ from ⟨quatre-vingt-deux⟩,
-        and an anchored word list such as ``^(?:les|des)$`` also says that the
-        word is not joined (⟨donne-les⟩ reads ``donne-les``).
-    right_joined_spelling : Optional[str]
-        The same condition on the joined spelling of the right word.
-    obligatory : bool
-        Whether this rule applies unconditionally.
-    notes : str
-        Optional notes.
+    Every field is documented in ``orthography2ipa/data/SCHEMA.md`` (Sandhi Rule
+    Schema) and in ``docs/specs/data_model.md``. ``transform`` rewrites the left
+    word and ``right_transform`` the right word, and the two sides resolve
+    independently (:meth:`~orthography2ipa.sandhi.SandhiEngine.apply`). A rule
+    declares at least one of the two.
     """
     id: str
     name: str
@@ -1436,273 +842,18 @@ class SandhiRule:
 class AllophoneRule:
     """One declarative, context-conditioned ``phoneme → surface`` rewrite.
 
-    This is the mirror of ``positional_graphemes`` on the *phoneme* side: it
-    is the POST-lexical half of the library's "two maps" (orthography →
-    phoneme → surface allophone). Where ``positional_graphemes`` conditions
-    a grapheme's IPA on orthographic context, an ``AllophoneRule`` conditions
-    a selected phoneme's *surface* realisation on phonological context —
-    syllable position, stress, word position and neighbouring segments.
+    A rule is pure data. It compiles into
+    :class:`orthography2ipa.allophony.AllophoneRescorer`, which runs after
+    phoneme selection and before the stress mark and sandhi. It fires for a slot
+    when the chosen phoneme is in :attr:`phonemes` and every declared condition
+    holds. An unset condition matches anything. The slot's candidate becomes
+    :attr:`surface` at the same beam cost.
 
-    Rules are **pure data** (no code in specs). They compile into a
-    :class:`~orthography2ipa.rescorer.LatticeRescorer`
-    (:class:`orthography2ipa.allophony.AllophoneRescorer`) that runs as the
-    engine's post-lexical pass — after positional/weight phoneme selection,
-    before stress-mark insertion and cross-word sandhi.
-
-    A rule fires for a lattice slot when the slot's chosen phoneme is one of
-    :attr:`phonemes` **and every declared condition holds** (all conditions
-    are ANDed; a condition left ``None`` / empty is "don't care"). When it
-    fires the slot's matching candidate is rewritten to :attr:`surface` at
-    the same beam cost — a deterministic realisation, not a new beam branch.
-
-    The condition vocabulary is deliberately small but expressive enough to
-    state the cross-linguistically common post-lexical processes:
-
-    - **Final-obstruent devoicing** — ``word_final=True``.
-    - **Unstressed vowel reduction** — ``stress="unstressed"`` (engine path
-      only; stress is unavailable to the standalone tokenizer, so a
-      stress-conditioned rule is inert there, exactly like the
-      stress-conditioned positional rules).
-    - **Intervocalic flapping** — ``preceded_by="vowel"`` +
-      ``followed_by="vowel"``.
-    - **Nasal place assimilation** — ``followed_by_phoneme=("k", "ɡ")`` (→
-      velar) or ``("p", "b", "m")`` (→ labial), matching the *next slot's*
-      chosen phoneme rather than its grapheme.
-
-    Parameters
-    ----------
-    id : str
-        Unique identifier (e.g. ``"CA_DEVOICE_D"``). Used for id-keyed
-        inheritance overlay (:class:`InheritanceMode.OVERLAY_BY_ID`), exactly
-        like :class:`SandhiRule`: a child spec redeclaring this ``id``
-        replaces the inherited rule in place; a new ``id`` is appended.
-    phonemes : Tuple[str, ...]
-        The underlying phoneme(s) this rule targets. A bare string is
-        accepted and normalised to a 1-tuple.
-
-        An **empty** tuple targets nothing, so the rule can never fire. That
-        is how a child spec **disables** a rule it inherits by ``id``: the
-        overlay replaces rules by id but cannot delete them, and a dialect
-        that simply lacks a parent's process needs to say so. Valencian
-        keeps word-final ⟨-r⟩ and the final ⟨-nt⟩ stop that Central Catalan
-        deletes, and states it by re-declaring those ids with no phonemes.
-    surface : str
-        The surface realisation the matched phoneme is rewritten to.
-    word_initial, word_final : Optional[bool]
-        Require the grapheme to be word-initial / word-final (or, when
-        ``False``, require it *not* to be). ``None`` = don't care.
-    stress : Optional[str]
-        ``"stressed"`` or ``"unstressed"`` — require the grapheme's syllable
-        to carry (or not carry) primary stress. Needs engine-supplied stress
-        context; inert on the standalone tokenizer path.
-    syllable_position : Optional[str]
-        ``"onset"``, ``"coda"`` or ``"nucleus"``. A vowel is a nucleus; a
-        consonant followed by a vowel (same word) is an onset, otherwise a
-        coda (maximal-onset heuristic).
-    preceded_by, followed_by : Optional[str]
-        A neighbouring-*grapheme* class the previous / next grapheme must
-        match: ``"vowel"``, ``"consonant"``, ``"consonant_cluster"`` (the
-        neighbour begins two or more consonant segments, counting away from
-        this grapheme — a geminate, a multi-consonant grapheme such as ⟨x⟩
-        /ks/, or a consonant whose own neighbour is a consonant; this is the
-        context closed-syllable shortening and complementary quantity need),
-        ``"coda"`` (the neighbour is in coda position — what a vowel needs to
-        see to nasalise before a coda nasal, while leaving an onset nasal
-        alone), ``"front_vowel"``, ``"back_vowel"``, ``"palatal"`` (a palatal /
-        palato-alveolar consonant, decided by the neighbour's IPA — the
-        mirror of the ``BEFORE_PALATAL`` position), ``"emphatic"`` (a
-        pharyngealized / "emphatic" consonant, decided by the neighbour's IPA
-        carrying the ``ˤ`` diacritic — a generic feature class, not
-        Arabic-specific, though Arabic's ``sˤ dˤ tˤ ðˤ`` triggering
-        emphasis-spread/tafkhim vowel backing is its best-known instance:
-        Watson 2002; Davis 1995) or ``"word_boundary"`` (no neighbour).
-        Predicates delegate to :mod:`orthography2ipa.vowels`.
-    preceded_by_2, followed_by_2 : Optional[str]
-        The same neighbour-class vocabulary, tested TWO graphemes away. A
-        phonological process often looks past a mute letter: Russian
-        final devoicing applies to the ⟨в⟩ of ⟨любовь⟩ [lʲʊˈbofʲ] because the
-        ⟨ь⟩ that follows it is word-final, and the ⟨ь⟩ itself is silent
-        (``followed_by_phoneme=["ʲ"]`` + ``followed_by_2="word_boundary"``).
-        Without it a spec has to enumerate the consonant × soft-vowel product
-        as spellings, which is a design violation. The vocabulary includes
-        ``"any"`` — matches any existing neighbour grapheme regardless of
-        class, the "there IS a grapheme here" test (as opposed to
-        ``"word_boundary"``, which tests the opposite). Before ``"any"``
-        existed, a rule that only cared *whether* a grapheme stood two away
-        (not what class it was) had to be declared as a redundant
-        vowel/consonant PAIR — see ``EN_GB_ED_SYNCOPE_AFTER_V`` /
-        ``_AFTER_C`` in ``en-GB.json``, kept as two rules for that historical
-        reason even though ``"any"`` would now collapse them to one.
-    preceded_by_3 : Optional[str]
-        The same neighbour-class vocabulary (including ``"any"``), tested
-        THREE graphemes away. English past-tense ⟨-ed⟩ needs this for its
-        "is there a stem in front of the ending" gate: ``fed``/``ted`` are
-        monosyllables whose ⟨ed⟩ IS the stem, not the suffix, and the
-        stem-final consonant sits only ONE grapheme before the mute ⟨e⟩
-        (⟨preceded_by_2⟩ from the ⟨d⟩) — always present, so it cannot tell
-        a real stem from none. The grapheme BEFORE that stem consonant
-        (⟨preceded_by_3⟩ from the ⟨d⟩) exists only when there is an actual
-        stem (``used``, ``watched``) and not in the three-letter monosyllables
-        (Cruttenden 2014, § 4.3 treats ⟨-ed⟩ as the past/participial suffix,
-        which by definition attaches to something).
-    followed_by_3 : Optional[str]
-        The mirror of ``preceded_by_3``: the class of the grapheme THREE
-        after the anchor. Portuguese word-final ⟨-ens⟩ needs it to tell the
-        plural ending (homens, ``followed_by_3="word_boundary"`` from the
-        ⟨e⟩) from a medial ⟨ens⟩ before a consonant (menstruação).
-    preceded_by_phoneme, followed_by_phoneme : Tuple[str, ...]
-        The chosen phoneme of the previous / next lattice slot must be one of
-        these — the *phoneme*-level neighbour condition (for e.g. nasal place
-        assimilation, which conditions on the following consonant's place).
-        Empty = don't care.
-    preceded_by_phoneme_2, followed_by_phoneme_2 : Tuple[str, ...]
-        Like :attr:`preceded_by_phoneme`/:attr:`followed_by_phoneme` but two
-        graphemes away, read from the GRAPHEME layer's first declared
-        candidate — the UNDERLYING phoneme, known before any rule has run
-        (Russian ⟨с⟩ of ⟨гости⟩ palatalises because the ⟨т⟩ after it stands
-        before a soft vowel; that is a fact about the ⟨т⟩'s underlying
-        identity, not about what it surfaces as). Empty = don't care.
-    followed_by_phoneme_3 : Tuple[str, ...]
-        Like :attr:`followed_by_phoneme_2`, three graphemes ahead (the
-        Midi loi de position: a mid vowel before an obstruent-liquid onset
-        is close only when a full vowel, not a schwa, follows the onset).
-    requires_other_nucleus : Optional[bool]
-        Require (``True``) — or forbid (``False``) — that some OTHER slot
-        in the word carries a syllable nucleus. A rule that DELETES a
-        vowel (``surface: ""``) must not empty the word of its only
-        nucleus: every prosodic word contains at least one syllable
-        (Hayes 2009, ch. 13; Blevins 1995, "The syllable in phonological
-        theory"). Romanian's asyllabic word-final ⟨i⟩ is the motivating
-        case — a desinence, so ⟨lupi⟩ is [lupʲ] but the monosyllables
-        ⟨și⟩ [ʃi], ⟨fi⟩ [fi], ⟨zi⟩ [zi] keep a full vowel because they
-        have no other nucleus (Chitoran 2002, ch. 5). ``None`` = don't
-        care.
-    followed_by_nucleus : Optional[bool]
-        Require (``True``) — or forbid (``False``) — that a syllable
-        nucleus occurs LATER in the word than this slot. This is the
-        final-syllable predicate: ``False`` selects the last nucleus of
-        the word, ``True`` every earlier one. Distinct from
-        :attr:`requires_other_nucleus`, which is direction-blind and asks
-        only whether some other slot anywhere in the word is a nucleus.
-        Non-final reduction and final-syllable strengthening both need
-        the direction. ``None`` = don't care.
-    preceded_by_surface_phoneme_2 : Tuple[str, ...]
-        Like :attr:`preceded_by_phoneme_2` but reads the LATTICE SLOT two
-        positions back — the resolved, pre-this-rescorer SURFACE candidate
-        (:attr:`~orthography2ipa.rescorer.RescoreContext.slots`\\
-        ``[index - 2].top``), not the grapheme's first declared candidate.
-        Needed whenever the underlying/declared candidate order disagrees
-        with the actually-selected surface: English ⟨-ed⟩ devoicing must
-        see whether the STEM ends in a voiced or voiceless consonant as
-        actually pronounced — ``used``/``closed``/``pleased``/``breathed``
-        already resolve their stem-final ⟨s⟩/⟨th⟩ to voiced [z]/[ð] by
-        ordinary intervocalic weighting before this rule ever runs, but
-        ⟨s⟩'s and ⟨th⟩'s first DECLARED candidate is the voiceless member
-        ([s], [θ]), which is a lie about this word (Cruttenden 2014, § 4.3:
-        the devoicing trigger is the stem's actual final segment). Empty =
-        don't care.
-    preceded_by_grapheme : Tuple[str, ...]
-        The previous slot's *source grapheme* (matched case-insensitively)
-        must be one of these — the backward counterpart of
-        :attr:`followed_by_grapheme`. A rule often needs to know which
-        LETTER stands before it even though that letter spells nothing, and
-        the phoneme layer cannot report a silent neighbour: English
-        ⟨-ed⟩ devoices to [t] after a voiceless stem (*walked*) but the
-        trigger is only the past-tense ending, so the ⟨d⟩ must see the
-        mute ⟨e⟩ before it and not fire in *food* (Cruttenden 2014,
-        § 4.3). Empty = don't care.
-    followed_by_grapheme : Tuple[str, ...]
-        The next slot's *source grapheme* (matched case-insensitively) must
-        be one of these. The positive counterpart of
-        :attr:`followed_by_grapheme_not`, for processes triggered by a
-        letter group whose phoneme hides its cluster nature — Swedish
-        stressed vowels are short before ⟨ng⟩ ⟨nk⟩ ⟨sk⟩ (historically /ŋɡ
-        ŋk sk/ clusters, Riad 2014), but ⟨ng⟩'s phoneme is the single [ŋ]
-        and ⟨sk⟩'s first candidate the single [ɧ], so the generic
-        consonant-cluster neighbour class cannot see them. Empty = don't
-        care.
-    followed_by_grapheme_not : Tuple[str, ...]
-        The next slot's *source grapheme* (matched case-insensitively) must
-        NOT be one of these. Orthographies mark phonological facts in the
-        spelling of the following letter group — German writes a short vowel
-        before ⟨ss⟩/⟨ck⟩/⟨tz⟩, whose single-consonant phonemes are
-        indistinguishable at the phoneme layer from the plain letters that
-        permit a long vowel — so this is the only layer that can veto such a
-        rule. Empty = don't care.
-    word_contains_grapheme : Tuple[str, ...]
-        At least one of these letters must occur ANYWHERE in the current
-        source word (matched case-insensitively). Word-scope rather than
-        neighbour-scope: some orthographies mark a property of the whole
-        word on a single consonant letter that may stand any distance from
-        the segment it conditions. Ottoman Turkish is the case that
-        motivated it — the abjad leaves most vowels unwritten, and the
-        choice between the back and front member of a vowel-harmony pair is
-        signalled by whether the word is spelt with a "hard" letter
-        ⟨ح خ ص ض ط ظ ع غ ق⟩ or a "soft" one ⟨ت س ك گ ه⟩, which the
-        neighbour conditions cannot see across intervening letters. The check
-        is a raw substring test over the joined source word, so a multi-
-        character grapheme key matches wherever that sequence occurs as a
-        substring rather than by slot-grapheme membership. Empty = don't
-        care.
-    word_contains_grapheme_not : Tuple[str, ...]
-        None of these letters may occur anywhere in the current source word.
-        The negative counterpart of :attr:`word_contains_grapheme`, needed
-        so a default (unmarked-harmony) reading can be stated as "no hard
-        letter anywhere" rather than enumerated. Empty = don't care.
-    grapheme : Optional[Tuple[str, ...]]
-        Require the slot's own *source grapheme* to be one of these (matched
-        case-insensitively). This lets a rule target a surface shift that
-        depends on where the phoneme came from — e.g. Portuguese unstressed
-        ⟨o⟩ reduces to [u], but before a coda nasal that reduced [u] lowers
-        back to [o] ([õ]) whereas a lexical ⟨u⟩ stays [ũ]; both are the same
-        phoneme [u], so only the source grapheme distinguishes them. ``None``
-        / empty = don't care.
-    word : Optional[Tuple[str, ...]]
-        Require the slot's whole **source word** to be one of these (matched
-        case-insensitively against the concatenated source graphemes of the
-        current word). This is the lexeme-level hook for facts that are
-        genuinely lexical rather than phonological — above all the
-        unpredictable open/close quality of a stressed mid vowel in Romance
-        (Portuguese ⟨sopa⟩ [ˈsopɐ] with close [o] vs ⟨sova⟩ [ˈsɔvɐ] with open
-        [ɔ]; the two are spelled and stressed alike, only the lexeme decides).
-        Unlike a whole-word ``word_exceptions`` entry — which freezes the
-        entire pronunciation and so cannot be shared across dialects that
-        differ elsewhere in the word — a ``word``-keyed rule pins ONLY the one
-        surface it rewrites and lets every other process (reduction, sandhi,
-        rhotic choice, affrication) run normally, so it inherits cleanly to
-        child dialects. ``None`` / empty = don't care.
-    append : str
-        IPA appended to the matched phoneme instead of replacing it, so the
-        realisation is ``phoneme + append`` and one rule can state an
-        insertion for a whole class of targets at once. Epenthesis is the
-        motivating process: the inserted vowel is the same wherever it goes,
-        while the segment it attaches to is any member of a class, and a
-        fixed :attr:`surface` string can only name one of them. Mutually
-        exclusive with :attr:`surface`; empty (the default) = this rule
-        rewrites rather than inserts.
-    notes : str
-        Free-form provenance / convention notes.
-    mutates_neighbor : Optional[str]
-        An IPA modifier/diacritic (e.g. ``"ʲ"``) this rule adds to an
-        ADJACENT slot's candidate when this rule fires — combined with
-        ``surface=""`` this is the "marker grapheme" pattern: a written
-        letter that palatalizes (or otherwise mutates) its neighbour and
-        contributes no segment of its own. Goidelic slender/broad marking
-        (Manx ``giare`` → [ɡʲɛːr]: the ⟨i⟩ of ⟨gia-⟩ palatalizes ⟨g⟩ and does
-        not itself surface) is the motivating case; the mechanism is
-        generic — Slavic/Cyrillic soft-sign palatalization and similar
-        marker-grapheme phenomena in other orthographies fit the same
-        shape. ``None`` (the default) = this rule does not mutate a
-        neighbour. Requires :attr:`mutates_neighbor_side`. See
-        [`docs/allophony.md`](../docs/allophony.md#marker-graphemes)
-        for the worked example and the honest gv WikiPron delta.
-    mutates_neighbor_side : Optional[str]
-        Which adjacent slot receives :attr:`mutates_neighbor`'s feature,
-        relative to THIS rule's own anchor grapheme: ``"preceding"`` (the
-        grapheme before it — the Goidelic case, a trailing slender vowel
-        palatalizing the consonant onset before it) or ``"following"``
-        (the grapheme after it). Required together with
-        :attr:`mutates_neighbor`.
+    Every field is documented in ``orthography2ipa/data/SCHEMA.md`` (Allophone
+    Rule Schema) and in ``docs/engine/allophony.md``. ``id`` keys the inheritance
+    overlay, and an empty ``phonemes`` disables an inherited rule. A bare string
+    for ``phonemes`` becomes a 1-tuple. ``append`` and ``surface`` exclude each
+    other. ``mutates_neighbor`` needs ``mutates_neighbor_side``.
     """
     id: str
     phonemes: Tuple[str, ...]
@@ -1828,23 +979,9 @@ class AllophoneRule:
 class Ancestor:
     """A single ancestry link from a language to one of its ancestors.
 
-    Parameters
-    ----------
-    code : str
-        Language code of the ancestor (must exist in registry).
-    role : AncestorRole
-        Type of historical relationship.
-    weight : float
-        Approximate contribution to descendant's phonological system
-        [0.0, 1.0].  Guidelines:
-        - PARENT: 0.7-1.0 (dominant genetic lineage)
-        - SUBSTRATE: 0.05-0.30 (phonological/structural traces)
-        - SUPERSTRATE: 0.10-0.40 (heavy lexical / some structural)
-        - ADSTRATE: 0.05-0.20 (ongoing contact)
-        - LEXIFIER: 0.50-0.80 (vocabulary source for creoles)
-        - CREOLE_BASE: 0.20-0.50 (grammar source for creoles)
-    notes : str
-        Optional notes about this specific relationship.
+    ``code`` is the ancestor's registered code, ``role`` the :class:`AncestorRole`, and
+    ``weight`` the approximate contribution to the descendant's phonology in [0.0, 1.0].
+    The weight range of each role is in ``docs/specs/data_model.md``.
     """
     code: str
     role: AncestorRole
@@ -2236,8 +1373,7 @@ class LanguageSpec:
     know which one you got.
 
     ``syllabify`` is deliberately NOT declared here: a syllabifier is a
-    refinement, not a decision. It must reach the same answer by better means, and
-    the conformance kit fails it if it does not. See
+    refinement, not a decision. It must reach the same answer by better means. See
     :mod:`orthography2ipa.plugins`."""
 
     constrain_onsets: bool = False
@@ -2646,10 +1782,7 @@ class LanguageSpec:
     """Attestation period.  ``None`` if unknown.
 
     For living languages, set ``end_year=None``.  For historical/extinct
-    languages, set both ``start_year`` and ``end_year``.  Enables
-    :func:`~orthography2ipa.distance.temporal_distance` and
-    ancestor weight decay in
-    :func:`~orthography2ipa.distance.ancestry_similarity`."""
+    languages, set both ``start_year`` and ``end_year``."""
 
     valid_ceiling: Optional[Dict[str, "ValidCeiling"]] = None
     """Measured PER floors, keyed by the gold **dataset** each was folded
@@ -2658,7 +1791,7 @@ class LanguageSpec:
     etc.), so the measurement is scoped to a (language, dataset) pair, never
     to the language alone: a ceiling measured on one gold does not carry
     over to another gold of the same language, which may use different
-    conventions and has not been folded (issue #1350).  A language may
+    conventions and has not been folded.  A language may
     legitimately carry several entries, one per gold it has been measured
     against.  ``None``, or a dataset absent from the mapping, means no such
     measurement has been executed for that row yet — the honest default: an
@@ -2667,10 +1800,9 @@ class LanguageSpec:
     audit: Optional[Dict[str, "AuditRecord"]] = None
     """Machine-readable audit conclusions, keyed by the gold **dataset** each
     was reached against — ``{"wikipron": AuditRecord(...)}``, mirroring how
-    :attr:`valid_ceiling` is keyed.  This is the record issue #1369 asks for:
-    without it, a row that was fully audited with a firm "nothing to fix"
-    conclusion leaves no trace a machine can find, and gets re-audited from
-    scratch by a later wave.  A ``valid_ceiling`` entry proves a NUMBER; an
+    :attr:`valid_ceiling` is keyed.  It lets a machine find a row that was fully audited
+    with a firm "nothing to fix" conclusion, so a later audit does not repeat
+    it.  A ``valid_ceiling`` entry proves a NUMBER; an
     ``audit`` entry records a VERDICT — the two commonly travel together (an
     ``input_limited`` conclusion usually cites the ``ValidCeiling`` that
     measured it) but an audit can conclude without ever producing a ceiling
@@ -2882,7 +2014,7 @@ class LanguageSpec:
                     object.__setattr__(self, "inherits", a.code)
                     break
 
-        # Deep-freeze every field. All construction-time mutation above is now
+        # Deep-freeze every field. All construction-time mutation above is
         # done; from here the spec is genuinely immutable, so registry.get()
         # can safely hand out the shared cached instance (see FrozenDict).
         for _f in fields(self):
@@ -2896,27 +2028,10 @@ class LanguageSpec:
     ) -> List[str]:
         """Resolve a grapheme to its IPA candidates for a given position.
 
-        Lookup order:
-        1. ``positional_graphemes[grapheme][position]`` — exact match
-        2. ``positional_graphemes[grapheme][DEFAULT]`` — positional default
-        3. ``graphemes[grapheme]`` — base mapping fallback
-
-        Parameters
-        ----------
-        grapheme : str
-            The orthographic grapheme key.
-        position : GraphemePosition
-            The phonological position to resolve for.
-
-        Returns
-        -------
-        List[str]
-            IPA candidates, ordered from most to least common.
-
-        Raises
-        ------
-        KeyError
-            If the grapheme is not found in any mapping.
+        Lookup order: ``positional_graphemes[grapheme][position]``, then
+        ``positional_graphemes[grapheme][DEFAULT]``, then ``graphemes[grapheme]``. Returns
+        the candidates from most to least common. Raises ``KeyError`` when no mapping holds
+        the grapheme.
         """
         # Check positional overrides first
         if position is not None:

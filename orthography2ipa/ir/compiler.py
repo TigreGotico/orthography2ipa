@@ -1442,9 +1442,16 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.stress_words:
+            words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
+            if len(words) != len(st.stress_words):
+                raise ValueError("stress_words: two keys are the same word in lowercase NFC")
+            stress["words"] = [[w, n] for w, n in sorted(words.items())]
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
+        if st.marked_vowel_is_nucleus:
+            stress["marked_nucleus"] = 1
         if st.ipa_diphthongs is not None:
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:

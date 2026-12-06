@@ -117,7 +117,7 @@ orthography2ipa.resolve("en-NZ")  # 'en-GB'
 try:
     orthography2ipa.get("xx")
 except KeyError as e:
-    print(e)  # "unsupported language: 'xx.json' not found. Available: {...}"
+    print(e)  # "unsupported language: 'xx' is not a registered code. Close codes: ... List all codes with orthography2ipa.available_codes()."
 ```
 
 An unregistered regional tag such as `en-NZ` reaches the nearest registered variety. Pass `strict=True` to `get()` to refuse that guess and get the `KeyError`. [registry.md](../reference/registry.md) gives the resolution order, the curated defaults and the alias table.
@@ -212,6 +212,23 @@ The loader derives `family`, and no spec author writes it. It is the chain of cl
 
 `location` is one representative point for the language, with the source that gave it. Most points come from Glottolog. A point from [Wikidata](https://www.wikidata.org) cites its item and property in `notes`, as the `es-ES` point above does.
 
+## Engine options
+
+`G2P(lang, **options)` takes these keyword options. All are optional.
+
+| Option | Behaviour |
+| :--- | :--- |
+| `spec` | Run on this `LanguageSpec` and not on the registry's. Use it for a variation of a shipped spec, such as a `dataclasses.replace` copy. The engine compiles the spec to its IR once and never reads the attribute again. The compiler raises `IRUnsupportedFeature` at the first transcription for a spec that it refuses. The engine never writes to the spec, so the shared registry object is unchanged. `lang` is still resolved, and still names the language of the result |
+| `expand_allophones` | Branch the beam over every allophone in `spec.allophones`, at a cost of `+0.5` per rank after the first. This adds every variant to the search space. It does not pick the variant that fits the context. Independent of `apply_allophony` |
+| `apply_allophony` | Apply the `allophone_rules` of the spec after phoneme selection and the caller's rescorers, and before the stress marks and sandhi (default `True`). `False` gives the broad, phonemic output |
+| `dialect_profile` | A `DIALECT_PROFILES` key that `transcribe` and `transcribe_detailed` apply to the sentence IPA. The word methods do not apply it |
+| `apply_sandhi` | Apply the `sandhi_rules` of the spec (default `True`). `False` does not turn off `Pipeline(sandhi=...)` |
+| `apply_stress` | Insert stress marks when the spec declares stress rules (default `True`) |
+| `allow_undeclared_phonemes` | Accept a forced `<phoneme ph="...">` reading that holds a segment outside the declared inventory. The default `False` raises `MarkupError` for such a reading |
+| `expose_ambiguous_endings` | Let a list-valued `grammatical_endings` entry add its lower-ranked readings to the beam (default `True`). The 1-best output is the same either way. The benchmark scoreboard sets it `False`, so that its oracle columns measure ranking error only |
+| `on_unmapped` | The reaction to a character that the spec does not map. See [api_stability.md](../reference/api_stability.md#unmapped-characters) |
+| `pipeline` | The steps of this engine alone. See the sections below. Another engine in the same process does not see them |
+
 ## Preparing text before the lattice
 
 A `Pipeline` holds two roles that prepare the text. The caller supplies each one, and the library depends on neither.
@@ -253,20 +270,20 @@ The two functions stand in for a number expander and a diacritic marker, such as
 
 `Pipeline(sandhi=...)` holds a `SandhiPlugin` instance. Its `apply` method gets the IPA, the spelling and the pause flag of each word, after the `sandhi_rules` of the spec, and it returns one IPA string per word. A different length raises `ValueError`. `apply_sandhi=False` turns off the rules of the spec, not this field.
 
-`rescorer=` or `plugins={"rescore": ...}` with `rescore`, and `sentence_rescorer=` or `plugins={"sandhi": ...}` with `sandhi`, raise `ValueError`. A field replaces a plugin of that stage that the spec names.
+`rescorer=` or `plugins={"rescore": ...}` with `rescore`, and `plugins={"sandhi": ...}` with `sandhi`, raise `ValueError`. A field replaces a plugin of that stage that the spec names.
 
 ## The deprecated stage arguments
 
-The `G2P` arguments `normalizer=`, `rescorer=`, `sentence_rescorer=` and `plugins=` are deprecated. They keep working for one stable cycle. Each one raises a `DeprecationWarning` that names the release that removes it and the field to use.
+The `G2P` arguments `normalizer=`, `rescorer=` and `plugins=` are deprecated. They keep working for one stable cycle. Each one raises a `DeprecationWarning` that names the release that removes it and the field to use.
 
 | Deprecated argument | Use in its place |
 | :--- | :--- |
 | `normalizer=` | `Pipeline(expand=...)`, and `Pipeline(mark=...)` for the marks that it adds |
 | `plugins={"normalize": name}` | `Pipeline(expand=...)` or `Pipeline(mark=...)`, by what the plugin does |
 | `rescorer=`, `plugins={"rescore": name}` | `Pipeline(rescore=...)` |
-| `sentence_rescorer=`, `plugins={"sandhi": name}` | `Pipeline(sandhi=...)` |
+| `plugins={"sandhi": name}` | `Pipeline(sandhi=...)` |
 
-A `SentenceRescorer` runs before the `sandhi_rules` of the spec, and `Pipeline(sandhi=...)` runs after them. A `SandhiPlugin` gets the spelling and the pause flag of each word, which a cross-word rule needs.
+`Pipeline(sandhi=...)` runs after the `sandhi_rules` of the spec. A `SandhiPlugin` gets the spelling and the pause flag of each word, which a cross-word rule needs.
 
 ## Installing and writing a plugin
 
@@ -299,7 +316,7 @@ G2P("pt-PT").pipeline == Pipeline()     # True: no step, the rules alone
 To write a plugin, do these steps:
 
 1. Write the step. A syllabifier subclasses `SyllabifierPlugin`, and a sandhi step subclasses `SandhiPlugin`. A rescorer is a `LatticeRescorer`, and a text step is a function from text to text. The engine reads no `language_codes` and no `priority`.
-2. Test the class in your own suite. Compare `G2P(lang)` with `G2P(lang, pipeline=Pipeline(...))` over words of your language, and check that a syllabifier joins back to the word. The contract checks `assert_syllabifier_conforms` and `assert_rescorer_conforms` in `orthography2ipa.conformance` are deprecated, and go in the next major release. Each call raises a `DeprecationWarning`.
+2. Test the class in your own suite. Compare `G2P(lang)` with `G2P(lang, pipeline=Pipeline(...))` over words of your language, and check that a syllabifier joins back to the word.
 3. For a syllabifier, pass an instance in `Pipeline(syllabifier=...)`. This stage has no entry point.
 4. For a rescorer, pass the `LatticeRescorer` objects in `Pipeline(rescore=...)`. For a sandhi plugin, pass the instance in `Pipeline(sandhi=...)`. A text step for `Pipeline(expand=...)` or `Pipeline(mark=...)` is a function from text to text.
 5. Do not register an entry point. Discovery by entry point, and the base classes `NormalizePlugin`, `RescorerPlugin` and `StressPlugin`, are deprecated and go in the next major release. A subclass of one of these classes raises a `DeprecationWarning`.
@@ -354,7 +371,7 @@ The address bar holds the selected language as a fragment, for example `#eu-x-zu
 To build the page on your machine, run this command from a checkout:
 
 ```bash
-python scripts/gen_explorer.py
+python scripts/gen_explorer.py --write
 ```
 
 The script writes `docs/explorer.html`, with the data embedded in the page. The same specs and the same results file give the same bytes on each run. The file is not in the repository, because `.gitignore` lists it. The workflow `.github/workflows/pages.yml` builds it on each push to `dev` and publishes it to the `gh-pages` branch as `index.html`. [benchmarks.md](../evaluation/benchmarks.md) and [scoreboard.md](../evaluation/generated/scoreboard.md) say how far each PER figure on the page goes.

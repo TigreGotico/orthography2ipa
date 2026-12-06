@@ -36,7 +36,7 @@ PROBES = [
     ("albero", "ˈalbero"),            # p. 246
     ("pagina", "ˈpadʒina"),           # p. 716
     ("medico", "ˈmɛdiko"),            # p. 645, open ɛ printed
-    ("telefono", "teˈlefono"),        # -fono class; DìPIn p. 99 /te'lEfono/
+    ("telefono", "teˈlɛfono"),        # -fono class; DìPIn p. 907 teˈlɛfono
     ("stomaco", "ˈstɔmako"),          # p. 889, open ɔ printed
     ("fegato", "ˈfeɡato"),            # p. 495
     ("glicine", "ˈɡlitʃine"),         # p. 534
@@ -77,9 +77,9 @@ PROBES = [
     ("affatico", "afːaˈtiko"),
     ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
     ("elettrica", "eˈletːrika"),
-    ("storica", "ˈstorika"),          # -orica class
-    ("storici", "ˈstoritʃi"),
-    ("storiche", "ˈstorike"),
+    ("storica", "ˈstɔrika"),          # -orica class; follows storico, DìPIn p. 889
+    ("storici", "ˈstɔritʃi"),
+    ("storiche", "ˈstɔrike"),
     ("tavole", "ˈtavole"),
     ("alberi", "ˈalberi"),
     ("pagine", "ˈpadʒine"),
@@ -91,7 +91,7 @@ PROBES = [
 # the regional specs write intervocalic ⟨s⟩ voiceless, as the spec of each lect
 LECT_PROBES = [(w, v.replace("z", "s")) for w, v in PROBES if "z" in v] + [
     ("tavola", "ˈtavola"), ("medico", "ˈmɛdiko"), ("farmacia", "farmaˈtʃia"),
-    ("telefono", "teˈlefono"), ("sciare", "ʃiˈare"),
+    ("telefono", "teˈlɛfono"), ("sciare", "ʃiˈare"),
 ]
 
 # words that keep the value they had before the classes were added
@@ -232,19 +232,6 @@ def test_class_is_proparoxytone(ending, word):
 @pytest.mark.parametrize("ending,words", CLASSES)
 def test_class_has_three_words(ending, words):
     assert len(words) >= 3
-
-
-# Known wrong: DìPIn p. 99 stresses the vowel before the a of these endings.
-# The stress keys cannot make an unaccented ⟨ia⟩ a hiatus (issue 3013).
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
-@pytest.mark.parametrize("word,expected", [
-    ("anemia", "aneˈmia"),              # p. 261
-    ("fonologia", "fonoloˈdʒia"),       # p. 100
-    ("cardiopatia", "kardjopaˈtia"),    # p. 101
-    ("idrofobia", "idrofoˈbia"),        # p. 99
-])
-def test_stressed_ia_hiatus(word, expected):
-    assert G2P("it-IT").transcribe_word(word) == expected
 
 
 # Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico

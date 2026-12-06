@@ -20,8 +20,8 @@
   13
  ],
  "apostrophe_elision": [
-  "it-IT.jsonl",
-  52
+  "fr-FR.jsonl",
+  62
  ],
  "beam": [
   "ml.jsonl",
@@ -36,8 +36,8 @@
   49
  ],
  "clitic_marks": [
-  "it-IT.jsonl",
-  54
+  "pt-PT+words.jsonl",
+  200
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -190,6 +190,10 @@
  "mark_placement": [
   "el.jsonl",
   0
+ ],
+ "marked_nucleus": [
+  "ru.jsonl",
+  5
  ],
  "mutate": [
   "gv.jsonl",

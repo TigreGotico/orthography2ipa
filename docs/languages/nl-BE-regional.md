@@ -14,7 +14,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## How the regional specs inherit from nl-BE
 
-Every spec on this page sets `parent` to `nl-BE`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `nl-BE`. `nl-BE` itself inherits its graphemes and allophone rules from `nl-NL`, so a regional spec gets the full chain. The engine does not inherit `collapse_geminates`, so each spec sets it to `true` again.
+Every spec on this page sets `inherits` to `nl-BE`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `nl-BE`. `nl-BE` itself inherits its graphemes and allophone rules from `nl-NL`, so a regional spec gets the full chain. The engine does not inherit `collapse_geminates`, so each spec sets it to `true` again.
 
 The rule list `allophone_rules` merges by id (see [../engine/allophony.md](../engine/allophony.md#inheritance)). For each slot, the first rule in the list that matches is the one that fires. An own rule with a new id goes to the end of the list. So when an own rule must fire before an inherited one, the spec switches the inherited rule off in place, with an empty `phonemes` list, and restates it after its own rule under a new id.
 

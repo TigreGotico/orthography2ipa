@@ -1,66 +1,23 @@
-"""distance — Phonological distance metrics between languages.
+"""distance — phonological distance metrics between languages.
 
-Measures how "far apart" two languages are based on their phonological
-inventories, grapheme-to-IPA mappings, and allophone systems.
-
-Architecture
-────────────
-1. **Distinctive features**: Every IPA segment is decomposed into a
-   binary/ternary feature vector covering place, manner, voicing,
-   vowel quality, etc.  This is the foundation for all distance metrics.
-
-2. **Segment distance**: The phonetic distance between any two IPA
-   segments = normalised Hamming distance on their feature vectors.
-
-3. **Inventory distance**: Comparison of two phoneme inventories using
-   (a) Jaccard index on raw phoneme sets, (b) feature-weighted distance
-   via optimal bipartite matching (Hungarian algorithm approximation).
-
-4. **Grapheme divergence**: For languages sharing a script, measures
-   how differently the same graphemes map to IPA.  High divergence =
-   same letters, very different sounds (e.g. Latin ⟨c⟩=[k] vs French
-   ⟨c⟩=[s,k]).
-
-5. **Allophone overlap**: How much two languages' allophone systems
-   share surface realisations.
-
-6. **Combined phonological distance**: Weighted combination of the SOUND
-   axes — inventory and allophony — providing a single scalar estimate of
-   phonological relatedness.  Orthography (4) is measured but deliberately
-   excluded: a language's script is not part of its phonology, and mixing it
-   in would put Hindi and Urdu, or Serbian and Croatian, far apart.  To weigh
-   sound and spelling together in one number, use ``weighted_full_distance``.
-
-Usage
-─────
-    >>> from orthography2ipa import get
-    >>> from orthography2ipa.distance import (
-    ...     segment_distance, inventory_distance, grapheme_divergence,
-    ...     phonological_distance, feature_vector,
-    ... )
-    >>> segment_distance("p", "b")      # voicing difference only
-    0.0625
-    >>> segment_distance("p", "a")      # consonant vs vowel
-    0.75
-    >>> inventory_distance(get("es-ES"), get("pt-BR"))
-    InventoryDistance(jaccard=0.23, ...)
-    >>> phonological_distance(get("la"), get("it-IT"))
-    PhonologicalDistance(combined=0.31, ...)
+Segment distance is the normalised Hamming distance on distinctive-feature
+vectors. Inventory distance combines the Jaccard index on phoneme sets with a
+feature-weighted matching. Grapheme divergence compares how languages that share
+a script map the same graphemes to IPA. :func:`phonological_distance` combines
+the sound axes (inventory and allophony) only: script is not phonology, and
+mixing it in would put Hindi and Urdu far apart. Use ``weighted_full_distance``
+to weigh sound and spelling together. Guide: ``docs/guide/distance.md``.
 """
 from __future__ import annotations
 
-import math
-
 import functools
-import warnings
 
 import linguatag
-from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Set, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Set, Tuple
 
 from orthography2ipa.feats import NUM_FEATURES, phonetic_distance, vectorize_phones
-from orthography2ipa.types import Ancestor, LanguageSpec, WeightedDistance
-from orthography2ipa.version import VERSION_MAJOR
+from orthography2ipa.types import LanguageSpec, WeightedDistance
 
 __all__ = [
     "Feature",
@@ -69,21 +26,18 @@ __all__ = [
     "InventoryDistance",
     "GraphemeDivergence",
     "PhonologicalDistance",
-    "feature_vector",
     "segment_distance",
     "inventory_distance",
     "grapheme_divergence",
     "allophone_overlap",
     "phonological_distance",
     "pairwise_distances",
-    "ancestry_similarity",
     "full_distance",
     "tone_distance",
     "orthographic_distance",
     "phoneme_coverage",
     "weighted_full_distance",
     "positional_divergence",
-    "temporal_distance",
     "WeightedDistance",
 ]
 
@@ -148,23 +102,6 @@ def _pm_vec_to_floats(vec: List) -> FeatureVector:
 # Feature lookup
 # ═══════════════════════════════════════════════════════════════════════════
 
-def feature_vector(segment: str) -> FeatureVector:
-    """Deprecated layout: return the 23-feature vector of an IPA *segment*.
-
-    From the next major release this returns the feature layout of
-    phonematcher, which ``phonematcher.vectorize_phones`` gives now.
-    """
-    warnings.warn(
-        "orthography2ipa.distance.feature_vector returns the 23-feature layout "
-        f"of a vendored table. From {VERSION_MAJOR + 1}.0.0 it returns the "
-        "feature layout of phonematcher. phonematcher.vectorize_phones and "
-        "phonematcher.FEATURES give that layout now.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return _feature_vector(segment)
-
-
 def _feature_vector(segment: str) -> FeatureVector:
     """Return the 23-feature vector of the vendored table for *segment*.
 
@@ -190,23 +127,6 @@ def _feature_vector(segment: str) -> FeatureVector:
         return _NEUTRAL
 
 
-def feature_names() -> Tuple[str, ...]:
-    """Deprecated layout: return the 23 feature names, one per phone feature.
-
-    From the next major release this returns the feature names of
-    phonematcher, which ``phonematcher.FEATURES`` gives now.
-    """
-    warnings.warn(
-        "orthography2ipa.distance.feature_names returns the 23-feature layout "
-        f"of a vendored table. From {VERSION_MAJOR + 1}.0.0 it returns the "
-        "feature layout of phonematcher. phonematcher.vectorize_phones and "
-        "phonematcher.FEATURES give that layout now.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return _FEATURE_NAMES
-
-
 # ═══════════════════════════════════════════════════════════════════════════
 # Segment-level distance
 # ═══════════════════════════════════════════════════════════════════════════
@@ -215,25 +135,10 @@ def feature_names() -> Tuple[str, ...]:
 def segment_distance(seg_a: str, seg_b: str, strict: bool = False) -> float:
     """Phonetic distance between two IPA segments, normalised to [0.0, 1.0].
 
-    Uses a weighted feature distance, which gives higher
-    weight to major-class features (syllabic, sonorant, consonantal)
-    and lower weight to minor features (strident, distributed, long).
-
-    Vowel↔consonant mismatches always return 1.0.
-
-    Parameters
-    ----------
-    seg_a, seg_b : str
-        IPA segments to compare.
-    strict : bool
-        If ``True``, raise ``ValueError`` when a segment produces an
-        all-0.5 (unknown) feature vector.  Default is ``False`` (degrade
-        gracefully).
-
-    Raises
-    ------
-    ValueError
-        If ``strict=True`` and either segment is unknown.
+    The feature distance weighs the major-class features (syllabic, sonorant,
+    consonantal) above the minor ones (strident, distributed, long). A vowel against a
+    consonant always returns 1.0. With ``strict=True``, a segment that gives an all-0.5
+    (unknown) feature vector raises ``ValueError``. The default degrades gracefully.
     """
     if seg_a == seg_b:
         return 0.0
@@ -484,20 +389,13 @@ def phonological_distance(
 ) -> PhonologicalDistance:
     """Compute a combined phonological distance between two languages.
 
-    The score is built from the phoneme inventories (preferring each spec's declared
-    ``phonemes``, see :func:`_extract_phonemes`) and the allophone systems.  The
-    grapheme mapping is reported on the result but takes no part in the score: how a
-    language is spelled is not part of how it sounds, and two languages with one
-    phonology and two scripts must come out phonologically near-identical.
-
-    For the orthographic side use :func:`grapheme_divergence`,
-    :func:`spelling_divergence` or :func:`orthographic_distance`; to weigh sound and
-    spelling together in one number use :func:`weighted_full_distance`.
-
-    Parameters
-    ----------
-    w_inventory, w_allophone : float
-        Weights for each phonological component (should sum to 1.0).
+    The score uses the phoneme inventories (each spec's declared ``phonemes`` first, see
+    :func:`_extract_phonemes`) and the allophone systems, weighted by *w_inventory* and
+    *w_allophone* (which should sum to 1.0). The grapheme mapping is reported on the
+    result and takes no part in the score, so two languages with one phonology and two
+    scripts come out near-identical. For spelling use :func:`grapheme_divergence`,
+    :func:`spelling_divergence` or :func:`orthographic_distance`, and use
+    :func:`weighted_full_distance` to weigh sound and spelling together.
     """
     inv = inventory_distance(spec_a, spec_b)
     gra = grapheme_divergence(spec_a, spec_b)
@@ -566,314 +464,6 @@ def pairwise_distances(
     return matrix
 
 
-# ═══════════════════════════════════════════════════════════════════════════
-# Ancestry-weighted phylogenetic distance
-# ═══════════════════════════════════════════════════════════════════════════
-
-def _data_ancestors(spec: LanguageSpec) -> Tuple[Ancestor, ...]:
-    """Return *spec*'s ancestors with classification-only clade nodes skipped.
-
-    A clade (``Romance``, ``West Germanic``) is a step in the classification
-    chain, not a language: it has no phonology, so it contributes nothing to a
-    genealogical distance. Each clade ancestor is therefore replaced by the
-    nearest data-bearing ancestor above it (dropped when there is none), which
-    keeps ancestry weights identical to a graph with no clade nodes in it.
-    """
-    from orthography2ipa.registry import get as _get
-
-    resolved: List[Ancestor] = []
-    for ancestor in spec.get_ancestors():
-        code: Optional[str] = ancestor.code
-        seen: Set[str] = set()
-        while code and code not in seen:
-            seen.add(code)
-            try:
-                candidate = _get(code)
-            except KeyError:
-                code = None
-                break
-            if not candidate.clade:
-                break
-            code = candidate.inherits
-        if code and code != ancestor.code:
-            resolved.append(replace(ancestor, code=code))
-        elif code:
-            resolved.append(ancestor)
-    return tuple(resolved)
-
-
-def _build_ancestor_graph(
-        code: str,
-        _visited: Optional[Set[str]] = None,
-        _registry: Optional[Dict[str, List[Tuple[str, float]]]] = None,
-        _path: Optional[List[str]] = None,
-) -> Dict[str, List[Tuple[str, float]]]:
-    """Build a directed graph {code: [(ancestor_code, weight), ...]}
-    by recursively following all ancestor links.
-
-    Returns a graph covering the full ancestry of *code*.
-
-    Raises
-    ------
-    ValueError
-        If a circular ancestry reference is detected.
-    """
-    from orthography2ipa.registry import get as _get
-
-    if _visited is None:
-        _visited = set()
-    if _registry is None:
-        _registry = {}
-    if _path is None:
-        _path = []
-
-    if code in _path:
-        raise ValueError(f"Circular ancestry detected: {code!r} already visited")
-
-    if code in _visited:
-        return _registry
-
-    _visited.add(code)
-    _path = _path + [code]
-
-    try:
-        spec = _get(code)
-    except KeyError:
-        return _registry
-
-    ancestors = _data_ancestors(spec)
-    if ancestors:
-        _registry[code] = [(a.code, a.weight) for a in ancestors]
-        for a in ancestors:
-            _build_ancestor_graph(a.code, _visited, _registry, _path)
-    else:
-        _registry[code] = []
-
-    return _registry
-
-
-@functools.lru_cache(maxsize=256)
-def _get_ancestry_weights_by_code(code: str, max_depth: int = 10) -> Dict[str, float]:
-    """Return the ancestry weight map for *code*, cached by code and depth."""
-    return _trace_ancestry_weights(code, max_depth=max_depth)
-
-
-def _temporal_decay(
-        ancestor_spec: LanguageSpec,
-        descendant_spec: LanguageSpec,
-        decay_halflife: float = 1000.0,
-) -> float:
-    """Exponential weight multiplier based on temporal gap between ancestor and descendant.
-
-    Returns 1.0 when either language lacks timespan data (no penalty applied).
-    Uses the gap between ancestor's end (or start if no end) and descendant's
-    start to compute: ``exp(-gap / halflife)``.
-
-    Parameters
-    ----------
-    ancestor_spec : LanguageSpec
-        The ancestor language.
-    descendant_spec : LanguageSpec
-        The descendant language.
-    decay_halflife : float
-        Years for weight to decay to ~0.37 (exp(-1)).  Default 1000 years.
-
-    Returns
-    -------
-    float
-        Multiplier in (0.0, 1.0].
-    """
-    if ancestor_spec.timespan is None or descendant_spec.timespan is None:
-        return 1.0
-    anc_end = ancestor_spec.timespan.end_year if ancestor_spec.timespan.end_year is not None \
-        else ancestor_spec.timespan.start_year
-    gap = descendant_spec.timespan.start_year - anc_end
-    if gap <= 0:
-        return 1.0
-    return math.exp(-gap / decay_halflife)
-
-
-def ancestry_similarity(
-        spec_a: LanguageSpec,
-        spec_b: LanguageSpec,
-        max_depth: int = 10,
-        temporal_decay: bool = False,
-        decay_halflife: float = 1000.0,
-) -> float:
-    """Compute ancestry-weighted similarity between two languages.
-
-    Traces all ancestor paths for both languages, finds shared ancestors,
-    and computes similarity as the sum of products of weights along the
-    best connecting paths.
-
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    max_depth : int
-        Maximum recursion depth for ancestry tracing. ``0`` traces only the
-        direct ancestors of each language, ``1`` adds their ancestors, and
-        so on.
-    temporal_decay : bool
-        If ``True`` and ``timespan`` data is available, multiply each ancestor
-        weight by an exponential decay factor based on the temporal gap between
-        the ancestor's era and the descendant.  Default ``False`` (static weights).
-    decay_halflife : float
-        Years for weight to decay to ~0.37 when ``temporal_decay=True``.
-
-    Returns a value in [0.0, 1.0]:
-    - 1.0: identical language
-    - ~0.7-0.9: dialect of same language
-    - ~0.4-0.7: same branch (e.g., two Romance languages)
-    - ~0.2-0.4: same family, different branches
-    - ~0.05-0.2: remote connection (substrate/adstrate only)
-    - 0.0: no traceable connection
-    """
-    warnings.warn("orthography2ipa.distance.ancestry_similarity is deprecated; use linguatag.ancestry_similarity "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    from orthography2ipa.registry import get as _get
-
-    if spec_a.code == spec_b.code:
-        return 1.0
-
-    # Build weighted paths from each language to all reachable ancestors.
-    if temporal_decay:
-        paths_a = _trace_ancestry_weights_temporal(
-            spec_a, max_depth=max_depth, decay_halflife=decay_halflife)
-        paths_b = _trace_ancestry_weights_temporal(
-            spec_b, max_depth=max_depth, decay_halflife=decay_halflife)
-    else:
-        paths_a = _get_ancestry_weights_by_code(spec_a.code, max_depth)
-        paths_b = _get_ancestry_weights_by_code(spec_b.code, max_depth)
-
-    # Check if A is a DIRECT parent of B or vice versa
-    # (only applies when the path weight is high — not transitive traces)
-    if spec_a.code in paths_b:
-        direct_weight = paths_b[spec_a.code]
-        # Also check shared-ancestor path; return whichever is higher
-        shared = set(paths_a) & set(paths_b)
-        shared_best = max(
-            (paths_a[a] * paths_b[a] for a in shared), default=0.0
-        )
-        return max(direct_weight, shared_best)
-
-    if spec_b.code in paths_a:
-        direct_weight = paths_a[spec_b.code]
-        shared = set(paths_a) & set(paths_b)
-        shared_best = max(
-            (paths_a[a] * paths_b[a] for a in shared), default=0.0
-        )
-        return max(direct_weight, shared_best)
-
-    # Find shared ancestors and compute similarity through each
-    shared = set(paths_a) & set(paths_b)
-    if not shared:
-        return 0.0
-
-    # For each shared ancestor, the connection strength is
-    # weight_A_to_ancestor * weight_B_to_ancestor
-    # (product of the path weights = how strongly connected via this ancestor)
-    # Take the maximum across all shared ancestors (best connection).
-    best = 0.0
-    for ancestor in shared:
-        strength = paths_a[ancestor] * paths_b[ancestor]
-        if strength > best:
-            best = strength
-
-    return min(best, 1.0)
-
-
-def _trace_ancestry_weights(
-        code: str,
-        max_depth: int = 10,
-) -> Dict[str, float]:
-    """Trace all ancestry paths from *code*, returning {ancestor: max_weight}.
-
-    The weight to an ancestor is the PRODUCT of weights along the path.
-    If multiple paths reach the same ancestor, the maximum weight wins.
-    """
-    from orthography2ipa.registry import get as _get
-
-    result: Dict[str, float] = {}
-    # BFS with weight propagation
-    # Queue: (code_to_visit, accumulated_weight, depth)
-    queue: List[Tuple[str, float, int]] = [(code, 1.0, 0)]
-
-    while queue:
-        current, weight, depth = queue.pop(0)
-        if depth > max_depth:
-            continue
-
-        try:
-            spec = _get(current)
-        except KeyError:
-            continue
-
-        ancestors = _data_ancestors(spec)
-        for a in ancestors:
-            path_weight = weight * a.weight
-            # Only keep the strongest path to each ancestor
-            if a.code not in result or path_weight > result[a.code]:
-                result[a.code] = path_weight
-                queue.append((a.code, path_weight, depth + 1))
-
-    return result
-
-
-def _trace_ancestry_weights_temporal(
-        spec: LanguageSpec,
-        max_depth: int = 10,
-        decay_halflife: float = 1000.0,
-) -> Dict[str, float]:
-    """Like ``_trace_ancestry_weights`` but multiplies each path weight by
-    a temporal decay factor based on the gap between ancestor and descendant.
-
-    Parameters
-    ----------
-    spec : LanguageSpec
-        Starting language.
-    max_depth : int
-        Maximum recursion depth.
-    decay_halflife : float
-        Years for weight to halve (exponential decay).
-
-    Returns
-    -------
-    Dict[str, float]
-        Mapping of ancestor code → temporally-decayed max path weight.
-    """
-    from orthography2ipa.registry import get as _get
-
-    result: Dict[str, float] = {}
-    # Queue: (code_to_visit, accumulated_weight, depth, last_spec_with_timespan)
-    queue: List[Tuple[str, float, int, LanguageSpec]] = [(spec.code, 1.0, 0, spec)]
-
-    while queue:
-        current, weight, depth, descendant_spec = queue.pop(0)
-        if depth > max_depth:
-            continue
-        try:
-            current_spec = _get(current)
-        except KeyError:
-            continue
-
-        ancestors = _data_ancestors(current_spec)
-        for a in ancestors:
-            try:
-                anc_spec = _get(a.code)
-            except KeyError:
-                anc_spec = None
-
-            decay = _temporal_decay(anc_spec, descendant_spec, decay_halflife) if anc_spec else 1.0
-            path_weight = weight * a.weight * decay
-            if a.code not in result or path_weight > result[a.code]:
-                result[a.code] = path_weight
-                next_descendant = anc_spec if anc_spec else descendant_spec
-                queue.append((a.code, path_weight, depth + 1, next_descendant))
-
-    return result
-
-
 def full_distance(
         spec_a: LanguageSpec,
         spec_b: LanguageSpec,
@@ -883,22 +473,10 @@ def full_distance(
 ) -> float:
     """Combined phonological + ancestry distance.
 
-    This is the most complete distance metric, combining:
-    - Phonological distance (inventory + allophone comparisons; no orthography)
-    - Ancestry-weighted phylogenetic distance (traces shared ancestors)
-
-    To factor the writing system in as well, use :func:`weighted_full_distance`,
-    which carries an explicit ``w_grapheme`` term.
-
-    Parameters
-    ----------
-    w_phonological, w_ancestry : float
-        Weights (should sum to 1.0).
-
-    Returns
-    -------
-    float
-        Distance in [0.0, 1.0].
+    It combines :func:`phonological_distance` (inventory and allophones, no orthography)
+    with the ancestry distance, weighted by *w_phonological* and *w_ancestry* (which
+    should sum to 1.0), and lies in [0.0, 1.0]. To include the writing system, use :func:`weighted_full_distance`,
+    which has a ``w_grapheme`` term.
     """
     pd = phonological_distance(spec_a, spec_b)
     anc_sim = linguatag.ancestry_similarity(spec_a.code, spec_b.code)
@@ -999,26 +577,12 @@ def weighted_full_distance(
 ) -> "WeightedDistance":
     """Single configurable entry point combining all distance components.
 
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    w_inventory, w_grapheme, w_allophone, w_ancestry : float
-        Component weights; need not sum to 1.0 (normalised internally).
-    w_temporal : float
-        Weight for temporal distance.  Default ``0.0`` (disabled) to preserve
-        backward compatibility.  Set to a positive value to include
-        :func:`temporal_distance` in the combined score.  If timespan data is
-        missing for either language, this component is excluded and the
-        remaining weights are renormalised.
-    reference_year : int
-        Passed to :func:`temporal_distance` for living languages.
-
-    Returns
-    -------
-    WeightedDistance
-        Frozen dataclass with per-component scores and the weighted ``combined``
-        value in [0.0, 1.0].
+    The weights *w_inventory*, *w_grapheme*, *w_allophone* and *w_ancestry* need not
+    sum to 1.0, because they are normalised. *w_temporal* defaults to ``0.0`` (disabled).
+    A positive value includes ``linguatag.temporal_distance``, with *reference_year* for living
+    languages. When either language lacks timespan data, that component is dropped and
+    the other weights are renormalised. Returns a frozen :class:`WeightedDistance` with the
+    per-component scores and the weighted ``combined`` value in [0.0, 1.0].
     """
     inv = inventory_distance(spec_a, spec_b)
     gra = grapheme_divergence(spec_a, spec_b)
@@ -1045,66 +609,6 @@ def weighted_full_distance(
         combined=combined,
         weights=(w_inventory, w_grapheme, w_allophone, w_ancestry, w_temporal),
     )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Temporal distance
-# ═══════════════════════════════════════════════════════════════════════════
-
-def temporal_distance(
-        spec_a: LanguageSpec,
-        spec_b: LanguageSpec,
-        reference_year: int = 2025,
-) -> Optional[float]:
-    """Jaccard-interval distance between two languages' attestation periods.
-
-    Returns ``None`` if either language lacks a :class:`~orthography2ipa.types.TimeSpan`.
-
-    The metric is based on the Jaccard index of the two time intervals.
-    Living languages (``end_year=None``) are treated as ongoing to
-    ``reference_year``.
-
-    Distance values:
-    - ``0.0``: intervals are identical.
-    - ``(0, 1)``: partial temporal overlap (higher = less overlap).
-    - ``1.0``: no temporal overlap (languages lived in completely different eras).
-
-    Parameters
-    ----------
-    spec_a, spec_b : LanguageSpec
-        Languages to compare.
-    reference_year : int
-        Year to treat as the current end for living languages.  Default 2025.
-
-    Returns
-    -------
-    Optional[float]
-        Temporal distance in [0.0, 1.0], or ``None`` if data is missing.
-
-    Examples
-    --------
-    >>> from orthography2ipa.types import TimeSpan, LanguageSpec
-    >>> # Languages with full overlap → distance 0.0
-    >>> # Languages in different eras → distance 1.0
-    """
-    warnings.warn("orthography2ipa.distance.temporal_distance is deprecated; use linguatag.temporal_distance "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    if spec_a.timespan is None or spec_b.timespan is None:
-        return None
-
-    start_a = spec_a.timespan.start_year
-    end_a = spec_a.timespan.end_year if spec_a.timespan.end_year is not None else reference_year
-    start_b = spec_b.timespan.start_year
-    end_b = spec_b.timespan.end_year if spec_b.timespan.end_year is not None else reference_year
-
-    overlap = max(0, min(end_a, end_b) - max(start_a, start_b))
-    union_span = max(end_a, end_b) - min(start_a, start_b)
-
-    if union_span <= 0:
-        return 0.0
-
-    jaccard = overlap / union_span
-    return 1.0 - jaccard
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1208,22 +712,12 @@ def spelling_divergence(
         spec_a: LanguageSpec, spec_b: LanguageSpec) -> SpellingDivergence:
     """Measure how differently two orthographies spell the same phonemes.
 
-    This is the INVERSE of :func:`grapheme_divergence`, and the two answer
-    genuinely different questions:
-
-    - :func:`grapheme_divergence` — *reading*: given the same TEXT, do these two
-      sound alike?  (``j`` is /ʒ/ in Portuguese and /x/ in Spanish.)
-    - :func:`spelling_divergence` — *spelling*: given the same SOUND, do these
-      two write it alike?
-
-    Orthography and phonology are orthogonal, and only this function can see it.
-    Reintegrationist and RAG Galician are the same language with the same
-    phonology: both spell /ɲ/ with a grapheme that maps to /ɲ/, so their
-    *reading* divergence is nil and their graphemes are not even shared — yet one
-    writes ``nh`` (as Portuguese does) and the other ``ñ`` (as Castilian does).
-    That difference is invisible to every other metric here.
-
-    Returns 1.0 (maximal divergence) when the two share no phoneme at all.
+    The inverse of :func:`grapheme_divergence`. That one asks about reading: given the
+    same text, do the two sound alike (``j`` is /ʒ/ in Portuguese and /x/ in Spanish)?
+    This one asks about spelling: given the same sound, do the two write it alike?
+    Reintegrationist and RAG Galician share a phonology and spell /ɲ/ with ``nh`` and
+    ``ñ``, so their reading divergence is nil, and only this function sees the
+    difference. Returns 1.0 (maximal divergence) when the two share no phoneme.
     """
     inv_a = _invert_graphemes(spec_a)
     inv_b = _invert_graphemes(spec_b)
@@ -1255,49 +749,3 @@ def spelling_divergence(
         identical_spellings=identical,
         disjoint_spellings=disjoint,
     )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Geographic distance — where the languages are
-# ═══════════════════════════════════════════════════════════════════════════
-
-_EARTH_RADIUS_KM = 6371.0088
-
-
-def geographic_distance(
-        spec_a: LanguageSpec, spec_b: LanguageSpec,
-        normalize: bool = True) -> Optional[float]:
-    """Great-circle distance between two languages' representative points.
-
-    Kilometres when ``normalize`` is False; otherwise scaled by half the Earth's
-    circumference, the furthest two points can be. Returns ``None`` when either
-    spec has no location — absence, not zero, because two languages of unknown
-    position are not thereby neighbours.
-
-    READ THIS BEFORE TRUSTING THE NUMBER. A point is a crude proxy for an AREA,
-    and the crudeness is not uniform. It is a fair summary for a dialect anchored
-    to a region — which is where this metric earns its keep, measuring a dialect
-    continuum — and close to meaningless for a widespread language, where a single
-    point is arbitrary (Spanish spans two hemispheres). A family node's point is a
-    computed centroid and is weaker still. Weight this axis low, or off, when
-    comparing macrolanguages.
-    """
-    warnings.warn("orthography2ipa.distance.geographic_distance is deprecated; use linguatag.geographic_distance "
-                  "with the spec codes", DeprecationWarning, stacklevel=2)
-    loc_a, loc_b = spec_a.location, spec_b.location
-    if loc_a is None or loc_b is None:
-        return None
-
-    lat1, lon1, lat2, lon2 = map(
-        math.radians,
-        (loc_a.latitude, loc_a.longitude, loc_b.latitude, loc_b.longitude))
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    # Haversine formula: great-circle distance on a sphere from two points'
-    # latitude/longitude, robust to the small-angle error that a plain
-    # law-of-cosines formula suffers near-antipodal or nearby points.
-    haversine = (math.sin(dlat / 2) ** 2
-                 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2)
-    km = 2 * _EARTH_RADIUS_KM * math.asin(math.sqrt(haversine))
-    if not normalize:
-        return km
-    return km / (math.pi * _EARTH_RADIUS_KM)

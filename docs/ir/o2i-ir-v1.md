@@ -74,7 +74,7 @@ The canonical document has these top-level fields. `layout.LAYOUT` (`orthography
 | `bits` | The bit names in bit order: `{"char": [...], "entry": [...]}`. The names are fixed (2.4). |
 | `debug` | Readable notes. Interpreters ignore it. Outside the revision hash. |
 
-An object field that a spec does not need is absent, and an interpreter reads an absent object as empty. In the schema below, `s` is a string index, `i` an integer, `sset` a sorted array of distinct string indices, `pat` a compiled pattern (5), `tpl` a template (5), `pred` a slot predicate (2.5), `gate` a spelling gate and `dpred` a dialect predicate (3.10.3), `eset` a sorted array of entry indices, and `opaque` a JSON value written as is. A pair is a two-element array.
+An object field that a spec does not need is absent, and an interpreter reads an absent object as empty. In the canonical form, the decoder ignores a top-level field outside the table above. It refuses an object field that is not in the schema below, and a predicate operator that is not in the tables of 2.5 and 3.10.3, with an error whose text is not fixed. It drops the arguments of a predicate that follow the declared arguments of its operator; `and` and `or` take any number. In the schema below, `s` is a string index, `i` an integer, `sset` a sorted array of distinct string indices, `pat` a compiled pattern (5), `tpl` a template (5), `pred` a slot predicate (2.5), `gate` a spelling gate and `dpred` a dialect predicate (3.10.3), `eset` a sorted array of entry indices, and `opaque` a JSON value written as is. A pair is a two-element array.
 
 <!-- layout-schema:begin -->
 ```
@@ -167,6 +167,7 @@ stress.penult: list of s
 stress.antepenult: list of s
 stress.default: i
 stress.cliticless: sset
+stress.words: list of pair of s and i
 stress.compound_last: i
 stress.mark_diphthongs: list of s
 stress.tonic_after_diphthong: list of s
@@ -175,6 +176,7 @@ stress.apply: i
 stress.contact_units: list of s
 stress.silent_units: sset
 stress.ipa_diphthongs: list of s
+stress.marked_nucleus: i
 stress.ipa_count: i
 stress.mark_onsets: object
 stress.mark_onsets.max: i
@@ -314,6 +316,8 @@ The table lists the stage primitives. `layout.SEMANTICS` versions every primitiv
 ### 2.4 Attribute bits
 
 Each char and each entry carries an integer of attribute bits. The bit names and their meanings are a fixed contract of IR v1: an interpreter reads a bit by its name, and `bits` gives the bit number of each name in this IR. The compiler writes the names in the order below. A new bit name is a change of the format, with a new semantics version of the stages that read it (8.1). The compiler fills each bit from the rules-engine function named.
+
+Both tables hold more than 32 bits: char bits 0 to 37 and entry bits 0 to 50. A bit field is therefore an integer of at least 51 bits, below 2^51. A port that tests a bit with a 32-bit mask loses the high bits. The Python interpreter uses integers of any size, and the Lua interpreter tests bit n as `floor(x / 2^n) mod 2` on a double, which is exact in this range (2.1).
 
 The compiler always writes every name of both tables below. An interpreter refuses an IR whose `bits.char` or `bits.entry` lacks a name that the interpreter reads, with an error that names the missing bits.
 
@@ -475,11 +479,10 @@ interpret(ir, text, hooks):
         f stress: weight branch or decision list, then mark placement  3.8
   S10 compound stress                                                  3.11
   S11 sandhi rules                                                     3.10
-  H6  host: sentence rescorers
   H7  host: Pipeline.sandhi or declared sandhi plugins
   S12 join non-empty words with U+0020                                 3.12
   S13 dialect program on the joined string (compile option)          3.10.2
-  S14 NFC by table                                                     3.12
+  S14 remove the space after U+203F, then NFC by table                 3.12
 ```
 
 The steps S9e and S9f do not run for a forced word, for a cliticless word, or when `apply_stress` is false. S7 does not run when `apply_allophony` is false. S11 does not run the spec's rules when `apply_sandhi` is false, and it still runs the rules of a plugin fragment. These three G2P options and `expand_allophones` are compile options: they change the IR, and so the revision. `on_unmapped` is host behaviour: the reference interpreter reports dropped characters (9.3), and the Python wrapper warns, logs or raises as `g2p.py` does.
@@ -559,6 +562,8 @@ The rules-engine tokenizer tries, at each position: a whitespace run (`_WS_RE`),
 ```
 key = trie_longest_match(cps, pos)         # over casefold(c)
 ```
+
+A char whose `char_maps.casefold` image is not exactly one codepoint has no edge in the trie. The plain walk (`_longest_match`) ends at such a char and keeps the longest key that it found before it. The walk of the transparent match (`_match_transparent`, used by the circumfix tail of branch 1) steps over it when the match has begun and the char has bit `mark_spells_nothing`, and ends otherwise.
 
 Then, in the rules-engine order, each branch whose IR data is present:
 
@@ -762,7 +767,7 @@ The result has no stress mark. A word with a char outside every `chars` takes th
 
 The `stress` part of a fragment is an object whose keys are keys of the `stress` block of a spec. A fragment with a `stress` part must have `langs`: the compiler refuses the part in a fragment without `langs`, because no key is meant for every language. For a fragment in scope, each key of the part replaces the value of that key in the spec as a whole. The compiler merges no row and gives no warning. A key that the part does not name keeps the value of the spec, and a later fragment wins over an earlier one for each key. A spec with no `stress` block takes its rules from the keys of the fragments. The compiler builds the IR `stress` fields from the merged block as it builds them from a spec, so a fragment with the whole `stress` block of the spec gives the IR of the spec without the fragment.
 
-The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `cliticless_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
+The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `cliticless_words`, `stress_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
 
 The keys of the part must be keys of the `stress` block. Each value must have the type of its key (a list of strings for a list key, a boolean for a flag, a string, an integer). An entry of a list of endings, prefixes, rimes, vowels or words must not be an empty string. `default_position` must be -4 to -1 or 1 to 2, `max_onset` 1 to 3, `secondary_stress`, `compound_stress` and `source` must be one of their values, and `closed_hiatus` and `final_diphthongs` must be objects with a non-empty `pairs` or `diphthongs` list and lists of strings. A wrong key or value raises `ValueError` that names the index of the fragment in the list and the key. A null value in the part is refused, because the part replaces whole keys: give the empty value to clear a key. The check is stricter than a coercion: a float or a string for an integer, and a string or a number for a boolean, are refused. In the `stress` block of a spec, a null value of an optional key is an absent key. The key `syllable_tables` is refused: the `syllable` part holds the written syllable tables. The part adds no IR field, so it has no semantics version (8.1), and the revision covers it through the compiled IR.
 
@@ -882,7 +887,7 @@ written_syllables(word):
   word = word without unknown chars                          # 9.2
   nucleus = nucleus_mask(word)
   if diphthongs: sylls = split_with_diphthongs(word, nucleus, diphthongs, onset_graphemes, hiatus)
-  else: sylls = vowel-group split
+  else: sylls = vowel-group split, cut at marked_cuts(word) when stress.marked_nucleus is 1
   if constrain_onsets: sylls = rebalance(sylls, nucleus, written_onset_table)
 ```
 
@@ -891,6 +896,8 @@ The written splitter never captures coda liquids: no caller passes `coda_liquid_
 `nucleus_mask` reads char bits: `mark` is never a nucleus, `orth_vowel ∪ ipa_vowel` decide the rest, and the semivowel letters get their role (`nucleus`, `margin`, `contextual`) from `_semivowel_roles`, precomputed per IR. A contextual letter is a nucleus only when neither non-mark neighbour is.
 
 When the spec declares `stress.vowel_letters`, the compiler writes the lowercased set as `syllable.vowel_letters` and an empty `syllable.semivowels`, with the semantics version `vowel_letters`. The written splitter then makes a char a nucleus when its lowercase form is in that set, and no other char is a nucleus. The IPA splitters do not read the set.
+
+With no `diphthongs` and `stress.marked_nucleus` set to 1 (`marked_vowel_is_nucleus`, semantics version `marked_nucleus`), a vowel that carries a char of `stress.marked` is a nucleus of its own (`marked_cuts`). The vowel-group split cuts before that vowel and after it when a vowel letter is next to it, so the written mark names a syllable. `_cut_written_syllables` cuts the IPA at the same place: where two vowels belong to consecutive written syllables with no consonant between them, and either syllable holds a marked char, the IPA vowels are two syllables. A spec with `diphthongs` is unchanged, and so is a spec without `marked_nucleus`. A word with no marked char is unchanged.
 
 `split_with_diphthongs` and `_split_nuclei` are kept: longest diphthong first, no diphthong across a hiatus cut, marks and `ː` join the previous nucleus.
 
@@ -978,6 +985,7 @@ silabificador writes the fragment of its own data with its script `scripts/loom_
 ```
 decide(word, sylls):
   n = len(sylls); if n <= 1: return 0
+  k = stress.words[nfc(plain_lower(word))]; if present and k <= n: return n-k
   if marked_vowels: return first syllable index holding a marked char
   lw = plain_lower(word)                                   # str.lower()
   for e in final endings, longest first:    if lw ends with e: return n-1
@@ -993,6 +1001,8 @@ decide(word, sylls):
       break
   return index
 ```
+
+`stress.words` is the whole-word table. The spec key `stress_words` is an object `{"<word>": n}`, where `n` is an integer of 1 or more: the stressed syllable counted from the end (1 is the last syllable, 2 the penult, 3 the antepenult). The compiler lowercases each key with `str.lower()` and puts it in NFC, and refuses two keys that give the same word. It writes the field `words`, a list of `[key, n]` pairs sorted by key, only when the table is not empty, so an IR without a table has no `words` field and keeps its bytes and its `spec_revision`. The field has no semantics version of its own: the `decision` primitive covers it. The test is the first of the decision, before `marked_vowels` and every ending test. It compares the key with the word as the decision gets it; each hyphen-separated member of a compound is a word for this test (*campus-internet*). When `n` is larger than the number of syllables that the interpreter has for the word, the entry does not apply and the decision continues. A `words` or `overrides` entry of IPA keeps its precedence, because it replaces the whole reading before the decision runs.
 
 `stress.source == "plugin"` is deprecated, no spec sets it, and IR v1 does not carry it. `plain_lower` is a separate char map, `char_maps.plain_lower`, equal to Python `str.lower()` on the known chars. The Turkish pairs are not in it, as the rules-engine decision lowercases with `str.lower()`. `rime` is `_rime`, which strips the onset by char bit `orth_vowel`.
 
@@ -1433,7 +1443,9 @@ Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is
 
 ### 3.12 Output (S9b, S12, S14)
 
-Geminate collapse (`_collapse_geminates`) merges equal adjacent codepoints except `ipa_vowel`, length marks and space. It does not run on overrides. Non-empty words join with U+0020. The result is NFC by `char_maps`. The output can join codepoints that no single key holds, such as a vowel from one reading and a nasal mark from the next. So `char_maps.compose` holds every primary composite whose two parts the IR can write, closed under composition: a composite joins the set and can be the first part of a further composite. The interpreter returns the IPA string, and the Python reference also returns per-word paths, integer costs, dropped characters and coverage. `confidence` uses `exp` and is computed by the Python wrapper from the costs.
+Geminate collapse (`_collapse_geminates`) merges equal adjacent codepoints, except a codepoint that has char bit `vowel_ipa_set`, `length` or `whitespace`. It does not run on overrides. Non-empty words join with U+0020, and the dialect program (S13) runs on the joined string. A linking tie joins its two words: the interpreter then replaces each U+203F U+0020 pair with U+203F alone, before the NFC step. The result is NFC by `char_maps`. The output can join codepoints that no single key holds, such as a vowel from one reading and a nasal mark from the next. So `char_maps.compose` holds every primary composite whose two parts the IR can write, closed under composition: a composite joins the set and can be the first part of a further composite. The interpreter returns the IPA string, and the Python reference also returns per-word paths, integer costs, dropped characters and coverage. `confidence` uses `exp` and is computed by the Python wrapper from the costs.
+
+The dropped-character report of a text (`unmapped`; `unmapped_cps` in Lua) is a list in text order. The interpreter runs S1 on the text, then NFC, and tokenises the result (3.3). The list holds each char of each UNKNOWN token and each char of each DIGIT token, one item per char. `on_unmapped` is host behaviour over this list (3.1, 9.2, 9.3).
 
 ### 3.13 Literal constants
 
@@ -1447,11 +1459,11 @@ The interpreter holds no phonetic literal. Each IPA string that a rules-engine s
 | `beam.tilde` | U+0303 | The nasal mark that the beam tests on a nasal carrier (3.3.6). |
 | `atoms.mark`, `atoms.affricates` | the rules-engine `_MARK_ATOMS`, `_AFFRICATES` | The atoms of primitive 11 (3.6.3). |
 
-The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state.
+The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state. So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
 
 ## 4. Unicode
 
-The interpreter needs no Unicode database. Text crosses the loom bridge as codepoint arrays. Every Unicode fact is an IR table:
+The interpreter needs no Unicode database. The file `orthography2ipa/ir/unidata.json` is an input of the compiler only: no interpreter reads it or any other Unicode source. Text crosses the loom bridge as codepoint arrays. Every Unicode fact is an IR table:
 
 | Fact | IR table | Built from |
 |---|---|---|
@@ -1495,6 +1507,8 @@ unit    := cp | class                          # lookbehind of exactly one codep
 ### 5.2 Semantics
 
 Matching is on codepoints, with Python `re` semantics: `search` tries each start position from left to right, and the first match wins. Alternation is ordered, quantifiers are greedy, and the matcher backtracks. A class holds single codepoints. A combining mark inside a class is its own member. `.` matches any codepoint except U+000A, as Python does without `DOTALL`. Lookarounds consume nothing. A group captures its last iteration. `sub` replaces all non-overlapping matches from left to right. After an empty match, the next match can start at the same position only when it is not empty, as in Python 3.7 and later.
+
+A template is a list of nodes. The node `["lit", s]` writes the string with index `s` of the canonical form. A node `[kind, n]` with any other `kind`, as `["group", n]`, writes the span that group `n` of the match captured. Group numbers start at 1. A group that took no part in the match writes nothing, and so does group 0, which the matcher never sets.
 
 The compiler refuses a quantifier (`?`, `*`, `+`) whose body can match the empty string: a lookaround, an anchor, a starred or optional item, or an alternation with an empty branch. Python gives such repeats a special treatment of the empty iteration and of the groups inside it, and the subset leaves it out. No pattern in the data uses one.
 
@@ -1659,22 +1673,21 @@ Each row says how IR v1 carries a behaviour or field. "IR" means a table or rule
 | 46 | `normalizer`, normalize plugins | `g2p.py` | Host H3 |
 | 47 | Pipeline expand, mark | `pipeline.py` | Host H1, H2 |
 | 48 | Pipeline rescore, declared rescorers | `g2p.py` | Host H5 |
-| 49 | Sentence rescorers | `g2p.py` | Host H6 |
-| 50 | Pipeline sandhi | `g2p.py` | Host H7 |
-| 51 | `<phoneme>` markup | `markup.py` | Host H0 |
-| 52 | Sandhi contexts and templates | `sandhi.py` | IR: patterns |
-| 53 | Beam: empty slots, nasal pre-pass, final sort | `g2p.py`, `phonetok.py` | IR |
-| 54 | Costs and floor | `weights.py` | Compile: integers (9.7) |
-| 55 | Confidence | `phonetok.py` | Host |
-| 56 | Unknown chars and digits in a word | `g2p.py`, `stress.py` | Change 9.2 |
-| 57 | Character name and category tests | `vowels.py`, `phonetok.py` | Compile: bits |
-| 58 | Distinctive features | `feats.py` | Compile |
-| 59 | Spec inheritance | `json_loader.py`, `FIELD_INHERITANCE` | Compile |
-| 60 | Token positions | `phonetok.py` | IR: offsets (9.8) |
-| 61 | `sentence_lattice`, `features` outputs | `g2p.py` | Host: Python over the reference interpreter's paths |
-| 62 | Metadata fields (17) and `tone_inventory` | audit key scan | Inert: no effect on output |
+| 49 | Pipeline sandhi | `g2p.py` | Host H7 |
+| 50 | `<phoneme>` markup | `markup.py` | Host H0 |
+| 51 | Sandhi contexts and templates | `sandhi.py` | IR: patterns |
+| 52 | Beam: empty slots, nasal pre-pass, final sort | `g2p.py`, `phonetok.py` | IR |
+| 53 | Costs and floor | `weights.py` | Compile: integers (9.7) |
+| 54 | Confidence | `phonetok.py` | Host |
+| 55 | Unknown chars and digits in a word | `g2p.py`, `stress.py` | Change 9.2 |
+| 56 | Character name and category tests | `vowels.py`, `phonetok.py` | Compile: bits |
+| 57 | Distinctive features | `feats.py` | Compile |
+| 58 | Spec inheritance | `json_loader.py`, `FIELD_INHERITANCE` | Compile |
+| 59 | Token positions | `phonetok.py` | IR: offsets (9.8) |
+| 60 | `sentence_lattice`, `features` outputs | `g2p.py` | Host: Python over the reference interpreter's paths |
+| 61 | Metadata fields (17) and `tone_inventory` | audit key scan | Inert: no effect on output |
 
-Counts: 62 rows. IR 41, compile 8, host 10, inert 2, ruled change 1 (row 56). Rows 27, 54 and 60 also carry a ruled change of section 9.
+Counts: 61 rows. IR 41, compile 8, host 9, inert 2, ruled change 1 (row 55). Rows 27, 53 and 59 also carry a ruled change of section 9.
 
 ## 7. Growth without interpreter changes
 
@@ -1704,9 +1717,11 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `mutates_neighbor`, `mutates_neighbor_side` | rule `mutate` field (exists in the rescoring primitive) |
 | `accent2_mark`, `accent2_final_letters` | decision list entry: penult test and a char set on the last letter |
 | `antepenult_stress_endings` | decision list entry |
+| `stress_words` | `stress.words`, the first test of the decision |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
+| `marked_vowel_is_nucleus` | `stress.marked_nucleus` |
 | `vowel_letters` | `syllable.vowel_letters` |
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
@@ -1777,10 +1792,12 @@ An optional field that changes output has its own version too. The manifest list
 | `syllable.seams.closed_next` | `seam_closed_next` |
 | `syllable.foreign` | `foreign_nuclei` |
 | `stress.cliticless` | `cliticless` |
+| `stress.words` | none: the `decision` primitive covers it |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
+| `stress.marked_nucleus` | `marked_nucleus` |
 | `stress.mark_onsets` | `mark_onsets` |
 | `allophony.geminate` | `allophony_geminate` |
 
@@ -1821,7 +1838,7 @@ Missing fields: a field that old data lacks takes the current default.
 
 ### 8.3 Compatibility
 
-An interpreter declares the `ir_version` values and the primitive versions it supports. It refuses an IR whose `ir_version` or manifest holds anything else, with an error that names the primitive and both version numbers. It keeps every published `ir_version`. The compiler refuses to emit an IR for a target that lacks a primitive the spec needs, and names the primitive. That replaces the Lua PoC's `error("unported: ...")` checks.
+An interpreter declares the `ir_version` values and the primitive versions it supports. It refuses an IR whose `ir_version` or manifest holds anything else, with an error that names the primitive and both version numbers. The check of `primitives` comes after the `ir_version` check and before the decoding of the IR. The text is `unsupported primitive version: NAME needs V, this interpreter has W`. V is the version in the IR and W is the version in the interpreter's table. When the table has no NAME, W is the null value of the host language: `None` in Python and `nil` in Lua. A runner therefore compares only the text up to `unsupported primitive version` (8.4). It keeps every published `ir_version`. The compiler refuses to emit an IR for a target that lacks a primitive the spec needs, and names the primitive. That replaces the Lua PoC's `error("unported: ...")` checks.
 
 ### 8.4 Conformance vectors
 
@@ -1839,6 +1856,8 @@ A line with `"kind": "syllables"` holds a word and its written syllables (S5) as
 
 A line with `"kind": "syllable_text"` holds a text, the text with `.` between the written syllables of each word (`expect`), and the 0-based stressed syllable of each word (`stressed`, -1 for a word with no stress). A word is a run of non-space characters that holds one character of a WORD token or more; the other characters stay in place. A hyphen is a hard boundary: each hyphen-separated part of a word gets its own syllables, and no `.` touches the hyphen. `closed_hiatus.written_codas` cuts a `closed_hiatus.pairs` pair before its second letter when a listed coda letter follows it in the same syllable and no vowel letter comes after that coda, also where the split-off vowel is atonic. The cut does not apply when a consonant letter and the first letter of the pair are together a `closed_hiatus.multi_keys` grapheme (⟨gu⟩ in ⟨guin⟩, ⟨qu⟩ in ⟨quin⟩). Transcription does not read `written_codas`. A word with no stress rules, or a clitic, gets -1. A runner calls `syllabify_text` on the input and compares both values.
 
+`syllabify_text` takes a `mode` argument. The value `written` is the default: it applies `syllable.written_split` and `syllable.written_join`. The value `phonological` applies neither. Both modes apply the `closed_hiatus.written_codas` cut. Any other value is an error with the text `syllabify_text: unknown mode 'MODE'`.
+
 The package must generate vectors from the Python reference interpreter into `tests/conformance/ir-v1/`: for each spec a fixed sample of its gold or test data, plus targeted cases for every pattern, beam tie, normalisation rule, predicate node, tokenizer branch, ruled change and unknown version.
 
 `scripts/gen_ir_vectors.py` writes the files. The 20 codes of `tests/data/ir_golden_ci.json` and kab hold the first 200 sorted words of the golden rows (kab: its shipped gold sentences), and the pt-PT file also holds ⟨os jogos⟩. Every file holds an empty input. `unknown-version.jsonl` holds the cop IR with one primitive version raised, and one case that expects the error text `unsupported primitive version`. A runner passes an `expect_error` case when the error message contains that text. The `ir` line omits `source`, so a package release does not change the files. Each file embeds its IR, so a spec change does not make the conformance tests fail. `pt-PT-syllable.jsonl` holds the pt-PT IR with the fragment `tests/data/ir_fragment_syllable.json` and, for each of 36 words that exercise the tables of 3.7.6, one transcription case and one `syllables` case.
@@ -1848,9 +1867,9 @@ The package must generate vectors from the Python reference interpreter into `te
 **Size budget.** The `ir` line of a file is at most 1 MiB, and the case lines of a file outside the 21 golden specs are at most 48 KiB together. es-PY is not in the corpus, because its IR is 13 MB. A spec PR that changes the output of a spec writes its file again with `--lang`, which keeps the targeted inputs that `features.json` names. Commands:
 
 ```console
-python -I scripts/gen_ir_vectors.py            # write the files
+python -I scripts/gen_ir_vectors.py --write    # write the files
 python -I scripts/gen_ir_vectors.py --check    # compare the files with a new run
-python -I scripts/gen_ir_vectors.py --lang pt-PT  # write the file of one spec
+python -I scripts/gen_ir_vectors.py --write --lang pt-PT  # write the file of one spec
 python -m pytest tests/test_ir_conformance.py  # Python interpreter and Lua
 luajit scripts/ir_lua_conformance.lua tests/conformance/ir-v1/*.jsonl
 ```
@@ -1982,4 +2001,4 @@ The estimate for the Lua interpreter is about 3,300 lines for the core stages an
 **11.8 Size.** The target size of the Lua interpreter is about 3,300 lines plus about 150 lines of dialect primitives. `interpreter.lua` is above the target. The two output-changing cuts of section 10 are measured later as ruled changes.
 
 ---
-[← Public API stability](../reference/api_stability.md) · [Home](../index.md) · [Host hooks of the IR →](host-hooks.md)
+[← Public API stability](../reference/api_stability.md) · [Home](../index.md) · [Conformance vectors →](vectors.md)

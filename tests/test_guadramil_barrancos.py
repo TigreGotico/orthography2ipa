@@ -137,8 +137,8 @@ class TestGuadramilDistance:
         assert d.combined < 0.15, f"Expected near-zero distance, got {d.combined}"
 
     def test_ancestry_high_with_rionor(self, guadramil, rionor):
-        from orthography2ipa.distance import ancestry_similarity
-        sim = ancestry_similarity(guadramil, rionor)
+        import linguatag
+        sim = linguatag.ancestry_similarity(guadramil.code, rionor.code, temporal_decay=False)
         assert sim > 0.3
 
 

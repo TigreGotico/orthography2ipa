@@ -34,7 +34,7 @@ Every file also holds an empty input. ``unknown-version.jsonl`` holds the
 cop IR with one primitive version raised, and one case that expects the
 version error.
 
-    python -I scripts/gen_ir_vectors.py          # write the files
+    python -I scripts/gen_ir_vectors.py --write  # write the files
     python -I scripts/gen_ir_vectors.py --check  # regenerate in memory and compare
 """
 import argparse
@@ -107,6 +107,8 @@ FRAGMENT_VECTORS = {
         "acção", "Acção", "phylo", "Phylo", "phyton", "casa", "phylo acção casa")),
     "pt-PT-stress": ("pt-PT", DATA / "ir_fragment_stress.json", (
         "rapidamente", "feliz", "falar", "casa", "rapidamente feliz")),
+    "pt-PT-stress-words": ("pt-PT", DATA / "ir_fragment_stress_words.json", (
+        "campus", "Campus", "internet", "cônjuge", "conjuge", "abut", "campus-internet", "café", "casa")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
@@ -441,12 +443,14 @@ def generate(wanted) -> Dict[str, str]:
     return dict(sorted(files.items()))
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="compare with the files on disk, write nothing")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the files")
+    mode.add_argument("--check", action="store_true", help="compare with the files on disk, write nothing")
     ap.add_argument("--lang", action="append", choices=stems(),
                     help="write only the file of this stem; its targeted cases need a full run")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     wanted = tuple(args.lang) if args.lang else stems()
     files = generate(wanted)
     vectors = [text for name, text in files.items() if name.endswith(".jsonl")]

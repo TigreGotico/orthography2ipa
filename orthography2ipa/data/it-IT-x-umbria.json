@@ -11,8 +11,45 @@
     "analisi": "aˈnalisi",
     "paralisi": "paˈralisi",
     "prognosi": "ˈprɔɲɲosi",
-    "genesi": "ˈdʒɛnesi"
+    "genesi": "ˈdʒɛnesi",
+    "fantasia": "fantaˈsia",
+    "poesia": "poeˈsia",
+    "eresia": "ereˈsia",
+    "ipocrisia": "ipokriˈsia"
   },
+  "allophone_rules": [
+    {
+      "id": "IT_Z_VOICED_WORD",
+      "phonemes": [
+        "tːs"
+      ],
+      "surface": "dːz",
+      "grapheme": [
+        "zz"
+      ],
+      "word": [
+        "mezzo",
+        "mezza",
+        "rozzo",
+        "grezzo",
+        "gazza",
+        "bazza",
+        "battezzo",
+        "battezza"
+      ],
+      "notes": "Where DìPIn (Canepari 2026) marks Umbria (U), the first value of ⟨zz⟩ is [tːs] in razzo (p. 797 '[tlr dz/ts, u ts/dz, m ts]'). The word stays [tːs]. bazza is [dz/ts] for Umbria (p. 303 '[ul dz/ts]') and keeps the standard [dːz]."
+    },
+    {
+      "id": "IT_JE_OPEN_WORD",
+      "phonemes": [],
+      "surface": "jɛ",
+      "stress": "stressed",
+      "word": [
+        "chiesa"
+      ],
+      "notes": "DìPIn (Canepari 2026) gives chiesa as 'ˈkjɛza, -je- [tr ɛ, uml e]' (p. 390): the Umbrian reading is close [je], so the open-vowel word rule does not apply."
+    }
+  ],
   "positional_graphemes": {
     "s": {
       "default": [

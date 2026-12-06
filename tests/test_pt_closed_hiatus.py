@@ -48,19 +48,30 @@ def _hiatus_stressed(ipa: str) -> bool:
 
 LANGS = ["pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-AO", "pt-UY"]
 
+#: Infopédia (Porto Editora), pt-PT: the pretonic ⟨i⟩ before the stressed ⟨u⟩
+#: is the glide [j] (PT_PRETONIC_I_GLIDE_U), so the mark precedes the onset.
+#: Infopédia writes ⟨r ə⟩ where the spec writes ⟨ɾ ɨ⟩.
+INFOPEDIA_PT_GLIDE = {"oriundo": "ɔˈɾjũdu", "demiurgo": "dɨˈmjuɾɡu"}
+PT_PT_LECTS = {"pt-PT", "pt-PT-x-lisbon"}
+
+
+def _expect(lang, word, ipa):
+    if lang in PT_PT_LECTS and word in INFOPEDIA_PT_GLIDE:
+        assert ipa == INFOPEDIA_PT_GLIDE[word]
+    else:
+        assert _hiatus_stressed(ipa), ipa
+
 
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("word", AO_BASE_X_2)
 def test_closed_hiatus_vowel_is_stressed(lang, word):
-    ipa = G2P(lang).transcribe_word(word)
-    assert _hiatus_stressed(ipa), ipa
+    _expect(lang, word, G2P(lang).transcribe_word(word))
 
 
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
 @pytest.mark.parametrize("word", AO_BASE_X_2)
 def test_closed_hiatus_with_the_plugin(lang, word, plugin_engine):
-    ipa = plugin_engine(lang).transcribe_word(word)
-    assert _hiatus_stressed(ipa), ipa
+    _expect(lang, word, plugin_engine(lang).transcribe_word(word))
 
 
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
