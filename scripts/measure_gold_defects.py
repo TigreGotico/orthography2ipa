@@ -2,7 +2,7 @@
 """Measure the gold-defect counts of ``docs/evaluation/gold_defects.md``.
 
 The script reads the cached gold in the benchmark cache and writes
-``benchmarks/gold_defects.json``. ``scripts/gen_doc_charts.py`` draws the
+``benchmarks/gold_defects.json``. ``docs/img/plot_pt_tl_substitutions.py`` draws the
 figure of the page from that file.
 
 ``pt_tl``

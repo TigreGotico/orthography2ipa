@@ -14,12 +14,9 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../evaluation/charts/atlas-script.dark.svg">
-  <img alt="Specs per script, 7,405 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77." src="../evaluation/charts/atlas-script.light.svg">
-</picture>
+![Specs per script, 7,405 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77.](../img/atlas_script.png)
 
-`scripts/gen_doc_charts.py` makes this figure from the table under it.
+`docs/img/plot_atlas_script.py` draws this figure from the table under it.
 
 | Script | Specs |
 |:--|--:|
