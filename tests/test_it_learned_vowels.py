@@ -24,6 +24,7 @@ ROWS = [
     ("istantaneo", "DìPIn p. 578, p. 97 -aneo entry", "istanˈtaneo"),
     ("mediterraneo", "DìPIn p. 645 &mediter'raneo", "mediteˈrːaneo"),
     ("femmineo", "DìPIn p. 100 -ineo entry fem'mineo", "feˈmːineo"),
+    ("mineo", "DìPIn p. 659 mi'nEo", "miˈnɛo"),
     ("perineo", "DìPIn p. 739 &peri'nEo", "periˈnɛo"),
     # -eina, -oina: stressed i in a hiatus
     ("proteina", "De Mauro pro | te | ì | na", "proteˈina"),
@@ -71,7 +72,9 @@ KEPT = [
     ("museo", "stressed -èo", "muˈzeo"),
     ("europeo", "stressed -èo", "ewroˈpeo"),
     ("famosi", "plural of -oso, DìPIn p. 101 /-'ozi/", "faˈmozi"),
-    ("pollinosi", "DìPIn p. 761 &polli'nozi", "polːiˈnozi"),
+    # DìPIn prints both: the adjective plural with /o/ and the noun la pollinosi, la gommosi with /ɔ/; the spec keeps /o/
+    ("pollinosi", "DìPIn p. 761 (-o) &polli'nozi; (la) &polli'nOzi", "polːiˈnozi"),
+    ("gommosi", "DìPIn p. 537 (-o) gom'mozi; (la) gom'mOzi", "ɡoˈmːozi"),
     ("biondo", "IFD 'bjon.do: the glide stays", "ˈbjondo"),
     ("lavoratori", "DìPIn p. 85 /-'ori, ↓ɔ/", "lavoraˈtori"),
     ("gli", "DìPIn p. 44: word-initial [ʎ] in function words", "ˈʎi"),
@@ -96,4 +99,50 @@ def test_form_kept(word, source, expected):
     ("corporea", "korˈpɔrea"), ("corporei", "korˈpɔrei"), ("negligente", "neɡliˈdʒɛnte"),
 ])
 def test_partial_rows(word, expected):
+    assert G2P("it-IT").transcribe_word(word) == expected
+
+
+# word, DìPIn page, expected: -ìa after ⟨o r⟩, the stress on the ⟨i⟩
+ORIA_HIATUS = [
+    ("goria", 538, "ɡoˈria"), ("allegoria", 251, "alːeɡoˈria"), ("caloria", 350, "kaloˈria"),
+    ("categoria", 375, "kateɡoˈria"), ("editoria", 469, "editoˈria"), ("euforia", 487, "ewfoˈria"),
+    ("fattoria", 494, "fatːoˈria"), ("friggitoria", 509, "fridːʒitoˈria"),
+    ("frigoria", 509, "friɡoˈria"), ("imprenditoria", 563, "imprenditoˈria"),
+    ("legatoria", 600, "leɡatoˈria"), ("moria", 672, "moˈria"),
+    ("ricevitoria", 806, "ritʃevitoˈria"), ("sartoria", 835, "sartoˈria"),
+    ("signoria", 863, "siɲɲoˈria"), ("teoria", 910, "teoˈria"), ("trattoria", 928, "tratːoˈria"),
+    ("vossignoria", 970, "vosːiɲɲoˈria"), ("zoocoria", 988, "dzookoˈria"),
+    ("collettoria", 406, "kolːetːoˈria"), ("conservatoria", 414, "konservatoˈria"),
+    ("disforia", 456, "disfoˈria"), ("esattoria", 483, "ezatːoˈria"),
+    ("fantasmagoria", 493, "fantazmaɡoˈria"), ("miglioria", 657, "miʎʎoˈria"),
+    ("migliorie", 657, "miʎʎoˈrie"), ("poria", 765, "poˈria"), ("tintoria", 917, "tintoˈria"),
+    ("vigoria", 963, "viɡoˈria"),
+]
+
+# status partial: the plural follows the printed singular by analogy
+ORIE_HIATUS = [
+    ("allegorie", "alːeɡoˈrie"), ("calorie", "kaloˈrie"), ("categorie", "kateɡoˈrie"),
+    ("editorie", "editoˈrie"), ("euforie", "ewfoˈrie"), ("fattorie", "fatːoˈrie"),
+    ("friggitorie", "fridːʒitoˈrie"), ("legatorie", "leɡatoˈrie"), ("morie", "moˈrie"),
+    ("ricevitorie", "ritʃevitoˈrie"), ("sartorie", "sartoˈrie"), ("signorie", "siɲɲoˈrie"),
+    ("teorie", "teoˈrie"), ("zoocorie", "dzookoˈrie"),
+    ("collettorie", "kolːetːoˈrie"), ("conservatorie", "konservatoˈrie"), ("disforie", "disfoˈrie"),
+    ("esattorie", "ezatːoˈrie"), ("fantasmagorie", "fantazmaɡoˈrie"), ("tintorie", "tintoˈrie"),
+    ("vigorie", "viɡoˈrie"),
+]
+
+# word, DìPIn page, expected: the same ending with the stress on the open ⟨o⟩
+ORIA_OPEN = [
+    ("storia", 889, "ˈstɔrja"), ("memoria", 648, "meˈmɔrja"), ("baldoria", 294, "balˈdɔrja"),
+    ("gloria", 534, "ˈɡlɔrja"), ("vittoria", 967, "viˈtːɔrja"),
+]
+
+
+@pytest.mark.parametrize("word,page,expected", ORIA_HIATUS + ORIA_OPEN)
+def test_oria_printed(word, page, expected):
+    assert G2P("it-IT").transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", ORIE_HIATUS)
+def test_orie_plural_partial(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected

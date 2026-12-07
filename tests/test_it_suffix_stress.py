@@ -72,7 +72,7 @@ COUNTER = [
     ("antico", "anˈtiko", 264), ("ombelico", "ombeˈliko", 702),
     ("lombrico", "lomˈbriko", 612), ("pudico", "puˈdiko", 781),
     ("perimetro", "peˈrimetro", 739), ("sereno", "seˈreno", 855),
-    ("ematuria", "emaˈturja", 474), ("storia", "ˈstɔrja", "Treccani"),
+    ("ematuria", "emaˈturja", 474), ("storia", "ˈstɔrja", 889),
     ("vescica", "veˈʃika", 959), ("venegono", "veneˈɡɔno", 955),
     ("cartagena", "kartaˈdʒɛna", 367),
 ]
