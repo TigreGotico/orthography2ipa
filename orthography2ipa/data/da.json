@@ -782,10 +782,10 @@
         "iː"
       ],
       "surface": "i",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is printed by the NST conventions, § 4.6: kilde \"ki$l@.",
       "followed_by": "consonant_cluster",
       "source_id": "gronnum2024",
-      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5; NST conventions § 4.6"
     },
     {
       "id": "DA_SHORTEN_O",
@@ -815,10 +815,11 @@
         "yː"
       ],
       "surface": "y",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is not printed for this vowel: Grønnum's examples have no short [y], and the NST conventions print [ø] for ⟨y⟩ before two consonants (dykke \"d2$g@, nyttig \"n2$di in the list of § 3.1; § 4.3 says that words written with ⟨ø⟩ or ⟨y⟩ often take [2]). The quantity is cited; the quality [y] is not.",
       "followed_by": "consonant_cluster",
       "source_id": "gronnum2024",
-      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5",
+      "citation_status": "partial"
     },
     {
       "id": "DA_SHORTEN_Æ",
@@ -837,10 +838,10 @@
         "øː"
       ],
       "surface": "ø",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is printed by the NST conventions, § 4.3: øst \"2sd, ønske \"2n$sg@.",
       "followed_by": "consonant_cluster",
       "source_id": "gronnum2024",
-      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5; NST conventions § 4.3"
     },
     {
       "id": "DA_SHORTEN_Å",
@@ -862,7 +863,7 @@
       "preceded_by_phoneme": [
         "ʁ"
       ],
-      "notes": "/a/ is retracted to [ɑ] after /r/ (fra [fʁɑ], rar [ʁɑː]). Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), and older speech has [a] next to /r/ (Grønnum p. 23: remme [ˈʁamə], bræt [b̥ʁad̥]), so the retraction is a strong tendency, not a complementary distribution.",
+      "notes": "/a/ is retracted to [ɑ] after /r/ (fra [fʁɑ], rar [ʁɑː]). Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
       "source_id": "gronnum2024",
       "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
@@ -875,7 +876,7 @@
       "preceded_by_phoneme": [
         "ʁ"
       ],
-      "notes": "Long counterpart of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), and older speech has [a] next to /r/ (Grønnum p. 23: remme [ˈʁamə], bræt [b̥ʁad̥]), so the retraction is a strong tendency, not a complementary distribution.",
+      "notes": "Long counterpart of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
       "source_id": "gronnum2024",
       "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
@@ -888,7 +889,7 @@
       "followed_by_phoneme": [
         "ʁ"
       ],
-      "notes": "/a/ is retracted to [ɑ] before /r/ (har [hɑː], par [pɑː]), the mirror environment of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), and older speech has [a] next to /r/ (Grønnum p. 23: remme [ˈʁamə], bræt [b̥ʁad̥]), so the retraction is a strong tendency, not a complementary distribution.",
+      "notes": "/a/ is retracted to [ɑ] before /r/ (har [hɑː], par [pɑː]), the mirror environment of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
       "source_id": "gronnum2024",
       "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
@@ -901,7 +902,7 @@
       "followed_by_phoneme": [
         "ʁ"
       ],
-      "notes": "Long counterpart of DA_A_RETRACT_BEFORE_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), and older speech has [a] next to /r/ (Grønnum p. 23: remme [ˈʁamə], bræt [b̥ʁad̥]), so the retraction is a strong tendency, not a complementary distribution.",
+      "notes": "Long counterpart of DA_A_RETRACT_BEFORE_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
       "source_id": "gronnum2024",
       "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
