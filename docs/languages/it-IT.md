@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 10 sources and has 4 scored datasets.
+Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 11 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -113,18 +113,19 @@ These specs name `it-IT` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 10 works. 3 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
+The spec cites 11 works. 3 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
-1. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
-2. <a id="src-rogers_derosa2004"></a>Rogers, D. & d'Arcangeli, L. (2004). *Italian*. Journal of the International Phonetic Association. Cited: 117-121.
-3. <a id="src-maiden_parry1997"></a>Maiden, M. & Parry, M. (eds.) (1997). *The Dialects of Italy*. Routledge.
-4. <a id="src-kramer2009"></a>Krämer, M. (2009). *The Phonology of Italian*. Oxford University Press.
-5. <a id="src-bertinetto_loporcaro2005"></a>Bertinetto, P.M. & Loporcaro, M. (2005). *The sound pattern of Standard Italian, as compared with the varieties spoken in Florence, Milan and Rome*. Journal of the International Phonetic Association. Cited: 131-151.
-6. <a id="src-canepari2009"></a>Canepari, L. (2009). *Dizionario di pronuncia italiana (DiPI)*. Zanichelli.
-7. <a id="src-canepari2026"></a>Canepari, L. (2026). *Dizionario di pronuncia italiana neutra (DìPIn)*. Canipa. Cited: 94-103.
-8. <a id="src-gili_fivela2010"></a>Gili Fivela, B. (2010). *Accento*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/accento_(Enciclopedia-dell'Italiano)/)
-9. <a id="src-calamai2011"></a>Calamai, S. (2011). *Vocali*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/vocali_(Enciclopedia-dell'Italiano)/)
-10. <a id="src-romito2010"></a>Romito, L. (2010). *Elisione*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/)
+1. <a id="src-malagoli1912"></a>Malagoli, G. (1912). *Ortoepia e ortografia italiana moderna, 2nd ed.*. Hoepli. Cited: 47, 117.
+2. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
+3. <a id="src-rogers_derosa2004"></a>Rogers, D. & d'Arcangeli, L. (2004). *Italian*. Journal of the International Phonetic Association. Cited: 117-121.
+4. <a id="src-maiden_parry1997"></a>Maiden, M. & Parry, M. (eds.) (1997). *The Dialects of Italy*. Routledge.
+5. <a id="src-kramer2009"></a>Krämer, M. (2009). *The Phonology of Italian*. Oxford University Press.
+6. <a id="src-bertinetto_loporcaro2005"></a>Bertinetto, P.M. & Loporcaro, M. (2005). *The sound pattern of Standard Italian, as compared with the varieties spoken in Florence, Milan and Rome*. Journal of the International Phonetic Association. Cited: 131-151.
+7. <a id="src-canepari2009"></a>Canepari, L. (2009). *Dizionario di pronuncia italiana (DiPI)*. Zanichelli.
+8. <a id="src-canepari2026"></a>Canepari, L. (2026). *Dizionario di pronuncia italiana neutra (DìPIn)*. Canipa. Cited: 94-103.
+9. <a id="src-gili_fivela2010"></a>Gili Fivela, B. (2010). *Accento*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/accento_(Enciclopedia-dell'Italiano)/)
+10. <a id="src-calamai2011"></a>Calamai, S. (2011). *Vocali*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/vocali_(Enciclopedia-dell'Italiano)/)
+11. <a id="src-romito2010"></a>Romito, L. (2010). *Elisione*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -257,7 +258,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (258): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antibiotica⟩ [antiˈbjɔtika], ⟨antibiotiche⟩ [antiˈbjɔtike], ⟨antibiotici⟩ [antiˈbjɔtitʃi], ⟨antibiotico⟩ [antiˈbjɔtiko], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨antidiuretico⟩ [antidiuˈrɛtiko], ⟨aristocrazia⟩ [aristokratˈtsia], ⟨aristocrazie⟩ [aristokratˈtsie], and 228 more in the spec file.
+Whole-word exceptions (261): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨amniotico⟩ [amˈnjɔtiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antibiotica⟩ [antiˈbjɔtika], ⟨antibiotiche⟩ [antiˈbjɔtike], ⟨antibiotici⟩ [antiˈbjɔtitʃi], ⟨antibiotico⟩ [antiˈbjɔtiko], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨antidiuretico⟩ [antidiuˈrɛtiko], ⟨aristocrazia⟩ [aristokratˈtsia], and 231 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -307,7 +308,7 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `IT_OI_OPEN_OIDI` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroidi⟩ [tiˈrɔjdi] | - |
 | `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | - |
+| `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | [Malagoli 1912](#src-malagoli1912) |
 | `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 106 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 <!-- atlas:rules end -->

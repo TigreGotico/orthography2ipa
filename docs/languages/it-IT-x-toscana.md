@@ -174,7 +174,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (258): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antibiotica⟩ [antiˈbjɔtika], ⟨antibiotiche⟩ [antiˈbjɔtike], ⟨antibiotici⟩ [antiˈbjɔtitʃi], ⟨antibiotico⟩ [antiˈbjɔtiko], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨antidiuretico⟩ [antidiuˈrɛtiko], ⟨aristocrazia⟩ [aristokratˈtsia], ⟨aristocrazie⟩ [aristokratˈtsie], and 228 more in the spec file.
+Whole-word exceptions (261): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨amniotico⟩ [amˈnjɔtiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antibiotica⟩ [antiˈbjɔtika], ⟨antibiotiche⟩ [antiˈbjɔtike], ⟨antibiotici⟩ [antiˈbjɔtitʃi], ⟨antibiotico⟩ [antiˈbjɔtiko], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨antidiuretico⟩ [antidiuˈrɛtiko], ⟨aristocrazia⟩ [aristokratˈtsia], and 231 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -224,7 +224,7 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `IT_OI_OPEN_OIDI` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroidi⟩ [tiˈrɔjdi] | - |
 | `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | Canepari 2026 |
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | Canepari 2026 |
-| `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | - |
+| `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | Malagoli 1912 |
 | `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 106 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | Canepari 2026 |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 <!-- atlas:rules end -->
