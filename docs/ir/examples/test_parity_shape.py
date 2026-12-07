@@ -24,6 +24,7 @@ def fragment() -> dict:
 
 def test_the_ir_path_gives_the_python_path():
     ir = Interpreter(layout.encode(build_ir("pt-PT", fragments=[fragment()])))
+    print("IR spec", ".".join(map(str, layout.SPEC_VERSION)))
     assert [ir.transcribe(word) for word in INPUTS] == [python_path(word) for word in INPUTS]
 
 

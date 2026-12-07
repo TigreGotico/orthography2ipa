@@ -32,6 +32,7 @@ Other pages and other repositories cite the sections in this table. A section ke
 | 8.1 | IR versions, semantics versions and the revision | `#81-versions-and-the-revision` |
 | 8.2 | Compiling older spec data | `#82-compiling-older-spec-data` |
 | 8.4 | The conformance vectors | `#84-conformance-vectors` |
+| 8.6 | The spec version and its history | `#86-spec-versions` |
 
 ## 1. Scope and principles
 

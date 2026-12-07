@@ -79,7 +79,7 @@ python -I scripts/gen_ir_vectors.py --check
 python -I scripts/gen_ir_vectors.py --write --lang de-DE
 ```
 
-The first command writes every file. `--check` compiles and transcribes in memory, compares the result with the files on disk, prints `STALE <file>` for each difference, and exits with code 1 when one exists. Each command first prints the counts of specs, files and cases. `--lang` writes the file of one stem and keeps the targeted cases that `features.json` names.
+The first command writes every file. `--check` compiles and transcribes in memory, compares the result with the files on disk, prints `STALE <file>` for each difference, and exits with code 1 when one exists. Each command prints the counts of specs, files and cases after it compiles and before it writes or compares. `--lang` writes the file of one stem and keeps the targeted cases that `features.json` names for it. Only a full run chooses a targeted case.
 
 `features.json` maps the name of each IR feature to the file and the 0-based index, among the records after the `ir` line, of the first record that needs it.
 

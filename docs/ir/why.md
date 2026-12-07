@@ -28,7 +28,7 @@ Each row names a claim and the place where you can check it.
 
 | Advantage | Why it holds | Where to check it |
 | :--- | :--- | :--- |
-| One file to ship | The file holds the Lua interpreter and the IR of each language, and nothing else. The host needs no phonemizer package, no Python and no data file | [loom_export.md](../guide/loom_export.md), the table of GGUF keys |
+| One file to ship | The file holds the Lua interpreter, the IR of each language and the metadata of the phonemizer: its languages, its phoneme sets, its donor languages, its limits and its identity. A voice file holds its weights and graphs too. The host needs no phonemizer package, no Python and no data file beside it | [loom_export.md](../guide/loom_export.md), the table of GGUF keys |
 | The model and its rules cannot drift | The file records the revision of each IR: a SHA-256 over the manifest of primitive versions and the canonical IR. The revision moves when the output can move | [o2i-ir-v1.md, 8.1](o2i-ir-v1.md#81-versions-and-the-revision), `orthography2ipa.ir.layout.spec_revision` |
 | One implementation, no hand port | The rules are data. The interpreters hold no language, script or phoneme class, and a script refuses a violation | `python3 -I scripts/check_engine_agnostic.py`, rule 16 of `AGENTS.md` |
 | Equal output on each host | Every interpreter must give the recorded output of the Python interpreter on every conformance vector, and the loom host is measured against Python (the table below) | [vectors.md](vectors.md), `benchmarks/loom_parity.json` |
@@ -36,16 +36,20 @@ Each row names a claim and the place where you can check it.
 | A closed set of operations in a Lua state of its own | The IR is data for a fixed set of primitives, and an interpreter refuses an unknown primitive version. loom runs the script in its own Lua state, without `io` and `os` | [o2i-ir-v1.md, 8.3](o2i-ir-v1.md#83-compatibility), [loom_export.md, step 4](../guide/loom_export.md#step-4-run-it-in-loom), [ADR-145 of loom.cpp](https://github.com/loom-ai-org/loom.cpp/blob/main/docs/adrs/adr-145-a-phoneme-voice-carries-its-rule-based-phonemizer.md) |
 | Small | The interpreter and the IR sizes of five languages are in the table of [index.md](index.md#headline-figures) | `scripts/ir_doc_figures.py` |
 
-The parity run compares the loom host with the Python package. The table comes from `benchmarks/loom_parity.json`:
+The parity run compares the loom host with the Python package.
+
+![The loom host gives the output of the Python package on each of the 6,307 vector cases and 6,369 gold sentences that the run compared; it skipped 57 vector cases.](../img/loom_parity.png)
+
+`docs/img/plot_loom_parity.py` makes this figure from `benchmarks/loom_parity.json`, and the table has the same numbers:
 
 <!-- parity:start -->
-| Set | Cases | Identical |
-| :--- | ---: | ---: |
-| Conformance vectors, output cases (151 files) | 6,307 | 6,307 |
-| Conformance vectors, error cases | 1 | 1 |
-| Gold sentences (188 lects) | 6,369 | 6,369 |
+| Set | Compared | Identical | Skipped |
+| :--- | ---: | ---: | ---: |
+| Conformance vectors, output cases (151 files) | 6,307 | 6,307 | 57 |
+| Conformance vectors, error cases | 1 | 1 | 0 |
+| Gold sentences (188 lects) | 6,369 | 6,369 | 0 |
 
-The run used orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`.
+The run skipped 36 syllable cases, because a loom host does not call the splitter. It skipped 1 vector file with 21 cases, because that file needs donor interpreters and the loom host of this run did not read `loom.phonemizer.donors`. The run used orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`.
 <!-- parity:end -->
 
 ## The same argument for a satellite library

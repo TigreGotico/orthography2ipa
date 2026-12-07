@@ -56,12 +56,17 @@ def figures() -> dict:
 def render_parity(data: dict) -> str:
     parity = data["loom_parity"]
     vectors, gold = parity["vectors"], parity["gold"]
-    rows = ["| Set | Cases | Identical |", "| :--- | ---: | ---: |",
-            f"| Conformance vectors, output cases ({vectors['files']} files) | {vectors['cases']:,} | {vectors['identical']:,} |",
-            f"| Conformance vectors, error cases | {vectors['error_cases']:,} | {vectors['error_cases_refused']:,} |",
-            f"| Gold sentences ({gold['lects']} lects) | {gold['sentences']:,} | {gold['identical']:,} |"]
-    return "\n".join(rows) + (f"\n\nThe run used orthography2ipa {parity['orthography2ipa']} "
-                              f"and loom.cpp commit `{parity['loom_commit'][:9]}`.")
+    skipped = vectors["syllables_cases_skipped"] + vectors["contact_cases_skipped"]
+    rows = ["| Set | Compared | Identical | Skipped |", "| :--- | ---: | ---: | ---: |",
+            f"| Conformance vectors, output cases ({vectors['files']} files) | {vectors['cases']:,} | {vectors['identical']:,} | {skipped:,} |",
+            f"| Conformance vectors, error cases | {vectors['error_cases']:,} | {vectors['error_cases_refused']:,} | 0 |",
+            f"| Gold sentences ({gold['lects']} lects) | {gold['sentences']:,} | {gold['identical']:,} | 0 |"]
+    return "\n".join(rows) + (
+        f"\n\nThe run skipped {vectors['syllables_cases_skipped']:,} syllable cases, because a loom host does not call "
+        f"the splitter. It skipped {vectors['contact_files_skipped']:,} vector file with "
+        f"{vectors['contact_cases_skipped']:,} cases, because that file needs donor interpreters and the loom host of "
+        f"this run did not read `loom.phonemizer.donors`. The run used orthography2ipa {parity['orthography2ipa']} "
+        f"and loom.cpp commit `{parity['loom_commit'][:9]}`.")
 
 
 def render(data: dict) -> str:

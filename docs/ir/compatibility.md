@@ -55,6 +55,7 @@ def fragment() -> dict:
 
 def test_the_ir_path_gives_the_python_path():
     ir = Interpreter(layout.encode(build_ir("pt-PT", fragments=[fragment()])))
+    print("IR spec", ".".join(map(str, layout.SPEC_VERSION)))
     assert [ir.transcribe(word) for word in INPUTS] == [python_path(word) for word in INPUTS]
 
 
@@ -62,11 +63,11 @@ def test_the_limits_are_the_unsupported_part():
     assert fragment()["unsupported"] == LIMITS
 ```
 
-The file is `docs/ir/examples/test_parity_shape.py`, and a test of this repository runs it. A real library names its own inputs, such as a gold set, and its own Python path. The parity test of a library prints or asserts the IR spec version that it ran against. `orthography2ipa.ir.layout.SPEC_VERSION` holds that version (section 8.6 of [o2i-ir-v1.md](o2i-ir-v1.md)).
+The file is `docs/ir/examples/test_parity_shape.py`, and a test of this repository runs it. A real library names its own inputs, such as a gold set, and its own Python path. The parity test of a library prints or asserts the IR spec version that it ran against. `orthography2ipa.ir.layout.SPEC_VERSION` holds that version ([o2i-ir-v1.md, 8.6](o2i-ir-v1.md#86-spec-versions)).
 
 ## What "experimental" means
 
-The IR spec is versioned, and it grows by additions only ([8.1](o2i-ir-v1.md#81-versions-and-the-revision) and section 8.6). The word "experimental" marks the library side. Its fragments, its parity coverage and its limits list can change between releases of the library. The claim names the IR spec version that the parity test ran against.
+The IR spec is versioned, and it grows by additions only ([8.1](o2i-ir-v1.md#81-versions-and-the-revision) and [8.6](o2i-ir-v1.md#86-spec-versions)). The word "experimental" marks the library side. Its fragments, its parity coverage and its limits list can change between releases of the library. The claim names the IR spec version that the parity test ran against.
 
 ## The README block
 
@@ -94,7 +95,7 @@ The table lists what each repository holds on its `dev` branch. A column "README
 | Library | Fragments that ship | Build command | Parity test | Limits | README claim |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [silabificador](https://github.com/TigreGotico/silabificador) | `syllable` tables of the written splitter | `python scripts/loom_fragment.py OUT.json` | Yes: `tests/test_loom_fragment.py` runs the IR with the fragment and compares its syllables with `syllabify` on the words of the gold sample | `unsupported` names `STRESSED-IU-UI` and `UNSTRESSED-IU`. A strict `xfail` test lists the hiatus words that differ | no |
-| [silabificador](https://github.com/TigreGotico/silabificador) | `stress` keys, in `fragments/stress.json` | `python scripts/stress_fragment.py` | No: `tests/test_stress_export.py` reads the fragment with its own reader, `tests/stress_reader.py`, and does not run `Interpreter`. The compiler refuses the file: `fragment 0 stress: a stress part needs langs` | Strict `xfail` tests list the classes of words that no key expresses, and `docs/stress_export.md` names the key that each one needs | no |
+| [silabificador](https://github.com/TigreGotico/silabificador) | `stress` keys, in `fragments/stress.json` | `python scripts/stress_fragment.py` | No: `tests/test_stress_export.py` reads the fragment with its own reader, `tests/stress_reader.py`, and does not run `Interpreter`. The compiler refuses the file: `fragment 0 stress: a stress part needs langs` ([silabificador issue 143](https://github.com/TigreGotico/silabificador/issues/143)) | Strict `xfail` tests list the classes of words that no key expresses, and `docs/stress_export.md` names the key that each one needs | no |
 | [bifonia](https://github.com/TigreGotico/bifonia) | a `respell` fragment of the dominant reading of each homograph | `python -m bifonia.respell` | Partial: `tests/test_respell_export.py` compares `Interpreter.respell` with `respell.apply`, the Python application of the same fragment. It does not compare the contextual path of bifonia | the `unsupported` part, built from `UNSUPPORTED`: the context rules, the homographs with no stable reading and the readings that take no mark | no |
 
 No README of these libraries carries the block. A library adds it when its parity test covers the claim that the block makes.

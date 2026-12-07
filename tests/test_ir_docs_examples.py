@@ -5,6 +5,7 @@ output is the output of the Python reference interpreter, or a value that the
 fragment file gives.
 """
 import functools
+import importlib.util
 import json
 import os
 import re
@@ -115,7 +116,7 @@ def _citing_text():
 def test_each_row_of_the_anchor_table_is_a_heading_and_is_cited():
     rows = re.findall(r"^\| (\d+(?:\.\d+)*) \| [^|]+ \| `#([^`]+)` \|$", SPEC, re.M)
     headings, cited = _headings(), _citing_text()
-    assert len(rows) == 18
+    assert len(rows) == 19
     for number, anchor in rows:
         assert slug(headings[number]) == anchor, number
         plain = re.search(rf"o2i-ir-v1\.md,? (?:section )?{re.escape(number)}\b|section {re.escape(number)} of \S*o2i-ir-v1", cited)
@@ -220,3 +221,18 @@ def test_the_figures_are_the_ones_of_the_vector_files():
     assert data["vector_files"] == len(vectors)
     assert data["records"]["case"] == cases
     assert subprocess.run([sys.executable, str(ROOT / "scripts" / "ir_doc_figures.py"), "--check"]).returncode == 0
+
+
+# --- docs/img: the data of the parity figure ---------------------------------------------
+
+
+def test_the_parity_figure_data_is_current():
+    spec = importlib.util.spec_from_file_location("plot_loom_parity", ROOT / "docs" / "img" / "plot_loom_parity.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    parity = json.loads((ROOT / "benchmarks" / "loom_parity.json").read_text(encoding="utf-8"))
+    rows = module.rows()
+    assert rows[0][1:] == [parity["vectors"]["cases"], parity["vectors"]["identical"],
+                           parity["vectors"]["syllables_cases_skipped"] + parity["vectors"]["contact_cases_skipped"]]
+    assert rows[2][1:] == [parity["gold"]["sentences"], parity["gold"]["identical"], 0]
+    assert json.loads((ROOT / "docs" / "img" / "loom_parity.json").read_text(encoding="utf-8")) == rows
