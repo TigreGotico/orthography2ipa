@@ -171,7 +171,7 @@ python3 -c "import json; r = json.load(open('benchmarks/results.json')); print(l
 
 The chart below shows how the PER of the board rows spreads inside each quality tier. The scoreboard table has the exact values.
 
-![Histograms of row PER per quality tier; research-tier rows spread widest, and the production tier sits at lower PER.](../img/per_distribution.png)
+![Histograms of row PER per quality tier; the research tier holds most of the rows and spreads widest.](../img/per_distribution.png)
 
 `docs/img/plot_per_distribution.py` draws this figure from `benchmarks/results.json`.
 
