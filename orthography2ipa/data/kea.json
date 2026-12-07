@@ -644,12 +644,6 @@
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_HO rules extend the PT_INITIAL_O rules, which describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_HO_CANDIDATE_U",
-      "phonemes": [],
-      "surface": "u",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_HO rules extend the PT_INITIAL_O rules, which describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_INITIAL_HO_CANDIDATE_O",
       "phonemes": [],
       "surface": "o",
@@ -674,12 +668,6 @@
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -698,12 +686,6 @@
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -716,33 +698,15 @@
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
     },
     {
@@ -800,12 +764,6 @@
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_CODA_STOP_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -833,12 +791,6 @@
       "id": "PT_CODA_STOP_O_CANDIDATE_REDUCED",
       "phonemes": [],
       "surface": "u",
-      "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
-    },
-    {
-      "id": "PT_CODA_STOP_O_CANDIDATE_CLOSE",
-      "phonemes": [],
-      "surface": "o",
       "notes": "DISABLED for Kabuverdianu (Cape Verdean Creole). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
     },
     {
