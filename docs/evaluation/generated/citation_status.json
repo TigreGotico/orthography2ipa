@@ -193,10 +193,10 @@
    "unsourced": 1
   },
   "be": {
-   "cited": 0,
-   "inferred": 11,
-   "partial": 0,
-   "unsourced": 23
+   "cited": 24,
+   "inferred": 0,
+   "partial": 10,
+   "unsourced": 0
   },
   "bo": {
    "cited": 0,
@@ -289,10 +289,10 @@
    "unsourced": 10
   },
   "da": {
-   "cited": 23,
+   "cited": 42,
    "inferred": 0,
-   "partial": 23,
-   "unsourced": 3
+   "partial": 7,
+   "unsourced": 0
   },
   "de-DE": {
    "cited": 20,
@@ -325,16 +325,16 @@
    "unsourced": 1
   },
   "en-GB": {
-   "cited": 41,
-   "inferred": 4,
+   "cited": 48,
+   "inferred": 0,
    "partial": 0,
-   "unsourced": 3
+   "unsourced": 0
   },
   "en-US": {
-   "cited": 15,
-   "inferred": 2,
-   "partial": 0,
-   "unsourced": 1
+   "cited": 16,
+   "inferred": 0,
+   "partial": 2,
+   "unsourced": 0
   },
   "enm-x-yola": {
    "cited": 0,
@@ -531,8 +531,8 @@
   "is": {
    "cited": 0,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 14
+   "partial": 14,
+   "unsourced": 0
   },
   "it-IT": {
    "cited": 32,
@@ -559,10 +559,10 @@
    "unsourced": 0
   },
   "ja": {
-   "cited": 0,
-   "inferred": 26,
-   "partial": 0,
-   "unsourced": 0
+   "cited": 9,
+   "inferred": 0,
+   "partial": 9,
+   "unsourced": 8
   },
   "kab": {
    "cited": 14,
@@ -637,10 +637,10 @@
    "unsourced": 10
   },
   "lt": {
-   "cited": 1,
+   "cited": 20,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 19
+   "unsourced": 0
   },
   "mch": {
    "cited": 0,
@@ -693,8 +693,8 @@
   "mt": {
    "cited": 0,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 15
+   "partial": 15,
+   "unsourced": 0
   },
   "mwl": {
    "cited": 25,
@@ -727,10 +727,10 @@
    "unsourced": 3
   },
   "nb": {
-   "cited": 9,
-   "inferred": 3,
-   "partial": 0,
-   "unsourced": 10
+   "cited": 17,
+   "inferred": 0,
+   "partial": 5,
+   "unsourced": 0
   },
   "nds": {
    "cited": 0,
@@ -776,9 +776,9 @@
   },
   "nn": {
    "cited": 0,
-   "inferred": 1,
-   "partial": 0,
-   "unsourced": 13
+   "inferred": 0,
+   "partial": 11,
+   "unsourced": 3
   },
   "nrf": {
    "cited": 0,
@@ -1088,8 +1088,8 @@
   },
   "ru": {
    "cited": 60,
-   "inferred": 2,
-   "partial": 0,
+   "inferred": 0,
+   "partial": 2,
    "unsourced": 0
   },
   "ru-x-northern": {
@@ -1147,10 +1147,10 @@
    "unsourced": 3
   },
   "sv": {
-   "cited": 35,
+   "cited": 43,
    "inferred": 0,
-   "partial": 0,
-   "unsourced": 13
+   "partial": 5,
+   "unsourced": 0
   },
   "ta": {
    "cited": 102,

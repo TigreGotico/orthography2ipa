@@ -478,7 +478,10 @@
       ],
       "surface": "ɑ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: the stressed nucleus is short before a geminate or a consonant cluster (Kristoffersen 2000)"
+      "notes": "complementary quantity: the stressed nucleus is short before a geminate or a consonant cluster (Kristoffersen 2000) No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_E",
@@ -487,7 +490,10 @@
       ],
       "surface": "ɛ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_I",
@@ -496,7 +502,10 @@
       ],
       "surface": "ɪ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_O",
@@ -505,7 +514,10 @@
       ],
       "surface": "ɔ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_U",
@@ -514,7 +526,10 @@
       ],
       "surface": "ʉ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_Y",
@@ -523,7 +538,10 @@
       ],
       "surface": "ʏ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_Æ",
@@ -532,7 +550,10 @@
       ],
       "surface": "æ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_Ø",
@@ -541,7 +562,10 @@
       ],
       "surface": "œ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_Å",
@@ -550,7 +574,10 @@
       ],
       "surface": "ɔ",
       "followed_by": "consonant_cluster",
-      "notes": "complementary quantity: short before a geminate or a consonant cluster"
+      "notes": "complementary quantity: short before a geminate or a consonant cluster No Nynorsk source is saved. Hillestad et al., p. 12, describes Bokmål: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The west NB Uttale lexicon gives the same pairs for Bokmål word forms (tak 'tɑːk, takk 'tɑk; sete \"seː.tə, sette \"sɛ.tə).",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., Norwegian on the Web: Pronunciation, p. 12 (Bokmål)",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SHORTEN_EI",
@@ -559,7 +586,8 @@
       ],
       "surface": "ɛɪ",
       "followed_by": "consonant_cluster",
-      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity: ⟨Austrheim⟩ has short ⟨au⟩ before ⟨str⟩ and long ⟨ei⟩ before a single ⟨m⟩"
+      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity: ⟨Austrheim⟩ has short ⟨au⟩ before ⟨str⟩ and long ⟨ei⟩ before a single ⟨m⟩ UNSOURCED: the NB Uttale lexicon does not mark diphthong length. Its values for these diphthongs are Bokmål (æɪ, æʉ, œʏ); the rule's ɛɪ and œʊ are not attested.",
+      "citation_status": "unsourced"
     },
     {
       "id": "NN_SHORTEN_AU",
@@ -568,7 +596,8 @@
       ],
       "surface": "œʊ",
       "followed_by": "consonant_cluster",
-      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity"
+      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity UNSOURCED: the NB Uttale lexicon does not mark diphthong length. Its values for these diphthongs are Bokmål (æɪ, æʉ, œʏ); the rule's ɛɪ and œʊ are not attested.",
+      "citation_status": "unsourced"
     },
     {
       "id": "NN_SHORTEN_ØY",
@@ -577,7 +606,8 @@
       ],
       "surface": "œʏ",
       "followed_by": "consonant_cluster",
-      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity"
+      "notes": "the diphthong is a long nucleus and shortens under the same complementary quantity UNSOURCED: the NB Uttale lexicon does not mark diphthong length. Its values for these diphthongs are Bokmål (æɪ, æʉ, œʏ); the rule's ɛɪ and œʊ are not attested.",
+      "citation_status": "unsourced"
     },
     {
       "id": "NN_SILENT_D",
@@ -590,7 +620,10 @@
         "l"
       ],
       "word_final": true,
-      "notes": "⟨d⟩ is silent after ⟨n l⟩ (land, kald); the cluster still shortens the preceding nucleus"
+      "notes": "⟨d⟩ is silent after ⟨n l⟩ (land, kald); the cluster still shortens the preceding nucleus Hillestad et al., p. 9: «< d > is silent in < ld, nd, rd >», with kald /'kɑl/ (Bokmål). The NB Uttale lexicon gives kald 'kɑl, a Bokmål form.",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 9 (Bokmål); NB Uttale lexicon, entry kald",
+      "citation_status": "partial"
     },
     {
       "id": "NN_SILENT_D_AFTER_R",
@@ -602,7 +635,10 @@
         "r"
       ],
       "word_final": true,
-      "notes": "word-final ⟨rd⟩ is [r]: gard, ferd, Bård. Medial ⟨rd⟩ keeps /rd/."
+      "notes": "word-final ⟨rd⟩ is [r]: gard, ferd, Bård. Medial ⟨rd⟩ keeps /rd/. The NB Uttale lexicon (Bokmål word forms) gives gard 'gɑːr and bord 'buːr without [d], but ferd 'færd with [d] in both the east and the west lexicon, and Bård with two readings, 'boːr and 'bɔrd.",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 9 (Bokmål); NB Uttale lexicon, entries gard, bord, ferd, Bård",
+      "citation_status": "partial"
     }
   ],
   "stress": {
@@ -678,6 +714,16 @@
       "url": null,
       "pages": null,
       "notes": "Segmental phonetics of Norwegian; the labiodental approximant [ʋ] for ⟨v⟩ and the apical realisations of /r/."
+    },
+    {
+      "id": "ntnu_now",
+      "author": "Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S.",
+      "year": 2011,
+      "title": "Norwegian on the Web: Pronunciation",
+      "publisher": "NTNU",
+      "url": "https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf",
+      "pages": "21",
+      "notes": "Describes Bokmål. The year comes from the PDF metadata. Read from the saved PDF."
     }
   ],
   "wikipedia": [
