@@ -25,6 +25,8 @@ ROWS = [
     ("mediterraneo", "DìPIn p. 645 &mediter'raneo", "mediteˈrːaneo"),
     ("femmineo", "DìPIn p. 100 -ineo entry fem'mineo", "feˈmːineo"),
     ("mineo", "DìPIn p. 659 mi'nEo", "miˈnɛo"),
+    ("proteine", "DìPIn p. 778 &prote'ine", "proteˈine"),
+    ("amniotico", "DìPIn p. 257 am'njOtiko", "amˈnjɔtiko"),
     ("perineo", "DìPIn p. 739 &peri'nEo", "periˈnɛo"),
     # -eina, -oina: stressed i in a hiatus
     ("proteina", "De Mauro pro | te | ì | na", "proteˈina"),
