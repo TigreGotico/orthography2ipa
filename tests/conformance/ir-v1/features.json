@@ -55,6 +55,10 @@
   "gv.jsonl",
   1
  ],
+ "composition": [
+  "it-IT.jsonl",
+  54
+ ],
  "compound_last": [
   "pt-PT-x-medieval.jsonl",
   21
@@ -172,8 +176,8 @@
   0
  ],
  "internal_apostrophe": [
-  "it-IT.jsonl",
-  50
+  "en-GB.jsonl",
+  28
  ],
  "ipa_count": [
   "km.jsonl",
@@ -191,12 +195,20 @@
   "el.jsonl",
   0
  ],
+ "marked_nucleus": [
+  "ru.jsonl",
+  5
+ ],
  "mutate": [
   "gv.jsonl",
   0
  ],
  "node.and": [
   "lo.jsonl",
+  0
+ ],
+ "node.boundary": [
+  "it-IT.jsonl",
   0
  ],
  "node.ebit": [
@@ -328,8 +340,8 @@
   89
  ],
  "segment": [
-  "hi.jsonl",
-  0
+  "klj.jsonl",
+  11
  ],
  "semivowels": [
   "klj.jsonl",

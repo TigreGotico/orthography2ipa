@@ -1,27 +1,16 @@
-"""stress — Primary word-stress detection and IPA stress marking.
+"""stress — primary word-stress detection and IPA stress marking.
 
-Consumes the declarative :class:`~orthography2ipa.types.StressRules` block
-of a :class:`~orthography2ipa.types.LanguageSpec` to locate the stressed
-syllable of an orthographic word and to insert the IPA stress mark into a
-transcription.
+Consumes the :class:`~orthography2ipa.types.StressRules` block of a spec to locate
+the stressed syllable of a word and to insert the IPA stress mark. The bundled
+syllabifier is a vowel-group splitter, enough for end-anchored systems. A spec that
+sets ``constrain_onsets`` constrains onset maximisation by the licit onsets of the
+language (:class:`_OnsetJudge`). A caller with a real syllabifier passes
+``syllabifier=`` or a pre-computed syllable list, which every function accepts.
+Nothing installed replaces the bundled splitter on its own.
 
-The bundled syllabifier is a vowel-group splitter, good enough for end-anchored
-stress systems (final / penultimate / antepenultimate). A spec that sets
-``constrain_onsets`` has its onset maximisation constrained by the licit onsets
-of the language (see :class:`_OnsetJudge`).
-A caller with a real syllabifier passes it as ``syllabifier=``, or passes a
-pre-computed syllable list, which every function accepts. Nothing installed
-replaces the bundled splitter on its own.
-
-Usage
-─────
-    >>> from orthography2ipa import get
-    >>> from orthography2ipa.stress import detect_stress, apply_stress_mark
     >>> rules = get("pt-PT").stress
     >>> detect_stress("falar", rules)     # oxytone: ends in -r
     1
-    >>> detect_stress("casa", rules)      # paroxytone default
-    0
     >>> apply_stress_mark("fɐlaɾ", rules, -1)
     'fɐˈlaɾ'
 """
@@ -785,27 +774,16 @@ def _ipa_judge(max_onset: Optional[int],
 def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     """Divide a transcription into syllables for stress marking.
 
-    The mark is written before the stressed syllable, so where that syllable
-    BEGINS decides where the mark goes. A vowel-group split alone hands every
-    medial consonant forward to the following nucleus, which puts the mark
-    inside clusters no language opens a syllable with: ⟨cantar⟩ /kantaɾ/ came
-    out ka-ˈntaɾ, claiming an /nt/ onset. The division here keeps the longest
-    suffix of each medial run that is a licit onset and closes the preceding
-    syllable with the rest — maximal onset, constrained by what the language
-    licenses (Blevins, "The syllable in phonological theory", in Goldsmith
-    ed., *The Handbook of Phonological Theory*, Blackwell 1995, § 3.1;
-    Vennemann, *Preference Laws for Syllable Structure*, Mouton 1988, ch. 1,
-    for the sonority preferences the judgement rests on).
+    The mark goes before the stressed syllable, so where that syllable begins decides
+    where the mark goes. A vowel-group split alone gives every medial consonant to the
+    next nucleus: /kantaɾ/ came out ka-ˈntaɾ. This division keeps the longest suffix of
+    each medial run that is a licit onset and closes the preceding syllable with the
+    rest (Blevins 1995, § 3.1; Vennemann 1988, ch. 1, for the sonority preferences).
 
-    The spec's own declarations drive the split: ``ipa_diphthongs``, or
-    ``diphthongs`` where the spec declares no IPA list, says which vowel
-    sequences are ONE nucleus (the rest of a run is hiatus and splits),
-    ``max_onset`` caps the onset where a spec declares one, and
-    ``onset_clusters`` replaces the built-in shapes with the language's own
-    onset inventory. ``constrain_mark_onsets`` turns the whole judgement off
-    for a language whose onsets the shapes get wrong and whose inventory is
-    not declared yet — the mark then falls where a plain vowel-group split
-    puts it, which is where it fell before any of this existed.
+    The spec drives the split. ``ipa_diphthongs``, or ``diphthongs`` where no IPA list
+    is declared, says which vowel sequences are one nucleus. ``max_onset`` caps the
+    onset, and ``onset_clusters`` replaces the built-in shapes. ``constrain_mark_onsets``
+    turns the judgement off, and the mark then falls at a plain vowel-group split.
     """
     nucleus = _nucleus_mask(ipa, _is_vowel_char)
     if rules.ipa_diphthongs is None:
@@ -822,6 +800,30 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
     if rules.coda_liquid_capture:
         sylls = _capture_coda_liquids(sylls, nucleus)
     return sylls
+
+
+def _marked_cuts(word: str, nucleus: Sequence[bool],
+                 marked: Collection[str]) -> FrozenSet[int]:
+    """Offsets where a vowel with a written stress mark opens a nucleus, and
+    where the vowel after it does."""
+    cuts = set()
+    for k, ch in enumerate(word):
+        if ch not in marked:
+            continue
+        base = k
+        while base > 0 and unicodedata.combining(word[base]):
+            base -= 1
+        end = k
+        while end + 1 < len(word) and unicodedata.combining(word[end + 1]):
+            end += 1
+        prev = base - 1
+        while prev >= 0 and unicodedata.combining(word[prev]):
+            prev -= 1
+        if prev >= 0 and nucleus[prev]:
+            cuts.add(base)
+        if end + 1 < len(word) and nucleus[end + 1]:
+            cuts.add(end + 1)
+    return frozenset(cuts)
 
 
 def _split_nuclei(run: str, diphthongs: Sequence[str],
@@ -877,42 +879,24 @@ def syllabify(
     semivowels: Optional[Dict[str, str]] = None,
     onset_graphemes: Sequence[str] = (),
     hiatus: FrozenSet[int] = frozenset(),
+    marked: Collection[str] = (),
 ) -> List[str]:
     """Split *word* into syllables by vowel groups.
 
-    Each maximal run of vowel characters becomes a nucleus; consonants
-    attach to the following nucleus as far as the language licenses
-    (onset-maximising, constrained), trailing consonants to the last syllable.
+    Each maximal vowel run is a nucleus. Consonants go to the following nucleus as far
+    as the language licenses, and trailing consonants to the last syllable. With *spec*,
+    the next syllable keeps the longest suffix of a medial cluster that is a licit onset
+    (``elektronisch`` is e-lek-tro-nisch; Blevins 1995, § 3.1; see :class:`_OnsetJudge`).
 
-    Onset maximisation is a *preference*, and it stops at what the language
-    licenses. Pass *spec* and the medial cluster is divided so the following
-    syllable keeps the longest suffix that is a licit onset of that language —
-    ``elektronisch`` is e-lek-tro-nisch, not e-le-ktro-nisch, and ``Monsieur``
-    is Mon-sieur, not Mo-nsieur (Blevins 1995, § 3.1). Where the licit onsets
-    come from is documented on :class:`_OnsetJudge`. Without a *spec* there is
-    no phonotactics to consult and the split stays unconstrained.
-
-    *max_onset* caps the onset at that many graphemes — the spec's own
-    :attr:`~orthography2ipa.types.StressRules.max_onset`, when it declares one.
-
-    *diphthongs* (a spec's :attr:`~orthography2ipa.types.StressRules.diphthongs`)
-    splits a vowel run into several nuclei wherever the orthography writes
-    hiatus rather than a diphthong — Catalan ``tenia`` is te-ni-a, and the
-    syllable count decides where stress (and the vowel reduction it
-    conditions) lands. Empty = merge each run into one nucleus, unchanged.
-
-    *semivowels* gives the language's
-    :func:`~orthography2ipa.vowels.semivowel_role` for ⟨y⟩ and ⟨w⟩, which
-    decides where those letters are nuclei (see :func:`_nucleus_mask`).
-    Without it, each character is judged on its own.
-
-    *onset_graphemes* are the consonant graphemes that end in a vowel letter
-    (Spanish ⟨qu gu⟩). With *diphthongs*, that letter stays in the onset
-    before another vowel, so ⟨quieres⟩ is quie-res and ⟨acequia⟩ a-ce-quia.
-
-    *hiatus* holds the indices of letters of *word* that open a nucleus of
-    their own although a listed diphthong would take them
-    (:func:`hiatus_positions`). Read with *diphthongs* only.
+    *max_onset* caps the onset in graphemes. *diphthongs* splits a run into nuclei
+    where the orthography writes hiatus (Catalan ``tenia`` is te-ni-a). *semivowels* is
+    the :func:`~orthography2ipa.vowels.semivowel_role` of ⟨y⟩ and ⟨w⟩.
+    *onset_graphemes* are consonant graphemes that end in a vowel letter (Spanish
+    ⟨qu gu⟩), which stays in the onset before another vowel when *diphthongs* is set.
+    *hiatus* holds the indices of letters that open their own nucleus
+    (:func:`hiatus_positions`), and is read with *diphthongs* only.
+    *marked* holds the written stress marks. Without *diphthongs*, a vowel that
+    carries one is its own nucleus (Russian ⟨стои́т⟩ is сто-и́т).
     """
     is_vowel_char = (lambda c: c.lower() in vowels) if vowels is not None else _is_vowel_char
     if not word:
@@ -927,6 +911,7 @@ def syllabify(
         if coda_liquid_capture:
             sylls = _capture_coda_liquids(sylls, nucleus)
         return sylls
+    cuts = _marked_cuts(word, nucleus, marked)
     # indices of nucleus starts
     syllables: List[str] = []
     current = ""
@@ -944,7 +929,10 @@ def syllabify(
             current += ch
             continue
         is_vowel = nucleus[i]
-        if is_vowel and not in_nucleus and current and any(
+        if is_vowel and in_nucleus and i in cuts:
+            syllables.append(current)
+            current, current_start = ch, i
+        elif is_vowel and not in_nucleus and current and any(
                 nucleus[current_start:i]):
             # a new nucleus after the previous syllable already has one:
             # close the syllable before this consonant-less transition
@@ -1092,6 +1080,8 @@ def _bundled_syllables(
         semivowels = _semivowel_roles(spec)
     judge = _judge_for(spec)
     onset_graphemes = judge.vowel_final_consonants if judge else frozenset()
+    marked = (spec.stress.marked_vowels
+              if spec is not None and spec.stress is not None and spec.stress.marked_vowel_is_nucleus else ())
     max_onset = None
     if spec is not None and not spec.constrain_onsets:
         # The spec has not opted in: its onset inventory has not been checked
@@ -1104,7 +1094,8 @@ def _bundled_syllables(
         max_onset = spec.stress.max_onset
     return syllabify(word, vowels=vowels, diphthongs=diphthongs, spec=spec,
                      max_onset=max_onset, semivowels=semivowels,
-                     onset_graphemes=onset_graphemes, hiatus=hiatus)
+                     onset_graphemes=onset_graphemes, hiatus=hiatus,
+                     marked=marked)
 
 
 def _closed_hiatus_candidates(
@@ -1227,29 +1218,16 @@ def detect_stress(
 ) -> int:
     """Return the 0-based index of the stressed syllable of *word*.
 
-    Precedence: written accents (``rules.marked_vowels``) →
-    ``final_stress_endings`` → ``penult_stress_endings`` →
-    ``antepenult_stress_endings`` → ``rules.default_position``. A default
-    position that falls on a syllable lying wholly inside one of
-    ``rules.unstressed_prefixes`` at the start of the word moves to the first
-    syllable after the prefix, unless that is a final open syllable or a
-    final syllable whose rime is one of ``rules.schwa_rimes``.
-    Monosyllables are inherently stressed.
+    Precedence: written accents (``rules.marked_vowels``), ``final_stress_endings``,
+    ``penult_stress_endings``, ``antepenult_stress_endings``, then
+    ``rules.default_position``. A default that falls wholly inside an
+    ``unstressed_prefixes`` entry moves to the first syllable after the prefix, unless
+    that syllable is final and open or has a ``schwa_rimes`` rime. A monosyllable is
+    stressed.
 
-    Parameters
-    ----------
-    word : str
-        Orthographic word (lowercased internally for ending checks).
-    rules : StressRules
-        The language's declarative stress system.
-    syllables : Optional[Sequence[str]]
-        Pre-computed syllables; takes precedence over *syllabifier*.
-    lang : Optional[str]
-        Language code. It selects the spec the bundled splitter reads, and it
-        reaches *syllabifier* and a declared stress plugin.
-    syllabifier : Optional[SyllabifierPlugin]
-        The caller's syllabifier. Without it the bundled splitter divides
-        *word*.
+    *syllables* are pre-computed syllables and outrank *syllabifier*. *lang* selects
+    the spec that the bundled splitter reads and reaches *syllabifier* and a declared
+    stress plugin. Without *syllabifier* the bundled splitter divides *word*.
     """
     sylls = (list(syllables) if syllables is not None
              else _syllables_for(word, lang, rules.diphthongs,
@@ -1267,6 +1245,11 @@ def detect_stress(
         index = _plugin_stress(word, sylls, lang)
         if index is not None:
             return max(0, min(index, n - 1))
+
+    # a listed word has its stress counted from the end
+    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", word.lower()), 0)
+    if 0 < n_from_end <= n:
+        return n - n_from_end
 
     # 1. written accent overrides everything
     if rules.marked_vowels:
@@ -1442,21 +1425,14 @@ def _written_vowel_contacts(
 ) -> Dict[int, str]:
     """The boundaries of *syllables* where two written vowels are in contact.
 
-    A boundary qualifies when the syllable before it ends in a vowel letter
-    and the syllable after it starts with one, after an onset that writes
-    nothing (every reading of each of its graphemes is empty, as Spanish
-    ⟨h⟩). The value says what the boundary is:
-
-    * ``_HIATUS`` when the two letters are not one of the spec's
-      ``diphthongs``. The spelling records two nuclei that the transcription
-      may run together: the accent of Spanish ⟨país⟩ is lost in [pais], and
-      the ⟨h⟩ of ⟨ahorrábamos⟩ in [aoraβamos].
-    * ``_MERGE`` when they are, across a silent letter. The pair can then be
-      one nucleus, because the silent letter does not stop the diphthong
-      (Spanish ⟨desahucio⟩ is de-sahu-cio), and the transcription decides
-      whether it is.
-
-    The key is the index of the syllable AFTER the boundary.
+    A boundary qualifies when the syllable before it ends in a vowel letter and the
+    next starts with one, after an onset that writes nothing (every reading of each
+    grapheme is empty, as Spanish ⟨h⟩). The value is ``_HIATUS`` when the two letters
+    are not one of the spec's ``diphthongs``: the spelling records two nuclei that the
+    transcription may run together (Spanish ⟨país⟩ [pais], ⟨ahorrábamos⟩
+    [aoraβamos]). It is ``_MERGE`` when they are, across a silent letter: the pair can
+    be one nucleus (⟨desahucio⟩ is de-sahu-cio), and the transcription decides. The
+    key is the index of the syllable after the boundary.
     """
     diphthongs = {d.lower() for d in rules.diphthongs}
     judge = _judge_for(spec)
@@ -1516,25 +1492,18 @@ def _align_written_syllables(
 ) -> Optional[Tuple[List[str], List[int]]]:
     """Map each written syllable onto the IPA syllable that holds its nucleus.
 
-    The stress index counts written syllables, so a transcription with fewer
-    syllables needs to know WHERE it has fewer. Every anchoring in
-    :func:`apply_stress_mark` guesses: it assumes that the missing syllables
-    stand before the stress, or after it. Where two written vowels are in
-    contact (:func:`_written_vowel_contacts`), the spelling says it instead.
-    The two divisions are walked in step:
+    The stress index counts written syllables, so a shorter transcription needs to
+    know where it has fewer. Where two written vowels are in contact
+    (:func:`_written_vowel_contacts`), the spelling says it. The walk goes through both
+    divisions in step. At a hiatus, the IPA syllable is cut after its first syllabic
+    vowel when the transcription ran the vowels together (Spanish [pais] is pa-is). At
+    a merge, the next written syllable maps onto the same IPA syllable when it holds
+    both vowels. At any other boundary, the walk moves to the next IPA syllable.
 
-    * at a hiatus, the IPA syllable in hand is cut after its first syllabic
-      vowel when the transcription ran the two vowels together, so that
-      Spanish [pais] becomes pa-is;
-    * at a merge, the next written syllable maps onto the same IPA syllable,
-      when the transcription holds both vowels in it;
-    * at every other boundary, the walk moves to the next IPA syllable.
-
-    Returns the IPA syllables, cut where needed, and for each written
-    syllable the index of its IPA syllable. ``None`` when the walk does not
-    use up the transcription exactly, or when no contact accounts for the
-    difference: the transcription then lost a syllable for another reason
-    (elision, glide formation), and the caller keeps its own anchoring.
+    Returns the IPA syllables, cut where needed, and the IPA index of each written
+    syllable. Returns ``None`` when the walk does not use up the transcription exactly,
+    or no contact accounts for the difference (elision, glide formation): the caller
+    then keeps its own anchoring.
     """
     contacts = _written_vowel_contacts(syllables, rules, spec)
     if not contacts:
@@ -1571,24 +1540,19 @@ def _glide_anchored_index(
     stress_index: int,
     rules: StressRules,
 ) -> Optional[int]:
-    """The IPA syllable the stress lands on when glide formation, and only
-    glide formation, explains a shorter transcription.
+    """The IPA syllable that the stress lands on when glide formation alone explains a
+    shorter transcription.
 
-    The end-anchored default assumes every syllable the transcription lost
-    stands BEFORE the stress. That holds for elision and for syncope. Glide
-    formation breaks it, because the merge it makes can stand AFTER the
-    stressed syllable: Occitan ⟨Califòrnia⟩ is ca-li-fò-rni-a in the spelling
-    and ka-li-fɔɾ-njɔ in the transcription, so end-anchoring drags the mark
-    two syllables forward onto the /i/ and the word surfaces with the WRONG
-    stressed vowel, not merely a misplaced syllable boundary.
+    End-anchoring assumes that every lost syllable stands before the stress. Glide
+    formation breaks that, because its merge can stand after the stressed syllable:
+    Occitan ⟨Califòrnia⟩ is ca-li-fò-rni-a, and ka-li-fɔɾ-njɔ in the transcription, so
+    end-anchoring moves the mark onto the /i/ and gives the wrong stressed vowel.
 
-    The sites are counted instead of guessed, and the count has to add up:
-    the function returns an index only when the number of merge sites
-    EXACTLY accounts for the missing syllables. When it does not, the loss
-    has another cause the spelling cannot see, and the caller keeps the
-    end-anchored default. ⟨sciéncia⟩ is the case that needs the count rather
-    than the accent: its site is sci|én, BEFORE the stressed ⟨én⟩, so the
-    index shifts down by one and the mark stays on [e].
+    The merge sites are counted, and the function returns an index only when their
+    number exactly accounts for the missing syllables. Otherwise the loss has another
+    cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
+    and not the accent: its site sci|én is before the stressed ⟨én⟩, so the index
+    shifts down by one and the mark stays on [e].
     """
     if syllables is None or not ipa_sylls:
         return None
@@ -1648,21 +1612,17 @@ def _glide_to_diphthong(
     stress_index: int,
     rules: StressRules,
 ) -> List[str]:
-    """*ipa_sylls* with the glide of a written diphthong moved back into the
-    syllable before the stress, under ``rules.tonic_after_diphthong``.
+    """*ipa_sylls* with the glide of a written diphthong moved back into the syllable
+    before the stress, under ``rules.tonic_after_diphthong``.
 
-    The IPA division puts the glide of a diphthong in the onset of a
-    following vowel, so Portuguese [bajukɐ] is divided ba-ju-kɐ and the mark
-    splits the diphthong: [baˈjukɐ]. The spelling says the stressed vowel is
-    a syllable of its own after the diphthong: baiuca is bai-u-ca (Acordo
-    Ortográfico 1990, Base X, 4.º), and the mark goes after the glide:
-    [bajˈukɐ].
-
-    The move is made only where the two divisions have the same number of
-    syllables, the stressed written syllable starts with one of the declared
-    vowel letters, the written syllable before it ends in one of the spec's
-    ``diphthongs``, and the stressed IPA syllable starts with an oral glide
-    before a vowel, after a syllable that ends in a vowel.
+    The IPA division puts a glide in the onset of the next vowel, so [bajukɐ] is
+    ba-ju-kɐ and the mark splits the diphthong: [baˈjukɐ]. The spelling says that the
+    stressed vowel is a syllable of its own (baiuca is bai-u-ca; Acordo Ortográfico
+    1990, Base X, 4.º), so the mark goes after the glide: [bajˈukɐ]. The move happens
+    only when both divisions have the same number of syllables, the stressed written
+    syllable starts with a declared vowel letter, the written syllable before it ends in
+    one of the spec's ``diphthongs``, and the stressed IPA syllable starts with an
+    oral glide before a vowel, after a syllable that ends in a vowel.
     """
     letters = rules.tonic_after_diphthong
     if not letters or len(ipa_sylls) != len(syllables):
@@ -1699,42 +1659,17 @@ def apply_stress_mark(
 ) -> str:
     """Insert ``rules.stress_mark`` before the stressed syllable of *ipa*.
 
-    *mark*, when given, replaces ``rules.stress_mark`` as the inserted
-    character (the pitch-accent-2 caller passes ``rules.accent2_mark``).
+    *mark* replaces ``rules.stress_mark`` when given (the accent-2 caller passes
+    ``rules.accent2_mark``). A non-negative *stress_index* counts orthographic syllables
+    (*syllables* is needed) and becomes an end-anchored offset, which holds when the IPA
+    has another syllable count. A negative one is the end-anchored offset.
 
-    Parameters
-    ----------
-    ipa : str
-        A single word's IPA transcription (no spaces).
-    rules : StressRules
-        Supplies the mark character.
-    stress_index : int
-        Stressed syllable index. A non-negative value is interpreted
-        over the *orthographic* syllable count and converted to an
-        end-anchored offset, which is robust when the IPA syllable
-        count differs (elided/silent vowels). A negative value is used
-        as the end-anchored offset directly (``-1`` final syllable).
-    syllables : Optional[Sequence[str]]
-        Pre-computed orthographic syllables matching *stress_index*;
-        needed only for non-negative ``stress_index`` conversion.
-    secondary_indices : Sequence[int]
-        Syllable indices carrying SECONDARY stress (from
-        :func:`secondary_stress_positions`), counted the same way as
-        *stress_index*. Each is prefixed with ``ˌ`` in the same pass. A
-        secondary index that resolves onto the main-stress syllable is
-        dropped — one syllable carries one level.
-    ipa_syllables : Optional[Sequence[str]]
-        Pre-computed syllables OF THE IPA, concatenating to *ipa*. A
-        quantity-sensitive caller has already divided the transcription (that
-        division is what its weights were read off), and must pass it back:
-        the naive :func:`syllabify` used otherwise cuts ``saːliq`` as
-        ``sa|ːliq``, so the mark would land *inside* the long vowel.
-    spec : Optional[LanguageSpec]
-        The spec *syllables* were divided with. It tells which letters are
-        silent, so that a hiatus written across one (Spanish ⟨ahí⟩) can
-        divide the transcription too.
-
-    Already-marked transcriptions are returned unchanged.
+    *secondary_indices* count like *stress_index* and each gets ``ˌ``. One on the
+    main-stress syllable is dropped. A quantity-sensitive caller passes back its own
+    division as *ipa_syllables*, because the naive :func:`syllabify` cuts ``saːliq`` as
+    ``sa|ːliq`` and puts the mark inside the long vowel. *spec* tells which letters are
+    silent, so a hiatus written across one (Spanish ⟨ahí⟩) can divide the transcription.
+    A marked transcription is returned unchanged.
     """
     _mark = mark or rules.stress_mark
     if _mark in ipa or rules.stress_mark in ipa:
@@ -1788,7 +1723,7 @@ def apply_stress_mark(
             #   ``detect_stress`` computed its index over the same
             #   undercounted syllables;
             # * an allophone rule EPENTHESIZED a nucleus (Irish
-            #   svarabhakti, ``gorm`` → ɡɔ-ɾˠəmˠ) — end-anchoring now
+            #   svarabhakti, ``gorm`` → ɡɔ-ɾˠəmˠ) — end-anchoring
             #   lands one syllable LATE, on the epenthetic vowel.
             #
             # The discriminator is the nucleus itself: anaptyctic vowels
@@ -1960,19 +1895,13 @@ def syllabify_ipa(
 ) -> List[str]:
     """Split an IPA word into syllables, dividing clusters by *max_onset*.
 
-    Each maximal vowel run is a nucleus. A consonant cluster between two
-    nuclei is divided so the following syllable takes at most *max_onset*
-    consonants as its onset and the rest close the preceding syllable. Leading
-    consonants are the first onset; trailing consonants are the last coda.
-
-    Unlike :func:`syllabify`, this draws boundaries that are *phonologically*
-    meaningful rather than merely countable, because weight depends on them.
-
-    The division is over **segments**, not characters: a base plus its trailing
-    modifiers (``tˤ``, ``aː``, ``kʰ``) is one consonant, and so is any declared
-    multi-character *atom* (an affricate such as ``ts``/``dʒ``). Counting a
-    two-character affricate as a two-consonant cluster would split it across a
-    syllable boundary, which no language does.
+    Each maximal vowel run is a nucleus. A cluster between two nuclei is divided so that
+    the next syllable takes at most *max_onset* consonants, and the rest close the
+    syllable before. Unlike :func:`syllabify`, the boundaries are phonological, because
+    weight depends on them. The division is over segments: a base plus its trailing
+    modifiers (``tˤ``, ``aː``, ``kʰ``) is one consonant, and so is a declared
+    multi-character *atom* (an affricate such as ``ts``). Counting an affricate as two
+    consonants would split it across a syllable boundary.
     """
     if not ipa:
         return []
@@ -2031,22 +1960,14 @@ def _holds_diphthong(segment: str) -> bool:
 def syllable_weight(syllable: str, atoms: Sequence[str] = ()) -> str:
     """Classify one IPA syllable as ``light``, ``heavy`` or ``superheavy``.
 
-    Weight is the nucleus plus what follows it:
+    Light is a short open vowel (CV). Heavy is a long vowel (CVː) or a short vowel with
+    one coda (CVC). Superheavy is a long vowel with a coda (CVːC) or a short vowel with
+    two codas.
 
-    ===============  =========================  ==================
-    weight           shape                      example
-    ===============  =========================  ==================
-    ``light``        short vowel, open (CV)     ``ki``
-    ``heavy``        long vowel (CVː)           ``taː``
-    ``heavy``        short vowel + 1 coda (CVC) ``dar``
-    ``superheavy``   long vowel + coda (CVːC)   ``taːb``
-    ``superheavy``   short vowel + 2 codas      ``bint``
-    ===============  =========================  ==================
-
-    The coda is counted in **segments**, not characters. ``latˤ`` is CVC and so
-    merely heavy — ``tˤ`` is one pharyngealized consonant, not /t/ + /ˤ/ — and
-    ``lidz`` is CVC too when ``dz`` is a declared affricate *atom*. Counting
-    characters made both superheavy and pulled the stress onto them.
+    The coda counts in segments, not characters. ``latˤ`` is CVC and heavy, because
+    ``tˤ`` is one pharyngealized consonant. ``lidz`` is CVC when ``dz`` is a declared
+    affricate atom. Counting characters made both superheavy and pulled the stress onto
+    them.
     """
     segs = segment_ipa(syllable, tuple(atoms) + tuple(_AFFRICATES))
     start = next((i for i, s in enumerate(segs) if _is_vowel_segment(s)), None)
@@ -2086,18 +2007,12 @@ def detect_stress_by_weight(
     """Locate the stressed syllable of *ipa* by weight. Returns an end-anchored
     index (``-1`` final, ``-2`` penult, …), ready for :func:`apply_stress_mark`.
 
-    The cascade (Ryding, *A Reference Grammar of MSA*, CUP 2005, § 2.3; Watson,
-    *The Phonology and Morphology of Arabic*, OUP 2002, ch. 3):
-
-    1. a **superheavy final** syllable takes the stress — ``kiˈtaːb`` — unless
-       the language never stresses a final syllable
-       (:attr:`~StressRules.superheavy_final_attracts`);
-    2. otherwise a **heavy penult** takes it — ``muˈdarris``;
-    3. otherwise the default position — the antepenult for Arabic —
-       ``ˈmadrasa``.
-
-    A word with fewer syllables than the default position reaches for falls
-    back to its first syllable.
+    The cascade (Ryding 2005, § 2.3; Watson 2002, ch. 3): a superheavy final syllable
+    takes the stress (``kiˈtaːb``) unless
+    :attr:`~StressRules.superheavy_final_attracts` is unset. Otherwise a heavy penult
+    takes it (``muˈdarris``). Otherwise the default position applies (the antepenult
+    for Arabic: ``ˈmadrasa``). A word with fewer syllables than the default reaches for
+    takes its first syllable.
     """
     syllables = syllabify_ipa(ipa, rules.max_onset, atoms)
     n = len(syllables)

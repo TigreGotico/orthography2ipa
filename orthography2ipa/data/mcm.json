@@ -490,12 +490,6 @@
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -514,12 +508,6 @@
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -532,33 +520,15 @@
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_INITIAL_E rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_L rules describe European Portuguese, and no source for this language was read."
     },
     {
@@ -613,12 +583,6 @@
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
       "phonemes": [],
       "surface": "i",
-      "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Kristang (Papia Kristang, Malacca Creole Portuguese). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
     },
     {

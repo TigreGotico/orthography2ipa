@@ -114,6 +114,16 @@
       "url": null,
       "pages": null,
       "notes": "Socio-historical background on the Timorese language situation; cited via Albuquerque (2010)."
+    },
+    {
+      "id": "portal_fonetica_dili",
+      "author": "Portal da Língua Portuguesa (ILTEC)",
+      "year": 2026,
+      "title": "Dicionário Fonético, details pages exame, existir, exato, êxito, exótico and exemplo, Díli reading",
+      "publisher": "Instituto de Linguística Teórica e Computacional (ILTEC)",
+      "url": "https://www.portaldalinguaportuguesa.org/index.php?action=fonetica&region=lbx&act=details&id=13796",
+      "pages": null,
+      "notes": "READ (saved details page of each entry; each page lists every variety). The pages carry no publication year; the year is the year of access. The Portal hosts a rule-based generator of pronunciation lexica (Ashby et al. 2012, Interspeech 2012); the pages do not say whether a reading is generated or edited by hand, so a reading shows what this one resource gives and is not an independent attestation."
     }
   ],
   "wikipedia": [
@@ -232,6 +242,30 @@
   },
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",
@@ -245,7 +279,10 @@
       "preceded_by_grapheme": ["e", "ê"],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
-      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Díli variety (region dli), writes this consonant as [z] in exame [zˈa.mɨ], existir [ziʃ.tˈiɾ], exato [zˈak.tʊ], êxito [ˈe.zi.tʊ], exótico [zˈɔ.ti.kʊ] and exemplo [zˈẽm.plʊ]. The Portal leaves out the unstressed initial vowel in five of the six words; the spec keeps its vowel, and the tests compare from the [z] on. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched."
+      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Díli variety (region dli), writes this consonant as [z] in exame [zˈa.mɨ], existir [ziʃ.tˈiɾ], exato [zˈak.tʊ], êxito [ˈe.zi.tʊ], exótico [zˈɔ.ti.kʊ] and exemplo [zˈẽm.plʊ]. The Portal leaves out the unstressed initial vowel in five of the six words; the spec keeps its vowel, and the tests compare from the [z] on. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. Source check: the Portal details pages write this consonant as [z] in the Díli column: exame «Díli zˈa.mɨ», existir «Díli ziʃ.tˈiɾ», exato «Díli zˈak.tʊ», êxito «Díli ˈe.zi.tʊ», exótico «Díli zˈɔ.ti.kʊ», exemplo «Díli zˈẽm.plʊ». The pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica_dili",
+      "locator": "details pages exame, existir, exato, êxito, exótico, exemplo (Díli)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_REDUCED_O",
@@ -383,7 +420,8 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Voiced counterpart of PT_CODA_S_HUSH: alveolar coda /z/ retained; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "UNSOURCED: no saved source states the coda /z/ of this variety. Voiced counterpart of PT_CODA_S_HUSH: alveolar coda /z/ retained; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -500,12 +538,6 @@
       "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -524,12 +556,6 @@
       "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -542,33 +568,15 @@
       "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -623,12 +631,6 @@
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
       "phonemes": [],
       "surface": "i",
-      "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for East Timorese Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {

@@ -37,6 +37,7 @@ The tier column is the value of `provenance_for()`. "Per language" means that `P
 | `4catac` | Central, Balearic, North-Western and Valencian Catalan | expert-human | [projecte-aina/4catac](https://huggingface.co/datasets/projecte-aina/4catac) | CC BY 4.0 | Accent rules, at sentence level. |
 | `hitz_basque_ipa` | Basque | machine-generated | [HiTZ/wikipedia_basque_ipa](https://huggingface.co/datasets/HiTZ/wikipedia_basque_ipa) | CC BY-SA 4.0 | Agreement with the ahoNT phonemizer. |
 | `clup_dialect` | European Portuguese dialects | expert-human | [TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) | Not stated upstream | Hints. Most rows are tiny. |
+| `clips_it` | Italian (`it-IT`) | lexicon-unverified | [TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa), pinned at a full commit sha: the phonetic layer of the CLIPS Italian lexicon (ILC-CNR), SAMPA converted to IPA | CC BY-SA 4.0 | Stress and open or close `e` and `o` on many inflected forms. The source imported the pronunciations by automatic matching from the DMI lexicon and documents no method for the DMI transcriptions. The score measures agreement with this lexicon. 18,504 word forms that write the final accent as an apostrophe are not scored, because the spelling is not standard orthography. The set does not mark falling glides, so the row folds the engine's `j` and `w` after a vowel into `i` and `u`, and it cannot test hiatus against diphthong. |
 | `cmudict` | American English | lexicon-derived | [cmusphinx/cmudict](https://github.com/cmusphinx/cmudict) | BSD-style (CMU) | A floor for English spelling. |
 | `ipadict` | Icelandic, Japanese, Khmer, Korean, Persian, Vietnamese and many European languages | per language | [open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict) | MIT, each file its own | Depends on the file. |
 | `ipadict_corrected` | Brazilian Portuguese | per language, as the base | `ipadict` with a stress overlay | as the base | Stress accuracy. Never gates. |
@@ -207,7 +208,7 @@ Written Arabic omits the short vowels (harakat), and none of the raw WikiPron Ar
 
 Diacritization is input normalization, and it lives in the harness. orthography2ipa does no normalization by design, and a downstream Arabic consumer is expected to supply vocalized text. Both rows are published. The raw row is the floor for bare text, and the diacritized row shows what the rules earn on vowelized input.
 
-`text2tashkeel` is an optional dependency. Without it the row is skipped, never faked, and no CI job installs it, so the row carries `"ci_reproducible": false`. The diacritized words are cached in `.benchmark_cache/wikipron_ar_diacritized.tsv`. Delete that file to diacritize again.
+`text2tashkeel` is an optional dependency. Without it the row is skipped, never faked, and no CI job installs it, so the row carries `"ci_reproducible": false`. The diacritized words are cached in `wikipron_ar_diacritized.tsv` in the [gold cache](benchmarks.md#gold-cache). Delete that file to diacritize again.
 
 ## WikiPron with the display headword restored (`wikipron_restored`)
 

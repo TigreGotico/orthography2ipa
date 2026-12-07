@@ -9,7 +9,7 @@ see: `docs/languages/ar.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Maltese is a Central Semitic language, written in the Latin script. Glottolog places it in Malta. The `mt` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
+Maltese is a Central Semitic language, written in the Latin script. Glottolog places it in Malta. The `mt` spec is at the research tier. It cites 5 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Maltese, the only Semitic language written in the Latin script and official EU language. Evolved from Siculo-Arabic. Digraph għ represents pharyngeal fricative, h is silent. Ċ and ġ are retroflex-palatal affricates. Extensive lexical borrowing from Sicilian/Italian and English.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 2020 to 2024. [Sources](#sources) lists them. The spec file writes all 30 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 2001 to 2024. [Sources](#sources) lists them. The spec file writes all 30 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/mt.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,11 +51,13 @@ No spec names `mt` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 3 works. 1 of them have a DOI or a URL. The spec file holds a note on what 1 of them support.
+The spec cites 5 works. 3 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
 
-1. <a id="src-wiki-mt"></a>Wikipedia contributors (2024). *Maltese language*.
-2. <a id="src-wiki-mt-phon"></a>Wikipedia contributors (2024). *Maltese phonology*.
-3. <a id="src-lucas_ceplo2020"></a>Lucas, Christopher, Čéplö, Slavomír (2020). *Maltese. In Lucas & Manfredi (eds.), Arabic and Contact-Induced Change, 265-302*. Language Science Press (open access). Cited: 269-273. [langsci-press.org](https://langsci-press.org/catalog/view/235/1815/1840-1)
+1. <a id="src-sciriha2024"></a>Sciriha, L. (2024). *Maltese: The Maltese language in education in Malta (Mercator Regional Dossier, 2nd ed.)*. Mercator European Research Centre. [mercator-research.eu](https://www.mercator-research.eu/regional-dossiers/maltese-malta/)
+2. <a id="src-fabri2001"></a>Fabri, R. (2001). *Definiteness marking and the structure of the NP in Maltese*. Verbum 23(2), 153-. Cited: 153-. [um.edu.mt](https://www.um.edu.mt/library/oar/bitstream/123456789/57007/1/Definiteness_Marking_and_the_Structure_of_the_NP_in_Maltese.pdf)
+3. <a id="src-wiki-mt"></a>Wikipedia contributors (2024). *Maltese language*.
+4. <a id="src-wiki-mt-phon"></a>Wikipedia contributors (2024). *Maltese phonology*.
+5. <a id="src-lucas_ceplo2020"></a>Lucas, Christopher, Čéplö, Slavomír (2020). *Maltese. In Lucas & Manfredi (eds.), Arabic and Contact-Induced Change, 265-302*. Language Science Press (open access). Cited: 269-273. [langsci-press.org](https://langsci-press.org/catalog/view/235/1815/1840-1)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -139,10 +141,27 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 39 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 40 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
+| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
+| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_THA` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_DAL` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_DHAL` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_RA` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_ZAY` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_SIN` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_SHIN` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_SAD` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_DAD` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_TAH` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_ZAH` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
+| `AR_SUN_GEMINATE_NUN` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
 | `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
 | `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
@@ -156,26 +175,10 @@ The spec applies 39 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
-| `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_THA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_DAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_DHAL` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_RA` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_ZAY` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_SIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_SHIN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_SAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_DAD` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_TAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_ZAH` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_SUN_GEMINATE_NUN` | /al/ → [al], spelled ⟨ال⟩ | - | - |
-| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
-| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
-| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
-| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
-| `AR_EMPH_BACK_AL_AFTER` | /al/ → [al] | - | - |
+| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
+| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
+| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
+| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | Watson 2002, Ryding 2005 |

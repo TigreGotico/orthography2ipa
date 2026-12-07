@@ -271,6 +271,8 @@ for kwargs in ({}, {"diversity": 5.0}):
 
 `ipa_best` returns the IPA string of the best reading. It is equal to `ipa_beam(text, beam_width=1)[0].ipa`, and it takes the same `expand_allophones`, `word_separator`, `include_special` and `rescorer` arguments.
 
+`PhonetokTokenizer` does not read the `composition` table, the position `stem_initial` or the rule conditions `stem_initial` and `stem_final`. They apply in `G2P` (the IR route) only.
+
 ### `ipa_lattice(text, ...)`
 
 `ipa_lattice` returns the same search space as ranked candidates per grapheme, instead of whole-word strings. The [pronunciation lattice](lattice.md) page describes it.

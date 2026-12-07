@@ -118,19 +118,16 @@ def _carrier_split(text: str, tilde: str, has) -> int:
 def ir_phonemes(ir: dict) -> List[str]:
     """The sorted phoneme set of the readable *ir*.
 
-    It holds the segments of every string of :func:`_outputs`, and of the
-    strings that the interpreter builds from them: the nasal splice (3.3.6),
-    the neighbour mutation (3.6) and the iambic length mark (3.8.2). A string
-    that opens with a mark joins the last segment of the string before it. A
-    mark other than the nasal mark joins every segment of the set. The nasal
-    mark joins a segment that ends in a nasal carrier. It joins every segment
-    only when an entry reads as the nasal mark alone, because then the beam
-    splices it onto a segment that is not a carrier (3.3.6). A positional
-    reading of the nasal mark alone does not count: its predicate places it
-    after a vowel, and the exactness test holds this.
-
-    The set is exact for well-formed words with the default options: no
-    dialect profile, no lexicon and no host hooks.
+    It holds the segments of every string of :func:`_outputs`, and of the strings that the
+    interpreter builds from them: the nasal splice (3.3.6), the neighbour mutation (3.6) and
+    the iambic length mark (3.8.2). A string that opens with a mark joins the last segment
+    of the string before it. A mark other than the nasal mark joins every segment of the
+    set. The nasal mark joins a segment that ends in a nasal carrier, and joins every
+    segment only when an entry reads as the nasal mark alone, because the beam then splices
+    it onto a segment that is not a carrier. A positional reading of the nasal mark alone
+    does not count, because its predicate places it after a vowel. The set is exact for
+    well-formed words with the default options: no dialect profile, no lexicon and no host
+    hooks.
     """
     has = _char_test(ir)
     texts = {t for t in _outputs(ir) if t}

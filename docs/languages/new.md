@@ -198,7 +198,7 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 138 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 184 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -340,6 +340,52 @@ The spec applies 138 allophone rules after the letters are read. The change colu
 | `HI_SCHWA_MEDIAL_ʈ` | /ʈə/ → [ʈə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_MEDIAL_ʈʰ` | /ʈʰə/ → [ʈʰə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
 | `HI_SCHWA_MEDIAL_ʋ` | /ʋə/ → [ʋə], before [b] [bʱ] [dʒ] [dʒɲ] [dʒʱ] [d̪] [d̪ʱ] [f] and 38 more | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_b` | /bə/ → [bə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_bʱ` | /bʱə/ → [bʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒ` | /dʒə/ → [dʒə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒɲ` | /dʒɲə/ → [dʒɲə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_dʒʱ` | /dʒʱə/ → [dʒʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_d̪` | /d̪ə/ → [d̪ə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_d̪ʱ` | /d̪ʱə/ → [d̪ʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_f` | /fə/ → [fə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_j` | /jə/ → [jə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_k` | /kə/ → [kə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_kʃ` | /kʃə/ → [kʃə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_kʰ` | /kʰə/ → [kʰə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_l` | /lə/ → [lə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_m` | /mə/ → [mə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_n` | /nə/ → [nə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_p` | /pə/ → [pə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_pʰ` | /pʰə/ → [pʰə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_q` | /qə/ → [qə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_s` | /sə/ → [sə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_tʃ` | /tʃə/ → [tʃə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_tʃʰ` | /tʃʰə/ → [tʃʰə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪` | /t̪ə/ → [t̪ə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪ɾ` | /t̪ɾə/ → [t̪ɾə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_t̪ʰ` | /t̪ʰə/ → [t̪ʰə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_x` | /xə/ → [xə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_z` | /zə/ → [zə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ŋ` | /ŋə/ → [ŋə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɖ` | /ɖə/ → [ɖə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɖʱ` | /ɖʱə/ → [ɖʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡ` | /ɡə/ → [ɡə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡj` | /ɡjə/ → [ɡjə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɡʱ` | /ɡʱə/ → [ɡʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɣ` | /ɣə/ → [ɣə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɦ` | /ɦə/ → [ɦə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɲ` | /ɲə/ → [ɲə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɳ` | /ɳə/ → [ɳə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɽ` | /ɽə/ → [ɽə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɽʱ` | /ɽʱə/ → [ɽʱə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɾ` | /ɾə/ → [ɾə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ɾɪ` | /ɾɪə/ → [ɾɪə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʂ` | /ʂə/ → [ʂə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʃ` | /ʃə/ → [ʃə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʃɾ` | /ʃɾə/ → [ʃɾə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʈ` | /ʈə/ → [ʈə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʈʰ` | /ʈʰə/ → [ʈʰə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
+| `HI_SCHWA_MEDIAL_RETAINED_ʋ` | /ʋə/ → [ʋə] | - | [Genetti 2007](#src-genetti2007), [Hale 2006](#src-hale2006), Narasimhan, Sproat & Kiraz 2004 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

@@ -64,7 +64,9 @@ loom.text.languages = ['pt-PT', 'kab']
 | :--- | :--- |
 | `loom.phonemizer.ruleset` | The package version, the data ref, and the IR revision of each language |
 | `loom.phonemizer.script` | The Lua interpreter and its entry points (Step 4) |
+| `loom.phonemizer.spec_version` | The IR spec version of the bundled interpreter, `1.<minor>` ([o2i-ir-v1.md](../ir/o2i-ir-v1.md), 8.6) |
 | `loom.phonemizer.data.<code>` | The IR of the language, as JSON |
+| `loom.phonemizer.min_spec_version.<code>` | The lowest spec version whose interpreter runs the IR of the language |
 | `loom.phonemizer.phonemes.<code>` | The phoneme set of the language |
 | `loom.phonemizer.identity` | One phonemizer identity for each language, as JSON |
 | `loom.phonemizer.unsupported` | The fragment rules that the file does not run |
@@ -177,6 +179,10 @@ cmake -S scripts/loom_host -B build/loom_host -DLOOM_DIR=$PWD/../loom.cpp -DCMAK
 cmake --build build/loom_host -j4 --target o2i_loom
 PYTHONPATH=$PWD .venv/bin/python scripts/loom_parity.py build/loom_host/o2i_loom "$(git -C ../loom.cpp rev-parse --short HEAD)"
 ```
+
+The script prints the counts and exits with code 1 when a text differs, when an error case is not refused, or when the host returns fewer outputs than it got texts. `--skip-gold` runs the conformance vectors only. The exported files are not signed, and loom refuses an unsigned file unless `LOOM_VERIFY` is `warn`. The script sets that value for the host when the caller does not set the variable.
+
+The `Loom Parity` workflow runs the script in CI against the loom.cpp commit of its `LOOM_SHA` line. A pull request that changes the interpreters, the export, the language data or the vectors runs the conformance vectors. A weekly run adds the gold sentences. The workflow keeps the result as an artifact and does not change `benchmarks/loom_parity.json`.
 
 ## Run the Lua interpreter without loom
 

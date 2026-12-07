@@ -56,7 +56,7 @@ class TestRescore:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (10, 10, [], 0.2892, 0.5))
         measured, reason = cbf.rescore(_row("lmo"))
         assert reason is None
@@ -78,7 +78,7 @@ class TestRescore:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (10, 0, [], 1.0, 1.0))
         with pytest.raises(RuntimeError):
             cbf.rescore(_row("lmo"))
@@ -117,7 +117,7 @@ class TestCheckEndToEnd:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (406, 406, [], measured_per, 0.5))
         return results, sample
 
@@ -138,7 +138,7 @@ class TestCheckEndToEnd:
                                 '"per": 0.2892, "stress_acc": 0.8, '
                                 '"n_stress": 40, "limit": null}]')
 
-        def measured(pairs, lang, strip_stress, broad, stress=None):
+        def measured(pairs, lang, strip_stress, broad, stress=None, dataset=None):
             stress.eligible, stress.hits = 40, 30
             return 406, 406, [], 0.2892, 0.5
 
@@ -227,7 +227,7 @@ class TestCheckEndToEnd:
             "cmudict": (boom, ["lmo"]),
         })
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (406, 406, [], 0.2892, 0.5))
 
         assert cbf.check("origin/dev") == 0
@@ -265,7 +265,7 @@ class TestCiSampleBoardIsAlsoChecked:
         monkeypatch.setattr(cbf, "DATASETS",
                             {"wikipron": (fake_loader, ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (406, 406, [], measured_per, 0.5))
         return results, sample, seen_limits
 
@@ -323,7 +323,7 @@ class TestProgressAndInterruption:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (406, 406, [], 0.2892, 0.5))
 
         assert cbf.check("origin/dev") == 0
@@ -350,7 +350,7 @@ class TestProgressAndInterruption:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
                             (406, 406, [], 0.2892, 0.5))
 
         cbf.check("origin/dev")
@@ -440,7 +440,7 @@ class TestShardedRun:
             "cmudict": (loader("cmudict"), ["lmo"]),
         })
 
-        def evaluate(pairs, lang, strip_stress, broad, stress=None):
+        def evaluate(pairs, lang, strip_stress, broad, stress=None, dataset=None):
             (lang, dataset), = pairs
             per = committed[f"{lang}/{dataset}"]
             if lang == stale_lang:

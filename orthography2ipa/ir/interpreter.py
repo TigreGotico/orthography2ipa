@@ -118,6 +118,7 @@ class _Ctx:
     aperture: Optional[List[Optional[bool]]] = None
     cands: Optional[List[List[Tuple[str, int]]]] = None
     source: str = ""
+    bounds: FrozenSet[int] = frozenset()
 
 
 class Interpreter:
@@ -190,7 +191,11 @@ class Interpreter:
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._marked = (frozenset(self.stress["marked"])
+                        if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
+        self._composition = ir.get("composition")
+        self._bounds_cache: Dict[str, FrozenSet[int]] = {}
         self._allo = ir.get("allophony")
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
         self._mark_atoms = tuple(ir["atoms"]["mark"])
@@ -201,10 +206,13 @@ class Interpreter:
         self.hooks = Hooks()
         if self.stress:
             self._cliticless = frozenset(self.stress["cliticless"])
+            self._stress_words = dict(self.stress.get("words", ()))
             self._noncohering = self.stress.get("noncohering")
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
-        self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs"))
+        self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
+        self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs")
+                               or self._hiatus_endings)
         self._semivowels = dict(self.syll.get("semivowels", ()))
         self._vowel_letters = frozenset(self.syll.get("vowel_letters", ())) or None
         self._onsets = self.syll.get("onsets")
@@ -571,7 +579,7 @@ class Interpreter:
 
     def _backoff(self, text: str, pos: int, gkey: str, tokens: List[Token]) -> str:
         n = len(text)
-        if self._hiatus_on and len(gkey) > 1 and self._c(gkey[0], "orth_vowel"):
+        if self._hiatus_on and len(gkey) > 1 and (self._hiatus_endings or self._c(gkey[0], "orth_vowel")):
             gkey = self._hiatus_prefix(text, pos, gkey)
         e = self._key_index[gkey]
         if self._e(e, "prevocalic_backoff") and pos + len(gkey) < n and self._c(text[pos + len(gkey)], "orth_vowel"):
@@ -616,6 +624,9 @@ class Interpreter:
         for cut in range(1, len(gkey)):
             if pos - start + cut in hiatus and gkey[:cut] in self._trie_keys:
                 return gkey[:cut]
+        if (self._hiatus_endings and pos - start + len(gkey) == self._ending_cut(self.lower(word))
+                and self._c(gkey[-1], "orth_vowel") and gkey[:-1] in self._trie_keys):
+            return gkey[:-1]
         return gkey
 
     def grapheme_tokens(self, word: str) -> List[Token]:
@@ -780,6 +791,44 @@ class Interpreter:
         return elided and any(self._is_cliticless(host, elided=False)
                               for _, host in self._elided_hosts(word))
 
+    # ─── composition (3.4.1) ─────────────────────────────────────────
+    def _boundaries(self, text: str) -> FrozenSet[int]:
+        """The offsets of *text* where a second part of a compound or prefixed word starts."""
+        if self._composition is None:
+            return frozenset()
+        hit = self._bounds_cache.get(text)
+        if hit is None:
+            if len(self._bounds_cache) >= 65536:
+                self._bounds_cache.clear()
+            word = "".join(m if len(m := self._lower.get(c, c)) == 1 else c for c in text)
+            found, at = [], 0
+            while (at := self._composition_step(word, at)) is not None:
+                found.append(at)
+            hit = self._bounds_cache[text] = frozenset(found)
+        return hit
+
+    def _composition_step(self, word: str, at: int) -> Optional[int]:
+        """The end of the longest first element at *at* whose continuation qualifies, or ``None``."""
+        second = self._composition["second"]
+        for row in self._composition["first"]:
+            element = row["element"]
+            if not word.startswith(element, at):
+                continue
+            end = at + len(element)
+            if end == len(word):
+                continue
+            onset = row.get("onset")
+            if onset and not any(word.startswith(o, end) for o in onset):
+                continue
+            stems = row.get("stems")
+            if stems:
+                ok = any(word.startswith(t, end) for t in stems)
+            else:
+                ok = any(word.startswith(t, end) for t in second) or self._composition_step(word, end) is not None
+            if ok:
+                return end
+        return None
+
     # ─── predicates (primitive 5) ────────────────────────────────────
     def _eval(self, p: list, ctx: _Ctx, i: int) -> bool:
         op = p[0]
@@ -802,6 +851,9 @@ class Interpreter:
         if op == "entry_in":
             j = i + p[1]
             return 0 <= j < n and self.entries[ctx.entries[j]]["key"] in p[2]
+        if op == "boundary":
+            j = i + p[1]
+            return 0 <= j < n and ctx.tokens[j].position in ctx.bounds
         if op == "syll":
             return self._syll(p[1], ctx, i)
         if op == "syllpos":
@@ -910,12 +962,14 @@ class Interpreter:
 
     # ─── S7: allophony ───────────────────────────────────────────────
     def _rescore_pass(self, runs: List[Tuple[int, int]], tokens: List[Token], entries: List[int],
-                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary) -> List[list]:
+                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary,
+                      bounds: FrozenSet[int]) -> List[list]:
         out = list(cands)
         for start, end in runs:
             ctx = _Ctx(entries[start:end], tokens[start:end],
                        syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
-                       cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]))
+                       cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]),
+                       bounds=bounds)
             for local in range(end - start):
                 new = self._rescore_slot(ctx, local)
                 if new is not None:
@@ -1154,6 +1208,7 @@ class Interpreter:
         tokens = self.tokenize(word)
         g_tokens = [t for t in tokens if t.kind == WORD]
         entries = [t.entry for t in g_tokens]
+        bounds = self._boundaries(word)
         syll_idx = None
         stressed: Optional[int] = None
         secondary: FrozenSet[int] = frozenset()
@@ -1187,7 +1242,7 @@ class Interpreter:
         for start, end in runs:
             ctx = _Ctx(entries[start:end], g_tokens[start:end],
                        syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
-                       aperture[start:end] if aperture is not None else None)
+                       aperture[start:end] if aperture is not None else None, bounds=bounds)
             for local in range(end - start):
                 cands[start + local] = self._branches(ctx, local, g_tokens[start + local])
         if self.hooks.rescore is not None and g_tokens:
@@ -1195,7 +1250,7 @@ class Interpreter:
                      for slot in self.hooks.rescore(word, g_tokens, cands, syll_idx, stressed)]
         if self._allo and allophony:
             for _ in range(self._allo["passes"]):
-                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary)
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
         return g_tokens, cands
 
     def lattice(self, word: str) -> List[Tuple[Token, List[Tuple[str, int]]]]:
@@ -1377,7 +1432,7 @@ class Interpreter:
                 syllables.append(onset)
         return syllables
 
-    def _vowel_groups(self, word: str, nucleus: Sequence[bool]) -> List[str]:
+    def _vowel_groups(self, word: str, nucleus: Sequence[bool], cuts: FrozenSet[int] = frozenset()) -> List[str]:
         syllables: List[str] = []
         current = ""
         current_start = 0
@@ -1387,7 +1442,10 @@ class Interpreter:
                 current += ch
                 continue
             is_vowel = nucleus[i]
-            if is_vowel and not in_nucleus and current and any(nucleus[current_start:i]):
+            if is_vowel and in_nucleus and i in cuts:
+                syllables.append(current)
+                current, current_start = ch, i
+            elif is_vowel and not in_nucleus and current and any(nucleus[current_start:i]):
                 syllables.append(current)
                 current, current_start = ch, i
             elif not is_vowel and in_nucleus:
@@ -1403,6 +1461,27 @@ class Interpreter:
                 syllables[-1] += current
         return syllables
 
+    def _marked_cuts(self, word: str, nucleus: Sequence[bool]) -> FrozenSet[int]:
+        """Offsets where a vowel with a written stress mark opens a nucleus and where the vowel after it does."""
+        cuts: Set[int] = set()
+        for k, ch in enumerate(word):
+            if ch not in self._marked:
+                continue
+            base = k
+            while base > 0 and self._comb(word[base]):
+                base -= 1
+            end = k
+            while end + 1 < len(word) and self._comb(word[end + 1]):
+                end += 1
+            prev = base - 1
+            while prev >= 0 and self._comb(word[prev]):
+                prev -= 1
+            if prev >= 0 and nucleus[prev]:
+                cuts.add(base)
+            if end + 1 < len(word) and nucleus[end + 1]:
+                cuts.add(end + 1)
+        return frozenset(cuts)
+
     def _bundled(self, word: str, hiatus: FrozenSet[int]) -> List[str]:
         if not word:
             return []
@@ -1413,7 +1492,7 @@ class Interpreter:
             sylls = self._with_diphthongs(word, nucleus, diphthongs,
                                           self.syll.get("onset_graphemes", ()), hiatus | cuts, joins)
         else:
-            sylls = self._vowel_groups(word, nucleus)
+            sylls = self._vowel_groups(word, nucleus, self._marked_cuts(word, nucleus))
         if self._onsets:
             return self._rebalance(sylls, nucleus, self._written_units, self._licit_written_onset, cuts)
         if cuts:
@@ -1537,6 +1616,13 @@ class Interpreter:
             return False
         return len(units) == 1 or tuple(self.lower(u) for u in units) in self._onset_table
 
+    def _ending_cut(self, low: str) -> int:
+        """The index of the last letter of *low* when a ``hiatus_endings`` entry ends it after a vowel letter, else -1."""
+        k = len(low) - 1
+        if k >= 1 and self._c(low[k - 1], "orth_vowel") and low.endswith(self._hiatus_endings):
+            return k
+        return -1
+
     def hiatus_positions(self, word: str) -> FrozenSet[int]:
         if self.stress is None:
             return frozenset()
@@ -1564,6 +1650,10 @@ class Interpreter:
                     k = len(lowered) - len(diphthong) - len(final)
                     if k >= 1 and lowered.endswith(diphthong + final) and self._c(lowered[k - 1], "orth_vowel"):
                         found.append(k)
+        k = self._ending_cut(lowered)
+        if k > 0:
+            found.append(k)
+            atonic.append(k)
         if not found:
             return frozenset()
         sylls = self._bundled(word, frozenset(found))
@@ -1581,6 +1671,9 @@ class Interpreter:
         if n <= 1:
             return 0
         st = self.stress
+        n_from_end = self._stress_words.get(self.nfc(self.lower(word)), 0)
+        if 0 < n_from_end <= n:
+            return n - n_from_end
         if st["marked"]:
             marked = set(st["marked"])
             for idx, syllable in enumerate(sylls):
@@ -1860,6 +1953,7 @@ class Interpreter:
         diphthongs = {self.lower(d) for d in self.stress["mark_diphthongs"]}
         silent = set(self.stress["silent_units"])
         contacts: Dict[int, str] = {}
+        ending_hiatus = self._hiatus_endings and self._ending_cut(self.lower("".join(syllables))) > 0
         for i in range(1, len(syllables)):
             before, after = syllables[i - 1], syllables[i]
             if not before or not self._c(before[-1], "basic_vowel"):
@@ -1871,7 +1965,7 @@ class Interpreter:
                 continue
             if j and not all(g in silent for g in self._contact_units(self.casefold(after[:j]))):
                 continue
-            if self.lower(before[-1] + after[j]) not in diphthongs:
+            if (ending_hiatus and i == len(syllables) - 1) or self.lower(before[-1] + after[j]) not in diphthongs:
                 contacts[i] = "hiatus"
             elif j:
                 contacts[i] = "merge"
@@ -2115,7 +2209,10 @@ class Interpreter:
                 before, after = syllables[owner[last]], syllables[owner[o]]
                 first = next((c for c in after if self._c(c, "orth_vowel")), "")
                 lead = after[:source[o] - starts[owner[o]]]
-                if any(self._c(c, "alpha") for c in lead) and self.lower(before[-1:] + first) not in diphthongs:
+                if any(self._c(c, "alpha") for c in lead):
+                    if self.lower(before[-1:] + first) not in diphthongs:
+                        cuts.add(o)
+                elif any(c in self._marked for c in before + after):
                     cuts.add(o)
             last = o
         read = {i for token in tokens for i in range(token.position, token.position + token.length)}

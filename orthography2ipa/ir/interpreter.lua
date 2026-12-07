@@ -27,6 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
+M.SPEC_VERSION = {1, 1}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -38,9 +39,9 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, mark_onsets = 1, allophony_geminate = 1,
+  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
-  weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1,
+  weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
   ["node.exists"] = 1, ["node.ebit"] = 1, ["node.entry_in"] = 1, ["node.top_in"] = 1,
   ["node.top_seg_in"] = 1, ["node.syll"] = 1, ["node.word_in"] = 1, ["node.word_has"] = 1,
@@ -312,6 +313,7 @@ local LAYOUT = Ob{
             collapse_geminates = I_, context_beam = I_, tone_dock = Lt(S_), clitic_marks = SSET, silent_stress_marks = SSET,
             virama_final = S_},
   beam = Ob{tilde = S_},
+  composition = Ob{first = Lt(Ob{element = S_, stems = Lt(S_), onset = Lt(S_)}), second = Lt(S_)},
   allophone_map = Lt(Pr(S_, Lt(S_))),
   syllable = Ob{diphthongs = Lt(S_), onset_graphemes = SSET, semivowels = Lt(Lt(S_)),
                 closed_hiatus = Ob{pairs = Lt(S_), onsets = Lt(S_), codas = Lt(S_), atonic_onsets = Lt(S_), written_codas = Lt(S_), multi_keys = Lt(S_)},
@@ -320,13 +322,13 @@ local LAYOUT = Ob{
                 written_split = SSET, written_join = SSET, cut_pairs = SSET, glide_hiatus = Ob{glides = SSET, before = Lt(S_), codas = SSET, diphthong_words = SSET},
                 stem_cuts = Lt(Pr(S_, Lt(I_))), prefix_cuts = Lt(Ob{prefix = S_, onset = SSET, stems = Lt(S_)}),
                 seams = Ob{suffixes = Lt(Ob{pattern = PAT, cut = I_}), stems = Lt(S_), next = SSET, closed_next = Ob{letters = SSET, vowels = SSET}},
-                foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}},
+                foreign = Ob{pattern = PAT, nuclei = Lt(S_), finals = Lt(Pr(S_, Lt(S_)))}, hiatus_endings = Lt(S_)},
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), default = I_, cliticless = SSET, compound_last = I_,
+              antepenult = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
-              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), ipa_count = I_,
+              contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
               noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
@@ -356,7 +358,7 @@ local SLOT_ARGS = {
   ["and"] = "preds", ["or"] = "preds", ["not"] = {PRED}, ["true"] = {}, ["false"] = {},
   exists = {I_}, ebit = {I_, I_}, entry_in = {I_, ESET}, top_in = {I_, SSET},
   top_seg_in = {I_, I_, SSET}, syll = {OPAQUE}, word_in = {SSET}, word_has = {SSET},
-  syllpos = {I_, OPAQUE}, word_final = {},
+  syllpos = {I_, OPAQUE}, word_final = {}, boundary = {I_},
   count = {OPAQUE, OPAQUE, PRED, I_, OPAQUE}, word_has_entry = {ESET}, reading_vowel = {I_}, top_nucleus = {OPAQUE},
 }
 local GATE_ARGS = {["and"] = "preds", ["or"] = "preds", ["not"] = {GATE}, ["true"] = {},
@@ -724,7 +726,11 @@ function M.new(doc, donors)
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
   self.stress = ir.stress
+  self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
+  self._composition = ir.composition
+  self._bounds_cache = {}
+  self._bounds_count = 0
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then
     self._allophone_map = {}
@@ -739,13 +745,16 @@ function M.new(doc, donors)
   self._seg_cache = setmetatable({}, {__mode = "k"})
   if T(self.stress) then
     self._cliticless = setof(self.stress.cliticless)
+    self._stress_words = {}
+    for _, pair in ipairs(self.stress.words or {}) do self._stress_words[pair[1]] = pair[2] end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
       for _, t in ipairs(onsets.table) do self._mark_table[concat(t, "\1")] = true end
     end
   end
-  self._hiatus_on = T(self.syll.closed_hiatus) or T(self.syll.final_diphthongs)
+  self._hiatus_endings = self.syll.hiatus_endings or {}
+  self._hiatus_on = T(self.syll.closed_hiatus) or T(self.syll.final_diphthongs) or #self._hiatus_endings > 0
   self._semivowels = {}
   for _, p in ipairs(self.syll.semivowels or {}) do -- the role is a data string: read it as ASCII
     self._semivowels[p[1]] = schar(unpack(to_cps(p[2])))
@@ -1176,7 +1185,7 @@ end
 
 function P:_backoff(text, pos, gkey, tokens)
   local n = slen(text)
-  if self._hiatus_on and slen(gkey) > 1 and self:_c(at(gkey, 0), "orth_vowel") then
+  if self._hiatus_on and slen(gkey) > 1 and (#self._hiatus_endings > 0 or self:_c(at(gkey, 0), "orth_vowel")) then
     gkey = self:_hiatus_prefix(text, pos, gkey)
   end
   local e = self._key_index[gkey]
@@ -1230,6 +1239,10 @@ function P:_hiatus_prefix(text, pos, gkey)
   end
   for cut = 1, slen(gkey) - 1 do
     if hiatus[pos - start + cut] and self._trie_keys[sl(gkey, 0, cut)] then return sl(gkey, 0, cut) end
+  end
+  if #self._hiatus_endings > 0 and pos - start + slen(gkey) == self:_ending_cut(self:lower(word))
+      and self:_c(at(gkey, -1), "orth_vowel") and self._trie_keys[sl(gkey, 0, slen(gkey) - 1)] then
+    return sl(gkey, 0, slen(gkey) - 1)
   end
   return gkey
 end
@@ -1439,6 +1452,10 @@ function P:_eval(p, ctx, i)
     local j = i + p[2]
     return 0 <= j and j < n and inset(p[3], self.entries[ctx.entries[j + 1] + 1].key)
   end
+  if op == "boundary" then
+    local j = i + p[2]
+    return 0 <= j and j < n and ctx.bounds[ctx.tokens[j + 1].position] == true
+  end
   if op == "syll" then return self:_syll(p[2], ctx, i) end
   if op == "syllpos" then
     local j = i + p[2]
@@ -1600,9 +1617,66 @@ end
 
 -- ─── S7: allophony ─────────────────────────────────────────────────────────
 
-local function Ctx(entries, tokens, syll_idx, stressed, secondary, cands, source, aperture)
+local NO_BOUNDS = {}
+local function Ctx(entries, tokens, syll_idx, stressed, secondary, cands, source, aperture, bounds)
   return {entries = entries, tokens = tokens, syll_idx = syll_idx, stressed = stressed,
-          secondary = secondary or {}, cands = cands, source = source or "", aperture = aperture}
+          secondary = secondary or {}, cands = cands, source = source or "", aperture = aperture,
+          bounds = bounds or NO_BOUNDS}
+end
+
+-- composition (3.4.1): the offsets of word where a second part starts.
+function P:_composition_step(word, at_)
+  local comp = self._composition
+  for _, row in ipairs(comp.first) do
+    if startswith(word, row.element, at_) then
+      local e = at_ + slen(row.element)
+      if e < slen(word) then
+        local ok = true
+        if row.onset and #row.onset > 0 then
+          ok = false
+          for _, o in ipairs(row.onset) do if startswith(word, o, e) then ok = true; break end end
+        end
+        if ok then
+          ok = false
+          if row.stems and #row.stems > 0 then
+            for _, t in ipairs(row.stems) do if startswith(word, t, e) then ok = true; break end end
+          else
+            for _, t in ipairs(comp.second) do if startswith(word, t, e) then ok = true; break end end
+            if not ok then ok = self:_composition_step(word, e) ~= nil end
+          end
+        end
+        if ok then return e end
+      end
+    end
+  end
+  return nil
+end
+
+function P:_boundaries(text)
+  if self._composition == nil then return NO_BOUNDS end
+  local hit = self._bounds_cache[text]
+  if hit == nil then
+    local out = {}
+    for i = 0, slen(text) - 1 do
+      local c = at(text, i)
+      local m = self._lower[c] or c
+      out[i + 1] = #m == 3 and m or c
+    end
+    local word = concat(out)
+    hit = {}
+    local k = self:_composition_step(word, 0)
+    while k ~= nil do
+      hit[k] = true
+      k = self:_composition_step(word, k)
+    end
+    if self._bounds_count >= 65536 then
+      self._bounds_cache = {}
+      self._bounds_count = 0
+    end
+    self._bounds_cache[text] = hit
+    self._bounds_count = self._bounds_count + 1
+  end
+  return hit
 end
 
 local function join_graphemes(tokens)
@@ -1611,13 +1685,13 @@ local function join_graphemes(tokens)
   return concat(out)
 end
 
-function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary)
+function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary, bounds)
   local out = copy(cands)
   for _, run in ipairs(runs) do
     local start, e = run[1], run[2]
     local toks = lsl(tokens, start, e)
     local ctx = Ctx(lsl(entries, start, e), toks, syll_idx and lsl(syll_idx, start, e) or nil,
-                    stressed, secondary, lsl(cands, start, e), join_graphemes(toks))
+                    stressed, secondary, lsl(cands, start, e), join_graphemes(toks), nil, bounds)
     for loc = 0, e - start - 1 do
       local new = self:_rescore_slot(ctx, loc)
       if new ~= nil then out[start + loc + 1] = ssort(new, by_cost_then_ipa) end
@@ -1912,6 +1986,7 @@ function P:_word_paths(word, width)
     if t.kind == WORD then g_tokens[#g_tokens + 1] = t; entries[#entries + 1] = t.entry end
   end
   local syll_idx, stressed, runs, aperture
+  local bounds = self:_boundaries(word)
   local secondary = {}
   if T(self.word.context_beam) and #g_tokens > 0 then
     runs = {{0, #g_tokens}}
@@ -1943,14 +2018,14 @@ function P:_word_paths(word, width)
     local start, e = run[1], run[2]
     local ctx = Ctx(lsl(entries, start, e), lsl(g_tokens, start, e),
                     syll_idx and lsl(syll_idx, start, e) or nil, stressed, secondary, nil, nil,
-                    aperture and lsl(aperture, start, e) or nil)
+                    aperture and lsl(aperture, start, e) or nil, bounds)
     for loc = 0, e - start - 1 do
       cands[start + loc + 1] = self:_branches(ctx, loc, g_tokens[start + loc + 1])
     end
   end
   if T(self._allo) then
     for _ = 1, self._allo.passes do
-      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary)
+      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
     end
   end
   self:_constrain_nasal_carriers(cands)
@@ -2228,7 +2303,7 @@ local function any_true(mask, i, j) -- any(mask[i:j]), 0-based
   return false
 end
 
-function P:_vowel_groups(word, nucleus)
+function P:_vowel_groups(word, nucleus, cuts)
   local syllables = {}
   local current, current_start = "", 0
   local in_nucleus = false
@@ -2238,7 +2313,10 @@ function P:_vowel_groups(word, nucleus)
       current = current .. ch
     else
       local is_vowel = nucleus[i + 1]
-      if is_vowel and not in_nucleus and current ~= "" and any_true(nucleus, current_start, i) then
+      if is_vowel and in_nucleus and cuts and cuts[i] then
+        syllables[#syllables + 1] = current
+        current, current_start = ch, i
+      elseif is_vowel and not in_nucleus and current ~= "" and any_true(nucleus, current_start, i) then
         syllables[#syllables + 1] = current
         current, current_start = ch, i
       elseif not is_vowel and in_nucleus then
@@ -2260,6 +2338,29 @@ function P:_vowel_groups(word, nucleus)
   return syllables
 end
 
+-- Offsets (0-based) where a vowel with a written stress mark opens a nucleus,
+-- and where the vowel after it does.
+function P:_marked_cuts(word, nucleus)
+  local marked = self._marked
+  local cuts = {}
+  if not marked then return cuts end
+  local cs = chars(word)
+  local n = #cs
+  for k0 = 1, n do
+    if marked[cs[k0]] then
+      local base = k0
+      while base > 1 and self:_comb(cs[base]) do base = base - 1 end
+      local last = k0
+      while last < n and self:_comb(cs[last + 1]) do last = last + 1 end
+      local prev = base - 1
+      while prev >= 1 and self:_comb(cs[prev]) do prev = prev - 1 end
+      if prev >= 1 and nucleus[prev] then cuts[base - 1] = true end
+      if last < n and nucleus[last + 1] then cuts[last] = true end
+    end
+  end
+  return cuts
+end
+
 function P:_bundled(word, hiatus)
   if word == "" then return {} end
   local nucleus = self:_nucleus_mask(word, self._semivowels, self._vowel_letters)
@@ -2273,7 +2374,7 @@ function P:_bundled(word, hiatus)
     for h in pairs(cuts) do both[h] = true end
     sylls = self:_with_diphthongs(word, nucleus, diphthongs, self.syll.onset_graphemes or {}, both, joins)
   else
-    sylls = self:_vowel_groups(word, nucleus)
+    sylls = self:_vowel_groups(word, nucleus, self:_marked_cuts(word, nucleus))
   end
   if T(self._onsets) then
     return self:_rebalance(sylls, nucleus,
@@ -2462,6 +2563,16 @@ function P:_licit_written_onset(run)
   return self._onset_table[concat(low, "\1")] == true
 end
 
+function P:_ending_cut(low)
+  local k = slen(low) - 1
+  if k >= 1 and self:_c(at(low, k - 1), "orth_vowel") then
+    for _, ending in ipairs(self._hiatus_endings) do
+      if endswith(low, ending) then return k end
+    end
+  end
+  return -1
+end
+
 function P:hiatus_positions(word)
   if self.stress == nil then return {} end
   local found = {}
@@ -2507,6 +2618,11 @@ function P:hiatus_positions(word)
       end
     end
   end
+  local cut = self:_ending_cut(lowered)
+  if cut > 0 then
+    found[#found + 1] = cut
+    atonic[cut] = true
+  end
   if #found == 0 then return {} end
   local set = {}
   for _, k in ipairs(found) do set[k] = true end
@@ -2523,6 +2639,8 @@ function P:detect_stress(word, sylls)
   local n = #sylls
   if n <= 1 then return 0 end
   local st = self.stress
+  local n_from_end = self._stress_words[self:nfc(self:lower(word))]
+  if n_from_end ~= nil and n_from_end >= 1 and n_from_end <= n then return n - n_from_end end
   if T(st.marked) then
     local marked = setof(st.marked)
     for idx, syllable in ipairs(sylls) do
@@ -2822,6 +2940,7 @@ function P:_vowel_contacts(syllables)
   for _, d in ipairs(self.stress.mark_diphthongs) do diphthongs[self:lower(d)] = true end
   local silent = setof(self.stress.silent_units)
   local contacts = {}
+  local ending_hiatus = #self._hiatus_endings > 0 and self:_ending_cut(self:lower(concat(syllables))) > 0
   for i = 1, #syllables - 1 do
     local before, after = syllables[i], syllables[i + 1]
     if before ~= "" and self:_c(at(before, -1), "basic_vowel") then
@@ -2835,7 +2954,7 @@ function P:_vowel_contacts(syllables)
           end
         end
         if ok then
-          if not diphthongs[self:lower(at(before, -1) .. at(after, j))] then
+          if (ending_hiatus and i == #syllables - 1) or not diphthongs[self:lower(at(before, -1) .. at(after, j))] then
             contacts[i] = "hiatus"
           elseif j > 0 then
             contacts[i] = "merge"
@@ -3134,7 +3253,13 @@ function P:_cut_written_syllables(word, ipa, path, syllables, division)
         local lead = sl(after, 0, source[o + 1] - starts[owner[o + 1] + 1])
         local alpha = false
         for _, c in ipairs(chars(lead)) do if self:_c(c, "alpha") then alpha = true; break end end
-        if alpha and not diphthongs[self:lower(sl(before, -1) .. first)] then cuts[o] = true end
+        if alpha then
+          if not diphthongs[self:lower(sl(before, -1) .. first)] then cuts[o] = true end
+        elseif self._marked then
+          for _, c in ipairs(chars(before .. after)) do
+            if self._marked[c] then cuts[o] = true; break end
+          end
+        end
       end
       last = o
     end

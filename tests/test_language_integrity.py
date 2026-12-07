@@ -21,7 +21,7 @@ from orthography2ipa.types import LanguageSpec, AncestorRole
 
 def _all_specs():
     """Yield (code, LanguageSpec) for every registered language."""
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             yield code, get(code)
         except (KeyError, ModuleNotFoundError, ImportError):
@@ -45,7 +45,7 @@ def _is_empty_stub(code):
 
 def _all_codes(exclude_proto=False):
     """Return all registered codes."""
-    codes = available_codes()
+    codes = available_codes(include_stubs=True)
     if exclude_proto:
         # TODO - add script+graphemes where available
         codes = [c for c in codes if c not in [
@@ -276,6 +276,32 @@ class TestAncestryAcyclic:
                     current = s.primary_parent
                 except KeyError:
                     break  # unresolvable ancestor — separate test catches this
+
+    def test_no_cycles_over_all_ancestor_roles(self):
+        """Substrate and adstrate edges count too (th<->km, fi<->sv, tr<->el)."""
+        edges = {}
+        for code in _all_codes():
+            try:
+                edges[code] = [a.code for a in get(code).get_ancestors()]
+            except (KeyError, ModuleNotFoundError, ImportError):
+                continue
+        done = set()
+        for start in edges:
+            path, stack = [], [(start, iter(edges[start]))]
+            on_path = {start}
+            path.append(start)
+            while stack:
+                node, children = stack[-1]
+                child = next((c for c in children if c not in done), None)
+                if child is None:
+                    stack.pop()
+                    done.add(path.pop())
+                    on_path.discard(node)
+                    continue
+                assert child not in on_path, f"ancestor cycle: {' -> '.join(path + [child])}"
+                on_path.add(child)
+                path.append(child)
+                stack.append((child, iter(edges.get(child, ()))))
 
 
 # ═══════════════════════════════════════════════════════════════════════════

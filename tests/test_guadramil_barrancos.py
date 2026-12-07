@@ -46,7 +46,7 @@ class TestGuadramilRegistry:
         assert guadramil.inherits == "ast-PT-x-medieval"
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-guadrami" in orthography2ipa.available_codes()
+        assert "ast-PT-x-guadrami" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_rionor_listed_as_ancestor(self, guadramil):
         """Rionorese is in the ancestor list as sister-dialect adstrate."""
@@ -137,8 +137,8 @@ class TestGuadramilDistance:
         assert d.combined < 0.15, f"Expected near-zero distance, got {d.combined}"
 
     def test_ancestry_high_with_rionor(self, guadramil, rionor):
-        from orthography2ipa.distance import ancestry_similarity
-        sim = ancestry_similarity(guadramil, rionor)
+        import linguatag
+        sim = linguatag.ancestry_similarity(guadramil.code, rionor.code)
         assert sim > 0.3
 
 
@@ -175,7 +175,7 @@ class TestBarrancosRegistry:
         assert barrancos.family == "Mixed Language"
 
     def test_in_available_codes(self):
-        assert "ext-PT-x-barranco" in orthography2ipa.available_codes()
+        assert "ext-PT-x-barranco" in orthography2ipa.available_codes(include_stubs=True)
 
     def test_has_graphemes(self, barrancos):
         assert len(barrancos.graphemes) > 0

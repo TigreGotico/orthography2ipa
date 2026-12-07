@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Russian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 20 countries. The `ru` spec is at the research tier. It cites 9 sources and has 5 scored datasets.
+Russian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 20 countries. The `ru` spec is at the research tier. It cites 10 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -175,7 +175,7 @@ These specs name `ru` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 9 works. 3 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
+The spec cites 10 works. 4 of them have a DOI or a URL. The spec file holds a note on what 9 of them support.
 
 1. <a id="src-jones_ward1969"></a>Jones, D. & Ward, D. (1969). *The Phonetics of Russian*. Cambridge University Press.
 2. <a id="src-timberlake2004"></a>Timberlake, A. (2004). *A Reference Grammar of Russian*. Cambridge University Press.
@@ -186,6 +186,7 @@ The spec cites 9 works. 3 of them have a DOI or a URL. The spec file holds a not
 7. <a id="src-russkaya_grammatika1980"></a>Shvedova, N. Yu. (ed.) (1980). *Russkaya grammatika, vol. 1 (Akademiya nauk SSSR)*. Nauka, Moscow.
 8. <a id="src-msu_segmentnaya_fonetika"></a>Philological Faculty, Lomonosov Moscow State University (author not printed) (2009). *Segmentnaya fonetika (PHON_2_2)*. Moscow State University. [philol.msu.ru](https://www.philol.msu.ru/~ruslang/data/pdf/phon_2_2.pdf)
 9. <a id="src-avanesov1988"></a>Borunova, S. N., Vorontsova, V. L. & Es'kova, N. A., Avanesov, R. I. (ed.) (1988). *Orfoepicheskii slovar' russkogo iazyka: proiznoshenie, udarenie, grammaticheskie formy, 4th ed.*. Russkii iazyk, Moscow. Cited: 12, 198, 310, 523, 635-636, 666, 676, 678. [archive.org](https://archive.org/details/20231109_20231109_1822)
+10. <a id="src-lopatin2006"></a>Lopatin, V. V. (ed.) (2006). *Pravila russkoj orfografii i punktuacii. Polnyj akademicheskij spravochnik*. Eksmo, Moscow. Cited: Introduction, §§ 27-29. [orthographia.ru](http://orthographia.ru/)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -205,11 +206,11 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3573 | yes |
+| `coruss_ru` ([CoRuSS](https://russpeech.spbu.ru/)) | `ru` | gold | expert-human | Not stated upstream | 9527 | 0.3575 | yes |
 | `primary_sources` | `ru` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 36 | 0.1867 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1444 | yes |
-| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2377 | yes |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3462 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ru` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 403870 | 0.1441 | yes |
+| `alphacep_ru_book` ([alphacep/biggest-ru-book-cleanup](https://huggingface.co/datasets/alphacep/biggest-ru-book-cleanup)) | `ru` | generated | machine-generated | Not stated upstream | 6175 | 0.2380 | yes |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ru` | generated | epitran-derived | CC0 1.0 | 50517 | 0.3463 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -306,31 +307,31 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `RU_DEVOICE_SOFT_FIN_d` | /d/ → [tʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
 | `RU_DEVOICE_SOFT_FIN_z` | /z/ → [sʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
 | `RU_DEVOICE_SOFT_FIN_ɡ` | /ɡ/ → [kʲ], before [ʲ], with more context in the spec | - | Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_b` | /b/ → [bʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_v` | /v/ → [vʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_ɡ` | /ɡ/ → [ɡʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_d` | /d/ → [dʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_z` | /z/ → [zʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_k` | /k/ → [kʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_ɫ` | /ɫ/ → [lʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_m` | /m/ → [mʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_n` | /n/ → [nʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_p` | /p/ → [pʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_r` | /r/ → [rʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_s` | /s/ → [sʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_t` | /t/ → [tʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_f` | /f/ → [fʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_PALAT_x` | /x/ → [xʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | Lopatin 2006, Yanushevskaya & Bunčić 2015 |
-| `RU_SOFT_SIGN_SILENT` | /ʲ/ → ∅, after [b] [d] [f] [j] [k] [m] [n] [p] and 13 more | - | Lopatin 2006 |
-| `RU_DEIOTA_jɪ` | /jɪ/ → [ɪ], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
-| `RU_DEIOTA_jə` | /jə/ → [ə], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
-| `RU_DEIOTA_jʊ` | /jʊ/ → [ʊ], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
-| `RU_DEIOTA_je` | /je/ → [e], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
-| `RU_DEIOTA_ja` | /ja/ → [a], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
-| `RU_DEIOTA_ju` | /ju/ → [u], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | Lopatin 2006 |
+| `RU_PALAT_b` | /b/ → [bʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_v` | /v/ → [vʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_ɡ` | /ɡ/ → [ɡʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_d` | /d/ → [dʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_z` | /z/ → [zʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_k` | /k/ → [kʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_ɫ` | /ɫ/ → [lʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_m` | /m/ → [mʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_n` | /n/ → [nʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_p` | /p/ → [pʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_r` | /r/ → [rʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_s` | /s/ → [sʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_t` | /t/ → [tʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_f` | /f/ → [fʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_PALAT_x` | /x/ → [xʲ], before [jɪ] [jə] [jʊ] [je] [ja] [ju] [jo] [j] and 3 more | - | [Lopatin 2006](#src-lopatin2006), Yanushevskaya & Bunčić 2015 |
+| `RU_SOFT_SIGN_SILENT` | /ʲ/ → ∅, after [b] [d] [f] [j] [k] [m] [n] [p] and 13 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_jɪ` | /jɪ/ → [ɪ], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_jə` | /jə/ → [ə], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_jʊ` | /jʊ/ → [ʊ], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_je` | /je/ → [e], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_ja` | /ja/ → [a], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_ju` | /ju/ → [u], after [b] [d] [f] [j] [k] [m] [n] [p] and 15 more | - | [Lopatin 2006](#src-lopatin2006) |
 | `RU_HARD_BACK_jo` | /jo/ → [o], after [ʐ] [ʂ] [ts] | ⟨шёл⟩ [ʂoɫ] | [Jones 1969](#src-jones_ward1969), [Timberlake 2004](#src-timberlake2004), Yanushevskaya & Bunčić 2015 |
-| `RU_DEIOTA_jo` | /jo/ → [ɵ], after [b] [d] [f] [j] [k] [m] [n] [p] and 12 more | - | Lopatin 2006 |
-| `RU_DEIOTA_jo_separative` | /jo/ → [jɵ], after [ʲ] [lʲ] | ⟨бельё⟩ [bʲɪlʲjɵ] | Lopatin 2006 |
+| `RU_DEIOTA_jo` | /jo/ → [ɵ], after [b] [d] [f] [j] [k] [m] [n] [p] and 12 more | - | [Lopatin 2006](#src-lopatin2006) |
+| `RU_DEIOTA_jo_separative` | /jo/ → [jɵ], after [ʲ] [lʲ] | ⟨бельё⟩ [bʲɪlʲjɵ] | [Lopatin 2006](#src-lopatin2006) |
 | `RU_REGR_DEVOICE_b` | /b/ → [p], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | ⟨абсолют⟩ [ɐpsɐlʲut] | [Timberlake 2004](#src-timberlake2004) |
 | `RU_REGR_DEVOICE_bʲ` | /bʲ/ → [pʲ], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | - | [Timberlake 2004](#src-timberlake2004) |
 | `RU_REGR_DEVOICE_v` | /v/ → [f], before [p] [t] [k] [f] [s] [ʂ] [x] [ts] and 8 more | ⟨всё⟩ [fsʲɵ] | [Timberlake 2004](#src-timberlake2004) |

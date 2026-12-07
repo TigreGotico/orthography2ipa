@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: how to measure how two languages differ in sound, spelling, script, ancestry, time and place
-source: `orthography2ipa/distance.py`, `orthography2ipa/feats.py`, `orthography2ipa/script_distance.py`, `linguatag`
+source: `orthography2ipa/distance.py`, `orthography2ipa/feats.py`, `linguatag`
 generated: no
-verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_distance.py tests/test_script_distance.py`
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_distance.py tests/test_typological_distances.py`
 see: `docs/specs/ancestry.md`, `docs/reference/api.md`
 -->
 
@@ -15,46 +15,59 @@ Languages relate along several independent axes, and a pair can be close on one 
 | Phonological | Do they use the same sounds? | `inventory_distance`, `allophone_overlap`, `phonological_distance`, `phoneme_coverage` |
 | Reading | Given the same text, do they sound alike? | `grapheme_divergence` |
 | Spelling | Given the same sound, do they write it alike? | `spelling_divergence` |
-| Script | Are the writing systems alike in type? | `orthographic_distance`, `script_distance` |
+| Script | Are the writing systems alike in type? | `orthographic_distance`, `linguatag.script_distance_by_name` |
 | Tone | Do they share tones? | `tone_distance` |
-| Genealogical | Do they share ancestors? | `ancestry_similarity` |
-| Temporal | Were they spoken at the same time? | `temporal_distance` |
-| Geographic | Are they spoken in the same place? | `geographic_distance` |
+| Genealogical | Do they share ancestors? | `linguatag.ancestry_similarity` |
+| Temporal | Were they spoken at the same time? | `linguatag.temporal_distance` |
+| Geographic | Are they spoken in the same place? | `linguatag.geographic_distance` |
 | Combined | All of these, weighted | `full_distance`, `weighted_full_distance`, `pairwise_distances` |
 
 Reading and spelling are inverses, and Galician shows why both exist. The official norm of the [Real Academia Galega](https://academia.gal) (RAG) and the reintegrationist norm of the [Associaçom Galega da Língua](https://www.agal-gz.org) (AGAL) write one language with one phonology. One writes /ɲ/ as ⟨ñ⟩ and the other as ⟨nh⟩, so the two specs read alike and spell apart.
 
-`spelling_divergence` and `geographic_distance` are not in the module's `__all__`, so import them by name.
+`spelling_divergence` is not in the module's `__all__`, so import it by name. The genealogical, temporal and geographic axes take language codes and live in `linguatag`.
 
 ## The feature system
 
-The segment metrics use the distinctive features in `orthography2ipa.feats`. The matrix is adapted from [PyPhone](https://github.com/lingz/pyphone) (MIT licence), and it mixes the binary features of [*The Sound Pattern of English*](https://en.wikipedia.org/wiki/The_Sound_Pattern_of_English) (Chomsky and Halle 1968) with IPA categories such as `click` and `nasal_vowel`. `feature_names()` returns the 23 features in order:
+The segment metrics use the distinctive features in `orthography2ipa.feats`. The matrix is adapted from [PyPhone](https://github.com/lingz/pyphone) (MIT licence), and it mixes the binary features of [*The Sound Pattern of English*](https://en.wikipedia.org/wiki/The_Sound_Pattern_of_English) (Chomsky and Halle 1968) with IPA categories such as `click` and `nasal_vowel`. `orthography2ipa.feats.NUM_FEATURES` is 23, and the features come in this order:
 
-```python
-from orthography2ipa.distance import feature_names
-
-feature_names()
-# ('syllabic', 'sonorant', 'consonantal', 'continuant', 'delayed_release', 'lateral',
-#  'nasal', 'strident', 'voice', 'spread_glottis', 'constricted_glottis', 'anterior',
-#  'coronal', 'distributed', 'labial', 'high', 'low', 'back', 'round', 'tense', 'long',
-#  'click', 'nasal_vowel')
+```text
+syllabic, sonorant, consonantal, continuant, delayed_release, lateral,
+nasal, strident, voice, spread_glottis, constricted_glottis, anterior,
+coronal, distributed, labial, high, low, back, round, tense, long,
+click, nasal_vowel
 ```
+
+`orthography2ipa.feats.FEATURE_NAMES` holds these names as a tuple, in vector order.
+
+A feature is boolean where it is defined. `None` marks a feature that is not defined for a phone. The features fall in groups:
+
+| Group | Features |
+| :--- | :--- |
+| Major class | `syllabic`, `sonorant`, `consonantal` |
+| Manner | `continuant`, `delayed_release` (affrication), `lateral`, `nasal`, `strident` |
+| Laryngeal | `voice`, `spread_glottis` (aspiration), `constricted_glottis` (ejective or creaky) |
+| Coronal place | `anterior` (dental or alveolar), `coronal`, `distributed` (blade or tip) |
+| Labial place | `labial` (bilabial or labiodental) |
+| Dorsal and vowel | `high` (high vowel, glide or palatal consonant), `low` (low vowel or pharyngealization), `back` (back vowel or dorsal consonant), `round` (lip rounding or labiovelar), `tense` |
+| Length | `long` (the mark ː) |
+| Extra | `click`, `nasal_vowel` |
+
+The values are hand-curated for each IPA symbol.
 
 The weights in `feats.feature_weights` give the major-class features (syllabic, sonorant, consonantal) the most weight. Each of them weighs eight times as much as the lightest features, such as `strident`, `voice` and `long`.
 
-## `feature_vector`
+## `vectorize_phones`
 
-`feature_vector(segment)` returns a tuple of 23 floats. A value of 1.0 means the feature is present, 0.0 means it is absent, and 0.5 means it is unspecified. The function handles diacritics and modifiers such as ⟨ˤ ˞ ː⟩. For an unknown segment, it returns the neutral vector of 0.5 values and raises no exception.
+`orthography2ipa.feats.vectorize_phones(phone)` returns the 23 values of a phone, in the order above. A value is `True` when the feature is present, `False` when it is absent and `None` when the feature is not defined for the phone. The function handles diacritics and modifiers such as ⟨ˤ ˞ ː⟩. It raises `ValueError` for a phone that it does not know. The distance functions treat an unknown segment as the neutral vector of 0.5 values.
 
 ```python
-from orthography2ipa.distance import feature_vector
+from orthography2ipa.feats import vectorize_phones
 
-p = dict(zip(feature_names(), feature_vector("p")))
-{k: p[k] for k in ("consonantal", "voice", "labial", "coronal", "strident")}
-# {'consonantal': 1.0, 'voice': 0.0, 'labial': 1.0, 'coronal': 0.0, 'strident': 0.5}
+p = vectorize_phones("p")
+[p[i] for i in (2, 8, 14, 12, 7)]   # [True, False, True, False, None]
 ```
 
-`feature_vector` and `feature_names` return the 23-feature layout of the vendored table, and they raise a `DeprecationWarning`. At the next major release they return the feature layout of phonematcher, which `phonematcher.vectorize_phones` and `phonematcher.FEATURES` give already.
+The list holds the values of `consonantal`, `voice`, `labial`, `coronal` and `strident`.
 
 ## `segment_distance`
 
@@ -211,7 +224,7 @@ phoneme_coverage(es, es)   # 1.0
 
 A value of 1.0 means the native language covers every target phoneme, and 0.0 means it covers none. A high value predicts an easier transfer for a second-language learner. A target with no phonemes returns 1.0.
 
-## `orthographic_distance` and `script_distance`
+## `orthographic_distance`
 
 `orthographic_distance(spec_a, spec_b)` adds a script-type term from `linguatag.script_distance_by_name` to the grapheme divergence. For a same-script pair, the script term is 0.0 and the result is the plain `mean_ipa_distance`. For a cross-script pair, the result is `0.6 × script_distance + 0.4 × mean_ipa_distance`.
 
@@ -231,37 +244,49 @@ round(orthographic_distance(pt_br, ar), 4)             # 0.742
 
 `tone_distance(spec_a, spec_b)` is the Jaccard distance on the tone inventories. Two languages without tones are 0.0 apart. A language without tones is 1.0 from a tonal one.
 
-## `ancestry_similarity`
+## Genealogical, temporal and geographic distance
 
-`ancestry_similarity(spec_a, spec_b, max_depth=10, temporal_decay=False, decay_halflife=1000.0)` returns a similarity from 0.0 to 1.0. It multiplies the edge weights along each path and keeps the best path to each ancestor. The result is the strongest connection through a shared ancestor. [ancestry.md](../specs/ancestry.md#ancestry-similarity) gives the full algorithm.
+These three axes read the language catalog of `linguatag`. Each function takes two language codes.
+
+`linguatag.ancestry_similarity(a, b)` returns a similarity from 0.0 to 1.0. It reads the parent tree of the catalog. The deeper in a family the lines of two languages part, the higher the value. [ancestry.md](../specs/ancestry.md#ancestry-similarity) gives the rule.
 
 ```python
-from orthography2ipa.distance import ancestry_similarity
+import linguatag
 
-round(ancestry_similarity(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.5304
-round(ancestry_similarity(orthography2ipa.get("es"), orthography2ipa.get("ja")), 4)   # 0.0015
+sim = linguatag.ancestry_similarity
+sim("pt-PT", "pt-PT")                                    # 1.0
+sim("pt-PT", "pt-PT-x-porto") > sim("pt-PT", "es-ES")    # True
+sim("pt-PT", "es-ES") > sim("pt-PT", "ru")               # True
+sim("es", "ja")                                          # 0.0
 ```
 
-## `temporal_distance`
+For two languages of one family, the relations come in this order, from the highest value to the lowest:
 
-`temporal_distance(spec_a, spec_b, reference_year=2025)` compares the attestation periods in each spec's `timespan`. It returns 1 minus the Jaccard index of the two intervals. A living language, with no `end_year`, runs to `reference_year`. The function returns `None` when either spec has no `timespan`.
+| Relation | Value |
+| :--- | :--- |
+| The same language | 1.0 |
+| A dialect and its standard, or a language and a near ancestor | the highest values below 1.0 |
+| Two languages of the same branch, such as two Romance languages | lower than a dialect and its standard |
+| Two languages of the same family, in different branches | lower again |
+
+The value of a language and its ancestor falls with each parent step between them. A far ancestor, many steps up the tree, can thus have a lower value than two sister languages.
+
+A pair with no shared ancestor takes the weight of its contact link, such as an adstrate, and 0.0 when it has no link. That weight is outside the order above: a strong contact link can give a higher value than a remote relation in one family.
+
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations in one family is the stable part.
+
+`linguatag.temporal_distance(a, b, reference_year=2025)` compares the attestation periods of the two languages. It returns 1 minus the Jaccard index of the two intervals. A living language runs to `reference_year`. The function returns `None` when either language has no attestation period.
 
 ```python
-from orthography2ipa.distance import temporal_distance
-
-temporal_distance(orthography2ipa.get("la"), orthography2ipa.get("es-ES"))   # 1.0
-round(temporal_distance(es, pt), 4)                                          # 0.2759
+linguatag.temporal_distance("la", "es-ES")                 # 1.0
+round(linguatag.temporal_distance("es-ES", "pt-PT"), 4)    # 0.3527
 ```
 
-## `geographic_distance`
-
-`geographic_distance(spec_a, spec_b, normalize=True)` returns the [great-circle distance](https://en.wikipedia.org/wiki/Great-circle_distance) between the representative points in the two specs' `location` fields (`latitude`, `longitude`, `source`). It returns kilometres when `normalize` is `False`. Otherwise it divides by half the Earth's circumference, the largest distance two points can have.
+`linguatag.geographic_distance(a, b, normalize=True)` returns the [great-circle distance](https://en.wikipedia.org/wiki/Great-circle_distance) between the representative points of the two languages. It returns kilometres when `normalize` is `False`. Otherwise it divides by half the Earth's circumference, the largest distance two points can have.
 
 ```python
-from orthography2ipa.distance import geographic_distance
-
-round(geographic_distance(pt, es, normalize=False), 1)   # 377.8
-round(geographic_distance(pt, es), 4)                    # 0.0189
+round(linguatag.geographic_distance("pt-PT", "es-ES", normalize=False), 1)   # 377.8
+round(linguatag.geographic_distance("pt-PT", "es-ES"), 4)                    # 0.0189
 
 orthography2ipa.get("ca").location
 # Location(latitude=41.453, longitude=1.569, source='glottolog',
@@ -270,7 +295,7 @@ orthography2ipa.get("ca").location
 
 A point is a rough proxy for an area, and the error is not uniform. For a dialect anchored to a region, the point is a fair summary. That is where the metric is useful: on a dialect continuum, the order of the points follows the order of the isoglosses. For a widespread macrolanguage, one point is arbitrary. Spanish spans two hemispheres, and its distance to anything says more about the point [Glottolog](https://glottolog.org) chose than about the language. A clade node's point is a computed centroid of its descendants, which is weaker still. Give this axis a low weight, or none, when you compare macrolanguages.
 
-The function returns `None`, not 0.0, when either spec has no `location`. Two languages of unknown position are not neighbours. A caller must handle `None` and not fold it into an average.
+The function returns `None`, not 0.0, when either language has no location. Two languages of unknown position are not neighbours. A caller must handle `None` and not fold it into an average.
 
 ## `positional_divergence`
 
@@ -290,16 +315,18 @@ A grapheme with overrides in only one spec adds 1.0. For a grapheme with overrid
 `full_distance(spec_a, spec_b, *, w_phonological=0.60, w_ancestry=0.40)` combines the phonological distance with the ancestry similarity:
 
 ```
-full = w_phonological × phonological_distance.combined + w_ancestry × (1 - ancestry_similarity)
+full = w_phonological × phonological_distance.combined + w_ancestry × (1 - linguatag.ancestry_similarity)
 ```
 
 ```python
-from orthography2ipa.distance import full_distance
+from orthography2ipa.distance import full_distance, phonological_distance
 
-round(full_distance(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.3964
+sound = phonological_distance(es, pt).combined
+ancestry = 1.0 - linguatag.ancestry_similarity(es.code, pt.code)
+full_distance(es, pt) == 0.6 * sound + 0.4 * ancestry   # True
 ```
 
-A lower value means a closer pair. The result does not include the orthography. The ancestry term comes from `linguatag.ancestry_similarity` with its default temporal decay, so it is lower than the undecayed `ancestry_similarity` above: 0.4131 against 0.5304 for `es` and `pt`. `weighted_full_distance` and the `"ancestry"` metric of `pairwise_distances` use the same term.
+A lower value means a closer pair. The result does not include the orthography. The ancestry term is `linguatag.ancestry_similarity` of the two codes. `weighted_full_distance` and the `"ancestry"` metric of `pairwise_distances` use the same term.
 
 ## `weighted_full_distance`
 
@@ -315,8 +342,8 @@ weighted_full_distance(spec_a, spec_b, *, w_inventory=0.25, w_grapheme=0.20,
 from orthography2ipa.distance import weighted_full_distance
 
 result = weighted_full_distance(es, pt)
-round(result.combined, 3)   # 0.398
-result.weights              # (0.25, 0.2, 0.15, 0.4, 0.0)
+result.ancestry == linguatag.ancestry_similarity(es.code, pt.code)   # True
+result.weights                                                       # (0.25, 0.2, 0.15, 0.4, 0.0)
 
 only_inventory = weighted_full_distance(es, pt, w_inventory=1.0, w_grapheme=0.0,
                                         w_allophone=0.0, w_ancestry=0.0)

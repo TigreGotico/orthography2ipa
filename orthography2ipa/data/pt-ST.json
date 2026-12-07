@@ -85,6 +85,17 @@
       "url": null,
       "pages": null,
       "notes": "PALOP comparative reference"
+    },
+    {
+      "id": "balduino_vieira_freitas2020",
+      "author": "Balduino, Vieira & Freitas",
+      "year": 2020,
+      "title": "A coda no Português Santomense (PST) e Principense (PP): aspectos gerais e processos de apagamento",
+      "publisher": "Revista da ABRALIN 19(1)",
+      "url": "https://doi.org/10.25189/rabralin.v19i1.1690",
+      "doi": "10.25189/rabralin.v19i1.1690",
+      "pages": "pp. 13, 17-18",
+      "notes": "READ (saved article; printed pages equal PDF pages). A study of 20 spontaneous-speech interviews of Santomean and Principean Portuguese."
     }
   ],
   "wikipedia": [
@@ -154,6 +165,30 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
     {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
@@ -293,7 +328,10 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "São Tomé Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "São Tomé Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. Source check: Balduino, Vieira and Freitas (2020), p. 13, write that the coda sibilant «pode ser produzida como uma fricativa pós-alveolar [ʃ]» or «como uma fricativa alveolar [s]». The page gives both realisations for Santomean Portuguese, so it does not support an alveolar-only coda.",
+      "source_id": "balduino_vieira_freitas2020",
+      "locator": "p. 13",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -302,7 +340,10 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "São Tomé Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "São Tomé Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. Source check: Balduino, Vieira and Freitas (2020), pp. 17-18, write that the variation of the sibilant forms is «restringindo-se à produção de [s] e [ʃ] e de suas contrapartes sonoras [z] e [ʒ]», and that the sentence continues on p. 18 with the voicing of the next onset as the cause. The page gives [z] and [ʒ] both, so it does not support an alveolar-only /z/.",
+      "source_id": "balduino_vieira_freitas2020",
+      "locator": "pp. 17-18",
+      "citation_status": "partial"
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -419,12 +460,6 @@
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -443,12 +478,6 @@
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -461,33 +490,15 @@
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -542,12 +553,6 @@
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
       "phonemes": [],
       "surface": "i",
-      "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {

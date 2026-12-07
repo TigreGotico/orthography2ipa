@@ -753,7 +753,7 @@ class TestPortuguesePT:
         # imediatamente o [-ˈmẽt u], conseguisse obrigar [kõsˈgis ɔbɾiˈgaɾ].
         # The base of -mente is a stress domain of its own: WikiPron pt-PT
         # imediatamente i m ɨ d j a t ɐ m ẽ t ɨ.
-        ("imediatamente o", "imɨdiˌatɐˈmẽt u"),
+        ("imediatamente o", "imɨˌdjatɐˈmẽt u"),
         ("conseguisse obrigar", "kõsɨˈɡis ɔbɾiˈɡaɾ"),
         # A clitic has no lexical stress (Vigário 2003, reported by Paulino
         # 2016: 9), and final-vowel fall applies only at a prosodic word edge

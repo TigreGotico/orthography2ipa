@@ -618,11 +618,11 @@ def test_de_auslautverhaertung_v():
     de-DE notes: "obstruents devoiced word-finally (b→p, d→t, g→k, v→f)."
     Mangold (2005).
 
-    Minimal pair: brav (final ⟨v⟩ → [f]) vs viel, where the same letter is an
-    onset and stays [v].
+    Minimal pair: brav (final ⟨v⟩ → [f]) vs Vase, where the same letter is a
+    loan onset and stays [v] (Regelwerk 2018 § 30).
     """
     assert _t("de-DE", "brav").endswith("f")
-    assert _t("de-DE", "viel").startswith("v")
+    assert _t("de-DE", "Vase").startswith("v")
 
 
 def test_de_sp_st_word_initial_hushing():

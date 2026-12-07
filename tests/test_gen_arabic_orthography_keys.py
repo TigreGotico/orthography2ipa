@@ -51,7 +51,7 @@ def _load(path):
 class TestIdempotent:
     def test_a_plain_run_changes_no_spec(self, data_copy, capsys):
         """The headline promise: run it on a clean tree, get an empty diff."""
-        gen.main()
+        gen.main(["--write"])
         capsys.readouterr()
 
         drifted = []
@@ -70,9 +70,9 @@ class TestIdempotent:
         )
 
     def test_two_runs_agree(self, data_copy, capsys):
-        gen.main()
+        gen.main(["--write"])
         first = {c: _load(data_copy / f"{c}.json") for c in gen.LECTS}
-        gen.main()
+        gen.main(["--write"])
         capsys.readouterr()
         second = {c: _load(data_copy / f"{c}.json") for c in gen.LECTS}
         assert first == second
@@ -107,7 +107,7 @@ class TestOwnedRulesMergeNotReplace:
 
     def test_arb_keeps_its_emphasis_spread_rules(self, data_copy, capsys):
         """The exact rules the old code deleted."""
-        gen.main()
+        gen.main(["--write"])
         capsys.readouterr()
         ids = [r.get("id")
                for r in _load(data_copy / "arb.json")["allophone_rules"]]
@@ -146,11 +146,12 @@ class TestLectWithNoGraphemesBase:
         haraka = {k for k in arb
                   if any(unicodedata.category(c) == "Mn" for c in k)}
         missing = haraka - produced
-        assert len(haraka) == 182 and len(missing) == 16, (
+        assert len(haraka) == 184 and len(missing) == 18, (
             len(haraka), sorted(missing))
         # the primitive vowel-sign layer: bare marks and the matres digraphs
         assert missing == {"َ", "ُ", "ِ", "ً", "ٌ", "ٍ", "ّ", "ْ",
-                           "ُو", "ِي", "َا", "َى", "َو", "َي", "ْو", "ْي"}
+                           "ُو", "ِي", "َا", "َى", "َو", "َي", "ْو", "ْي",
+                           "أْ", "إْ"}
 
     def test_sun_keys_use_the_lects_own_letter_values(self):
         """A lect that reads ض as [dˤ] must not get Classical [ɮˤ]."""

@@ -266,7 +266,8 @@
         "ʁ",
         "w"
       ],
-      "notes": "A spec's ⟨e⟩ before ⟨x⟩ and a consonant takes the same diphthong as that spec's ⟨ei⟩. In pt-PT ⟨ei⟩ is [ej] (deixar [dejˈʃaɾ], peixe [ˈpejʃɨ]). So ⟨ex⟩ before a consonant is [ejʃ]: texto [ˈtejʃtu], sexta [ˈsejʃtɐ], explicar [ejʃpliˈkaɾ], extra [ˈejʃtɾɐ]. The ⟨ei⟩ value follows the standing ruling. [ɐj] is the Lisbon value and [ej] is the standard pt-PT value. A dictionary reading such as Infopédia's does not settle the pt-PT norm, because it carries the Lisbon assumption. Infopédia (Porto Editora) writes [ɐj] for ⟨ei⟩ and for ⟨ex⟩ before a consonant alike: texto [ˈtɐjʃtu], explicar [ɐjʃpliˈkar]. It carries the glide in 542 of its 549 headwords with ⟨ex⟩ before a consonant, so it supports the glide and not its vowel. pt-PT-x-lisbon restates the rule with [ɐj], as it does for ⟨ei⟩. The rule needs a pronounced consonant after ⟨x⟩. ⟨x⟩ before a vowel (exame, exato), word-final ⟨x⟩ (duplex), ⟨exh⟩ and ⟨exy⟩ (exhalar, sexy) keep their reading. ⟨êx⟩ (têxtil) and the hyphenated prefix ex- (ex-marido) are not matched. The rule rewrites the [e ɛ ɨ] candidates of the ⟨e⟩ slot and leaves the reduced [i] candidate. It cannot see which candidate the ⟨x⟩ slot takes, so the [ks] alternatives of ⟨x⟩ carry the glide too. These specs disable the rule. Porto and Braga keep a diphthongised stressed ⟨e⟩, and no source on their unstressed initial ⟨ex⟩ was read. Algarve, Alentejo and São Miguel have a monophthong ⟨ei⟩. Barrancos has its own vowel system. The African and Asian varieties, the creoles and the Açores, Aveiro, Beira, Madeira and Terceira dialects have no source read. Alfena, Minho, Trás-os-Montes, Viana and Coimbra inherit the rule because their notes keep ⟨ei⟩ at [ej]."
+      "notes": "A spec's ⟨e⟩ before ⟨x⟩ and a consonant takes the same diphthong as that spec's ⟨ei⟩. In pt-PT ⟨ei⟩ is [ej] (deixar [dejˈʃaɾ], peixe [ˈpejʃɨ]). So ⟨ex⟩ before a consonant is [ejʃ]: texto [ˈtejʃtu], sexta [ˈsejʃtɐ], explicar [ejʃpliˈkaɾ], extra [ˈejʃtɾɐ]. The ⟨ei⟩ value follows the standing ruling. [ɐj] is the Lisbon value and [ej] is the standard pt-PT value. A dictionary reading such as Infopédia's does not settle the pt-PT norm, because it carries the Lisbon assumption. Infopédia (Porto Editora) writes [ɐj] for ⟨ei⟩ and for ⟨ex⟩ before a consonant alike: texto [ˈtɐjʃtu], explicar [ɐjʃpliˈkar]. It carries the glide in 542 of its 549 headwords with ⟨ex⟩ before a consonant, so it supports the glide and not its vowel. pt-PT-x-lisbon restates the rule with [ɐj], as it does for ⟨ei⟩. No source prints [ejʃ]. Vázquez Diéguez (2015: 250) writes exc- [(ɨ)ʃs - ɐjʃs] and exp- [(ɨ)ʃp - ɐjʃp], and p. 242 writes exterior [ɐj] / [ɨ] / —. Teyssier (1989: 28, quoted on Vázquez p. 244) writes a variant [äjʃ+cons.] of a more emphatic register. Both sources give [ɐjʃ] as the variant. The rule is an inference from the ⟨ei⟩ value of the spec, by the standing ruling. The rule needs a pronounced consonant after ⟨x⟩. ⟨x⟩ before a vowel (exame, exato), word-final ⟨x⟩ (duplex), ⟨exh⟩ and ⟨exy⟩ (exhalar, sexy) keep their reading. ⟨êx⟩ (têxtil) and the hyphenated prefix ex- (ex-marido) are not matched. The rule rewrites the [e ɛ ɨ] candidates of the ⟨e⟩ slot and leaves the reduced [i] candidate. It cannot see which candidate the ⟨x⟩ slot takes, so the [ks] alternatives of ⟨x⟩ carry the glide too. These specs disable the rule. Porto and Braga keep a diphthongised stressed ⟨e⟩, and no source on their unstressed initial ⟨ex⟩ was read. Algarve, Alentejo and São Miguel have a monophthong ⟨ei⟩. Barrancos has its own vowel system. The African and Asian varieties, the creoles and the Açores, Aveiro, Beira, Madeira and Terceira dialects have no source read. Alfena, Minho, Trás-os-Montes, Viana and Coimbra inherit the rule because their notes keep ⟨ei⟩ at [ej].",
+      "citation_status": "inferred"
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
@@ -283,7 +284,10 @@
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
-      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzɐmɨ], existir [eziʃˈtiɾ], êxito [ˈezitu], exótico [eˈzɔtiku], exausto [eˈzawʃtu]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety, European Portuguese) writes this consonant as [z] in exame [i.zˈɐ.mɨ], exato [i.zˈa.tu], existir [i.ziʃ.tˈiɾ], exausto [i.zˈawʃ.tu], exótico [i.zˈɔ.ti.ku], êxito [ˈe.zi.tu] and exemplo [i.zˈẽ.plu]. The Portal writes the initial vowel [i], and the spec writes [e] (Lisbon [ɐ]); no opened source gives a rule for that vowel, so it is not changed here. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows. ⟨ex⟩ before a consonant (texto, extra, explicar) is not matched; PT_EX_CONSONANT_GLIDE reads it [ejʃ]. ⟨exh⟩ and ⟨hex⟩ are not matched. The ⟨ex⟩ prefix inside a word (inexato, coexistir, ex-presidente) and the [ks] of sexo need a morphological rule that this rule does not cover; the Portal gives inexato [i.ni.zˈa.tu], coexistir [kwi.ziʃ.tˈiɾ] and sexo [sˈɛk.su]. The same value is written for pt-BR by PT_INITIAL_EX_VOICED in pt-BR.json, with its own sources. pt-AO, pt-MZ and pt-TL enable the rule with their own sources. The creoles and the other varieties outside Europe disable it, because no source for them was read. Source: Infopédia exame [iˈzɐm(ə)] (Wayback 20240910232631), existir [iziʃˈtir] (Wayback 20260623161914); saved in Papers/Languages/Portuguese/Orthography and Dictionaries."
+      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzɐmɨ], existir [eziʃˈtiɾ], êxito [ˈezitu], exótico [eˈzɔtiku], exausto [eˈzawʃtu]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety, European Portuguese) writes this consonant as [z] in exame [i.zˈɐ.mɨ], exato [i.zˈa.tu], existir [i.ziʃ.tˈiɾ], exausto [i.zˈawʃ.tu], exótico [i.zˈɔ.ti.ku], êxito [ˈe.zi.tu] and exemplo [i.zˈẽ.plu]. The Portal writes the initial vowel [i], and the spec writes [e] (Lisbon [ɐ]); no opened source gives a rule for that vowel, so it is not changed here. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows. ⟨ex⟩ before a consonant (texto, extra, explicar) is not matched; PT_EX_CONSONANT_GLIDE reads it [ejʃ]. ⟨exh⟩ and ⟨hex⟩ are not matched. The ⟨ex⟩ prefix inside a word (inexato, coexistir, ex-presidente) and the [ks] of sexo need a morphological rule that this rule does not cover; the Portal gives inexato [i.ni.zˈa.tu], coexistir [kwi.ziʃ.tˈiɾ] and sexo [sˈɛk.su]. The same value is written for pt-BR by PT_INITIAL_EX_VOICED in pt-BR.json, with its own sources. pt-AO, pt-MZ and pt-TL enable the rule with their own sources. The creoles and the other varieties outside Europe disable it, because no source for them was read. Source: Infopédia exame [iˈzɐm(ə)] (Wayback 20240910232631), existir [iziʃˈtir] (Wayback 20260623161914); saved in Papers/Languages/Portuguese/Orthography and Dictionaries. Source check: the Portal writes the [z] in «i.zˈɐ.mɨ» (exame), «i.zˈa.tu» (exato), «i.ziʃ.tˈiɾ» (existir), «i.zˈawʃ.tu» (exausto), «ˈe.zi.tu» (êxito) and «i.zˈɔ.ti.ku» (exótico). It writes the initial vowel [i] in five of the six words. This rule gives the consonant only. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries exame, exato, existir, exausto, êxito, exótico"
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -381,7 +385,8 @@
         "ɛ",
         "ɨ"
       ],
-      "notes": "Palatal offglide of word-final ⟨-ens⟩, the plural of the ⟨-em⟩ diphthong (see PT_FINAL_ENS_NUCLEUS and PT_FINAL_EM_GLIDE): the coda ⟨n⟩ before a word-final ⟨s⟩ after a mid front vowel is [̃j̃] (homens [ˈɔmɐ̃j̃ʃ]). Gated on the original nucleus, read before PT_FINAL_ENS_NUCLEUS rewrites it, so ⟨-ins -ons -uns⟩ keep a plain nasal monophthong (jardins, bombons, atuns)."
+      "notes": "Palatal offglide of word-final ⟨-ens⟩, the plural of the ⟨-em⟩ diphthong (see PT_FINAL_ENS_NUCLEUS and PT_FINAL_EM_GLIDE): the coda ⟨n⟩ before a word-final ⟨s⟩ after a mid front vowel is [̃j̃] (homens [ˈɔmɐ̃j̃ʃ]). Gated on the original nucleus, read before PT_FINAL_ENS_NUCLEUS rewrites it, so ⟨-ins -ons -uns⟩ keep a plain nasal monophthong (jardins, bombons, atuns). Source check: the Portal writes the singular homem «ˈɔ.mɐ̃j», a nasal diphthong with a palatal offglide. Cruz-Ferreira (1999: 128) lists the nasal diphthong ẽi in cem. The Portal has no entry for homens (0 results), so no saved source gives the plural -ens. UNSOURCED: the saved pages show the singular -em only.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_FINAL_EN_NUCLEUS",
@@ -401,7 +406,10 @@
         "n"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "Word-final ⟨-en⟩ of a learned Greek or Latin noun is not the ⟨-em⟩ nasal diphthong. European Portuguese keeps the open-mid vowel [ɛ] and a final consonant [n]: hífen [ˈifɛn], pólen [ˈpɔlɛn], líquen [ˈlikɛn], abdómen [ɐbˈdɔmɛn], sémen [ˈsɛmɛn], gérmen [ˈʒɛɾmɛn]. Sources: Infopédia, Dicionário da Língua Portuguesa (Porto Editora; web.archive.org snapshots of infopedia.pt/dicionarios/lingua-portuguesa/<word>) writes 'hí.fen ˈifɛn', 'pó.len ˈpɔlɛn', 'lí.quen ˈlikɛn', 'ab.dó.men ɐˈbdɔmɛn', 'sémen sé.men ˈsɛmɛn', 'gér.men ˈʒɛrmɛn'; English Wikipedia 'Portuguese phonology' (Phonotactics, citing Mateus & d'Andrade 2000: 22, not opened): 'syllable-final /n/ may be present in rare learned words, such as abdómen ([abˈdɔmɛn] 'abdomen')'. Ciberdúvidas answer 16719 reads the ⟨en⟩ of pólen as a nasal diphthong [ẽĩ]; the dictionary and the phonology text above agree with each other and win. This rule sets the vowel and PT_FINAL_EN_CODA sets the [n]. Before the ⟨-em⟩ nucleus rule was restricted to ⟨m⟩, it matched ⟨-en⟩ too and gave [ˈifɐ̃]. The northern lects inherit this value: no source for ⟨-en⟩ in a northern accent was read, and a learned word follows its spelling. The plural ⟨-enes⟩ (hífenes) is not word-final ⟨n⟩ and is untouched. African, Asian and creole varieties disable this rule."
+      "notes": "Word-final ⟨-en⟩ of a learned Greek or Latin noun is not the ⟨-em⟩ nasal diphthong. European Portuguese keeps the open-mid vowel [ɛ] and a final consonant [n]: hífen [ˈifɛn], pólen [ˈpɔlɛn], líquen [ˈlikɛn], abdómen [ɐbˈdɔmɛn], sémen [ˈsɛmɛn], gérmen [ˈʒɛɾmɛn]. Sources: Infopédia, Dicionário da Língua Portuguesa (Porto Editora; web.archive.org snapshots of infopedia.pt/dicionarios/lingua-portuguesa/<word>) writes 'hí.fen ˈifɛn', 'pó.len ˈpɔlɛn', 'lí.quen ˈlikɛn', 'ab.dó.men ɐˈbdɔmɛn', 'sémen sé.men ˈsɛmɛn', 'gér.men ˈʒɛrmɛn'; English Wikipedia 'Portuguese phonology' (Phonotactics, citing Mateus & d'Andrade 2000: 22, not opened): 'syllable-final /n/ may be present in rare learned words, such as abdómen ([abˈdɔmɛn] 'abdomen')'. Ciberdúvidas answer 16719 reads the ⟨en⟩ of pólen as a nasal diphthong [ẽĩ]; the dictionary and the phonology text above agree with each other and win. This rule sets the vowel and PT_FINAL_EN_CODA sets the [n]. Before the ⟨-em⟩ nucleus rule was restricted to ⟨m⟩, it matched ⟨-en⟩ too and gave [ˈifɐ̃]. The northern lects inherit this value: no source for ⟨-en⟩ in a northern accent was read, and a learned word follows its spelling. The plural ⟨-enes⟩ (hífenes) is not word-final ⟨n⟩ and is untouched. African, Asian and creole varieties disable this rule. Source check: Vigário (2003: 71, ex. 82) lists pólen among the vowels in word-final syllables closed by a sonorant, where vowel reduction does not apply, with the open vowel. Shih (2024: 55, ex. 3b) writes «[ˈpɔ.lɛn]». The vowel [ɛ] is therefore stated. The final [n] conflicts with the Portal, which writes pólen «pˈɔ.lẽ» and abdómen «ɐb.dˈɔ.mɛ̃» with a nasal vowel.",
+      "source_id": "vigario2003",
+      "locator": "§3, ex. (82), p. 71; Shih 2024: 55, ex. (3b)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_FINAL_EN_CODA",
@@ -418,7 +426,10 @@
         "ɛ",
         "ɨ"
       ],
-      "notes": "The word-final ⟨n⟩ of a learned ⟨-en⟩ noun is the consonant [n], not the nasalisation tilde that the word-final ⟨m⟩ and ⟨n⟩ map gives (hífen [ˈifɛn]; see PT_FINAL_EN_NUCLEUS for the sources). Gated on a preceding front vowel so ⟨-an -on -un -in⟩ keep their own value. Source: Infopédia hífen [ˈifɛn], plural hífenes (Wayback 20241009004331), abdómen [ɐˈbdɔmɛn], plural abdómenes (Wayback 20250319143327); saved in Papers/Languages/Portuguese/Orthography and Dictionaries."
+      "notes": "The word-final ⟨n⟩ of a learned ⟨-en⟩ noun is the consonant [n], not the nasalisation tilde that the word-final ⟨m⟩ and ⟨n⟩ map gives: hífen [ˈifɛn], abdómen [ɐbˈdɔmɛn], pólen [ˈpɔlɛn]. The rule needs a preceding front vowel, so ⟨-an -on -un -in⟩ keep their own value. Vigário (2003: 132, n. 104, ex. i) says that in a few words the nasal segment surfaces as a consonant and not as a glide, and lists abdómen, dólmen, cólon, cláxon, íman and slogan; the note calls it an exceptional nasal consonant that is fully specified underlyingly. Vigário does not name the quality of the consonant, and the spelling gives [n]. Shih (2024: 55, ex. 3b) writes pólen «[ˈpɔ.lɛn]» with a final [n], among the word-final sonorants that block vowel reduction. hífen and pólen are not in the list of Vigário, and Shih prints pólen. The Portal conflicts: it writes pólen «pˈɔ.lẽ» and abdómen «ɐb.dˈɔ.mɛ̃» with a nasal vowel and no [n]. Infopédia (web-archive copies, hífen and abdómen) also writes [n]; this is a secondary remark and not the basis of the rule. See PT_FINAL_EN_NUCLEUS for the vowel.",
+      "source_id": "vigario2003",
+      "locator": "n. 104, p. 132, ex. (i); Shih 2024: 55, ex. (3b)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_NASAL_A_RAISE",
@@ -523,7 +534,10 @@
         "õ",
         "ũ"
       ],
-      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. A post-tonic ⟨e⟩ before a vowel (cítreo [ˈsitɾɨu], área [ˈaɾɨɐ]) has no source for the glide and keeps [ɨ]; the stress gate excludes it."
+      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. A post-tonic ⟨e⟩ before a vowel (cítreo [ˈsitɾɨu], área [ˈaɾɨɐ]) has no source for the glide and keeps [ɨ]; the stress gate excludes it. Source check: Cruz-Ferreira (1999: 128): «In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity». Mateus and d'Andrade (1998, §1.3) state the glide for unstressed /i/ and /u/ before a vowel (real, realeza). Both sources state it for the high vowels, as an optional or casual-speech loss of syllabicity. Neither states it for ⟨e⟩.",
+      "source_id": "cruzferreira1999",
+      "locator": "p. 128; Mateus & d'Andrade 1998, §1.3, after ex. (9)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_PRETONIC_E_GLIDE_NASAL",
@@ -543,6 +557,65 @@
       "notes": "The nasal half of PT_PRETONIC_E_GLIDE: a pretonic ⟨e⟩ before a nasal ⟨en em⟩ is [j] (reencaixar [ʁjẽkajˈʃaɾ]). At this stage the next vowel is still the reduced [ɨ] that PT_NASAL_E_UNRED raises to [ẽ], so the rule reads the coda nasal after it. Source: Mateus & d'Andrade 1998 §1.3, after ex. (8) and (9): the glide occurs 'before either a nasal vowel or a nasal diphthong' (leão)."
     },
     {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "followed_by_phoneme": ["a", "ɛ", "e", "ɔ", "o", "ɐ̃", "ẽ", "õ", "ũ"],
+      "notes": "A pretonic ⟨i⟩ after a consonant and directly before a stressed vowel or a nasal vowel is the glide [j]: viagem [ˈvjaʒɐ̃j̃], piora [ˈpjɔɾɐ], ambiente [ɐ̃ˈbjẽtɨ], belchior [bɛɫˈʃjɔɾ]. Mateus & d'Andrade 1998, §1.3: '/i/ and /u/ when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel (with some phonetic restrictions).' The four PT_PRETONIC_I_GLIDE rules change 3,663 words of the Infopédia pt-PT set, and Infopédia has at least as many [j] as the output in 3,545 of them (97%). The rule does not apply after ⟨r l⟩ that follow a consonant: Infopédia keeps [i] in criar [kɾiˈaɾ], cliente [kliˈẽtɨ], triunfo [tɾiˈũfu]; PT_PRETONIC_I_GLIDE_LIQUID covers ⟨r l⟩ after a vowel. Before the reduced [ɐ ɨ] and before [u] from ⟨o⟩ the rule does not apply: bio- keeps [i] in most Infopédia rows (biocenose [biɔsɨˈnɔzɨ]). The glide is variable. Mateus & d'Andrade 1998, §1.3 also say that 'the [ +high] segment preceding a [ -high] vowel, either stressed or unstressed, is perceived by Portuguese speakers as syllabic, that is, a vowel and not a glide', and the colloquial glide is the variation of that. Ciberdúvidas (10752) gives 'miar' as a monosyllable [mjaɾ] with a rising diphthong or a disyllable [mi aɾ] with hiatus, and ties this to speech rate. Ciberdúvidas 26307 says that 'os ditongos crescentes não são estáveis e podem dissociar-se em fala lenta', so the rising diphthong can split into a hiatus in slow speech. The spec prints the glide: it is the dictionary form (Infopédia) and the reading of normal speech. The ⟨i⟩ is a nucleus at the base level. The examples of the sources are miar and criança; the words after ⟨gu qu⟩ (guiar [ˈɡjaɾ], quiabo [ˈkjabu], quieto [ˈkjɛtu]) follow by analogy and by the Infopédia rows (infopedia-pt-ipa at e8f7acad).",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.3"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["ɾ", "l"],
+      "preceded_by_2": "vowel",
+      "followed_by_phoneme": ["a", "ɛ", "e", "ɔ", "o", "ɐ̃", "ẽ", "õ", "ũ"],
+      "notes": "PT_PRETONIC_I_GLIDE after ⟨r l⟩ that follow a vowel: historial [iʃtuˈɾjaɫ], historiar [iʃtuˈɾjaɾ]. A ⟨r l⟩ after a consonant (criar, cliente) keeps [i]; see PT_PRETONIC_I_GLIDE.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 184 (historial), 185 (historiar) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "m", "n", "ɲ", "ʎ", "ʁ"],
+      "followed_by_phoneme": ["u"],
+      "followed_by_grapheme": ["u", "ú"],
+      "notes": "PT_PRETONIC_I_GLIDE before a stressed ⟨u ú⟩: miúdo [ˈmjudu], viúva [ˈvjuvɐ], amiúde [ɐˈmjudɨ] (Infopédia pt-PT). The grapheme gate keeps out the [u] of a reduced ⟨o⟩ (biologia). Of the unhyphenated Infopédia headwords with an oral ⟨iú⟩, not after ⟨r l⟩ that follow a consonant, all have [j] but 6 (infopedia-pt-ipa rows); the 6 with [i] are the prefix compound multiúso, the Tupi loans curiúva, passariúva and mandupitiú, and fiúza, multiúsos.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 581 (amiúde), 36853 (miúdo), 62141 (viúva) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": ["i"],
+      "surface": "j",
+      "grapheme": ["i"],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": ["ɾ", "l"],
+      "preceded_by_2": "vowel",
+      "followed_by_phoneme": ["u"],
+      "followed_by_grapheme": ["u", "ú"],
+      "notes": "PT_PRETONIC_I_GLIDE_U after ⟨r l⟩ that follow a vowel.",
+      "source_id": "infopedia_pt_ipa",
+      "locator": "rows 17103 (bacteriúria), 70184 (poliúrico), 76926 (historiúncula), 78924 (oriundo), 98119 (sucuriúba) at TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+      "citation_status": "inferred"
+    },
+    {
       "id": "PT_INITIAL_ES_RAISE",
       "phonemes": [
         "e"
@@ -560,7 +633,10 @@
       "followed_by_grapheme": [
         "s"
       ],
-      "notes": "A word-initial unstressed ⟨e⟩ before a coda sibilant is [i]: estar [iʃˈtaɾ], escola [iʃˈkɔlɐ], esmola [iʒˈmɔlɐ]. Vázquez Diéguez (2015, Anuario de Estudios Filológicos 38) gives 'estar [i] / —' for Europe on p. 242 and 'esc- [(i)ʃk]', 'est- [(i)ʃt]' on p. 250. His p. 265 adds 'Na sequência <es- + consoante> pode desaparecer'. Teyssier (1989: 28, quoted on his p. 244) writes 'o [i] quase não se ouve, p. ex. estar pron. [(i)ʃ'tar]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26) say 'they are deleted when the coda is an /S/ (see esperado)'. Cruz-Ferreira (1999: 130) writes todo o esplendor as ['todu ʃplẽ'dor], which is a narrow transcription of connected speech. This rule writes the vowel and does not model the optional drop. The statement is for Europe as a whole. Vázquez names Lisboa-Coimbra as the standard, and no source read covers another European variety on its own, so the pt-PT-x-* specs inherit the rule. Each spec keeps its own coda sibilant. Double ⟨ss⟩, a stressed ⟨e⟩ and initial ⟨ex⟩ stay outside this rule."
+      "notes": "A word-initial unstressed ⟨e⟩ before a coda sibilant is [i]: estar [iʃˈtaɾ], escola [iʃˈkɔlɐ], esmola [iʒˈmɔlɐ]. Vázquez Diéguez (2015, Anuario de Estudios Filológicos 38) disagrees: his table on p. 242 prints 'estar [ɨ] / —' for European Portuguese, with no second form, and p. 250 prints 'esc- [(ɨ)ʃk]', 'est- [(ɨ)ʃt]'. The spec follows Teyssier and Vigário, which agree with each other and with the Portal. Vigário (2003: 93, ex. 135) writes errar [i]/*[ɨ] and says that initial front vowels never surface as [ɨ]. Vázquez Diéguez (2015: 265) adds 'Na sequência <es- + consoante> pode desaparecer'. Teyssier (1989: 28, quoted in Vázquez Diéguez 2015: 244) writes 'o [i] quase não se ouve, p. ex. estar pron. [(i)ʃ'tar]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26) say 'they are deleted when the coda is an /S/ (see esperado)'. Cruz-Ferreira (1999: 130) writes todo o esplendor as ['todu ʃplẽ'dor], which is a narrow transcription of connected speech. This rule writes the vowel and does not model the optional drop. The statement is for Europe as a whole. Vázquez names Lisboa-Coimbra as the standard, and no source read covers another European variety on its own, so the pt-PT-x-* specs inherit the rule. Each spec keeps its own coda sibilant. Double ⟨ss⟩, a stressed ⟨e⟩ and initial ⟨ex⟩ stay outside this rule. Source check: the Portal writes «iʃ.tˈaɾ» (estar) and «iʃ.kˈɔ.lɐ» (escola). Teyssier (1989: 28, quoted by Vázquez Diéguez 2015: 244) says the [i] is hardly heard, and Mateus and d'Andrade (1998, §1.6) say it is deleted before /S/. This rule writes the vowel. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries estar, escola; Teyssier 1989: 28, quoted in Vázquez Diéguez 2015: 244; Vigário 2003: 93, ex. (135); Vázquez Diéguez 2015: 242 (disagrees)"
     },
     {
       "id": "PT_CODA_L_DARK",
@@ -694,7 +770,10 @@
         "freezer",
         "sequer"
       ],
-      "notes": "Words in ⟨-er⟩ whose stressed final vowel is open-mid [ɛ] in European Portuguese, listed before PT_ER_CLOSE so they keep the open value. The list holds 41 words. Checked live in Infopédia (web.archive.org snapshot of the entry, IPA beside the syllable division): 'mu.lher muˈʎɛr', 'ta.lher tɐˈʎɛr', 'co.lher kuˈʎɛr' (the noun; the verb colher is 'kuˈʎer', so the homograph stays open), 'qual.quer kwaɫˈkɛr' with the plural 'quaisquer', 'quer ˈkɛr', 'mister miʃˈtɛr', 'a.lu.guer ɐluˈɡɛr', 'chanceler ʃɐ̃səˈlɛr', 'chofer ʃoˈfɛr', 'malmequer maɫməˈkɛr', 'mester məʃˈtɛr', 'cateter kɐtəˈtɛr', 'ureter urəˈtɛr', 'rater ʀaˈtɛr', 'nuer ˈnwɛr'. Priberam marks talher '|lhér|', mister '|tér|' and the noun colher '|é|' (the verb colher '|ê|'). Scraped Infopédia entry (dataset infopedia_pt_ipa, the Infopédia dictionary text; entry not opened live), reading with the stress on the final syllable and open [ɛr]: alquiler 'aɫkiˈlɛr', rocker 'ʀɔˈkɛr', belveder 'bɛɫvəˈdɛr', alcacer 'aɫkɐˈsɛr', alquicer 'aɫkiˈsɛr', alvener 'aɫvəˈnɛr', camber 'kɐ̃ˈbɛr', esmoler '(i)ʒmuˈlɛr', alter 'aɫˈtɛr', clister 'kliʃˈtɛr', ecler 'eˈklɛr', escaler '(i)ʃkɐˈlɛr', sumilher 'sumiˈʎɛr', lucifer 'lusiˈfɛr', coworker 'kowɐrˈkɛr', khmer 'ˈkmɛr', eruer 'ɛˈrwɛr', paguer 'pɐˈɡɛr', mindjer 'mĩˈdʒɛr', uxiquer 'uʃiˈkɛr', salter 'saɫˈtɛr', xavier 'ʃɐvjˈɛr', freezer 'friˈzɛr'. 'sequer' has no Infopédia row: WikiPron pt-PT gives sɨkɛɾ and pt.wiktionary gives [sɨˈkɛɾ], the open vowel of quer. 'requer' is the third person of 'querer' and takes the stem value of 'quer'; its own entry was not opened. The same lexicon holds 601 words with final stress and close [er] (the infinitives). Not listed: compounds whose last element is listed or whose own reading the engine already gives open (ex-mulher, bem-me-quer), 'fecho-ecler' and 'escamónea-de-mompilher' (compounds), and 'africâner' (the engine stresses another syllable). African, Asian and creole varieties disable this rule."
+      "notes": "Words in ⟨-er⟩ whose stressed final vowel is open-mid [ɛ] in European Portuguese, listed before PT_ER_CLOSE so they keep the open value. The list holds 41 words. Checked live in Infopédia (web.archive.org snapshot of the entry, IPA beside the syllable division): 'mu.lher muˈʎɛr', 'ta.lher tɐˈʎɛr', 'co.lher kuˈʎɛr' (the noun; the verb colher is 'kuˈʎer', so the homograph stays open), 'qual.quer kwaɫˈkɛr' with the plural 'quaisquer', 'quer ˈkɛr', 'mister miʃˈtɛr', 'a.lu.guer ɐluˈɡɛr', 'chanceler ʃɐ̃səˈlɛr', 'chofer ʃoˈfɛr', 'malmequer maɫməˈkɛr', 'mester məʃˈtɛr', 'cateter kɐtəˈtɛr', 'ureter urəˈtɛr', 'rater ʀaˈtɛr', 'nuer ˈnwɛr'. Priberam marks talher '|lhér|', mister '|tér|' and the noun colher '|é|' (the verb colher '|ê|'). Scraped Infopédia entry (dataset infopedia_pt_ipa, the Infopédia dictionary text; entry not opened live), reading with the stress on the final syllable and open [ɛr]: alquiler 'aɫkiˈlɛr', rocker 'ʀɔˈkɛr', belveder 'bɛɫvəˈdɛr', alcacer 'aɫkɐˈsɛr', alquicer 'aɫkiˈsɛr', alvener 'aɫvəˈnɛr', camber 'kɐ̃ˈbɛr', esmoler '(i)ʒmuˈlɛr', alter 'aɫˈtɛr', clister 'kliʃˈtɛr', ecler 'eˈklɛr', escaler '(i)ʃkɐˈlɛr', sumilher 'sumiˈʎɛr', lucifer 'lusiˈfɛr', coworker 'kowɐrˈkɛr', khmer 'ˈkmɛr', eruer 'ɛˈrwɛr', paguer 'pɐˈɡɛr', mindjer 'mĩˈdʒɛr', uxiquer 'uʃiˈkɛr', salter 'saɫˈtɛr', xavier 'ʃɐvjˈɛr', freezer 'friˈzɛr'. 'sequer' has no Infopédia row: WikiPron pt-PT gives sɨkɛɾ and pt.wiktionary gives [sɨˈkɛɾ], the open vowel of quer. 'requer' is the third person of 'querer' and takes the stem value of 'quer'; its own entry was not opened. The same lexicon holds 601 words with final stress and close [er] (the infinitives). Not listed: compounds whose last element is listed or whose own reading the engine already gives open (ex-mulher, bem-me-quer), 'fecho-ecler' and 'escamónea-de-mompilher' (compounds), and 'africâner' (the engine stresses another syllable). African, Asian and creole varieties disable this rule. Source check: the Portal writes the open vowel in nine listed words: «mu.ʎˈɛɾ» (mulher), «tɐ.ʎˈɛɾ» (talher), «ku.ʎˈɛɾ» (colher, noun), «kwaɫ.kˈɛɾ» (qualquer), «kˈɛɾ» (quer), «ɐ.lu.gˈɛɾ» (aluguer), «ʃɐ̃.sɨ.lˈɛɾ» (chanceler), «ʃu.fˈɛɾ» (chofer) and «kɐ.tɨ.tˈɛɾ» (cateter). Vigário (2003: 71, ex. 82) lists líder among the vowels in word-final syllables closed by a sonorant with the open vowel, and Shih (2024: 55, ex. 3b) writes «[ˈli.dɛɾ]». The Portal writes the verb colher with the close vowel «ku.ʎˈeɾ». The other listed words have no saved reading.",
+      "source_id": "portal_fonetica",
+      "locator": "entries mulher, talher, colher, qualquer, quer, aluguer, chanceler, chofer, cateter; Vigário 2003, ex. (82), p. 71; Shih 2024, ex. (3b), p. 55",
+      "citation_status": "partial"
     },
     {
       "id": "PT_ER_CLOSE",
@@ -711,7 +790,10 @@
         "r"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The stressed ⟨e⟩ of a word-final ⟨-er⟩ is close-mid [e] in European Portuguese: this is the infinitive of the second conjugation (comer [kuˈmeɾ], beber, ter, ver, ler, crer, fazer, haver, entender [ẽtẽˈdeɾ]) and the nouns made from it (o poder, o dever). Sources: Infopédia writes 'co.mer kuˈmer', 'ter ˈter', 'ver ˈver', 'ler ˈler', 'crer ˈkrer', 'en.ten.der ẽtẽˈder', 'que.rer kəˈrer'; Priberam (dicionario.priberam.org) marks comer, ter, ver, ler, crer, querer with '|ê|', fazer with '|zê|', haver with '|vê|'. The same Infopédia text, read as the scraped lexicon (102,685 entries), has 601 words with final stress that end in close [er] and 43 that end in open [ɛr]; the 43 are lexical and are the words of PT_LEX_OPEN_ER. The pre-lexical vowel for an unmarked stressed ⟨e⟩ is open [ɛ] (open or close is not predictable from spelling), so without this rule every infinitive came out open: comer [kuˈmɛɾ]. Gated on the ⟨r⟩ that ends the word, so ⟨-em⟩ verbs (tem, vem) and stressed ⟨-ém⟩ words (porém, ninguém) never match. The northern lects with tonic-vowel diphthongisation redeclare this rule with surface [je]. African, Asian and creole varieties disable it."
+      "notes": "The stressed ⟨e⟩ of a word-final ⟨-er⟩ is close-mid [e] in European Portuguese: this is the infinitive of the second conjugation (comer [kuˈmeɾ], beber, ter, ver, ler, crer, fazer, haver, entender [ẽtẽˈdeɾ]) and the nouns made from it (o poder, o dever). Sources: Infopédia writes 'co.mer kuˈmer', 'ter ˈter', 'ver ˈver', 'ler ˈler', 'crer ˈkrer', 'en.ten.der ẽtẽˈder', 'que.rer kəˈrer'; Priberam (dicionario.priberam.org) marks comer, ter, ver, ler, crer, querer with '|ê|', fazer with '|zê|', haver with '|vê|'. The same Infopédia text, read as the scraped lexicon (102,685 entries), has 601 words with final stress that end in close [er] and 43 that end in open [ɛr]; the 43 are lexical and are the words of PT_LEX_OPEN_ER. The pre-lexical vowel for an unmarked stressed ⟨e⟩ is open [ɛ] (open or close is not predictable from spelling), so without this rule every infinitive came out open: comer [kuˈmɛɾ]. Gated on the ⟨r⟩ that ends the word, so ⟨-em⟩ verbs (tem, vem) and stressed ⟨-ém⟩ words (porém, ninguém) never match. The northern lects with tonic-vowel diphthongisation redeclare this rule with surface [je]. African, Asian and creole varieties disable it. Source check: the Portal Dicionário Fonético writes the close vowel in all 12 listed entries: «ku.mˈeɾ» (comer), «bɨ.bˈeɾ» (beber), «tˈeɾ» (ter), «vˈeɾ» (ver), «lˈeɾ» (ler), «kɾˈeɾ» (crer), «fɐ.zˈeɾ» (fazer), «ɐ.vˈeɾ» (haver), «ẽ.tẽ.dˈeɾ» (entender), «pu.dˈeɾ» (poder), «dɨ.vˈeɾ» (dever), «kɨ.ɾˈeɾ» (querer). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries comer, beber, ter, ver, ler, crer, fazer, haver, entender, poder, dever, querer (Lisboa, padrão)"
     },
     {
       "id": "PT_LEX_CLOSE_O",
@@ -878,7 +960,8 @@
       "word": [
         "porque"
       ],
-      "notes": "⟨porque⟩, the conjunction and adverb, is [ˈpuɾkɨ]: the stressed ⟨o⟩ is the reduced [u], not the default stressed [ɔ]. The WikiPron pt-PT gold has porque p u ɾ k ɨ; it is the output of the en.wiktionary {{pt-IPA}} module from the human respelling pt=purque. The CLUP dialect transcriptions, which are speech data, write ˈpuɾkɨ in all 13 tokens, and pt.wiktionary gives Portugal /ˈpuɾ.kɨ/. The Portal da Língua Portuguesa Dicionário fonético (index.php?action=pronunciation) agrees, with por·que advérbio 'puɾkɨ and por·que conjunção 'puɾkɨ, but it is a resource with no documented provenance. The Portal's other resource, the Dicionário Fonético 'Pronúncia indicativa' (index.php?action=fonetica, entry 24295), gives Lisboa padrão pˈoɾ.kɨ. That page is marked 'Recurso em teste' and its readings come from the rule-based generator of Ashby et al. (2012, 'A Rule Based Pronunciation Generator and Regional Accent Databank for Portuguese', Interspeech 2012), so it is not lexicographic evidence. The [u] is the vowel that an unstressed ⟨o⟩ reduces to in this spec (positional map: pretonic and unstressed-nucleus ⟨o⟩ [u]). A child that keeps an unstressed ⟨o⟩ as [o] disables this rule. The rule changes only the vowel, so each child keeps its own consonants. porquê is a different word with its own stress, /puɾ.ˈke/ in pt.wiktionary and p u ɾ k e in WikiPron pt-PT, and the rule does not reach it."
+      "notes": "⟨porque⟩, the conjunction and adverb, is [ˈpuɾkɨ]: the stressed ⟨o⟩ is the reduced [u], not the default stressed [ɔ]. The WikiPron pt-PT gold has porque p u ɾ k ɨ; it is the output of the en.wiktionary {{pt-IPA}} module from the human respelling pt=purque. The CLUP dialect transcriptions, which are speech data, write ˈpuɾkɨ in all 13 tokens, and pt.wiktionary gives Portugal /ˈpuɾ.kɨ/. The Portal da Língua Portuguesa Dicionário fonético (index.php?action=pronunciation) agrees, with por·que advérbio 'puɾkɨ and por·que conjunção 'puɾkɨ, but it is a resource with no documented provenance. The Portal's other resource, the Dicionário Fonético 'Pronúncia indicativa' (index.php?action=fonetica, entry 24295), gives Lisboa padrão pˈoɾ.kɨ. That page is marked 'Recurso em teste' and its readings come from the rule-based generator of Ashby et al. (2012, 'A Rule Based Pronunciation Generator and Regional Accent Databank for Portuguese', Interspeech 2012), so it is not lexicographic evidence. The [u] is the vowel that an unstressed ⟨o⟩ reduces to in this spec (positional map: pretonic and unstressed-nucleus ⟨o⟩ [u]). A child that keeps an unstressed ⟨o⟩ as [o] disables this rule. The rule changes only the vowel, so each child keeps its own consonants. porquê is a different word with its own stress, /puɾ.ˈke/ in pt.wiktionary and p u ɾ k e in WikiPron pt-PT, and the rule does not reach it. No printed dictionary was found for either value: the evidence is a crowd-sourced word list and speech transcriptions, and one online dictionary prints [o].",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_NASAL_UI",
@@ -914,7 +997,10 @@
         "muitas",
         "muitíssimo"
       ],
-      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo. See PT_LEX_NASAL_UI."
+      "notes": "The nasal glide of [ũj̃] in muito, muita, muitos, muitas, muitíssimo. See PT_LEX_NASAL_UI. Source check: the Portal writes muito «mˈũj.tu», a nasal diphthong. Cruz-Ferreira (1999: 128, read from the page image) prints muita as ˈmũitɐ. The Portal writes muitíssimo «mwĩ.tˈi.si.mu», with a glide [w] and a nasal vowel, not [ũj̃], so that word is not supported.",
+      "source_id": "portal_fonetica",
+      "locator": "entries muito, muitíssimo; Cruz-Ferreira 1999: 128, row ũi",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_OPEN_O",
@@ -986,7 +1072,10 @@
       "word": [
         "para"
       ],
-      "notes": "The second lattice candidate of the stressed ⟨a⟩ of para is [a], the verb form of parar (ele para o carro). Infopédia gives it as the second reading, [ˈparɐ]. The rule does not change the transcription. See PT_LEX_REDUCED_A."
+      "notes": "The second lattice candidate of the stressed ⟨a⟩ of para is [a], the verb form of parar (ele para o carro). Infopédia gives it as the second reading, [ˈparɐ]. The rule does not change the transcription. See PT_LEX_REDUCED_A. Source check: the Portal writes para (preposition, noun) with a stressed [a], «pˈa.ɾɐ». It lists no separate verb reading, so it does not state the verb reading.",
+      "source_id": "portal_fonetica",
+      "locator": "entry para (preposição)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_FUNCTION_CLOSE_E",
@@ -1030,7 +1119,10 @@
         "apenas",
         "cedo"
       ],
-      "notes": "The stressed ⟨e⟩ of these function words and frequent adverbs is the close [e]. The list holds aquele [ɐˈkelɨ] and aqueles, the contractions of the masculine demonstratives and of the masculine third-person pronoun (deste [ˈdeʃtɨ], desse [ˈdesɨ], daquele [dɐˈkelɨ], dele [ˈdelɨ], and the plurals), mesmo with its inflections, desde, menos, apenas and cedo. Cruz-Ferreira (1999, Handbook of the IPA, p. 130) writes aquele as [ɐˈkel] in 'aquele que primeiro'. Infopédia gives aquele [ɐˈkel(ə)], daquele [dɐˈkel(ə)], naquele [nɐˈkel(ə)], àquele [ˈakel(ə)], deste [ˈdeʃt(ə)], neste [ˈneʃt(ə)], desse [ˈdes(ə)], dele [ˈdel(ə)], nele [ˈnel(ə)], mesmo [ˈmeʒmu], mesma [ˈmeʒmɐ], desde [ˈdeʒd(ə)], menos [ˈmenuʃ], apenas [ɐˈpenɐʃ] and cedo [ˈsedu]. The other forms have no Infopédia row, and WikiPron pt-PT gives [e] first for each of them (aqueles ɐkelɨʃ, destes deʃtɨʃ, nesse nesɨ, deles delɨʃ, mesmos meʒmuʃ). The feminine forms are open: see PT_LEX_FUNCTION_OPEN_E. Cunha & Cintra (7th ed., pp. 291 and 343) list the pronoun and demonstrative forms with no pronunciation, and no source read states the alternation, so the list holds words, not a pattern. este, estes, esse, esses, ele and eles are not in the list. The word-initial ⟨e⟩ row ranks [e] first for them, and it keeps [ɛ] as a candidate, the reading of the noun este, east (Infopédia [ˈeʃt(ə), ˈɛʃt(ə)]). Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule."
+      "notes": "The stressed ⟨e⟩ of these function words and frequent adverbs is the close [e]. The list holds aquele [ɐˈkelɨ] and aqueles, the contractions of the masculine demonstratives and of the masculine third-person pronoun (deste [ˈdeʃtɨ], desse [ˈdesɨ], daquele [dɐˈkelɨ], dele [ˈdelɨ], and the plurals), mesmo with its inflections, desde, menos, apenas and cedo. Cruz-Ferreira (1999, Handbook of the IPA, p. 130) writes aquele as [ɐˈkel] in 'aquele que primeiro'. Infopédia gives aquele [ɐˈkel(ə)], daquele [dɐˈkel(ə)], naquele [nɐˈkel(ə)], àquele [ˈakel(ə)], deste [ˈdeʃt(ə)], neste [ˈneʃt(ə)], desse [ˈdes(ə)], dele [ˈdel(ə)], nele [ˈnel(ə)], mesmo [ˈmeʒmu], mesma [ˈmeʒmɐ], desde [ˈdeʒd(ə)], menos [ˈmenuʃ], apenas [ɐˈpenɐʃ] and cedo [ˈsedu]. The other forms have no Infopédia row, and WikiPron pt-PT gives [e] first for each of them (aqueles ɐkelɨʃ, destes deʃtɨʃ, nesse nesɨ, deles delɨʃ, mesmos meʒmuʃ). The feminine forms are open: see PT_LEX_FUNCTION_OPEN_E. Cunha & Cintra (7th ed., pp. 291 and 343) list the pronoun and demonstrative forms with no pronunciation, and no source read states the alternation, so the list holds words, not a pattern. este, estes, esse, esses, ele and eles are not in the list. The word-initial ⟨e⟩ row ranks [e] first for them, and it keeps [ɛ] as a candidate, the reading of the noun este, east (Infopédia [ˈeʃt(ə), ˈɛʃt(ə)]). Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule. Source check: the Portal writes the close vowel in «ɐ.kˈe.lɨ» (aquele), «mˈe.nuʃ» (menos), «ɐ.pˈe.nɐʃ» (apenas) and «sˈe.du» (cedo). Priberam marks daquele, dele and desde with «|ê|». The Portal writes desde «dˈɐʒ.dɨ», mesmo «mˈɐʒ.mu» and deste «dˈɐʃ.tɨ» with [ɐ] before a palatal fricative, which conflicts with the close [e] of this list. The other listed forms have no saved reading.",
+      "source_id": "portal_fonetica",
+      "locator": "entries aquele, menos, apenas, cedo, desde, mesmo, deste; Priberam entries daquele, dele, desde",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_FUNCTION_OPEN_E",
@@ -1072,7 +1164,10 @@
         "nela",
         "nelas"
       ],
-      "notes": "The stressed ⟨e⟩ of the feminine demonstratives and the feminine third-person pronoun, with their contractions, is the open [ɛ]: esta [ˈɛʃtɐ], essa [ˈɛsɐ], aquela [ɐˈkɛlɐ], ela [ˈɛlɐ], desta, nessa, daquela, dela and the plurals. Infopédia gives esta [ˈɛʃtɐ], essa [ˈɛsɐ], aquela [ɐˈkɛlɐ] and ela [ˈɛlɐ]. WikiPron pt-PT gives [ɛ] for every form in the list that it has (estas ɛʃtɐʃ, elas ɛlɐʃ, dessa dɛsɐ, naquela nɐkɛlɐ, nelas nɛlɐʃ). Infopédia's àquela [ˈakelɐ] goes against its own aquela and against WikiPron akɛlɐ, and the list follows aquela. pt.wiktionary gives dela [ˈdelɐ] against WikiPron dɛlɐ, and the list follows ela. The word-initial ⟨e⟩ row ranks [e] first, so without this rule esta, essa and ela read [e]. See PT_LEX_FUNCTION_CLOSE_E. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule."
+      "notes": "The stressed ⟨e⟩ of the feminine demonstratives and the feminine third-person pronoun, with their contractions, is the open [ɛ]: esta [ˈɛʃtɐ], essa [ˈɛsɐ], aquela [ɐˈkɛlɐ], ela [ˈɛlɐ], desta, nessa, daquela, dela and the plurals. Infopédia gives esta [ˈɛʃtɐ], essa [ˈɛsɐ], aquela [ɐˈkɛlɐ] and ela [ˈɛlɐ]. WikiPron pt-PT gives [ɛ] for every form in the list that it has (estas ɛʃtɐʃ, elas ɛlɐʃ, dessa dɛsɐ, naquela nɐkɛlɐ, nelas nɛlɐʃ). Infopédia's àquela [ˈakelɐ] goes against its own aquela and against WikiPron akɛlɐ, and the list follows aquela. pt.wiktionary gives dela [ˈdelɐ] against WikiPron dɛlɐ, and the list follows ela. The word-initial ⟨e⟩ row ranks [e] first, so without this rule esta, essa and ela read [e]. See PT_LEX_FUNCTION_CLOSE_E. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule. Source check: the Portal writes the open vowel in «ɐ.kˈɛ.lɐ» (aquela) and «ˈɛ.sɐ» (essa). Priberam marks desta, dela, nesta and nela with «|é|». The Portal has no entry for esta or ela (0 results), so no saved source reads these two.",
+      "source_id": "portal_fonetica",
+      "locator": "entries aquela, essa; Priberam entries desta, dela, nesta, nela",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_FUNCTION_CLOSE_O",
@@ -1090,7 +1185,10 @@
         "convosco",
         "hoje"
       ],
-      "notes": "The stressed ⟨o⟩ of connosco, convosco and hoje is the close [o]. Infopédia gives connosco [kõˈnoʃku], convosco [kõˈvoʃku] and hoje [ˈoʒ(ə)]. WikiPron pt-PT gives kõnoʃku, kõvoʃku and oʒɨ, and pt.wiktionary gives hoje [ˈoʒɨ]. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule."
+      "notes": "The stressed ⟨o⟩ of connosco, convosco and hoje is the close [o]. Infopédia gives connosco [kõˈnoʃku], convosco [kõˈvoʃku] and hoje [ˈoʒ(ə)]. WikiPron pt-PT gives kõnoʃku, kõvoʃku and oʒɨ, and pt.wiktionary gives hoje [ˈoʒɨ]. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule. Source check: the Portal writes the close vowel in «kõ.nˈoʃ.ku» (connosco), «kõ.vˈoʃ.ku» (convosco), «ˈo.ʒɨ» (hoje). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries connosco, convosco, hoje"
     },
     {
       "id": "PT_LEX_FUNCTION_OPEN_O",
@@ -1107,7 +1205,10 @@
       "word": [
         "ora"
       ],
-      "notes": "The stressed ⟨o⟩ of the conjunction and adverb ora is the open [ɔ]: Infopédia gives [ˈɔrɐ] and WikiPron pt-PT gives ɔɾɐ. The word-initial ⟨o⟩ row ranks [o] first, so without this rule ora reads [ˈoɾɐ]. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule."
+      "notes": "The stressed ⟨o⟩ of the conjunction and adverb ora is the open [ɔ]: Infopédia gives [ˈɔrɐ] and WikiPron pt-PT gives ɔɾɐ. The word-initial ⟨o⟩ row ranks [o] first, so without this rule ora reads [ˈoɾɐ]. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels, and pt-PT-x-porto, pt-PT-x-braga and pt-PT-x-terceira, disable the rule. Source check: the Portal writes the open vowel in «ˈɔ.ɾɐ» (ora). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entry ora"
     },
     {
       "id": "PT_LEX_TODO_CLOSE",
@@ -1143,7 +1244,10 @@
         "todos",
         "todas"
       ],
-      "notes": "The second lattice candidate of the stressed ⟨o⟩ of todo, toda, todos, todas is [ɔ], the noun reading. The rule does not change the transcription. See PT_LEX_TODO_CLOSE."
+      "notes": "The second lattice candidate of the stressed ⟨o⟩ of todo, toda, todos, todas is [ɔ], the noun reading. The rule does not change the transcription. See PT_LEX_TODO_CLOSE. Source check: the Portal writes both vowels for toda: «tˈo.dɐ ou tˈɔ.dɐ». The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entry toda (nome feminino)"
     },
     {
       "id": "PT_LEX_VOCE_OPEN_O",
@@ -1160,7 +1264,10 @@
         "você",
         "vocês"
       ],
-      "notes": "The pretonic ⟨o⟩ of você and vocês is the open [ɔ], not the reduced [u]: Infopédia gives você [vɔˈse], and WikiPron pt-PT gives vɔse and vɔseʃ, with bɔse and bɔseʃ. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels disable the rule."
+      "notes": "The pretonic ⟨o⟩ of você and vocês is the open [ɔ], not the reduced [u]: Infopédia gives você [vɔˈse], and WikiPron pt-PT gives vɔse and vɔseʃ, with bɔse and bɔseʃ. Infopédia readings come from the cached rows of the Infopédia dictionary (dataset infopedia_pt_ipa). WikiPron pt-PT readings come from the Portugal pronunciations of en.wiktionary. Infopédia carries the Lisbon assumption. The 18 specs that keep their own vowels disable the rule. Source check: the Portal writes the open vowel in «vɔ.sˈe» (você). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entry você"
     },
     {
       "id": "PT_LEX_SOB_CLOSE_O",
@@ -1197,7 +1304,10 @@
         "rema",
         "crema"
       ],
-      "notes": "Words whose stressed ⟨e⟩ is open [ɛ] although their ending takes a close-vowel suffix rule (PT_SUFFIX_EZA_ESA_CLOSE, PT_SUFFIX_EMA_CLOSE, PT_SUFFIX_ESCO_CLOSE). Listed before those rules so they keep the open vowel. Each is the reading of its Infopédia entry in the portuguese-unified lexicon (region pt-PT): reza 'ˈʀɛzɐ', fresa 'ˈfrɛzɐ', pesca 'ˈpɛʃkɐ'. The verb forms rema (remar) and crema (cremar) are the Wiktionary pt-PT readings of WikiPron: 'ʁ ɛ m ɐ', 'k ɾ ɛ m ɐ'. The verb forms pesa, preza, despreza (pesar, prezar, desprezar) and pesco (pescar) take the open vowel of the verb: Ciberdúvidas 7872: 'nas homógrafas, a pronúncia recomendada é a do \"e\" fechado nos substantivos e \"e\" aberto nas formas verbais'. Infopédia has the rare noun pesa with the close vowel ('ˈpezɐ'); the list takes the verb, the frequent reading. dez is in PT_LEX_OPEN_E. Porto, Braga and Terceira, the African and Asian varieties and Barrancos disable this rule with the suffix rules."
+      "notes": "Words whose stressed ⟨e⟩ is open [ɛ] although their ending takes a close-vowel suffix rule (PT_SUFFIX_EZA_ESA_CLOSE, PT_SUFFIX_EMA_CLOSE, PT_SUFFIX_ESCO_CLOSE). Listed before those rules so they keep the open vowel. Each is the reading of its Infopédia entry in the portuguese-unified lexicon (region pt-PT): reza 'ˈʀɛzɐ', fresa 'ˈfrɛzɐ', pesca 'ˈpɛʃkɐ'. The verb forms rema (remar) and crema (cremar) are the Wiktionary pt-PT readings of WikiPron: 'ʁ ɛ m ɐ', 'k ɾ ɛ m ɐ'. The verb forms pesa, preza, despreza (pesar, prezar, desprezar) and pesco (pescar) take the open vowel of the verb: Ciberdúvidas 7872: 'nas homógrafas, a pronúncia recomendada é a do \"e\" fechado nos substantivos e \"e\" aberto nas formas verbais'. Infopédia has the rare noun pesa with the close vowel ('ˈpezɐ'); the list takes the verb, the frequent reading. dez is in PT_LEX_OPEN_E. Porto, Braga and Terceira, the African and Asian varieties and Barrancos disable this rule with the suffix rules. Source check: the Portal writes the open vowel in «ʀˈɛ.zɐ» (reza), «fɾˈɛ.zɐ» (fresa) and «pˈɛʃ.kɐ» (pesca). The verb forms rema, crema, pesa, preza, despreza and pesco have no Portal entry, so no saved source reads six of the nine listed words.",
+      "source_id": "portal_fonetica",
+      "locator": "entries reza, fresa, pesca",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_OPEN_O_SUFFIX",
@@ -1434,7 +1544,8 @@
         "a",
         "ɐ"
       ],
-      "notes": "The second lattice candidate of the stressed ⟨o⟩ of ⟨-dora -tora -sora⟩ is [ɔ], the value of the rhizotonic verb forms of the lograr model. The rule does not change the transcription. See PT_SUFFIX_DORA_CLOSE."
+      "notes": "The second lattice candidate of the stressed ⟨o⟩ of ⟨-dora -tora -sora⟩ is [ɔ], the value of the rhizotonic verb forms of the lograr model. The rule does not change the transcription. See PT_SUFFIX_DORA_CLOSE. UNSOURCED: no saved source gives the rhizotonic verb forms of -dorar verbs. The Portal lists only infinitives (lograr «lu.gɾˈaɾ»).",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_LEX_OIDAR_CLOSE",
@@ -1480,7 +1591,10 @@
         "d"
       ],
       "followed_by_2": "front_vowel",
-      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oide⟩ and its plural ⟨-oides⟩ is the open diphthong [ɔj]: asteroide [ɐʃtɨˈɾɔjdɨ], alcaloide [aɫkɐˈlɔjdɨ], androide [ɐ̃ˈdɾɔjdɨ]. Cunha & Cintra, Nova Gramática do Português Contemporâneo, 7.ª ed., pp. XXX-XXXI, summarise the 1990 orthography for the Brazilian spelling: 'Os ditongos abertos tônicos éi e ói perdem o acento agudo quando caem na penúltima sílaba (portanto, de palavras paroxítonas)', with 'debilóide(s) passa a ser debiloide(s)'. The European spelling before 1990 also wrote the ending with the acute (asteróide, alcalóide), the mark of the open vowel; the Conclusões complementares of the 1945 Acordo, item 23, write the adverb of such an adjective 'heròicamente'. The 1990 Acordo, Base IX, 3.º, drops the accent 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names alcaloide. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in all 198 single headwords in ⟨-oide⟩ and ⟨-oides⟩, and the Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 99 of 102. The ⟨d⟩ and the front vowel after the diphthong keep the rule to the ending: boia, heroico, dezoito do not take it. The rule targets the [o] of the [oj] slot and names the [j] after it, so it works on that one segment and leaves the slot's other rules alone. The verb forms of adoidar and endoidar keep [oj] through PT_LEX_OIDAR_CLOSE. The ⟨oi⟩ slot has the one value [oj] in the grapheme table, so the rule leaves no [oj] lattice candidate. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule."
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oide⟩ and its plural ⟨-oides⟩ is the open diphthong [ɔj]: asteroide [ɐʃtɨˈɾɔjdɨ], alcaloide [aɫkɐˈlɔjdɨ], androide [ɐ̃ˈdɾɔjdɨ]. Cunha & Cintra, Nova Gramática do Português Contemporâneo, 7.ª ed., pp. XXX-XXXI, summarise the 1990 orthography for the Brazilian spelling: 'Os ditongos abertos tônicos éi e ói perdem o acento agudo quando caem na penúltima sílaba (portanto, de palavras paroxítonas)', with 'debilóide(s) passa a ser debiloide(s)'. The European spelling before 1990 also wrote the ending with the acute (asteróide, alcalóide), the mark of the open vowel; the Conclusões complementares of the 1945 Acordo, item 23, write the adverb of such an adjective 'heròicamente'. The 1990 Acordo, Base IX, 3.º, drops the accent 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names alcaloide. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in all 198 single headwords in ⟨-oide⟩ and ⟨-oides⟩, and the Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 99 of 102. The ⟨d⟩ and the front vowel after the diphthong keep the rule to the ending: boia, heroico, dezoito do not take it. The rule targets the [o] of the [oj] slot and names the [j] after it, so it works on that one segment and leaves the slot's other rules alone. The verb forms of adoidar and endoidar keep [oj] through PT_LEX_OIDAR_CLOSE. The ⟨oi⟩ slot has the one value [oj] in the grapheme table, so the rule leaves no [oj] lattice candidate. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule. Source check: the Portal writes the open diphthong in «ɐʃ.tɨ.ɾˈɔj.dɨ» (asteroide), «aɫ.kɐ.lˈɔj.dɨ» (alcaloide), «ɐ̃.dɾˈɔj.dɨ» (androide). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries asteroide, alcaloide, androide"
     },
     {
       "id": "PT_LEX_OIA_CLOSE",
@@ -1532,7 +1646,10 @@
       "followed_by_grapheme": [
         "a"
       ],
-      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oia⟩ and its plural ⟨-oias⟩ is the open diphthong [ɔj]: boia [ˈbɔjɐ], joia [ˈʒɔjɐ], jiboia [ʒiˈbɔjɐ], paranoia [pɐɾɐˈnɔjɐ]. The Acordo Ortográfico de 1945, Bases Analíticas, Base XIII, lists 'oi' and 'ói (apenas tónico)' as two diphthongs. Base XVI drops the acute 'no ditongo oi de algumas palavras paroxítonas' only, and names 'comboio (todavia combóio, como flexão de comboiar), dezoito'. Base XXIII writes the grave accent in 'os advérbios em mente que provêm de formas marcadas com acento agudo' (heròicamente) and in derivatives with ⟨z⟩ 'cujas formas básicas são também marcadas com acento agudo' (bòiazinha). So the European spelling before 1990 wrote bóia, jóia, jibóia, paranóia and combóia with the acute of the open vowel. The Acordo Ortográfico de 1990, Base IX, 3.º, drops the accent of paroxytone ⟨oi⟩ 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names boia and jiboia. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in 28 of 29 single headwords in ⟨-oia⟩; poia is the other. The Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 16 of 16. The rule needs the ⟨a⟩ after the stressed ⟨oi⟩, so apoio, comboio, boina and dezoito do not take it. Words whose pre-1990 spelling had no acute keep [oj] through PT_LEX_OIA_CLOSE. The rule targets the [o] of the [oj] slot and names the [j] after it, so it leaves the slot's other rules alone. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule."
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oia⟩ and its plural ⟨-oias⟩ is the open diphthong [ɔj]: boia [ˈbɔjɐ], joia [ˈʒɔjɐ], jiboia [ʒiˈbɔjɐ], paranoia [pɐɾɐˈnɔjɐ]. The Acordo Ortográfico de 1945, Bases Analíticas, Base XIII, lists 'oi' and 'ói (apenas tónico)' as two diphthongs. Base XVI drops the acute 'no ditongo oi de algumas palavras paroxítonas' only, and names 'comboio (todavia combóio, como flexão de comboiar), dezoito'. Base XXIII writes the grave accent in 'os advérbios em mente que provêm de formas marcadas com acento agudo' (heròicamente) and in derivatives with ⟨z⟩ 'cujas formas básicas são também marcadas com acento agudo' (bòiazinha). So the European spelling before 1990 wrote bóia, jóia, jibóia, paranóia and combóia with the acute of the open vowel. The Acordo Ortográfico de 1990, Base IX, 3.º, drops the accent of paroxytone ⟨oi⟩ 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names boia and jiboia. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in 28 of 29 single headwords in ⟨-oia⟩; poia is the other. The Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 16 of 16. The rule needs the ⟨a⟩ after the stressed ⟨oi⟩, so apoio, comboio, boina and dezoito do not take it. Words whose pre-1990 spelling had no acute keep [oj] through PT_LEX_OIA_CLOSE. The rule targets the [o] of the [oj] slot and names the [j] after it, so it leaves the slot's other rules alone. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule. Source check: the Portal writes the open diphthong in «bˈɔj.ɐ» (boia), «ʒˈɔj.ɐ» (joia), «ʒi.bˈɔj.ɐ» (jiboia), «pɐ.ɾa.nˈɔj.ɐ» (paranoia). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries boia, joia, jiboia, paranoia"
     },
     {
       "id": "PT_SUFFIX_OICO_OPEN",
@@ -1551,7 +1668,10 @@
         "c"
       ],
       "followed_by_2": "back_vowel",
-      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oico⟩ and its inflections ⟨-oica -oicos -oicas⟩ is the open diphthong [ɔj]: heroico, paranoico [pɐɾɐˈnɔjku], estoico, benzoico, mesozoico. The Acordo Ortográfico de 1945, Bases Analíticas, Base XIII, lists 'oi' and 'ói (apenas tónico)' as two diphthongs. Base XVI drops the acute 'no ditongo oi de algumas palavras paroxítonas' only, and names 'comboio (todavia combóio, como flexão de comboiar), dezoito'. Base XXIII writes the grave accent in 'os advérbios em mente que provêm de formas marcadas com acento agudo' (heròicamente) and in derivatives with ⟨z⟩ 'cujas formas básicas são também marcadas com acento agudo' (bòiazinha). So the European spelling before 1990 wrote heróico, paranóico and estóico with the acute of the open vowel. The Acordo Ortográfico de 1990, Base IX, 3.º, drops the accent of paroxytone ⟨oi⟩ 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names heroico and paranoico. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in 37 of 37 single headwords in ⟨-oico⟩ and ⟨-oica⟩. The Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 17 of 21; alantoico, benzoica, benzoicas and benzoicos have [oj] there. The rule needs ⟨c⟩ and a back vowel after the stressed ⟨oi⟩, so foice, coice and oiço do not take it. The rule targets the [o] of the [oj] slot and names the [j] after it. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule."
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oico⟩ and its inflections ⟨-oica -oicos -oicas⟩ is the open diphthong [ɔj]: heroico, paranoico [pɐɾɐˈnɔjku], estoico, benzoico, mesozoico. The Acordo Ortográfico de 1945, Bases Analíticas, Base XIII, lists 'oi' and 'ói (apenas tónico)' as two diphthongs. Base XVI drops the acute 'no ditongo oi de algumas palavras paroxítonas' only, and names 'comboio (todavia combóio, como flexão de comboiar), dezoito'. Base XXIII writes the grave accent in 'os advérbios em mente que provêm de formas marcadas com acento agudo' (heròicamente) and in derivatives with ⟨z⟩ 'cujas formas básicas são também marcadas com acento agudo' (bòiazinha). So the European spelling before 1990 wrote heróico, paranóico and estóico with the acute of the open vowel. The Acordo Ortográfico de 1990, Base IX, 3.º, drops the accent of paroxytone ⟨oi⟩ 'dado que existe oscilação em muitos casos entre o fechamento e a abertura na sua articulação', and names heroico and paranoico. No source read names the European vowel of the ending directly. Infopédia (Porto Editora) gives [ɔj] first in 37 of 37 single headwords in ⟨-oico⟩ and ⟨-oica⟩. The Wiktionary pt-PT readings of WikiPron (por_latn_po_broad) give [ɔj] in 17 of 21; alantoico, benzoica, benzoicas and benzoicos have [oj] there. The rule needs ⟨c⟩ and a back vowel after the stressed ⟨oi⟩, so foice, coice and oiço do not take it. The rule targets the [o] of the [oj] slot and names the [j] after it. Terceira, the African and Asian varieties, Barrancos and the creoles disable this rule. Source check: the Portal writes the open diphthong in «pɐ.ɾa.nˈɔj.ku» (paranoico), «i.ɾˈɔj.ku» (heroico), «iʃ.tˈɔj.ku» (estoico). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries paranoico, heroico, estoico"
     },
     {
       "id": "PT_DERIV_OICAMENTE_OPEN",
@@ -1617,7 +1737,10 @@
         "trouxermos",
         "trouxerem"
       ],
-      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual."
+      "notes": "The ⟨x⟩ of the trazer preterite/subjunctive stem ⟨troux-⟩ is [s], not the default [ʃ] (trouxe [ˈtɾo(w)sɨ] / BP [ˈtɾosi]; Cunha & Cintra 1984, §on ⟨x⟩; the value of orthographic ⟨x⟩ is lexically unpredictable — [ʃ] peixe, [s] trouxe/próximo, [ks] fixo, [z] exame). Keyed on the lexeme because no phonological context separates the trouxe ⟨x⟩=[s] from the luxo ⟨x⟩=[ʃ]; gated on grapheme ⟨x⟩ so it never touches a ⟨ch⟩ or lexical [ʃ]. Pins only the consonant, so vowel reduction and the surrounding processes run normally and it inherits to every pt child. SEED — the broader ⟨x⟩=[s]/[ks]/[z] lexicon (próximo, máximo, fixo, exame) is documented residual. Source check, wiki tier: English Wiktionary (revision 85948820, Portuguese, Pronunciation, Portugal) gives «/ˈtɾo(w).sɨ/». The page is user-edited and names no primary source. Cunha and Cintra is not in the saved library, and the Portal and Priberam have no entry for trouxe.",
+      "source_id": "wiktionary_en_trouxe",
+      "locator": "Portuguese, Pronunciation, (Portugal)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_CLITIC_O",
@@ -1652,7 +1775,10 @@
       "word": [
         "ao"
       ],
-      "notes": "The offglide [w] of the diphthong [aw] in ao. See PT_LEX_AO_A."
+      "notes": "The offglide [w] of the diphthong [aw] in ao. See PT_LEX_AO_A. Source check: the Portal writes the diphthong in «ˈaw» (ao). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entry ao"
     },
     {
       "id": "PT_INITIAL_O_KEEP_BEFORE_CODA_NASAL",
@@ -1666,7 +1792,10 @@
       "word_initial": true,
       "stress": "unstressed",
       "followed_by": "coda_nasal",
-      "notes": "Guard for PT_INITIAL_O_OPEN. Before a coda nasal a word-initial ⟨o⟩ is the nasal [õ]: ondular [õduˈlaɾ], ombreira [õˈbɾejɾɐ]. The nasal rules give that vowel, so the open default does not apply. Source: Infopédia onda [ˈõdɐ] (Wayback 20241009153224), ontem [ˈõtɐ̃j̃] (Wayback 20250217121439); saved in Papers/Languages/Portuguese/Orthography and Dictionaries."
+      "notes": "Guard for PT_INITIAL_O_OPEN. Before a coda nasal a word-initial ⟨o⟩ is the nasal [õ]: ondular [õduˈlaɾ], ombreira [õˈbɾejɾɐ]. The nasal rules give that vowel, so the open default does not apply. Source: Infopédia onda [ˈõdɐ] (Wayback 20241009153224), ontem [ˈõtɐ̃j̃] (Wayback 20250217121439); saved in Papers/Languages/Portuguese/Orthography and Dictionaries. Source check: the Portal writes the nasal vowel [õ] in «õ.du.lˈaɾ» (ondular), «õ.bɾˈɐj.ɾɐ» (ombreira), «ˈõ.dɐ» (onda), «ˈõ.tɐ̃j» (ontem). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries ondular, ombreira, onda, ontem"
     },
     {
       "id": "PT_INITIAL_O_OPEN",
@@ -1722,7 +1851,10 @@
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "coda_nasal",
-      "notes": "Guard for PT_INITIAL_HO_OPEN. Before a coda nasal the ⟨o⟩ of a word-initial ⟨ho⟩ is the nasal [õ]: honrar [õˈɾaɾ]. The nasal rules give that vowel, so the open default does not apply."
+      "notes": "Guard for PT_INITIAL_HO_OPEN. Before a coda nasal the ⟨o⟩ of a word-initial ⟨ho⟩ is the nasal [õ]: honrar [õˈɾaɾ]. The nasal rules give that vowel, so the open default does not apply. Source check: the Portal writes the nasal vowel [õ] in «õ.ʀˈaɾ» (honrar). The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entry honrar"
     },
     {
       "id": "PT_INITIAL_HO_OPEN",
@@ -1738,7 +1870,10 @@
         "h"
       ],
       "preceded_by_2": "word_boundary",
-      "notes": "The PT_INITIAL_O_OPEN default for an ⟨o⟩ after a word-initial ⟨h⟩. The ⟨h⟩ has no sound, so the ⟨o⟩ begins the spoken word: hospital [ɔʃpiˈtaɫ], hotel [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that this rule changes, [u] in 43 and [o] in 10. In 28 of the other words it gives [ɔ] as the second reading. The positional rows give this slot the candidates [u], [o], [ɔ], because the ⟨h⟩ slot comes first. This rule and PT_INITIAL_HO_CANDIDATE_U and PT_INITIAL_HO_CANDIDATE_O rewrite them in place, so the slot ranks [ɔ], [u], [o] as after PT_INITIAL_O_OPEN. A stressed ⟨ho⟩ keeps its reading: homem [ˈɔmɐ̃j̃], and hoje [ˈoʒɨ] through PT_LEX_FUNCTION_CLOSE_O. See PT_INITIAL_O_OPEN for the sources."
+      "notes": "The PT_INITIAL_O_OPEN default for an ⟨o⟩ after a word-initial ⟨h⟩. The ⟨h⟩ has no sound, so the ⟨o⟩ begins the spoken word: hospital [ɔʃpiˈtaɫ], hotel [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that this rule changes, [u] in 43 and [o] in 10. In 28 of the other words it gives [ɔ] as the second reading. The positional rows give this slot the candidates [u], [o], [ɔ], because the ⟨h⟩ slot comes first. This rule and PT_INITIAL_HO_CANDIDATE_U and PT_INITIAL_HO_CANDIDATE_O rewrite them in place, so the slot ranks [ɔ], [u], [o] as after PT_INITIAL_O_OPEN. A stressed ⟨ho⟩ keeps its reading: homem [ˈɔmɐ̃j̃], and hoje [ˈoʒɨ] through PT_LEX_FUNCTION_CLOSE_O. See PT_INITIAL_O_OPEN for the sources. Source check: the Portal writes the open vowel in «ɔʃ.pi.tˈaɫ» (hospital) and «ɔ.tˈɛɫ» (hotel). The Infopédia counts in this note are not checked against a saved page. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica",
+      "citation_status": "partial",
+      "locator": "entries hospital, hotel"
     },
     {
       "id": "PT_INITIAL_HO_CANDIDATE_U",
@@ -1754,7 +1889,8 @@
         "h"
       ],
       "preceded_by_2": "word_boundary",
-      "notes": "The second lattice candidate after a word-initial ⟨h⟩, the [u] of PT_INITIAL_O_CANDIDATE_U. The rule does not change the transcription. See PT_INITIAL_O_OPEN for the sources."
+      "notes": "The second lattice candidate after a word-initial ⟨h⟩, the [u] of PT_INITIAL_O_CANDIDATE_U. The rule does not change the transcription. See PT_INITIAL_O_OPEN for the sources. UNSOURCED: no saved source states [u] after an initial ⟨h⟩. Vigário (2003: 93, ex. 135) gives horário with [o] and excludes [u]. For initial /o/ words without ⟨h⟩, such as olhito, the page gives [u]/[o].",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_INITIAL_HO_CANDIDATE_O",
@@ -1770,7 +1906,9 @@
         "h"
       ],
       "preceded_by_2": "word_boundary",
-      "notes": "The third lattice candidate after a word-initial ⟨h⟩, the [o] of PT_INITIAL_O_CANDIDATE_O. The rule does not change the transcription. See PT_INITIAL_O_OPEN for the sources."
+      "notes": "The third lattice candidate after a word-initial ⟨h⟩, the [o] of PT_INITIAL_O_CANDIDATE_O. The rule does not change the transcription. See PT_INITIAL_O_OPEN for the sources. Source check: Vigário (2003: 93, ex. 136) gives horário with the open vowel and [o] as variants, after the statement «Non-central low vowels may surface either as mid or low». The ⟨h⟩ has no sound, so the vowel is word-initial.",
+      "source_id": "vigario2003",
+      "locator": "§10, ex. (136), p. 93"
     },
     {
       "id": "PT_INITIAL_E_OPEN",
@@ -1788,7 +1926,7 @@
       "followed_by_grapheme_not": [
         "x"
       ],
-      "notes": "An unstressed word-initial ⟨e⟩ in an open first syllable is [i] by default: enorme [iˈnɔɾmɨ], educar [iduˈkaɾ], emitir [imiˈtiɾ]. Cunha & Cintra (7th ed., p. 53): 'o [e] inicial absoluto de enorme, erguer, que se pronuncia geralmente [i]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26): 'Underlying /e/ and /ɛ/ occur as: a) ɛ] when the coda is /L/ (see Elvira); b) as [i] when the rhyme has no coda (see elefante); c) there is some variation between [i], [e] and [E] when the coda is an /R/ (see ermida)'. Infopédia writes [i] first in 747 of the 1,553 single words that this rule changes, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. This rule and the three PT_INITIAL_E_OPEN_CANDIDATE rules rank the lattice of the slot [i], [e], [ɛ], [ɨ]. The word_initial row of ⟨e⟩ and the grapheme table give the candidates [e], [i], [ɨ], [ɛ], and each rule rewrites one of them in place. The [ɛ] candidate rests on Infopédia only. Initial ⟨ex⟩, ⟨e⟩ before a vowel, ⟨e⟩ before a coda nasal and the PT_INITIAL_ES_RAISE context stay outside the PT_INITIAL_E rules."
+      "notes": "An unstressed word-initial ⟨e⟩ in an open first syllable is [i] by default: enorme [iˈnɔɾmɨ], educar [iduˈkaɾ], emitir [imiˈtiɾ]. Cunha & Cintra (7th ed., p. 53): 'o [e] inicial absoluto de enorme, erguer, que se pronuncia geralmente [i]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26): 'Underlying /e/ and /ɛ/ occur as: a) ɛ] when the coda is /L/ (see Elvira); b) as [i] when the rhyme has no coda (see elefante); c) there is some variation between [i], [e] and [E] when the coda is an /R/ (see ermida)'. Infopédia writes [i] first in 747 of the 1,553 single words that this rule changes, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. This rule and the two PT_INITIAL_E_OPEN_CANDIDATE rules rank the lattice of the slot [i], [e], [ɛ]. Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], so no rule offers [ɨ]. The word_initial row of ⟨e⟩ and the grapheme table give the candidates [e], [i], [ɨ], [ɛ], and each rule rewrites one of them in place. The [ɛ] candidate rests on Infopédia only. Initial ⟨ex⟩, ⟨e⟩ before a vowel, ⟨e⟩ before a coda nasal and the PT_INITIAL_ES_RAISE context stay outside the PT_INITIAL_E rules."
     },
     {
       "id": "PT_INITIAL_E_OPEN_CANDIDATE_E",
@@ -1806,7 +1944,10 @@
       "followed_by_grapheme_not": [
         "x"
       ],
-      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [e]. The rule does not change the transcription. See PT_INITIAL_E_OPEN."
+      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [e]. The rule does not change the transcription. See PT_INITIAL_E_OPEN. Source check: Vigário (2003: 93): «Non-central low vowels may surface either as mid or low, and mid vowels may surface either as high or mid (see 136)». Ex. (136) gives errar and erguer as [e]/[i], and ex. (144a) gives ervilha and ermida as [e]/[i]. The statement has no condition on the syllable, and erguer and ervilha have a coda r, so the source does not state the open-syllable context of the rule.",
+      "source_id": "vigario2003",
+      "citation_status": "partial",
+      "locator": "§10, ex. (136), p. 93; ex. (144a), p. 96"
     },
     {
       "id": "PT_INITIAL_E_OPEN_CANDIDATE_OPEN",
@@ -1824,25 +1965,10 @@
       "followed_by_grapheme_not": [
         "x"
       ],
-      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [ɛ]. This candidate rests on Infopédia only. The rule does not change the transcription. See PT_INITIAL_E_OPEN."
-    },
-    {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [
-        "ɛ"
-      ],
-      "surface": "ɨ",
-      "grapheme": [
-        "e"
-      ],
-      "word_initial": true,
-      "stress": "unstressed",
-      "followed_by": "consonant",
-      "followed_by_2": "vowel",
-      "followed_by_grapheme_not": [
-        "x"
-      ],
-      "notes": "The fourth lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is the [ɨ] of the general reduction. The rule does not change the transcription. See PT_INITIAL_E_OPEN."
+      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ in an open first syllable is [ɛ]. This candidate rests on Infopédia only. The rule does not change the transcription. See PT_INITIAL_E_OPEN. Source check: Vigário (2003: 93, ex. 136; p. 96, ex. 144b) gives ecoar and Ernesto as [ɛ]/[e], and ex. (144a) excludes [ɛ] for ervilha and ermida. Vázquez Diéguez (2015: 251) counts «632 palavras» with an initial unstressed ⟨e⟩ in an open syllable: «45 com» [ɛ], 183 with [e] and 404 with [i]. Both sources state [ɛ] for lexically marked words, not as a general reading. The statement in this note that the candidate rests on Infopédia only is incomplete.",
+      "source_id": "vigario2003",
+      "locator": "§10, ex. (136), p. 93; ex. (144), p. 96; Vázquez Diéguez 2015, §3.4.1, p. 251",
+      "citation_status": "partial"
     },
     {
       "id": "PT_INITIAL_E_LIQUID_CODA",
@@ -1860,7 +1986,7 @@
         "l",
         "r"
       ],
-      "notes": "An unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [ɛ] by default: elvense [ɛɫˈvẽsɨ], ermida [ɛɾˈmidɐ], erguer [ɛɾˈɡeɾ]. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26): 'Underlying /e/ and /ɛ/ occur as: a) ɛ] when the coda is /L/ (see Elvira); b) as [i] when the rhyme has no coda (see elefante); c) there is some variation between [i], [e] and [E] when the coda is an /R/ (see ermida)'. Before a coda /L/ the source gives [ɛ], and Infopédia writes [ɛ] first in 6 of the 6 single words in this context. Before a coda /R/ the source gives variation between [i], [e] and [ɛ], so it does not rank them. Infopédia decides the order: it writes [ɛ] first in 50 of the 73 single words in this context, [e] in 15 and [i] in 7. Infopédia carries the Lisbon assumption. Cunha & Cintra (7th ed., p. 53) give erguer with [i], and Infopédia writes [e] first there: erguer [eɾˈɡeɾ, iɾˈɡeɾ]. This rule and the three PT_INITIAL_E_LIQUID_CODA_CANDIDATE rules rank the slot [ɛ], [e], [i], [ɨ]. See PT_INITIAL_E_OPEN for the row candidates."
+      "notes": "An unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [ɛ] by default: elvense [ɛɫˈvẽsɨ], ermida [ɛɾˈmidɐ], erguer [ɛɾˈɡeɾ]. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26): 'Underlying /e/ and /ɛ/ occur as: a) ɛ] when the coda is /L/ (see Elvira); b) as [i] when the rhyme has no coda (see elefante); c) there is some variation between [i], [e] and [E] when the coda is an /R/ (see ermida)'. Before a coda /L/ the source gives [ɛ], and Infopédia writes [ɛ] first in 6 of the 6 single words in this context. Before a coda /R/ the source gives variation between [i], [e] and [ɛ], so it does not rank them. Infopédia decides the order: it writes [ɛ] first in 50 of the 73 single words in this context, [e] in 15 and [i] in 7. Infopédia carries the Lisbon assumption. Cunha & Cintra (7th ed., p. 53) give erguer with [i], and Infopédia writes [e] first there: erguer [eɾˈɡeɾ, iɾˈɡeɾ]. This rule and the two PT_INITIAL_E_LIQUID_CODA_CANDIDATE rules rank the slot [ɛ], [e], [i]. Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], so no rule offers [ɨ]. See PT_INITIAL_E_OPEN for the row candidates."
     },
     {
       "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_E",
@@ -1878,7 +2004,10 @@
         "l",
         "r"
       ],
-      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [e]. The rule does not change the transcription. See PT_INITIAL_E_LIQUID_CODA."
+      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [e]. The rule does not change the transcription. See PT_INITIAL_E_LIQUID_CODA. Source check: Mateus and d'Andrade (1998, §1.6, p. 26) state variation between [i], [e] and an open vowel when the coda is /R/ (ermida). Vigário (2003: 97): «variation is not possible in initial vowels belonging to syllables closed by /l/ or containing diphthongs, as well as in unpredictable exceptional cases». Ex. (146) gives helvético with the open vowel and *[e]. The candidate [e] is therefore stated before coda /R/ and excluded before coda /l/.",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.6, p. 26; Vigário 2003, §10, p. 97",
+      "citation_status": "partial"
     },
     {
       "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_I",
@@ -1896,25 +2025,10 @@
         "l",
         "r"
       ],
-      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [i]. The rule does not change the transcription. See PT_INITIAL_E_LIQUID_CODA."
-    },
-    {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [
-        "ɛ"
-      ],
-      "surface": "ɨ",
-      "grapheme": [
-        "e"
-      ],
-      "word_initial": true,
-      "stress": "unstressed",
-      "followed_by": "coda",
-      "followed_by_grapheme": [
-        "l",
-        "r"
-      ],
-      "notes": "The fourth lattice candidate of an unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is the [ɨ] of the general reduction. The rule does not change the transcription. See PT_INITIAL_E_LIQUID_CODA."
+      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before a coda ⟨l⟩ or ⟨r⟩ is [i]. The rule does not change the transcription. See PT_INITIAL_E_LIQUID_CODA. Source check: Mateus and d'Andrade (1998, §1.6, p. 26) state variation between [i], [e] and an open vowel when the coda is /R/ (ermida). Vigário (2003: 97): «variation is not possible in initial vowels belonging to syllables closed by /l/ or containing diphthongs, as well as in unpredictable exceptional cases». Ex. (146) gives helvético with the open vowel and *[e]. The candidate [i] is therefore stated before coda /R/ and excluded before coda /l/.",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.6, p. 26; Vigário 2003, §10, p. 97",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_STOP_INITIAL_E_OPEN",
@@ -1956,7 +2070,7 @@
         "n",
         "ɲ"
       ],
-      "notes": "An unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [ɛ]: etnia [ɛtˈniɐ], ecdémico [ɛkˈdɛmiku], eczema [ɛkˈzemɐ]. Cunha & Cintra (7th ed., p. 53): 'Também não se reduziram as vogais átonas de cultismos, como o [a] de actor; o [ɛ] de director; o [ɔ] de adopção'. On p. 88 they write that Portugal kept the etymological consonant in the spelling 'sempre que se seguem às vogais átonas a (aberta), e ou o (semiabertas), como forma de indicar a abertura dessas vogais', and that this spelling is the way to distinguish 'no português europeu, as pretônicas abertas ou semiabertas das reduzidas'. The same page names autóctone, compacto, apto and inepto as words where the consonant is spoken. Neither page names a spoken consonant as the cause of the full vowel. The rule takes an inference from the two pages: a stop letter before another consonant is the written mark of a learned word, and the unstressed ⟨e⟩ and ⟨o⟩ of a learned word do not reduce. AO90 removes the consonants that are not spoken, so in AO90 spelling the stop letter is spoken. The rule takes ⟨p b t d c k g⟩ before a consonant other than ⟨l⟩ or ⟨r⟩. A stop before ⟨l⟩ or ⟨r⟩ starts the next syllable (aplicar), and a word-final stop stays out. Infopédia writes [ɛ] first in 89 of the 91 single words that reach these rules and [e] in 2 (ecmófobo, ecmofóbico). Infopédia carries the Lisbon assumption. This rule and the three PT_CODA_STOP_INITIAL_E_CANDIDATE rules rank the slot [ɛ], [e], [i], [ɨ]. They come before the PT_INITIAL_E_CODA rules, which keep the other codas. See PT_INITIAL_E_OPEN for the row candidates."
+      "notes": "An unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [ɛ]: etnia [ɛtˈniɐ], ecdémico [ɛkˈdɛmiku], eczema [ɛkˈzemɐ]. Cunha & Cintra (7th ed., p. 53): 'Também não se reduziram as vogais átonas de cultismos, como o [a] de actor; o [ɛ] de director; o [ɔ] de adopção'. On p. 88 they write that Portugal kept the etymological consonant in the spelling 'sempre que se seguem às vogais átonas a (aberta), e ou o (semiabertas), como forma de indicar a abertura dessas vogais', and that this spelling is the way to distinguish 'no português europeu, as pretônicas abertas ou semiabertas das reduzidas'. The same page names autóctone, compacto, apto and inepto as words where the consonant is spoken. Neither page names a spoken consonant as the cause of the full vowel. The rule takes an inference from the two pages: a stop letter before another consonant is the written mark of a learned word, and the unstressed ⟨e⟩ and ⟨o⟩ of a learned word do not reduce. AO90 removes the consonants that are not spoken, so in AO90 spelling the stop letter is spoken. The rule takes ⟨p b t d c k g⟩ before a consonant other than ⟨l⟩ or ⟨r⟩. A stop before ⟨l⟩ or ⟨r⟩ starts the next syllable (aplicar), and a word-final stop stays out. Infopédia writes [ɛ] first in 89 of the 91 single words that reach these rules and [e] in 2 (ecmófobo, ecmofóbico). Infopédia carries the Lisbon assumption. This rule and the two PT_CODA_STOP_INITIAL_E_CANDIDATE rules rank the slot [ɛ], [e], [i]. Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], so no rule offers [ɨ]. They come before the PT_INITIAL_E_CODA rules, which keep the other codas. See PT_INITIAL_E_OPEN for the row candidates."
     },
     {
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_E",
@@ -1998,7 +2112,10 @@
         "n",
         "ɲ"
       ],
-      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [e]. The rule does not change the transcription. See PT_CODA_STOP_INITIAL_E_OPEN."
+      "notes": "The second lattice candidate of an unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [e]. The rule does not change the transcription. See PT_CODA_STOP_INITIAL_E_OPEN. Source check: Vázquez Diéguez (2015: 249, §3.3) lists «ec- [ek], 4 palavras (do grego): ectozoário, eczema, eczemático e eczematoso», and separately nine Greek ec- words with the open [ɛ] (ectasia, ectlipse and others). The page states [e] for these four words only. It gives no [e] for other words with a stop letter and another consonant after an initial ⟨e⟩.",
+      "source_id": "vazquez_dieguez2015",
+      "locator": "§3.3, p. 249",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
@@ -2040,49 +2157,10 @@
         "n",
         "ɲ"
       ],
-      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [i]. The rule does not change the transcription. See PT_CODA_STOP_INITIAL_E_OPEN."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [
-        "ɛ"
-      ],
-      "surface": "ɨ",
-      "grapheme": [
-        "e"
-      ],
-      "word_initial": true,
-      "stress": "unstressed",
-      "followed_by": "coda",
-      "followed_by_grapheme": [
-        "p",
-        "b",
-        "t",
-        "d",
-        "c",
-        "k",
-        "g"
-      ],
-      "followed_by_phoneme_2": [
-        "p",
-        "b",
-        "t",
-        "d",
-        "k",
-        "ɡ",
-        "f",
-        "v",
-        "s",
-        "z",
-        "s̺",
-        "z̺",
-        "ʃ",
-        "ʒ",
-        "m",
-        "n",
-        "ɲ"
-      ],
-      "notes": "The fourth lattice candidate of an unstressed word-initial ⟨e⟩ before a stop letter and another consonant is the [ɨ] of the general reduction. The rule does not change the transcription. See PT_CODA_STOP_INITIAL_E_OPEN."
+      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before a stop letter and another consonant is [i]. The rule does not change the transcription. See PT_CODA_STOP_INITIAL_E_OPEN. Source check, secondary: Vázquez Diéguez (2015: 244) quotes Teyssier (1989: 28): «e átono inicial soa em geral [i], p. ex. enorme», and gives the open [ɛ] as the rarer value. Teyssier is read only as quoted. The statement is for an initial ⟨e⟩ in general. The ec- words before a stop on p. 249 are listed with [ɛ] or [e], not [i].",
+      "source_id": "vazquez_dieguez2015",
+      "locator": "p. 244 (Teyssier 1989: 28, quoted)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_STOP_E_OPEN",
@@ -2166,7 +2244,10 @@
         "n",
         "ɲ"
       ],
-      "notes": "The second lattice candidate of an unstressed ⟨e⟩ before a stop letter and another consonant is the reduced [ɨ]. The rule does not change the transcription. See PT_CODA_STOP_E_OPEN."
+      "notes": "The second lattice candidate of an unstressed ⟨e⟩ before a stop letter and another consonant is the reduced [ɨ]. The rule does not change the transcription. See PT_CODA_STOP_E_OPEN. Source check: Vigário (2003: 67): «Vowel reduction (VR) is a rather general process that affects stressless vowels, and that consists of (i) the raising and centralization of non-high non-back vowels, (ii) the raising in one degree of the low central vowel, and (iii) the raising of non-high round vowels, as shown in (70)». Ex. (70) on p. 68 maps /e, ɛ/ to the reduced vowel. The page then says «There are many exceptions to VR, as shown in (73)»; mestrado, direccional and metrificar keep the open vowel. It gives no statement for the context of a stop letter and another consonant.",
+      "source_id": "vigario2003",
+      "locator": "§3, p. 67; ex. (70), p. 68; ex. (73), p. 69",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_STOP_E_CANDIDATE_CLOSE",
@@ -2208,7 +2289,8 @@
         "n",
         "ɲ"
       ],
-      "notes": "The third lattice candidate of an unstressed ⟨e⟩ before a stop letter and another consonant is [e]. The rule does not change the transcription. See PT_CODA_STOP_E_OPEN."
+      "notes": "The third lattice candidate of an unstressed ⟨e⟩ before a stop letter and another consonant is [e]. The rule does not change the transcription. See PT_CODA_STOP_E_OPEN. UNSOURCED: no saved source states [e] for an unstressed ⟨e⟩ before a stop letter and another consonant. Vigário (2003: 68-69, ex. 70 and 73) gives the reduced vowel and, for lexical exceptions, the open [ɛ] (direccional, metrificar, mestrado).",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_CODA_STOP_O_OPEN",
@@ -2292,7 +2374,10 @@
         "n",
         "ɲ"
       ],
-      "notes": "The second lattice candidate of an unstressed ⟨o⟩ before a stop letter and another consonant is the reduced [u]. The rule does not change the transcription. See PT_CODA_STOP_O_OPEN."
+      "notes": "The second lattice candidate of an unstressed ⟨o⟩ before a stop letter and another consonant is the reduced [u]. The rule does not change the transcription. See PT_CODA_STOP_O_OPEN. Source check: Vigário (2003: 67): «Vowel reduction (VR) is a rather general process that affects stressless vowels, and that consists of (i) the raising and centralization of non-high non-back vowels, (ii) the raising in one degree of the low central vowel, and (iii) the raising of non-high round vowels, as shown in (70)». Ex. (70) on p. 68 maps /o, ɔ/ to [u]. The page then says «There are many exceptions to VR, as shown in (73)»; procuração keeps the open vowel. It gives no example of ⟨o⟩ before a stop letter and another consonant. For a word-initial vowel, p. 93 says low round vowels are not raised to [u].",
+      "source_id": "vigario2003",
+      "locator": "§3, p. 67; ex. (70), p. 68; ex. (73), p. 69",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_STOP_O_CANDIDATE_CLOSE",
@@ -2334,7 +2419,8 @@
         "n",
         "ɲ"
       ],
-      "notes": "The third lattice candidate of an unstressed ⟨o⟩ before a stop letter and another consonant is [o]. The rule does not change the transcription. See PT_CODA_STOP_O_OPEN."
+      "notes": "The third lattice candidate of an unstressed ⟨o⟩ before a stop letter and another consonant is [o]. The rule does not change the transcription. See PT_CODA_STOP_O_OPEN. UNSOURCED: no saved source states [o] for an unstressed ⟨o⟩ before a stop letter and another consonant. Vigário (2003: 95, ex. 142) marks optimista, with the vowel before p+t, with the open vowel and excludes [o]; that word is lexically marked.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
@@ -2356,7 +2442,10 @@
         "m",
         "n"
       ],
-      "notes": "An unstressed word-initial ⟨e⟩ before another coda consonant keeps [e], and its second lattice candidate is [ɛ]: eclipse [eˈklipsɨ], ecler [eˈklɛɾ]. The context is mostly an obstruent before a liquid. A stop letter before another consonant takes the PT_CODA_STOP_INITIAL_E rules, which come first. No source read names this context: Mateus & d'Andrade (1998, p. 26) name the codas /L/, /R/ and /S/ only. The [ɛ] candidate rests on Infopédia only. Infopédia writes [e] first in 45 of the 63 single words in this context, [ɛ] in 14 and [i] in 4. Before an obstruent and a liquid it writes [e] first in 45 of 61. This rule and PT_INITIAL_E_CODA_CANDIDATE_I and PT_INITIAL_E_CODA_CANDIDATE_REDUCED rank the slot [e], [ɛ], [i], [ɨ]. The rule does not change the transcription. See PT_INITIAL_E_OPEN for the row candidates."
+      "notes": "An unstressed word-initial ⟨e⟩ before another coda consonant keeps [e], and its second lattice candidate is [ɛ]: eclipse [eˈklipsɨ], ecler [eˈklɛɾ]. The context is mostly an obstruent before a liquid. A stop letter before another consonant takes the PT_CODA_STOP_INITIAL_E rules, which come first. No source read names this context: Mateus & d'Andrade (1998, p. 26) name the codas /L/, /R/ and /S/ only. The [ɛ] candidate rests on Infopédia only. Infopédia writes [e] first in 45 of the 63 single words in this context, [ɛ] in 14 and [i] in 4. Before an obstruent and a liquid it writes [e] first in 45 of 61. This rule and PT_INITIAL_E_CODA_CANDIDATE_I rank the slot [e], [ɛ], [i]. Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], so no rule offers [ɨ]. The rule does not change the transcription. See PT_INITIAL_E_OPEN for the row candidates. Source check: Vázquez Diéguez (2015: 249, §3.3) lists «9 palavras (do grego): ectasia, ectlipse» and seven more with the open [ɛ] for ec-. This states [ɛ] for these Greek words only. eclipse and ecler are not listed. The statement in this note that the [ɛ] candidate rests on Infopédia only holds for those two words.",
+      "source_id": "vazquez_dieguez2015",
+      "locator": "§3.3, p. 249",
+      "citation_status": "partial"
     },
     {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_I",
@@ -2378,29 +2467,10 @@
         "m",
         "n"
       ],
-      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before another coda consonant is [i]. The rule does not change the transcription. See PT_INITIAL_E_CODA_CANDIDATE_OPEN."
-    },
-    {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [
-        "ɛ"
-      ],
-      "surface": "ɨ",
-      "grapheme": [
-        "e"
-      ],
-      "word_initial": true,
-      "stress": "unstressed",
-      "followed_by": "coda",
-      "followed_by_grapheme_not": [
-        "l",
-        "r",
-        "s",
-        "x",
-        "m",
-        "n"
-      ],
-      "notes": "The fourth lattice candidate of an unstressed word-initial ⟨e⟩ before another coda consonant is the [ɨ] of the general reduction. The rule does not change the transcription. See PT_INITIAL_E_CODA_CANDIDATE_OPEN."
+      "notes": "The third lattice candidate of an unstressed word-initial ⟨e⟩ before another coda consonant is [i]. The rule does not change the transcription. See PT_INITIAL_E_CODA_CANDIDATE_OPEN. Source check: Vázquez Diéguez (2015: 244) quotes Teyssier (1989: 28): «e átono inicial soa em geral [i], p. ex. enorme». Mateus and d'Andrade (1998, §1.6, p. 26) state variation between [i], [e] and an open vowel when the coda is /R/ (ermida). The statements are for an initial ⟨e⟩ in general and for coda /R/. No saved source names the context of an obstruent and a liquid.",
+      "source_id": "vazquez_dieguez2015",
+      "locator": "p. 244 (Teyssier 1989: 28, quoted); Mateus & d'Andrade 1998, §1.6, p. 26",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_L_A_OPEN",
@@ -2416,23 +2486,7 @@
       "followed_by_grapheme": [
         "l"
       ],
-      "notes": "An unstressed ⟨a⟩ before a coda ⟨l⟩ is [a], not the reduced [ɐ]: altar [aɫˈtaɾ], calçado [kaɫˈsadu], falcão [faɫˈkɐ̃w̃]. Cunha & Cintra (7th ed., p. 53) list among the unstressed vowels that do not reduce 'as vogais [a], [ɛ], [o] protegidas por l implosivo de altar, delgado, soldado, colchão, Setúbal e amável'. The rule takes an ⟨l⟩ before a consonant and a word-final ⟨l⟩. A word-final ⟨l⟩ is in a coda, so it is implosive, and the clause names the ⟨l⟩, not a position in the word. Two examples of the source, Setúbal and amável, have a word-final ⟨l⟩. A digraph ⟨lh⟩ is not a coda ⟨l⟩. Infopédia writes [a] first in 2,720 of the 2,726 single words that this rule changes and [ɐ] in 5. Infopédia carries the Lisbon assumption. This rule and PT_CODA_L_A_CANDIDATE_REDUCED rank the slot [a], [ɐ]. The PT_CODA_L rules come after the word lists and the word-initial rules, which keep their values."
-    },
-    {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [
-        "a"
-      ],
-      "surface": "ɐ",
-      "grapheme": [
-        "a"
-      ],
-      "stress": "unstressed",
-      "followed_by": "coda",
-      "followed_by_grapheme": [
-        "l"
-      ],
-      "notes": "The second lattice candidate of an unstressed ⟨a⟩ before a coda ⟨l⟩ is the reduced [ɐ]. The rule does not change the transcription. See PT_CODA_L_A_OPEN."
+      "notes": "An unstressed ⟨a⟩ before a coda ⟨l⟩ is [a], not the reduced [ɐ]: altar [aɫˈtaɾ], calçado [kaɫˈsadu], falcão [faɫˈkɐ̃w̃]. Cunha & Cintra (7th ed., p. 53) list among the unstressed vowels that do not reduce 'as vogais [a], [ɛ], [o] protegidas por l implosivo de altar, delgado, soldado, colchão, Setúbal e amável'. The rule takes an ⟨l⟩ before a consonant and a word-final ⟨l⟩. A word-final ⟨l⟩ is in a coda, so it is implosive, and the clause names the ⟨l⟩, not a position in the word. Two examples of the source, Setúbal and amável, have a word-final ⟨l⟩. A digraph ⟨lh⟩ is not a coda ⟨l⟩. Infopédia writes [a] first in 2,720 of the 2,726 single words that this rule changes and [ɐ] in 5. Infopédia carries the Lisbon assumption. This rule ranks the slot [a]. Vigário (2003: 70, clause iii; p. 86, ex. 118 palrar [a]) says that vowel reduction does not apply to a non-round vowel in a syllable closed by /l/, so no rule offers [ɐ]. The PT_CODA_L rules come after the word lists and the word-initial rules, which keep their values."
     },
     {
       "id": "PT_CODA_L_E_OPEN",
@@ -2448,23 +2502,7 @@
       "followed_by_grapheme": [
         "l"
       ],
-      "notes": "An unstressed ⟨e⟩ before a coda ⟨l⟩ is [ɛ], not the reduced [ɨ]: delgado [dɛɫˈɡadu], amável [ɐˈmavɛɫ], móvel [ˈmɔvɛɫ]. Cunha & Cintra (7th ed., p. 53) list among the unstressed vowels that do not reduce 'as vogais [a], [ɛ], [o] protegidas por l implosivo de altar, delgado, soldado, colchão, Setúbal e amável'. The rule takes an ⟨l⟩ before a consonant and a word-final ⟨l⟩. A word-final ⟨l⟩ is in a coda, so it is implosive, and the clause names the ⟨l⟩, not a position in the word. Two examples of the source, Setúbal and amável, have a word-final ⟨l⟩. A digraph ⟨lh⟩ is not a coda ⟨l⟩. Infopédia writes [ɛ] first in 213 of the 217 single words with a medial ⟨el⟩ + consonant that this rule changes, and in 1,852 of the 1,858 with a word-final ⟨el⟩. Infopédia carries the Lisbon assumption. This rule and PT_CODA_L_E_CANDIDATE_REDUCED rank the slot [ɛ], [e], [ɨ]."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [
-        "ɛ"
-      ],
-      "surface": "ɨ",
-      "grapheme": [
-        "e"
-      ],
-      "stress": "unstressed",
-      "followed_by": "coda",
-      "followed_by_grapheme": [
-        "l"
-      ],
-      "notes": "The third lattice candidate of an unstressed ⟨e⟩ before a coda ⟨l⟩ is the reduced [ɨ]. The rule does not change the transcription. See PT_CODA_L_E_OPEN."
+      "notes": "An unstressed ⟨e⟩ before a coda ⟨l⟩ is [ɛ], not the reduced [ɨ]: delgado [dɛɫˈɡadu], amável [ɐˈmavɛɫ], móvel [ˈmɔvɛɫ]. Cunha & Cintra (7th ed., p. 53) list among the unstressed vowels that do not reduce 'as vogais [a], [ɛ], [o] protegidas por l implosivo de altar, delgado, soldado, colchão, Setúbal e amável'. The rule takes an ⟨l⟩ before a consonant and a word-final ⟨l⟩. A word-final ⟨l⟩ is in a coda, so it is implosive, and the clause names the ⟨l⟩, not a position in the word. Two examples of the source, Setúbal and amável, have a word-final ⟨l⟩. A digraph ⟨lh⟩ is not a coda ⟨l⟩. Infopédia writes [ɛ] first in 213 of the 217 single words with a medial ⟨el⟩ + consonant that this rule changes, and in 1,852 of the 1,858 with a word-final ⟨el⟩. Infopédia carries the Lisbon assumption. This rule ranks the slot [ɛ], [e]. Vigário (2003: 86, ex. 118 delgado [ɛ], relvinha [ɛ]) and Shih (2024: 56: «only [ɛ] surfaces in the output») say that the vowel is low in this syllable, so no rule offers [ɨ]."
     },
     {
       "id": "PT_CODA_L_O_CLOSE",
@@ -2496,7 +2534,10 @@
       "followed_by_grapheme": [
         "l"
       ],
-      "notes": "The second lattice candidate of an unstressed ⟨o⟩ before a coda ⟨l⟩ is [ɔ]. The rule does not change the transcription. See PT_CODA_L_O_CLOSE."
+      "notes": "The second lattice candidate of an unstressed ⟨o⟩ before a coda ⟨l⟩ is [ɔ]. The rule does not change the transcription. See PT_CODA_L_O_CLOSE. Source check: Shih (2024: 56): «it is possible that unstressed /ɔ/ in lateral-ending syllables has different realizations (i.e. [ɔ], [o], or [u]) in the nonce word experiment». This states [ɔ] as one possible realization. It gives no word with [ɔ] and no rate.",
+      "source_id": "shih2024",
+      "locator": "§2.2, p. 56",
+      "citation_status": "partial"
     },
     {
       "id": "PT_CODA_L_O_CANDIDATE_REDUCED",
@@ -2512,7 +2553,10 @@
       "followed_by_grapheme": [
         "l"
       ],
-      "notes": "The third lattice candidate of an unstressed ⟨o⟩ before a coda ⟨l⟩ is the reduced [u]. The rule does not change the transcription. See PT_CODA_L_O_CLOSE."
+      "notes": "The third lattice candidate of an unstressed ⟨o⟩ before a coda ⟨l⟩ is the reduced [u]. The rule does not change the transcription. See PT_CODA_L_O_CLOSE. Source check, secondary: Shih (2024: 56), reporting Andrade (1980) as cited in Vigário (2003: 368): «/ɔ/ can surface as [o] or [u] for some words». The statement is for /ɔ/ and for some words. For /o/ the page says the reduction is blocked and the vowel surfaces as [o]. Andrade (1980) was not read.",
+      "source_id": "shih2024",
+      "locator": "§2.2, p. 56 (Andrade 1980, cited in Vigário 2003: 368)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_STRESSED_E_PREPALATAL_CLOSE",
@@ -2630,7 +2674,9 @@
         "fixos",
         "fixas"
       ],
-      "notes": "Word forms of PT_X_KS whose stem would also match other words: nexo is inside inexorável [z], and fixo is inside fixe and fixolas [ʃ]. Infopédia: nexo ˈnɛksu, fixo ˈfiksu."
+      "notes": "Word forms of PT_X_KS whose stem would also match other words: nexo is inside inexorável [z], and fixo is inside fixe and fixolas [ʃ]. Infopédia: nexo ˈnɛksu, fixo ˈfiksu. Source check: Infopédia writes «ˈnɛksu» (nexo) and «ˈfiksu» (fixo).",
+      "source_id": "infopedia_dlp",
+      "locator": "entries nexo, fixo"
     },
     {
       "id": "PT_X_S",
@@ -2649,7 +2695,10 @@
                 "auxíli",
         "auxili"
       ],
-      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar."
+      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio). The pages state the four words. No saved page gives auxiliar or another word of these stems.",
+      "source_id": "infopedia_dlp",
+      "citation_status": "partial",
+      "locator": "entries sintaxe, máximo, próximo, auxílio"
     }
   ],
   "sandhi_rules": [
@@ -2795,7 +2844,7 @@
       "publisher": "Mouton de Gruyter",
       "url": null,
       "pages": null,
-      "notes": "Prosodic-word structure and stress in European Portuguese; background for the stress-conditioned mid-vowel height and reduction facts."
+      "notes": "Prosodic-word structure and stress in European Portuguese; background for the stress-conditioned mid-vowel height and reduction facts. Read: printed pp. 67-72 (section 3, Vowel reduction) and pp. 92-98 (section 10, Word initial vowels) from saved excerpts of the PDF text layer, which prints ɔ as ç and ɨ as ˆ."
     },
     {
       "id": "vazquez_dieguez2015",
@@ -2846,6 +2895,66 @@
       "url": "https://repositorio.ulisboa.pt/server/api/core/bitstreams/2510503a-f7a8-469e-9d1a-40e9d974576f/content",
       "pages": "11",
       "notes": "Strong /r/ after a coda consonant or a nasal vowel (PT_STRONG_R_AFTER_CODA). Page 11 lists the contexts of the strong rhotic in standard European Portuguese and attributes them to Mateus e Andrade (2000: 15) and Mateus, Falé & Freitas (2016: 135-136), which are cited through this page."
+    },
+    {
+      "id": "infopedia_pt_ipa",
+      "author": "Porto Editora (Infopédia)",
+      "year": 2026,
+      "title": "European Portuguese IPA Lexicon (Infopédia), dataset TigreGotico/infopedia-pt-ipa",
+      "publisher": "Hugging Face dataset, revision e8f7acad51983577baa894b589ca564251aa0979",
+      "url": "https://huggingface.co/datasets/TigreGotico/infopedia-pt-ipa/tree/e8f7acad51983577baa894b589ca564251aa0979",
+      "notes": "Derived copy of the Infopédia dictionary pronunciations. A row id is the zero-based line number in infopedia_pt_ipa.jsonl at the pinned revision. Rows were read from the file at that revision."
+    },
+    {
+      "id": "shih2024",
+      "author": "Shih, Shu-hao",
+      "year": 2024,
+      "title": "Phonetics of European Portuguese stress: A nonce word experiment",
+      "publisher": "Journal of the International Phonetic Association 54(1), Cambridge University Press (published online 2023)",
+      "url": null,
+      "doi": "10.1017/S0025100323000063",
+      "pages": "54-56",
+      "notes": "Read on pp. 54-56 from a 200 dpi render. Secondary review of Vigário (2003) and Andrade (1980, cited in Vigário 2003: 368); the examples are from those works, not from Shih's own data."
+    },
+    {
+      "id": "portal_fonetica",
+      "author": "Portal da Língua Portuguesa (ILTEC)",
+      "year": 2026,
+      "title": "Dicionário Fonético, Pronúncia indicativa para Lisboa (padrão)",
+      "publisher": "Instituto de Linguística Teórica e Computacional (ILTEC)",
+      "url": "http://www.portaldalinguaportuguesa.org/index.php?action=fonetica&act=list",
+      "pages": null,
+      "notes": "READ (saved result page of each entry). Each page gives one reading for the Lisbon standard. The pages carry no publication year; the year is the year of access. The Portal hosts a rule-based generator of pronunciation lexica (Ashby et al. 2012, Interspeech 2012: «deliver a free, open-source tool for the automatic generation of accent-specific pronunciation lexica within the existing online lexical knowledge base, the Portal da Língua Portuguesa»); the pages do not say whether a reading is generated or edited by hand, so a reading shows what this one resource gives and is not an independent attestation."
+    },
+    {
+      "id": "priberam_ortoepia",
+      "author": "Priberam Informática",
+      "year": 2026,
+      "title": "Dicionário Priberam da Língua Portuguesa, ortoepia of the entries daquele, dele, desde, desta, dela, nesta and nela",
+      "publisher": "Priberam",
+      "url": "https://dicionario.priberam.org/",
+      "pages": null,
+      "notes": "READ (saved entry pages). Each entry marks the stressed vowel with |ê| (close) or |é| (open). The year is the year of access."
+    },
+    {
+      "id": "infopedia_dlp",
+      "author": "Porto Editora",
+      "year": 2026,
+      "title": "Infopédia, Dicionário da Língua Portuguesa, entries nexo, fixo, sintaxe, máximo, próximo and auxílio",
+      "publisher": "Porto Editora",
+      "url": "https://www.infopedia.pt/dicionarios/lingua-portuguesa/",
+      "pages": null,
+      "notes": "READ (saved entry pages, IPA beside the syllable division). The year is the year of access."
+    },
+    {
+      "id": "wiktionary_en_trouxe",
+      "author": "Wiktionary contributors (English edition)",
+      "year": 2026,
+      "title": "trouxe, Portuguese, Pronunciation",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wiktionary.org/wiki/trouxe",
+      "pages": null,
+      "notes": "READ (saved page, revision 85948820). User-edited wiki tier; the entry names no primary source. The year is the year of access."
     }
   ],
   "wikipedia": [
