@@ -51,13 +51,13 @@ No spec names `nb` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 3 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
+The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
 
 1. <a id="src-haugen1976"></a>Haugen, E. (1976). *The Scandinavian Languages: An Introduction to their History*. Faber and Faber.
 2. <a id="src-kristoffersen2000"></a>Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press.
 3. <a id="src-phoible"></a>Moran, Steven & McCloy, Daniel (eds.) (2019). *PHOIBLE 2.0*. Max Planck Institute for the Science of Human History. [phoible.org](https://phoible.org/)
 4. <a id="src-kristoffersen2015"></a>Kristoffersen, G. (2015). *Innføring i norsk fonologi*. University of Bergen (Bergen Open Research Archive), 4th ed. Cited: 3, 6, 24, 27, 28, 29, 31. [bora.uib.no](https://bora.uib.no/handle/1956/15694)
-5. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21. [hf.ntnu.no](https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf)
+5. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21.
 6. <a id="src-berg_aa2022"></a>Berg, I. & Aa, L. I. (2022). *Palatalisering av velarer: Historie, variasjon og normering*. In Hagen, K., Kristoffersen, G. & Vangsnes, Ø. A. (eds.), Språk i arkiva, Novus forlag. Cited: 21.
 <!-- atlas:sources end -->
 
