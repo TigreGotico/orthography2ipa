@@ -456,7 +456,7 @@
       "publisher": "Motilal Banarsidass, Delhi",
       "url": null,
       "pages": null,
-      "notes": "Ohala, M. (1983). Aspects of Hindi Phonology. Motilal Banarsidass, Delhi. UNSOURCED: no copy read. The schwa-deletion rule of pp. 139-140 and the example jangalii of p. 128 are cited only «via Narasimhan, Sproat & Kiraz 2004» (p. 326)."
+      "notes": "Ohala, M. (1983). Aspects of Hindi Phonology. Motilal Banarsidass, Delhi. Chapter 6, the ə-deletion rule. Printed pages 127 and 137 read from page renders; the rest of the book is not read. The schwa-deletion rule of pp. 139-140 and the example jangalii of p. 128 are cited only «via Narasimhan, Sproat & Kiraz 2004» (p. 326)."
     },
     {
       "id": "ohala1999",
@@ -1169,9 +1169,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules: the schwa after a consonant cluster stays, so प्रकार is [pɾəkaːɾ]. Narasimhan, Sproat & Kiraz 2004, p. 326: «any consonant cluster created as a result of schwa deletion must satisfy the phonotactic constraints on consonant clusters in Hindi». The paper prints only part of its list of illegal clusters. It names “rgm”, “lgm”, “drk” and “drt” (pp. 327-328), “rwṭ” and “rkṭ” (p. 328) and “bt” (the filter expression, p. 328). Ohala 1986, p. 10, says deletion after a cluster varies by speaker: «the same speaker deletes the schwa depending on these sociolinguistic variables». Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The spec keeps the schwa after every cluster. This under-deletes where the new cluster is legal (the paper's jangalii → janglii, p. 326); it is an approximation that the sources support only in part, so the status is partial. जंगली already deletes: the anusvara counts as a vowel, not as a cluster member.",
+      "notes": "Guard for the medial rules: the schwa after a consonant cluster stays, so प्रकार is [pɾəkaːɾ]. Narasimhan, Sproat & Kiraz 2004, p. 326: «any consonant cluster created as a result of schwa deletion must satisfy the phonotactic constraints on consonant clusters in Hindi». The paper prints only part of its list of illegal clusters. It names “rgm”, “lgm”, “drk” and “drt” (pp. 327-328), “rwṭ” and “rkṭ” (p. 328) and “bt” (the filter expression, p. 328). Ohala 1986, p. 10, says deletion after a cluster varies by speaker: «the same speaker deletes the schwa depending on these sociolinguistic variables». Ohala 1986, p. 2: rule (2) «ə --> Ø / VC___CV» states only the VC__CV context, which implies no deletion after a cluster. Narasimhan, Sproat & Kiraz 2004, §3.3, p. 326: «The left context specifies that a consonant (cluster) must precede the schwa for it to delete.» (rule 2 has VC(C) before the schwa). The spec keeps the schwa after every cluster. This under-deletes where the new cluster is legal (the paper's jangalii → janglii, p. 326); it is an approximation that the sources support only in part, so the status is partial. जंगली already deletes: the anusvara counts as a vowel, not as a cluster member. Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1228,9 +1228,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1287,9 +1287,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1346,9 +1346,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1405,9 +1405,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1464,9 +1464,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1523,9 +1523,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1582,9 +1582,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1641,9 +1641,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1700,9 +1700,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1759,9 +1759,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1818,9 +1818,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1877,9 +1877,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1936,9 +1936,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -1995,9 +1995,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2054,9 +2054,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2113,9 +2113,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2172,9 +2172,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2231,9 +2231,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2290,9 +2290,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2349,9 +2349,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2408,9 +2408,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2467,9 +2467,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2526,9 +2526,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2585,9 +2585,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2644,9 +2644,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2703,9 +2703,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2762,9 +2762,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2821,9 +2821,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2880,9 +2880,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2939,9 +2939,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -2998,9 +2998,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3057,9 +3057,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3116,9 +3116,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3175,9 +3175,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3234,9 +3234,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3293,9 +3293,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3352,9 +3352,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3411,9 +3411,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3470,9 +3470,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3529,9 +3529,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3588,9 +3588,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3647,9 +3647,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3706,9 +3706,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3765,9 +3765,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
@@ -3824,9 +3824,9 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10).",
+      "notes": "Guard for the medial rules; see HI_SCHWA_KEEP_b (Narasimhan, Sproat & Kiraz 2004, p. 326; Ohala 1986, pp. 2 and 10). Ohala 1983, p. 137: «If the cluster that would result from the deletion of the /ə/ would violate the constraints of Hindi, then the /ə/ is not deleted.» Ohala also reports that the deletion applies in many cases when a geminate precedes (VC:–CV), and that speakers vary.",
       "source_id": "ohala1986",
-      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326",
+      "locator": "Ohala 1986, pp. 2 and 10; Narasimhan, Sproat & Kiraz 2004, IJST 7(4), §3.3, p. 326; Ohala 1983, Aspects of Hindi Phonology, p. 137",
       "citation_status": "partial"
     },
     {
