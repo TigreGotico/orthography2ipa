@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.1a3](https://github.com/TigreGotico/orthography2ipa/tree/9.1.1a3) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.1a2...9.1.1a3)
+
+**Merged pull requests:**
+
+- docs\(ir\): overview with diagrams, embedding, fragments, compatibility and spec versions [\#3165](https://github.com/TigreGotico/orthography2ipa/pull/3165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.1a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.1a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.1a1...9.1.1a2)
@@ -355,15 +363,10 @@
 **Merged pull requests:**
 
 - ci: loom parity check on IR and export changes [\#3034](https://github.com/TigreGotico/orthography2ipa/pull/3034) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- chore\(bench\): one benchmark cache directory for all worktrees [\#3031](https://github.com/TigreGotico/orthography2ipa/pull/3031) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.147.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.3a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.2a1...7.147.3a1)
-
-**Merged pull requests:**
-
-- fix\(citations\): the report counts a rule in the spec that defines it, and no page holds typed totals [\#3030](https://github.com/TigreGotico/orthography2ipa/pull/3030) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.147.2a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.2a1) (2026-12-04)
 
