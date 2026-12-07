@@ -89,7 +89,7 @@ PYTHONPATH=$PWD python scripts/gen_language_atlas.py --write
 python scripts/docs_nav.py --write
 ```
 
-The charts of the evaluation pages read the same board files. Rewrite them too:
+The figures of the evaluation pages read the same board files. Draw them again with a Python that has matplotlib. matplotlib is not a dependency of the package, and `--check` does not need it:
 
 ```bash
 PYTHONPATH=$PWD python scripts/gen_doc_charts.py --write
@@ -136,7 +136,7 @@ in between.
 | Scoreboard in sync | A `docs/evaluation/generated/scoreboard.md` that differs from what `results.json` renders | `PYTHONPATH=$PWD python -m pytest tests/test_thin_row_marker.py` |
 | Docs prose | A generated page that fails the prose lint (fix the generator, then regenerate) | `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py` |
 | Language atlas | An atlas block or index that differs from what the specs and `results.json` render | `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check` |
-| Evaluation charts | A chart that differs from what the board files render | `PYTHONPATH=$PWD python scripts/gen_doc_charts.py --check` |
+| Evaluation charts | A `docs/img/<name>.json` that differs from what the board files and the atlas indexes give | `PYTHONPATH=$PWD python scripts/gen_doc_charts.py --check` |
 
 The language atlas check in CI fails only for a page that your pull request
 makes stale. A page that is stale on the base branch too, for example after a

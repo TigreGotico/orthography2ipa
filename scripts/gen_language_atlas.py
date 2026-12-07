@@ -1284,12 +1284,9 @@ def _entry(atlas: Atlas, code: str) -> str:
 
 
 def _figure(name: str, alt: str) -> List[str]:
-    return ["<picture>",
-            f'  <source media="(prefers-color-scheme: dark)" '
-            f'srcset="../evaluation/charts/{name}.dark.svg">',
-            f'  <img alt="{alt}" src="../evaluation/charts/{name}.light.svg">',
-            "</picture>", "",
-            "`scripts/gen_doc_charts.py` makes this figure from the table under it.", ""]
+    stem = name.replace("-", "_")
+    return [f"![{alt}](../img/{stem}.png)", "",
+            f"`docs/img/plot_{stem}.py` draws this figure from the table under it.", ""]
 
 
 def _ranked(counts: Dict[str, int], n: int) -> str:

@@ -53,10 +53,9 @@ The tier column is the value of `provenance_for()`. "Per language" means that `P
 
 The chart below counts the board rows of each dataset. A row is one language scored on one dataset.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="charts/coverage.dark.svg">
-  <img alt="Horizontal bars of board rows per dataset; WikiPron supplies the most rows and many datasets supply one row each." src="charts/coverage.light.svg">
-</picture>
+![Horizontal bars of board rows per dataset; WikiPron supplies the most rows and many datasets supply one row each.](../img/coverage.png)
+
+`docs/img/plot_coverage.py` draws this figure from `benchmarks/results.json`.
 
 The Wiktionary terms are on [Wiktionary:Copyrights](https://en.wiktionary.org/wiki/Wiktionary:Copyrights). The WikiPron code is Apache-2.0, and the scraped data keeps the Wiktionary terms.
 

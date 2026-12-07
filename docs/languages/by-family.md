@@ -14,12 +14,9 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../evaluation/charts/atlas-family.dark.svg">
-  <img alt="Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747." src="../evaluation/charts/atlas-family.light.svg">
-</picture>
+![Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747.](../img/atlas_family.png)
 
-`scripts/gen_doc_charts.py` makes this figure from the table under it.
+`docs/img/plot_atlas_family.py` draws this figure from the table under it.
 
 | Family | Specs |
 |:--|--:|

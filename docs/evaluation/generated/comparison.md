@@ -10,12 +10,9 @@ see: `docs/evaluation/generated/scoreboard.md`, `docs/evaluation/benchmarks.md`,
 
 This table shows how well orthography2ipa (o2i) predicts IPA pronunciation compared with other G2P systems, on the same gold word lists, language by language. The systems include the o2i family engines arbtok, tugaphone, g2p_barranquenho, mwl_phonemizer and udarnik. "How to read this" below counts the rows of each system.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../charts/o2i-vs-espeak.dark.svg">
-  <img alt="o2i against rules-only espeak-ng on gold-tier rows: o2i has the lower PER on 29 of 32 rows." src="../charts/o2i-vs-espeak.light.svg">
-</picture>
+![o2i against rules-only espeak-ng on gold-tier rows: o2i has the lower PER on 29 of 32 rows.](../../img/o2i_vs_espeak.png)
 
-`scripts/gen_doc_charts.py` makes this figure from `benchmarks/comparison.json`.
+`docs/img/plot_o2i_vs_espeak.py` draws this figure from `benchmarks/comparison.json`.
 
 Every number is a **PER (Phoneme Error Rate)**: lower is better, `0.0000` is a perfect match, and it CAN exceed `1.0` when a system's output is much longer or shorter than the gold (more edits than the gold has phonemes).
 
