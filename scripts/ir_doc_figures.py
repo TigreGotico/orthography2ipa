@@ -57,16 +57,28 @@ def render_parity(data: dict) -> str:
     parity = data["loom_parity"]
     vectors, gold = parity["vectors"], parity["gold"]
     skipped = vectors["syllables_cases_skipped"] + vectors["contact_cases_skipped"]
-    rows = ["| Set | Compared | Identical | Skipped |", "| :--- | ---: | ---: | ---: |",
+    alt = (f"The loom host gives the output of the Python package on each of the {vectors['cases']:,} vector cases "
+           f"and {gold['sentences']:,} gold sentences that the run compared; it skipped {skipped:,} vector cases.")
+    rows = [f"![{alt}](../img/loom_parity.png)", "",
+            "`docs/img/plot_loom_parity.py` makes this figure from `benchmarks/loom_parity.json`, "
+            "and the table has the same numbers:", "",
+            "| Set | Compared | Identical | Skipped |", "| :--- | ---: | ---: | ---: |",
             f"| Conformance vectors, output cases ({vectors['files']} files) | {vectors['cases']:,} | {vectors['identical']:,} | {skipped:,} |",
             f"| Conformance vectors, error cases | {vectors['error_cases']:,} | {vectors['error_cases_refused']:,} | 0 |",
             f"| Gold sentences ({gold['lects']} lects) | {gold['sentences']:,} | {gold['identical']:,} | 0 |"]
-    return "\n".join(rows) + (
+    text = "\n".join(rows) + (
+        f"\n\nThe table is one recorded run: orthography2ipa {parity['orthography2ipa']} and loom.cpp commit "
+        f"`{parity['loom_commit'][:9]}`, on the {vectors['files']} vector files of that version.")
+    newer = data["vector_files"] - vectors["files"]
+    if newer:
+        text += (f" The vector set of this revision has {data['vector_files']} files, so {newer} of them are not in "
+                 "the run. The Python and Lua interpreters of this revision are checked on every file "
+                 "([vectors.md](vectors.md)).")
+    return text + (
         f"\n\nThe run skipped {vectors['syllables_cases_skipped']:,} syllable cases, because a loom host does not call "
         f"the splitter. It skipped {vectors['contact_files_skipped']:,} vector file with "
         f"{vectors['contact_cases_skipped']:,} cases, because that file needs donor interpreters and the loom host of "
-        f"this run did not read `loom.phonemizer.donors`. The run used orthography2ipa {parity['orthography2ipa']} "
-        f"and loom.cpp commit `{parity['loom_commit'][:9]}`.")
+        "the run did not read `loom.phonemizer.donors`.")
 
 
 def render(data: dict) -> str:

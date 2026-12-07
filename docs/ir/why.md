@@ -38,18 +38,20 @@ Each row names a claim and the place where you can check it.
 
 The parity run compares the loom host with the Python package.
 
+<!-- parity:start -->
 ![The loom host gives the output of the Python package on each of the 6,307 vector cases and 6,369 gold sentences that the run compared; it skipped 57 vector cases.](../img/loom_parity.png)
 
 `docs/img/plot_loom_parity.py` makes this figure from `benchmarks/loom_parity.json`, and the table has the same numbers:
 
-<!-- parity:start -->
 | Set | Compared | Identical | Skipped |
 | :--- | ---: | ---: | ---: |
 | Conformance vectors, output cases (151 files) | 6,307 | 6,307 | 57 |
 | Conformance vectors, error cases | 1 | 1 | 0 |
 | Gold sentences (188 lects) | 6,369 | 6,369 | 0 |
 
-The run skipped 36 syllable cases, because a loom host does not call the splitter. It skipped 1 vector file with 21 cases, because that file needs donor interpreters and the loom host of this run did not read `loom.phonemizer.donors`. The run used orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`.
+The table is one recorded run: orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`, on the 151 vector files of that version. The vector set of this revision has 154 files, so 3 of them are not in the run. The Python and Lua interpreters of this revision are checked on every file ([vectors.md](vectors.md)).
+
+The run skipped 36 syllable cases, because a loom host does not call the splitter. It skipped 1 vector file with 21 cases, because that file needs donor interpreters and the loom host of the run did not read `loom.phonemizer.donors`.
 <!-- parity:end -->
 
 ## The same argument for a satellite library

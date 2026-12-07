@@ -223,6 +223,16 @@ def test_the_figures_are_the_ones_of_the_vector_files():
     assert subprocess.run([sys.executable, str(ROOT / "scripts" / "ir_doc_figures.py"), "--check"]).returncode == 0
 
 
+def test_the_parity_block_counts_the_vector_files_that_the_run_did_not_see(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import ir_doc_figures
+    data = ir_doc_figures.figures()
+    run_files = data["loom_parity"]["vectors"]["files"]
+    later = ir_doc_figures.render_parity({**data, "vector_files": run_files + 4})
+    assert f"has {run_files + 4} files, so 4 of them are not in the run" in later
+    assert "not in the run" not in ir_doc_figures.render_parity({**data, "vector_files": run_files})
+
+
 # --- docs/img: the data of the parity figure ---------------------------------------------
 
 
