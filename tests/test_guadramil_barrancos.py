@@ -138,7 +138,7 @@ class TestGuadramilDistance:
 
     def test_ancestry_high_with_rionor(self, guadramil, rionor):
         import linguatag
-        sim = linguatag.ancestry_similarity(guadramil.code, rionor.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(guadramil.code, rionor.code)
         assert sim > 0.3
 
 

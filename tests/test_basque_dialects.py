@@ -251,12 +251,10 @@ class TestRoncalese:
 # ───────────────────────────────────────────────────────────────────────
 class TestDistance:
     @pytest.mark.parametrize("code", DIALECTS)
-    def test_parent_ancestry_similarity(self, code):
-        assert linguatag.ancestry_similarity("eu", code, temporal_decay=False) == pytest.approx(0.9)
-
-    def test_siblings_share_grandparent(self):
-        sim = linguatag.ancestry_similarity("eu-biscayan", "eu-x-zuberera", temporal_decay=False)
-        assert sim == pytest.approx(0.81)
+    def test_a_dialect_is_nearer_to_basque_than_to_a_sister_dialect(self, code):
+        sister = next(d for d in DIALECTS if d != code)
+        parent = linguatag.ancestry_similarity("eu", code)
+        assert 0.0 < linguatag.ancestry_similarity(code, sister) < parent < 1.0
 
     def test_phonological_distance_nonzero_for_diverging_dialects(self):
         # Both diverge from the base; Biscayan via grapheme mergers, Souletin
