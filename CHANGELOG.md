@@ -1,5 +1,15 @@
 # Changelog
 
+## [9.1.3a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.3a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a2...9.1.3a1)
+
+**Merged pull requests:**
+
+- fix\(tests\): assert the order of ancestry relations, not the values of linguatag [\#3184](https://github.com/TigreGotico/orthography2ipa/pull/3184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(it\): voiceless s after the first elements linfo-, lipo-, mio-, immuno-, condro- and arginino- [\#3183](https://github.com/TigreGotico/orthography2ipa/pull/3183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ar\): a glide before a vowel is a consonant after its homorganic short vowel [\#3108](https://github.com/TigreGotico/orthography2ipa/pull/3108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a1...9.1.2a2)
@@ -3466,15 +3476,15 @@
 
 ## [7.80.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.80.1a1) (2026-08-24)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.16a1...7.80.1a1)
-
-## [7.79.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.16a1) (2026-08-24)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.80.0a1...7.79.16a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.80.0a1...7.80.1a1)
 
 ## [7.80.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.80.0a1) (2026-08-24)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.15a1...7.80.0a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.16a1...7.80.0a1)
+
+## [7.79.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.16a1) (2026-08-24)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.79.15a1...7.79.16a1)
 
 ## [7.79.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.79.15a1) (2026-08-24)
 
