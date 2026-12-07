@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.0.6a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.6a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.5a1...9.0.6a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): a hamza carrier before a sukun or at the word end is a bare glottal stop [\#3120](https://github.com/TigreGotico/orthography2ipa/pull/3120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.0.5a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.5a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.4a2...9.0.5a1)
