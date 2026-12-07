@@ -28,6 +28,11 @@ def test_alif_lam_after_an_emphatic_is_backed(ar, word, expected):
     assert ar.transcribe_word(word) == expected
 
 
+@pytest.mark.parametrize("code", ["ary-MA", "aeb-TN"])
+def test_maghrebi_lects_back_the_alif_lam_too(code):
+    assert G2P(code).transcribe_word("صالحاً") == "ˈsˤɑlħan"
+
+
 def test_lam_between_the_vowel_and_a_following_emphatic_blocks_backing(ar):
     assert ar.transcribe_word("مالط") == "ˈmaltˤ"
 
