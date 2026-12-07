@@ -265,9 +265,11 @@ For two languages of one family, the relations come in this order, from the high
 | Relation | Value |
 | :--- | :--- |
 | The same language | 1.0 |
-| A language and its ancestor, such as a dialect and its standard | below 1.0, lower with each parent step |
+| A dialect and its standard, or a language and a near ancestor | the highest values below 1.0 |
 | Two languages of the same branch, such as two Romance languages | lower than a dialect and its standard |
 | Two languages of the same family, in different branches | lower again |
+
+The value of a language and its ancestor falls with each parent step between them. A far ancestor, many steps up the tree, can thus have a lower value than two sister languages.
 
 A pair with no shared ancestor takes the weight of its contact link, such as an adstrate, and 0.0 when it has no link. That weight is outside the order above: a strong contact link can give a higher value than a remote relation in one family.
 
