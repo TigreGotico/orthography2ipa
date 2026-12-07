@@ -109,6 +109,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `sandhi_rules`              | array  | no       | Cross-word-boundary phonological rules       |
 | `drop_sandhi`               | array  | no       | Ids of inherited `sandhi_rules` that the spec does not apply. Its children inherit the list without them. An id that names no inherited rule raises `ValueError` at load. Example: a colloquial Arabic root drops the MSA rule `AR_HAMZAT_WASL_WORD`. |
 | `stress`                    | object or `false` | no | Declarative stress placement (see [Stress Schema](#stress-schema)); `false` opts out of an inherited block |
+| `composition`               | object | no       | The morpheme-boundary table (see [Composition Schema](#composition-schema)). A spec with no block of its own takes the block of its `graphemes_base`, else of the same-language `inherits` spec. The IR route (`G2P`) reads it; `PhonetokTokenizer` does not |
 | `word_exceptions`           | object | no       | Whole-word overrides for a closed irregular set (`{"one": "wʌn"}`); beats the lexicon of the engine (`Pipeline(lexicon=...)`) and the rules ([lexicon.md](../../docs/guide/lexicon.md)) |
 | `grammatical_endings`       | object | no       | Suffix morphology: orthographic ending → IPA at the effective word end (`{"tion": "ʃən"}`), or an ordered candidate list for an ending that is genuinely ambiguous (`{"ent": [null, ""]}`); see [Grammatical endings](#grammatical-endings) |
 | `allophone_rules`          | array  | no       | Post-lexical `phoneme → surface` rewrites (see [Allophone Rule Schema](#allophone-rule-schema) and [allophony](../../docs/engine/allophony.md)) |
@@ -391,6 +392,8 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `append` | string | no | IPA inserted AFTER the matched phoneme, which is otherwise left alone, so one rule states an insertion for a whole class of targets: what epenthesis needs, since a fixed `surface` can only name one target's output. Mutually exclusive with `surface`. See [allophony](../../docs/engine/allophony.md#inserting-instead-of-rewriting-append) and the Egyptian (`egy`) reading convention |
 | `word_initial` | bool | no | Require (or, if `false`, forbid) word-initial position |
 | `word_final` | bool | no | Require (or forbid) word-final position |
+| `stem_initial` | bool | no | Require (or forbid) that the slot starts the second part of a compound or prefixed word, as `composition` finds it. IR route only |
+| `stem_final` | bool | no | Require (or forbid) that the next slot starts such a second part, so that the slot ends the first part. IR route only |
 | `stress` | string | no | `"stressed"` / `"unstressed"`: engine path only (needs stress context) |
 | `syllable_position` | string | no | `"onset"` / `"coda"` / `"nucleus"` (maximal-onset heuristic) |
 | `preceded_by` | string | no | Previous-grapheme class: `vowel`, `consonant`, `consonant_cluster`, `coda`, `coda_nasal`, `front_vowel`, `back_vowel`, `palatal`, `emphatic`, `word_boundary`. `consonant_cluster` = the neighbour begins two or more consonant segments counting away from this grapheme (a geminate, a multi-consonant grapheme such as ⟨x⟩ /ks/, or a consonant whose own neighbour is a consonant) (the context closed-syllable shortening and complementary quantity need. `coda` = the neighbour is in coda position; `coda_nasal` = a coda nasal) what a vowel nasalises before (⟨bon⟩ [bɔ̃] vs ⟨bonne⟩ [bɔn]). `emphatic` = a pharyngealized ("emphatic") consonant, decided by the neighbour's IPA carrying the `ˤ` diacritic (`orthography2ipa.vowels.is_pharyngealized_consonant`): a generic feature class (not Arabic-specific) that backs emphasis-spread/tafkhim vowel backing (Watson 2002; Davis 1995). **Never enumerate clusters or nasal vowels as grapheme keys** (⟨an⟩ is not a digraph); see [allophony](../../docs/engine/allophony.md#consonant_cluster) |
@@ -550,6 +553,25 @@ dialect region) over a generic national point, and say so in `notes`. Omit the
 field entirely rather than guess: `linguatag.geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
 
+## Composition Schema
+
+The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it, and `PhonetokTokenizer` does not. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial` key.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `first` | array | yes | First elements: prefixes and combining forms. Each row is an object |
+| `second` | array | no | Stems that may start a second part after a `first` row that has no `stems` |
+| `notes` | string | no | Free text |
+
+A `first` row has these keys. No other key is valid.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `element` | string | yes | Lowercase NFC letters, two or more. One letter only with its own `stems`. Each element is listed once |
+| `stems` | array | no | The second parts that this element takes. A row with `stems` makes a boundary only before them, and does not chain |
+| `onset` | array | no | The strings that the text after the element must start with. Same meaning as `onset` of `prefix_boundaries` |
+| `source_id`, `locator`, `citation_status`, `notes` | | no | Citation fields, as on a rule. `source_id` names an entry of `sources` |
+
 ## Syllable Tables Schema
 
 `stress.syllable_tables` holds written syllable tables. The compiler reads them as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Each table has a `source` and a list of `entries`. A plugin fragment table of the same name replaces the spec table as a whole, with no warning: the spec rows of that table do not apply, so a fragment that adds rows must repeat them. The spec tables that the fragment does not name stay.
@@ -677,6 +699,7 @@ gives the meaning of each position and the order in which they resolve.
 | `"coda"`                    | `GraphemePosition.CODA`                    |
 | `"word_initial"`            | `GraphemePosition.WORD_INITIAL`            |
 | `"word_final"`              | `GraphemePosition.WORD_FINAL`              |
+| `"stem_initial"`            | `GraphemePosition.STEM_INITIAL`            |
 | `"intervocalic"`            | `GraphemePosition.INTERVOCALIC`            |
 | `"intervocalic_cross_word"` | `GraphemePosition.INTERVOCALIC_CROSS_WORD` |
 | `"before_vowel"`            | `GraphemePosition.BEFORE_VOWEL`            |

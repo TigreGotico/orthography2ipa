@@ -55,6 +55,10 @@
   "gv.jsonl",
   1
  ],
+ "composition": [
+  "it-IT.jsonl",
+  54
+ ],
  "compound_last": [
   "pt-PT-x-medieval.jsonl",
   21
@@ -201,6 +205,10 @@
  ],
  "node.and": [
   "lo.jsonl",
+  0
+ ],
+ "node.boundary": [
+  "it-IT.jsonl",
   0
  ],
  "node.ebit": [
