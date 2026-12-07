@@ -273,7 +273,7 @@ The undecayed values fall in rough bands:
 
 ```python
 linguatag.temporal_distance("la", "es-ES")                 # 1.0
-round(linguatag.temporal_distance("es-ES", "pt-PT"), 4)    # 0.2791
+round(linguatag.temporal_distance("es-ES", "pt-PT"), 4)    # 0.3527
 ```
 
 `linguatag.geographic_distance(a, b, normalize=True)` returns the [great-circle distance](https://en.wikipedia.org/wiki/Great-circle_distance) between the representative points of the two languages. It returns kilometres when `normalize` is `False`. Otherwise it divides by half the Earth's circumference, the largest distance two points can have.

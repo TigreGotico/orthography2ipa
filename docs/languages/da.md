@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Danish is a North Germanic language, written in the Latin script. Glottolog places it in Denmark, Faroe Islands, Germany and Greenland. The `da` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
+Danish is a North Germanic language, written in the Latin script. Glottolog places it in Denmark, Faroe Islands, Germany and Greenland. The `da` spec is at the research tier. It cites 9 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Danish (rigsdansk). QUANTITY: a stressed vowel is long in an open syllable / before a single consonant and short before a consonant cluster or a doubled consonant letter, Danish itself has NO long consonants, so doubled letters are read as a single consonant (they only signal the preceding short vowel).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1998 to 2024. [Sources](#sources) lists them. The spec file writes all 63 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1998 to 2024. [Sources](#sources) lists them. The spec file writes all 63 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/da.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -55,7 +55,7 @@ These specs name `da` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 7 works. 5 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 9 works. 7 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-basboll2005"></a>Basbøll, H. (2005). *The Phonology of Danish*. Oxford University Press.
 2. <a id="src-gronnum1998"></a>Grønnum, N. (1998). *Danish (Illustrations of the IPA)*. Journal of the International Phonetic Association 28(1-2): 99-105. Cited: 99-105. [doi.org](https://doi.org/10.1017/S0025100300006290)
@@ -64,6 +64,8 @@ The spec cites 7 works. 5 of them have a DOI or a URL. The spec file holds a not
 5. <a id="src-horslund2022"></a>Horslund, C. S., Puggaard-Rode, R., Jørgensen, H. (2022). *A phonetically-based phoneme analysis of the Danish consonant system*. Acta Linguistica Hafniensia 54(1): 73-105. Cited: 73-105. [doi.org](https://doi.org/10.1080/03740463.2021.2022866)
 6. <a id="src-olander2019"></a>Olander, T. (2019). *Overview of the Danish sound system*. sproghistorie.dk, version 0.6. [sproghistorie.dk](https://www.sproghistorie.dk/lydsystem/)
 7. <a id="src-gronnum2024"></a>Grønnum, N. (2024). *Stød in Danish proper names, in standard Danish pronunciation*. Scientia Danica, Series H, Humanistica 8, vol. 24, Royal Danish Academy of Sciences and Letters. Cited: 76. [publ.royalacademy.dk](http://publ.royalacademy.dk/backend/web/uploads/2025-09-03/SDH8_24_00_00_2024_6581.pdf)
+8. <a id="src-nst_da_lexicon"></a>Nasjonalbiblioteket (NST) (2003). *NST Danish pronunciation lexicon (dan030224NST.pron)*. Nasjonalbiblioteket. [nb.no](https://www.nb.no/sbfil/leksikalske_databaser/leksikon/da_leksikon.tar.gz)
+9. <a id="src-nst_da_conventions"></a>Nielsen, K. B. (2001). *Transskriptionskonventioner (DA_SAMPA_transkonv)*. Nasjonalbiblioteket (NST). Cited: §§ 3.3, 3.5, 4.1, 4.6. [nb.no](https://www.nb.no/sbfil/leksikalske_databaser/trans_konv/da_transkonv.tar.gz)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -206,12 +208,12 @@ The spec applies 49 allophone rules after the letters are read. The change colum
 | `DA_SHORTEN_Æ` | /ɛː/ → [ɛ], before a consonant cluster | - | [Puggaard-Rode 2023](#src-puggaardrode2023), [Grønnum 2024](#src-gronnum2024) |
 | `DA_SHORTEN_Ø` | /øː/ → [ø], before a consonant cluster | - | [Puggaard-Rode 2023](#src-puggaardrode2023), [Grønnum 2024](#src-gronnum2024) |
 | `DA_SHORTEN_Å` | /ɔː/ → [ɔ], before a consonant cluster | - | [Puggaard-Rode 2023](#src-puggaardrode2023), [Grønnum 2024](#src-gronnum2024) |
-| `DA_A_RETRACT_AFTER_R_SHORT` | /a/ → [ɑ], after [ʁ] | ⟨fra⟩ [fʁɑ] | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023) |
-| `DA_A_RETRACT_AFTER_R_LONG` | /aː/ → [ɑː], after [ʁ] | - | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023) |
-| `DA_A_RETRACT_BEFORE_R_SHORT` | /a/ → [ɑ], before [ʁ] | ⟨har⟩ [hɑː] | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023) |
-| `DA_A_RETRACT_BEFORE_R_LONG` | /aː/ → [ɑː], before [ʁ] | - | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023) |
+| `DA_A_RETRACT_AFTER_R_SHORT` | /a/ → [ɑ], after [ʁ] | ⟨fra⟩ [fʁɑ] | [Grønnum 2024](#src-gronnum2024) |
+| `DA_A_RETRACT_AFTER_R_LONG` | /aː/ → [ɑː], after [ʁ] | - | [Grønnum 2024](#src-gronnum2024) |
+| `DA_A_RETRACT_BEFORE_R_SHORT` | /a/ → [ɑ], before [ʁ] | ⟨har⟩ [hɑː] | [Grønnum 2024](#src-gronnum2024) |
+| `DA_A_RETRACT_BEFORE_R_LONG` | /aː/ → [ɑː], before [ʁ] | - | [Grønnum 2024](#src-gronnum2024) |
 | `DA_H_CODA_DELETE` | /h/ → ∅, not word-initially, in the coda | - | [Basbøll 2005](#src-basboll2005), [Grønnum 1998](#src-gronnum1998), [Horslund 2022](#src-horslund2022) |
-| `DA_G_ELIDE` | /ɡ/ → ∅, not word-initially, before a vowel, after [iː] [eː] [ɛː] [aː] [ɑː] [yː] [øː] [uː] and 2 more, spelled ⟨g⟩ | ⟨tage⟩ [tæːə] | [Grønnum 2005](#src-gronnum2005), [Puggaard-Rode 2023](#src-puggaardrode2023), [Olander 2019](#src-olander2019) |
+| `DA_G_ELIDE` | /ɡ/ → ∅, not word-initially, before a vowel, after [iː] [eː] [ɛː] [aː] [ɑː] [yː] [øː] [uː] and 2 more, spelled ⟨g⟩ | ⟨tage⟩ [tæːə] | [Puggaard-Rode 2023](#src-puggaardrode2023), [Olander 2019](#src-olander2019), [Grønnum 2024](#src-gronnum2024) |
 | `DA_SOFT_D_GEMINATE` | /dː/ → [ð], not word-initially, after a vowel | ⟨sidde⟩ [siðə] | [Basbøll 2005](#src-basboll2005), [Grønnum 2005](#src-gronnum2005), [Grønnum 2024](#src-gronnum2024) |
 | `DA_DEGEM_B` | /bː/ → [b] | - | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |
 | `DA_DEGEM_D` | /dː/ → [d] | - | [Grønnum 1998](#src-gronnum1998), [Olander 2019](#src-olander2019) |

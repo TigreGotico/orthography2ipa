@@ -377,6 +377,16 @@
       "url": "https://archive.org/details/20231109_20231109_1822",
       "pages": "12, 198, 310, 523, 635-636, 666, 676, 678",
       "notes": "Read from the scan. The article on pronunciation and stress is by Avanesov. § 129 (p. 676): ⟨чт⟩ is [шт] in что and the words made from it (что, чтобы, что-то, что-нибудь, кое-что, не за что, ни за что, ничто), and [чт] elsewhere, нечто included. § 151 (p. 678): ⟨г⟩ in -ого/-его is [в], with a full stressed [о] under desinential stress (большо́го [бальшо́въ]); ⟨г⟩ is also [в] in сегодня, сегодняшний, итого. § 53 (p. 666): сегодня [сиᵉво́дʹнʹъ]. p. 12 is the key to the pronunciation marks."
+    },
+    {
+      "id": "lopatin2006",
+      "author": "Lopatin, V. V. (ed.)",
+      "year": 2006,
+      "title": "Pravila russkoj orfografii i punktuacii. Polnyj akademicheskij spravochnik",
+      "publisher": "Eksmo, Moscow",
+      "url": "http://orthographia.ru/",
+      "pages": "Introduction; §§ 27-29",
+      "notes": "Read from the saved pages of orthographia.ru."
     }
   ],
   "wikipedia": [
@@ -1064,7 +1074,10 @@
         "ʂ",
         "ʐ"
       ],
-      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость парного согласного указывает буква ь … кров — кровь'; ь also separates before я ю ё е, where [j] is kept (RU_DEIOTA_jo_separative)."
+      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent Source: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: 'на мягкость парного согласного указывает буква ь … кров — кровь'; ь also separates before я ю ё е, where [j] is kept (RU_DEIOTA_jo_separative). The saved page prints «на мягкость парного согласного указывает буква ь», with кон — конь and кров — кровь. It states that ь marks softness. It does not say in so many words that ь has no sound of its own.",
+      "source_id": "lopatin2006",
+      "locator": "Lopatin 2006, Introduction, «Основной принцип употребления букв»",
+      "citation_status": "partial"
     },
     {
       "id": "RU_DEIOTA_jɪ",
@@ -1317,7 +1330,10 @@
         "ʲ",
         "lʲ"
       ],
-      "notes": "⟨ьё⟩ spells a separative sign: the consonant is palatalised and the glide is NOT absorbed, so it stays on the surface — бельё [bʲɪlʲjɵ], бытьё [bɨtʲjɵ], жильё [ʐɨlʲjɵ]. The vowel is still centralised, for the same reason as in RU_DEIOTA_jo: the segment on each flank is palatal or palatalised. This is the paired-consonant counterpart of the [ʐj]/[ʂj] entries of RU_DEIOTA_jo, where ⟨жь шь⟩ carry the glide inside one slot. This rule covers ONLY the ⟨ьё⟩ boundary — the SOFT sign. The ⟨ъё⟩ boundary (the HARD sign: объём, подъём, съёмка — a 222-type class in the WikiPron gold, unanimous [j ɵ]) is a KNOWN, UNCOVERED gap: ⟨ъ⟩ maps to the empty phoneme, and the rescorer's ``preceded_by_phoneme`` check short-circuits on an empty-ipa neighbour slot before it ever reads the phoneme list, so no ``preceded_by_phoneme`` value (including \"\" itself) can make a rule fire immediately after ⟨ъ⟩ — the fix is an engine-level change to how the rescorer treats empty-ipa slot neighbours, not a spec-side rule. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: ъ and ь are 'разделительные знаки' before я ю ё е (ружьё). The form бельё [bʲɪlʲjɵ] is in no consulted source."
+      "notes": "⟨ьё⟩ spells a separative sign: the consonant is palatalised and the glide is NOT absorbed, so it stays on the surface — бельё [bʲɪlʲjɵ], бытьё [bɨtʲjɵ], жильё [ʐɨlʲjɵ]. The vowel is still centralised, for the same reason as in RU_DEIOTA_jo: the segment on each flank is palatal or palatalised. This is the paired-consonant counterpart of the [ʐj]/[ʂj] entries of RU_DEIOTA_jo, where ⟨жь шь⟩ carry the glide inside one slot. This rule covers ONLY the ⟨ьё⟩ boundary — the SOFT sign. The ⟨ъё⟩ boundary (the HARD sign: объём, подъём, съёмка — a 222-type class in the WikiPron gold, unanimous [j ɵ]) is a KNOWN, UNCOVERED gap: ⟨ъ⟩ maps to the empty phoneme, and the rescorer's ``preceded_by_phoneme`` check short-circuits on an empty-ipa neighbour slot before it ever reads the phoneme list, so no ``preceded_by_phoneme`` value (including \"\" itself) can make a rule fire immediately after ⟨ъ⟩ — the fix is an engine-level change to how the rescorer treats empty-ipa slot neighbours, not a spec-side rule. PARTIAL SOURCE: Lopatin (2006), Правила русской орфографии и пунктуации, Введение: ъ and ь are 'разделительные знаки' before я ю ё е (ружьё). The form бельё [bʲɪlʲjɵ] is in no consulted source. Lopatin 2006, §§ 27-28, lists the separative ь before ё (ружьё, житьё, шьём). The saved sources do not print бельё, бытьё or жильё, and none gives a value for the vowel [ɵ].",
+      "source_id": "lopatin2006",
+      "locator": "Lopatin 2006, §§ 27-28",
+      "citation_status": "partial"
     },
     {
       "id": "RU_REGR_DEVOICE_b",

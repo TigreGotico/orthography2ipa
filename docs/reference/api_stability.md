@@ -220,4 +220,4 @@ A caller that assumes `word_candidates` returns only readings that the grapheme 
 `margin` is `None` for a slot with one candidate. `as_dict()` returns a flat dict of scalars that `json.dumps` accepts, ready for [python-crfsuite](https://github.com/scrapinghub/python-crfsuite) or [sklearn-crfsuite](https://github.com/TeamHG-Memex/sklearn-crfsuite). The stability commitment covers these names, and the export adds no `LanguageSpec` field. [../engine/lattice.md](../engine/lattice.md#feature-export-for-a-learned-model) documents the export.
 
 ---
-[← Language Registry](registry.md) · [Home](../index.md) · [o2i IR v1 →](../ir/o2i-ir-v1.md)
+[← Language Registry](registry.md) · [Home](../index.md) · [Why a compiled IR →](../ir/why.md)

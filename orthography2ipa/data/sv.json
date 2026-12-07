@@ -395,6 +395,25 @@
       "url": null,
       "pages": null,
       "notes": "Standard Swedish supradental/retroflex assimilation of /r/ + dental across morpheme and word boundaries."
+    },
+    {
+      "id": "helgason2010",
+      "author": "Helgason, P., Ringen, C. & Suomi, K.",
+      "year": 2010,
+      "title": "Quantity in Central Standard Swedish and Fenno-Swedish",
+      "publisher": "Proceedings FONETIK 2010, Lund University",
+      "url": "https://journals.lub.lu.se/LWPL/article/download/19644/17772/46953",
+      "pages": "47-50",
+      "notes": "Read from the saved PDF."
+    },
+    {
+      "id": "schumacher2014",
+      "author": "Schumacher, A.",
+      "year": 2014,
+      "title": "Hät, här, höt and hör: An Articulatory and Acoustic Study of the Swedish Vowels /ɛ:/ and /ø:/",
+      "publisher": "MA thesis, Lund University",
+      "url": "https://lup.lub.lu.se/student-papers/record/4388050",
+      "notes": "Secondary for the pre-r lowering: it quotes Engstrand 2004, p. 115. Page 5 read from a page render."
     }
   ],
   "wikipedia": [
@@ -623,8 +642,10 @@
         "ɑː"
       ],
       "surface": "a",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives TAK \"t A: k, TACK \"t a k.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries TAK, TACK"
     },
     {
       "id": "SV_SHORTEN_E",
@@ -632,8 +653,10 @@
         "eː"
       ],
       "surface": "ɛ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives HET \"h e: t, HETT \"h E t.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries HET, HETT"
     },
     {
       "id": "SV_SHORTEN_I",
@@ -641,8 +664,10 @@
         "iː"
       ],
       "surface": "ɪ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives BIL \"b i: l, BILL \"b I l.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries BIL, BILL"
     },
     {
       "id": "SV_SHORTEN_O",
@@ -650,8 +675,11 @@
         "uː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon gives BO \"b u: and BOTT \"b U t, with the short vowel [ʊ], where the rule gives [ɔ].",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries BO, BOTT",
+      "citation_status": "partial"
     },
     {
       "id": "SV_SHORTEN_U",
@@ -659,8 +687,10 @@
         "ʉː"
       ],
       "surface": "ɵ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives FUL \"f }: l, FULL \"f u0 l.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries FUL, FULL"
     },
     {
       "id": "SV_SHORTEN_Y",
@@ -668,8 +698,10 @@
         "yː"
       ],
       "surface": "ʏ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives NY \"n y:, NYTT \"n Y t.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries NY, NYTT"
     },
     {
       "id": "SV_SHORTEN_Å",
@@ -677,8 +709,10 @@
         "oː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives KÅL \"k o: l, HÅLL \"h O l.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries KÅL, HÅLL"
     },
     {
       "id": "SV_SHORTEN_Ä",
@@ -686,8 +720,10 @@
         "ɛː"
       ],
       "surface": "ɛ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives BÄR \"b E: r, ÄRT \"E t`.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries BÄR, ÄRT"
     },
     {
       "id": "SV_SHORTEN_Ö",
@@ -695,8 +731,10 @@
         "øː"
       ],
       "surface": "œ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Helgason, Ringen & Suomi 2010, p. 47: «a phonetically short vowel in the stressed syllable must be followed by a consonant that is phonetically long (or by two different consonants)». The NST Swedish lexicon (OpenSLR SLR29) gives HÖR \"h 2: r, FÖRR \"f 9 r.",
+      "followed_by": "consonant_cluster",
+      "source_id": "helgason2010",
+      "locator": "Helgason, Ringen & Suomi 2010, p. 47; NST Swedish lexicon, entries HÖR, FÖRR"
     },
     {
       "id": "SV_AE_LOWER_LONG",
@@ -725,10 +763,13 @@
         "rt",
         "rv"
       ],
-      "notes": "pre-r lowering",
+      "notes": "pre-r lowering Schumacher 2014, p. 5, quotes Engstrand (2004, p. 115): the allophonic shift from [ɛ] to [æ] and from [ø] to [œ] occurs before /r/ and the supradentals. The extra triggers of this rule (rb, rf, rɡ, rk, rm, rp, rv) have no source. In Västergötland the shift runs the other way for ö.",
       "grapheme": [
         "ä"
-      ]
+      ],
+      "source_id": "schumacher2014",
+      "locator": "Schumacher 2014, p. 5 (quoting Engstrand 2004, p. 115)",
+      "citation_status": "partial"
     },
     {
       "id": "SV_AE_LOWER_SHORT",
@@ -757,10 +798,13 @@
         "rt",
         "rv"
       ],
-      "notes": "pre-r lowering",
+      "notes": "pre-r lowering Schumacher 2014, p. 5, quotes Engstrand (2004, p. 115): the allophonic shift from [ɛ] to [æ] and from [ø] to [œ] occurs before /r/ and the supradentals. The extra triggers of this rule (rb, rf, rɡ, rk, rm, rp, rv) have no source. In Västergötland the shift runs the other way for ö.",
       "grapheme": [
         "ä"
-      ]
+      ],
+      "source_id": "schumacher2014",
+      "locator": "Schumacher 2014, p. 5 (quoting Engstrand 2004, p. 115)",
+      "citation_status": "partial"
     },
     {
       "id": "SV_OE_LOWER_LONG",
@@ -789,10 +833,13 @@
         "rt",
         "rv"
       ],
-      "notes": "pre-r lowering",
+      "notes": "pre-r lowering Schumacher 2014, p. 5, quotes Engstrand (2004, p. 115): the allophonic shift from [ɛ] to [æ] and from [ø] to [œ] occurs before /r/ and the supradentals. The extra triggers of this rule (rb, rf, rɡ, rk, rm, rp, rv) have no source. In Västergötland the shift runs the other way for ö.",
       "grapheme": [
         "ö"
-      ]
+      ],
+      "source_id": "schumacher2014",
+      "locator": "Schumacher 2014, p. 5 (quoting Engstrand 2004, p. 115)",
+      "citation_status": "partial"
     },
     {
       "id": "SV_OE_LOWER_SHORT",
@@ -821,10 +868,13 @@
         "rt",
         "rv"
       ],
-      "notes": "pre-r lowering",
+      "notes": "pre-r lowering Schumacher 2014, p. 5, quotes Engstrand (2004, p. 115): the allophonic shift from [ɛ] to [æ] and from [ø] to [œ] occurs before /r/ and the supradentals. The extra triggers of this rule (rb, rf, rɡ, rk, rm, rp, rv) have no source. In Västergötland the shift runs the other way for ö.",
       "grapheme": [
         "ö"
-      ]
+      ],
+      "source_id": "schumacher2014",
+      "locator": "Schumacher 2014, p. 5 (quoting Engstrand 2004, p. 115)",
+      "citation_status": "partial"
     },
     {
       "id": "SV_SHORTEN_MG_ɑː",

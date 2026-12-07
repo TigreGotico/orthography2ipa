@@ -79,6 +79,7 @@ prints both counts.
 | Use the command line | [guide/command_line.md](guide/command_line.md) | `reference/cli.md` |
 | Choose a language or a lect, and spot a stub | [guide/lects_and_fallback.md](guide/lects_and_fallback.md) | `reference/registry.md`, `specs/quality_tiers.md` |
 | Compile a spec and run the IR in Lua | [guide/run_ir_in_lua.md](guide/run_ir_in_lua.md) | `engine/ir.md`, `ir/o2i-ir-v1.md` |
+| Embed the IR in a host, or ship a library as an IR fragment | [ir/index.md](ir/index.md) | `ir/why.md`, `ir/embed.md`, `ir/compatibility.md` |
 | Add or correct a language | [contributing/spec_authoring.md](contributing/spec_authoring.md) | `contributing/citations.md`, `specs/data_model.md`, `SCHEMA.md` |
 | Build a phonemizer on the engine | [engine/lattice.md](engine/lattice.md) | `engine/architecture.md`, `reference/api.md` |
 | Ship a phonemizer with a voice in loom | [guide/loom_export.md](guide/loom_export.md) | `guide/revisions.md`, `engine/plugins.md` |
@@ -106,6 +107,7 @@ For Barranquenho, use `G2P("ext-PT-x-barranco")`. For Mirandese, use
 The tables below set the order of the documentation. Each page ends with a
 footer that links its neighbours in this order. The folders group the pages
 by reader: `guide/` for users of the library, `reference/` for exact names,
+`ir/` for the IR and its use in a host,
 `engine/` for how the engine works, `specs/` for what a spec holds,
 `contributing/` for the rules of change, and `evaluation/` for the scores.
 The pages under `evaluation/generated/` are written by scripts.
@@ -133,7 +135,17 @@ The pages under `evaluation/generated/` are written by scripts.
 | [cli.md](reference/cli.md) | The `--help` output of every `orthography2ipa` subcommand (generated) |
 | [registry.md](reference/registry.md) | Code resolution, the alias table and plugin discovery |
 | [api_stability.md](reference/api_stability.md) | The public, version-guarded surface |
+
+### IR
+
+| Page | Covers |
+| :--- | :--- |
+| [why.md](ir/why.md) | Why the IR exists, what a phonemizer inside a model file gains, and the limits |
+| [index.md](ir/index.md) | The data flow from spec to IPA, the fragment merge, the reading order of the IR pages and the headline figures |
 | [o2i-ir-v1.md](ir/o2i-ir-v1.md) | The format of the compiled IR, the interpreter stages and the versioning rules |
+| [embed.md](ir/embed.md) | Run an IR in a host program through the Lua interpreter, or write an interpreter in another language |
+| [fragments.md](ir/fragments.md) | The parts of a fragment, one example for each, and how to merge a fragment |
+| [compatibility.md](ir/compatibility.md) | What "o2i-IR compatible" promises, the three requirements and the README block |
 | [vectors.md](ir/vectors.md) | The format of the conformance vector files that every IR interpreter must pass |
 | [host-hooks.md](ir/host-hooks.md) | The host hooks the IR does not hold, their users, and the export guard |
 

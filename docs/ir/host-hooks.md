@@ -5,10 +5,12 @@ covers: the host hooks H0 to H5 and H7, and the syllables hook, what each does, 
 source: orthography2ipa/export_to_loom.py:host_hooks, orthography2ipa/ir/interpreter.py:Hooks, docs/ir/o2i-ir-v1.md section 3.1
 generated: no
 verify: .venv312/bin/python -m pytest tests/test_export_host_hooks.py
-see: docs/ir/o2i-ir-v1.md, docs/guide/loom_export.md, docs/engine/plugins.md
+see: docs/ir/o2i-ir-v1.md, docs/ir/fragments.md, docs/ir/why.md, docs/guide/loom_export.md, docs/engine/plugins.md
 -->
 
 A host hook is code that the caller of an engine runs inside the transcription. The compiled IR holds no hook, so the Lua interpreter in a loom bundle runs none. An engine with a hook and a bundle of its language give different output.
+
+[why.md](why.md#limits) says why a bundle holds no hook. [fragments.md](fragments.md) shows the parts that replace them.
 
 ## The export refuses a hook
 
