@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.1a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.0a1...9.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): Classical Arabic assimilates the article to a sun letter and doubles it [\#3123](https://github.com/TigreGotico/orthography2ipa/pull/3123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.6a1...9.1.0a1)
