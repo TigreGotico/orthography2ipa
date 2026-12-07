@@ -651,6 +651,16 @@
       "url": "https://en.wikipedia.org/w/index.php?title=English_auxiliary_verbs&oldid=1380541835",
       "pages": "Unstressed and contracted forms of individual verbs",
       "notes": "Revision 1380541835, after Palmer and the Cambridge Grammar: are → /əɹ/, /ɹ/ ('re); have → /həv/, /əv/, /v/ ('ve)."
+    },
+    {
+      "id": "oald_online",
+      "author": "Oxford University Press",
+      "year": 2026,
+      "title": "Oxford Advanced Learner's Dictionary (online), pronunciation entries",
+      "publisher": "Oxford University Press",
+      "url": "https://www.oxfordlearnersdictionaries.com/",
+      "pages": "entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow",
+      "notes": "Learner's dictionary, not a pronouncing dictionary. Each entry gives a British and a North American transcription. Read from the saved entry pages."
     }
   ],
   "wikipedia": [
@@ -1521,7 +1531,9 @@
         "ng"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "⟨oi⟩ is the CHOICE diphthong almost without exception (oil, coin, join, voice, avoid) — Carney 1994 on the ⟨oi⟩/⟨oy⟩ correspondence. The systematic exception is not a spelling fact but a morphological one: word-final ⟨-oing⟩ is the ⟨-ing⟩ suffix attached to a stem that already ended in ⟨o⟩, so the two letters belong to different morphemes and stay in hiatus — going, echoing, shoeing, toing. The condition is the same shape the ⟨-ed⟩ rules use: the ending's own grapheme immediately after, and nothing after that. The rule restores the HIATUS only; which vowel the stem then takes is the stem's own business, and for the ⟨do⟩ family that vowel is lexically GOOSE rather than GOAT (doing, and the prefixed undoing / redoing / outdoing, which stay wrong because the prefix puts them outside the closed set word_exceptions can hold)."
+      "notes": "⟨oi⟩ is the CHOICE diphthong almost without exception (oil, coin, join, voice, avoid) — Carney 1994 on the ⟨oi⟩/⟨oy⟩ correspondence. The systematic exception is not a spelling fact but a morphological one: word-final ⟨-oing⟩ is the ⟨-ing⟩ suffix attached to a stem that already ended in ⟨o⟩, so the two letters belong to different morphemes and stay in hiatus — going, echoing, shoeing, toing. The condition is the same shape the ⟨-ed⟩ rules use: the ending's own grapheme immediately after, and nothing after that. The rule restores the HIATUS only; which vowel the stem then takes is the stem's own business, and for the ⟨do⟩ family that vowel is lexically GOOSE rather than GOAT (doing, and the prefixed undoing / redoing / outdoing, which stay wrong because the prefix puts them outside the closed set word_exceptions can hold). OALD gives going /ˈɡəʊɪŋ/, echoing /ˈekəʊɪŋ/ and doing /ˈduːɪŋ/ in the British column. The entry pages have no shoeing or toing. Carney 1994 was not read.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries go_1, echo_1, do_1"
     },
     {
       "id": "EN_GB_FINAL_E_SOLE_VOWEL",
@@ -1534,7 +1546,9 @@
       ],
       "word_final": true,
       "requires_other_nucleus": false,
-      "notes": "A word-final ⟨e⟩ that is the only vowel of its word is not silent: it is /iː/, as in be → [biː] and she → [ʃiː]. English orthography (2026, Wikipedia revision 1383244083), Spelling-to-sound correspondences, table row ⟨e⟩ 'in open syllables', condition 'final, only vowel in word', major value /iː/, examples 'be, she'. The silent reading of word-final ⟨e⟩ (the `word_final` entry of ⟨e⟩ in `positional_graphemes`) leaves such a word with no nucleus. The rule rewrites that empty reading only when no other slot of the word carries a nucleus, so every ⟨VCe⟩ word (mate, hope, time) keeps its silent ⟨e⟩. It also gives the letter name e /iː/ (Wiktionary 'e', revision 95535908). The detached clitics 're and 've are not words with a vowel of their own, and `word_exceptions` holds them."
+      "notes": "A word-final ⟨e⟩ that is the only vowel of its word is not silent: it is /iː/, as in be → [biː] and she → [ʃiː]. English orthography (2026, Wikipedia revision 1383244083), Spelling-to-sound correspondences, table row ⟨e⟩ 'in open syllables', condition 'final, only vowel in word', major value /iː/, examples 'be, she'. The silent reading of word-final ⟨e⟩ (the `word_final` entry of ⟨e⟩ in `positional_graphemes`) leaves such a word with no nucleus. The rule rewrites that empty reading only when no other slot of the word carries a nucleus, so every ⟨VCe⟩ word (mate, hope, time) keeps its silent ⟨e⟩. It also gives the letter name e /iː/ (Wiktionary 'e', revision 95535908). The detached clitics 're and 've are not words with a vowel of their own, and `word_exceptions` holds them. OALD gives be /bi/ with strong form /biː/, and the same pair for she, he, me and we. The word the is a counter-example: OALD gives /ðə/, before a vowel /ði/, strong form /ðiː/.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries be_1, she_1, he, me, we"
     },
     {
       "id": "EN_GB_FINAL_Y_MONOSYLLABLE",
@@ -1547,7 +1561,9 @@
       ],
       "word_final": true,
       "requires_other_nucleus": false,
-      "notes": "Word-final ⟨y⟩ is /aɪ/ when the word has no other nucleus, as in my → [maɪ] and sky → [skaɪ] (also by, why, try, cry, fly, dry, shy, sly, spy, thy). English orthography (2026, Wikipedia revision 1383244083), Spelling-to-sound correspondences: the vowel table takes a vowel to be stressed where it gives no other information, and its row ⟨y⟩, condition 'word-final', gives the major value /aɪ/ with the examples 'awry, by, deny, sky, supply'. Its row 'unstressed', condition 'word-final', gives /i/ ('any, city, happy, only'), the `word_final` entry of ⟨y⟩ in `positional_graphemes`. The rule fires only when no other slot of the word carries a nucleus, so the word is a monosyllable and its final ⟨y⟩ is stressed. A word with another nucleus keeps /i/, whether a vowel letter spells that nucleus (happy, city) or an earlier vowel ⟨y⟩ does (gypsy, pygmy, dryly). In day, key and boy the ⟨y⟩ is part of a digraph, so the rule does not apply. The compound flyby (/ˈflaɪˌbaɪ/) keeps the /i/ reading too; it belongs to a lexicon."
+      "notes": "Word-final ⟨y⟩ is /aɪ/ when the word has no other nucleus, as in my → [maɪ] and sky → [skaɪ] (also by, why, try, cry, fly, dry, shy, sly, spy, thy). English orthography (2026, Wikipedia revision 1383244083), Spelling-to-sound correspondences: the vowel table takes a vowel to be stressed where it gives no other information, and its row ⟨y⟩, condition 'word-final', gives the major value /aɪ/ with the examples 'awry, by, deny, sky, supply'. Its row 'unstressed', condition 'word-final', gives /i/ ('any, city, happy, only'), the `word_final` entry of ⟨y⟩ in `positional_graphemes`. The rule fires only when no other slot of the word carries a nucleus, so the word is a monosyllable and its final ⟨y⟩ is stressed. A word with another nucleus keeps /i/, whether a vowel letter spells that nucleus (happy, city) or an earlier vowel ⟨y⟩ does (gypsy, pygmy, dryly). In day, key and boy the ⟨y⟩ is part of a digraph, so the rule does not apply. The compound flyby (/ˈflaɪˌbaɪ/) keeps the /i/ reading too; it belongs to a lexicon. OALD gives my /maɪ/, sky /skaɪ/, by /baɪ/, why /waɪ/ and try /traɪ/.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries my_1, sky_1, by_1, why, try_1"
     },
     {
       "id": "EN_GB_UNSTRESSED_FINAL_OW",
@@ -1560,7 +1576,9 @@
       ],
       "stress": "unstressed",
       "word_final": true,
-      "notes": "An unstressed word-final ⟨ow⟩ is GOAT: yellow, window, follow. wp_english_orthography (revision 1383244083), spelling-to-sound table, row ⟨ow⟩: unstressed /oʊ/ (yellow), stressed /aʊ/ (owl, allow) or /oʊ/ (own)."
+      "notes": "An unstressed word-final ⟨ow⟩ is GOAT: yellow, window, follow. wp_english_orthography (revision 1383244083), spelling-to-sound table, row ⟨ow⟩: unstressed /oʊ/ (yellow), stressed /aʊ/ (owl, allow) or /oʊ/ (own). OALD gives yellow /ˈjeləʊ/, window /ˈwɪndəʊ/, shadow /ˈʃædəʊ/ and follow /ˈfɒləʊ/.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries yellow_1, window_1, shadow_1, follow_1"
     },
     {
       "id": "EN_GB_UNSTRESSED_OW_BEFORE_S",
@@ -1576,7 +1594,9 @@
         "s"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The same GOAT before the ending ⟨-s⟩: windows, shadows."
+      "notes": "The same GOAT before the ending ⟨-s⟩: windows, shadows. OALD gives the verb forms follows /ˈfɒləʊz/ and borrows /ˈbɒrəʊz/. It lists no noun plural such as windows or shadows.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries follow_1, borrow_1"
     },
     {
       "id": "EN_GB_UNSTRESSED_OW_BEFORE_ED",
@@ -1595,7 +1615,9 @@
         "d"
       ],
       "followed_by_3": "word_boundary",
-      "notes": "The same GOAT before the ending ⟨-ed⟩: followed, borrowed."
+      "notes": "The same GOAT before the ending ⟨-ed⟩: followed, borrowed. OALD gives followed /ˈfɒləʊd/ and borrowed /ˈbɒrəʊd/.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries follow_1, borrow_1"
     },
     {
       "id": "EN_GB_UNSTRESSED_OW_BEFORE_ING",
@@ -1614,7 +1636,9 @@
         "ŋ"
       ],
       "followed_by_3": "word_boundary",
-      "notes": "The same GOAT before the ending ⟨-ing⟩: following, borrowing."
+      "notes": "The same GOAT before the ending ⟨-ing⟩: following, borrowing. OALD gives following /ˈfɒləʊɪŋ/ and borrowing /ˈbɒrəʊɪŋ/.",
+      "source_id": "oald_online",
+      "locator": "OALD, entries follow_1, borrow_1"
     }
   ],
   "vowel_graphemes": [

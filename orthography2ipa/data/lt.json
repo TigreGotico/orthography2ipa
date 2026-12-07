@@ -150,133 +150,171 @@
       "phonemes": ["ts"],
       "surface": "tsʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_CH",
       "phonemes": ["tʃ"],
       "surface": "tʃʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_D",
       "phonemes": ["d"],
       "surface": "dʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_DZ",
       "phonemes": ["dʒ"],
       "surface": "dʒʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_DZ2",
       "phonemes": ["dz"],
       "surface": "dzʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_F",
       "phonemes": ["f"],
       "surface": "fʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_G",
       "phonemes": ["ɡ"],
       "surface": "ɡʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_K",
       "phonemes": ["k"],
       "surface": "kʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_L",
       "phonemes": ["l"],
       "surface": "lʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_M",
       "phonemes": ["m"],
       "surface": "mʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_N",
       "phonemes": ["n"],
       "surface": "nʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_P",
       "phonemes": ["p"],
       "surface": "pʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_R",
       "phonemes": ["r"],
       "surface": "rʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_S",
       "phonemes": ["s"],
       "surface": "sʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_SH",
       "phonemes": ["ʃ"],
       "surface": "ʃʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_T",
       "phonemes": ["t"],
       "surface": "tʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_V",
       "phonemes": ["v"],
       "surface": "vʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_Z",
       "phonemes": ["z"],
       "surface": "zʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     },
     {
       "id": "LT_PALATAL_ZH",
       "phonemes": ["ʒ"],
       "surface": "ʒʲ",
       "followed_by": "front_vowel",
-      "notes": "See LT_PALATAL_B."
+      "notes": "See LT_PALATAL_B. Bakšienė et al. 2024, p. 418: «Palatalized consonants are also used before front vowels ... and before other palatalized consonants or the palatal /j/». Word-final palatalisation is neutralised.",
+      "source_id": "baksiene_et_al_2024",
+      "locator": "Bakšienė et al. 2024, JIPA 54(1), p. 418"
     }
   ],
   "ancestors": [

@@ -164,20 +164,20 @@ The spec applies 14 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `IS_SHORTEN_a` | /aː/ → [a], before a consonant cluster | - | - |
-| `IS_SHORTEN_au` | /auː/ → [au], before a consonant cluster | - | - |
-| `IS_SHORTEN_ɛ` | /ɛː/ → [ɛ], before a consonant cluster | - | - |
-| `IS_SHORTEN_ɪ` | /ɪː/ → [ɪ], before a consonant cluster | - | - |
-| `IS_SHORTEN_i` | /iː/ → [i], before a consonant cluster | - | - |
-| `IS_SHORTEN_ɔ` | /ɔː/ → [ɔ], before a consonant cluster | - | - |
-| `IS_SHORTEN_ou` | /ouː/ → [ou], before a consonant cluster | - | - |
-| `IS_SHORTEN_ʏ` | /ʏː/ → [ʏ], before a consonant cluster | - | - |
-| `IS_SHORTEN_u` | /uː/ → [u], before a consonant cluster | - | - |
-| `IS_SHORTEN_œ` | /œː/ → [œ], before a consonant cluster | - | - |
-| `IS_SHORTEN_eɪ` | /eɪː/ → [eɪ], before a consonant cluster | - | - |
-| `IS_SHORTEN_øɪ` | /øɪː/ → [øɪ], before a consonant cluster | - | - |
-| `IS_SHORTEN_ai` | /aiː/ → [ai], before a consonant cluster | - | - |
-| `IS_SHORTEN_jɛ` | /jɛː/ → [jɛ], before a consonant cluster | - | - |
+| `IS_SHORTEN_a` | /aː/ → [a], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_au` | /auː/ → [au], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ɛ` | /ɛː/ → [ɛ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ɪ` | /ɪː/ → [ɪ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_i` | /iː/ → [i], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ɔ` | /ɔː/ → [ɔ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ou` | /ouː/ → [ou], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ʏ` | /ʏː/ → [ʏ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_u` | /uː/ → [u], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_œ` | /œː/ → [œ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_eɪ` | /eɪː/ → [eɪ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_øɪ` | /øɪː/ → [øɪ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_ai` | /aiː/ → [ai], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
+| `IS_SHORTEN_jɛ` | /jɛː/ → [jɛ], before a consonant cluster | - | [Flego 2019](#src-flego2019) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

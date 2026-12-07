@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Swedish is a North Germanic language, written in the Latin script. Glottolog places it in 5 countries. The `sv` spec is at the research tier. It cites 4 sources and has 4 scored datasets.
+Swedish is a North Germanic language, written in the Latin script. Glottolog places it in 5 countries. The `sv` spec is at the research tier. It cites 6 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Central Standard Swedish. COMPLEMENTARY QUANTITY: in a stressed syllable a long vowel is followed by a short consonant and a short vowel by a long consonant or a cluster (Riad 2014, Wikipedia: 'a phonologically short consonant follows a long vowel and a long consonant follows a short vowel').
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1970 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 61 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1970 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 61 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/sv.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -57,12 +57,14 @@ These specs name `sv` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 1 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 6 works. 3 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-riad2014"></a>Riad, T. (2014). *The Phonology of Swedish*. Oxford University Press.
 2. <a id="src-engstrand1999"></a>Engstrand, O. (1999). *Swedish*. Cambridge University Press.
 3. <a id="src-wikipedia_swedish_phonology"></a>Wikipedia contributors (2026). *Swedish phonology*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Swedish_phonology)
 4. <a id="src-elert1970"></a>Elert, C.-C. (1970). *Ljud och ord i svenskan*. Almqvist & Wiksell.
+5. <a id="src-helgason2010"></a>Helgason, P., Ringen, C. & Suomi, K. (2010). *Quantity in Central Standard Swedish and Fenno-Swedish*. Proceedings FONETIK 2010, Lund University. Cited: 47-50. [journals.lub.lu.se](https://journals.lub.lu.se/LWPL/article/download/19644/17772/46953)
+6. <a id="src-schumacher2014"></a>Schumacher, A. (2014). *Hät, här, höt and hör: An Articulatory and Acoustic Study of the Swedish Vowels /ɛ:/ and /ø:/*. MA thesis, Lund University. [lup.lub.lu.se](https://lup.lub.lu.se/student-papers/record/4388050)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -188,19 +190,19 @@ The spec applies 48 allophone rules after the letters are read. The change colum
 | `SV_PRE_R_LOW_LONG_SINGLE` | /ɛː/ → [æː], stressed, before [r] [rː] | ⟨lära⟩ [læːra] | [Riad 2014](#src-riad2014) |
 | `SV_PRE_R_LOW_E_CLUSTER` | /eː/ → [æ], stressed, before a consonant cluster, before [r] [rː] | ⟨lära⟩ [læːra] | [Riad 2014](#src-riad2014) |
 | `SV_PRE_R_LOW_SHORT` | /ɛ/ → [æ], stressed, before [r] [rː] [ʈ] [ɖ] [ɳ] [ɭ] [ʂ] | ⟨lära⟩ [læːra] | [Riad 2014](#src-riad2014) |
-| `SV_SHORTEN_A` | /ɑː/ → [a], before a consonant cluster | - | - |
-| `SV_SHORTEN_E` | /eː/ → [ɛ], before a consonant cluster | - | - |
-| `SV_SHORTEN_I` | /iː/ → [ɪ], before a consonant cluster | - | - |
-| `SV_SHORTEN_O` | /uː/ → [ɔ], before a consonant cluster | - | - |
-| `SV_SHORTEN_U` | /ʉː/ → [ɵ], before a consonant cluster | - | - |
-| `SV_SHORTEN_Y` | /yː/ → [ʏ], before a consonant cluster | - | - |
-| `SV_SHORTEN_Å` | /oː/ → [ɔ], before a consonant cluster | - | - |
-| `SV_SHORTEN_Ä` | /ɛː/ → [ɛ], before a consonant cluster | - | - |
-| `SV_SHORTEN_Ö` | /øː/ → [œ], before a consonant cluster | - | - |
-| `SV_AE_LOWER_LONG` | /ɛː/ → [æː], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ä⟩ | - | - |
-| `SV_AE_LOWER_SHORT` | /ɛ/ → [æ], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ä⟩ | - | - |
-| `SV_OE_LOWER_LONG` | /øː/ → [œː], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ö⟩ | - | - |
-| `SV_OE_LOWER_SHORT` | /œ/ → [œ], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ö⟩ | - | - |
+| `SV_SHORTEN_A` | /ɑː/ → [a], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_E` | /eː/ → [ɛ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_I` | /iː/ → [ɪ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_O` | /uː/ → [ɔ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_U` | /ʉː/ → [ɵ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_Y` | /yː/ → [ʏ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_Å` | /oː/ → [ɔ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_Ä` | /ɛː/ → [ɛ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_SHORTEN_Ö` | /øː/ → [œ], before a consonant cluster | - | [Helgason 2010](#src-helgason2010) |
+| `SV_AE_LOWER_LONG` | /ɛː/ → [æː], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ä⟩ | - | [Schumacher 2014](#src-schumacher2014), Engstrand 2004 |
+| `SV_AE_LOWER_SHORT` | /ɛ/ → [æ], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ä⟩ | - | [Schumacher 2014](#src-schumacher2014), Engstrand 2004 |
+| `SV_OE_LOWER_LONG` | /øː/ → [œː], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ö⟩ | - | [Schumacher 2014](#src-schumacher2014), Engstrand 2004 |
+| `SV_OE_LOWER_SHORT` | /œ/ → [œ], before [r] [rː] [ʈ] [ʂ] [ɖ] [ɳ] [ɭ] [rb] and 11 more, spelled ⟨ö⟩ | - | [Schumacher 2014](#src-schumacher2014), Engstrand 2004 |
 | `SV_SHORTEN_MG_ɑː` | /ɑː/ → [a], before ⟨ng⟩ ⟨nk⟩ ⟨sk⟩ | ⟨sjunga⟩ [ɧɵŋa] | [Riad 2014](#src-riad2014) |
 | `SV_SHORTEN_MG_eː` | /eː/ → [ɛ], before ⟨ng⟩ ⟨nk⟩ ⟨sk⟩ | ⟨säng⟩ [sɛŋ] | [Riad 2014](#src-riad2014) |
 | `SV_SHORTEN_MG_iː` | /iː/ → [ɪ], before ⟨ng⟩ ⟨nk⟩ ⟨sk⟩ | ⟨fisk⟩ [fɪsk] | [Riad 2014](#src-riad2014) |
