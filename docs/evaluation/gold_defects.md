@@ -101,12 +101,9 @@ The `pt-TL` row reads the `pt-TL-x-dili` region of the [Portal da Língua Portug
 
 The diff then keeps the 35,800 shared entries whose transcriptions have the same length, where a positional diff means something. Six substitutions account for 90.6% of the 63,189 character differences:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="charts/pt-tl-substitutions.dark.svg">
-  <img alt="Lisbon to Dili substitutions: ɐ to ə 30,042, more than the other five together. u to ʊ 12,075 is second." src="charts/pt-tl-substitutions.light.svg">
-</picture>
+![Lisbon to Dili substitutions: ɐ to ə 30,042, more than the other five together. u to ʊ 12,075 is second.](../img/pt_tl_substitutions.png)
 
-`scripts/gen_doc_charts.py` makes this figure from `benchmarks/gold_defects.json`, which `scripts/measure_gold_defects.py` measures from the gold cache.
+`docs/img/plot_pt_tl_substitutions.py` draws this figure from `benchmarks/gold_defects.json`, which `scripts/measure_gold_defects.py` measures from the gold cache.
 
 | Substitution | Count |
 |---|---:|

@@ -14,12 +14,9 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../evaluation/charts/atlas-region.dark.svg">
-  <img alt="Countries per macroarea. The most: Eurasia 124, Africa 62, North America and Papunesia 39." src="../evaluation/charts/atlas-region.light.svg">
-</picture>
+![Countries per macroarea. The most: Eurasia 124, Africa 62, North America and Papunesia 39.](../img/atlas_region.png)
 
-`scripts/gen_doc_charts.py` makes this figure from the table under it.
+`docs/img/plot_atlas_region.py` draws this figure from the table under it.
 
 | Macroarea | Countries |
 |:--|--:|

@@ -252,16 +252,12 @@ def write_agreement_scoreboard(rows: List[dict]) -> None:
         "Machine-readable form: [`benchmarks/espeak_agreement.json`]"
         "(../../../benchmarks/espeak_agreement.json).",
         "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" '
-        'srcset="../charts/espeak-agreement.dark.svg">',
-        f'  <img alt="Segmental agreement with espeak-ng: {hi["lang"]} '
+        f'![Segmental agreement with espeak-ng: {hi["lang"]} '
         f'{hi["segmental"]:.2f}, the highest of {len(rows)} languages; '
-        f'{lo["lang"]} {lo["segmental"]:.2f}, the lowest." '
-        'src="../charts/espeak-agreement.light.svg">',
-        "</picture>",
+        f'{lo["lang"]} {lo["segmental"]:.2f}, the lowest.]'
+        "(../../img/espeak_agreement.png)",
         "",
-        "`scripts/gen_doc_charts.py` makes this figure from "
+        "`docs/img/plot_espeak_agreement.py` draws this figure from "
         "`benchmarks/espeak_agreement.json`.",
         "",
         "| Lang | espeak voice | N | Exact | Exact (no stress) | "
