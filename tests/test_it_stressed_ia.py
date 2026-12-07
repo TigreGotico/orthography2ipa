@@ -96,8 +96,8 @@ WORDS = [
 GLIDE = [
     ("colonia", 407, "koˈlonja"), ("arteria", 277, "arˈterja"),
     ("miseria", 661, "miˈzerja"), ("materia", 641, "maˈterja"),
-    ("storia", 889, "ˈstorja"), ("gloria", 534, "ˈɡlorja"),
-    ("memoria", 648, "meˈmorja"), ("vittoria", 967, "viˈtːorja"),
+    ("storia", 889, "ˈstɔrja"), ("gloria", 534, "ˈɡlɔrja"),
+    ("memoria", 648, "meˈmɔrja"), ("vittoria", 967, "viˈtːɔrja"),
 ]
 
 # word, DìPIn page, expected form: -oide, a diphthong with the open stressed vowel

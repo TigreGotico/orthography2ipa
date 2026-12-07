@@ -72,13 +72,13 @@ PLURAL_ANALOGY = [
     ("ironie", "iroˈnie"), ("agonie", "aɡoˈnie"), ("poesie", "poeˈzie"),
     ("democrazie", "demokratˈtsie"), ("batterie", "batːeˈrie"), ("gallerie", "ɡalːeˈrie"),
     ("categorie", "kateɡoˈrie"), ("teorie", "teoˈrie"), ("cardiopatie", "kardjopaˈtie"),
-    ("ecografie", "ekoɡraˈfie"), ("biologie", "bjoloˈdʒie"), ("anatomie", "anatoˈmie"),
+    ("ecografie", "ekoɡraˈfie"), ("biologie", "bioloˈdʒie"), ("anatomie", "anatoˈmie"),
     ("economie", "ekonoˈmie"), ("geometrie", "dʒeomeˈtrie"), ("fotografie", "fotoɡraˈfie"),
 ]
 
 # plurals of an unstressed -ia, -ìo or -cia keep the glide or the plain ending
 PLURAL_GLIDE = [
-    ("storie", "ˈstorje"), ("ciliegie", "tʃiˈljɛdʒe"), ("valigie", "vaˈlidʒe"),
+    ("storie", "ˈstɔrje"), ("ciliegie", "tʃiˈljɛdʒe"), ("valigie", "vaˈlidʒe"),
     ("camicie", "kaˈmitʃe"), ("province", "proˈvintʃe"), ("spiagge", "ˈspjadːʒe"),
     ("colonie", "koˈlonje"), ("miserie", "miˈzerje"), ("materie", "maˈterje"),
 ]

@@ -209,7 +209,7 @@ S_STAYS = [
 ]
 
 NO_CHANGE_PINS = {
-    "cardiosclerosi": "kardjoskleˈrozi",
+    "cardiosclerosi": "kardjoskleˈrɔzi",
     "asilo": "aˈzilo",
     "autista": "awˈtista",
     "basilico": "baˈziliko",
