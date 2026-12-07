@@ -4225,15 +4225,11 @@ def write_comparison(
         "and udarnik. \"How to read this\" below counts the rows of each "
         "system.",
         "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" '
-        'srcset="../charts/o2i-vs-espeak.dark.svg">',
-        f'  <img alt="o2i against rules-only espeak-ng on gold-tier rows: '
-        f'o2i has the lower PER on {o2i_lower} of {len(espeak_pairs)} rows." '
-        'src="../charts/o2i-vs-espeak.light.svg">',
-        "</picture>",
+        f"![o2i against rules-only espeak-ng on gold-tier rows: "
+        f"o2i has the lower PER on {o2i_lower} of {len(espeak_pairs)} rows.]"
+        "(../../img/o2i_vs_espeak.png)",
         "",
-        "`scripts/gen_doc_charts.py` makes this figure from "
+        "`docs/img/plot_o2i_vs_espeak.py` draws this figure from "
         "`benchmarks/comparison.json`.",
         "",
         "Every number is a **PER (Phoneme Error Rate)**: lower is "

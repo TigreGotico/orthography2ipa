@@ -171,17 +171,15 @@ python3 -c "import json; r = json.load(open('benchmarks/results.json')); print(l
 
 The chart below shows how the PER of the board rows spreads inside each quality tier. The scoreboard table has the exact values.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="charts/per-distribution.dark.svg">
-  <img alt="Histograms of row PER per quality tier; research-tier rows spread widest, and the production tier sits at lower PER." src="charts/per-distribution.light.svg">
-</picture>
+![Histograms of row PER per quality tier; the research tier holds most of the rows and spreads widest.](../img/per_distribution.png)
+
+`docs/img/plot_per_distribution.py` draws this figure from `benchmarks/results.json`.
 
 The next chart sets the lexicon-free o2i PER against the rules-only espeak-ng PER. It keeps only rows with gold-tier references that neither engine wrote, as the "beats espeak" rule of the comparison page requires, and it leaves out every lexicon-backed column. The [comparison page](generated/comparison.md) has the table.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="charts/o2i-vs-espeak.dark.svg">
-  <img alt="Scatter of o2i against rules-only espeak-ng PER on gold-tier rows; most dots lie above the equal line, where o2i is lower." src="charts/o2i-vs-espeak.light.svg">
-</picture>
+![Scatter of o2i against rules-only espeak-ng PER on gold-tier rows; most dots lie above the equal line, where o2i is lower.](../img/o2i_vs_espeak.png)
+
+`docs/img/plot_o2i_vs_espeak.py` draws this figure from `benchmarks/comparison.json`.
 
 `--limit N` exists for fast ad-hoc runs. It applies the same cap to every language, never a different cap per language. One loader stays bounded in a full run: [`hitz_basque_ipa`](datasets.md#hitz-basque-wikipedia-ipa-corpus-hitz_basque_ipa) stops after `_HITZ_BASQUE_MAX_PARAGRAPHS` paragraphs. That is a paging bound that applies to every language alike, not a sampling limit.
 

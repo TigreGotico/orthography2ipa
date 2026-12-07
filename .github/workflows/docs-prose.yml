@@ -40,6 +40,7 @@ on:
       - "scripts/gen_reference_docs.py"
       - "benchmarks/*.json"
       - "scripts/gen_doc_charts.py"
+      - "docs/img/**"
       - "scripts/citation_report.py"
       - "tests/test_citation_report.py"
       - "orthography2ipa/data/gold/primary_sources/**"
