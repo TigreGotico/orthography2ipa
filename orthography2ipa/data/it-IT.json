@@ -2468,7 +2468,7 @@
       "stress": "stressed",
       "followed_by_grapheme": ["t"],
       "followed_by_phoneme_2": ["i"],
-      "followed_by_3": "consonant",
+      "followed_by_phoneme_3": ["k", "tʃ"],
       "source_id": "canepari2026",
       "locator": "antibiotici p. 264",
       "citation_status": "partial",
