@@ -2,14 +2,6 @@
   "code": "ar-x-maghrebi",
   "allophone_rules": [
     {
-      "id": "AR_EMPH_BACK_AL_AFTER",
-      "phonemes": [
-        "al"
-      ],
-      "surface": "al",
-      "notes": "The Maghrebi lects keep the article reading al unbacked, so the inherited rule adds no segment to their inventory."
-    },
-    {
       "id": "AR_SUN_GEMINATE_THA",
       "phonemes": [
         "t"

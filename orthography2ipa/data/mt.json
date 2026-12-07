@@ -7,7 +7,10 @@
         "al"
       ],
       "surface": "al",
-      "notes": "Maltese writes no ال, so the inherited Arabic rule keeps its input and adds no segment to the inventory."
+      "notes": "Maltese writes no ال, so the inherited Arabic rule keeps its input and adds no segment to the inventory. Sciriha (2024), p. 1: «unlike Arabic, Maltese is written from left to right and in the Latin script». No saved source states that Maltese has no ال in words.",
+      "source_id": "sciriha2024",
+      "locator": "Sciriha 2024, p. 1",
+      "citation_status": "partial"
     },
     {
       "id": "AR_SUN_ARTICLE",
