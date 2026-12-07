@@ -36,11 +36,17 @@ def draw(fig, theme, data):
     ax.barh(labels, identical, color=theme["series"][0])
     ax.barh(labels, differ, left=identical, color=theme["series"][7])
     ax.barh(labels, skipped, left=[i + d for i, d in zip(identical, differ)], color=theme["muted"])
+    widest = max(i + d + s for i, d, s in zip(identical, differ, skipped))
     for y, (same, diff, skip) in enumerate(zip(identical, differ, skipped)):
         text = f"{same:,} of {same + diff:,} identical" + (f", {skip:,} skipped" if skip else "")
-        ax.text(same + diff + skip, y, "  " + text, va="center", color=theme["text"])
-    ax.set_xlim(0, max(i + d + s for i, d, s in zip(identical, differ, skipped)) * 2.1)
-    ax.set_xlabel("Cases that the run compared (blue: identical, red: different, grey: skipped)")
+        if same > widest / 2:
+            ax.text(same, y, text + "  ", va="center", ha="right", color=theme["surface"])
+        else:
+            ax.text(same + diff + skip, y, "  " + text, va="center", color=theme["text"])
+    ax.set_xlim(0, widest * 1.05)
+    drawn = [name for name, values in (("blue: identical", identical), ("red: different", differ),
+                                       ("grey: skipped", skipped)) if any(values)]
+    ax.set_xlabel(f"Cases ({', '.join(drawn)})")
     ax.set_title("loom host against the Python package")
     ax.grid(axis="y", visible=False)
 
