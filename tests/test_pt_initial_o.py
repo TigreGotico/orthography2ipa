@@ -19,7 +19,7 @@ from orthography2ipa import G2P, get
 RULE_IDS = ("PT_INITIAL_O_KEEP_BEFORE_CODA_NASAL", "PT_INITIAL_O_OPEN",
             "PT_INITIAL_O_CANDIDATE_U", "PT_INITIAL_O_CANDIDATE_O",
             "PT_INITIAL_HO_KEEP_BEFORE_CODA_NASAL", "PT_INITIAL_HO_OPEN",
-            "PT_INITIAL_HO_CANDIDATE_O")
+            "PT_INITIAL_HO_CANDIDATE_U", "PT_INITIAL_HO_CANDIDATE_O")
 
 #: The European specs. They take the pt-PT default.
 EUROPE = ["pt-PT"] + [f"pt-PT-x-{d}" for d in (
@@ -92,7 +92,7 @@ def test_other_graphemes_stay_out(word, ipa):
 ])
 def test_unstressed_o_after_initial_h_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert list(dict.fromkeys(_first_slot(word))) == ["ɔ", "o"]
+    assert _first_slot(word) == ["ɔ", "u", "o"]
 
 
 @pytest.mark.parametrize("word, ipa", [("homem", "ˈɔmɐ̃j̃"), ("hora", "ˈɔɾɐ")])
@@ -129,7 +129,7 @@ def test_word_initial_value_of_the_o_row_is_unchanged():
 def test_european_specs_take_the_default(lang):
     assert G2P(lang).transcribe("obter").startswith("ɔb")
     assert _first_slot("obter", lang) == ["ɔ", "u", "o"]
-    assert list(dict.fromkeys(_first_slot("hospital", lang))) == ["ɔ", "o"]
+    assert _first_slot("hospital", lang) == ["ɔ", "u", "o"]
 
 
 @pytest.mark.parametrize("lang, ipa", NO_SOURCE.items())

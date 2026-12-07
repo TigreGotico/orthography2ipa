@@ -429,7 +429,7 @@
       "notes": "The word-final ⟨n⟩ of a learned ⟨-en⟩ noun is the consonant [n], not the nasalisation tilde that the word-final ⟨m⟩ and ⟨n⟩ map gives: hífen [ˈifɛn], abdómen [ɐbˈdɔmɛn], pólen [ˈpɔlɛn]. The rule needs a preceding front vowel, so ⟨-an -on -un -in⟩ keep their own value. Vigário (2003: 132, n. 104, ex. i) says that in a few words the nasal segment surfaces as a consonant and not as a glide, and lists abdómen, dólmen, cólon, cláxon, íman and slogan; the note calls it an exceptional nasal consonant that is fully specified underlyingly. Vigário does not name the quality of the consonant, and the spelling gives [n]. Shih (2024: 55, ex. 3b) writes pólen «[ˈpɔ.lɛn]» with a final [n], among the word-final sonorants that block vowel reduction. hífen and pólen are not in the list of Vigário, and Shih prints pólen. The Portal conflicts: it writes pólen «pˈɔ.lẽ» and abdómen «ɐb.dˈɔ.mɛ̃» with a nasal vowel and no [n]. Infopédia (web-archive copies, hífen and abdómen) also writes [n]; this is a secondary remark and not the basis of the rule. See PT_FINAL_EN_NUCLEUS for the vowel.",
       "source_id": "vigario2003",
       "locator": "n. 104, p. 132, ex. (i); Shih 2024: 55, ex. (3b)",
-      "citation_status": "cited"
+      "citation_status": "partial"
     },
     {
       "id": "PT_NASAL_A_RAISE",
@@ -633,7 +633,7 @@
       "followed_by_grapheme": [
         "s"
       ],
-      "notes": "A word-initial unstressed ⟨e⟩ before a coda sibilant is [i]: estar [iʃˈtaɾ], escola [iʃˈkɔlɐ], esmola [iʒˈmɔlɐ]. Vázquez Diéguez (2015, Anuario de Estudios Filológicos 38) disagrees: his table on p. 242 prints 'estar [ɨ] / —' for European Portuguese, with no second form, and p. 250 prints 'esc- [(ɨ)ʃk]', 'est- [(ɨ)ʃt]'. The spec follows Teyssier and Vigário, which agree with each other and with the Portal. Vigário (2003: 93, ex. 135) writes errar [i]/*[ɨ] and says that initial front vowels never surface as [ɨ]. His p. 265 adds 'Na sequência <es- + consoante> pode desaparecer'. Teyssier (1989: 28, quoted on his p. 244) writes 'o [i] quase não se ouve, p. ex. estar pron. [(i)ʃ'tar]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26) say 'they are deleted when the coda is an /S/ (see esperado)'. Cruz-Ferreira (1999: 130) writes todo o esplendor as ['todu ʃplẽ'dor], which is a narrow transcription of connected speech. This rule writes the vowel and does not model the optional drop. The statement is for Europe as a whole. Vázquez names Lisboa-Coimbra as the standard, and no source read covers another European variety on its own, so the pt-PT-x-* specs inherit the rule. Each spec keeps its own coda sibilant. Double ⟨ss⟩, a stressed ⟨e⟩ and initial ⟨ex⟩ stay outside this rule. Source check: the Portal writes «iʃ.tˈaɾ» (estar) and «iʃ.kˈɔ.lɐ» (escola). Teyssier (1989: 28, quoted by Vázquez Diéguez 2015: 244) says the [i] is hardly heard, and Mateus and d'Andrade (1998, §1.6) say it is deleted before /S/. This rule writes the vowel. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "notes": "A word-initial unstressed ⟨e⟩ before a coda sibilant is [i]: estar [iʃˈtaɾ], escola [iʃˈkɔlɐ], esmola [iʒˈmɔlɐ]. Vázquez Diéguez (2015, Anuario de Estudios Filológicos 38) disagrees: his table on p. 242 prints 'estar [ɨ] / —' for European Portuguese, with no second form, and p. 250 prints 'esc- [(ɨ)ʃk]', 'est- [(ɨ)ʃt]'. The spec follows Teyssier and Vigário, which agree with each other and with the Portal. Vigário (2003: 93, ex. 135) writes errar [i]/*[ɨ] and says that initial front vowels never surface as [ɨ]. Vázquez Diéguez (2015: 265) adds 'Na sequência <es- + consoante> pode desaparecer'. Teyssier (1989: 28, quoted in Vázquez Diéguez 2015: 244) writes 'o [i] quase não se ouve, p. ex. estar pron. [(i)ʃ'tar]'. Mateus & d'Andrade (1998, D.E.L.T.A. 14(1), p. 26) say 'they are deleted when the coda is an /S/ (see esperado)'. Cruz-Ferreira (1999: 130) writes todo o esplendor as ['todu ʃplẽ'dor], which is a narrow transcription of connected speech. This rule writes the vowel and does not model the optional drop. The statement is for Europe as a whole. Vázquez names Lisboa-Coimbra as the standard, and no source read covers another European variety on its own, so the pt-PT-x-* specs inherit the rule. Each spec keeps its own coda sibilant. Double ⟨ss⟩, a stressed ⟨e⟩ and initial ⟨ex⟩ stay outside this rule. Source check: the Portal writes «iʃ.tˈaɾ» (estar) and «iʃ.kˈɔ.lɐ» (escola). Teyssier (1989: 28, quoted by Vázquez Diéguez 2015: 244) says the [i] is hardly heard, and Mateus and d'Andrade (1998, §1.6) say it is deleted before /S/. This rule writes the vowel. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
       "source_id": "portal_fonetica",
       "citation_status": "partial",
       "locator": "entries estar, escola; Teyssier 1989: 28, quoted in Vázquez Diéguez 2015: 244; Vigário 2003: 93, ex. (135); Vázquez Diéguez 2015: 242 (disagrees)"
@@ -1870,10 +1870,27 @@
         "h"
       ],
       "preceded_by_2": "word_boundary",
-      "notes": "The PT_INITIAL_O_OPEN default for an ⟨o⟩ after a word-initial ⟨h⟩. The ⟨h⟩ has no sound, so the ⟨o⟩ begins the spoken word: hospital [ɔʃpiˈtaɫ], hotel [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that this rule changes, [u] in 43 and [o] in 10. In 28 of the other words it gives [ɔ] as the second reading. The positional rows give this slot the candidates [u], [o], [ɔ], because the ⟨h⟩ slot comes first. This rule and PT_INITIAL_HO_CANDIDATE_O rewrite them in place, so the slot ranks [ɔ], [o]. Vigário (2003: 93, ex. 135) writes horário [o]/*[u], so no rule offers [u]. A stressed ⟨ho⟩ keeps its reading: homem [ˈɔmɐ̃j̃], and hoje [ˈoʒɨ] through PT_LEX_FUNCTION_CLOSE_O. See PT_INITIAL_O_OPEN for the sources. Source check: the Portal writes the open vowel in «ɔʃ.pi.tˈaɫ» (hospital) and «ɔ.tˈɛɫ» (hotel). The Infopédia counts in this note are not checked against a saved page. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "notes": "The PT_INITIAL_O_OPEN default for an ⟨o⟩ after a word-initial ⟨h⟩. The ⟨h⟩ has no sound, so the ⟨o⟩ begins the spoken word: hospital [ɔʃpiˈtaɫ], hotel [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that this rule changes, [u] in 43 and [o] in 10. In 28 of the other words it gives [ɔ] as the second reading. The positional rows give this slot the candidates [u], [o], [ɔ], because the ⟨h⟩ slot comes first. This rule and PT_INITIAL_HO_CANDIDATE_U and PT_INITIAL_HO_CANDIDATE_O rewrite them in place, so the slot ranks [ɔ], [u], [o] as after PT_INITIAL_O_OPEN. A stressed ⟨ho⟩ keeps its reading: homem [ˈɔmɐ̃j̃], and hoje [ˈoʒɨ] through PT_LEX_FUNCTION_CLOSE_O. See PT_INITIAL_O_OPEN for the sources. Source check: the Portal writes the open vowel in «ɔʃ.pi.tˈaɫ» (hospital) and «ɔ.tˈɛɫ» (hotel). The Infopédia counts in this note are not checked against a saved page. The Portal pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
       "source_id": "portal_fonetica",
       "citation_status": "partial",
       "locator": "entries hospital, hotel"
+    },
+    {
+      "id": "PT_INITIAL_HO_CANDIDATE_U",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "h"
+      ],
+      "preceded_by_2": "word_boundary",
+      "notes": "The second lattice candidate after a word-initial ⟨h⟩, the [u] of PT_INITIAL_O_CANDIDATE_U. The rule does not change the transcription. See PT_INITIAL_O_OPEN for the sources. UNSOURCED: no saved source states [u] after an initial ⟨h⟩. Vigário (2003: 93, ex. 135) gives horário with [o] and excludes [u]. For initial /o/ words without ⟨h⟩, such as olhito, the page gives [u]/[o].",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_INITIAL_HO_CANDIDATE_O",
@@ -2315,7 +2332,7 @@
         "n",
         "ɲ"
       ],
-      "notes": "An unstressed ⟨o⟩ before a stop letter and another consonant is [ɔ], not the reduced [u]: noctâmbulo [nɔkˈtɐ̃bulu], cocção [kɔkˈsɐ̃w̃], dogmático [dɔɡˈmatiku]. Cunha & Cintra (7th ed., p. 53): 'Também não se reduziram as vogais átonas de cultismos, como o [a] de actor; o [ɛ] de director; o [ɔ] de adopção'. On p. 88 they write that Portugal kept the etymological consonant in the spelling 'sempre que se seguem às vogais átonas a (aberta), e ou o (semiabertas), como forma de indicar a abertura dessas vogais', and that this spelling is the way to distinguish 'no português europeu, as pretônicas abertas ou semiabertas das reduzidas'. The same page names autóctone, compacto, apto and inepto as words where the consonant is spoken. Neither page names a spoken consonant as the cause of the full vowel. The rule takes an inference from the two pages: a stop letter before another consonant is the written mark of a learned word, and the unstressed ⟨e⟩ and ⟨o⟩ of a learned word do not reduce. AO90 removes the consonants that are not spoken, so in AO90 spelling the stop letter is spoken. The rule takes ⟨p b t d c k g⟩ before a consonant other than ⟨l⟩ or ⟨r⟩. A stop before ⟨l⟩ or ⟨r⟩ starts the next syllable (aplicar), and a word-final stop stays out. The rule takes ⟨gn⟩ and ⟨gm⟩, because the source names no exception for them. Before ⟨gm⟩ Infopédia writes [ɛ] in 11 of 18 ⟨e⟩ slots (segmento [sɛˈɡmẽtu]) and [ɔ] in 12 of 12 ⟨o⟩ slots (dogmático [dɔˈɡmatiku]). Before ⟨gn⟩ it writes [ɔ] in 43 of 53 ⟨o⟩ slots. It writes [ə] before ⟨gn⟩ in the 8 pregn- words (impregnar [ĩprəˈɡnar]) and before ⟨gm⟩ in 7 apotegm- and apoflegm- words, and there its syllabification puts ⟨gn⟩ or ⟨gm⟩ in the onset. Those words are lexical. Infopédia writes [ɔ] in 166 of 178 slots, [u] in 9 and [o] in 3. The counts are slots in the single Infopédia words that no word list holds, where Infopédia writes the stop. Infopédia carries the Lisbon assumption. This rule and PT_CODA_STOP_O_CANDIDATE_REDUCED rank the slot [ɔ], [u]. No saved source states [o] for this context, so no rule offers it. Vigário (2003: 95, ex. 142) writes optimista [ɔ]/*[o]; that word has a word-initial vowel, which this rule does not match. A word-initial ⟨o⟩ or ⟨ho⟩ keeps the PT_INITIAL_O or PT_INITIAL_HO ranking."
+      "notes": "An unstressed ⟨o⟩ before a stop letter and another consonant is [ɔ], not the reduced [u]: noctâmbulo [nɔkˈtɐ̃bulu], cocção [kɔkˈsɐ̃w̃], dogmático [dɔɡˈmatiku]. Cunha & Cintra (7th ed., p. 53): 'Também não se reduziram as vogais átonas de cultismos, como o [a] de actor; o [ɛ] de director; o [ɔ] de adopção'. On p. 88 they write that Portugal kept the etymological consonant in the spelling 'sempre que se seguem às vogais átonas a (aberta), e ou o (semiabertas), como forma de indicar a abertura dessas vogais', and that this spelling is the way to distinguish 'no português europeu, as pretônicas abertas ou semiabertas das reduzidas'. The same page names autóctone, compacto, apto and inepto as words where the consonant is spoken. Neither page names a spoken consonant as the cause of the full vowel. The rule takes an inference from the two pages: a stop letter before another consonant is the written mark of a learned word, and the unstressed ⟨e⟩ and ⟨o⟩ of a learned word do not reduce. AO90 removes the consonants that are not spoken, so in AO90 spelling the stop letter is spoken. The rule takes ⟨p b t d c k g⟩ before a consonant other than ⟨l⟩ or ⟨r⟩. A stop before ⟨l⟩ or ⟨r⟩ starts the next syllable (aplicar), and a word-final stop stays out. The rule takes ⟨gn⟩ and ⟨gm⟩, because the source names no exception for them. Before ⟨gm⟩ Infopédia writes [ɛ] in 11 of 18 ⟨e⟩ slots (segmento [sɛˈɡmẽtu]) and [ɔ] in 12 of 12 ⟨o⟩ slots (dogmático [dɔˈɡmatiku]). Before ⟨gn⟩ it writes [ɔ] in 43 of 53 ⟨o⟩ slots. It writes [ə] before ⟨gn⟩ in the 8 pregn- words (impregnar [ĩprəˈɡnar]) and before ⟨gm⟩ in 7 apotegm- and apoflegm- words, and there its syllabification puts ⟨gn⟩ or ⟨gm⟩ in the onset. Those words are lexical. Infopédia writes [ɔ] in 166 of 178 slots, [u] in 9 and [o] in 3. The counts are slots in the single Infopédia words that no word list holds, where Infopédia writes the stop. Infopédia carries the Lisbon assumption. This rule, PT_CODA_STOP_O_CANDIDATE_REDUCED and PT_CODA_STOP_O_CANDIDATE_CLOSE rank the slot [ɔ], [u], [o]. A word-initial ⟨o⟩ or ⟨ho⟩ keeps the PT_INITIAL_O or PT_INITIAL_HO ranking."
     },
     {
       "id": "PT_CODA_STOP_O_CANDIDATE_REDUCED",
@@ -2361,6 +2378,49 @@
       "source_id": "vigario2003",
       "locator": "§3, p. 67; ex. (70), p. 68; ex. (73), p. 69",
       "citation_status": "partial"
+    },
+    {
+      "id": "PT_CODA_STOP_O_CANDIDATE_CLOSE",
+      "phonemes": [
+        "ɔ"
+      ],
+      "surface": "o",
+      "grapheme": [
+        "o"
+      ],
+      "word_initial": false,
+      "stress": "unstressed",
+      "followed_by": "coda",
+      "followed_by_grapheme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "c",
+        "k",
+        "g"
+      ],
+      "followed_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "s̺",
+        "z̺",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ"
+      ],
+      "notes": "The third lattice candidate of an unstressed ⟨o⟩ before a stop letter and another consonant is [o]. The rule does not change the transcription. See PT_CODA_STOP_O_OPEN. UNSOURCED: no saved source states [o] for an unstressed ⟨o⟩ before a stop letter and another consonant. Vigário (2003: 95, ex. 142) marks optimista, with the vowel before p+t, with the open vowel and excludes [o]; that word is lexically marked.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",

@@ -570,6 +570,12 @@
       "notes": "DISABLED for Papiamentu (Papiamento). The PT_INITIAL_HO rules extend the PT_INITIAL_O rules, which describe European Portuguese, and no source for this language was read."
     },
     {
+      "id": "PT_INITIAL_HO_CANDIDATE_U",
+      "phonemes": [],
+      "surface": "u",
+      "notes": "DISABLED for Papiamentu (Papiamento). The PT_INITIAL_HO rules extend the PT_INITIAL_O rules, which describe European Portuguese, and no source for this language was read."
+    },
+    {
       "id": "PT_INITIAL_HO_CANDIDATE_O",
       "phonemes": [],
       "surface": "o",
@@ -717,6 +723,12 @@
       "id": "PT_CODA_STOP_O_CANDIDATE_REDUCED",
       "phonemes": [],
       "surface": "u",
+      "notes": "DISABLED for Papiamentu (Papiamento). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
+    },
+    {
+      "id": "PT_CODA_STOP_O_CANDIDATE_CLOSE",
+      "phonemes": [],
+      "surface": "o",
       "notes": "DISABLED for Papiamentu (Papiamento). The PT_CODA_STOP rules describe European Portuguese, and no source for this language was read."
     },
     {

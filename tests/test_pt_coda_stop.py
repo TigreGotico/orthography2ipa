@@ -20,9 +20,9 @@ from orthography2ipa import G2P, get
 RULE_IDS = ("PT_CODA_STOP_INITIAL_E_OPEN", "PT_CODA_STOP_INITIAL_E_CANDIDATE_E",
             "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
             "PT_CODA_STOP_E_OPEN", "PT_CODA_STOP_E_CANDIDATE_REDUCED", "PT_CODA_STOP_E_CANDIDATE_CLOSE",
-            "PT_CODA_STOP_O_OPEN", "PT_CODA_STOP_O_CANDIDATE_REDUCED")
+            "PT_CODA_STOP_O_OPEN", "PT_CODA_STOP_O_CANDIDATE_REDUCED", "PT_CODA_STOP_O_CANDIDATE_CLOSE")
 
-E, O, INITIAL_E = ["ɛ", "ɨ", "e"], ["ɔ", "u"], ["ɛ", "e", "i"]
+E, O, INITIAL_E = ["ɛ", "ɨ", "e"], ["ɔ", "u", "o"], ["ɛ", "e", "i"]
 
 #: The European specs. They take the pt-PT default.
 EUROPE = ["pt-PT"] + [f"pt-PT-x-{d}" for d in (

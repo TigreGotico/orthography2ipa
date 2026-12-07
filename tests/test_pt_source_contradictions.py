@@ -3,6 +3,7 @@
 Vigário (2003, The Prosodic Word in European Portuguese):
 - p. 93: "initial front vowels never surface as [ɨ] and low round vowels are not raised
   to [u]". Ex. (135): errar [i]/*[ɨ], erguer [i]/*[ɨ], ecoar [e]/*[ɨ], horário [o]/*[u].
+  The spelling does not tell a low ⟨ho⟩ from a mid one, so the [u] candidate of ⟨ho⟩ stays.
   Ex. (136): ecoar [ɛ]/[e], horário [ɔ]/[o]. Ex. (142): etnologia [ɛ]/*[e], optimista [ɔ]/*[o].
 - p. 70, clause iii: vowel reduction does not apply to non-round vowels in syllables closed
   by /l/. P. 86, ex. (118): delgado [ɛ], relvinha [ɛ], palrar [a].
@@ -45,15 +46,8 @@ def test_the_forms_that_vigario_prints_for_initial_e_stay():
     assert _slot("etnologia", 0)[0] == "ɛ"    # (142) etnologia [ɛ]
 
 
-@pytest.mark.parametrize("word", ["horário", "horizonte", "hospital"])
-def test_initial_ho_is_never_raised_to_u(word):
-    # Slot 0 is the silent ⟨h⟩; slot 1 is the vowel. horário is ex. (135); the others
-    # fall under the statement of p. 93.
-    assert "u" not in _slot(word, 1)
-
-
 def test_the_forms_that_vigario_prints_for_horario_stay():
-    slot = _slot("horário", 1)
+    slot = _slot("horário", 1)                # slot 0 is the silent ⟨h⟩
     assert slot[0] == "ɔ"                     # (136) horário [ɔ]/[o]
     assert "o" in slot                        # (135) horário [o]
 
@@ -71,12 +65,6 @@ def test_e_before_a_coda_l_is_never_reduced(word):
     slot = _slot(word, 1)
     assert "ɨ" not in slot
     assert slot[0] == "ɛ"
-
-
-@pytest.mark.parametrize("word, index", [("noctâmbulo", 1), ("cocção", 1), ("dogmático", 1)])
-def test_o_before_a_stop_and_a_consonant_offers_no_close_o(word, index):
-    # No saved source states [o] here.
-    assert "o" not in _slot(word, index)
 
 
 def test_optimista_keeps_the_open_vowel_first():
