@@ -700,6 +700,8 @@ A suffix makes no boundary, because only `first` elements start a step. A bounda
 
 Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
+Two limits apply. The search starts at the first letter of the word as the IR groups it, so a first element after an elided article is not found: with the table of it-IT, `dell'aerosol` keeps /z/ and `aerosol` has /s/. The table matches the letters as written, so a first element or a stem with a written accent needs its own row.
+
 ### 3.5 Overrides and grammatical endings (S3, S8b)
 
 The rules-engine precedence (`_whole_word_override`) is per key, not per source:

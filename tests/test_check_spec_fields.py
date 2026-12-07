@@ -62,3 +62,11 @@ def test_the_composition_table_is_lowered_where_a_position_reads_it():
     from orthography2ipa import registry
     th = registry.get(registry.resolve("th"))
     assert guard.probe(LanguageSpec, "composition", {"th": th}) == "lowered"
+
+
+def test_a_compiler_that_skips_the_composition_table_is_reported(monkeypatch):
+    from orthography2ipa import registry
+    from orthography2ipa.ir import compiler
+    monkeypatch.setattr(compiler, "_uses_boundary", lambda spec: False)
+    th = registry.get(registry.resolve("th"))
+    assert guard.probe(LanguageSpec, "composition", {"th": th}) == "inert"

@@ -293,7 +293,7 @@ def probe(cls, name: str, bases: Dict[str, LanguageSpec], budget: Optional[int] 
         for path, inst in _instances(spec, cls):
             try:
                 inst = dataclasses.replace(inst, **context)
-                start = _with(spec, path, inst) if path else spec
+                start = _with(spec, path, inst)
                 before = _ir(start)
             except (IRUnsupportedFeature, LookupError, ValueError):
                 continue
