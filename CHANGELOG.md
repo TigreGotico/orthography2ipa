@@ -352,10 +352,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.3a4...7.147.3a5)
 
-**Merged pull requests:**
-
-- test\(it\): the hiatus\_endings opt-in test compares with the shipped spec [\#3040](https://github.com/TigreGotico/orthography2ipa/pull/3040) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [7.147.3a4](https://github.com/TigreGotico/orthography2ipa/tree/7.147.3a4) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.3a3...7.147.3a4)
