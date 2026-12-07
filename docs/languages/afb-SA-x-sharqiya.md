@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Eastern Saudi / Sharqiyya Arabic (شرقاوي), the Arabic of the Eastern Province of Saudi Arabia: al-Hasa (al-Ahsāʾ, Hofuf) and al-Qaṭīf.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1967 to 2022. [Sources](#sources) lists them. The spec file writes 1 of the 262 spellings of its letter table and takes the other 261 from [Proto-Gulf Arabic](afb.md) `afb`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1967 to 2022. [Sources](#sources) lists them. The spec file writes 1 of the 263 spellings of its letter table and takes the other 262 from [Proto-Gulf Arabic](afb.md) `afb`.
 
 The [spec file](../../orthography2ipa/data/afb-SA-x-sharqiya.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -118,6 +118,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [i] [a] |
 | ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [il] [al] |
