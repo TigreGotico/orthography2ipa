@@ -225,7 +225,9 @@ KNOWN_DEAD_RULES = {
     # Roth 2004), so the inherited hamzat-al-waṣl prosthesis rule — which
     # targets /ʔ/ — can never fire here. It is live in every Arabic lect that
     # keeps /ʔ/; the rule set is Classical Arabic's, inherited unchanged.
-    "acy": {"AR_WASL_EPENTHESIS"},
+    # The two sun-letter article rules read the Arabic-script unit ⟨ال⟩; the
+    # spec is in Latin script and has no such grapheme.
+    "acy": {"AR_WASL_EPENTHESIS", "AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"},
     # Seychellois Creole levelled French /y/ to /i/ and /ə/ to /e/~/ɛ/ in its
     # own vowel merger (Michaelis & Rosalie, APiCS ch. 56; Bollée 1977), so
     # the inherited French front-rounded/schwa nasalisation rules can never
