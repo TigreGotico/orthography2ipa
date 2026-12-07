@@ -4,7 +4,9 @@ The literals were computed by the unmemoised code. Literals compare with a 1e-12
 language-level sums run over sets, so their last bit depends on the hash seed,
 and the last digit of a segment value depends on the platform. The cached call is
 also compared exactly with the uncached `__wrapped__` call of the same process.
+The ancestry term of `full_distance` belongs to linguatag, so the test takes it from there.
 """
+import linguatag
 import pytest
 
 import orthography2ipa
@@ -16,20 +18,21 @@ from orthography2ipa.distance import (
 )
 
 PAIRS = {
-    ("pt-PT", "es-ES"): (0.21661900286704905, 0.05333936375277406, 0.3963726781425662),
-    ("en-US", "ru"): (0.3667524291514025, 0.07926751659913871, 0.550136325578453),
+    ("pt-PT", "es-ES"): (0.21661900286704905, 0.05333936375277406),
+    ("en-US", "ru"): (0.3667524291514025, 0.07926751659913871),
 }
 
 
 @pytest.mark.parametrize("pair,expected", PAIRS.items())
 def test_language_distances_keep_their_values(pair, expected):
     a, b = (orthography2ipa.get(c) for c in pair)
-    combined, feature_mean, full = expected
+    combined, feature_mean = expected
     pd = phonological_distance(a, b)
     assert pd.combined == pytest.approx(combined, rel=1e-12)
     assert pd.inventory.feature_mean == pytest.approx(feature_mean, rel=1e-12)
     assert inventory_distance(a, b).feature_mean == pytest.approx(feature_mean, rel=1e-12)
-    assert full_distance(a, b) == pytest.approx(full, rel=1e-12)
+    ancestry = 1.0 - linguatag.ancestry_similarity(a.code, b.code)
+    assert full_distance(a, b) == pytest.approx(0.6 * combined + 0.4 * ancestry, rel=1e-12)
 
 
 @pytest.mark.parametrize("pair,value", [

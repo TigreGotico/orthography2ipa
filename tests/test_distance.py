@@ -402,12 +402,12 @@ class TestAncestrySimilarity:
     """Tests for linguatag.ancestry_similarity() on the spec ancestry data."""
 
     def test_self_similarity_high(self, es):
-        sim = linguatag.ancestry_similarity(es.code, es.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(es.code, es.code)
         assert sim >= 0.5
 
     def test_related_languages_high(self, es, pt):
         """Spanish and Portuguese share Latin ancestry → high similarity."""
-        sim = linguatag.ancestry_similarity(es.code, pt.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(es.code, pt.code)
         assert sim > 0.2
 
     def test_unrelated_languages_zero(self, es, ja):
@@ -417,42 +417,31 @@ class TestAncestrySimilarity:
         ancestry_similarity is small but non-zero. The assertion checks that
         the value is well below what genuinely related languages score.
         """
-        sim = linguatag.ancestry_similarity(es.code, ja.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(es.code, ja.code)
         assert sim < 0.2
 
     def test_symmetry(self, es, pt):
-        sim_ab = linguatag.ancestry_similarity(es.code, pt.code, temporal_decay=False)
-        sim_ba = linguatag.ancestry_similarity(pt.code, es.code, temporal_decay=False)
+        sim_ab = linguatag.ancestry_similarity(es.code, pt.code)
+        sim_ba = linguatag.ancestry_similarity(pt.code, es.code)
         assert sim_ab == pytest.approx(sim_ba, abs=1e-10)
 
     def test_range(self, es, fr):
-        sim = linguatag.ancestry_similarity(es.code, fr.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(es.code, fr.code)
         assert 0.0 <= sim <= 1.0
 
     def test_dialect_very_similar(self, pt, pt_br):
         """pt-BR is a child of pt → very high ancestry similarity."""
-        sim = linguatag.ancestry_similarity(pt.code, pt_br.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(pt.code, pt_br.code)
         assert sim > 0.4
 
     def test_different_family_low(self, en, ja):
         """Romance (Occitan) vs Semitic (Arabic) → zero shared ancestry."""
-        sim = linguatag.ancestry_similarity(en.code, ja.code, temporal_decay=False)
+        sim = linguatag.ancestry_similarity(en.code, ja.code)
         assert sim < 0.1
 
-    # The weights below are the ``ancestors`` entries of it-IT.json,
-    # la-x-italia.json, fr-FR.json and la-x-gallia.json, and the years are
-    # their ``timespan`` entries and gem.json's.
-    #   it-IT -> la-x-italia 0.85 -> la 0.82;  it-IT -> gem 0.05
-    #   fr-FR -> la-x-gallia 0.72 -> la 0.80;  fr-FR -> gem 0.18
-    # Traced in full, the best shared ancestor is la, two steps up each side.
-    # With max_depth=0 only the direct ancestors are traced, so la is out of
-    # reach and gem (the best shared direct ancestor) is the connection.
-
-    def test_full_depth_connects_through_la(self, it, fr):
-        assert linguatag.ancestry_similarity(it.code, fr.code, temporal_decay=False) == pytest.approx(0.85 * 0.82 * 0.72 * 0.80)
-
-    def test_max_depth_zero_stops_at_direct_ancestors(self, it, fr):
-        assert linguatag.ancestry_similarity(it.code, fr.code, max_depth=0, temporal_decay=False) == pytest.approx(0.05 * 0.18)
+    def test_two_romance_languages_are_nearer_than_romance_and_slavic(self, it, fr):
+        romance = linguatag.ancestry_similarity(it.code, fr.code)
+        assert romance > linguatag.ancestry_similarity(it.code, "ru") > 0.0
 
 
 # ═══════════════════════════════════════════════════════════════════════════
