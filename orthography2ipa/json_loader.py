@@ -434,6 +434,8 @@ def load_json_spec(code: str) -> LanguageSpec:
                     ar.get("word_contains_grapheme_not", ())),
                 preceded_by_phoneme_2=tuple(ar.get("preceded_by_phoneme_2", ())),
                 followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
+                stem_initial=ar.get("stem_initial"),
+                stem_final=ar.get("stem_final"),
                 followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
                 preceded_by_surface_phoneme_2=tuple(
                     ar.get("preceded_by_surface_phoneme_2", ())),
@@ -591,6 +593,18 @@ def load_json_spec(code: str) -> LanguageSpec:
         if stress_base and stress_base in _specs:
             stress = _specs[stress_base].stress
 
+    # Composition (BASE_BLOCK): the own table wins whole; else the table of
+    # graphemes_base, else of the same-language ``inherits`` spec.
+    composition = raw.get("composition")
+    if composition is None:
+        composition_base = base_field_langs.get("graphemes")
+        if not composition_base:
+            data_parent = _nearest_data_ancestor(parent_lang)
+            if data_parent and raw.get("iso639_3") in (None, _specs[data_parent].iso639_3):
+                composition_base = data_parent
+        if composition_base and composition_base in _specs:
+            composition = _specs[composition_base].composition
+
     # With no ``inherits``, the PARENT-role ancestor classifies the spec.
     classification_parent = parent_lang
     if not classification_parent:
@@ -670,6 +684,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         valid_ceiling=valid_ceiling,
         audit=audit,
         stress=stress,
+        composition=composition,
         word_exceptions=merged_base_fields["word_exceptions"] or None,
         grammatical_endings=merged_base_fields["grammatical_endings"] or None,
         grapheme_weights=own_grapheme_weights or None,

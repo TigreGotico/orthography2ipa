@@ -588,6 +588,9 @@
       "word_initial": [
         "s"
       ],
+      "stem_initial": [
+        "s"
+      ],
       "intervocalic": [
         "z"
       ],
@@ -674,6 +677,886 @@
         "ʎi"
       ]
     }
+  },
+  "composition": {
+    "first": [
+      {
+        "element": "a",
+        "stems": [
+          "sial",
+          "sigm",
+          "sett",
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "asialia p. 161; asigmatico p. 161; asettico p. 279; asociale p. 279",
+        "citation_status": "cited"
+      },
+      {
+        "element": "aero",
+        "stems": [
+          "sol",
+          "silur"
+        ],
+        "source_id": "canepari2026",
+        "locator": "aerosol p. 239; aerosiluro p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ambi",
+        "stems": [
+          "sess"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ambisessuale p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "angio",
+        "stems": [
+          "sarc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "angiosarcoma p. 262",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ante",
+        "stems": [
+          "sign"
+        ],
+        "source_id": "canepari2026",
+        "locator": "antesignano p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "antero",
+        "stems": [
+          "super"
+        ],
+        "source_id": "canepari2026",
+        "locator": "anterosuperiore p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "anti",
+        "stems": [
+          "sett",
+          "semit",
+          "sism"
+        ],
+        "source_id": "canepari2026",
+        "locator": "antisettico p. 161; antisemita p. 265; antisismico p. 265",
+        "citation_status": "cited"
+      },
+      {
+        "element": "archeo",
+        "stems": [
+          "sub"
+        ],
+        "source_id": "canepari2026",
+        "locator": "archeosub p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "archi",
+        "stems": [
+          "sinagog"
+        ],
+        "source_id": "canepari2026",
+        "locator": "archisinagogo p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "arci",
+        "stems": [
+          "sicur",
+          "semem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "arcisicuro p. 161; arcisemema p. 271",
+        "citation_status": "cited"
+      },
+      {
+        "element": "arco",
+        "stems": [
+          "sol",
+          "sen"
+        ],
+        "source_id": "canepari2026",
+        "locator": "arcosolio p. 161; arcoseno p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "astro",
+        "stems": [
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "astrosonda p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "auto",
+        "stems": [
+          "salon",
+          "suffic"
+        ],
+        "source_id": "canepari2026",
+        "locator": "autosalone p. 161; autosufficiente p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "bi",
+        "stems": [
+          "sill",
+          "sess",
+          "sens",
+          "sec",
+          "sett"
+        ],
+        "source_id": "canepari2026",
+        "locator": "bisillabo p. 161; bisessuale p. 161; bisenso p. 161; biseco p. 161; bisettimanale p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "bio",
+        "stems": [
+          "satell",
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "biosatellite p. 161; biosistema p. 316",
+        "citation_status": "cited"
+      },
+      {
+        "element": "capo",
+        "stems": [
+          "sala"
+        ],
+        "source_id": "canepari2026",
+        "locator": "caposala p. 360",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cario",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cariosoma p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cento",
+        "stems": [
+          "sedic"
+        ],
+        "source_id": "canepari2026",
+        "locator": "centosedici p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cine",
+        "stems": [
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cinesocio p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "co",
+        "stems": [
+          "segret",
+          "secant"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cosegretario p. 161; cosecante p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "contro",
+        "stems": [
+          "sens"
+        ],
+        "source_id": "canepari2026",
+        "locator": "controsenso p. 416",
+        "citation_status": "cited"
+      },
+      {
+        "element": "copri",
+        "stems": [
+          "sell"
+        ],
+        "source_id": "canepari2026",
+        "locator": "coprisella p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "crio",
+        "stems": [
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "criosonda p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cripto",
+        "stems": [
+          "social"
+        ],
+        "source_id": "canepari2026",
+        "locator": "criptosocialista p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "critto",
+        "stems": [
+          "social"
+        ],
+        "source_id": "canepari2026",
+        "locator": "crittosocialista p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cromo",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cromosoma p. 430",
+        "citation_status": "cited"
+      },
+      {
+        "element": "de",
+        "stems": [
+          "selez",
+          "salar"
+        ],
+        "source_id": "canepari2026",
+        "locator": "deselezionare p. 161; desalare p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "demo",
+        "stems": [
+          "sensib"
+        ],
+        "source_id": "canepari2026",
+        "locator": "demosensibile p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "dermo",
+        "stems": [
+          "sifil"
+        ],
+        "source_id": "canepari2026",
+        "locator": "dermosifilopata p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "di",
+        "stems": [
+          "solf",
+          "sotto"
+        ],
+        "source_id": "canepari2026",
+        "locator": "disolfuro p. 161; disotto p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "dia",
+        "stems": [
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "diasistema p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "eco",
+        "stems": [
+          "sist",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ecosistema p. 161; ecosonda p. 469",
+        "citation_status": "cited"
+      },
+      {
+        "element": "eli",
+        "stems": [
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "elisocio p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "emi",
+        "stems": [
+          "satur"
+        ],
+        "source_id": "canepari2026",
+        "locator": "emisaturo p. 475",
+        "citation_status": "cited"
+      },
+      {
+        "element": "epi",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "episema p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "equi",
+        "stems": [
+          "son",
+          "set"
+        ],
+        "source_id": "canepari2026",
+        "locator": "equisono p. 161; equiseto p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "extra",
+        "stems": [
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "extrasistole p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "filo",
+        "stems": [
+          "soviet"
+        ],
+        "source_id": "canepari2026",
+        "locator": "filosovietico p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "fito",
+        "stems": [
+          "sanit"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fitosanitario p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "fono",
+        "stems": [
+          "simbol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fonosimbolo p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "foto",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fotosintesi p. 506",
+        "citation_status": "cited"
+      },
+      {
+        "element": "geo",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "geosolare p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "gira",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "girasole p. 531",
+        "citation_status": "cited"
+      },
+      {
+        "element": "idio",
+        "stems": [
+          "sincras"
+        ],
+        "source_id": "canepari2026",
+        "locator": "idiosincrasia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "idro",
+        "stems": [
+          "salin"
+        ],
+        "source_id": "canepari2026",
+        "locator": "idrosalino p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "infra",
+        "stems": [
+          "sonor",
+          "suon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "infrasonoro p. 162; infrasuoni p. 567",
+        "citation_status": "cited"
+      },
+      {
+        "element": "intra",
+        "stems": [
+          "sentir"
+        ],
+        "source_id": "canepari2026",
+        "locator": "intrasentire p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "intro",
+        "stems": [
+          "sosp"
+        ],
+        "source_id": "canepari2026",
+        "locator": "introsospinto p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ipno",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ipnosintesi p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ipo",
+        "stems": [
+          "som",
+          "solf"
+        ],
+        "source_id": "canepari2026",
+        "locator": "iposomia p. 162; iposolfito p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "iso",
+        "stems": [
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "isosillabico p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "macro",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "macrosomia p. 622",
+        "citation_status": "cited"
+      },
+      {
+        "element": "maxi",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "maxisomia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mega",
+        "stems": [
+          "sal"
+        ],
+        "source_id": "canepari2026",
+        "locator": "megasala p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "meta",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "metasemia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "micro",
+        "stems": [
+          "solc",
+          "som",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "microsolco p. 656; microsomia p. 656; microsonda p. 656",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mini",
+        "stems": [
+          "seri"
+        ],
+        "source_id": "canepari2026",
+        "locator": "miniserie p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mono",
+        "stems": [
+          "sem",
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "monosemico p. 162; monosillabo p. 667",
+        "citation_status": "cited"
+      },
+      {
+        "element": "multi",
+        "stems": [
+          "sal",
+          "secol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "multisala p. 162; multisecolare p. 677",
+        "citation_status": "cited"
+      },
+      {
+        "element": "neo",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "neosemia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "neuro",
+        "stems": [
+          "secret"
+        ],
+        "source_id": "canepari2026",
+        "locator": "neurosecreto p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "omo",
+        "stems": [
+          "sess"
+        ],
+        "source_id": "canepari2026",
+        "locator": "omosessuale p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "oro",
+        "stems": [
+          "solub"
+        ],
+        "source_id": "canepari2026",
+        "locator": "orosolubile p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "orto",
+        "stems": [
+          "son"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ortosonante p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "para",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "parasole p. 725",
+        "citation_status": "cited"
+      },
+      {
+        "element": "piro",
+        "stems": [
+          "solf"
+        ],
+        "source_id": "canepari2026",
+        "locator": "pirosolfato p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pluri",
+        "stems": [
+          "secol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "plurisecolare p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "poli",
+        "stems": [
+          "sind",
+          "sem",
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "polisindeto p. 162; polisemia p. 760; polisillabo p. 760",
+        "citation_status": "cited"
+      },
+      {
+        "element": "porta",
+        "stems": [
+          "sapon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "portasapone p. 765",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pre",
+        "stems": [
+          "senil",
+          "socrat",
+          "sentir",
+          "salar",
+          "selez",
+          "sap",
+          "side",
+          "sidi",
+          "sied"
+        ],
+        "source_id": "canepari2026",
+        "locator": "presenile p. 162; presocratico p. 162; presentire p. 162; presalario p. 772; preselezione p. 90; presapere p. 772; preside p. 772; presidio p. 772; presiedere p. 772",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pro",
+        "stems": [
+          "secc",
+          "sind",
+          "segu"
+        ],
+        "source_id": "canepari2026",
+        "locator": "prosecco p. 162; prosindaco p. 778; proseguire p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pseudo",
+        "stems": [
+          "soluz"
+        ],
+        "source_id": "canepari2026",
+        "locator": "pseudosoluzione p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "psico",
+        "stems": [
+          "somat"
+        ],
+        "source_id": "canepari2026",
+        "locator": "psicosomatico p. 780",
+        "citation_status": "cited"
+      },
+      {
+        "element": "radio",
+        "stems": [
+          "segnal",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "radiosegnale p. 162; radiosonda p. 792",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ri",
+        "stems": [
+          "sale",
+          "sali",
+          "salu",
+          "sanar",
+          "sano"
+        ],
+        "source_id": "canepari2026",
+        "locator": "risale p. 810; risalita p. 810; risaluto p. 810; risanare p. 162; risano p. 810",
+        "citation_status": "cited"
+      },
+      {
+        "element": "semi",
+        "stems": [
+          "seri"
+        ],
+        "source_id": "canepari2026",
+        "locator": "semiserio p. 852",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sopra",
+        "stems": [
+          "sott"
+        ],
+        "source_id": "canepari2026",
+        "locator": "soprasottana p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sotto",
+        "stems": [
+          "segret",
+          "sopr",
+          "suol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "sottosegretario p. 162; sottosopra p. 876; sottosuolo p. 877",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sovra",
+        "stems": [
+          "segment"
+        ],
+        "source_id": "canepari2026",
+        "locator": "sovrasegmentale p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "spargi",
+        "stems": [
+          "sale"
+        ],
+        "source_id": "canepari2026",
+        "locator": "spargisale p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "stra",
+        "stems": [
+          "sap"
+        ],
+        "source_id": "canepari2026",
+        "locator": "strasapere p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tachi",
+        "stems": [
+          "sintogr"
+        ],
+        "source_id": "canepari2026",
+        "locator": "tachisintografo p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tecno",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "tecnosintesi p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tele",
+        "stems": [
+          "selez"
+        ],
+        "source_id": "canepari2026",
+        "locator": "teleselezione p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "termo",
+        "stems": [
+          "sifon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "termosifone p. 911",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tra",
+        "stems": [
+          "secol",
+          "sentir",
+          "sud"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trasecolare p. 162; trasentire p. 162; trasudare p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "trenta",
+        "stems": [
+          "sei"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trentasei p. 930",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tri",
+        "stems": [
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trisillabo p. 933",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ultra",
+        "stems": [
+          "sott",
+          "son"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ultrasottile p. 162; ultrasonico p. 941",
+        "citation_status": "cited"
+      },
+      {
+        "element": "venti",
+        "stems": [
+          "sett"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ventisette p. 956",
+        "citation_status": "cited"
+      },
+      {
+        "element": "vice",
+        "stems": [
+          "segret"
+        ],
+        "source_id": "canepari2026",
+        "locator": "vicesegretario p. 962",
+        "citation_status": "cited"
+      },
+      {
+        "element": "voco",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "vocosintesi p. 162",
+        "citation_status": "cited"
+      }
+    ],
+    "notes": "DiPIn §3.5.1 (p. 88) and §7.2.1 (p. 161): a /s/ between vowels is kept, and not voiced to /z/, where the second part of a compound or prefixed word starts with s and keeps its own meaning. Each row lists the second parts that DiPIn prints with /s/ after that first element (pp. 90, 161-162 and the entry pages in the locator). A row never lists a stem that DiPIn prints with /z/ first: bisello, bisogno (bi-), presentare, presenza (pre-), prosapia, prosopopea, proselito (pro-), risalto, risaltare in the sense «evidenziare», risolvere, riservato, risorgimento, risorsa (ri-), residente, resiliente, residuo, disegno (not felt as a compound, pp. 205, 455). Not added, with no printed form: immuno-, condro-, mio-, dermato-."
   },
   "timespan": {
     "start_year": 1300,

@@ -91,7 +91,8 @@ UNREACHABLE = {
 SAMPLE = 200
 LECT_CASES = 48
 AGREE = 4
-EXTRA = {"pt-PT": ["os jogos"]}
+EXTRA = {"pt-PT": ["os jogos"],
+         "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"]}
 VERSION_ERROR = "unsupported primitive version"
 #: Vector files of an IR with a fragment: stem -> (code, fragment, words).
 FRAGMENT_VECTORS = {
@@ -310,7 +311,7 @@ def build_targets(stems_wanted) -> Dict[str, Target]:
         elif code == "kab":
             t.inputs = _gold(code)[:SAMPLE]
         elif code in LEADERS:
-            t.inputs = family(code)[:SAMPLE]
+            t.inputs = _unique(family(code)[:SAMPLE] + EXTRA.get(code, []))
         else:
             parent = get(registry.get(code).parent)
             pool = _unique(family(code) + _synthetic(t.ir))

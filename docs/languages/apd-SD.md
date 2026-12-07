@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Sudanese Arabic, Khartoum/central Sudan koine, part of the Egypto-Sudanic group. DEFINING FEATURE: ج jim → /ɟ/ (voiced PALATAL stop), an archaic reflex distinguishing Sudanese from both Egyptian (/ɡ/) and Levantine (/ʒ/), /dʒ/ also occurs.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 2002 to 2021. [Sources](#sources) lists them. The spec file writes 26 of the 253 spellings of its letter table and takes the other 227 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 2002 to 2021. [Sources](#sources) lists them. The spec file writes 26 of the 254 spellings of its letter table and takes the other 228 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/apd-SD.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -116,6 +116,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |

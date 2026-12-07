@@ -64,7 +64,9 @@ loom.text.languages = ['pt-PT', 'kab']
 | :--- | :--- |
 | `loom.phonemizer.ruleset` | The package version, the data ref, and the IR revision of each language |
 | `loom.phonemizer.script` | The Lua interpreter and its entry points (Step 4) |
+| `loom.phonemizer.spec_version` | The IR spec version of the bundled interpreter, `1.<minor>` ([o2i-ir-v1.md](../ir/o2i-ir-v1.md), 8.6) |
 | `loom.phonemizer.data.<code>` | The IR of the language, as JSON |
+| `loom.phonemizer.min_spec_version.<code>` | The lowest spec version whose interpreter runs the IR of the language |
 | `loom.phonemizer.phonemes.<code>` | The phoneme set of the language |
 | `loom.phonemizer.identity` | One phonemizer identity for each language, as JSON |
 | `loom.phonemizer.unsupported` | The fragment rules that the file does not run |
