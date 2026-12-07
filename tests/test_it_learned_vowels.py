@@ -140,6 +140,12 @@ ORIA_OPEN = [
 ]
 
 
+@pytest.mark.parametrize("word,expected", [("autocoria", "awtokoˈria")])
+def test_oria_demauro(word, expected):
+    # De Mauro au | to | co | rì | a: the stress only
+    assert G2P("it-IT").transcribe_word(word) == expected
+
+
 @pytest.mark.parametrize("word,page,expected", ORIA_HIATUS + ORIA_OPEN)
 def test_oria_printed(word, page, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
