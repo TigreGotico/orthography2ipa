@@ -730,6 +730,7 @@ function M.new(doc, donors)
   self.syll = ir.syllable or {}
   self._composition = ir.composition
   self._bounds_cache = {}
+  self._bounds_count = 0
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then
     self._allophone_map = {}
@@ -1668,7 +1669,12 @@ function P:_boundaries(text)
       hit[k] = true
       k = self:_composition_step(word, k)
     end
+    if self._bounds_count >= 65536 then
+      self._bounds_cache = {}
+      self._bounds_count = 0
+    end
     self._bounds_cache[text] = hit
+    self._bounds_count = self._bounds_count + 1
   end
   return hit
 end
