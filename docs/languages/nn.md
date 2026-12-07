@@ -51,7 +51,7 @@ No spec names `nn` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 7 works. 0 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 7 works. 1 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-haugen1976"></a>Haugen, E. (1976). *The Scandinavian Languages: An Introduction to their History*. Faber and Faber.
 2. <a id="src-kristoffersen2000"></a>Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press.
@@ -59,7 +59,7 @@ The spec cites 7 works. 0 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-sandoy1985"></a>Sandøy, H. (1985). *Norsk dialektkunnskap*. Novus.
 5. <a id="src-beito1986"></a>Beito, O.T. (1986). *Nynorsk grammatikk: Lyd- og ordlære*. Det Norske Samlaget.
 6. <a id="src-vanvik1979"></a>Vanvik, A. (1979). *Norsk fonetikk*. Universitetet i Oslo.
-7. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21.
+7. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21. [hf.ntnu.no](https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
