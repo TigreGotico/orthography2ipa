@@ -395,6 +395,7 @@ class StressRules:
     onset_clusters: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
+    stress_words: Tuple[Tuple[str, int], ...] = ()
     coda_liquid_capture: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()
@@ -437,6 +438,12 @@ class GraphemePosition(str, Enum):
     """Between two vowels within the same word (V_V).
     E.g., Spanish ⟨b⟩ → [β] intervocalically (lenition);
     Portuguese ⟨s⟩ → [z] between vowels; American English ⟨t⟩ → [ɾ]."""
+
+    STEM_INITIAL = "stem_initial"
+    """The first letter of the slot is the first letter of the second part of a
+    compound or prefixed word, as the spec's ``composition`` table finds it. It
+    ranks before ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
+    E.g., Italian ⟨s⟩ → [s] in *girasole*, against [z] in *casa*."""
 
     INTERVOCALIC_CROSS_WORD = "intervocalic_cross_word"
     """Between vowels across a word boundary (V#_V or V_#V).
@@ -887,6 +894,8 @@ class AllophoneRule:
     mutates_neighbor_side: Optional[str] = None
     # last, so that a positional argument keeps the field it had before
     followed_by_phoneme_3: Tuple[str, ...] = ()
+    stem_initial: Optional[bool] = None
+    stem_final: Optional[bool] = None
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -1168,6 +1177,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     # block of its own takes its graphemes_base's block, else its parent's
     # when the parent is the same language (same or no iso639_3).
     "stress": InheritanceMode.BASE_BLOCK,
+    "composition": InheritanceMode.BASE_BLOCK,
     "word_exceptions": InheritanceMode.BASE_MERGE,
     # Suffix morphology is shared by a dialect that shares its graphemes —
     # en-US palatalizes ⟨-tion⟩ exactly as en-GB does — so a child opts in
@@ -1372,8 +1382,7 @@ class LanguageSpec:
     know which one you got.
 
     ``syllabify`` is deliberately NOT declared here: a syllabifier is a
-    refinement, not a decision. It must reach the same answer by better means, and
-    the conformance kit fails it if it does not. See
+    refinement, not a decision. It must reach the same answer by better means. See
     :mod:`orthography2ipa.plugins`."""
 
     constrain_onsets: bool = False
@@ -1782,10 +1791,7 @@ class LanguageSpec:
     """Attestation period.  ``None`` if unknown.
 
     For living languages, set ``end_year=None``.  For historical/extinct
-    languages, set both ``start_year`` and ``end_year``.  Enables
-    :func:`~orthography2ipa.distance.temporal_distance` and
-    ancestor weight decay in
-    :func:`~orthography2ipa.distance.ancestry_similarity`."""
+    languages, set both ``start_year`` and ``end_year``."""
 
     valid_ceiling: Optional[Dict[str, "ValidCeiling"]] = None
     """Measured PER floors, keyed by the gold **dataset** each was folded
@@ -1823,6 +1829,15 @@ class LanguageSpec:
     unless it states ``"stress": false`` (see :attr:`InheritanceMode.BASE_BLOCK`);
     consumed by
     :func:`orthography2ipa.stress.detect_stress`."""
+
+    composition: Optional[Mapping[str, Any]] = None
+    """The morpheme-boundary table: ``first`` rows (``element``, optional
+    ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
+    The IR route reads it: it lets the position ``stem_initial`` and the rule
+    conditions ``stem_initial`` and ``stem_final`` see a compound or prefix
+    boundary. A spec with no block of its own takes the block of its
+    ``graphemes_base``, else of the same-language ``inherits`` spec
+    (:attr:`InheritanceMode.BASE_BLOCK`)."""
 
     grapheme_weights: Optional[GraphemeWeights] = None
     """Optional per-candidate weights for :attr:`graphemes`.

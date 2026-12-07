@@ -1,7 +1,7 @@
 """Lattice plugins: an external tool contributing phonology to one language.
 
-A rescorer changes what the engine says, so its contract differs from the
-syllabifier check, which requires no change. A rescorer plugin may change the
+A rescorer changes what the engine says, so its contract differs from that of a
+syllabifier, which requires no change. A rescorer plugin may change the
 transcription, but it must:
 
 1. speak only for the language codes it claims,
@@ -9,7 +9,6 @@ transcription, but it must:
    because a TTS front end builds its embeddings from that inventory, and
 3. be deterministic.
 
-:func:`~orthography2ipa.conformance.assert_rescorer_conforms` checks the three.
 A plugin that needs a new symbol states it in the spec. The mechanism is
 deprecated: a caller passes rescorers in ``Pipeline(rescore=...)``. See
 ``docs/engine/architecture.md`` (Pluggable steps).

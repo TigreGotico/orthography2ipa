@@ -7,11 +7,17 @@ features, boolean where defined and ``None`` where a feature is not defined for
 the phone. The features and their groups are listed in ``docs/guide/distance.md``.
 """
 import unicodedata
-from typing import Any, Dict, List, Optional, Union
+from typing import Dict, List, Optional, Union
 
 import numpy as np
 
-NUM_FEATURES = 23
+FEATURE_NAMES = (
+    "syllabic", "sonorant", "consonantal", "continuant", "delayed_release", "lateral",
+    "nasal", "strident", "voice", "spread_glottis", "constricted_glottis", "anterior",
+    "coronal", "distributed", "labial", "high", "low", "back", "round", "tense", "long",
+    "click", "nasal_vowel",
+)
+NUM_FEATURES = len(FEATURE_NAMES)
 
 # ---------------------------------------------------------------------------
 # phone_features:
@@ -568,15 +574,6 @@ def _is_vowel_class(phone: str) -> bool:
     return _is_vowel_phone(plain or phone)
 
 
-def is_vowel_phone(phone: str) -> bool:
-    """Deprecated: use phonematcher.is_vowel_phone."""
-    from orthography2ipa.lexicon import _warn_deprecated
-
-    _warn_deprecated("orthography2ipa.feats.is_vowel_phone",
-                     "phonematcher.is_vowel_phone")
-    return _is_vowel_phone(phone)
-
-
 def phonetic_distance(phone_a: str, phone_b: str) -> float:
     """
     Weighted-feature distance between two IPA phones.
@@ -622,33 +619,3 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
         # A syllabic consonant differs from its plain base by one binary feature.
         diff_sum += standard_weights[0]
     return (diff_sum / total_weights) * factor
-
-
-def phoneme_embeddings(spec: "LanguageSpec") -> "dict[str, Any]":
-    """Deprecated: moved to orthography2ipa.lm.phoneme_embeddings."""
-    from orthography2ipa.lexicon import _warn_deprecated
-    from orthography2ipa.lm import phoneme_embeddings as _impl
-
-    _warn_deprecated("orthography2ipa.feats.phoneme_embeddings",
-                     "orthography2ipa.lm.phoneme_embeddings")
-    return _impl(spec)
-
-
-def build_ngram_lm(words: "list[str]", spec: "LanguageSpec", n: int = 3) -> dict:
-    """Deprecated: moved to orthography2ipa.lm.build_ngram_lm."""
-    from orthography2ipa.lexicon import _warn_deprecated
-    from orthography2ipa.lm import build_ngram_lm as _impl
-
-    _warn_deprecated("orthography2ipa.feats.build_ngram_lm",
-                     "orthography2ipa.lm.build_ngram_lm")
-    return _impl(words, spec, n)
-
-
-def perplexity(lm: dict, test_words: "list[str]", spec: "LanguageSpec", n: int = 3) -> float:
-    """Deprecated: moved to orthography2ipa.lm.perplexity."""
-    from orthography2ipa.lexicon import _warn_deprecated
-    from orthography2ipa.lm import perplexity as _impl
-
-    _warn_deprecated("orthography2ipa.feats.perplexity",
-                     "orthography2ipa.lm.perplexity")
-    return _impl(lm, test_words, spec, n)

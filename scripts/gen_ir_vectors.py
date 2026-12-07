@@ -91,7 +91,8 @@ UNREACHABLE = {
 SAMPLE = 200
 LECT_CASES = 48
 AGREE = 4
-EXTRA = {"pt-PT": ["os jogos"]}
+EXTRA = {"pt-PT": ["os jogos"],
+         "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"]}
 VERSION_ERROR = "unsupported primitive version"
 #: Vector files of an IR with a fragment: stem -> (code, fragment, words).
 FRAGMENT_VECTORS = {
@@ -107,6 +108,8 @@ FRAGMENT_VECTORS = {
         "acção", "Acção", "phylo", "Phylo", "phyton", "casa", "phylo acção casa")),
     "pt-PT-stress": ("pt-PT", DATA / "ir_fragment_stress.json", (
         "rapidamente", "feliz", "falar", "casa", "rapidamente feliz")),
+    "pt-PT-stress-words": ("pt-PT", DATA / "ir_fragment_stress_words.json", (
+        "campus", "Campus", "internet", "cônjuge", "conjuge", "abut", "campus-internet", "café", "casa")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
@@ -308,7 +311,7 @@ def build_targets(stems_wanted) -> Dict[str, Target]:
         elif code == "kab":
             t.inputs = _gold(code)[:SAMPLE]
         elif code in LEADERS:
-            t.inputs = family(code)[:SAMPLE]
+            t.inputs = _unique(family(code)[:SAMPLE] + EXTRA.get(code, []))
         else:
             parent = get(registry.get(code).parent)
             pool = _unique(family(code) + _synthetic(t.ir))

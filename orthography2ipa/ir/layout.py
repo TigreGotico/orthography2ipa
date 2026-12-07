@@ -9,7 +9,8 @@ import hashlib
 import json
 from typing import Callable, Dict, List
 
-__all__ = ["encode", "decode", "canonical_bytes", "spec_revision", "SEMANTICS", "manifest"]
+__all__ = ["encode", "decode", "canonical_bytes", "spec_revision", "SEMANTICS", "manifest",
+           "SPEC_VERSION", "INTRODUCED", "min_spec_version"]
 
 S, I, PAT, OPAQUE = "s", "i", "pat", "opaque"
 SSET = "sset"
@@ -37,6 +38,7 @@ LAYOUT = O(
            collapse_geminates=I, context_beam=I, tone_dock=L(S), clitic_marks=SSET, silent_stress_marks=SSET,
            virama_final=S),
     beam=O(tilde=S),
+    composition=O(first=L(O(element=S, stems=L(S), onset=L(S))), second=L(S)),
     allophone_map=L(("pair", S, L(S))),
     syllable=O(diphthongs=L(S), onset_graphemes=SSET, semivowels=L(L(S)),
                closed_hiatus=O(pairs=L(S), onsets=L(S), codas=L(S), atonic_onsets=L(S), written_codas=L(S), multi_keys=L(S)),
@@ -47,7 +49,7 @@ LAYOUT = O(
                seams=O(suffixes=L(O(pattern=PAT, cut=I)), stems=L(S), next=SSET, closed_next=O(letters=SSET, vowels=SSET)),
                foreign=O(pattern=PAT, nuclei=L(S), finals=L(("pair", S, L(S)))), hiatus_endings=L(S)),
     stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S),
-             default=I, cliticless=SSET, compound_last=I, mark_diphthongs=L(S),
+             default=I, cliticless=SSET, words=L(("pair", S, I)), compound_last=I, mark_diphthongs=L(S),
              tonic_after_diphthong=L(S), stand_in=S, apply=I, contact_units=L(S),
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
              mark_onsets=O(max=I, velar=S, table=L(L(S))),
@@ -86,7 +88,7 @@ SEMANTICS = {
     "weight": 1, "virama_final": 1, "vowel_signs": 1, "preposed": 1, "ipa_count": 1, "consonant_nuclei": 1, "computed_tone": 1,
     "internal_apostrophe": 1, "apostrophe_elision": 1, "collapse_geminates": 1, "context_beam": 1,
     "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
-    "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 1, "tonic_after_diphthong": 1,
+    "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 1, "tonic_after_diphthong": 1,
     "ipa_diphthongs": 1, "marked_nucleus": 1, "mark_onsets": 1, "allophony_geminate": 1,
     "written_split": 1, "written_join": 1, "written_codas": 1, "cut_pairs": 1, "glide_hiatus": 1, "stem_cuts": 1, "prefix_cuts": 1, "seams": 1, "seam_closed_next": 1, "foreign_nuclei": 1,
     "node.and": 1, "node.or": 1, "node.not": 1, "node.true": 1, "node.false": 1,
@@ -102,7 +104,7 @@ _SLOT_ARGS: Dict[str, tuple] = {
     "and": "preds", "or": "preds", "not": (PRED,), "true": (), "false": (),
     "exists": (I,), "ebit": (I, I), "entry_in": (I, ESET), "top_in": (I, SSET),
     "top_seg_in": (I, I, SSET), "syll": (OPAQUE,), "word_in": (SSET,), "word_has": (SSET,),
-    "syllpos": (I, OPAQUE), "word_final": (),
+    "syllpos": (I, OPAQUE), "word_final": (), "boundary": (I,),
     "count": (OPAQUE, OPAQUE, PRED, I, OPAQUE), "word_has_entry": (ESET,), "reading_vowel": (I,), "top_nucleus": (OPAQUE,),
 }
 _GATE_ARGS = {"and": "preds", "or": "preds", "not": (GATE,), "true": (),
@@ -274,6 +276,7 @@ FIELD_SEMANTICS = {
     ("word", "exceptions"): "overrides",
     ("word", "words"): "words",
     ("allophone_map",): "allophone_map",
+    ("composition",): "composition",
     ("contact",): "contact",
     ("respell",): "respell",
     ("syllable", "closed_hiatus"): "hiatus",
@@ -299,6 +302,19 @@ FIELD_SEMANTICS = {
     ("stress", "mark_onsets"): "mark_onsets",
     ("allophony", "geminate"): "allophony_geminate",
 }
+
+
+#: The spec version (docs/ir/o2i-ir-v1.md, 8.6): ``1.<minor>``.
+SPEC_VERSION = (1, 1)
+
+#: The minor of the spec that introduced a manifest name. A name that is not here is minor 0.
+INTRODUCED = {"composition": 1, "node.boundary": 1}
+
+
+def min_spec_version(ir: dict) -> str:
+    """The lowest spec version whose interpreter runs *ir* (readable or canonical), from the names of its manifest."""
+    names = ir["primitives"] if "primitives" in ir else (item.split("=")[0] for item in manifest(ir).split(";"))
+    return f"{SPEC_VERSION[0]}.{max((INTRODUCED.get(name, 0) for name in names), default=0)}"
 
 
 def manifest(ir: dict) -> str:

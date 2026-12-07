@@ -9,7 +9,7 @@ see: `docs/languages/apc.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers
 -->
 
 <!-- atlas:summary begin -->
-Lebanese Arabic (Beiruti) is a Central Semitic language, written in the Arabic script. Its code names Lebanon. The `apc-LB` spec is at the research tier. It cites 5 sources and has 2 scored datasets.
+Lebanese Arabic (Beiruti) is a Central Semitic language, written in the Arabic script. Its code names Lebanon. The `apc-LB` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Lebanese Arabic, Beiruti urban koine, a South-Central Levantine variety. INPUT CONTRACT: fully-diacritized Arabic. ق qaf → /ʔ/ (urban, rural/Bedouin /ɡ/ via the Levantine parent). ج jim → /ʒ/. Interdentals merged in urban speech (θ→/t/, ð→/d/, ðˤ→/dˤ/).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1964 to 2026. [Sources](#sources) lists them. The spec file writes 72 of the 322 spellings of its letter table and takes the other 250 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1919 to 2026. [Sources](#sources) lists them. The spec file writes 72 of the 323 spellings of its letter table and takes the other 251 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-LB.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -52,13 +52,15 @@ No spec names `apc-LB` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 3 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 7 works. 3 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-almbark2015"></a>Almbark, R. & Hellmuth, S. (2015). *Acoustic analysis of the Syrian Arabic vowel system*. Proceedings of ICPhS 2015 (paper 0612), Glasgow. Cited: 1-4. [internationalphoneticassociation.org](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2015/Papers/ICPHS0612.pdf)
 2. <a id="src-fadda2016"></a>Fadda, H. (2016). *Language Variation in Western Amman*. MA thesis, Canada Institute of Linguistics (CanIL). Cited: 27-30. [web.archive.org](https://web.archive.org/web/20250210163657/https://www.canil.ca/wordpress/wp-content/uploads/2019/11/Fadda-Language-Variation-in-Western-Amman.pdf)
 3. <a id="src-cowell1964"></a>Cowell, M.W. (1964). *A Reference Grammar of Syrian Arabic (Based on the Dialect of Damascus)*. Georgetown University Press. [archive.org](https://archive.org/details/referencegrammar0000cowe)
 4. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
 5. <a id="src-wikipron_apc_gold"></a>WikiPron / Wiktionary contributors (gold set, crowd-scraped) (2026). *apc_arab_broad, the North Levantine gold this spec is scored against*. CUNY-CL WikiPron scrape, loaded by scripts/benchmark.py. Cited: 7 rows containing ⟨گ⟩.
+6. <a id="src-feghali1919"></a>Feghali, Michel (1919). *Le parler de Kfar'abida (Liban-Syrie): essai linguistique sur la phonétique et la morphologie d'un parler arabe moderne*. Paris (Internet Archive scan). Cited: 94-96, 121.
+7. <a id="src-wehbe2017"></a>Wehbe, Reem Hani (2017). *Raising of [æ] and [æ:] in the Lebanese variety of Mahrouna, Tyre: phonological, morphological, and lexical conditioning*. MA thesis, American University of Beirut. Cited: p. vi, 41-42.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -68,8 +70,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `arabic_tts` | `apc-LB` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1028 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-LB` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1062 | no |
+| `arabic_tts` | `apc-LB` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1045 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `apc-LB` | silver | llm-corrected | CC BY 4.0 | 20 | 0.1079 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -116,6 +118,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [il] |  |
@@ -440,21 +443,6 @@ The spec applies 53 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
-| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
-| `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
-| `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_AA_AFTER` | /aː/ → [ɑː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_AA_BEFORE` | /aː/ → [ɑː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_I_AFTER` | /i/ → [ɪ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_I_BEFORE` | /i/ → [ɪ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_II_AFTER` | /iː/ → [ɪː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_II_BEFORE` | /iː/ → [ɪː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_U_AFTER` | /u/ → [ʊ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | - |
 | `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -470,6 +458,19 @@ The spec applies 53 allophone rules after the letters are read. The change colum
 | `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_ZAH` | insert [dˤ] after /dˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
+| `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_AA_AFTER` | /aː/ → [ɑː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_AA_BEFORE` | /aː/ → [ɑː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_I_AFTER` | /i/ → [ɪ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_I_BEFORE` | /i/ → [ɪ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_II_AFTER` | /iː/ → [ɪː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_II_BEFORE` | /iː/ → [ɪː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_U_AFTER` | /u/ → [ʊ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
@@ -487,12 +488,14 @@ The spec applies 53 allophone rules after the letters are read. The change colum
 | `AR_LEV_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_LEV_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `LB_IMALA_BLOCK_GUTT_AFTER` | /aː/ → [aː], after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | - |
-| `LB_IMALA_BLOCK_GUTT_BEFORE` | /aː/ → [aː], before [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | - |
-| `LB_IMALA_BLOCK_R_AFTER` | /aː/ → [aː], after [r] | - | - |
-| `LB_IMALA_BLOCK_R_BEFORE` | /aː/ → [aː], before [r] | ⟨mbāriḥ⟩ [mbaːriħ] | - |
+| `LB_IMALA_BLOCK_GUTT_BEFORE` | /aː/ → [aː], before [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | - | [Feghali 1919](#src-feghali1919), [Wehbe 2017](#src-wehbe2017) |
+| `LB_IMALA_BLOCK_R_AFTER` | /aː/ → [aː], after [r] | - | [Feghali 1919](#src-feghali1919) |
+| `LB_IMALA_BLOCK_R_BEFORE` | /aː/ → [aː], before [r], with more context in the spec | - | [Feghali 1919](#src-feghali1919), [Wehbe 2017](#src-wehbe2017) |
+| `LB_IMALA_BLOCK_R_BEFORE_FINAL` | /aː/ → [aː], before [r], with more context in the spec | - | [Feghali 1919](#src-feghali1919) |
+| `LB_IMALA_BLOCK_R_BEFORE_NONHIGH` | /aː/ → [aː], before [r], with more context in the spec | ⟨ʔaxbārak⟩ [ʔaxˈbaːrak] | [Feghali 1919](#src-feghali1919) |
 | `LB_IMALA_RAISE_AA` | /aː/ → [eː] | ⟨bāb⟩ [beːb] | [Almbark 2015](#src-almbark2015), [Fadda 2016](#src-fadda2016) |
-| `LB_IMALA_TAMARBUTA_BLOCK_GUTT` | /a/ → [a], word-finally, after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | ⟨ṭālʕa⟩ [tˤɑːlʕa] | Feghali 1919 |
-| `LB_IMALA_TAMARBUTA` | /a/ → [e], word-finally | - | Feghali 1919 |
+| `LB_IMALA_TAMARBUTA_BLOCK_GUTT` | /a/ → [a], word-finally, after [ħ] [ʕ] [h] [ʔ] [x] [ɣ] [q] [ʁ] | ⟨ṭālʕa⟩ [tˤɑːlʕa] | [Feghali 1919](#src-feghali1919) |
+| `LB_IMALA_TAMARBUTA` | /a/ → [e], word-finally | - | [Feghali 1919](#src-feghali1919) |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 

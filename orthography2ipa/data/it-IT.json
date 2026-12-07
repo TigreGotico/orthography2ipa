@@ -64,6 +64,9 @@
     "p": [
       "p"
     ],
+    "q": [
+      "k"
+    ],
     "qu": [
       "kw"
     ],
@@ -226,6 +229,9 @@
     "ì": [
       "i"
     ],
+    "í": [
+      "i"
+    ],
     "ò": [
       "ɔ"
     ],
@@ -233,6 +239,9 @@
       "o"
     ],
     "ù": [
+      "u"
+    ],
+    "ú": [
       "u"
     ]
   },
@@ -414,7 +423,7 @@
       "notes": "Greek substrate (Magna Graecia): mainly affects southern dialects; limited in Tuscan standard."
     }
   ],
-  "notes": "Standard Italian (based on Florentine/Tuscan). Open/close mid-vowel distinction (e/ɛ, o/ɔ) is lexically determined and varies by region. Gemination is phonemic (fato/fatto). Gorgia toscana (intervocalic stop aspiration) is a regional Tuscan feature, not standard. C/G SOFTENING: c→[tʃ] and g→[dʒ] before e/i (ci, ce, gi, ge); [k]/[ɡ] elsewhere. INTERVOCALIC s: [z] between vowels in standard Italian (N. Italy); [s] word-initially. Z: [dz] word-initially and post-consonantally, [ts] in other positions. SC: [ʃ] before e/i, [sk] elsewhere. GEMINATE SOFTENING: the doubled spellings ⟨cc⟩ and ⟨gg⟩ take whichever value the following vowel selects, so they are [ttʃ] and [ddʒ] before e/i and [kk]/[ɡɡ] elsewhere (leggo [leɡɡo] vs legge [leddʒe]); in the geminate affricate only the stop portion is long (Krämer 2009 §2.2, §7.1; Rogers & d'Arcangeli 2004). ⟨cci⟩/⟨ggi⟩ are the geminate counterparts of ⟨ci⟩/⟨gi⟩ and mute the ⟨i⟩ before a vowel (faccia [fattʃa], maggio [maddʒo]). PRECONSONANTAL s: no voicing contrast is available before a consonant — [z] before every voiced consonant (sbagliare, smettere, snello, slitta, sradicare, svelto, asma), [s] before every voiceless one (spero, stella, sfida) (Bertinetto & Loporcaro 2005; Krämer 2009 §5.3). GU: ⟨gu⟩ before a vowel spells /ɡw/, the voiced counterpart of ⟨qu⟩ (guerra, guida, seguire); before a consonant the ⟨u⟩ is an ordinary vowel (gustare) (Rogers & d'Arcangeli 2004; Krämer 2009 §2.2). CEILINGS (not expressible from the orthography, and left to a downstream lexicon): the open/close mid-vowel choice is lexical and etymological and unmarked in the spelling, and DìPIn says so: 'Il metodo migliore consiste nel cercar, parola per parola, nel dizionario fonico' (Canepari 2026, §3.1, p. 79). The spec therefore holds only the classes that DìPIn states and the it/wikipron gold confirms for at least 95 % of at least 20 words (the rules IT_E_OPEN_ELL, _ENZ, _ENT, _END, _ANTEPENULT, IT_O_OPEN_ANTEPENULT, IT_JE_OPEN and IT_WO_OPEN, with their close-vowel exceptions) and the cited headwords of IT_E_OPEN_WORD and IT_O_OPEN_WORD. The partial classes ⟨-etto⟩, ⟨-otto⟩ and ⟨-olo⟩ have no rule. The [ts]/[dz] value of ⟨z⟩ and ⟨zz⟩ is lexical, azzurro [addzurro] against pizza [pittsa]: 'consiste nel ricorrere a un attendibile dizionario di pronuncia' (§3.4.1, p. 87). Only ⟨-izzare⟩ and its forms (IT_Z_VOICED_IZZARE) and the cited headwords of IT_Z_VOICED_WORD, IT_Z_VOICED_WORD_SINGLE and IT_Z_VOICED_ZANZARA are [dz]; the ⟨gli⟩ read [ɡl] (glicine, glicerina, glicemia, glifo, anglicano, negligenza, geroglifico) is a closed list of word rows, because DìPIn states no rule for it. Glide-versus-hiatus for prevocalic ⟨i u⟩ turns on stress and syllabification, Adriana [adriana] against piano [pjano], and Italian stress is not orthographically recoverable beyond the accented subset. The Tuscan/Northern split in intervocalic ⟨s⟩ is varietal, so one spec cannot satisfy both and this one states the Standard Northern [z]. Preconsonantal ⟨s⟩ voicing, by contrast, is pan-Italian and holds in Florence and Rome as well, so the four parent:it-IT central varieties inherit it deliberately (Bertinetto & Loporcaro 2005; Canepari 2009). Raddoppiamento fonosintattico is cross-word and belongs to the sandhi layer. Sources: Lepschy & Lepschy (1988), Maiden (1995), Rogers & d'Arcangeli (2004), Bertinetto & Loporcaro (2005), Krämer (2009), Canepari (2009). ELISION: the orthography writes the elided clitic and its host with an apostrophe and no space, and the two are one phonological word with one stress mark (Romito 2010: la astrazione → l'astrazione [lastraˈʦjone], una ora → un'ora [uˈnora], d'essere [ˈdesːere]). word_internal_apostrophe is therefore true: l'amico [laˈmiko], not a stressed bare ⟨l⟩ and a second word. apostrophe_elision is true, so a host with a whole-word or lexicon entry keeps it after the clitic. An apostrophe at a token edge (po') is not word-internal and is unaffected.",
+  "notes": "Standard Italian (based on Florentine/Tuscan). Open/close mid-vowel distinction (e/ɛ, o/ɔ) is lexically determined and varies by region. Gemination is phonemic (fato/fatto). Gorgia toscana (intervocalic stop aspiration) is a regional Tuscan feature, not standard. C/G SOFTENING: c→[tʃ] and g→[dʒ] before e/i (ci, ce, gi, ge); [k]/[ɡ] elsewhere. INTERVOCALIC s: [z] between vowels in standard Italian (N. Italy); [s] word-initially. Z: [dz] word-initially and post-consonantally, [ts] in other positions. SC: [ʃ] before e/i, [sk] elsewhere. GEMINATE SOFTENING: the doubled spellings ⟨cc⟩ and ⟨gg⟩ take whichever value the following vowel selects, so they are [ttʃ] and [ddʒ] before e/i and [kk]/[ɡɡ] elsewhere (leggo [leɡɡo] vs legge [leddʒe]); in the geminate affricate only the stop portion is long (Krämer 2009 §2.2, §7.1; Rogers & d'Arcangeli 2004). ⟨cci⟩/⟨ggi⟩ are the geminate counterparts of ⟨ci⟩/⟨gi⟩ and mute the ⟨i⟩ before a vowel (faccia [fattʃa], maggio [maddʒo]). PRECONSONANTAL s: no voicing contrast is available before a consonant — [z] before every voiced consonant (sbagliare, smettere, snello, slitta, sradicare, svelto, asma), [s] before every voiceless one (spero, stella, sfida) (Bertinetto & Loporcaro 2005; Krämer 2009 §5.3). GU: ⟨gu⟩ before a vowel spells /ɡw/, the voiced counterpart of ⟨qu⟩ (guerra, guida, seguire); before a consonant the ⟨u⟩ is an ordinary vowel (gustare) (Rogers & d'Arcangeli 2004; Krämer 2009 §2.2). CEILINGS (not expressible from the orthography, and left to a downstream lexicon): the open/close mid-vowel choice is lexical and etymological and unmarked in the spelling, and DìPIn says so: 'Il metodo migliore consiste nel cercar, parola per parola, nel dizionario fonico' (Canepari 2026, §3.1, p. 79). The spec therefore holds only the classes that DìPIn states and the it/wikipron gold confirms for at least 95 % of at least 20 words (the rules IT_E_OPEN_ELL, _ENZ, _ENT, _END, _ANTEPENULT, IT_O_OPEN_ANTEPENULT, IT_JE_OPEN and IT_WO_OPEN, with their close-vowel exceptions) and the cited headwords of IT_E_OPEN_WORD and IT_O_OPEN_WORD. The partial classes ⟨-etto⟩, ⟨-otto⟩ and ⟨-olo⟩ have no rule. The [ts]/[dz] value of ⟨z⟩ and ⟨zz⟩ is lexical, azzurro [addzurro] against pizza [pittsa]: 'consiste nel ricorrere a un attendibile dizionario di pronuncia' (§3.4.1, p. 87). Only ⟨-izzare⟩ and its forms (IT_Z_VOICED_IZZARE) and the cited headwords of IT_Z_VOICED_WORD, IT_Z_VOICED_WORD_SINGLE and IT_Z_VOICED_ZANZARA are [dz]; the ⟨gli⟩ read [ɡl] (glicine, glicerina, glicemia, glifo, anglicano, negligenza, geroglifico) is a closed list of word rows, because DìPIn states no rule for it. Glide-versus-hiatus for prevocalic ⟨i u⟩ turns on stress and syllabification, Adriana [adriana] against piano [pjano], and Italian stress is not orthographically recoverable beyond the accented subset. The Tuscan/Northern split in intervocalic ⟨s⟩ is varietal, so one spec cannot satisfy both and this one states the Standard Northern [z]. Preconsonantal ⟨s⟩ voicing, by contrast, is pan-Italian and holds in Florence and Rome as well, so the four parent:it-IT central varieties inherit it deliberately (Bertinetto & Loporcaro 2005; Canepari 2009). Raddoppiamento fonosintattico is cross-word and belongs to the sandhi layer. Sources: Lepschy & Lepschy (1988), Maiden (1995), Rogers & d'Arcangeli (2004), Bertinetto & Loporcaro (2005), Krämer (2009), Canepari (2009). BARE Q: ⟨q⟩ with no ⟨u⟩ after it is [k] in the loanwords Iraq and Qatar: DìPIn (Canepari 2026, p. 575) 'Iraq (-k) i'rak, 'irak' and (p. 785) 'Qatar ka'tar, 'katar'. ⟨qu⟩, ⟨cqu⟩ and ⟨qqu⟩ keep [kw]. ELISION: the orthography writes the elided clitic and its host with an apostrophe and no space, and the two are one phonological word with one stress mark (Romito 2010: la astrazione → l'astrazione [lastraˈʦjone], una ora → un'ora [uˈnora], d'essere [ˈdesːere]). word_internal_apostrophe is therefore true: l'amico [laˈmiko], not a stressed bare ⟨l⟩ and a second word. apostrophe_elision is true, so a host with a whole-word or lexicon entry keeps it after the clitic. An apostrophe at a token edge (po') is not word-internal and is unaffected.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -499,6 +508,16 @@
       "notes": "READ (saved web page). §3.1 lists the sdrucciole classes -a/igine, -a/iggine, -a/ibile, -évole, -aceo, -ico, -grafo, -logo, -metro, -fero, -fago, -fono, and states that a closed penult blocks stress on the antepenult (mandorla and polizza are exceptions)."
     },
     {
+      "id": "calamai2011",
+      "author": "Calamai, S.",
+      "year": 2011,
+      "title": "Vocali",
+      "publisher": "Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani",
+      "url": "https://www.treccani.it/enciclopedia/vocali_(Enciclopedia-dell'Italiano)/",
+      "pages": null,
+      "notes": "READ (saved web page). §8 'Frequenza nel lessico e riflessi grafici': 'La forma dell’accento grafico è grave nei tre casi in cui non si distingue il grado di apertura: ‹à ì ù›' and the competing system 'il quale prevede l’accento acuto per tutte le vocali chiuse (‹í é ó ú›) e quello grave per quelle aperte (‹à è ò›)'."
+    },
+    {
       "id": "romito2010",
       "author": "Romito, L.",
       "year": 2010,
@@ -567,6 +586,9 @@
     },
     "s": {
       "word_initial": [
+        "s"
+      ],
+      "stem_initial": [
         "s"
       ],
       "intervocalic": [
@@ -656,6 +678,886 @@
       ]
     }
   },
+  "composition": {
+    "first": [
+      {
+        "element": "a",
+        "stems": [
+          "sial",
+          "sigm",
+          "sett",
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "asialia p. 161; asigmatico p. 161; asettico p. 279; asociale p. 279",
+        "citation_status": "cited"
+      },
+      {
+        "element": "aero",
+        "stems": [
+          "sol",
+          "silur"
+        ],
+        "source_id": "canepari2026",
+        "locator": "aerosol p. 239; aerosiluro p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ambi",
+        "stems": [
+          "sess"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ambisessuale p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "angio",
+        "stems": [
+          "sarc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "angiosarcoma p. 262",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ante",
+        "stems": [
+          "sign"
+        ],
+        "source_id": "canepari2026",
+        "locator": "antesignano p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "antero",
+        "stems": [
+          "super"
+        ],
+        "source_id": "canepari2026",
+        "locator": "anterosuperiore p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "anti",
+        "stems": [
+          "sett",
+          "semit",
+          "sism"
+        ],
+        "source_id": "canepari2026",
+        "locator": "antisettico p. 161; antisemita p. 265; antisismico p. 265",
+        "citation_status": "cited"
+      },
+      {
+        "element": "archeo",
+        "stems": [
+          "sub"
+        ],
+        "source_id": "canepari2026",
+        "locator": "archeosub p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "archi",
+        "stems": [
+          "sinagog"
+        ],
+        "source_id": "canepari2026",
+        "locator": "archisinagogo p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "arci",
+        "stems": [
+          "sicur",
+          "semem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "arcisicuro p. 161; arcisemema p. 271",
+        "citation_status": "cited"
+      },
+      {
+        "element": "arco",
+        "stems": [
+          "sol",
+          "sen"
+        ],
+        "source_id": "canepari2026",
+        "locator": "arcosolio p. 161; arcoseno p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "astro",
+        "stems": [
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "astrosonda p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "auto",
+        "stems": [
+          "salon",
+          "suffic"
+        ],
+        "source_id": "canepari2026",
+        "locator": "autosalone p. 161; autosufficiente p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "bi",
+        "stems": [
+          "sill",
+          "sess",
+          "sens",
+          "sec",
+          "sett"
+        ],
+        "source_id": "canepari2026",
+        "locator": "bisillabo p. 161; bisessuale p. 161; bisenso p. 161; biseco p. 161; bisettimanale p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "bio",
+        "stems": [
+          "satell",
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "biosatellite p. 161; biosistema p. 316",
+        "citation_status": "cited"
+      },
+      {
+        "element": "capo",
+        "stems": [
+          "sala"
+        ],
+        "source_id": "canepari2026",
+        "locator": "caposala p. 360",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cario",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cariosoma p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cento",
+        "stems": [
+          "sedic"
+        ],
+        "source_id": "canepari2026",
+        "locator": "centosedici p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cine",
+        "stems": [
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cinesocio p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "co",
+        "stems": [
+          "segret",
+          "secant"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cosegretario p. 161; cosecante p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "contro",
+        "stems": [
+          "sens"
+        ],
+        "source_id": "canepari2026",
+        "locator": "controsenso p. 416",
+        "citation_status": "cited"
+      },
+      {
+        "element": "copri",
+        "stems": [
+          "sell"
+        ],
+        "source_id": "canepari2026",
+        "locator": "coprisella p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "crio",
+        "stems": [
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "criosonda p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cripto",
+        "stems": [
+          "social"
+        ],
+        "source_id": "canepari2026",
+        "locator": "criptosocialista p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "critto",
+        "stems": [
+          "social"
+        ],
+        "source_id": "canepari2026",
+        "locator": "crittosocialista p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "cromo",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "cromosoma p. 430",
+        "citation_status": "cited"
+      },
+      {
+        "element": "de",
+        "stems": [
+          "selez",
+          "salar"
+        ],
+        "source_id": "canepari2026",
+        "locator": "deselezionare p. 161; desalare p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "demo",
+        "stems": [
+          "sensib"
+        ],
+        "source_id": "canepari2026",
+        "locator": "demosensibile p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "dermo",
+        "stems": [
+          "sifil"
+        ],
+        "source_id": "canepari2026",
+        "locator": "dermosifilopata p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "di",
+        "stems": [
+          "solf",
+          "sotto"
+        ],
+        "source_id": "canepari2026",
+        "locator": "disolfuro p. 161; disotto p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "dia",
+        "stems": [
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "diasistema p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "eco",
+        "stems": [
+          "sist",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ecosistema p. 161; ecosonda p. 469",
+        "citation_status": "cited"
+      },
+      {
+        "element": "eli",
+        "stems": [
+          "soc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "elisocio p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "emi",
+        "stems": [
+          "satur"
+        ],
+        "source_id": "canepari2026",
+        "locator": "emisaturo p. 475",
+        "citation_status": "cited"
+      },
+      {
+        "element": "epi",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "episema p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "equi",
+        "stems": [
+          "son",
+          "set"
+        ],
+        "source_id": "canepari2026",
+        "locator": "equisono p. 161; equiseto p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "extra",
+        "stems": [
+          "sist"
+        ],
+        "source_id": "canepari2026",
+        "locator": "extrasistole p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "filo",
+        "stems": [
+          "soviet"
+        ],
+        "source_id": "canepari2026",
+        "locator": "filosovietico p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "fito",
+        "stems": [
+          "sanit"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fitosanitario p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "fono",
+        "stems": [
+          "simbol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fonosimbolo p. 161",
+        "citation_status": "cited"
+      },
+      {
+        "element": "foto",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "fotosintesi p. 506",
+        "citation_status": "cited"
+      },
+      {
+        "element": "geo",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "geosolare p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "gira",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "girasole p. 531",
+        "citation_status": "cited"
+      },
+      {
+        "element": "idio",
+        "stems": [
+          "sincras"
+        ],
+        "source_id": "canepari2026",
+        "locator": "idiosincrasia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "idro",
+        "stems": [
+          "salin"
+        ],
+        "source_id": "canepari2026",
+        "locator": "idrosalino p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "infra",
+        "stems": [
+          "sonor",
+          "suon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "infrasonoro p. 162; infrasuoni p. 567",
+        "citation_status": "cited"
+      },
+      {
+        "element": "intra",
+        "stems": [
+          "sentir"
+        ],
+        "source_id": "canepari2026",
+        "locator": "intrasentire p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "intro",
+        "stems": [
+          "sosp"
+        ],
+        "source_id": "canepari2026",
+        "locator": "introsospinto p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ipno",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ipnosintesi p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ipo",
+        "stems": [
+          "som",
+          "solf"
+        ],
+        "source_id": "canepari2026",
+        "locator": "iposomia p. 162; iposolfito p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "iso",
+        "stems": [
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "isosillabico p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "macro",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "macrosomia p. 622",
+        "citation_status": "cited"
+      },
+      {
+        "element": "maxi",
+        "stems": [
+          "som"
+        ],
+        "source_id": "canepari2026",
+        "locator": "maxisomia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mega",
+        "stems": [
+          "sal"
+        ],
+        "source_id": "canepari2026",
+        "locator": "megasala p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "meta",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "metasemia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "micro",
+        "stems": [
+          "solc",
+          "som",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "microsolco p. 656; microsomia p. 656; microsonda p. 656",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mini",
+        "stems": [
+          "seri"
+        ],
+        "source_id": "canepari2026",
+        "locator": "miniserie p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "mono",
+        "stems": [
+          "sem",
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "monosemico p. 162; monosillabo p. 667",
+        "citation_status": "cited"
+      },
+      {
+        "element": "multi",
+        "stems": [
+          "sal",
+          "secol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "multisala p. 162; multisecolare p. 677",
+        "citation_status": "cited"
+      },
+      {
+        "element": "neo",
+        "stems": [
+          "sem"
+        ],
+        "source_id": "canepari2026",
+        "locator": "neosemia p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "neuro",
+        "stems": [
+          "secret"
+        ],
+        "source_id": "canepari2026",
+        "locator": "neurosecreto p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "omo",
+        "stems": [
+          "sess"
+        ],
+        "source_id": "canepari2026",
+        "locator": "omosessuale p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "oro",
+        "stems": [
+          "solub"
+        ],
+        "source_id": "canepari2026",
+        "locator": "orosolubile p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "orto",
+        "stems": [
+          "son"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ortosonante p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "para",
+        "stems": [
+          "sol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "parasole p. 725",
+        "citation_status": "cited"
+      },
+      {
+        "element": "piro",
+        "stems": [
+          "solf"
+        ],
+        "source_id": "canepari2026",
+        "locator": "pirosolfato p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pluri",
+        "stems": [
+          "secol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "plurisecolare p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "poli",
+        "stems": [
+          "sind",
+          "sem",
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "polisindeto p. 162; polisemia p. 760; polisillabo p. 760",
+        "citation_status": "cited"
+      },
+      {
+        "element": "porta",
+        "stems": [
+          "sapon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "portasapone p. 765",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pre",
+        "stems": [
+          "senil",
+          "socrat",
+          "sentir",
+          "salar",
+          "selez",
+          "sap",
+          "side",
+          "sidi",
+          "sied"
+        ],
+        "source_id": "canepari2026",
+        "locator": "presenile p. 162; presocratico p. 162; presentire p. 162; presalario p. 772; preselezione p. 90; presapere p. 772; preside p. 772; presidio p. 772; presiedere p. 772",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pro",
+        "stems": [
+          "secc",
+          "sind",
+          "segu"
+        ],
+        "source_id": "canepari2026",
+        "locator": "prosecco p. 162; prosindaco p. 778; proseguire p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "pseudo",
+        "stems": [
+          "soluz"
+        ],
+        "source_id": "canepari2026",
+        "locator": "pseudosoluzione p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "psico",
+        "stems": [
+          "somat"
+        ],
+        "source_id": "canepari2026",
+        "locator": "psicosomatico p. 780",
+        "citation_status": "cited"
+      },
+      {
+        "element": "radio",
+        "stems": [
+          "segnal",
+          "sond"
+        ],
+        "source_id": "canepari2026",
+        "locator": "radiosegnale p. 162; radiosonda p. 792",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ri",
+        "stems": [
+          "sale",
+          "sali",
+          "salu",
+          "sanar",
+          "sano"
+        ],
+        "source_id": "canepari2026",
+        "locator": "risale p. 810; risalita p. 810; risaluto p. 810; risanare p. 162; risano p. 810",
+        "citation_status": "cited"
+      },
+      {
+        "element": "semi",
+        "stems": [
+          "seri"
+        ],
+        "source_id": "canepari2026",
+        "locator": "semiserio p. 852",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sopra",
+        "stems": [
+          "sott"
+        ],
+        "source_id": "canepari2026",
+        "locator": "soprasottana p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sotto",
+        "stems": [
+          "segret",
+          "sopr",
+          "suol"
+        ],
+        "source_id": "canepari2026",
+        "locator": "sottosegretario p. 162; sottosopra p. 876; sottosuolo p. 877",
+        "citation_status": "cited"
+      },
+      {
+        "element": "sovra",
+        "stems": [
+          "segment"
+        ],
+        "source_id": "canepari2026",
+        "locator": "sovrasegmentale p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "spargi",
+        "stems": [
+          "sale"
+        ],
+        "source_id": "canepari2026",
+        "locator": "spargisale p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "stra",
+        "stems": [
+          "sap"
+        ],
+        "source_id": "canepari2026",
+        "locator": "strasapere p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tachi",
+        "stems": [
+          "sintogr"
+        ],
+        "source_id": "canepari2026",
+        "locator": "tachisintografo p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tecno",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "tecnosintesi p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tele",
+        "stems": [
+          "selez"
+        ],
+        "source_id": "canepari2026",
+        "locator": "teleselezione p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "termo",
+        "stems": [
+          "sifon"
+        ],
+        "source_id": "canepari2026",
+        "locator": "termosifone p. 911",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tra",
+        "stems": [
+          "secol",
+          "sentir",
+          "sud"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trasecolare p. 162; trasentire p. 162; trasudare p. 90",
+        "citation_status": "cited"
+      },
+      {
+        "element": "trenta",
+        "stems": [
+          "sei"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trentasei p. 930",
+        "citation_status": "cited"
+      },
+      {
+        "element": "tri",
+        "stems": [
+          "sill"
+        ],
+        "source_id": "canepari2026",
+        "locator": "trisillabo p. 933",
+        "citation_status": "cited"
+      },
+      {
+        "element": "ultra",
+        "stems": [
+          "sott",
+          "son"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ultrasottile p. 162; ultrasonico p. 941",
+        "citation_status": "cited"
+      },
+      {
+        "element": "venti",
+        "stems": [
+          "sett"
+        ],
+        "source_id": "canepari2026",
+        "locator": "ventisette p. 956",
+        "citation_status": "cited"
+      },
+      {
+        "element": "vice",
+        "stems": [
+          "segret"
+        ],
+        "source_id": "canepari2026",
+        "locator": "vicesegretario p. 962",
+        "citation_status": "cited"
+      },
+      {
+        "element": "voco",
+        "stems": [
+          "sintes"
+        ],
+        "source_id": "canepari2026",
+        "locator": "vocosintesi p. 162",
+        "citation_status": "cited"
+      }
+    ],
+    "notes": "DiPIn §3.5.1 (p. 88) and §7.2.1 (p. 161): a /s/ between vowels is kept, and not voiced to /z/, where the second part of a compound or prefixed word starts with s and keeps its own meaning. Each row lists the second parts that DiPIn prints with /s/ after that first element (pp. 90, 161-162 and the entry pages in the locator). A row never lists a stem that DiPIn prints with /z/ first: bisello, bisogno (bi-), presentare, presenza (pre-), prosapia, prosopopea, proselito (pro-), risalto, risaltare in the sense «evidenziare», risolvere, riservato, risorgimento, risorsa (ri-), residente, resiliente, residuo, disegno (not felt as a compound, pp. 205, 455). Not added, with no printed form: immuno-, condro-, mio-, dermato-."
+  },
   "timespan": {
     "start_year": 1300,
     "end_year": null
@@ -672,21 +1574,33 @@
       "fico", "fica", "fiche", "gico", "gica", "gici", "giche", "lico", "lica", "liche",
       "mico", "mica", "miche", "nico", "nica", "nici", "niche", "pico", "pica", "pici",
       "piche", "sico", "sica", "sici", "siche", "tico", "tica", "tici", "tiche", "arica",
-      "eriche", "orica", "oriche", "orici", "trica", "trico", "triche"
+      "eriche", "orica", "oriche", "orici", "trica", "trico", "triche", "cico", "cica", "cici",
+      "ciche", "geno", "gena", "fago", "fagi", "gono", "litro", "litri"
+    ],
+    "hiatus_endings": [
+      "ologia", "alogia", "ilogia", "algia", "tomia", "patia", "scopia", "terapia", "grafia",
+      "fobia", "plasia", "trofia", "cemia", "nemia", "lemia", "hemia", "semia", "pemia",
+      "nomia", "iatria", "metria", "gogia", "tesia", "tipia", "stenia", "plegia", "penia", "stomia", "rurgia", "turgia", "llurgia", "nergia", "llergia", "rragia",
+      "ologie", "alogie", "ilogie", "algie", "tomie", "patie", "scopie", "terapie", "grafie",
+      "fobie", "plasie", "trofie", "cemie", "nemie", "lemie", "hemie", "semie", "pemie", "nomie",
+      "iatrie", "metrie", "gogie", "tesie", "tipie", "stenie", "plegie", "penie", "stomie",
+      "rurgie", "turgie", "llurgie", "nergie", "llergie", "rragie"
     ],
     "marked_vowels": [
       "à",
       "è",
       "é",
       "ì",
+      "í",
       "ò",
       "ó",
-      "ù"
+      "ù",
+      "ú"
     ],
-    "diphthongs": ["ia", "ie", "io", "iu", "ua", "ue", "uo", "ui", "ià", "iè", "ié", "iò", "ió", "iù", "uà", "uè", "ué", "uì", "uò", "uó", "ai", "ei", "oi", "au", "eu", "ài", "èi", "éi", "òi", "ói", "ùi", "àu", "èu", "éu"],
+    "diphthongs": ["ia", "ie", "io", "iu", "ua", "ue", "uo", "ui", "ià", "iè", "ié", "iò", "ió", "iù", "iú", "uà", "uè", "ué", "uì", "uí", "uò", "uó", "ai", "ei", "oi", "au", "eu", "ài", "èi", "éi", "òi", "ói", "ùi", "úi", "àu", "èu", "éu"],
     "ipa_diphthongs": ["ie", "iɛ", "ia", "iɔ", "io", "iu", "ui", "ue", "uɛ", "ua", "uɔ", "uo", "ei", "ɛi", "ai", "ɔi", "oi", "eu", "ɛu", "au"],
     "stress_mark": "ˈ",
-    "notes": "Italian stress: written accents (à è é ì ò ó ù) always mark the stressed syllable and override position rules. Without an accent mark the default is paroxytone (penultimate). Proparoxytones (tavola, àlbero, pàgina) are lexical and undetectable from orthography alone — a written accent is not compulsory on them in standard Italian; they cannot be reliably predicted by rule. This block therefore uses default -2 (paroxytone) and relies on marked_vowels to handle the accented subset. Unaccented antepenultimate stress is not predicted. FINAL CLOSING DIPHTHONG: a word in ⟨-ai -ei⟩ is oxytone, as the passato remoto endings are: Fornaciari (1882, p. 11) 'nel passato remoto dell'indicativo in -éi, -ésti ... P. es. potéi', and p. 19, §23, 'andái'; Bertinetto & Loporcaro (2005, p. 139) 'potei [poˈtei̯]'. ⟨-oi -ui⟩ nouns (eroi) have no source yet and keep the default. DIPHTHONGS: the list holds the diphthongs of Bertinetto & Loporcaro (2005, JIPA 35(2), Table 2, p. 138): the opening diphthongs with [j] (je jɛ ja jɔ jo ju) and with [w] (wi we wɛ wa wɔ wo), the closing diphthongs with [i̯] (ei ɛi ai ɔi oi ui) and with [u̯] (eu ɛu au). In spelling these are ⟨ia ie io iu ua ue uo ui⟩ and ⟨ai ei oi ui au eu⟩, with the accented forms where the accent falls on the syllabic vowel (più, può, seguì, ài). Every other vowel sequence is a hiatus: two non-high vowels (poeta, teatro, paese, idea) and two equal vowels, which p. 137 describes as 'a quickly rearticulated vowel' (cooperare, linee, zoologia). Stress decides between a diphthong and a hiatus of a high vowel: 'stress is a reliable criterion to distinguish between hiatus and diphthong (cf. Laura [ˈlau̯ra] (person name) vs. paura [paˈuːra] ‘fear’, faida [ˈfai̯da] ‘feud’ vs. faina [faˈiːna] ‘stone-marten’)' (p. 139). An accented high vowel next to a non-high vowel (farmacìa, paùra) is therefore not listed, and an unaccented one is read as a glide. Two cases keep the stressed high vowel as a nucleus: a word whose only vowels are the pair (mio, via, tuo; the IT_HIATUS_MONOSYLLABLE rules), and the words in word_exceptions that no rule reaches (paura, Luigi). The ⟨i⟩ of ⟨ci gi sci gli⟩ before a vowel writes no vowel: cacio [ˈkaːtʃo], aglio [ˈaʎːo], ascia [ˈaʃːa], paglia [ˈpaʎːa] (pp. 133-134). It joins the next vowel in a listed diphthong, so ciao is cia-o and figlio is fi-glio. ⟨qu gu⟩ write [kw ɡw] (guida [ˈɡwiːda], quando [ˈkwando], p. 139), so their ⟨u⟩ is part of the onset. ipa_diphthongs holds the same Table 2 diphthongs in the transcription, with each glide written as its vowel: a transcription that keeps the vowel letters of a diphthong (può [puɔ], or a child spec without the glide graphemes) splits only a hiatus. ANTEPENULT. Italian words in the suffix classes below are proparoxytone, and spelling shows the class: DìPIn (Canepari 2026, §3.10.1, p. 94) writes /-'-iko/ for a suffix that puts the stress on the syllable before it, and Gili Fivela (2010, Treccani ENI 'Accento', §3.1) lists the same classes as sdrucciole. Each ending is kept only where a source names the class and the Italian FESTIVAL lexicon IFD (Cosi et al., ISTC-CNR, GPL; 409,718 forms; used to count, not copied) agrees for at least 95 % of at least 20 words that have one stress reading. The figures are the words with the stress on the third syllable from the end over all such words (a disyllable falls back to its first syllable, as the rule clamps). DìPIn p. 96, ENI -a/ibile: abile 407/408, abili 406/409, ibile 230/230, ibili 230/230; DìPIn p. 98, ENI -évole: evole 192/192, evoli 191/191; ENI -aceo: aceo 21/21, acea 20/21, acee 31/32; ENI -a/iggine: aggine 81/82, aggini 81/82; DìPIn p. 100, ENI -logo: logo 65/66, loga 60/61; DìPIn p. 99, ENI -grafo: grafo 66/66, grafa 33/33, grafi 68/68; DìPIn p. 100, ENI -metro: metro 119/120, metri 121/124; DìPIn p. 99, ENI -fono: fono 20/20; DìPIn p. 98, ENI -fero, narrowed to -ifero: ifero 58/58, ifera 50/50, ifere 49/49, iferi 62/63; DìPIn p. 100 -issimo: issimo 6502/6511, issima 5769/5776, issimi 5768/5775, issime 5768/5775; ENI -ico, which lists no consonant: bica 19/20, bici 21/21; DìPIn p. 99 -ico after f g l m n p s t: fico 175/181, fica 172/175, fiche 104/104, gico 104/106, gica 101/102, gici 104/104, giche 101/102, lico 104/108, lica 103/107, liche 88/90, mico 93/96, mica 97/100, miche 92/95, nico 203/205, nica 200/202, nici 189/196, niche 189/189, pico 46/48, pica 45/47, pici 40/42, piche 37/37, sico 46/46, sica 39/40, sici 39/39, siche 31/32, tico 715/721, tica 700/710, tici 699/699, tiche 681/688; DìPIn p. 99 -ico after r, only where the count holds: arica 20/21, eriche 35/35, orica 26/26, oriche 26/26, orici 28/28, trica 59/61, trico 60/62, triche 56/56. DìPIn p. 99 states -ico for a consonant before it (-cico, -dico, -fico, -gico, -lico, -mico, -nico, -pico, -rico, -sico, -stico, -tico, with -eCico and -oCico apart); a vowel before -ico is a hiatus (arcaico, benzoico), so only consonant endings are listed. -dico (59/69), -cico, -vico, -zico and the plural -ichi are left out because the count falls below 95 % or 20 words (benedico, impudico, mendico). -rico (196/215) is kept only in the endings listed for r: the names in -erico, -orico and -arico are paroxytone (Federico, Teodorico, Talarico), and -erica (37/39) and -orico (28/31) fall just below 95 %. The plural -ici is left out: the agent nouns in -trici are paroxytone (184/1996). -fero (60/77) is narrowed to -ifero because -sfero and verb forms such as profero are paroxytone. -agine (10/11), -igine (9/12), -iggine (3/3), -fago and -fagi (14/14 and 15/15) have fewer than 20 words, and the plural -logi (56/60: orologi, necrologi) falls below 95 %. The 3rd plural verb endings -ano and -ono are not listed: italiano and montano show that spelling does not tell the verb form (ENI §3.1, DìPIn p. 97). WORD EXCEPTIONS. Each row is a headword of DìPIn, with its page: tavola 905, albero 246, pagina 716, medico 645, stomaco 889, fegato 495, glicine 534, farmacia 493, terapia 910, emorragia 475, anestesia 261, diagnosi and dialisi 450, analisi 259, paralisi 725, prognosi 776, genesi 522, sciare 164 and 843, amico 256, antico 264, fatica 494, mollica 664, ombelico 702, storico 889, teorico 910, fabbrica 491, Africa 240, America 256, tagico 900, formica (insect) 505. The rows tavole, alberi, pagine, medici, amica, amiche, antica, antiche, fatiche, affatica, affatico, molliche, fabbriche, formiche, tagica, tagici and tagiche keep the stress of the headword (affatica and affatico follow fatica; the prefix keeps the stress). nemico, nemica, nemiche, ortica, ortiche and vernici have no DìPIn headword: the Wikizionario pronunciations /neˈmiko/, /orˈtiːka/ and /verˈnit͡ʃe/ give them (tier wiki; Treccani Vocabolario prints no accent on these headwords). VOWELS. DìPIn prints the open vowels of medico /'mEdiko/, stomaco, genesi, prognosi, storico, teorico, elettrico and America, and the rows follow it. The vowel rules IT_E_OPEN_ANTEPENULT and IT_O_OPEN_ANTEPENULT open the stressed ⟨e o⟩ of an antepenult class, so telefono is teˈlɛfono as in DìPIn /te'lEfono/ and chilometro is kiˈlɔmetro. The ⟨-trico⟩ class has a consonant cluster after the stressed vowel, which the rule shapes do not reach, so elettrico is eˈletːriko beside DìPIn /e'lEttriko/ (p. 472). The four regional specs write intervocalic ⟨s⟩ voiceless, and each restates the seven rows that carry [z]. HIATUS ENDINGS NOT IN THE RULES. DìPIn p. 99 lists the stressed -ìa of -emìa, -erìa, -filìa, -fobìa, -gogìa, -logìa, -manìa, -patìa, -penìa, -pessìa, -plegìa, -rragìa, -stenìa, -stomìa, -terapìa, -tomìa and its own entries -grafìa, -fonìa, -gonìa; spelling writes no accent on them, and the stress keys of the spec cannot make the unaccented ⟨ia⟩ of one ending a hiatus, so the rows farmacia, terapia, emorragia, ecografia and anestesia are word_exceptions."
+    "notes": "Italian stress: written accents (à è é ì í ò ó ù ú) always mark the stressed syllable and override position rules. ⟨í ú⟩ are read as ⟨ì ù⟩: Calamai (2011, §8) writes that the traditional system uses the grave on ⟨à ì ù⟩ and a second system «prevede l’accento acuto per tutte le vocali chiuse (‹í é ó ú›)», so the acute shape on ⟨i u⟩ is a typographic variant of the grave and spells the same stressed vowel. The source states the two systems, not that every publisher mixes them. Without an accent mark the default is paroxytone (penultimate). Proparoxytones (tavola, àlbero, pàgina) are lexical and undetectable from orthography alone — a written accent is not compulsory on them in standard Italian; they cannot be reliably predicted by rule. This block therefore uses default -2 (paroxytone) and relies on marked_vowels to handle the accented subset. Unaccented antepenultimate stress is not predicted. FINAL CLOSING DIPHTHONG: a word in ⟨-ai -ei⟩ is oxytone, as the passato remoto endings are: Fornaciari (1882, p. 11) 'nel passato remoto dell'indicativo in -éi, -ésti ... P. es. potéi', and p. 19, §23, 'andái'; Bertinetto & Loporcaro (2005, p. 139) 'potei [poˈtei̯]'. The plural eroi is a closing diphthong with an open vowel, see EROE AND EROI below. DIPHTHONGS: the list holds the diphthongs of Bertinetto & Loporcaro (2005, JIPA 35(2), Table 2, p. 138): the opening diphthongs with [j] (je jɛ ja jɔ jo ju) and with [w] (wi we wɛ wa wɔ wo), the closing diphthongs with [i̯] (ei ɛi ai ɔi oi ui) and with [u̯] (eu ɛu au). In spelling these are ⟨ia ie io iu ua ue uo ui⟩ and ⟨ai ei oi ui au eu⟩, with the accented forms where the accent falls on the syllabic vowel (più, può, seguì, ài). Every other vowel sequence is a hiatus: two non-high vowels (poeta, teatro, paese, idea) and two equal vowels, which p. 137 describes as 'a quickly rearticulated vowel' (cooperare, linee, zoologia). Stress decides between a diphthong and a hiatus of a high vowel: 'stress is a reliable criterion to distinguish between hiatus and diphthong (cf. Laura [ˈlau̯ra] (person name) vs. paura [paˈuːra] ‘fear’, faida [ˈfai̯da] ‘feud’ vs. faina [faˈiːna] ‘stone-marten’)' (p. 139). An accented high vowel next to a non-high vowel (farmacìa, paùra) is therefore not listed, and an unaccented one is read as a glide. Two cases keep the stressed high vowel as a nucleus: a word whose only vowels are the pair (mio, via, tuo; the IT_HIATUS_MONOSYLLABLE rules), and the words in word_exceptions that no rule reaches (paura, Luigi). The ⟨i⟩ of ⟨ci gi sci gli⟩ before a vowel writes no vowel: cacio [ˈkaːtʃo], aglio [ˈaʎːo], ascia [ˈaʃːa], paglia [ˈpaʎːa] (pp. 133-134). It joins the next vowel in a listed diphthong, so ciao is cia-o and figlio is fi-glio. ⟨qu gu⟩ write [kw ɡw] (guida [ˈɡwiːda], quando [ˈkwando], p. 139), so their ⟨u⟩ is part of the onset. ipa_diphthongs holds the same Table 2 diphthongs in the transcription, with each glide written as its vowel: a transcription that keeps the vowel letters of a diphthong (può [puɔ], or a child spec without the glide graphemes) splits only a hiatus. ANTEPENULT. Italian words in the suffix classes below are proparoxytone, and spelling shows the class: DìPIn (Canepari 2026, §3.10.1, p. 94) writes /-'-iko/ for a suffix that puts the stress on the syllable before it, and Gili Fivela (2010, Treccani ENI 'Accento', §3.1) lists the same classes as sdrucciole. Each ending is kept only where a source names the class and the Italian FESTIVAL lexicon IFD (Cosi et al., ISTC-CNR, GPL; 409,718 forms; used to count, not copied) agrees for at least 95 % of at least 20 words that have one stress reading. The figures are the words with the stress on the third syllable from the end over all such words (a disyllable falls back to its first syllable, as the rule clamps). DìPIn p. 96, ENI -a/ibile: abile 407/408, abili 406/409, ibile 230/230, ibili 230/230; DìPIn p. 98, ENI -évole: evole 192/192, evoli 191/191; ENI -aceo: aceo 21/21, acea 20/21, acee 31/32; ENI -a/iggine: aggine 81/82, aggini 81/82; DìPIn p. 100, ENI -logo: logo 65/66, loga 60/61; DìPIn p. 99, ENI -grafo: grafo 66/66, grafa 33/33, grafi 68/68; DìPIn p. 100, ENI -metro: metro 119/120, metri 121/124; DìPIn p. 99, ENI -fono: fono 20/20; DìPIn p. 98, ENI -fero, narrowed to -ifero: ifero 58/58, ifera 50/50, ifere 49/49, iferi 62/63; DìPIn p. 100 -issimo: issimo 6502/6511, issima 5769/5776, issimi 5768/5775, issime 5768/5775; ENI -ico, which lists no consonant: bica 19/20, bici 21/21; DìPIn p. 99 -ico after f g l m n p s t: fico 175/181, fica 172/175, fiche 104/104, gico 104/106, gica 101/102, gici 104/104, giche 101/102, lico 104/108, lica 103/107, liche 88/90, mico 93/96, mica 97/100, miche 92/95, nico 203/205, nica 200/202, nici 189/196, niche 189/189, pico 46/48, pica 45/47, pici 40/42, piche 37/37, sico 46/46, sica 39/40, sici 39/39, siche 31/32, tico 715/721, tica 700/710, tici 699/699, tiche 681/688; DìPIn p. 99 -ico after r, only where the count holds: arica 20/21, eriche 35/35, orica 26/26, oriche 26/26, orici 28/28, trica 59/61, trico 60/62, triche 56/56. DìPIn p. 99 states -ico for a consonant before it (-cico, -dico, -fico, -gico, -lico, -mico, -nico, -pico, -rico, -sico, -stico, -tico, with -eCico and -oCico apart); a vowel before -ico is a hiatus (arcaico, benzoico), so only consonant endings are listed. -dico (59/69), -vico, -zico and the plural -ichi are left out because the count falls below 95 % or 20 words (benedico, impudico, mendico). -rico (196/215) is kept only in the endings listed for r: the names in -erico, -orico and -arico are paroxytone (Federico, Teodorico, Talarico), and -erica (37/39) and -orico (28/31) fall just below 95 %. The plural -ici is left out: the agent nouns in -trici are paroxytone (184/1996). -fero (60/77) is narrowed to -ifero because -sfero and verb forms such as profero are paroxytone. -agine (10/11), -igine (9/12) and -iggine (3/3) have fewer than 20 words, and the plural -logi (56/60: orologi, necrologi) falls below 95 %. DìPIn p. 99 states -cico, -geno, -fago and -gono as well; they are kept on the DìPIn headwords that carry them (-geno 32 and -fago 10, all with the stress on the third vowel from the end; -fago also esofago 484 and sarcofago 834; -gono 15; -cico 8 of 9, where the loan villancico, p. 964, differs) and on the IFD counts cico 20/22, cica 18/21, cici 10/10, ciche 10/11, geno 43/43, gena 27/27, fago 14/14, fagi 15/15, gono 299/302. The two IFD words that disagree with cico, appiaccico and appiastriccico, are syllable-count artefacts of the lexicon: DìPIn p. 268 writes appiccico /ap'picciko/. vescica and vesciche are paroxytone (DìPIn p. 959 /veS'Sika/) and are word_exceptions; paragono (first person of paragonare, IFD) venegono (a place name, p. 955 /&vene'gOno/) and cartagena (a place name, p. 367 /&karta'GEna/) are word_exceptions too. -voro (lavoro, divoro), -gene (DìPIn p. 99 gives collagene and allergene different stress), -geni and -faga have counter-examples and are left out. litro and litri (millilitro, DìPIn p. 658 /mil'lilitro/ and Treccani millìlitro; IFD ilitro 2/2, olitro 3/3, litro 6/6) are listed so that the unit prefixes keep the stress on the third vowel from the end. -iaco (cardiaco, DìPIn p. 363 /kar'diako/) needs a hiatus before a consonant. hiatus_endings reads only the last two letters, and a closed_hiatus entry would split piace, so the data cannot express it. The diphthong of -oide and -oidi is in -OIDE below. The 3rd plural verb endings -ano and -ono are not listed: italiano and montano show that spelling does not tell the verb form (ENI §3.1, DìPIn p. 97). WORD EXCEPTIONS. Each row is a headword of DìPIn, with its page: tavola 905, albero 246, pagina 716, medico 645, stomaco 889, fegato 495, glicine 534, farmacia 493, emorragia 475, anestesia 261, diagnosi and dialisi 450, analisi 259, paralisi 725, prognosi 776, genesi 522, sciare 164 and 843, amico 256, antico 264, fatica 494, mollica 664, ombelico 702, storico 889, teorico 910, fabbrica 491, Africa 240, America 256, tagico 900, formica (insect) 505. The rows tavole, alberi, pagine, medici, amica, amiche, antica, antiche, fatiche, affatica, affatico, molliche, fabbriche, formiche, tagica, tagici and tagiche keep the stress of the headword (affatica and affatico follow fatica; the prefix keeps the stress). nemico, nemica, nemiche, ortica, ortiche and vernici have no DìPIn headword: the Wikizionario pronunciations /neˈmiko/, /orˈtiːka/ and /verˈnit͡ʃe/ give them (tier wiki; Treccani Vocabolario prints no accent on these headwords). VOWELS. DìPIn prints the open vowels of medico /'mEdiko/, stomaco, genesi, prognosi, storico, teorico, elettrico and America, and the rows follow it. The vowel rules IT_E_OPEN_ANTEPENULT and IT_O_OPEN_ANTEPENULT open the stressed ⟨e o⟩ of an antepenult class, so telefono is teˈlɛfono as in DìPIn /te'lEfono/ and chilometro is kiˈlɔmetro. The ⟨-trico⟩ class has a consonant cluster after the stressed vowel, which the rule shapes do not reach, so elettrico is eˈletːriko beside DìPIn /e'lEttriko/ (p. 472). The four regional specs write intervocalic ⟨s⟩ voiceless, and each restates the eleven rows that carry [z]. HIATUS ENDINGS. DìPIn p. 99 lists the stressed -ìa of -algìa, -ectomìa, -emìa, -erìa, -filìa, -fobìa, -gogìa, -logìa, -manìa, -patìa, -penìa, -pessìa, -plegìa, -rragìa, -stenìa, -stomìa, -terapìa, -tomìa and its own entries -grafìa, -fonìa, -gonìa, and -scopìa on p. 102. Spelling writes no accent on them, so hiatus_endings lists the endings that the DìPIn headwords support without exception: ologia, alogia and ilogia (190 headwords with -logia, among them biologia 316, analogia 259, fonologia p. 100), algia (18, nevralgia 688), tomia (anatomia 259, appendicectomia 268; -ectomia is inside it), patia (30, cardiopatia 363), scopia (27, endoscopia 476), terapia (28), grafia (ortografia p. 99, geografia p. 99, fotografia p. 99), fobia (19, idrofobia 559), plasia (displasia 456, iperplasia and ipoplasia 574; headwords only, no suffix entry, so the status is partial) and, of -emia, only cemia, nemia, lemia, hemia, semia and pemia (anemia 261, calcemia 347, azotemia 289). -emia as a whole is not listed: accademia, artemia and premia are paroxytone with a glide (DìPIn 231, 277, 771), and Germania (p. 524 /Ger'manja/) is paroxytone with a glide, so -mania is not listed. elogia (a verb form) is paroxytone, so -logia is listed after the vowels o, a and i only. -uria is not listed: DìPIn gives ematuria /ema'turja, -'ria/ (p. 474) with the glide first. -trofia is listed on atrofìa and ipertrofìa (Treccani Vocabolario; two headwords, no suffix entry, so the status is partial) and on the IFD count 5/5 (atrofia, distrofia, estrofia, ipertrofia, ipotrofia); -plastia has no saved source. The rows farmacia, emorragia and anestesia stay word_exceptions: -cia, -ragia and -esia are too short to list. STRESSED -ÌA. DìPIn prints the stressed hiatus /-'ia/ for the word rows and the endings below (pp. 99-102). An ending is in hiatus_endings only where no word of the IFD (stress and syllables) and no word of the WikiPron it list (hiatus [ia] or glide [ja]) has the glide. The counts are agreeing words over all words, IFD then WikiPron. -nomia 17/17 and 9/9 (DìPIn p. 101 entry; astronomia 281, autonomia 286), -iatria 9/9 and 3/3 (p. 99 entry; pediatria 733, psichiatria 780, geriatria 523), -metria 44/44 and 23/23 (p. 100 entry; geometria 523, simmetria 865), -gogia 4/4 and 2/2 (p. 99 list; pedagogia 733, demagogia 445), -tipia 10/10 and 2/2 (p. 102 entry; linotipia 608), -stenia 7/7 and none (p. 99 list; astenia 281), -plegia 7/7 and none (p. 99 list; paraplegia 725), -penia none and 3/3 (p. 99 list, p. 102 entry), -stomia 2/2 and 2/2 (p. 99 list; xerostomia 977), -rragia 8/8 and 2/2 (p. 99 list; metrorragia 654). The endings -tesia 11/11 and 6/6 (anestesia 261, cortesia 422), -rurgia 4/4 and 7/7 (chirurgia 391, siderurgia 862), -turgia 3/3 and 2/2 (liturgia 610), -llurgia 4/4 and 3/4 (metallurgia 653), -nergia 3/3 and 2/2 (energia 476, sinergia 866) and -llergia 1/1 and 2/2 (allergia 251) rest on headwords only, with no suffix entry, so the status is partial. The WikiPron row of metallurgia has no [i] and no glide, so it is no counter-example. Not listed, with the words that disagree: -eria (IFD 282/301: arteria, materia, miseria, feria, seria, imperia), -onia (48/85: colonia, antonia, cerimonia), -oria (28/188), -mania (21/26: germania, birmania, smania), -gonia (6/8: begonia, gorgonia), -fonia (17/18: colofonia), -filia (14/15: affilia), -gamia (9/10: poligamia), -genia (5/6: eugenia), -onimia (2/3: metonimia), -manzia (5/6: costumanzia), -crazia (12/13: pancrazia), -agia (23/35), -ragia, -urgia (11/13: alimurgia, murgia), -ergia (4/6: bergia, sergia), -emia as a whole and -demia (3/6: accademia, vendemia), -pedia (WikiPron Wikipedia has a glide variant) and -tonia (10/17). The DìPIn headwords of the other words with the stressed hiatus are word_exceptions, because stress_words places the stress and keeps the glide (epidemia with 2 gives epiˈdemja): magia 624, bugia 337, strategia 890, letargia 603, malattia 627, epidemia 478, pandemia 721, endemia 476, uremia 943, bulimia 337, polizia 760, compagnia 410, malinconia 628, armonia 275, sinfonia 866, ironia 576, agonia 243, fantasia 493, poesia 758, eresia 480, ipocrisia 574, democrazia 445, burocrazia 339, aristocrazia 274, batteria 302, galleria 515, osteria 712, pizzeria 754, libreria 606, segreteria 851, periferia 738, categoria 375, teoria 910, mania 631, Lombardia 612, Normandia 693, Turchia 936, Albania 246 and scia 843 (/*'Sia/, with initial doubling). Eight of the rows (fantasia, poesia, eresia, ipocrisia and their plurals) carry [z], and the regional specs restate them with [s]. The headwords colonia 407, arteria 277, miseria 661, materia 641, storia 889, gloria 534, memoria 648 and vittoria 967 keep the glide, which DìPIn writes /-'Onja/, /-'Erja/ and /-'Orja/, and no ending reaches them. via 961 and zia 986 already read as a stressed hiatus. regia has two headwords (re'Gia 800 and 'rEGa), so it has no row. -OIDE. The ⟨oi⟩ of ⟨-oide⟩ and ⟨-oidi⟩ is one syllable, a falling diphthong, with an open stressed vowel: tiroide [tiˈrɔjde]. De Mauro divides ti | ròi | de (tiroide) and a | ste | ròi | de (asteroide), and Treccani accents tiròide and the suffix -òide. DìPIn (Canepari 2026) gives /-'Oid-/ for ⟨-oide⟩ and ⟨-oidi⟩ (p. 87: pazzoide, tiroide, vocoidi) and /-'Oide, ↓oi/ for the suffix (p. 101: vocoide /vo'kOide/); Bertinetto & Loporcaro (2005, p. 139) list poi ['pOi̯] among the closing diphthongs. DìPIn writes a closing diphthong and a hiatus in the same way (poi /'pOi/), so its notation does not decide and the division of the printed dictionary does. The two lexicons disagree with that division: the IFD has a syllable of its own for the ⟨i⟩ in 393 of its 398 words with ⟨oid⟩ (asteroide and europoide keep a glide), and the WikiPron it list writes [ɔj] in 28 of the 32 words that end in -oide, -oidi or -oid and [ɔi] in four (epicicloide, glenoide, cristalloidi, emorroidi). The IFD agrees on the open vowel: the stressed ⟨o⟩ is open in all 84 of its words in -oide and in 92 of the 93 in -oidi. IT_OI_OPEN_OIDE and IT_OI_OPEN_OIDI open the stressed ⟨oi⟩ before ⟨d⟩, ⟨e⟩ or ⟨i⟩ and the end of the word; the plural is partial, because DìPIn prints only vocoidi in the group of p. 87, emorroidi (p. 475) and Eroidi (p. 482). The rules do not reach ⟨oidio⟩ or ⟨oidico⟩, where a syllable follows the ending. The word oidi has a row with the stress on the ⟨i⟩ (IFD o-ˈi-di), because the rule would read it as -oidi. An unstressed ⟨oi⟩ stays the diphthong of the table: tiroidite [tirojˈdite], mastoidite [mastojˈdite], adenoidectomia [adenojdektoˈmia], tiroidectomia [tirojdektoˈmia], oroidrografia [orojdroɡraˈfia]. No saved dictionary prints them, and the IFD splits them (ma-sto-i-ˈdi-te). tiroideo has the stress on ⟨de⟩ like DìPIn (p. 917 /&tiroi'dEo/) but a close [e], where DìPIn has an open vowel. Two rows remain: tabloid [taˈblɔjd] (DìPIn p. 899 /ta'blOid/, no vowel after the ⟨d⟩) and schizoide [skidˈdzɔjde], the first variant of its entry (p. 842, -dz'dz-); the rule would give [ts].\nPLURALS IN -ÌE. Treccani (Grammatica, plural of the nouns in -cia, -gia, -scia) writes: «Quando invece la i dei gruppi -cia, -gia, -scia è accentata, al plurale (ovviamente) si conserva sempre farmacìa ▶ farmacìe strategìa ▶ strategìe scìa ▶ scìe». DìPIn prints energie /nerˈdʒie/ in the text of p. 143 (poche energie /ˈpɔkee nerˈdʒie/). hiatus_endings therefore lists the -ie form of each of its -ia endings (ologie, algie, tomie, grafie, nergie and the rest). Of the 608 words of the IFD that end in one of the 34 -ie endings, 607 have the stress on the ⟨i⟩ and a final vowel of their own (the exception is polemologie, where the IFD stresses ⟨lo⟩, as it does for polemologia), and the 90 words of the WikiPron it list agree. The rows farmacie, strategie, letargie, magie, bugie and scie follow the Treccani rule. The rows of the other -ìa headwords (malattie, epidemie, pandemie, endemie, uremie, bulimie, polizie, compagnie, malinconie, armonie, sinfonie, ironie, agonie, fantasie, poesie, eresie, ipocrisie, democrazie, burocrazie, aristocrazie, batterie, gallerie, osterie, pizzerie, librerie, segreterie, periferie, categorie, teorie) follow by analogy, which no source prints; the IFD has the stressed hiatus for every one of them and the WikiPron list for the ones that it has (pandemie has a glide variant as well). No ending lists them, because -emia, -onia, -eria and -oria have counter-examples (accademie, colonie, arterie, storie). The plurals of the glide words keep the glide (storie, colonie, arterie, materie) and the plurals of the unstressed -cia, -gia words keep the plain ending (camicie, valigie, ciliegie, province, spiagge). Manie, lombardie, normandie and albanie have no row: the IFD has no entry for them.\nEROE AND EROI. DìPIn gives eroe /e'rOe/ (p. 482, with -oV on p. 87) and De Mauro divides e | rò | e, so the stressed ⟨o⟩ is open. The plural eroi is the diphthong of poi (Bertinetto & Loporcaro 2005, p. 139) with the stress on the ⟨o⟩ and an open vowel, like Fornaciari (1882, §13: 'Piròo, eròe, eròi, Stòa'); no dictionary of the saved set prints the plural, so the row is partial. eroico (DìPIn /e'rOiko/), eroismo and eroina (DìPIn /&ero'ina/, a hiatus) are not changed.\nAMEBICO. Treccani writes amèbico and De Mauro divides a | mè | bi | co; the open è agrees with DìPIn ameba /a'mEba/ (p. 256). The default stress puts the stress on ⟨bi⟩ (ameˈbiko). The ending -bico does not enter the antepenult list: the IFD has the stress on the third vowel from the end in 18 of 20 words (counter-examples: abbico, mozambico), below the 95 % threshold. The rows are amebico, amebici and amebiche; amebica is already right through the ending -bica."
   },
   "phoible_id": "ital1282",
   "wals_code": "ifi",
@@ -1471,6 +2385,29 @@
       "followed_by_2": "vowel",
       "followed_by_3": "consonant",
       "notes": "A stressed ⟨o⟩ on the antepenult of a word that ends in a vowel is open [ɔ]: DìPIn (Canepari 2026, §3.3 pp. 86-87 '-o(C)Cic- /-'O-, †o/: diabolico, anatomico, metaforico' (p. 86) and '-o… (nella maggior parte delle altre parole terzultimali, esclusi plurali verbali e infiniti in -no, -mo, -ro, -re, con /o/: pongono, montano, tornino, fossimo, corsero) /O, †o/: modulo (p. 86), modico, ottimo, occupo, organo (p. 87)'. The antepenult stress comes from the stress classes of this spec, and the words that it puts on the antepenult are mostly ⟨-ico⟩ and ⟨-ica⟩ words (670 of the 798 words that this rule alone opens on the it/wikipron gold). The exclusion of the verb forms is not implemented: the spelling does not tell microfono from pongono. It has no effect today, because the spec stresses those verb forms on the penult. It needs a rule when the spec stresses verbs. On the it/wikipron gold the rule (with the word list above) changes 796 words, and 793 of them have [ɔ] in a gold form (99.6 %). The three others are anatossico, antipertossico and scotica; the headwords cotica ˈkotika (p. 424) and lorica loˈrika (p. 614) are word rows, and cotico follows cotica. The page lists more close-first words (cocomero, rosico, torbido); rosico is the only one that the rule opens and that has no row (its s is voiced in it-IT and voiceless in the lects)."
+    },
+    {
+      "id": "IT_OI_OPEN_OIDE",
+      "phonemes": ["oj"],
+      "surface": "ɔj",
+      "grapheme": ["oi"],
+      "stress": "stressed",
+      "followed_by_grapheme": ["d"],
+      "followed_by_phoneme_2": ["e"],
+      "followed_by_3": "word_boundary",
+      "notes": "A stressed ⟨oi⟩ in ⟨-oide⟩ is the diphthong [ɔj], one syllable, with an open vowel: tiroide [tiˈrɔjde]. De Mauro divides ti | ròi | de (tiroide) and a | ste | ròi | de (asteroide), and Treccani accents tiròide and the suffix -òide. DìPIn (Canepari 2026, §3.3 p. 87) gives '-oV (: seguíta da vocale) /-ˈɔV, ↓o/: poi, boy, boa, Troade, eroe, Zoe • /-ˈɔid-/: pazzoide, tiroide, vocoidi' and, on p. 101, '-oide /-ˈɔide, ↓oi/: vocoide /voˈkɔide/'. Bertinetto & Loporcaro (2005, p. 139) list poi [ˈpɔi̯] among the closing diphthongs. DìPIn writes a diphthong and a hiatus in the same way, so the division of the printed dictionary decides. The IFD disagrees: it has a syllable of its own for the ⟨i⟩ in 393 of its 398 words with ⟨oid⟩, and the WikiPron it list writes [ɔj] in 28 of the 32 words that end in -oide, -oidi or -oid. Both lexicons have the open vowel: the IFD marks the stressed ⟨o⟩ open in all 84 of its words in -oide. The rule needs the end of the word after ⟨d⟩ and ⟨e⟩, so ⟨oidio⟩ and ⟨tiroidite⟩ are not reached."
+    },
+    {
+      "id": "IT_OI_OPEN_OIDI",
+      "phonemes": ["oj"],
+      "surface": "ɔj",
+      "grapheme": ["oi"],
+      "stress": "stressed",
+      "followed_by_grapheme": ["d"],
+      "followed_by_phoneme_2": ["i"],
+      "followed_by_3": "word_boundary",
+      "citation_status": "partial",
+      "notes": "The plural ⟨-oidi⟩ follows ⟨-oide⟩ (tiroidi [tiˈrɔjdi]). DìPIn prints /-ˈɔid-/ for vocoidi (§3.3 p. 87), emorroidi /&emorˈrɔidi/ (p. 475) and Eroidi /eˈrɔidi/ (p. 482), but no plural of tiroide or asteroide, so the status is partial. The IFD marks the stressed ⟨o⟩ open in 92 of its 93 words in -oidi."
     }
   ],
   "word_exceptions": {
@@ -1488,9 +2425,13 @@
     "fegato": "ˈfeɡato",
     "glicine": "ˈɡlitʃine",
     "farmacia": "farmaˈtʃia",
-    "terapia": "teraˈpia",
+    "glicemia": "ɡlitʃeˈmia",
+    "vescica": "veˈʃika",
+    "vesciche": "veˈʃike",
+    "paragono": "paraˈɡono",
+    "venegono": "veneˈɡɔno",
+    "cartagena": "kartaˈdʒɛna",
     "emorragia": "emorraˈdʒia",
-    "ecografia": "ekoɡraˈfia",
     "anestesia": "anesteˈzia",
     "diagnosi": "diˈaɲɲozi",
     "dialisi": "diˈalizi",
@@ -1536,7 +2477,6 @@
     "periferico": "periˈfɛriko",
     "lirica": "ˈlirika",
     "glicerina": "ɡlitʃeˈrina",
-    "glicemia": "ɡlitʃeˈmia",
     "glifo": "ˈɡlifo",
     "anglicano": "anɡliˈkano",
     "negligenza": "neɡliˈdʒɛntsa",
@@ -1554,7 +2494,89 @@
     "palizzata": "paliˈtːsata",
     "cannizzaro": "kanːiˈtːsaro",
     "pellizzari": "pelːiˈtːsari",
-    "puzzle": "ˈpazel"
+    "puzzle": "ˈpazel",
+    "magia": "maˈdʒia",
+    "bugia": "buˈdʒia",
+    "strategia": "strateˈdʒia",
+    "letargia": "letarˈdʒia",
+    "malattia": "malaˈtːia",
+    "epidemia": "epideˈmia",
+    "pandemia": "pandeˈmia",
+    "endemia": "endeˈmia",
+    "uremia": "ureˈmia",
+    "bulimia": "buliˈmia",
+    "polizia": "politˈtsia",
+    "compagnia": "kompaɲˈɲia",
+    "malinconia": "malinkoˈnia",
+    "armonia": "armoˈnia",
+    "sinfonia": "sinfoˈnia",
+    "ironia": "iroˈnia",
+    "agonia": "aɡoˈnia",
+    "fantasia": "fantaˈzia",
+    "poesia": "poeˈzia",
+    "eresia": "ereˈzia",
+    "ipocrisia": "ipokriˈzia",
+    "democrazia": "demokratˈtsia",
+    "burocrazia": "burokratˈtsia",
+    "aristocrazia": "aristokratˈtsia",
+    "batteria": "batːeˈria",
+    "galleria": "ɡalːeˈria",
+    "osteria": "osteˈria",
+    "pizzeria": "pitːseˈria",
+    "libreria": "libreˈria",
+    "segreteria": "seɡreteˈria",
+    "periferia": "perifeˈria",
+    "categoria": "kateɡoˈria",
+    "teoria": "teoˈria",
+    "mania": "maˈnia",
+    "lombardia": "lombarˈdia",
+    "normandia": "normanˈdia",
+    "turchia": "turˈkia",
+    "albania": "albaˈnia",
+    "scia": "ˈʃia",
+    "farmacie": "farmaˈtʃie",
+    "magie": "maˈdʒie",
+    "bugie": "buˈdʒie",
+    "strategie": "strateˈdʒie",
+    "letargie": "letarˈdʒie",
+    "malattie": "malaˈtːie",
+    "epidemie": "epideˈmie",
+    "pandemie": "pandeˈmie",
+    "endemie": "endeˈmie",
+    "uremie": "ureˈmie",
+    "bulimie": "buliˈmie",
+    "polizie": "politˈtsie",
+    "compagnie": "kompaɲˈɲie",
+    "malinconie": "malinkoˈnie",
+    "armonie": "armoˈnie",
+    "sinfonie": "sinfoˈnie",
+    "ironie": "iroˈnie",
+    "agonie": "aɡoˈnie",
+    "fantasie": "fantaˈzie",
+    "poesie": "poeˈzie",
+    "eresie": "ereˈzie",
+    "ipocrisie": "ipokriˈzie",
+    "democrazie": "demokratˈtsie",
+    "burocrazie": "burokratˈtsie",
+    "aristocrazie": "aristokratˈtsie",
+    "batterie": "batːeˈrie",
+    "gallerie": "ɡalːeˈrie",
+    "osterie": "osteˈrie",
+    "pizzerie": "pitːseˈrie",
+    "librerie": "libreˈrie",
+    "segreterie": "seɡreteˈrie",
+    "periferie": "perifeˈrie",
+    "categorie": "kateɡoˈrie",
+    "teorie": "teoˈrie",
+    "scie": "ˈʃie",
+    "schizoide": "skidˈdzɔjde",
+    "eroe": "eˈrɔe",
+    "oidi": "oˈidi",
+    "eroi": "eˈrɔj",
+    "amebico": "aˈmɛbiko",
+    "amebici": "aˈmɛbitʃi",
+    "amebiche": "aˈmɛbike",
+    "tabloid": "taˈblɔjd"
   },
   "word_internal_apostrophe": true,
   "apostrophe_elision": true

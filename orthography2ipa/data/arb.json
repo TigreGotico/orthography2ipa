@@ -194,6 +194,12 @@
     "إِ": [
       "ʔi"
     ],
+    "أْ": [
+      "ʔ"
+    ],
+    "إْ": [
+      "ʔ"
+    ],
     "ِيَ": [
       "ija"
     ],
@@ -969,6 +975,28 @@
       "publisher": "Internal dataset; casablanca, omniasr, cv_ar, sada and lahgtna transcripts",
       "pages": "counted 2026-09-17 over 159,638 rows",
       "notes": "A DATASET CITATION, weighed differently from a source: it records what spellings occur, never what they ought to be. Counted over the five named transcript files by sha256 (casablanca-pool-text 91c14879, omniasr-pool-text 31ad39c2, cv_ar-pool-text 93c66122, sada-pool-text da0d77cb, lahgtna-voted-text 9267e43d). ‹ھ› occurs in 16 tokens, 16 distinct, and EVERY ONE is a ‹ه› word: ھل، تجاھل، الاستفھام، اليھم، نسيانھم، مذھولین، زاھد. ‹ڪ› occurs in 7 tokens, 6 distinct, and every one is a ‹ك› word: يمڪن، ڪتابي، ويڪون، لڪن، وڪأنه، بيناتڪم. ‹ٲ› occurs in 3 tokens and every one is an ‹أ› word: ٲعطاني، الٲساتذة، ٲرجعها. The counts are small; the unanimity is the evidence, not the volume."
+    },
+    {
+      "id": "wright1896_sun_letters",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "15",
+      "notes": "§14, p. 15: \"The euphonic tèšdīd always follows a vowelless consonant, which, though expressed in writing, is, to avoid harshness of sound, passed over in pronunciation and assimilated to a following consonant.\" §14(a): \"With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\", with the examples èt-tèmru and èš-šèmsu.",
+      "wikipedia_url": null
+    },
+    {
+      "id": "wright1896_hamza",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "16-17",
+      "notes": "Hamza on the alif seat. §15, p. 16: \"Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark hèmza\"; the examples include رَأْس and قَرَأَ. §15, rem. c, p. 17: \"Hèmza is written between the elif and the vowel that accompanies it, or the gèzma\". §15, rem. d, p. 17: \"mas-'alatun (not ma-salatun)\", the hamza after a shut syllable. So the seat carries a consonant /ʔ/ with the vowel or the jazma written on it. The text does not say that the seat letter has no sound of its own, and it gives no reading for a final seat with no mark; §17(a) writes a final hamza alone. The أْ rows and the word-final reading of أ are therefore partial: the bare /ʔ/ before a sukūn follows the quoted text, and the bare /ʔ/ at the end of a word is inferred from it. A one-letter أ keeps the word-initial reading /ʔa/.",
+      "wikipedia_url": null
     }
   ],
   "wikipedia": [
@@ -1031,6 +1059,17 @@
       "default": [
         "a"
       ]
+    },
+    "أ": {
+      "word_initial": [
+        "ʔa"
+      ],
+      "word_final": [
+        "ʔ"
+      ],
+      "default": [
+        "ʔa"
+      ]
     }
   },
   "allophone_rules": [
@@ -1071,6 +1110,437 @@
       "source_id": "wright1896_glides",
       "locator": "vol. I, §2, p. 7; §6, p. 9",
       "citation_status": "partial"
+    },
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The lām of a bare word-initial article assimilates to a following sun letter, and the article is read /a/ (Wright 1896 vol. I §14(a), p. 15: the euphonic tèšdīd is \"passed over in pronunciation and assimilated to a following consonant\", with the letters ت ث د ذ ر ز س ش ص ض ط ظ ل ن after the article). Only an undiacritized word: a written shadda carries the assimilation itself, and a vocalized word without one keeps the lām as written. This rule lists the non-emphatic sun letters. AR_SUN_GEMINATE_* doubles the letter. ل has no rule: the plain reading of ال+ل already gives ll.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "As AR_SUN_ARTICLE before an emphatic sun letter ص ض ط ظ; the article vowel is backed next to the emphatic.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TA",
+      "phonemes": [
+        "t"
+      ],
+      "append": "t",
+      "grapheme": [
+        "ت"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ت after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /t/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": [
+        "θ"
+      ],
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ث after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /θ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAL",
+      "phonemes": [
+        "d"
+      ],
+      "append": "d",
+      "grapheme": [
+        "د"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter د after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /d/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": [
+        "ð"
+      ],
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ذ after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /ð/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_RA",
+      "phonemes": [
+        "r"
+      ],
+      "append": "r",
+      "grapheme": [
+        "ر"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ر after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /r/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAY",
+      "phonemes": [
+        "z"
+      ],
+      "append": "z",
+      "grapheme": [
+        "ز"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ز after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /z/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SIN",
+      "phonemes": [
+        "s"
+      ],
+      "append": "s",
+      "grapheme": [
+        "س"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter س after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /s/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SHIN",
+      "phonemes": [
+        "ʃ"
+      ],
+      "append": "ʃ",
+      "grapheme": [
+        "ش"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ش after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /ʃ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SAD",
+      "phonemes": [
+        "sˤ"
+      ],
+      "append": "sˤ",
+      "grapheme": [
+        "ص"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ص after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /sˤ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": [
+        "ɮˤ"
+      ],
+      "append": "ɮˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ض after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /ɮˤ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TAH",
+      "phonemes": [
+        "tˤ"
+      ],
+      "append": "tˤ",
+      "grapheme": [
+        "ط"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ط after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /tˤ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ظ after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /ðˤ/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_NUN",
+      "phonemes": [
+        "n"
+      ],
+      "append": "n",
+      "grapheme": [
+        "ن"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ن after the bare word-initial article doubles: the assimilated lām becomes a copy of it, with this spec's own value /n/ (Wright 1896 vol. I §14, p. 15, with AR_SUN_ARTICLE).",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14, p. 15",
+      "citation_status": "cited"
     },
     {
       "id": "AR_WASL_EPENTHESIS",

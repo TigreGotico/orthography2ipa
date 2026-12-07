@@ -36,8 +36,8 @@
   49
  ],
  "clitic_marks": [
-  "it-IT.jsonl",
-  54
+  "pt-PT+words.jsonl",
+  200
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -54,6 +54,10 @@
  "collapse_geminates": [
   "gv.jsonl",
   1
+ ],
+ "composition": [
+  "it-IT.jsonl",
+  54
  ],
  "compound_last": [
   "pt-PT-x-medieval.jsonl",
@@ -203,6 +207,10 @@
   "lo.jsonl",
   0
  ],
+ "node.boundary": [
+  "it-IT.jsonl",
+  0
+ ],
  "node.ebit": [
   "lo.jsonl",
   0
@@ -332,8 +340,8 @@
   89
  ],
  "segment": [
-  "hi.jsonl",
-  0
+  "klj.jsonl",
+  11
  ],
  "semivowels": [
   "klj.jsonl",

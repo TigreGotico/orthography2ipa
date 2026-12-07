@@ -20,6 +20,7 @@ from typing import Dict, List, Literal, Optional, Tuple, Union
 from pydantic import (
     BaseModel,
     ConfigDict,
+    StrictInt,
     Field,
     ValidationError,
     field_validator,
@@ -195,6 +196,84 @@ class SandhiRuleModel(_Strict):
         return self
 
 
+def _lower_nfc(value: str, what: str) -> str:
+    if value != unicodedata.normalize("NFC", value) or value != value.lower():
+        raise ValueError(f"{what} {value!r} must be lowercase NFC")
+    return value
+
+
+class CompositionFirstModel(_Strict):
+    """One first element of ``composition.first``: a prefix or combining form."""
+
+    element: str = Field(min_length=1)
+    stems: Optional[List[str]] = None
+    onset: Optional[List[str]] = None
+    notes: str = ""
+    source_id: Optional[str] = Field(default=None, min_length=1)
+    locator: Optional[str] = Field(default=None, min_length=1)
+    citation_status: Optional[CitationStatus] = None
+
+    @field_validator("element")
+    @classmethod
+    def _element_form(cls, v: str) -> str:
+        return _lower_nfc(v, "element")
+
+    @field_validator("stems", "onset")
+    @classmethod
+    def _strings(cls, v, info):
+        if v is not None:
+            if not v:
+                raise ValueError(f"{info.field_name} must hold a string or be absent")
+            for x in v:
+                if not x:
+                    raise ValueError(f"{info.field_name} entries must be non-empty")
+                _lower_nfc(x, f"{info.field_name} entry")
+            if len(set(v)) != len(v):
+                raise ValueError(f"{info.field_name} lists a string twice")
+        return v
+
+    @model_validator(mode="after")
+    def _one_letter_needs_stems(self) -> "CompositionFirstModel":
+        if len(self.element) < 2 and not self.stems:
+            raise ValueError(f"element {self.element!r} has one letter: it needs its own stems")
+        _cited_needs_source_row(self)
+        return self
+
+
+def _cited_needs_source_row(row) -> None:
+    if row.citation_status == "cited" and row.source_id is None:
+        raise ValueError(f"composition element '{row.element}': citation_status 'cited' needs a source_id")
+
+
+class CompositionModel(_Strict):
+    """The morpheme-boundary table (``composition``). See docs/ir/o2i-ir-v1.md, 3.4.1."""
+
+    first: List[CompositionFirstModel] = Field(min_length=1)
+    second: Optional[List[str]] = None
+    notes: str = ""
+
+    @field_validator("second")
+    @classmethod
+    def _second_strings(cls, v):
+        if v is not None:
+            for x in v:
+                if not x:
+                    raise ValueError("second entries must be non-empty")
+                _lower_nfc(x, "second entry")
+            if len(set(v)) != len(v):
+                raise ValueError("second lists a stem twice")
+        return v
+
+    @model_validator(mode="after")
+    def _no_duplicate_element(self) -> "CompositionModel":
+        seen = set()
+        for row in self.first:
+            if row.element in seen:
+                raise ValueError(f"first lists the element {row.element!r} twice")
+            seen.add(row.element)
+        return self
+
+
 class AllophoneRuleModel(_Strict):
     """A post-lexical phoneme→surface rewrite (``allophone_rules[]``).
 
@@ -231,6 +310,8 @@ class AllophoneRuleModel(_Strict):
     followed_by_phoneme_2: Optional[List[str]] = None
     followed_by_phoneme_3: Optional[List[str]] = None
     preceded_by_surface_phoneme_2: Optional[List[str]] = None
+    stem_initial: Optional[bool] = None
+    stem_final: Optional[bool] = None
     requires_other_nucleus: Optional[bool] = None
     followed_by_nucleus: Optional[bool] = None
     preceded_by_phoneme: Optional[List[str]] = None
@@ -475,6 +556,7 @@ class StressRulesModel(_Strict):
     onset_clusters: Optional[List[str]] = None
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
+    stress_words: Optional[Dict[str, StrictInt]] = None
     coda_liquid_capture: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
@@ -496,6 +578,13 @@ class StressRulesModel(_Strict):
                 f"(oxytone..4th-from-last); positive values 1..2 count from the "
                 f"start (1=first syllable, 2=second); 0 is not valid; got {v!r}"
             )
+        return v
+
+    @field_validator("stress_words")
+    @classmethod
+    def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
+        if v is not None and any(not w or n < 1 for w, n in v.items()):
+            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",
@@ -551,7 +640,6 @@ class LanguageSpecModel(_Strict):
 
     # ─── ancestry ───────────────────────────────────────────────────
     inherits: Optional[str] = None  # the spec whose rules this spec starts from
-    parent: Optional[str] = None  # deprecated spelling of inherits
     ancestors: Optional[List[AncestorModel]] = None
 
     # ─── metadata ───────────────────────────────────────────────────
@@ -589,6 +677,7 @@ class LanguageSpecModel(_Strict):
     allophone_passes: int = Field(default=1, ge=1, le=4)
     # ``false`` takes no block: the spec opts out of the inherited one.
     stress: Union[StressRulesModel, Literal[False], None] = None
+    composition: Optional[CompositionModel] = None
     tone_rules: Optional[ToneRulesModel] = None
     tone_inventory: Optional[Dict[str, str]] = None
     tone_marks_syllable_final: Optional[bool] = None
@@ -652,12 +741,6 @@ class LanguageSpecModel(_Strict):
         return v
 
     @model_validator(mode="after")
-    def _one_inheritance_key(self) -> "LanguageSpecModel":
-        if self.parent is not None and self.inherits is not None:
-            raise ValueError(f"spec {self.code!r} sets both inherits and its deprecated spelling parent")
-        return self
-
-    @model_validator(mode="after")
     def _rule_source_ids_name_a_source(self) -> "LanguageSpecModel":
         """A rule's ``source_id`` must name an entry of this spec's ``sources``."""
         known = {src.id for src in self.sources or ()}
@@ -666,6 +749,12 @@ class LanguageSpecModel(_Strict):
             if rule.source_id is not None and rule.source_id not in known:
                 raise ValueError(
                     f"rule '{rule.id}': source_id {rule.source_id!r} is not an "
+                    f"id in the sources list of spec {self.code!r}"
+                )
+        for row in (self.composition.first if self.composition else ()):
+            if row.source_id is not None and row.source_id not in known:
+                raise ValueError(
+                    f"composition element '{row.element}': source_id {row.source_id!r} is not an "
                     f"id in the sources list of spec {self.code!r}"
                 )
         return self

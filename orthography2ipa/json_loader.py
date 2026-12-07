@@ -36,7 +36,6 @@ from orthography2ipa.types import (
     ValidCeiling,
 )
 from orthography2ipa.positional import normalize_ending_value
-from orthography2ipa.version import VERSION_MAJOR
 from orthography2ipa.weights import split_weighted_graphemes
 
 _BASE_SCALAR_FIELDS: tuple = tuple(
@@ -91,7 +90,8 @@ def _syllable_tables(raw_tables: dict) -> dict:
 #: The keys of a ``stress`` block: the fields of ``StressRules`` except the derived one.
 STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
 _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
-                              if isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
+                              if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
+                              and f.name != "stress_words")
 #: Scalar keys by type, from the field types.
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
@@ -103,7 +103,7 @@ _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "
                               "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
                               "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
-_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
                   "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
 
@@ -112,27 +112,32 @@ def _strings(value) -> bool:
     return isinstance(value, (list, tuple)) and all(isinstance(item, str) for item in value)
 
 
-def _check_stress_block(raw: dict) -> None:
+def _check_stress_block(raw_stress: dict) -> None:
     """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
     (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
-    for key in _STRESS_LIST_KEYS & raw.keys():
-        if not _strings(raw[key]):
+    for key in _STRESS_LIST_KEYS & raw_stress.keys():
+        if not _strings(raw_stress[key]):
             raise ValueError(f"key {key!r}: a list of strings is required")
-        if key in _STRESS_NONEMPTY and "" in raw[key]:
+        if key in _STRESS_NONEMPTY and "" in raw_stress[key]:
             raise ValueError(f"key {key!r}: an entry must not be an empty string")
+    words = raw_stress.get("stress_words")
+    if words is not None:
+        if not isinstance(words, dict) or not all(
+                isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
+            raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
     for key, kind in _STRESS_SCALARS.items():
-        if key in raw and type(raw[key]) is not kind:
+        if key in raw_stress and type(raw_stress[key]) is not kind:
             raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
     for key, (low, high) in _STRESS_RANGES.items():
-        if key in raw and (not low <= raw[key] <= high or (key == "default_position" and raw[key] == 0)):
-            raise ValueError(f"key {key!r}: {raw[key]!r} is outside {low}..{high} (0 is not a position)"
-                             if key == "default_position" else f"key {key!r}: {raw[key]!r} is outside {low}..{high}")
+        if key in raw_stress and (not low <= raw_stress[key] <= high or (key == "default_position" and raw_stress[key] == 0)):
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high} (0 is not a position)"
+                             if key == "default_position" else f"key {key!r}: {raw_stress[key]!r} is outside {low}..{high}")
     for key, choices in _STRESS_CHOICES.items():
-        if key in raw and raw[key] not in choices:
-            raise ValueError(f"key {key!r}: {raw[key]!r} is not one of {list(choices)}")
+        if key in raw_stress and raw_stress[key] not in choices:
+            raise ValueError(f"key {key!r}: {raw_stress[key]!r} is not one of {list(choices)}")
     for key, (required, lists) in _NESTED_STRESS.items():
-        if key in raw:
-            block = raw[key]
+        if key in raw_stress:
+            block = raw_stress[key]
             if not isinstance(block, dict) or not block.get(required) or not set(block) <= set(lists):
                 raise ValueError(f"key {key!r}: an object with a non-empty {required!r} and the keys {list(lists)} only")
             if not all(_strings(block[k]) for k in block):
@@ -191,6 +196,7 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         constrain_mark_onsets=bool(
             raw_stress.get("constrain_mark_onsets", True)),
         cliticless_words=tuple(raw_stress.get("cliticless_words", ())),
+        stress_words=tuple((raw_stress.get("stress_words") or {}).items()),
         coda_liquid_capture=bool(
             raw_stress.get("coda_liquid_capture", False)),
         secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
@@ -301,16 +307,7 @@ def load_json_spec(code: str) -> LanguageSpec:
     raw["graphemes"] = own_graphemes_plain
 
     if "parent" in raw:
-        if "inherits" in raw:
-            raise ValueError(f"spec '{code}' sets both 'parent' and 'inherits'; keep 'inherits'")
-        warnings.warn(
-            f"the 'parent' key of spec '{code}' is deprecated and will be removed in "
-            f"{VERSION_MAJOR + 1}.0.0; rename it to 'inherits'.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        raw["inherits"] = raw.pop("parent")
-
+        raise ValueError(f"{lang_file.name}: the key 'parent' is not a spec key; use 'inherits'")
     parent_lang = raw.get("inherits")
     base_field_langs: Dict[str, Optional[str]] = {
         field: raw.get(f"{field}_base") for field in _BASE_MERGE_FIELDS
@@ -437,6 +434,8 @@ def load_json_spec(code: str) -> LanguageSpec:
                     ar.get("word_contains_grapheme_not", ())),
                 preceded_by_phoneme_2=tuple(ar.get("preceded_by_phoneme_2", ())),
                 followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
+                stem_initial=ar.get("stem_initial"),
+                stem_final=ar.get("stem_final"),
                 followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
                 preceded_by_surface_phoneme_2=tuple(
                     ar.get("preceded_by_surface_phoneme_2", ())),
@@ -594,6 +593,18 @@ def load_json_spec(code: str) -> LanguageSpec:
         if stress_base and stress_base in _specs:
             stress = _specs[stress_base].stress
 
+    # Composition (BASE_BLOCK): the own table wins whole; else the table of
+    # graphemes_base, else of the same-language ``inherits`` spec.
+    composition = raw.get("composition")
+    if composition is None:
+        composition_base = base_field_langs.get("graphemes")
+        if not composition_base:
+            data_parent = _nearest_data_ancestor(parent_lang)
+            if data_parent and raw.get("iso639_3") in (None, _specs[data_parent].iso639_3):
+                composition_base = data_parent
+        if composition_base and composition_base in _specs:
+            composition = _specs[composition_base].composition
+
     # With no ``inherits``, the PARENT-role ancestor classifies the spec.
     classification_parent = parent_lang
     if not classification_parent:
@@ -673,6 +684,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         valid_ceiling=valid_ceiling,
         audit=audit,
         stress=stress,
+        composition=composition,
         word_exceptions=merged_base_fields["word_exceptions"] or None,
         grammatical_endings=merged_base_fields["grammatical_endings"] or None,
         grapheme_weights=own_grapheme_weights or None,

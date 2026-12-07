@@ -74,7 +74,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `orthography_kind`          | string | no       | What kind of writing the graphemes are: `"native"` (default), `"romanization"`, `"transliteration"`. See [Orthography kind](#orthography-kind). |
 | `positional_graphemes`      | object | no       | Position-dependent grapheme mappings         |
 | `inherits`                  | string | no       | Code of the spec whose rules this spec starts from |
-| `parent`                    | string | no       | Deprecated spelling of `inherits`; a spec that sets both is refused |
+| `parent`                    | -      | refused  | Not a spec key: the loader raises `ValueError`. Use `inherits`, or an `ancestors` entry with the role `parent` |
 | `ancestors`                 | array  | no       | Full ancestry specification                  |
 | `notes`                     | string | no       | Free-form notes and sources                  |
 | `graphemes_base`            | string | no       | Code to inherit graphemes from               |
@@ -109,6 +109,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `sandhi_rules`              | array  | no       | Cross-word-boundary phonological rules       |
 | `drop_sandhi`               | array  | no       | Ids of inherited `sandhi_rules` that the spec does not apply. Its children inherit the list without them. An id that names no inherited rule raises `ValueError` at load. Example: a colloquial Arabic root drops the MSA rule `AR_HAMZAT_WASL_WORD`. |
 | `stress`                    | object or `false` | no | Declarative stress placement (see [Stress Schema](#stress-schema)); `false` opts out of an inherited block |
+| `composition`               | object | no       | The morpheme-boundary table (see [Composition Schema](#composition-schema)). A spec with no block of its own takes the block of its `graphemes_base`, else of the same-language `inherits` spec. The IR route (`G2P`) reads it; `PhonetokTokenizer` does not |
 | `word_exceptions`           | object | no       | Whole-word overrides for a closed irregular set (`{"one": "wʌn"}`); beats the lexicon of the engine (`Pipeline(lexicon=...)`) and the rules ([lexicon.md](../../docs/guide/lexicon.md)) |
 | `grammatical_endings`       | object | no       | Suffix morphology: orthographic ending → IPA at the effective word end (`{"tion": "ʃən"}`), or an ordered candidate list for an ending that is genuinely ambiguous (`{"ent": [null, ""]}`); see [Grammatical endings](#grammatical-endings) |
 | `allophone_rules`          | array  | no       | Post-lexical `phoneme → surface` rewrites (see [Allophone Rule Schema](#allophone-rule-schema) and [allophony](../../docs/engine/allophony.md)) |
@@ -391,6 +392,8 @@ stress/sandhi. Empty by default → no-op: the rules alone decide the output. Se
 | `append` | string | no | IPA inserted AFTER the matched phoneme, which is otherwise left alone, so one rule states an insertion for a whole class of targets: what epenthesis needs, since a fixed `surface` can only name one target's output. Mutually exclusive with `surface`. See [allophony](../../docs/engine/allophony.md#inserting-instead-of-rewriting-append) and the Egyptian (`egy`) reading convention |
 | `word_initial` | bool | no | Require (or, if `false`, forbid) word-initial position |
 | `word_final` | bool | no | Require (or forbid) word-final position |
+| `stem_initial` | bool | no | Require (or forbid) that the slot starts the second part of a compound or prefixed word, as `composition` finds it. IR route only |
+| `stem_final` | bool | no | Require (or forbid) that the next slot starts such a second part, so that the slot ends the first part. IR route only |
 | `stress` | string | no | `"stressed"` / `"unstressed"`: engine path only (needs stress context) |
 | `syllable_position` | string | no | `"onset"` / `"coda"` / `"nucleus"` (maximal-onset heuristic) |
 | `preceded_by` | string | no | Previous-grapheme class: `vowel`, `consonant`, `consonant_cluster`, `coda`, `coda_nasal`, `front_vowel`, `back_vowel`, `palatal`, `emphatic`, `word_boundary`. `consonant_cluster` = the neighbour begins two or more consonant segments counting away from this grapheme (a geminate, a multi-consonant grapheme such as ⟨x⟩ /ks/, or a consonant whose own neighbour is a consonant) (the context closed-syllable shortening and complementary quantity need. `coda` = the neighbour is in coda position; `coda_nasal` = a coda nasal) what a vowel nasalises before (⟨bon⟩ [bɔ̃] vs ⟨bonne⟩ [bɔn]). `emphatic` = a pharyngealized ("emphatic") consonant, decided by the neighbour's IPA carrying the `ˤ` diacritic (`orthography2ipa.vowels.is_pharyngealized_consonant`): a generic feature class (not Arabic-specific) that backs emphasis-spread/tafkhim vowel backing (Watson 2002; Davis 1995). **Never enumerate clusters or nasal vowels as grapheme keys** (⟨an⟩ is not a digraph); see [allophony](../../docs/engine/allophony.md#consonant_cluster) |
@@ -506,6 +509,7 @@ states its whole block, and its `notes` say how it differs.
 | `syllable_tables` | object | no | Written syllable tables that the bundled syllabifier reads, as the `syllable` part of an IR fragment (docs/ir/o2i-ir-v1.md, 3.7.6). Keys: `stem_cuts` (`source`, `entries`: rows of `stem`, `split`, optional `base`, `source`; `split` is the stem with a `.` at each syllable boundary the stem forces), `prefix_boundaries` (`source`, `entries`: rows of `prefix`, `onset`, `stems`; a boundary after the prefix when the rest of the word starts with an `onset` letter and a listed stem) and `seams` (`stems`: `source`, `entries`, `next`, a boundary after a listed stem when a `next` letter follows; `suffixes`: `source`, `entries` of `pattern` and `cut`, a boundary `cut` letters after the start of the match). The compiler reads them as a fragment placed before every plugin fragment, so a plugin fragment's table replaces the spec's table of the same name. The cuts apply in the bundled syllabifier, so both modes of `syllabify_text` and the syllable count that `detect_stress` reads see them. Portuguese declares the silabificador stems, the latinate prefixes ab- ad- ob- sub- before ⟨l r⟩ (Acordo Ortográfico 1990, Base XX, 1.º: sub-lunar), the vowel-final verb stems before ⟨i⟩ (Base XX, 4.º: flu-idez) and ⟨-uidade⟩ after a letter other than ⟨g q⟩ (Mateus & d'Andrade 1998, pp. 20-21). Absent (the default), the spec adds no table |
 | `noncohering_exceptions` | array of strings | no | Words that end in a `noncohering_suffixes` entry but are one stress domain, because the ending is not the suffix: Portuguese mente, semente, comente |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
+| `stress_words` | object | no | Whole-word stress table `{"<word>": n}`. The key is the whole word in lowercase NFC (each hyphen-separated member of a compound is a word). `n` is an integer of 1 or more: the stressed syllable counted from the end (1 last, 2 penult, 3 antepenult). The table is tested before `marked_vowels` and every ending test. A word with fewer than `n` syllables takes the normal decision. Portuguese `{"campus": 2}` stresses *campus* on the first syllable. A `word_exceptions` entry for the word wins |
 | `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
 | `notes` | string | no | Provenance / convention notes |
 
@@ -520,12 +524,10 @@ states its whole block, and its `notes` say how it differs.
 | `start_year` | int | yes | First year of attestation. A negative year is BCE |
 | `end_year` | int or null | no | Last year of attestation. `null` or absent means the language is still spoken |
 
-The distance metrics read `timespan` to decay ancestry weights over time.
-
 ## Location Schema
 
-Where the variety is spoken: a single representative point, consumed by
-`geographic_distance`.
+Where the variety is spoken: a single representative point, read by
+`linguatag.geographic_distance`.
 
 ```json
 "location": {
@@ -548,8 +550,27 @@ to a region (which is where the geographic axis earns its keep) and close to
 meaningless for a widespread macrolanguage, where the point is arbitrary. Prefer
 a point that describes *this* variety (the centre of the norm, the heart of the
 dialect region) over a generic national point, and say so in `notes`. Omit the
-field entirely rather than guess: `geographic_distance` returns `None` for a spec
+field entirely rather than guess: `linguatag.geographic_distance` returns `None` for a spec
 without a location, which is honest, whereas a made-up point is not.
+
+## Composition Schema
+
+The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it, and `PhonetokTokenizer` does not. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial` key.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `first` | array | yes | First elements: prefixes and combining forms. Each row is an object |
+| `second` | array | no | Stems that may start a second part after a `first` row that has no `stems` |
+| `notes` | string | no | Free text |
+
+A `first` row has these keys. No other key is valid.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `element` | string | yes | Lowercase NFC letters, two or more. One letter only with its own `stems`. Each element is listed once |
+| `stems` | array | no | The second parts that this element takes. A row with `stems` makes a boundary only before them, and does not chain |
+| `onset` | array | no | The strings that the text after the element must start with. Same meaning as `onset` of `prefix_boundaries` |
+| `source_id`, `locator`, `citation_status`, `notes` | | no | Citation fields, as on a rule. `source_id` names an entry of `sources` |
 
 ## Syllable Tables Schema
 
@@ -678,6 +699,7 @@ gives the meaning of each position and the order in which they resolve.
 | `"coda"`                    | `GraphemePosition.CODA`                    |
 | `"word_initial"`            | `GraphemePosition.WORD_INITIAL`            |
 | `"word_final"`              | `GraphemePosition.WORD_FINAL`              |
+| `"stem_initial"`            | `GraphemePosition.STEM_INITIAL`            |
 | `"intervocalic"`            | `GraphemePosition.INTERVOCALIC`            |
 | `"intervocalic_cross_word"` | `GraphemePosition.INTERVOCALIC_CROSS_WORD` |
 | `"before_vowel"`            | `GraphemePosition.BEFORE_VOWEL`            |

@@ -13,7 +13,7 @@ import pytest
 from orthography2ipa import available_codes, get
 from orthography2ipa.g2p import G2P
 from orthography2ipa.inventory import (
-    dead_allophone_rules, emission_inventory, phoneme_atoms, phoneme_inventory, tokenize,
+    dead_allophone_rules, emission_inventory, phoneme_inventory, tokenize,
 )
 
 ALL_CODES = sorted(available_codes(include_stubs=True))
@@ -133,14 +133,6 @@ def test_a_segment_only_a_word_exception_emits_is_declared():
     assert G2P("ar-IQ-x-qeltu").transcribe('<phoneme ph="ʁa">x</phoneme>') == "ʁa"
 
 
-def test_the_lexicon_argument_of_tokenize_and_phoneme_atoms_is_deprecated():
-    spec = get("pt-PT")
-    with pytest.warns(DeprecationWarning, match="lexicon argument of tokenize"):
-        assert tokenize("ˈkazɐ", spec, {}) == tokenize("ˈkazɐ", spec)
-    with pytest.warns(DeprecationWarning, match="lexicon argument of phoneme_atoms"):
-        assert phoneme_atoms(spec, {}) == phoneme_atoms(spec)
-
-
 # ─── the dead-rule lint ─────────────────────────────────────────────────
 
 #: Specs carrying allophone rules whose target phoneme they cannot produce, so
@@ -233,7 +225,9 @@ KNOWN_DEAD_RULES = {
     # Roth 2004), so the inherited hamzat-al-waṣl prosthesis rule — which
     # targets /ʔ/ — can never fire here. It is live in every Arabic lect that
     # keeps /ʔ/; the rule set is Classical Arabic's, inherited unchanged.
-    "acy": {"AR_WASL_EPENTHESIS"},
+    # The two sun-letter article rules read the Arabic-script unit ⟨ال⟩; the
+    # spec is in Latin script and has no such grapheme.
+    "acy": {"AR_WASL_EPENTHESIS", "AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"},
     # Seychellois Creole levelled French /y/ to /i/ and /ə/ to /e/~/ɛ/ in its
     # own vowel merger (Michaelis & Rosalie, APiCS ch. 56; Bollée 1977), so
     # the inherited French front-rounded/schwa nasalisation rules can never

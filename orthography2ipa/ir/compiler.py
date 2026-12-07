@@ -386,6 +386,7 @@ def _positional_rules(spec: LanguageSpec, declared: Dict[P, List[str]]) -> List[
         (P.BEFORE_PALATAL, _eb(1, "palatal")),
         (P.WORD_INITIAL, _not(_EX(-1))),
         (P.WORD_FINAL, _and(_not(_EX(1)), _not(took_preposed)) if spec.preposed_vowels else _not(_EX(1))),
+        (P.STEM_INITIAL, ["boundary", 0]),
         (P.INTERVOCALIC, _and(_V(-1), _V(1))),
         (P.NUCLEUS_STRESSED_OPEN, _and(_N0, ["syll", "open"], has, eq)),
         (P.NUCLEUS_STRESSED_CLOSED, _and(_N0, ["syll", "closed"], has, eq)),
@@ -430,6 +431,25 @@ def _positional_rules(spec: LanguageSpec, declared: Dict[P, List[str]]) -> List[
 
 
 INERT_POSITIONS = (P.INTERVOCALIC_CROSS_WORD, P.ONSET, P.CODA, P.CONSONANTAL, P.VOCALIC)
+
+
+def _uses_boundary(spec: LanguageSpec) -> bool:
+    """True when a positional entry or an allophone rule reads a morpheme boundary."""
+    return (any(P.STEM_INITIAL in pos for pos in (spec.positional_graphemes or {}).values())
+            or any(r.stem_initial is not None or r.stem_final is not None for r in spec.allophone_rules))
+
+
+def _composition_table(table) -> dict:
+    """The compiled rows, longest element first; ``second`` holds the stems of rows with no stems of their own."""
+    rows = []
+    for row in sorted(table["first"], key=lambda r: (-len(r["element"]), r["element"])):
+        out = {"element": row["element"]}
+        if row.get("stems"):
+            out["stems"] = list(row["stems"])
+        if row.get("onset"):
+            out["onset"] = list(row["onset"])
+        rows.append(out)
+    return {"first": rows, "second": list(table.get("second") or ())}
 
 
 # ─── allophony ───────────────────────────────────────────────────────────
@@ -489,6 +509,10 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
         slot.append(["top_seg_in", -2, 1, sorted(rule.preceded_by_surface_phoneme_2)])
     if rule.grapheme is not None:
         slot.append(["entry_in", 0, sorted(key for key in keys if key and key.lower() in rule.grapheme)])
+    for name, k in (("stem_initial", 0), ("stem_final", 1)):
+        wanted = getattr(rule, name)
+        if wanted is not None:
+            slot.append(["boundary", k] if wanted else _not(["boundary", k]))
     if rule.word_contains_grapheme:
         slot.append(["word_has", sorted(rule.word_contains_grapheme)])
     if rule.word_contains_grapheme_not:
@@ -1382,6 +1406,9 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
     if expand_allophones:
         ir["allophone_map"] = sorted((k, list(v)) for k, v in (spec.allophones or {}).items())
 
+    if spec.composition and _uses_boundary(spec):
+        ir["composition"] = _composition_table(spec.composition)
+
     st = spec.stress
     if st is not None or aperture:
         judge = _judge_for(spec)
@@ -1442,6 +1469,11 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.stress_words:
+            words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
+            if len(words) != len(st.stress_words):
+                raise ValueError("stress_words: two keys are the same word in lowercase NFC")
+            stress["words"] = [[w, n] for w, n in sorted(words.items())]
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}

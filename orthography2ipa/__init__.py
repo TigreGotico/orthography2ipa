@@ -2,8 +2,7 @@
 
 The engine (:class:`G2P`, :func:`transcribe`) turns text into IPA by resolving the
 declarative :class:`LanguageSpec` of a language through a per-word candidate lattice
-that a :class:`LatticeRescorer` may re-rank, and a cross-word
-:class:`SentenceRescorer` may rewrite. :func:`get` and :func:`resolve` look up a spec by
+that a :class:`LatticeRescorer` may re-rank. :func:`get` and :func:`resolve` look up a spec by
 code. A lexicon overlay, dialect transforms and the distance metrics sit alongside the
 engine as optional tools.
 
@@ -11,7 +10,6 @@ engine as optional tools.
     >>> orthography2ipa.get("en-GB").graphemes["th"]
     ['θ', 'ð']
 """
-from importlib import import_module
 
 from orthography2ipa.distance import (
     GraphemeDivergence,
@@ -19,10 +17,7 @@ from orthography2ipa.distance import (
     InventoryDistance,
     PhonologicalDistance,
     allophone_overlap,
-    ancestry_similarity,
-    feature_vector,
     full_distance,
-    geographic_distance,
     grapheme_divergence,
     spelling_divergence,
     inventory_distance,
@@ -40,7 +35,6 @@ from orthography2ipa.g2p import (
     transcribe,
 )
 from orthography2ipa.features import GraphemeFeatures, WordFeatures
-from orthography2ipa.lexicon import _warn_deprecated
 from orthography2ipa.exceptions import UnmappedGraphemeWarning
 from orthography2ipa.lexicon import (
     available_lexicon_codes,
@@ -74,8 +68,6 @@ from orthography2ipa.sentence import (
     WordContext,
     Position,
     SentenceLattice,
-    SentenceRescoreContext,
-    SentenceRescorer,
     WordSlot,
 )
 from orthography2ipa.allophony import (
@@ -133,12 +125,6 @@ from orthography2ipa.markup import MarkupError, parse_markup
 from orthography2ipa.pipeline import Pipeline
 from orthography2ipa.revision import lexicon_revision, spec_revision, transcription_revision
 from orthography2ipa.syllabifier_plugin import SyllabifierPlugin
-from orthography2ipa.script_distance import (
-    SCRIPT_REGISTRY,
-    ScriptFeatures,
-    script_distance,
-    script_distance_by_name,
-)
 from orthography2ipa.types import (
     AllophoneMap, AllophoneRule, Ancestor, AncestorRole, Grapheme2IPA,
     LanguageSpec, Location, OrthographyKind, OrthographyStandard,
@@ -196,13 +182,9 @@ __all__ = [
     "StressRules",
     "get_rescorers",
     "who_answers",
-    "RescorerPlugin",
-    "StressPlugin",
-    "NormalizePlugin",
     "SandhiPlugin",
     "MissingPlugin",
     "UnknownVariantWarning",
-    "STAGES",
     "get_stress_plugin",
     "emission_inventory",
     "phoneme_inventory",
@@ -219,10 +201,6 @@ __all__ = [
     "syllabify_ipa",
     "SyllabifierPlugin",
     "get_syllabifier",
-    "ScriptFeatures",
-    "SCRIPT_REGISTRY",
-    "script_distance",
-    "script_distance_by_name",
     "PhonetokTokenizer",
     "expand_arabic_gemination",
     "detect_stress_by_weight",
@@ -245,18 +223,13 @@ __all__ = [
     "Position",
     "WordSlot",
     "SentenceLattice",
-    "SentenceRescorer",
-    "SentenceRescoreContext",
     "segment_distance",
     "inventory_distance",
     "grapheme_divergence",
-    "geographic_distance",
     "allophone_overlap",
     "phonological_distance",
-    "ancestry_similarity",
     "full_distance",
     "pairwise_distances",
-    "feature_vector",
     "InventoryDistance",
     "GraphemeDivergence",
     "SpellingDivergence",
@@ -275,21 +248,3 @@ __all__ = [
 ]
 from orthography2ipa.version import VERSION_STR
 __version__ = VERSION_STR
-
-#: Deprecated names: the submodule and attribute that hold each one, and what
-#: replaces it.
-_DEPRECATED = {
-    "NormalizePlugin": ("plugins", "NormalizePlugin",
-                        "Pipeline(expand=...) or Pipeline(mark=...)"),
-    "RescorerPlugin": ("rescorer_plugin", "RescorerPlugin", "Pipeline(rescore=...)"),
-    "StressPlugin": ("stress_plugin", "StressPlugin", "the stress rules of the spec"),
-    "STAGES": ("plugins", "_STAGES", "the fields of Pipeline"),
-}
-
-
-def __getattr__(name: str):
-    if name not in _DEPRECATED:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    module, attribute, replacement = _DEPRECATED[name]
-    _warn_deprecated(name, replacement)
-    return getattr(import_module(f"orthography2ipa.{module}"), attribute)

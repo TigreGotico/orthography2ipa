@@ -84,6 +84,16 @@
       "url": "https://estudogeral.sib.uc.pt/handle/10316/15465",
       "pages": null,
       "notes": "Read. Primarily a MORPHOSYNTACTIC study of the restructured vernacular Angolan Portuguese of Dundo; consulted for the contact/sociolinguistic framing (Bantu substrate, nativisation). Its phonological content is limited to loan-adaptation and is not the source for the vowel model above (see Undolo 2014, Chavagne 2005)."
+    },
+    {
+      "id": "portal_fonetica_luanda",
+      "author": "Portal da Língua Portuguesa (ILTEC)",
+      "year": 2026,
+      "title": "Dicionário Fonético, details pages exame, existir, exato, êxito, exótico and exemplo, Luanda reading",
+      "publisher": "Instituto de Linguística Teórica e Computacional (ILTEC)",
+      "url": "https://www.portaldalinguaportuguesa.org/index.php?action=fonetica&region=lbx&act=details&id=13796",
+      "pages": null,
+      "notes": "READ (saved details page of each entry; each page lists every variety). The pages carry no publication year; the year is the year of access. The Portal hosts a rule-based generator of pronunciation lexica (Ashby et al. 2012, Interspeech 2012); the pages do not say whether a reading is generated or edited by hand, so a reading shows what this one resource gives and is not an independent attestation."
     }
   ],
   "wikipedia": [
@@ -234,7 +244,10 @@
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
-      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzamɨ]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Luanda variety (region lda), writes this consonant as [z] in exame [e.zˈa.mɨ], existir [e.ziʃ.tˈiɾ], exato [e.zˈa.tʊ], êxito [ˈe.zi.tʊ], exótico [e.zˈɔ.ti.kʊ] and exemplo [e.zˈẽjm.plʊ]. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. UNSOURCED for this variety: no locator in the Portal da Língua Portuguesa was found for exame [z]; the reading is inherited from pt-PT."
+      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzamɨ]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Luanda variety (region lda), writes this consonant as [z] in exame [e.zˈa.mɨ], existir [e.ziʃ.tˈiɾ], exato [e.zˈa.tʊ], êxito [ˈe.zi.tʊ], exótico [e.zˈɔ.ti.kʊ] and exemplo [e.zˈẽjm.plʊ]. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. The reading is inherited from pt-PT. Source check: the Portal details pages write this consonant as [z] in the Luanda column: exame «Luanda e.zˈa.mɨ», existir «Luanda e.ziʃ.tˈiɾ», exato «Luanda e.zˈa.tʊ», êxito «Luanda ˈe.zi.tʊ», exótico «Luanda e.zˈɔ.ti.kʊ», exemplo «Luanda e.zˈẽjm.plʊ». The pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica_luanda",
+      "locator": "details pages exame, existir, exato, êxito, exótico, exemplo (Luanda)",
+      "citation_status": "partial"
     },
     {
       "id": "PT_LEX_REDUCED_O",
@@ -610,7 +623,8 @@
       "followed_by_phoneme": [
         "s"
       ],
-      "notes": "A coda [s] after a consonant and before another [s] (obsceno, obscenidade, abscesso) is dropped: obsceno [obˈsɛnʊ]. No source read covers this context, because Undolo's glide needs a vowel before it. The rule keeps the dev reading, which the Portal Luanda entry for obscenidade (ɔbsenidˈadɨ) shares."
+      "notes": "UNSOURCED: Osório et al. (2022), p. 54, state the loss of a coda [ʃ] before [s] after a vowel, not this rule. A coda [s] after a consonant and before another [s] (obsceno, obscenidade, abscesso) is dropped: obsceno [obˈsɛnʊ]. No source read covers this context, because Undolo's glide needs a vowel before it. The rule keeps the dev reading, which the Portal Luanda entry for obscenidade (ɔbsenidˈadɨ) shares.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_CODA_S_PALATAL",

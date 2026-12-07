@@ -64,7 +64,6 @@ def host_hooks(engine: G2P) -> List[str]:
     if pipeline.syllabifier is not None:
         found.append(("S5", "syllables", _label(pipeline.syllabifier)))
     found += [("H5", "rescore", _label(r)) for r in engine._host_rescorers]
-    found += [("H6", "sentence rescore", _label(r)) for r in engine._sentence_rescorers]
     sandhi = [pipeline.sandhi] if pipeline.sandhi is not None else stages.get("sandhi")
     found += [("H7", "sandhi", _label(p)) for p in sandhi]
     return [f"{h} {stage}: {name}" for h, stage, name in found]
@@ -259,10 +258,12 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     writer.add_array("loom.text.languages", langs)
     writer.add_string("loom.phonemizer.kind", "lua")
     writer.add_string("loom.phonemizer.ruleset", meta["ruleset"])
+    writer.add_string("loom.phonemizer.spec_version", ".".join(map(str, layout.SPEC_VERSION)))
     writer.add_string("loom.phonemizer.script",
                       driver_script(len(langs), {code: words for code, (_, words) in donors.items()}))
     for code in langs:
         writer.add_string(f"loom.phonemizer.data.{code}", ir_json(irs[code]))
+        writer.add_string(f"loom.phonemizer.min_spec_version.{code}", layout.min_spec_version(irs[code]))
         if meta["phonemes"][code]:
             writer.add_array(f"loom.phonemizer.phonemes.{code}", meta["phonemes"][code])
     if donors:

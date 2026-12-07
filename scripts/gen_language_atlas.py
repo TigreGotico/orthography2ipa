@@ -119,6 +119,7 @@ TIER_CLASS = {
     "expert-human": "gold",
     "lexicon-derived": "gold",
     "crowd-scraped": "gold",
+    "lexicon-unverified": "gold",
     "machine-generated": "generated",
     "espeak-derived": "generated",
     "epitran-derived": "generated",
