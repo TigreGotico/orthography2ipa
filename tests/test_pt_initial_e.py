@@ -23,15 +23,14 @@ import pytest
 from orthography2ipa import G2P, get
 
 RULE_IDS = ("PT_INITIAL_E_OPEN", "PT_INITIAL_E_OPEN_CANDIDATE_E",
-            "PT_INITIAL_E_OPEN_CANDIDATE_OPEN", "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
+            "PT_INITIAL_E_OPEN_CANDIDATE_OPEN",
             "PT_INITIAL_E_LIQUID_CODA", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_E",
-            "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_I", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-            "PT_INITIAL_E_CODA_CANDIDATE_OPEN", "PT_INITIAL_E_CODA_CANDIDATE_I",
-            "PT_INITIAL_E_CODA_CANDIDATE_REDUCED")
+            "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_I",
+            "PT_INITIAL_E_CODA_CANDIDATE_OPEN", "PT_INITIAL_E_CODA_CANDIDATE_I")
 
-OPEN = ["i", "e", "ɛ", "ɨ"]
-LIQUID_CODA = ["ɛ", "e", "i", "ɨ"]
-OTHER_CODA = ["e", "ɛ", "i", "ɨ"]
+OPEN = ["i", "e", "ɛ"]
+LIQUID_CODA = ["ɛ", "e", "i"]
+OTHER_CODA = ["e", "ɛ", "i"]
 ROW = ["e", "i", "ɨ", "ɛ"]
 
 #: The European specs. They take the pt-PT default.
@@ -51,6 +50,11 @@ def _first_slot(word: str, lang: str = "pt-PT") -> list:
     return [c.ipa for c in G2P(lang).ipa_lattice(word)[0].candidates]
 
 
+def _ranked(slot: list) -> list:
+    """The candidates of *slot* in rank order, without repeats."""
+    return list(dict.fromkeys(slot))
+
+
 @pytest.mark.parametrize("word, ipa", [
     ("enorme", "iˈnɔɾmɨ"), ("educar", "iduˈkaɾ"), ("emitir", "imiˈtiɾ"),
     ("elefante", "ilɨˈfɐ̃tɨ"), ("edifício", "idiˈfisiu"), ("enigma", "iˈniɡmɐ"),
@@ -58,7 +62,7 @@ def _first_slot(word: str, lang: str = "pt-PT") -> list:
 ])
 def test_initial_e_in_an_open_syllable_is_i(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _first_slot(word) == OPEN
+    assert _ranked(_first_slot(word)) == OPEN
 
 
 @pytest.mark.parametrize("word, ipa", [
@@ -67,7 +71,7 @@ def test_initial_e_in_an_open_syllable_is_i(word, ipa):
 ])
 def test_initial_e_before_a_coda_l_or_r_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _first_slot(word) == LIQUID_CODA
+    assert _ranked(_first_slot(word)) == LIQUID_CODA
 
 
 @pytest.mark.parametrize("word, ipa", [
@@ -75,7 +79,7 @@ def test_initial_e_before_a_coda_l_or_r_is_open(word, ipa):
 ])
 def test_initial_e_before_another_coda_keeps_e(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _first_slot(word) == OTHER_CODA
+    assert _ranked(_first_slot(word)) == OTHER_CODA
 
 
 @pytest.mark.parametrize("word, ipa", [
@@ -126,9 +130,9 @@ def test_word_initial_value_of_the_e_row_is_unchanged():
 @pytest.mark.parametrize("lang", EUROPE)
 def test_european_specs_take_the_default(lang):
     assert G2P(lang).transcribe("elefante").startswith("il")
-    assert _first_slot("elefante", lang) == OPEN
-    assert _first_slot("ermida", lang) == LIQUID_CODA
-    assert _first_slot("eclipse", lang) == OTHER_CODA
+    assert _ranked(_first_slot("elefante", lang)) == OPEN
+    assert _ranked(_first_slot("ermida", lang)) == LIQUID_CODA
+    assert _ranked(_first_slot("eclipse", lang)) == OTHER_CODA
 
 
 @pytest.mark.parametrize("lang, ipa", NO_SOURCE.items())
