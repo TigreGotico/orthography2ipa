@@ -135,13 +135,13 @@ class TestRegionalAncestry:
 
     @pytest.mark.parametrize("code", REGIONAL_NODES + NEW_NATIONALS)
     def test_es419_in_chain(self, code):
-        assert linguatag.ancestry_similarity(code, "es-419", temporal_decay=False) > 0.0
+        assert linguatag.ancestry_similarity(code, "es-419") > 0.0
 
     @pytest.mark.parametrize("code", REGIONAL_NODES + NEW_NATIONALS)
     def test_chain_reaches_medieval_castilian(self, code):
         """The full es-ES-x-medieval -> es-ES chain resolves transitively."""
-        assert linguatag.ancestry_similarity(code, "es-ES", temporal_decay=False) > 0.0
-        assert linguatag.ancestry_similarity(code, "es-ES-x-medieval", temporal_decay=False) > 0.0
+        assert linguatag.ancestry_similarity(code, "es-ES") > 0.0
+        assert linguatag.ancestry_similarity(code, "es-ES-x-medieval") > 0.0
 
     @pytest.mark.parametrize("code,expected", sorted(REGION_ADSTRATE.items()))
     def test_indigenous_adstrate_present(self, code, expected):
@@ -198,11 +198,11 @@ class TestDistanceMetrics:
 
     def test_region_shares_adstrate_ancestry(self):
         """es-AR-x-litoral is ancestrally connected to Guaraní via adstrate."""
-        assert linguatag.ancestry_similarity("es-AR-x-litoral", "gn", temporal_decay=False) > 0.0
+        assert linguatag.ancestry_similarity("es-AR-x-litoral", "gn") > 0.0
 
     def test_andean_regions_closer_than_to_unrelated(self):
         """Two Andean stubs (shared es-419 + Quechua/Aymara) are closer to each
         other than a highland stub is to an unrelated language (Basque)."""
-        andean = linguatag.ancestry_similarity("es-PE-x-andino", "es-BO-x-andino", temporal_decay=False)
-        unrelated = linguatag.ancestry_similarity("es-PE-x-andino", "eu", temporal_decay=False)
+        andean = linguatag.ancestry_similarity("es-PE-x-andino", "es-BO-x-andino")
+        unrelated = linguatag.ancestry_similarity("es-PE-x-andino", "eu")
         assert andean > unrelated

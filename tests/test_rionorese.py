@@ -415,7 +415,7 @@ class TestAncestry:
     def test_rionor_related_to_es(self, rionor):
         """Rionorese is related to Spanish (Castilian adstrate, shared features)."""
         import linguatag
-        sim = linguatag.ancestry_similarity(rionor.code, "es-ES", temporal_decay=False)
+        sim = linguatag.ancestry_similarity(rionor.code, "es-ES")
         assert sim >= 0.0  # some ancestry through Leonese trunk
 
     def test_rionor_has_medieval_parent(self, rionor):
