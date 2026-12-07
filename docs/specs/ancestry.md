@@ -174,23 +174,20 @@ The ancestry chains of the Iberian Romance languages use these pre-Roman and con
 
 ## Ancestry similarity
 
-`linguatag.ancestry_similarity(a, b)` takes two language codes and returns a value from 0.0 to 1.0 that says how strongly the two ancestry graphs connect.
+`linguatag.ancestry_similarity(a, b)` takes two language codes and returns a value from 0.0 to 1.0 that says how closely the two languages are related.
 
-The function first traces every ancestor of each language through all the edges. The weight of a path is the product of the edge weights on it, and when several paths reach one ancestor, the strongest path counts. The trace stops after ten generations.
-
-For each ancestor that both languages reach, the function multiplies the two path weights, and the similarity is the largest of these products. When one language is itself an ancestor of the other, the result is the larger of its path weight and that shared-ancestor score. A language compared with itself returns 1.0, and the result is capped at 1.0.
+The function reads the parent tree of the `linguatag` catalog, not the `ancestors` weights of a spec. A language compared with itself returns 1.0. When one language is an ancestor of the other, the value falls with each parent step between them. When the two share an ancestor, the value depends on the depth at which the two lines part: two sister languages score higher than two languages of different branches. A direct contact link (a substrate, a superstrate, an adstrate or a lexifier) raises the value of a related pair a little. For a pair with no shared ancestor, the weight of the link is the whole value. Two languages with no shared ancestor and no contact link score 0.0.
 
 ```python
 import linguatag
 
-linguatag.ancestry_similarity("pt-PT", "pt-PT-x-porto", temporal_decay=False)   # 0.81
-linguatag.ancestry_similarity("es", "pt", temporal_decay=False)                 # 0.5304000000000001
-linguatag.ancestry_similarity("es", "ja", temporal_decay=False)                 # 0.01723269600000001
+sim = linguatag.ancestry_similarity
+sim("pt-PT", "pt-PT-x-porto") > sim("pt-PT", "es-ES")    # True
+sim("es", "pt") > sim("es", "ru")                        # True
+sim("es", "ja")                                          # 0.0
 ```
 
-The products shrink fast along a long chain, so distant relatives score low. Two languages whose graphs never meet score 0.0.
-
-With `temporal_decay=True`, which is the default, each edge weight also decays with the time gap between the ancestor and the descendant. The `temporal_decay` and `decay_halflife` parameters belong to `linguatag`. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations is the stable part. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
 
 ## Writing ancestry for a language
 
