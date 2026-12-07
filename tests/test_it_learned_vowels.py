@@ -154,3 +154,44 @@ def test_oria_printed(word, page, expected):
 @pytest.mark.parametrize("word,expected", ORIE_HIATUS)
 def test_orie_plural_partial(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected
+
+
+# word, DìPIn page, expected: the stress on the ⟨i⟩ of -ìa, -ìo, a close ⟨o⟩ before it
+STRESS_ON_I = [
+    ("rettoria", 804, "retːoˈria"), ("idrocoria", 559, "idrokoˈria"), ("prioria", 775, "prjoˈria"),
+    ("fragorio", 507, "fraɡoˈrio"), ("lavorio", 598, "lavoˈrio"), ("logorio", 612, "loɡoˈrio"),
+    ("mormorio", 673, "mormoˈrio"), ("rumorio", 822, "rumoˈrio"), ("sfolgorio", 859, "sfolɡoˈrio"),
+]
+
+# word, DìPIn page, expected: /ˈɔrja/
+ORIA_OPEN_MORE = [
+    ("istruttoria", 579, "istruˈtːɔrja"), ("traiettoria", 926, "trajeˈtːɔrja"),
+    ("sanatoria", 831, "sanaˈtɔrja"), ("moratoria", 671, "moraˈtɔrja"),
+]
+
+# word, DìPIn page, expected: bio- with the stress on the ⟨o⟩ is /biˈɔ-/ (p. 97)
+BIO_STRESSED = [("bioma", 316, "biˈɔma"), ("biossido", 316, "biˈɔsːido")]
+
+# word, DìPIn page, expected: -osi by the first reading without a field label
+OSI_FIRST = [
+    ("arteriosclerosi", 277, "arterjoskleˈrɔzi"), ("aterosclerosi", 282, "ateroskleˈrɔzi"),
+    ("cardiosclerosi", 363, "kardjoskleˈrɔzi"), ("cosi", 423, "ˈkɔzi"),
+]
+
+
+@pytest.mark.parametrize("word,page,expected", STRESS_ON_I + ORIA_OPEN_MORE + BIO_STRESSED + OSI_FIRST)
+def test_dipin_first_reading(word, page, expected):
+    assert G2P("it-IT").transcribe_word(word) == expected
+
+
+# status partial: no headword; the plural of rettoria, and bio- by the p. 97 entry /biˈɔ-/
+@pytest.mark.parametrize("word,expected", [
+    ("rettorie", "retːoˈrie"), ("biotico", "biˈɔtiko"), ("abiotico", "abiˈɔtiko"),
+])
+def test_partial_stress_rows(word, expected):
+    assert G2P("it-IT").transcribe_word(word) == expected
+
+
+def test_callosi_adjective_kept():
+    # DìPIn p. 350 prints (-ò-, chim.) /kalˈlɔzi/ first and the adjective /kalˈlozi/ second
+    assert G2P("it-IT").transcribe_word("callosi") == "kaˈlːozi"
