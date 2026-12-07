@@ -248,26 +248,32 @@ round(orthographic_distance(pt_br, ar), 4)             # 0.742
 
 These three axes read the language catalog of `linguatag`. Each function takes two language codes.
 
-`linguatag.ancestry_similarity(a, b, max_depth=10, temporal_decay=True, decay_halflife=2000.0)` returns a similarity from 0.0 to 1.0. It multiplies the edge weights along each path and keeps the best path to each ancestor. The result is the strongest connection through a shared ancestor. [ancestry.md](../specs/ancestry.md#ancestry-similarity) gives the full algorithm. With `temporal_decay=True`, an old ancestor counts for less. `temporal_decay=False` gives the plain product of the weights.
+`linguatag.ancestry_similarity(a, b)` returns a similarity from 0.0 to 1.0. It reads the parent tree of the catalog. The deeper in a family the lines of two languages part, the higher the value. [ancestry.md](../specs/ancestry.md#ancestry-similarity) gives the rule.
 
 ```python
 import linguatag
 
-round(linguatag.ancestry_similarity("es", "pt", temporal_decay=False), 4)   # 0.5304
-round(linguatag.ancestry_similarity("es", "pt"), 4)                         # 0.334
-round(linguatag.ancestry_similarity("es", "ja", temporal_decay=False), 4)   # 0.0172
+sim = linguatag.ancestry_similarity
+sim("pt-PT", "pt-PT")                                    # 1.0
+sim("pt-PT", "pt-PT-x-porto") > sim("pt-PT", "es-ES")    # True
+sim("pt-PT", "es-ES") > sim("pt-PT", "ru")               # True
+sim("es", "ja")                                          # 0.0
 ```
 
-The undecayed values fall in rough bands:
+For two languages of one family, the relations come in this order, from the highest value to the lowest:
 
-| Value | Relation |
+| Relation | Value |
 | :--- | :--- |
-| 1.0 | The same language |
-| about 0.7 to 0.9 | A dialect of the same language |
-| about 0.4 to 0.7 | The same branch, such as two Romance languages |
-| about 0.2 to 0.4 | The same family, in different branches |
-| about 0.05 to 0.2 | A remote link through a substrate or an adstrate only |
-| 0.0 | No traceable connection |
+| The same language | 1.0 |
+| A dialect and its standard, or a language and a near ancestor | the highest values below 1.0 |
+| Two languages of the same branch, such as two Romance languages | lower than a dialect and its standard |
+| Two languages of the same family, in different branches | lower again |
+
+The value of a language and its ancestor falls with each parent step between them. A far ancestor, many steps up the tree, can thus have a lower value than two sister languages.
+
+A pair with no shared ancestor takes the weight of its contact link, such as an adstrate, and 0.0 when it has no link. That weight is outside the order above: a strong contact link can give a higher value than a remote relation in one family.
+
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations in one family is the stable part.
 
 `linguatag.temporal_distance(a, b, reference_year=2025)` compares the attestation periods of the two languages. It returns 1 minus the Jaccard index of the two intervals. A living language runs to `reference_year`. The function returns `None` when either language has no attestation period.
 
@@ -313,12 +319,14 @@ full = w_phonological × phonological_distance.combined + w_ancestry × (1 - lin
 ```
 
 ```python
-from orthography2ipa.distance import full_distance
+from orthography2ipa.distance import full_distance, phonological_distance
 
-round(full_distance(orthography2ipa.get("es"), orthography2ipa.get("pt")), 4)   # 0.3964
+sound = phonological_distance(es, pt).combined
+ancestry = 1.0 - linguatag.ancestry_similarity(es.code, pt.code)
+full_distance(es, pt) == 0.6 * sound + 0.4 * ancestry   # True
 ```
 
-A lower value means a closer pair. The result does not include the orthography. The ancestry term comes from `linguatag.ancestry_similarity` with its default temporal decay, so it is lower than the undecayed value above: 0.334 against 0.5304 for `es` and `pt`. `weighted_full_distance` and the `"ancestry"` metric of `pairwise_distances` use the same term.
+A lower value means a closer pair. The result does not include the orthography. The ancestry term is `linguatag.ancestry_similarity` of the two codes. `weighted_full_distance` and the `"ancestry"` metric of `pairwise_distances` use the same term.
 
 ## `weighted_full_distance`
 
@@ -334,8 +342,8 @@ weighted_full_distance(spec_a, spec_b, *, w_inventory=0.25, w_grapheme=0.20,
 from orthography2ipa.distance import weighted_full_distance
 
 result = weighted_full_distance(es, pt)
-round(result.combined, 3)   # 0.398
-result.weights              # (0.25, 0.2, 0.15, 0.4, 0.0)
+result.ancestry == linguatag.ancestry_similarity(es.code, pt.code)   # True
+result.weights                                                       # (0.25, 0.2, 0.15, 0.4, 0.0)
 
 only_inventory = weighted_full_distance(es, pt, w_inventory=1.0, w_grapheme=0.0,
                                         w_allophone=0.0, w_ancestry=0.0)
