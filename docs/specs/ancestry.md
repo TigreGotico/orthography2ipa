@@ -187,7 +187,7 @@ sim("es", "pt") > sim("es", "ru")                        # True
 sim("es", "ja")                                          # 0.0
 ```
 
-The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations is the stable part. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations in one family is the stable part. A contact-only value is outside that order: it can be higher than the value of two remote relatives. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
 
 ## Writing ancestry for a language
 

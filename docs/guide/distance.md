@@ -260,18 +260,18 @@ sim("pt-PT", "es-ES") > sim("pt-PT", "ru")               # True
 sim("es", "ja")                                          # 0.0
 ```
 
-The relations come in this order, from the highest value to the lowest:
+For two languages of one family, the relations come in this order, from the highest value to the lowest:
 
 | Relation | Value |
 | :--- | :--- |
 | The same language | 1.0 |
-| A language and its ancestor, such as a dialect and its standard | the highest values below 1.0, lower with each parent step |
-| Two languages of the same branch, such as two Romance languages | lower |
+| A language and its ancestor, such as a dialect and its standard | below 1.0, lower with each parent step |
+| Two languages of the same branch, such as two Romance languages | lower than a dialect and its standard |
 | Two languages of the same family, in different branches | lower again |
-| A contact link only, such as an adstrate | the weight of the link |
-| No shared ancestor and no contact link | 0.0 |
 
-The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations is the stable part.
+A pair with no shared ancestor takes the weight of its contact link, such as an adstrate, and 0.0 when it has no link. That weight is outside the order above: a strong contact link can give a higher value than a remote relation in one family.
+
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations in one family is the stable part.
 
 `linguatag.temporal_distance(a, b, reference_year=2025)` compares the attestation periods of the two languages. It returns 1 minus the Jaccard index of the two intervals. A living language runs to `reference_year`. The function returns `None` when either language has no attestation period.
 
