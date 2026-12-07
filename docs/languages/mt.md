@@ -141,10 +141,12 @@ The spec declares no stress rule.
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 38 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 40 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
+| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
 | `AR_SUN_ARTICLE` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
 | `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |
 | `AR_SUN_GEMINATE_TA` | /al/ → [al], spelled ⟨ال⟩ | - | [Sciriha 2024](#src-sciriha2024), [Fabri 2001](#src-fabri2001) |

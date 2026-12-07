@@ -117,7 +117,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar | gold20_arabic | 20 | 0.0707‡ | - | - | - | - | - | - | [0.0569, 0.0857] | 0.0000 | research | llm-corrected |
 | ar | ipadict | 857160 | 0.3777 | - | - | 0.3382 | 0.3337 | 0.0054 | 0.0059 | [0.3775, 0.3779] | 0.0030 | research | machine-generated |
 | ar | wikipron | 14268 | 0.3129 | - | 0.1650† (short vowels (harakat)) | 0.2524 | 0.2506 | 0.0783 | 0.0819 | [0.3104, 0.3152] | 0.0461 | research | crowd-scraped |
-| ar | wikipron_ar_diacritized | 14240 | 0.1717 | - | - | 0.1701 | 0.1701 | 0.3085 | 0.3085 | [0.1691, 0.1741] | 0.3063 | research | crowd-scraped (not CI-reproducible) |
+| ar | wikipron_ar_diacritized | 14240 | 0.1710 | - | - | 0.1694 | 0.1694 | 0.3096 | 0.3096 | [0.1683, 0.1734] | 0.3070 | research | crowd-scraped (not CI-reproducible) |
 | ar-IQ-x-qeltu | arabic_tts | 20 | 0.0529‡ | - | - | - | - | - | - | [0.0410, 0.0671] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | gold20_arabic | 20 | 0.0498‡ | - | - | - | - | - | - | [0.0375, 0.0625] | 0.0500 | research | llm-corrected |
 | ar-IQ-x-qeltu | primary_sources | 12† | 0.3417‡ | - | - | 0.3417 | 0.3417 | 0.2500 | 0.2500 | n too small | 0.2500 | research | expert-human |
@@ -132,8 +132,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar-x-maghrebi | gold20_arabic | 20 | 0.1788‡ | - | - | - | - | - | - | [0.1531, 0.2059] | 0.0000 | research | llm-corrected |
 | ar-x-mashriqi | arabic_tts | 20 | 0.0568‡ | - | - | - | - | - | - | [0.0439, 0.0701] | 0.0500 | research | llm-corrected |
 | ar-x-mashriqi | gold20_arabic | 20 | 0.0550‡ | - | - | - | - | - | - | [0.0432, 0.0669] | 0.0500 | research | llm-corrected |
-| ar-x-peninsul | arabic_tts | 20 | 0.0387‡ | - | - | - | - | - | - | [0.0219, 0.0563] | 0.4000 | research | llm-corrected |
-| ar-x-peninsul | gold20_arabic | 20 | 0.0389‡ | - | - | - | - | - | - | [0.0222, 0.0559] | 0.4000 | research | llm-corrected |
+| ar-x-peninsul | arabic_tts | 20 | 0.0373‡ | - | - | - | - | - | - | [0.0209, 0.0545] | 0.4000 | research | llm-corrected |
+| ar-x-peninsul | gold20_arabic | 20 | 0.0375‡ | - | - | - | - | - | - | [0.0211, 0.0546] | 0.4000 | research | llm-corrected |
 | arb | arabic_tts | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0534, 0.0852] | 0.0000 | research | llm-corrected |
 | arb | gold20_arabic | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0530, 0.0841] | 0.0000 | research | llm-corrected |
 | arn | wold | 1269 | 0.0112 | - | - | 0.0112 | 0.0112 | 0.9511 | 0.9511 | [0.0082, 0.0144] | 0.9511 | research | lexicon-derived |

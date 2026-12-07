@@ -917,6 +917,17 @@
       "wikipedia_url": "https://en.wikipedia.org/wiki/Arabic_phonology"
     },
     {
+      "id": "wright1896_glides",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "7, 9",
+      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
+      "wikipedia_url": null
+    },
+    {
       "id": "davis1995",
       "author": "Davis, S.",
       "year": 1995,
@@ -1062,6 +1073,44 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "AR_GLIDE_YA_BEFORE_VOWEL",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "grapheme": [
+        "ِي"
+      ],
+      "followed_by": "vowel",
+      "followed_by_grapheme_not": [
+        "و",
+        "ي"
+      ],
+      "notes": "The ⟨ِي⟩ digraph reads as long /iː/ only when the yāʾ is quiescent. Before a slot that starts with a vowel the yāʾ is the onset of that vowel and stays a consonant after its kasra short vowel: أَتْشِيُوت /ʔatʃijuːt/, أَبْخَازِيَا /ʔabxaːzijaː/. Wright writes that و and ي are precisely our w and y (vol. I, §2, p. 7) and that the combinations ـِي and ـُو must always be pronounced ī and ū (§6, p. 9), which is the quiescent reading. The prevocalic consonant reading is inferred from the two statements together; Wright does not state it for words. A bare و or ي after the digraph is excluded, because the table reads it as its own long vowel, a hiatus: the Maghrebi first person plural ⟨ـِيو⟩ keeps /iːuː/.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §2, p. 7; §6, p. 9",
+      "citation_status": "partial"
+    },
+    {
+      "id": "AR_GLIDE_WAW_BEFORE_VOWEL",
+      "phonemes": [
+        "uː"
+      ],
+      "surface": "uw",
+      "grapheme": [
+        "ُو"
+      ],
+      "followed_by": "vowel",
+      "followed_by_grapheme_not": [
+        "و",
+        "ي"
+      ],
+      "notes": "The ⟨ُو⟩ digraph reads as long /uː/ only when the wāw is quiescent. Before a slot that starts with a vowel the wāw is the onset of that vowel and stays a consonant after its damma short vowel: أَحُوَل /ʔaħuwal/. Wright writes that و and ي are precisely our w and y (vol. I, §2, p. 7) and that the combinations ـِي and ـُو must always be pronounced ī and ū (§6, p. 9), which is the quiescent reading. The prevocalic consonant reading is inferred from the two statements together; Wright does not state it for words. A bare و or ي after the digraph is excluded, because the table reads it as its own long vowel, a hiatus: the Maghrebi first person plural ⟨ـِيو⟩ keeps /iːuː/.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §2, p. 7; §6, p. 9",
+      "citation_status": "partial"
+    },
     {
       "id": "AR_SUN_ARTICLE",
       "phonemes": [
