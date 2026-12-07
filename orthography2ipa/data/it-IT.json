@@ -804,6 +804,16 @@
         "citation_status": "cited"
       },
       {
+        "element": "arginino",
+        "stems": [
+          "succin"
+        ],
+        "source_id": "canepari2026",
+        "locator": "rule p. 90; no dictionary holds argininosuccinico",
+        "citation_status": "inferred",
+        "notes": "No dictionary holds the word. The reading is inferred from the rule of DiPIn p. 90 (-VsV-, composition with an affissoide)."
+      },
+      {
         "element": "astro",
         "stems": [
           "sond"
@@ -890,6 +900,16 @@
         "source_id": "canepari2026",
         "locator": "cosegretario p. 161; cosecante p. 161",
         "citation_status": "cited"
+      },
+      {
+        "element": "condro",
+        "stems": [
+          "sarc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "rule p. 90; condrosarcoma has no DiPIn headword",
+        "citation_status": "partial",
+        "notes": "The rule of DiPIn p. 90 (-VsV-, composition with an affissoide) is printed. The word is not: De Mauro «con | dro | sar | cò | ma» gives no sign for s and DiPIn has no headword."
       },
       {
         "element": "contro",
@@ -1121,6 +1141,17 @@
         "citation_status": "cited"
       },
       {
+        "element": "immuno",
+        "stems": [
+          "soppress",
+          "sier"
+        ],
+        "source_id": "canepari2026",
+        "locator": "rule p. 90; immunosoppressore and immunosiero have no DiPIn headword (p. 562)",
+        "citation_status": "partial",
+        "notes": "The rule of DiPIn p. 90 (-VsV-, composition with an affissoide) is printed. The words are not: De Mauro «im | mu | no | sop | pres | só | re» and «im | mu | no | siè | ro» give no sign for s and DiPIn has no headword."
+      },
+      {
         "element": "infra",
         "stems": [
           "sonor",
@@ -1174,6 +1205,26 @@
         ],
         "source_id": "canepari2026",
         "locator": "isosillabico p. 162",
+        "citation_status": "cited"
+      },
+      {
+        "element": "linfo",
+        "stems": [
+          "sarc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "linfosarcoma p. 608",
+        "citation_status": "cited"
+      },
+      {
+        "element": "lipo",
+        "stems": [
+          "sarc",
+          "solub",
+          "suz"
+        ],
+        "source_id": "canepari2026",
+        "locator": "liposarcoma p. 609 (↓-z-); liposolubile p. 609; liposuzione p. 609",
         "citation_status": "cited"
       },
       {
@@ -1231,6 +1282,16 @@
         "source_id": "canepari2026",
         "locator": "miniserie p. 162",
         "citation_status": "cited"
+      },
+      {
+        "element": "mio",
+        "stems": [
+          "sarc"
+        ],
+        "source_id": "canepari2026",
+        "locator": "rule p. 90; miosarcoma has no DiPIn headword (p. 660)",
+        "citation_status": "partial",
+        "notes": "The rule of DiPIn p. 90 (-VsV-, composition with an affissoide) is printed. The word is not: DiPIn p. 660 prints no miosarcoma."
       },
       {
         "element": "mono",
@@ -1572,7 +1633,7 @@
         "citation_status": "cited"
       }
     ],
-    "notes": "DiPIn §3.5.1 (p. 88) and §7.2.1 (p. 161): a /s/ between vowels is kept, and not voiced to /z/, where the second part of a compound or prefixed word starts with s and keeps its own meaning. Each row lists the second parts that DiPIn prints with /s/ after that first element (pp. 90, 161-162 and the entry pages in the locator). A row never lists a stem that DiPIn prints with /z/ first: bisello, bisogno (bi-), presentare, presenza (pre-), prosapia, prosopopea, proselito (pro-), risalto, risaltare in the sense «evidenziare», risolvere, riservato, risorgimento, risorsa (ri-), residente, resiliente, residuo, disegno (not felt as a compound, pp. 205, 455). Not added, with no printed form: immuno-, condro-, mio-, dermato-."
+    "notes": "DiPIn §3.5.1 (p. 88) and §7.2.1 (p. 161): a /s/ between vowels is kept, and not voiced to /z/, where the second part of a compound or prefixed word starts with s and keeps its own meaning. Each row lists the second parts that DiPIn prints with /s/ after that first element (pp. 90, 161-162 and the entry pages in the locator). A row never lists a stem that DiPIn prints with /z/ first: bisello, bisogno (bi-), presentare, presenza (pre-), prosapia, prosopopea, proselito (pro-), risalto, risaltare in the sense «evidenziare», risolvere, riservato, risorgimento, risorsa (ri-), residente, resiliente, residuo, disegno (not felt as a compound, pp. 205, 455), liposomi (lipo-, p. 609), filosofia, antroposofia (p. 161). Rows with status partial or inferred (immuno-, condro-, mio-, arginino-) rest on the rule of p. 90 alone; no dictionary prints the word. Not added: cardio- and mio- before scl, where s is before a consonant, and dermato-."
   },
   "timespan": {
     "start_year": 1300,

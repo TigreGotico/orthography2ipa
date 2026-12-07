@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a1...9.1.2a2)
+
+**Merged pull requests:**
+
+- docs\(specs\): citation status and locators from the source check of twelve specs [\#3172](https://github.com/TigreGotico/orthography2ipa/pull/3172) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.2a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.1a3...9.1.2a1)
@@ -359,10 +367,6 @@
 ## [7.147.3a2](https://github.com/TigreGotico/orthography2ipa/tree/7.147.3a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.147.3a1...7.147.3a2)
-
-**Merged pull requests:**
-
-- ci: loom parity check on IR and export changes [\#3034](https://github.com/TigreGotico/orthography2ipa/pull/3034) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.147.3a1](https://github.com/TigreGotico/orthography2ipa/tree/7.147.3a1) (2026-12-04)
 
