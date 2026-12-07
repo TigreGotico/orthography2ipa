@@ -9,7 +9,7 @@ see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-Extremaduran Spanish (Extremeño) is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-extremad` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
+Extremaduran Spanish (Extremeño) is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-extremad` spec is at the research tier. It cites 5 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Extremaduran Spanish (Extremeño). Spoken in Extremadura (Cáceres and Badajoz provinces). Transitional between Castilian and Andalusian. Strong Leonese substrate influence in northern Cáceres (Jerte Valley, Sierra de Gata).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1960 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 61 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1918 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 61 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/es-ES-x-extremad.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,11 +50,13 @@ No spec names `es-ES-x-extremad` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 3 works. 0 of them have a DOI or a URL. The spec file holds a note on what 1 of them support.
+The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
 
 1. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 2. <a id="src-hualde2005"></a>Hualde, J.I. (2005). *The Sounds of Spanish*. Cambridge University Press.
 3. <a id="src-zamora_vicente1960"></a>Zamora Vicente, A. (1960). *Dialectología española*. Gredos. Cited: Chapter on Extremaduran.
+4. <a id="src-navarro1918"></a>Navarro Tomás, Tomás (1918). *Manual de pronunciación española*. Centro de Estudios Históricos, Madrid. Cited: § 133 pp. 111-112. [archive.org](https://archive.org/details/manualdepronunci00navauoft)
+5. <a id="src-gonzalez_salgado2003"></a>González Salgado, José Antonio (2003). *La fonética de las hablas extremeñas*. Revista de Estudios Extremeños 59(2), pp. 589-619. Cited: p. 598.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -174,22 +176,22 @@ The spec applies 7 allophone rules after the letters are read. The change column
 |:--|:--|:--|:--|
 | `ES_TRILL_AFTER_CORONAL` | /ɾ/ → [r], after [n] [l] [s] | ⟨alrededor⟩ [alreðeˈðoɾ] | [Hualde 2005](#src-hualde2005), Navarro Tomás 1977, Quilis 1993 |
 | `ES_NASAL_LABIAL` | /n/ → [m], before [b] [β] [p] [m] | ⟨inmaculada⟩ [immakuˈlaða] | [Hualde 2005](#src-hualde2005), Navarro Tomás 1977, Quilis 1993 |
-| `ES_NASAL_VELAR` | /n/ → [ŋ], in the coda, before [k] [ɡ] [ɣ] [w] | - | Navarro Tomás 1918 |
-| `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
-| `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
-| `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
-| `EXTREMADURA_X_TO_H` | /x/ → [h] | ⟨coge⟩ [ˈkohe] | [Penny 2002](#src-penny2002), González Salgado 2003 |
+| `ES_NASAL_VELAR` | /n/ → [ŋ], in the coda, before [k] [ɡ] [ɣ] [w] | - | [Navarro 1918](#src-navarro1918) |
+| `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
+| `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | [Navarro 1918](#src-navarro1918) |
+| `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
+| `EXTREMADURA_X_TO_H` | /x/ → [h] | ⟨coge⟩ [ˈkohe] | [Penny 2002](#src-penny2002), [González 2003](#src-gonzalez_salgado2003) |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
-| `ES_EXT_SPIRANT_B` | `[^mnŋɲ̃]$` | `^([ˈˌ]?)b` | right [β] | - | Navarro Tomás 1918 |
-| `ES_EXT_SPIRANT_D` | `[^mnŋɲ̃lʎ]$` | `^([ˈˌ]?)d` | right [ð] | - | Navarro Tomás 1918 |
-| `ES_EXT_SPIRANT_G` | `[^mnŋɲ̃]$` | `^([ˈˌ]?)ɡ` | right [ɣ] | - | Navarro Tomás 1918 |
-| `ES_EXT_FINAL_N_LABIAL` | `[nŋ]$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
-| `ES_EXT_FINAL_N_CORONAL` | `[nŋ]$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
-| `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
+| `ES_EXT_SPIRANT_B` | `[^mnŋɲ̃]$` | `^([ˈˌ]?)b` | right [β] | - | [Navarro 1918](#src-navarro1918) |
+| `ES_EXT_SPIRANT_D` | `[^mnŋɲ̃lʎ]$` | `^([ˈˌ]?)d` | right [ð] | - | [Navarro 1918](#src-navarro1918) |
+| `ES_EXT_SPIRANT_G` | `[^mnŋɲ̃]$` | `^([ˈˌ]?)ɡ` | right [ɣ] | - | [Navarro 1918](#src-navarro1918) |
+| `ES_EXT_FINAL_N_LABIAL` | `[nŋ]$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | [Navarro 1918](#src-navarro1918), Lipski 2011, Lipski 1986 |
+| `ES_EXT_FINAL_N_CORONAL` | `[nŋ]$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | [Navarro 1918](#src-navarro1918), Lipski 2011, Lipski 1986 |
+| `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | [Navarro 1918](#src-navarro1918), Lipski 2011, Lipski 1986 |
 
 The spec switches off 1 inherited rules: `ES_S_VOICING`.
 <!-- atlas:rules end -->

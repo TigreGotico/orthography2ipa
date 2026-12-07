@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Saʿīdi (Upper Egyptian) Arabic, صعيدي, the Nile valley south of Cairo. INPUT CONTRACT: transcribes orthography+harakat, short vowels surface only when the input is vocalised. It hangs off arz-EG and differs from Cairene in the two consonants that most distinguish them.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1969 to 2002. [Sources](#sources) lists them. The spec file writes 2 of the 325 spellings of its letter table and takes the other 323 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1969 to 2002. [Sources](#sources) lists them. The spec file writes 2 of the 326 spellings of its letter table and takes the other 324 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
 
 The [spec file](../../orthography2ipa/data/aec-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -107,6 +107,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [il] |  |

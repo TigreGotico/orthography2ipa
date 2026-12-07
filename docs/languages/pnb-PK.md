@@ -171,59 +171,59 @@ The spec applies 54 allophone rules after the letters are read. The change colum
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `PA_DH_INITIAL_ɡ˩_0` | /ɡ˩ə/ → [k˩ə], word-initially | - | [Shackle 2003](#src-shackle2003), [Bhatia 1993](#src-bhatia1993), Kanwal & Ritchart 2015 |
-| `PA_DH_INITIAL_ɡ˩_1` | /ɡ˩/ → [k˩], word-initially | - | - |
-| `PA_DH_INITIAL_dʒ˩_0` | /dʒ˩ə/ → [tʃ˩ə], word-initially | - | - |
-| `PA_DH_INITIAL_dʒ˩_1` | /dʒ˩/ → [tʃ˩], word-initially | - | - |
-| `PA_DH_INITIAL_ɖ˩_0` | /ɖ˩ə/ → [ʈ˩ə], word-initially | - | - |
-| `PA_DH_INITIAL_ɖ˩_1` | /ɖ˩/ → [ʈ˩], word-initially | - | - |
-| `PA_DH_INITIAL_d̪˩_0` | /d̪˩ə/ → [t̪˩ə], word-initially | - | - |
-| `PA_DH_INITIAL_d̪˩_1` | /d̪˩/ → [t̪˩], word-initially | - | - |
-| `PA_DH_INITIAL_b˩_0` | /b˩ə/ → [p˩ə], word-initially | - | - |
-| `PA_DH_INITIAL_b˩_1` | /b˩/ → [p˩], word-initially | - | - |
+| `PA_DH_INITIAL_ɡ˩_1` | /ɡ˩/ → [k˩], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_dʒ˩_0` | /dʒ˩ə/ → [tʃ˩ə], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_dʒ˩_1` | /dʒ˩/ → [tʃ˩], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_ɖ˩_0` | /ɖ˩ə/ → [ʈ˩ə], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_ɖ˩_1` | /ɖ˩/ → [ʈ˩], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_d̪˩_0` | /d̪˩ə/ → [t̪˩ə], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_d̪˩_1` | /d̪˩/ → [t̪˩], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_b˩_0` | /b˩ə/ → [p˩ə], word-initially | - | Gill & Gleason 2013 |
+| `PA_DH_INITIAL_b˩_1` | /b˩/ → [p˩], word-initially | - | Gill & Gleason 2013 |
 | `PA_SCHWA_FINAL_b` | /bə/ → [b], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_b˩` | /b˩ə/ → [b˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_dʒ` | /dʒə/ → [dʒ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_dʒ˩` | /dʒ˩ə/ → [dʒ˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_d̪` | /d̪ə/ → [d̪], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_d̪˩` | /d̪˩ə/ → [d̪˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_f` | /fə/ → [f], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_j` | /jə/ → [j], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_k` | /kə/ → [k], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_kʰ` | /kʰə/ → [kʰ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_k˩` | /k˩ə/ → [k˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_l` | /lə/ → [l], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_m` | /mə/ → [m], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_n` | /nə/ → [n], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_p` | /pə/ → [p], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_pʰ` | /pʰə/ → [pʰ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_p˩` | /p˩ə/ → [p˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_q` | /qə/ → [q], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_s` | /sə/ → [s], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_tʃ` | /tʃə/ → [tʃ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_tʃʰ` | /tʃʰə/ → [tʃʰ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_tʃ˩` | /tʃ˩ə/ → [tʃ˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_t̪` | /t̪ə/ → [t̪], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_t̪˩` | /t̪˩ə/ → [t̪˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_x` | /xə/ → [x], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_z` | /zə/ → [z], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ŋ` | /ŋə/ → [ŋ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɖ` | /ɖə/ → [ɖ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɖ˩` | /ɖ˩ə/ → [ɖ˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɡ` | /ɡə/ → [ɡ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɡ˩` | /ɡ˩ə/ → [ɡ˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɣ` | /ɣə/ → [ɣ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɦ` | /ɦə/ → [ɦ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɭ` | /ɭə/ → [ɭ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɲ` | /ɲə/ → [ɲ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɳ` | /ɳə/ → [ɳ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɽ` | /ɽə/ → [ɽ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ɾ` | /ɾə/ → [ɾ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ʃ` | /ʃə/ → [ʃ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ʈ˩` | /ʈ˩ə/ → [ʈ˩], not word-initially, word-finally | - | - |
-| `PA_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], not word-initially, word-finally | - | - |
+| `PA_SCHWA_FINAL_b˩` | /b˩ə/ → [b˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_dʒ` | /dʒə/ → [dʒ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_dʒ˩` | /dʒ˩ə/ → [dʒ˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_d̪` | /d̪ə/ → [d̪], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_d̪˩` | /d̪˩ə/ → [d̪˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_f` | /fə/ → [f], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_j` | /jə/ → [j], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_k` | /kə/ → [k], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_kʰ` | /kʰə/ → [kʰ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_k˩` | /k˩ə/ → [k˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_l` | /lə/ → [l], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_m` | /mə/ → [m], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_n` | /nə/ → [n], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_p` | /pə/ → [p], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_pʰ` | /pʰə/ → [pʰ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_p˩` | /p˩ə/ → [p˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_q` | /qə/ → [q], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_s` | /sə/ → [s], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_tʃ` | /tʃə/ → [tʃ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_tʃʰ` | /tʃʰə/ → [tʃʰ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_tʃ˩` | /tʃ˩ə/ → [tʃ˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_t̪` | /t̪ə/ → [t̪], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_t̪˩` | /t̪˩ə/ → [t̪˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_x` | /xə/ → [x], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_z` | /zə/ → [z], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ŋ` | /ŋə/ → [ŋ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɖ` | /ɖə/ → [ɖ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɖ˩` | /ɖ˩ə/ → [ɖ˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɡ` | /ɡə/ → [ɡ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɡ˩` | /ɡ˩ə/ → [ɡ˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɣ` | /ɣə/ → [ɣ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɦ` | /ɦə/ → [ɦ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɭ` | /ɭə/ → [ɭ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɲ` | /ɲə/ → [ɲ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɳ` | /ɳə/ → [ɳ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɽ` | /ɽə/ → [ɽ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ɾ` | /ɾə/ → [ɾ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ʃ` | /ʃə/ → [ʃ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ʈ˩` | /ʈ˩ə/ → [ʈ˩], not word-initially, word-finally | - | Gill & Gleason 2013 |
+| `PA_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], not word-initially, word-finally | - | Gill & Gleason 2013 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Syrian Arabic, Damascene (شامي) urban koine, the most influential prestige form of Levantine. INPUT CONTRACT: fully-diacritized Arabic (short vowels surface only when written). ق qaf → /ʔ/ in the Damascus koine (rural/Bedouin /ɡ/ retained via the Levantine parent's variant list). ج jim → /ʒ/.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 17 of the 268 spellings of its letter table and takes the other 251 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 17 of the 269 spellings of its letter table and takes the other 252 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-SY.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -121,6 +121,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |

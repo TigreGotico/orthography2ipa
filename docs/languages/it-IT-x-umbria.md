@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Umbrian dialect (modern Romance, NOT the ancient Italic language). Central Italian of Umbria. Transitional between Tuscan and Southern varieties. Key features: (1) No gorgia. (2) Some assimilatory processes (ND→nn, MB→mm) shared with Roman.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 71 from [Italian](it-IT.md) `it-IT`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 74 from [Italian](it-IT.md) `it-IT`.
 
 The [spec file](../../orthography2ipa/data/it-IT-x-umbria.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -140,6 +140,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨oi⟩ | [oj] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨pp⟩ | [pː] |  |
+| ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [kw] |  |
 | ⟨r⟩ | [r] |  |
 | ⟨rr⟩ | [rː] |  |
@@ -164,19 +165,21 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [e] |  |
 | ⟨ì⟩ | [i] |  |
+| ⟨í⟩ | [i] |  |
 | ⟨ò⟩ | [ɔ] |  |
 | ⟨ó⟩ | [o] |  |
 | ⟨ù⟩ | [u] |  |
+| ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (81): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨cannizzaro⟩ [kanːiˈtːsaro], ⟨cotica⟩ [ˈkotika], ⟨cotico⟩ [ˈkotiko], ⟨diagnosi⟩ [diˈaɲɲosi], ⟨dialisi⟩ [diˈalisi], ⟨domenica⟩ [doˈmenika], ⟨domenico⟩ [doˈmeniko], ⟨ecografia⟩ [ekoɡraˈfia], ⟨emorragia⟩ [emorraˈdʒia], ⟨fabbrica⟩ [ˈfabːrika], ⟨fabbriche⟩ [ˈfabːrike], ⟨farmacia⟩ [farmaˈtʃia], ⟨fatica⟩ [faˈtika], ⟨fatiche⟩ [faˈtike], ⟨fegato⟩ [ˈfeɡato], and 51 more in the spec file.
+Whole-word exceptions (166): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨analisi⟩ [aˈnalisi], ⟨anestesia⟩ [anesteˈsia], ⟨anglicano⟩ [anɡliˈkano], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨aristocrazia⟩ [aristokratˈtsia], ⟨aristocrazie⟩ [aristokratˈtsie], ⟨armonia⟩ [armoˈnia], ⟨armonie⟩ [armoˈnie], ⟨batteria⟩ [batːeˈria], ⟨batterie⟩ [batːeˈrie], ⟨bugia⟩ [buˈdʒia], ⟨bugie⟩ [buˈdʒie], ⟨bulimia⟩ [buliˈmia], and 136 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 33 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 35 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -213,6 +216,8 @@ The spec applies 33 allophone rules after the letters are read. The change colum
 | `IT_O_KEEP_FINAL_C` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
 | `IT_E_OPEN_ANTEPENULT` | /e ɛ/ → [ɛ], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
 | `IT_O_OPEN_ANTEPENULT` | /o ɔ/ → [ɔ], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
+| `IT_OI_OPEN_OIDE` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroide⟩ [tiˈrɔjde] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
+| `IT_OI_OPEN_OIDI` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroidi⟩ [tiˈrɔjdi] | - |
 
 The spec switches off 1 inherited rules: `IT_JE_OPEN_WORD`.
 <!-- atlas:rules end -->

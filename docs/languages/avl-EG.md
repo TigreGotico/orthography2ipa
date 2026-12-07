@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Eastern Egyptian Bedawi Arabic, the Bedouin dialects of Sinai and the eastern desert. INPUT CONTRACT: transcribes orthography+harakat. It hangs off arz-EG and differs from Cairene in three places, one of them structural.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 325 spellings of its letter table and takes the other 319 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 326 spellings of its letter table and takes the other 320 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
 
 The [spec file](../../orthography2ipa/data/avl-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -107,6 +107,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [il] |  |

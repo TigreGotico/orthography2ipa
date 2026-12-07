@@ -75,6 +75,7 @@ def _row(dataset, provenance, n, per, lang="pt-PT"):
     ("expert-human", 499, 0.01, False),
     ("lexicon-derived", 5000, 0.2501, False),
     ("crowd-scraped", 5000, 0.01, False),
+    ("lexicon-unverified", 5000, 0.01, False),
     ("machine-generated", 5000, 0.01, False),
     ("epitran-derived", 5000, 0.01, False),
     ("espeak-derived", 5000, 0.01, False),
@@ -133,3 +134,14 @@ def test_board_quality_tier_equals_spec_quality(board):
         if r["quality_tier"] != want:
             stale.append((r["lang"], r["dataset"], r["quality_tier"], want))
     assert stale == []
+
+
+def test_lexicon_unverified_gates_but_never_certifies():
+    from benchmark import RELIABILITY_TIERS, can_gate_promotion
+
+    tier = "lexicon-unverified"
+    assert can_gate_promotion(tier) is True
+    assert tier not in CERTIFYING_TIERS
+    at = RELIABILITY_TIERS.index(tier)
+    assert RELIABILITY_TIERS[at - 1] == "crowd-scraped"
+    assert RELIABILITY_TIERS[at + 1] == "machine-generated"

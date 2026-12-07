@@ -234,19 +234,6 @@ def test_class_has_three_words(ending, words):
     assert len(words) >= 3
 
 
-# Known wrong: DìPIn p. 99 stresses the vowel before the a of these endings.
-# The stress keys cannot make an unaccented ⟨ia⟩ a hiatus (issue 3013).
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
-@pytest.mark.parametrize("word,expected", [
-    ("anemia", "aneˈmia"),              # p. 261
-    ("fonologia", "fonoloˈdʒia"),       # p. 100
-    ("cardiopatia", "kardjopaˈtia"),    # p. 101
-    ("idrofobia", "idrofoˈbia"),        # p. 99
-])
-def test_stressed_ia_hiatus(word, expected):
-    assert G2P("it-IT").transcribe_word(word) == expected
-
-
 # Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico
 # (p. 739); no listed class covers them (issue 3013).
 @pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")

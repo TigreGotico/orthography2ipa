@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Yemeni Arabic, Ṣanʿānī (North Yemeni highland) as reference variety, per Watson (2002). ق qaf → /ɡ/ (voiced velar stop): Watson p.11 and §2.2 p.20, *q is not realized in any lexeme, even Standard/religious words: al-gurʔān 'the Qur'an'. ج jim → /dʒ/ (voiced palatoalveolar affricate): Watson p.11, §2.2 p.20.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 2001 to 2004. [Sources](#sources) lists them. The spec file writes 42 of the 248 spellings of its letter table and takes the other 206 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 2001 to 2004. [Sources](#sources) lists them. The spec file writes 42 of the 249 spellings of its letter table and takes the other 207 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/ayn-YE.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -120,6 +120,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |

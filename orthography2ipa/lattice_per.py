@@ -154,7 +154,7 @@ def lattice_per(hyp_ipa: str, ref_text: str, lang: str, *,
     hyp = _segments(hyp_ipa)
     sub_cost = _sub_cost_featural if weighted else _sub_cost_unit
 
-    # Reading 2: the final engine output (sandhi, sentence rescorers).
+    # Reading 2: the final engine output, sandhi included.
     f = [float(j) for j in range(len(hyp) + 1)]
     for seg in top_segments:
         f = _advance(f, seg, hyp, sub_cost)
