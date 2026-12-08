@@ -144,8 +144,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82278 | 0.0336 | yes |
 | `clips_it` ([TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa)) | `it-IT` | gold | lexicon-unverified | CC BY-SA 4.0 | 349110 | 0.0257 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2285 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0941 | no |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2284 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0940 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -258,7 +258,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩.
 
-Whole-word exceptions (261): ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨amniotico⟩ [amˈnjɔtiko], ⟨analisi⟩ [aˈnalizi], ⟨anestesia⟩ [anesteˈzia], ⟨anglicano⟩ [anɡliˈkano], ⟨antibiotica⟩ [antiˈbjɔtika], ⟨antibiotiche⟩ [antiˈbjɔtike], ⟨antibiotici⟩ [antiˈbjɔtitʃi], ⟨antibiotico⟩ [antiˈbjɔtiko], ⟨antica⟩ [anˈtika], ⟨antiche⟩ [anˈtike], ⟨antico⟩ [anˈtiko], ⟨antidiuretico⟩ [antidiuˈrɛtiko], ⟨aristocrazia⟩ [aristokratˈtsia], and 231 more in the spec file.
+Whole-word exceptions (336): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], ⟨amniotico⟩ [amˈnjɔtiko], ⟨analisi⟩ [aˈnalizi], and 306 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -281,7 +281,7 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_Z_VOICED_IZZO` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩ ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_Z_VOICED_ZOO` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, before ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
-| `IT_BIO_HIATUS` | /jo/ → [io], spelled ⟨io⟩, after ⟨b⟩, before ⟨l⟩ ⟨g⟩ ⟨c⟩ ⟨ch⟩ ⟨f⟩ ⟨m⟩ ⟨s⟩ ⟨t⟩ and 6 more, with more context in the spec | ⟨bio-⟩ [ˌbio-, ↓ˌbjo-, biˈɔ-] | [Canepari 2026](#src-canepari2026) |
+| `IT_BIO_HIATUS` | /jo/ → [io], unstressed, spelled ⟨io⟩, after ⟨b⟩, before ⟨l⟩ ⟨g⟩ ⟨c⟩ ⟨ch⟩ ⟨f⟩ ⟨m⟩ ⟨s⟩ ⟨t⟩ and 6 more, with more context in the spec | ⟨bio-⟩ [ˌbio-, ↓ˌbjo-, biˈɔ-] | [Canepari 2026](#src-canepari2026) |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
@@ -309,7 +309,7 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | [Malagoli 1912](#src-malagoli1912) |
-| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 106 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 108 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 <!-- atlas:rules end -->
 
