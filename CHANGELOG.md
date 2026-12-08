@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.5a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.5a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.5a1...9.1.5a2)
+
+**Merged pull requests:**
+
+- docs: evaluation charts as one white PNG each, from the result files [\#3190](https://github.com/TigreGotico/orthography2ipa/pull/3190) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.5a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.5a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.4a1...9.1.5a1)
