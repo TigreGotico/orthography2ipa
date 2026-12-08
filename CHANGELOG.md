@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.7a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.7a1) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.6a1...9.1.7a1)
+
+**Merged pull requests:**
+
+- fix\(it\): learned endings -eo, -eina, -osi, -orio; bio- and zoo-; proparoxytones in -ide and -colo; gli- in learned words [\#3187](https://github.com/TigreGotico/orthography2ipa/pull/3187) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.6a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.6a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.5a2...9.1.6a1)
@@ -368,10 +376,6 @@
 ## [7.148.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.148.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.0a1...7.148.0a2)
-
-**Merged pull requests:**
-
-- docs\(ir\): state the interpreter behaviour that the IR page leaves open [\#3054](https://github.com/TigreGotico/orthography2ipa/pull/3054) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.148.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.148.0a1) (2026-12-05)
 
