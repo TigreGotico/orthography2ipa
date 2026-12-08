@@ -64,8 +64,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | afb | arabic_tts | 20 | 0.0638‡ | - | - | - | - | - | - | [0.0404, 0.0909] | 0.3000 | research | llm-corrected |
 | afb | gold20_arabic | 20 | 0.0527‡ | - | - | - | - | - | - | [0.0312, 0.0759] | 0.3000 | research | llm-corrected |
 | afb | wikipron | 614 | 0.3780 | - | - | 0.3331 | 0.3195 | 0.0879 | 0.0928 | [0.3632, 0.3931] | 0.0521 | research | crowd-scraped |
-| afb-AE | arabic_tts | 20 | 0.0701‡ | - | - | - | - | - | - | [0.0525, 0.0883] | 0.1000 | research | llm-corrected |
-| afb-AE | gold20_arabic | 20 | 0.0701‡ | - | - | - | - | - | - | [0.0528, 0.0876] | 0.1000 | research | llm-corrected |
+| afb-AE | arabic_tts | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0515, 0.0877] | 0.1000 | research | llm-corrected |
+| afb-AE | gold20_arabic | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0515, 0.0867] | 0.1000 | research | llm-corrected |
 | afb-BH | arabic_tts | 20 | 0.1122‡ | - | - | - | - | - | - | [0.0782, 0.1453] | 0.1500 | research | llm-corrected |
 | afb-BH | gold20_arabic | 20 | 0.1050‡ | - | - | - | - | - | - | [0.0699, 0.1376] | 0.1500 | research | llm-corrected |
 | afb-KW | arabic_tts | 20 | 0.0860‡ | - | - | - | - | - | - | [0.0640, 0.1083] | 0.1000 | research | llm-corrected |

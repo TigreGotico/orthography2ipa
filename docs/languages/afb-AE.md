@@ -64,8 +64,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `arabic_tts` | `afb-AE` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0701 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb-AE` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0701 | no |
+| `arabic_tts` | `afb-AE` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0688 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb-AE` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0688 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -430,7 +430,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال` | right [i] | - | Qafisheh 1970, Feghali 2008 |
+| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال(?![لً-ْٰ]+ه[ً-ْٰ]*(?:م[ً-ْ]*)?$)` | right [i] | - | Qafisheh 1970, Feghali 2008 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

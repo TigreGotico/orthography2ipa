@@ -448,7 +448,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال` | right [i] | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال(?![لً-ْٰ]+ه[ً-ْٰ]*(?:م[ً-ْ]*)?$)` | right [i] | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
