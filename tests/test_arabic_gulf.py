@@ -229,7 +229,8 @@ def test_gulf_article_vowel_is_written_where_the_spelling_writes_one():
 
 def test_gulf_article_vowel_elides_after_a_vowel_final_word():
     """فِي الْمَدِينَة → [fiː lmaˈdiːna]: the article vowel drops after a
-    vowel-final word (Qafisheh 1970 pp. 22-23: fii l-madrasa). The /a/ seat of
+    vowel-final word when the stress mark is not on the article syllable (#3202)
+    (Qafisheh 1970 pp. 22-23: haaδi l-mudiira). The /a/ seat of
     afb takes the inherited arb rule; the Kuwaiti /i/ seat takes
     AR_GULF_WASL_IL_ARTICLE (Yassin 1975 p. 31: filbeet)."""
     assert "AR_HAMZAT_WASL_ARTICLE" in {r.id for r in get("ar-x-gulf").sandhi_rules}

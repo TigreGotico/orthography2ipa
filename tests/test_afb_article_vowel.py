@@ -3,8 +3,8 @@
 Qafisheh 1970, Basic Gulf Arabic (Abu Dhabi), p. 7 gives 'al-ḥamd, 'al-ḥaal and
 'as-salaam for a noun alone and «If the article prefix is preceded by a consonant,
 the 'a changes into i» (keef il-ḥaal, ʿaleek is-salaam). pp. 22-23: after a vowel,
-'al- «is reduced to l- or an assimilated consonant only» (fii l-madrasa,
-haaδi l-mudiira). Yassin 1975 §1.4.6.2 p. 31 gives the Kuwaiti article as ʔil
+'al- «is reduced to l- or an assimilated consonant only» (haaδi l-mudiira).
+The vowel drops only when the stress mark is not on the article syllable (#3202). Yassin 1975 §1.4.6.2 p. 31 gives the Kuwaiti article as ʔil
 (ʔilcibiir, ʔilmuṭar), its i elided after a vowel-final word (filbeet).
 """
 import pytest
@@ -66,7 +66,7 @@ def test_kuwaiti_article_alone_reads_il(word, ipa):
     ("عليك السلام", "ˈʕliːk issˈlaːm"),   # Qafisheh p. 7 ʿaleek is-salaam
     ("كيف الحال", "ˈtʃiːf ˈilħal"),       # Qafisheh p. 7 keef il-ḥaal
     ("من البيت", "ˈmn ilˈbiːt"),
-    ("في المدينة", "ˈfiː lmˈdiːna"),      # Qafisheh p. 22 fii l-madrasa; Yassin p. 31 filbeet
+    ("في المدينة", "ˈfiː lmˈdiːna"),      # Yassin p. 31 filbeet
     ("هذي المديرة", "ˈhðiː lmˈdiːra"),    # Qafisheh p. 23 haaδi l-mudiira
 ])
 def test_article_in_a_phrase(lect, phrase, ipa):
@@ -88,3 +88,34 @@ def test_alif_lam_inside_a_word_is_not_the_article(lect, word, ipa):
 ])
 def test_other_lects_unchanged(lect, word, ipa):
     assert o2i.transcribe(word, lect) == ipa
+
+
+@pytest.mark.parametrize("lect", ("afb", "afb-AE", "afb-KW"))
+@pytest.mark.parametrize("phrase, ipa", [
+    ("كيف الله", "ˈtʃiːf alˈlaːh"),
+    ("من الله", "ˈmn alˈlaːh"),
+    ("بسم الله", "ˈbsm alˈlaːh"),
+    ("من اللهم", "ˈmn alˈlaːhm"),
+    ("من اللَّه", "ˈmn ˈallah"),
+    ("من اللّٰه", "ˈmn alˈlaːh"),
+])
+def test_name_of_god_is_not_read_as_the_article(lect, phrase, ipa):
+    assert o2i.transcribe(phrase, lect) == ipa
+
+
+@pytest.mark.parametrize("lect", ("afb", "afb-AE", "afb-KW"))
+def test_article_word_spelled_like_the_name_takes_i(lect):
+    assert o2i.transcribe("من اللهجة", lect) == "ˈmn ilˈlaːhdʒa"
+
+
+@pytest.mark.xfail(strict=True, reason="#3202: AR_HAMZAT_WASL_ARTICLE and AR_GULF_WASL_IL_ARTICLE "
+                   "do not match when the stress mark is on the article syllable")
+@pytest.mark.parametrize("lect, phrase, ipa", [
+    ("afb", "في البحر", "ˈfiː lbħr"),
+    ("afb", "في الشمس", "ˈfiː ʃʃms"),
+    ("afb", "هذي الشمس", "ˈhðiː ʃʃms"),
+    ("afb", "في الحال", "ˈfiː lħal"),
+    ("afb-KW", "في البحر", "ˈfiː lbħr"),
+])
+def test_article_vowel_drops_with_the_stress_mark_on_it(lect, phrase, ipa):
+    assert o2i.transcribe(phrase, lect).replace("ˈ", "") == ipa.replace("ˈ", "")

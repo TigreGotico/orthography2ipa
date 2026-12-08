@@ -187,7 +187,7 @@
       "transform": null,
       "right_transform": "",
       "obligatory": true,
-      "notes": "The i of the article il elides after a word that ends in a vowel: فِي البيت → fiː lbeːt. The i is deleted only before the article's l, so i-initial words such as ism stay. Yassin 1975 §1.4.6.2 p. 31: the i element of the definite article ʔil is elided «when preceded by words ending in a vowel», fii+ʔil+beet > filbeet, ha+ʔil+beet > halbeet.",
+      "notes": "The i of the article il elides after a word that ends in a vowel: فِي البيت → fiː lbeːt. The i is deleted only before the article's l, so i-initial words such as ism stay. The rule does not act when the stress mark is on the article syllable (في البحر keeps ˈilbħr): issue #3202. Yassin 1975 §1.4.6.2 p. 31: the i element of the definite article ʔil is elided «when preceded by words ending in a vowel», fii+ʔil+beet > filbeet, ha+ʔil+beet > halbeet.",
       "source_id": "yassin1975",
       "locator": "§1.4.6.2, p. 31",
       "citation_status": "cited"
