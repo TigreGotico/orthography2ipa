@@ -78,7 +78,7 @@ Fluminense is the Portuguese of the state of Rio de Janeiro outside the capital.
 | `FLU_CODA_R_GLOTTAL` | a coda /R/ before a consonant gives [h] | `porta` [ˈpohtɐ] |
 | `FLU_CODA_R_FINAL` | a word-final /R/ gives [h] | `mar` [ˈmah] |
 
-The strong onset ⟨r⟩ is [x] (`rato` [ˈxatu]). One R-forte class covers the start of a word (rio), ⟨rr⟩ (carro) and the onset after a consonant (Israel) (Cristófaro Silva 2025: 240), so ⟨rr⟩ and the rule `BR_STRONG_R_AFTER_CODA` give the same [x] (`carro` [ˈkaxu], `honra` [ˈõxɐ]). A coda /s/ takes the voicing of the next sound (Barbosa & Albano 2004: 229), so it is [z] before a voiced consonant and stays [s] before this voiceless rhotic (`mesmo` [ˈmezmu], `desrespeito` [desxesˈpejtu]). The coda sibilant keeps the base values (`festa` [ˈfestɐ], `paz` [ˈpas]). Like `pt-BR-x-rj`, the spec writes every word-final /R/ as [h] (`falar` [faˈlah]) and switches off the three base rules on the final tap.
+The strong onset ⟨r⟩ is [x] (`rato` [ˈxatu]). One R-forte class covers the start of a word (rio), ⟨rr⟩ (carro) and the onset after a consonant (Israel) (Cristófaro Silva 2025: 240), so ⟨rr⟩ and the rule `BR_STRONG_R_AFTER_CODA` give the same [x] (`carro` [ˈkaxu], `honra` [ˈõxɐ]). A coda /s/ takes the voicing of the next sound (Barbosa & Albano 2004: 229), so it is [z] before a voiced consonant and stays [s] before this voiceless rhotic (`mesmo` [ˈmezmu], `desrespeito` [desxesˈpejtu]). The coda sibilant keeps the base values (`festa` [ˈfestɐ], `paz` [ˈpas]). Like `pt-BR-x-rj`, the spec writes every word-final /R/ as [h] (`falar` [faˈlah]).
 
 ## Paulistano (pt-BR-x-sp)
 
