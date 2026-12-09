@@ -4,13 +4,13 @@
  "records": {
   "ir": 154,
   "donor": 1,
-  "case": 6371,
+  "case": 6366,
   "syllables": 67,
   "syllable_text": 21
  },
  "ir_bytes": {
   "pt-PT": 202118,
-  "pt-BR": 226880,
+  "pt-BR": 169143,
   "es-CO": 108737,
   "fr-FR": 180316,
   "it-IT": 244650
