@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.8a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.8a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.7a2...9.1.8a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): an infinitive keeps its final tap [\#3209](https://github.com/TigreGotico/orthography2ipa/pull/3209) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.7a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.7a2) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.7a1...9.1.7a2)
@@ -322,10 +330,6 @@
 ## [7.148.1a9](https://github.com/TigreGotico/orthography2ipa/tree/7.148.1a9) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.1a8...7.148.1a9)
-
-**Merged pull requests:**
-
-- docs\(fr\): record the citation status of 27 rules from the saved sources [\#3060](https://github.com/TigreGotico/orthography2ipa/pull/3060) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.148.1a8](https://github.com/TigreGotico/orthography2ipa/tree/7.148.1a8) (2026-12-05)
 
