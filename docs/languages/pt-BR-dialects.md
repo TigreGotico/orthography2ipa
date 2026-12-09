@@ -67,7 +67,7 @@ The positional map gives the strong onset ⟨r⟩ as [χ], with [x] and [h] as f
 
 Known gaps:
 
-- The spec writes a word-final /R/ as the aspirate [h] in every word (`falar` [faˈlah]). The source finds deletion in most verbs. The spec switches off the base rules `BR_FINAL_R_NONVERB`, `BR_INFINITIVE_R_DROP` and `BR_INFINITIVE_R_DROP_POR`, because they stand before `RJ_CODA_R_FINAL` and would decide every final /R/.
+- The spec writes a word-final /R/ as the aspirate [h] in every word (`falar` [faˈlah]). The source finds deletion in most verbs.
 
 ## Fluminense (pt-BR-x-fluminen)
 
