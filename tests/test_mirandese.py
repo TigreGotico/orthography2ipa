@@ -129,6 +129,15 @@ def test_sendim_monophthongisation():
     assert g.transcribe("puorta") == "ˈpuɾtɐ"
 
 
+def test_sendim_ser_third_person_is_i():
+    # Convenção p. 18, fn 13: "em Sendim existe [i] em lugar de [je]";
+    # mirandese_g2p Sendinês rows: ye "(ˈj)i", yê "ˈji".
+    g = _t("mwl-x-sendim")
+    assert g.transcribe("ye") == "ˈi"
+    assert g.transcribe("yê") == "ˈi"
+    assert _t("mwl").transcribe("ye") == "ˈje"
+
+
 def test_sendim_depalatalisation():
     g = _t("mwl-x-sendim")
     # ⟨lh⟩ -> /l/ and no initial-l palatalisation (isolate the lateral: use

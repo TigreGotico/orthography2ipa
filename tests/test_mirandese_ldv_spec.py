@@ -64,10 +64,12 @@ def dialect(request):
 
 def test_ye_keeps_its_nucleus(dialect):
     # ⟨y⟩ [j] (Convenção, alphabet table: "Y, y [j] yê, you, yá") + ⟨ê⟩ [e], one syllable
-    assert ipa(dialect, "yê") == "ˈje"
     # the Convenção: "O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente
-    # do indicativo do verbo ser"; texts also write the word with no accent mark
-    assert ipa(dialect, "ye") == "ˈje"
+    # do indicativo do verbo ser"; texts also write the word with no accent mark.
+    # Sendinês: footnote 13, "em Sendim existe [i] em lugar de [je]".
+    want = "ˈi" if dialect == "mwl-x-sendim" else "ˈje"
+    assert ipa(dialect, "yê") == want
+    assert ipa(dialect, "ye") == want
 
 
 def test_yerba_keeps_its_nucleus(dialect):

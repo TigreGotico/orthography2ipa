@@ -179,7 +179,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (12): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (13): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
 Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-on⟩ [ɐ̃w̃].
 <!-- atlas:spelling end -->
