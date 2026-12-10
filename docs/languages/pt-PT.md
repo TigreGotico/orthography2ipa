@@ -253,7 +253,7 @@ The stem-stressed forms of a first-conjugation verb keep the open default: `toma
 
 ### In hiatus
 
-A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close: `pessoa` [pɨˈsoɐ], `boas` [ˈboɐʃ], `voo` [ˈvou], `perdoe` [pɨɾˈdoɨ]. Cunha and Cintra give the close vowel for the words in ⟨-oo⟩ (p. 85) and for the verbs in -oar (p. 431), and the 79 Infopédia headwords in ⟨-oa⟩ and ⟨-oo⟩ have it. The rules need the end of the word after the second vowel, or a final ⟨s⟩ or ⟨m⟩, so a loanword such as `snowboard` is outside them.
+A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close: `pessoa` [pɨˈsoɐ], `boas` [ˈboɐʃ], `voo` [ˈvou], `perdoe` [pɨɾˈdoɨ]. Cunha and Cintra give the close vowel for the words in ⟨-oo⟩ (p. 85) and for the verbs in -oar (p. 431), and 79 of the 80 Infopédia headwords in ⟨-oa⟩ and ⟨-oo⟩ have it. The one with the open vowel is the rare word `eoo`. The rules need the end of the word after the second vowel, or a final ⟨s⟩ or ⟨m⟩, so a loanword such as `snowboard` is outside them.
 
 ### Regular plurals
 
