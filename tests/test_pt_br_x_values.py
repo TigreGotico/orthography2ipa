@@ -99,6 +99,16 @@ def test_final_x_is_ks(g2p, word, expected):
     assert g2p.transcribe_word(word) == expected
 
 
+def test_the_final_x_of_coccix_is_the_coda_sibilant(g2p):
+    """No WikiPron reading of cóccix ends in [siks]; four of five end in [sis] or [siʃ]."""
+    assert g2p.transcribe_word("cóccix") == "ˈkɔkisis"
+    assert G2P("pt-BR-x-rj").transcribe_word("cóccix") == "ˈkɔkisiʃ"
+
+
+def test_the_lone_letter_x_keeps_its_reading(g2p):
+    assert g2p.transcribe_word("x") == "ˈʃ"
+
+
 @pytest.mark.parametrize("word,expected", [
     ("próximo", "ˈpɾɔsimu"),
     ("aproximar", "apɾosiˈmaɾ"),

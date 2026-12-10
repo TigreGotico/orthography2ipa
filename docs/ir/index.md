@@ -82,7 +82,7 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 | Syllable records (`syllables` and `syllable_text`) | 88 |
 | `interpreter.lua`, in bytes | 149,901 |
 | IR of pt-PT, in bytes | 202,118 |
-| IR of pt-BR, in bytes | 169,760 |
+| IR of pt-BR, in bytes | 175,404 |
 | IR of es-CO, in bytes | 108,737 |
 | IR of fr-FR, in bytes | 180,316 |
 | IR of it-IT, in bytes | 244,650 |
