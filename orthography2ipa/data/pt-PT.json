@@ -2959,7 +2959,7 @@
         "xox",
         "intoxic"
       ],
-      "notes": "⟨x⟩ between ⟨o⟩ and ⟨i e o⟩ is [ks]: oxigénio [ɔksiˈʒɛniu], tóxico, intoxicar, ortodoxo, paradoxo, boxe. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio). Count, Infopédia words with one ⟨x⟩: 192 of the 236 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (coxo, roxo, afoxé and rarer words); outside it and outside the [s] stems of PT_X_S, 157 of 158 have [ks]. Before ⟨a u⟩ the dictionary has [ʃ] more often (coxa, roxa, moxama), so the rule leaves that context to the default.",
+      "notes": "⟨x⟩ between ⟨o⟩ and ⟨i e o⟩ is [ks]: oxigénio [ɔksiˈʒɛniu], tóxico, ortodoxo, paradoxo, boxe. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio). Count, Infopédia words with one ⟨x⟩: 192 of the 236 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (coxo, roxo, afoxé and rarer words) and the stem intoxic, because Infopédia prints [ʃ] first and [ks] second for intoxicar; outside it and outside the [s] stems of PT_X_S, 157 of 158 have [ks]. Before ⟨a u⟩ the dictionary has [ʃ] more often (coxa, roxa, moxama), so the rule leaves that context to the default.",
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial"
@@ -3192,7 +3192,7 @@
         "hipoxant",
         "boxea"
       ],
-      "notes": "An unstressed ⟨o⟩ before an ⟨x⟩ read [ks] or [s] is open [ɔ] and does not reduce to [u]: oxigénio [ɔksiˈʒɛniu], intoxicar [ĩtɔksiˈkaɾ], toxina, aproximar [ɐpɾɔsiˈmaɾ]. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio) and ɐ.pɾɔ.si.mˈaɾ (aproximar). Count: of the 107 Infopédia words with an unstressed ⟨o⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 105 have [ɔ]. The rule uses the spelling for the same reason as PT_OPEN_E_BEFORE_X_KS; its exclusion list holds the stems whose ⟨x⟩ is [ʃ] and the stems that reduce (boxear).",
+      "notes": "An unstressed ⟨o⟩ before an ⟨x⟩ read [ks] or [s] is open [ɔ] and does not reduce to [u]: oxigénio [ɔksiˈʒɛniu], toxina, aproximar [ɐpɾɔsiˈmaɾ]. intoxicar [ĩtɔʃiˈkaɾ] keeps [ʃ] and has the open vowel also (Infopédia ĩtɔʃiˈkar). Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio) and ɐ.pɾɔ.si.mˈaɾ (aproximar). Count: of the 107 Infopédia words with an unstressed ⟨o⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 105 have [ɔ]. The rule uses the spelling for the same reason as PT_OPEN_E_BEFORE_X_KS; its exclusion list holds the stems whose ⟨x⟩ is [ʃ] and the stems that reduce (boxear).",
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial"

@@ -54,6 +54,21 @@ def test_x_is_ks_after_o_before_i_and_in_the_listed_stems(g2p, word, expected):
 
 
 @pytest.mark.parametrize("word,expected", [
+    ("galáxia", "ɡɐˈlaksiɐ"),
+    ("axial", "ɐkˈsjaɫ"),
+    ("axioma", "ɐkˈsjɔmɐ"),
+    ("taxímetro", "tɐkˈsimɨtɾu"),
+])
+def test_x_between_a_and_i_is_ks(g2p, word, expected):
+    """Infopédia: galáxia ɡɐˈlaksjɐ, axial ɐˈksjaɫ. `abacaxi` and `faxina` keep [ʃ]."""
+    assert g2p.transcribe_word(word) == expected
+
+
+def test_faxina_keeps_the_palatal(g2p):
+    assert g2p.transcribe_word("faxina") == "fɐˈʃinɐ"
+
+
+@pytest.mark.parametrize("word,expected", [
     ("fax", "ˈfaks"),
     ("látex", "ˈlatɛks"),
     ("índex", "ˈĩdɛks"),
