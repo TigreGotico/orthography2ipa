@@ -579,15 +579,15 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ps | wikipron | 1075 | 0.2453 | - | - | 0.1938 | 0.1840 | 0.3265 | 0.3433 | [0.2345, 0.2571] | 0.2558 | research | crowd-scraped |
 | pt-AO | portal_lupo | 53144 | 0.2300‡ | 0.9957 | - | 0.1684 | 0.1534 | 0.2133 | 0.2607 | [0.2290, 0.2312] | 0.1055 | research | lupo-derived |
 | pt-AO | portuguese_tts | 20 | 0.1800‡ | - | - | - | - | - | - | [0.1500, 0.2122] | 0.0000 | research | llm-corrected |
-| pt-BR | ipa_childes | 2116 | 0.2019‡ | - | - | 0.1751 | 0.1642 | 0.3048 | 0.3374 | [0.1944, 0.2087] | 0.2637 | production | espeak-derived |
-| pt-BR | ipadict | 95933 | 0.2304 | 0.9905 | - | 0.2267 | 0.2211 | 0.0500 | 0.0516 | [0.2295, 0.2313] | 0.0477 | production | machine-generated |
-| pt-BR | ipadict_corrected | 95933 | 0.2304‡ | 0.9973 | - | 0.2267 | 0.2211 | 0.0500 | 0.0516 | [0.2295, 0.2313] | 0.0477 | production | machine-generated |
+| pt-BR | ipa_childes | 2116 | 0.2020‡ | - | - | 0.1752 | 0.1644 | 0.3043 | 0.3370 | [0.1945, 0.2088] | 0.2632 | production | espeak-derived |
+| pt-BR | ipadict | 95933 | 0.2303 | 0.9905 | - | 0.2267 | 0.2210 | 0.0499 | 0.0515 | [0.2294, 0.2312] | 0.0477 | production | machine-generated |
+| pt-BR | ipadict_corrected | 95933 | 0.2303‡ | 0.9973 | - | 0.2267 | 0.2210 | 0.0499 | 0.0515 | [0.2295, 0.2312] | 0.0477 | production | machine-generated |
 | pt-BR | portuguese_tts | 20 | 0.0525‡ | - | - | - | - | - | - | [0.0350, 0.0725] | 0.2000 | production | llm-corrected |
-| pt-BR | portuguese_unified | 23123 | 0.1195 | 0.9910 | - | 0.1147 | 0.1090 | 0.4955 | 0.5199 | [0.1177, 0.1215] | 0.4838 | production | lexicon-derived |
-| pt-BR | portuguese_unified_corrected | 23107 | 0.1186‡ | 0.9912 | - | 0.1142 | 0.1085 | 0.4963 | 0.5206 | [0.1165, 0.1205] | 0.4863 | production | lexicon-derived |
+| pt-BR | portuguese_unified | 23123 | 0.1196 | 0.9910 | - | 0.1148 | 0.1090 | 0.4954 | 0.5198 | [0.1178, 0.1216] | 0.4838 | production | lexicon-derived |
+| pt-BR | portuguese_unified_corrected | 23107 | 0.1187‡ | 0.9912 | - | 0.1143 | 0.1086 | 0.4962 | 0.5205 | [0.1166, 0.1206] | 0.4863 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
-| pt-BR | vox_communis | 33958 | 0.3900‡ | - | - | 0.2986 | 0.2723 | 0.0890 | 0.1201 | [0.3881, 0.3917] | 0.0363 | production | epitran-derived |
-| pt-BR | wikipron | 57897 | 0.0243 | - | - | 0.0195 | 0.0140 | 0.8877 | 0.9180 | [0.0236, 0.0249] | 0.8733 | production | crowd-scraped |
+| pt-BR | vox_communis | 33958 | 0.3900‡ | - | - | 0.2987 | 0.2724 | 0.0889 | 0.1201 | [0.3882, 0.3918] | 0.0363 | production | epitran-derived |
+| pt-BR | wikipron | 57897 | 0.0247 | - | - | 0.0199 | 0.0145 | 0.8852 | 0.9154 | [0.0240, 0.0253] | 0.8709 | production | crowd-scraped |
 | pt-BR-x-bahia | portuguese_tts | 20 | 0.1594‡ | - | - | - | - | - | - | [0.1379, 0.1782] | 0.0000 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_tts | 20 | 0.0506‡ | - | - | - | - | - | - | [0.0346, 0.0664] | 0.1500 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_unified | 31 | 0.3331 | 1.0000 | - | 0.3216 | 0.3057 | 0.0000 | 0.0000 | [0.2720, 0.3877] | 0.0000 | research | crowd-scraped |
@@ -598,9 +598,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR-x-norte | portuguese_tts | 20 | 0.1397‡ | - | - | - | - | - | - | [0.1056, 0.1785] | 0.0500 | research | llm-corrected |
 | pt-BR-x-pr | portuguese_tts | 20 | 0.0888‡ | - | - | - | - | - | - | [0.0612, 0.1195] | 0.1000 | research | llm-corrected |
 | pt-BR-x-recife | portuguese_tts | 20 | 0.1591‡ | - | - | - | - | - | - | [0.1346, 0.1851] | 0.0000 | research | llm-corrected |
-| pt-BR-x-rj | portal_lupo | 53143 | 0.1692‡ | 0.9983 | - | 0.1486 | 0.1404 | 0.2140 | 0.2410 | [0.1681, 0.1702] | 0.1402 | research | lupo-derived |
+| pt-BR-x-rj | portal_lupo | 53143 | 0.1691‡ | 0.9983 | - | 0.1486 | 0.1404 | 0.2139 | 0.2409 | [0.1681, 0.1701] | 0.1400 | research | lupo-derived |
 | pt-BR-x-rj | portuguese_tts | 20 | 0.0350‡ | - | - | - | - | - | - | [0.0251, 0.0451] | 0.2000 | research | llm-corrected |
-| pt-BR-x-sp | portal_lupo | 53143 | 0.1762‡ | 0.9970 | - | 0.1576 | 0.1489 | 0.1832 | 0.2116 | [0.1751, 0.1772] | 0.1172 | research | lupo-derived |
+| pt-BR-x-sp | portal_lupo | 53143 | 0.1761‡ | 0.9970 | - | 0.1576 | 0.1489 | 0.1832 | 0.2116 | [0.1751, 0.1771] | 0.1172 | research | lupo-derived |
 | pt-BR-x-sp | portuguese_tts | 20 | 0.1263‡ | - | - | - | - | - | - | [0.0953, 0.1571] | 0.0000 | research | llm-corrected |
 | pt-BR-x-sul | portuguese_tts | 20 | 0.1331‡ | - | - | - | - | - | - | [0.1030, 0.1683] | 0.0000 | research | llm-corrected |
 | pt-CV | portuguese_tts | 20 | 0.2570‡ | - | - | - | - | - | - | [0.2110, 0.3066] | 0.0500 | skeleton | llm-corrected |
@@ -791,8 +791,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 
 Each fold applies only to a gold reading from a source whose own rows show no contrast for it (`scripts/source_notation_per.py`). The Michaelis folds rest on counts of its rows, not on its transcription key, so the folded numbers never gate. The section is a list, not a table, because the board checks read every table row of this page as a board row.
 
-- pt-BR portuguese_unified (23125 words): PER 0.1195, folded 0.0665. Segment PER 0.1039, folded 0.0664. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
-- pt-BR portuguese_unified_corrected (23109 words): PER 0.1186, folded 0.0655. Segment PER 0.1027, folded 0.0652. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified (23125 words): PER 0.1196, folded 0.0665. Segment PER 0.1040, folded 0.0664. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified_corrected (23109 words): PER 0.1187, folded 0.0656. Segment PER 0.1028, folded 0.0652. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
 
 ---
 [← Gold defects](../gold_defects.md) · [Home](../../index.md) · [Comparison to other G2P systems →](comparison.md)
