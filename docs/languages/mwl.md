@@ -232,9 +232,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1914 | yes |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0448 | no |
-| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0218 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1850 | yes |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0359 | no |
+| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0154 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -291,9 +291,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
-| ⟨ia⟩ | [ja] |  |
+| ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
 | ⟨ie⟩ | [jɪ] [je] | word final [ɪə] |
-| ⟨io⟩ | [jo] | word final [iu] |
+| ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
+| ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
 | ⟨iê⟩ | [jɪ] [je] |  |
 | ⟨j⟩ | [ʒ] |  |
@@ -317,7 +318,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] |  |
+| ⟨ua⟩ | [wa] | word final [wɐ] |
 | ⟨ue⟩ | [we] | word final [ʊə] |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [ʊ] [wo] | word final [uu] |
@@ -329,15 +330,21 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [aj] |  |
+| ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
 | ⟨é⟩ | [e] [ɛ] |  |
+| ⟨éi⟩ | [ej] [ɛj] |  |
 | ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
+| ⟨êi⟩ | [ej] |  |
+| ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
+| ⟨ói⟩ | [oj] [ɔj] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
@@ -346,11 +353,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (18): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpjɪ], ⟨pies⟩ [ˈpjɪs̺], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [ɵ̃w̃].
+Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -408,7 +415,7 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 |:--|:--|
 | lhéngua | [ˈʎẽŋɡwɐ] |
 | asno | [ˈaz̺nu] |
-| ls nius | [ɫz̺ ˈnjus̺] |
+| ls nius | [ɫz̺ ˈniws̺] |
 | lhuç del cielo | [ˈʎuz ðɨɫ ˈsjɪlu] |
 | vaca | [ˈbakɐ] |
 | tierra | [ˈtjɪrɐ] |

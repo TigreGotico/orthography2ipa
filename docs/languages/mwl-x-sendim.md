@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Sendinês subdialect of Mirandese, spoken in Vila de Sendim (southern extreme of Terra de Miranda).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 72 spellings of its letter table and takes the other 68 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 79 spellings of its letter table and takes the other 75 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-sendim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -65,8 +65,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-sendim` | gold | expert-human | Not stated upstream | 11 | 0.3561 | no |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1331 | no |
-| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1244 | no |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1247 | no |
+| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1204 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -122,9 +122,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
-| ⟨ia⟩ | [ja] |  |
+| ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
 | ⟨ie⟩ | [i] | word final [i] |
-| ⟨io⟩ | [jo] | word final [iu] |
+| ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
+| ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
 | ⟨iê⟩ | [i] |  |
 | ⟨j⟩ | [ʒ] |  |
@@ -148,7 +149,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] |  |
+| ⟨ua⟩ | [wa] | word final [wɐ] |
 | ⟨ue⟩ | [we] | word final [u] |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [u] | word final [uu] |
@@ -160,15 +161,21 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [aj] |  |
+| ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
 | ⟨é⟩ | [e] [ɛ] |  |
+| ⟨éi⟩ | [ej] [ɛj] |  |
 | ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
+| ⟨êi⟩ | [ej] |  |
+| ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
+| ⟨ói⟩ | [oj] [ɔj] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
@@ -177,11 +184,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (13): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (22): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-on⟩ [ɐ̃w̃].
+Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-ius⟩ [iws̺], ⟨-on⟩ [ɐ̃w̃].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
