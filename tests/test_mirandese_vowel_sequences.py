@@ -1,0 +1,105 @@
+"""Mirandese vowel sequences: diphthongs, hiatus and the stress they decide.
+
+Sources: Convenção Ortográfica da Língua Mirandesa (1999), "Grafia dos ditongos"
+(PDF pp. 18-19), "Acento" (PDF pp. 20-21), the letter table (PDF pp. 9-11) and
+"Representação da nasalidade" (PDF p. 19); the native word list
+TigreGotico/mirandese_g2p.
+"""
+import pytest
+
+from orthography2ipa import G2P
+from orthography2ipa.pipeline import Pipeline
+
+_G = {}
+
+
+def ipa(word, code="mwl"):
+    if code not in _G:
+        _G[code] = G2P(code, pipeline=Pipeline(lexicon={}))
+    return _G[code].transcribe(word)
+
+
+@pytest.mark.parametrize("word, want", [
+    # a falling diphthong before a vowel keeps its syllable and the stress
+    ("meia", "ˈmejɐ"), ("maio", "ˈmaju"), ("praia", "ˈpɾajɐ"), ("feio", "ˈfeju"),
+    ("maias", "ˈmajɐs̺"),              # mirandese_g2p: maias [ˈmajɐs̺]
+    ("camboio", "kɐ̃mˈboju"),          # letter table: [j] ... coixo, camboio
+    ("proua", "ˈpɾowɐ"), ("eideia", "ejˈðejɐ"), ("correio", "kuˈreju"),
+    # the Convenção's list of falling diphthongs, with a written accent
+    ("páixaro", "ˈpajʃɐɾu"), ("heirói", "ejˈɾoj"), ("yêuga", "ˈjewɣɐ"),
+    ("puial", "puˈjaɫ"), ("guira", "ˈɡujɾɐ"),
+    ("Dius", "ˈdiws̺"), ("rius", "ˈriws̺"), ("nius", "ˈniws̺"),
+])
+def test_falling_diphthong(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word, want", [
+    # rule 2.1.1: a final iu after a vowel is the stressed diphthong
+    ("caiu", "kɐˈiw"), ("saiu", "s̺ɐˈiw"),
+    # a written accent on the second vowel makes a hiatus
+    ("caídos", "kɐˈiðus̺"), ("paíç", "pɐˈis"), ("raízes", "rɐˈizɨs̺"),
+    ("biúba", "biˈuβɐ"), ("pertués", "pɨɾtuˈes̺"),
+    # a sequence that is not a diphthong is a hiatus
+    ("poeta", "puˈetɐ"), ("patear", "pɐtɨˈaɾ"),
+])
+def test_hiatus(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word, want", [
+    # rule 2.3.1: "palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio,
+    # própio, notícia, defrência, óndia, fácele, carátele)"
+    ("notícia", "nuˈtisjɐ"), ("defrência", "dɨˈfɾẽsjɐ"), ("óndia", "ˈõndjɐ"),
+    ("Márcio", "ˈmaɾsiu"), ("própio", "ˈpɾopiu"),
+    ("bergáncia", "bɨɾˈɣɐ̃sjɐ"),        # mirandese_g2p: the same string
+    ("notícias", "nuˈtisjɐs̺"), ("própios", "ˈpɾopius̺"),
+    # no accent mark: the stress is on the i (words in the Portuguese spelling)
+    ("maria", "mɐˈɾiɐ"), ("matias", "mɐˈtiɐs̺"),
+])
+def test_final_ia_and_io(word, want):
+    assert ipa(word) == want
+
+
+def test_the_circumflex_marks_the_stress():
+    # "o acento circunflexo, que indica a qualidade não aberta de e e de o (tiêrra, muôrte)"
+    assert G2P("mwl").spec.stress.marked_vowels.count("ê") == 1
+    assert ipa("defrência").index("ˈ") == 2
+    assert ipa("recuôlha") == "rɨˈkʊʎɐ"
+
+
+@pytest.mark.parametrize("word, want", [
+    ("dies", "ˈdɪəs̺"), ("mies", "ˈmɪəs̺"), ("dues", "ˈdʊəs̺"), ("sues", "ˈs̺ʊəs̺"),
+    ("pies", "ˈpjɪs̺"),
+])
+def test_plural_of_final_ie_and_ue(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word, want", [
+    # "recomenda-se o emprego de til sobre o u (ũa, algũa, etc.). Se isso não for
+    # possível por dificuldades técnicas, admite-se a sua omissão"
+    ("ua", "ˈũŋɐ"), ("uas", "ˈũŋɐs̺"), ("algua", "ɐɫˈɣũŋɐ"), ("nua", "ˈnũŋɐ"), ("dua", "ˈdũŋɐ"),
+])
+def test_ua_with_no_tilde(word, want):
+    assert ipa(word) == want
+    assert ipa(word, "mwl-x-sendim") == want
+
+
+@pytest.mark.parametrize("word, want", [
+    ("habie", "ɐˈβɪə"), ("tenie", "tɨˈnɪə"), ("mie", "ˈmɪə"), ("rue", "ˈrʊə"),
+    ("tamien", "tɐˈmjɪ̃"), ("tierra", "ˈtjɪrɐ"), ("puorta", "ˈpʊɾtɐ"),
+    ("muito", "ˈmujtu"), ("aire", "ˈajɾɨ"), ("cantei", "kɐ̃nˈtej"), ("falou", "fɐˈlow"),
+    ("morriu", "muˈriw"), ("chapéu", "tʃɐˈpew"), ("lhéngua", "ˈʎẽŋɡwɐ"),
+    ("yegua", "ˈjeɣwɐ"), ("stubírun", "s̺tuˈβiɾũ"),
+])
+def test_other_words_keep_their_reading(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("code", ["mwl-x-sendim", "mwl-x-ifanes"])
+def test_the_other_lects_take_the_stress_block(code):
+    assert ipa("meia", code) == "ˈmejɐ"
+    assert ipa("caiu", code) == "kɐˈiw"
+    assert ipa("Dius", code) == "ˈdiws̺"
+    assert ipa("guira", code) == "ˈɡujɾɐ"

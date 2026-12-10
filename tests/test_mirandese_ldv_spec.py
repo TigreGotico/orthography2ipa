@@ -79,9 +79,8 @@ def test_yerba_keeps_its_nucleus(dialect):
 
 
 def test_yeuga_keeps_its_nucleus(dialect):
-    # stress is not asserted: no source gives it
-    out = ipa(dialect, "yêuga").replace("ˈ", "")
-    assert out == "jeuɣɐ"
+    # ⟨êu⟩ is the falling diphthong of the Convenção's list ("eu: lheuga")
+    assert ipa(dialect, "yêuga") == "ˈjewɣɐ"
 
 
 # item 6 ----------------------------------------------------------------------

@@ -145,6 +145,7 @@
       "ão",
       "ie",
       "ien",
+      "ies",
       "i",
       "u"
     ],
@@ -159,10 +160,15 @@
       "ẽ",
       "ĩ",
       "õ",
-      "ũ"
+      "ũ",
+      "ê",
+      "ô"
     ],
     "stress_mark": "ˈ",
     "coda_liquid_capture": true,
+    "diphthongs": ["iou", "iei", "uei", "uou", "iê", "ie", "ié", "uô", "uo", "uó", "ua", "uá", "ue", "ué", "ai", "ái", "au", "áu", "ei", "éi", "êi", "eu", "éu", "êu", "oi", "ói", "ou", "óu", "ui", "iu", "ão", "ãe", "õe"],
+    "ipa_diphthongs": ["ɪə", "ʊə", "uu"],
+    "final_diphthongs": {"diphthongs": ["iu", "ui"], "finals": ["s"]},
     "cliticless_words": [
       "l",
       "la",
@@ -193,7 +199,7 @@
       "bos",
       "del"
     ],
-    "notes": "Convenção Ortográfica da Língua Mirandesa (1999) accentuation, Portuguese-based: paroxytone default; written accent (acute or tilde) overrides. Oxytone-attracting endings reflect Mirandese orthography: consonant-final r/l/z/ç (rapaç, Pertual, falar) and the final nasals written with -n in the Asturleonese manner — -in (camin, Sendin), -un, and the systematically oxytone -on class from Latin -ōnem (naçon, coraçon, Associaçon). A word that ends in ⟨i⟩ or ⟨u⟩ is oxytone, and this holds for the falling diphthongs: the Convenção (Regras de acentuação, 2.1.1) says that no accent is needed on \"as palavras agudas\" that end in -ç, -r, -l, -n \"e ainda as que terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui) seguidas ou não de -s (oubi, oubis; peru, perus; andai, andais; cantei; riu, rius, niu, nius, morriu, fui)\". So falou, cantei, comiu, comi, eiqui and mirai have the stress on the last syllable. The same rule names the oxytones in n (nien, baron, coraçon), and ⟨-ien⟩ is oxytone for that reason (tamien, bien, fazien); the mirandese_g2p gold writes tamien [tɐˈmjẽ]. A paroxytone in n has an acute accent in the norm (2.2.2: \"As palavras graves terminadas em -ç, -r, -l, -n e que tenham vogal oral ou nasal na sílaba tónica recebem acento agudo (lápeç, álbun, cánten, póngan, ampeçórun, stubírun)\"), but texts often write the third person plural with no accent, so unmarked -an/-en verb endings stay paroxytone as in Portuguese -am/-em. The ending -ie is oxytone: the stress falls on the i of the hiatus (fazie, tenie, Marie), which the Convenção writes with no accent (2.1.2.1, PDF p. 20: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\"). del is a clitic: Leite de Vasconcellos (1900, vol. I, p. 188) writes it dẹ̥l, with the \"e surdo\". cliticless_words are the monosyllabic function words (definite article l/la/ls/las and its prep+article contractions, the prepositions and coordinating conjunctions, and the enclitic object pronouns) that lean prosodically on their host and carry no word stress (Convenção §L article paradigm; the same proclitic/enclitic inventory #527 marks for Portuguese, given in Mirandese orthography)."
+    "notes": "Convenção Ortográfica da Língua Mirandesa (1999) accentuation, Portuguese-based: paroxytone default; written accent (acute or tilde) overrides. Oxytone-attracting endings reflect Mirandese orthography: consonant-final r/l/z/ç (rapaç, Pertual, falar) and the final nasals written with -n in the Asturleonese manner — -in (camin, Sendin), -un, and the systematically oxytone -on class from Latin -ōnem (naçon, coraçon, Associaçon). A word that ends in ⟨i⟩ or ⟨u⟩ is oxytone, and this holds for the falling diphthongs: the Convenção (Regras de acentuação, 2.1.1) says that no accent is needed on \"as palavras agudas\" that end in -ç, -r, -l, -n \"e ainda as que terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui) seguidas ou não de -s (oubi, oubis; peru, perus; andai, andais; cantei; riu, rius, niu, nius, morriu, fui)\". So falou, cantei, comiu, comi, eiqui and mirai have the stress on the last syllable. The same rule names the oxytones in n (nien, baron, coraçon), and ⟨-ien⟩ is oxytone for that reason (tamien, bien, fazien); the mirandese_g2p gold writes tamien [tɐˈmjẽ]. A paroxytone in n has an acute accent in the norm (2.2.2: \"As palavras graves terminadas em -ç, -r, -l, -n e que tenham vogal oral ou nasal na sílaba tónica recebem acento agudo (lápeç, álbun, cánten, póngan, ampeçórun, stubírun)\"), but texts often write the third person plural with no accent, so unmarked -an/-en verb endings stay paroxytone as in Portuguese -am/-em. The ending -ie is oxytone: the stress falls on the i of the hiatus (fazie, tenie, Marie), which the Convenção writes with no accent (2.1.2.1, PDF p. 20: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\"). del is a clitic: Leite de Vasconcellos (1900, vol. I, p. 188) writes it dẹ̥l, with the \"e surdo\". cliticless_words are the monosyllabic function words (definite article l/la/ls/las and its prep+article contractions, the prepositions and coordinating conjunctions, and the enclitic object pronouns) that lean prosodically on their host and carry no word stress (Convenção §L article paradigm; the same proclitic/enclitic inventory #527 marks for Portuguese, given in Mirandese orthography). VOWEL SEQUENCES. The list diphthongs holds the sequences that are one syllable for the stress rules. The falling diphthongs are the ones of the Convenção (\"Grafia dos ditongos\", 2, PDF pp. 18-19): \"ai: aire, hai, naide, páixaro\", \"au: acauso, auga, frauga, calhau\", \"éu: chapéu, piléu, mantéu\", \"eu: lheuga\", \"oi: hoije, coixo, noijo, camboio\", \"ói: heirói\", \"ui: uitenta, muito, nuite, bui, cuiro, apuis, puial, guira\", \"iu: Dius, friu, niu, ardiu, miu, morriu, comiu\", with ei and ou. The rising ones are ⟨iê ie⟩, ⟨uô uo⟩ and ⟨ua⟩ (PDF p. 18: \"há também os ditongos crescentes ua (qual, quarto, guapa) e ia\"). A falling diphthong before a vowel keeps its syllable, so the stress of meia, maio, praia and feio is on the diphthong: the letter table gives the ⟨i⟩ of camboio as [j] (PDF p. 10), and the mirandese_g2p gold has maias [ˈmajɐs̺]. A final ⟨iu⟩ or ⟨ui⟩ after a vowel is the stressed diphthong (final_diphthongs: caiu, saiu), by rule 2.1.1. A vowel sequence that is not in the list is a hiatus: poeta, patear, and a written accent on the second vowel (caídos, paíç, raízes). The acute and the circumflex both mark the stressed syllable (Convenção, \"Acento\", 1: \"Os sinais utilizados na marcação da tonicidade são o acento agudo (stubírun) [...]; o acento circunflexo, que indica a qualidade não aberta de e e de o (tiêrra, muôrte)\"), so ⟨ê ô⟩ are in marked_vowels. An unstressed final ⟨ia⟩ or ⟨io⟩ is not in the list: rule 2.3.1 gives these words an accent as \"palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio, própio, notícia, defrência, óndia, fácele, carátele)\", which counts the two vowels as two syllables. The reading after the stress is [jɐ] for ⟨ia⟩ and [iu] for ⟨io⟩ (positional entries): the gold has bergáncia [bɨɾˈɣɐ̃sjɐ], and brício [ˈbɾisiʉ] and dóndio with two vowels; [iɐ] is the second candidate of ⟨ia⟩. A stressed ⟨ia⟩ is the hiatus [iɐ]; the Mirandese spelling of these words is ⟨ie⟩, so this reading serves words in the Portuguese spelling. ENDINGS \"ies\" and \"ues\" are the plural of the final ⟨ie⟩ and ⟨ue⟩ ([ɪəs̺], [ʊəs̺]: dies, mies, dues, sues); no source prints the plural, and the value is the singular of Vasconcelos (§11, p. 185) with the plural [s̺]. The word pies is [ˈpjɪs̺], the plural of pie. ENDING \"ius\" is [iws̺] (Dius; rule 2.1.1: riu, rius, niu, nius). The word guira is [ˈɡujɾɐ]: the Convenção lists it under the diphthong ui, and the positional entry of ⟨gu⟩ before ⟨i⟩ would read [ɡi]. The words ua, uas, algua, alguas, nua, nuas, dua and duas are ⟨ũa⟩ and its compounds with no tilde (Convenção, PDF p. 19: \"recomenda-se o emprego de til sobre o u (ũa, algũa, etc.). Se isso não for possível por dificuldades técnicas, admite-se a sua omissão\"). The list ipa_diphthongs names the phone pairs that one written nucleus gives ([ɪə] and [ʊə] of a final ⟨ie⟩ and ⟨ue⟩, [uu] of a final unstressed ⟨uo⟩), so that the stress mark goes before the syllable of the written nucleus. LIMIT: the list reads the ⟨iu⟩ of biuola as a diphthong, and the gold has [biˈwolɐ]."
   },
   "graphemes": {
     "j": [
@@ -236,6 +242,30 @@
     ],
     "éu": [
       "ew"
+    ],
+    "ái": [
+      "aj"
+    ],
+    "áu": [
+      "aw"
+    ],
+    "éi": [
+      "ej",
+      "ɛj"
+    ],
+    "êi": [
+      "ej"
+    ],
+    "êu": [
+      "ew"
+    ],
+    "ói": [
+      "oj",
+      "ɔj"
+    ],
+    "iou": [
+      "jow",
+      "jɵw"
     ],
     "ou": [
       "ow",
@@ -290,6 +320,9 @@
       ]
     },
     "io": {
+      "posttonic": [
+        "iu"
+      ],
       "word_final": [
         "iu"
       ]
@@ -297,6 +330,20 @@
     "iu": {
       "word_final": [
         "iw"
+      ]
+    },
+    "ia": {
+      "posttonic": [
+        "jɐ",
+        "iɐ"
+      ],
+      "nucleus_stressed": [
+        "iɐ"
+      ]
+    },
+    "ua": {
+      "word_final": [
+        "wɐ"
       ]
     },
     "b": {
@@ -744,7 +791,10 @@
       "õw̃",
       "ɵ̃w̃"
     ],
-    "ion": "jõ"
+    "ion": "jõ",
+    "ius": "iws̺",
+    "ies": "ɪəs̺",
+    "ues": "ʊəs̺"
   },
   "word_exceptions": {
     "l": "l",
@@ -764,7 +814,17 @@
     "algũa": "ɐɫˈɣũŋɐ",
     "algũas": "ɐɫˈɣũŋɐs̺",
     "non": "ˈno",
-    "ye": "ˈje"
+    "ye": "ˈje",
+    "guira": "ˈɡujɾɐ",
+    "pies": "ˈpjɪs̺",
+    "ua": "ˈũŋɐ",
+    "uas": "ˈũŋɐs̺",
+    "algua": "ɐɫˈɣũŋɐ",
+    "alguas": "ɐɫˈɣũŋɐs̺",
+    "nua": "ˈnũŋɐ",
+    "nuas": "ˈnũŋɐs̺",
+    "dua": "ˈdũŋɐ",
+    "duas": "ˈdũŋɐs̺"
   },
   "phoible_id": "mira1251",
   "location": {
