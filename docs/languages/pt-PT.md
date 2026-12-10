@@ -232,7 +232,7 @@ Cunha and Cintra name each ending as a suffix. The rule notes quote the grammar 
 
 ### Before ⟨m⟩ and ⟨n⟩
 
-A stressed ⟨e⟩ or ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close, with or without a final ⟨s⟩: `pena` [ˈpenɐ], `pequeno` [pɨˈkenu], `zona` [ˈzonɐ], `sono` [ˈsonu], `aromas` [ɐˈɾomɐʃ]. Cunha and Cintra (p. 85) say that these vowels are close or open in Portugal, and they give no rule for the choice. The rules follow the Infopédia headwords:
+A stressed ⟨e⟩ or ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close, with or without a final ⟨s⟩: `pena` [ˈpenɐ], `pequeno` [pɨˈkenu], `zona` [ˈzonɐ], `sono` [ˈsonu], `aromas` [ɐˈɾomɐʃ]. Cunha and Cintra (p. 85) say that these vowels are close or open in Portugal, and they give no rule for the choice. The rules follow the Infopédia headwords. `scripts/count_pt_stressed_mid_vowels.py` makes the counts from the unified pronunciation lexicon:
 
 | Ending | Headwords with the close vowel |
 |:---|:---|
