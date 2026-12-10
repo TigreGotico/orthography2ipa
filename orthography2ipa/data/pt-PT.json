@@ -752,6 +752,69 @@
       "notes": "An ⟨r⟩ at the start of a syllable after a coda consonant or a nasal vowel is the strong rhotic, not the tap: honra [ˈõʁɐ], genro [ˈʒẽʁu], Israel [iʒʁɐˈɛɫ], melro [ˈmɛɫʁu], desrespeito. Pereira (2020: 11): 'Os contextos fonotáticos de ocorrência da vibrante múltipla [ʀ] (R-forte) são os seguintes [...] Ataque simples precedida de consoante em coda: melro [ˈmɛɫʀu], Israel [iʒʀɐˈɛɫ]; Ataque simples em início de sílaba precedida de autossegmento nasal (assumindo a sua existência, ou vogal nasal a um nível fonético): genro [ˈʒẽʀu].' Pereira attributes the list to Mateus e Andrade (2000: 15) and Mateus, Falé & Freitas (2016: 135-136); those two works are cited through Pereira and were not read. The same page gives the tap in a branching onset after an obstruent (prato [ˈpɾatu]). Infopédia agrees: its pt-PT readings write the strong [ʀ] after ⟨n⟩ in 180 of 182, after ⟨l⟩ in 126 of 126 and after ⟨s⟩ in 77 of 77 (honra ˈõʀɐ, guelra ˈɡɛɫʀɐ, bilro ˈbiɫʀu, desrespeito dəʒʀəʃˈpɐjtu, enredo ẽˈʀedu, palrar paɫˈʀar); the two exceptions are enresinar and nrima. The rule writes the spec's strong rhotic [ʁ], the value of ⟨rr⟩ in carro. It reads the previous letter: the ⟨n⟩ or ⟨m⟩ of a nasal vowel, a coda ⟨s⟩ or a coda ⟨l⟩. The condition is a letter and not a phoneme, because ⟨ch⟩ also spells [ʃ] and never closes a syllable: Christo and Cochran keep the tap. PT_CODA_S_VOICING_INTERNAL reads the tap and the strong rhotic alike, so the coda sibilant stays [ʒ] before it, as Infopédia writes it. The tap of an onset cluster (prato, abraço) and the tap after a diphthong (feira, Europa) are untouched. A child with another strong rhotic overrides this rule by id."
     },
     {
+      "id": "PT_STRONG_STEM_ER_OPEN",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_2": "word_boundary",
+      "word": [
+        "tiver",
+        "estiver",
+        "quiser",
+        "houver",
+        "fizer",
+        "puder",
+        "puser",
+        "souber",
+        "couber",
+        "trouxer",
+        "disser",
+        "vier",
+        "der",
+        "desfizer",
+        "refizer",
+        "satisfizer",
+        "mantiver",
+        "obtiver",
+        "contiver",
+        "detiver",
+        "retiver",
+        "entretiver",
+        "sustiver",
+        "compuser",
+        "dispuser",
+        "expuser",
+        "impuser",
+        "opuser",
+        "propuser",
+        "repuser",
+        "supuser",
+        "depuser",
+        "pressupuser",
+        "transpuser",
+        "predisser",
+        "contradisser",
+        "desdisser",
+        "intervier",
+        "convier",
+        "provier",
+        "sobrevier"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "inferred",
+      "locator": "p. 84 rule 2.ª; p. 87 rule 8.ª",
+      "notes": "The stressed ⟨e⟩ of the future subjunctive of a verb with a strong perfect stem is open [ɛ]: tiver [tiˈvɛɾ], quiser, fizer, puder, estiver, houver. The rule stands before PT_ER_CLOSE, which gives the close vowel of the infinitive (ter, querer, fazer). Cunha & Cintra (7th ed.) print the accented forms of the same stems with the acute accent of an open vowel: p. 87, rule 8.ª, «pusésseis, quisésseis» against «devêreis, escrevêsseis»; p. 84, rule 2.ª, «devêssemos» in the list of the close vowels. The unaccented forms in ⟨-er⟩ are an inference by stem type: no page that was read prints their vowel. The list holds the thirteen strong stems and their common prefixed verbs."
+    },
+    {
       "id": "PT_LEX_OPEN_ER",
       "phonemes": [
         "e",
@@ -1425,6 +1488,821 @@
       ],
       "followed_by_3": "word_boundary",
       "notes": "The stressed ⟨e⟩ of word-final ⟨-eza⟩ and ⟨-esa⟩ is close [e] (Infopédia: beleza 'bəˈlezɐ', certeza 'sərˈtezɐ', mesa 'ˈmezɐ'). Both are suffix classes in Cunha & Cintra, Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon (archive.org OCR of item novagramaticadoportuguescontemporaneo, accents restored): p. 110 lists '-eza beleza, riqueza' among the suffixes that form abstract nouns from adjectives; p. 208 names '-esa' among the feminine endings of nouns for titles of nobility. Infopédia entry checked live (web.archive.org snapshot): 'be.le.za bəˈlezɐ'. Measured on the Infopédia (Porto Editora) readings of the portuguese-unified lexicon, region pt-PT: 161 types end in this spelling with this vowel stressed; 159 have the close vowel, 2 do not (reza (open), fresa (open)). Precision 0.988, coverage 0.036 of the 4525 unaccented stressed ⟨e⟩ types. Split: -eza 116 of 117, -esa 43 of 44. Cross-checked on the Wiktionary pt-PT readings of WikiPron (por_latn_po_broad), which include verb forms: 154 unaccented forms end in this spelling; 146 have the close vowel, 4 the open one (fresa, lesa, pesa, reza), and 4 list both readings or another vowel. Precision 0.948, or 0.974 when a form that lists the close vowel among its readings counts as right. The rule reads the spelling of the ending, so it also matches words that are not the suffix; the count above is over every word with the ending. Open or close quality is otherwise lexical (Ciberdúvidas 7872: 'em sílaba tónica, o \"e\" ou é aberto ou fechado, dependendo da etimologia'), and the pre-lexical default stays open. Exceptions are listed in PT_LEX_OPEN_E_SUFFIX. Porto, Braga and Terceira, the African and Asian varieties and Barrancos disable this rule."
+    },
+    {
+      "id": "PT_STRONG_PRETERITE_EMOS_OPEN",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "word": [
+        "pudemos",
+        "dissemos",
+        "quisemos",
+        "trouxemos",
+        "coubemos",
+        "fizemos",
+        "tivemos",
+        "estivemos",
+        "soubemos",
+        "pusemos",
+        "houvemos",
+        "viemos",
+        "demos",
+        "desfizemos",
+        "refizemos",
+        "satisfizemos",
+        "mantivemos",
+        "obtivemos",
+        "contivemos",
+        "detivemos",
+        "retivemos",
+        "entretivemos",
+        "sustivemos",
+        "compusemos",
+        "dispusemos",
+        "expusemos",
+        "impusemos",
+        "opusemos",
+        "propusemos",
+        "repusemos",
+        "supusemos",
+        "depusemos",
+        "pressupusemos",
+        "transpusemos",
+        "predissemos",
+        "contradissemos",
+        "desdissemos",
+        "interviemos",
+        "conviemos",
+        "proviemos",
+        "sobreviemos"
+      ],
+      "source_id": "ciberduvidas_37720",
+      "citation_status": "partial",
+      "locator": "consultório 37720; consultório 30673; Cunha & Cintra p. 85 obs. 3.ª",
+      "notes": "The stressed ⟨e⟩ of the first person plural of a strong preterite is open [ɛ]: pudemos [puˈdɛmuʃ], fizemos, tivemos, dissemos, quisemos. Ciberdúvidas, consultório 37720 (C. Rocha, 2023): «Essa alternância só ocorre na 1.ª pessoa do plural dos verbos irregulares da 2.ª conjugação na pronúncia padrão do português de Portugal. Nos verbos regulares dessa conjugação não há diferença, e a vogal e é sempre fechada.» The answer gives podemos «[pudêmuch] – com [ê] fechado» and pudemos «[pudémuch] – com [é] aberto». Consultório 30673 (A. Soares, 2012) says of dissemos, quisemos, pudemos, trouxemos, coubemos: «nas zonas consideradas de pronúncia-padrão do português europeu, é mais comum pronunciá-lo como aberto». Cunha & Cintra (7th ed., p. 85, obs. 3.ª): «no português-padrão europeu, a vogal é semifechada no presente do subjuntivo [e] e semiaberta no pretérito perfeito do indicativo» (demos). The word demos is a homograph, and the rule gives it the reading of the preterite. estivemos (first conjugation) and viemos (third conjugation) are in the list by their stem type; the sources name the second conjugation and demos. The prefixed verbs follow their base verb."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_BEFORE_NASAL",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "word": [
+        "remo",
+        "remos",
+        "lemo",
+        "duodeno",
+        "duodenos",
+        "cloropreno",
+        "cloroprenos",
+        "butadieno",
+        "ena",
+        "enas",
+        "hena",
+        "henas",
+        "estrongomeno"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows remo, lemo, duodeno, cloropreno, ena, hena, estrongomeno",
+      "notes": "Words with an open stressed ⟨e⟩ before ⟨m n⟩ + ⟨a o⟩, listed before PT_STRESSED_E_BEFORE_NASAL_CLOSE. Each word has the open vowel as the only or the first reading in the Infopédia rows of the pinned lexicon: remo ˈʀɛmu (first of two), lemo ˈlɛmu, duodeno duɔˈdɛnu (first of two), cloropreno, butadieno, ena, hena, estrongomeno."
+    },
+    {
+      "id": "PT_LEX_OPEN_O_BEFORE_NASAL",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "word": [
+        "carbono",
+        "carbonos",
+        "cromo",
+        "cromos",
+        "citocromo",
+        "citocromos",
+        "calicromo",
+        "mercurocromo",
+        "homo",
+        "oromo",
+        "oromos",
+        "clono",
+        "prono",
+        "pronos",
+        "barbono",
+        "bodona"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows carbono, cromo, citocromo, calicromo, mercurocromo, homo, oromo, clono, prono, barbono, bodona",
+      "notes": "Words with an open stressed ⟨o⟩ before ⟨m n⟩ + ⟨a o⟩, listed before PT_STRESSED_O_BEFORE_NASAL_CLOSE. Each word has the open vowel in the Infopédia rows of the pinned lexicon: carbono kɐrˈbɔnu, cromo ˈkrɔmu, citocromo, calicromo, mercurocromo, homo, oromo, clono, prono, barbono, bodona."
+    },
+    {
+      "id": "PT_VERB_IONAR_OPEN",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "word_contains_grapheme_not": [
+        "diona",
+        "quibiona",
+        "fationa"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "inferred",
+      "locator": "rows toma, remo; Cunha & Cintra p. 431 obs. 3.ª b",
+      "notes": "The stem-stressed forms of a first-conjugation verb with ⟨e o⟩ before ⟨m n⟩ keep the open default of the spec. The sources differ. Cunha & Cintra (7th ed., p. 431, obs. 1.ª b and 3.ª b, read on the page image) print the close vowel for Portugal: «remo, remas, rema, etc.; ordeno, ordenas, ordena» with [e] and «tomo, tomas, toma, etc.; leciono, lecionas, leciona» with [o]. Gonçalves Viana (1903, Portugais: phonétique et phonologie, morphologie, textes, §162, pp. 76-77, read on the page images) agrees on the general case, «Devant une consonne nasale, la voyelle radicale tonique reste généralement mi-fermée» (rema, pena, abona), and names tomar and somar as verbs with the open vowel. The Infopédia rows of the pinned lexicon have the open vowel in the two verbs of those examples that have a row: toma ˈtɔmɐ and remo ˈʀɛmu (first of two readings). The Portugal readings of the English Wiktionary (WikiPron por_latn_po_broad, a wiki source) have the open vowel in every form of this class that they hold. The rule changes nothing: it keeps these forms out of the close rules that follow. This rule holds the verbs in -ionar by their spelling: funciona [fũˈsjɔnɐ], seleciona, menciono. Count, WikiPron por_latn_po_broad: 62 of the 65 lowercase words in ⟨-iona -iono -ionas⟩ have the open vowel; the three with the close vowel are nouns (androstenediona, anisindiona, fationa). The Infopédia headwords in this spelling are boiona, raiona (the ⟨i⟩ is a part of a diphthong, so the rule does not match) and quibiona, with the close vowel."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_E_BEFORE_NASAL",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "word": [
+        "ordena",
+        "ordenas",
+        "ordeno",
+        "coordena",
+        "coordenas",
+        "coordeno",
+        "desordena",
+        "desordenas",
+        "desordeno",
+        "reordena",
+        "reordenas",
+        "reordeno",
+        "condena",
+        "condenas",
+        "condeno",
+        "armazena",
+        "armazenas",
+        "armazeno",
+        "envenena",
+        "envenenas",
+        "enveneno",
+        "encena",
+        "encenas",
+        "enceno",
+        "crema",
+        "cremas",
+        "cremo",
+        "acena",
+        "acenas",
+        "drena",
+        "drenas",
+        "rema",
+        "remas"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "inferred",
+      "locator": "rows remo; Cunha & Cintra p. 431 obs. 1.ª b",
+      "notes": "The stem-stressed forms of a first-conjugation verb with ⟨e o⟩ before ⟨m n⟩ keep the open default of the spec. The sources differ. Cunha & Cintra (7th ed., p. 431, obs. 1.ª b and 3.ª b, read on the page image) print the close vowel for Portugal: «remo, remas, rema, etc.; ordeno, ordenas, ordena» with [e] and «tomo, tomas, toma, etc.; leciono, lecionas, leciona» with [o]. Gonçalves Viana (1903, Portugais: phonétique et phonologie, morphologie, textes, §162, pp. 76-77, read on the page images) agrees on the general case, «Devant une consonne nasale, la voyelle radicale tonique reste généralement mi-fermée» (rema, pena, abona), and names tomar and somar as verbs with the open vowel. The Infopédia rows of the pinned lexicon have the open vowel in the two verbs of those examples that have a row: toma ˈtɔmɐ and remo ˈʀɛmu (first of two readings). The Portugal readings of the English Wiktionary (WikiPron por_latn_po_broad, a wiki source) have the open vowel in every form of this class that they hold. The rule changes nothing: it keeps these forms out of the close rules that follow. The list holds the forms in ⟨-a -as -o⟩ of ordenar, coordenar, desordenar, reordenar, condenar, armazenar, envenenar, encenar and cremar, and the forms in ⟨-a -as⟩ of acenar, drenar and remar, whose first person is also a noun with the close vowel in Infopédia (aceno, dreno) or is in PT_LEX_OPEN_E_BEFORE_NASAL (remo)."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_O_BEFORE_NASAL",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "word": [
+        "apaixona",
+        "apaixonas",
+        "apaixono",
+        "desmorona",
+        "desmoronas",
+        "desmorono",
+        "destrona",
+        "destronas",
+        "destrono",
+        "detona",
+        "detonas",
+        "detono",
+        "telefona",
+        "telefonas",
+        "telefono",
+        "embroma",
+        "embromas",
+        "embromo",
+        "engoma",
+        "engomas",
+        "engomo",
+        "retoma",
+        "retomas",
+        "retomo",
+        "ronrona",
+        "ronronas",
+        "ronrono",
+        "clona",
+        "clonas",
+        "clono",
+        "abandona",
+        "abandonas",
+        "abona",
+        "abonas",
+        "assoma",
+        "assomas",
+        "ressona",
+        "ressonas",
+        "toma",
+        "tomas",
+        "tomo",
+        "somo"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "inferred",
+      "locator": "rows toma; Cunha & Cintra p. 431 obs. 3.ª b",
+      "notes": "The stem-stressed forms of a first-conjugation verb with ⟨e o⟩ before ⟨m n⟩ keep the open default of the spec. The sources differ. Cunha & Cintra (7th ed., p. 431, obs. 1.ª b and 3.ª b, read on the page image) print the close vowel for Portugal: «remo, remas, rema, etc.; ordeno, ordenas, ordena» with [e] and «tomo, tomas, toma, etc.; leciono, lecionas, leciona» with [o]. Gonçalves Viana (1903, Portugais: phonétique et phonologie, morphologie, textes, §162, pp. 76-77, read on the page images) agrees on the general case, «Devant une consonne nasale, la voyelle radicale tonique reste généralement mi-fermée» (rema, pena, abona), and names tomar and somar as verbs with the open vowel. The Infopédia rows of the pinned lexicon have the open vowel in the two verbs of those examples that have a row: toma ˈtɔmɐ and remo ˈʀɛmu (first of two readings). The Portugal readings of the English Wiktionary (WikiPron por_latn_po_broad, a wiki source) have the open vowel in every form of this class that they hold. The rule changes nothing: it keeps these forms out of the close rules that follow. The list holds the forms in ⟨-a -as -o⟩ of apaixonar, desmoronar, destronar, detonar, telefonar, embromar, engomar, retomar, ronronar and clonar, the forms in ⟨-a -as -o⟩ of tomar, and the forms in ⟨-a -as⟩ of abandonar, abonar, assomar and ressonar, whose first person is also a noun with the close vowel in Infopédia (abandono, abono, assomo, ressono). tomo is also a noun with the close vowel in Infopédia (ˈtomu); the list gives it the reading of the verb form, which is the frequent sense. somo is in the list as a form of somar, which Gonçalves Viana names with the open vowel. soma and somas are also the noun and its plural. Gonçalves Viana prints the noun with the open vowel also («ɐ sɔmɐ, l'addition», p. 77), and Infopédia has the close vowel (soma ˈsomɐ). The spec follows the dictionary for the noun, so soma and somas are not in the list and get the close vowel of the context."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "counts of the contexts eno, ema, ena, emo; Cunha & Cintra p. 85 obs. 1.ª",
+      "notes": "A stressed ⟨e⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close [e]: pena [ˈpenɐ], cena, antena, sereno, extremo, temos [ˈtemuʃ], podemos. Count, Infopédia headwords of the pinned lexicon with one reading of the stressed vowel: ⟨eno⟩ 139 of 142 close, ⟨ema⟩ 99 of 99, ⟨ena⟩ 75 of 77, ⟨emo⟩ 11 of 13. Cunha & Cintra (7th ed., p. 85, obs. 1.ª) say of the paroxytones with ⟨a e o⟩ before ⟨m n⟩: «No português-padrão de Portugal podem ser ou semifechadas ou semiabertas»; the grammar gives no rule for the choice, so the default follows the dictionary majority and PT_LEX_OPEN_E_BEFORE_NASAL lists the open words. For the forms in ⟨-emos⟩: Ciberdúvidas, consultório 37720 (C. Rocha, 2023): «Essa alternância só ocorre na 1.ª pessoa do plural dos verbos irregulares da 2.ª conjugação na pronúncia padrão do português de Portugal. Nos verbos regulares dessa conjugação não há diferença, e a vogal e é sempre fechada.» The answer gives podemos «[pudêmuch] – com [ê] fechado» and pudemos «[pudémuch] – com [é] aberto». For the stem-stressed forms of the first conjugation the sources differ, and PT_LEX_VERB_OPEN_E_BEFORE_NASAL keeps the open default for the listed verbs. The ending ⟨am⟩ is outside the rule. Before a final ⟨e⟩ the dictionary has the open vowel (⟨ene⟩ 36 of 39, ⟨eme⟩ 12 of 16), so the rule does not apply there."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "counts of the contexts eno, ema, ena, emo; Cunha & Cintra p. 85 obs. 1.ª",
+      "notes": "A stressed ⟨e⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close [e]: pena [ˈpenɐ], cena, antena, sereno, extremo, temos [ˈtemuʃ], podemos. Count, Infopédia headwords of the pinned lexicon with one reading of the stressed vowel: ⟨eno⟩ 139 of 142 close, ⟨ema⟩ 99 of 99, ⟨ena⟩ 75 of 77, ⟨emo⟩ 11 of 13. Cunha & Cintra (7th ed., p. 85, obs. 1.ª) say of the paroxytones with ⟨a e o⟩ before ⟨m n⟩: «No português-padrão de Portugal podem ser ou semifechadas ou semiabertas»; the grammar gives no rule for the choice, so the default follows the dictionary majority and PT_LEX_OPEN_E_BEFORE_NASAL lists the open words. For the forms in ⟨-emos⟩: Ciberdúvidas, consultório 37720 (C. Rocha, 2023): «Essa alternância só ocorre na 1.ª pessoa do plural dos verbos irregulares da 2.ª conjugação na pronúncia padrão do português de Portugal. Nos verbos regulares dessa conjugação não há diferença, e a vogal e é sempre fechada.» The answer gives podemos «[pudêmuch] – com [ê] fechado» and pudemos «[pudémuch] – com [é] aberto». For the stem-stressed forms of the first conjugation the sources differ, and PT_LEX_VERB_OPEN_E_BEFORE_NASAL keeps the open default for the listed verbs. The ending ⟨am⟩ is outside the rule. Before a final ⟨e⟩ the dictionary has the open vowel (⟨ene⟩ 36 of 39, ⟨eme⟩ 12 of 16), so the rule does not apply there. This rule is the same context before a final ⟨s⟩ (penas, temos, zonas, somos)."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "counts of the contexts ona, oma, ono, omo; Cunha & Cintra p. 85 obs. 1.ª",
+      "notes": "A stressed ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close [o]: zona [ˈzonɐ], soma, aroma, sono, dono, abandono, somos [ˈsomuʃ], fomos. Count, Infopédia headwords of the pinned lexicon with one reading of the stressed vowel: ⟨ona⟩ 115 of 116 close, ⟨oma⟩ 112 of 113, ⟨ono⟩ 25 of 29, ⟨omo⟩ 23 of 29. Cunha & Cintra (7th ed., p. 85, obs. 1.ª): «No português-padrão de Portugal podem ser ou semifechadas ou semiabertas»; the default follows the dictionary majority and PT_LEX_OPEN_O_BEFORE_NASAL lists the open words. For the stem-stressed forms of the first conjugation the sources differ, and PT_VERB_IONAR_OPEN and PT_LEX_VERB_OPEN_O_BEFORE_NASAL keep the open default for those forms. The ending ⟨am⟩ is outside the rule. Before a final ⟨e⟩ the dictionary has the open vowel (⟨one⟩ 58 of 58: telefone, ciclone), so the rule does not apply there."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "counts of the contexts ona, oma, ono, omo; Cunha & Cintra p. 85 obs. 1.ª",
+      "notes": "A stressed ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close [o]: zona [ˈzonɐ], soma, aroma, sono, dono, abandono, somos [ˈsomuʃ], fomos. Count, Infopédia headwords of the pinned lexicon with one reading of the stressed vowel: ⟨ona⟩ 115 of 116 close, ⟨oma⟩ 112 of 113, ⟨ono⟩ 25 of 29, ⟨omo⟩ 23 of 29. Cunha & Cintra (7th ed., p. 85, obs. 1.ª): «No português-padrão de Portugal podem ser ou semifechadas ou semiabertas»; the default follows the dictionary majority and PT_LEX_OPEN_O_BEFORE_NASAL lists the open words. For the stem-stressed forms of the first conjugation the sources differ, and PT_VERB_IONAR_OPEN and PT_LEX_VERB_OPEN_O_BEFORE_NASAL keep the open default for those forms. The ending ⟨am⟩ is outside the rule. Before a final ⟨e⟩ the dictionary has the open vowel (⟨one⟩ 58 of 58: telefone, ciclone), so the rule does not apply there. This rule is the same context before a final ⟨s⟩ (penas, temos, zonas, somos)."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_NOME",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "word": [
+        "nome",
+        "nomes",
+        "pronome",
+        "pronomes",
+        "sobrenome",
+        "sobrenomes",
+        "cognome",
+        "cognomes",
+        "codinome",
+        "codinomes",
+        "antenome",
+        "agnome",
+        "prenome",
+        "prenomes"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows nome, pronome, cognome, codinome, antenome, agnome",
+      "notes": "nome and its compounds have a close stressed [o]; the context ⟨o⟩ + ⟨m⟩ + final ⟨e⟩ has no default of its own (fome has the open vowel). Infopédia rows of the pinned lexicon: nome ˈnom(ə), and pronome, cognome, codinome, antenome and agnome with [o]."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "p. 85 obs. 5.ª; p. 431 obs. 3.ª c",
+      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. The two pages state the words in ⟨-oo⟩ and the verbs in -oar. The nouns in ⟨-oa⟩ (pessoa, coroa, lagoa) rest on the dictionary count, so the status is partial. Count of the Infopédia headwords of the pinned lexicon, made by scripts/count_pt_stressed_mid_vowels.py: ⟨oa⟩ 73 of 73 close, ⟨oo⟩ 10 of 10. The count leaves out a word with a vowel letter before the ending. One such word, eoo, has the open vowel (ɛˈɔu), and the rule gives it the close one. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_phoneme_2": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ",
+        "̃w̃",
+        "̃j̃",
+        "m"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "p. 85 obs. 5.ª; p. 431 obs. 3.ª c",
+      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. The two pages state the words in ⟨-oo⟩ and the verbs in -oar. The nouns in ⟨-oa⟩ (pessoa, coroa, lagoa) rest on the dictionary count, so the status is partial. Count of the Infopédia headwords of the pinned lexicon, made by scripts/count_pt_stressed_mid_vowels.py: ⟨oa⟩ 73 of 73 close, ⟨oo⟩ 10 of 10. The count leaves out a word with a vowel letter before the ending. One such word, eoo, has the open vowel (ɛˈɔu), and the rule gives it the close one. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it. This rule is the same context before a final ⟨s⟩ or ⟨m⟩ (pessoas, voos, magoam)."
+    },
+    {
+      "id": "PT_LEX_OPEN_ORES",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "word": [
+        "maiores",
+        "melhores",
+        "menores",
+        "piores",
+        "pormenores",
+        "suores",
+        "redores",
+        "arredores",
+        "alfajores",
+        "chadores",
+        "adores",
+        "chores",
+        "demores",
+        "namores",
+        "ignores",
+        "explores",
+        "decores",
+        "colabores",
+        "comemores",
+        "elabores",
+        "evapores",
+        "devores",
+        "implores",
+        "incorpores",
+        "mores",
+        "comores",
+        "acores"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "p. 431 obs. 3.ª",
+      "notes": "Words in ⟨-ores⟩ with an open stressed ⟨o⟩, listed before PT_SUFFIX_ORES_CLOSE. They are the plurals of the words that PT_LEX_OPEN_O_SUFFIX lists (maior, melhor, menor, pior, pormenor) and second person forms of first conjugation verbs with an open stem vowel (não chores, não demores): Cunha & Cintra (7th ed., p. 431, obs. 3.ª) say that the verbs with a stem ⟨o⟩ follow lograr, with the open vowel in the stem-stressed forms."
+    },
+    {
+      "id": "PT_SUFFIX_ORES_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_phoneme_2": [
+        "ɨ",
+        "e",
+        "ɛ"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "pp. 197-198",
+      "notes": "The stressed ⟨o⟩ of word-final ⟨-ores⟩ is close [o], as in the singular ⟨-or⟩ of PT_SUFFIX_OR_CLOSE: valores [vɐˈloɾɨʃ], flores, cores, professores, utilizadores. Cunha & Cintra (7th ed., pp. 197-198, «Plural com alteração de timbre da vogal tônica») list the nouns that open the vowel in the plural; each is a noun in ⟨-o⟩ with a close [o] (olho, ovo, porto, posto). A noun outside that class takes the plural ending with no change of the vowel. No page that was read states that in words, so the status is partial."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s",
+        "z"
+      ],
+      "word": [
+        "teses",
+        "reveses",
+        "conveses",
+        "vieses",
+        "dezes",
+        "fezes",
+        "rezas",
+        "pesas",
+        "prezas",
+        "desprezas",
+        "fresas",
+        "rezes",
+        "peses",
+        "prezes",
+        "desprezes"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "inferred",
+      "locator": "rows tese, revés, convés, viés, reza, pesa",
+      "notes": "Words with an open stressed ⟨e⟩ before ⟨s z⟩ and a plural or verb ending, listed before the plural suffix rules. teses is the plural of tese, and reveses, conveses and vieses are the plurals of words in stressed ⟨-és⟩, which the spelling marks as open. rezas, pesas, prezas, desprezas and fresas are the forms in ⟨-s⟩ of the words that PT_LEX_OPEN_E_SUFFIX lists. dezes is the plural of dez, and fezes has the open vowel in the Infopédia rows (ˈfɛzəʃ)."
+    },
+    {
+      "id": "PT_SUFFIX_EZES_ESES_CLOSE",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "z",
+        "s"
+      ],
+      "followed_by_phoneme_2": [
+        "ɨ",
+        "e",
+        "ɛ"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "pp. 197-198",
+      "notes": "The stressed ⟨e⟩ of word-final ⟨-ezes⟩ and ⟨-eses⟩ is close [e]: vezes [ˈvezɨʃ], meses [ˈmezɨʃ], portugueses, franceses. They are the plurals of the words in ⟨-ez⟩ (PT_SUFFIX_EZ_CLOSE) and in ⟨-ês⟩, which the spelling marks as close. Cunha & Cintra (7th ed., pp. 197-198, «Plural com alteração de timbre da vogal tônica») list the nouns that open the vowel in the plural; each is a noun in ⟨-o⟩ with a close [o] (olho, ovo, porto, posto). A noun outside that class takes the plural ending with no change of the vowel. No page that was read states that in words, so the status is partial."
+    },
+    {
+      "id": "PT_SUFFIX_EZAS_ESAS_CLOSE",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "z",
+        "s"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "pp. 197-198",
+      "notes": "The stressed ⟨e⟩ of word-final ⟨-ezas⟩ and ⟨-esas⟩ is close [e], as in the singular of PT_SUFFIX_EZA_ESA_CLOSE: empresas [ẽˈpɾezɐʃ], mesas, despesas, portuguesas, certezas. Cunha & Cintra (7th ed., pp. 197-198, «Plural com alteração de timbre da vogal tônica») list the nouns that open the vowel in the plural; each is a noun in ⟨-o⟩ with a close [o] (olho, ovo, porto, posto). A noun outside that class takes the plural ending with no change of the vowel. No page that was read states that in words, so the status is partial."
+    },
+    {
+      "id": "PT_SUFFIX_ONHOS_CLOSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "nh"
+      ],
+      "followed_by_phoneme_2": [
+        "a",
+        "ɐ",
+        "o",
+        "u"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "ʃ",
+        "z",
+        "ʒ"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "partial",
+      "locator": "pp. 197-198",
+      "notes": "The stressed ⟨o⟩ of ⟨-onhos⟩ and ⟨-onhas⟩ is close [o], as in the singular of PT_SUFFIX_ONHO_CLOSE: risonhos, medonhas, sonhos, vergonhas. Cunha & Cintra (7th ed., pp. 197-198, «Plural com alteração de timbre da vogal tônica») list the nouns that open the vowel in the plural; each is a noun in ⟨-o⟩ with a close [o] (olho, ovo, porto, posto). A noun outside that class takes the plural ending with no change of the vowel. No page that was read states that in words, so the status is partial."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_O",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "controlo",
+        "reembolso",
+        "composto",
+        "boca",
+        "bocas",
+        "agosto",
+        "doce",
+        "doces"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows controlo, reembolso, composto",
+      "notes": "Nouns and participles with a close stressed ⟨o⟩ whose spelling is also a first person verb form with the open vowel (eu controlo, eu reembolso). The rule gives the reading of the noun, which is the dictionary entry. Gonçalves Viana (1903, §160, p. 76, read on the page image) states the pattern: «si le substantif se termine par u, la voyelle tonique devient mi-fermée, e, o», with the noun encerro against the verb form encerro. Infopédia rows of the pinned lexicon: controlo kõˈtrolu, reembolso ʀjẽˈboɫsu, composto kõˈpoʃtu, boca ˈbokɐ, agosto ɐˈɡoʃtu, doce ˈdos(ə). For boca, agosto and doce the verb is rare (bocar, agostar, doçar). bocas and doces are regular plurals outside the class of pp. 197-198. The plurals are not in the list: Cunha & Cintra (7th ed., pp. 197-198) give an open vowel in the plural of posto and, for Portugal, of bolso, and no source that was read gives controlos. The feminine composta has the open vowel in the same rows (kõˈpɔʃtɐ)."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_E",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "word": [
+        "concerto",
+        "concertos",
+        "endereço",
+        "endereços",
+        "segredo",
+        "segredos",
+        "esquerdo",
+        "esquerdos",
+        "esquerda",
+        "esquerdas",
+        "governo",
+        "governos",
+        "rede",
+        "redes",
+        "caneta",
+        "canetas",
+        "tapete",
+        "tapetes"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows concerto, endereço, segredo, esquerdo, esquerda, governo",
+      "notes": "Nouns and adjectives with a close stressed ⟨e⟩. concerto, endereço, segredo and governo are also first person verb forms with the open vowel (eu concerto, eu governo); the rule gives the reading of the noun, which is the dictionary entry, and Gonçalves Viana (1903, §160, p. 76) states the pattern of the close noun in ⟨-o⟩ against the open verb form. Infopédia rows of the pinned lexicon: concerto kõˈsertu, endereço ẽdəˈresu, segredo səˈɡredu, esquerdo iʃˈkerdu, esquerda iʃˈkerdɐ, governo ɡuˈvernu, rede ˈʀed(ə), caneta kɐˈnetɐ, tapete tɐˈpet(ə). For rede, caneta and tapete the verb is rare (redar, canetar, tapetar)."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_FOSSE",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "fosse",
+        "fosses",
+        "fossem",
+        "foram",
+        "forem",
+        "formos"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "inferred",
+      "locator": "p. 87 rule 8.ª; p. 413",
+      "notes": "The forms of ser and ir on the stem fo- have a close [o]: fosse [ˈfosɨ], fosses, fossem, foram, forem, formos. Cunha & Cintra (7th ed., p. 87, rule 8.ª) print «fôsseis» with the circumflex accent of a close vowel, next to «fósseis» (the noun) with the acute accent; p. 413, in the paradigm of ser, prints «fôramos» and «fôreis». The unaccented forms of the same stem are an inference from that accent. fora is not in the list: the adverb fora has the open vowel and is the common word."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_ERAM",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "word": [
+        "eram",
+        "eras"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "inferred",
+      "locator": "p. 413",
+      "notes": "eram and eras have the open [ɛ] of era (PT_LEX_OPEN_E). The first and second person plural of the same tense carry the acute accent of an open vowel in the spelling: éramos, éreis (Cunha & Cintra, 7th ed., p. 413, the paradigm of ser)."
     },
     {
       "id": "PT_SUFFIX_EMA_CLOSE",
@@ -2595,6 +3473,32 @@
       "citation_status": "partial"
     },
     {
+      "id": "PT_LEX_OPEN_E_PREPALATAL",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "lh"
+      ],
+      "word": [
+        "velho",
+        "velhos",
+        "velha",
+        "velhas",
+        "evangelho",
+        "evangelhos"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "partial",
+      "locator": "rows velho, velha, evangelho",
+      "notes": "velho and evangelho keep the open [ɛ] before ⟨lh⟩; the rule stands before PT_STRESSED_E_PREPALATAL_CLOSE. Infopédia rows of the pinned lexicon: velho ˈvɛʎu, velha ˈvɛʎɐ, evangelho."
+    },
+    {
       "id": "PT_STRESSED_E_PREPALATAL_CLOSE",
       "phonemes": [
         "ɛ"
@@ -2798,9 +3702,11 @@
         "ex",
         "cálix",
         "cóccix",
-        "maxim"
+        "maxim",
+        "fixe",
+        "fixes"
       ],
-      "notes": "Words that keep [ʃ] where a later rule gives [ks]: cálix [ˈkaliʃ] and cóccix against the rule for a final ⟨x⟩, maxim against the rule for ⟨a x i⟩, the prefix ex of a hyphenated word, and the letter name x. The Infopédia readings of cálix and cóccix end in [ʃ], maxim has [ʃ], and the prefix has [ʃ] in ex-colónia ɐjʃkuˈlɔnjɐ and ex-marido ɐjʃmɐˈridu. The noun ex has the same spelling; Infopédia prints it [ˈɛks], and it gets the reading of the prefix here.",
+      "notes": "Words that keep [ʃ] where a later rule gives [ks]: cálix [ˈkaliʃ] and cóccix against the rule for a final ⟨x⟩, maxim against the rule for ⟨a x i⟩, the prefix ex of a hyphenated word, the word fixe against the stem fix of PT_X_KS_STEMS (the forms fixei and fixem of fixar keep the [ks] of the stem), and the letter name x. The Infopédia readings of cálix and cóccix end in [ʃ], maxim has [ʃ], and the prefix has [ʃ] in ex-colónia ɐjʃkuˈlɔnjɐ and ex-marido ɐjʃmɐˈridu. The noun ex has the same spelling; Infopédia prints it [ˈɛks], and it gets the reading of the prefix here.",
       "source_id": "unified_lexicon_infopedia",
       "locator": "entries cálix, cóccix, maxim, ex-colónia, ex-marido",
       "citation_status": "partial"
@@ -2837,10 +3743,9 @@
         "coxálg"
       ],
       "word_contains_grapheme_not": [
-        "fixe",
         "fixola"
       ],
-      "notes": "Stems whose ⟨x⟩ is [ks] in a context where the default is [ʃ]: fixar, uxoricida, marxismo, axónio, oxalato, boxador, lexema, mixagem, remix, hidróxido, peróxido, coxalgia. Count: of the 102 Infopédia words with a listed stem and outside the exclusion list (fixe, fixola keep [ʃ]), 102 have [ks]. A stem that only one headword has stays out of the list.",
+      "notes": "Stems whose ⟨x⟩ is [ks] in a context where the default is [ʃ]: fixar, uxoricida, marxismo, axónio, oxalato, boxador, lexema, mixagem, remix, hidróxido, peróxido, coxalgia. Count: of the 102 Infopédia words with a listed stem and outside the exclusion list (fixola keeps [ʃ]) and the word fixe of PT_X_PALATAL_WORDS, 102 have [ks]. A stem that only one headword has stays out of the list.",
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial"
@@ -3241,6 +4146,16 @@
   "notes": "Modern European Portuguese (PT-PT). Base mapping uses a neutral orthographic standard. Digraphs per Acordo Ortográfico. Portuguese preserves the /v/~/b/ distinction (unique in Ibero-Romance — Castilian merged them). Nasal vowels and extreme vowel reduction are diagnostic features. Post-lexical allophony: the diagnostic EP unstressed vowel reduction (unstressed /a/->[ɐ], /e/->[ɨ] (word-final often deletable), /o/->[u]) is realised in the PRE-lexical positional_graphemes map (the nucleus_stressed/nucleus_unstressed/pretonic/posttonic/word_final rows), so no redundant allophone rule restates it. The allophone_rules layer adds the post-lexical CONSONANT realisations that the grapheme map cannot reach cleanly at word edges: dark coda /l/->[ɫ], and the Lisbon-standard coda sibilants /s/->[ʃ], /z/->[ʒ] (the 'chiado'). Intervocalic voiced-stop spirantisation (/b d ɡ/->[β ð ɣ]; Mateus & d'Andrade 2000) is a genuine EP process but is DELIBERATELY NOT encoded here: every available pt gold (infopedia_pt, ep_dialects, wikipron) is broad/phonemic and transcribes the stops, so a spirantisation rule is correct yet regresses all measurable golds with none rewarding it; it is left for a future narrow-transcription task. Dialect-specific sibilant/vocalism deltas (northern apico-alveolar coda [s̺], insular vocalism) are handled by the pt-PT-x-* dialect specs, not the base. Benchmark honesty: the coda sibilant rules improve every pt gold; the dark-l rule improves the narrow human golds (infopedia_pt, ep_dialects) but regresses the broader WikiPron pt row (which transcribes coda /l/ as plain [l]) — it is kept per the honesty gate because the higher-quality golds reward it, with the divergence documented. Coda vowel nasalisation: a vowel before a tautosyllabic (coda) ⟨m/n⟩ nasalises (campo [ˈkɐ̃pu], sim [ˈsĩ], bom [ˈbõ]); this is modelled by the positional m/n before_consonant/word_final → U+0303 tilde plus the PT_NASAL_*_RAISE / PT_NASAL_O_UNRED vowel-quality rules (Mateus & d'Andrade 2000: ch.2, 'Nasality'). Word-final ⟨-am⟩, ⟨-em/-ém⟩ and ⟨-ens/-éns⟩ are the nasal DIPHTHONGS [ɐ̃w̃], [ɐ̃j̃] and [ɐ̃j̃ʃ] (cantam [ˈkɐ̃tɐ̃w̃], homem [ˈɔmɐ̃j̃], homens [ˈɔmɐ̃j̃ʃ]), built by the PT_FINAL_* allophone rules. Northern lects and the Algarve override the -em/-ens nucleus in their own specs. A nasal vowel does not reduce: the unstressed nasal ⟨e⟩ is [ẽ], never [ɨ̃] (PT_NASAL_E_UNRED; the Minho lects keep a pretonic [ɨ̃]). Related pre-existing gap (NOT introduced by nasalisation): the ⟨gu⟩ digraph maps to [ɡ] dropping a NUCLEAR ⟨u⟩ before a consonant (algum, segundo, água), which is wrong for gu+a/o/u; the coda-nasalisation engine guard only ensures no invalid tilde is emitted onto the stranded [ɡ], it does not fix the ⟨gu⟩ vowel-drop itself. SIBILANTS: the standard has plain alveolar /s z/. Cruz-Ferreira's IPA illustration of the Lisbon standard (Handbook of the IPA 1999, pp. 126-127) puts plain s and z in the Alveolar column of the consonant chart, with caço [ˈkasu] against caso [ˈkazu]. ⟨ss⟩ is therefore declared here as [s]. Without the key, the ⟨ss⟩ of roa-x-galaico-pt and pt-PT-x-medieval fell through as the apico-alveolar [s̺], and isso came out [ˈis̺u]. Positional ⟨c⟩ before ⟨e i⟩, ⟨ç⟩ and ⟨s⟩ were already plain. Mateus & d'Andrade 2000 was sought for this entry and not read. The northern apico-alveolar is a dialect delta: a pt-PT-x-* spec that has it declares its own ⟨ss⟩. APOSTROPHE: the 1990 orthographic agreement (Base XVIII 1º a), p. 18, and 1º b)-c), p. 19, of the APEL text) writes the contractions d'Ele, n'Ela, pel'A, lh'O and the elisions Sant'Ana and Nun'Álvares with an apostrophe, and states that the graphic split 'nunca impede na leitura a combinação fonética'. The two parts are read as one word, so word_internal_apostrophe is true. apostrophe_elision is true, so the word takes the host's clitic status and whole-word entry, and d'Os reads as the contraction dos. The agreement does not list ⟨d'água⟩, and it is not claimed here. DOUBLED LETTERS: collapse_geminates is true, so a doubled consonant letter in a loan reads as one consonant. Priberam gives lobby |lóbi| and hobby |óbi|. The flag is not inherited, so every pt-PT child spec sets it. The ⟨zz⟩ of an Italian loan (pizza, Priberam |pitsa|) is [ts], which no spelling rule gives; it reads one [z]. FOREIGN LETTERS ⟨ü ë ï⟩ AND ⟨ä ö⟩. AO1990 Base I, 3.º: \"Em congruência com o número anterior, mantém-se nos vocábulos derivados eruditamente de nomes próprios estrangeiros quaisquer combinações gráficas ou sinais diacríticos não peculiares à nossa escrita que figurem nesses nomes: comtista, de Comte; garrettiano, de Garrett; jeffersónia/ jeffersônia, de Jefferson; mülleriano, de Müller; shakesperiano, de Shakespeare.\" The Obs. to Base XIV: \"Conserva-se, no entanto, o trema, de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros: hübneriano, de Hübner, mülleriano, de Müller, etc.\" The norm keeps the letters and gives no reading. Priberam divides mülleriano as mül·le·ri·a·no, five syllables, and gives no IPA. (1) German ⟨ü⟩ in names (Müller, Hübner, Zürich): read [u]. Source: Miro (TigreGotico, native speaker): \"other than ü→u i suppose\"; citation pending. The Portuguese exonyms Zurique (Zürich) and Munique (München) adapt ⟨ü⟩ as ⟨u⟩; they are remembered, and neither the VOP nor Priberam holds an entry, so no source for them was opened. (2) German and Nordic ⟨ö ä⟩ (Köln, Göteborg, Bärbel): no rows. The Portuguese reading is not cited. The tests hold expected values of o and ɛ as strict xfails until a citation exists. (3) French diaeresis ⟨ë ï⟩ and ⟨ü⟩ after a vowel (Noël, Israël, maïs, capharnaüm). The OQLF Banque de dépannage linguistique, \"Tréma sur les voyelles i, u et e\", gives the function: \"pour signifier que deux voyelles qui se suivent se prononcent séparément, l'une après l'autre\". On ⟨ë⟩ it says \"Le tréma sur le e est rare, lui aussi\", \"surtout lorsque cette voyelle est précédée d'un a ou d'un o\", with Israël and Noël as examples. On ⟨ï⟩ it says \"On prononcera donc maïs [mais], (ma-is) en séparant les deux voyelles\". On ⟨ü⟩ it says \"Le tréma sur le u est très rare, mais il permet de séparer les lettres a et u de façon qu'elles se prononcent séparément, et non comme la lettre o\", with capharnaüm as the example. So the base vowel is a nucleus of its own. (4) Portuguese ⟨gü qü⟩ are a separate case: the trema marks a pronounced ⟨u⟩ (AO1990 Base XX, 5.º) and the rows read [ɡw kw]. The Acordo of 1945, item 27, says the trema as diérese separated two vowels in poetry before its suppression: \"Nem sequer se emprega na poesia, mesmo que haja separação de duas vogais que normalmente formam ditongo: saudade, e não saüdade\". The Formulário of 1911 (Portal da Língua Portuguesa text) holds no clause on the trema. The vowel-height and reduction rules name the graphemes ⟨e o u i⟩, so ⟨ü ë ï⟩ take their listed value and none of those rules. GRAVE ⟨è ò ì⟩: an unreduced unstressed vowel. AO1990 keeps the grave only on ⟨à⟩ and its contractions, so ⟨è ò ì⟩ are not valid spelling. o2i reads them because the orthoepy respellings of the Priberam dictionary use the grave for an open vowel that takes no stress: exabyte |ècsabáite|, póster |pósstèr|, sweater |suétèr|, backup |bècâp|, kilobit |quilòbíte|. They write a final unstressed ⟨ì⟩ for a full [i]: buggy |bâguì|, cookie |cúquì|, husky |âskì|, zombie |zômbì|. They write ⟨à⟩ inside a word for an unreduced [a]: cartoon |càrtúne|, marshmallow |màrchemélau|, apartheid |àpàrtáide|. ⟨è⟩ reads [ɛ], ⟨ò⟩ reads [ɔ] and ⟨ì⟩ reads [i]; the inherited ⟨à⟩ row already reads [a]. They are not marked_vowels, so they do not move the stress; a written acute elsewhere in the word keeps it. The older orthographic grave gets the same reading. The 1945 Acordo (Decreto 35 228), Base XXIII, writes it on the subtonic syllable of adverbs in -mente: \"Escrevem-se com acento grave, na parte anterior ao sufixo, os advérbios em mente que provêm de formas marcadas com acento agudo\" (sòmente, benèficamente). For derivatives in z-suffixes it says: \"Do mesmo modo, escrevem-se com acento grave, na parte anterior à terminação, os derivados em que entram sufixos precedidos do infixo z\" (\"pèzudo, santa-fèzal, sòzinho\"). Decreto-Lei 32/73 removed it: \"São eliminados da ortografia oficial portuguesa os acentos circunflexos e os acentos graves com que se assinalam as sílabas subtónicas dos vocábulos derivados com o sufixo mente e com os sufixos iniciados por z.\" Brazil removed it by Lei 5.765/1971, Art. 1.º: \"o acento circunflexo e o grave com que se assinala a sílaba subtônica dos vocábulos derivados em que figura o sufixo mente ou sufixos iniciados por z\". The 1945 Acordo summary, point 26, calls the grave \"deste acento, normalmente indicativo de abertura vocálica\". ⟨è⟩ is [ɛ] and ⟨ò⟩ is [ɔ], not the reduced value.",
   "sources": [
     {
+      "id": "ciberduvidas_37720",
+      "author": "Rocha, Carlos",
+      "year": 2023,
+      "title": "Podemos e pudemos",
+      "publisher": "Ciberdúvidas da Língua Portuguesa, consultório 37720",
+      "url": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/podemos-e-pudemos-no-portugues-europeu/37720",
+      "pages": null,
+      "notes": "READ (saved page). The rule PT_STRONG_PRETERITE_EMOS_OPEN also quotes consultório 30673 (Soares, Alexandra, 2012, «A pronúncia do e nas formas verbais», https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-do-e-nas-formas-verbais/30673), read as a saved page."
+    },
+    {
       "id": "acordo_1945_base_xxiii",
       "author": "Portugal",
       "year": 1945,
@@ -3461,7 +4376,7 @@
       "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
       "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
       "pages": null,
-      "notes": "Derived copy of dictionary pronunciations. The counts in the rule notes use the rows of portuguese_pronunciation_lexicon.jsonl at the pinned revision with region pt-PT and an Infopédia URL (119,538 rows), read from the file. The x counts use the 2,054 lowercase words with one ⟨x⟩ before a vowel or at the end of the word. The year is the year of access."
+      "notes": "Derived copy of dictionary pronunciations. The counts in the rule notes use the rows of portuguese_pronunciation_lexicon.jsonl at the pinned revision with region pt-PT and an Infopédia URL (119,538 rows), read from the file. The x counts use the 2,054 lowercase words with one ⟨x⟩ before a vowel or at the end of the word. The counts of the stressed height by ending come from scripts/count_pt_stressed_mid_vowels.py; the docstring of the script states the filter. The year is the year of access."
     },
     {
       "id": "freitas_rodrigues2003",

@@ -66,7 +66,7 @@ class TestStandardZ:
         assert G2P("pt-PT-x-porto").transcribe("estás bem") == "iʃˈtaʒ ˈbẽj̃"
 
     def test_as_bocas_voices_before_b(self):
-        assert G2P("pt-PT").transcribe("as bocas") == "ɐʒ ˈbɔkɐʃ"
+        assert G2P("pt-PT").transcribe("as bocas") == "ɐʒ ˈbokɐʃ"
 
     def test_os_dois_voices_before_d(self):
         assert G2P("pt-PT").transcribe("os dois") == "uʒ ˈdojʃ"

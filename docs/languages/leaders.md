@@ -14,7 +14,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
-| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1775 | 0.1766 to 0.1784 | lexicon-derived | [pt-PT.md](pt-PT.md) |
+| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1763 | 0.1754 to 0.1772 | lexicon-derived | [pt-PT.md](pt-PT.md) |
 | `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1179 | 0.1161 to 0.1199 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0572 to 0.0581 | machine-generated | [fr-FR.md](fr-FR.md) |
