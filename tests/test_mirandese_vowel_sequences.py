@@ -77,6 +77,16 @@ def test_plural_of_final_ie_and_ue(word, want):
 
 
 @pytest.mark.parametrize("word, want", [
+    # Vasconcelos (1901, vol. II, pp. 35-36): Send. "ti, tis, mi, di" and "ru, tu, su, dus"
+    # against central "tìệ, tìệs, mìệ, dìệ" and "rùệ, tùệ, sùệ, dùệs".
+    ("tie", "ˈti"), ("ties", "ˈtis̺"), ("mie", "ˈmi"), ("die", "ˈdi"),
+    ("rue", "ˈru"), ("tue", "ˈtu"), ("sue", "ˈs̺u"), ("dues", "ˈdus̺"), ("sues", "ˈs̺us̺"),
+])
+def test_sendim_final_ie_and_ue(word, want):
+    assert ipa(word, "mwl-x-sendim") == want
+
+
+@pytest.mark.parametrize("word, want", [
     # "recomenda-se o emprego de til sobre o u (ũa, algũa, etc.). Se isso não for
     # possível por dificuldades técnicas, admite-se a sua omissão"
     ("ua", "ˈũŋɐ"), ("uas", "ˈũŋɐs̺"), ("algua", "ɐɫˈɣũŋɐ"), ("nua", "ˈnũŋɐ"), ("dua", "ˈdũŋɐ"),

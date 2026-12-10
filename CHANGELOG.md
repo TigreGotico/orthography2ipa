@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.12a3](https://github.com/TigreGotico/orthography2ipa/tree/9.1.12a3) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.12a2...9.1.12a3)
+
+**Merged pull requests:**
+
+- ci: refresh the package index before the downstream jobs install espeak-ng [\#3242](https://github.com/TigreGotico/orthography2ipa/pull/3242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.12a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.12a2) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.12a1...9.1.12a2)
@@ -330,10 +338,6 @@
 ## [7.148.2a6](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a6) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.2a5...7.148.2a6)
-
-**Merged pull requests:**
-
-- chore: es-ES follows the linguatag catalog id stan1288 [\#3082](https://github.com/TigreGotico/orthography2ipa/pull/3082) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.148.2a5](https://github.com/TigreGotico/orthography2ipa/tree/7.148.2a5) (2026-12-05)
 

@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 8 sources and has 3 scored datasets.
+Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 9 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -93,7 +93,7 @@ An unstressed ⟨a⟩ is the open [a] before an ⟨l⟩ of the same syllable: `s
 
 The digraph ⟨ou⟩ is [ow]: `touro` [ˈtowɾu], `sou` [ˈs̺ow]. The word list `mirandese_g2p` writes [ow] in its 14 words with ⟨ou⟩, and Guedes de Oliveira, Veloso and Fernández Rei (2022) give *"Diphthongization of [o] > [ow]"* (`oubrigar`). Vasconcelos writes the diphthong *öu*, with a base vowel that he compares to the *o* of English *go*, *no* (§2, p. 174); [ɵw] is the second candidate.
 
-A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs̺õ]. The Convenção says *"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"*, and its alphabet table gives a final ⟨n⟩ as the mark of the nasal vowel before it. The word list `mirandese_g2p` writes [õ] in its three words in ⟨-on⟩. The nasal diphthong [ɵ̃w̃] is the second candidate: Vasconcelos gives Latin -ONE as *-öũ* (§110, p. 257, *perdigöũ*), with the base vowel *ö* of his diphthong *öu*. Guedes de Oliveira, Veloso and Fernández Rei (2022) transcribe `coraçon` as [kurɐsõw̃]; that reading is not a candidate, because no gold set holds it. Vasconcelos gives *non* as *nó* (`non` [ˈno]).
+A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs̺õ]. The Convenção says *"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"*, and its alphabet table gives a final ⟨n⟩ as the mark of the nasal vowel before it. The word list `mirandese_g2p` writes [õ] in its three words in ⟨-on⟩. The nasal diphthong [ɵ̃w̃] is the second candidate: Vasconcelos gives Latin -ONE as *-öũ* (§110, p. 257, *perdigöũ*), with the base vowel *ö* of his diphthong *öu*. Guedes de Oliveira, Veloso and Fernández Rei (2022) transcribe `coraçon` as [kurɐsõw̃]; that reading is not a candidate, because no gold set holds it for a final ⟨-on⟩. Vasconcelos gives *non* as *nó* (`non` [ˈno]).
 
 A final ⟨-ie⟩ or ⟨-ue⟩ has two syllables: *"Não são ditongos propriamente ditos, mas verdadeiros dissyllabos"* (§11, p. 185). So `tie` is [ˈtɪə], `tue` is [ˈtʊə] and `rue` is [ˈrʊə]. The stress falls on the *i* or *u*, and the vowels before it reduce like any pretonic vowel (p. 200): `fazie` [fɐˈzɪə], `tenie` [tɨˈnɪə]. A written accent keeps its place (`série` [ˈs̺eɾɪə]).
 
@@ -206,16 +206,17 @@ These specs name `mwl` as their parent. They are sorted by country, and a lect w
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 8 works. 4 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
+The spec cites 9 works. 4 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
 
 1. <a id="src-guedes_veloso_fernandez_rei2022"></a>Guedes de Oliveira, Pedro, Veloso, João & Fernández Rei, Elisa (2022). *A first approach on the phonology of Mirandese language: the neutral declaratives and interrogatives*. 10èmes rencontres du Réseau Français de Phonologie (RFP 2022), Porto, HAL hal-04608677. [hal.science](https://hal.science/hal-04608677)
 2. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
 3. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press. Cited: 11.
 4. <a id="src-cunha_cintra1984"></a>Cunha, C. & Cintra, L.F.L. (1984). *Nova Gramática do Português Contemporâneo*. Sá da Costa.
 5. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 173-180, 187-191, 200-201, 237-239, 265. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
-6. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
-7. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
-8. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
+6. <a id="src-vasconcelos1901"></a>Vasconcelos, J. Leite de (1901). *Estudos de Philologia Mirandesa, vol. II*. Imprensa Nacional, Lisboa. Cited: 35-36.
+7. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
+8. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
+9. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
