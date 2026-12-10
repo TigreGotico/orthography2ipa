@@ -10,12 +10,16 @@ the source entry ``unified_lexicon_infopedia`` pins).
 A word counts for an ending when:
 
 - its rows have the region ``pt-PT`` and an Infopédia URL;
-- in lower case it has only the letters a-z and à-ü, and no accent mark;
+- the headword is put in lower case; it then has only the letters a-z and à-ü,
+  and none of the accent marks á é í ó ú â ê ô ã õ à;
 - it ends in the letters of the ending, with no plural ⟨s⟩;
 - the letter before the ending is not a vowel letter; the ⟨u⟩ of ⟨qu gu⟩ is
   not counted as a vowel letter; a word that is only a nasal ending counts,
   and a hiatus ending needs a letter before it;
-- the first vowel after the first stress mark has one height in all its rows.
+- a row is read when the first vowel after its first stress mark is a mid
+  vowel of the ending ([e ɛ] for ⟨e⟩, [o ɔ] for ⟨o⟩); a row with another vowel
+  there is not read; the word has one such row at least, and the rows that
+  are read all have the same height.
 
 Run::
 
