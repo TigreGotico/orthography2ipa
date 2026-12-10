@@ -12,9 +12,9 @@ A word counts for an ending when:
 - its rows have the region ``pt-PT`` and an Infopédia URL;
 - in lower case it has only the letters a-z and à-ü, and no accent mark;
 - it ends in the letters of the ending, with no plural ⟨s⟩;
-- the letter before the ending is not a vowel letter, but for ⟨qu gu⟩; a word
-  that is only the ending counts; a hiatus ending also needs a letter before
-  it that is not ⟨q⟩ or ⟨g⟩;
+- the letter before the ending is not a vowel letter; the ⟨u⟩ of ⟨qu gu⟩ is
+  not counted as a vowel letter; a word that is only a nasal ending counts,
+  and a hiatus ending needs a letter before it;
 - the first vowel after the first stress mark has one height in all its rows.
 
 Run::
@@ -29,7 +29,7 @@ import json
 import re
 import unicodedata
 
-NASAL = ("eno", "ona", "oma", "ema", "ena", "ono", "omo", "emo", "one", "ene")
+NASAL = ("eno", "ona", "oma", "ema", "ena", "ono", "omo", "emo", "one", "ene", "eme")
 HIATUS = ("oa", "oo")
 ACCENT = re.compile("[áéíóúâêôãõà]")
 WORD = re.compile("[a-zà-ü]+")
@@ -60,9 +60,9 @@ def in_context(word: str, ending: str) -> bool:
     if not word.endswith(ending):
         return False
     before = word[: -len(ending)]
-    if ending in HIATUS:
-        return bool(before) and before[-1] not in "aeiouqg"
-    return not before or before[-1] not in "aeiou" or before.endswith(("qu", "gu"))
+    if not before:
+        return ending not in HIATUS
+    return before[-1] not in "aeiou" or before.endswith(("qu", "gu"))
 
 
 def count(rows: dict[str, set[str]], ending: str) -> tuple[int, int]:
