@@ -75,7 +75,7 @@ def test_the_diphthong_ei_stays_out(word, ipa):
 
 
 def test_sentence():
-    assert G2P("pt-PT").transcribe("o coelho fecha o espelho velho") == "u kuˈeʎu ˈfeʃɐ u iʃˈpeʎu ˈveʎu"
+    assert G2P("pt-PT").transcribe("o coelho fecha o espelho velho") == "u kuˈeʎu ˈfeʃɐ u iʃˈpeʎu ˈvɛʎu"
 
 
 @pytest.mark.parametrize("word, ipa", [
