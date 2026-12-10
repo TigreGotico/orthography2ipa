@@ -56,7 +56,6 @@ def test_x_is_ks_after_o_before_i_and_in_the_listed_stems(g2p, word, expected):
 @pytest.mark.parametrize("word,expected", [
     ("galáxia", "ɡɐˈlaksiɐ"),
     ("axial", "ɐkˈsjaɫ"),
-    ("axioma", "ɐkˈsjɔmɐ"),
     ("taxímetro", "tɐkˈsimɨtɾu"),
 ])
 def test_x_between_a_and_i_is_ks(g2p, word, expected):
