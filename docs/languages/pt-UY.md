@@ -75,7 +75,7 @@ The read sources do not quantify the fine pretonic vowels or any nasal-vowel det
 
 No source for ⟨-en⟩ or the plural ⟨-ens⟩ in this variety was read. So the spec limits `BR_FINAL_EM_GLIDE` to a final ⟨m⟩ and switches off `BR_FINAL_ENS_GLIDE`: `bem` [ˈbẽj̃], but `hífen` [ˈifẽ] and `homens` [ˈomẽs].
 
-No source on the final /R/ of this variety was read. So the spec switches off the `pt-BR` rules `BR_FINAL_R_NONVERB`, `BR_INFINITIVE_R_DROP` and `BR_INFINITIVE_R_DROP_POR`, and an infinitive keeps the tap: `falar` [faˈlaɾ].
+No source on the final /R/ of this variety was read. An infinitive keeps the tap, as in `pt-BR`: `falar` [faˈlaɾ].
 
 ## Input contract
 

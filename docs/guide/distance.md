@@ -278,7 +278,7 @@ The exact values belong to `linguatag` and move when its catalog gains a level. 
 `linguatag.temporal_distance(a, b, reference_year=2025)` compares the attestation periods of the two languages. It returns 1 minus the Jaccard index of the two intervals. A living language runs to `reference_year`. The function returns `None` when either language has no attestation period.
 
 ```python
-linguatag.temporal_distance("la", "es-ES")                 # 1.0
+linguatag.temporal_distance("osp", "es-ES")                # 1.0
 round(linguatag.temporal_distance("es-ES", "pt-PT"), 4)    # 0.3527
 ```
 

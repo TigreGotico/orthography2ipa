@@ -417,10 +417,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | ipa_childes | 4106 | 0.3397‡ | - | - | 0.2966 | 0.2907 | 0.1320 | 0.1386 | [0.3328, 0.3459] | 0.1120 | research | espeak-derived |
 | is | ipadict | 60642 | 0.2354 | - | - | 0.2032 | 0.2003 | 0.1551 | 0.1580 | [0.2341, 0.2366] | 0.1117 | research | lexicon-derived |
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2018, 0.2075] | 0.2023 | research | crowd-scraped |
-| it | vox_communis | 48570 | 0.0944‡ | - | - | 0.0736 | 0.0683 | 0.8145 | 0.8509 | [0.0913, 0.0972] | 0.6969 | research | epitran-derived |
-| it | wikipron | 82278 | 0.0343 | - | - | 0.0177 | 0.0116 | 0.8652 | 0.9165 | [0.0338, 0.0349] | 0.7636 | research | crowd-scraped |
-| it-IT | clips_it | 349110 | 0.0259 | 0.8379 | - | 0.0109 | 0.0073 | 0.8944 | 0.9298 | [0.0258, 0.0261] | 0.7980 | research | lexicon-unverified |
-| it-IT | ipa_childes | 4583 | 0.2283‡ | - | - | 0.2030 | 0.1991 | 0.2686 | 0.2819 | [0.2232, 0.2334] | 0.2090 | research | espeak-derived |
+| it | vox_communis | 48570 | 0.0940‡ | - | - | 0.0735 | 0.0683 | 0.8154 | 0.8513 | [0.0910, 0.0968] | 0.6996 | research | epitran-derived |
+| it | wikipron | 82278 | 0.0336 | - | - | 0.0175 | 0.0113 | 0.8670 | 0.9185 | [0.0331, 0.0341] | 0.7694 | research | crowd-scraped |
+| it-IT | clips_it | 349110 | 0.0257 | 0.8382 | - | 0.0108 | 0.0073 | 0.8949 | 0.9303 | [0.0255, 0.0259] | 0.8000 | research | lexicon-unverified |
+| it-IT | ipa_childes | 4583 | 0.2284‡ | - | - | 0.2032 | 0.1994 | 0.2682 | 0.2810 | [0.2231, 0.2335] | 0.2095 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0441, 0.0635] | 0.7894 | research | lexicon-derived |
 | izh | wikipron | 7886 | 0.0092 | - | - | 0.0092 | 0.0092 | 0.9369 | 0.9369 | [0.0083, 0.0103] | 0.9369 | research | crowd-scraped |
 | ja | ipadict | 115500 | 0.3276 | - | - | 0.3276 | 0.3276 | 0.2845 | 0.2845 | [0.3259, 0.3294] | 0.2845 | research | lexicon-derived |
@@ -579,15 +579,15 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ps | wikipron | 1075 | 0.2453 | - | - | 0.1938 | 0.1840 | 0.3265 | 0.3433 | [0.2345, 0.2571] | 0.2558 | research | crowd-scraped |
 | pt-AO | portal_lupo | 53144 | 0.2300‡ | 0.9957 | - | 0.1684 | 0.1534 | 0.2133 | 0.2607 | [0.2290, 0.2312] | 0.1055 | research | lupo-derived |
 | pt-AO | portuguese_tts | 20 | 0.1800‡ | - | - | - | - | - | - | [0.1500, 0.2122] | 0.0000 | research | llm-corrected |
-| pt-BR | ipa_childes | 2116 | 0.2066‡ | - | - | 0.1796 | 0.1689 | 0.2888 | 0.3209 | [0.1991, 0.2132] | 0.2476 | production | espeak-derived |
+| pt-BR | ipa_childes | 2116 | 0.2019‡ | - | - | 0.1751 | 0.1642 | 0.3048 | 0.3374 | [0.1944, 0.2087] | 0.2637 | production | espeak-derived |
 | pt-BR | ipadict | 95933 | 0.2304 | 0.9905 | - | 0.2267 | 0.2211 | 0.0500 | 0.0516 | [0.2295, 0.2313] | 0.0477 | production | machine-generated |
 | pt-BR | ipadict_corrected | 95933 | 0.2304‡ | 0.9973 | - | 0.2267 | 0.2211 | 0.0500 | 0.0516 | [0.2295, 0.2313] | 0.0477 | production | machine-generated |
-| pt-BR | portuguese_tts | 20 | 0.0540‡ | - | - | - | - | - | - | [0.0364, 0.0731] | 0.1500 | production | llm-corrected |
-| pt-BR | portuguese_unified | 23123 | 0.1420 | 0.9909 | - | 0.1372 | 0.1315 | 0.3820 | 0.4063 | [0.1402, 0.1440] | 0.3704 | production | lexicon-derived |
-| pt-BR | portuguese_unified_corrected | 23107 | 0.1411‡ | 0.9911 | - | 0.1367 | 0.1310 | 0.3826 | 0.4068 | [0.1390, 0.1431] | 0.3728 | production | lexicon-derived |
+| pt-BR | portuguese_tts | 20 | 0.0525‡ | - | - | - | - | - | - | [0.0350, 0.0725] | 0.2000 | production | llm-corrected |
+| pt-BR | portuguese_unified | 23123 | 0.1195 | 0.9910 | - | 0.1147 | 0.1090 | 0.4955 | 0.5199 | [0.1177, 0.1215] | 0.4838 | production | lexicon-derived |
+| pt-BR | portuguese_unified_corrected | 23107 | 0.1186‡ | 0.9912 | - | 0.1142 | 0.1085 | 0.4963 | 0.5206 | [0.1165, 0.1205] | 0.4863 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
-| pt-BR | vox_communis | 33958 | 0.3957‡ | - | - | 0.3035 | 0.2781 | 0.0842 | 0.1142 | [0.3938, 0.3975] | 0.0357 | production | epitran-derived |
-| pt-BR | wikipron | 57897 | 0.0245 | - | - | 0.0197 | 0.0142 | 0.8871 | 0.9174 | [0.0238, 0.0252] | 0.8728 | production | crowd-scraped |
+| pt-BR | vox_communis | 33958 | 0.3900‡ | - | - | 0.2986 | 0.2723 | 0.0890 | 0.1201 | [0.3881, 0.3917] | 0.0363 | production | epitran-derived |
+| pt-BR | wikipron | 57897 | 0.0243 | - | - | 0.0195 | 0.0140 | 0.8877 | 0.9180 | [0.0236, 0.0249] | 0.8733 | production | crowd-scraped |
 | pt-BR-x-bahia | portuguese_tts | 20 | 0.1594‡ | - | - | - | - | - | - | [0.1379, 0.1782] | 0.0000 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_tts | 20 | 0.0506‡ | - | - | - | - | - | - | [0.0346, 0.0664] | 0.1500 | research | llm-corrected |
 | pt-BR-x-caipira | portuguese_unified | 31 | 0.3331 | 1.0000 | - | 0.3216 | 0.3057 | 0.0000 | 0.0000 | [0.2720, 0.3877] | 0.0000 | research | crowd-scraped |
@@ -596,12 +596,12 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR-x-fluminen | portuguese_tts | 20 | 0.0654‡ | - | - | - | - | - | - | [0.0433, 0.0891] | 0.2000 | research | llm-corrected |
 | pt-BR-x-mg | portuguese_tts | 20 | 0.1146‡ | - | - | - | - | - | - | [0.0927, 0.1364] | 0.0000 | research | llm-corrected |
 | pt-BR-x-norte | portuguese_tts | 20 | 0.1397‡ | - | - | - | - | - | - | [0.1056, 0.1785] | 0.0500 | research | llm-corrected |
-| pt-BR-x-pr | portuguese_tts | 20 | 0.0922‡ | - | - | - | - | - | - | [0.0658, 0.1213] | 0.0500 | research | llm-corrected |
+| pt-BR-x-pr | portuguese_tts | 20 | 0.0888‡ | - | - | - | - | - | - | [0.0612, 0.1195] | 0.1000 | research | llm-corrected |
 | pt-BR-x-recife | portuguese_tts | 20 | 0.1591‡ | - | - | - | - | - | - | [0.1346, 0.1851] | 0.0000 | research | llm-corrected |
 | pt-BR-x-rj | portal_lupo | 53143 | 0.1692‡ | 0.9983 | - | 0.1486 | 0.1404 | 0.2140 | 0.2410 | [0.1681, 0.1702] | 0.1402 | research | lupo-derived |
 | pt-BR-x-rj | portuguese_tts | 20 | 0.0350‡ | - | - | - | - | - | - | [0.0251, 0.0451] | 0.2000 | research | llm-corrected |
-| pt-BR-x-sp | portal_lupo | 53143 | 0.1587‡ | 0.9973 | - | 0.1552 | 0.1507 | 0.1914 | 0.1986 | [0.1576, 0.1597] | 0.1882 | research | lupo-derived |
-| pt-BR-x-sp | portuguese_tts | 20 | 0.1201‡ | - | - | - | - | - | - | [0.0885, 0.1515] | 0.0500 | research | llm-corrected |
+| pt-BR-x-sp | portal_lupo | 53143 | 0.1762‡ | 0.9970 | - | 0.1576 | 0.1489 | 0.1832 | 0.2116 | [0.1751, 0.1772] | 0.1172 | research | lupo-derived |
+| pt-BR-x-sp | portuguese_tts | 20 | 0.1263‡ | - | - | - | - | - | - | [0.0953, 0.1571] | 0.0000 | research | llm-corrected |
 | pt-BR-x-sul | portuguese_tts | 20 | 0.1331‡ | - | - | - | - | - | - | [0.1030, 0.1683] | 0.0000 | research | llm-corrected |
 | pt-CV | portuguese_tts | 20 | 0.2570‡ | - | - | - | - | - | - | [0.2110, 0.3066] | 0.0500 | skeleton | llm-corrected |
 | pt-GW | portuguese_tts | 20 | 0.3198‡ | - | - | - | - | - | - | [0.2917, 0.3492] | 0.0000 | research | llm-corrected |
@@ -791,8 +791,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 
 Each fold applies only to a gold reading from a source whose own rows show no contrast for it (`scripts/source_notation_per.py`). The Michaelis folds rest on counts of its rows, not on its transcription key, so the folded numbers never gate. The section is a list, not a table, because the board checks read every table row of this page as a board row.
 
-- pt-BR portuguese_unified (23125 words): PER 0.1420, folded 0.0678. Segment PER 0.1248, folded 0.0685. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
-- pt-BR portuguese_unified_corrected (23109 words): PER 0.1411, folded 0.0668. Segment PER 0.1237, folded 0.0673. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified (23125 words): PER 0.1195, folded 0.0665. Segment PER 0.1039, folded 0.0664. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified_corrected (23109 words): PER 0.1186, folded 0.0655. Segment PER 0.1027, folded 0.0652. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
 
 ---
 [← Gold defects](../gold_defects.md) · [Home](../../index.md) · [Comparison to other G2P systems →](comparison.md)
