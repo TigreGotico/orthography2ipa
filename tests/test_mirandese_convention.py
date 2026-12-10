@@ -289,3 +289,45 @@ class TestSendinese:
         """ADT-SND: Sibilant system unchanged in Sendinese."""
         result = sendim.transcribe("xordo")
         assert "ʃ" in result
+
+
+class TestOxytonesWithNoAccentMark:
+    """Convenção, Regras de acentuação 2.1.1: no accent mark is needed on the
+    oxytones in r, l, n "e ainda as que terminam em i, u, incluindo os ditongos
+    decrescentes ai, ei, iu, ui, seguidas ou não de s (oubi, oubis, peru, perus,
+    andai, andais, cantei, riu, rius, niu, nius, morriu, fui)"."""
+
+    @pytest.mark.parametrize("word, expected", [
+        ("oubi", "owˈβi"),
+        ("oubis", "owˈβis̺"),
+        ("peru", "pɨˈɾu"),
+        ("perus", "pɨˈɾus̺"),
+        ("andai", "ɐ̃nˈdaj"),
+        ("andais", "ɐ̃nˈdajs̺"),
+        ("cantei", "kɐ̃nˈtej"),
+        ("morriu", "muˈriw"),
+        ("falou", "fɐˈlow"),
+        ("comi", "kuˈmi"),
+        ("eiqui", "ejˈki"),
+        ("mirai", "miˈɾaj"),
+    ])
+    def test_a_word_in_i_or_u_is_stressed_on_the_last_syllable(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected
+
+    @pytest.mark.parametrize("word, expected", [
+        ("tamien", "tɐˈmjɪ̃"),    # mirandese_g2p gold: tamien tɐˈmjẽ
+        ("fazien", "fɐˈzjɪ̃"),
+        ("bien", "ˈbjɪ̃"),
+    ])
+    def test_a_word_in_ien_is_stressed_on_the_last_syllable(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected
+
+    @pytest.mark.parametrize("word, expected", [
+        ("raposa", "rɐˈpoz̺ɐ"),   # 2.2.1: a paroxytone in a vowel needs no accent mark
+        ("camino", "kɐˈminu"),
+        ("stube", "ˈs̺tuβɨ"),
+        ("stubiste", "s̺tuˈβis̺tɨ"),
+        ("cantan", "ˈkɐ̃ntɐ̃"),    # a third person plural that a text writes with no accent mark
+    ])
+    def test_a_paroxytone_keeps_its_stress(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected
