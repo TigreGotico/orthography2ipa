@@ -22,7 +22,7 @@ not fire.
   item 8   d spirant                           p. 188
   item 9   b, v and g spirants                 pp. 187, 192
   item 12  ⟨ou⟩ = [ow]; LdV [ɵw] second         Convenção, gold; pp. 174, 183
-  item 13  final -on = [õ]; [õw̃] second         Convenção; §110, p. 257
+  item 13  final -on = [õ]; [õw̃], [ɵ̃w̃] lower    Convenção; Guedes 2022; §110, p. 257
   item 16  [ŋ] between a nasal vowel and a vowel   p. 192
   item 17  ⟨y⟩ = [j]; LdV [ʝ] second            Convenção, gold; p. 191
   item 18  final -ie, -ue in two syllables     pp. 174, 177, 185, 225
@@ -822,9 +822,10 @@ def test_the_modern_reading_is_a_lower_candidate(word, modern):
 @pytest.mark.parametrize("word, older", [
     ("touro", "tɵwɾu"),                # LdV p. 174 "töuro"
     ("you", "ʝow"),                    # LdV p. 191: y "Como o y castelhano normal em yo"
-    ("son", f"{S}õw̃"),                 # Guedes de Oliveira et al. 2022: coraçon [kurɐsõw̃]; LdV p. 183 "söũ"
+    ("son", f"{S}ɵ̃w̃"),                # LdV p. 183 "söũ"
+    ("son", f"{S}õw̃"),                 # Guedes de Oliveira et al. 2022: coraçon [kurɐsõw̃]
 ])
-def test_the_reading_of_the_older_description_is_a_lower_candidate(word, older):
+def test_the_reading_of_another_description_is_a_lower_candidate(word, older):
     candidates = [nfc(c).replace("ˈ", "") for c in G2P("mwl").word_candidates(word, k=10)]
     assert candidates[0] != nfc(older)
     assert nfc(older) in candidates
