@@ -87,7 +87,7 @@ The accented ⟨é ó⟩ are [e o]. The Portuguese open vowels *"não existem na
 
 The digraph ⟨ou⟩ is [ow]: `touro` [ˈtowɾu], `sou` [ˈs̺ow]. The word list `mirandese_g2p` writes [ow] in its 14 words with ⟨ou⟩, and Guedes de Oliveira, Veloso and Fernández Rei (2022) give *"Diphthongization of [o] > [ow]"* (`oubrigar`). Vasconcelos writes the diphthong *öu*, with a base vowel that he compares to the *o* of English *go*, *no* (§2, p. 174); [ɵw] is the second candidate.
 
-A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs̺õ]. The Convenção says *"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"*, and its alphabet table gives a final ⟨n⟩ as the mark of the nasal vowel before it. The word list `mirandese_g2p` writes [õ] in its three words in ⟨-on⟩. The nasal diphthong [õw̃] is the second candidate: Guedes de Oliveira, Veloso and Fernández Rei (2022) transcribe `coraçon` as [kurɐsõw̃]. The third candidate is [ɵ̃w̃]: Vasconcelos gives Latin -ONE as *-öũ* (§110, p. 257, *perdigöũ*), with the base vowel *ö* of his diphthong *öu*. Vasconcelos gives *non* as *nó* (`non` [ˈno]).
+A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs̺õ]. The Convenção says *"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"*, and its alphabet table gives a final ⟨n⟩ as the mark of the nasal vowel before it. The word list `mirandese_g2p` writes [õ] in its three words in ⟨-on⟩. The nasal diphthong [ɵ̃w̃] is the second candidate: Vasconcelos gives Latin -ONE as *-öũ* (§110, p. 257, *perdigöũ*), with the base vowel *ö* of his diphthong *öu*. Guedes de Oliveira, Veloso and Fernández Rei (2022) transcribe `coraçon` as [kurɐsõw̃]; that reading is not a candidate, because no gold set holds it. Vasconcelos gives *non* as *nó* (`non` [ˈno]).
 
 A final ⟨-ie⟩ or ⟨-ue⟩ has two syllables: *"Não são ditongos propriamente ditos, mas verdadeiros dissyllabos"* (§11, p. 185). So `tie` is [ˈtɪə], `tue` is [ˈtʊə] and `rue` is [ˈrʊə]. The stress falls on the *i* or *u*, and the vowels before it reduce like any pretonic vowel (p. 200): `fazie` [fɐˈzɪə], `tenie` [tɨˈnɪə]. A written accent keeps its place (`série` [ˈs̺eɾɪə]).
 
@@ -350,7 +350,7 @@ Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨�
 
 Whole-word exceptions (18): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [õw̃] [ɵ̃w̃].
+Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [ɵ̃w̃].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
