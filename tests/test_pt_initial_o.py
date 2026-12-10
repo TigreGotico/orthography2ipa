@@ -113,7 +113,7 @@ def test_o_after_a_medial_h_keeps_its_lattice():
 
 
 def test_second_element_of_a_compound_takes_the_open_vowel():
-    assert G2P("pt-PT").transcribe_word("água-oxigenada") == "ˌaɡwɐɔʃiʒɨˈnadɐ"
+    assert G2P("pt-PT").transcribe_word("água-oxigenada") == "ˌaɡwɐɔksiʒɨˈnadɐ"
 
 
 def test_sentence():

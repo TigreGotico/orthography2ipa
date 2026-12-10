@@ -60,7 +60,7 @@
       "o",
       "ow"
     ],
-    "ph": null,
+    "ph": ["f"],
     "th": null,
     "rh": null,
     "gü": ["ɡw"],
@@ -682,6 +682,42 @@
         "ʁ"
       ],
       "notes": "Inside a word, a coda /s/ is voiced to [ʒ] before a voiced consonant. Cruz-Ferreira (1999, Handbook of the IPA, p. 128): \"Syllable-final /ʃ/ occurs as [ʒ] before a voiced consonant (except before /ʒ/ itself, where it is deleted)\". Infopédia agrees: in its pt-PT rows with one word-internal coda ⟨s⟩, the sibilant is [ʒ] before ⟨b⟩ in 358 of 359 rows, ⟨d⟩ 64 of 67, ⟨g⟩ 276 of 281, ⟨v⟩ 142 of 151, ⟨m⟩ 1781 of 1883, ⟨n⟩ 149 of 151, ⟨l⟩ 188 of 196 and ⟨r⟩ 44 of 51 (asno ˈaʒnu, cisne ˈsiʒn(ə), mesmo ˈmeʒmu, desdém dəʒˈdɐ̃j̃, esbelto (i)ʒˈbɛɫtu), and [ʃ] before ⟨p t c f⟩. A word-initial ⟨s⟩ before a consonant is outside the rule: Infopédia writes [s] there (snobe ˈsnɔb(ə), slogan ˈsloɡan, smiley ˈsmajli). The rule is ordered before PT_CODA_S_HUSH, which gives every other coda /s/ [ʃ]; it also takes a coda [ʃ] that a dialect map gives directly. A child whose PT_CODA_S_HUSH does not give [ʃ] disables this rule. The cross-word case is PT_CODA_S_VOICING."
+    },
+    {
+      "id": "PT_INITIAL_S_BEFORE_CONSONANT",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "gu",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "ph",
+        "q",
+        "qu",
+        "r",
+        "t",
+        "v",
+        "w",
+        "z"
+      ],
+      "notes": "A word-initial ⟨s⟩ before a consonant is [s], not the [ʃ] of a coda /S/: stop [ˈstɔp], spa, stress, slogan, snobe, smartphone. Only loanwords have this spelling; a native word writes ⟨es⟩ (esperar), and its /S/ is a coda. Freitas & Rodrigues (2003, p. 64) on snob, stress and stop: «Words in b., then, have a specified /s/ (not an /S/) in initial position and, therefore, the fricative belongs to the onset of the first syllable», and «the fricative in EP is always produced as a [s], independently of the production of the nucleus». Count in the pinned lexicon (unified_lexicon_infopedia): of the 76 Infopédia readings of words that start with ⟨s⟩ and a consonant, 76 start with [s]. The rule lists the consonant letters, so the ⟨s⟩ of ⟨sh⟩ (show) does not match. The rule stands before PT_CODA_S_HUSH.",
+      "source_id": "freitas_rodrigues2003",
+      "locator": "p. 64",
+      "citation_status": "cited"
     },
     {
       "id": "PT_CODA_S_HUSH",
@@ -2693,12 +2729,473 @@
         "máxim",
                 "próxim",
                 "auxíli",
-        "auxili"
+        "auxili",
+        "proxim"
       ],
-      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio). The pages state the four words. No saved page gives auxiliar or another word of these stems.",
+      "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio). The pages state the four words. No saved page gives auxiliar or another word of these stems. The unaccented stem proxim covers aproximar and proximidade: Portal da Língua Portuguesa prints ɐ.pɾɔ.si.mˈaɾ (aproximar), and the 12 Infopédia words with this stem in the pinned lexicon (unified_lexicon_infopedia) have [s].",
       "source_id": "infopedia_dlp",
       "citation_status": "partial",
       "locator": "entries sintaxe, máximo, próximo, auxílio"
+    },
+    {
+      "id": "PT_X_PREFIX_EX_VOICED",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "x"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "inex",
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "The ⟨x⟩ of the prefix ⟨ex⟩ before a vowel is [z] after another prefix: inexistente, coexistir, preexistir, reexaminar, autoexame. PT_INITIAL_EX_VOICED gives the same value at the start of a word. Count: of the 22 Infopédia words with one of the listed stems and one ⟨x⟩ before a vowel, 22 have [z]. No grammar that was read states the value after a prefix.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_HEX_GZ",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ɡz",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "hexa",
+        "hexá",
+        "hexâ",
+        "hexo",
+        "hexó"
+      ],
+      "notes": "The ⟨x⟩ of the Greek element ⟨hex⟩ (six) before a vowel is [ɡz]: hexágono [ɛɡˈzaɡunu]. Count: of the 19 Infopédia words with a listed stem, 19 have [ɡz]. The condition on the ⟨e⟩ before the ⟨x⟩ keeps the second ⟨x⟩ of hexóxido out of the rule.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_PALATAL_WORDS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "x"
+      ],
+      "word": [
+        "x",
+        "ex",
+        "cálix",
+        "cóccix",
+        "maxim"
+      ],
+      "notes": "Words that keep [ʃ] where a later rule gives [ks]: cálix [ˈkaliʃ] and cóccix against the rule for a final ⟨x⟩, maxim against the rule for ⟨a x i⟩, the prefix ex of a hyphenated word, and the letter name x. The Infopédia readings of cálix and cóccix end in [ʃ], maxim has [ʃ], and the prefix has [ʃ] in ex-colónia ɐjʃkuˈlɔnjɐ and ex-marido ɐjʃmɐˈridu. The noun ex has the same spelling; Infopédia prints it [ˈɛks], and it gets the reading of the prefix here.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "entries cálix, cóccix, maxim, ex-colónia, ex-marido",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_KS_STEMS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme": [
+        "fix",
+        "uxor",
+        "marx",
+        "axon",
+        "axón",
+        "axol",
+        "oxala",
+        "oxali",
+        "oxalu",
+        "oxalú",
+        "oxalí",
+        "oxáli",
+        "boxa",
+        "lexem",
+        "mixag",
+        "remix",
+        "hidrox",
+        "perox",
+        "coxalg",
+        "coxálg"
+      ],
+      "word_contains_grapheme_not": [
+        "fixe",
+        "fixola"
+      ],
+      "notes": "Stems whose ⟨x⟩ is [ks] in a context where the default is [ʃ]: fixar, uxoricida, marxismo, axónio, oxalato, boxador, lexema, mixagem, remix, hidróxido, peróxido, coxalgia. Count: of the 102 Infopédia words with a listed stem and outside the exclusion list (fixe, fixola keep [ʃ]), 102 have [ks]. A stem that only one headword has stays out of the list.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_FINAL_KS",
+      "phonemes": [
+        "ʃ",
+        "s"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_final": true,
+      "notes": "A word-final ⟨x⟩ is [ks]: fax [ˈfaks], tórax, látex, índex, clímax. Count: of the 56 Infopédia words that end in ⟨x⟩, 54 have [ks]; cálix and cóccix have [ʃ] (PT_X_PALATAL_WORDS).",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_KS_AFTER_E",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "é",
+        "ê"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "bexig",
+        "vex",
+        "alexandr",
+        "texug",
+        "abexim",
+        "almexia",
+        "mordexim",
+        "perrexil",
+        "pexit",
+        "pexã",
+        "barexa",
+        "gamexan",
+        "almadraquex",
+        "cadexo",
+        "remelex",
+        "anexir",
+        "xex",
+        "caxex",
+        "xiquex",
+        "almofrex",
+        "rexert"
+      ],
+      "notes": "⟨x⟩ between ⟨e⟩ and a vowel, not in the prefix ⟨ex⟩, is [ks]: conexão [kunɛkˈsɐ̃w̃], flexível [flɛkˈsivɛɫ], anexar, reflexo, complexo, léxico, sexo. Portal da Língua Portuguesa prints ku.nɛk.sˈɐ̃w (conexão) and flɛk.sˈi.vɛɫ (flexível). Count, Infopédia words with one ⟨x⟩: 220 of the 288 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (mexer, vexar, bexiga, texugo, México and rarer words); outside it 213 of 221 have [ks]. The context is a regularity of the dictionary, not a statement of a grammar: Cunha & Cintra and Mateus & d'Andrade give the four values of ⟨x⟩ with examples and no context.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_KS_AFTER_O",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "o",
+        "ó",
+        "ô"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "í",
+        "o",
+        "ó",
+        "ô",
+        "õ",
+        "e",
+        "é",
+        "ê",
+        "iu",
+        "ei",
+        "eu",
+        "éi",
+        "éu",
+        "êi",
+        "êu",
+        "oi",
+        "ou",
+        "ói",
+        "ôi",
+        "õe"
+      ],
+      "word_contains_grapheme_not": [
+        "cox",
+        "rox",
+        "afoxé",
+        "noxeir",
+        "moxinif",
+        "oxicuanh",
+        "dóxi",
+        "cóxi",
+        "xisto",
+        "xilem",
+        "borocox",
+        "cadoxo",
+        "xox",
+        "intoxic"
+      ],
+      "notes": "⟨x⟩ between ⟨o⟩ and ⟨i e o⟩ is [ks]: oxigénio [ɔksiˈʒɛniu], tóxico, ortodoxo, paradoxo, boxe. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio). Count, Infopédia words with one ⟨x⟩: 192 of the 236 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (coxo, roxo, afoxé and rarer words) and the stem intoxic, because Infopédia prints [ʃ] first and [ks] second for intoxicar; outside it and outside the [s] stems of PT_X_S, 157 of 158 have [ks]. Before ⟨a u⟩ the dictionary has [ʃ] more often (coxa, roxa, moxama), so the rule leaves that context to the default.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_X_KS_A_I",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "a",
+        "á"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "í",
+        "iu"
+      ],
+      "word_contains_grapheme_not": [
+        "abacaxi",
+        "faxin",
+        "caxi",
+        "axicar",
+        "axiuet",
+        "araxin",
+        "graxi",
+        "guaxi",
+        "laxis",
+        "laxís",
+        "praxis",
+        "praxís",
+        "relaxi",
+        "maximb",
+        "maxipomb",
+        "mebáxi",
+        "xisto",
+        "paxiúb",
+        "tarrax",
+        "maxix",
+        "haxix",
+        "xaxi",
+        "araxix"
+      ],
+      "notes": "⟨x⟩ between ⟨a⟩ and ⟨i⟩ is [ks]: táxi, axila, maxilar, galáxia, taxidermia, asfixia. Count, Infopédia words with one ⟨x⟩: 117 of the 153 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (abacaxi, faxina, caxias, graxinha and rarer words); outside it and outside the stems of PT_X_S and PT_X_PALATAL_WORDS, 116 of 117 have [ks]. Before ⟨a e o u⟩ the dictionary has [ʃ] more often (baixa, caixa, taxa, relaxar), so the rule leaves those contexts to the default.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "word_initial": true,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "exo",
+        "exó"
+      ],
+      "notes": "An unstressed word-initial ⟨e⟩ before the [z] of ⟨ex⟩ + vowel is [i]: exame [iˈzɐmɨ], existir [iziʃˈtiɾ], exato, exemplo, exercer. Portal da Língua Portuguesa prints i.zˈɐ.mɨ (exame). Count: of the 160 Infopédia words that start with unstressed ⟨ex⟩ + vowel, and not with ⟨exo⟩ or ⟨exó⟩, 150 have [i] only (i 150, e/i 4, ɛ 3, ɨ 2, e 1). The learned element ⟨exo⟩ keeps [e] (exógeno, exosfera: e 31, ɛ 3, e/i 2), so the rule leaves those words out; PT_INITIAL_E_BEFORE_X_VOICED_EXO takes back the stems with [i].",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "word_initial": true,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "exoner",
+        "exora",
+        "exorá",
+        "exorb",
+        "exord",
+        "exórd",
+        "exorn",
+        "exort",
+        "exot",
+        "exót"
+      ],
+      "notes": "Stems in ⟨exo⟩ where the ⟨ex⟩ is the Latin prefix and the vowel is [i] as in PT_INITIAL_E_BEFORE_X_VOICED: exonerar, exorar, exorbitante, exórdio, exornar, exortar, exótico. Count of the Infopédia words with a listed stem: i 18, e/i 3.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "The ⟨e⟩ of the prefix ⟨ex⟩ after the prefixes co-, pre-, re- and auto- is [i], as at the start of a word: coexistir [kuiziʃˈtiɾ]. The Infopédia readings of the words with these stems have [i] before the [z]. The stem inex is not in the list: the Infopédia readings of its words divide between [i] and [ɨ], so those words keep the default.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "entries coexistir, coexistência, reexaminar, reexame, autoexame, preexistir",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_X_KS",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "unstressed",
+      "word_initial": false,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "bexig",
+        "vex",
+        "alexandr",
+        "texug",
+        "abexim",
+        "almexia",
+        "mordexim",
+        "perrexil",
+        "pexit",
+        "pexã",
+        "barexa",
+        "gamexan",
+        "almadraquex",
+        "cadexo",
+        "remelex",
+        "anexir",
+        "xex",
+        "caxex",
+        "xiquex",
+        "almofrex",
+        "rexert",
+        "inex",
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "An unstressed ⟨e⟩ before an ⟨x⟩ read [ks] is open [ɛ] and does not reduce: conexão [kunɛkˈsɐ̃w̃], flexível [flɛkˈsivɛɫ], anexar [ɐnɛkˈsaɾ], sexual. The [k] closes the syllable, as the stop of ⟨ct pt⟩ does in the PT_CODA_STOP rules (Vigário 2003, section 3). Portal da Língua Portuguesa prints ku.nɛk.sˈɐ̃w and flɛk.sˈi.vɛɫ. Count: of the 93 Infopédia words with an unstressed ⟨e⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 93 have [ɛ]. One pass cannot see the surface of the ⟨x⟩, so the rule uses the spelling, and its exclusion list is the list of PT_X_KS_AFTER_E plus the prefix stems; tests/test_pt_pt_x_values.py checks that the two lists agree.",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_X_KS",
+      "phonemes": [
+        "o",
+        "ɔ",
+        "u"
+      ],
+      "surface": "ɔ",
+      "stress": "unstressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "cox",
+        "afoxé",
+        "noxeir",
+        "moxinif",
+        "oxicuanh",
+        "dóxi",
+        "cóxi",
+        "xisto",
+        "xilem",
+        "borocox",
+        "cadoxo",
+        "xox",
+        "arrox",
+        "roxid",
+        "roxur",
+        "enrox",
+        "livrox",
+        "brox",
+        "mox",
+        "almox",
+        "oxalá",
+        "noxa",
+        "poxa",
+        "hoxa",
+        "congox",
+        "antoxant",
+        "hipoxant",
+        "boxea"
+      ],
+      "notes": "An unstressed ⟨o⟩ before an ⟨x⟩ read [ks] or [s] is open [ɔ] and does not reduce to [u]: oxigénio [ɔksiˈʒɛniu], toxina, aproximar [ɐpɾɔsiˈmaɾ]. intoxicar [ĩtɔʃiˈkaɾ] keeps [ʃ] and has the open vowel also (Infopédia ĩtɔʃiˈkar). Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio) and ɐ.pɾɔ.si.mˈaɾ (aproximar). Count: of the 107 Infopédia words with an unstressed ⟨o⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 105 have [ɔ]. The rule uses the spelling for the same reason as PT_OPEN_E_BEFORE_X_KS; its exclusion list holds the stems whose ⟨x⟩ is [ʃ] and the stems that reduce (boxear).",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial"
     }
   ],
   "sandhi_rules": [
@@ -2955,6 +3452,26 @@
       "url": "https://en.wiktionary.org/wiki/trouxe",
       "pages": null,
       "notes": "READ (saved page, revision 85948820). User-edited wiki tier; the entry names no primary source. The year is the year of access."
+    },
+    {
+      "id": "unified_lexicon_infopedia",
+      "author": "Porto Editora (Infopédia)",
+      "year": 2026,
+      "title": "Portuguese unified pronunciation lexicon, the Infopédia readings of pt-PT, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
+      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "pages": null,
+      "notes": "Derived copy of dictionary pronunciations. The counts in the rule notes use the rows of portuguese_pronunciation_lexicon.jsonl at the pinned revision with region pt-PT and an Infopédia URL (119,538 rows), read from the file. The x counts use the 2,054 lowercase words with one ⟨x⟩ before a vowel or at the end of the word. The year is the year of access."
+    },
+    {
+      "id": "freitas_rodrigues2003",
+      "author": "Freitas, Maria João & Rodrigues, Maria Celeste",
+      "year": 2003,
+      "title": "On the nature of sC-clusters in European Portuguese",
+      "publisher": "Journal of Portuguese Linguistics 2, 55-85",
+      "url": "https://doi.org/10.5334/jpl.28",
+      "pages": "55-85",
+      "notes": "READ (PDF text; printed pp. 60, 62 and 64). Recordings of speakers from Braga and Lisbon."
     }
   ],
   "wikipedia": [

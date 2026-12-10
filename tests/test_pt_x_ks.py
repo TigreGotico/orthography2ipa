@@ -7,9 +7,10 @@ KS = {
     "táxi": "ˈtaksi", "sexo": "ˈsɛksu", "fixo": "ˈfiksu", "tóxico": "ˈtɔksiku",
     "anexo": "ɐˈnɛksu", "fluxo": "ˈfluksu", "paradoxo": "pɐɾɐˈdɔksu",
     "léxico": "ˈlɛksiku", "convexo": "kõˈvɛksu", "fénix": "ˈfɛniks",
+    "xerox": "ʃɨˈɾɔks",
 }
 S = {"sintaxe": "sĩˈtasɨ", "máximo": "ˈmasimu", "próximo": "ˈpɾɔsimu"}
-SH = ["intoxicar", "luxação", "taxa", "taxar", "peixe", "xérox", "fixe", "fixolas"]
+SH = ["intoxicar", "luxação", "taxa", "taxar", "peixe", "fixe", "fixolas"]
 
 
 @pytest.mark.parametrize("word,ipa", sorted({**KS, **S}.items()))
@@ -29,7 +30,7 @@ def test_x_stays_sh(word):
 
 
 def test_x_stays_z_in_ex_before_a_vowel():
-    assert transcribe("exame", "pt-PT") == "eˈzɐmɨ"
+    assert transcribe("exame", "pt-PT") == "iˈzɐmɨ"
 
 
 def test_nexo_stem_stays_out_of_inexoravel():
