@@ -1,6 +1,6 @@
 {
  "o2i_version": "9.1.7a2",
- "o2i_git_sha": "44b0a9ee1c47e7b949ca03008137a3cd2df29299",
+ "o2i_git_sha": "3de70a30ecd2d7b0dbc2d98c997bfe319f9e812f",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -6994,7 +6994,7 @@
    "gating": false,
    "headline": false,
    "n": 2116,
-   "strict_per": 0.2019,
+   "strict_per": 0.202,
    "folded_per": null,
    "folds": []
   },
@@ -7007,7 +7007,7 @@
    "gating": true,
    "headline": false,
    "n": 95933,
-   "strict_per": 0.2304,
+   "strict_per": 0.2303,
    "folded_per": null,
    "folds": []
   },
@@ -7020,7 +7020,7 @@
    "gating": false,
    "headline": false,
    "n": 95933,
-   "strict_per": 0.2304,
+   "strict_per": 0.2303,
    "folded_per": null,
    "folds": []
   },
@@ -7046,7 +7046,7 @@
    "gating": true,
    "headline": true,
    "n": 23123,
-   "strict_per": 0.1195,
+   "strict_per": 0.1196,
    "folded_per": 0.0665,
    "folds": [
     "michaelis_ã",
@@ -7063,8 +7063,8 @@
    "gating": false,
    "headline": false,
    "n": 23107,
-   "strict_per": 0.1186,
-   "folded_per": 0.0655,
+   "strict_per": 0.1187,
+   "folded_per": 0.0656,
    "folds": [
     "michaelis_ã",
     "michaelis_no_palatal",
@@ -7106,7 +7106,7 @@
    "gating": true,
    "headline": false,
    "n": 57897,
-   "strict_per": 0.0243,
+   "strict_per": 0.0247,
    "folded_per": null,
    "folds": []
   },
@@ -7249,7 +7249,7 @@
    "gating": false,
    "headline": true,
    "n": 53143,
-   "strict_per": 0.1692,
+   "strict_per": 0.1691,
    "folded_per": null,
    "folds": []
   },
@@ -7275,7 +7275,7 @@
    "gating": false,
    "headline": true,
    "n": 53143,
-   "strict_per": 0.1762,
+   "strict_per": 0.1761,
    "folded_per": null,
    "folds": []
   },
