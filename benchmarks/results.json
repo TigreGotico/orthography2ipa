@@ -11934,7 +11934,7 @@
   "per_ci_high": 0.2083,
   "stress_acc": null,
   "n_stress": 0,
-  "exact_match": 0.2637,
+  "exact_match": 0.2632,
   "quality_tier": "production",
   "provenance": "espeak-derived",
   "gating": false,
