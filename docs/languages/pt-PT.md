@@ -246,7 +246,7 @@ The rules `PT_STRESSED_E_PREPALATAL_CLOSE`, `PT_STRESSED_E_PREPALATAL_CANDIDATE_
 
 In the 378 single Infopédia words of this class that no word list holds, Infopédia gives an [e] reading in 325, mostly second after the Lisbon [ɐ]: `fecho` [ˈfɐ(j)ʃu, ˈfeʃu]. It gives [ɛ] first in 27, such as `velho`, `flecha` and `brejo`. Those words are lexical, and the rules give them [e]. Infopédia carries the Lisbon assumption.
 
-`pt-PT-x-lisbon` switches the rules off and keeps `LX_STRESSED_E_PREPALATAL`, which gives [ɐ]. Porto and Braga switch them off, because their diphthongisation of the tonic mid vowels must reach the vowel first.
+`pt-PT-x-lisbon` switches the rules off and keeps `LX_STRESSED_E_PREPALATAL`, which gives [ɐ]. An ⟨x⟩ with the value [ks] is not a palatal consonant: `LX_STRESSED_E_BEFORE_X_KS` and `LX_STRESSED_E_BEFORE_FINAL_X` keep the [ɛ] of `sexo` [ˈsɛksu] and `telex` in that spec, and the Portal rows of the unified pronunciation lexicon write `sexo` [sˈɛksu] and `fecho` [fˈɐʃu] for Lisbon. Porto and Braga switch them off, because their diphthongisation of the tonic mid vowels must reach the vowel first.
 
 ## Function words
 

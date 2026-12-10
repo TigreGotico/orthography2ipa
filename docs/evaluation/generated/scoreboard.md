@@ -608,12 +608,12 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-MO | portuguese_tts | 20 | 0.1146‡ | - | - | - | - | - | - | [0.0873, 0.1407] | 0.1000 | skeleton | llm-corrected |
 | pt-MZ | portal_lupo | 53143 | 0.1662‡ | 0.9981 | - | 0.1427 | 0.1272 | 0.3292 | 0.3833 | [0.1650, 0.1675] | 0.2625 | research | lupo-derived |
 | pt-MZ | portuguese_tts | 20 | 0.2095‡ | - | - | - | - | - | - | [0.1890, 0.2318] | 0.0000 | research | llm-corrected |
-| pt-PT | ep_dialects | 30 | 0.0661 | - | - | - | - | - | - | [0.0470, 0.0864] | 0.3000 | research | expert-human |
-| pt-PT | ipa_childes | 3846 | 0.2299‡ | - | - | 0.1773 | 0.1667 | 0.3734 | 0.3965 | [0.2229, 0.2370] | 0.2769 | research | espeak-derived |
+| pt-PT | ep_dialects | 30 | 0.0640 | - | - | - | - | - | - | [0.0440, 0.0841] | 0.3333 | research | expert-human |
+| pt-PT | ipa_childes | 3846 | 0.2294‡ | - | - | 0.1770 | 0.1664 | 0.3742 | 0.3973 | [0.2222, 0.2365] | 0.2774 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0264‡ | - | - | - | - | - | - | [0.0129, 0.0423] | 0.5500 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1792 | 0.9907 | - | 0.1704 | 0.1679 | 0.2300 | 0.2340 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
-| pt-PT | portuguese_unified_corrected | 105534 | 0.1791‡ | 0.9914 | - | 0.1703 | 0.1678 | 0.2301 | 0.2341 | [0.1783, 0.1801] | 0.2127 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0506 | - | - | 0.0418 | 0.0392 | 0.7332 | 0.7463 | [0.0499, 0.0515] | 0.6965 | research | crowd-scraped |
+| pt-PT | portuguese_unified | 105553 | 0.1775 | 0.9907 | - | 0.1692 | 0.1671 | 0.2320 | 0.2357 | [0.1766, 0.1784] | 0.2149 | research | lexicon-derived |
+| pt-PT | portuguese_unified_corrected | 105534 | 0.1774‡ | 0.9914 | - | 0.1691 | 0.1670 | 0.2320 | 0.2358 | [0.1765, 0.1783] | 0.2149 | research | lexicon-derived |
+| pt-PT | wikipron | 56979 | 0.0488 | - | - | 0.0408 | 0.0386 | 0.7374 | 0.7491 | [0.0481, 0.0496] | 0.7022 | research | crowd-scraped |
 | pt-PT-x-acores | clup_dialect | 2† | 0.3051‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-acores | ep_dialects | 29 | 0.1047 | - | - | - | - | - | - | [0.0767, 0.1338] | 0.1379 | research | expert-human |
 | pt-PT-x-acores | portuguese_tts | 20 | 0.1097‡ | - | - | - | - | - | - | [0.0834, 0.1381] | 0.0000 | research | llm-corrected |

@@ -82,6 +82,71 @@
       "notes": "DISABLED for Lisbon Portuguese. LX_STRESSED_E_PREPALATAL gives the Lisbon [ɐ] before a palatal consonant (Cunha & Cintra, 7th ed., p. 49). The PT_STRESSED_E_PREPALATAL rules of pt-PT would rewrite the slot first, and a slot takes only its first matching rule."
     },
     {
+      "id": "LX_STRESSED_E_BEFORE_X_KS",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "bexig",
+        "vex",
+        "alexandr",
+        "texug",
+        "abexim",
+        "almexia",
+        "mordexim",
+        "perrexil",
+        "pexit",
+        "pexã",
+        "barexa",
+        "gamexan",
+        "almadraquex",
+        "cadexo",
+        "remelex",
+        "anexir",
+        "xex",
+        "caxex",
+        "xiquex",
+        "almofrex",
+        "rexert"
+      ],
+      "notes": "An ⟨x⟩ with the value [ks] is not a palatal consonant, so the stressed ⟨e⟩ before it keeps [ɛ]. The rule has the same surface as its input: it takes the slot before LX_STRESSED_E_PREPALATAL, which reads the letter ⟨x⟩ as a palatal. The stem list is the list of PT_X_KS_AFTER_E: its words keep [ʃ], and their stressed ⟨e⟩ takes the Lisbon [ɐ] (mexe). Portal da Língua Portuguesa, Lisbon: sexo sˈɛksu, complexo kõplˈɛksu, anexo ɐnˈɛksu, reflexo ʀɨflˈɛksu, léxico lˈɛksiku.",
+      "source_id": "portal_fonetica",
+      "locator": "entries sexo, complexo, anexo, reflexo, léxico",
+      "citation_status": "cited"
+    },
+    {
+      "id": "LX_STRESSED_E_BEFORE_FINAL_X",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "An ⟨x⟩ with the value [ks] is not a palatal consonant, so the stressed ⟨e⟩ before it keeps [ɛ]. The rule has the same surface as its input: it takes the slot before LX_STRESSED_E_PREPALATAL, which reads the letter ⟨x⟩ as a palatal. A word-final ⟨x⟩ is [ks] (PT_X_FINAL_KS). Portal da Língua Portuguesa, Lisbon: telex tɛlˈɛks.",
+      "source_id": "portal_fonetica",
+      "locator": "entry telex",
+      "citation_status": "cited"
+    },
+    {
       "id": "LX_STRESSED_E_PREPALATAL",
       "phonemes": [
         "e",

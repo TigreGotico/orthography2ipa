@@ -132,11 +132,15 @@ def test_ex_after_a_prefix_is_z(g2p, word, expected):
     ("puxar", "puˈʃaɾ"),
     ("xadrez", "ʃɐˈdɾeʃ"),
     ("enxada", "ẽˈʃadɐ"),
-    ("intoxicar", "ĩtɔʃiˈkaɾ"),
 ])
 def test_x_stays_palatal(g2p, word, expected):
-    """Words that must not change. Infopédia prints intoxicar with [ʃ] first and [ks] second."""
+    """Words that must not change."""
     assert g2p.transcribe_word(word) == expected
+
+
+def test_intoxicar_keeps_the_palatal_and_has_an_open_o(g2p):
+    """Infopédia prints intoxicar with [ʃ] first and [ks] second, and with [ɔ] in both."""
+    assert g2p.transcribe_word("intoxicar") == "ĩtɔʃiˈkaɾ"
 
 
 @pytest.mark.parametrize("word,expected", [
@@ -186,6 +190,12 @@ def test_the_vowel_rules_leave_out_the_stems_that_the_x_rules_leave_out():
 @pytest.mark.parametrize("code,word,expected", [
     ("pt-PT-x-lisbon", "exame", "iˈzɐmɨ"),
     ("pt-PT-x-lisbon", "conexão", "kunɛkˈsɐ̃w̃"),
+    # Portal, Lisbon: sexo sˈɛksu, complexo kõplˈɛksu, telex tɛlˈɛks, fecho fˈɐʃu. [ks] is not a palatal.
+    ("pt-PT-x-lisbon", "sexo", "ˈsɛksu"),
+    ("pt-PT-x-lisbon", "complexo", "kõˈplɛksu"),
+    ("pt-PT-x-lisbon", "telex", "tɨˈlɛks"),
+    ("pt-PT-x-lisbon", "fecho", "ˈfɐʃu"),
+    ("pt-PT-x-lisbon", "mexe", "ˈmɐʃɨ"),
     ("pt-AO", "conexão", "konɛkˈsɐ̃w̃"),
     ("pt-AO", "exame", "eˈzamɨ"),
     ("pt-AO", "coexistir", "koeziʃˈtiɾ"),
