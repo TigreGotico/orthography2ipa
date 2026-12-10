@@ -861,6 +861,51 @@
       "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
+      "id": "BR_OPEN_E_BEFORE_CT_PT",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_phoneme": [
+        "k",
+        "p"
+      ],
+      "followed_by_phoneme_2": [
+        "t",
+        "t͡ʃ"
+      ],
+      "notes": "A stressed ⟨e⟩ before written ⟨ct⟩ or ⟨pt⟩ is open [ɛ]: aspecto [asˈpɛkitu], adepto [aˈdɛpitu], conecte [koˈnɛkit͡ʃi]. The rule stands before the BR_EPENTHESIS rules, so the second phone after the vowel is the [t]. PARTIAL: Cunha & Cintra state the open vowel for the verb forms only. Page 430 prints the paradigm of levar and says of its stem vowel: «à semifechada [e] do português normal do Brasil, que aparecem na 1.ª e 2.ª pessoas do plural, corresponde a semiaberta [ɛ] na 1.ª, 2.ª e 3.ª pessoas do singular e na 3.ª do plural». Page 431, Observações 1.ª: «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical», but not in the diphthong ⟨ei⟩, before a nasal consonant or before a palatal consonant. conectar, detectar and infectar are verbs of that class. No saved grammar states the vowel of the nouns and adjectives (aspecto, intelecto, espectro, adepto, inepto). That part is INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: its 17 words that end in ⟨ect⟩, ⟨ectr⟩ or ⟨ept⟩ and a final vowel have 61 readings, each with the open vowel.",
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 430-431 (7th edition, PDF pp. 463-464)",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_PT",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_phoneme": [
+        "p"
+      ],
+      "followed_by_phoneme_2": [
+        "t",
+        "t͡ʃ"
+      ],
+      "notes": "A stressed ⟨o⟩ before written ⟨pt⟩ is open [ɔ]: opto [ˈɔpitu], opte [ˈɔpit͡ʃi], copta [ˈkɔpitɐ]. See BR_OPEN_E_BEFORE_CT_PT for the rule order. PARTIAL: Cunha & Cintra state the open vowel for the verb forms only. Page 430 prints the paradigm of lograr: «à semifechada [o] do português normal do Brasil, existentes nas formas arrizotônicas, corresponde a semiaberta [ɔ] nas formas rizotônicas». Page 431, Observações 3.ª: «Seguem o modelo de lograr os verbos da 1.ª conjugação que têm o gráfico no radical», but not in the diphthongs ⟨oi⟩ and ⟨ou⟩, before a nasal consonant or in the verbs in -oar. optar is a verb of that class. For copta the evidence is WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: opto and copta have 6 readings, each with the open vowel.",
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 430-431 (7th edition, PDF pp. 463-464)",
+      "citation_status": "partial"
+    },
+    {
       "id": "BR_TCH_AFFRICATE",
       "phonemes": [
         "t"
