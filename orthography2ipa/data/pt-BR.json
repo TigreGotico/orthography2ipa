@@ -1119,6 +1119,41 @@
       "notes": "Final unstressed vowel raising (see the source note below): word-final unstressed /o/ raises to close [u] (gato → [ˈɡatu]). Pretonic reduction is markedly weaker in BP than EP and is not modelled: BP keeps distinct pretonic /e o/, so only the final position raises. Targets the reduced [ʊ] only, leaving conservative dialects that retain a final [o] untouched. Barbosa & Albano (2004) write the post-stressed vowels as the non-peripheral [ɪ ɐ ʊ]: 'In post-stressed position, the variety studied here contrasts four oral vowels' (p. 229), saque [ˈsakɪ], saco [ˈsakʊ], and 'In post-stressed position, vowels are realised as non-peripherical allophones' (p. 230). This spec writes the close [i u], the broad value to which final /e o/ neutralise, and keeps the near-close [ɪ ʊ] as the pre-lexical value. The choice is a notation convention, not a different pronunciation. Câmara Jr. (1970) is cited for the neutralisation; the edition was not consulted."
     },
     {
+      "id": "BR_POSTTONIC_HIATUS_E",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "i",
+      "stress": "posttonic",
+      "followed_by_phoneme": [
+        "a",
+        "ɐ",
+        "o",
+        "ʊ",
+        "u"
+      ],
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 45, 59, 84 (7th edition, PDF pp. 78, 92, 117)",
+      "citation_status": "partial",
+      "notes": "A post-stressed ⟨e⟩ before the last vowel of the word is [i]: área [ˈaɾiɐ], vídeo [ˈvid͡ʒiu], óleo [ˈɔliu], espontânea [ispõˈtɐ̃niɐ], córneos [ˈkɔɾnius]. Cunha & Cintra, p. 84, Observações 1.ª: 'Incluem-se neste preceito os vocábulos terminados em encontros vocálicos que costumam ser pronunciados como ditongos crescentes: área, espontâneo, ignorância, imundície, lírio, mágoa, régua, vácuo, etc.' Page 45 names the only semivowels: 'as semivogais, que são os fonemas /i/ e /u/ quando, juntos a uma vogal, com ela formam sílaba. Foneticamente estas vogais assilábicas transcrevem-se [j] e [w]'. PARTIAL: the book names área and espontâneo as rising diphthongs, and its definition makes the first element of a rising diphthong /i/ or /u/; the high front quality of the ⟨e⟩ is inferred from these two pages, and the book writes no transcription of área. The spec writes the full vowel [i], the convention it uses for glória [ˈɡlɔɾiɐ] and rádio [ˈʁad͡ʒiu] (p. 63: 'Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato'). The [i] feeds BR_AFFRIC_T_RAISED and BR_AFFRIC_D_RAISED on the second allophone pass, so vídeo has [d͡ʒ] and lácteo [t͡ʃ]; p. 59, 4.ª: 'No português do Brasil, as consoantes t e d, antes de i vogal ou semivogal, [...] podem [...] realizar-se como africadas palatais', with ódio [ˈɔd͡ʒju]. `posttonic` keeps a stressed ⟨e⟩ (ideia, passeia, museu) and a pretonic one (teatro, passear, leão) out. CONFLICT: Barbosa & Albano (2004: 229) say that the post-stressed position has 'a centralised version of [e] (in this variety, only in non-final post-stressed position under antepenultimate stress, as in ópera [...] and número', and (2004: 230) that 'In casual and fast speech, adjacent heterosyllabic vowels usually turn into diphthongs'. A reading of área in three syllables with that mid vowel agrees with the two statements. The paper gives no word with a post-stressed ⟨e⟩ before a vowel. The spec follows Cunha & Cintra, who call the rising diphthong the usual reading of área, and the rule leaves ópera and número with [e]. en.wiktionary (revisions 91809244, 95876755, 95665848) writes Brazil área /ˈa.ɾjɐ/, vídeo /ˈvi.d͡ʒju/, óleo /ˈɔ.lju/."
+    },
+    {
+      "id": "BR_POSTTONIC_HIATUS_O",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "u",
+      "stress": "posttonic",
+      "followed_by_phoneme": [
+        "a",
+        "ɐ"
+      ],
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 45, 63, 84 (7th edition, PDF pp. 78, 96, 117)",
+      "citation_status": "partial",
+      "notes": "The back twin of BR_POSTTONIC_HIATUS_E: a post-stressed ⟨o⟩ before a final ⟨a⟩ is [u]: mágoa [ˈmaɡuɐ], nódoa [ˈnɔduɐ], névoa [ˈnɛvuɐ], amêndoa [aˈmẽduɐ]. Cunha & Cintra, p. 63, Observação: 'Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente DITONGOS CRESCENTES: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo'; p. 84 lists mágoa with área. Page 45 makes the first element of a rising diphthong /i/ or /u/ ([j] [w]). PARTIAL: the quality [u] is inferred from these pages; the book writes no transcription of mágoa. en.wiktionary (revision 92165995) writes Brazil mágoa /ˈma.ɡwɐ/. The spec writes the full vowel [u], as it writes água [ˈaɡwɐ] with a glide only after ⟨g q⟩."
+    },
+    {
       "id": "PT_LEX_CLOSE_O",
       "phonemes": [
         "o",

@@ -60,6 +60,7 @@ The *chiado* (coda /s/ to [ʃ]) belongs to Rio de Janeiro and some other regions
 | `BR_GEMINATE_*` | A doubled consonant letter, or ⟨ck⟩, takes no epenthetic vowel | `buffer` [buˈfeɾ], `Zotti` [zoˈt͡ʃi] |
 | `BR_RAISE_FINAL_E`, `BR_RAISE_FINAL_O` | final [ɪ ʊ] give [i u] | `leite` [ˈlejt͡ʃi], `gato` [ˈɡatu] |
 | `BR_RAISE_FINAL_ES`, `BR_RAISE_FINAL_OS` | unstressed ⟨e o⟩ give [i u] before a final ⟨-s⟩ | `leites` [ˈlejt͡ʃis], `gatos` [ˈɡatus] |
+| `BR_POSTTONIC_HIATUS_E`, `BR_POSTTONIC_HIATUS_O` | a post-stressed ⟨e⟩ before the last vowel gives [i], and ⟨o⟩ before a final ⟨a⟩ gives [u] | `vídeo` [ˈvid͡ʒiu], `mágoa` [ˈmaɡuɐ] |
 | `BR_REDUCE_FINAL_AS` | post-stressed ⟨a⟩ gives [ɐ] before a final ⟨-s⟩ (Barbosa & Albano 2004: 229-230); the clitics `as` and `às` keep [a] | `casas` [ˈkazɐs], `festas` [ˈfestɐs] |
 | `BR_AFFRIC_T_RAISED`, `BR_AFFRIC_D_RAISED` | /t d/ give [t͡ʃ d͡ʒ] before a raised [i ɪ] | `dente` [ˈdẽt͡ʃi], `tarde` [ˈtaɾd͡ʒi] |
 | `BR_FINAL_EM_GLIDE`, `BR_FINAL_ENS_GLIDE` | final ⟨-em -en -ens⟩ give the diphthong [ẽj̃] | `bem` [ˈbẽj̃], `hífen` [ˈifẽj̃], `homens` [ˈõmẽj̃s] |
@@ -90,6 +91,8 @@ A guard in `PhonetokTokenizer._expand_beam` (`orthography2ipa/phonetok.py`) keep
 ### Final vowels and affrication
 
 Word-final unstressed /e o/ raise to a high vowel. Barbosa & Albano (2004: 229-230) write the near-close [ɪ ʊ]; the spec writes the broad [i u]. The positional map selects the near-close [ɪ ʊ] at the end of the word, and `BR_RAISE_FINAL_E` and `BR_RAISE_FINAL_O` raise them. The rules target the reduced [ɪ ʊ] only, never the underlying /e o/. So a regional spec that keeps a final [e] or [o] inherits the rules, and they do not fire there.
+
+A post-stressed ⟨e⟩ before the last vowel of the word is [i], and a post-stressed ⟨o⟩ before a final ⟨a⟩ is [u]: `área` [ˈaɾiɐ], `óleo` [ˈɔliu], `mágoa` [ˈmaɡuɐ]. Cunha & Cintra (pp. 63, 84) call these endings rising diphthongs, and p. 45 makes the first element of a rising diphthong /i/ or /u/. The rules `BR_POSTTONIC_HIATUS_E` and `BR_POSTTONIC_HIATUS_O` write the full vowel, as the spec writes `glória` [ˈɡlɔɾiɐ]. The rules have the status `partial`, because the sources name the diphthong and do not transcribe these words. A stressed or pretonic ⟨e⟩ does not change: `ideia` [iˈdejɐ], `teatro` [teˈatɾu].
 
 The positional map affricates /t d/ only before a written ⟨i⟩. A final ⟨e⟩ becomes [i] only after the post-lexical raising, so the positional map cannot see it. The rules `BR_AFFRIC_T_RAISED` and `BR_AFFRIC_D_RAISED` affricate /t d/ before the raised vowel (Barbosa & Albano 2004: 228). The regional specs with dental /t d/ switch these two rules off by id.
 
