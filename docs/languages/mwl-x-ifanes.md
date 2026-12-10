@@ -182,7 +182,7 @@ Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨�
 
 Whole-word exceptions (18): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [õw̃] [ɵ̃w̃].
+Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [ɵ̃w̃].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
