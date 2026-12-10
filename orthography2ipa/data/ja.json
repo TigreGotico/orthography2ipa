@@ -1210,8 +1210,10 @@
       "followed_by_phoneme": [
         "ɡʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper gives no example of [ɡʲɡʲ]: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_P",
@@ -1262,8 +1264,10 @@
       "followed_by_phoneme": [
         "bʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper gives no example of [bʲbʲ]: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_T",
@@ -1313,8 +1317,10 @@
       "followed_by_phoneme": [
         "z"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper has no example with ッズ: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_SH",
@@ -1339,8 +1345,10 @@
       "followed_by_phoneme": [
         "ʑ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper has no example with ッジ: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_F",
@@ -1393,8 +1401,10 @@
       "followed_by_phoneme": [
         "v"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper has no example with ッヴ: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_VOICELESS_AFFRICATE",
@@ -1421,8 +1431,10 @@
         "dz",
         "dʑ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Kawahara (2006, manuscript ROA-749, PDF p. 4) gives voiced geminates in loanwords (beddo ~ betto 'bed', baggu ~ bakku 'bag'), and on PDF p. 43 reports that «closure voicing is maintained for only about 40% of the entire closure interval in geminates». The paper has no example with ッズ or ッジ: the statement is general and the example is absent. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "kawahara2006",
+      "locator": "PDF pp. 4, 43",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GLOTTAL_DEFAULT",
@@ -1430,8 +1442,10 @@
         "ʔ"
       ],
       "surface": "ʔ",
-      "notes": "/Q/ with no following obstruent to geminate — word-final, or before a vowel or sonorant — is an abrupt glottal closure, the sharp cut-off of interjections such as あっ. Vance 2008; Labrune 2012. UNSOURCED: Okada 1991 says nothing about a glottal closure for /Q/. Youngberg 2021, p. 3, quotes Yoshida 2003 on a glottal stop after a vowel-final word before a pause, which is not /Q/. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "/Q/ with no following obstruent to geminate — word-final, or before a vowel or sonorant — is an abrupt glottal closure, the sharp cut-off of interjections such as あっ. Okada 1991 says nothing about a glottal closure for /Q/. Youngberg (2021: 3) reports Yoshida (2003): pre-pausal vowel-final words «are typically followed by an unreleased glottal stop» ([te]~[teʔ̚] 'hand'). The report is second-hand and does not name っ. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "youngberg2021",
+      "locator": "p. 3",
+      "citation_status": "partial"
     },
     {
       "id": "JA_N_ASSIMILATE_LABIAL",
@@ -1480,8 +1494,10 @@
         "dʑ",
         "ɲ"
       ],
-      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: palatal here. Vance 2008; Labrune 2012. UNSOURCED: no saved source gives ɲ before tɕ or dʑ. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
-      "citation_status": "unsourced"
+      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: palatal here. Okada (1991: 95): «Before other consonants it is homorganic with that following consonant.» The page does not name the palatal case or give ɲ before tɕ or dʑ. Vance 2008 and Labrune 2012 are named and were not read.",
+      "source_id": "okada1991",
+      "locator": "p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_N_ASSIMILATE_VELAR",

@@ -1198,8 +1198,10 @@
         "enxaquecas",
         "anurese"
       ],
-      "citation_status": "unsourced",
-      "notes": "Words that end in ⟨-ela⟩, ⟨-elas⟩, ⟨-eca⟩, ⟨-ecas⟩ or ⟨-ese⟩ and keep the close [e], listed before the open suffix rules (BR_SUFFIX_ELA_OPEN, BR_SUFFIX_ELAS_OPEN, BR_SUFFIX_ECA_OPEN, BR_SUFFIX_ECAS_OPEN, BR_SUFFIX_ESE_OPEN). Every WikiPron pt-BR reading of antiestrela, protoestrela, barrela, camela, estrelas, enxaqueca and anurese has the close vowel. Each singular is listed with its plural, because the plural rules would otherwise open the plural. estrela and seca are homographs, and WikiPron lists both vowels for each. estrela is the noun [isˈtɾelɐ] and the verb estrelar [isˈtɾɛlɐ]; the Michaelis rows of the unified lexicon and the pt-PT rows read the noun with the close vowel. seca is the adjective 'dry' [ˈsekɐ] and a form of secar [ˈsɛkɐ]. The Michaelis row reads the noun seca (drought) as [ˈsɛkɐ]. The list keeps the close vowel, the reading of the adjective, which is the common reading of the homograph; the noun reading differs. A dictionary transcription is the evidence for each entry. barrela rests on one close WikiPron reading, and Infopédia (pt-PT) reads it open. pela, the contraction of por and a, is an unstressed clitic that the stressed suffix rules never reach, so it has no entry. pt-UY disables this rule with the suffix rules. UNSOURCED: no saved grammar or paper states the close vowel for these words. The only evidence is WikiPron pt-BR readings, a dataset whose IPA a tool generated."
+      "citation_status": "partial",
+      "notes": "Words that end in ⟨-ela⟩, ⟨-elas⟩, ⟨-eca⟩, ⟨-ecas⟩ or ⟨-ese⟩ and keep the close [e], listed before the open suffix rules (BR_SUFFIX_ELA_OPEN, BR_SUFFIX_ELAS_OPEN, BR_SUFFIX_ECA_OPEN, BR_SUFFIX_ECAS_OPEN, BR_SUFFIX_ESE_OPEN). Every WikiPron pt-BR reading of antiestrela, protoestrela, barrela, camela, estrelas, enxaqueca and anurese has the close vowel. Each singular is listed with its plural, because the plural rules would otherwise open the plural. estrela and seca are homographs, and WikiPron lists both vowels for each. estrela is the noun [isˈtɾelɐ] and the verb estrelar [isˈtɾɛlɐ]; the Michaelis rows of the unified lexicon and the pt-PT rows read the noun with the close vowel. seca is the adjective 'dry' [ˈsekɐ] and a form of secar [ˈsɛkɐ]. The Michaelis row reads the noun seca (drought) as [ˈsɛkɐ]. The list keeps the close vowel, the reading of the adjective, which is the common reading of the homograph; the noun reading differs. A dictionary transcription is the evidence for each entry. barrela rests on one close WikiPron reading, and Infopédia (pt-PT) reads it open. pela, the contraction of por and a, is an unstressed clitic that the stressed suffix rules never reach, so it has no entry. pt-UY disables this rule with the suffix rules. PARTIAL: no saved grammar or paper states the close vowel for these words. Two orthographic vocabularies print the close mark for estrela, enxaqueca and the noun seca, and the other entries rest on WikiPron pt-BR readings, a dataset whose IPA a tool generated. The ABL VOLP prints the close mark for «estrela (ê) s.f.», «enxaqueca (ê) s.f.» and the noun «seca (ê) s.f. \"estiagem\"» (drought); it prints «seca s.f. \"ato de secar\"» with no mark. The VOLP reading of the noun seca 'drought' disagrees with the Michaelis row. PVOLP 1943 prints «estrêla, s. f. Pl.: estrêlas» (p. 604), «enxaqueca (ê), s. f.» (p. 552) and «sêca, s. f.» (p. 1163). The VOLP and PVOLP 1943 (p. 222) print barrela with no mark, and the VOLP prints anurese with no mark: an entry with no mark does not state that the vowel is open. Neither has an entry camela. The saved queries do not cover antiestrela or protoestrela.",
+      "source_id": "abl_volp",
+      "locator": "entries estrela, enxaqueca, seca (ê)"
     },
     {
       "id": "BR_SUFFIX_ELA_OPEN",
@@ -1469,6 +1471,26 @@
     }
   ],
   "sources": [
+    {
+      "id": "abl_volp",
+      "author": "Academia Brasileira de Letras",
+      "year": 2026,
+      "title": "Vocabulário Ortográfico da Língua Portuguesa (VOLP), online",
+      "publisher": "Academia Brasileira de Letras",
+      "url": null,
+      "pages": null,
+      "notes": "Saved query results: Portuguese/Orthography and Dictionaries/abl-volp-ela-eca-ese-queries.jsonl (estrela, barrela, camela, enxaqueca, seca, anurese). The year is the year of access."
+    },
+    {
+      "id": "pvolp1943",
+      "author": "Academia Brasileira de Letras",
+      "year": 1943,
+      "title": "Pequeno Vocabulário Ortográfico da Língua Portuguesa",
+      "publisher": null,
+      "url": null,
+      "pages": "222, 285, 552, 604, 1163",
+      "notes": "Read from the saved page images Portuguese/Orthography and Dictionaries/pvolp1943_p*.png."
+    },
     {
       "id": "acordo_1945_base_xxiii",
       "author": "Portugal",

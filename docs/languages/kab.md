@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Kabyle is a Berber language, written in the Latin script. Glottolog places it in Algeria. The `kab` spec is at the research tier. It cites 14 sources and has 1 scored dataset.
+Kabyle is a Berber language, written in the Latin script. Glottolog places it in Algeria. The `kab` spec is at the research tier. It cites 18 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -143,22 +143,26 @@ No spec names `kab` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 14 works. 12 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 18 works. 13 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-kossmann_stroomer1997"></a>Kossmann, Maarten G. & Stroomer, Harry J. (1997). *Berber Phonology*. In A. S. Kaye (ed.), Phonologies of Asia and Africa, vol. 1, Eisenbrauns. Cited: pp. 461-475. [hdl.handle.net](https://hdl.handle.net/1887/4150)
-2. <a id="src-karaoui2024_fricatives"></a>Karaoui, Fazia, Djeradi, Amar, Djeradi, Rachida (2024). *Acoustic Characterization of the Noise Sources for the Kabyle Fricatives Consonants (abstract, ICAECE'2023, DOI is for the edited abstracts volume)*. AIJR (ICAECE'2023 abstracts), DOI 10.21467/abstracts.163. Cited: pp. 123-125. DOI [10.21467/abstracts.163](https://doi.org/10.21467/abstracts.163) · [books.aijr.org](https://books.aijr.org/index.php/press/catalog/download/163/81/3171-1)
-3. <a id="src-bedar_quellec_tifrit_2022"></a>Bedar, Amazigh, Quellec, Lucie, Tifrit, Ali (2022). *Post-sonorant occlusivization in Kabyle*. 19th Meeting of the French Phonology Network (RFP 2022), Porto, Portugal, 7-9 June 2022. [hal.science](https://hal.science/hal-03691265)
-4. <a id="src-wikipedia_kabyle"></a>Wikipedia contributors (2024). *Kabyle language*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Kabyle_language)
-5. <a id="src-dallet1982"></a>Dallet, Jean-Marie (1982). *Dictionnaire kabyle-français: parler des At Mangellat, Algérie*. SELAF, Paris. [catalogue.bnf.fr](https://catalogue.bnf.fr/ark:/12148/cb34694452r)
-6. <a id="src-naitzerrad2001"></a>Naït-Zerrad, Kamal (2001). *Grammaire moderne du kabyle / tajerrumt tatrart n teqbaylit*. Karthala, Paris. [karthala.com](https://www.karthala.com/2079-grammaire-moderne-du-kabyle-9782845861725.html)
-7. <a id="src-chaker1996_notation"></a>Chaker, Salem (1996). *Propositions pour la notation usuelle à base latine du berbère*. Centre de Recherche Berbère, INALCO, Paris (synthèse de l'atelier des 24-25 juin 1996). [centrederechercheberbere.fr](https://www.centrederechercheberbere.fr/tl_files/doc-pdf/notation.pdf)
-8. <a id="src-mammeri1976_precis"></a>Mammeri, Mouloud (1976). *Précis de grammaire berbère (kabyle)*. Paris (rééd. Fichier TAL, 1983).
-9. <a id="src-souag2019_arabic_script"></a>Souag, Lameen (2019). *Kabyle in Arabic Script: A History without Standardisation*. In: Creating Standards, De Gruyter, pp. 273-296. DOI 10.1515/9783110639063-011. Cited: 273-296. DOI [10.1515/9783110639063-011](https://doi.org/10.1515/9783110639063-011) · [shs.hal.science](https://shs.hal.science/halshs-02945641)
-10. <a id="src-wang2020_syllabification"></a>Wang, Beini (2020). *Syllabification and Schwa Epenthesis in Kabyle*. McGill Working Papers in Linguistics 26.1 ('Topics in Kabyle Linguistics'), McGill University. [people.linguistics.mcgill.ca](http://people.linguistics.mcgill.ca/~mcgwpl/McGWPL/2020v26n01/2020_26_1_Wang.pdf)
-11. <a id="src-mokraoui2026_native_verification"></a>MOKRAOUI, Athmane (boffire) (2026). *Native-speaker verification sessions for the Kabyle orthography2ipa spec*.
-12. <a id="src-corpus_audit_2026_07_17"></a>MOKRAOUI, Athmane (boffire) (2026). *Kabyle corpus audit for cluster attestation and orthographic contamination*. [huggingface.co](https://huggingface.co/boffire)
-13. <a id="src-chaker2015_p33"></a>Chaker, Salem (2015). *P33. Phonologie & Phonétique*. Encyclopédie Berbère (HAL hal-01780808). [amu.hal.science](https://amu.hal.science/hal-01780808v1)
-14. <a id="src-chaker2004_kabylie_la_langue"></a>Chaker, Salem (2004). *Kabylie : La langue*. Edisud (Encyclopédie berbère 26). Cited: pp. 4055-4066. [encyclopedieberbere.revues.org](http://encyclopedieberbere.revues.org/1431)
+1. <a id="src-naitzerrad_chaker2002_notation"></a>Naït-Zerrad, Kamal & Chaker, Salem (2002). *Sur la notation usuelle du berbère*. Centre de Recherche Berbère, INALCO. Cited: 2.
+2. <a id="src-naitzerrad2004_dialectologie"></a>Naït-Zerrad, Kamal (2004). *Kabylie : dialectologie*. Encyclopédie berbère XXVI. Cited: 2 (saved PDF).
+3. <a id="src-hanoteau1906"></a>Hanoteau, Adolphe (1906). *Essai de grammaire kabyle (2e éd.)*. Jourdan, Alger. Cited: 10.
+4. <a id="src-agbalu_kabg2p"></a>AƔBALU (2026). *KabG2P: Kabyle grapheme-to-phoneme dictionary (Hugging Face dataset agbalu/KabG2P, revision fb1860a)*. Hugging Face. [huggingface.co](https://huggingface.co/datasets/agbalu/KabG2P)
+5. <a id="src-kossmann_stroomer1997"></a>Kossmann, Maarten G. & Stroomer, Harry J. (1997). *Berber Phonology*. In A. S. Kaye (ed.), Phonologies of Asia and Africa, vol. 1, Eisenbrauns. Cited: pp. 461-475. [hdl.handle.net](https://hdl.handle.net/1887/4150)
+6. <a id="src-karaoui2024_fricatives"></a>Karaoui, Fazia, Djeradi, Amar, Djeradi, Rachida (2024). *Acoustic Characterization of the Noise Sources for the Kabyle Fricatives Consonants (abstract, ICAECE'2023, DOI is for the edited abstracts volume)*. AIJR (ICAECE'2023 abstracts), DOI 10.21467/abstracts.163. Cited: pp. 123-125. DOI [10.21467/abstracts.163](https://doi.org/10.21467/abstracts.163) · [books.aijr.org](https://books.aijr.org/index.php/press/catalog/download/163/81/3171-1)
+7. <a id="src-bedar_quellec_tifrit_2022"></a>Bedar, Amazigh, Quellec, Lucie, Tifrit, Ali (2022). *Post-sonorant occlusivization in Kabyle*. 19th Meeting of the French Phonology Network (RFP 2022), Porto, Portugal, 7-9 June 2022. [hal.science](https://hal.science/hal-03691265)
+8. <a id="src-wikipedia_kabyle"></a>Wikipedia contributors (2024). *Kabyle language*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Kabyle_language)
+9. <a id="src-dallet1982"></a>Dallet, Jean-Marie (1982). *Dictionnaire kabyle-français: parler des At Mangellat, Algérie*. SELAF, Paris. [catalogue.bnf.fr](https://catalogue.bnf.fr/ark:/12148/cb34694452r)
+10. <a id="src-naitzerrad2001"></a>Naït-Zerrad, Kamal (2001). *Grammaire moderne du kabyle / tajerrumt tatrart n teqbaylit*. Karthala, Paris. [karthala.com](https://www.karthala.com/2079-grammaire-moderne-du-kabyle-9782845861725.html)
+11. <a id="src-chaker1996_notation"></a>Chaker, Salem (1996). *Propositions pour la notation usuelle à base latine du berbère*. Centre de Recherche Berbère, INALCO, Paris (synthèse de l'atelier des 24-25 juin 1996). [centrederechercheberbere.fr](https://www.centrederechercheberbere.fr/tl_files/doc-pdf/notation.pdf)
+12. <a id="src-mammeri1976_precis"></a>Mammeri, Mouloud (1976). *Précis de grammaire berbère (kabyle)*. Paris (rééd. Fichier TAL, 1983).
+13. <a id="src-souag2019_arabic_script"></a>Souag, Lameen (2019). *Kabyle in Arabic Script: A History without Standardisation*. In: Creating Standards, De Gruyter, pp. 273-296. DOI 10.1515/9783110639063-011. Cited: 273-296. DOI [10.1515/9783110639063-011](https://doi.org/10.1515/9783110639063-011) · [shs.hal.science](https://shs.hal.science/halshs-02945641)
+14. <a id="src-wang2020_syllabification"></a>Wang, Beini (2020). *Syllabification and Schwa Epenthesis in Kabyle*. McGill Working Papers in Linguistics 26.1 ('Topics in Kabyle Linguistics'), McGill University. [people.linguistics.mcgill.ca](http://people.linguistics.mcgill.ca/~mcgwpl/McGWPL/2020v26n01/2020_26_1_Wang.pdf)
+15. <a id="src-mokraoui2026_native_verification"></a>MOKRAOUI, Athmane (boffire) (2026). *Native-speaker verification sessions for the Kabyle orthography2ipa spec*.
+16. <a id="src-corpus_audit_2026_07_17"></a>MOKRAOUI, Athmane (boffire) (2026). *Kabyle corpus audit for cluster attestation and orthographic contamination*. [huggingface.co](https://huggingface.co/boffire)
+17. <a id="src-chaker2015_p33"></a>Chaker, Salem (2015). *P33. Phonologie & Phonétique*. Encyclopédie Berbère (HAL hal-01780808). [amu.hal.science](https://amu.hal.science/hal-01780808v1)
+18. <a id="src-chaker2004_kabylie_la_langue"></a>Chaker, Salem (2004). *Kabylie : La langue*. Edisud (Encyclopédie berbère 26). Cited: pp. 4055-4066. [encyclopedieberbere.revues.org](http://encyclopedieberbere.revues.org/1431)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -309,15 +313,15 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 | `KAB_SPIRANT_G` | /ɡ/ → [ʝ] | ⟨argaz⟩ [arʝaz] | [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022), [Chaker 2004](#src-chaker2004_kabylie_la_langue) |
 | `KAB_SPIRANT_DH_EMPH` | /dˤ/ → [ðˤ] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_GH_UVULAR_REALIZATION` | /ɣ/ → [ʁ] | ⟨tifinaɣ⟩ [θifinɑʁ] | [Chaker 2015](#src-chaker2015_p33) |
-| `KAB_GH_GEM_UVULAR_REALIZATION` | /ɣː/ → [ʁː] | - | - |
+| `KAB_GH_GEM_UVULAR_REALIZATION` | /ɣː/ → [ʁː] | ⟨beɣɣun⟩ [βəʁːun] | [Hanoteau 1906](#src-hanoteau1906), [Kossmann 1997](#src-kossmann_stroomer1997), [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_A_BACKING` | /a/ → [ɑ], before [rˤ] [rˤː] [sˤ] [sˤː] [dˤ] [dˤː] [tˤ] [tˤː] and 8 more | ⟨'house'⟩ [ɑχːɑm] | [Kossmann 1997](#src-kossmann_stroomer1997) |
-| `KAB_A_BACKING_PRECEDING` | /a/ → [ɑ], after [rˤ] [rˤː] [sˤ] [sˤː] [dˤ] [dˤː] [tˤ] [tˤː] and 8 more | - | - |
+| `KAB_A_BACKING_PRECEDING` | /a/ → [ɑ], after [rˤ] [rˤː] [sˤ] [sˤː] [dˤ] [dˤː] [tˤ] [tˤː] and 8 more | - | [Chaker 2015](#src-chaker2015_p33) |
 | `KAB_A_DEFAULT` | /a/ → [æ] | - | [Kossmann 1997](#src-kossmann_stroomer1997) |
 | `KAB_I_CLOSED` | /i/ → [ɪ], before a consonant cluster | - | - |
 | `KAB_U_CLOSED` | /u/ → [ʊ], before a consonant cluster | - | - |
 | `KAB_N_VELAR_ASSIM` | /n/ → [ŋ], before [k] [ɡ] [kː] [ɡː] [q] [qː] [χ] [ɣ] and 2 more | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
 | `KAB_N_LABIAL_ASSIM` | /n/ → [m], before [b] [bː] [p] [f] [m] [mː] | - | [Bedar 2022](#src-bedar_quellec_tifrit_2022) |
-| `KAB_N_PALATAL_ASSIM` | /n/ → [ɲ], before [j] [jː] | - | - |
+| `KAB_N_PALATAL_ASSIM` | /n/ → [ɲ], before [j] [jː] | ⟨with⟩ [ɲj] | [Naït-Zerrad 2004](#src-naitzerrad2004_dialectologie), [Bedar 2022](#src-bedar_quellec_tifrit_2022), [Chaker 2015](#src-chaker2015_p33) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="akli|tagut|abrid|aḍar|adrar|argaz|anda|nteddu|tamellalt|zembil" -->
