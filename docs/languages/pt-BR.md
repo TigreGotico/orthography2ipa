@@ -69,6 +69,11 @@ The *chiado* (coda /s/ to [ʃ]) belongs to Rio de Janeiro and some other regions
 | `BR_FINAL_EL_OPEN`, `BR_FINAL_OL_OPEN` | a stressed word-final ⟨el ol⟩ has the open [ɛ ɔ]; `gol` is listed close | `papel` [paˈpɛw], `futebol` [futeˈbɔw], `gol` [ˈɡow] |
 | `PT_LEX_X_S` | ⟨x⟩ is [s] in the stem ⟨troux-⟩ | `trouxe` [ˈtɾowsi] |
 | `PT_INITIAL_EX_VOICED` | word-initial ⟨ex-⟩ before a vowel gives [ez] | `exame` [eˈzɐ̃mi] |
+| `BR_X_FINAL_KS`, `BR_X_KS_AFTER_E`, `BR_X_KS_AFTER_O`, `BR_X_KS_A_I`, `BR_X_KS` | ⟨x⟩ is [ks] at the end of a word, between ⟨e⟩ or ⟨o⟩ and a vowel, between ⟨a⟩ and ⟨i⟩, and in listed stems | `box` [ˈbɔks], `sexo` [ˈsɛksu], `tóxico` [ˈtɔksiku], `táxi` [ˈtaksi], `fixo` [ˈfiksu] |
+| `BR_X_S` | ⟨x⟩ is [s] in listed stems | `próximo` [ˈpɾɔsimu], `máximo` [ˈmasimu] |
+| `BR_X_PREFIX_EX_VOICED` | ⟨ex⟩ before a vowel gives [ez] after a prefix | `inexistente` [inezisˈtẽt͡ʃi] |
+| `BR_OPEN_E_BEFORE_CT_PT`, `BR_OPEN_O_BEFORE_PT` | a stressed ⟨e⟩ is open before ⟨ct pt⟩, and a stressed ⟨o⟩ before ⟨pt⟩ | `aspecto` [asˈpɛkitu], `adepto` [aˈdɛpitu], `opto` [ˈɔpitu] |
+| `BR_OPEN_E_BEFORE_X_KS`, `BR_OPEN_O_BEFORE_X_KS` | a stressed ⟨e o⟩ is open before ⟨x⟩ read [ks] | `sexo` [ˈsɛksu], `paradoxo` [paɾaˈdɔksu] |
 
 Each rule cites its sources in its `notes` field in `orthography2ipa/data/pt-BR.json`. The spec also has one word exception: the conjunction `e` is [i].
 
@@ -103,6 +108,8 @@ Word-final ⟨-em⟩, ⟨-en⟩ and the plural ⟨-ens⟩ are the nasal diphthon
 A stressed mid vowel is close unless a rule or a list opens it, because the positional map of `pt-BR` has no entry for a stressed ⟨e o⟩. A stressed word-final ⟨el ol⟩ is open. "Como no PB o [l] final se vocalizou completamente na maioria das variedades em /ʊ/, a pronúncia das palavras terminadas em -éu e -el se tornou idêntica" (Bagno 2012: 191). Battisti & Moras (2016: 100) class the vowel of `papel` and `aluguel` as "média-baixa anterior" and the vowel of `futebol` and `lençol` as "média baixa posterior". `BR_FINAL_EL_OPEN` and `BR_FINAL_OL_OPEN` give `papel` [paˈpɛw] and `lençol` [lẽˈsɔw]. The ⟨ol⟩ rule rests on these word classes, because the sources give no general statement for final ⟨ol⟩.
 
 An unstressed final ⟨el ol⟩ is outside the rules: `nível` [ˈnivew], `móvel` [ˈmɔvew]. Battisti & Moras class `maleável` and `horrível` as "média-alta anterior". `gol` is close (Bagno 2012: 148, [goʊ]), so `PT_LEX_CLOSE_O` lists it. `pt-UY` switches both rules off, because its sources do not give this vowel.
+
+A stressed ⟨e⟩ is open before ⟨ct⟩ and ⟨pt⟩, and a stressed ⟨o⟩ is open before ⟨pt⟩: `aspecto` [asˈpɛkitu], `adepto` [aˈdɛpitu], `opto` [ˈɔpitu]. Cunha & Cintra (pp. 430-431) give the open vowel for the stem-stressed forms of a first-conjugation verb, which covers the verb forms. For the nouns and adjectives, the rules rest on a count: each of the 61 readings of the 17 such words in WikiPron `por_latn_bz_broad` has the open vowel. The rules `BR_OPEN_E_BEFORE_CT_PT` and `BR_OPEN_O_BEFORE_PT` have the status `partial`. A stressed ⟨e o⟩ before an ⟨x⟩ read [ks] is open by the same kind of count, with no saved source, so `BR_OPEN_E_BEFORE_X_KS` and `BR_OPEN_O_BEFORE_X_KS` have the status `inferred`: `sexo` [ˈsɛksu], `paradoxo` [paɾaˈdɔksu], `boxe` [ˈbɔksi]. `pt-UY` switches the four rules off, because its sources do not give this vowel.
 
 ```python
 from orthography2ipa import G2P
@@ -140,6 +147,8 @@ The base `pt-PT-x-medieval` maps ⟨ce ci⟩ to [s̺], and `roa-x-galaico-pt` ma
 ⟨ss⟩ and ⟨rr⟩ are digraphs, not geminates. Portuguese has no contrastive consonant length. The digraph ⟨ss⟩ spells /s/ between vowels, where a single ⟨s⟩ is /z/. The digraph ⟨rr⟩ spells the strong rhotic, which contrasts with the tap (`carro` [ˈkaʁu] against `caro` [ˈkaɾu], Barbosa & Albano 2004: 228). Neither gives a doubled segment.
 
 Loans and names that keep their spelling write doubled consonant letters. Brazilian Portuguese has no geminate consonants, because *"dois segmentos idênticos com a propriedade [consonantal] não são permitidos"* (Carvalho 2015: 44). The spec sets `collapse_geminates`, which reads two identical adjacent consonants as one (`watts` [ˈwats], `reddit` [ˈʁed͡ʒit]).
+
+The letter ⟨x⟩ has four values. It is [ʃ] at the start of a word, after a falling diphthong and in most native words: `lixo` [ˈliʃu], `mexer` [meˈʃeɾ], `coxa` [ˈkoʃɐ]. It is [ks] at the end of a word and in most learned words: `fax` [ˈfaks], `conexão` [konekˈsɐ̃w̃], `oxigênio` [oksiˈʒẽniu]. It is [s] in a small set of stems (`auxílio` [awˈsiliu], `sintaxe` [sĩˈtasi]) and [z] in ⟨ex⟩ before a vowel at the start of a word or after a prefix (`exame`, `autoexame` [awtoeˈzɐ̃mi]). Foigel & Roos (2021: 25-27, 31-32) list the contexts and the example words of each value. The orthographic vocabulary of the Academia Brasileira de Letras (VOLP) prints the value after an entry: `sexo (cs)`, `tóxico (cs)`, `táxi (cs)`, `tórax (cs)`, `próximo (ss)`, `inexistente (z)`. The rules write [ks] between ⟨e⟩ or ⟨o⟩ and a vowel and between ⟨a⟩ and ⟨i⟩, and each rule lists the stems that keep [ʃ]: `abacaxi` [abakaˈʃi], `poxa` [ˈpoʃɐ]. Most of the rules have the status `partial`, because the first source is a teaching article and the second is a word list with no context rule. The rule for `cóccix` is `cited`, because the VOLP prints `cóccix (csis)`, and the rule that keeps the [ʃ] of `poxa` is `inferred`. The VOLP also prints `sintaxema (cs)`, so the [s] of `sintaxe` does not pass to that word: `sintaxema` [sĩtakˈsẽmɐ]. The spelling does not show the value, so a word outside the lists can be wrong, and the note of each rule lists the known cases. The [ks] takes no epenthetic vowel.
 
 The letter ⟨w⟩ is rare but not silent. It is [w] in English loans and [v] in Germanic names, as in `pt-PT`: `web` [ˈweb], `show` [ˈsow].
 

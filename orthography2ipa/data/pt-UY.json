@@ -462,6 +462,30 @@
       "phonemes": [],
       "surface": "ɛ",
       "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_CT_PT",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_PT",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
     }
   ],
   "collapse_geminates": true

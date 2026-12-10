@@ -861,6 +861,51 @@
       "notes": "See BR_GEMINATE_P. PARTIAL: Carvalho (2015, Revele 9, p. 44; PDF p. 7) states for Brazilian Portuguese as a whole: «O PCO também se manifesta em relação às consoantes, visto que o PB não admite sequência de consoantes geminadas.» It does not name this consonant, and it does not say that a doubled letter in a loan blocks epenthesis or collapses to one consonant."
     },
     {
+      "id": "BR_OPEN_E_BEFORE_CT_PT",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_phoneme": [
+        "k",
+        "p"
+      ],
+      "followed_by_phoneme_2": [
+        "t",
+        "t͡ʃ"
+      ],
+      "notes": "A stressed ⟨e⟩ before written ⟨ct⟩ or ⟨pt⟩ is open [ɛ]: aspecto [asˈpɛkitu], adepto [aˈdɛpitu], conecte [koˈnɛkit͡ʃi]. The rule stands before the BR_EPENTHESIS rules, so the second phone after the vowel is the [t]. PARTIAL: Cunha & Cintra state the open vowel for the verb forms only. Page 430 prints the paradigm of levar and says of its stem vowel: «à semifechada [e] do português normal do Brasil, que aparecem na 1.ª e 2.ª pessoas do plural, corresponde a semiaberta [ɛ] na 1.ª, 2.ª e 3.ª pessoas do singular e na 3.ª do plural». Page 431, Observações 1.ª: «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical», but not in the diphthong ⟨ei⟩, before a nasal consonant or before a palatal consonant. conectar, detectar and infectar are verbs of that class. No saved grammar states the vowel of the nouns and adjectives (aspecto, intelecto, espectro, adepto, inepto). That part is INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: its 17 words that end in ⟨ect⟩, ⟨ectr⟩ or ⟨ept⟩ and a final vowel have 61 readings, each with the open vowel.",
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 430-431 (7th edition, PDF pp. 463-464)",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_PT",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_phoneme": [
+        "p"
+      ],
+      "followed_by_phoneme_2": [
+        "t",
+        "t͡ʃ"
+      ],
+      "notes": "A stressed ⟨o⟩ before written ⟨pt⟩ is open [ɔ]: opto [ˈɔpitu], opte [ˈɔpit͡ʃi], copta [ˈkɔpitɐ]. See BR_OPEN_E_BEFORE_CT_PT for the rule order. PARTIAL: Cunha & Cintra state the open vowel for the verb forms only. Page 430 prints the paradigm of lograr: «à semifechada [o] do português normal do Brasil, existentes nas formas arrizotônicas, corresponde a semiaberta [ɔ] nas formas rizotônicas». Page 431, Observações 3.ª: «Seguem o modelo de lograr os verbos da 1.ª conjugação que têm o gráfico no radical», but not in the diphthongs ⟨oi⟩ and ⟨ou⟩, before a nasal consonant or in the verbs in -oar. optar is a verb of that class. For copta the evidence is WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: opto and copta have 6 readings, each with the open vowel.",
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 430-431 (7th edition, PDF pp. 463-464)",
+      "citation_status": "partial"
+    },
+    {
       "id": "BR_TCH_AFFRICATE",
       "phonemes": [
         "t"
@@ -1478,6 +1523,279 @@
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
       "notes": "Word-initial ⟨ex-⟩ before a vowel is [ez]: exame [eˈzami], exemplo [eˈzẽplu], existir [ezisˈt͡ʃiɾ], êxito [ˈezitu], exército [eˈzɛɾsitu] (Cunha & Cintra 1984, ch. 'Fonética': ⟨x⟩ 'soa como z' in the prefix ex- before a vowel; Mateus & d'Andrade 2000: ch.2, the voiced reading of ⟨x⟩ in exame/exemplo). The grapheme ⟨x⟩ carries five lexical readings and the beam takes the first, [ʃ], which is right after a diphthong (baixo, deixar) and word-initially (xadrez) but never in this prefix. Measured on the vox_communis pt-BR gold: 125 words start with ⟨ex⟩ plus a vowel letter and the gold writes [z] in all 125, [ʃ] in 0 (scripts/fold_pt_br_notation.py prints the count); 9 more start with ⟨hex⟩ and are also [z] in the gold. Gated to the ⟨x⟩ slot (grapheme), to a word-initial ⟨e/ê⟩ before it (preceded_by_grapheme plus preceded_by_2 = word_boundary) and to a vowel after it, so ⟨ex⟩ before a consonant (extra, exclusivo), a medial ⟨-ex-⟩ (sexo [ks], inexato) and the ⟨hex-⟩ words are untouched. The prefix inside a word (inexato, reexame) is also [z] but is not reachable by a neighbour condition without a morphological cut, and is left as documented residue. The same holds for ⟨ex⟩ after a prefix and for ⟨hex-⟩: coexistir and hexágono read [ʃ] here. Foigel & Roos (2021: 26) state the [z] value for words that begin with 'EX+Vogal' and for the prefix 'EX+Vogal' (ex-aluno), and no opened source covers a medial prefix or a silent ⟨h⟩."
+    },
+    {
+      "id": "BR_X_PREFIX_EX_VOICED",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "x"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "inex",
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "⟨ex⟩ before a vowel keeps its [z] after the prefixes in-, co-, pre-, re- and auto-: inexistente [inezisˈtẽt͡ʃi], coexistir, preexistente, reexaminar, inexato, autoexame. PT_INITIAL_EX_VOICED reads the same ⟨ex⟩ at the start of a word. PARTIAL: the VOLP of the Academia Brasileira de Letras prints «inexistente (z) adj.2g.» and «exame (z) s.m.»; the other prefixed words were not looked up. Foigel & Roos (2021: 26) give [Z] «em palavras que começam com “EX+Vogal”: existir, exercício, exemplo, êxito, executar». WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, prints [z] for coexistência, inexistente, inexistência, preexistente, preexistência, inexato, inexequível and inexigível. A ⟨x⟩ before a consonant does not match (inexperiente, inexplicável).",
+      "source_id": "volp_abl",
+      "locator": "entries inexistente, exame",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_S",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme": [
+        "próxim",
+        "proxim",
+        "máxim",
+        "maxim",
+        "auxíli",
+        "auxili",
+        "sintax"
+      ],
+      "word_contains_grapheme_not": [
+        "sintaxem",
+        "sintaxêm"
+      ],
+      "notes": "The ⟨x⟩ of these stems is [s]: próximo [ˈpɾɔsimu], aproximar, máximo [ˈmasimu], auxílio, auxiliar, sintaxe. The value of ⟨x⟩ between vowels is a fact of each word, so the rule lists stems. PARTIAL: Foigel & Roos (2021), a teaching article for learners of Brazilian Portuguese and not a phonological description, list «Exceções: auxílio, trouxe (e suas derivadas)» under [ʃ] after a falling diphthong (p. 26), name próximo as an exception of the words with [z] (p. 26), and give «máximo, aproximar» in the [s] column of an answer key (p. 32). No saved Brazilian source states sintaxe: WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, prints [s] and [ks] for it, and Infopédia prints [s] for European Portuguese (pt-PT, PT_X_S). The stem maxim also covers maximizar and maximal, where WikiPron prints [s] and [ks]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: próximo (ss), auxílio (ss), sintaxe (ss) and máximo (cs ou ss); the rule takes the [s] of máximo. It prints sintaxema (cs), sintaxemático (cs) and sintaxêmico (cs), so the rule leaves out the stems sintaxem and sintaxêm, and BR_X_KS reads them. The derived words of próximo, máximo and auxílio were not looked up.",
+      "source_id": "foigel_roos2021",
+      "locator": "pp. 26, 32",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_PALATAL_WORDS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "x"
+      ],
+      "word": [
+        "oxe",
+        "oxente",
+        "poxa",
+        "ex",
+        "x"
+      ],
+      "notes": "Keeps the [ʃ] of these words against the rules below, which match their spelling: the interjections oxe, oxente and poxa, the word ex and the lone letter x. The rule rewrites the [ʃ] to itself and stands before them. INFERRED: the evidence is WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, which prints only [ʃ] for oxe, oxente and poxa. The readings of the word ex and of the lone letter x stay as they were; this rule states no value for them, and the name of the letter (xis) is outside the spec.",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "BR_X_KS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme": [
+        "fix",
+        "flux",
+        "convex",
+        "parox",
+        "hidrox",
+        "perox",
+        "marx",
+        "pixel",
+        "píxel",
+        "saxo",
+        "saxô",
+        "taxon",
+        "táxon",
+        "axôn",
+        "prolix",
+        "sintaxem",
+        "sintaxêm"
+      ],
+      "notes": "The ⟨x⟩ of these learned stems is [ks], in contexts where the rules below keep [ʃ] or where their exception lists match by accident (convexo holds vex, paroxítona and hidróxido hold rox): fixo [ˈfiksu], prefixo, sufixo, fluxo [ˈfluksu], convexo, paroxítona, hidróxido, peróxido, marxismo, pixel, saxofone, taxonomia, táxon, axônio, prolixo, sintaxema. PARTIAL: Foigel & Roos (2021: 26) give [KS] «em palavras terminadas em EXO/IXO: reflexo, anexo, prefixo, sufixo» and «em palavras que contém “OX+Vogal”: oxigênio, oxidar, oxítona, paroxítona», and p. 31 lists fluxo with the [ks] words. The other stems are INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: each word of these stems in it has a [ks] reading. Infopédia prints [ks] for fixo, prefixo, sufixo, fluxo and convexo in European Portuguese (pt-PT, PT_X_KS). lixo, rixa and luxo keep [ʃ], so ⟨ix⟩ and ⟨ux⟩ have no rule of their own. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: fixo (cs), fluxo (cs), sintaxema (cs), sintaxemático (cs), sintaxêmico (cs). The other stems were not looked up.",
+      "source_id": "foigel_roos2021",
+      "locator": "pp. 26, 31",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_FINAL_S_WORDS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "x"
+      ],
+      "word": [
+        "cóccix"
+      ],
+      "notes": "The final ⟨x⟩ of cóccix is the coda sibilant, not [ks]: [ˈkɔkisis]. The rule stands before BR_X_FINAL_KS, which names the word in its exception list. The VOLP of the Academia Brasileira de Letras prints «cóccix (csis) s.m.2n.»: [ks] for ⟨cc⟩ and [is] for the ending. WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, prints five readings of cóccix; four end in [sis] or [siʃ] and one is [kɔkʃ], and none ends in [siks].",
+      "source_id": "volp_abl",
+      "locator": "entry cóccix",
+      "citation_status": "cited"
+    },
+    {
+      "id": "BR_X_FINAL_KS",
+      "phonemes": [
+        "ʃ",
+        "s"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_final": true,
+      "word_contains_grapheme_not": [
+        "cóccix"
+      ],
+      "notes": "A word-final ⟨x⟩ is [ks]: tórax, látex, fênix, box [ˈbɔks], xerox, fax. Foigel & Roos (2021: 26) give [KS] «em palavras que contém “X” no final: tórax, inox, fox, xérox, box». PARTIAL: the source is a teaching article. In WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, 56 of the 58 lowercase words with a final ⟨x⟩ have a reading that ends in [ks] or [kʃ], with or without a final vowel (box [ˈbɔksi]); the two others are ex and seix. LIMIT: cóccix has no reading in [siks] and is in the exception list (BR_X_FINAL_S_WORDS); the word ex and the lone letter x keep their reading (BR_X_PALATAL_WORDS); seix gets [ks] against its two readings. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: tórax (cs), and cóccix (csis) for the exception.",
+      "source_id": "foigel_roos2021",
+      "locator": "p. 26",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_KS_AFTER_E",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "é",
+        "ê"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "vex",
+        "bexig",
+        "texug",
+        "alexandr",
+        "xex",
+        "marráquex",
+        "marraquex"
+      ],
+      "notes": "⟨x⟩ between ⟨e⟩ and a vowel is [ks]: sexo [ˈsɛksu], anexo, complexo, reflexo, conexão [konekˈsɐ̃w̃], flexível, léxico. The words with [ʃ] in this context are a closed set, listed as stems: mexer and México (Foigel & Roos 2021: 25 give [ʃ] «em palavras que começam por me seguidas de “X”: mexer, mexerica, México»), vexame and vexar, bexiga, texugo, Alexandre, xexé, Marraquexe. PT_INITIAL_EX_VOICED and BR_X_PREFIX_EX_VOICED stand before this rule and take ⟨ex⟩ at the start of a word or after a prefix. PARTIAL: Foigel & Roos (2021: 26) give [KS] «em palavras terminadas em EXO/IXO: reflexo, anexo, prefixo, sufixo», and their table of p. 26-27 has complexo under [KS]. The other endings are INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: of its 244 words with one ⟨x⟩ between ⟨e⟩ and a vowel, 197 have a [ks] reading and 38 have only [ʃ]; 28 of the 38 hold one of the listed stems. LIMIT: the rule gives [ks] to perrexil, prexeca, rapexim, rexelo, rexio and antiexército, where WikiPron prints [ʃ], and vexilo keeps [ʃ] where it prints [ks]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: sexo (cs), complexo (cs), léxico (cs); mexer has no mark, which is the default [ʃ].",
+      "source_id": "foigel_roos2021",
+      "locator": "pp. 25-27",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_KS_AFTER_O",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "o",
+        "ó",
+        "ô"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "cox",
+        "roxo",
+        "roxa",
+        "roxinh",
+        "roxea",
+        "oxalá",
+        "afoxé",
+        "xox",
+        "almox",
+        "oxum",
+        "oxóss",
+        "oxoss"
+      ],
+      "notes": "⟨x⟩ between ⟨o⟩ and a vowel is [ks]: oxigênio [oksiˈʒẽniu], tóxico [ˈtɔksiku], óxido, paradoxo, ortodoxo, boxe. The words with [ʃ] are a closed set, listed as stems: coxa, coxo and coxinha, roxo and arroxear, oxalá, afoxé, xoxo and muxoxo, almoxarife, and the names Oxum and Oxóssi. BR_X_S stands before this rule and takes próximo and aproximar. A ⟨x⟩ after the diphthong ⟨ou⟩ does not match (frouxo, trouxe). PARTIAL: Foigel & Roos (2021: 26) give [KS] «em palavras que contém “OX+Vogal”: oxigênio, oxidar, oxítona, paroxítona». That the context holds inside a word is INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: of its 224 words with one ⟨x⟩ between ⟨o⟩ and a vowel, 168 have a [ks] reading, 40 have only [ʃ] and 16 have [s]. LIMIT: the rule gives [ks] to oxálico, moxibustão, piroxeno, proxeneta, imbroxável, caabopoxi, criptoxantina and neoxamanismo, where WikiPron prints only [ʃ]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: paradoxo (cs), boxe (cs), tóxico (cs).",
+      "source_id": "foigel_roos2021",
+      "locator": "p. 26",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_X_KS_A_I",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "a",
+        "á"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "í"
+      ],
+      "word_contains_grapheme_not": [
+        "abacaxi",
+        "caxi",
+        "faxin",
+        "guaxi",
+        "maxix",
+        "haxix",
+        "xaxi"
+      ],
+      "notes": "⟨x⟩ between ⟨a⟩ and ⟨i⟩ is [ks]: táxi [ˈtaksi], axila, maxilar, galáxia, ataxia, axioma, taxista. The words with [ʃ] are listed as stems: abacaxi, Caxias and caxinguelê, faxina, guaxinim, maxixe, haxixe, xaxim. BR_X_S stands before this rule and takes máximo. PARTIAL: Foigel & Roos (2021: 26) name táxi with the [ks] words («palavras como táxi, oxigênio, oxidar, box têm o som de [KS]»). The context is INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: of its 75 words with one ⟨x⟩ between ⟨a⟩ and ⟨i⟩, 58 have a [ks] reading and 14 have only [ʃ], each with one of the listed stems. Before another vowel ⟨ax⟩ has no rule: taxa, graxa, caixa and praxe have [ʃ]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: táxi (cs).",
+      "source_id": "foigel_roos2021",
+      "locator": "p. 26",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_X_KS",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_phoneme": [
+        "ks",
+        "k"
+      ],
+      "notes": "A stressed ⟨e⟩ before ⟨x⟩ read [ks] is open [ɛ]: sexo [ˈsɛksu], nexo, anexo, complexo, reflexo, convexo, durex. The rule stands after the rules that give the [ks]. See BR_OPEN_E_BEFORE_CT_PT for the same height before ⟨ct⟩ and ⟨pt⟩. INFERRED: no saved grammar states it. In WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, the 53 readings of the words in ⟨exo⟩ and ⟨exa⟩ with [ks] have the open vowel, and none has the close one. Cunha & Cintra (pp. 430-431) give the open vowel for the stem-stressed forms of a first-conjugation verb, which covers verb forms such as anexe (anexar) only.",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_X_KS",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_phoneme": [
+        "ks",
+        "k"
+      ],
+      "notes": "A stressed ⟨o⟩ before ⟨x⟩ read [ks] is open [ɔ]: paradoxo [paɾaˈdɔksu], ortodoxo, boxe [ˈbɔksi], box, xerox. The rule stands after the rules that give the [ks]. INFERRED: no saved grammar states it. In WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, the words in ⟨oxo⟩, ⟨oxa⟩ and ⟨oxe⟩ with [ks] have 22 open readings and 4 close ones (anfioxo), and the 15 readings of the stressed final ⟨ox⟩ (box, botox, xerox) are open.",
+      "citation_status": "inferred"
     }
   ],
   "quality": "production",
@@ -1574,8 +1892,8 @@
       "title": "Nova Gramática do Português Contemporâneo",
       "publisher": "Sá da Costa",
       "url": null,
-      "pages": "105, 429, 431",
-      "notes": "Page locators are those of the 7th edition (Lexikon, 2017), read from the archive.org OCR. p. 105: the diminutive suffixes '-eco, -a' (livreco, soneca) and '-ela' (ruela, viela). p. 429: the verb forms with a vowel alternation in the stem, which are open in Brazil (levo, levas, leva, levam). p. 431, Observações 1: the first-conjugation verbs with a stem ⟨e⟩ follow levar, except before ⟨ei⟩, a nasal or a palatal. Observações 2: chegar keeps the close [e] in every rhizotonic form. The OCR drops the IPA symbols, so the open vowel is read from the words 'e semiaberto'."
+      "pages": "105, 429-431",
+      "notes": "Page locators are those of the 7th edition (Lexikon, 2017), read from the archive.org OCR. p. 105: the diminutive suffixes '-eco, -a' (livreco, soneca) and '-ela' (ruela, viela). p. 429: the verb forms with a vowel alternation in the stem, which are open in Brazil (levo, levas, leva, levam). p. 431, Observações 1: the first-conjugation verbs with a stem ⟨e⟩ follow levar, except before ⟨ei⟩, a nasal or a palatal. Observações 2: chegar keeps the close [e] in every rhizotonic form. p. 430: the paradigms of levar and lograr, with the open vowel in the three persons of the singular and the third of the plural. p. 431, Observações 3: the first-conjugation verbs with a stem ⟨o⟩ follow lograr, except in ⟨oi⟩ and ⟨ou⟩, before a nasal and in the verbs in -oar. Pages 430 and 431 were read on a render of the 7th edition. The OCR drops the IPA symbols, so the open vowel is read from the words 'e semiaberto'."
     },
     {
       "id": "vigario2003",
@@ -1714,8 +2032,18 @@
       "title": "Efeitos das intervenções didáticas na produção oral dos valores fonéticos da letra “X”",
       "publisher": "SUPLEMENTO Ideas II, 6 (Actas II Jornadas Internacionales de Lenguas Modernas), Universidad del Salvador",
       "url": "https://p3.usal.edu.ar/index.php/ideassup/article/view/5598",
-      "pages": "25-26, 29",
-      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads. p. 26 also lists trouxe as an exception to [∫] after a falling diphthong, and p. 29 holds the answer key of the test sentences (trouXe [s], PT_LEX_X_S)."
+      "pages": "25-27, 29, 31-32",
+      "notes": "A study of Argentine learners of Brazilian Portuguese, not a phonological description. pp. 25-26 list the values of ⟨x⟩ by context. The [S] list on p. 26 holds ⟨xc⟩ and ⟨x⟩ before a voiceless consonant (BR_CODA_X, BR_XC_ONE_S). The source contradicts itself for that context: the [∫] list, which opens on p. 25, also gives 'em palavras com “X” no final de sílaba seguido de consoante surda: texto, exterior, sexta-feira' (p. 26). The Grupo IV paragraph (p. 26) gives [S] 'sempre que seguido de consoante surda: expediente, extintor' and names [∫] as the value 'em outras variantes regionais'. The first page states pp. 25-54, but the running heads number the pages 23-52. The page locators follow the running heads. p. 26 also lists trouxe as an exception to [∫] after a falling diphthong, and p. 29 holds the answer key of the test sentences (trouXe [s], PT_LEX_X_S). p. 26 lists the [KS] contexts (a final ⟨x⟩; the endings EXO and IXO; OX before a vowel), and its table, which ends on p. 27, has táxi, oxigênio, oxidar, complexo and boxeo under [KS]. p. 31 lists Félix, tórax, xérox, perplexo, oxítona, fluxo and táxi as [ks] words. p. 32 holds an answer key with máximo and aproximar under [s], and táxi, oxítona and reflexão under [ks]."
+    },
+    {
+      "id": "volp_abl",
+      "author": "Academia Brasileira de Letras",
+      "year": 2026,
+      "title": "Vocabulário Ortográfico da Língua Portuguesa (VOLP), online edition",
+      "publisher": "Academia Brasileira de Letras",
+      "url": "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+      "pages": "entries cóccix, inexistente, exame, sexo, complexo, léxico, paradoxo, boxe, tóxico, táxi, tórax, fixo, fluxo, próximo, auxílio, sintaxe, máximo, lixo, mexer",
+      "notes": "READ (saved query results). A word list with no context rule. After an entry it prints the value of ⟨x⟩ in round brackets: (cs), (ss), (z), (csis); an entry with no mark has the default [ʃ] (lixo, mexer). It prints no height mark for aspecto, adepto, sexo or complexo, and it marks only close vowels, so the entries say nothing on the open vowel of those words."
     },
     {
       "id": "ao1990_base18",
