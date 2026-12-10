@@ -122,9 +122,9 @@
         "rexert"
       ],
       "notes": "An ⟨x⟩ with the value [ks] is not a palatal consonant, so the stressed ⟨e⟩ before it keeps [ɛ]. The rule has the same surface as its input: it takes the slot before LX_STRESSED_E_PREPALATAL, which reads the letter ⟨x⟩ as a palatal. The stem list is the list of PT_X_KS_AFTER_E: its words keep [ʃ], and their stressed ⟨e⟩ takes the Lisbon [ɐ] (mexe). Portal da Língua Portuguesa, Lisbon: sexo sˈɛksu, complexo kõplˈɛksu, anexo ɐnˈɛksu, reflexo ʀɨflˈɛksu, léxico lˈɛksiku.",
-      "source_id": "portal_fonetica",
-      "locator": "entries sexo, complexo, anexo, reflexo, léxico",
-      "citation_status": "cited"
+      "source_id": "unified_lexicon_portal_lisboa",
+      "locator": "rows sexo, complexo, anexo, reflexo, léxico",
+      "citation_status": "partial"
     },
     {
       "id": "LX_STRESSED_E_BEFORE_FINAL_X",
@@ -142,9 +142,9 @@
       ],
       "followed_by_2": "word_boundary",
       "notes": "An ⟨x⟩ with the value [ks] is not a palatal consonant, so the stressed ⟨e⟩ before it keeps [ɛ]. The rule has the same surface as its input: it takes the slot before LX_STRESSED_E_PREPALATAL, which reads the letter ⟨x⟩ as a palatal. A word-final ⟨x⟩ is [ks] (PT_X_FINAL_KS). Portal da Língua Portuguesa, Lisbon: telex tɛlˈɛks.",
-      "source_id": "portal_fonetica",
-      "locator": "entry telex",
-      "citation_status": "cited"
+      "source_id": "unified_lexicon_portal_lisboa",
+      "locator": "row telex",
+      "citation_status": "partial"
     },
     {
       "id": "LX_STRESSED_E_PREPALATAL",
@@ -251,6 +251,15 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Portuguese_phonology",
       "notes": "Tertiary source, English edition, read in the saved page. Section Vowels, row ei/éi/êi: «In Greater Lisbon (except by Setúbal ) /e, ɛ/ can be centralized to [ ɐ ] before palatals»."
+    },
+    {
+      "id": "unified_lexicon_portal_lisboa",
+      "author": "TigreGotico",
+      "year": 2026,
+      "title": "Portuguese unified pronunciation lexicon, rows of the Portal da Língua Portuguesa for Lisbon",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "notes": "READ in the dataset file at revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba: the 62,495 rows of region pt-PT-x-lisboa, which hold the readings of the Portal da Língua Portuguesa Dicionário Fonético for Lisbon. The Portal readings are the output of a rule-based generator (Ashby et al. 2012, Interspeech 2012), so a row shows what that generator gives and is not a transcription of a speaker."
     }
   ],
   "wikipedia": [
