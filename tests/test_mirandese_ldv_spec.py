@@ -21,10 +21,10 @@ not fire.
   item 5   ⟨é⟩, ⟨ó⟩ = [e], [o]                 §22, pp. 197-198
   item 8   d spirant                           p. 188
   item 9   b, v and g spirants                 pp. 187, 192
-  item 12  ⟨ou⟩ = [ɵw]                         pp. 174, 183
-  item 13  final -on = [ɵ̃w̃]                    §110, p. 257
+  item 12  ⟨ou⟩ = [ow]; LdV [ɵw] second         Convenção, gold; pp. 174, 183
+  item 13  final -on = [õ]; [ɵ̃w̃] second        Convenção; §110, p. 257
   item 16  [ŋ] between a nasal vowel and a vowel   p. 192
-  item 17  ⟨y⟩ = [ʝ]                           p. 191
+  item 17  ⟨y⟩ = [j]; LdV [ʝ] second            Convenção, gold; p. 191
   item 18  final -ie, -ue in two syllables     pp. 174, 177, 185, 225
   items 19 and 20  Sendinês lh and -ien        pp. 185, 220, 226, 259
   final -uo, final y, b and d after a vowel    pp. 177, 187, 188, 191, 200
@@ -63,20 +63,25 @@ def dialect(request):
 # item 1 ----------------------------------------------------------------------
 
 def test_ye_keeps_its_nucleus(dialect):
-    # ⟨y⟩ [ʝ] (p. 191) + ⟨ê⟩ [e], one syllable
-    assert ipa(dialect, "yê") == "ˈʝe"
+    # ⟨y⟩ [j] (Convenção, alphabet table: "Y, y [j] yê, you, yá") + ⟨ê⟩ [e], one syllable
+    # the Convenção: "O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente
+    # do indicativo do verbo ser"; texts also write the word with no accent mark.
+    # Sendinês: footnote 13, "em Sendim existe [i] em lugar de [je]".
+    want = "ˈi" if dialect == "mwl-x-sendim" else "ˈje"
+    assert ipa(dialect, "yê") == want
+    assert ipa(dialect, "ye") == want
 
 
 def test_yerba_keeps_its_nucleus(dialect):
-    # [ʝ] [e] [ɾ] [β] [ɐ]: the tap after e is p. 191 (chorar), the spirant
+    # [j] [e] [ɾ] [β] [ɐ]: the tap after e is p. 191 (chorar), the spirant
     # after r is p. 187 ("depois de consoante sonora")
-    assert ipa(dialect, "yêrba") == "ˈʝeɾβɐ"
+    assert ipa(dialect, "yêrba") == "ˈjeɾβɐ"
 
 
 def test_yeuga_keeps_its_nucleus(dialect):
     # stress is not asserted: no source gives it
     out = ipa(dialect, "yêuga").replace("ˈ", "")
-    assert out == "ʝeuɣɐ"
+    assert out == "jeuɣɐ"
 
 
 # item 6 ----------------------------------------------------------------------
@@ -442,7 +447,7 @@ def test_d_is_a_spirant_between_vowels_and_after_s_z_r(dialect, word, expected):
 @pytest.mark.parametrize("word, expected", [
     ("mundo", "ˈmũndu"),               # p. 188 "depois de nasal"
     ("caldo", "ˈkaɫdu"),               # p. 188 "depois de ... l"
-    ("dou", "ˈdɵw"),                   # p. 188 "döu": initial d is a stop
+    ("dou", "ˈdow"),                   # p. 188 "döu": initial d is a stop
 ])
 def test_d_is_a_stop_after_a_nasal_or_l_and_at_the_start(dialect, word, expected):
     assert ipa(dialect, word) == nfc(expected)
@@ -456,7 +461,7 @@ def test_initial_d_after_s_and_ç_is_a_spirant_across_words(dialect):
 
 @pytest.mark.parametrize("text, expected", [
     ("la bida", "lɐ ˈβiðɐ"),           # p. 187: the initial stop only "depois de pausa ou de nasal"
-    ("de dous", f"dɨ ˈðɵw{S}"),        # p. 188: the initial stop only "depois de pausa, de nasal e de l"
+    ("de dous", f"dɨ ˈðow{S}"),        # p. 188: the initial stop only "depois de pausa, de nasal e de l"
 ])
 def test_initial_b_and_d_after_a_vowel_are_spirants_across_words(dialect, text, expected):
     assert ipa(dialect, text) == nfc(expected)
@@ -520,11 +525,13 @@ def test_initial_b_and_g_are_spirants_after_s_and_l_across_words(dialect):
 # item 12 ---------------------------------------------------------------------
 
 @pytest.mark.parametrize("word, expected", [
-    ("touro", "ˈtɵwɾu"),               # p. 174 "töuro"
-    ("tou", "ˈtɵw"),                   # p. 183 "töu"
-    ("pouco", "ˈpɵwku"),               # p. 174 "öu"
+    ("touro", "ˈtowɾu"),               # LdV p. 174 "töuro" is the second candidate
+    ("tou", "ˈtow"),
+    ("pouco", "ˈpowku"),               # the Convenção lists pouco under ⟨ou⟩
+    ("sou", f"ˈ{S}ow"),                # mirandese_g2p gold: sou ˈsow
 ])
-def test_ou_has_the_base_vowel_o_umlaut(dialect, word, expected):
+def test_ou_is_ow(dialect, word, expected):
+    """mirandese_g2p gold: [ow] in its 14 words with ⟨ou⟩; Guedes de Oliveira et al. 2022: [o] > [ow]."""
     assert ipa(dialect, word) == nfc(expected)
 
 
@@ -535,13 +542,13 @@ def test_eu_is_unchanged(dialect):
 # item 13 ---------------------------------------------------------------------
 
 @pytest.mark.parametrize("word, expected", [
-    ("son", f"ˈ{S}ɵ̃w̃"),                # p. 183 "söũ"
-    ("coraçon", "kuɾɐˈsɵ̃w̃"),          # §110 p. 257, -ONE > -öũ
-    ("perdigon", "pɨɾðiˈɣɵ̃w̃"),        # p. 257 "perdigöũ"
-    ("lhion", "ˈʎjɵ̃w̃"),               # §110, -ONE after i
+    ("son", f"ˈ{S}õ"),                 # mirandese_g2p gold: son ˈsõ
+    ("coraçon", "kuɾɐˈsõ"),            # the Convenção: "Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"
+    ("perdigon", "pɨɾðiˈɣõ"),
+    ("lhion", "ˈʎjõ"),                 # the Convenção, letter N: "indica a nasalidade da vogal em fim de vocábulo (lhion)"
     ("non", "ˈno"),                    # §110 a, p. 257 "non > nó"
 ])
-def test_final_on_is_the_nasal_diphthong(word, expected):
+def test_final_on_is_the_nasal_vowel(word, expected):
     for dialect in ("mwl", "mwl-x-ifanes"):
         assert ipa(dialect, word) == nfc(expected)
 
@@ -583,11 +590,12 @@ def test_the_velar_nasal_is_not_inserted_before_a_consonant_or_a_pause():
 # item 17 ---------------------------------------------------------------------
 
 @pytest.mark.parametrize("word, expected", [
-    ("you", "ˈʝɵw"),                   # p. 191 "yöu"
-    ("yá", "ˈʝa"),
-    ("yêrba", "ˈʝeɾβɐ"),
+    ("you", "ˈjow"),                   # mirandese_g2p gold: you jow
+    ("yá", "ˈja"),
+    ("yêrba", "ˈjeɾβɐ"),
 ])
-def test_y_is_the_spanish_palatal(dialect, word, expected):
+def test_y_is_the_glide(dialect, word, expected):
+    """The Convenção, alphabet table: "Y, y [j] yê, you, yá, yêuga, yêrba"."""
     assert ipa(dialect, word) == nfc(expected)
 
 
@@ -806,9 +814,19 @@ def test_ifanes_keeps_the_central_values():
     ("buono", "bwonu"), ("puôrta", "pwoɾtɐ"), ("fuonte", "fwõntɨ"),
     ("tierra", "tjerɐ"), ("bien", "bjẽ"),
     ("pé", "pɛ"), ("pós", f"pɔ{S}"),
-    ("you", "jɵw"), ("son", f"{S}õ"),
 ])
 def test_the_modern_reading_is_a_lower_candidate(word, modern):
     candidates = [nfc(c).replace("ˈ", "") for c in G2P("mwl").word_candidates(word, k=10)]
     assert candidates[0] != nfc(modern)
     assert nfc(modern) in candidates
+
+
+@pytest.mark.parametrize("word, older", [
+    ("touro", "tɵwɾu"),                # LdV p. 174 "töuro"
+    ("you", "ʝow"),                    # LdV p. 191: y "Como o y castelhano normal em yo"
+    ("son", f"{S}ɵ̃w̃"),                # LdV p. 183 "söũ"
+])
+def test_the_reading_of_another_description_is_a_lower_candidate(word, older):
+    candidates = [nfc(c).replace("ˈ", "") for c in G2P("mwl").word_candidates(word, k=10)]
+    assert candidates[0] != nfc(older)
+    assert nfc(older) in candidates

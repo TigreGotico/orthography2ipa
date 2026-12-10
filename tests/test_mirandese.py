@@ -59,9 +59,10 @@ def test_postalveolars_and_affricate():
     assert spec.graphemes["x"] == ["ʃ"]
     assert spec.graphemes["j"] == ["ʒ"]
     assert spec.graphemes["ch"] == ["tʃ"]  # still an affricate, unlike EP
-    # LdV §13 p. 191: "Como o y castelhano normal em yo" = [ʝ]; the Convenção
-    # (letter Y, PDF p. 17) gives the glide [j], the second candidate
-    assert spec.graphemes["y"] == ["ʝ", "j"]
+    # the Convenção (alphabet table and letter Y, PDF pp. 11, 17) gives the glide
+    # [j]; LdV §13 p. 191, "Como o y castelhano normal em yo" = [ʝ], is the
+    # second candidate
+    assert spec.graphemes["y"] == ["j", "ʝ"]
 
 
 # --- initial l and the lh / nh digraphs ----------------------------------
@@ -126,6 +127,15 @@ def test_sendim_monophthongisation():
     g = _t("mwl-x-sendim")
     # iê/ie -> /i/, uô/uo -> /u/
     assert g.transcribe("puorta") == "ˈpuɾtɐ"
+
+
+def test_sendim_ser_third_person_is_i():
+    # Convenção p. 18, fn 13: "em Sendim existe [i] em lugar de [je]";
+    # mirandese_g2p Sendinês rows: ye "(ˈj)i", yê "ˈji".
+    g = _t("mwl-x-sendim")
+    assert g.transcribe("ye") == "ˈi"
+    assert g.transcribe("yê") == "ˈi"
+    assert _t("mwl").transcribe("ye") == "ˈje"
 
 
 def test_sendim_depalatalisation():
@@ -199,7 +209,7 @@ def test_intervocalic_g_spirantises_via_positional_layer():
     # intervocalic ⟨g⟩ → [ɣ] is handled at the positional_graphemes layer, so
     # no allophone rule is needed and none double-applies after a glide
     g = _t("mwl")
-    assert g.transcribe("mogadouro") == "muɣɐˈðɵwɾu"
+    assert g.transcribe("mogadouro") == "muɣɐˈðowɾu"
     # ⟨g⟩ after the glide of a falling diphthong keeps the stop (gold: eigual
     # → [ɐjˈɡwal]); a naive /ɡ/→[ɣ] allophone rule would wrongly lenite it
     # the native gold has eigual [ɐjˈɡwal]: ⟨gu⟩ keeps the glide

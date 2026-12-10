@@ -510,15 +510,15 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | mt | vox_communis | 8399 | 0.3056‡ | - | - | 0.3056 | 0.3056 | 0.0387 | 0.0387 | [0.3025, 0.3084] | 0.0387 | research | epitran-derived |
 | mt | wikipron | 15836 | 0.2314 | - | - | 0.2314 | 0.2314 | 0.1570 | 0.1570 | [0.2289, 0.2340] | 0.1570 | research | crowd-scraped |
 | mtq | wikipron | 194 | 0.3412 | - | - | 0.3412 | 0.3412 | 0.0000 | 0.0000 | [0.3235, 0.3613] | 0.0000 | research | crowd-scraped |
-| mwl | mirandese_dict | 990 | 0.0449‡ | 0.9412 | - | 0.0440 | 0.0440 | 0.8000 | 0.8000 | [0.0375, 0.0529] | 0.7980 | research | llm-corrected |
-| mwl | mirandese_g2p | 205 | 0.2289 | 0.9123 | - | 0.1806 | 0.1723 | 0.3415 | 0.3756 | [0.1994, 0.2606] | 0.2634 | research | expert-human |
-| mwl | portuguese_tts | 20 | 0.0304‡ | - | - | - | - | - | - | [0.0135, 0.0494] | 0.5500 | research | llm-corrected |
+| mwl | mirandese_dict | 990 | 0.0448‡ | 0.9539 | - | 0.0430 | 0.0430 | 0.8323 | 0.8323 | [0.0364, 0.0537] | 0.8263 | research | llm-corrected |
+| mwl | mirandese_g2p | 205 | 0.1914 | 0.9298 | - | 0.1496 | 0.1438 | 0.3902 | 0.4195 | [0.1678, 0.2156] | 0.3024 | research | expert-human |
+| mwl | portuguese_tts | 20 | 0.0218‡ | - | - | - | - | - | - | [0.0088, 0.0358] | 0.6000 | research | llm-corrected |
 | mwl-x-ifanes | mirandese_dict | 4† | 0.2500‡ | - | - | 0.2500 | 0.2500 | 0.7500 | 0.7500 | n too small | 0.7500 | research | llm-corrected |
 | mwl-x-ifanes | mirandese_g2p | 2† | 0.6250‡ | - | - | 0.5000 | 0.5000 | 0.0000 | 0.0000 | n too small | 0.0000 | research | expert-human |
-| mwl-x-ifanes | portuguese_tts | 20 | 0.1537‡ | - | - | - | - | - | - | [0.1167, 0.1902] | 0.0000 | research | llm-corrected |
-| mwl-x-sendim | mirandese_dict | 79 | 0.1352‡ | 0.9726 | - | 0.1144 | 0.1128 | 0.5696 | 0.5823 | [0.0991, 0.1733] | 0.5190 | research | llm-corrected |
-| mwl-x-sendim | mirandese_g2p | 11† | 0.4470‡ | - | - | 0.3561 | 0.3561 | 0.2727 | 0.2727 | n too small | 0.2727 | research | expert-human |
-| mwl-x-sendim | portuguese_tts | 20 | 0.1388‡ | - | - | - | - | - | - | [0.1106, 0.1670] | 0.0000 | research | llm-corrected |
+| mwl-x-ifanes | portuguese_tts | 20 | 0.1381‡ | - | - | - | - | - | - | [0.0998, 0.1788] | 0.0500 | research | llm-corrected |
+| mwl-x-sendim | mirandese_dict | 79 | 0.1331‡ | 0.9726 | - | 0.1092 | 0.1076 | 0.5823 | 0.5949 | [0.0970, 0.1726] | 0.5316 | research | llm-corrected |
+| mwl-x-sendim | mirandese_g2p | 11† | 0.3561‡ | - | - | 0.3561 | 0.3561 | 0.2727 | 0.2727 | n too small | 0.2727 | research | expert-human |
+| mwl-x-sendim | portuguese_tts | 20 | 0.1244‡ | - | - | - | - | - | - | [0.0988, 0.1521] | 0.0000 | research | llm-corrected |
 | mww | wikipron | 489 | 0.0107 | - | - | 0.0107 | 0.0107 | 0.9611 | 0.9611 | [0.0057, 0.0163] | 0.9611 | research | crowd-scraped |
 | mxi | spain_romance_tts | 20 | 0.0432‡ | - | - | - | - | - | - | [0.0294, 0.0596] | 0.3000 | research | llm-corrected |
 | my | wikipron | 7941 | 0.1926 | - | - | 0.1899 | 0.1898 | 0.4440 | 0.4440 | [0.1880, 0.1980] | 0.4381 | research | crowd-scraped |
