@@ -66,7 +66,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-ifanes` | gold | expert-human | Not stated upstream | 2 | 0.6250 | no |
 | `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-ifanes` | silver | llm-corrected | CC BY-SA 4.0 | 4 | 0.2500 | no |
-| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1537 | no |
+| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1381 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

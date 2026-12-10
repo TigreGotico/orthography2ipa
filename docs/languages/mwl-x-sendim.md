@@ -64,9 +64,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-sendim` | gold | expert-human | Not stated upstream | 11 | 0.4470 | no |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1352 | no |
-| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1388 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-sendim` | gold | expert-human | Not stated upstream | 11 | 0.3561 | no |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1331 | no |
+| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1244 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
