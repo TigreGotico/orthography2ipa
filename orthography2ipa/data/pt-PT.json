@@ -60,7 +60,7 @@
       "o",
       "ow"
     ],
-    "ph": null,
+    "ph": ["f"],
     "th": null,
     "rh": null,
     "gü": ["ɡw"],
@@ -682,6 +682,19 @@
         "ʁ"
       ],
       "notes": "Inside a word, a coda /s/ is voiced to [ʒ] before a voiced consonant. Cruz-Ferreira (1999, Handbook of the IPA, p. 128): \"Syllable-final /ʃ/ occurs as [ʒ] before a voiced consonant (except before /ʒ/ itself, where it is deleted)\". Infopédia agrees: in its pt-PT rows with one word-internal coda ⟨s⟩, the sibilant is [ʒ] before ⟨b⟩ in 358 of 359 rows, ⟨d⟩ 64 of 67, ⟨g⟩ 276 of 281, ⟨v⟩ 142 of 151, ⟨m⟩ 1781 of 1883, ⟨n⟩ 149 of 151, ⟨l⟩ 188 of 196 and ⟨r⟩ 44 of 51 (asno ˈaʒnu, cisne ˈsiʒn(ə), mesmo ˈmeʒmu, desdém dəʒˈdɐ̃j̃, esbelto (i)ʒˈbɛɫtu), and [ʃ] before ⟨p t c f⟩. A word-initial ⟨s⟩ before a consonant is outside the rule: Infopédia writes [s] there (snobe ˈsnɔb(ə), slogan ˈsloɡan, smiley ˈsmajli). The rule is ordered before PT_CODA_S_HUSH, which gives every other coda /s/ [ʃ]; it also takes a coda [ʃ] that a dialect map gives directly. A child whose PT_CODA_S_HUSH does not give [ʃ] disables this rule. The cross-word case is PT_CODA_S_VOICING."
+    },
+    {
+      "id": "PT_INITIAL_S_BEFORE_CONSONANT",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "word_initial": true,
+      "followed_by": "consonant",
+      "notes": "TMP"
     },
     {
       "id": "PT_CODA_S_HUSH",
@@ -1389,6 +1402,117 @@
       ],
       "followed_by_3": "word_boundary",
       "notes": "The stressed ⟨e⟩ of word-final ⟨-eza⟩ and ⟨-esa⟩ is close [e] (Infopédia: beleza 'bəˈlezɐ', certeza 'sərˈtezɐ', mesa 'ˈmezɐ'). Both are suffix classes in Cunha & Cintra, Nova Gramática do Português Contemporâneo, 7.ª ed., Lexikon (archive.org OCR of item novagramaticadoportuguescontemporaneo, accents restored): p. 110 lists '-eza beleza, riqueza' among the suffixes that form abstract nouns from adjectives; p. 208 names '-esa' among the feminine endings of nouns for titles of nobility. Infopédia entry checked live (web.archive.org snapshot): 'be.le.za bəˈlezɐ'. Measured on the Infopédia (Porto Editora) readings of the portuguese-unified lexicon, region pt-PT: 161 types end in this spelling with this vowel stressed; 159 have the close vowel, 2 do not (reza (open), fresa (open)). Precision 0.988, coverage 0.036 of the 4525 unaccented stressed ⟨e⟩ types. Split: -eza 116 of 117, -esa 43 of 44. Cross-checked on the Wiktionary pt-PT readings of WikiPron (por_latn_po_broad), which include verb forms: 154 unaccented forms end in this spelling; 146 have the close vowel, 4 the open one (fresa, lesa, pesa, reza), and 4 list both readings or another vowel. Precision 0.948, or 0.974 when a form that lists the close vowel among its readings counts as right. The rule reads the spelling of the ending, so it also matches words that are not the suffix; the count above is over every word with the ending. Open or close quality is otherwise lexical (Ciberdúvidas 7872: 'em sílaba tónica, o \"e\" ou é aberto ou fechado, dependendo da etimologia'), and the pre-lexical default stays open. Exceptions are listed in PT_LEX_OPEN_E_SUFFIX. Porto, Braga and Terceira, the African and Asian varieties and Barrancos disable this rule."
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_NASAL_WORDS",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "word": [
+        "butadieno",
+        "cloropreno",
+        "duodeno",
+        "estrongomeno",
+        "ena",
+        "hena",
+        "lemo",
+        "remo",
+        "remos",
+        "pudemos",
+        "dissemos",
+        "quisemos",
+        "trouxemos",
+        "coubemos"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_CLOSE_E_BEFORE_NASAL",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "ɐ",
+        "a",
+        "u",
+        "o",
+        "ɔ"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_NASAL_WORDS",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "toma",
+        "bodona",
+        "barbono",
+        "carbono",
+        "carbonos",
+        "clono",
+        "crono",
+        "ozono",
+        "prono",
+        "bromo",
+        "cromo",
+        "cromos",
+        "calicromo",
+        "citocromo",
+        "citocromos",
+        "mercurocromo",
+        "homo",
+        "oromo",
+        "oromos"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_CLOSE_O_BEFORE_NASAL",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "stress": "stressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "ɐ",
+        "a",
+        "u",
+        "o",
+        "ɔ"
+      ],
+      "notes": "TMP"
     },
     {
       "id": "PT_SUFFIX_EMA_CLOSE",
@@ -2693,12 +2817,436 @@
         "máxim",
                 "próxim",
                 "auxíli",
-        "auxili"
+        "auxili",
+        "proxim"
       ],
       "notes": "The ⟨x⟩ of these words is [s]. Infopédia (Porto Editora, Wayback snapshots in the papers library): sintaxe sĩˈtas(ə), máximo ˈmasimu, próximo ˈprɔsimu, auxílio awˈsilju. The unaccented stem auxili covers auxiliar. Source check: Infopédia writes «sĩˈtas(ə)» (sintaxe), «ˈmasimu» (máximo), «ˈprɔsimu» (próximo) and «awˈsilju» (auxílio). The pages state the four words. No saved page gives auxiliar or another word of these stems.",
       "source_id": "infopedia_dlp",
       "citation_status": "partial",
       "locator": "entries sintaxe, máximo, próximo, auxílio"
+    },
+    {
+      "id": "PT_X_PREFIX_EX_VOICED",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "x"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "inex",
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_HEX_GZ",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ɡz",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "hexa",
+        "hexá",
+        "hexâ",
+        "hexo",
+        "hexó"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_PALATAL_WORDS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "x"
+      ],
+      "word": [
+        "x",
+        "cálix",
+        "cóccix",
+        "maxim"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_KS_STEMS",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme": [
+        "fix",
+        "uxor",
+        "marx",
+        "axon",
+        "axón",
+        "axol",
+        "oxala",
+        "oxali",
+        "oxalu",
+        "oxalú",
+        "oxalí",
+        "oxáli",
+        "boxa",
+        "lexem",
+        "mixag",
+        "remix",
+        "hidrox",
+        "perox",
+        "coxalg",
+        "coxálg"
+      ],
+      "word_contains_grapheme_not": [
+        "fixe",
+        "fixola"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_FINAL_KS",
+      "phonemes": [
+        "ʃ",
+        "s"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "word_final": true,
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_KS_AFTER_E",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "é",
+        "ê"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "bexig",
+        "vex",
+        "alexandr",
+        "texug",
+        "abexim",
+        "almexia",
+        "mordexim",
+        "perrexil",
+        "pexit",
+        "pexã",
+        "barexa",
+        "gamexan",
+        "almadraquex",
+        "cadexo",
+        "remelex",
+        "anexir",
+        "xex",
+        "caxex",
+        "xiquex",
+        "almofrex",
+        "rexert"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_KS_AFTER_O",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "o",
+        "ó",
+        "ô"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "í",
+        "o",
+        "ó",
+        "ô",
+        "õ",
+        "e",
+        "é",
+        "ê",
+        "iu",
+        "ei",
+        "eu",
+        "éi",
+        "éu",
+        "êi",
+        "êu",
+        "oi",
+        "ou",
+        "ói",
+        "ôi",
+        "õe"
+      ],
+      "word_contains_grapheme_not": [
+        "cox",
+        "rox",
+        "afoxé",
+        "noxeir",
+        "moxinif",
+        "oxicuanh",
+        "dóxi",
+        "cóxi",
+        "xisto",
+        "xilem",
+        "borocox",
+        "cadoxo",
+        "xox"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_X_KS_A_I",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "ks",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "a",
+        "á"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "í",
+        "iu"
+      ],
+      "word_contains_grapheme_not": [
+        "abacaxi",
+        "faxin",
+        "caxi",
+        "axicar",
+        "axiuet",
+        "araxin",
+        "graxi",
+        "guaxi",
+        "laxis",
+        "laxís",
+        "praxis",
+        "praxís",
+        "relaxi",
+        "maximb",
+        "maxipomb",
+        "mebáxi",
+        "xisto",
+        "paxiúb",
+        "tarrax",
+        "maxix",
+        "haxix",
+        "xaxi",
+        "araxix"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "word_initial": true,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "exo",
+        "exó"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "word_initial": true,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "exoner",
+        "exora",
+        "exorá",
+        "exorb",
+        "exord",
+        "exórd",
+        "exorn",
+        "exort",
+        "exot",
+        "exót"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "i",
+      "stress": "unstressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_X_KS",
+      "phonemes": [
+        "e",
+        "ɛ",
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "stress": "unstressed",
+      "word_initial": false,
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme_not": [
+        "mex",
+        "méx",
+        "bexig",
+        "vex",
+        "alexandr",
+        "texug",
+        "abexim",
+        "almexia",
+        "mordexim",
+        "perrexil",
+        "pexit",
+        "pexã",
+        "barexa",
+        "gamexan",
+        "almadraquex",
+        "cadexo",
+        "remelex",
+        "anexir",
+        "xex",
+        "caxex",
+        "xiquex",
+        "almofrex",
+        "rexert",
+        "inex",
+        "coex",
+        "preex",
+        "reex",
+        "autoex"
+      ],
+      "notes": "TMP"
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_X_KS",
+      "phonemes": [
+        "o",
+        "ɔ",
+        "u"
+      ],
+      "surface": "ɔ",
+      "stress": "unstressed",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "cox",
+        "afoxé",
+        "noxeir",
+        "moxinif",
+        "oxicuanh",
+        "dóxi",
+        "cóxi",
+        "xisto",
+        "xilem",
+        "borocox",
+        "cadoxo",
+        "xox",
+        "arrox",
+        "roxid",
+        "roxur",
+        "enrox",
+        "livrox",
+        "brox",
+        "mox",
+        "almox",
+        "oxalá",
+        "noxa",
+        "poxa",
+        "hoxa",
+        "congox",
+        "antoxant",
+        "hipoxant",
+        "boxea"
+      ],
+      "notes": "TMP"
     }
   ],
   "sandhi_rules": [
