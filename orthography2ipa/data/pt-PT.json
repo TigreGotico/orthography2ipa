@@ -1777,7 +1777,7 @@
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "inferred",
       "locator": "rows toma; Cunha & Cintra p. 431 obs. 3.ª b",
-      "notes": "The stem-stressed forms of a first-conjugation verb with ⟨e o⟩ before ⟨m n⟩ keep the open default of the spec. The sources differ. Cunha & Cintra (7th ed., p. 431, obs. 1.ª b and 3.ª b, read on the page image) print the close vowel for Portugal: «remo, remas, rema, etc.; ordeno, ordenas, ordena» with [e] and «tomo, tomas, toma, etc.; leciono, lecionas, leciona» with [o]. Gonçalves Viana (1903, Portugais: phonétique et phonologie, morphologie, textes, §162, pp. 76-77, read on the page images) agrees on the general case, «Devant une consonne nasale, la voyelle radicale tonique reste généralement mi-fermée» (rema, pena, abona), and names tomar and somar as verbs with the open vowel. The Infopédia rows of the pinned lexicon have the open vowel in the two verbs of those examples that have a row: toma ˈtɔmɐ and remo ˈʀɛmu (first of two readings). The Portugal readings of the English Wiktionary (WikiPron por_latn_po_broad, a wiki source) have the open vowel in every form of this class that they hold. The rule changes nothing: it keeps these forms out of the close rules that follow. The list holds the forms in ⟨-a -as -o⟩ of apaixonar, desmoronar, destronar, detonar, telefonar, embromar, engomar, retomar, ronronar and clonar, the forms in ⟨-a -as -o⟩ of tomar, and the forms in ⟨-a -as⟩ of abandonar, abonar, assomar and ressonar, whose first person is also a noun with the close vowel in Infopédia (abandono, abono, assomo, ressono). tomo is also a noun with the close vowel in Infopédia (ˈtomu); the list gives it the reading of the verb form, which is the frequent sense."
+      "notes": "The stem-stressed forms of a first-conjugation verb with ⟨e o⟩ before ⟨m n⟩ keep the open default of the spec. The sources differ. Cunha & Cintra (7th ed., p. 431, obs. 1.ª b and 3.ª b, read on the page image) print the close vowel for Portugal: «remo, remas, rema, etc.; ordeno, ordenas, ordena» with [e] and «tomo, tomas, toma, etc.; leciono, lecionas, leciona» with [o]. Gonçalves Viana (1903, Portugais: phonétique et phonologie, morphologie, textes, §162, pp. 76-77, read on the page images) agrees on the general case, «Devant une consonne nasale, la voyelle radicale tonique reste généralement mi-fermée» (rema, pena, abona), and names tomar and somar as verbs with the open vowel. The Infopédia rows of the pinned lexicon have the open vowel in the two verbs of those examples that have a row: toma ˈtɔmɐ and remo ˈʀɛmu (first of two readings). The Portugal readings of the English Wiktionary (WikiPron por_latn_po_broad, a wiki source) have the open vowel in every form of this class that they hold. The rule changes nothing: it keeps these forms out of the close rules that follow. The list holds the forms in ⟨-a -as -o⟩ of apaixonar, desmoronar, destronar, detonar, telefonar, embromar, engomar, retomar, ronronar and clonar, the forms in ⟨-a -as -o⟩ of tomar, and the forms in ⟨-a -as⟩ of abandonar, abonar, assomar and ressonar, whose first person is also a noun with the close vowel in Infopédia (abandono, abono, assomo, ressono). tomo is also a noun with the close vowel in Infopédia (ˈtomu); the list gives it the reading of the verb form, which is the frequent sense. somo is in the list as a form of somar, which Gonçalves Viana names with the open vowel; soma and somas are also the noun and its plural, with the close vowel in Infopédia (ˈsomɐ), and they get the reading of the noun."
     },
     {
       "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
@@ -1952,9 +1952,9 @@
       ],
       "followed_by_2": "word_boundary",
       "source_id": "cunha_cintra1984",
-      "citation_status": "cited",
+      "citation_status": "partial",
       "locator": "p. 85 obs. 5.ª; p. 431 obs. 3.ª c",
-      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. Count, Infopédia headwords of the pinned lexicon: ⟨oa⟩ 69 of 69 close, ⟨oo⟩ 10 of 10. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it."
+      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. The two pages state the words in ⟨-oo⟩ and the verbs in -oar. The nouns in ⟨-oa⟩ (pessoa, coroa, lagoa) rest on the dictionary count, so the status is partial. Count, Infopédia headwords of the pinned lexicon: ⟨oa⟩ 69 of 69 close, ⟨oo⟩ 10 of 10. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it."
     },
     {
       "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
@@ -1982,9 +1982,9 @@
         "m"
       ],
       "source_id": "cunha_cintra1984",
-      "citation_status": "cited",
+      "citation_status": "partial",
       "locator": "p. 85 obs. 5.ª; p. 431 obs. 3.ª c",
-      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. Count, Infopédia headwords of the pinned lexicon: ⟨oa⟩ 69 of 69 close, ⟨oo⟩ 10 of 10. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it. This rule is the same context before a final ⟨s⟩ or ⟨m⟩ (pessoas, voos, magoam)."
+      "notes": "A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close [o]: pessoa [pɨˈsoɐ], boa, coroa, lagoa, voo [ˈvou], enjoo, voa, perdoe. A stressed ⟨o⟩ before an unaccented ⟨e⟩ is a form of a verb in -oar; the forms of doer and moer carry an accent mark (dói, mói). Cunha & Cintra (7th ed., p. 85, obs. 5.ª): «As palavras paroxítonas terminadas em -oo, que têm a mesma pronúncia (fechada) em todo o domínio do idioma, não são acentuadas graficamente: enjoo, voo»; p. 431, obs. 3.ª c: the verbs in -oar, «como voar. voo, voas, voa, etc.», have [o] in the stem-stressed forms. The two pages state the words in ⟨-oo⟩ and the verbs in -oar. The nouns in ⟨-oa⟩ (pessoa, coroa, lagoa) rest on the dictionary count, so the status is partial. Count, Infopédia headwords of the pinned lexicon: ⟨oa⟩ 69 of 69 close, ⟨oo⟩ 10 of 10. The rule needs the end of the word after the second vowel, so a loanword with ⟨oa⟩ or ⟨oo⟩ before a consonant (board, look) is outside it. This rule is the same context before a final ⟨s⟩ or ⟨m⟩ (pessoas, voos, magoam)."
     },
     {
       "id": "PT_LEX_OPEN_ORES",
@@ -2280,8 +2280,8 @@
       ],
       "source_id": "cunha_cintra1984",
       "citation_status": "inferred",
-      "locator": "p. 87 rule 8.ª",
-      "notes": "The forms of ser and ir on the stem fo- have a close [o]: fosse [ˈfosɨ], fosses, fossem, foram, forem, formos. Cunha & Cintra (7th ed., p. 87, rule 8.ª) print «fôsseis» with the circumflex accent of a close vowel, next to «fósseis» (the noun) with the acute accent; the unaccented forms of the same stem are an inference from that accent. fora is not in the list: the adverb fora has the open vowel and is the common word."
+      "locator": "p. 87 rule 8.ª; p. 413",
+      "notes": "The forms of ser and ir on the stem fo- have a close [o]: fosse [ˈfosɨ], fosses, fossem, foram, forem, formos. Cunha & Cintra (7th ed., p. 87, rule 8.ª) print «fôsseis» with the circumflex accent of a close vowel, next to «fósseis» (the noun) with the acute accent; p. 413, in the paradigm of ser, prints «fôramos» and «fôreis». The unaccented forms of the same stem are an inference from that accent. fora is not in the list: the adverb fora has the open vowel and is the common word."
     },
     {
       "id": "PT_LEX_OPEN_E_ERAM",
@@ -2301,7 +2301,8 @@
       ],
       "source_id": "cunha_cintra1984",
       "citation_status": "inferred",
-      "notes": "eram and eras have the open [ɛ] of era (PT_LEX_OPEN_E). The first and second person plural of the same tense carry the acute accent of an open vowel in the spelling: éramos, éreis."
+      "locator": "p. 413",
+      "notes": "eram and eras have the open [ɛ] of era (PT_LEX_OPEN_E). The first and second person plural of the same tense carry the acute accent of an open vowel in the spelling: éramos, éreis (Cunha & Cintra, 7th ed., p. 413, the paradigm of ser)."
     },
     {
       "id": "PT_SUFFIX_EMA_CLOSE",
