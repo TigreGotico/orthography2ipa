@@ -742,6 +742,24 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Mozambican Portuguese. PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. This spec writes its strong rhotic as [r] (carro [ˈkaru]), not [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
     }
   ],
   "location": {

@@ -630,6 +630,90 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Cape Verdean Portuguese. PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. This spec writes its strong rhotic as [r] (carro [ˈkaru]), not [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PREFIX_EX_VOICED",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_HEX_GZ",
+      "phonemes": [],
+      "surface": "ɡz",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PALATAL_WORDS",
+      "phonemes": [],
+      "surface": "ʃ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_STEMS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_FINAL_KS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_E",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_O",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_A_I",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_S_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "s",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
     }
   ],
   "location": {

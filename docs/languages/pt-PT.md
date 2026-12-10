@@ -87,15 +87,48 @@ The vowel can drop. Vázquez writes "pode desaparecer, p. ex. [iʃˈtaɾ / ʃˈt
 
 The rule stays off for double ⟨ss⟩, for a stressed ⟨e⟩, and for ⟨es⟩ before a vowel. A stressed ⟨e⟩ keeps its reading: `este` [ˈeʃtɨ]. Before ⟨ss⟩ or ⟨s⟩ and a vowel the first syllable is open, so the rules of the next section apply: `essência` [iˈsẽsiɐ], `esotérico` [izuˈtɛɾiku]. Initial ⟨ex⟩ has a separate reading.
 
+## Word-initial ⟨s⟩ before a consonant
+
+A word-initial ⟨s⟩ before a consonant is [s]. `PT_INITIAL_S_BEFORE_CONSONANT` gives `stop` [ˈstɔp], `smog` [ˈsmɔɡ], `snobe` [ˈsnɔbɨ] and `smartphone` [smɐɾtˈfɔnɨ]. The words are loans. A native word writes the vowel (`estar`, `esperar`), and its ⟨s⟩ is a coda with the palatal value: `estar` [iʃˈtaɾ].
+
+Freitas & Rodrigues (2003: 64) separate the two groups. They write that the words of the group of *stop*, *stress* and *snob* "have a specified /s/ (not an /S/) in initial position and, therefore, the fricative belongs to the onset of the first syllable", and that "the fricative in EP is always produced as a [s]". The Infopédia rows of the unified pronunciation lexicon agree: each of the 76 readings of a headword that starts with ⟨s⟩ and a consonant letter has [s].
+
+The rule names the consonant letters, so ⟨sh⟩ keeps [ʃ]: `show` [ˈʃɔw]. An ⟨s⟩ before a consonant inside a word, or at the end of a word, keeps the coda rules: `pasta` [ˈpaʃtɐ], `mesmo` [ˈmeʒmu].
+
+## The digraph ⟨ph⟩
+
+⟨ph⟩ is [f]: `smartphone` [smɐɾtˈfɔnɨ], `phishing` [ˈfiʃĩɡ]. The Formulário Ortográfico of 1911 replaced the digraph in native words: "O grupo ph será expresso por f". A loan or a foreign name keeps the spelling and the value. Priberam respells `smartphone` as |smartfóne|, and the six Infopédia headwords with ⟨ph⟩ have [f].
+
 ## Word-initial ⟨ex⟩ before a vowel
 
-A word-initial ⟨ex⟩ before a vowel writes [z] for the ⟨x⟩. `PT_INITIAL_EX_VOICED` gives `exame` [eˈzɐmɨ], `existir` [eziʃˈtiɾ], `êxito` [ˈezitu] and `exótico` [eˈzɔtiku]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety) writes the same consonant: `exame` [i.zˈɐ.mɨ], `exato` [i.zˈa.tu], `existir` [i.ziʃ.tˈiɾ], `exótico` [i.zˈɔ.ti.ku]. The rule needs the ⟨e⟩ at the word start. ⟨ex⟩ before a consonant is [ejʃ] and is not matched (`texto` [ˈtejʃtu]). ⟨exh⟩ and ⟨hex⟩ are not matched either.
+A word-initial ⟨ex⟩ before a vowel writes [z] for the ⟨x⟩ and [i] for an unstressed ⟨e⟩. `PT_INITIAL_EX_VOICED` gives the consonant, and `PT_INITIAL_E_BEFORE_X_VOICED` gives the vowel: `exame` [iˈzɐmɨ], `existir` [iziʃˈtiɾ], `exato` [iˈzatu], `exótico` [iˈzɔtiku]. A stressed ⟨e⟩ keeps its reading: `êxito` [ˈezitu]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety) writes `exame` [i.zˈɐ.mɨ], `exato` [i.zˈa.tu], `existir` [i.ziʃ.tˈiɾ] and `exótico` [i.zˈɔ.ti.ku]. Infopédia prints [i] as the only vowel in 150 of its 160 headwords of this context that do not start with ⟨exo⟩. The vowel slot keeps [ɨ] and [ɛ] as lower candidates. ⟨ex⟩ before a consonant is [ejʃ] and is not matched (`texto` [ˈtejʃtu]).
 
-The prefix ⟨ex⟩ inside a word (`inexato`, `coexistir`, `ex-presidente`) and the [ks] of `sexo` need a morphological rule that this rule does not cover. The Portal gives `inexato` [i.ni.zˈa.tu], `coexistir` [kwi.ziʃ.tˈiɾ] and `sexo` [sˈɛk.su].
+The learned element ⟨exo⟩ keeps [e]: `exógeno` [eˈzɔʒɨnu]. Infopédia prints [e] as the only vowel in 31 of its 36 headwords. The stems of `exonerar`, `exorar`, `exorbitar`, `exórdio`, `exornar`, `exortar` and `exótico` do not hold that element. `PT_INITIAL_E_BEFORE_X_VOICED_EXO` gives them [i], which is the only vowel in 18 of their 21 Infopédia headwords.
 
-The Portal writes the initial vowel as [i], and the spec writes [e] (Lisbon [ɐ]). No rule here covers that vowel, so it stays as it was.
+The prefix ⟨ex⟩ after another prefix has the same [z]. `PT_X_PREFIX_EX_VOICED` lists the stems ⟨inex⟩, ⟨coex⟩, ⟨preex⟩, ⟨reex⟩ and ⟨autoex⟩: `inexorável` [inɨzuˈɾavɛɫ], `coexistir` [kuiziʃˈtiɾ]. Each of the 22 Infopédia headwords with one of these stems has [z]. The Portal gives `inexato` [i.ni.zˈa.tu] and `coexistir` [kwi.ziʃ.tˈiɾ]. The hyphenated prefix keeps [ʃ]: `ex-marido` [ˌeʃmɐˈɾidu]. Infopédia writes that word [ɐjʃmɐˈridu].
 
-pt-AO, pt-MZ and pt-TL apply the same rule. The Portal pages for Luanda, Maputo and Díli write [z] in `exame`, `existir`, `exato`, `êxito`, `exótico` and `exemplo`.
+pt-AO, pt-MZ and pt-TL apply the [z] rules and keep [e] in the first syllable. The Portal pages for Luanda and Maputo write `exame` with [e], and the page for Díli writes no vowel.
+
+## The values of ⟨x⟩
+
+The default value of ⟨x⟩ is [ʃ]: `lixo` [ˈliʃu], `caixa` [ˈkajʃɐ], `mexer` [mɨˈʃeɾ]. The spelling does not mark the other values, so the rules follow the dictionary. Each count in the table is a number of Infopédia headwords of the unified pronunciation lexicon with the value that Infopédia prints for the ⟨x⟩. A rule with a stem list has two counts: all the words of the context, and the words that remain when the listed stems are left out.
+
+| Context | Value | Rule | Infopédia | Examples |
+| :--- | :--- | :--- | :--- | :--- |
+| ⟨e⟩ + ⟨x⟩ + vowel, not word-initial | [ks] | `PT_X_KS_AFTER_E` | 220 of 288; 213 of 221 outside the list | `conexão` [kunɛkˈsɐ̃w̃], `flexível` [flɛkˈsivɛɫ] |
+| ⟨o⟩ + ⟨x⟩ + ⟨i e o⟩ | [ks] | `PT_X_KS_AFTER_O` | 192 of 236; 163 of 164 outside the list | `oxigenar` [ɔksiʒɨˈnaɾ], `ortodoxia` [ɔɾtudɔkˈsiɐ] |
+| ⟨a⟩ + ⟨x⟩ + ⟨i⟩ | [ks] | `PT_X_KS_A_I` | 117 of 153; 116 of 117 outside the list | `taxímetro` [tɐkˈsimɨtɾu], `axioma` [ɐkˈsjɔmɐ] |
+| word-final ⟨x⟩ | [ks] | `PT_X_FINAL_KS` | 54 of 56 | `fax` [ˈfaks], `látex` [ˈlatɛks] |
+| listed learned stems | [ks] | `PT_X_KS`, `PT_X_KS_STEMS` | 102 of 102 for `PT_X_KS_STEMS` | `fixar` [fikˈsaɾ], `hidróxido` [iˈdɾɔksidu] |
+| ⟨hex⟩ + vowel | [ɡz] | `PT_X_HEX_GZ` | 19 of 19 | `hexágono` [ɛɡˈzaɡunu] |
+| listed stems | [s] | `PT_X_S`, `PT_LEX_X_S` | 12 of 12 for the stem ⟨proxim⟩ | `próximo` [ˈpɾɔsimu], `aproximar` [ɐpɾɔsiˈmaɾ], `trouxe` [ˈtɾosɨ] |
+| listed words | [ʃ] | `PT_X_PALATAL_WORDS` | `cálix` and `cóccix` end in [ʃ] | `cálix` [ˈkaliʃ] |
+
+The lists of stems that keep [ʃ] hold the words that the dictionary gives with [ʃ] in a context where most words have [ks]: `mexer`, `bexiga`, `vexame`, `roxo`, `coxa`, `abacaxi`, `faxina`. `intoxicar` is on the list because Infopédia prints [ʃ] first and [ks] second: `intoxicar` [ĩtɔʃiˈkaɾ].
+
+An unstressed ⟨e⟩ or ⟨o⟩ before an ⟨x⟩ with the value [ks] is open. `PT_OPEN_E_BEFORE_X_KS` and `PT_OPEN_O_BEFORE_X_KS` give `anexar` [ɐnɛkˈsaɾ], `complexidade` [kõplɛksiˈdadɨ] and `oxidar` [ɔksiˈdaɾ]. Infopédia prints [ɛ] in 93 of 93 such ⟨e⟩ slots, and [ɔ] in 105 of 107 such ⟨o⟩ slots. The Portal writes `conexão` [ku.nɛk.sˈɐ̃w], `flexível` [flɛk.sˈi.vɛɫ] and `oxigénio` [ɔk.si.ʒˈɛ.nju]. The stem ⟨proxim⟩ has the same open vowel, and the Portal writes `aproximar` [ɐ.pɾɔ.si.mˈaɾ]. One pass of the rules cannot read the value that another rule gives to the ⟨x⟩. For that reason the vowel rules repeat the stem lists of the ⟨x⟩ rules.
+
+pt-AO, pt-MZ and pt-TL take these rules, because the Portal pages for Luanda, Maputo and Díli write the same [ks] and the same open vowel (`conexão` [konɛksˈɐ̃w], `anexar` [anɛksˈaɾ] for Luanda). The Portal is the output of a rule-based generator, so those specs have no speaker data for the context. The creoles, pt-CV, pt-GW, pt-ST, pt-MO and Barranquenho have no source for these contexts and switch the rules off.
 
 ## Word-initial ⟨e⟩
 
