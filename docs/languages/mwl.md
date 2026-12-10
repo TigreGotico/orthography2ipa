@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 7 sources and has 3 scored datasets.
+Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 8 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -198,15 +198,16 @@ These specs name `mwl` as their parent. They are sorted by country, and a lect w
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 7 works. 3 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
+The spec cites 8 works. 4 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
 
-1. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
-2. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press. Cited: 11.
-3. <a id="src-cunha_cintra1984"></a>Cunha, C. & Cintra, L.F.L. (1984). *Nova Gramática do Português Contemporâneo*. Sá da Costa.
-4. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 173-180, 187-191, 200-201, 237-239, 265. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
-5. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
-6. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
-7. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
+1. <a id="src-guedes_veloso_fernandez_rei2022"></a>Guedes de Oliveira, Pedro, Veloso, João & Fernández Rei, Elisa (2022). *A first approach on the phonology of Mirandese language: the neutral declaratives and interrogatives*. 10èmes rencontres du Réseau Français de Phonologie (RFP 2022), Porto, HAL hal-04608677. [hal.science](https://hal.science/hal-04608677)
+2. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
+3. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press. Cited: 11.
+4. <a id="src-cunha_cintra1984"></a>Cunha, C. & Cintra, L.F.L. (1984). *Nova Gramática do Português Contemporâneo*. Sá da Costa.
+5. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 173-180, 187-191, 200-201, 237-239, 265. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
+6. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
+7. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
+8. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -237,7 +238,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 65 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 64 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -254,7 +255,7 @@ The spec can emit 65 segments. They come from the letter table, the positional r
 |:--|:-:|:-:|:-:|
 | Close | i i̯ ĩ | ɨ ɨ̃ | u u̯ ũ |
 | Near-close | ɪ ɪ̃ |  | ʊ ʊ̃ |
-| Close-mid | e ẽ | ɵ ɵ̃ | o õ |
+| Close-mid | e ẽ | ɵ | o õ |
 | Mid |  | ə ə̃ |  |
 | Open-mid | ɛ |  | ɔ |
 | Near-open |  | ɐ ɐ̃ |  |
@@ -303,7 +304,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨nh⟩ | [ɲ] |  |
 | ⟨o⟩ | [o] | nucleus stressed [o] · nucleus unstressed [u] · posttonic [u] · pretonic [u] · word final [u] |
 | ⟨oi⟩ | [oj] |  |
-| ⟨ou⟩ | [ɵw] |  |
+| ⟨ou⟩ | [ow] [ɵw] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [k] | before e [k] · before i [k] · before vowel [kw] |
@@ -322,7 +323,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
-| ⟨y⟩ | [ʝ] [j] | word final [j] |
+| ⟨y⟩ | [j] [ʝ] | word final [j] |
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
@@ -343,11 +344,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (17): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (18): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jɵ̃w̃], ⟨-on⟩ [ɵ̃w̃] [õ].
+Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [õw̃].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -410,8 +411,8 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 | vaca | [ˈbakɐ] |
 | tierra | [ˈtjɪrɐ] |
 | puorta | [ˈpʊɾtɐ] |
-| touro | [ˈtɵwɾu] |
-| coraçon | [kuɾɐˈsɵ̃w̃] |
+| touro | [ˈtowɾu] |
+| coraçon | [kuɾɐˈsõ] |
 | fazie | [fɐˈzɪə] |
 | pie | [ˈpjɪ] |
 | bien alto | [ˈbjɪ̃ ˈŋaɫtu] |

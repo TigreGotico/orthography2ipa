@@ -137,7 +137,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨nh⟩ | [ɲ] |  |
 | ⟨o⟩ | [o] | nucleus stressed [o] · nucleus unstressed [u] · posttonic [u] · pretonic [u] · word final [u] |
 | ⟨oi⟩ | [oj] |  |
-| ⟨ou⟩ | [ɵw] |  |
+| ⟨ou⟩ | [ow] [ɵw] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [k] | before e [k] · before i [k] · before vowel [kw] |
@@ -156,7 +156,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
-| ⟨y⟩ | [ʝ] [j] | word final [j] |
+| ⟨y⟩ | [j] [ʝ] | word final [j] |
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
@@ -177,9 +177,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (11): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (12): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
 Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-on⟩ [ɐ̃w̃].
 <!-- atlas:spelling end -->
