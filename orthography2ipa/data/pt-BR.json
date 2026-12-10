@@ -1564,7 +1564,11 @@
         "auxili",
         "sintax"
       ],
-      "notes": "The ⟨x⟩ of these stems is [s]: próximo [ˈpɾɔsimu], aproximar, máximo [ˈmasimu], auxílio, auxiliar, sintaxe. The value of ⟨x⟩ between vowels is a fact of each word, so the rule lists stems. PARTIAL: Foigel & Roos (2021), a teaching article for learners of Brazilian Portuguese and not a phonological description, list «Exceções: auxílio, trouxe (e suas derivadas)» under [ʃ] after a falling diphthong (p. 26), name próximo as an exception of the words with [z] (p. 26), and give «máximo, aproximar» in the [s] column of an answer key (p. 32). No saved Brazilian source states sintaxe: WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, prints [s] and [ks] for it, and Infopédia prints [s] for European Portuguese (pt-PT, PT_X_S). The stem maxim also covers maximizar and maximal, where WikiPron prints [s] and [ks]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: próximo (ss), auxílio (ss), sintaxe (ss) and máximo (cs ou ss); the rule takes the [s] of máximo. The derived words of each stem were not looked up.",
+      "word_contains_grapheme_not": [
+        "sintaxem",
+        "sintaxêm"
+      ],
+      "notes": "The ⟨x⟩ of these stems is [s]: próximo [ˈpɾɔsimu], aproximar, máximo [ˈmasimu], auxílio, auxiliar, sintaxe. The value of ⟨x⟩ between vowels is a fact of each word, so the rule lists stems. PARTIAL: Foigel & Roos (2021), a teaching article for learners of Brazilian Portuguese and not a phonological description, list «Exceções: auxílio, trouxe (e suas derivadas)» under [ʃ] after a falling diphthong (p. 26), name próximo as an exception of the words with [z] (p. 26), and give «máximo, aproximar» in the [s] column of an answer key (p. 32). No saved Brazilian source states sintaxe: WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated, prints [s] and [ks] for it, and Infopédia prints [s] for European Portuguese (pt-PT, PT_X_S). The stem maxim also covers maximizar and maximal, where WikiPron prints [s] and [ks]. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: próximo (ss), auxílio (ss), sintaxe (ss) and máximo (cs ou ss); the rule takes the [s] of máximo. It prints sintaxema (cs), sintaxemático (cs) and sintaxêmico (cs), so the rule leaves out the stems sintaxem and sintaxêm, and BR_X_KS reads them. The derived words of próximo, máximo and auxílio were not looked up.",
       "source_id": "foigel_roos2021",
       "locator": "pp. 26, 32",
       "citation_status": "partial"
@@ -1612,9 +1616,11 @@
         "taxon",
         "táxon",
         "axôn",
-        "prolix"
+        "prolix",
+        "sintaxem",
+        "sintaxêm"
       ],
-      "notes": "The ⟨x⟩ of these learned stems is [ks], in contexts where the rules below keep [ʃ] or where their exception lists match by accident (convexo holds vex, paroxítona and hidróxido hold rox): fixo [ˈfiksu], prefixo, sufixo, fluxo [ˈfluksu], convexo, paroxítona, hidróxido, peróxido, marxismo, pixel, saxofone, taxonomia, táxon, axônio, prolixo. PARTIAL: Foigel & Roos (2021: 26) give [KS] «em palavras terminadas em EXO/IXO: reflexo, anexo, prefixo, sufixo» and «em palavras que contém “OX+Vogal”: oxigênio, oxidar, oxítona, paroxítona», and p. 31 lists fluxo with the [ks] words. The other stems are INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: each word of these stems in it has a [ks] reading. Infopédia prints [ks] for fixo, prefixo, sufixo, fluxo and convexo in European Portuguese (pt-PT, PT_X_KS). lixo, rixa and luxo keep [ʃ], so ⟨ix⟩ and ⟨ux⟩ have no rule of their own. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: fixo (cs), fluxo (cs). The other stems were not looked up.",
+      "notes": "The ⟨x⟩ of these learned stems is [ks], in contexts where the rules below keep [ʃ] or where their exception lists match by accident (convexo holds vex, paroxítona and hidróxido hold rox): fixo [ˈfiksu], prefixo, sufixo, fluxo [ˈfluksu], convexo, paroxítona, hidróxido, peróxido, marxismo, pixel, saxofone, taxonomia, táxon, axônio, prolixo, sintaxema. PARTIAL: Foigel & Roos (2021: 26) give [KS] «em palavras terminadas em EXO/IXO: reflexo, anexo, prefixo, sufixo» and «em palavras que contém “OX+Vogal”: oxigênio, oxidar, oxítona, paroxítona», and p. 31 lists fluxo with the [ks] words. The other stems are INFERRED from WikiPron por_latn_bz_broad, a dataset whose IPA a tool generated: each word of these stems in it has a [ks] reading. Infopédia prints [ks] for fixo, prefixo, sufixo, fluxo and convexo in European Portuguese (pt-PT, PT_X_KS). lixo, rixa and luxo keep [ʃ], so ⟨ix⟩ and ⟨ux⟩ have no rule of their own. The Vocabulário Ortográfico da Língua Portuguesa of the Academia Brasileira de Letras (VOLP, online edition) prints the value of ⟨x⟩ after an entry: fixo (cs), fluxo (cs), sintaxema (cs), sintaxemático (cs), sintaxêmico (cs). The other stems were not looked up.",
       "source_id": "foigel_roos2021",
       "locator": "pp. 26, 31",
       "citation_status": "partial"

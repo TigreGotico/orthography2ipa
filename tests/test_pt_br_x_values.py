@@ -79,6 +79,7 @@ def test_x_between_a_and_i_is_ks(g2p, word, expected):
     ("marxismo", "maɾkˈsizmu"),
     ("pixel", "pikˈsɛw"),
     ("hidróxido", "iˈdɾɔksidu"),
+    ("sintaxema", "sĩtakˈsẽmɐ"),
 ])
 def test_x_of_the_listed_stems_is_ks(g2p, word, expected):
     """Fixo, fluxo, prolixo."""
