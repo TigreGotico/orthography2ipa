@@ -65,8 +65,8 @@ pt-PT-x-lisbon transcribe wifi: wiˈfi -> wiˈfi
 
 ```text
 pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> ɐˈsɐ̃w̃
-pt-PT transcribe phylo: ˈpilu -> ˈfilu
-pt-PT transcribe phyton: ˈpitõ -> ˈbitõ
+pt-PT transcribe phylo: ˈfilu -> ˈfilu
+pt-PT transcribe phyton: ˈfitõ -> ˈbitõ
 pt-PT transcribe casa: ˈkazɐ -> ˈkazɐ
 ```
 
