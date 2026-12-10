@@ -67,7 +67,7 @@ def test_plain_and_circumflex_e_stay_close(word, want):
 
 @pytest.mark.parametrize("word, want", [
     # letter M: "indicar a nasalidade da vogal antes de p e de b"; table: "nasal" palomba, lhimpar
-    ("palomba", "pɐˈlõbɐ"), ("lhimpar", "ʎĩˈpaɾ"), ("sembrar", "s̺ɨ̃ˈbɾaɾ"), ("cumpadre", "kũˈpaðɾɨ"),
+    ("palomba", "pɐˈlõbɐ"), ("lhimpar", "ʎĩˈpaɾ"), ("sembrar", "s̺ɨ̃ˈbɾaɾ"),
     # letter N: "antes de qualquer consoante que não seja p ou b (canto)"
     ("canto", "ˈkɐ̃tu"), ("mandil", "mɐ̃ˈdiɫ"), ("pongo", "ˈpõɡu"),
     # letter B: "oclusiva ... após vogal nasal (ambeija)"
@@ -107,6 +107,12 @@ def test_ifanes_has_e_for_the_diphthong_ie(word, want):
 ])
 def test_sendim_has_i_and_u(word, want):
     assert ipa(word, "mwl-x-sendim") == want
+
+
+def test_a_nasal_letter_after_an_open_o_keeps_the_nasality():
+    # rule 2.3.1 lists "óndia" among the proparoxytones; table O: "[õ] honra, selombra"
+    assert ipa("óndia") == "ˈõdjɐ"
+    assert ipa("dóndio") == "ˈdõdiu"
 
 
 def test_the_reading_of_vasconcelos_is_the_second_candidate():

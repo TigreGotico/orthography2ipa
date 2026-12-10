@@ -167,12 +167,12 @@ class TestP5Nasalisation:
     def test_bien_nasalises(self, mwl, ifanes):
         # LdV p. 180: "bĩẹ̌̃", the nucleus ẹ̌ [ɪ]
         assert mwl.transcribe("bien") == "ˈbjẽ"
-        assert ifanes.transcribe("bien") == "ˈbjẽ"
+        assert ifanes.transcribe("bien") == "ˈbẽ"  # Convenção, footnote 13
 
     def test_quien_is_a_nasal_diphthong(self, mwl, ifanes):
         # LdV p. 220: central "quĩẹ̌̃", with no [n]
         assert mwl.transcribe("quien") == "ˈkjẽ"
-        assert ifanes.transcribe("quien") == "ˈkjẽ"
+        assert ifanes.transcribe("quien") == "ˈkẽ"
 
     def test_sendim_final_ien_is_two_syllables(self, sendim):
         # LdV p. 220, Obs. 1: Sendinês "quíẽ, bíẽ", stress on the i; the

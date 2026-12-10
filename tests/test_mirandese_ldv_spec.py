@@ -750,7 +750,7 @@ def test_sendines_medial_lh_is_kept_and_the_initial_one_is_l(word, expected):
     "marca também a qualidade relativamente aberta das vogais a, e e o (yá, sés, nó)",
     "Quando representa [ɔ] aberto em sílaba tónica de palavras agudas e esdrúxulas, recebe acento agudo (abó, bóbida)",
     "indica a nasalidade da vogal em fim de vocábulo (lhion)",
-    "quer hiato [ie] (Duas Igrejas), quer ditongo [je] (Malhadas), quer monotongação em [e] (Ifanes), quer monotongação em [i] (Sendim)",
+    "quer hiato [íe] (Duas Igrejas), quer ditongo [je] (Malhadas), quer monotongação em [e] (Ifanes), quer monotongação em [i] (Sendim)",
     "Ferreira et al. (2014, §3.4) list je, jen, wo and won",
     "The gold alone is not a citation",
 ])

@@ -194,10 +194,10 @@ def test_word_initial_and_post_nasal_b_stays_a_stop():
     g = _t("mwl")
     # word-initial ⟨b⟩ is a stop; only the intervocalic one lenites
     assert g.transcribe("bibal") == "biˈβaɫ"
-    # post-nasal ⟨b⟩ keeps the stop, and LdV keeps the nasal consonant before
-    # it (§13 p. 187: "ã-mbos")
+    # ⟨b⟩ after a nasal vowel keeps the stop (Convenção, letter B: "após vogal
+    # nasal (ambeija)"), with no nasal consonant before it
     assert g.transcribe("ambos") == "ˈɐ̃bus̺"
-    assert g.transcribe("cambo") == "ˈkɐ̃mbu"
+    assert g.transcribe("cambo") == "ˈkɐ̃bu"
 
 
 def test_d_after_a_nasal_or_l_is_a_stop():

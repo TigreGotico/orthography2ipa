@@ -50,7 +50,7 @@ def test_hiatus(word, want):
 @pytest.mark.parametrize("word, want", [
     # rule 2.3.1: "palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio,
     # própio, notícia, defrência, óndia, fácele, carátele)"
-    ("notícia", "nuˈtisjɐ"), ("defrência", "dɨˈfɾẽsjɐ"), ("óndia", "ˈɔdjɐ"),
+    ("notícia", "nuˈtisjɐ"), ("defrência", "dɨˈfɾẽsjɐ"), ("óndia", "ˈõdjɐ"),
     ("Márcio", "ˈmaɾsiu"), ("própio", "ˈpɾɔpiu"),
     ("bergáncia", "bɨɾˈɣɐ̃sjɐ"),        # mirandese_g2p: the same string
     ("notícias", "nuˈtisjɐs̺"), ("própios", "ˈpɾɔpius̺"),
