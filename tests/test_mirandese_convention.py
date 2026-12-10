@@ -172,15 +172,16 @@ class TestNasalDigraphs:
         assert "ɐ̃" in result or "ã" in result, f"Expected nasal vowel in {result!r}"
 
     def test_on_word_final_nasal(self, mwl):
-        """CON-NAS: word-final ⟨on⟩ → [ɵ̃w̃] (son, naçon): LdV §110 p. 257,
-        "-öũ"; the Convenção's nasal vowel [õ] is the second candidate."""
+        """CON-NAS: word-final ⟨on⟩ → the nasal vowel [õ] (son, naçon): the
+        Convenção, "Em fim de palavra adopta-se a escrita Vogal + n"; the nasal
+        diphthong of LdV §110 p. 257 ("-öũ") is the second candidate."""
         result = strip_marks(mwl.transcribe("son"))
-        assert "ɵ̃w̃" in result, f"Expected ɵ̃w̃ in {result!r}"
+        assert result.endswith("õ"), f"Expected a final õ in {result!r}"
 
     def test_on_final_naçon(self, mwl):
-        """CON-NAS: ⟨naçon⟩ → oxytone with final [ɵ̃w̃] (§ Acento -on class)."""
+        """CON-NAS: ⟨naçon⟩ → oxytone with final [õ] (§ Acento -on class)."""
         result = mwl.transcribe("naçon")
-        assert "ɵ̃w̃" in result
+        assert result == "nɐˈsõ"
 
     def test_en_before_vowel_stays_literal(self, mwl):
         """CON-NAS: ⟨en⟩ before vowel is not the nasal digraph (arena → -ena-)."""

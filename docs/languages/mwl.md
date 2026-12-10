@@ -65,13 +65,13 @@ The key opposition is apical ⟨s⟩ against dorso-dental ⟨c ç z⟩. The spec
 
 The apical ⟨s⟩ voices to [z̺] before a voiced consonant, inside a word and across words: `asno` [ˈaz̺nu], `mesmo` [ˈmez̺mu], `ls nius` [ɫz̺ ˈnjus̺]. A word-final ⟨ç⟩ is [z] before a voiced consonant in the next word: `lhuç del cielo` [ˈʎuz ðɨɫ ˈsjɪlu]. Before a voiceless consonant, a vowel or a pause, both stay voiceless. Vasconcelos (EPM I §13, p. 190) gives the voiced apical *"final de palavra antes de consoante sonora"*. He writes that the voiced dorsal *"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora"*.
 
-The letter ⟨j⟩ is always /ʒ/, as in West Iberian, never the Asturian palatal. The letter ⟨y⟩ is the Spanish palatal [ʝ] (`you` [ˈʝɵw]). Vasconcelos (p. 191) writes *"Como o y castelhano normal em yo"* and gives it as *"Inicial ou medial"*. So a word-final ⟨y⟩ is the glide [j] (`rey` [ˈrej]). The Convenção (letter Y) gives the glide [j], and the spec keeps it as the second candidate.
+The letter ⟨j⟩ is always /ʒ/, as in West Iberian, never the Asturian palatal. The letter ⟨y⟩ is the glide [j] (`you` [ˈjow], `yá` [ˈja]). The alphabet table of the Convenção prints *"Y, y [j] yê, you, yá, yêuga, yêrba"*, and the native-speaker word list `mirandese_g2p` writes [j] in its three words with ⟨y⟩. Vasconcelos (p. 191) describes the sound *"Como o y castelhano normal em yo"*, the palatal [ʝ], and the spec keeps it as the second candidate. He gives it as *"Inicial ou medial"*, so a word-final ⟨y⟩ is the glide in the two descriptions (`rey` [ˈrej]). The verb form `ye` is [ˈje]: the Convenção says *"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser"*, and texts also write the word with no accent mark.
 
 ## Leonese features
 
 Initial ⟨l⟩ is [l]. A written initial ⟨l⟩ is plain /l/ (`lindo` [ˈlĩndu], `litro` [ˈlitɾu]). Vasconcelos (EPM I §13, p. 188) gives *lĩ-ndo* with [l] and describes l as *"Como em português na palavra lapa"*. The Latin initial L that became [ʎ] is written ⟨lh⟩ (§111, p. 259).
 
-The letter ⟨v⟩ is ⟨b⟩. Vasconcelos writes *"Na pronúncia normal mirandesa não existe differença entre b e v"* (§14, p. 193): `vaca` [ˈbakɐ], `uva` [ˈuβɐ], `envidar` [ɨ̃mbiˈðaɾ]. The letter ⟨ê⟩ is [e] (Convenção, letter table E): `yê` [ˈʝe], `yêrba` [ˈʝeɾβɐ]. The digraphs ⟨lh⟩ and ⟨nh⟩ are /ʎ/ and /ɲ/ in all positions.
+The letter ⟨v⟩ is ⟨b⟩. Vasconcelos writes *"Na pronúncia normal mirandesa não existe differença entre b e v"* (§14, p. 193): `vaca` [ˈbakɐ], `uva` [ˈuβɐ], `envidar` [ɨ̃mbiˈðaɾ]. The letter ⟨ê⟩ is [e] (Convenção, letter table E): `yê` [ˈje], `yêrba` [ˈjeɾβɐ]. The digraphs ⟨lh⟩ and ⟨nh⟩ are /ʎ/ and /ɲ/ in all positions.
 
 ### Leonese diphthongs
 
@@ -85,9 +85,9 @@ The Convenção writes the diphthongs [je] and [wo] (footnote 13). The same foot
 
 The accented ⟨é ó⟩ are [e o]. The Portuguese open vowels *"não existem na pronúncia normal mirandesa"* (§22, p. 198): `pé` [ˈpe], `pós` [ˈpos̺], `chapéu` [tʃɐˈpew]. The Convenção reads the acute accent as a *"qualidade relativamente aberta"*, [ɛ ɔ], and that is the second candidate of ⟨é ó⟩. Plain ⟨e o⟩ have no open candidate.
 
-The digraph ⟨ou⟩ is [ɵw]. The base vowel *ö* of the diphthong *öu* is the *o* of English *go*, *no* (§2, p. 174): `touro` [ˈtɵwɾu].
+The digraph ⟨ou⟩ is [ow]: `touro` [ˈtowɾu], `sou` [ˈs̺ow]. The word list `mirandese_g2p` writes [ow] in its 14 words with ⟨ou⟩, and Guedes de Oliveira, Veloso and Fernández Rei (2022) give *"Diphthongization of [o] > [ow]"* (`oubrigar`). Vasconcelos writes the diphthong *öu*, with a base vowel that he compares to the *o* of English *go*, *no* (§2, p. 174); [ɵw] is the second candidate.
 
-A final ⟨-on⟩ is [ɵ̃w̃], because Latin -ONE gives *-öũ* (§110, p. 257, *perdigöũ*): `coraçon` [kuɾɐˈsɵ̃w̃], `son` [ˈs̺ɵ̃w̃]. The nasal vowel [õ] of the Convenção is the second candidate. Vasconcelos gives *non* as *nó* (`non` [ˈno]).
+A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs̺õ]. The Convenção says *"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"*, and its alphabet table gives a final ⟨n⟩ as the mark of the nasal vowel before it. The word list `mirandese_g2p` writes [õ] in its three words in ⟨-on⟩. The nasal diphthong [õw̃] is the second candidate: Guedes de Oliveira, Veloso and Fernández Rei (2022) transcribe `coraçon` as [kurɐsõw̃], and Vasconcelos gives Latin -ONE as *-öũ* (§110, p. 257, *perdigöũ*). Vasconcelos gives *non* as *nó* (`non` [ˈno]).
 
 A final ⟨-ie⟩ or ⟨-ue⟩ has two syllables: *"Não são ditongos propriamente ditos, mas verdadeiros dissyllabos"* (§11, p. 185). So `tie` is [ˈtɪə], `tue` is [ˈtʊə] and `rue` is [ˈrʊə]. The stress falls on the *i* or *u*, and the vowels before it reduce like any pretonic vowel (p. 200): `fazie` [fɐˈzɪə], `tenie` [tɨˈnɪə]. A written accent keeps its place (`série` [ˈs̺eɾɪə]).
 
