@@ -9,7 +9,7 @@ see: `docs/languages/mwl.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers
 -->
 
 <!-- atlas:summary begin -->
-Sendinês (Mirandese meridional) is an Asturleonese variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `mwl-x-sendim` spec is at the research tier. It cites 4 sources and has 3 scored datasets.
+Sendinês (Mirandese meridional) is an Asturleonese variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `mwl-x-sendim` spec is at the research tier. It cites 5 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Sendinês subdialect of Mirandese, spoken in Vila de Sendim (southern extreme of Terra de Miranda).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 79 spellings of its letter table and takes the other 75 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 79 spellings of its letter table and takes the other 75 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-sendim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -49,12 +49,13 @@ No spec names `mwl-x-sendim` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 5 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
 2. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
 3. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
 4. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 178, 201, 239. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
+5. <a id="src-vasconcelos1901"></a>Vasconcelos, J. Leite de (1901). *Estudos de Philologia Mirandesa, vol. II*. Imprensa Nacional, Lisboa. Cited: 35-36.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -186,9 +187,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (22): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (20): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-ius⟩ [iws̺], ⟨-on⟩ [ɐ̃w̃].
+Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-ius⟩ [iws̺], ⟨-on⟩ [ɐ̃w̃], ⟨-ues⟩ [us̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
