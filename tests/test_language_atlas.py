@@ -65,7 +65,9 @@ def test_stale_examples_block_fails_check(monkeypatch):
     def stale(path):
         text = real(path)
         if path.endswith(os.path.join("languages", "mwl.md")):
-            text = text.replace("| lhéngua | [ˈʎẽŋɡwɐ] |", "| lhéngua | [ˈlenɡwa] |")
+            stale_row = "| lhéngua | [ˈlenɡwa] |"
+            assert "| lhéngua | [ˈʎẽɡwɐ] |" in text
+            text = text.replace("| lhéngua | [ˈʎẽɡwɐ] |", stale_row)
         return text
 
     monkeypatch.setattr(atlas_gen, "_read", stale)

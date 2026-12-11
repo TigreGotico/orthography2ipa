@@ -63,7 +63,7 @@ Mirandese keeps the medieval Ibero-Romance sibilants that standard Portuguese an
 
 The key opposition is apical ⟨s⟩ against dorso-dental ⟨c ç z⟩. The spec writes only the apical series with the IPA retracted diacritic (`s̺`, `z̺`), and it leaves the dorso-dental series plain (`s`, `z`). This is standard IPA and keeps the contrast explicit. It also matches the expert gold `TigreGotico/mirandese_g2p`, which never uses the narrower laminal diacritic `◌̻`. The letter ⟨ç⟩ is a fricative, not the Asturian affricate /t͡s/. It also occurs at the end of a word (*rapaç*, *lhuç*), where Portuguese writes ⟨-z⟩.
 
-The apical ⟨s⟩ voices to [z̺] before a voiced consonant, inside a word and across words: `asno` [ˈaz̺nu], `mesmo` [ˈmez̺mu], `ls nius` [ɫz̺ ˈnjus̺]. A word-final ⟨ç⟩ is [z] before a voiced consonant in the next word: `lhuç del cielo` [ˈʎuz ðɨɫ ˈsjɪlu]. Before a voiceless consonant, a vowel or a pause, both stay voiceless. Vasconcelos (EPM I §13, p. 190) gives the voiced apical *"final de palavra antes de consoante sonora"*. He writes that the voiced dorsal *"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora"*.
+The apical ⟨s⟩ voices to [z̺] before a voiced consonant, inside a word and across words: `asno` [ˈaz̺nu], `mesmo` [ˈmez̺mu], `ls nius` [ɫz̺ ˈnjus̺]. A word-final ⟨ç⟩ is [z] before a voiced consonant in the next word: `lhuç del cielo` [ˈʎuz ðɨɫ ˈsjelu]. Before a voiceless consonant, a vowel or a pause, both stay voiceless. Vasconcelos (EPM I §13, p. 190) gives the voiced apical *"final de palavra antes de consoante sonora"*. He writes that the voiced dorsal *"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora"*.
 
 The letter ⟨j⟩ is always /ʒ/, as in West Iberian, never the Asturian palatal. The letter ⟨y⟩ is the glide [j] (`you` [ˈjow], `yá` [ˈja]). The alphabet table of the Convenção prints *"Y, y [j] yê, you, yá, yêuga, yêrba"*, and the native-speaker word list `mirandese_g2p` writes [j] in its three words with ⟨y⟩. Vasconcelos (p. 191) describes the sound *"Como o y castelhano normal em yo"*, the palatal [ʝ], and the spec keeps it as the second candidate. He gives it as *"Inicial ou medial"*, so a word-final ⟨y⟩ is the glide in the two descriptions (`rey` [ˈrej]). The verb form `ye` is [ˈje]: the Convenção says *"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser"*, and texts also write the word with no accent mark.
 
@@ -71,19 +71,25 @@ The letter ⟨j⟩ is always /ʒ/, as in West Iberian, never the Asturian palata
 
 Initial ⟨l⟩ is [l]. A written initial ⟨l⟩ is plain /l/ (`lindo` [ˈlĩndu], `litro` [ˈlitɾu]). Vasconcelos (EPM I §13, p. 188) gives *lĩ-ndo* with [l] and describes l as *"Como em português na palavra lapa"*. The Latin initial L that became [ʎ] is written ⟨lh⟩ (§111, p. 259).
 
-The letter ⟨v⟩ is ⟨b⟩. Vasconcelos writes *"Na pronúncia normal mirandesa não existe differença entre b e v"* (§14, p. 193): `vaca` [ˈbakɐ], `uva` [ˈuβɐ], `envidar` [ɨ̃mbiˈðaɾ]. The letter ⟨ê⟩ is [e] (Convenção, letter table E): `yê` [ˈje], `yêrba` [ˈjeɾβɐ]. The digraphs ⟨lh⟩ and ⟨nh⟩ are /ʎ/ and /ɲ/ in all positions.
+The letter ⟨v⟩ is ⟨b⟩. Vasconcelos writes *"Na pronúncia normal mirandesa não existe differença entre b e v"* (§14, p. 193): `vaca` [ˈbakɐ], `uva` [ˈuβɐ], `envidar` [ɨ̃biˈðaɾ]. The letter ⟨ê⟩ is [e] (Convenção, letter table E): `yê` [ˈje], `yêrba` [ˈjeɾβɐ]. The digraphs ⟨lh⟩ and ⟨nh⟩ are /ʎ/ and /ɲ/ in all positions.
 
 ### Leonese diphthongs
 
-Latin short Ĕ gives ⟨iê ie⟩ [jɪ], and Latin short Ŏ gives ⟨uô uo⟩ [ʊ]: `tierra` [ˈtjɪrɐ], `puorta` [ˈpʊɾtɐ].
+Latin short Ĕ gives ⟨iê ie⟩ [je], and Latin short Ŏ gives ⟨uô uo⟩ [wo]: `tierra` [ˈtjerɐ], `puorta` [ˈpwoɾtɐ]. The spelling with the circumflex and the spelling with no accent have the same value.
 
-Vasconcelos writes the nuclei ẹ̌ and ọ̌ (§2, pp. 173 and 177). He puts ẹ̌ between the *i* of Portuguese *viu* and the *ê* of *cêrca*, close to the *i* of English *fill*. He describes ọ̌ as *"muito semelhante ao u do inglês full, butcher"*. He writes that the diphthong [wo] *"não é normal na falla mirandesa"*, and that it *"só se ouve em emphase ou voz pausada"* (p. 182, Obs. 2).
+These are the values of the Convenção. Its table of letters and sounds gives the *i* of *tiêrra* as [j], the *ê* of *abiêspra* as [e], the *u* of *puôrta* as [w] and its *o* as [o]. The word list `mirandese_g2p` writes [je] in 8 words and [wo] in 6.
 
-The Convenção writes the diphthongs [je] and [wo] (footnote 13). The same footnote says that in Duas Igrejas and Constantim *"[wo] é esporádico"*, which agrees with Vasconcelos. In `mwl`, [je] and [wo] are the second candidates, so they stay in the beam for a downstream rescorer. The ọ̌ of Vasconcelos occurs only in a stressed syllable (p. 177). So a final unstressed ⟨-uo⟩ is two vowels: `mútuo` [ˈmutuu].
+Vasconcelos writes the nuclei ẹ̌ and ọ̌ (§2, pp. 173 and 177). He puts ẹ̌ between the *i* of Portuguese *viu* and the *ê* of *cêrca*, close to the *i* of English *fill*. He describes ọ̌ as *"muito semelhante ao u do inglês full, butcher"*. He writes that the diphthong [wo] *"não é normal na falla mirandesa"*, and that it *"só se ouve em emphase ou voz pausada"* (p. 182, Obs. 2). Footnote 13 of the Convenção says that in Duas Igrejas and Constantim *"[wo] é esporádico"*, which agrees with him.
+
+In `mwl`, his [jɪ] and [ʊ] are the second candidates, so they stay in the beam for a downstream rescorer. A final unstressed ⟨-uo⟩ after a written accent is two vowels: `mútuo` [ˈmutuu].
 
 ### Other vowels
 
-The accented ⟨é ó⟩ are [e o]. The Portuguese open vowels *"não existem na pronúncia normal mirandesa"* (§22, p. 198): `pé` [ˈpe], `pós` [ˈpos̺], `chapéu` [tʃɐˈpew]. The Convenção reads the acute accent as a *"qualidade relativamente aberta"*, [ɛ ɔ], and that is the second candidate of ⟨é ó⟩. Plain ⟨e o⟩ have no open candidate.
+The accented ⟨é ó⟩ are the open [ɛ ɔ]: `pé` [ˈpɛ], `més` [ˈmɛs̺], `abó` [ɐˈβɔ], `chapéu` [tʃɐˈpɛw]. The Convenção reads the acute accent as a *"qualidade relativamente aberta"*, and its table lists *sé, précio, més, mirandés* under [ɛ] and *abó* under [ɔ]. Two footnotes of the table say that these two sounds have a *"timbre intermédio, variável"* between the open and the close vowel. The word list `mirandese_g2p` writes the open vowel in 6 of its 8 words with ⟨é⟩ or ⟨ó⟩.
+
+Vasconcelos writes that the Portuguese open vowels *"não existem na pronúncia normal mirandesa"* (§22, p. 198), and his [e o] are the second candidates of ⟨é ó⟩. A stressed ⟨e⟩ or ⟨o⟩ with no accent mark is [e] or [o], because the spelling does not show its height.
+
+An unstressed ⟨a⟩ is the open [a] before an ⟨l⟩ of the same syllable: `salmuira` [s̺aɫˈmujɾɐ]. The Convenção (letter A) says that ⟨a⟩ has the open value *"em algumas sílabas átonas, como as que terminam em -l (salmuira)"*.
 
 The digraph ⟨ou⟩ is [ow]: `touro` [ˈtowɾu], `sou` [ˈs̺ow]. The word list `mirandese_g2p` writes [ow] in its 14 words with ⟨ou⟩, and Guedes de Oliveira, Veloso and Fernández Rei (2022) give *"Diphthongization of [o] > [ow]"* (`oubrigar`). Vasconcelos writes the diphthong *öu*, with a base vowel that he compares to the *o* of English *go*, *no* (§2, p. 174); [ɵw] is the second candidate.
 
@@ -91,9 +97,9 @@ A final ⟨-on⟩ is the nasal vowel [õ]: `coraçon` [kuɾɐˈsõ], `son` [ˈs�
 
 A final ⟨-ie⟩ or ⟨-ue⟩ has two syllables: *"Não são ditongos propriamente ditos, mas verdadeiros dissyllabos"* (§11, p. 185). So `tie` is [ˈtɪə], `tue` is [ˈtʊə] and `rue` is [ˈrʊə]. The stress falls on the *i* or *u*, and the vowels before it reduce like any pretonic vowel (p. 200): `fazie` [fɐˈzɪə], `tenie` [tɨˈnɪə]. A written accent keeps its place (`série` [ˈs̺eɾɪə]).
 
-The one-syllable *pie* keeps the diphthong of Latin Ĕ (*pi̊ẹ̌*, §50, p. 219): `pie` [ˈpjɪ]. The Convenção (footnote 19) lists four forms for the same syllable. They are the hiatus [ie] (Duas Igrejas), the diphthong [je] (Malhadas), and the monophthongs [e] (Ifanes) and [i] (Sendim). The spec does not split the ending ⟨-ien⟩ in `mwl`. The words *bien* and the verb ending of *fugien* have the same spelling, and no rule can tell them apart.
+The one-syllable *pie* keeps the diphthong of Latin Ĕ (*pi̊ẹ̌*, §50, p. 219): `pie` [ˈpje]. The Convenção (footnote 19) lists four forms for the same syllable. They are the hiatus [íe] (Duas Igrejas), the diphthong [je] (Malhadas), and the monophthongs [e] (Ifanes) and [i] (Sendim). The spec does not split the ending ⟨-ien⟩ in `mwl`. The words *bien* and the verb ending of *fugien* have the same spelling, and no rule can tell them apart.
 
-A velar nasal [ŋ] stands between a nasal vowel and a vowel, inside a word and across words (§13, p. 192: *ũŋa*, *bĩẹ̌̃ ŋ alto*): `ũa` [ˈũŋɐ], `bien alto` [ˈbjɪ̃ ˈŋaɫtu]. The modern sources limit [ŋ] to a stressed nasal *u* before a vowel: Ferreira et al. (2014, §2) and the Convenção (*"Representação da nasalidade"*). The Convenção also allows a hiatus with no [ŋ]. The spec follows Vasconcelos.
+A velar nasal [ŋ] stands between a nasal vowel and a vowel, inside a word and across words (§13, p. 192: *ũŋa*, *bĩẹ̌̃ ŋ alto*): `ũa` [ˈũŋɐ], `bien alto` [ˈbjẽ ˈŋaɫtu]. The modern sources limit [ŋ] to a stressed nasal *u* before a vowel: Ferreira et al. (2014, §2) and the Convenção (*"Representação da nasalidade"*). The Convenção also allows a hiatus with no [ŋ]. The spec follows Vasconcelos.
 
 The spec keeps the intervocalic /l/ and /n/ that it inherits from its parent. This retention is the defining Leonese trait that separates the group from Portuguese.
 
@@ -103,11 +109,15 @@ The digraphs ⟨an en in on un⟩ are nasal vowels. A greedy tokenizer would the
 
 ## Vowels, nasality and stress
 
-The Portuguese adstrate shows in the reduction of unstressed vowels. Unstressed /a/ gives [ɐ], a pretonic or final /e/ gives [ɨ], and unstressed /o/ gives [u] (`abandono` [ɐβɐ̃nˈdonu]). The nasal-vowel digraphs give /ɐ̃ ẽ ĩ õ ũ/ before a consonant or at a word boundary. Before a vowel they are an oral vowel plus /n/. Before a stop the nasal consonant stays (see [Allophony](#allophony)).
+The Portuguese adstrate shows in the reduction of unstressed vowels. Unstressed /a/ gives [ɐ], a pretonic or final /e/ gives [ɨ], and unstressed /o/ gives [u] (`abandono` [ɐβɐ̃ˈdonu]). The nasal-vowel digraphs give /ɐ̃ ẽ ĩ õ ũ/ before a consonant or at a word boundary. Before a vowel they are an oral vowel plus /n/. Before a stop the vowel is nasal and no nasal consonant follows it (see [Allophony](#allophony)).
 
 Stress follows the Convenção (§ *Acento*). It falls on the penult by default. The endings `-r -l -z -ç -in -un -on -is -us -ns -ão -ie -ien -i -u` attract it to the last syllable, and any written accent overrides both. The endings ⟨-i⟩ and ⟨-u⟩ include the falling diphthongs: rule 2.1.1 of the Convenção lists, among the oxytones that need no accent mark, the words *"que terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui) seguidas ou não de -s (oubi, oubis; peru, perus; andai, andais; cantei; riu, rius, niu, nius, morriu, fui)"*. So `falou` is [fɐˈlow], `cantei` is [kɐ̃nˈtej], `comi` is [kuˈmi] and `eiqui` is [ejˈki]. A final ⟨-ien⟩ is stressed the same way (`tamien` [tɐˈmjɪ̃]). A paroxytone in ⟨-n⟩ has an acute accent in the norm (rule 2.2.2: `cánten`, `póngan`, `ampeçórun`), but texts often write the third person plural with no accent mark, so an unmarked ⟨-an⟩ or ⟨-en⟩ stays paroxytone (`cantan` [ˈkɐ̃ntɐ̃]).
 
-A vowel sequence is one syllable when the Convenção lists it as a diphthong (§ *Grafia dos ditongos*): the falling *ai, au, ei, éu, eu, oi, ói, ou, ui, iu* and the rising ⟨iê⟩, ⟨uô⟩ and ⟨ua⟩. A falling diphthong before a vowel keeps its syllable, so `meia` is [ˈmejɐ], `praia` is [ˈpɾajɐ] and `camboio` is [kɐ̃mˈboju]; the native word list has `maias` [ˈmajɐs̺]. A final ⟨iu⟩ after a vowel is the stressed diphthong (`caiu` [kɐˈiw]). A sequence that is not in the list is a hiatus (`poeta` [puˈetɐ]), and so is a vowel with a written accent after another vowel (`caídos` [kɐˈiðus̺], `paíç` [pɐˈis]). The circumflex marks the stressed syllable as the acute does (`defrência` [dɨˈfɾẽsjɐ]). An unstressed final ⟨ia⟩ or ⟨io⟩ counts as two syllables for the accent rules: rule 2.3.1 gives an accent to *"todas as palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio, própio, notícia, defrência, óndia, fácele, carátele)"*. The readings are [jɐ] and [iu] (`notícia` [nuˈtisjɐ], `Márcio` [ˈmaɾsiu]), after the word list (`bergáncia` [bɨɾˈɣɐ̃sjɐ], `brício` [ˈbɾisiʉ]). The article ⟨ũa⟩ and its compounds have the same reading when a text writes them with no tilde (`ua`, `algua`, `nua`, `dua`), which the Convenção permits.
+A vowel sequence is one syllable when the Convenção lists it as a diphthong (§ *Grafia dos ditongos*): the falling *ai, au, ei, éu, eu, oi, ói, ou, ui, iu* and the rising ⟨iê⟩ and ⟨uô⟩. A falling diphthong before a vowel keeps its syllable, so `meia` is [ˈmejɐ], `praia` is [ˈpɾajɐ] and `camboio` is [kɐ̃ˈboju]; the native word list has `maias` [ˈmajɐs̺]. A final ⟨iu⟩ after a vowel is the stressed diphthong (`caiu` [kɐˈiw]). A sequence that is not in the list is a hiatus (`poeta` [puˈetɐ]), and so is a vowel with a written accent after another vowel (`caídos` [kɐˈiðus̺], `paíç` [pɐˈis]). The circumflex marks the stressed syllable as the acute does (`defrência` [dɨˈfɾẽsjɐ]). An unstressed final ⟨ia⟩ or ⟨io⟩ counts as two syllables for the accent rules: rule 2.3.1 gives an accent to *"todas as palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio, própio, notícia, defrência, óndia, fácele, carátele)"*. The readings are [jɐ] and [iu] (`notícia` [nuˈtisjɐ], `Márcio` [ˈmaɾsiu]), after the word list (`bergáncia` [bɨɾˈɣɐ̃sjɐ], `brício` [ˈbɾisiʉ]). The article ⟨ũa⟩ and its compounds have the same reading when a text writes them with no tilde (`ua`, `algua`, `nua`, `dua`), which the Convenção permits.
+
+The Convenção names two more rising diphthongs: *"há também os ditongos crescentes ua (qual, quarto, guapa) e ia"*. Its three examples of ⟨ua⟩ have ⟨qu⟩ or ⟨gu⟩, where the ⟨u⟩ belongs to the consonant letters: `qual` [ˈkwaɫ], `guapa` [ˈɡwapɐ]. After another consonant, a final ⟨ua⟩ with no accent mark counts as two syllables, as a final ⟨ia⟩ does, and the stress is on the ⟨u⟩: `atua` [ɐˈtuɐ], `situa` [s̺iˈtuɐ]. A final ⟨ua⟩ after a written accent is [wɐ]: `státua` [ˈs̺tatwɐ], `tábua` [ˈtaβwɐ]. Rule 2.3.1 lists no word in ⟨ua⟩, and the five spellings are those of the Mirandese Wikipedia. The same holds before a final ⟨s⟩ or ⟨n⟩, as in the forms of one verb: `atuas` [ɐˈtuɐs̺], `atuan` [ɐˈtuɐ̃]. The final ⟨n⟩ is the nasality of the vowel, as in `cantan` [ˈkɐ̃tɐ̃], and a final ⟨-ian⟩ has it too: `fian` [ˈfiɐ̃], `cámbian` [ˈkɐ̃bjɐ̃]. Away from the end of the word the ⟨u⟩ is the glide: `Juana` [ˈʒwanɐ], `atual` [ɐˈtwaɫ]. The name `Juan` has the letters of a verb form in ⟨-uan⟩, and no cited source prints its syllables; the spec reads it by the rule, [ˈʒuɐ̃].
+
+A rising letter pair before a falling diphthong is one syllable: `criou` [ˈkɾjow], `criei` [ˈkɾjej], `nueira` [ˈnwejɾɐ], `biaige` [ˈbjajʒɨ]. No cited source prints a word of these shapes. The reading joins the glide that the letter table gives ⟨i u⟩ before a vowel with the falling diphthong of the list. The reading with a full vowel is the second candidate.
 
 The spec writes /u/ as [u] and a final ⟨e⟩ as [ɨ], after the published description of the central variety. Vasconcelos worked from the speech of Duas Igrejas. His letter table (EPM I §24, p. 200) gives unstressed ⟨o⟩ the value of the Portuguese unstressed o. It gives unstressed ⟨u⟩ as *"quasi u port. em tu, rua"*, and unstressed ⟨e⟩ as the Portuguese *"e surdo"*, with *de* as the example. Those values are [u] and [ɨ].
 
@@ -127,11 +137,11 @@ The spec declares cited [allophone rules](../engine/allophony.md) and sandhi rul
 
 ### Nasal before a stop
 
-Vasconcelos keeps the nasal consonant before a stop. He writes that it *"não é mera resonancia nasal"*, and that the words could be written *ã-mbos*, *sã-nto*, *lĩ-ndo*, *põ-ŋgo* (§13, pp. 187-188). So `ambos` is [ˈɐ̃mbus̺], `santo` is [ˈs̺ɐ̃ntu], `pongo` is [ˈpõŋɡu] and `siempre` is [ˈs̺jɪ̃mpɾɨ].
+A written ⟨m⟩ or ⟨n⟩ at the end of a syllable is the nasality of the vowel, and not a consonant. So `ambos` is [ˈɐ̃bus̺], `santo` is [ˈs̺ɐ̃tu], `pongo` is [ˈpõɡu] and `siempre` is [ˈs̺jẽpɾɨ]. A word-final nasal goes into the vowel in the same way (`pan` [ˈpɐ̃], `fin` [ˈfĩ]).
 
-The consonant takes the place of the stop: [m] before ⟨p b⟩, [ŋ] before ⟨k g⟩. A word-final nasal goes into the vowel (`pan` [ˈpɐ̃], `fin` [ˈfĩ]). So does a nasal before a fricative or a liquid, where no source gives a kept consonant.
+The Convenção (letters M and N) says that the letter *m* *"é utilizada para indicar a nasalidade da vogal antes de p e de b"*, and that *n* *"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)"*. Its table of letters and sounds has two rows for each letter: [m] for *molino* and *amar*, and "nasal" for *palomba*, *lhimpar* and *sembrar*. The stop after the nasal vowel stays a stop (letter B: *"após vogal nasal (ambeija)"*). The `mirandese_g2p` gold writes the nasal vowel without the consonant (*santo* [ˈsɐ̃tu]).
 
-The `mirandese_g2p` gold writes the nasal vowel without the consonant (*santo* [ˈsɐ̃tu]). No modern source says that the consonant is absent. The Convenção (letters M and N) says that the letter *m* or *n* *"indica a nasalidade da vogal"*, which is a statement about spelling. The gold alone is not a citation, so the consonant stays.
+Vasconcelos keeps a nasal consonant before a stop. He writes that it *"não é mera resonancia nasal"*, and that the words could be written *ã-mbos*, *sã-nto*, *lĩ-ndo*, *põ-ŋgo* (§13, pp. 187-188). The spec follows the Convenção.
 
 The mid vowels [e o] give the broad mid nasals [ẽ õ]. Vasconcelos (EPM I §6, p. 180) gives nasal e as *"Tão aberto como em berra"* and nasal o as *"Tão aberto como em obra"*. The nasal table (§24, p. 201) gives *"com e entre é e ê"* and *"com o entre ó e ô"*.
 
@@ -165,15 +175,15 @@ Also, a final ⟨-ue⟩ is [u] (`rue` [ˈru], §67, p. 232). A final ⟨-on⟩ i
 
 ### Ifanês (mwl-x-ifanes)
 
-Ifanês is the Northern or Raiano speech of the *raia-sêcca* villages: Paradela, Ifanes, Constantim, Cicouro and S. Martinho de Angueira. In the register of spelling to IPA that the spec models, it is phonologically the same as Central. This is a documented negative result.
+Ifanês is the Northern or Raiano speech of the *raia-sêcca* villages: Paradela, Ifanes, Constantim, Cicouro and S. Martinho de Angueira. In the register of spelling to IPA that the spec models, it has the Central system with one difference: the vowel [e] where Central has the diphthong [je].
 
 Vasconcelos surveys the Raiano villages one by one (EPM II, § "II. Mirandês raiano").
 
 He states that the speech of S. Martinho keeps the Leonese diphthongs (*tierra*, *cielo*) and the mid vowels (*nobe*, *bono*, *posto*, *osso*) exactly as Central does. Of a Padre Nosso specimen, he writes that it *"não offerece differenças phoneticas em relação á do centro"*. The differences from Central are *"morphologicas (em pequeno número) e lexicologicas"*, and Constantim likewise *"não differe, senão no vocabulário"*. In Vol. I (pp. 219-220) he adds that Raiano *tierra* *"concorda com o mirandês normal"*, and he keeps the monophthong /i/ for Sendinês.
 
-So Central and Raiano both keep the diphthongs ⟨ie⟩ and ⟨uo⟩ and the /ʎ/. Only Sendinês differs. The Raiano gold agrees: *fuogo* [ˈfwo.ʊ] keeps the diphthong, against the Sendinês [u]. The Convenção (1999, footnote 13) disagrees: *"Numas localidades, como Ifanes, verifica-se a redução de [je] para [e]"*. The two sources are 98 years apart, and the spec follows Vasconcelos.
+The Raiano gold keeps the diphthong of ⟨uo⟩: *fuogo* [ˈfwo.ʊ], against the Sendinês [u]. The Convenção (1999, footnote 13) names Ifanes for ⟨ie⟩: *"Numas localidades, como Ifanes, verifica-se a redução de [je] para [e]"*. Its footnote 19 gives the same vowel for a stressed final ⟨-ie⟩ (*mie*, *tenie*, *die*): *"monotongação em [e] (Ifanes)"*. A final ⟨-ie⟩ after the stress is not in the footnote and keeps the Central value: `série` [ˈs̺ɛɾɪə]. The two sources are 98 years apart, and the spec follows the Convenção, which names the village: `tierra` is [ˈterɐ], `bien` is [ˈbẽ] and `mie` is [ˈme] in `mwl-x-ifanes`.
 
-The attested Raiano traits are lexical and morphosyntactic, not segmental. They include local adverb and pronoun forms at Ifanes (*pa-lhina*, *aquina*, *quina* for Central *alhi*, *eiqui*, and *calhe* "street"). They also include the demonstratives *esto*, *aquesto* and the words *tolho*, *lureiro*, *frol* at S. Martinho, and the border connective *antonces*. None of them changes a mapping from grapheme to phoneme. So the spec inherits the full Central system and declares no deltas: `fuogo` is [ˈfʊɣu] in `mwl-x-ifanes`, as in `mwl`.
+The attested Raiano traits are lexical and morphosyntactic, not segmental. They include local adverb and pronoun forms at Ifanes (*pa-lhina*, *aquina*, *quina* for Central *alhi*, *eiqui*, and *calhe* "street"). They also include the demonstratives *esto*, *aquesto* and the words *tolho*, *lureiro*, *frol* at S. Martinho, and the border connective *antonces*. None of them changes a mapping from grapheme to phoneme. So the spec inherits the Central system, and the entries for ⟨ie⟩ are its only local values: `fuogo` is [ˈfwoɣu] in `mwl-x-ifanes`, as in `mwl`.
 
 ## Input contract
 
@@ -183,7 +193,7 @@ Input is Mirandese text in the official orthography (Convenção 1999). Give the
 
 The `TigreGotico/mirandese_g2p` gold is `expert-human` and small, and its rows for the sub-dialects are very small. Read the confidence interval on [../evaluation/generated/scoreboard.md](../evaluation/generated/scoreboard.md) before you read the PER of a sub-dialect.
 
-The gold writes the nasal vowel without the nasal consonant. It writes [wo] and [je], [ɛ ɔ] in unmarked words, and [d] between vowels. Where it disagrees with Vasconcelos, `mwl` follows Vasconcelos, so its PER is higher than it would be with the modern readings. Some residual error also comes from notation choices of the gold that the rules cannot and should not follow. These are the central final vowel [ʉ] for an unstressed final ⟨-o⟩, and the plain coda [l].
+The gold writes [ɛ ɔ] in some words with no accent mark, and [d] between vowels. The spelling does not show the first, and the Convenção and Vasconcelos both give a fricative for the second. Some residual error also comes from notation choices of the gold that the rules cannot and should not follow. These are the central final vowel [ʉ] for an unstressed final ⟨-o⟩, and the plain coda [l].
 
 The letter table inherits keys from `ast-PT-x-medieval` that no Mirandese source of the spec gives, such as ⟨yy⟩ [kʲ], ⟨ḥ⟩ [h] and ⟨ñ⟩ [ɲ]. They show in the [spelling table](#spelling) below.
 
@@ -233,9 +243,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1850 | yes |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0359 | no |
-| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0154 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1253 | yes |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0912 | no |
+| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0778 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -293,11 +303,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
-| ⟨ie⟩ | [jɪ] [je] | word final [ɪə] |
+| ⟨iai⟩ | [jaj] [iaj] |  |
+| ⟨ie⟩ | [je] [jɪ] | word final [ɪə] |
+| ⟨iei⟩ | [jej] [iej] |  |
 | ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
 | ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
-| ⟨iê⟩ | [jɪ] [je] |  |
+| ⟨iê⟩ | [je] [jɪ] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨k⟩ | [k] |  |
 | ⟨l⟩ | [l] | onset [l] |
@@ -319,11 +331,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] | word final [wɐ] |
+| ⟨ua⟩ | [wa] | nucleus stressed [uɐ] · posttonic [wɐ] |
+| ⟨uai⟩ | [waj] [uaj] |  |
 | ⟨ue⟩ | [we] | word final [ʊə] |
+| ⟨uei⟩ | [wej] [uej] |  |
 | ⟨ui⟩ | [uj] |  |
-| ⟨uo⟩ | [ʊ] [wo] | word final [uu] |
-| ⟨uô⟩ | [ʊ] [wo] |  |
+| ⟨uo⟩ | [wo] [ʊ] | word final [uu] |
+| ⟨uou⟩ | [wow] [wɵw] |  |
+| ⟨uô⟩ | [wo] [ʊ] |  |
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
@@ -336,16 +351,16 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
-| ⟨é⟩ | [e] [ɛ] |  |
-| ⟨éi⟩ | [ej] [ɛj] |  |
-| ⟨éu⟩ | [ew] |  |
+| ⟨é⟩ | [ɛ] [e] |  |
+| ⟨éi⟩ | [ɛj] [ej] |  |
+| ⟨éu⟩ | [ɛw] [ew] |  |
 | ⟨ê⟩ | [e] |  |
 | ⟨êi⟩ | [ej] |  |
 | ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
-| ⟨ó⟩ | [o] [ɔ] |  |
-| ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ó⟩ | [ɔ] [o] |  |
+| ⟨ói⟩ | [ɔj] [oj] |  |
 | ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
@@ -357,7 +372,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpjɪ], ⟨pies⟩ [ˈpjɪs̺], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpje], ⟨pies⟩ [ˈpjes̺], ⟨quien⟩ [ˈkjẽ], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
 Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
 <!-- atlas:spelling end -->
@@ -365,7 +380,7 @@ Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺],
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 23 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 26 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -374,20 +389,23 @@ The spec applies 23 allophone rules after the letters are read. The change colum
 | `AST_NASAL_i` | /i/ → [ĩ], before a coda nasal | - | - |
 | `AST_NASAL_o` | /o/ → [õ], before a coda nasal | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `AST_NASAL_u` | /u/ → [ũ], before a coda nasal | - | - |
-| `AST_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel, before [f] [s̺] [z̺] [s] [z] [ʃ] [ʒ] [l] and 10 more | ⟨honra⟩ [ˈõɾɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `AST_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel, before [p] [b] [t] [d] [k] [ɡ] [f] [s̺] and 16 more | ⟨honra⟩ [ˈõɾɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_ABSORB_FINAL` | /n m/ → ∅, word-finally, in the coda, after a vowel | ⟨pan⟩ [ˈpɐ̃] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
-| `MWL_NASAL_LABIAL` | /n/ → [m], before [p] [b] [m] | - | [Mateus 2000](#src-mateus_dandrade2000), [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_NASAL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | - | [Mateus 2000](#src-mateus_dandrade2000), [Vasconcelos 1900](#src-vasconcelos1900), [Ferreira 2014](#src-ferreira2014) |
 | `MWL_SPIRANT_B` | /b/ → [β], after a vowel, before a vowel | ⟨rabudo⟩ [rɐˈβudu] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_A_REDUCED` | /ɐ/ → [ɐ̃], before a coda nasal | ⟨an Miranda⟩ [ɐ̃ miˈɾandɐ] | - |
 | `MWL_NASAL_E_REDUCED` | /ɨ/ → [ɨ̃], before a coda nasal, with more context in the spec | - | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), [Ferreira 2014](#src-ferreira2014) |
 | `MWL_NASAL_E_REDUCED_FINAL` | /ɨ/ → [ə̃], before a coda nasal, with more context in the spec | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_NASAL_DIPHTHONG_JI` | /jɪ/ → [jɪ̃], before a coda nasal | ⟨bien⟩ [ˈbjɪ̃] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_NASAL_U_LAX` | /ʊ/ → [ʊ̃], before a coda nasal | ⟨fuonte⟩ [ˈfʊ̃ntɨ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_U_LAX` | /ʊ/ → [ʊ̃], before a coda nasal | ⟨fuonte⟩ [ˈfʊ̃tɨ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_DIPHTHONG_JA` | /ja/ → [jɐ̃], before a coda nasal | ⟨criando⟩ [ˈkɾjɐ̃du] | [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_DIPHTHONG_WA` | /wa/ → [wɐ̃], before a coda nasal | ⟨Luanda⟩ [ˈlwɐ̃dɐ] | [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_A_OF_IA_UA` | /ɐ/ → [ɐ̃], before a coda nasal, before [n] [m], spelled ⟨ia⟩ ⟨ua⟩ | ⟨fian⟩ [ˈfiɐ̃] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_DIPHTHONG_JE` | /je jɛ/ → [jẽ], before a coda nasal | ⟨bien⟩ [ˈbjẽ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), [Ferreira 2014](#src-ferreira2014) |
-| `MWL_NASAL_DIPHTHONG_WO` | /wo wɔ/ → [wõ], before a coda nasal | ⟨fuonte⟩ [ˈfwõntɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), [Ferreira 2014](#src-ferreira2014) |
-| `MWL_NASAL_E_OPEN` | /ɛ/ → [ẽ], before a coda nasal | ⟨lhéngua⟩ [ˈʎẽŋɡwɐ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_DIPHTHONG_WO` | /wo wɔ/ → [wõ], before a coda nasal | ⟨fuonte⟩ [ˈfwõtɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), [Ferreira 2014](#src-ferreira2014) |
+| `MWL_NASAL_E_OPEN` | /ɛ/ → [ẽ], before a coda nasal | ⟨lhéngua⟩ [ˈʎẽɡwɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_O_OPEN` | /ɔ/ → [õ], before a coda nasal | ⟨dóndio⟩ [ˈdõdiu] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_S_VOICING` | /s̺/ → [z̺], before [b] [d] [ɡ] [β] [ð] [ɣ] [m] [n] and 7 more | ⟨asno⟩ [ˈaz̺nu] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_A_OPEN_BEFORE_CODA_L` | /ɐ/ → [a], before a coda, before [l] [ɫ] | ⟨salmuira⟩ [s̺aɫˈmujɾɐ] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_L_VELAR` | /l/ → [ɫ], in the coda | ⟨caldo⟩ [ˈkaɫdu] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_D` | /d/ → [ð], after [s̺] [z̺] [s] [z] [ɾ] | ⟨tarde⟩ [ˈtaɾðɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_SPIRANT_B_AFTER_CONSONANT` | /b/ → [β], after [l] [ɫ] [ʎ] [ɾ] [r] [s̺] [z̺] [z] and 1 more | ⟨silba⟩ [ˈs̺iɫβɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
@@ -415,18 +433,18 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 
 | Spelling | Engine output |
 |:--|:--|
-| lhéngua | [ˈʎẽŋɡwɐ] |
+| lhéngua | [ˈʎẽɡwɐ] |
 | asno | [ˈaz̺nu] |
 | ls nius | [ɫz̺ ˈniws̺] |
-| lhuç del cielo | [ˈʎuz ðɨɫ ˈsjɪlu] |
+| lhuç del cielo | [ˈʎuz ðɨɫ ˈsjelu] |
 | vaca | [ˈbakɐ] |
-| tierra | [ˈtjɪrɐ] |
-| puorta | [ˈpʊɾtɐ] |
+| tierra | [ˈtjerɐ] |
+| puorta | [ˈpwoɾtɐ] |
 | touro | [ˈtowɾu] |
 | coraçon | [kuɾɐˈsõ] |
 | fazie | [fɐˈzɪə] |
-| pie | [ˈpjɪ] |
-| bien alto | [ˈbjɪ̃ ˈŋaɫtu] |
+| pie | [ˈpje] |
+| bien alto | [ˈbjẽ ˈŋaɫtu] |
 | danho | [ˈdaɲu] |
 | caldo | [ˈkaɫdu] |
 <!-- atlas:examples end -->
