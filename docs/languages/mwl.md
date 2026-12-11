@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 8 sources and has 3 scored datasets.
+Mirandese is an Asturleonese language, written in the Latin script. Glottolog places it in Portugal and Spain. The `mwl` spec is at the research tier. It cites 9 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -107,6 +107,8 @@ The Portuguese adstrate shows in the reduction of unstressed vowels. Unstressed 
 
 Stress follows the Convenção (§ *Acento*). It falls on the penult by default. The endings `-r -l -z -ç -in -un -on -is -us -ns -ão -ie -ien -i -u` attract it to the last syllable, and any written accent overrides both. The endings ⟨-i⟩ and ⟨-u⟩ include the falling diphthongs: rule 2.1.1 of the Convenção lists, among the oxytones that need no accent mark, the words *"que terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui) seguidas ou não de -s (oubi, oubis; peru, perus; andai, andais; cantei; riu, rius, niu, nius, morriu, fui)"*. So `falou` is [fɐˈlow], `cantei` is [kɐ̃nˈtej], `comi` is [kuˈmi] and `eiqui` is [ejˈki]. A final ⟨-ien⟩ is stressed the same way (`tamien` [tɐˈmjɪ̃]). A paroxytone in ⟨-n⟩ has an acute accent in the norm (rule 2.2.2: `cánten`, `póngan`, `ampeçórun`), but texts often write the third person plural with no accent mark, so an unmarked ⟨-an⟩ or ⟨-en⟩ stays paroxytone (`cantan` [ˈkɐ̃ntɐ̃]).
 
+A vowel sequence is one syllable when the Convenção lists it as a diphthong (§ *Grafia dos ditongos*): the falling *ai, au, ei, éu, eu, oi, ói, ou, ui, iu* and the rising ⟨iê⟩, ⟨uô⟩ and ⟨ua⟩. A falling diphthong before a vowel keeps its syllable, so `meia` is [ˈmejɐ], `praia` is [ˈpɾajɐ] and `camboio` is [kɐ̃mˈboju]; the native word list has `maias` [ˈmajɐs̺]. A final ⟨iu⟩ after a vowel is the stressed diphthong (`caiu` [kɐˈiw]). A sequence that is not in the list is a hiatus (`poeta` [puˈetɐ]), and so is a vowel with a written accent after another vowel (`caídos` [kɐˈiðus̺], `paíç` [pɐˈis]). The circumflex marks the stressed syllable as the acute does (`defrência` [dɨˈfɾẽsjɐ]). An unstressed final ⟨ia⟩ or ⟨io⟩ counts as two syllables for the accent rules: rule 2.3.1 gives an accent to *"todas as palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio, própio, notícia, defrência, óndia, fácele, carátele)"*. The readings are [jɐ] and [iu] (`notícia` [nuˈtisjɐ], `Márcio` [ˈmaɾsiu]), after the word list (`bergáncia` [bɨɾˈɣɐ̃sjɐ], `brício` [ˈbɾisiʉ]). The article ⟨ũa⟩ and its compounds have the same reading when a text writes them with no tilde (`ua`, `algua`, `nua`, `dua`), which the Convenção permits.
+
 The spec writes /u/ as [u] and a final ⟨e⟩ as [ɨ], after the published description of the central variety. Vasconcelos worked from the speech of Duas Igrejas. His letter table (EPM I §24, p. 200) gives unstressed ⟨o⟩ the value of the Portuguese unstressed o. It gives unstressed ⟨u⟩ as *"quasi u port. em tu, rua"*, and unstressed ⟨e⟩ as the Portuguese *"e surdo"*, with *de* as the example. Those values are [u] and [ɨ].
 
 His entry for /u/ (§2) makes it closer than Portuguese (*"parecido com o ou francês"*), not central, in stressed and unstressed syllables alike.
@@ -198,16 +200,17 @@ These specs name `mwl` as their parent. They are sorted by country, and a lect w
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 8 works. 4 of them have a DOI or a URL. The spec file holds a note on what 6 of them support.
+The spec cites 9 works. 4 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
 
 1. <a id="src-guedes_veloso_fernandez_rei2022"></a>Guedes de Oliveira, Pedro, Veloso, João & Fernández Rei, Elisa (2022). *A first approach on the phonology of Mirandese language: the neutral declaratives and interrogatives*. 10èmes rencontres du Réseau Français de Phonologie (RFP 2022), Porto, HAL hal-04608677. [hal.science](https://hal.science/hal-04608677)
 2. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
 3. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press. Cited: 11.
 4. <a id="src-cunha_cintra1984"></a>Cunha, C. & Cintra, L.F.L. (1984). *Nova Gramática do Português Contemporâneo*. Sá da Costa.
 5. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 173-180, 187-191, 200-201, 237-239, 265. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
-6. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
-7. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
-8. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
+6. <a id="src-vasconcelos1901"></a>Vasconcelos, J. Leite de (1901). *Estudos de Philologia Mirandesa, vol. II*. Imprensa Nacional, Lisboa. Cited: 35-36.
+7. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
+8. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
+9. <a id="src-ferreira2014"></a>Ferreira, J.P., Chesi, C., Cho, H., Baldewijns, D., Braga, D. & Dias, M. (2014). *On Mirandese Language Resources for Text-To-Speech*. Proceedings of SLTU-2014, St. Petersburg, pp. 87-92. Cited: 88-89. [isca-archive.org](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.html)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -230,9 +233,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1914 | yes |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0448 | no |
-| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0218 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl` | gold | expert-human | Not stated upstream | 205 | 0.1850 | yes |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl` | silver | llm-corrected | CC BY-SA 4.0 | 990 | 0.0359 | no |
+| `portuguese_tts` | `mwl` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0154 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -289,9 +292,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
-| ⟨ia⟩ | [ja] |  |
+| ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
 | ⟨ie⟩ | [jɪ] [je] | word final [ɪə] |
-| ⟨io⟩ | [jo] | word final [iu] |
+| ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
+| ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
 | ⟨iê⟩ | [jɪ] [je] |  |
 | ⟨j⟩ | [ʒ] |  |
@@ -315,7 +319,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] |  |
+| ⟨ua⟩ | [wa] | word final [wɐ] |
 | ⟨ue⟩ | [we] | word final [ʊə] |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [ʊ] [wo] | word final [uu] |
@@ -327,15 +331,22 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [aj] |  |
+| ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
 | ⟨é⟩ | [e] [ɛ] |  |
+| ⟨éi⟩ | [ej] [ɛj] |  |
 | ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
+| ⟨êi⟩ | [ej] |  |
+| ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
+| ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
@@ -344,11 +355,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-i⟩ ⟨-u⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (18): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpjɪ], ⟨pies⟩ [ˈpjɪs̺], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jõ], ⟨-on⟩ [õ] [ɵ̃w̃].
+Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -406,7 +417,7 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 |:--|:--|
 | lhéngua | [ˈʎẽŋɡwɐ] |
 | asno | [ˈaz̺nu] |
-| ls nius | [ɫz̺ ˈnjus̺] |
+| ls nius | [ɫz̺ ˈniws̺] |
 | lhuç del cielo | [ˈʎuz ðɨɫ ˈsjɪlu] |
 | vaca | [ˈbakɐ] |
 | tierra | [ˈtjɪrɐ] |

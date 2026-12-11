@@ -79,9 +79,8 @@ def test_yerba_keeps_its_nucleus(dialect):
 
 
 def test_yeuga_keeps_its_nucleus(dialect):
-    # stress is not asserted: no source gives it
-    out = ipa(dialect, "yêuga").replace("ˈ", "")
-    assert out == "jeuɣɐ"
+    # ⟨êu⟩ is the falling diphthong of the Convenção's list ("eu: lheuga")
+    assert ipa(dialect, "yêuga") == "ˈjewɣɐ"
 
 
 # item 6 ----------------------------------------------------------------------
@@ -631,8 +630,9 @@ def test_pie_is_one_syllable_with_the_diphthong():
 
 
 @pytest.mark.parametrize("word, expected", [
-    ("tue", "ˈtʊə"),                   # p. 185 "tùệ"; LdV gives no Sendinês form
-    ("sue", f"ˈ{S}ʊə"),                # p. 177 "sùệ"
+    ("tue", "ˈtu"),                    # vol. II (1901), p. 36: Send. "tu" for central "tùệ"
+    ("sue", f"ˈ{S}u"),                 # vol. II, p. 36: Send. "su" for central "sùệ"
+    ("dues", f"ˈdu{S}"),               # vol. II, p. 36: Send. "dus" for central "dùệs"
     ("rue", "ˈru"),                    # p. 232 "e em send. ru"
 ])
 def test_sendines_final_ue(word, expected):
