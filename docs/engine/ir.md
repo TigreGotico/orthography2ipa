@@ -149,7 +149,7 @@ Each version of the IR and each primitive has a version number. An interpreter r
 
 ## The IR and `transcribe`
 
-Every method of `G2P`, and so `transcribe`, runs the IR on the Python interpreter. A loom export runs the same IR on the Lua interpreter. The text preparation steps and a lexicon are host steps around the interpreter ([plugins.md](plugins.md)).
+Every method of `G2P`, and so `transcribe`, runs the IR on the Python interpreter. A loom export runs the same IR on the Lua interpreter. The text preparation steps are host steps around the interpreter ([plugins.md](plugins.md)). The lexicon of an engine goes into the IR as the `words` table when the engine exports.
 
 ---
 [← Architecture](architecture.md) · [Home](../index.md) · [Host-side plugins →](plugins.md)
