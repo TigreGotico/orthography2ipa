@@ -1,10 +1,10 @@
 # Host hooks of the IR
 
 <!-- agent-hint
-covers: the host hooks H0 to H5 and H7, and the syllables hook, what each does, who uses it in the TigreGotico repos, which fragment part replaces it, and the export guard
+covers: the host hooks H0 to H3, H5 and H7, the lexicon (H4) that the export writes as a word table, and the syllables hook, what each does, who uses it in the TigreGotico repos, which fragment part replaces it, and the export guard
 source: orthography2ipa/export_to_loom.py:host_hooks, orthography2ipa/ir/interpreter.py:Hooks, docs/ir/o2i-ir-v1.md section 3.1
 generated: no
-verify: .venv312/bin/python -m pytest tests/test_export_host_hooks.py
+verify: .venv312/bin/python -m pytest tests/test_export_host_hooks.py tests/test_export_lexicon_words.py
 see: docs/ir/o2i-ir-v1.md, docs/ir/fragments.md, docs/ir/why.md, docs/guide/loom_export.md, docs/engine/plugins.md
 -->
 
@@ -25,6 +25,8 @@ HostHooksError: a loom bundle carries no host hook, and these engines have some:
 
 `allow_host_hooks=True` exports anyway. The bundle then lists each dropped hook in the GGUF field `loom.phonemizer.dropped_host_hooks`, and the returned metadata lists them under `dropped_host_hooks`. A bundle of an engine with no hook has no such field and is byte-equal to `export_to_loom([code], out_path)`. `host_hooks(engine)` returns the same list for one engine.
 
+The lexicon of an engine (H4, `Pipeline.lexicon`) is not a hook for the export. The export writes its entries as the `words` table of the language, as a plugin fragment with the scope of the engine. The table ranks after the spec exceptions, before the fragment words of the pipeline, and before the rules. This is the order of the lexicon, so the Lua interpreter and the Python engine give the same output. A key must be lowercase NFC, and `ValueError` stops the export for a key that is not. Two engines of one language must have the same lexicon.
+
 The bundle holds the IR of the registry spec with default compile options. `export_engine` raises `ValueError` for an engine with a caller spec or with a non-default `dialect_profile`, `apply_stress`, `apply_allophony`, `apply_sandhi`, `expand_allophones` or `expose_ambiguous_endings`. `export_to_loom(langs, ..., engines=[...])` applies the same hook guard to several engines. It raises `ValueError` for an engine whose language is not in `langs`.
 
 ## The hooks
@@ -37,7 +39,7 @@ The stage order is in section 3.1 of [o2i-ir-v1.md](o2i-ir-v1.md). The column "U
 | H1 `Pipeline.expand` | Writes out one plain run before the engine prepares it | tugaphone `lattice_core.py` (1) | `respell` for a spelling rewrite; none yet for number or date expansion |
 | H2 `Pipeline.mark` | Adds marks to the whole sentence | tugaphone `lattice_core.py` (1) | none yet |
 | H3 `normalizer=`, declared `normalize` plugins | Rewrites the text of a run before the engine prepares it | euskaphone `lattice_core.py` (1); arbtok entry point `orthography2ipa.normalize` (1) | `respell` for a spelling rewrite; none yet for diacritization |
-| H4 `Pipeline.lexicon` | Gives the IPA of a whole word before the rules run | tugaphone `lattice_core.py` (1); o2i-lexicons entry points `lexicons` and `lexicon_patches` (6 lines) | `words` |
+| H4 `Pipeline.lexicon` | Gives the IPA of a whole word before the rules run | tugaphone `lattice_core.py` (1); o2i-lexicons entry points `lexicons` and `lexicon_patches` (6 lines) | `words` (the export writes it) |
 | H5 `Pipeline.rescore`, declared `rescore` plugins | Re-costs the candidates of a word before the allophone rules | arbtok entry point `orthography2ipa.rescore` (1) | none yet |
 | H7 `Pipeline.sandhi`, declared `sandhi` plugins | Changes the IPA between words | arbtok entry point `orthography2ipa.sandhi` (1) | `sandhi` for rules of the spec kind; none yet for the rest |
 | S5 `Pipeline.syllabifier` | Replaces the written syllable splitter | none | `syllable` |
