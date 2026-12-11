@@ -6,6 +6,7 @@ system for segment distance. Each phone maps to a vector of ``NUM_FEATURES``
 features, boolean where defined and ``None`` where a feature is not defined for
 the phone. The features and their groups are listed in ``docs/guide/distance.md``.
 """
+import functools
 import unicodedata
 from typing import Dict, List, Optional, Union
 
@@ -574,6 +575,19 @@ def _is_vowel_class(phone: str) -> bool:
     return _is_vowel_phone(plain or phone)
 
 
+@functools.lru_cache(maxsize=1 << 16)
+def _profile(phone: str):
+    """What :func:`phonetic_distance` reads from one phone: its class, its
+    feature vector (``None`` for a phone the table cannot resolve) and the
+    count of each flip mark."""
+    try:
+        vec = vectorize_phones(phone)
+    except (ValueError, KeyError, IndexError):
+        vec = None
+    marks = _marks(phone)
+    return _is_vowel_class(phone), vec, tuple(marks.count(m) for m in _FLIP_MARKS)
+
+
 def phonetic_distance(phone_a: str, phone_b: str) -> float:
     """
     Weighted-feature distance between two IPA phones.
@@ -588,8 +602,9 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
     if phone_a == ' ' or phone_b == ' ':
         return 0.0 if phone_a == phone_b else 1.0
 
-    vowel = _is_vowel_class(phone_a)
-    if vowel != _is_vowel_class(phone_b):
+    vowel, vec_a, flips_a = _profile(phone_a)
+    vowel_b, vec_b, flips_b = _profile(phone_b)
+    if vowel != vowel_b:
         return 1.0
 
     if vowel:
@@ -601,10 +616,7 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
         feature_indices = consonant_features
         factor = 2.0
 
-    try:
-        vec_a = vectorize_phones(phone_a)
-        vec_b = vectorize_phones(phone_b)
-    except (ValueError, KeyError, IndexError):
+    if vec_a is None or vec_b is None:
         return 3.0
 
     diff_sum = sum(
@@ -612,9 +624,9 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
         for idx in feature_indices
         if vec_a[idx] != vec_b[idx]
     )
-    marks_a, marks_b = _marks(phone_a), _marks(phone_b)
-    for mark in _FLIP_MARKS:
-        diff_sum += standard_weights[0] * abs(marks_a.count(mark) - marks_b.count(mark))
+    if flips_a != flips_b:
+        for count_a, count_b in zip(flips_a, flips_b):
+            diff_sum += standard_weights[0] * abs(count_a - count_b)
     if not vowel and vec_a[0] != vec_b[0]:
         # A syllabic consonant differs from its plain base by one binary feature.
         diff_sum += standard_weights[0]
