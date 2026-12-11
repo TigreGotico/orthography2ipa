@@ -23,6 +23,14 @@ def test_macro_folded_code_names_its_own_spec(code):
     assert resolves_exactly(code)
 
 
+def test_filipino_names_the_tagalog_spec():
+    """CLDR gives ``tl`` as the legacy code of ``fil``."""
+    assert resolve("fil") == "tl"
+    assert resolves_exactly("fil")
+    assert get("fil", strict=True).code == "tl"
+    assert resolve("tl") == "tl"
+
+
 @pytest.mark.parametrize("code", ["ak", "ar", "bal", "chm", "kok", "ms", "mwr",
                                   "qu", "raj", "sq", "zh"])
 def test_macrolanguage_with_a_spec_names_it(code):
