@@ -1,5 +1,17 @@
 # Changelog
 
+## [9.1.17a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.17a2) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.17a1...9.1.17a2)
+
+## [9.1.17a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.17a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.16a1...9.1.17a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): a yāʾ or wāw with its own vowel is a consonant when the spelling leaves the vowel mark out [\#3253](https://github.com/TigreGotico/orthography2ipa/pull/3253) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.16a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.16a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.15a2...9.1.16a1)
@@ -176,7 +188,6 @@
 
 - fix\(tests\): assert the order of ancestry relations, not the values of linguatag [\#3184](https://github.com/TigreGotico/orthography2ipa/pull/3184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(it\): voiceless s after the first elements linfo-, lipo-, mio-, immuno-, condro- and arginino- [\#3183](https://github.com/TigreGotico/orthography2ipa/pull/3183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ar\): a glide before a vowel is a consonant after its homorganic short vowel [\#3108](https://github.com/TigreGotico/orthography2ipa/pull/3108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a2) (2026-12-07)
 
@@ -333,7 +344,6 @@
 **Merged pull requests:**
 
 - docs\(mr\): record the citation status of 46 rules from the saved sources [\#3113](https://github.com/TigreGotico/orthography2ipa/pull/3113) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(it\): stress of learned suffixes \(-logia, -scopia, -ico, -geno, -fago\) [\#3103](https://github.com/TigreGotico/orthography2ipa/pull/3103) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [8.1.0a5](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a5) (2026-12-06)
 
@@ -362,10 +372,6 @@
 ## [8.1.0a2](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a2) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.1.0a1...8.1.0a2)
-
-**Merged pull requests:**
-
-- docs\(hi\): record the citation status of 138 rules from the saved sources [\#3107](https://github.com/TigreGotico/orthography2ipa/pull/3107) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [8.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/8.1.0a1) (2026-12-05)
 
