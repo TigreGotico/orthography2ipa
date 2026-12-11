@@ -200,7 +200,7 @@ The Baixo-Minho specs `pt-PT-x-porto` and `pt-PT-x-braga` diphthongise both: `co
 
 ### Engine guard: the nasal tilde attaches only to a vowel
 
-The coda ⟨m n⟩ slot carries an oral consonant fallback, [m] or [n], below the tilde in the beam. An engine guard in `PhonetokTokenizer._expand_beam` drops the tilde branch when the phoneme before it is not an oral vowel or a nasal-diphthong glide. The fallback consonant then wins. The guard keeps the output valid IPA in two cases:
+The coda ⟨m n⟩ slot carries an oral consonant fallback, [m] or [n], below the tilde in the beam. An engine guard in the beam expansion of the IR interpreter (`orthography2ipa/ir/interpreter.py`) drops the tilde branch when the phoneme before it is not an oral vowel or a nasal-diphthong glide. The fallback consonant then wins. The guard keeps the output valid IPA in two cases:
 
 1. The ⟨gu⟩ to [ɡ] vowel drop (`algum`, `segundo`) leaves a consonant before the coda slot. The tilde does not attach to the [ɡ].
 2. In ⟨nn⟩ loans (`inn` [ˈĩn], `Finn` [ˈfĩn]), a second nasal slot does not put a second tilde on a vowel that is already nasal.

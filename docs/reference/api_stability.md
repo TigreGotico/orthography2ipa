@@ -131,7 +131,7 @@ These names served plugin discovery by entry point, or a lexicon for the whole p
 | `G2P(rescorer=...)` | `g2p` | `Pipeline(rescore=...)` | None |
 | `G2P(plugins=...)` | `g2p` | The `Pipeline` field of each stage | arbtok (tests) |
 
-`PhonetokTokenizer.ipa_beam` and `PhonetokTokenizer.ipa_best` raise a `DeprecationWarning` when a caller calls them. Use `G2P.candidates` or `G2P.transcribe`, or `PhonetokTokenizer.ipa_lattice`. `ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`.
+`PhonetokTokenizer.ipa_beam` and `PhonetokTokenizer.ipa_best` are removed. Use `G2P.candidates` or `G2P.transcribe`, or `PhonetokTokenizer.ipa_lattice`. `ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`.
 
 At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 
@@ -139,7 +139,7 @@ At the next major release, `segment_distance` and the distance functions built o
 
 ## Surfaces that leave the default output unchanged
 
-The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa`, `ipa_best` or the scoreboard, whether a caller reads them or not.
+The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa` or the scoreboard, whether a caller reads them or not.
 
 ### Unmapped characters
 
