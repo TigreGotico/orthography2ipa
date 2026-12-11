@@ -513,23 +513,6 @@
       "notes": "The ⟨ِي⟩ mater-lectionis digraph reads as long /iː/ only when the yāʾ is QUIESCENT (bears no vowel of its own). A yāʾ after its homorganic short vowel is length solely 'when it closes the syllable'; otherwise it 'retains its consonantal power' and syllabifies as the onset of the next vowel (Wright, A Grammar of the Arabic Language, 3rd ed., I §4; Watson 2002 §2.6.1: onsets are obligatory, so a high vowel before another vowel resolves as V.GV). The grapheme table matches the digraph greedily and so swallows a consonantal glide too. This rule restores it in the context that proves it: a following yāʾ — either the glide's own geminate copy from a shadda (Wright I §14: shadda doubles the semivowels), which is the nisba suffix ـِيّ /-ijj/ and ـِيَّة /-ijja/ (Ryding 2005 §5.4.1), or a consonantal yāʾ onset. Without it حُرِّيَّة reads ħurriːja and مِصْرِيّ reads misˤriːiː."
     },
     {
-      "id": "AR_GLIDE_YA_BEFORE_ITS_VOWEL",
-      "phonemes": [
-        "iː"
-      ],
-      "surface": "ij",
-      "followed_by_phoneme": [
-        "aː",
-        "an",
-        "un",
-        "in"
-      ],
-      "notes": "A ⟨ِي⟩ whose yāʾ has a vowel of its own is the consonant. Two spellings show the vowel with no vowel mark on the yāʾ. (1) A bare alif follows: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/. The writer marked the kasra and left the fatḥa of the yāʾ unwritten, and the alif shows that fatḥa: Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9, \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, and that fatḥa belongs to the yāʾ. (2) A tanwīn follows: ثَانِيًا /θaːnijan/, عَالِيًا /ʕaːlijan/. The tanwīn is the vowel of the yāʾ. A yāʾ with a vowel is not a letter of prolongation. The reading is an inference from the rule of §6; Wright gives no example with the fatḥa left out. Without the rule the word has two vowels with no consonant between them (ˈqiːaːs, θaːˈniːan). A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
-      "source_id": "wright1896_hamza",
-      "locator": "vol. I, §6, p. 9",
-      "citation_status": "inferred"
-    },
-    {
       "id": "AR_GLIDE_YA_BEFORE_VOWELLED_YA",
       "phonemes": [
         "iː"
@@ -574,22 +557,6 @@
       "source_id": "wright1896_hamza",
       "locator": "vol. I, §6, p. 9",
       "citation_status": "cited"
-    },
-    {
-      "id": "AR_GLIDE_WAW_BEFORE_TANWIN",
-      "phonemes": [
-        "uː"
-      ],
-      "surface": "uw",
-      "followed_by_phoneme": [
-        "an",
-        "un",
-        "in"
-      ],
-      "notes": "The wāw counterpart of AR_GLIDE_YA_BEFORE_ITS_VOWEL, case (2): a ⟨ُو⟩ whose wāw carries a tanwīn is the consonant, because the tanwīn is the vowel of the wāw (the inference from Wright I §6, p. 9). A ⟨ُو⟩ before a bare alif is not in the rule: ⟨ُوا⟩ is one entry of the letter table.",
-      "source_id": "wright1896_hamza",
-      "locator": "vol. I, §6, p. 9",
-      "citation_status": "inferred"
     },
     {
       "id": "AR_GLIDE_WAW_CONSONANTAL",

@@ -55,7 +55,8 @@ def test_a_bare_glide_after_the_digraph_is_hiatus(lect):
     ("بِيانات", "bijaːnaːt"),
     ("لِيبِيا", "liːbijaː"),
     ("سُورِيا", "suːrijaː"),
-    ("عَالِيًا", "ʕaːlijan"),   # the tanwīn is the vowel of the yāʾ
+    ("عَالِياً", "ʕaːlijan"),   # the tanwīn on the alif is the vowel of the yāʾ
+    ("عَالِيًا", "ʕaːlijan"),   # the same word with the tanwīn on the yāʾ
     ("مِيِين", "mijiːn"),       # a yāʾ with its own kasra, then the letter of prolongation
 ])
 def test_ya_before_a_bare_alif_is_a_consonant(lect, word, expected):
@@ -67,7 +68,31 @@ def test_ya_before_a_bare_alif_is_a_consonant(lect, word, expected):
     ("قِيَاس", "qiˈjaːs"),     # the same word with the fatḥa written
     ("مِيلاد", "miːˈlaːd"),    # a consonant follows: the yāʾ is the letter of prolongation
     ("ثَانِيًا", "ˈθaːnijan"),
+    ("ثَانِياً", "ˈθaːnijan"),
+    ("قَاضِياً", "ˈqɑːdˤijan"),  # after an emphatic too
     ("فِيها", "ˈfiːhaː"),
 ])
 def test_ya_before_alif_in_ar_with_stress(word, expected):
     assert G2P("ar").transcribe(word) == expected
+
+
+@pytest.mark.parametrize("bare,written", [
+    ("قِياس", "قِيَاس"), ("سِياسة", "سِيَاسة"), ("صِيام", "صِيَام"), ("ضِياء", "ضِيَاء"),
+    ("طِيار", "طِيَار"), ("ظِياء", "ظِيَاء"),
+])
+@pytest.mark.parametrize("lect", ["ar", "arz-EG", "apc-SY", "ary-MA"])
+def test_the_word_reads_the_same_with_the_fatha_written(lect, bare, written):
+    """An emphatic before the ⟨ِي⟩ does not stop the rule."""
+    assert G2P(lect).transcribe(bare) == G2P(lect).transcribe(written)
+
+
+@pytest.mark.parametrize("lect,word,expected", [
+    # /a/ is back next to an emphatic, in a tanwīn too (AR_EMPH_BACK_A_AFTER)
+    ("ar", "شَخْصًا", "ˈʃaxsˤɑn"),
+    ("ar", "شَخْصاً", "ˈʃaxsˤɑn"),
+    # the Gulf affricate before /i/, in a tanwīn too (GULF_G_AFFRICATION)
+    ("afb", "بِوَرَقٍ", "biˈwaradʒin"),
+])
+def test_the_glide_rules_leave_the_vowel_of_a_tanwin_to_the_other_rules(lect, word, expected):
+    """A rule context that names the tanwīn as one phoneme hides its vowel from these rules."""
+    assert G2P(lect).transcribe(word) == expected
