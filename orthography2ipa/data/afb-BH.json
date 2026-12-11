@@ -4,6 +4,9 @@
   "script": "Arabic",
   "graphemes_base": "afb",
   "allophones_base": "afb",
+  "word_exceptions": {
+    "اللي": "illi"
+  },
   "inherits": "afb",
   "ancestors": [
     {
@@ -19,7 +22,7 @@
       "notes": "Persian adstrate: Baḥārna (Shia) community historical ties; /p/ in some older loanwords predating English contact."
     }
   ],
-  "notes": "Bahraini Arabic. Bahrain has a well-known DIALECT SPLIT along communal lines (Holes' long-term work on Eastern Arabia): the sedentary Shia Baḥārna vs the Bedouin-descended Sunni ʕArab. This single spec models the GENERAL Gulf pattern (inherited from afb): *q → [ɡ]; velar affrication /k/→[tʃ], /ɡ/→[dʒ] before high front /i, iː/; interdentals retained. NOTE ON THE SPLIT (not separately modelled here, as one spec = one lect): the Sunni ʕArab variety is Bedouin-type and patterns like mainstream Gulf (*q→[ɡ], affrication). The sedentary Baḥārna (Shia) variety is more conservative — historically it can retain /q/ as [q] in some items, shows a distinct jiim reflex, and carries the older Persian adstrate — so applying the *q→[ɡ] and affrication defaults over-generalises for Baḥārna speech. Persian /p/ in some vocabulary predates English contact. Input contract: fully diacritised (tashkeel) Arabic.",
+  "notes": "Bahraini Arabic. Bahrain has a well-known DIALECT SPLIT along communal lines (Holes' long-term work on Eastern Arabia): the sedentary Shia Baḥārna vs the Bedouin-descended Sunni ʕArab. This single spec models the GENERAL Gulf pattern (inherited from afb): *q → [ɡ]; velar affrication /k/→[tʃ], /ɡ/→[dʒ] before high front /i, iː/; interdentals retained. NOTE ON THE SPLIT (not separately modelled here, as one spec = one lect): the Sunni ʕArab variety is Bedouin-type and patterns like mainstream Gulf (*q→[ɡ], affrication). The sedentary Baḥārna (Shia) variety is more conservative — historically it can retain /q/ as [q] in some items, shows a distinct jiim reflex, and carries the older Persian adstrate — so applying the *q→[ɡ] and affrication defaults over-generalises for Baḥārna speech. Persian /p/ in some vocabulary predates English contact. Input contract: fully diacritised (tashkeel) Arabic. The definite article follows afb: al with no word before it, i after a consonant-final word. No source for the article in Bahraini Arabic is saved; Feghali 2008 §2.7.3 gives //ʔal-// for Kuwait, Bahrain, Qatar, UAE and Oman as a group. RELATIVE PRONOUN: the bare اللي is not the article, and word_exceptions reads it illi, the value of afb (Qafisheh 1970 p. 250, for Abu Dhabi: «The relative pronoun 'illi 'who, that; which; whom' is invariable»). No source for this variety is saved.",
   "quality": "research",
   "script_type": "abjad",
   "sources": [
