@@ -352,6 +352,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
 | ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |

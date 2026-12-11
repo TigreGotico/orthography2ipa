@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Sendinês subdialect of Mirandese, spoken in Vila de Sendim (southern extreme of Terra de Miranda).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 79 spellings of its letter table and takes the other 75 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 80 spellings of its letter table and takes the other 76 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-sendim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -177,6 +177,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
 | ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
