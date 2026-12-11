@@ -81,3 +81,18 @@ def test_phonetic_distance_keeps_its_values(a, b, want):
     from orthography2ipa.feats import phonetic_distance
     assert phonetic_distance(a, b) == pytest.approx(want, abs=1e-12)
     assert phonetic_distance(b, a) == pytest.approx(want, abs=1e-12)
+
+
+@pytest.mark.parametrize("pair", [("pt-PT", "es-ES"), ("en-US", "ru"), ("ar", "ja"), ("sw", "hi")])
+def test_inventory_distance_is_the_all_pairs_minimum(pair):
+    """The class shortcut of inventory_distance skips only pairs that are 1.0."""
+    from orthography2ipa.distance import _extract_phonemes
+    a, b = (_extract_phonemes(orthography2ipa.get(c)) for c in pair)
+
+    def mean_min(src, tgt):
+        return sum(min(segment_distance(s, t) for t in tgt) for s in src) / len(src)
+
+    want = (mean_min(a, b) + mean_min(b, a)) / 2
+    got = inventory_distance(*(orthography2ipa.get(c) for c in pair)).feature_mean
+    assert got == pytest.approx(want, abs=1e-12)
+    assert 0.0 < got < 1.0

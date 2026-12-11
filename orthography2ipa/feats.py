@@ -578,14 +578,24 @@ def _is_vowel_class(phone: str) -> bool:
 @functools.lru_cache(maxsize=1 << 16)
 def _profile(phone: str):
     """What :func:`phonetic_distance` reads from one phone: its class, its
-    feature vector (``None`` for a phone the table cannot resolve) and the
-    count of each flip mark."""
+    feature vector as two bit sets (bit ``i`` of the first is set when feature
+    ``i`` is True, of the second when it is False; ``None`` for a phone the
+    table cannot resolve) and the count of each flip mark."""
     try:
         vec = vectorize_phones(phone)
+        bits = (sum(1 << i for i, v in enumerate(vec) if v is True),
+                sum(1 << i for i, v in enumerate(vec) if v is False))
     except (ValueError, KeyError, IndexError):
-        vec = None
+        bits = None
     marks = _marks(phone)
-    return _is_vowel_class(phone), vec, tuple(marks.count(m) for m in _FLIP_MARKS)
+    return _is_vowel_class(phone), bits, tuple(marks.count(m) for m in _FLIP_MARKS)
+
+
+@functools.lru_cache(maxsize=1 << 16)
+def _mismatch_weight(vowel: bool, differ: int) -> float:
+    """Sum of the weights of the class features whose bit is set in ``differ``."""
+    indices = vowel_features if vowel else consonant_features
+    return sum(feature_weights[idx] for idx in indices if differ >> idx & 1)
 
 
 def phonetic_distance(phone_a: str, phone_b: str) -> float:
@@ -602,32 +612,22 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
     if phone_a == ' ' or phone_b == ' ':
         return 0.0 if phone_a == phone_b else 1.0
 
-    vowel, vec_a, flips_a = _profile(phone_a)
-    vowel_b, vec_b, flips_b = _profile(phone_b)
+    vowel, bits_a, flips_a = _profile(phone_a)
+    vowel_b, bits_b, flips_b = _profile(phone_b)
     if vowel != vowel_b:
         return 1.0
-
-    if vowel:
-        total_weights = total_vowel_weight
-        feature_indices = vowel_features
-        factor = 1.0
-    else:
-        total_weights = total_consonant_weight
-        feature_indices = consonant_features
-        factor = 2.0
-
-    if vec_a is None or vec_b is None:
+    if bits_a is None or bits_b is None:
         return 3.0
 
-    diff_sum = sum(
-        feature_weights[idx]
-        for idx in feature_indices
-        if vec_a[idx] != vec_b[idx]
-    )
+    # A feature differs when its True bit or its False bit differs.
+    differ = (bits_a[0] ^ bits_b[0]) | (bits_a[1] ^ bits_b[1])
+    diff_sum = _mismatch_weight(bool(vowel), differ)
     if flips_a != flips_b:
         for count_a, count_b in zip(flips_a, flips_b):
             diff_sum += standard_weights[0] * abs(count_a - count_b)
-    if not vowel and vec_a[0] != vec_b[0]:
+    if vowel:
+        return diff_sum / total_vowel_weight
+    if differ & 1:
         # A syllabic consonant differs from its plain base by one binary feature.
         diff_sum += standard_weights[0]
-    return (diff_sum / total_weights) * factor
+    return (diff_sum / total_consonant_weight) * 2.0
