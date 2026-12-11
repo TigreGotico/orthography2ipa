@@ -81,9 +81,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3782 | yes |
-| `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0650 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0538 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3780 | yes |
+| `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0638 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0527 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -133,7 +133,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [i] [a] |
-| ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [il] [al] |
+| ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [al] [il] |
 | ⟨التت⟩ | [att] |  |
 | ⟨الثث⟩ | [aθθ] [att] |  |
 | ⟨الدد⟩ | [add] |  |
@@ -385,7 +385,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (1): ⟨سَاكِن⟩ [saːkin].
+Whole-word exceptions (2): ⟨اللي⟩ [illi], ⟨سَاكِن⟩ [saːkin].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -397,8 +397,8 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 |:--|:--|:--|:--|
 | `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
 | `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
-| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
-| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -443,12 +443,12 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 | `GULF_K_AFFRICATION` | /k/ → [tʃ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Mustafawi 2006, Ingham 1994 |
 | `GULF_G_AFFRICATION` | /ɡ/ → [dʒ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Matar 1969 |
 
-The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | [Qafisheh 1970](#src-qafisheh1970) |
+| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال(?![لً-ْٰ]+ه[ً-ْٰ]*(?:م[ً-ْ]*)?$)` | right [i] | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

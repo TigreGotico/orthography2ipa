@@ -9,7 +9,7 @@ see: `docs/languages/afb.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers
 -->
 
 <!-- atlas:summary begin -->
-Kuwaiti Arabic is a Central Semitic language, written in the Arabic script. Its code names Kuwait. The `afb-KW` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
+Kuwaiti Arabic is a Central Semitic language, written in the Arabic script. Its code names Kuwait. The `afb-KW` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Kuwaiti Arabic, the best-documented Gulf variety. Inherits the Gulf features: *q → [ɡ] (with [q] a formal/MSA candidate), velar affrication /k/→[tʃ] and /ɡ/→[dʒ] before high front /i, iː/, interdentals /θ ð ðˤ/ retained.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 2 works, from 2016 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 263 from [Proto-Gulf Arabic](afb.md) `afb`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1975 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 263 from [Proto-Gulf Arabic](afb.md) `afb`.
 
 The [spec file](../../orthography2ipa/data/afb-KW.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -52,10 +52,11 @@ No spec names `afb-KW` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 2 works. 2 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 3 works. 2 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
-2. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
+1. <a id="src-yassin1975"></a>Yassin, M. Aziz F. (1975). *A Linguistic Study of Forms of Address in Kuwaiti Colloquial Arabic*. PhD thesis, University of Leeds. Cited: 31.
+2. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
+3. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -65,8 +66,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `arabic_tts` | `afb-KW` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0912 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb-KW` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0838 | no |
+| `arabic_tts` | `afb-KW` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0860 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb-KW` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0785 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -378,8 +379,8 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 |:--|:--|:--|:--|
 | `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
 | `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
-| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Qafisheh 1970, Feghali 2008 |
-| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | Qafisheh 1970, Feghali 2008 |
+| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Yassin 1975](#src-yassin1975), Feghali 2008 |
+| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Yassin 1975](#src-yassin1975), Feghali 2008 |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -424,12 +425,13 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 | `GULF_K_AFFRICATION` | /k/ → [tʃ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Mustafawi 2006, Ingham 1994 |
 | `GULF_G_AFFRICATION` | /ɡ/ → [dʒ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Matar 1969 |
 
-The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 3 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | Qafisheh 1970 |
+| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال(?![لً-ْٰ]+ه[ً-ْٰ]*(?:م[ً-ْ]*)?$)` | right [i] | - | Qafisheh 1970, Feghali 2008 |
+| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | [Yassin 1975](#src-yassin1975) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

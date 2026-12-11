@@ -61,20 +61,20 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | aeb-TN | gold20_arabic | 20 | 0.1247‡ | - | - | - | - | - | - | [0.0999, 0.1497] | 0.0000 | research | llm-corrected |
 | aeb-TN | primary_sources | 9† | 0.3059‡ | - | - | 0.2549 | 0.2549 | 0.2222 | 0.2222 | n too small | 0.1111 | research | expert-human |
 | af | wikipron | 2076 | 0.1653 | - | - | 0.1394 | 0.1373 | 0.4711 | 0.4783 | [0.1575, 0.1738] | 0.4220 | research | crowd-scraped |
-| afb | arabic_tts | 20 | 0.0650‡ | - | - | - | - | - | - | [0.0417, 0.0914] | 0.2500 | research | llm-corrected |
-| afb | gold20_arabic | 20 | 0.0538‡ | - | - | - | - | - | - | [0.0334, 0.0761] | 0.2500 | research | llm-corrected |
-| afb | wikipron | 614 | 0.3782 | - | - | 0.3336 | 0.3197 | 0.0879 | 0.0928 | [0.3637, 0.3933] | 0.0521 | research | crowd-scraped |
-| afb-AE | arabic_tts | 20 | 0.0765‡ | - | - | - | - | - | - | [0.0567, 0.0969] | 0.1000 | research | llm-corrected |
-| afb-AE | gold20_arabic | 20 | 0.0765‡ | - | - | - | - | - | - | [0.0577, 0.0974] | 0.1000 | research | llm-corrected |
-| afb-BH | arabic_tts | 20 | 0.1147‡ | - | - | - | - | - | - | [0.0852, 0.1442] | 0.0500 | research | llm-corrected |
-| afb-BH | gold20_arabic | 20 | 0.1076‡ | - | - | - | - | - | - | [0.0788, 0.1374] | 0.0500 | research | llm-corrected |
-| afb-KW | arabic_tts | 20 | 0.0912‡ | - | - | - | - | - | - | [0.0677, 0.1139] | 0.1000 | research | llm-corrected |
-| afb-KW | gold20_arabic | 20 | 0.0838‡ | - | - | - | - | - | - | [0.0628, 0.1053] | 0.1000 | research | llm-corrected |
-| afb-QA | arabic_tts | 20 | 0.1158‡ | - | - | - | - | - | - | [0.0883, 0.1476] | 0.1000 | research | llm-corrected |
-| afb-QA | gold20_arabic | 20 | 0.1227‡ | - | - | - | - | - | - | [0.0954, 0.1518] | 0.0500 | research | llm-corrected |
+| afb | arabic_tts | 20 | 0.0638‡ | - | - | - | - | - | - | [0.0404, 0.0909] | 0.3000 | research | llm-corrected |
+| afb | gold20_arabic | 20 | 0.0527‡ | - | - | - | - | - | - | [0.0312, 0.0759] | 0.3000 | research | llm-corrected |
+| afb | wikipron | 614 | 0.3780 | - | - | 0.3331 | 0.3195 | 0.0879 | 0.0928 | [0.3632, 0.3931] | 0.0521 | research | crowd-scraped |
+| afb-AE | arabic_tts | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0515, 0.0877] | 0.1000 | research | llm-corrected |
+| afb-AE | gold20_arabic | 20 | 0.0688‡ | - | - | - | - | - | - | [0.0515, 0.0867] | 0.1000 | research | llm-corrected |
+| afb-BH | arabic_tts | 20 | 0.1122‡ | - | - | - | - | - | - | [0.0782, 0.1453] | 0.1500 | research | llm-corrected |
+| afb-BH | gold20_arabic | 20 | 0.1050‡ | - | - | - | - | - | - | [0.0699, 0.1376] | 0.1500 | research | llm-corrected |
+| afb-KW | arabic_tts | 20 | 0.0860‡ | - | - | - | - | - | - | [0.0640, 0.1083] | 0.1000 | research | llm-corrected |
+| afb-KW | gold20_arabic | 20 | 0.0785‡ | - | - | - | - | - | - | [0.0591, 0.0984] | 0.1000 | research | llm-corrected |
+| afb-QA | arabic_tts | 20 | 0.1140‡ | - | - | - | - | - | - | [0.0849, 0.1486] | 0.0500 | research | llm-corrected |
+| afb-QA | gold20_arabic | 20 | 0.1207‡ | - | - | - | - | - | - | [0.0914, 0.1546] | 0.0000 | research | llm-corrected |
 | afb-SA-x-dawasir | primary_sources | 5† | 0.0800‡ | - | - | 0.0400 | 0.0400 | 0.8000 | 0.8000 | n too small | 0.8000 | stub | expert-human |
-| afb-SA-x-sharqiya | arabic_tts | 20 | 0.1145‡ | - | - | - | - | - | - | [0.0856, 0.1472] | 0.1000 | research | llm-corrected |
-| afb-SA-x-sharqiya | gold20_arabic | 20 | 0.1183‡ | - | - | - | - | - | - | [0.0900, 0.1509] | 0.1000 | research | llm-corrected |
+| afb-SA-x-sharqiya | arabic_tts | 20 | 0.1132‡ | - | - | - | - | - | - | [0.0858, 0.1426] | 0.1000 | research | llm-corrected |
+| afb-SA-x-sharqiya | gold20_arabic | 20 | 0.1170‡ | - | - | - | - | - | - | [0.0892, 0.1470] | 0.1000 | research | llm-corrected |
 | afb-SA-x-sharqiya | primary_sources | 6† | 0.1944‡ | - | - | 0.1389 | 0.1389 | 0.5000 | 0.5000 | n too small | 0.5000 | research | expert-human |
 | aii | wikipron | 4836 | 0.3758 | - | - | 0.3280 | 0.3057 | 0.0463 | 0.0567 | [0.3714, 0.3802] | 0.0209 | research | crowd-scraped |
 | ain | northeuralex | 858 | 0.0200 | - | - | 0.0200 | 0.0200 | 0.8811 | 0.8811 | [0.0160, 0.0243] | 0.8811 | research | lexicon-derived |
