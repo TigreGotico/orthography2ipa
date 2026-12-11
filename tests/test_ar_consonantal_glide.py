@@ -55,6 +55,8 @@ def test_a_bare_glide_after_the_digraph_is_hiatus(lect):
     ("بِيانات", "bijaːnaːt"),
     ("لِيبِيا", "liːbijaː"),
     ("سُورِيا", "suːrijaː"),
+    ("عَالِيًا", "ʕaːlijan"),   # the tanwīn is the vowel of the yāʾ
+    ("مِيِين", "mijiːn"),       # a yāʾ with its own kasra, then the letter of prolongation
 ])
 def test_ya_before_a_bare_alif_is_a_consonant(lect, word, expected):
     assert G2P(lect).transcribe(word).replace("ˈ", "") == expected
@@ -64,6 +66,7 @@ def test_ya_before_a_bare_alif_is_a_consonant(lect, word, expected):
     ("قِياس", "qiˈjaːs"),      # the stress is on the long vowel, not on a hiatus
     ("قِيَاس", "qiˈjaːs"),     # the same word with the fatḥa written
     ("مِيلاد", "miːˈlaːd"),    # a consonant follows: the yāʾ is the letter of prolongation
+    ("ثَانِيًا", "ˈθaːnijan"),
     ("فِيها", "ˈfiːhaː"),
 ])
 def test_ya_before_alif_in_ar_with_stress(word, expected):

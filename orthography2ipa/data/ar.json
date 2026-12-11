@@ -490,6 +490,9 @@
       "preceded_by_phoneme": [
         "iː"
       ],
+      "grapheme": [
+        "ي"
+      ],
       "notes": "The second half of the geminated nisba yāʾ. A shadda doubles the yāʾ (Wright I §14), so the ⟨ِي⟩ digraph is followed by the glide's own copy, which word-finally takes the long-vowel reading from the positional table — giving iːiː. The pair is a geminate consonant, not two long vowels: the first half becomes the consonantal /ij/ (AR_GLIDE_YA_BEFORE_GEMINATE) and this copy becomes /j/, so ـِيّ ends /ijj/, never /ijiː/ — مِصْرِيّ /misˤrijj/, عَلِيّ /ʕalijj/ (Ryding 2005 §5.4.1). Conditioned on the PRECEDING slot's underlying /iː/, which is what the rescorer sees: rules read their neighbours before rescoring, not after."
     },
     {
@@ -510,15 +513,32 @@
       "notes": "The ⟨ِي⟩ mater-lectionis digraph reads as long /iː/ only when the yāʾ is QUIESCENT (bears no vowel of its own). A yāʾ after its homorganic short vowel is length solely 'when it closes the syllable'; otherwise it 'retains its consonantal power' and syllabifies as the onset of the next vowel (Wright, A Grammar of the Arabic Language, 3rd ed., I §4; Watson 2002 §2.6.1: onsets are obligatory, so a high vowel before another vowel resolves as V.GV). The grapheme table matches the digraph greedily and so swallows a consonantal glide too. This rule restores it in the context that proves it: a following yāʾ — either the glide's own geminate copy from a shadda (Wright I §14: shadda doubles the semivowels), which is the nisba suffix ـِيّ /-ijj/ and ـِيَّة /-ijja/ (Ryding 2005 §5.4.1), or a consonantal yāʾ onset. Without it حُرِّيَّة reads ħurriːja and مِصْرِيّ reads misˤriːiː."
     },
     {
-      "id": "AR_GLIDE_YA_BEFORE_ALIF",
+      "id": "AR_GLIDE_YA_BEFORE_ITS_VOWEL",
       "phonemes": [
         "iː"
       ],
       "surface": "ij",
       "followed_by_phoneme": [
-        "aː"
+        "aː",
+        "an",
+        "un",
+        "in"
       ],
-      "notes": "A ⟨ِي⟩ before a bare alif is the consonant: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/. The writer marked the kasra and left the fatḥa of the yāʾ unwritten. The alif shows that fatḥa: Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9, \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, the fatḥa belongs to the yāʾ, and a yāʾ with a vowel is not a letter of prolongation. The reading is an inference from this rule; Wright gives no example with the fatḥa left out. Without the rule the word has two long vowels with no consonant between them (ˈqiːaːs). A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
+      "notes": "A ⟨ِي⟩ whose yāʾ has a vowel of its own is the consonant. Two spellings show the vowel with no vowel mark on the yāʾ. (1) A bare alif follows: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/. The writer marked the kasra and left the fatḥa of the yāʾ unwritten, and the alif shows that fatḥa: Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9, \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, and that fatḥa belongs to the yāʾ. (2) A tanwīn follows: ثَانِيًا /θaːnijan/, عَالِيًا /ʕaːlijan/. The tanwīn is the vowel of the yāʾ. A yāʾ with a vowel is not a letter of prolongation. The reading is an inference from the rule of §6; Wright gives no example with the fatḥa left out. Without the rule the word has two vowels with no consonant between them (ˈqiːaːs, θaːˈniːan). A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
+      "source_id": "wright1896_hamza",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_VOWELLED_YA",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "notes": "A ⟨ِي⟩ before a second ⟨ِي⟩: the second yāʾ is the letter of prolongation of the kasra before it, and that kasra is the vowel of the first yāʾ, so the first yāʾ is a consonant (the inference of AR_GLIDE_YA_BEFORE_ITS_VOWEL from Wright I §6, p. 9). The pair reads /ijiː/. AR_GLIDE_YA_GEMINATE_COPY does not act on the second slot, because that rule is for the bare copy that a shadda makes.",
       "source_id": "wright1896_hamza",
       "locator": "vol. I, §6, p. 9",
       "citation_status": "inferred"
@@ -554,6 +574,22 @@
       "source_id": "wright1896_hamza",
       "locator": "vol. I, §6, p. 9",
       "citation_status": "cited"
+    },
+    {
+      "id": "AR_GLIDE_WAW_BEFORE_TANWIN",
+      "phonemes": [
+        "uː"
+      ],
+      "surface": "uw",
+      "followed_by_phoneme": [
+        "an",
+        "un",
+        "in"
+      ],
+      "notes": "The wāw counterpart of AR_GLIDE_YA_BEFORE_ITS_VOWEL, case (2): a ⟨ُو⟩ whose wāw carries a tanwīn is the consonant, because the tanwīn is the vowel of the wāw (the inference from Wright I §6, p. 9). A ⟨ُو⟩ before a bare alif is not in the rule: ⟨ُوا⟩ is one entry of the letter table.",
+      "source_id": "wright1896_hamza",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
     },
     {
       "id": "AR_GLIDE_WAW_CONSONANTAL",
