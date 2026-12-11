@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.1.16a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.16a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.15a2...9.1.16a1)
+
+**Merged pull requests:**
+
+- fix\(afb\): the Gulf article reads al with no word before it; il stays for Kuwaiti [\#3201](https://github.com/TigreGotico/orthography2ipa/pull/3201) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.1.15a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.15a2) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.15a1...9.1.15a2)
@@ -366,10 +374,6 @@
 ## [8.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/8.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.148.5a1...8.0.0a1)
-
-**Breaking changes:**
-
-- refactor!: remove the deprecated names and arguments [\#3102](https://github.com/TigreGotico/orthography2ipa/pull/3102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [7.148.5a1](https://github.com/TigreGotico/orthography2ipa/tree/7.148.5a1) (2026-12-05)
 
