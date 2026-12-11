@@ -122,16 +122,15 @@ except KeyError as e:
 
 An unregistered regional tag such as `en-NZ` reaches the nearest registered variety. Pass `strict=True` to `get()` to refuse that guess and get the `KeyError`. [registry.md](../reference/registry.md) gives the resolution order, the curated defaults and the alias table.
 
-## Ranking ambiguous spellings with beam search
+## Ranking ambiguous spellings
 
-`transcribe()` uses greedy search, so it takes the best candidate at each grapheme. For the full ranked list, use `PhonetokTokenizer`, which runs a [beam search](https://en.wikipedia.org/wiki/Beam_search) over the candidates. The list helps you debug a bad transcription or rescore the output downstream.
+`transcribe()` uses greedy search, so it takes the best candidate at each grapheme. For the full ranked list, use `G2P.candidates`, which runs a [beam search](https://en.wikipedia.org/wiki/Beam_search) over the candidates. The list helps you debug a bad transcription or rescore the output downstream.
 
 ```python
-from orthography2ipa import get
-from orthography2ipa.phonetok import PhonetokTokenizer
-tok = PhonetokTokenizer(get("en-GB"))
-tok.ipa_best("through")   # 'θɹɔː'
-for path in tok.ipa_beam("through", beam_width=8):
+from orthography2ipa import G2P
+g2p = G2P("en-GB")
+g2p.candidates("through")[0].ipa   # 'θɹɔː'
+for path in g2p.candidates("through", beam_width=8):
     print(path.ipa, path.score)
 # θɹɔː 0.0
 # ðɹɔː 1.0

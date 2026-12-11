@@ -30,6 +30,7 @@ from orthography2ipa.allophony import compile_allophone_rescorer
 from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
 from orthography2ipa.rescorer import LatticeRescorer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
+from tests.tok_best import best_ipa
 
 
 def _spec(graphemes, rules=(), *, code="xx-surf2"):
@@ -43,7 +44,7 @@ def _tok_best(spec, word, extra_rescorers=()):
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
     chain = list(extra_rescorers) + ([resc] if resc else [])
-    return tok.ipa_best(word, rescorer=chain)
+    return best_ipa(tok, word, rescorer=chain)
 
 
 class _PromoteIPA(LatticeRescorer):

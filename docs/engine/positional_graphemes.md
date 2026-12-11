@@ -229,19 +229,20 @@ The proxy is only as good as the syllable boundary. A syllabifier that maximises
 
 A spec can declare `stress.secondary_stress`. A syllable that heads a secondary foot then takes `nucleus_secondary` and no unstressed position. It takes neither `nucleus_unstressed` nor its aperture pair, because such a syllable is not weak (Liberman & Prince 1977, Hayes 1995 ch. 3). If the spec declares nothing for `nucleus_secondary`, the grapheme falls through to its default mapping, which is the full vowel. The reduction entries then reach only the syllables with no stress. A spec without the declaration does not change.
 
-## The engine and the standalone beam
+## The engine and the standalone lattice
 
-The standalone tokenizer beam (`PhonetokTokenizer.ipa_beam` and `ipa_best`) reads the same positional entries as the engine. The beam calls `orthography2ipa.positional.resolve_branches`, and the compiler lowers the same entries into the IR that the engine runs.
+The standalone tokenizer lattice (`PhonetokTokenizer.ipa_lattice`) reads the same positional entries as the engine. The lattice calls `orthography2ipa.positional.resolve_branches`, and the compiler lowers the same entries into the IR that the engine runs.
 
 ```python
 from orthography2ipa import get
 from orthography2ipa.phonetok import PhonetokTokenizer
 
-G2P("es-ES").transcribe_word("cena")             # 'ˈθena'
-PhonetokTokenizer(get("es-ES")).ipa_best("cena")  # 'θena'
+G2P("es-ES").transcribe_word("cena")                       # 'ˈθena'
+slots = PhonetokTokenizer(get("es-ES")).ipa_lattice("cena")
+"".join(s.top.ipa for s in slots)                          # 'θena'
 ```
 
-The beam has no stress context and no syllabification. So the stress positions and the aperture positions fire on the engine path only, and the beam adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference. The engine gives `flœʁ` from the closed syllable, and `ipa_best` gives `fløʁ` from the default entry. Every other position resolves the same on both paths.
+The lattice has no stress context and no syllabification. So the stress positions and the aperture positions fire on the engine path only, and the lattice adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference. The engine gives `flœʁ` from the closed syllable, and the top of the lattice gives `fløʁ` from the default entry. Every other position resolves the same on both paths.
 
 ## Reading positions from Python
 

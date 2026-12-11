@@ -69,18 +69,17 @@ PhonetokTokenizer.tokenize()
 List[Token]   (each with .grapheme and the .ipa candidates)
   │
   ▼
-PhonetokTokenizer.ipa_beam()
+PhonetokTokenizer.ipa_lattice()
   ├── resolve the candidates of each slot (positional overrides, weights)
-  ├── rescore (optional): re-cost each slot given its neighbours
-  └── beam search over the slot candidates
+  └── rescore (optional): re-cost each slot given its neighbours
   │
   ▼
-List[IPAPath]   (sorted by score, best first)
+List[SegmentSlot]   (candidates sorted by cost, best first)
 ```
 
 The pronunciation lattice and the rescorer seam both rest on the `GraphemeContext` view of each grapheme. The view holds the neighbours of the grapheme and its class predicates from `vowels.py`. A phonemizer built on the engine reads the same view, so it needs no index arithmetic or vowel sets of its own.
 
-`ipa_lattice(text)` returns the ranked lattice, and `ipa_best(text)` returns its best path. [lattice.md](lattice.md) describes the lattice, and [Rescoring the lattice](lattice.md#rescoring-the-lattice) describes the rescore stage. [Refine or fork?](lattice.md#refine-the-lattice-or-fork-the-tokenizer) says when a downstream rule cascade belongs in it.
+`ipa_lattice(text)` returns the ranked lattice, and `G2P.candidates(word)` returns its best whole-word paths. [lattice.md](lattice.md) describes the lattice, and [Rescoring the lattice](lattice.md#rescoring-the-lattice) describes the rescore stage. [Refine or fork?](lattice.md#refine-the-lattice-or-fork-the-tokenizer) says when a downstream rule cascade belongs in it.
 
 ### Allophony
 

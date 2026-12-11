@@ -29,6 +29,7 @@ from orthography2ipa.vowels import (
     is_nucleus_only,
     is_orthographic_vowel,
 )
+from tests.tok_best import best_ipa
 
 
 def _positions(lang: str, word: str, grapheme: str):
@@ -248,12 +249,12 @@ def test_vowel_graphemes_override_silences_tone_letter_after_w():
     tok_with = PhonetokTokenizer(_hmong_rpa_like_spec(("w",)))
 
     # "tswv": ⟨t⟩⟨s⟩⟨w⟩⟨v⟩ — the final ⟨v⟩ is the tone letter.
-    assert tok_without.ipa_best("tswv").endswith("s")
-    assert not tok_with.ipa_best("tswv").endswith("s")
+    assert best_ipa(tok_without, "tswv").endswith("s")
+    assert not best_ipa(tok_with, "tswv").endswith("s")
 
     # "kws": ⟨k⟩⟨w⟩⟨s⟩ — the other tone letter, same phenomenon.
-    assert tok_without.ipa_best("kws").endswith("s")
-    assert not tok_with.ipa_best("kws").endswith("s")
+    assert best_ipa(tok_without, "kws").endswith("s")
+    assert not best_ipa(tok_with, "kws").endswith("s")
 
 
 def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
@@ -268,7 +269,7 @@ def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
     The allophone-rescorer pass (``MWW_MID_UNSPELLED_*``, which strips the
     default mid tone ˧ baked onto the nucleus once a real tone letter
     supplies the actual tone) only runs through the compiled rescorer, not
-    on a bare :meth:`PhonetokTokenizer.ipa_best` call — see
+    on a bare lattice-top read — see
     ``test_allophone_rules.py``'s ``_apply`` helper for the same pattern —
     so it must be passed explicitly here, exactly as every other allophone-
     rule test in this repo does."""
@@ -279,8 +280,8 @@ def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
     tok_with = PhonetokTokenizer(spec)
     tok_without = PhonetokTokenizer(dataclasses.replace(spec, vowel_graphemes=()))
 
-    tswv_with = tok_with.ipa_best("tswv", rescorer=allo)
-    tswv_without = tok_without.ipa_best("tswv", rescorer=allo)
+    tswv_with = best_ipa(tok_with, "tswv", rescorer=allo)
+    tswv_without = best_ipa(tok_without, "tswv", rescorer=allo)
     assert not tswv_with.endswith("v")
     assert tswv_without.endswith("v")
     # ⟨v⟩ is not silent after a vowel: it spells the mid-rising tone ˧˦,
@@ -289,8 +290,8 @@ def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
     assert tswv_with == "t͡ʂɨ˧˦"
     assert tswv_without == "t͡ʂɨ˧v"
 
-    kws_with = tok_with.ipa_best("kws", rescorer=allo)
-    kws_without = tok_without.ipa_best("kws", rescorer=allo)
+    kws_with = best_ipa(tok_with, "kws", rescorer=allo)
+    kws_without = best_ipa(tok_without, "kws", rescorer=allo)
     assert not kws_with.endswith("ʂ")
     assert kws_without.endswith("ʂ")
     # ⟨s⟩ after a vowel spells the low tone ˩, likewise replacing ˧.
@@ -331,5 +332,5 @@ def test_mww_nucleus_by_tone_letter_matrix_has_exactly_one_tone_each():
         for letter, tone in tone_of_letter.items():
             word = "ts" + nucleus_grapheme + letter
             expected = "t͡ʂ" + bare + tone
-            out = tok.ipa_best(word, rescorer=allo)
+            out = best_ipa(tok, word, rescorer=allo)
             assert out == expected, f"{word} -> {out!r}, want {expected!r}"

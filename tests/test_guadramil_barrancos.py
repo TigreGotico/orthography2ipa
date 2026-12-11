@@ -15,6 +15,7 @@ import orthography2ipa
 from orthography2ipa.types import AncestorRole
 from orthography2ipa.types import GraphemePosition
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -289,7 +290,7 @@ class TestBarrancosTokenizer:
 
     def test_rr_produces_trill(self, barrancos_tok):
         """rr → r (not ʁ as in standard pt-PT)."""
-        result = barrancos_tok.ipa_best("rra")
+        result = best_ipa(barrancos_tok, "rra")
         assert "r" in result
         assert "ʁ" not in result
 
