@@ -113,3 +113,40 @@ def test_the_other_lects_take_the_stress_block(code):
     assert ipa("caiu", code) == "kɐˈiw"
     assert ipa("Dius", code) == "ˈdiws̺"
     assert ipa("guira", code) == "ˈɡujɾɐ"
+
+
+@pytest.mark.parametrize("word, want", [
+    # Convenção, PDF p. 18: "os ditongos crescentes ua (qual, quarto, guapa)";
+    # the u of ⟨qu gu⟩ is part of the consonant letter group
+    ("qual", "ˈkwaɫ"), ("guapa", "ˈɡwapɐ"), ("auga", "ˈawɣɐ"),
+    # rule 2.3.1 marks a word with the stress before two final vowels, so a
+    # final ⟨ua⟩ with no accent mark has the stress on the u
+    ("atua", "ɐˈtuɐ"), ("situa", "s̺iˈtuɐ"),
+    # with the accent mark, the ⟨ua⟩ after the stress is one syllable
+    ("státua", "ˈs̺tatwɐ"), ("mútua", "ˈmutwɐ"), ("tábua", "ˈtaβwɐ"),
+    ("cuntínua", "kũˈtinwɐ"),
+])
+def test_final_ua(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word, want", [
+    # a rising letter pair before a falling diphthong of the Convenção list
+    # (PDF pp. 18-19: ai, ei, ou) is one syllable; the stress is on its vowel
+    ("criou", "ˈkɾjow"), ("criei", "ˈkɾjej"), ("criai", "ˈkɾjaj"),
+    ("atuou", "ɐˈtwow"), ("atuei", "ɐˈtwej"), ("cuntinuou", "kũtiˈnwow"),
+    ("nueira", "ˈnwejɾɐ"), ("biaige", "ˈbjajʒɨ"), ("aguaitar", "ɐɣwajˈtaɾ"),
+    # ⟨qu gu⟩ and a falling diphthong before the pair are not part of it
+    ("aqueilha", "ɐˈkejʎɐ"), ("quaije", "ˈkwajʒɨ"), ("proueito", "pɾoˈwejtu"),
+    ("cacaueiro", "kɐkaˈwejɾu"),
+])
+def test_rising_pair_before_a_falling_diphthong(word, want):
+    assert ipa(word) == want
+
+
+def test_the_full_vowel_is_the_second_reading_of_a_triphthong_spelling():
+    spec = G2P("mwl").spec
+    assert spec.graphemes["uei"] == ["wej", "uej"]
+    assert spec.graphemes["iei"] == ["jej", "iej"]
+    assert spec.graphemes["iai"] == ["jaj", "iaj"]
+    assert spec.graphemes["uai"] == ["waj", "uaj"]
