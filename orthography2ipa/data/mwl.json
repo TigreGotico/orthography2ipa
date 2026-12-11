@@ -627,40 +627,21 @@
       "notes": "Nasalisation of the rising diphthong ⟨ua⟩ before a tautosyllabic coda nasal: Luanda → [ˈlwɐ̃dɐ]. The Convenção Ortográfica (1999), letter A (PDF p. 13): \"Tal como as outras vogais, representa uma vogal nasal se é seguida de m ou n homossilábico\"; its alphabet table (PDF p. 9) gives [ɐ̃] for antes and mandil. The Convenção (PDF p. 18) names the rising diphthongs: \"há também os ditongos crescentes ua (qual, quarto, guapa) e ia\"."
     },
     {
-      "id": "MWL_NASAL_HIATUS_IA",
+      "id": "MWL_NASAL_A_OF_IA_UA",
       "phonemes": [
-        "iɐ"
+        "ɐ"
       ],
-      "surface": "iɐ̃",
-      "followed_by": "coda_nasal",
-      "notes": "Nasalisation of a stressed ⟨i⟩ plus final ⟨a⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], crian → [ˈkɾiɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
-    },
-    {
-      "id": "MWL_NASAL_GLIDE_JA_REDUCED",
-      "phonemes": [
-        "jɐ"
+      "surface": "ɐ̃",
+      "grapheme": [
+        "ia",
+        "ua"
       ],
-      "surface": "jɐ̃",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the unstressed ⟨ia⟩ before the nasal of the same syllable: cámbian → [ˈkɐ̃bjɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
-    },
-    {
-      "id": "MWL_NASAL_HIATUS_UA",
-      "phonemes": [
-        "uɐ"
+      "followed_by_phoneme": [
+        "n",
+        "m"
       ],
-      "surface": "uɐ̃",
-      "followed_by": "coda_nasal",
-      "notes": "Nasalisation of a stressed ⟨u⟩ plus final ⟨a⟩ before the nasal of the same syllable, as in a third person plural: atuan → [ɐˈtuɐ̃], situan → [s̺iˈtuɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
-    },
-    {
-      "id": "MWL_NASAL_GLIDE_WA_REDUCED",
-      "phonemes": [
-        "wɐ"
-      ],
-      "surface": "wɐ̃",
-      "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the unstressed ⟨ua⟩ before the nasal of the same syllable: aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
+      "notes": "Nasalisation of the [ɐ] of ⟨ia⟩ and ⟨ua⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], cámbian → [ˈkɐ̃bjɐ̃], atuan → [ɐˈtuɐ̃], aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The letter table gives ⟨ia⟩ and ⟨ua⟩ a value of two sounds, and MWL_NASAL_A_REDUCED acts only on a letter whose whole value is [ɐ]; the phoneme context lets this rule act on the second sound."
     },
     {
       "id": "MWL_NASAL_DIPHTHONG_JE",
