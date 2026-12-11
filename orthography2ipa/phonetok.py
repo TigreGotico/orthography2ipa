@@ -1,11 +1,11 @@
-"""phonetok — language-agnostic grapheme tokenizer with IPA beam expansion.
+"""phonetok — language-agnostic grapheme tokenizer with an IPA lattice.
 
 The tokenizer splits text into grapheme tokens by longest match against a
-language's grapheme table, then expands them into IPA paths by beam search. It
+language's grapheme table, then resolves them into ranked IPA lattice slots. It
 knows no language: all knowledge comes from the ``LanguageSpec``. Whitespace,
 punctuation, digits and unknown characters each get their own token kind.
 Because one grapheme can map to several IPA values, a word's transcription is a
-product of choices, and the beam bounds the enumeration, optionally with
+product of choices, which the lattice lists per slot, optionally with
 allophone expansion. See ``docs/engine/tokenizer.md``.
 """
 from __future__ import annotations
@@ -14,7 +14,6 @@ import itertools
 import math
 import re
 import unicodedata
-import warnings
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple
@@ -34,7 +33,7 @@ from orthography2ipa.vowels import (
 )
 from orthography2ipa.positional import resolve_branches
 
-# ── Positional-nasalisation guard (see PhonetokTokenizer._expand_beam) ──
+# ── Positional-nasalisation guard (see constrain_nasal_carriers) ──
 # The combining tilde a coda ⟨m/n⟩ slot emits to nasalise the preceding
 # vowel. It is a valid segment only when it lands on an ORAL vowel or a
 # glide; landing on a consonant or an already-nasalised nucleus yields
@@ -83,30 +82,6 @@ def _carrier_tail(seg: str) -> str:
     return seg[j - 1] if j > 0 else ""
 
 
-def _splice_nasal_tilde(segs: List[str]) -> List[str]:
-    """Insert the nasal tilde into its carrier segment in IPA normal form.
-
-    Nasalisation marks the vowel, and length follows it: canonical IPA and every gold
-    write a long nasal vowel as ``ũː``, never ``uː̃``. Appending the tilde as its own
-    trailing segment, as the beam's segment-per-slot bookkeeping does, gives the wrong
-    order whenever the carrier is long or otherwise marked. This splices the tilde into
-    the last non-empty segment after its base vowel or glide (:func:`_carrier_split_index`)
-    and appends an empty placeholder for the tilde's own slot, so ``segments`` keeps one
-    entry per grapheme token.
-    """
-    new_segs = list(segs)
-    for i in range(len(new_segs) - 1, -1, -1):
-        seg = new_segs[i]
-        if not seg:
-            continue
-        j = _carrier_split_index(seg)
-        new_segs[i] = seg[:j] + _NASAL_TILDE + seg[j:]
-        new_segs.append("")
-        return new_segs
-    # No prior non-empty segment to attach to (defensive path; the guard
-    # in _expand_beam means this is not reachable via a validated carrier).
-    new_segs.append(_NASAL_TILDE)
-    return new_segs
 from orthography2ipa.rescorer import (
     RescorerArg, apply_rescorers, normalize_rescorers,
 )
@@ -525,11 +500,8 @@ class SegmentSlot:
     A slot is one GRAPHEME token of the input with the ranked IPA options that it may
     realise in its context. :meth:`PhonetokTokenizer.ipa_lattice` returns the slots in
     surface order, and concatenating each slot's top (lowest-cost) candidate gives
-    :meth:`PhonetokTokenizer.ipa_best` with default arguments (a non-empty
-    ``word_separator`` or ``include_special=True`` is not reflected, because the lattice
-    has no slot for whitespace). Whole-word path strings are :class:`IPAPath` from
-    :meth:`PhonetokTokenizer.ipa_beam`. A rescorer adjusts each ``cost`` before a path
-    is chosen, and the confidence signal reads the top-1 to top-2 ``cost`` margin of a
+    the default transcription of the word (whitespace has no slot in the lattice).
+    A rescorer adjusts each ``cost`` before a path is chosen, and the confidence signal reads the top-1 to top-2 ``cost`` margin of a
     slot. Both leave the slot unchanged.
     """
 
@@ -1073,9 +1045,8 @@ def constrain_nasal_carriers(
     """Push the nasal-carrier requirement back onto the preceding slot.
 
     A slot whose only reading is the bare combining tilde (a coda ⟨ں⟩ or ⟨m n⟩ slot) needs
-    a preceding oral vowel or glide. The guard in :meth:`PhonetokTokenizer._expand_beam`
-    checks that only once the previous slot is chosen, so a narrow beam can commit to a
-    non-carrier reading and get stuck. Urdu ⟨ؤ⟩ is /ʔ/ at cost 0 and /o/ at cost 1, so
+    a preceding oral vowel or glide. A search that checks the carrier only once the
+    previous slot is chosen can commit to a non-carrier reading and get stuck. Urdu ⟨ؤ⟩ is /ʔ/ at cost 0 and /o/ at cost 1, so
     greedy search takes /ʔ/, while width 8 returns *aːnsəõ*. This applies the constraint
     before pruning, so the result does not depend on width. Each predecessor slot loses the
     readings that cannot carry the tilde, provided it keeps one that can. An empty reading is
@@ -1104,53 +1075,12 @@ def constrain_nasal_carriers(
     return slot_branches
 
 
-def _path_similarity(a: IPAPath, b: IPAPath) -> float:
-    """Fraction of aligned segments two equal-length paths share (0..1).
-
-    Paths through one word's lattice always share a segment count, so a
-    positional (Hamming-style) overlap is well defined; for the rare
-    differing-length case the shorter length is used as the denominator.
-    """
-    n = min(len(a.segments), len(b.segments))
-    if n == 0:
-        return 0.0
-    same = sum(1 for x, y in zip(a.segments, b.segments) if x == y)
-    return same / n
-
-
-def _rerank_diverse(paths: List[IPAPath], diversity: float) -> List[IPAPath]:
-    """Maximal-Marginal-Relevance re-ranking that demotes near-duplicates.
-
-    The lowest-cost path is kept first; each subsequent pick minimises
-    ``score + diversity × (max similarity to an already-selected path)``,
-    so paths that differ from the top only in a single grapheme are pushed
-    down in favour of genuinely different pronunciations. Ties fall back to
-    the incoming ``(score, ipa)`` order (``paths`` is pre-sorted).
-    """
-    remaining = list(paths)
-    selected: List[IPAPath] = []
-    while remaining:
-        if not selected:
-            selected.append(remaining.pop(0))
-            continue
-        best_i = 0
-        best_key: Optional[Tuple[float, str]] = None
-        for i, p in enumerate(remaining):
-            sim = max(_path_similarity(p, s) for s in selected)
-            key = (p.score + diversity * sim, p.ipa)
-            if best_key is None or key < best_key:
-                best_key = key
-                best_i = i
-        selected.append(remaining.pop(best_i))
-    return selected
-
-
 # ═══════════════════════════════════════════════════════════════════════════
 # Main tokenizer
 # ═══════════════════════════════════════════════════════════════════════════
 
 class PhonetokTokenizer:
-    """Language-agnostic grapheme tokenizer with IPA beam expansion.
+    """Language-agnostic grapheme tokenizer with an IPA lattice.
 
     Parameters
     ----------
@@ -2045,7 +1975,7 @@ class PhonetokTokenizer:
         Each slot's candidates are the complete ``resolve_branches`` output
         — no per-slot truncation — so a rescorer sees every option. The
         standalone tokenizer supplies no stress context, so the
-        stress-conditioned positions are omitted (matching :meth:`ipa_beam`).
+        stress-conditioned positions are omitted.
         """
         slots: List[SegmentSlot] = []
         g_idx = 0
@@ -2065,159 +1995,6 @@ class PhonetokTokenizer:
             ))
         return slots
 
-    # ─── IPA beam search ────────────────────────────────────────────────
-
-    def ipa_beam(self, text: str, **kwargs) -> List[IPAPath]:
-        """Deprecated. Use ``G2P.candidates``, ``G2P.transcribe`` or :meth:`ipa_lattice`.
-
-        Takes the keyword arguments of :meth:`_ipa_beam`.
-        """
-        warnings.warn(
-            "ipa_beam is deprecated; use G2P.candidates or G2P.transcribe, or ipa_lattice",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self._ipa_beam(text, **kwargs)
-
-    def _ipa_beam(
-            self,
-            text: str,
-            *,
-            beam_width: int = 8,
-            expand_allophones: bool = False,
-            word_separator: str = " ",
-            include_special: bool = False,
-            length_norm: bool = False,
-            diversity: float = 0.0,
-            rescorer: RescorerArg = None,
-    ) -> List[IPAPath]:
-        """Expand the IPA transcription paths of *text* by beam search.
-
-        Each GRAPHEME token branches on every IPA value of the grapheme table, and on
-        every allophone when *expand_allophones* is set. The search keeps the top
-        *beam_width* partial paths (``-1`` keeps all). The parameters are documented
-        in ``docs/engine/tokenizer.md``. ``length_norm`` and ``diversity`` change only
-        the returned scores and their order, never the beam pruning. A rescorer that
-        returns no candidates for a slot deletes it. ``context.is_stressed`` is
-        ``None`` on this path.
-
-        Returns the paths sorted by score, best first.
-        """
-        tokens = self.tokenize(text)
-        if beam_width < 0:
-            beam_width = 2 ** 31
-
-        # Word-local contexts resolve positional overrides, vowel-class
-        # positions included, exactly as the full engine does.
-        seq = TokenSequence(tokens, self.spec.vowel_graphemes)
-        contexts = seq.graphemes
-
-        # Each beam entry: (segments_so_far, cumulative_score)
-        beam: List[Tuple[List[str], float]] = [([], 0.0)]
-
-        allophone_map = self.spec.allophones if expand_allophones else None
-
-        # With rescorers, every slot is resolved in full and re-costed before
-        # the beam runs; an empty slot marks a rescorer deletion.
-        rescorers = normalize_rescorers(rescorer)
-        if rescorers:
-            slots = self._grapheme_slots(
-                tokens, contexts, allophone_map=allophone_map)
-            slot_branches = [
-                [(c.ipa, c.cost) for c in slot.candidates]
-                for slot in apply_rescorers(slots, contexts, rescorers)
-            ]
-        else:
-            slot_branches = [
-                resolve_branches(
-                    self.spec, ctx,
-                    weights_for=self.weights_for,
-                    allophone_map=allophone_map)
-                for ctx in contexts
-            ]
-        constrain_nasal_carriers(slot_branches)
-
-        g_idx = 0
-        spelled: List[str] = []
-        for token in tokens:
-            if token.kind == TokenKind.GRAPHEME:
-                # Stress-conditioned positions are engine-only and omitted here.
-                branches = slot_branches[g_idx]
-                g_idx += 1
-                if not branches:
-                    # A rescorer deleted the slot, or the grapheme is silent
-                    # (a preposed vowel folded into the next consonant).
-                    continue
-                spelled.append(token.grapheme)
-                beam = self._expand_beam(beam, branches, beam_width)
-
-            elif include_special:
-                if token.kind == TokenKind.WHITESPACE:
-                    spelled.append(token.grapheme)
-                    beam = self._expand_beam(
-                        beam, [(word_separator, 0.0)], beam_width,
-                    )
-                elif token.kind in (
-                        TokenKind.PUNCTUATION, TokenKind.DIGIT, TokenKind.UNKNOWN,
-                ):
-                    spelled.append(token.grapheme)
-                    beam = self._expand_beam(
-                        beam, [(token.grapheme, 0.0)], beam_width,
-                    )
-
-        # The raw cumulative cost is the ranking key; length_norm and
-        # diversity are opt-in refinements applied afterwards.
-        graphemes = tuple(spelled)
-        paths = [
-            IPAPath(segments=tuple(segs), score=sc, graphemes=graphemes)
-            for segs, sc in beam
-        ]
-        paths.sort(key=lambda p: (p.score, p.ipa))
-
-        if length_norm:
-            paths = [
-                IPAPath(segments=p.segments,
-                        score=(p.score / len(p.segments)) if p.segments
-                        else p.score,
-                        graphemes=p.graphemes)
-                for p in paths
-            ]
-            paths.sort(key=lambda p: (p.score, p.ipa))
-
-        if diversity > 0.0:
-            paths = _rerank_diverse(paths, diversity)
-
-        return paths
-
-    def ipa_best(
-            self,
-            text: str,
-            *,
-            expand_allophones: bool = False,
-            word_separator: str = " ",
-            include_special: bool = False,
-            rescorer: RescorerArg = None,
-    ) -> str:
-        """Return the single best (most canonical) IPA transcription.
-
-        Equivalent to ``ipa_beam(..., beam_width=1)[0].ipa``. Accepts the
-        same optional *rescorer* as :meth:`ipa_beam`. Deprecated.
-        """
-        warnings.warn(
-            "ipa_best is deprecated; use G2P.candidates or G2P.transcribe, or ipa_lattice",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        paths = self._ipa_beam(
-            text,
-            beam_width=1,
-            expand_allophones=expand_allophones,
-            word_separator=word_separator,
-            include_special=include_special,
-            rescorer=rescorer,
-        )
-        return paths[0].ipa if paths else ""
-
     # ─── Structured lattice ─────────────────────────────────────────────
 
     def ipa_lattice(
@@ -2230,11 +2007,11 @@ class PhonetokTokenizer:
     ) -> List[SegmentSlot]:
         """Return the structured pronunciation lattice for *text*.
 
-        Unlike :meth:`ipa_beam`, this returns one :class:`SegmentSlot` per GRAPHEME
+        The lattice holds one :class:`SegmentSlot` per GRAPHEME
         token in surface order, with the ranked :class:`Candidate` list of that
         position. Whitespace, punctuation and digits give no slot. The candidates come
         from the shared branch resolver, so concatenating each slot's
-        :attr:`~SegmentSlot.top` gives :meth:`ipa_best` with default arguments.
+        :attr:`~SegmentSlot.top` gives the default transcription.
 
         *beam_width* is the number of candidates kept per slot (``-1`` keeps all), and
         the top candidate always stays. A rescorer runs before the truncation, and a
@@ -2344,59 +2121,6 @@ class PhonetokTokenizer:
                 if tok is not None:
                     parts.append(tok)
         return "".join(parts)
-
-    # ─── Internal helpers ───────────────────────────────────────────────
-
-    @staticmethod
-    def _expand_beam(
-            beam: List[Tuple[List[str], float]],
-            branches: List[Tuple[str, float]],
-            beam_width: int,
-    ) -> List[Tuple[List[str], float]]:
-        """Expand every beam entry with every branch, then prune.
-
-        Positional-nasalisation guard: a lone combining tilde branch
-        (U+0303 from a coda ⟨m/n⟩ nasalised-vowel slot) is valid only after an
-        oral vowel or glide. After a consonant (a ⟨gu⟩→[ɡ] vowel-drop artefact:
-        *algum* → [ɡ̃]) it would be invalid IPA, so the branch is dropped and
-        the slot's oral fallback wins. After a segment already ending in the
-        tilde (Portuguese *cãimbra* [ˈkɐ̃j̃bɾɐ]) the branch is kept as an empty
-        segment, so no second tilde stacks.
-
-        A valid tilde branch is spliced into the carrier segment right after
-        the base vowel by :func:`_splice_nasal_tilde`, giving ``ũː`` and not
-        ``uː̃``.
-        """
-        new_beam: List[Tuple[List[str], float]] = []
-        for segs, sc in beam:
-            for ipa, cost in branches:
-                if ipa == _NASAL_TILDE:
-                    tail = ""
-                    for seg in reversed(segs):
-                        if seg:
-                            tail = _carrier_tail(seg)
-                            break
-                    if tail == _NASAL_TILDE:
-                        new_beam.append((segs + [""], sc + cost))
-                        continue
-                    if tail not in _NASAL_CARRIERS:
-                        continue
-                    new_beam.append((_splice_nasal_tilde(segs), sc + cost))
-                    continue
-                new_beam.append((segs + [ipa], sc + cost))
-        if not new_beam:
-            # Every branch was a guarded tilde with no valid carrier: keep
-            # them rather than drop the slot (the coda ⟨m/n⟩ slots carry an
-            # oral fallback, so this is not reached in practice).
-            for segs, sc in beam:
-                for ipa, cost in branches:
-                    if ipa == _NASAL_TILDE:
-                        new_beam.append((_splice_nasal_tilde(segs), sc + cost))
-                    else:
-                        new_beam.append((segs + [ipa], sc + cost))
-        # Sort by score, keep top beam_width
-        new_beam.sort(key=lambda x: x[1])
-        return new_beam[:beam_width]
 
     # ─── repr ───────────────────────────────────────────────────────────
 

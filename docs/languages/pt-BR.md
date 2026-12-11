@@ -91,7 +91,7 @@ Moraes & Wetzels (1992: 155), citing Abaurre (1973), report that São Paulo spea
 
 The nasal diphthongs ⟨ão ãe õe⟩ are whole graphemes, and these rules do not touch them. The high vowels ⟨i u⟩ need no quality rule, because [ĩ ũ] share the oral bases [i u]. Brazilian Portuguese does not reduce an unstressed ⟨o⟩ to [u], so its ⟨o⟩ before a coda nasal is already [o] (`contar` [kõˈtaɾ], `bondade` [bõˈdad͡ʒi]). The European rule `PT_NASAL_O_UNRED` is therefore not part of this spec.
 
-A guard in `PhonetokTokenizer._expand_beam` (`orthography2ipa/phonetok.py`) keeps a tilde only when it falls on an oral vowel or a glide. On any other segment, the tokenizer drops that branch and keeps the nasal consonant. This stops a doubled tilde on ⟨nn⟩ in loans: `inn` [ˈĩn], `Finn` [ˈfĩn].
+A guard in the beam expansion of the IR interpreter (`orthography2ipa/ir/interpreter.py`) keeps a tilde only when it falls on an oral vowel or a glide. On any other segment, the tokenizer drops that branch and keeps the nasal consonant. This stops a doubled tilde on ⟨nn⟩ in loans: `inn` [ˈĩn], `Finn` [ˈfĩn].
 
 ### Final vowels and affrication
 
