@@ -116,8 +116,11 @@ def test_arabic_worked_example_has_explicit_fields():
     for rid in ("AR_LONG_I_AFTER_VOWELLED_GLIDE", "AR_LONG_U_AFTER_VOWELLED_GLIDE"):
         rule = rules[rid]
         assert (rule["source_id"], rule["locator"], rule["citation_status"]) == (
-            "wright1896_hamza", "vol. I, §6, p. 9", "cited")
+            "wright1896_glides", "vol. I, §6, p. 9", "cited")
     assert "Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9" in rules[rid]["notes"]
+    # the locator is a page of the source record that the rule names
+    record = {s["id"]: s for s in ar["sources"]}["wright1896_glides"]
+    assert "9" in record["pages"].replace(" ", "").split(",")
 
 
 def _spec(**rule):

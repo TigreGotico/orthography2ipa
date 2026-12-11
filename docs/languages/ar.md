@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 9 sources and has 5 scored datasets.
+Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 10 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -185,17 +185,18 @@ These specs name `ar` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 9 works. 1 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
+The spec cites 10 works. 1 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
-1. <a id="src-wright1896_hamza"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 16-17.
-2. <a id="src-wright1898_pause"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1898). *A Grammar of the Arabic Language, vol. II, 3rd edition*. Cambridge University Press. Cited: 368.
-3. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
-4. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
-5. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
-6. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
-7. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
-8. <a id="src-gairdner1925"></a>Gairdner, W. H. T. (1925). *The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)*. Oxford University Press (Humphrey Milford), London. Cited: 46-47.
-9. <a id="src-abdelmassih1979"></a>Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M. (1979). *A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)*. Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor. Cited: 36.
+1. <a id="src-wright1896_glides"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 7, 9.
+2. <a id="src-wright1896_hamza"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 16-17.
+3. <a id="src-wright1898_pause"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1898). *A Grammar of the Arabic Language, vol. II, 3rd edition*. Cambridge University Press. Cited: 368.
+4. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
+5. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
+6. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
+7. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
+8. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
+9. <a id="src-gairdner1925"></a>Gairdner, W. H. T. (1925). *The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)*. Oxford University Press (Humphrey Milford), London. Cited: 46-47.
+10. <a id="src-abdelmassih1979"></a>Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M. (1979). *A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)*. Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor. Cited: 36.
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -216,7 +217,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3133 | yes |
-| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1710 | yes |
+| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1708 | yes |
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3779 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
@@ -513,13 +514,15 @@ Whole-word exceptions (65): ⟨التاع⟩ [iltaːʕa], ⟨التباس⟩ [il
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 41 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 44 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
 | `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
-| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Wright 1896](#src-wright1896_hamza) |
+| `AR_GLIDE_YA_BEFORE_ITS_VOWEL` | /iː/ → [ij], before [aː] | ⟨قِياس⟩ [qijaːs] | - |
+| `AR_GLIDE_YA_BEFORE_ALIF_TANWIN` | /iː/ → [ij], before ⟨اً⟩ | ⟨ثَانِياً⟩ [θaːnijan] | - |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Wright 1896](#src-wright1896_glides), [Wright 1896](#src-wright1896_hamza) |
 | `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -553,8 +556,9 @@ The spec applies 41 allophone rules after the letters are read. The change colum
 | `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
 | `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | [Ryding 2005](#src-ryding2005) |
-| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | [Ryding 2005](#src-ryding2005) |
+| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː], spelled ⟨ي⟩ | ⟨مِصْرِيّ⟩ [misˤrijj] | [Ryding 2005](#src-ryding2005) |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), [Ryding 2005](#src-ryding2005) |
+| `AR_GLIDE_YA_BEFORE_VOWELLED_YA` | /iː/ → [ij], before ⟨ِي⟩ | - | - |
 | `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
 | `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
@@ -564,7 +568,7 @@ The spec applies 2 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | [Ryding 2005](#src-ryding2005) |
-| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | [Wright 1896](#src-wright1896_hamza) |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | [Wright 1896](#src-wright1896_glides), [Wright 1896](#src-wright1896_hamza) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="كِتَاب|مَكْتُوب|مكتوب|اَلشَّمْسُ|اَلْقَمَرُ|فِي الشَّمْسِ|اسْأَل|مِصْرِيّ|صَبَاح|طَبِيب|قَالَ|حَتَّى" -->
