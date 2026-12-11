@@ -78,14 +78,14 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 | :--- | ---: |
 | Conformance vector files | 154 |
 | Features that the vectors cover | 113 |
-| Output cases (`case` records) | 6,371 |
+| Output cases (`case` records) | 6,364 |
 | Syllable records (`syllables` and `syllable_text`) | 88 |
 | `interpreter.lua`, in bytes | 149,901 |
-| IR of pt-PT, in bytes | 202,118 |
-| IR of pt-BR, in bytes | 226,880 |
+| IR of pt-PT, in bytes | 233,438 |
+| IR of pt-BR, in bytes | 175,556 |
 | IR of es-CO, in bytes | 108,737 |
 | IR of fr-FR, in bytes | 180,316 |
-| IR of it-IT, in bytes | 220,552 |
+| IR of it-IT, in bytes | 244,650 |
 <!-- figures:end -->
 
 The loom parity result is on [why.md](why.md#advantages-of-the-bundle).

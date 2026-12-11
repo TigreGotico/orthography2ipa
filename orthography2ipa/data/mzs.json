@@ -734,6 +734,240 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Macanese Creole (Patuá). PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PREFIX_EX_VOICED",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_HEX_GZ",
+      "phonemes": [],
+      "surface": "ɡz",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PALATAL_WORDS",
+      "phonemes": [],
+      "surface": "ʃ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_STEMS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_FINAL_KS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_E",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_O",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_A_I",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_S_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "s",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_STRONG_STEM_ER_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRONG_PRETERITE_EMOS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_IONAR_OPEN",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_NOME",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_ORES",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ORES_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZES_ESES_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZAS_ESAS_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ONHOS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_FOSSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_ERAM",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_PREPALATAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
     }
   ]
 }

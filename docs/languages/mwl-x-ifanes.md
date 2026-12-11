@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Ifanês is the local speech of Ifanes (Infainç) in the northern part of Terra de Miranda, it belongs to the Northern / Raiano (border) subdialect of Mirandese, the raia-sêcca villages of Paradela, Ifanes, Constantim, Cicouro and S. Martinho de Angueira.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 72 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 80 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-ifanes.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -66,7 +66,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-ifanes` | gold | expert-human | Not stated upstream | 2 | 0.6250 | no |
 | `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-ifanes` | silver | llm-corrected | CC BY-SA 4.0 | 4 | 0.2500 | no |
-| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1537 | no |
+| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1483 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -123,9 +123,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
-| ⟨ia⟩ | [ja] |  |
+| ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
 | ⟨ie⟩ | [jɪ] [je] | word final [ɪə] |
-| ⟨io⟩ | [jo] | word final [iu] |
+| ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
+| ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
 | ⟨iê⟩ | [jɪ] [je] |  |
 | ⟨j⟩ | [ʒ] |  |
@@ -138,7 +139,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨nh⟩ | [ɲ] |  |
 | ⟨o⟩ | [o] | nucleus stressed [o] · nucleus unstressed [u] · posttonic [u] · pretonic [u] · word final [u] |
 | ⟨oi⟩ | [oj] |  |
-| ⟨ou⟩ | [ɵw] |  |
+| ⟨ou⟩ | [ow] [ɵw] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [k] | before e [k] · before i [k] · before vowel [kw] |
@@ -149,7 +150,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] |  |
+| ⟨ua⟩ | [wa] | word final [wɐ] |
 | ⟨ue⟩ | [we] | word final [ʊə] |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [ʊ] [wo] | word final [uu] |
@@ -157,19 +158,26 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
-| ⟨y⟩ | [ʝ] [j] | word final [j] |
+| ⟨y⟩ | [j] [ʝ] | word final [j] |
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [aj] |  |
+| ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
 | ⟨é⟩ | [e] [ɛ] |  |
+| ⟨éi⟩ | [ej] [ɛj] |  |
 | ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
+| ⟨êi⟩ | [ej] |  |
+| ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
+| ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
@@ -178,11 +186,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (17): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨frie⟩ [ˈfɾɪə], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨pie⟩ [ˈpjɪ], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpjɪ], ⟨pies⟩ [ˈpjɪs̺], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jɵ̃w̃], ⟨-on⟩ [ɵ̃w̃] [õ].
+Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

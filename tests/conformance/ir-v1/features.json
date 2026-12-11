@@ -164,8 +164,8 @@
   8
  ],
  "hiatus": [
-  "pt-PT.jsonl",
-  32
+  "pt-BR.jsonl",
+  113
  ],
  "iambic": [
   "car.jsonl",
@@ -260,8 +260,8 @@
   1
  ],
  "node.word_has": [
-  "pt-PT-x-terceira.jsonl",
-  9
+  "pt-BR-x-pr.jsonl",
+  1
  ],
  "node.word_in": [
   "da.jsonl",
@@ -384,8 +384,8 @@
   0
  ],
  "syll.idx_gt_stressed": [
-  "pt-PT-x-braga.jsonl",
-  0
+  "pt-BR-x-norte.jsonl",
+  3
  ],
  "syll.idx_in_secondary": [
   "fy.jsonl",
@@ -404,8 +404,8 @@
   200
  ],
  "tonic_after_diphthong": [
-  "pt-BR-x-fluminen.jsonl",
-  7
+  "pt-BR-x-bahia.jsonl",
+  8
  ],
  "trie": [
   "cop.jsonl",
@@ -428,8 +428,8 @@
   0
  ],
  "word_has": [
-  "pt-PT-x-terceira.jsonl",
-  9
+  "pt-BR-x-pr.jsonl",
+  1
  ],
  "words": [
   "pt-PT+words.jsonl",

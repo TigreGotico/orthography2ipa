@@ -72,7 +72,7 @@ def test_ei_before_a_vowel_keeps_the_glide(word: str, ipa: str) -> None:
 PLAIN_E_BEFORE_VOWEL = {
     "eolítico": "euˈlitiku",
     "eanismo": "eɐˈniʒmu",
-    "Eoceno": "euˈsɛnu",
+    "Eoceno": "euˈsenu",
 }
 
 

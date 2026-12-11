@@ -46,10 +46,10 @@ def test_pt_pt_loan_reading(word, expected):
 
 # Carvalho (2015: 44): no two identical consonants in a row in pt-BR. The
 # coda ⟨s⟩ and the ⟨c⟩ before ⟨e i⟩ of ⟨sc⟩ are both [s] in pt-BR, so the
-# pair is one [s]. The final tap of the infinitive drops (BR_INFINITIVE_R).
+# pair is one [s].
 @pytest.mark.parametrize("word, expected", [
-    ("nascer", "naˈse"),
-    ("crescer", "kɾeˈse"),
+    ("nascer", "naˈseɾ"),
+    ("crescer", "kɾeˈseɾ"),
     ("adolescente", "adoleˈsẽt͡ʃi"),
 ])
 def test_pt_br_sc_is_one_s(word, expected):

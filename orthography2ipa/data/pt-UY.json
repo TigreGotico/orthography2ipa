@@ -398,24 +398,6 @@
       "notes": "Switched off. The pt-BR rule of this id describes the São Paulo variety of Barbosa & Albano (2004). No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
     },
     {
-      "id": "BR_FINAL_R_NONVERB",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
-      "id": "BR_INFINITIVE_R_DROP",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
-      "id": "BR_INFINITIVE_R_DROP_POR",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
       "id": "BR_INITIAL_EN_RAISE",
       "phonemes": [],
       "surface": "",
@@ -480,6 +462,30 @@
       "phonemes": [],
       "surface": "ɛ",
       "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_CT_PT",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_PT",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
     }
   ],
   "collapse_geminates": true

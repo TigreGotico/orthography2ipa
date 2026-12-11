@@ -573,9 +573,9 @@ class TestPortuguesePT:
 
     # --- Null graphemes (Acordo Ortográfico) ---
 
-    def test_grapheme_ph_null(self):
-        """ph is explicitly nulled — no longer valid after Acordo Ortográfico."""
-        _assert_null(self._spec, "ph", "pt-PT ph")
+    def test_grapheme_ph_is_f(self):
+        """Formulário Ortográfico 1911: «O grupo ph será expresso por f». A loan keeps ⟨ph⟩ (smartphone)."""
+        assert self._spec.graphemes["ph"] == ["f"]
 
     def test_grapheme_th_null(self):
         _assert_null(self._spec, "th", "pt-PT th")

@@ -541,9 +541,9 @@
    "unsourced": 0
   },
   "it-IT": {
-   "cited": 32,
+   "cited": 38,
    "inferred": 0,
-   "partial": 4,
+   "partial": 5,
    "unsourced": 0
   },
   "it-IT-x-marche": {
@@ -859,10 +859,10 @@
    "unsourced": 1
   },
   "pt-BR": {
-   "cited": 58,
-   "inferred": 0,
-   "partial": 10,
-   "unsourced": 2
+   "cited": 57,
+   "inferred": 3,
+   "partial": 21,
+   "unsourced": 1
   },
   "pt-BR-x-bahia": {
    "cited": 3,
@@ -955,9 +955,9 @@
    "unsourced": 2
   },
   "pt-PT": {
-   "cited": 62,
-   "inferred": 4,
-   "partial": 38,
+   "cited": 63,
+   "inferred": 11,
+   "partial": 69,
    "unsourced": 5
   },
   "pt-PT-x-acores": {
@@ -1005,7 +1005,7 @@
   "pt-PT-x-lisbon": {
    "cited": 1,
    "inferred": 0,
-   "partial": 1,
+   "partial": 3,
    "unsourced": 0
   },
   "pt-PT-x-madeira": {

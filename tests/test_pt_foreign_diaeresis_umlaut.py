@@ -25,14 +25,14 @@ CASES = [
     ("pt-PT", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-PT", "Noël", "nuˈeɫ", 2),
     ("pt-PT", "Saül", "sɐˈuɫ", 2),
-    ("pt-PT", "Raphaël", "ʁɐpɐˈeɫ", 3),
+    ("pt-PT", "Raphaël", "ʁɐfɐˈeɫ", 3),
     ("pt-PT", "Moïse", "muˈizɨ", 3),
     # Infopédia: mülleriano "muləˈrjɐnu" (PT_PRETONIC_I_GLIDE).
     ("pt-PT", "mülleriano", "mulɨˈɾjɐnu", 4),
     ("pt-PT-x-porto", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-PT-x-porto", "Moïse", "muˈizɨ", 3),
     ("pt-AO", "Müller", "muˈlɛɾ", 2),
-    ("pt-BR", "Hübner", "ubiˈne", 3),
+    ("pt-BR", "Hübner", "ubiˈneɾ", 3),
     ("pt-BR", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-BR", "Noël", "noˈɛw", 2),
     ("pt-BR", "Saül", "saˈuw", 2),
@@ -52,7 +52,7 @@ UMLAUT_OA = [
     ("pt-BR", "Bärbel", "bɛɾˈbɛw"),
 ]
 #: ⟨gü qü⟩ stay [ɡw kw] in pt-BR and its regional specs.
-TREMA = [("lingüiça", "lĩˈɡwisɐ"), ("freqüente", "fɾeˈkwẽt͡ʃi"), ("agüentar", "aɡwẽˈta")]
+TREMA = [("lingüiça", "lĩˈɡwisɐ"), ("freqüente", "fɾeˈkwẽt͡ʃi")]
 
 
 @pytest.mark.parametrize("lang,word,ipa,syllables", CASES)
@@ -70,6 +70,15 @@ def test_every_syllable_has_a_vowel(lang, word, ipa, syllables):
 @pytest.mark.parametrize("word,ipa", TREMA)
 def test_brazilian_trema_stays_pronounced(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang,ipa", [
+    ("pt-BR", "aɡwẽˈtaɾ"),
+    ("pt-BR-x-sp", "aɡwẽˈtaɾ"),
+    ("pt-BR-x-bahia", "aɡwẽˈta"),      # this spec deletes a word-final /R/
+])
+def test_brazilian_trema_in_an_infinitive(lang, ipa):
+    assert G2P(lang).transcribe_word("agüentar") == ipa
 
 
 @pytest.mark.xfail(strict=True, reason="waiting for a citation of the Portuguese reading of the German umlaut")

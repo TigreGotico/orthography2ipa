@@ -9,7 +9,7 @@ see: `docs/languages/mwl.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers
 -->
 
 <!-- atlas:summary begin -->
-Sendinês (Mirandese meridional) is an Asturleonese variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `mwl-x-sendim` spec is at the research tier. It cites 4 sources and has 3 scored datasets.
+Sendinês (Mirandese meridional) is an Asturleonese variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `mwl-x-sendim` spec is at the research tier. It cites 5 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Sendinês subdialect of Mirandese, spoken in Vila de Sendim (southern extreme of Terra de Miranda).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 72 spellings of its letter table and takes the other 68 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 4 of the 80 spellings of its letter table and takes the other 76 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-sendim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -49,12 +49,13 @@ No spec names `mwl-x-sendim` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 5 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-convencao1999"></a>Ferreira, M.B. & Raposo, D. (coords.) (1999). *Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa. Cited: 62. [mirandadodouro.jfreguesia.com](http://mirandadodouro.jfreguesia.com/images/stories/PDF/convencaomirandes.pdf)
 2. <a id="src-aditamento2000"></a>Ferreira, M.B. & Raposo, D. (coords.) (2000). *Primeiro Aditamento à Convenção Ortográfica da Língua Mirandesa*. Câmara Municipal de Miranda do Douro / Centro de Linguística da Universidade de Lisboa.
 3. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
 4. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa*. Imprensa Nacional, Lisboa. Cited: 178, 201, 239. [archive.org](https://archive.org/details/estudosdephilolo01vascuoft)
+5. <a id="src-vasconcelos1901"></a>Vasconcelos, J. Leite de (1901). *Estudos de Philologia Mirandesa, vol. II*. Imprensa Nacional, Lisboa. Cited: 35-36.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -64,9 +65,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-sendim` | gold | expert-human | Not stated upstream | 11 | 0.4470 | no |
-| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1352 | no |
-| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1388 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-sendim` | gold | expert-human | Not stated upstream | 11 | 0.3561 | no |
+| `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-sendim` | silver | llm-corrected | CC BY-SA 4.0 | 79 | 0.1247 | no |
+| `portuguese_tts` | `mwl-x-sendim` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1204 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -122,9 +123,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
-| ⟨ia⟩ | [ja] |  |
+| ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
 | ⟨ie⟩ | [i] | word final [i] |
-| ⟨io⟩ | [jo] | word final [iu] |
+| ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
+| ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
 | ⟨iê⟩ | [i] |  |
 | ⟨j⟩ | [ʒ] |  |
@@ -137,7 +139,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨nh⟩ | [ɲ] |  |
 | ⟨o⟩ | [o] | nucleus stressed [o] · nucleus unstressed [u] · posttonic [u] · pretonic [u] · word final [u] |
 | ⟨oi⟩ | [oj] |  |
-| ⟨ou⟩ | [ɵw] |  |
+| ⟨ou⟩ | [ow] [ɵw] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [k] | before e [k] · before i [k] · before vowel [kw] |
@@ -148,7 +150,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] |  |
+| ⟨ua⟩ | [wa] | word final [wɐ] |
 | ⟨ue⟩ | [we] | word final [u] |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [u] | word final [uu] |
@@ -156,19 +158,26 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
-| ⟨y⟩ | [ʝ] [j] | word final [j] |
+| ⟨y⟩ | [j] [ʝ] | word final [j] |
 | ⟨yy⟩ | [kʲ] |  |
 | ⟨z⟩ | [z] | intervocalic [z] · word final [z] · word initial [z] |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [aj] |  |
+| ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
 | ⟨é⟩ | [e] [ɛ] |  |
+| ⟨éi⟩ | [ej] [ɛj] |  |
 | ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
+| ⟨êi⟩ | [ej] |  |
+| ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] [ɔ] |  |
+| ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
 | ⟨ú⟩ | [u] |  |
@@ -177,11 +186,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ḥ⟩ | [h] |  |
 | ⟨ẽ⟩ | [ẽ] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (11): ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨quien⟩ [ˈkiɨ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tue⟩ [ˈtʊə], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (20): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-on⟩ [ɐ̃w̃].
+Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-ius⟩ [iws̺], ⟨-on⟩ [ɐ̃w̃], ⟨-ues⟩ [us̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
