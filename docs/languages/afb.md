@@ -385,7 +385,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (1): ⟨سَاكِن⟩ [saːkin].
+Whole-word exceptions (2): ⟨اللي⟩ [illi], ⟨سَاكِن⟩ [saːkin].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

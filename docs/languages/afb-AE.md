@@ -367,7 +367,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (5): ⟨الْعِيش⟩ [ilʕeːʃ], ⟨الْيَوم⟩ [iljoːm], ⟨اَلْيَوم⟩ [iljoːm], ⟨عِيش⟩ [ʕeːʃ], ⟨لَو⟩ [law].
+Whole-word exceptions (6): ⟨اللي⟩ [illi], ⟨الْعِيش⟩ [ilʕeːʃ], ⟨الْيَوم⟩ [iljoːm], ⟨اَلْيَوم⟩ [iljoːm], ⟨عِيش⟩ [ʕeːʃ], ⟨لَو⟩ [law].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

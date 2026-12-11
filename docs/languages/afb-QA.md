@@ -366,6 +366,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ی⟩ | [j] [iː] |  |
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
+
+Whole-word exceptions (1): ⟨اللي⟩ [illi].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
