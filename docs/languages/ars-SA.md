@@ -369,7 +369,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
 | ⟨ٱل⟩ | [al] |  |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨چ⟩ | [ts] |  |

@@ -761,6 +761,27 @@
     }
   },
   "positional_graphemes": {
+    "ا": {
+      "word_initial": [
+        "ʔ",
+        "aː"
+      ],
+      "default": [
+        "aː",
+        "ʔ"
+      ]
+    },
+    "ٱ": {
+      "before_vowel": [
+        "ʔ"
+      ],
+      "before_consonant": [
+        "ʔi"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "ة": {
       "after_vowel": [
         ""

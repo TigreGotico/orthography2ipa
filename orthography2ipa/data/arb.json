@@ -900,7 +900,7 @@
       "right_transform": "\\1",
       "right_spelling": "^(?:ٱ|ا(?=.*[ً-ْ]))",
       "obligatory": true,
-      "notes": "A word spelled with alif waṣla (ٱ), or with a bare alif (ا) in a word that carries ḥarakāt, starts with hamzat al-waṣl. An undiacritized bare alif is often a hamza seat written without its hamza (احمد, امريكا), so the rule leaves it alone. After a vowel-final word its glottal stop and prothetic vowel elide: huwa ʔibnu → huwa bnu, fiː ʔistiqbaːl → fiː stiqbaːl, hija ʔimraʔatun → hija mraʔatun (Wright 1896, I §§18-19, pp. 19-20: 'When the vowels with hèmza ..., at the commencement of a word, are absorbed by the final vowel of the preceding word'; the cases are the imperatives of form I, the perfect, imperative and masdar of forms VII-X, and ibn, ibna, ithnān, ithnatān, imruʔ, imraʔa, ist, ism). The spelling gate leaves hamzat qatʕ (أ إ آ) untouched. Utterance-initially the word keeps ʔ and its vowel."
+      "notes": "A word spelled with alif waṣla (ٱ), or with a bare alif (ا) in a word that carries ḥarakāt, starts with hamzat al-waṣl. An undiacritized bare alif is often a hamza seat written without its hamza (احمد, امريكا), so the rule leaves it alone. After a vowel-final word its glottal stop and prothetic vowel elide: huwa ʔibnu → huwa bnu, fiː ʔistiqbaːl → fiː stiqbaːl, hija ʔimraʔatun → hija mraʔatun (Wright 1896, I §§18-19, pp. 19-20: 'When the vowels with hèmza ..., at the commencement of a word, are absorbed by the final vowel of the preceding word'; the cases are the imperatives of form I, the perfect, imperative and masdar of forms VII-X, and ibn, ibna, ithnān, ithnatān, imruʔ, imraʔa, ist, ism). The spelling gate leaves hamzat qatʕ (أ إ آ) untouched. Utterance-initially the word keeps ʔ and its vowel, so the alif waṣla reads as ʔ plus the helper vowel: ٱبْن /ʔibn/, ٱسْم /ʔism/ (Wright 1896, I §99, p. 62: the prosthetic vowel is kesra when the second radical has fatḥa or kasra and damma when it has damma, and never fatḥa). The grapheme ٱ gives ʔi before a consonant and ʔ before a written vowel mark, so ٱِبْن and ٱُكْتُبْ keep their marked vowel. An unmarked ٱ reads i even before a stem whose third letter has damma (the ḍamma case of §99 is not visible to the spec)."
     }
   ],
   "notes": "Classical Arabic (العربية الفصحى, al-ʿArabiyya al-fuṣḥā). The variety of the Quran and pre-Islamic poetry (~6th–9th c. CE). All modern Arabic dialects descend from spoken Classical Arabic (not from Modern Standard Arabic / MSA). 28-consonant inventory. KEY CLASSICAL FEATURES: (1) ض /ɮˤ/ — emphatic LATERAL fricative (described by Sibawayhi as a lateral sound; modern dialects shift to /dˤ/ or /zˤ/); (2) ث /θ/ and ذ /ð/ fully preserved as interdentals; (3) ء /ʔ/ always realised (not dropped); (4) ق /q/ always uvular (no urban ʔ variant); (5) all three short vowels (/a i u/) fully pronounced (no deletion); (6) word-final case vowels (iʿrāb) pronounced; (7) diphthongs /aj/ and /aw/ preserved (not monophthongised). Source: Sibawayhi, al-Kitāb (8th c.); Wright (1896); Watson (2002). Tā' marbūṭa: realized [at] when a vowel follows (inflected, non-pausal context) and [a] pre-pausally — Classical behaviour per Watson (2002) and Versteegh (2001); encoded positionally (before_vowel). CONFUSABLE AND FORMATTING CODEPOINTS: three Unicode characters that occur in real Arabic-script text had no grapheme entry anywhere in this family, and a character with no entry is dropped without an error, so every occurrence was deleted in silence. ک KEHEH is the Persian/Urdu/Sindhi shape of kaf (annotated '= kaf mashkula') and is read here exactly as ك — [k]. ی FARSI YEH is annotated for Arabic as well as Persian, Urdu and Kashmiri, and is read exactly as ي — [j] or the mater lectionis [iː]. ـ TATWEEL is the kashida, inserted to stretch a word for justification and carrying no sound, so it maps to the empty string: the deletion is now stated instead of accidental, the treatment ٱ ALEF WASLA already had. ہ HEH GOAL is deliberately NOT added — Unicode assigns it to Urdu, and it occurs in none of the Arabic gold. The alternates are listed as bare letters only; a keheh or farsi yeh carrying a harakat does not match the diacritised digraph keys and falls back to the bare letter plus the mark, which yields the same phonemes. VARIANT LETTER FORMS ھ ڪ ٲ. These are not borrowed consonants and carry no sound of their own: each is another way of writing a letter this spec already has, so each reads exactly what its base letter reads and no phone is introduced anywhere. Two facts, each cited. What the letters ARE: the Unicode names are normative and state the base letter outright — HEH DOACHASHMEE, SWASH KAF, ALEF WITH WAVY HAMZA ABOVE. That they occur this way in Arabic text, and unanimously: over the five transcript files of the phone-label pool, all 16 ‹ھ› tokens are ‹ه› words (ھل، تجاھل، اليھم), all 7 ‹ڪ› tokens are ‹ك› words (يمڪن، ڪتابي، لڪن), all 3 ‹ٲ› tokens are ‹أ› words (ٲعطاني، الٲساتذة). That second half is a DATASET citation and is weighed as one: it says these spellings occur, not that they are correct. The counts are small and the unanimity is what carries them. THESE READINGS MIRROR THEIR BASE LETTERS BY CONSTRUCTION and a test asserts it, so a later change to ‹ه›, ‹ك› or ‹أ› cannot leave the variant behind reading something the base no longer does. The letters keep their own, different values in the specs that use them as letters in their own right — kas, ckb, ur, ug and others — which is why this entry sits on the Arabic base node and not in those.",
@@ -988,6 +988,17 @@
       "wikipedia_url": null
     },
     {
+      "id": "wright1896_wasla",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "19-20, 62",
+      "notes": "§18, p. 19: the sign wasla over an alif marks the elision of the spiritus lenis of a word-initial hemza vowel that the final vowel of the preceding word absorbs. §19, pp. 19-20: the elision applies to the article, the imperatives of form I, and the perfect, imperative and infinitive of forms VII-X. §99, p. 62: the prosthetic vowel is kesra when the second radical is pronounced with fetha or kesra, damma when it is pronounced with damma; fetha is never a prosthetic vowel. Page numbers come from the running heads of the saved djvu text.",
+      "wikipedia_url": null
+    },
+    {
       "id": "wright1896_hamza",
       "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
       "year": 1896,
@@ -1058,6 +1069,17 @@
       ],
       "default": [
         "a"
+      ]
+    },
+    "ٱ": {
+      "before_vowel": [
+        "ʔ"
+      ],
+      "before_consonant": [
+        "ʔi"
+      ],
+      "default": [
+        ""
       ]
     },
     "أ": {
