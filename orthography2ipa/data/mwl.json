@@ -641,7 +641,7 @@
         "n",
         "m"
       ],
-      "notes": "Nasalisation of the [ɐ] of ⟨ia⟩ and ⟨ua⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], cámbian → [ˈkɐ̃bjɐ̃], atuan → [ɐˈtuɐ̃], aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The letter table gives ⟨ia⟩ and ⟨ua⟩ a value of two sounds, and MWL_NASAL_A_REDUCED acts only on a letter whose whole value is [ɐ]; the phoneme context lets this rule act on the second sound."
+      "notes": "Nasalisation of the [ɐ] of ⟨ia⟩ and ⟨ua⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], cámbian → [ˈkɐ̃bjɐ̃], atuan → [ɐˈtuɐ̃], aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The letter table of this spec gives ⟨ia⟩ and ⟨ua⟩ a value of two sounds, and MWL_NASAL_A_REDUCED acts only on a letter whose whole value is [ɐ]; the phoneme context lets this rule act on the second sound."
     },
     {
       "id": "MWL_NASAL_DIPHTHONG_JE",

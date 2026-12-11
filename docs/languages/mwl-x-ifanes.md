@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Ifanês is the local speech of Ifanes (Infainç) in the northern part of Terra de Miranda, it belongs to the Northern / Raiano (border) subdialect of Mirandese, the raia-sêcca villages of Paradela, Ifanes, Constantim, Cicouro and S. Martinho de Angueira.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 2 of the 80 spellings of its letter table and takes the other 78 from [Mirandese](mwl.md) `mwl`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1900 to 2000. [Sources](#sources) lists them. The spec file writes 2 of the 85 spellings of its letter table and takes the other 83 from [Mirandese](mwl.md) `mwl`.
 
 The [spec file](../../orthography2ipa/data/mwl-x-ifanes.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -64,9 +64,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-ifanes` | gold | expert-human | Not stated upstream | 2 | 0.6250 | no |
+| `mirandese_g2p` ([TigreGotico/mirandese_g2p](https://huggingface.co/datasets/TigreGotico/mirandese_g2p)) | `mwl-x-ifanes` | gold | expert-human | Not stated upstream | 2 | 0.5000 | no |
 | `mirandese_dict` ([TigreGotico/mirandese-ipa-dict-synthetic](https://huggingface.co/datasets/TigreGotico/mirandese-ipa-dict-synthetic)) | `mwl-x-ifanes` | silver | llm-corrected | CC BY-SA 4.0 | 4 | 0.2500 | no |
-| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1483 | no |
+| `portuguese_tts` | `mwl-x-ifanes` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1754 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -124,11 +124,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h.⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] | nucleus stressed [iɐ] · posttonic [jɐ] [iɐ] |
-| ⟨ie⟩ | [jɪ] [je] | word final [ɪə] |
+| ⟨iai⟩ | [jaj] [iaj] |  |
+| ⟨ie⟩ | [e] [je] [jɪ] | word final [e] |
+| ⟨iei⟩ | [jej] [iej] |  |
 | ⟨io⟩ | [jo] | posttonic [iu] · word final [iu] |
 | ⟨iou⟩ | [jow] [jɵw] |  |
 | ⟨iu⟩ | [ju] | word final [iw] |
-| ⟨iê⟩ | [jɪ] [je] |  |
+| ⟨iê⟩ | [e] [je] [jɪ] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨k⟩ | [k] |  |
 | ⟨l⟩ | [l] | onset [l] |
@@ -150,11 +152,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨ts⟩ | [ts] |  |
 | ⟨u⟩ | [u] |  |
-| ⟨ua⟩ | [wa] | word final [wɐ] |
+| ⟨ua⟩ | [wa] | nucleus stressed [uɐ] · posttonic [wɐ] |
+| ⟨uai⟩ | [waj] [uaj] |  |
 | ⟨ue⟩ | [we] | word final [ʊə] |
+| ⟨uei⟩ | [wej] [uej] |  |
 | ⟨ui⟩ | [uj] |  |
-| ⟨uo⟩ | [ʊ] [wo] | word final [uu] |
-| ⟨uô⟩ | [ʊ] [wo] |  |
+| ⟨uo⟩ | [wo] [ʊ] | word final [uu] |
+| ⟨uou⟩ | [wow] [wɵw] |  |
+| ⟨uô⟩ | [wo] [ʊ] |  |
 | ⟨v⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] |  |
@@ -167,16 +172,16 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
 | ⟨ç⟩ | [s] |  |
-| ⟨é⟩ | [e] [ɛ] |  |
-| ⟨éi⟩ | [ej] [ɛj] |  |
-| ⟨éu⟩ | [ew] |  |
+| ⟨é⟩ | [ɛ] [e] |  |
+| ⟨éi⟩ | [ɛj] [ej] |  |
+| ⟨éu⟩ | [ɛw] [ew] |  |
 | ⟨ê⟩ | [e] |  |
 | ⟨êi⟩ | [ej] |  |
 | ⟨êu⟩ | [ew] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
-| ⟨ó⟩ | [o] [ɔ] |  |
-| ⟨ói⟩ | [oj] [ɔj] |  |
+| ⟨ó⟩ | [ɔ] [o] |  |
+| ⟨ói⟩ | [ɔj] [oj] |  |
 | ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨õe⟩ | [õj̃] |  |
@@ -188,15 +193,15 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈdɪə], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾɪə], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈmɪə], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpjɪ], ⟨pies⟩ [ˈpjɪs̺], ⟨quien⟩ [ˈkjɪ̃], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈtɪə], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (28): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨die⟩ [ˈde], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨frie⟩ [ˈfɾe], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨la⟩ [lɐ], ⟨las⟩ [lɐs̺], ⟨ls⟩ [ɫs̺], ⟨mie⟩ [ˈme], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨pie⟩ [ˈpe], ⟨pies⟩ [ˈpes̺], ⟨quien⟩ [ˈkẽ], ⟨sue⟩ [ˈs̺ʊə], ⟨tie⟩ [ˈte], ⟨tue⟩ [ˈtʊə], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈje], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
-Grammatical endings: ⟨-ies⟩ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
+Grammatical endings: ⟨-ies⟩ ∅ [ɪəs̺], ⟨-ion⟩ [jõ], ⟨-ius⟩ [iws̺], ⟨-on⟩ [õ] [ɵ̃w̃], ⟨-ues⟩ [ʊəs̺].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 23 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 28 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -205,24 +210,29 @@ The spec applies 23 allophone rules after the letters are read. The change colum
 | `AST_NASAL_i` | /i/ → [ĩ], before a coda nasal | - | - |
 | `AST_NASAL_o` | /o/ → [õ], before a coda nasal | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `AST_NASAL_u` | /u/ → [ũ], before a coda nasal | - | - |
-| `AST_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel, before [f] [s̺] [z̺] [s] [z] [ʃ] [ʒ] [l] and 10 more | ⟨honra⟩ [ˈõɾɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `AST_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel, before [p] [b] [t] [d] [k] [ɡ] [f] [s̺] and 16 more | ⟨honra⟩ [ˈõɾɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_ABSORB_FINAL` | /n m/ → ∅, word-finally, in the coda, after a vowel | ⟨pan⟩ [ˈpɐ̃] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
-| `MWL_NASAL_LABIAL` | /n/ → [m], before [p] [b] [m] | - | [Vasconcelos 1900](#src-vasconcelos1900), [Mateus 2000](#src-mateus_dandrade2000) |
-| `MWL_NASAL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | - | [Vasconcelos 1900](#src-vasconcelos1900), [Mateus 2000](#src-mateus_dandrade2000), Ferreira et al. 2014 |
 | `MWL_SPIRANT_B` | /b/ → [β], after a vowel, before a vowel | ⟨rabudo⟩ [rɐˈβudu] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_A_REDUCED` | /ɐ/ → [ɐ̃], before a coda nasal | ⟨an Miranda⟩ [ɐ̃ miˈɾandɐ] | - |
 | `MWL_NASAL_E_REDUCED` | /ɨ/ → [ɨ̃], before a coda nasal, with more context in the spec | - | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), Ferreira et al. 2014 |
 | `MWL_NASAL_E_REDUCED_FINAL` | /ɨ/ → [ə̃], before a coda nasal, with more context in the spec | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_NASAL_DIPHTHONG_JI` | /jɪ/ → [jɪ̃], before a coda nasal | ⟨bien⟩ [ˈbjɪ̃] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_NASAL_U_LAX` | /ʊ/ → [ʊ̃], before a coda nasal | ⟨fuonte⟩ [ˈfʊ̃ntɨ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_U_LAX` | /ʊ/ → [ʊ̃], before a coda nasal | ⟨fuonte⟩ [ˈfʊ̃tɨ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_DIPHTHONG_JA` | /ja/ → [jɐ̃], before a coda nasal | ⟨criando⟩ [ˈkɾjɐ̃du] | [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_DIPHTHONG_WA` | /wa/ → [wɐ̃], before a coda nasal | ⟨Luanda⟩ [ˈlwɐ̃dɐ] | [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_A_OF_IA_UA` | /ɐ/ → [ɐ̃], before a coda nasal, before [n] [m], spelled ⟨ia⟩ ⟨ua⟩ | ⟨fian⟩ [ˈfiɐ̃] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_NASAL_DIPHTHONG_JE` | /je jɛ/ → [jẽ], before a coda nasal | ⟨bien⟩ [ˈbjẽ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), Ferreira et al. 2014 |
-| `MWL_NASAL_DIPHTHONG_WO` | /wo wɔ/ → [wõ], before a coda nasal | ⟨fuonte⟩ [ˈfwõntɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), Ferreira et al. 2014 |
-| `MWL_NASAL_E_OPEN` | /ɛ/ → [ẽ], before a coda nasal | ⟨lhéngua⟩ [ˈʎẽŋɡwɐ] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_NASAL_DIPHTHONG_WO` | /wo wɔ/ → [wõ], before a coda nasal | ⟨fuonte⟩ [ˈfwõtɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999), Ferreira et al. 2014 |
+| `MWL_NASAL_E_OPEN` | /ɛ/ → [ẽ], before a coda nasal | ⟨lhéngua⟩ [ˈʎẽɡwɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_NASAL_O_OPEN` | /ɔ/ → [õ], before a coda nasal | ⟨dóndio⟩ [ˈdõdiu] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_S_VOICING` | /s̺/ → [z̺], before [b] [d] [ɡ] [β] [ð] [ɣ] [m] [n] and 7 more | ⟨asno⟩ [ˈaz̺nu] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_A_OPEN_BEFORE_CODA_L` | /ɐ/ → [a], before a coda, before [l] [ɫ] | ⟨salmuira⟩ [s̺aɫˈmujɾɐ] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_L_VELAR` | /l/ → [ɫ], in the coda | ⟨caldo⟩ [ˈkaɫdu] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_D` | /d/ → [ð], after [s̺] [z̺] [s] [z] [ɾ] | ⟨tarde⟩ [ˈtaɾðɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_SPIRANT_B_AFTER_CONSONANT` | /b/ → [β], after [l] [ɫ] [ʎ] [ɾ] [r] [s̺] [z̺] [z] and 1 more | ⟨silba⟩ [ˈs̺iɫβɐ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_SPIRANT_G` | /ɡ/ → [ɣ], after [s̺] [z̺] [l] [ɫ] [ɾ] | ⟨algo⟩ [ˈaɫɣu] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_IFANES_FINAL_IE_UNSTRESSED` | /e/ → [ɪə], word-finally, unstressed, spelled ⟨ie⟩ | - | [Convenção Ortográfica 1999](#src-convencao1999) |
+| `MWL_IFANES_FINAL_IES_UNSTRESSED` | /e/ → [ɪə], unstressed, spelled ⟨ie⟩, before ⟨s⟩, with more context in the spec | - | [Convenção Ortográfica 1999](#src-convencao1999) |
 
 The spec applies 7 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
