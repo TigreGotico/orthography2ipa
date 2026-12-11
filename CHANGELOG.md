@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/10.0.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.2.0a3...10.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: delete PhonetokTokenizer.ipa\_beam and ipa\_best [\#3288](https://github.com/TigreGotico/orthography2ipa/pull/3288) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.2.0a3](https://github.com/TigreGotico/orthography2ipa/tree/9.2.0a3) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.2.0a2...9.2.0a3)
@@ -333,10 +341,6 @@
 ## [8.2.2a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.2a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.2.1a1...8.2.2a1)
-
-**Merged pull requests:**
-
-- fix\(afb\): the Gulf Arabic article assimilates its lām to a sun letter [\#3128](https://github.com/TigreGotico/orthography2ipa/pull/3128) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [8.2.1a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.1a1) (2026-12-06)
 
