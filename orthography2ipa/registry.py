@@ -134,6 +134,9 @@ _ALIASES: Dict[str, str] = {
     # Codes with exactly one declaring spec, whose name is the same language as
     # the code's, and no file of their own to shadow them.
     "xdc": "xda",             # Dacian/Thracian
+    # CLDR gives ``tl`` as the legacy code of ``fil`` (languageAlias, reason
+    # "legacy"), and linguatag puts the two at distance 0.
+    "fil": "tl",              # Filipino
     # Dialects named in a private-use subtag. The language distance ignores private-use
     # content when it measures tag distance, so ``ar-x-najdi`` would otherwise
     # fall to the nearest bare match (``ar``); pin the spoken adjective to the
