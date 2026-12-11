@@ -6,7 +6,7 @@ a voiced consonant of the next word (paç de la tiêrra, [z]).
 Stops before ⟨r⟩: Leite de Vasconcellos (1900, vol. I, pp. 187, 188, 192) and the
 Convenção (PDF pp. 13-14) list where the stops b d g occur; after an oral vowel
 and before ⟨r⟩ none of the lists names the stop, so the spirant follows.
-Clitics: Leite de Vasconcellos (1900, vol. I) pp. 231, 232, 246, 251, 257, 467.
+Clitics: Leite de Vasconcellos (1900, vol. I) pp. 208, 231, 237, 251, 257, 467; Convenção PDF p. 19 for the final -n of nun.
 """
 import pytest
 
@@ -84,7 +84,7 @@ def test_stop_after_a_nasal_before_r_is_kept():
 
 
 @pytest.mark.parametrize("clitic", [
-    "l", "an", "cun", "nũ", "u", "cumo", "múi", "me", "te", "lo", "la",
+    "l", "an", "cun", "nũ", "nun", "cumo", "me", "te", "lo", "la",
     "mos", "bos", "los", "las", "le",
 ])
 def test_proclitics_of_vasconcellos_carry_no_stress(clitic):
@@ -93,7 +93,12 @@ def test_proclitics_of_vasconcellos_carry_no_stress(clitic):
     assert second.startswith("ˈ")
 
 
-@pytest.mark.parametrize("word", ["mas", "para", "al"])
+@pytest.mark.parametrize("word", ["mas", "para", "al", "u", "mui"])
 def test_words_without_a_source_keep_their_stress(word):
     first, second = ipa(f"{word} casa").split(" ")
     assert first.startswith("ˈ")
+
+
+def test_nun_and_nu_with_tilde_before_a_verb():
+    assert ipa("nun sei") == "nũ ˈs̺ej"
+    assert ipa("nũ sei") == "nũ ˈs̺ej"
