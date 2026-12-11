@@ -28,17 +28,17 @@ Source: Nasal before a stop: Leite de Vasconcellos 1900, vol. I, pp. 187-188. Wo
 
 ## Glides and diphthongs
 
-Write non-syllabic high vowels as [j] and [w], never as i̯ or u̯. This holds for on-glides and off-glides alike. Write nasal off-glides as [j̃] and [w̃]. The Leonese diphthong ⟨ie/iê⟩ is [jɪ]: tierra [ˈtjɪ.rɐ], cielo [ˈsjɪ.lu]. This follows the human-gold calibration of the spec. The Convenção writes it [je]. ⟨uo/uô⟩ is [wo], as in the Raiano gold sample fuogo [ˈfwo.ʊ] and the [wo] of the Convenção: puorta [ˈpwoɾ.tɐ]. The spec note gives a bare [ʊ] for this value; I follow the gold sample and the published [wo] instead. Write the falling diphthongs with off-glides: ⟨ai⟩ [aj], ⟨ei⟩ [ej], ⟨oi⟩ [oj], ⟨ou⟩ [ow], ⟨au⟩ [aw], ⟨eu⟩ [ew], as in pai [ˈpaj], cousa [ˈkow.z̺ɐ], muito [ˈmuj.tu]. ⟨ye⟩ is [jɛ]: ye [ˈjɛ], yerba [ˈjɛɾ.bɐ]. A glide belongs to its syllable; the stress mark goes before it, as in [ˈtjɪ.rɐ].
+Write non-syllabic high vowels as [j] and [w], never as i̯ or u̯. This holds for on-glides and off-glides alike. Write nasal off-glides as [j̃] and [w̃]. The Leonese diphthong ⟨ie/iê⟩ is the vowel [e] in Ifanes: tierra [ˈte.rɐ], cielo [ˈse.lu]. ⟨uo/uô⟩ is [wo], as in the Raiano gold sample fuogo [ˈfwo.ʊ] and the [wo] of the Convenção: puorta [ˈpwoɾ.tɐ]. Write the falling diphthongs with off-glides: ⟨ai⟩ [aj], ⟨ei⟩ [ej], ⟨oi⟩ [oj], ⟨ou⟩ [ow], ⟨au⟩ [aw], ⟨eu⟩ [ew], as in pai [ˈpaj], cousa [ˈkow.z̺ɐ], muito [ˈmuj.tu]. ⟨ye⟩ is [jɛ]: ye [ˈjɛ], yerba [ˈjɛɾ.bɐ]. A glide belongs to its syllable; the stress mark goes before it, as in [ˈpwoɾ.tɐ].
 
-Source: Ferreira & Raposo 1999, Convenção Ortográfica, p. 62 ([je]/[wo] for Central and Raiano), and Leite de Vasconcellos 1901, vol. II, pp. 28-31 (S. Martinho tierra, cielo as in the centre). The [jɪ] value follows the spec's Central gold calibration.
+Source: Ferreira & Raposo 1999, Convenção Ortográfica, "Grafia dos ditongos" and fn. 13 (PDF p. 18: [wo]; "Numas localidades, como Ifanes, verifica-se a redução de [je] para [e]").
 
 ## Other choices
 
 ### Ifanes monophthongisation of [je]
 
-Do not reduce ⟨ie/iê⟩ to [e] in Ifanês. Keep [jɪ] everywhere, including the final syllable of mie, tenie and die (tenie [tɨˈnjɪ]).
+Write ⟨ie/iê⟩ as [e] in Ifanês, including the stressed final syllable of mie, tenie and die (mie [ˈme], tenie [tɨˈne]) and their plural (mies [ˈmes̺]). A final ⟨ie⟩ after the stress is not in footnote 19 of the Convenção and keeps the Central value: série [ˈs̺ɛɾɪə], séries [ˈs̺ɛɾɪəs̺]. Before a nasal of the same syllable it is [ẽ] (bien [ˈbẽ]).
 
-Source: Leite de Vasconcellos 1901, vol. II, pp. 28-31: raiano speech 'não offerece differenças phoneticas em relação á do centro'. This is followed against Ferreira & Raposo 1999, fn. 13 (PDF p. 18) and fn. 19 (PDF p. 20), which report [e] at Ifanes.
+Source: Ferreira & Raposo 1999, fn. 13 (PDF p. 18) and fn. 19 (PDF p. 20: "monotongação em [e] (Ifanes)"). This is followed against Leite de Vasconcellos 1901, vol. II, pp. 28-31: raiano speech 'não offerece differenças phoneticas em relação á do centro'.
 
 ### Sibilants
 
@@ -54,7 +54,7 @@ Source: Leite de Vasconcellos 1900, vol. I. Ferreira & Raposo 1999, Convenção 
 
 ### Unstressed nasal ⟨en em⟩
 
-Unstressed ⟨en em⟩ is [ɨ̃] inside the word and [ə̃] word-finally: home [ˈɔ.mɨ] vs. órfen-type finals [ə̃]; antender [ɐ̃n.tɨ̃nˈdeɾ]. These are the central values, not the Sendinês ones.
+Unstressed ⟨en em⟩ is [ɨ̃] inside the word and [ə̃] word-finally: home [ˈɔ.mɨ] vs. órfen-type finals [ə̃]; antender [ɐ̃.tɨ̃ˈdeɾ]. These are the central values, not the Sendinês ones.
 
 Source: Leite de Vasconcellos 1900, vol. I, §§76-77, pp. 238-239.
 
