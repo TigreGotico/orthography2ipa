@@ -383,6 +383,9 @@ KNOWN_DEAD_PREFIXES = {"ta": ("TA_GEM",), "ml": ("TA_GEM",),
                        "kri": ("EN_GB_NONRHOTIC", "EN_GB_PREVOCALIC_R",
                                "EN_GB_FINAL_E_SOLE_VOWEL"),
                        "anr": ("MR_",), "dcc": ("MR_",),
+                       # acy has no ⟨ال⟩ grapheme (see KNOWN_DEAD_RULES), so the
+                       # proclitic twins of the article rules are dead too.
+                       "acy": ("AR_SUN_ARTICLE_PROCLITIC",),
                        # crs inherits the fr-FR rule set but has no schwa
                        # slot to match (its parent's open-e rule for ⟨ell⟩,
                        # ⟨ett⟩, ⟨err⟩ has nothing to rewrite there).

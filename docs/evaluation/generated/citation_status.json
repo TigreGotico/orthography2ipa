@@ -7,25 +7,25 @@
    "unsourced": 6
   },
   "abv-BH": {
-   "cited": 0,
+   "cited": 26,
    "inferred": 0,
    "partial": 0,
    "unsourced": 4
   },
   "acm-IQ": {
-   "cited": 8,
+   "cited": 14,
    "inferred": 0,
    "partial": 0,
    "unsourced": 3
   },
   "acq": {
-   "cited": 0,
+   "cited": 8,
    "inferred": 0,
    "partial": 0,
    "unsourced": 4
   },
   "acw-SA": {
-   "cited": 0,
+   "cited": 6,
    "inferred": 2,
    "partial": 0,
    "unsourced": 3
@@ -37,7 +37,7 @@
    "unsourced": 0
   },
   "aeb-TN": {
-   "cited": 2,
+   "cited": 8,
    "inferred": 3,
    "partial": 0,
    "unsourced": 3
@@ -49,15 +49,15 @@
    "unsourced": 0
   },
   "afb": {
-   "cited": 5,
+   "cited": 7,
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
   },
   "afb-KW": {
-   "cited": 1,
+   "cited": 27,
    "inferred": 0,
-   "partial": 2,
+   "partial": 6,
    "unsourced": 0
   },
   "apc": {
@@ -67,10 +67,10 @@
    "unsourced": 0
   },
   "apc-LB": {
-   "cited": 7,
+   "cited": 33,
    "inferred": 0,
    "partial": 1,
-   "unsourced": 3
+   "unsourced": 7
   },
   "apd-SD": {
    "cited": 0,
@@ -79,7 +79,7 @@
    "unsourced": 0
   },
   "ar": {
-   "cited": 11,
+   "cited": 41,
    "inferred": 2,
    "partial": 0,
    "unsourced": 14
@@ -97,25 +97,25 @@
    "unsourced": 0
   },
   "ar-SA-x-rijal-alma": {
-   "cited": 0,
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
    "unsourced": 2
   },
   "ar-SA-x-tihama-qahtan": {
-   "cited": 0,
+   "cited": 2,
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
   },
   "ar-x-maghrebi": {
-   "cited": 0,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
    "unsourced": 3
   },
   "ar-x-mashriqi": {
-   "cited": 0,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
    "unsourced": 3
@@ -127,7 +127,7 @@
    "unsourced": 0
   },
   "arb": {
-   "cited": 30,
+   "cited": 60,
    "inferred": 2,
    "partial": 2,
    "unsourced": 0
@@ -139,13 +139,13 @@
    "unsourced": 0
   },
   "ars-SA": {
-   "cited": 8,
+   "cited": 10,
    "inferred": 1,
    "partial": 0,
    "unsourced": 1
   },
   "ars-SA-x-shamali": {
-   "cited": 3,
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -157,7 +157,7 @@
    "unsourced": 0
   },
   "arz-EG": {
-   "cited": 4,
+   "cited": 34,
    "inferred": 5,
    "partial": 0,
    "unsourced": 0
@@ -187,13 +187,13 @@
    "unsourced": 0
   },
   "avl-EG": {
-   "cited": 0,
+   "cited": 8,
    "inferred": 0,
    "partial": 0,
    "unsourced": 4
   },
   "ayn-YE": {
-   "cited": 0,
+   "cited": 2,
    "inferred": 0,
    "partial": 0,
    "unsourced": 1
@@ -661,7 +661,7 @@
    "unsourced": 0
   },
   "mey-MR": {
-   "cited": 0,
+   "cited": 8,
    "inferred": 0,
    "partial": 0,
    "unsourced": 4
@@ -1123,13 +1123,13 @@
    "unsourced": 4
   },
   "shu-NG": {
-   "cited": 0,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
    "unsourced": 3
   },
   "shu-TD": {
-   "cited": 3,
+   "cited": 9,
    "inferred": 2,
    "partial": 0,
    "unsourced": 3
@@ -1153,7 +1153,7 @@
    "unsourced": 2
   },
   "ssh": {
-   "cited": 0,
+   "cited": 6,
    "inferred": 0,
    "partial": 0,
    "unsourced": 3

@@ -134,6 +134,17 @@
   "allophones": {},
   "sources": [
     {
+      "id": "wright1896_sun_letters",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "15",
+      "notes": "§14, p. 15: \"The euphonic tèšdīd always follows a vowelless consonant, which, though expressed in writing, is, to avoid harshness of sound, passed over in pronunciation and assimilated to a following consonant.\" §14(a): \"With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\", with the examples èt-tèmru and èš-šèmsu.",
+      "wikipedia_url": null
+    },
+    {
       "id": "wright1896_glides",
       "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
       "year": 1896,
@@ -402,6 +413,1216 @@
       "preceded_by_2": "word_boundary",
       "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
       "notes": "The sun letter ن after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_ARTICLE_PROCLITIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "ال"
+      ],
+      "preceded_by_grapheme": [
+        "و",
+        "ب",
+        "ف",
+        "ك",
+        "ل"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The article after a proclitic reads as the word-initial article does (AR_SUN_ARTICLE): the proclitic و ب ف ك ل and the article are one written word, the lām assimilates and AR_SUN_GEMINATE_*_PROCLITIC doubles the sun letter. A vocalized word keeps the lām as written.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_PROCLITIC_EMPHATIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "ال"
+      ],
+      "preceded_by_grapheme": [
+        "و",
+        "ب",
+        "ف",
+        "ك",
+        "ل"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The article after a proclitic reads as the word-initial article does (AR_SUN_ARTICLE_EMPHATIC): the proclitic و ب ف ك ل and the article are one written word, the lām assimilates and AR_SUN_GEMINATE_*_PROCLITIC doubles the sun letter. A vocalized word keeps the lām as written.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_PROCLITIC2",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "ال"
+      ],
+      "preceded_by_grapheme": [
+        "ب",
+        "ك",
+        "ف",
+        "ل"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "f",
+        "v"
+      ],
+      "preceded_by_3": "word_boundary",
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The article after a proclitic reads as the word-initial article does (AR_SUN_ARTICLE): the proclitic و ب ف ك ل and the article are one written word, the lām assimilates and AR_SUN_GEMINATE_*_PROCLITIC doubles the sun letter. A vocalized word keeps the lām as written.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_PROCLITIC2_EMPHATIC",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "ال"
+      ],
+      "preceded_by_grapheme": [
+        "ب",
+        "ك",
+        "ف",
+        "ل"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "f",
+        "v"
+      ],
+      "preceded_by_3": "word_boundary",
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The article after a proclitic reads as the word-initial article does (AR_SUN_ARTICLE_EMPHATIC): the proclitic و ب ف ك ل and the article are one written word, the lām assimilates and AR_SUN_GEMINATE_*_PROCLITIC doubles the sun letter. A vocalized word keeps the lām as written.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TA_PROCLITIC",
+      "phonemes": [
+        "t"
+      ],
+      "append": "t",
+      "grapheme": [
+        "ت"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ت after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_TA does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_THA_PROCLITIC",
+      "phonemes": [
+        "θ"
+      ],
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ث after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_THA does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAL_PROCLITIC",
+      "phonemes": [
+        "d"
+      ],
+      "append": "d",
+      "grapheme": [
+        "د"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter د after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_DAL does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL_PROCLITIC",
+      "phonemes": [
+        "ð"
+      ],
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ذ after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_DHAL does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_RA_PROCLITIC",
+      "phonemes": [
+        "r"
+      ],
+      "append": "r",
+      "grapheme": [
+        "ر"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ر after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_RA does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAY_PROCLITIC",
+      "phonemes": [
+        "z"
+      ],
+      "append": "z",
+      "grapheme": [
+        "ز"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ز after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_ZAY does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SIN_PROCLITIC",
+      "phonemes": [
+        "s"
+      ],
+      "append": "s",
+      "grapheme": [
+        "س"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter س after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_SIN does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SHIN_PROCLITIC",
+      "phonemes": [
+        "ʃ"
+      ],
+      "append": "ʃ",
+      "grapheme": [
+        "ش"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ش after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_SHIN does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_NUN_PROCLITIC",
+      "phonemes": [
+        "n"
+      ],
+      "append": "n",
+      "grapheme": [
+        "ن"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ن after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_NUN does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SAD_PROCLITIC",
+      "phonemes": [
+        "sˤ"
+      ],
+      "append": "sˤ",
+      "grapheme": [
+        "ص"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ص after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_SAD does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD_PROCLITIC",
+      "phonemes": [
+        "dˤ"
+      ],
+      "append": "dˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ض after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_DAD does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TAH_PROCLITIC",
+      "phonemes": [
+        "tˤ"
+      ],
+      "append": "tˤ",
+      "grapheme": [
+        "ط"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ط after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_TAH does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH_PROCLITIC",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "w",
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "preceded_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ظ after the article that follows a proclitic doubles, as AR_SUN_GEMINATE_ZAH does after a word-initial article. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TA_PROCLITIC2",
+      "phonemes": [
+        "t"
+      ],
+      "append": "t",
+      "grapheme": [
+        "ت"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ت after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_TA does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_THA_PROCLITIC2",
+      "phonemes": [
+        "θ"
+      ],
+      "append": "θ",
+      "grapheme": [
+        "ث"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ث after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_THA does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAL_PROCLITIC2",
+      "phonemes": [
+        "d"
+      ],
+      "append": "d",
+      "grapheme": [
+        "د"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter د after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_DAL does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL_PROCLITIC2",
+      "phonemes": [
+        "ð"
+      ],
+      "append": "ð",
+      "grapheme": [
+        "ذ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ذ after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_DHAL does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_RA_PROCLITIC2",
+      "phonemes": [
+        "r"
+      ],
+      "append": "r",
+      "grapheme": [
+        "ر"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ر after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_RA does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAY_PROCLITIC2",
+      "phonemes": [
+        "z"
+      ],
+      "append": "z",
+      "grapheme": [
+        "ز"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ز after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_ZAY does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SIN_PROCLITIC2",
+      "phonemes": [
+        "s"
+      ],
+      "append": "s",
+      "grapheme": [
+        "س"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter س after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_SIN does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SHIN_PROCLITIC2",
+      "phonemes": [
+        "ʃ"
+      ],
+      "append": "ʃ",
+      "grapheme": [
+        "ش"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ش after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_SHIN does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_NUN_PROCLITIC2",
+      "phonemes": [
+        "n"
+      ],
+      "append": "n",
+      "grapheme": [
+        "ن"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ن after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_NUN does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SAD_PROCLITIC2",
+      "phonemes": [
+        "sˤ"
+      ],
+      "append": "sˤ",
+      "grapheme": [
+        "ص"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ص after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_SAD does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD_PROCLITIC2",
+      "phonemes": [
+        "dˤ"
+      ],
+      "append": "dˤ",
+      "grapheme": [
+        "ض"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ض after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_DAD does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TAH_PROCLITIC2",
+      "phonemes": [
+        "tˤ"
+      ],
+      "append": "tˤ",
+      "grapheme": [
+        "ط"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ط after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_TAH does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH_PROCLITIC2",
+      "phonemes": [
+        "ðˤ"
+      ],
+      "append": "ðˤ",
+      "grapheme": [
+        "ظ"
+      ],
+      "preceded_by_grapheme": [
+        "ال"
+      ],
+      "preceded_by_phoneme_2": [
+        "b",
+        "f",
+        "v",
+        "k",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "وبال",
+        "وكال",
+        "وفال",
+        "ولال",
+        "فبال",
+        "فكال",
+        "ففال",
+        "فلال"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The sun letter ظ after the article that follows two proclitics (و or ف, then ب ك ف or ل) doubles, as AR_SUN_GEMINATE_ZAH does after a word-initial article. The rule layer reads only three slots back, so word_contains_grapheme names the pairs, and AR_SUN_ARTICLE_PROCLITIC2 reads the exact position. Wright 1896 vol. I §14(a), p. 15 states the assimilation for the article wherever it stands. The value of the letter is this lect's own, as in the initial rule.",
+      "source_id": "wright1896_sun_letters",
+      "locator": "vol. I §14(a), p. 15",
+      "citation_status": "cited"
     },
     {
       "id": "AR_EMPH_BACK_A_AFTER",

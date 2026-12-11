@@ -23,6 +23,45 @@
    "notes": "Word-initial /k/ before central /a/. HOW THE ENGINE CARRIES THE VARIATION: this rule rewrites the slot, so transcribe_word() gives the affricate and candidates() (the pre-rule beam) gives the plain velar; the plain~affricate pair itself lives in the allophones table (k: [k, ts], inherited from ars-SA through allophones_base) and both arcs appear in candidates() only with expand_allophones=True, where the allophone branch is not conditioned on the vowel. A caller who wants two arcs must opt in; a caller reading one output gets the dialect-diagnostic reflex. Alshammari (2026, JLTR 17(4):1333-1341) ex. (1d) p.1335, /kalb/ -> [tsalb] 'dog', with /kabd/ -> [tsabd] 'liver' beside it. SCOPED TO WORD-INITIAL DELIBERATELY: the author reports at p.1336 that \"it was difficult to find a word that is affricated in the environment of the central vowel /a/ word-medially in NNA\", so the medial case is unattested and is not claimed here."
   },
   {
+   "id": "SHAMALI_AFFRIC_K_BEFORE_SUN_ARTICLE",
+   "phonemes": [
+    "k"
+   ],
+   "surface": "ts",
+   "followed_by_grapheme": [
+    "ال"
+   ],
+   "followed_by_phoneme_2": [
+    "t",
+    "θ",
+    "d",
+    "ð",
+    "r",
+    "z",
+    "s",
+    "ʃ",
+    "sˤ",
+    "ðˤ",
+    "tˤ",
+    "n"
+   ],
+   "word_initial": true,
+   "word_contains_grapheme_not": [
+    "ً",
+    "ٌ",
+    "ٍ",
+    "َ",
+    "ُ",
+    "ِ",
+    "ّ",
+    "ْ"
+   ],
+   "notes": "Word-initial /k/ before the article that assimilates to a sun letter, as in كالشمس: the article reads as the central vowel /a/ (AR_SUN_ARTICLE_PROCLITIC), so the rule SHAMALI_AFFRIC_K_BEFORE_CENTRAL_A applies (Alshammari 2026, JLTR 17(4):1333-1341, ex. (1d) p.1335, /kalb/ -> [tsalb]). The article slot reads /al/ before the allophone pass, so that rule cannot see the vowel and this rule names the article and its sun letter. A vocalized word keeps the lām as written, and a moon letter keeps the plain reading.",
+   "source_id": "alshammari2026",
+   "locator": "ex. (1d) p. 1335",
+   "citation_status": "cited"
+  },
+  {
    "id": "SHAMALI_AFFRIC_K_BEFORE_CENTRAL_AA",
    "phonemes": [
     "k"

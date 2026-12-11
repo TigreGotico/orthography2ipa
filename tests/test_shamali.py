@@ -42,6 +42,7 @@ def test_the_spec_carries_only_the_delta():
     assert raw["graphemes_base"] == PARENT and raw["inherits"] == PARENT
     assert [r["id"] for r in raw["allophone_rules"]] == [
         "SHAMALI_AFFRIC_K_BEFORE_CENTRAL_A",
+        "SHAMALI_AFFRIC_K_BEFORE_SUN_ARTICLE",
         "SHAMALI_AFFRIC_K_BEFORE_CENTRAL_AA",
         "SHAMALI_AFFRIC_K_AFTER_CENTRAL_A"]
     # the notes are prose, not an escaped one-liner

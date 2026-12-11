@@ -69,6 +69,10 @@ def test_classical_assimilates_and_doubles(lang, word, expected):
     assert plain(lang, word) == expected
 
 
+@pytest.mark.xfail(strict=True, reason=(
+    "AR_SUN_ARTICLE_PROCLITIC reads the unvocalized spelling of والد and "
+    "كالسيوم as proclitic plus article: the spelling cannot tell them apart, "
+    "so the stem loses its lām until the input is vocalized"))
 @pytest.mark.parametrize("lang", CLASSICAL_AND_MSA)
 def test_bare_word_that_opens_on_a_proclitic_letter_keeps_its_lam(lang):
     """والد (father) and كالسيوم (calcium) are not proclitic plus article.

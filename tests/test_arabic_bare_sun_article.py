@@ -104,7 +104,8 @@ def test_sun_rules_match_the_lects_own_letter_values(code):
     for rid in ("AR_SUN_ARTICLE", "AR_SUN_ARTICLE_EMPHATIC"):
         assert tuple(rules[rid].phonemes) == (article,), (code, rid)
         assert rules[rid].surface in (article[0], "ɑ"), (code, rid)
-    geminates = [r for r in rules.values() if r.id.startswith("AR_SUN_GEMINATE_")]
+    geminates = [r for r in rules.values()
+                 if r.id.startswith("AR_SUN_GEMINATE_") and "_PROCLITIC" not in r.id]
     assert len(geminates) == len(SUN), code
     for rule in geminates:
         value = spec.graphemes[rule.grapheme[0]][0]
