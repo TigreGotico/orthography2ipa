@@ -121,3 +121,30 @@ def test_the_reading_of_vasconcelos_is_the_second_candidate():
     assert spec.graphemes["uô"][:2] == ["wo", "ʊ"]
     assert spec.graphemes["é"][:2] == ["ɛ", "e"]
     assert spec.graphemes["ó"][:2] == ["ɔ", "o"]
+
+
+@pytest.mark.parametrize("word, want", [
+    # letter N: "indica a nasalidade da vogal em fim de vocábulo"; the a of a final -an is [ɐ̃] (cantan)
+    ("cantan", "ˈkɐ̃tɐ̃"), ("fian", "ˈfiɐ̃"), ("crian", "ˈkɾiɐ̃"), ("cámbian", "ˈkɐ̃bjɐ̃"),
+    ("atuan", "ɐˈtuɐ̃"), ("aguan", "ˈaɣwɐ̃"),
+])
+def test_a_final_n_after_ia_and_ua_is_the_nasality_of_the_a(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word, want", [
+    # the forms of one verb have the stress of atua
+    ("atua", "ɐˈtuɐ"), ("atuas", "ɐˈtuɐs̺"), ("ruas", "ˈruɐs̺"),
+    # away from the word end the u is the glide
+    ("Juana", "ˈʒwanɐ"), ("atual", "ɐˈtwaɫ"), ("atuar", "ɐˈtwaɾ"), ("persuade", "pɨɾˈs̺waðɨ"),
+])
+def test_ua_is_two_syllables_only_at_the_word_end(word, want):
+    assert ipa(word) == want
+
+
+@pytest.mark.parametrize("word", ["cárie", "série", "spécie", "superfície", "cáries", "séries"])
+def test_ifanes_keeps_the_central_value_of_a_final_ie_after_the_stress(word):
+    # footnote 19 names mie, tenie, die: each has the stress on the ie
+    assert ipa(word, "mwl-x-ifanes") == ipa(word, "mwl")
+    assert ipa(word, "mwl").replace("s̺", "").endswith("ɪə")
+

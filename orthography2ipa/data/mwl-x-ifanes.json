@@ -20,8 +20,39 @@
     "quien": "ˈkẽ"
   },
   "grammatical_endings": {
-    "ies": "es̺"
+    "ies": [null, "ɪəs̺"]
   },
+  "allophone_rules": [
+    {
+      "id": "MWL_IFANES_FINAL_IE_UNSTRESSED",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɪə",
+      "grapheme": [
+        "ie"
+      ],
+      "word_final": true,
+      "stress": "unstressed",
+      "notes": "The [e] of Ifanes for a final ⟨ie⟩ is the value of a stressed ⟨ie⟩ only. Footnote 19 of the Convenção Ortográfica (1999, PDF p. 20) names the words mie, tenie, die and \"monotongação em [e] (Ifanes)\", and each has the stress on the ⟨ie⟩. It says nothing of a final ⟨ie⟩ after the stress (cárie, série, superfície), so that ending keeps the value of the parent spec."
+    },
+    {
+      "id": "MWL_IFANES_FINAL_IES_UNSTRESSED",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɪə",
+      "grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "stress": "unstressed",
+      "notes": "The plural of MWL_IFANES_FINAL_IE_UNSTRESSED: cáries, séries keep the value of the parent spec, and the stressed dies is [ˈdes̺]."
+    }
+  ],
   "allophones_base": "mwl",
   "positional_graphemes_base": "mwl",
   "word_exceptions_base": "mwl",

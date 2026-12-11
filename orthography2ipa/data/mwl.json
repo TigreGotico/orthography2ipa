@@ -537,7 +537,7 @@
       "followed_by_phoneme": [
         "p", "b", "t", "d", "k", "ɡ", "f", "s̺", "z̺", "s", "z", "ʃ", "ʒ", "l", "ɫ", "ʎ", "ɾ", "r", "tʃ", "ɲ", "m", "n", "v", "h"
       ],
-      "notes": "The coda nasal consonant is absorbed into the nasal vowel before every consonant: honra → [ˈõɾɐ], santo → [ˈs̺ɐ̃tu], ambos → [ˈɐ̃bus̺], pongo → [ˈpõɡu]. Word-finally it is absorbed (MWL_NASAL_ABSORB_FINAL). The Convenção Ortográfica (1999), letters M and N (PDF p. 15), says that m \"é utilizada para indicar a nasalidade da vogal antes de p e de b\" and that n \"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)\". Its table of letters and sounds (PDF p. 10) has two rows for each letter: [m] (molino, amar) against \"nasal\" (palomba, lhimpar, sembrar, cumpadre), and [n] (naide, ganado) against \"nasal\" (pan, un, cien), with the footnotes \"Indicação de nasalidade da vogal precedente\" and \"Indicação da nasalidade da vogal precedente\". The stop after it is a stop \"após vogal nasal (ambeija)\" (letter B, PDF p. 13). The TigreGotico/mirandese_g2p gold writes the nasal vowel with no nasal consonant before a stop (santo → [ˈsɐ̃tu]). Disagreement: Leite de Vasconcellos (1900, vol. I, §13, p. 187) keeps a nasal consonant before a stop: \"Em palavras como ambos, sĩẹ̌mpre, não é mera resonancia nasal, pois, se denota que a vogal precedente se nasala, indíca tambem que entre ella e o p e b immediatos se intercala a consoante nasal m\"; and for santo, lindo, pongo (p. 188): \"indíca tambem que entre ella e a consoante seguinte se desenvolve n ou ŋ\", with the transcriptions \"ã-mbos\", \"sã-nto\", \"lĩ-ndo\", \"põ-ŋgo\". His examples are all stops. The spec follows the Convenção."
+      "notes": "The coda nasal consonant is absorbed into the nasal vowel before every consonant: honra → [ˈõɾɐ], santo → [ˈs̺ɐ̃tu], ambos → [ˈɐ̃bus̺], pongo → [ˈpõɡu]. Word-finally it is absorbed (MWL_NASAL_ABSORB_FINAL). The Convenção Ortográfica (1999), letters M and N (PDF p. 15), says that m \"é utilizada para indicar a nasalidade da vogal antes de p e de b\" and that n \"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)\". Its table of letters and sounds (PDF p. 10) has two rows for each letter: [m] (molino, amar) against \"nasal\" (palomba, lhimpar, sembrar, cumpadre), and [n] (naide, ganado) against \"nasal\" (pan, un, cien), with the footnotes \"Indicação de nasalidade da vogal precedente\" and \"Indicação da nasalidade da vogal precedente\". The stop after it is a stop \"após vogal nasal (ambeija)\" (letter B, PDF p. 13). The TigreGotico/mirandese_g2p gold writes the nasal vowel with no nasal consonant before a stop (santo → [ˈsɐ̃tu]). Disagreement: Leite de Vasconcellos (1900, vol. I, §13, p. 187) keeps a nasal consonant before a stop: \"Em palavras como ambos, sĩẹ̌mpre, não é mera resonancia nasal, pois, se denota que a vogal precedente se nasala, indíca tambem que entre ella e o p e b immediatos se intercala a consoante nasal m\"; and for santo, lindo, pongo (p. 188): \"indíca tambem que entre ella e a consoante seguinte se desenvolve n ou ŋ\", with the transcriptions \"ã-mbos\", \"sã-nto\", \"lĩ-ndo\", \"põ-ŋgo\". His examples are all stops. The spec follows the Convenção. The table is a table of letters and sounds, and its sound for the letter in palomba and pan is \"nasal\" and not [m] or [n]; so the Convenção gives the letter no consonant sound there. It prints no full transcription of such a word. A rule has one output, so the reading of 1900 is not kept as a second candidate."
     },
     {
       "id": "MWL_NASAL_ABSORB_FINAL",
@@ -625,6 +625,42 @@
       "surface": "wɐ̃",
       "followed_by": "coda_nasal",
       "notes": "Nasalisation of the rising diphthong ⟨ua⟩ before a tautosyllabic coda nasal: Luanda → [ˈlwɐ̃dɐ]. The Convenção Ortográfica (1999), letter A (PDF p. 13): \"Tal como as outras vogais, representa uma vogal nasal se é seguida de m ou n homossilábico\"; its alphabet table (PDF p. 9) gives [ɐ̃] for antes and mandil. The Convenção (PDF p. 18) names the rising diphthongs: \"há também os ditongos crescentes ua (qual, quarto, guapa) e ia\"."
+    },
+    {
+      "id": "MWL_NASAL_HIATUS_IA",
+      "phonemes": [
+        "iɐ"
+      ],
+      "surface": "iɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of a stressed ⟨i⟩ plus final ⟨a⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], crian → [ˈkɾiɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
+    },
+    {
+      "id": "MWL_NASAL_GLIDE_JA_REDUCED",
+      "phonemes": [
+        "jɐ"
+      ],
+      "surface": "jɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of the unstressed ⟨ia⟩ before the nasal of the same syllable: cámbian → [ˈkɐ̃bjɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
+    },
+    {
+      "id": "MWL_NASAL_HIATUS_UA",
+      "phonemes": [
+        "uɐ"
+      ],
+      "surface": "uɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of a stressed ⟨u⟩ plus final ⟨a⟩ before the nasal of the same syllable, as in a third person plural: atuan → [ɐˈtuɐ̃], situan → [s̺iˈtuɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
+    },
+    {
+      "id": "MWL_NASAL_GLIDE_WA_REDUCED",
+      "phonemes": [
+        "wɐ"
+      ],
+      "surface": "wɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of the unstressed ⟨ua⟩ before the nasal of the same syllable: aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The value of ⟨ia⟩ and ⟨ua⟩ is one unit of the letter table, so MWL_NASAL_A_REDUCED, which acts on [ɐ], does not reach it."
     },
     {
       "id": "MWL_NASAL_DIPHTHONG_JE",

@@ -36,7 +36,7 @@ Source: Ferreira & Raposo 1999, Convenção Ortográfica, "Grafia dos ditongos" 
 
 ### Ifanes monophthongisation of [je]
 
-Write ⟨ie/iê⟩ as [e] in Ifanês, including the final syllable of mie, tenie and die (mie [ˈme], tenie [tɨˈne]) and their plural (mies [ˈmes̺]). Before a nasal of the same syllable it is [ẽ] (bien [ˈbẽ]).
+Write ⟨ie/iê⟩ as [e] in Ifanês, including the stressed final syllable of mie, tenie and die (mie [ˈme], tenie [tɨˈne]) and their plural (mies [ˈmes̺]). A final ⟨ie⟩ after the stress is not in footnote 19 of the Convenção and keeps the Central value: série [ˈs̺ɛɾɪə], séries [ˈs̺ɛɾɪəs̺]. Before a nasal of the same syllable it is [ẽ] (bien [ˈbẽ]).
 
 Source: Ferreira & Raposo 1999, fn. 13 (PDF p. 18) and fn. 19 (PDF p. 20: "monotongação em [e] (Ifanes)"). This is followed against Leite de Vasconcellos 1901, vol. II, pp. 28-31: raiano speech 'não offerece differenças phoneticas em relação á do centro'.
 
