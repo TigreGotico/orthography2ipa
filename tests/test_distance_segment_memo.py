@@ -61,3 +61,38 @@ def test_repeated_pair_is_a_cache_hit():
     hits = segment_distance.cache_info().hits
     assert segment_distance("t", "k") == segment_distance("t", "k")
     assert segment_distance.cache_info().hits == hits + 2
+
+
+# Values of phonetic_distance before the per-phone memo (commit 3fb102f04).
+@pytest.mark.parametrize("a, b, want", [
+    ("a", "e", 0.11428571428571427),
+    ("p", "b", 0.042553191489361715),
+    ("ã", "a", 0.028571428571428577),
+    ("r̩", "r", 0.10730804810360778),    # a syllabic consonant against its base
+    ("n̩ː", "n", 0.10730804810360778),
+    ("á", "a", 0.0),                      # a tone mark is free
+    ("a", "p", 1.0),                      # vowel against consonant
+    ("x͡", "a", 1.0),                     # the class decides before the vector
+    ("x͡", "p", 3.0),                     # a phone the table cannot resolve
+    ("tʃ", "t͡ʃ", 3.0),
+    (" ", "a", 1.0), (" ", " ", 0.0),
+])
+def test_phonetic_distance_keeps_its_values(a, b, want):
+    from orthography2ipa.feats import phonetic_distance
+    assert phonetic_distance(a, b) == pytest.approx(want, abs=1e-12)
+    assert phonetic_distance(b, a) == pytest.approx(want, abs=1e-12)
+
+
+@pytest.mark.parametrize("pair", [("pt-PT", "es-ES"), ("en-US", "ru"), ("ar", "ja"), ("sw", "hi")])
+def test_inventory_distance_is_the_all_pairs_minimum(pair):
+    """The class shortcut of inventory_distance skips only pairs that are 1.0."""
+    from orthography2ipa.distance import _extract_phonemes
+    a, b = (_extract_phonemes(orthography2ipa.get(c)) for c in pair)
+
+    def mean_min(src, tgt):
+        return sum(min(segment_distance(s, t) for t in tgt) for s in src) / len(src)
+
+    want = (mean_min(a, b) + mean_min(b, a)) / 2
+    got = inventory_distance(*(orthography2ipa.get(c) for c in pair)).feature_mean
+    assert got == pytest.approx(want, abs=1e-12)
+    assert 0.0 < got < 1.0
