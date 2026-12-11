@@ -41,3 +41,30 @@ def test_a_quiescent_glide_stays_long(lect, word, expected):
 def test_a_bare_glide_after_the_digraph_is_hiatus(lect):
     """Maghrebi first person plural نْمْشِيو: /iː/ then /uː/, not /ij/ then /uː/."""
     assert G2P(lect).transcribe("نْمْشِيو").replace("ˈ", "") == "nmʃiːuː"
+
+
+# The alif of prolongation stands after a fatḥa (Wright I §6, p. 9), so the
+# yāʾ before it has a vowel and is a consonant. Expected values follow from
+# that rule, not from a run of the engine.
+@pytest.mark.parametrize("lect", ["ar", "ar-x-maghrebi", "ar-x-mashriqi", "ar-x-peninsul", "ary-MA"])
+@pytest.mark.parametrize("word,expected", [
+    ("قِياس", "qijaːs"),
+    ("سِياسة", "sijaːsa"),
+    ("مِياه", "mijaːh"),
+    ("سِيارة", "sijaːra"),
+    ("بِيانات", "bijaːnaːt"),
+    ("لِيبِيا", "liːbijaː"),
+    ("سُورِيا", "suːrijaː"),
+])
+def test_ya_before_a_bare_alif_is_a_consonant(lect, word, expected):
+    assert G2P(lect).transcribe(word).replace("ˈ", "") == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("قِياس", "qiˈjaːs"),      # the stress is on the long vowel, not on a hiatus
+    ("قِيَاس", "qiˈjaːs"),     # the same word with the fatḥa written
+    ("مِيلاد", "miːˈlaːd"),    # a consonant follows: the yāʾ is the letter of prolongation
+    ("فِيها", "ˈfiːhaː"),
+])
+def test_ya_before_alif_in_ar_with_stress(word, expected):
+    assert G2P("ar").transcribe(word) == expected

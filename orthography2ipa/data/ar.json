@@ -510,6 +510,20 @@
       "notes": "The ⟨ِي⟩ mater-lectionis digraph reads as long /iː/ only when the yāʾ is QUIESCENT (bears no vowel of its own). A yāʾ after its homorganic short vowel is length solely 'when it closes the syllable'; otherwise it 'retains its consonantal power' and syllabifies as the onset of the next vowel (Wright, A Grammar of the Arabic Language, 3rd ed., I §4; Watson 2002 §2.6.1: onsets are obligatory, so a high vowel before another vowel resolves as V.GV). The grapheme table matches the digraph greedily and so swallows a consonantal glide too. This rule restores it in the context that proves it: a following yāʾ — either the glide's own geminate copy from a shadda (Wright I §14: shadda doubles the semivowels), which is the nisba suffix ـِيّ /-ijj/ and ـِيَّة /-ijja/ (Ryding 2005 §5.4.1), or a consonantal yāʾ onset. Without it حُرِّيَّة reads ħurriːja and مِصْرِيّ reads misˤriːiː."
     },
     {
+      "id": "AR_GLIDE_YA_BEFORE_ALIF",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_phoneme": [
+        "aː"
+      ],
+      "notes": "A ⟨ِي⟩ before a bare alif is the consonant: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/. The writer marked the kasra and left the fatḥa of the yāʾ unwritten. The alif shows that fatḥa: Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9, \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, the fatḥa belongs to the yāʾ, and a yāʾ with a vowel is not a letter of prolongation. The reading is an inference from this rule; Wright gives no example with the fatḥa left out. Without the rule the word has two long vowels with no consonant between them (ˈqiːaːs). A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
+      "source_id": "wright1896_hamza",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
       "id": "AR_LONG_I_AFTER_VOWELLED_GLIDE",
       "phonemes": [
         "j"
