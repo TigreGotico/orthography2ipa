@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Ta'izzi-Adeni Arabic. The description encoded here is of the ADEN variety specifically, the ISO code is wider than the source, and nothing below is claimed for Ta'izz.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1952 to 2025. [Sources](#sources) lists them. The spec file writes 5 of the 249 spellings of its letter table and takes the other 244 from [Yemeni Arabic (Ṣanʿānī)](ayn-YE.md) `ayn-YE`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1952 to 2025. [Sources](#sources) lists them. The spec file writes 5 of the 252 spellings of its letter table and takes the other 247 from [Yemeni Arabic (Ṣanʿānī)](ayn-YE.md) `ayn-YE`.
 
 The [spec file](../../orthography2ipa/data/acq.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -338,8 +338,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨ک⟩ | [k] |  |
 | ⟨ڪ⟩ | [k] |  |

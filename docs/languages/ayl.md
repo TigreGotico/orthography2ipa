@@ -108,7 +108,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
 | ⟨ئ⟩ | [ʔ] |  |
-| ⟨ا⟩ | [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
+| ⟨ا⟩ | [aː] |  |
 | ⟨اً⟩ | [an] |  |
 | ⟨اَ⟩ | [a] |  |
 | ⟨اَل⟩ | [al] |  |

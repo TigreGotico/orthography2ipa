@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Proto-Peninsular Arabic, GROUPING NODE (glue node) for the Gulf subtree (afb → afb-AE/afb-BH/afb-KW/afb-QA), Najdi (ars-SA), Hejazi (acw-SA), Yemeni (ayn-YE, Ṣanʿānī reference) and Omani (acx-OM, genetically Peninsular, NOT under the Gulf node).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1925 to 2016. [Sources](#sources) lists them. The spec file writes 42 of the 249 spellings of its letter table and takes the other 207 from [Arabic](ar.md) `ar`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1925 to 2016. [Sources](#sources) lists them. The spec file writes 42 of the 252 spellings of its letter table and takes the other 210 from [Arabic](ar.md) `ar`.
 
 The [spec file](../../orthography2ipa/data/ar-x-peninsul.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -358,8 +358,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨ک⟩ | [k] |  |
 | ⟨ڪ⟩ | [k] |  |

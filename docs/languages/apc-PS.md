@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Palestinian Arabic, South Levantine, internally diverse along an urban/rural/Bedouin axis.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2016. [Sources](#sources) lists them. The spec file writes 3 of the 256 spellings of its letter table and takes the other 253 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1964 to 2016. [Sources](#sources) lists them. The spec file writes 3 of the 259 spellings of its letter table and takes the other 256 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-PS.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -350,8 +350,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [tʃ] |  |

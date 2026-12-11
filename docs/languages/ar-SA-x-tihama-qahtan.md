@@ -34,7 +34,7 @@ The notes of the spec file open with these words:
 
 > Tihāmi Qaḥtāni Arabic (لهجة تهامة قحطان), the sedentary Arabic of the Qaḥṭān tribe in Tihāmat Qaḥṭān, the coastal-plain/escarpment zone of ʿAsīr in southwestern Saudi Arabia (villages al-Jawwa in the highlands, al-Farša in the lowlands).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 2010 to 2024. [Sources](#sources) lists them. The spec file writes 4 of the 249 spellings of its letter table and takes the other 245 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 2010 to 2024. [Sources](#sources) lists them. The spec file writes 4 of the 252 spellings of its letter table and takes the other 248 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/ar-SA-x-tihama-qahtan.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -342,8 +342,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨ک⟩ | [k] |  |
 | ⟨ڪ⟩ | [k] |  |

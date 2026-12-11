@@ -34,7 +34,7 @@ The notes of the spec file open with these words:
 
 > Rijāl Almaʿ Arabic (رجال ألمع), a sedentary dialect of the ʿAsīr / Saudi Tihāmah in southwestern Saudi Arabia.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 2002 to 2025. [Sources](#sources) lists them. The spec file writes 21 of the 249 spellings of its letter table and takes the other 228 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 2002 to 2025. [Sources](#sources) lists them. The spec file writes 21 of the 252 spellings of its letter table and takes the other 231 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/ar-SA-x-rijal-alma.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -347,8 +347,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨ک⟩ | [k] |  |
 | ⟨ڪ⟩ | [k] |  |

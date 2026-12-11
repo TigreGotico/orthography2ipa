@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Lebanese Arabic, Beiruti urban koine, a South-Central Levantine variety. INPUT CONTRACT: fully-diacritized Arabic. ق qaf → /ʔ/ (urban, rural/Bedouin /ɡ/ via the Levantine parent). ج jim → /ʒ/. Interdentals merged in urban speech (θ→/t/, ð→/d/, ðˤ→/dˤ/).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1919 to 2026. [Sources](#sources) lists them. The spec file writes 72 of the 323 spellings of its letter table and takes the other 251 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1919 to 2026. [Sources](#sources) lists them. The spec file writes 72 of the 326 spellings of its letter table and takes the other 254 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-LB.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -419,8 +419,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [tʃ] |  |

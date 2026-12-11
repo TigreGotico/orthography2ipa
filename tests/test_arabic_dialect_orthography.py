@@ -61,7 +61,7 @@ def test_classical_does_not_carry_the_msa_readings():
     # bare hamza at the end of a word (Wright I §15). The alif waṣla ٱ reads ʔ
     # plus the prosthetic vowel at the start of an utterance (Wright I §§18-19,
     # §99). Nothing else.
-    assert set((get("arb").positional_graphemes or {})) <= {"ة", "َة", "أ", "ٱ"}
+    assert set((get("arb").positional_graphemes or {})) <= {"ة", "َة", "أ", "ٱ", "ٱِ", "ٱُ", "ٱَ"}
 
 
 @pytest.mark.parametrize("code,expected_qaf", [

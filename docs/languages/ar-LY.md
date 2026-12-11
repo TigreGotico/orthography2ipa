@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Libyan Arabic, baseline = the urban koine of Tripoli (Tripolitania) described by Pereira (2010, 2011 EALL 'Tripoli Arabic').
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1984 to 2020. [Sources](#sources) lists them. The spec file writes 37 of the 257 spellings of its letter table and takes the other 220 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1984 to 2020. [Sources](#sources) lists them. The spec file writes 37 of the 260 spellings of its letter table and takes the other 223 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/ar-LY.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -352,8 +352,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨ڢ⟩ | [f] |  |

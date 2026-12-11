@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Hejazi Arabic (حجازي), urban western Saudi Arabia: Mecca, Medina, Jeddah. References Omar (1975) and Abdoh (2010).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 15 works, from 1975 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 54 of the 261 spellings of its letter table and takes the other 207 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 15 works, from 1975 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 54 of the 264 spellings of its letter table and takes the other 210 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/acw-SA.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -369,8 +369,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ | before consonant [ʔi] · before vowel [ʔ] · default ∅ |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨چ⟩ | [ʃ] [tʃ] |  |
 | ⟨ک⟩ | [k] |  |

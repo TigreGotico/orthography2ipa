@@ -1,65 +1,61 @@
-"""Utterance-initial alif waṣla and bare alif (Wright 1896, I §§18-19, pp. 19-20; §99, p. 62).
+"""Alif waṣla reads ʔ plus the helper vowel only at the start of an utterance.
 
-The gold is written by hand from Wright: an initial alif waṣla is read with the
-glottal onset and the prosthetic kesra (ٱبْن /ʔibn/, ٱسْم /ʔism/), the vowel
-elides after a vowel-final word (``fiː smi``), and an initial bare alif is never
-the long vowel /aː/.
+Wright 1896, I §§18-19, pp. 19-20, and §99, p. 62. The gold is written by hand:
+an initial ٱبْن is /ʔibn/, the vowel elides after a vowel-final word, and a ٱ
+that follows a proclitic inside the word (لِٱبْنِهِ) is silent. The dialect
+specs drop the sandhi rule, so they keep the silent ٱ.
 """
 import pytest
 
-from orthography2ipa import PhonetokTokenizer, get
 from orthography2ipa.g2p import G2P
 
-DIALECTS_ON_AR = ["ar-x-maghrebi", "acm-IQ", "apc-SY", "ar-LY"]
-WORDS = [
+MSA = ["ar", "arb"]
+DIALECTS = ["ayl", "ar-LY", "acm-IQ", "apc-SY", "ar-x-maghrebi", "xaa"]
+
+
+def ipa(code: str, text: str) -> str:
+    return G2P(code).transcribe(text).replace("ˈ", "")
+
+
+@pytest.mark.parametrize("code", MSA)
+@pytest.mark.parametrize("text,expected", [
     ("ٱبْن", "ʔibn"),
     ("ٱسْم", "ʔism"),
+    ("ٱسْتِقْبَال", "ʔistiqbaːl"),
     ("ٱِبْن", "ʔibn"),
+    ("ٱُكْتُبْ", "ʔuktub"),
     ("اِسْم", "ʔism"),
-    ("ابن", "ʔbn"),
-]
-
-
-def lattice(code: str, word: str) -> str:
-    return "".join(s.top.ipa for s in PhonetokTokenizer(get(code)).ipa_lattice(word))
-
-
-@pytest.mark.parametrize("word,expected", WORDS)
-@pytest.mark.parametrize("code", ["arb", "ar"] + DIALECTS_ON_AR)
-def test_initial_alif_reads_glottal_onset(code, word, expected):
-    assert lattice(code, word) == expected
-
-
-@pytest.mark.parametrize("word,expected", WORDS)
-def test_ayl_initial_alif_reads_glottal_onset(word, expected):
-    assert lattice("ayl", word) == expected
-
-
-@pytest.mark.parametrize("code,expected", [
-    ("ar", "ʔistiqbaːl"), ("arb", "ʔistiqbaːl"), ("ayl", "ʔistiɡbaːl"),
+    # after a vowel-final word the alif is silent
+    ("فِي ٱسْمِ", "fiː smi"),
+    ("بِسْمِ ٱللَّهِ", "bismi alllahi"),
+    ("هُوَ ٱِبْنُ", "huwa bnu"),
+    # after a proclitic inside the word it is silent too
+    ("لِٱبْنِهِ", "libnihi"),
+    ("وَٱبْن", "wabn"),
+    ("بِٱسْمِ", "bismi"),
+    ("فَٱسْتَقْبَلَ", "fastaqbala"),
+    ("كَٱبْنِ", "kabni"),
 ])
-def test_waṣla_before_a_cluster(code, expected):
-    # ayl reads qāf as ɡ.
-    assert lattice(code, "ٱسْتِقْبَال") == expected
+def test_alif_wasla_msa(code, text, expected):
+    assert ipa(code, text) == expected
 
 
-def test_ayl_article_alif_is_not_long():
-    assert lattice("ayl", "الشمس") == "ʔlʃms"
+@pytest.mark.parametrize("code", DIALECTS)
+@pytest.mark.parametrize("text,expected", [
+    ("فِي ٱسْمِ", "smi"),
+    ("لِٱبْنِهِ", "libnihi"),
+])
+def test_dialects_keep_the_elided_alif_waṣla(code, text, expected):
+    # The dialect specs drop AR_HAMZAT_WASL_WORD, so they must not add ʔ.
+    out = ipa(code, text)
+    assert "ʔ" not in out
+    assert out.endswith(expected)
 
 
-def test_ar_article_keeps_its_seat_vowel():
-    assert lattice("ar", "الشمس") == "alʃms"
+def test_ayl_article_is_unchanged():
+    assert ipa("ayl", "الشمس") == "aːlʃms"
+    assert ipa("ayl", "ٱلشمس") == "lʃms"
 
 
-@pytest.mark.parametrize("code", ["ar", "arb"])
-def test_waṣla_elides_after_a_vowel_final_word(code):
-    assert G2P(code).transcribe("فِي ٱسْمِ") == "fiː ˈsmi"
-
-
-@pytest.mark.parametrize("code", ["ar", "arb"])
-def test_waṣla_keeps_onset_at_utterance_start(code):
-    assert G2P(code).transcribe("ٱسْمِ") == "ˈʔismi"
-
-
-def test_marked_vowel_after_waṣla_is_not_doubled():
-    assert lattice("ar", "ٱُكْتُبْ") == "ʔuktub"
+def test_ayl_bare_alif_is_unchanged():
+    assert ipa("ayl", "ابن") == "aːbn"
