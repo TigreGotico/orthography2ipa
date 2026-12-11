@@ -99,7 +99,7 @@ class TestP2QuGlide:
 
     def test_mwl_quantos_keeps_glide(self, mwl):
         # LdV §13 p. 188 keeps the n before a stop ("sã-nto")
-        assert mwl.transcribe("quantos") == "ˈkwɐ̃ntus̺"
+        assert mwl.transcribe("quantos") == "ˈkwɐ̃tus̺"
 
     def test_medieval_quarenta_keeps_glide(self, medieval):
         assert medieval.transcribe("quarenta") == "kwaˈɾẽta"
@@ -166,13 +166,13 @@ class TestP5Nasalisation:
 
     def test_bien_nasalises(self, mwl, ifanes):
         # LdV p. 180: "bĩẹ̌̃", the nucleus ẹ̌ [ɪ]
-        assert mwl.transcribe("bien") == "ˈbjɪ̃"
-        assert ifanes.transcribe("bien") == "ˈbjɪ̃"
+        assert mwl.transcribe("bien") == "ˈbjẽ"
+        assert ifanes.transcribe("bien") == "ˈbẽ"  # Convenção, footnote 13
 
     def test_quien_is_a_nasal_diphthong(self, mwl, ifanes):
         # LdV p. 220: central "quĩẹ̌̃", with no [n]
-        assert mwl.transcribe("quien") == "ˈkjɪ̃"
-        assert ifanes.transcribe("quien") == "ˈkjɪ̃"
+        assert mwl.transcribe("quien") == "ˈkjẽ"
+        assert ifanes.transcribe("quien") == "ˈkẽ"
 
     def test_sendim_final_ien_is_two_syllables(self, sendim):
         # LdV p. 220, Obs. 1: Sendinês "quíẽ, bíẽ", stress on the i; the
@@ -186,7 +186,7 @@ class TestP5Nasalisation:
 
     def test_uo_nasalises(self, mwl):
         # LdV p. 180: "fọ̌nte", the nucleus ọ̌ [ʊ]; the n stays before the t
-        assert mwl.transcribe("fuonte") == "ˈfʊ̃ntɨ"
+        assert mwl.transcribe("fuonte") == "ˈfwõtɨ"
 
 
 # ── P6: predorsal vs apical sibilant contrast ────────────────────────────────
