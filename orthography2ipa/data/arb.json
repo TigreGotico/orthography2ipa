@@ -924,7 +924,7 @@
       "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
       "url": null,
       "pages": "7, 9",
-      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
+      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively'; 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
       "wikipedia_url": null
     },
     {
@@ -1110,6 +1110,34 @@
       "source_id": "wright1896_glides",
       "locator": "vol. I, §2, p. 7; §6, p. 9",
       "citation_status": "partial"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_ITS_VOWEL",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_phoneme": [
+        "aː"
+      ],
+      "notes": "A ⟨ِي⟩ whose yāʾ has a vowel of its own is the consonant. Before a bare alif the writer marked the kasra and left the fatḥa of the yāʾ unwritten, and the alif shows that fatḥa: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/, صِيام /sˤijaːm/. Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9: \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, and that fatḥa belongs to the yāʾ; a yāʾ with a vowel is not a letter of prolongation. The reading is an inference from §6: Wright gives no example with the fatḥa left out. Without the rule the word has two vowels with no consonant between them (ˈqiːaːs). The rule acts only where the bare alif reads /aː/, so it does not act in a spec that reads a bare alif as a hamza seat. It stands before the emphasis rules, so the glide is decided before the vowel quality. A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_ALIF_TANWIN",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_grapheme": [
+        "اً"
+      ],
+      "notes": "The same inference as AR_GLIDE_YA_BEFORE_ITS_VOWEL for the spelling that puts the tanwīn on the alif: ثَانِياً /θaːnijan/, عَالِياً /ʕaːlijan/, قَاضِياً /qaːdˤijan/. The tanwīn is the vowel of the yāʾ, so the yāʾ is not a letter of prolongation (Wright, vol. I, §6, p. 9; no example of this spelling there). The spelling with the tanwīn on the yāʾ (ثَانِيًا) has the consonant by the letter table. The context is the letters ⟨اً⟩ and not the phoneme, so that the rule does not make the tanwīn one unit for the other rules.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
     },
     {
       "id": "AR_SUN_ARTICLE",
