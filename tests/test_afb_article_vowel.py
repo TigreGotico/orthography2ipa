@@ -29,7 +29,6 @@ ISOLATED_AL = {
     "التمر": "ˈattmr",
     "الباب": "alˈbaːb",
     "البيت": "alˈbiːt",
-    "اللي": "ˈalliː",
 }
 
 # Yassin p. 31: ʔilcibiir, ʔilmuṭar.
@@ -119,3 +118,16 @@ def test_article_word_spelled_like_the_name_takes_i(lect):
 ])
 def test_article_vowel_drops_with_the_stress_mark_on_it(lect, phrase, ipa):
     assert o2i.transcribe(phrase, lect).replace("ˈ", "") == ipa.replace("ˈ", "")
+
+
+@pytest.mark.parametrize("lect", FOLLOW_AFB)
+@pytest.mark.parametrize("phrase, ipa", [
+    ("اللي", "ˈilli"),               # Qafisheh p. 250: the relative pronoun 'illi
+    ("البيت اللي", "alˈbiːt ˈilli"),  # Qafisheh p. 250: 'al-walad 'illi raaḥ hunaak
+])
+def test_gulf_relative_pronoun(lect, phrase, ipa):
+    assert o2i.transcribe(phrase, lect) == ipa
+
+
+def test_kuwaiti_relative_pronoun_is_unchanged():
+    assert o2i.transcribe("اللي", "afb-KW") == "ˈilliː"
