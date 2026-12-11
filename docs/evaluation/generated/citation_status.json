@@ -348,15 +348,45 @@
    "partial": 0,
    "unsourced": 0
   },
+  "es-AR-x-patagoni": {
+   "cited": 0,
+   "inferred": 1,
+   "partial": 0,
+   "unsourced": 0
+  },
   "es-CO-x-costa": {
    "cited": 0,
    "inferred": 0,
    "partial": 1,
    "unsourced": 0
   },
+  "es-CO-x-llanero": {
+   "cited": 0,
+   "inferred": 3,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-CO-x-pacifico": {
+   "cited": 2,
+   "inferred": 3,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-CO-x-valluno": {
+   "cited": 0,
+   "inferred": 1,
+   "partial": 0,
+   "unsourced": 0
+  },
   "es-CR": {
    "cited": 2,
    "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-EC-x-costa": {
+   "cited": 2,
+   "inferred": 1,
    "partial": 0,
    "unsourced": 0
   },
@@ -390,6 +420,12 @@
    "partial": 0,
    "unsourced": 0
   },
+  "es-HN": {
+   "cited": 2,
+   "inferred": 3,
+   "partial": 0,
+   "unsourced": 0
+  },
   "es-MX-x-yucatan": {
    "cited": 3,
    "inferred": 0,
@@ -397,6 +433,24 @@
    "unsourced": 0
   },
   "es-PE-x-lima": {
+   "cited": 2,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-SV": {
+   "cited": 2,
+   "inferred": 3,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-VE-x-llanero": {
+   "cited": 0,
+   "inferred": 3,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "es-VE-x-zulia": {
    "cited": 2,
    "inferred": 0,
    "partial": 0,
