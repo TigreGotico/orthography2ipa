@@ -19,6 +19,7 @@ contexts) is exercised in ``test_manx_slender_marking.py``.
 from orthography2ipa.allophony import compile_allophone_rescorer
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
+from tests.tok_best import best_ipa
 
 
 def _spec(graphemes, rules):
@@ -31,7 +32,7 @@ def _spec(graphemes, rules):
 def _tok_best(spec, word):
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 # A minimal synthetic slender-marking spec: ⟨g⟩ = /ɡ/, a "slender" ⟨i⟩ = /i/

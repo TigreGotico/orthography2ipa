@@ -44,6 +44,7 @@ from orthography2ipa.types import (
     StressRules,
     fields_missing_inheritance_decision,
 )
+from tests.tok_best import best_ipa
 
 
 # ─── helpers ───────────────────────────────────────────────────────────
@@ -61,7 +62,7 @@ def _tok_best(spec, word):
     """Tokenizer-path best transcription with the spec's rules applied."""
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 # ─── Mechanism: devoicing word-finally ONLY ────────────────────────────
@@ -82,7 +83,7 @@ def test_absent_allophone_rules_byte_identical():
     assert compile_allophone_rescorer(plain.allophone_rules) is None
     tok = PhonetokTokenizer(plain)
     for w in ("dad", "ad", "da", "aada"):
-        assert tok.ipa_best(w) == tok.ipa_best(w, rescorer=None) == \
+        assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None) == \
             _tok_best(plain, w)
 
 
@@ -220,9 +221,9 @@ def test_composition_with_user_rescorer():
     tok = PhonetokTokenizer(spec)
     allo = compile_allophone_rescorer(spec.allophone_rules)
     # User rescorer promotes 'c'→/k/; then allophony rewrites word-final /k/→q.
-    assert tok.ipa_best("ac", rescorer=[PromoteK(), allo]) == "aq"
+    assert best_ipa(tok, "ac", rescorer=[PromoteK(), allo]) == "aq"
     # Order matters: allophony first sees /s/ on top (no /k/), so no rewrite.
-    assert tok.ipa_best("ac", rescorer=[allo, PromoteK()]) == "ak"
+    assert best_ipa(tok, "ac", rescorer=[allo, PromoteK()]) == "ak"
 
 
 # ─── apply_allophony toggle ────────────────────────────────────────────

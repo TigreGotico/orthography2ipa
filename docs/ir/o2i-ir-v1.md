@@ -1997,7 +1997,7 @@ Each change removes a runtime phonetic or Unicode test. Each one is measured bef
 
 ### 9.3 Digits
 
-- Old: digit tokens inside a word are dropped by the context beam. `'a 12 b'` gives `'ɐ ˈb'`. The fallback `word if best is None` never fires, because `ipa_beam` always returns a path.
+- Old: digit tokens inside a word are dropped by the context beam. `'a 12 b'` gives `'ɐ ˈb'`. The fallback `word if best is None` never fires, because the context beam always returns a path.
 - New: the same. A digit that no key claims is an UNKNOWN-like boundary under 9.2. IR v1 keeps the fallback rule as written, with zero measured effect.
 - Why: digits need a text normaliser, which is host step H3.
 - Effect: none measured.

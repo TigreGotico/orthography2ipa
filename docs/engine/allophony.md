@@ -32,7 +32,7 @@ flowchart TD
 
 The allophony stage runs after phoneme selection, so it sees the chosen phoneme and its resolved neighbours. It runs after any user rescorer and before beam path selection. So it runs before stress-mark insertion and before cross-word sandhi, which act on the whole utterance. In the structured lattice, it turns the phoneme lattice into the allophone lattice.
 
-Stress and syllable context come only from the engine path (`G2P.transcribe` and `G2P.ipa_lattice`). The standalone tokenizer path (`PhonetokTokenizer.ipa_beam`) has no stress context, so a stress-conditioned rule does not fire there. The stress-conditioned positional entries behave the same way. Word-position and neighbour conditions work on both paths.
+Stress and syllable context come only from the engine path (`G2P.transcribe` and `G2P.ipa_lattice`). The standalone tokenizer path (`PhonetokTokenizer.ipa_lattice`) has no stress context, so a stress-conditioned rule does not fire there. The stress-conditioned positional entries behave the same way. Word-position and neighbour conditions work on both paths.
 
 ## The condition vocabulary
 

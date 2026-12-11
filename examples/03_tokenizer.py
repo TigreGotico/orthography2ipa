@@ -1,15 +1,16 @@
 """
-03_tokenizer.py — Grapheme tokenization and IPA beam search.
+03_tokenizer.py — Grapheme tokenization, n-best readings and the lattice.
 
 Demonstrates:
 - PhonetokTokenizer: maximal-munch grapheme segmentation
 - Token kinds (GRAPHEME, WHITESPACE, PUNCTUATION, UNKNOWN)
-- ipa_beam: all IPA transcription candidates with scores
-- Allophone expansion
+- G2P.candidates: n-best IPA readings of a word with scores
+- ipa_lattice: per-grapheme candidates, with and without allophones
 - Multi-language comparison
 """
 
 import orthography2ipa
+from orthography2ipa import G2P
 from orthography2ipa.phonetok import PhonetokTokenizer, TokenKind
 
 en = orthography2ipa.get("en-GB")
@@ -64,21 +65,21 @@ for t in tokens:
     print(f"    {t.grapheme!r:6s}  {marker}")
 
 
-# ── 3. IPA beam search ───────────────────────────────────────────────────
+# ── 3. N-best readings ───────────────────────────────────────────────────
 
 print("\n" + "=" * 60)
-print("3. IPA beam search (all pronunciation candidates)")
+print("3. N-best readings (all pronunciation candidates)")
 print("=" * 60)
 
 beam_examples = [
-    (tok_en, "en", "through", 6),
-    (tok_en, "en", "read",    4),
-    (tok_pt, "pt", "chuva",   4),
-    (tok_fr, "fr", "chat",    4),
+    ("en-GB", "en", "through", 6),
+    ("en-GB", "en", "read",    4),
+    ("pt-PT", "pt", "chuva",   4),
+    ("fr-FR", "fr", "chat",    4),
 ]
 
-for tok, lang, word, width in beam_examples:
-    paths = tok.ipa_beam(word, beam_width=width)
+for code, lang, word, width in beam_examples:
+    paths = G2P(code).candidates(word, beam_width=width)
     print(f"\n  [{lang}] {word!r}  (beam_width={width})")
     for path in paths:
         ipa_str = "".join(path.segments)
@@ -91,18 +92,14 @@ print("\n" + "=" * 60)
 print("4. Allophone expansion")
 print("=" * 60)
 
-# Without allophones: canonical IPA only
-paths_no_allo = tok_en.ipa_beam("cat", beam_width=8, expand_allophones=False)
-# With allophones: surface realisations included
-paths_with_allo = tok_en.ipa_beam("cat", beam_width=8, expand_allophones=True)
-
-print(f"\n  [en] 'cat'  without allophones ({len(paths_no_allo)} paths):")
-for p in paths_no_allo:
-    print(f"    /{''.join(p.segments)}/  score={p.score:.1f}")
-
-print(f"\n  [en] 'cat'  with allophones ({len(paths_with_allo)} paths):")
-for p in paths_with_allo:
-    print(f"    /{''.join(p.segments)}/  score={p.score:.1f}")
+# Each lattice slot lists the candidates of one grapheme. Allophone
+# expansion adds the surface realisations to every slot.
+for expand in (False, True):
+    label = "with" if expand else "without"
+    print(f"\n  [en] 'cat'  {label} allophones:")
+    for slot in tok_en.ipa_lattice("cat", expand_allophones=expand):
+        shown = ", ".join(f"/{c.ipa}/ {c.cost:.1f}" for c in slot.candidates)
+        print(f"    {slot.grapheme!r:4}  {shown}")
 
 
 # ── 5. Multi-language comparison ─────────────────────────────────────────
@@ -114,9 +111,7 @@ print("=" * 60)
 # The letter sequence "ch" behaves very differently by language
 word = "ch"
 for lang_code, label in [("pt-PT", "pt-PT"), ("fr-FR", "fr-FR"), ("it-IT", "it-IT")]:
-    spec = orthography2ipa.get(lang_code)
-    tok = PhonetokTokenizer(spec)
-    paths = tok.ipa_beam(word, beam_width=4)
+    paths = G2P(lang_code).candidates(word, beam_width=4)
     if paths:
         candidates = " / ".join("".join(p.segments) for p in paths)
         print(f"  [{label}] ⟨ch⟩  →  {candidates}")

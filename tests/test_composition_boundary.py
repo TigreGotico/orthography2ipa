@@ -18,6 +18,7 @@ from orthography2ipa.ir.interpreter import Interpreter
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.schema import LanguageSpecModel
 from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec
+from tests.tok_best import best_ipa
 
 REPO = Path(__file__).resolve().parent.parent
 LUA_CLI = REPO / "scripts" / "ir_lua_cli.lua"
@@ -115,7 +116,7 @@ def test_the_position_stem_initial_ranks_after_word_final_and_before_intervocali
 
 
 def test_the_legacy_tokenizer_loads_the_spec_and_ignores_the_table():
-    assert isinstance(PhonetokTokenizer(_spec()).ipa_best("girosole"), str)
+    assert isinstance(best_ipa(PhonetokTokenizer(_spec()), "girosole"), str)
 
 
 @pytest.mark.parametrize("composition,message", [

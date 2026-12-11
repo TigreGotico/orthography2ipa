@@ -27,6 +27,7 @@ from orthography2ipa.allophony import compile_allophone_rescorer
 from orthography2ipa.g2p import G2P
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
+from tests.tok_best import best_ipa
 
 
 # ─── helpers (mirroring tests/test_allophone_rules.py) ─────────────────────
@@ -41,7 +42,7 @@ def _spec(graphemes, rules=(), *, code="xx-gem"):
 def _tok_best(spec, word):
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 # ─── Engine-generic unit tests (synthetic language, no real data) ──────────

@@ -53,7 +53,11 @@ class RoughOugh(LatticeRescorer):
 
 
 print("\n" + "=" * 60)
-print("3. Refining the beam with a rescorer")
+print("3. Refining the lattice with a rescorer")
 print("=" * 60)
-print(f"  generic beam : tough -> {tok.ipa_best('tough')!r}")
-print(f"  with rescorer: tough -> {tok.ipa_best('tough', rescorer=RoughOugh())!r}")
+def top_reading(word, rescorer=None):
+    return "".join(slot.top.ipa for slot in tok.ipa_lattice(word, rescorer=rescorer))
+
+
+print(f"  generic lattice: tough -> {top_reading('tough')!r}")
+print(f"  with rescorer  : tough -> {top_reading('tough', RoughOugh())!r}")
