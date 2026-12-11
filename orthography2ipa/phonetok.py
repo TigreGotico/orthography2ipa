@@ -14,6 +14,7 @@ import itertools
 import math
 import re
 import unicodedata
+import warnings
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple
@@ -2066,7 +2067,19 @@ class PhonetokTokenizer:
 
     # ─── IPA beam search ────────────────────────────────────────────────
 
-    def ipa_beam(
+    def ipa_beam(self, text: str, **kwargs) -> List[IPAPath]:
+        """Deprecated. Use ``G2P.candidates``, ``G2P.transcribe`` or :meth:`ipa_lattice`.
+
+        Takes the keyword arguments of :meth:`_ipa_beam`.
+        """
+        warnings.warn(
+            "ipa_beam is deprecated; use G2P.candidates or G2P.transcribe, or ipa_lattice",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self._ipa_beam(text, **kwargs)
+
+    def _ipa_beam(
             self,
             text: str,
             *,
@@ -2188,9 +2201,14 @@ class PhonetokTokenizer:
         """Return the single best (most canonical) IPA transcription.
 
         Equivalent to ``ipa_beam(..., beam_width=1)[0].ipa``. Accepts the
-        same optional *rescorer* as :meth:`ipa_beam`.
+        same optional *rescorer* as :meth:`ipa_beam`. Deprecated.
         """
-        paths = self.ipa_beam(
+        warnings.warn(
+            "ipa_best is deprecated; use G2P.candidates or G2P.transcribe, or ipa_lattice",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        paths = self._ipa_beam(
             text,
             beam_width=1,
             expand_allophones=expand_allophones,
