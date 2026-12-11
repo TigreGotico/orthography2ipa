@@ -62,7 +62,7 @@ A part of the library that stays in Python brings back the separate program. The
 
 ## Limits
 
-- The host hooks do not travel. A bundle carries no rescorer, no plugin syllabifier, no lexicon function and no markup step. The export refuses an engine that has one. [host-hooks.md](host-hooks.md) lists each hook and the fragment part that replaces it.
+- The host hooks do not travel. A bundle carries no rescorer, no plugin syllabifier, no markup step and no lexicon function. The lexicon of an engine is a table, and it travels as the IR `words` table. The export refuses an engine that has one. [host-hooks.md](host-hooks.md) lists each hook and the fragment part that replaces it.
 - The IR does not expand numbers or dates. A caller expands them before the phonemizer.
 - The Lua interpreter offers no lattice view, no phoneme markup and no per-word confidence ([run_ir_in_lua.md](../guide/run_ir_in_lua.md)).
 

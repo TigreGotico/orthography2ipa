@@ -12,7 +12,7 @@ The IR is the compiled form of a spec. The Python interpreter and the Lua interp
 
 The Lua interpreter has no host hooks. It runs no normaliser, plugin rescorer, plugin syllabifier or sentence plugin, and it gives no phoneme markup, no per-word confidence and no lattice or candidate view. [plugins.md](../engine/plugins.md) lists what stays in the Python host.
 
-The IR holds no lexicon. The Lua interpreter starts with an empty one, and the host adds entries at run time with `set_lexicon`, as step 6 shows. The export to loom stops with `HostHooksError` for an engine whose pipeline has a lexicon or any other host hook, unless the caller passes `allow_host_hooks=True`. The exported file then lists the dropped hooks and still holds no lexicon, markup or confidence ([host-hooks.md](../ir/host-hooks.md)).
+The compiled IR of a language holds no lexicon unless a fragment brings a `words` table. The Lua interpreter starts with an empty run-time lexicon, and the host adds entries at run time with `set_lexicon`, as step 6 shows. The export to loom writes the lexicon of an engine as the `words` table of the IR. It stops with `HostHooksError` for an engine with any other host hook, unless the caller passes `allow_host_hooks=True`. The exported file then lists the dropped hooks and holds no markup or confidence ([host-hooks.md](../ir/host-hooks.md)).
 
 The Python blocks on this page use the fence `py`, so the test of the examples does not run them. They write files into the current directory.
 
