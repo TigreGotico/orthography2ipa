@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.1.1a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.1a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.0a1...10.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): read alif waṣla and ayl initial alif with the glottal onset [\#3292](https://github.com/TigreGotico/orthography2ipa/pull/3292) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.0.0a1...10.1.0a1)
@@ -353,10 +361,6 @@
 ## [8.2.1a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.2.0a1...8.2.1a1)
-
-**Merged pull requests:**
-
-- fix\(it\): read í and ú as stressed vowels, and q with no u as /k/ [\#3133](https://github.com/TigreGotico/orthography2ipa/pull/3133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [8.2.0a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.0a1) (2026-12-06)
 
