@@ -6,10 +6,18 @@ the first table are the readings that arbtok's ConsonantalGlideRescorer gave on
 the spec before this change (issue #3296). The second table pins real article
 words, which must not move.
 """
+import importlib.util
+from pathlib import Path
+
 import pytest
 
 import orthography2ipa as o
 from orthography2ipa import PhonetokTokenizer, compile_allophone_rescorer, get
+
+_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "gen_glide_article_keys.py"
+_spec = importlib.util.spec_from_file_location("gen_glide_article_keys", _SCRIPT)
+keys_script = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(keys_script)
 
 KASRA_YA = "ِي"
 VOWEL_ONSETS = "aiueoɑə"
@@ -89,3 +97,8 @@ def test_every_vowel_initial_key_makes_the_yaa_consonantal(code):
             if slots[1].grapheme == KASRA_YA and slots[2].grapheme == key and slots[1].top.ipa != "ij":
                 wrong.append((key, tail, slots[1].top.ipa))
     assert wrong == []
+
+
+def test_the_rule_list_is_the_computed_list():
+    rule = next(r for r in get("arb").allophone_rules if r.id == keys_script.RULE_ID)
+    assert list(rule.followed_by_grapheme) == keys_script.article_keys()
