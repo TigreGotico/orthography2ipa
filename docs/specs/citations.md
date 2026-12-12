@@ -56,7 +56,7 @@ The test in `tests/test_citation_report.py` keeps the number of `unsourced`, `in
 
 ## Totals
 
-`citation_status.json` holds the counts of each spec that has rules of its own. It covers all spec files, stubs included, in one file. The committed file has 3,580 rules in 220 specs: 1,781 `cited`, 772 `inferred`, 501 `partial` and 526 `unsourced`. A stub rule whose notes name no source is `unsourced`. Run `python scripts/citation_report.py --totals` to print the totals per status and the number of specs.
+`citation_status.json` holds the counts of each spec that has rules of its own. It covers all spec files, stubs included, in one file. The committed file has 3,582 rules in 220 specs: 1,781 `cited`, 772 `inferred`, 503 `partial` and 526 `unsourced`. A stub rule whose notes name no source is `unsourced`. Run `python scripts/citation_report.py --totals` to print the totals per status and the number of specs.
 
 An allophone rule of a spec with the id of a rule of an inherited spec (`inherits` or a `*_base` key) and no `phonemes` only switches that rule off. The report does not count it, because the spec defines no rule. An override that has `phonemes` is a rule of the spec. The report counts it in the spec with its own status.
 
