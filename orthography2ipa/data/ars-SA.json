@@ -416,6 +416,22 @@
       "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
     },
     {
+      "id": "NAJD_AFFRIC_K_AFTER",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "ts",
+      "preceded_by_phoneme": [
+        "i",
+        "iː",
+        "j",
+        "e",
+        "eː"
+      ],
+      "syllable_position": "coda",
+      "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020): /k/ → [ts] after an adjacent front vowel — /dik/ → [dits] 'rooster' (ex. 2). CODA ONLY: a /k/ that starts a syllable with a back or central vowel is not affricated (Al Mahmoud 2020 pp.65-66, exx. 14 [kʊm] and 16 [kʊl]; pp.73-74, exx. 37, 39: masculine /lɪk/ is never [lɪts]; Alshammari 2026 p.1336: affrication is categorically blocked in the proximity of back vowels), so عَلَيْكُم stays [ʕaˈleːkum] and فِيكُم [fiːkum]. See NAJD_AFFRIC_K_BEFORE for why /a/ is not a trigger. KNOWN GAP: the real trigger is a TAUTOSYLLABIC front vowel, not an adjacent one — /ʕɪlk/ → [ʕɪlts] (ex. 3) and /rɪzq/ → [rɪzdz] (ex. 11) affricate a coda velar across an intervening consonant. The rule schema can condition on the IMMEDIATELY neighbouring phoneme and on syllable_position, but it cannot say 'the nucleus of my own syllable is front', so those forms are missed (they come out [ʕilk], [rizɡ]). Under-applying is the honest failure here."
+    },
+    {
       "id": "NAJD_K_STOP_BEFORE_GLIDE",
       "phonemes": [
         "k"
@@ -428,8 +444,14 @@
         "ا",
         "اً",
         "اَ",
-        "اُ",
-        "اِ",
+        "ة",
+        "وَ",
+        "وَا",
+        "وَوْ",
+        "وَيْ",
+        "وَٱ",
+        "وُ",
+        "وِٱ",
         "ى",
         "ً",
         "ًا",
@@ -440,16 +462,25 @@
         "ُو",
         "ُوا",
         "ُوو",
+        "ُوي",
         "ُوَ",
+        "ُوَا",
         "ِ",
         "ِي",
         "ِيي",
-        "ِيَ"
+        "ِيَ",
+        "ِيَا",
+        "ْي",
+        "ٰ",
+        "ٱَ",
+        "ٱُ",
+        "ٱِ",
+        "ی"
       ],
       "notes": "Keeps the stop /k/ in kasra + yāʾ + vowel (كِيا /kija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical and optional (Alshammari 2026, p. 1335: it \"almost always remains optional\"). No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
       "source_id": "alrashed2025",
       "locator": "p. 24",
-      "citation_status": "partial"
+      "citation_status": "inferred"
     },
     {
       "id": "NAJD_AFFRIC_K_BEFORE",
@@ -465,22 +496,6 @@
         "eː"
       ],
       "notes": "Najdi velar affrication (Ingham 1994, pp.13-14; Al Mahmoud 2020, Education and Linguistics Research 6(2):62-72, exx. 1-9): /k/ → [ts] before an adjacent FRONT vowel — /kis/ → [tsis] 'bag' (ex. 1). Affrication is FREE VARIATION ([k] ~ [ts]); a single-output transcriber must pick one and picks the affricate, the dialect-diagnostic reflex. HOW THE ENGINE CARRIES THE VARIATION: this rule rewrites the slot, so transcribe_word() gives the affricate and candidates() (the pre-rule beam) gives the plain velar; the plain~affricate pair itself lives in the allophones table (k: [k, ts], declared in this spec's allophones) and both arcs appear in candidates() only with expand_allophones=True, where the allophone branch is not conditioned on the vowel. A caller who wants two arcs must opt in; a caller reading one output gets the dialect-diagnostic reflex. SCOPE — /a/ is deliberately NOT a trigger. Al Mahmoud (2020) §3.1 shows the fatha environment splits LEXICALLY: /kɛlb/ 'dog' → [tsɛlb] has a front vowel, /qʌlb/ 'heart' → [ɡʌlb] (*[dzʌlb], rejected by the informant) a central one — and both are written with the same fatha, so no rule reading the orthography can separate them. Reading كلب as [tsalb] would force قلب to *[dzalb] too. Under-applying is the honest failure. /keɪf/ → [tsef] 'how' (ex. 4) is reached through /eː/: fatha + ⟨ي⟩ + sukun is the grapheme key [eː] (see the spec notes, item 6), so كَيْف gives [tseːf]. /aj/ itself is not listed, because listing it makes `aj` an ATOM everywhere, and ⟨َيّ⟩ /ajj/ then re-segments as aj+j and the inherited emphatic-backing rules (AR_PEN_EMPH_BACK_A_*) stop seeing an /a/ (طَيِّب would give [tˤajjib] for [tˤɑjjib])."
-    },
-    {
-      "id": "NAJD_AFFRIC_K_AFTER",
-      "phonemes": [
-        "k"
-      ],
-      "surface": "ts",
-      "preceded_by_phoneme": [
-        "i",
-        "iː",
-        "j",
-        "e",
-        "eː"
-      ],
-      "syllable_position": "coda",
-      "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020): /k/ → [ts] after an adjacent front vowel — /dik/ → [dits] 'rooster' (ex. 2). CODA ONLY: a /k/ that starts a syllable with a back or central vowel is not affricated (Al Mahmoud 2020 pp.65-66, exx. 14 [kʊm] and 16 [kʊl]; pp.73-74, exx. 37, 39: masculine /lɪk/ is never [lɪts]; Alshammari 2026 p.1336: affrication is categorically blocked in the proximity of back vowels), so عَلَيْكُم stays [ʕaˈleːkum] and فِيكُم [fiːkum]. See NAJD_AFFRIC_K_BEFORE for why /a/ is not a trigger. KNOWN GAP: the real trigger is a TAUTOSYLLABIC front vowel, not an adjacent one — /ʕɪlk/ → [ʕɪlts] (ex. 3) and /rɪzq/ → [rɪzdz] (ex. 11) affricate a coda velar across an intervening consonant. The rule schema can condition on the IMMEDIATELY neighbouring phoneme and on syllable_position, but it cannot say 'the nucleus of my own syllable is front', so those forms are missed (they come out [ʕilk], [rizɡ]). Under-applying is the honest failure here."
     },
     {
       "id": "NAJD_AFFRIC_G_AFTER",
@@ -507,8 +522,14 @@
         "ا",
         "اً",
         "اَ",
-        "اُ",
-        "اِ",
+        "ة",
+        "وَ",
+        "وَا",
+        "وَوْ",
+        "وَيْ",
+        "وَٱ",
+        "وُ",
+        "وِٱ",
         "ى",
         "ً",
         "ًا",
@@ -519,16 +540,25 @@
         "ُو",
         "ُوا",
         "ُوو",
+        "ُوي",
         "ُوَ",
+        "ُوَا",
         "ِ",
         "ِي",
         "ِيي",
-        "ِيَ"
+        "ِيَ",
+        "ِيَا",
+        "ْي",
+        "ٰ",
+        "ٱَ",
+        "ٱُ",
+        "ٱِ",
+        "ی"
       ],
       "notes": "Keeps the stop /ɡ/ in kasra + yāʾ + vowel (كِيا /ɡija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical and optional (Alshammari 2026, p. 1335: it \"almost always remains optional\"). No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
       "source_id": "alrashed2025",
       "locator": "p. 24",
-      "citation_status": "partial"
+      "citation_status": "inferred"
     },
     {
       "id": "NAJD_AFFRIC_G_BEFORE",

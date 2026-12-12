@@ -36,6 +36,7 @@ def _ipa(lang: str, word: str) -> str:
 from orthography2ipa.json_loader import _overlay_by_id
 from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
 from orthography2ipa.rescorer import LatticeRescorer
+from orthography2ipa.schema import AllophoneRuleModel
 from orthography2ipa.types import (
     FIELD_INHERITANCE,
     AllophoneRule,
@@ -395,6 +396,24 @@ class TestOffsetContext:
         assert _ipa("uk", "Ізмір") == "izʲmʲir"
         # ⟨знання⟩ keeps a plain ⟨з⟩: the ⟨н⟩ after it is not softened by ⟨а⟩
         assert _ipa("uk", "знання") == "znanʲːa"
+
+    def test_a_grapheme_two_slots_ahead_decides(self):
+        """``followed_by_grapheme_2`` reads the letter after the next letter."""
+        rule = AllophoneRule(id="G2", phonemes=("k",), surface="x",
+                             followed_by_grapheme=("b",),
+                             followed_by_grapheme_2=("A",))
+        spec = _spec({"a": ["a"], "b": ["b"], "t": ["t"], "k": ["k"]}, (rule,))
+        assert _tok_best(spec, "kba") == "xba"   # a stands two ahead
+        assert _tok_best(spec, "kbt") == "kbt"   # t stands two ahead
+        assert _tok_best(spec, "kb") == "kb"     # nothing stands two ahead
+
+    def test_the_loader_and_the_schema_keep_followed_by_grapheme_2(self):
+        rule = next(r for r in get("afb").allophone_rules
+                    if r.id == "GULF_K_STOP_BEFORE_GLIDE")
+        assert "ا" in rule.followed_by_grapheme_2
+        model = AllophoneRuleModel(id="X", phonemes="k", surface="x",
+                                   followed_by_grapheme_2=["a"])
+        assert model.followed_by_grapheme_2 == ["a"]
 
 
 class TestRequiresOtherNucleus:

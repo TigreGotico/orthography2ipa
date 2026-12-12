@@ -860,6 +860,11 @@ class AllophoneRule:
     overlay, and an empty ``phonemes`` disables an inherited rule. A bare string
     for ``phonemes`` becomes a 1-tuple. ``append`` and ``surface`` exclude each
     other. ``mutates_neighbor`` needs ``mutates_neighbor_side``.
+
+    ``followed_by_grapheme_2`` lists the source graphemes that may stand two
+    slots ahead. It is the twin of ``followed_by_grapheme`` one slot further,
+    for a trigger that ``followed_by_phoneme_2`` cannot name because the first
+    reading of the letter is shared with another letter (Arabic alif and hamza).
     """
     id: str
     phonemes: Tuple[str, ...]
