@@ -307,9 +307,9 @@ def test_the_letter_list_of_each_rule_is_the_computed_one(lect):
         assert set(rule.followed_by_grapheme_2) == computed, rule.id
 
 
-def test_the_article_keys_stay_out():
-    """Before the article the spec reads a long vowel, not the glide (كِيالَة)."""
+def test_the_article_keys_are_in():
+    """Before the article key the yāʾ is a consonant (كِيالَة), so the stop stays."""
     rule = next(r for r in o.get("afb").allophone_rules
                 if r.id == "GULF_K_STOP_BEFORE_GLIDE")
-    assert "ال" not in rule.followed_by_grapheme_2
-    assert o.transcribe("كِيالَة", "afb") == "ˈtʃiːala"
+    assert "ال" in rule.followed_by_grapheme_2
+    assert o.transcribe("كِيالَة", "afb") == "ˈkijala"
