@@ -1778,6 +1778,49 @@
       "citation_status": "inferred"
     },
     {
+      "id": "BR_FINAL_ESH_EPENTHETIC_I",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "ʃi",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "h"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "The ⟨sh⟩ of word-final ⟨esh⟩ is [ʃ], and a Brazilian speaker adds the epenthetic vowel [i] after the final consonant of a foreign word: Bangladesh [bɐ̃ɡlaˈdɛʃi]. Vanin (2009: 83, section 'Epêntese no final de palavra (paragoge)') lists straight flush [is'treitʃi. 'fluʃi], checked against the Houaiss dictionary. The source covers the final ⟨sh⟩ of one word and says nothing about ⟨esh⟩, so the rule is partial. The maintainer ruling gives the ⟨sh⟩ value [ʃ] and the stress.",
+      "source_id": "vanin2009",
+      "locator": "p. 83",
+      "citation_status": "partial"
+    },
+    {
+      "id": "BR_FINAL_ESH_OPEN_E",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "esh"
+      ],
+      "followed_by_2": "consonant",
+      "followed_by_3": "word_boundary",
+      "notes": "Word-final ⟨esh⟩ takes a stressed open [ɛ]: Bangladesh [bɐ̃ɡlaˈdɛʃi]. The stress sits on this syllable through final_stress_endings. The conditions are the vowel before ⟨s⟩, one more consonant letter, the word end, and the letters ⟨esh⟩ in the word: the rule layer cannot name the silent ⟨h⟩ itself, and the word-contains test with ⟨esh⟩ keeps the rule off words such as chest. The value is a ruling of the project maintainer, a native pt-PT speaker: final ⟨esh⟩ does not occur in native Portuguese words and reads [ˈɛʃ] in both pt-PT and pt-BR. No published source states the pt-BR vowel.",
+      "source_id": "maintainer_ruling_final_esh",
+      "citation_status": "partial"
+    },
+    {
       "id": "BR_OPEN_O_BEFORE_X_KS",
       "phonemes": [
         "o"
@@ -2074,6 +2117,22 @@
       "url": "https://repositorio.unesp.br/server/api/core/bitstreams/070c9b8b-f9bd-4682-92a7-bf862e081c06/content",
       "pages": "25",
       "notes": "READ (printed p. 25 = PDF p. 26, sec. 9.2.2). Transcription guide for the paulista dialect. It transcribes muito as the nasal diphthong with nasal glide (PT_LEX_NASAL_UI_GLIDE)."
+    },
+    {
+      "id": "vanin2009",
+      "author": "Vanin, Aline Aver",
+      "year": 2009,
+      "title": "A influência da percepção inferencial na formação de vogal epentética em estrangeirismos",
+      "publisher": "Letrônica 2(2), 71-85",
+      "pages": "81-83",
+      "notes": "READ (printed p. 83, section 'Epêntese no final de palavra (paragoge)'). Word-final epenthetic [i] after a consonant of a loanword: straight flush [is'treitʃi. 'fluʃi]. Forms checked against the Houaiss dictionary (2002), p. 81."
+    },
+    {
+      "id": "maintainer_ruling_final_esh",
+      "author": "Project maintainer (native pt-PT speaker)",
+      "year": 2026,
+      "title": "Maintainer decision: word-final esh reads [ˈɛʃ] in pt-PT and pt-BR",
+      "notes": "TYPE: maintainer decision, not a published source. Word-final ⟨esh⟩ does not occur in native Portuguese words. It reads as a stressed open e plus [ʃ], stress on that syllable, in both lects."
     }
   ],
   "wikipedia": [
@@ -2231,6 +2290,7 @@
       "l",
       "z",
       "x",
+      "esh",
       "i",
       "u",
       "im",
