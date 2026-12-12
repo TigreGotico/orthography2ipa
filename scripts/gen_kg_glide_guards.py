@@ -67,6 +67,18 @@ def rewrite(text: str, rule_ids, keys) -> str:
     return text
 
 
+def with_source(text: str) -> str:
+    """Add the source entry that the rules cite, copied from afb.json, if the file lacks it."""
+    if '"id": "alrashed2025"' in text:
+        return text
+    afb = json.loads((DATA / "afb.json").read_text(encoding="utf-8"))
+    entry = next(s for s in afb["sources"] if s["id"] == "alrashed2025")
+    marker = '  "sources": [\n'
+    block = "    " + json.dumps(entry, ensure_ascii=False, indent=2).replace("\n", "\n    ") + ",\n"
+    at = text.index(marker) + len(marker)
+    return text[:at] + block + text[at:]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group(required=True)
@@ -77,7 +89,7 @@ def main() -> int:
     for stem, (code, ids) in RULES.items():
         path = DATA / f"{stem}.json"
         old = path.read_text(encoding="utf-8")
-        new = rewrite(old, ids, glide_keys(code))
+        new = with_source(rewrite(old, ids, glide_keys(code)))
         json.loads(new)
         if new != old:
             stale += 1
