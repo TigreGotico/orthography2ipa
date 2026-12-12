@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Egyptian Arabic, Cairene (مصري, the prestige urban koine and most widely understood Arabic dialect via film/TV).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 210 of the 326 spellings of its letter table and takes the other 116 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1956 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 210 of the 329 spellings of its letter table and takes the other 119 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/arz-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -428,8 +428,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [ʒ] |  |

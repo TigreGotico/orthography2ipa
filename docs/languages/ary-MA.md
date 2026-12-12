@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Moroccan Arabic 'Darija' (دارجة). Most divergent mainstream dialect.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1962 to 2026. [Sources](#sources) lists them. The spec file writes 17 of the 259 spellings of its letter table and takes the other 242 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1962 to 2026. [Sources](#sources) lists them. The spec file writes 17 of the 262 spellings of its letter table and takes the other 245 from [Proto-Maghrebi Arabic](ar-x-maghrebi.md) `ar-x-maghrebi`.
 
 The [spec file](../../orthography2ipa/data/ary-MA.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -359,8 +359,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [ʒ] [dʒ] |  |

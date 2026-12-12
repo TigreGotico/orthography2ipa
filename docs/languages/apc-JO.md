@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Jordanian Arabic, Ammani koine, a new dialect formed from Jordanian + urban Palestinian contact (Al-Wer 2020).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 8 of the 262 spellings of its letter table and takes the other 254 from [Proto-Levantine Arabic](apc.md) `apc`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1964 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 8 of the 265 spellings of its letter table and takes the other 257 from [Proto-Levantine Arabic](apc.md) `apc`.
 
 The [spec file](../../orthography2ipa/data/apc-JO.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -359,8 +359,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [tʃ] |  |

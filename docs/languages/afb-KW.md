@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Kuwaiti Arabic, the best-documented Gulf variety. Inherits the Gulf features: *q → [ɡ] (with [q] a formal/MSA candidate), velar affrication /k/→[tʃ] and /ɡ/→[dʒ] before high front /i, iː/, interdentals /θ ð ðˤ/ retained.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1975 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 263 from [Proto-Gulf Arabic](afb.md) `afb`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1975 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 266 from [Proto-Gulf Arabic](afb.md) `afb`.
 
 The [spec file](../../orthography2ipa/data/afb-KW.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -355,8 +355,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [tʃ] |  |

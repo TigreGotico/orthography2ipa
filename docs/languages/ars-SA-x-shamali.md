@@ -35,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Northern Najdi (Shamali) of Ha\u02beil, the variety of Alshammari (2026), spoken across the northern Najd. IT DIFFERS FROM ITS PARENT IN EXACTLY ONE RULE and the spec carries only that rule, everything else -- qaf as /\u0261/, the interdentals, gahawa, emphasis spreading, stress -- is inherited from ars-SA unchanged.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 263 from [Najdi Arabic](ars-SA.md) `ars-SA`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 266 from [Najdi Arabic](ars-SA.md) `ars-SA`.
 
 The [spec file](../../orthography2ipa/data/ars-SA-x-shamali.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -347,8 +347,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨چ⟩ | [ts] |  |
 | ⟨ک⟩ | [k] |  |

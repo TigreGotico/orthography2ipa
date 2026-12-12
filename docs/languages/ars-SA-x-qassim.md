@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Qassimi Arabic (قصيمي), the Najdi variety of the Qaṣīm region of central Saudi Arabia (Buraydah, ʿUnayzah, ar-Rass).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 3 of the 265 spellings of its letter table and takes the other 262 from [Najdi Arabic](ars-SA.md) `ars-SA`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 3 of the 268 spellings of its letter table and takes the other 265 from [Najdi Arabic](ars-SA.md) `ars-SA`.
 
 The [spec file](../../orthography2ipa/data/ars-SA-x-qassim.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -363,8 +363,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [b] |  |
 | ⟨چ⟩ | [ʃ] [ts] |  |
