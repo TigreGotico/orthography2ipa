@@ -1776,7 +1776,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `stress` allophone values `pretonic`, `posttonic` | `syll idx_lt_stressed`, `not` |
 | `preceded_by_3`, `followed_by_3` | class predicate at offset ±3 |
 | `preceded_by_surface_phoneme_2` | `top_seg_in -2 1 set`: the last segment of the top candidate two slots back, over the pass input |
-| `preceded_by_grapheme`, `followed_by_grapheme`, `followed_by_grapheme_not` | `entry_in ±1`, `not` |
+| `preceded_by_grapheme`, `followed_by_grapheme`, `followed_by_grapheme_2`, `followed_by_grapheme_not` | `entry_in ±1`, `entry_in 2`, `not` |
 | `word_contains_grapheme`, `_not` | `word_has`, `not word_has`: a substring test over the lowercased source word. This needed the new primitive 12. |
 | `requires_other_nucleus`, `followed_by_nucleus` | `["top_nucleus","other"]` and `["top_nucleus","later"]`, negated when the field is false. The test reads each slot's top candidate on the pass input, so a silent ⟨e⟩ (top candidate `""`) does not count. |
 | `surface`, `append` | precomputed `out` strings |

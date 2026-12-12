@@ -323,6 +323,42 @@
       "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
     },
     {
+      "id": "GULF_K_STOP_BEFORE_GLIDE",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "k",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /k/ in kasra + yāʾ + vowel (كِيا /kija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical, and a velar stop can stand next to a front vowel. No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
+    },
+    {
       "id": "GULF_K_AFFRICATION",
       "phonemes": [
         "k"
@@ -333,6 +369,42 @@
         "iː"
       ],
       "notes": "Velar affrication (kashkasha): /k/ → [tʃ] adjacent to a high front vowel /i, iː/. Alshammari 2026 (JLTR 17(4):1333-1341), literature review p.1335: 'Mustafawi (2006, 2007) examines the affrication phenomenon of velar stops /k/ and /g/ in Qatari Arabic (QA)... She proposes that the velar stop undergoes affrication only in the stem when adjacent to the high front vowels /i/ or /i:/. Conversely, affrication is blocked by the presence of any other segments including front vowels that are [-high].' The general Gulf/Peninsular pattern (attributed there to Ingham 1994; Holes 1991) affricates /k/ to [tʃ] 'in the presence of front vowels'. LIMITATIONS: the alternation is historically lexicalised — per Johnstone (1967), as reported in Alshammari 2026 p.1335, velar affrication 'is clearly no longer productive in Eastern Arabic' and /tʃ/ has 'attained the status of an independent phoneme'. It is further blocked by adjacent emphatics and by the OCP near /s z/. This rule models only the regular onset case (following high front vowel); coda affrication (e.g. samak → simatʃ) and emphatic/OCP blocking are not modelled. LEXICALIZED-CLASS EXEMPTION: because the alternation is lexicalized rather than productive (Johnstone 1967, as reported in Alshammari 2026 p.1335), the rule's bare 'front-vowel adjacency' condition OVER-APPLIES to words that stand outside the affricating class — سَاكِن 'living/resident' keeps [saːkin], not *[saːtʃin] (arbitrated gold, both judges; Johnstone). Such items are carried as word_exceptions, since a purely phonological onset rule cannot see lexical class membership. Input contract: fully diacritised (tashkeel) Arabic, so the conditioning vowel is a written kasra/yāʔ."
+    },
+    {
+      "id": "GULF_G_STOP_BEFORE_GLIDE",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "ɡ",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /ɡ/ in kasra + yāʾ + vowel (كِيا /ɡija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical, and a velar stop can stand next to a front vowel. No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
     },
     {
       "id": "GULF_G_AFFRICATION",
@@ -360,6 +432,17 @@
   "quality": "research",
   "script_type": "abjad",
   "sources": [
+    {
+      "id": "alrashed2025",
+      "author": "Alrashed, A.",
+      "year": 2025,
+      "title": "The Phonemic Status of Affricates in Qassimi Arabic",
+      "publisher": "International Journal of Linguistics Studies 5(5)",
+      "url": "https://doi.org/10.32996/ijls.2025.5.5.3",
+      "pages": "24",
+      "notes": "Qassimi Arabic, a Najdi variety. Section 4.1, p. 24: velar stops \"also occur immediately next to front vowels\" ([mɪskiːn] 'poor', [sɪliːɡ] 'traditional food'), and the overlap \"directly contradicts accounts in which adjacency to front vowels is sufficient to predict affrication\". The paper does not treat a /k/ or /ɡ/ before kasra + yāʾ + vowel.",
+      "wikipedia_url": null
+    },
     {
       "id": "alshammari2026",
       "author": "Alshammari, K. K.",

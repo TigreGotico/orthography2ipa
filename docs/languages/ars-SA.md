@@ -9,7 +9,7 @@ see: `docs/languages/ar-x-peninsul.md`, `docs/languages/a-z.md`, `docs/specs/qua
 -->
 
 <!-- atlas:summary begin -->
-Najdi Arabic is a Central Semitic language, written in the Arabic script. Its code names Saudi Arabia. The `ars-SA` spec is at the research tier. It cites 11 sources and has 3 scored datasets.
+Najdi Arabic is a Central Semitic language, written in the Arabic script. Its code names Saudi Arabia. The `ars-SA` spec is at the research tier. It cites 12 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Najdi Arabic (نجدي), central Arabia incl. Riyadh, the prestige variety within Saudi Arabia. Primary reference Ingham (1994) Najdi Arabic: Central Arabian.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 38 of the 266 spellings of its letter table and takes the other 228 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1994 to 2026. [Sources](#sources) lists them. The spec file writes 38 of the 266 spellings of its letter table and takes the other 228 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/ars-SA.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -56,19 +56,20 @@ These specs name `ars-SA` as their parent. They are sorted by country, and a lec
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 11 works. 7 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
+The spec cites 12 works. 8 of them have a DOI or a URL. The spec file holds a note on what 9 of them support.
 
-1. <a id="src-ingham1994"></a>Ingham, B. (1994). *Najdi Arabic: Central Arabian*. John Benjamins (Library of Arabic Linguistics 1). Cited: 13-16.
-2. <a id="src-almahmoud2020"></a>Al Mahmoud, M.S. (2020). *A Constraint-based Analysis of Velar Affrication in Najdi vs. Hijazi Arabic*. Education and Linguistics Research 6(2), 62-72. doi:10.5296/elr.v6i2.17551. Cited: 62-72. DOI [10.5296/elr.v6i2.17551](https://doi.org/10.5296/elr.v6i2.17551)
-3. <a id="src-alshammari2026"></a>Alshammari, K.K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). [jltr.academypublication.com](https://jltr.academypublication.com/index.php/jltr/article/view/13179)
-4. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
-5. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
-6. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
-7. <a id="src-mahzari2023"></a>Mahzari, M. (2023). *The Historical Changes of /k/ and /q/ in Najdi Arabic: A Phonological Analysis*. Theory and Practice in Language Studies 13(3), 796-807. doi:10.17507/tpls.1303.30. Cited: 796-807. DOI [10.17507/tpls.1303.30](https://doi.org/10.17507/tpls.1303.30)
-8. <a id="src-algethami2023"></a>Algethami, G. (2023). *Acoustic characterization of Najdi Arabic Vowel System*. Proc. 20th ICPhS (Prague), paper 868, 3384-3386. Cited: 3384-3386. [internationalphoneticassociation.org](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/868.pdf)
-9. <a id="src-alajroush2020"></a>AlAjroush, N.A. (2020). *Phonological Development in Typically Developing Najdi Arabic-Speaking Children Aged 1-4 years*. PhD thesis, Newcastle University. Cited: 42. [theses.ncl.ac.uk](https://theses.ncl.ac.uk/jspui/handle/10443/5250)
-10. <a id="src-alruwaili2020"></a>Alruwaili, S. (2020). *Negation in Turaif Arabic: A Lexical-Functional Grammar Approach*. PhD thesis (Northern Najdi, Turaif). [ourarchive.otago.ac.nz](https://ourarchive.otago.ac.nz/handle/10523/10456)
-11. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
+1. <a id="src-alrashed2025"></a>Alrashed, A. (2025). *The Phonemic Status of Affricates in Qassimi Arabic*. International Journal of Linguistics Studies 5(5). Cited: 24. [doi.org](https://doi.org/10.32996/ijls.2025.5.5.3)
+2. <a id="src-ingham1994"></a>Ingham, B. (1994). *Najdi Arabic: Central Arabian*. John Benjamins (Library of Arabic Linguistics 1). Cited: 13-16.
+3. <a id="src-almahmoud2020"></a>Al Mahmoud, M.S. (2020). *A Constraint-based Analysis of Velar Affrication in Najdi vs. Hijazi Arabic*. Education and Linguistics Research 6(2), 62-72. doi:10.5296/elr.v6i2.17551. Cited: 62-72. DOI [10.5296/elr.v6i2.17551](https://doi.org/10.5296/elr.v6i2.17551)
+4. <a id="src-alshammari2026"></a>Alshammari, K.K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). [jltr.academypublication.com](https://jltr.academypublication.com/index.php/jltr/article/view/13179)
+5. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
+6. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
+7. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
+8. <a id="src-mahzari2023"></a>Mahzari, M. (2023). *The Historical Changes of /k/ and /q/ in Najdi Arabic: A Phonological Analysis*. Theory and Practice in Language Studies 13(3), 796-807. doi:10.17507/tpls.1303.30. Cited: 796-807. DOI [10.17507/tpls.1303.30](https://doi.org/10.17507/tpls.1303.30)
+9. <a id="src-algethami2023"></a>Algethami, G. (2023). *Acoustic characterization of Najdi Arabic Vowel System*. Proc. 20th ICPhS (Prague), paper 868, 3384-3386. Cited: 3384-3386. [internationalphoneticassociation.org](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/868.pdf)
+10. <a id="src-alajroush2020"></a>AlAjroush, N.A. (2020). *Phonological Development in Typically Developing Najdi Arabic-Speaking Children Aged 1-4 years*. PhD thesis, Newcastle University. Cited: 42. [theses.ncl.ac.uk](https://theses.ncl.ac.uk/jspui/handle/10443/5250)
+11. <a id="src-alruwaili2020"></a>Alruwaili, S. (2020). *Negation in Turaif Arabic: A Lexical-Functional Grammar Approach*. PhD thesis (Northern Najdi, Turaif). [ourarchive.otago.ac.nz](https://ourarchive.otago.ac.nz/handle/10523/10456)
+12. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -390,7 +391,7 @@ Whole-word exceptions (3): ⟨تَذْكِرَة⟩ [taðkira], ⟨مَاكِي�
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 57 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 59 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -442,10 +443,12 @@ The spec applies 57 allophone rules after the letters are read. The change colum
 | `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `NAJD_K_STOP_BEFORE_GLIDE` | /k/ → [k], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [kija] | [Alrashed 2025](#src-alrashed2025), [Alshammari 2026](#src-alshammari2026) |
 | `NAJD_AFFRIC_K_BEFORE` | /k/ → [ts], before [i] [iː] [j] [e] [eː] | ⟨'dog'⟩ [tsɛlb] | [Ingham 1994](#src-ingham1994), Al Mahmoud 2020 |
 | `NAJD_AFFRIC_K_AFTER` | /k/ → [ts], in the coda, after [i] [iː] [j] [e] [eː] | ⟨never⟩ [lɪts] | [Ingham 1994](#src-ingham1994), [Alshammari 2026](#src-alshammari2026), Al Mahmoud 2020 |
-| `NAJD_AFFRIC_G_BEFORE` | /ɡ/ → [dz], before [i] [iː] | - | [Ingham 1994](#src-ingham1994), [Alshammari 2026](#src-alshammari2026), [Mahzari 2023](#src-mahzari2023) |
 | `NAJD_AFFRIC_G_AFTER` | /ɡ/ → [dz], after [i] [iː] | - | [Ingham 1994](#src-ingham1994), [Alshammari 2026](#src-alshammari2026), [Mahzari 2023](#src-mahzari2023) |
+| `NAJD_G_STOP_BEFORE_GLIDE` | /ɡ/ → [ɡ], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [ɡija] | [Alrashed 2025](#src-alrashed2025), [Alshammari 2026](#src-alshammari2026) |
+| `NAJD_AFFRIC_G_BEFORE` | /ɡ/ → [dz], before [i] [iː] | - | [Ingham 1994](#src-ingham1994), [Alshammari 2026](#src-alshammari2026), [Mahzari 2023](#src-mahzari2023) |
 | `NAJD_GAHAWA_h` | /h/ → [ha], in the coda, before a consonant, after [a] [ɑ] | - | [Ingham 1994](#src-ingham1994) |
 | `NAJD_GAHAWA_x` | /x/ → [xa], in the coda, before a consonant, after [a] [ɑ] | - | [Ingham 1994](#src-ingham1994) |
 | `NAJD_GAHAWA_0263` | /ɣ/ → [ɣa], in the coda, before a consonant, after [a] [ɑ] | - | [Ingham 1994](#src-ingham1994) |

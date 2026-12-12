@@ -318,6 +318,7 @@ class AllophoneRuleModel(_Strict):
     followed_by_phoneme: Optional[List[str]] = None
     preceded_by_grapheme: Optional[List[str]] = None
     followed_by_grapheme: Optional[List[str]] = None
+    followed_by_grapheme_2: Optional[List[str]] = None
     followed_by_grapheme_not: Optional[List[str]] = None
     word_contains_grapheme: Optional[List[str]] = None
     word_contains_grapheme_not: Optional[List[str]] = None

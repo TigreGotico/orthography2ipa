@@ -373,7 +373,7 @@ Whole-word exceptions (3): ⟨أَعْرِف⟩ [ʔaʕʁif], ⟨بَاكِر⟩ 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 52 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 54 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -421,10 +421,12 @@ The spec applies 52 allophone rules after the letters are read. The change colum
 | `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
 | `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
-| `IQ_GILIT_AFFRIC_K_BEFORE` | /k/ → [k] | - | [Jasim 2020](#src-jasim2020) |
 | `IQ_GILIT_AFFRIC_K_AFTER` | /k/ → [k] | - | [Jasim 2020](#src-jasim2020) |
-| `IQ_GILIT_AFFRIC_G_BEFORE` | /ɡ/ → [ɡ] | - | - |
+| `IQ_GILIT_K_STOP_BEFORE_GLIDE` | /k/ → [k], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [kija] | Alrashed 2025 |
+| `IQ_GILIT_AFFRIC_K_BEFORE` | /k/ → [k] | - | [Jasim 2020](#src-jasim2020) |
 | `IQ_GILIT_AFFRIC_G_AFTER` | /ɡ/ → [ɡ] | - | - |
+| `IQ_GILIT_G_STOP_BEFORE_GLIDE` | /ɡ/ → [ɡ], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [ɡija] | Alrashed 2025 |
+| `IQ_GILIT_AFFRIC_G_BEFORE` | /ɡ/ → [ɡ] | - | - |
 | `IQ_EMPH_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_EMPH_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_EMPH_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |

@@ -64,6 +64,7 @@ The conditions on the neighbours:
 | `followed_by_phoneme_3` | list of IPA strings | the first segment of the first declared candidate of the grapheme three ahead is one of them: a candidate `ka` matches `["k"]` |
 | `preceded_by_surface_phoneme_2` | list of IPA strings | the resolved candidate of the slot two back is one of them |
 | `preceded_by_grapheme`, `followed_by_grapheme` | list of graphemes | the previous or next source grapheme is one of them |
+| `followed_by_grapheme_2` | list of graphemes | the source grapheme two away is one of them |
 | `followed_by_grapheme_not` | list of graphemes | the next source grapheme is none of them |
 
 The neighbour classes are `vowel`, `consonant`, `consonant_cluster`, `coda`, `coda_nasal`, `front_vowel`, `back_vowel`, `palatal`, `emphatic`, `word_boundary` and `any`. `orthography2ipa.vowels` holds the predicates. `palatal` and `emphatic` read the neighbour's IPA. `word_boundary` matches when no grapheme stands there, and `any` matches when one does.

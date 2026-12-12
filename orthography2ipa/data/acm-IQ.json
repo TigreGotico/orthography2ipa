@@ -187,6 +187,17 @@
   "script_type": "abjad",
   "sources": [
     {
+      "id": "alrashed2025",
+      "author": "Alrashed, A.",
+      "year": 2025,
+      "title": "The Phonemic Status of Affricates in Qassimi Arabic",
+      "publisher": "International Journal of Linguistics Studies 5(5)",
+      "url": "https://doi.org/10.32996/ijls.2025.5.5.3",
+      "pages": "24",
+      "notes": "Qassimi Arabic, a Najdi variety. Section 4.1, p. 24: velar stops \"also occur immediately next to front vowels\" ([mɪskiːn] 'poor', [sɪliːɡ] 'traditional food'), and the overlap \"directly contradicts accounts in which adjacency to front vowels is sufficient to predict affrication\". The paper does not treat a /k/ or /ɡ/ before kasra + yāʾ + vowel.",
+      "wikipedia_url": null
+    },
+    {
       "id": "blanc1964",
       "author": "Blanc, H.",
       "year": 1964,
@@ -326,21 +337,6 @@
       "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_ZAH in ar."
     },
     {
-      "id": "IQ_GILIT_AFFRIC_K_BEFORE",
-      "phonemes": [
-        "k"
-      ],
-      "surface": "tʃ",
-      "followed_by_phoneme": [
-        "i",
-        "iː",
-        "j",
-        "e",
-        "eː"
-      ],
-      "notes": "Gilit kaf affrication (Blanc 1964, §3.25 p.25; Jasim 2020, §2.9.2): /k/ → [tʃ] before an adjacent front vowel, e.g. M/čebir/ 'big'. The purely lexicalised residue (M/čan/, M/čalb/, where the trigger vowel is historical) is not orthographically predictable and is not captured."
-    },
-    {
       "id": "IQ_GILIT_AFFRIC_K_AFTER",
       "phonemes": [
         "k"
@@ -356,11 +352,47 @@
       "notes": "Gilit kaf affrication (Blanc 1964, §3.25; Jasim 2020, §2.9.2): /k/ → [tʃ] after an adjacent front vowel."
     },
     {
-      "id": "IQ_GILIT_AFFRIC_G_BEFORE",
+      "id": "IQ_GILIT_K_STOP_BEFORE_GLIDE",
       "phonemes": [
-        "ɡ"
+        "k"
       ],
-      "surface": "dʒ",
+      "surface": "k",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /k/ in kasra + yāʾ + vowel (كِيا /kija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical, and a velar stop can stand next to a front vowel. No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
+    },
+    {
+      "id": "IQ_GILIT_AFFRIC_K_BEFORE",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "tʃ",
       "followed_by_phoneme": [
         "i",
         "iː",
@@ -368,7 +400,7 @@
         "e",
         "eː"
       ],
-      "notes": "Gilit qaf-reflex affrication (Blanc 1964, §3.26 p.28): the /ɡ/ reflex of OA qaf → [dʒ] before an adjacent front vowel, e.g. M/geʕad/ ~ [dʒeʕad] 'he sat'. Back-vowel words such as M/gal/ 'to say' (back /a/) do not fire, correctly. More regular in rural/Bedouin speech than in urban Muslim Baghdad; the lexicalised residue is not captured."
+      "notes": "Gilit kaf affrication (Blanc 1964, §3.25 p.25; Jasim 2020, §2.9.2): /k/ → [tʃ] before an adjacent front vowel, e.g. M/čebir/ 'big'. The purely lexicalised residue (M/čan/, M/čalb/, where the trigger vowel is historical) is not orthographically predictable and is not captured."
     },
     {
       "id": "IQ_GILIT_AFFRIC_G_AFTER",
@@ -384,6 +416,57 @@
         "eː"
       ],
       "notes": "Gilit qaf-reflex affrication (Blanc 1964, §3.26): the /ɡ/ reflex of OA qaf → [dʒ] after an adjacent front vowel."
+    },
+    {
+      "id": "IQ_GILIT_G_STOP_BEFORE_GLIDE",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "ɡ",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /ɡ/ in kasra + yāʾ + vowel (كِيا /ɡija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical, and a velar stop can stand next to a front vowel. No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
+    },
+    {
+      "id": "IQ_GILIT_AFFRIC_G_BEFORE",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "dʒ",
+      "followed_by_phoneme": [
+        "i",
+        "iː",
+        "j",
+        "e",
+        "eː"
+      ],
+      "notes": "Gilit qaf-reflex affrication (Blanc 1964, §3.26 p.28): the /ɡ/ reflex of OA qaf → [dʒ] before an adjacent front vowel, e.g. M/geʕad/ ~ [dʒeʕad] 'he sat'. Back-vowel words such as M/gal/ 'to say' (back /a/) do not fire, correctly. More regular in rural/Bedouin speech than in urban Muslim Baghdad; the lexicalised residue is not captured."
     },
     {
       "id": "IQ_EMPH_A_BEFORE",

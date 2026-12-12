@@ -873,7 +873,8 @@ def _change(rule) -> str:
                           "followed_by_phoneme_2", "followed_by_phoneme_3",
                           "preceded_by_surface_phoneme_2",
                           "requires_other_nucleus", "followed_by_nucleus",
-                          "followed_by_grapheme_not", "word_contains_grapheme",
+                          "followed_by_grapheme_2", "followed_by_grapheme_not",
+                          "word_contains_grapheme",
                           "word_contains_grapheme_not", "mutates_neighbor")
             and getattr(rule, f.name) not in (None, (), "")]
     if rest:

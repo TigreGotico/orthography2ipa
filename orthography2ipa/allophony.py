@@ -604,6 +604,11 @@ class AllophoneRescorer(LatticeRescorer):
             if nxt is None or not nxt.grapheme or \
                     nxt.grapheme.lower() not in rule.followed_by_grapheme:
                 return False
+        if rule.followed_by_grapheme_2:
+            two = ctx.grapheme.at(2)
+            if two is None or not two.grapheme or \
+                    two.grapheme.lower() not in rule.followed_by_grapheme_2:
+                return False
         if rule.followed_by_grapheme_not:
             nxt = ctx.grapheme.next
             if nxt is not None and nxt.grapheme and \

@@ -896,6 +896,7 @@ class AllophoneRule:
     followed_by_phoneme_3: Tuple[str, ...] = ()
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
+    followed_by_grapheme_2: Tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -921,6 +922,9 @@ class AllophoneRule:
         object.__setattr__(
             self, "followed_by_grapheme",
             tuple(g.lower() for g in self.followed_by_grapheme))
+        object.__setattr__(
+            self, "followed_by_grapheme_2",
+            tuple(g.lower() for g in self.followed_by_grapheme_2))
         object.__setattr__(
             self, "followed_by_grapheme_not",
             tuple(g.lower() for g in self.followed_by_grapheme_not))

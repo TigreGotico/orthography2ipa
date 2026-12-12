@@ -256,6 +256,17 @@
   "script_type": "abjad",
   "sources": [
     {
+      "id": "alrashed2025",
+      "author": "Alrashed, A.",
+      "year": 2025,
+      "title": "The Phonemic Status of Affricates in Qassimi Arabic",
+      "publisher": "International Journal of Linguistics Studies 5(5)",
+      "url": "https://doi.org/10.32996/ijls.2025.5.5.3",
+      "pages": "24",
+      "notes": "Qassimi Arabic, a Najdi variety. Section 4.1, p. 24: velar stops \"also occur immediately next to front vowels\" ([mɪskiːn] 'poor', [sɪliːɡ] 'traditional food'), and the overlap \"directly contradicts accounts in which adjacency to front vowels is sufficient to predict affrication\". The paper does not treat a /k/ or /ɡ/ before kasra + yāʾ + vowel.",
+      "wikipedia_url": null
+    },
+    {
       "id": "ingham1994",
       "author": "Ingham, B.",
       "year": 1994,
@@ -405,6 +416,42 @@
       "notes": "This lect's own article vowel and letter value; see AR_SUN_GEMINATE_DAD in ar."
     },
     {
+      "id": "NAJD_K_STOP_BEFORE_GLIDE",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "k",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /k/ in kasra + yāʾ + vowel (كِيا /kija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical and optional (Alshammari 2026, p. 1335: it \"almost always remains optional\"). No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
+    },
+    {
       "id": "NAJD_AFFRIC_K_BEFORE",
       "phonemes": [
         "k"
@@ -436,18 +483,6 @@
       "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020): /k/ → [ts] after an adjacent front vowel — /dik/ → [dits] 'rooster' (ex. 2). CODA ONLY: a /k/ that starts a syllable with a back or central vowel is not affricated (Al Mahmoud 2020 pp.65-66, exx. 14 [kʊm] and 16 [kʊl]; pp.73-74, exx. 37, 39: masculine /lɪk/ is never [lɪts]; Alshammari 2026 p.1336: affrication is categorically blocked in the proximity of back vowels), so عَلَيْكُم stays [ʕaˈleːkum] and فِيكُم [fiːkum]. See NAJD_AFFRIC_K_BEFORE for why /a/ is not a trigger. KNOWN GAP: the real trigger is a TAUTOSYLLABIC front vowel, not an adjacent one — /ʕɪlk/ → [ʕɪlts] (ex. 3) and /rɪzq/ → [rɪzdz] (ex. 11) affricate a coda velar across an intervening consonant. The rule schema can condition on the IMMEDIATELY neighbouring phoneme and on syllable_position, but it cannot say 'the nucleus of my own syllable is front', so those forms are missed (they come out [ʕilk], [rizɡ]). Under-applying is the honest failure here."
     },
     {
-      "id": "NAJD_AFFRIC_G_BEFORE",
-      "phonemes": [
-        "ɡ"
-      ],
-      "surface": "dz",
-      "followed_by_phoneme": [
-        "i",
-        "iː"
-      ],
-      "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020, ex. 10 /qɛlb/ → [dzɛlb] 'opposite'): /ɡ/ (chiefly the qaf reflex) → [dz] before an adjacent HIGH FRONT vowel /i iː/. The voiced velar demands a STRICTER environment than /k/: Alshammari (2026, JLTR 17(4), §V, p.1337) and Mahzari (2023, TPLS 13(3), Table 4, p.803) both restrict /ɡ/→[dz] to /i iː/ only, excluding the mid /e eː/ and central /a/ that /k/ tolerates. The trigger list is therefore /i iː/ (was previously widened to /j e eː/, which no source attests for the voiced velar). /aj/ is likewise not a trigger — Al Mahmoud's [tsef] 'how' (ex. 4) attests the voiceless case only."
-    },
-    {
       "id": "NAJD_AFFRIC_G_AFTER",
       "phonemes": [
         "ɡ"
@@ -458,6 +493,54 @@
         "iː"
       ],
       "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020, ex. 13 /lasɪq/ → [lasɪdz]): /ɡ/ → [dz] after an adjacent HIGH FRONT vowel /i iː/. Restricted to /i iː/ per Alshammari (2026, p.1337: [riːdz] 'saliva', [tˤiriːdz] 'road') and Mahzari (2023, Table 4, p.803: [rifiːdz], [ʕatiːdz]) — the voicing-conditioned asymmetry (stricter than /k/). Same tautosyllabic gap as NAJD_AFFRIC_K_AFTER: /rɪzq/ → [rɪzdz] is missed because the front vowel is not adjacent to the velar."
+    },
+    {
+      "id": "NAJD_G_STOP_BEFORE_GLIDE",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "ɡ",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme_2": [
+        "ا",
+        "اً",
+        "اَ",
+        "اُ",
+        "اِ",
+        "ى",
+        "ً",
+        "ًا",
+        "ًى",
+        "ٌ",
+        "ٍ",
+        "ُ",
+        "ُو",
+        "ُوا",
+        "ُوو",
+        "ُوَ",
+        "ِ",
+        "ِي",
+        "ِيي",
+        "ِيَ"
+      ],
+      "notes": "Keeps the stop /ɡ/ in kasra + yāʾ + vowel (كِيا /ɡija/, where the yāʾ is a consonant, as in AR_GLIDE_YA_BEFORE_VOWEL): adjacency to a front vowel is not enough to affricate (Alrashed 2025, p. 24, velar stops \"also occur immediately next to front vowels\"). Affrication is lexical and optional (Alshammari 2026, p. 1335: it \"almost always remains optional\"). No source names this glide context, so the conservative reading, the stop, stands. The rule sits before the affrication rule, which reads the spelling's digraph ⟨ِي⟩ as the vowel /iː/.",
+      "source_id": "alrashed2025",
+      "locator": "p. 24",
+      "citation_status": "partial"
+    },
+    {
+      "id": "NAJD_AFFRIC_G_BEFORE",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "dz",
+      "followed_by_phoneme": [
+        "i",
+        "iː"
+      ],
+      "notes": "Najdi velar affrication (Ingham 1994; Al Mahmoud 2020, ex. 10 /qɛlb/ → [dzɛlb] 'opposite'): /ɡ/ (chiefly the qaf reflex) → [dz] before an adjacent HIGH FRONT vowel /i iː/. The voiced velar demands a STRICTER environment than /k/: Alshammari (2026, JLTR 17(4), §V, p.1337) and Mahzari (2023, TPLS 13(3), Table 4, p.803) both restrict /ɡ/→[dz] to /i iː/ only, excluding the mid /e eː/ and central /a/ that /k/ tolerates. The trigger list is therefore /i iː/ (was previously widened to /j e eː/, which no source attests for the voiced velar). /aj/ is likewise not a trigger — Al Mahmoud's [tsef] 'how' (ex. 4) attests the voiceless case only."
     },
     {
       "id": "NAJD_GAHAWA_h",
