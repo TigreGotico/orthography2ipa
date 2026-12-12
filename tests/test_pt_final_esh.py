@@ -35,6 +35,7 @@ def test_pt_br_final_esh(word, ipa):
     ("show", "ˈʃɔw", "ˈsow"),
     ("deves", "ˈdɛvɨʃ", "ˈdevis"),
     ("mês", "ˈmeʃ", "ˈmes"),
+    ("chest", "ˈʃɛʃt", "ˈʃest"),
     ("Bangla", "ˈbɐ̃ɡlɐ", "ˈbɐ̃ɡlɐ"),
     ("Bangladeshi", "bɐ̃ɡlɐdɨˈʃi", "bɐ̃ɡladeˈsi"),
 ])

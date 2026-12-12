@@ -1812,11 +1812,11 @@
         "s"
       ],
       "word_contains_grapheme": [
-        "h"
+        "esh"
       ],
       "followed_by_2": "consonant",
       "followed_by_3": "word_boundary",
-      "notes": "Word-final ⟨esh⟩ takes a stressed open [ɛ]: Bangladesh [bɐ̃ɡlaˈdɛʃi]. The stress sits on this syllable through final_stress_endings. The conditions are the vowel before ⟨s⟩, one more consonant letter, the word end, and an ⟨h⟩ in the word: the rule layer cannot name the silent ⟨h⟩ itself, so the test also fires for a stressed word-final ⟨-est⟩ with an ⟨h⟩ elsewhere (chest). The value is a ruling of the project maintainer, a native pt-PT speaker: final ⟨esh⟩ does not occur in native Portuguese words and reads [ˈɛʃ] in both pt-PT and pt-BR. No published source states the pt-BR vowel.",
+      "notes": "Word-final ⟨esh⟩ takes a stressed open [ɛ]: Bangladesh [bɐ̃ɡlaˈdɛʃi]. The stress sits on this syllable through final_stress_endings. The conditions are the vowel before ⟨s⟩, one more consonant letter, the word end, and the letters ⟨esh⟩ in the word: the rule layer cannot name the silent ⟨h⟩ itself, and the word-contains test with ⟨esh⟩ keeps the rule off words such as chest. The value is a ruling of the project maintainer, a native pt-PT speaker: final ⟨esh⟩ does not occur in native Portuguese words and reads [ˈɛʃ] in both pt-PT and pt-BR. No published source states the pt-BR vowel.",
       "source_id": "maintainer_ruling_final_esh",
       "citation_status": "partial"
     },
