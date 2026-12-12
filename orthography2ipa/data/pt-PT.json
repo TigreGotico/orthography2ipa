@@ -4387,6 +4387,13 @@
       "url": "https://doi.org/10.5334/jpl.28",
       "pages": "55-85",
       "notes": "READ (PDF text; printed pp. 60, 62 and 64). Recordings of speakers from Braga and Lisbon."
+    },
+    {
+      "id": "maintainer_ruling_final_esh",
+      "author": "Project maintainer (native pt-PT speaker)",
+      "year": 2026,
+      "title": "Maintainer decision: word-final esh reads [ˈɛʃ] in pt-PT and pt-BR",
+      "notes": "TYPE: maintainer decision, not a published source. Word-final ⟨esh⟩ does not occur in native Portuguese words. It reads as a stressed open e plus [ʃ], stress on that syllable, in both lects. pt-PT: final_stress_endings holds esh, stressed ⟨e⟩ is [ɛ] and the coda ⟨sh⟩ is [ʃ]: Bangladesh [bɐ̃ɡlɐˈdɛʃ]. No published source states the value, so no rule claims it as cited."
     }
   ],
   "wikipedia": [
@@ -4419,6 +4426,7 @@
       "l",
       "z",
       "x",
+      "esh",
       "i",
       "u",
       "im",
