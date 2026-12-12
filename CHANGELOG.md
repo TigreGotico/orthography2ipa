@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.1.3a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.3a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.2a1...10.1.3a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): keep the stop of k and g before kasra + yāʾ + vowel in 15 lects [\#3295](https://github.com/TigreGotico/orthography2ipa/pull/3295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.1.2a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.2a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.1a1...10.1.2a1)
