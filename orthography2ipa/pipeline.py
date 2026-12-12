@@ -28,40 +28,12 @@ __all__ = ["Pipeline"]
 class Pipeline:
     """What one :class:`~orthography2ipa.g2p.G2P` engine uses in place of the defaults.
 
-    Attributes:
-        lexicon: ``{word: ipa}`` entries for this engine, with lowercase NFC
-            keys, as :func:`~orthography2ipa.lexicon.load_lexicon` and
-            :func:`~orthography2ipa.lexicon.packaged_lexicon` return them. The
-            precedence is ``spec.word_exceptions``, then this mapping, then the
-            rules. An empty mapping is a lexicon with no entries. ``None``
-            leaves the choice to the process-wide lexicon API, which is
-            deprecated.
-        syllabifier: the syllabifier for this engine. ``None`` uses the
-            bundled splitter. A word this syllabifier cannot split goes to the
-            bundled splitter too.
-        expand: writes out one plain run of the input. It takes a string and
-            returns a string, and the words may change. It runs once per plain
-            run, so it never sees a ``<phoneme>`` tag or a forced word. A run
-            that starts or ends with whitespace must still do so after
-            ``expand``: when the pipeline has a ``mark`` stage, the engine
-            joins the runs and the forced words with no separator before
-            ``mark`` reads the sentence. The caller binds the language and
-            composes several jobs into one callable.
-        mark: adds marks to the whole sentence after ``expand``. It takes a
-            string and returns a string with the same words, and it sees a
-            forced word as spelled. It runs once per call. Removing the
-            combining marks from its output must give its input back, or the
-            engine raises :class:`ValueError`. A marked forced word keeps its
-            written surface. The engine runs ``expand`` and ``mark`` for
-            ``transcribe``, ``transcribe_detailed``, ``sentence_lattice`` and
-            ``features``. A word method takes a prepared word and runs neither.
-        rescore: the rescorers of this engine, in order. They run in every word
-            path, before the spec's allophone rules. A single rescorer or a list
-            also works.
-        sandhi: what happens between the words of a sentence. ``apply`` runs in
-            ``transcribe`` and ``transcribe_detailed``, after the spec's
-            ``sandhi_rules``, and it returns one IPA string per word.
-            ``apply_sandhi=False`` turns off the spec's rules, not this field.
+    Fields: ``lexicon`` (``{word: ipa}``, lowercase NFC keys; ``None`` leaves the
+    choice to the deprecated process-wide API), ``syllabifier``, ``expand``,
+    ``mark``, ``rescore``, ``sandhi`` and ``fragments`` (plugin fragments, parts
+    as in ``docs/ir/o2i-ir-v1.md`` section 3.5). Precedence for a word:
+    ``spec.word_exceptions``, ``lexicon``, fragment words, rules. Contract of each
+    stage: ``docs/guide/getting_started.md`` and ``docs/engine/plugins.md``.
 
     A pipeline makes no promise to be hashable: a dict lexicon is not, and a
     callable compares by identity. Key a cache on what builds the pipeline.
@@ -73,6 +45,7 @@ class Pipeline:
     mark: Optional[Callable[[str], str]] = None
     rescore: Tuple[LatticeRescorer, ...] = ()
     sandhi: Optional[SandhiPlugin] = None
+    fragments: Tuple[dict, ...] = ()
 
 
 def _letters(text: str) -> str:

@@ -1,8 +1,16 @@
 # The pronunciation lattice
 
+<!-- agent-hint
+covers: how the engine ranks the readings of a word, how a rescorer changes the ranking and how to export the lattice as features
+source: `orthography2ipa/phonetok.py`, `orthography2ipa/g2p.py`, `orthography2ipa/sentence.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest "tests/test_docs_examples.py::test_example_prints_its_text_block[docs/engine/lattice.md]" "tests/test_docs_hint_sources.py::test_hint_sources_exist[docs/engine/lattice.md]"`
+see: `docs/engine/lattice_per.md`, `docs/engine/allophony.md`
+-->
+
 Most words have one sensible pronunciation, and the hard cases are the words that have several. `orthography2ipa` does not hide that ambiguity behind a single answer. It exposes a lattice: for each grapheme of a word, the ranked [IPA](https://www.internationalphoneticassociation.org/content/full-ipa-chart) options that the grapheme can realise, each with a cost. The rest of the library, and the phonemizers built on it, consume this object.
 
-This page follows the order in which a phonemizer author meets the lattice. It covers how candidates get their costs, the lattice and its rescorers, the per-word confidence, the cross-word sentence seam and the feature export. The [tokenizer](tokenizer.md) page covers how text becomes graphemes and how the beam search (`ipa_beam`) turns the same search space into whole-word readings.
+This page follows the order in which a phonemizer author meets the lattice. It covers how candidates get their costs, the lattice and its rescorers, the per-word confidence, the cross-word sentence seam and the feature export. The [tokenizer](tokenizer.md) page covers how text becomes graphemes and how `G2P.candidates` turns the same search space into whole-word readings.
 
 ## How cost works
 
@@ -20,15 +28,15 @@ A weighted object attaches candidate frequencies from a corpus, and `weights` al
 Because `-log p` is additive, the score of a whole path is the negative log of the product of its candidate probabilities. That is an unnormalised sequence log-probability, so the beam becomes a probabilistic search. The beam score of the best path is the sum of the top costs:
 
 ```python
-from orthography2ipa import get
+from orthography2ipa import G2P, get
 from orthography2ipa.phonetok import PhonetokTokenizer
 
 tok = PhonetokTokenizer(get("en-GB"))
 slots = tok.ipa_lattice("gher")
-best = tok.ipa_beam("gher", beam_width=1)[0]
+best = G2P("en-GB").candidates("gher", beam_width=1)[0]
 for s in slots:
     print(s.grapheme, [(c.ipa, round(c.cost, 3)) for c in s.candidates])
-print(best.ipa, best.score == sum(s.top.cost for s in slots))
+print(best.ipa, round(best.score, 3) == round(sum(s.top.cost for s in slots), 3))
 ```
 
 ```text
@@ -41,7 +49,7 @@ er [('əɹ', 0.223), ('ɜːɹ', 1.609)]
 
 The JSON loader passes the grapheme table through [`orthography2ipa/weights.py`](../../orthography2ipa/weights.py), which turns both forms into one internal shape. `spec.graphemes` holds a plain IPA list for every grapheme, so every consumer reads it as a `list[str]` map. `spec.grapheme_weights` is sparse: it has an entry only for the graphemes written in the weighted form.
 
-Both beams take their costs from `weights.candidate_base_costs`, through the shared resolver in `orthography2ipa.positional`. The standalone `PhonetokTokenizer.ipa_beam` and the engine's beam in `g2p.py` therefore always agree on the costs of a grapheme. Weights apply to the flat grapheme table only. When a `positional_graphemes` override fires, its candidates come first in their declared order, the flat alternatives follow, and all of them take rank costs.
+The standalone lattice and the engine's beam take their costs from `weights.candidate_base_costs`, through the shared resolver in `orthography2ipa.positional`. `PhonetokTokenizer.ipa_lattice` and `G2P.candidates` therefore always agree on the costs of a grapheme. Weights apply to the flat grapheme table only. When a `positional_graphemes` override fires, its candidates come first in their declared order, the flat alternatives follow, and all of them take rank costs.
 
 ### Malformed weights
 
@@ -68,21 +76,36 @@ A lattice is a list of slots, one per grapheme, in surface order. Each slot is a
 | Member | Meaning |
 | --- | --- |
 | `grapheme` | The source grapheme, lower-cased as the tokenizer produced it |
-| `span` | The `(start, end)` character offsets, with the same contract as `GraphemeContext.span`: `unicodedata.normalize("NFC", text)[start:end].lower() == grapheme` |
+| `span` | The `(start, end)` character offsets into the string `prepare(text)` returns, with the same contract as `GraphemeContext.span` in [the tokenizer page](tokenizer.md#span) |
 | `candidates` | A tuple of `Candidate(ipa, cost)`, best (lowest cost) first |
 | `top` | The first candidate, which is the canonical choice |
 
-Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
+The diagram shows how the standalone tokenizer builds the lattice and then chooses a path from it. The rescore step runs only when the caller passes a rescorer.
+
+```mermaid
+flowchart TD
+    A["PhonetokTokenizer.tokenize"] --> B["TokenSequence: GraphemeContext per grapheme"]
+    B --> C["grapheme_positions"]
+    C --> D["positional_candidates"]
+    D --> E["build_branches: candidate_base_costs"]
+    E --> F["apply_rescorers"]
+    F --> G["ipa_lattice: SegmentSlot list"]
+    G --> H["top candidate of each slot: best reading"]
+```
+
+The `grapheme_positions`, `positional_candidates` and `build_branches` steps together are `resolve_branches`. `ipa_lattice` reaches it through `_grapheme_slots`.
+
+Two methods return a lattice. `PhonetokTokenizer.ipa_lattice(text, *, beam_width=8, expand_allophones=False, rescorer=None)` works from the spec alone. `G2P.ipa_lattice(word, *, beam_width=8, rescorer=None, stress_context=True)` adds the engine's context, as [Positional overrides apply here too](#positional-overrides-apply-here-too) explains. In both, `beam_width` is the number of candidates kept per slot, and `-1` keeps all of them. The truncation never removes the top candidate, and a rescorer runs before it, so the lattice shows the rescored costs. A grapheme that resolves to no candidates, such as a silent marker letter, gets no slot.
 
 The costs of the slots are independent and additive. The lattice and the beam are therefore two views of the same search:
 
 ```python
 slots = tok.ipa_lattice("through")
 
-assert "".join(s.top.ipa for s in slots) == tok.ipa_best("through")
+assert "".join(s.top.ipa for s in slots) == G2P("en-GB").candidates("through", beam_width=1)[0].ipa
 ```
 
-The top candidates of the slots, joined, give `ipa_best` with its default arguments. The lattice has no slots for whitespace or punctuation. It therefore does not reflect a non-default `word_separator`, or `include_special=True`, passed to the beam. The beam flattens the options into whole-word `IPAPath` strings, while the lattice keeps every ranked option per position. Use the lattice to see why a word got its pronunciation, or to change the choice at one position.
+The top candidates of the slots, joined, give the best reading of `G2P.candidates`. The lattice has no slots for whitespace or punctuation. `G2P.candidates` flattens the options into whole-word `IPAPath` strings, while the lattice keeps every ranked option per position. Use the lattice to see why a word got its pronunciation, or to change the choice at one position.
 
 ## A worked example
 
@@ -126,6 +149,8 @@ print([c.ipa for c in G2P("en-GB").ipa_lattice("her")[1].candidates])
 ['ə', 'ɜː']
 ```
 
+`G2P.ipa_lattice(word, stress_context=False)` gives each slot only its neighbours, with no stress or syllable context, so no vowel reduction applies. A `G2P` built with `apply_allophony=False` then returns the lattice of `PhonetokTokenizer.ipa_lattice(word)`. The `rescorer=` argument of `G2P.ipa_lattice` takes one `LatticeRescorer` or a list. The rescorers run in order, before the slots are cut to `beam_width`, and they see neighbour contexts without syllable members. `G2P.unmapped(text)` lists the characters that no grapheme rule consumes, in order. A digit is never in that list.
+
 The engine lattice is the pre-lexical lattice. The engine builds it before it inserts stress marks, before cross-word sandhi, and before any word-level override from `word_exceptions` or `grammatical_endings`. A downstream engine reasons over this object.
 
 ## What builds on the lattice
@@ -162,7 +187,7 @@ A rescorer sees the fully resolved lattice, with the candidates of every neighbo
 
 ### The API
 
-Subclass `LatticeRescorer` and implement `rescore(slot, context)`. Pass the rescorer with the `rescorer=` argument of `ipa_beam`, `ipa_best` or `ipa_lattice` on the tokenizer. The argument takes one rescorer or a list. With the default `None`, the lattice and the beam do not change. An engine takes its rescorers in `Pipeline(rescore=...)`, as the worked example below shows. The `rescorer=` argument of `G2P` is deprecated.
+Subclass `LatticeRescorer` and implement `rescore(slot, context)`. Pass the rescorer with the `rescorer=` argument of `ipa_lattice` on the tokenizer. The argument takes one rescorer or a list. With the default `None`, the lattice and the beam do not change. An engine takes its rescorers in `Pipeline(rescore=...)`, as the worked example below shows. The `rescorer=` argument of `G2P` is deprecated.
 
 `rescore` returns the slot's candidate list. The engine sorts the returned candidates by `(cost, ipa)` before the beam reads them, so a rescorer promotes a candidate by lowering its cost. Returning `slot.candidates` unchanged is a no-op. An empty list deletes the slot: the slot gives no segment to any path, and `ipa_lattice` leaves it out. A silent-letter rule uses this.
 
@@ -178,7 +203,7 @@ The `RescoreContext` gives the rescorer these members:
 | `syll_idx`, `stressed_syll_idx`, `is_stressed` | Syllable and stress information, or `None` where it is not available |
 | `syll_indices` | The syllable index of every slot of the word, aligned with `slots`, or `None` where it is not available |
 
-The context never crosses a word boundary, on either entry path. Stress information depends on the entry path. The engine methods `G2P.transcribe` and `G2P.ipa_lattice` compute syllables and stress, so they fill the stress members. The tokenizer methods `PhonetokTokenizer.ipa_beam` and `ipa_lattice` have no stress detection, so these members are `None` there. A rescorer that needs stress must check for `None`, and it can do nothing when stress is absent.
+The context never crosses a word boundary, on either entry path. Stress information depends on the entry path. The engine methods `G2P.transcribe` and `G2P.ipa_lattice` compute syllables and stress, so they fill the stress members. The tokenizer method `PhonetokTokenizer.ipa_lattice` has no stress detection, so these members are `None` there. A rescorer that needs stress must check for `None`, and it can do nothing when stress is absent.
 
 ### Worked example: final devoicing
 
@@ -219,7 +244,7 @@ A downstream phonemizer can build on this library in three ways. It can refine t
 
 Keep the shared tokenizer and lattice, and add `LatticeRescorer` classes that re-cost candidates.
 
-This fits when your rules choose, in context, among the candidates that the shared trie already lists. A coronal-triggered assimilation, a positional sibilant and a silent letter all have that shape. It also needs your IPA to come from candidate selection per grapheme, so `ipa_lattice` or `ipa_best` is, or can become, your generation path. In return you get maximal munch, positional conditioning, candidate weights and the confidence signal for every language. Your rules also compose with the built-in allophone rules and with each other.
+This fits when your rules choose, in context, among the candidates that the shared trie already lists. A coronal-triggered assimilation, a positional sibilant and a silent letter all have that shape. It also needs your IPA to come from candidate selection per grapheme, so `ipa_lattice` is, or can become, your generation path. In return you get maximal munch, positional conditioning, candidate weights and the confidence signal for every language. Your rules also compose with the built-in allophone rules and with each other.
 
 Refinement has three limits. First, a rescorer sees one slot and its neighbours in the same word. A rule that needs context outside the word does not fit a rescorer: cross-word sandhi, pausal and phrase-final forms, liaison, morphological decomposition, part of speech. The [sentence-context seam](#the-sentence-context-seam) is the shared layer for the cross-word part, so an engine does not need its own sentence orchestrator.
 
@@ -237,7 +262,7 @@ The cost is that you implement and maintain tokenization yourself: the maximal-m
 
 ### In practice: hybrid, and push gaps upstream
 
-Most engines become a hybrid. Phonology inside the word runs as rescorers over the shared lattice. Cross-word sandhi and pausal forms run as sentence rescorers over the shared sentence lattice. Lexical exceptions, and any representation that neither layer expresses, run on a small private layer that calls the lattice. A downstream engine such as [arbtok](https://github.com/TigreGotico/arbtok) can move waṣl, pausal forms and assimilation onto these seams. It then keeps private only the stages that are truly its own. [tugaphone](https://github.com/TigreGotico/tugaphone) (Portuguese) and [euskaphone](https://github.com/TigreGotico/euskaphone) (Basque) build on the same lattice.
+Most engines become a hybrid. Phonology inside the word runs as rescorers over the shared lattice. Cross-word sandhi and pausal forms run as the spec's `sandhi_rules`, or as a `Pipeline(sandhi=...)` plugin. Lexical exceptions, and any representation that neither layer expresses, run on a small private layer that calls the lattice. A downstream engine such as [arbtok](https://github.com/TigreGotico/arbtok) can move waṣl, pausal forms and assimilation onto these seams. It then keeps private only the stages that are truly its own. [tugaphone](https://github.com/TigreGotico/tugaphone) (Portuguese) and [euskaphone](https://github.com/TigreGotico/euskaphone) (Basque) build on the same lattice.
 
 Enforce the boundary between the layers in code. A word that needs context must go to the layer that has that context, never silently through a layer that does not.
 
@@ -358,40 +383,16 @@ bonito buˈnitu sole final
 | `WordSlot` member | Meaning |
 | --- | --- |
 | `surface` | The normalised spelling of the word |
-| `ipa` | The word's IPA in isolation, after stress and before any sentence rescorer or sandhi, not yet NFC-composed |
+| `ipa` | The word's IPA in isolation, after stress and before sandhi, not yet NFC-composed |
 | `slots` | The word's lattice, equal to `G2P.ipa_lattice(w.surface)`, and empty for a `word_exceptions` override or a word with no mapped grapheme |
 | `index` | The position of the word in the utterance |
 | `phrase_position`, `utterance_position` | The `Position` of the word in its phrase and in the utterance |
 | `pausal` | True when the word stands before a pause, equal to `phrase_position.is_final()` |
 | `initial_slot`, `final_slot` | The first and last lattice slots, the onset and coda edges that a cross-word rule inspects, or `None` with no lattice |
 
-A consumer sees the ranked candidates of every word in order, not a flattened string. The lattice iterates and indexes over its words. Its `ipa` property joins the per-word IPA with spaces. `sentence_lattice` only reads: it applies no sentence rescorer and no sandhi, and it never changes `transcribe`.
+A consumer sees the ranked candidates of every word in order, not a flattened string. The lattice iterates and indexes over its words. Its `ipa` property joins the per-word IPA with spaces. `sentence_lattice` only reads: it applies no sandhi, and it never changes `transcribe`.
 
 The `search` argument works as in `transcribe`. With the default `"greedy"`, each slot keeps only its top candidate. Pass `search="beam"` to keep up to `beam_width` candidates per slot.
-
-### `SentenceRescorer`: the boundary-aware rewrite
-
-`SentenceRescorer` is the counterpart of `LatticeRescorer` at sentence scope. The engine calls it once per word with a `SentenceRescoreContext`, and it returns that word's IPA, rewritten or not:
-
-```python
-from abc import ABC
-from orthography2ipa.sentence import WordSlot, SentenceRescoreContext
-
-class SentenceRescorer(ABC):
-    def rescore(self, word: WordSlot, context: SentenceRescoreContext) -> str: ...
-```
-
-The context gives a cross-word rule what the word lattice cannot:
-
-| Member | Meaning |
-| --- | --- |
-| `prev_word`, `next_word` | The adjacent `WordSlot`, with its `final_slot` or `initial_slot`, or `None` at an utterance edge |
-| `this_word_ipa`, `prev_word_ipa`, `next_word_ipa` | The current IPA of each word in the chain, which includes the rewrites of earlier rescorers |
-| `phrase_position`, `utterance_position` | The `Position` of the word |
-| `is_phrase_initial`, `is_phrase_final`, `is_utterance_initial`, `is_utterance_final` | Shortcuts over the two positions |
-| `word`, `index`, `words`, `lang` | The word, its index, all words and the resolved language code |
-
-Return `context.this_word_ipa` for a no-op. A process can change both words at a boundary. Each word's call rewrites its own side while it reads the shared boundary. That is how resyllabification and waṣl elision on the right word work.
 
 ### Phrase and utterance position
 
@@ -399,82 +400,14 @@ A phrase is a run of words between two pauses, or between a pause and an utteran
 
 `Position` is computed for the phrase and for the whole utterance. The first word of a span is `INITIAL`, the last is `FINAL` and the words between are `MEDIAL`. A span of one word is `SOLE`, and `SOLE` counts as both initial and final for `is_initial()` and `is_final()`.
 
-### Example: Arabic waṣl and pausal forms
-
-These two rescorers are toys that show the seam. The library does not ship them as language data. They show that the seam gives the cross-word view and the phrase position that an Arabic engine needs.
-
-```python
-from orthography2ipa.sentence import SentenceRescorer, apply_sentence_rescorers
-
-class WaslElision(SentenceRescorer):        # rewrites the right word of a boundary
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        onset = word.initial_slot
-        if context.prev_word is not None and onset is not None and onset.grapheme == "ال":
-            return ipa.replace("a", "", 1)  # elide the vowel of the article
-        return ipa
-
-class PausalForm(SentenceRescorer):         # driven by phrase position
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        if context.is_phrase_final and ipa and not ipa.endswith("ʔ"):
-            return ipa + "ʔ"                # toy pausal citation form
-        return ipa
-
-text = "الكتاب الجديد"
-print(G2P("ar").transcribe(text))
-lattice = G2P("ar").sentence_lattice(text)
-print(" ".join(apply_sentence_rescorers(lattice, [WaslElision(), PausalForm()])))
-```
-
-```text
-alkˈtaːb ˈaldʒdjd
-alkˈtaːb ˈldʒdjdʔ
-```
-
-The first word opens the utterance, so waṣl has no preceding word and does nothing. On the second word, the article's vowel elides across the boundary, and the pausal form then applies because the word ends the phrase. The adjacent word (`prev_word`), the edge slot (`initial_slot`) and the phrase position (`is_phrase_final`) drove both edits.
-
-### Example: French liaison
-
-```python
-VOWELS = set("aeiouyɛɔøœɑ")
-
-class FrenchLiaison(SentenceRescorer):
-    LATENT = {"s", "x", "z"}
-
-    def rescore(self, word, context):
-        ipa = context.this_word_ipa
-        prev = context.prev_word
-        if prev and prev.surface[-1:] in self.LATENT and ipa[:1] in VOWELS:
-            return "z" + ipa                # the right word gains the /z/ onset
-        if (context.next_word and word.surface[-1:] in self.LATENT
-                and (context.next_word_ipa or "")[:1] in VOWELS):
-            return ipa + "‿"                # the left word marks the liaison tie
-        return ipa
-
-print(G2P("fr").transcribe("nous avons"))
-lattice = G2P("fr").sentence_lattice("nous avons")
-print(" ".join(apply_sentence_rescorers(lattice, [FrenchLiaison()])))
-```
-
-```text
-nu avɔ̃
-nu‿ zavɔ̃
-```
-
-The latent final consonant of *nous* becomes the onset of *avons*. The right word gains /z/, and the left word marks the tie. A rewrite of the left word only cannot move a segment onto the next word, and this seam can.
-
 ### How it composes with sandhi
 
-The sentence seam sits above the word lattice. Each `WordSlot.slots` is the word's `ipa_lattice`. A `SentenceRescorer` reads the edge slots and rewrites at the level of the word's IPA.
+The sentence seam sits above the word lattice. Each `WordSlot.slots` is the word's `ipa_lattice`.
 
-`apply_sentence_rescorers` returns the IPA of each word, and it runs no `sandhi_rules`. The deprecated `G2P(sentence_rescorer=...)` runs the same rescorers in `transcribe`, with a view of the whole utterance, and then the spec's declarative `sandhi_rules` run through `SandhiEngine`. In `transcribe`, a cross-word rule goes in `Pipeline(sandhi=...)`, which runs after the `sandhi_rules`. A list of sentence rescorers composes like lattice rescorers: each pass sees the rewrites of the pass before it. Inside one pass, every word reads the same snapshot taken before the pass, so the order of the words does not change the result.
+`sentence_lattice` runs no `sandhi_rules`. In `transcribe`, the spec's declarative `sandhi_rules` run as the sandhi rules of the IR ([IR spec 3.10](../ir/o2i-ir-v1.md#310-sandhi-s11-and-dialect-profiles-s13)). A cross-word rule in code goes in `Pipeline(sandhi=...)`, which runs last.
 
-The engine passes `SandhiEngine.apply` the pause flag of each word, so a declarative rule stays inside its prosodic domain. No rule joins two words that a pause separates (Nespor & Vogel 1986, *Prosodic Phonology*). The blocked boundary is the intonational phrase, which is what punctuation writes. Some rules have the smaller phonological phrase as their real domain. Such a rule still applies at a phonological-phrase edge inside a clause, so the pause flags give a lower bound only. A sentence rescorer sees the same positions through `WordSlot.phrase_position`.
+The interpreter gives the sandhi rules the pause flag of each word, so a declarative rule stays inside its prosodic domain. No rule joins two words that a pause separates (Nespor & Vogel 1986, *Prosodic Phonology*). The blocked boundary is the intonational phrase, which is what punctuation writes. Some rules have the smaller phonological phrase as their real domain. Such a rule still applies at a phonological-phrase edge inside a clause, so the pause flags give a lower bound only. `WordSlot.phrase_position` gives the same positions to a reader of the lattice.
 
-### Off by default
-
-Nothing in this seam runs unless a caller calls `sentence_lattice`, or passes the deprecated `sentence_rescorer=` to `G2P`. Without a sentence rescorer, `transcribe` does not use the seam, and the scoring of single words and the benchmark board do not change. A spec's `sandhi_rules` work the same either way. The seam adds no spec field: cross-word rules are plugin objects that the caller supplies, so the spec data surface stays the same.
 
 ### Still downstream: semantic and part-of-speech disambiguation
 
@@ -555,7 +488,10 @@ class PredictedRescorer(LatticeRescorer):
 def toy_predict(slot, context):         # stands in for a trained CRF tagger
     return "ʌf" if slot.grapheme == "ough" else None
 
-print(tok.ipa_best("tough"), tok.ipa_best("tough", rescorer=PredictedRescorer(toy_predict)))
+def top(word, rescorer=None):
+    return "".join(s.top.ipa for s in tok.ipa_lattice(word, rescorer=rescorer))
+
+print(top("tough"), top("tough", PredictedRescorer(toy_predict)))
 ```
 
 ```text

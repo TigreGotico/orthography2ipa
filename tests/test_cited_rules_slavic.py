@@ -176,7 +176,7 @@ def test_uk_no_vowel_reduction():
     reason="UK_REGR_PALAT_s and UK_REGR_PALAT_t cite кістка [kʲisʲtʲkɐ]; engine "
     "produces [kʲistkɐ] — neither the /s/ nor the /t/ softens, so the rules do "
     "not fire on the very word their citation names (be's parallel rules do fire "
-    "on адкласці)",
+    "on адкласці)", raises=AssertionError,
 )
 def test_uk_regr_palat_on_cited_word():
     """UK_REGR_PALAT_s/_t: the dentals palatalise before a soft dental.
@@ -192,7 +192,7 @@ def test_uk_regr_palat_on_cited_word():
     strict=True,
     reason="UK_REGR_PALAT_z cites звер [zʲvʲer]; engine produces [zʋɛr] — the /z/ "
     "does not soften before the soft labial (be's identically-worded rule does "
-    "produce [zʲvʲer])",
+    "produce [zʲvʲer])", raises=AssertionError,
 )
 def test_uk_regr_palat_z_before_soft_labial():
     """UK_REGR_PALAT_z: /z/ softens before a soft labial.
@@ -208,7 +208,7 @@ def test_uk_regr_palat_z_before_soft_labial():
     strict=True,
     reason="uk notes claim ⟨в⟩ = [ʋ] approximant; engine produces [wɔdɐ] for "
     "вода — word-initial prevocalic ⟨в⟩ selects [w], not the declared [ʋ] it "
-    "selects intervocalically (нива → [nɪʋɐ])",
+    "selects intervocalically (нива → [nɪʋɐ])", raises=AssertionError,
 )
 def test_uk_v_is_approximant():
     """⟨в⟩ is the approximant [ʋ].
@@ -219,3 +219,26 @@ def test_uk_v_is_approximant():
     engine honours it (нива → [nɪʋɐ]); word-initially before a vowel it does not.
     """
     assert _bare("uk", "вода").startswith("ʋ")
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="TigreGotico/orthography2ipa#2949: be ⟨дз⟩ and ⟨ц⟩ stay hard before a "
+    "soft ⟨в⟩; engine produces [dzvʲerɨ] and [tsvʲik]",
+    raises=AssertionError,
+)
+def test_be_affricate_softens_before_soft_v():
+    """BE_PALAT_dz / BE_PALAT_ts: дз and ц soften before [в'].
+
+    Чахоўскі & Чахоўская, Сучасная беларуская мова. Фанетыка. Фаналогія.
+    Арфаэпія, p. 105: д and т become [дз'] and [ц'] "перад зычнымі [в'], [м']":
+    [ц']вік, [z']веры (z' is дз').
+    """
+    assert _bare("be", "дзверы") == "dzʲvʲerɨ"
+    assert _bare("be", "цвік") == "tsʲvʲik"
+
+
+def test_be_dt_stay_hard_at_morpheme_seam():
+    """The same passage: no change at a morpheme boundary, а[д]весці, па[д]мерзнуць."""
+    assert _bare("be", "адвесці") == "advʲesʲtsʲi"
+    assert _bare("be", "падмерзнуць") == "padmʲerznutsʲ"

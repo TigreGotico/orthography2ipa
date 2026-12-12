@@ -5,13 +5,11 @@ Cyrillic word is the Latin spelling of the same word through the same spec.
 The word pairs come from the Pravopis (2010: 7-9, 46-47) and from Unicode
 document L2/15-169, PDF page 9.
 """
-import string
 import unicodedata
 import warnings
 
-import langcodes
 import pytest
-from linguatag.matching import DEFAULT_MAX_LANGUAGE_DISTANCE, lang_distance
+from linguatag import DEFAULT_MAX_LANGUAGE_DISTANCE, lang_distance, region_members
 
 from orthography2ipa import G2P, UnknownVariantWarning, get, resolve
 
@@ -88,14 +86,12 @@ def test_each_cnr_tag_reads_both_alphabets(tag):
 
 
 def regions():
-    pairs = (a + b for a in string.ascii_uppercase for b in string.ascii_uppercase)
-    return [r for r in pairs if langcodes.Language.get(f"und-{r}").is_valid()]
+    return sorted(region_members("001"))
 
 
 def test_every_region_reaches_the_spec_and_reads_cyrillic():
-    # A Cyrillic cnr tag reaches cnr only through langcodes, which folds it
-    # into sr: the distance is 9 and the limit is 10. Past the limit the wide
-    # search picks sr, which has no letter for С́.
+    # A Cyrillic cnr tag is 9 from cnr and the limit is 10. Past the limit
+    # the wide search picks sr, which has no letter for С́.
     tags = [f"cnr-Cyrl-{region}" for region in regions()]
     assert len(tags) >= 249
     expected = latin_reading(LATIN_TEXT)

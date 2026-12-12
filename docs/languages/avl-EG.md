@@ -1,5 +1,13 @@
 # Eastern Egyptian Bedawi Arabic (`avl-EG`)
 
+<!-- agent-hint
+covers: what the `avl-EG` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/avl-EG.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/arz-EG.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Eastern Egyptian Bedawi Arabic is a Central Semitic language, written in the Arabic script. Its code names Egypt. The `avl-EG` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Eastern Egyptian Bedawi Arabic, the Bedouin dialects of Sinai and the eastern desert. INPUT CONTRACT: transcribes orthography+harakat. It hangs off arz-EG and differs from Cairene in three places, one of them structural.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 258 spellings of its letter table and takes the other 252 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2002 to 2004. [Sources](#sources) lists them. The spec file writes 6 of the 329 spellings of its letter table and takes the other 323 from [Egyptian Arabic (Cairene)](arz-EG.md) `arz-EG`.
 
 The [spec file](../../orthography2ipa/data/avl-EG.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -58,7 +66,7 @@ No dataset on the board scores this spec. See the [dataset catalogue](../evaluat
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 222 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 50 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -78,7 +86,7 @@ The spec can emit 222 segments. They come from the letter table, the positional 
 | Near-open | æ |  |
 | Open | a aː | ɑ ɑː |
 
-Sequences that the spec writes as one unit: [add] [adˤdˤ] [aj] [aja] [ajaː] [aji] [ajijj] [ajiː] [ajj] [aju] [al] [all] [allaːh] [an] [ann] [arr] [ass] [asˤsˤ] [at] [att] [atˤtˤ] [aw] [awa] [awaː] [awi] [awijj] [awiː] [awu] [aww] [azz] [azˤzˤ] [aʃʃ] [aːj] [bi] [bidd] [bidˤdˤ] [bil] [bill] [binn] [birr], and 133 more.
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -90,53 +98,107 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
-| ⟨ال⟩ | [al] [a] |  |
-| ⟨التت⟩ | [att] |  |
-| ⟨الثث⟩ | [att] [ass] |  |
-| ⟨الدد⟩ | [add] |  |
-| ⟨الذذ⟩ | [add] [azz] |  |
-| ⟨الرر⟩ | [arr] |  |
-| ⟨الزز⟩ | [azz] |  |
-| ⟨السس⟩ | [ass] |  |
-| ⟨الشش⟩ | [aʃʃ] |  |
-| ⟨الصص⟩ | [asˤsˤ] |  |
-| ⟨الضض⟩ | [adˤdˤ] |  |
-| ⟨الطط⟩ | [atˤtˤ] |  |
-| ⟨الظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اللل⟩ | [all] |  |
+| ⟨ال⟩ | [il] |  |
+| ⟨الء⟩ | [ilʔ] |  |
+| ⟨الآ⟩ | [ilʔaː] |  |
+| ⟨الأ⟩ | [ilʔ] |  |
+| ⟨الؤ⟩ | [ilʔ] |  |
+| ⟨الإ⟩ | [ilʔ] |  |
+| ⟨الئ⟩ | [ilʔ] |  |
+| ⟨التت⟩ | [itt] |  |
+| ⟨الثث⟩ | [itt] [iss] |  |
+| ⟨الح⟩ | [ilħ] |  |
+| ⟨الخ⟩ | [ilx] |  |
+| ⟨الدد⟩ | [idd] |  |
+| ⟨الذذ⟩ | [idd] [izz] |  |
+| ⟨الرر⟩ | [irr] |  |
+| ⟨الزز⟩ | [izz] |  |
+| ⟨السس⟩ | [iss] |  |
+| ⟨الشش⟩ | [iʃʃ] |  |
+| ⟨الصص⟩ | [isˤsˤ] |  |
+| ⟨الضض⟩ | [idˤdˤ] |  |
+| ⟨الطط⟩ | [itˤtˤ] |  |
+| ⟨الظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨الع⟩ | [ilʕ] |  |
+| ⟨الغ⟩ | [ilɣ] |  |
+| ⟨اللل⟩ | [ill] |  |
 | ⟨اللله⟩ | [allaːh] |  |
 | ⟨الله⟩ | [allaːh] |  |
-| ⟨النن⟩ | [ann] |  |
+| ⟨النن⟩ | [inn] |  |
+| ⟨اله⟩ | [ilh] |  |
+| ⟨الْء⟩ | [ilʔ] |  |
+| ⟨الْآ⟩ | [ilʔaː] |  |
+| ⟨الْأ⟩ | [ilʔ] |  |
+| ⟨الْؤ⟩ | [ilʔ] |  |
+| ⟨الْإ⟩ | [ilʔ] |  |
+| ⟨الْئ⟩ | [ilʔ] |  |
+| ⟨الْح⟩ | [ilħ] |  |
+| ⟨الْخ⟩ | [ilx] |  |
+| ⟨الْع⟩ | [ilʕ] |  |
+| ⟨الْغ⟩ | [ilɣ] |  |
+| ⟨الْه⟩ | [ilh] |  |
 | ⟨اً⟩ | [an] |  |
 | ⟨اَ⟩ | [a] |  |
-| ⟨اَل⟩ | [al] |  |
-| ⟨اَلتت⟩ | [att] |  |
-| ⟨اَلثث⟩ | [att] [ass] |  |
-| ⟨اَلدد⟩ | [add] |  |
-| ⟨اَلذذ⟩ | [add] [azz] |  |
-| ⟨اَلرر⟩ | [arr] |  |
-| ⟨اَلزز⟩ | [azz] |  |
-| ⟨اَلسس⟩ | [ass] |  |
-| ⟨اَلشش⟩ | [aʃʃ] |  |
-| ⟨اَلصص⟩ | [asˤsˤ] |  |
-| ⟨اَلضض⟩ | [adˤdˤ] |  |
-| ⟨اَلطط⟩ | [atˤtˤ] |  |
-| ⟨اَلظظ⟩ | [adˤdˤ] [azˤzˤ] |  |
-| ⟨اَللل⟩ | [all] |  |
-| ⟨اَلنن⟩ | [ann] |  |
+| ⟨اَل⟩ | [il] |  |
+| ⟨اَلء⟩ | [ilʔ] |  |
+| ⟨اَلآ⟩ | [ilʔaː] |  |
+| ⟨اَلأ⟩ | [ilʔ] |  |
+| ⟨اَلؤ⟩ | [ilʔ] |  |
+| ⟨اَلإ⟩ | [ilʔ] |  |
+| ⟨اَلئ⟩ | [ilʔ] |  |
+| ⟨اَلتت⟩ | [itt] |  |
+| ⟨اَلثث⟩ | [itt] [iss] |  |
+| ⟨اَلح⟩ | [ilħ] |  |
+| ⟨اَلخ⟩ | [ilx] |  |
+| ⟨اَلدد⟩ | [idd] |  |
+| ⟨اَلذذ⟩ | [idd] [izz] |  |
+| ⟨اَلرر⟩ | [irr] |  |
+| ⟨اَلزز⟩ | [izz] |  |
+| ⟨اَلسس⟩ | [iss] |  |
+| ⟨اَلشش⟩ | [iʃʃ] |  |
+| ⟨اَلصص⟩ | [isˤsˤ] |  |
+| ⟨اَلضض⟩ | [idˤdˤ] |  |
+| ⟨اَلطط⟩ | [itˤtˤ] |  |
+| ⟨اَلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اَلع⟩ | [ilʕ] |  |
+| ⟨اَلغ⟩ | [ilɣ] |  |
+| ⟨اَللل⟩ | [ill] |  |
+| ⟨اَلنن⟩ | [inn] |  |
+| ⟨اَله⟩ | [ilh] |  |
+| ⟨اَلْء⟩ | [ilʔ] |  |
+| ⟨اَلْآ⟩ | [ilʔaː] |  |
+| ⟨اَلْأ⟩ | [ilʔ] |  |
+| ⟨اَلْؤ⟩ | [ilʔ] |  |
+| ⟨اَلْإ⟩ | [ilʔ] |  |
+| ⟨اَلْئ⟩ | [ilʔ] |  |
+| ⟨اَلْح⟩ | [ilħ] |  |
+| ⟨اَلْخ⟩ | [ilx] |  |
+| ⟨اَلْع⟩ | [ilʕ] |  |
+| ⟨اَلْغ⟩ | [ilɣ] |  |
+| ⟨اَلْه⟩ | [ilh] |  |
 | ⟨اِل⟩ | [il] |  |
+| ⟨اِلء⟩ | [ilʔ] |  |
+| ⟨اِلآ⟩ | [ilʔaː] |  |
+| ⟨اِلأ⟩ | [ilʔ] |  |
+| ⟨اِلؤ⟩ | [ilʔ] |  |
+| ⟨اِلإ⟩ | [ilʔ] |  |
+| ⟨اِلئ⟩ | [ilʔ] |  |
 | ⟨اِلتت⟩ | [itt] |  |
 | ⟨اِلثث⟩ | [itt] [iss] |  |
+| ⟨اِلح⟩ | [ilħ] |  |
+| ⟨اِلخ⟩ | [ilx] |  |
 | ⟨اِلدد⟩ | [idd] |  |
 | ⟨اِلذذ⟩ | [idd] [izz] |  |
 | ⟨اِلرر⟩ | [irr] |  |
@@ -147,8 +209,22 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨اِلضض⟩ | [idˤdˤ] |  |
 | ⟨اِلطط⟩ | [itˤtˤ] |  |
 | ⟨اِلظظ⟩ | [idˤdˤ] [izˤzˤ] |  |
+| ⟨اِلع⟩ | [ilʕ] |  |
+| ⟨اِلغ⟩ | [ilɣ] |  |
 | ⟨اِللل⟩ | [ill] |  |
 | ⟨اِلنن⟩ | [inn] |  |
+| ⟨اِله⟩ | [ilh] |  |
+| ⟨اِلْء⟩ | [ilʔ] |  |
+| ⟨اِلْآ⟩ | [ilʔaː] |  |
+| ⟨اِلْأ⟩ | [ilʔ] |  |
+| ⟨اِلْؤ⟩ | [ilʔ] |  |
+| ⟨اِلْإ⟩ | [ilʔ] |  |
+| ⟨اِلْئ⟩ | [ilʔ] |  |
+| ⟨اِلْح⟩ | [ilħ] |  |
+| ⟨اِلْخ⟩ | [ilx] |  |
+| ⟨اِلْع⟩ | [ilʕ] |  |
+| ⟨اِلْغ⟩ | [ilɣ] |  |
+| ⟨اِلْه⟩ | [ilh] |  |
 | ⟨ب⟩ | [b] |  |
 | ⟨بِال⟩ | [bil] |  |
 | ⟨بِالتت⟩ | [bitt] |  |
@@ -336,8 +412,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [ʒ] |  |
@@ -353,10 +432,29 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 27 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 50 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
+| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
+| `AR_GLIDE_YA_BEFORE_ITS_VOWEL` | /iː/ → [ij], before [aː] | ⟨قِياس⟩ [qijaːs] | - |
+| `AR_GLIDE_YA_BEFORE_ALIF_TANWIN` | /iː/ → [ij], before ⟨اً⟩ | ⟨ثَانِياً⟩ [θaːnijan] | - |
+| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Abdel-Massih, Abdel-Malek & Badawi 1979 |
+| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | Abdel-Massih, Abdel-Malek & Badawi 1979 |
+| `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DHAL` | insert [ð] after /ð/, spelled ⟨ذ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_RA` | insert [r] after /r/, spelled ⟨ر⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAY` | insert [z] after /z/, spelled ⟨ز⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SIN` | insert [s] after /s/, spelled ⟨س⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SHIN` | insert [ʃ] after /ʃ/, spelled ⟨ش⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SAD` | insert [sˤ] after /sˤ/, spelled ⟨ص⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAD` | insert [ðˤ] after /ðˤ/, spelled ⟨ض⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAH` | insert [ðˤ] after /ðˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
 | `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
@@ -370,13 +468,17 @@ The spec applies 27 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
+| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
-| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
+| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː], spelled ⟨ي⟩ | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), Ryding 2005 |
+| `AR_GLIDE_YA_BEFORE_VOWELLED_YA` | /iː/ → [ij], before ⟨ِي⟩ | - | - |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 | `AR_EG_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
 | `AR_EG_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
@@ -385,11 +487,12 @@ The spec applies 27 allophone rules after the letters are read. The change colum
 | `EG_MONO_AY` | /aj/ → [eː] | - | [Watson 2002](#src-watson2002), Mitchell 1956, Badawi & Hinds 1986 |
 | `EG_MONO_AW` | /aw/ → [oː] | - | [Watson 2002](#src-watson2002), Mitchell 1956 |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `EG_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l\|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]\|[tdszð]ˤ)` | right ∅ | - | Abdel-Massih, Abdel-Malek & Badawi 1979 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

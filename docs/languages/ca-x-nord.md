@@ -1,5 +1,13 @@
 # Northern Catalan (Rossellonès) (`ca-x-nord`)
 
+<!-- agent-hint
+covers: what the `ca-x-nord` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ca-x-nord.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Northern Catalan (Rossellonès) is a Romance variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `ca-x-nord` spec is at the research tier. It cites 9 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > NORTHERN CATALAN (rossellonès/septentrional), Pyrénées-Orientales, France. Eastern block, descending from Old Catalan (ca-x-medieval) rather than from the Barcelona standard.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 9 works, from 1982 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 4 of the 50 spellings of its letter table and takes the other 46 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 9 works, from 1982 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 5 of the 51 spellings of its letter table and takes the other 46 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ca-x-nord.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -65,7 +73,7 @@ No dataset on the board scores this spec. See the [dataset catalogue](../evaluat
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 51 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 42 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -86,7 +94,7 @@ The spec can emit 51 segments. They come from the letter table, the positional r
 | Open-mid | ɛ |  | ɔ |
 | Open | a |  |  |
 
-Sequences that the spec writes as one unit: [ks] [ku] [kw] [rs] [w] [ɡu] [ɡw] [ɡz] [ɣu] [ɣw].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -134,6 +142,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | before consonant [ks] · default [ʃ] · intervocalic [ks] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

@@ -2,7 +2,7 @@
   "code": "pt-UY",
   "name": "Uruguayan Portuguese (Riverense / DPU)",
   "script": "Latin",
-  "parent": "pt-BR",
+  "inherits": "pt-BR",
   "graphemes_base": "pt-BR",
   "allophones_base": "pt-BR",
   "positional_graphemes_base": "pt-BR",
@@ -187,7 +187,6 @@
     "start_year": 1800,
     "end_year": null
   },
-  "wikidata_qid": "Q3265815",
   "location": {
     "latitude": -30.900086,
     "longitude": -55.540817,
@@ -221,7 +220,8 @@
         "e",
         "ɛ"
       ],
-      "notes": "Kept as in pt-BR before ⟨-en⟩ was added: this rule matches word-final ⟨m⟩ only. No source for ⟨-en⟩ or ⟨-ens⟩ in Uruguayan Portuguese was read, so the output of those endings does not change."
+      "notes": "UNSOURCED: Meirelles (2006), p. 147, states an unreleased final [n] in words of Hispanic origin, not this rule. Kept as in pt-BR before ⟨-en⟩ was added: this rule matches word-final ⟨m⟩ only. No source for ⟨-en⟩ or ⟨-ens⟩ in Uruguayan Portuguese was read, so the output of those endings does not change.",
+      "citation_status": "unsourced"
     },
     {
       "id": "BR_FINAL_ENS_GLIDE",
@@ -398,24 +398,6 @@
       "notes": "Switched off. The pt-BR rule of this id describes the São Paulo variety of Barbosa & Albano (2004). No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
     },
     {
-      "id": "BR_FINAL_R_NONVERB",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
-      "id": "BR_INFINITIVE_R_DROP",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
-      "id": "BR_INFINITIVE_R_DROP_POR",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Switched off. The pt-BR rule of this id rests on Brazilian sources. No source on the border variety that this spec cites states the process, so the spec keeps its output until one does."
-    },
-    {
       "id": "BR_INITIAL_EN_RAISE",
       "phonemes": [],
       "surface": "",
@@ -438,6 +420,73 @@
       "phonemes": [],
       "surface": "ɔ",
       "notes": "DISABLED for this spec. The sources of the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel before a final lateral."
+    },
+    {
+      "id": "BR_LEX_CLOSE_E_SUFFIX",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_SUFFIX_ELA_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_SUFFIX_ELAS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_SUFFIX_ECA_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_SUFFIX_ECAS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_SUFFIX_ESE_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_LEX_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_CT_PT",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_PT",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
+    },
+    {
+      "id": "BR_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
     }
-  ]
+  ],
+  "collapse_geminates": true
 }

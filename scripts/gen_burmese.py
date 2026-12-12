@@ -8,11 +8,14 @@ graphemes, allophones, dependent_vowels, tone_inventory, notes and sources
 of the existing spec in place and leaves the rest of the file alone.
 
 Usage:
-  python scripts/gen_burmese.py
+  python scripts/gen_burmese.py --write | --check
 """
+import argparse
 import collections
 import json
 import os
+import pathlib
+import sys
 import unicodedata
 
 SPEC_PATH = os.path.join(
@@ -175,75 +178,93 @@ for ipa in ["k", "kʰ", "ɡ", "ŋ", "ŋ̊", "s", "sʰ", "z", "ʃ", "tɕ", "tɕʰ
             "a", "i", "u", "e", "o", "ɛ", "ɔ", "ɪ", "ʊ", "ə"]:
     allophones[ipa] = [ipa]
 
-spec = json.load(open(SPEC_PATH, encoding="utf-8"))
-spec["graphemes"] = graphemes
-spec["allophones"] = allophones
-spec["inherent_vowel"] = "a̰"
-spec["dependent_vowels"] = sorted(rhymes, key=len, reverse=True)
-spec["tone_inventory"] = {
-    "creaky": "high, slightly falling, creaky/tense phonation — written ⟨့⟩, or by the vowel sign ⟨ိ ု⟩",
-    "low": "low, slightly rising, modal phonation — written by the bare rhyme, or ⟨ာ ီ ူ ေ⟩",
-    "high": "high falling, breathy phonation — written ⟨း⟩, or by the vowel sign ⟨ဲ ော⟩",
-    "checked": "short, closed by [ʔ]; no tone contrast — written with a final stop letter + asat ⟨်⟩",
-}
-spec["notes"] = (
-    "Burmese in the Myanmar script, standard (Yangon) pronunciation. The "
-    "spec models the syllable as ONSET + RHYME. An onset is a consonant "
-    "letter, optionally with a medial sign: the palatal medial ⟨ျ⟩/⟨ြ⟩ turns "
-    "the velars into palato-alveolar affricates (⟨ကျ⟩ [tɕ], ⟨ချ⟩ [tɕʰ], "
-    "⟨ဂျ⟩ [dʑ]) and leaves a /j/ glide on the labials (⟨မျ⟩ [mj]), while "
-    "ha-hto ⟨ှ⟩ makes the sonorant it attaches to voiceless (⟨မှ⟩ [m̥], "
-    "⟨လှ⟩ [l̥], ⟨ရှ⟩ [ʃ]) (Watkins 2001; Wheatley 1990). ⟨ရ⟩ has merged with "
-    "⟨ယ⟩ to /j/ in the standard language. A rhyme is written as a unit — an "
-    "optional vowel sign, an optional final consonant letter carrying the "
-    "asat ⟨်⟩, and an optional tone mark — and is listed here as one "
-    "grapheme, because the vowel it spells is not predictable from its parts: "
-    "the only codas Burmese permits are [ʔ] and nasalisation, so every final "
-    "stop letter neutralises to [ʔ] and every final nasal letter to a "
-    "nasalised rhyme, with the preceding vowel shifted (⟨ကန်⟩ [kàɴ] but "
-    "⟨ကင်⟩ [kɪ̀ɴ], ⟨ကတ်⟩ [kaʔ] but ⟨ကက်⟩ [kɛʔ] and ⟨ကစ်⟩ [kɪʔ]). Tone is "
-    "orthographic: unmarked is low, ⟨့⟩ is creaky, ⟨း⟩ is high, and in the "
-    "open ⟨a i u⟩ series the choice of vowel sign carries it instead "
-    "(⟨ကိ⟩ [kḭ], ⟨ကီ⟩ [kì], ⟨ကီး⟩ [kí]); checked syllables have no tone "
-    "contrast. Nasalisation is written ⟨ɴ⟩ here, the notation of the Burmese "
-    "descriptive tradition; ⟨ɰ̃⟩ is the same segment in other sources. "
-    "⟨ည်⟩ is the one rhyme with no settled standard value and is given three "
-    "candidates /ì/ ~ /è/ ~ /ɛ̀/. Two things the orthography does not "
-    "determine are left unmodelled: the minor-syllable reduction that makes a "
-    "bare consonant letter [Cə] instead of [Ca̰] in some polysyllables, and "
-    "the word-internal voicing sandhi that voices a syllable-initial "
-    "voiceless obstruent after an unchecked syllable — both are lexically "
-    "conditioned and a bare consonant letter is spelled identically either "
-    "way. Stress exemption: word prominence is carried by the tone system "
-    "rather than a separate lexical stress accent; no stress block is "
-    "declared."
-)
-spec["sources"] = [
-    {"id": "watkins2001", "author": "Watkins, J. W.", "year": 2001,
-     "title": "Burmese (Illustrations of the IPA)",
-     "publisher": "Journal of the International Phonetic Association 31(2), 291-295",
-     "url": "https://doi.org/10.1017/S0025100301002122",
-     "pages": "291-295",
-     "notes": "Standard description of the Burmese inventory, rhymes and "
-              "four tones; edition not consulted for this spec."},
-    {"id": "okell1969", "author": "Okell, J.", "year": 1969,
-     "title": "A Reference Grammar of Colloquial Burmese",
-     "publisher": "Oxford University Press", "url": None,
-     "pages": None, "notes": "Edition not consulted for this spec."},
-    {"id": "wheatley1990", "author": "Wheatley, J. K.", "year": 1990,
-     "title": "Burmese, in B. Comrie (ed.), The World's Major Languages",
-     "publisher": "Oxford University Press", "url": None,
-     "pages": None, "notes": "Edition not consulted for this spec."},
-    {"id": "burmese_wiki", "author": "Wikipedia contributors", "year": 2024,
-     "title": "Burmese alphabet; Burmese phonology", "publisher": "Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Burmese_alphabet",
-     "wikipedia_url": "https://en.wikipedia.org/wiki/Burmese_alphabet",
-     "pages": None, "notes": "Rhyme-by-rhyme orthography-to-IPA tables; the source actually "
-              "read when building this grapheme table."},
-]
-spec["quality"] = "research"
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Regenerate the Burmese tables of data/my.json.")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec file")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the spec file differs, write nothing")
+    args = ap.parse_args(argv)
 
-with open(SPEC_PATH, "w", encoding="utf-8") as fh:
-    json.dump(spec, fh, ensure_ascii=False, indent=2)
-    fh.write("\n")
-print("graphemes:", len(graphemes), "dependent_vowels:", len(spec["dependent_vowels"]))
+    spec = json.load(open(SPEC_PATH, encoding="utf-8"))
+    spec["graphemes"] = graphemes
+    spec["allophones"] = allophones
+    spec["inherent_vowel"] = "a̰"
+    spec["dependent_vowels"] = sorted(rhymes, key=len, reverse=True)
+    spec["tone_inventory"] = {
+        "creaky": "high, slightly falling, creaky/tense phonation — written ⟨့⟩, or by the vowel sign ⟨ိ ု⟩",
+        "low": "low, slightly rising, modal phonation — written by the bare rhyme, or ⟨ာ ီ ူ ေ⟩",
+        "high": "high falling, breathy phonation — written ⟨း⟩, or by the vowel sign ⟨ဲ ော⟩",
+        "checked": "short, closed by [ʔ]; no tone contrast — written with a final stop letter + asat ⟨်⟩",
+    }
+    spec["notes"] = (
+        "Burmese in the Myanmar script, standard (Yangon) pronunciation. The "
+        "spec models the syllable as ONSET + RHYME. An onset is a consonant "
+        "letter, optionally with a medial sign: the palatal medial ⟨ျ⟩/⟨ြ⟩ turns "
+        "the velars into palato-alveolar affricates (⟨ကျ⟩ [tɕ], ⟨ချ⟩ [tɕʰ], "
+        "⟨ဂျ⟩ [dʑ]) and leaves a /j/ glide on the labials (⟨မျ⟩ [mj]), while "
+        "ha-hto ⟨ှ⟩ makes the sonorant it attaches to voiceless (⟨မှ⟩ [m̥], "
+        "⟨လှ⟩ [l̥], ⟨ရှ⟩ [ʃ]) (Watkins 2001; Wheatley 1990). ⟨ရ⟩ has merged with "
+        "⟨ယ⟩ to /j/ in the standard language. A rhyme is written as a unit — an "
+        "optional vowel sign, an optional final consonant letter carrying the "
+        "asat ⟨်⟩, and an optional tone mark — and is listed here as one "
+        "grapheme, because the vowel it spells is not predictable from its parts: "
+        "the only codas Burmese permits are [ʔ] and nasalisation, so every final "
+        "stop letter neutralises to [ʔ] and every final nasal letter to a "
+        "nasalised rhyme, with the preceding vowel shifted (⟨ကန်⟩ [kàɴ] but "
+        "⟨ကင်⟩ [kɪ̀ɴ], ⟨ကတ်⟩ [kaʔ] but ⟨ကက်⟩ [kɛʔ] and ⟨ကစ်⟩ [kɪʔ]). Tone is "
+        "orthographic: unmarked is low, ⟨့⟩ is creaky, ⟨း⟩ is high, and in the "
+        "open ⟨a i u⟩ series the choice of vowel sign carries it instead "
+        "(⟨ကိ⟩ [kḭ], ⟨ကီ⟩ [kì], ⟨ကီး⟩ [kí]); checked syllables have no tone "
+        "contrast. Nasalisation is written ⟨ɴ⟩ here, the notation of the Burmese "
+        "descriptive tradition; ⟨ɰ̃⟩ is the same segment in other sources. "
+        "⟨ည်⟩ is the one rhyme with no settled standard value and is given three "
+        "candidates /ì/ ~ /è/ ~ /ɛ̀/. Two things the orthography does not "
+        "determine are left unmodelled: the minor-syllable reduction that makes a "
+        "bare consonant letter [Cə] instead of [Ca̰] in some polysyllables, and "
+        "the word-internal voicing sandhi that voices a syllable-initial "
+        "voiceless obstruent after an unchecked syllable — both are lexically "
+        "conditioned and a bare consonant letter is spelled identically either "
+        "way. Stress exemption: word prominence is carried by the tone system "
+        "rather than a separate lexical stress accent; no stress block is "
+        "declared."
+    )
+    spec["sources"] = [
+        {"id": "watkins2001", "author": "Watkins, J. W.", "year": 2001,
+         "title": "Burmese (Illustrations of the IPA)",
+         "publisher": "Journal of the International Phonetic Association 31(2), 291-295",
+         "url": "https://doi.org/10.1017/S0025100301002122",
+         "pages": "291-295",
+         "notes": "Standard description of the Burmese inventory, rhymes and "
+                  "four tones; edition not consulted for this spec."},
+        {"id": "okell1969", "author": "Okell, J.", "year": 1969,
+         "title": "A Reference Grammar of Colloquial Burmese",
+         "publisher": "Oxford University Press", "url": None,
+         "pages": None, "notes": "Edition not consulted for this spec."},
+        {"id": "wheatley1990", "author": "Wheatley, J. K.", "year": 1990,
+         "title": "Burmese, in B. Comrie (ed.), The World's Major Languages",
+         "publisher": "Oxford University Press", "url": None,
+         "pages": None, "notes": "Edition not consulted for this spec."},
+        {"id": "burmese_wiki", "author": "Wikipedia contributors", "year": 2024,
+         "title": "Burmese alphabet; Burmese phonology", "publisher": "Wikipedia",
+         "url": "https://en.wikipedia.org/wiki/Burmese_alphabet",
+         "wikipedia_url": "https://en.wikipedia.org/wiki/Burmese_alphabet",
+         "pages": None, "notes": "Rhyme-by-rhyme orthography-to-IPA tables; the source actually "
+                  "read when building this grapheme table."},
+    ]
+    spec["quality"] = "research"
+
+    target = pathlib.Path(SPEC_PATH)
+    text = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+    if args.check:
+        if target.read_text(encoding="utf-8") != text:
+            print(f"stale: {target}")
+            return 1
+        return 0
+    target.write_text(text, encoding="utf-8")
+    print("graphemes:", len(graphemes), "dependent_vowels:", len(spec["dependent_vowels"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

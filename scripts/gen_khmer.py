@@ -8,7 +8,7 @@ rules are one rule per dependent vowel sign, so the spec is generated rather
 than hand-written and this script is where a correction goes.
 
 Usage:
-  python scripts/gen_khmer.py
+  python scripts/gen_khmer.py --write | --check
 
 Sources encoded here:
   Huffman, Franklin E. (1970) *Cambodian System of Writing and Beginning
@@ -21,7 +21,11 @@ Sources encoded here:
   The vowel-nucleus and independent-vowel values follow Huffman's tables as
   reproduced in the Wikipedia "Khmer language" article.
 """
-import json, collections, pathlib
+import argparse
+import collections
+import json
+import pathlib
+import sys
 
 # ── Consonants: letter -> (consonant value, series) ───────────────────────
 CONS = [
@@ -445,135 +449,150 @@ for src, dst in (("kʰ", "k"), ("cʰ", "c"), ("tʰ", "t"), ("pʰ", "p")):
         ),
     })
 
-spec = collections.OrderedDict()
-spec["code"] = "km"
-spec["name"] = "Khmer"
-spec["glottolog_code"] = "cent1989"
-spec["script"] = "Khmer"
-spec["script_type"] = "abugida"
-spec["inherent_vowel"] = "ɑː"
-spec["coda_no_inherent_vowel"] = True
-spec["iso639_3"] = "khm"
-spec["quality"] = "research"
-spec["graphemes"] = graphemes
-spec["dependent_vowels"] = dependent_vowels
-spec["allophone_rules"] = rules
-spec["allophone_passes"] = 2
-spec["notes"] = (
-    "Khmer (Cambodian), written in the Khmer abugida. The spec is organised "
-    "around the two-series register system: every consonant letter carries "
-    "an inherent vowel, â [ɑː] for the a-series and ô [ɔː] for the o-series, "
-    "and that same series decides which of its two readings each dependent "
-    "vowel sign takes. The grapheme table gives the a-series reading and the "
-    "allophone rules shift it after an o-series letter. Khmer is not tonal. "
-    "A word takes at most one final consonant, and finals are unreleased: "
-    "final ⟨រ⟩ is silent, final ⟨ស⟩ is [h], final ⟨ដ ឌ⟩ are [t], final ⟨ប⟩ "
-    "is [p], the aspirates lose their aspiration, and final ⟨ក ខ⟩ are a "
-    "glottal stop after a low or centring nucleus. Three known gaps. A "
-    "dominant consonant also governs a NON-DOMINANT one later in the same "
-    "word, across an intervening vowel, and the rules here read only the "
-    "letter immediately before the vowel sign: ⟨សេរីភាព⟩ is [seːrəjpʰiəp], "
-    "with the a-series ⟨ី⟩ that the leading ⟨ស⟩ imposes on ⟨រ⟩, and comes "
-    "out with the o-series [iː] instead. The [ăʔ]/[ĕəʔ] open syllable of "
-    "Pali and Sanskrit loans is lexically conditioned and not modelled, so "
-    "⟨កថា⟩ is [kaʔtʰaː] and comes out [kɑtʰaː]. And the a-series ⟨ូ⟩ is "
-    "written [oː] here, after Huffman's monophthong table, although both "
-    "shipped golds transcribe it [ou] — 471 such tokens in the wikipron "
-    "gold and 183 in ipadict; [ou] is carried as a second candidate rather "
-    "than promoted, because the spec follows the source and not the gold."
-)
-spec["sources"] = [
-    {
-        "id": "huffman1970",
-        "author": "Huffman, Franklin E.",
-        "year": 1970,
-        "title": "Cambodian System of Writing and Beginning Reader",
-        "publisher": "Yale University Press",
-        "url": None,
-        "wikipedia_url": None,
-        "pages": None,
-        "notes": ("The reference description of the Khmer writing system: "
-                  "the consonant series, the two-reading dependent vowel "
-                  "table and the final-consonant realisations. Consulted "
-                  "through the IPA columns of the Wikipedia 'Khmer script' "
-                  "tables, which cite Huffman for them; the book itself was "
-                  "not opened, so no page locators are given."),
-    },
-    {
-        "id": "jacob1968",
-        "author": "Jacob, Judith M.",
-        "year": 1968,
-        "title": "Introduction to Cambodian",
-        "publisher": "Oxford University Press",
-        "url": None,
-        "wikipedia_url": None,
-        "pages": None,
-        "notes": ("Cited for the length distinction between the o-series "
-                  "⟨ា⟩ [iːə] and ⟨ៀ⟩ [iə], which this spec does not carry. "
-                  "Reached through the Wikipedia 'Khmer script' article's "
-                  "citation of it; the book itself was not opened, so no "
-                  "page locators are given."),
-    },
-    {
-        "id": "khmer_script_wiki",
-        "author": "Wikipedia contributors",
-        "year": 2026,
-        "title": "Khmer script",
-        "publisher": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Khmer_script",
-        "wikipedia_url": "https://en.wikipedia.org/wiki/Khmer_script",
-        "pages": None,
-        "notes": ("Consonant series table, dependent-vowel table with both "
-                  "series readings, the diacritic inventory and the "
-                  "final-consonant notes."),
-    },
-    {
-        "id": "khmer_wiki",
-        "author": "Wikipedia contributors",
-        "year": 2026,
-        "title": "Khmer language",
-        "publisher": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Khmer_language",
-        "wikipedia_url": "https://en.wikipedia.org/wiki/Khmer_language",
-        "pages": None,
-        "notes": "Phoneme inventory, coda restrictions and stress.",
-    },
-]
-spec["parent"] = "kha-x-proto-mon-khmer"
-spec["ancestors"] = [
-    {"code": "kha-x-proto-mon-khmer", "role": "parent", "weight": 0.8,
-     "notes": "Khmeric branch of Austroasiatic (Mon-Khmer)."},
-    {"code": "sa", "role": "adstrate", "weight": 0.14,
-     "notes": "Sanskrit adstrate: the Hindu-Buddhist learned/royal register."},
-    {"code": "pi", "role": "adstrate", "weight": 0.1,
-     "notes": "Pali adstrate: Theravada Buddhist religious vocabulary."},
-]
-spec["wikipedia"] = [
-    "https://en.wikipedia.org/wiki/Khmer_language",
-    "https://km.wikipedia.org/wiki/%E1%9E%97%E1%9E%B6%E1%9E%9F%E1%9E%B6%E1%9E%81%E1%9F%92%E1%9E%98%E1%9F%82%E1%9E%9A",
-]
-spec["timespan"] = {"start_year": 611, "end_year": None}
-spec["wikidata_qid"] = "Q9205"
-spec["phoible_id"] = "cent1989"
-spec["wals_code"] = "khm"
-spec["location"] = {
-    "latitude": 12.0515, "longitude": 105.015, "source": "glottolog",
-    "notes": "Glottolog's representative point for Central Khmer.",
-}
-spec["stress"] = {
-    "default_position": -1,
-    "final_stress_endings": [],
-    "penult_stress_endings": [],
-    "marked_vowels": [],
-    "stress_mark": "ˈ",
-    "notes": ("Khmer word stress is predictable and falls on the final "
-              "syllable of a word or compound; the minor (unstressed) "
-              "presyllables that precede it are not separately modelled. "
-              "Stress is not contrastive. Source: Huffman 1970."),
-}
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Regenerate the Khmer spec data/km.json.")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec file")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the spec file differs, write nothing")
+    args = ap.parse_args(argv)
 
-target = (pathlib.Path(__file__).resolve().parent.parent
-          / "orthography2ipa" / "data" / "km.json")
-target.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n")
-print("graphemes:", len(graphemes), "rules:", len(rules),
-      "a-series:", len(a_series), "o-series:", len(o_series))
+    spec = collections.OrderedDict()
+    spec["code"] = "km"
+    spec["name"] = "Khmer"
+    spec["script"] = "Khmer"
+    spec["script_type"] = "abugida"
+    spec["inherent_vowel"] = "ɑː"
+    spec["coda_no_inherent_vowel"] = True
+    spec["iso639_3"] = "khm"
+    spec["quality"] = "research"
+    spec["graphemes"] = graphemes
+    spec["dependent_vowels"] = dependent_vowels
+    spec["allophone_rules"] = rules
+    spec["allophone_passes"] = 2
+    spec["notes"] = (
+        "Khmer (Cambodian), written in the Khmer abugida. The spec is organised "
+        "around the two-series register system: every consonant letter carries "
+        "an inherent vowel, â [ɑː] for the a-series and ô [ɔː] for the o-series, "
+        "and that same series decides which of its two readings each dependent "
+        "vowel sign takes. The grapheme table gives the a-series reading and the "
+        "allophone rules shift it after an o-series letter. Khmer is not tonal. "
+        "A word takes at most one final consonant, and finals are unreleased: "
+        "final ⟨រ⟩ is silent, final ⟨ស⟩ is [h], final ⟨ដ ឌ⟩ are [t], final ⟨ប⟩ "
+        "is [p], the aspirates lose their aspiration, and final ⟨ក ខ⟩ are a "
+        "glottal stop after a low or centring nucleus. Three known gaps. A "
+        "dominant consonant also governs a NON-DOMINANT one later in the same "
+        "word, across an intervening vowel, and the rules here read only the "
+        "letter immediately before the vowel sign: ⟨សេរីភាព⟩ is [seːrəjpʰiəp], "
+        "with the a-series ⟨ី⟩ that the leading ⟨ស⟩ imposes on ⟨រ⟩, and comes "
+        "out with the o-series [iː] instead. The [ăʔ]/[ĕəʔ] open syllable of "
+        "Pali and Sanskrit loans is lexically conditioned and not modelled, so "
+        "⟨កថា⟩ is [kaʔtʰaː] and comes out [kɑtʰaː]. And the a-series ⟨ូ⟩ is "
+        "written [oː] here, after Huffman's monophthong table, although both "
+        "shipped golds transcribe it [ou] — 471 such tokens in the wikipron "
+        "gold and 183 in ipadict; [ou] is carried as a second candidate rather "
+        "than promoted, because the spec follows the source and not the gold."
+    )
+    spec["sources"] = [
+        {
+            "id": "huffman1970",
+            "author": "Huffman, Franklin E.",
+            "year": 1970,
+            "title": "Cambodian System of Writing and Beginning Reader",
+            "publisher": "Yale University Press",
+            "url": None,
+            "wikipedia_url": None,
+            "pages": None,
+            "notes": ("The reference description of the Khmer writing system: "
+                      "the consonant series, the two-reading dependent vowel "
+                      "table and the final-consonant realisations. Consulted "
+                      "through the IPA columns of the Wikipedia 'Khmer script' "
+                      "tables, which cite Huffman for them; the book itself was "
+                      "not opened, so no page locators are given."),
+        },
+        {
+            "id": "jacob1968",
+            "author": "Jacob, Judith M.",
+            "year": 1968,
+            "title": "Introduction to Cambodian",
+            "publisher": "Oxford University Press",
+            "url": None,
+            "wikipedia_url": None,
+            "pages": None,
+            "notes": ("Cited for the length distinction between the o-series "
+                      "⟨ា⟩ [iːə] and ⟨ៀ⟩ [iə], which this spec does not carry. "
+                      "Reached through the Wikipedia 'Khmer script' article's "
+                      "citation of it; the book itself was not opened, so no "
+                      "page locators are given."),
+        },
+        {
+            "id": "khmer_script_wiki",
+            "author": "Wikipedia contributors",
+            "year": 2026,
+            "title": "Khmer script",
+            "publisher": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Khmer_script",
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Khmer_script",
+            "pages": None,
+            "notes": ("Consonant series table, dependent-vowel table with both "
+                      "series readings, the diacritic inventory and the "
+                      "final-consonant notes."),
+        },
+        {
+            "id": "khmer_wiki",
+            "author": "Wikipedia contributors",
+            "year": 2026,
+            "title": "Khmer language",
+            "publisher": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Khmer_language",
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Khmer_language",
+            "pages": None,
+            "notes": "Phoneme inventory, coda restrictions and stress.",
+        },
+    ]
+    spec["inherits"] = "kha-x-proto-mon-khmer"
+    spec["ancestors"] = [
+        {"code": "kha-x-proto-mon-khmer", "role": "parent", "weight": 0.8,
+         "notes": "Khmeric branch of Austroasiatic (Mon-Khmer)."},
+        {"code": "sa", "role": "adstrate", "weight": 0.14,
+         "notes": "Sanskrit adstrate: the Hindu-Buddhist learned/royal register."},
+        {"code": "pi", "role": "adstrate", "weight": 0.1,
+         "notes": "Pali adstrate: Theravada Buddhist religious vocabulary."},
+    ]
+    spec["wikipedia"] = [
+        "https://en.wikipedia.org/wiki/Khmer_language",
+        "https://km.wikipedia.org/wiki/%E1%9E%97%E1%9E%B6%E1%9E%9F%E1%9E%B6%E1%9E%81%E1%9F%92%E1%9E%98%E1%9F%82%E1%9E%9A",
+    ]
+    spec["timespan"] = {"start_year": 611, "end_year": None}
+    spec["phoible_id"] = "cent1989"
+    spec["wals_code"] = "khm"
+    spec["location"] = {
+        "latitude": 12.0515, "longitude": 105.015, "source": "glottolog",
+        "notes": "Glottolog's representative point for Central Khmer.",
+    }
+    spec["stress"] = {
+        "default_position": -1,
+        "final_stress_endings": [],
+        "penult_stress_endings": [],
+        "marked_vowels": [],
+        "stress_mark": "ˈ",
+        "notes": ("Khmer word stress is predictable and falls on the final "
+                  "syllable of a word or compound; the minor (unstressed) "
+                  "presyllables that precede it are not separately modelled. "
+                  "Stress is not contrastive. Source: Huffman 1970."),
+    }
+
+    target = (pathlib.Path(__file__).resolve().parent.parent / "orthography2ipa" / "data" / "km.json")
+    text = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+    if args.check:
+        if target.read_text(encoding="utf-8") != text:
+            print(f"stale: {target}")
+            return 1
+        return 0
+    target.write_text(text, encoding="utf-8")
+    print("graphemes:", len(graphemes), "rules:", len(rules), "a-series:", len(a_series), "o-series:", len(o_series))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

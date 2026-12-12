@@ -128,29 +128,26 @@ class TestSibilants:
 class TestDiphthongs:
     """CON-DIP: ⟨iê/ie⟩ and ⟨uô/uo⟩ are the characteristic Mirandese
     diphthongisation of Latin /ɛ/ and /ɔ/ (Convenção § Ditongos crescentes
-    orais). The spec reads them as LdV's lax vowels [jɪ] and [ʊ] (pp. 173,
-    177), with [je] and [wo] as the second candidates."""
+    orais). The spec reads them as [je] and [wo], with LdV's lax vowels [jɪ]
+    and [ʊ] (pp. 173, 177) as the second candidates."""
 
     def test_ie_diphthong(self, mwl):
-        """CON-DIP: ⟨ie⟩ → [jɪ] (bielho); [je] is the second candidate."""
-        result = strip_marks(mwl.transcribe("bielho"))
-        assert "jɪ" in result, f"Expected jɪ in {result!r}"
-        assert any("je" in strip_marks(c) for c in mwl.word_candidates("bielho", k=6))
+        """CON-DIP: ⟨ie⟩ → [je] (bielho); [jɪ] is the second candidate."""
+        assert strip_marks(mwl.transcribe("bielho")) == "bjeʎu"
+        assert any("jɪ" in strip_marks(c) for c in mwl.word_candidates("bielho", k=6))
 
     def test_ie_accent_diphthong(self, mwl):
-        """CON-DIP: ⟨iê⟩ → [jɪ] (tiêrra)."""
-        result = strip_marks(mwl.transcribe("tiêrra"))
-        assert "jɪ" in result, f"Expected jɪ in {result!r}"
+        """CON-DIP: ⟨iê⟩ → [je] (tiêrra)."""
+        assert strip_marks(mwl.transcribe("tiêrra")) == "tjerɐ"
 
     def test_uo_accent_diphthong(self, mwl):
-        """CON-DIP: ⟨uô⟩ → [ʊ] (fuôrte, puôrta); [wo] is the second candidate."""
-        result = strip_marks(mwl.transcribe("fuôrte"))
-        assert "ʊ" in result, f"Expected ʊ in {result!r}"
+        """CON-DIP: ⟨uô⟩ → [wo] (fuôrte, puôrta); [ʊ] is the second candidate."""
+        assert strip_marks(mwl.transcribe("fuôrte")) == "fwoɾtɨ"
+        assert any("ʊ" in strip_marks(c) for c in mwl.word_candidates("fuôrte", k=6))
 
     def test_uo_plain_diphthong(self, mwl):
-        """CON-DIP: ⟨uo⟩ → [ʊ] (buono, nuobo)."""
-        result = strip_marks(mwl.transcribe("buono"))
-        assert "ʊ" in result, f"Expected ʊ in {result!r}"
+        """CON-DIP: ⟨uo⟩ → [wo] (buono, nuobo)."""
+        assert strip_marks(mwl.transcribe("buono")) == "bwonu"
 
     def test_nh_palatal(self, mwl):
         """CON-DIP: ⟨nh⟩ = palatal nasal /ɲ/. Test with word-initial nh
@@ -172,15 +169,16 @@ class TestNasalDigraphs:
         assert "ɐ̃" in result or "ã" in result, f"Expected nasal vowel in {result!r}"
 
     def test_on_word_final_nasal(self, mwl):
-        """CON-NAS: word-final ⟨on⟩ → [ɵ̃w̃] (son, naçon): LdV §110 p. 257,
-        "-öũ"; the Convenção's nasal vowel [õ] is the second candidate."""
+        """CON-NAS: word-final ⟨on⟩ → the nasal vowel [õ] (son, naçon): the
+        Convenção, "Em fim de palavra adopta-se a escrita Vogal + n"; the nasal
+        diphthong of LdV §110 p. 257 ("-öũ") is the second candidate."""
         result = strip_marks(mwl.transcribe("son"))
-        assert "ɵ̃w̃" in result, f"Expected ɵ̃w̃ in {result!r}"
+        assert result.endswith("õ"), f"Expected a final õ in {result!r}"
 
     def test_on_final_naçon(self, mwl):
-        """CON-NAS: ⟨naçon⟩ → oxytone with final [ɵ̃w̃] (§ Acento -on class)."""
+        """CON-NAS: ⟨naçon⟩ → oxytone with final [õ] (§ Acento -on class)."""
         result = mwl.transcribe("naçon")
-        assert "ɵ̃w̃" in result
+        assert result == "nɐˈsõ"
 
     def test_en_before_vowel_stays_literal(self, mwl):
         """CON-NAS: ⟨en⟩ before vowel is not the nasal digraph (arena → -ena-)."""
@@ -288,3 +286,45 @@ class TestSendinese:
         """ADT-SND: Sibilant system unchanged in Sendinese."""
         result = sendim.transcribe("xordo")
         assert "ʃ" in result
+
+
+class TestOxytonesWithNoAccentMark:
+    """Convenção, Regras de acentuação 2.1.1: no accent mark is needed on the
+    oxytones in r, l, n "e ainda as que terminam em i, u, incluindo os ditongos
+    decrescentes ai, ei, iu, ui, seguidas ou não de s (oubi, oubis, peru, perus,
+    andai, andais, cantei, riu, rius, niu, nius, morriu, fui)"."""
+
+    @pytest.mark.parametrize("word, expected", [
+        ("oubi", "owˈβi"),
+        ("oubis", "owˈβis̺"),
+        ("peru", "pɨˈɾu"),
+        ("perus", "pɨˈɾus̺"),
+        ("andai", "ɐ̃ˈdaj"),
+        ("andais", "ɐ̃ˈdajs̺"),
+        ("cantei", "kɐ̃ˈtej"),
+        ("morriu", "muˈriw"),
+        ("falou", "fɐˈlow"),
+        ("comi", "kuˈmi"),
+        ("eiqui", "ejˈki"),
+        ("mirai", "miˈɾaj"),
+    ])
+    def test_a_word_in_i_or_u_is_stressed_on_the_last_syllable(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected
+
+    @pytest.mark.parametrize("word, expected", [
+        ("tamien", "tɐˈmjẽ"),    # mirandese_g2p gold: tamien tɐˈmjẽ
+        ("fazien", "fɐˈzjẽ"),
+        ("bien", "ˈbjẽ"),
+    ])
+    def test_a_word_in_ien_is_stressed_on_the_last_syllable(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected
+
+    @pytest.mark.parametrize("word, expected", [
+        ("raposa", "rɐˈpoz̺ɐ"),   # 2.2.1: a paroxytone in a vowel needs no accent mark
+        ("camino", "kɐˈminu"),
+        ("stube", "ˈs̺tuβɨ"),
+        ("stubiste", "s̺tuˈβis̺tɨ"),
+        ("cantan", "ˈkɐ̃tɐ̃"),    # a third person plural that a text writes with no accent mark
+    ])
+    def test_a_paroxytone_keeps_its_stress(self, mwl, word, expected):
+        assert mwl.transcribe(word) == expected

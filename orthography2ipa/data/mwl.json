@@ -2,7 +2,7 @@
   "code": "mwl",
   "name": "Mirandese",
   "script": "Latin",
-  "parent": "ast-PT-x-medieval",
+  "inherits": "ast-PT-x-medieval",
   "graphemes_base": "ast-PT-x-medieval",
   "allophones_base": "ast-PT-x-medieval",
   "positional_graphemes_base": "ast-PT-x-medieval",
@@ -27,8 +27,18 @@
     }
   ],
   "quality": "research",
-  "notes": "Mirandese (mirandés), spoken in the Miranda do Douro municipality, northeastern Portugal. Classified as Asturleonese. Recognised as a regional/minority language in Portugal since 1999. Retains archaic Asturleonese features: diphthongisation of Latin short /e/ and /o/ (written ⟨iê/ie⟩, ⟨uô/uo⟩), palatal lateral /ʎ/ preserved (written ⟨lh⟩ in all positions; a written initial ⟨l⟩ is plain [l]). Heavy Portuguese adstrate via official education and administration. Mirandese preserves the medieval four-way+ sibilant contrast that Portuguese lost, the hallmark of the language: (1) voiceless apico-alveolar /s̺/ ⟨s, ss⟩ and its voiced counterpart /z̺/ ⟨-s-⟩ between vowels and before a voiced consonant; (2) voiceless (pre)dorso-dental /s/ ⟨c (before e/i), ç⟩ and voiced /z/ ⟨z⟩; (3) postalveolar /ʃ/ ⟨x⟩ and /ʒ/ ⟨j, g (before e/i)⟩; (4) the affricate /tʃ/ ⟨ch⟩ (still an affricate, unlike modern European Portuguese). NOTATION CONVENTION (matches the TigreGotico/mirandese_g2p expert gold): the apical/dorsal CONTRAST is written by marking only the apical series with the ̺ diacritic (⟨s⟩ = /s̺/, /z̺/) and leaving the dorso-dental series unmarked (⟨c, ç, z⟩ = plain /s/, /z/); this is IPA-standard, keeps the phonemic contrast explicit, and avoids the over-narrow laminal ̻ diacritic the gold does not use. ⟨ç⟩ is a fricative, not an affricate, and occurs word-finally (rapaç, lhuç) where Portuguese writes -z. ⟨j⟩ is /ʒ/ (western Iberian, never the Asturian palatal ʝ) — ⟨y⟩ is the Spanish palatal [ʝ]: Leite de Vasconcellos (1900, vol. I, §13, p. 191): \"Como o y castelhano normal em yo\". Disagreement: the Convenção Ortográfica (1999), letter Y (PDF p. 17), gives \"a semivogal anterior [j] (por vezes levemente fricatizada) nos vocábulos yê, you, yá, yêuga, yêrba e yêrbo\", and the mirandese_g2p gold writes [j]. [j] is the second candidate of ⟨y⟩, and it is ranked below [ʝ]. With [ʝ] as the only candidate, the top 10 (word_candidates, k=10) holds [j] in 0 of the 3 mirandese_g2p gold words with initial ⟨y⟩, so [j] is admitted as the second candidate. A word-final ⟨y⟩ is the glide [j] (positional entry): LdV gives the consonant as \"Inicial ou medial\" (p. 191), so it has no word-final use (rey → [ˈrej], Paraguay → [pɐˈɾaɣwaj]). INITIAL L. A written initial ⟨l⟩ is [l] (lindo → [ˈlĩndu], litro → [ˈlitɾu]). Leite de Vasconcellos (1900, vol. I, §13, p. 188) gives \"lĩ-ndo\" with [l] and describes l as \"Como em português na palavra lapa\". The Latin initial L that became [ʎ] is written ⟨lh⟩ (§111, p. 259: \"O L inicial latino mudou-se normalmente no mirandês central ou normal em lh\"), so ⟨lh⟩ = /ʎ/ and ⟨nh⟩ = /ɲ/. LETTERS V AND Ê. ⟨v⟩ maps like ⟨b⟩ (§14, p. 193: \"Na pronúncia normal mirandesa não existe differença entre b e v\"): a stop at the start of a word and after a nasal, a spirant between vowels. ⟨ê⟩ is [e] (Convenção letter table E, PDF p. 9: seno, abiêspra); ⟨yê⟩ is [ʝ] + [e]. The Convenção (\"Grafia dos ditongos\", PDF p. 18) gives the spelling of the word-initial diphthong: \"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser e em palavras como yêrba, yêrbo, yêuga.\" The trigraphs ⟨anh, enh, inh, onh, unh⟩ are given explicitly (oral vowel + /ɲ/, e.g. danho → [ˈdaɲu]) so the greedy nasal-vowel digraph does not swallow the /ɲ/ of a following ⟨nh⟩. Nasal digraphs ⟨an, en, in, on, un⟩ realise Portuguese-adstrate nasal vowels /ɐ̃ ẽ ĩ õ ũ/ before a consonant or at word boundary (brando → [ˈbɾɐ̃du]); before a vowel they are oral vowel + /n/. ALLOPHONY (post-lexical, allophone_rules): coda /n/ assimilates in place to a following labial ([m]) or velar ([ŋ]). SPIRANTS. [β ð ɣ] follow the contexts of Leite de Vasconcellos (1900, vol. I, §13). He gives b as a stop \"no princípio de palavra (depois de pausa ou de nasal), e no meio de palavra depois de nasal\" and as a spirant \"entre vogaes, e depois de consoante sonora\" (p. 187); d as a spirant \"Intervocalico, e depois de s, ç (ʒ) e r\" and as a stop \"no principio de palavra (depois de pausa, de nasal e de l)\" (p. 188); g as a spirant \"intervocalico, e depois de s, l, r\" (p. 192). MWL_SPIRANT_B, MWL_SPIRANT_B_AFTER_CONSONANT, MWL_SPIRANT_D, MWL_SPIRANT_G, the positional entries of ⟨b d g⟩ and the sandhi rules MWL_SPIRANT_D_ONSET, MWL_SPIRANT_B_ONSET and MWL_SPIRANT_G_ONSET (the initial consonant after a word-final trigger: ls dedos, lhuç del cielo, ls bonos, la bida) state them. A word-initial b or d after a vowel is a spirant, because LdV allows the word-initial stop only after a pause or a nasal (b) or after a pause, a nasal or l (d). For g he states the spirant \"intervocalico, e depois de s, l, r\" and the stop as \"Medial e inicial\" with no context, so the page does not decide a word-initial g after a vowel, and the spec keeps the stop there (la gata → [lɐ ˈɡatɐ]). The Convenção Ortográfica (1999), letters B, D and G (PDF pp. 13-14), agrees with LdV for b and d. The TigreGotico/mirandese_g2p gold disagrees in places; the notes of each rule give the counts. NASAL + STOP. LdV keeps the nasal consonant before a stop: ã-mbos, sã-nto, lĩ-ndo, põ-ŋgo (pp. 187-188). So ambos → [ˈɐ̃mbus̺], santo → [ˈs̺ɐ̃ntu], pongo → [ˈpõŋɡu] (AST_NASAL_ABSORB, MWL_NASAL_LABIAL, MWL_NASAL_VELAR). A word-final nasal is absorbed (MWL_NASAL_ABSORB_FINAL). The gold absorbs the nasal before a stop and no modern source says so; see AST_NASAL_ABSORB. The mid vowels [e o] give the broad mid nasals [ẽ õ] (AST_NASAL_e, AST_NASAL_o), and MWL_NASAL_E_OPEN does the same for [ɛ]. Leite de Vasconcellos (1900, vol. I, §6, p. 180) gives nasal e as \"Tão aberto como em berra\" and nasal o as \"Tão aberto como em obra\"; the nasal table (§24, p. 201) gives \"com e entre é e ê\" and \"com o entre ó e ô\". His e and o are the Spanish ones (§22, p. 198). HUMAN-GOLD CALIBRATION (TigreGotico/mirandese_g2p, 219 words) vs Vasconcelos, Estudos de Philologia Mirandesa vol.1: (4) the preserved Leonese rising diphthongs are Leite de Vasconcellos's lax vowels. ⟨ie, iê⟩ is [jɪ]: his ẹ̌ is the vowel \"entre o i do port. viu (na pronúncia de Lisboa) e o ê do port. cêrca\" and \"Não deve differir muito do i das palavras inglesas fill, fit, little\" (§2, p. 173), and in the diphthong it is \"o phenomeno normal\" (p. 182, Obs. 1). ⟨uo, uô⟩ is [ʊ]: his ọ̌ is \"Muito semelhante ao u do inglês full, butcher\" (p. 177), and (p. 182, Obs. 2) \"O ditongo ùọ̌ não é normal na falla mirandesa; só se ouve em emphase ou voz pausada\" and \"Como o som normal é ọ̌, indico-o nos textos sempre assim\". Disagreement: the Convenção Ortográfica (1999) writes the diphthongs \"uô e uôn (puôrta, fuônte)\" and says \"Muitas vezes, na fala de algumas localidades, estes ditongos reduzem-se à vogal média [o] ou nasal [õ]\" (letter O, PDF p. 15); it says \"Geralmente, o mirandês apresenta iê em palavras que em português têm [ɛ] aberto\" (\"Grafia dos ditongos\", PDF p. 18), and its footnote 13 gives the diphthongs the values [je] and [wo]: \"Actualmente a utilização destes ditongos é variável, sendo o aparecimento de [wo] menos frequente que o de [je]\". The same footnote agrees with LdV for his own village: \"noutras, como Duas Igrejas e Constantim, [wo] é esporádico\". Duas Igrejas is the central village that LdV describes, and a sporadic [wo] is his diphthong that \"só se ouve em emphase ou voz pausada\" (p. 182, Obs. 2). Ferreira et al. (2014, §3.4) list je, jen, wo and won in the Mirandese TTS phone set, and the mirandese_g2p gold writes [je] and [wo]. [je] and [wo] are the second candidates of ⟨ie, iê⟩ and ⟨uo, uô⟩, and they are ranked below the LdV vowels. With the LdV vowels as the only candidates, the top 10 (word_candidates, k=10) holds [wo] or [wõ] in 0 of 11 mirandese_g2p gold words and [je] or [jẽ] in 0 of 12, so both are admitted as second candidates. (5) ⟨ei⟩→[ej] is kept as the normative central value; Vasconcelos v1 §11 p.184 records general oscillation ei~ai (eigual~aigual, beilar~bailar), so the gold s [ɐj]/[aj] realisations (purmeiro→[puɾˈmɐjɾu]) are attested free variants, not errors. (6) ⟨s, ss⟩ and intervocalic ⟨-s-⟩ stay apico-alveolar [s̺]/[z̺] (Vasconcelos v1 §12 p.191, \"análogo ao s castelhano\", word-initial and ⟨ss⟩; intervocalic voiced counterpart), distinct from dorsal ⟨c/ç/z⟩ — the medieval sibilant contrast; the gold s plain [s]/[z] is notational under-marking, so the apical diacritic is retained. UNSTRESSED VOWEL QUALITY. The published description of central Mirandese gives the values the spec uses. Leite de Vasconcelos, Estudos de Philologia Mirandesa I (1900), describes the speech of Duas-Igrejas, which is the central variety this spec targets. His letter table (§24, p. 200) reads unstressed ⟨o⟩ as the Portuguese unstressed o, i.e. [u]; unstressed ⟨u⟩ as \"quasi u port. em tu, rua\"; and unstressed ⟨e⟩ as the Portuguese \"e surdo\", example \"de\", i.e. [ɨ]. The vowel-by-vowel description agrees: /u/ is \"talvez mais fechado que em português, e parecido com o ou francês\", closer than Portuguese rather than centralised, and it occurs stressed and unstressed alike (§2). The centralised [ʉ] and half-open [e̞] that appear in part of the TigreGotico/mirandese_g2p gold are one contributor's narrower notation rather than a described norm: under the same 'central' dialect tag the gold writes 65 [u] against 36 [ʉ] with no environment separating them (ˈbʉɫtiʉ and ɐˈdultu are both closed syllables), and word-final ⟨e⟩ splits 20 [ɨ] against 3 [e̞]. The spec keeps the broad [u] and [ɨ]. CODA /l/ is velarised [ɫ] (caldo → [ˈkaɫdu], sol → [ˈs̺oɫ]). Leite de Vasconcellos (1900, vol. I, §13, p. 188) lists a separate lateral that \"Só existe em fim de syllaba (geralmente medial)\" and \"quando por si só constitue uma syllaba, como no artigo l antes de consoante\", with \"Este som existe em português em caldo, sol\". §3 (p. 179) has the preceding vowel velarise with it, and §113 states that every word-final -l inherited from Latin -L is \"gutturalizado\". He writes the sound ⟨ł⟩ \"só em notação phonetica\" and plain ⟨l⟩ \"no uso corrente\", which is a choice of spelling and not a second sound. The mirandese_g2p gold writes coda [l] 14 times against [ɫ] 6; the spec follows LdV. The velarisation of the preceding vowel is not modelled. SIBILANT VOICING. The apical ⟨s⟩ is voiced to [z̺] before a voiced consonant, inside a word and across words (asno, mesmo, ls nius), and final ⟨ç⟩ is [z] before a voiced consonant in the next word (lhuç del cielo → [ˈʎuz ˈdel ...]; MWL_S_VOICING, MWL_FINAL_S_VOICING, MWL_FINAL_C_VOICING): Leite de Vasconcellos (1900, vol. I, §13, p. 190): \"final de palavra antes de consoante sonora\" and \"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora\". Before a voiceless consonant, a vowel or a pause the sibilant stays voiceless. The article l before a consonant is [ɫ] (MWL_ARTICLE_L_VELAR). OPEN MID VOWELS. Leite de Vasconcellos (1900, vol. I, §22, p. 198): \"os sons portugueses é—è em pé e prègar, e ó—ò em pó e pòveiro, não existem na pronúncia normal mirandesa, mas são substituidos por sons que ficam respectivamente entre é—ê e ó—ô portugueses, isto é, por sons iguaes ao e, o hespanhoes\". So ⟨é⟩, ⟨ó⟩ and the stressed ⟨e⟩ and ⟨o⟩ are [e] and [o]: pé → [ˈpe], pós → [ˈpos̺], chapéu → [tʃɐˈpew]. Disagreement: the Convenção Ortográfica (1999) says that the acute accent \"marca também a qualidade relativamente aberta das vogais a, e e o (yá, sés, nó)\" (PDF p. 20) and that o \"Quando representa [ɔ] aberto em sílaba tónica de palavras agudas e esdrúxulas, recebe acento agudo (abó, bóbida)\" (letter O, PDF p. 15); the gold writes [ɛ ɔ]. The open vowel is the second candidate of ⟨é⟩ and ⟨ó⟩, and it is ranked below the LdV vowel. With [e] and [o] as the only candidates, the top 10 (word_candidates, k=10) holds an open vowel in 0 of the 7 mirandese_g2p gold words spelled with ⟨é⟩ or ⟨ó⟩, so the open vowel is admitted as the second candidate of these two letters. Plain ⟨e⟩ and ⟨o⟩ have no open candidate: the Convenção marks the open vowels with the accent, and the gold writes [ɛ] in unmarked words such as era and francesa, which no source supports. FINAL -ON. ENDING \"on\" is the nasal diphthong [ɵ̃w̃] of Latin -ONE (Vasconcelos 1900, vol. I, §110: \"-ONE- > -öũ\", perdigöũ, with \"coraçon, melon, freijon\" written -on by the Convenção). ENDING \"ion\" is [jɵ̃w̃] for the same reason (Vasconcelos 1900, §110), and it is needed because the tokenizer reads ⟨io⟩ as one grapheme and ENDING \"on\" would drop the glide. LdV's footnote says \"Em sendinês parece que se diz -ão\", which mwl-x-sendim states. LdV (§110 a, p. 257) gives non > nó, and nũ when proclitic, so the word exception non is [ˈno]. LATTICE-HOLE EVIDENCE for \"on\": the mirandese_g2p gold has 3 words that end in the nasal vowel [õ] (son, ourganizaçon, çcriçon). With [ɵ̃w̃] as the only reading, the top 10 (word_candidates, k=10) holds [õ] in 0 of the 3. ORDERING BASIS for \"on\": rank 1 is LdV's [ɵ̃w̃] because he is the primary authority and he states it as the normal sound (§110, p. 257); the second reading [õ] is the spelling of the gold and of the Convenção (letter N, PDF p. 15: \"indica a nasalidade da vogal em fim de vocábulo (lhion)\"), and it is ranked below [ɵ̃w̃]. No modern source gives [õ] as a vowel quality, so the choice is open. FINAL -IE AND -UE. Leite de Vasconcellos (1900, vol. I, §11, p. 185, Obs. 4): \"Digraphos como -ùệ em tùệ (tua), -ìệ em tìệ (tia) ... não são ditongos propriamente ditos, mas verdadeiros dissyllabos\", and \"Em um manuscrito mirandês moderno lê-se ruo (rua) e fazie, pudie, tenie\". His ì is the lax i (p. 174: \"Este som ì é muito semelhante ou quasi igual a ẹ̌\"), his ù is the lax u (p. 177: \"Este som não differe de ọ̌, ou, se differe, é tão leve a differença, que a não distingo\"), and his ệ is the indistinct e [ə] (p. 178). So a written final ⟨ie⟩ is [ɪə] and a final ⟨ue⟩ is [ʊə] (positional entries): two syllables, with the stress on the first vowel. The two vowels carry no syllable dot; two IPA vowels with no non-syllabic mark are two syllables. -ie is an oxytone ending (final_stress_endings), so the stress falls on the i and the vowels before it reduce as in any pretonic syllable (p. 200): fazie → [fɐˈzɪə], tenie → [tɨˈnɪə], as fazer → [fɐˈzeɾ]. The Convenção Ortográfica (1999), 2.1.2.1 (PDF p. 20), writes these words with no accent: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\". A written accent keeps the stress where it is written: série → [ˈs̺eɾɪə], superfície → [s̺upɨɾˈfisɪə]. LdV gives no unstressed final -ie, and his ẹ̌ \"só póde ser tonico de origem\" (p. 173), so the tail of série is the spec's reading and not a citation. A final ⟨-ue⟩ is the same hiatus: §67 (p. 232) gives rü(g)a > \"rùệ\", \"e em send. ru\", and vol. II (p. 28) gives \"rùệ em Duas-Igrejas\", so rue → [ˈrʊə]. The one-syllable spellings tie, die, mie, frie, tue and sue (tìệ p. 185, dìệ and frìệ p. 225, mìệ p. 174, tùệ and sùệ p. 177) are word exceptions with the stress written out, because the syllabifier counts a final ⟨ie⟩ or ⟨ue⟩ as one syllable and would otherwise put the stress mark on the [ə]. pie is a word exception with the diphthong of Latin Ĕ: §50 (p. 219) gives pĕde > \"pi̊ẹ̌\", one syllable, so pie → [ˈpjɪ]. LIMIT: the spelling does not show which one-syllable -ie words have the diphthong of Ĕ (pie) and which have the hiatus of Latin ī + a (tie). A one-syllable -ie word that is not a word exception gets [ɪə]. The Convenção Ortográfica (1999), footnote 19 (PDF p. 20), records the final syllable of mie, tenie, darie, die as \"quer hiato [ie] (Duas Igrejas), quer ditongo [je] (Malhadas), quer monotongação em [e] (Ifanes), quer monotongação em [i] (Sendim)\". Duas Igrejas has LdV's hiatus. Disagreement, named locality: Malhadas has the diphthong [je]. Malhadas is not one of the Raiano villages that mwl-x-ifanes covers (LdV vol. II, p. 28: \"A raia sêcca mirandesa é constituida pelas seguintes aldeias: Paradella, Ifanez, Constantim, Cicouro e S. Martinho de Angueira\"), and no child spec models it. The ending -ien is not split. Central quien and bien have the diphthong ẹ̌ (quĩẹ̌̃ p. 220, bĩẹ̌̃ p. 180) and the verb ending fugien is fugìḙ̃ (p. 185). The two have the same spelling, so fugien is [ˈfuʒjɪ̃], with the stress on fu, and not LdV's [fuˈʒɪə̃]. FINAL -UO. LdV's ọ̌ \"creio que só se encontra em syllaba tonica de origem\" (p. 177), so a word-final unstressed ⟨-uo⟩ after a written accent is not [ʊ]; it is the hiatus of an unstressed u and an unstressed o, both [u] (p. 200): mútuo → [ˈmutuu], indibíduo → [ĩndiˈβiðuu] (positional entry). LIMIT: a pretonic ⟨uo⟩ (fuortemente) keeps [ʊ], and a one-syllable final ⟨uo⟩ (duo) gets [uu]. NOTATION OF THE QUOTES. LdV's diacritics are written as follows: ẹ̌ is his e with a caron below [ɪ], ẹ̥ (e̥) his e with a ring below, the \"e surdo\" [ɨ], ḙ (ệ) his e with a caret below [ə] (p. 178), ọ̌ his o with a caron below [ʊ], i̊ his i with a ring above in the diphthong i̊ẹ̌, ʒ his letter for the voiced dorsal sibilant written ⟨z⟩ (p. 190: \"corresponde physiologicamente, como consoante sonora, ao ç\"), and đ his letter for the spirant [ð] (p. 188). NASAL + VOWEL. The words ũa, ũas, algũa and algũas have [ŋ] between the nasal vowel and the vowel (Leite de Vasconcellos 1900, vol. I, §13, p. 192: \"ũŋa\"), and they are word exceptions because an inserted [ŋ] would move the stress (see MWL_NASAL_VELAR_ONSET for the sandhi rule).",
+  "notes": "Mirandese (mirandés), spoken in the Miranda do Douro municipality, northeastern Portugal. Classified as Asturleonese. Recognised as a regional/minority language in Portugal since 1999. Retains archaic Asturleonese features: diphthongisation of Latin short /e/ and /o/ (written ⟨iê/ie⟩, ⟨uô/uo⟩), palatal lateral /ʎ/ preserved (written ⟨lh⟩ in all positions; a written initial ⟨l⟩ is plain [l]). Heavy Portuguese adstrate via official education and administration. Mirandese preserves the medieval four-way+ sibilant contrast that Portuguese lost, the hallmark of the language: (1) voiceless apico-alveolar /s̺/ ⟨s, ss⟩ and its voiced counterpart /z̺/ ⟨-s-⟩ between vowels and before a voiced consonant; (2) voiceless (pre)dorso-dental /s/ ⟨c (before e/i), ç⟩ and voiced /z/ ⟨z⟩; (3) postalveolar /ʃ/ ⟨x⟩ and /ʒ/ ⟨j, g (before e/i)⟩; (4) the affricate /tʃ/ ⟨ch⟩ (still an affricate, unlike modern European Portuguese). NOTATION CONVENTION (matches the TigreGotico/mirandese_g2p expert gold): the apical/dorsal CONTRAST is written by marking only the apical series with the ̺ diacritic (⟨s⟩ = /s̺/, /z̺/) and leaving the dorso-dental series unmarked (⟨c, ç, z⟩ = plain /s/, /z/); this is IPA-standard, keeps the phonemic contrast explicit, and avoids the over-narrow laminal ̻ diacritic the gold does not use. ⟨ç⟩ is a fricative, not an affricate, and occurs word-finally (rapaç, lhuç) where Portuguese writes -z. ⟨j⟩ is /ʒ/ (western Iberian, never the Asturian palatal ʝ) — ⟨y⟩ is the glide [j]: the Convenção Ortográfica (1999), alphabet table (PDF p. 11), prints \"Y, y [j] yê, you, yá, yêuga, yêrba\", and the letter Y (PDF p. 17) gives \"a semivogal anterior [j] (por vezes levemente fricatizada) nos vocábulos yê, you, yá, yêuga, yêrba e yêrbo\". The mirandese_g2p gold, collected from native speakers, writes [j] in its 3 words with initial ⟨y⟩ (ye, yê, you). Disagreement: Leite de Vasconcellos (1900, vol. I, §13, p. 191) describes the sound \"Como o y castelhano normal em yo\", which is the palatal [ʝ]; [ʝ] is the second candidate of ⟨y⟩. The Convenção is the norm of the written language, so its value is ranked first. The verb form ye is [ˈje] (word exception): the Convenção (Grafia dos ditongos, PDF p. 18) says \"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser\", and texts also write it with no accent mark. A word-final ⟨y⟩ is the glide [j] (positional entry): LdV gives the consonant as \"Inicial ou medial\" (p. 191), so it has no word-final use (rey → [ˈrej], Paraguay → [pɐˈɾaɣwaj]). INITIAL L. A written initial ⟨l⟩ is [l] (lindo → [ˈlĩndu], litro → [ˈlitɾu]). Leite de Vasconcellos (1900, vol. I, §13, p. 188) gives \"lĩ-ndo\" with [l] and describes l as \"Como em português na palavra lapa\". The Latin initial L that became [ʎ] is written ⟨lh⟩ (§111, p. 259: \"O L inicial latino mudou-se normalmente no mirandês central ou normal em lh\"), so ⟨lh⟩ = /ʎ/ and ⟨nh⟩ = /ɲ/. LETTERS V AND Ê. ⟨v⟩ maps like ⟨b⟩ (§14, p. 193: \"Na pronúncia normal mirandesa não existe differença entre b e v\"): a stop at the start of a word and after a nasal, a spirant between vowels. ⟨ê⟩ is [e] (Convenção letter table E, PDF p. 9: seno, abiêspra); ⟨yê⟩ is [j] + [e]. ⟨ô⟩ is [o]: the circumflex \"indica a qualidade não aberta de e e de o (tiêrra, muôrte)\" (Convenção, \"Acento\", PDF p. 20), and the Convenção writes ⟨ô⟩ only in the diphthong ⟨uô⟩. The Convenção (\"Grafia dos ditongos\", PDF p. 18) gives the spelling of the word-initial diphthong: \"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser e em palavras como yêrba, yêrbo, yêuga.\" The trigraphs ⟨anh, enh, inh, onh, unh⟩ are given explicitly (oral vowel + /ɲ/, e.g. danho → [ˈdaɲu]) so the greedy nasal-vowel digraph does not swallow the /ɲ/ of a following ⟨nh⟩. Nasal digraphs ⟨an, en, in, on, un⟩ realise Portuguese-adstrate nasal vowels /ɐ̃ ẽ ĩ õ ũ/ before a consonant or at word boundary (brando → [ˈbɾɐ̃du]); before a vowel they are oral vowel + /n/. ALLOPHONY (post-lexical, allophone_rules): coda /n/ assimilates in place to a following labial ([m]) or velar ([ŋ]). SPIRANTS. [β ð ɣ] follow the contexts of Leite de Vasconcellos (1900, vol. I, §13). He gives b as a stop \"no princípio de palavra (depois de pausa ou de nasal), e no meio de palavra depois de nasal\" and as a spirant \"entre vogaes, e depois de consoante sonora\" (p. 187); d as a spirant \"Intervocalico, e depois de s, ç (ʒ) e r\" and as a stop \"no principio de palavra (depois de pausa, de nasal e de l)\" (p. 188); g as a spirant \"intervocalico, e depois de s, l, r\" (p. 192). MWL_SPIRANT_B, MWL_SPIRANT_B_AFTER_CONSONANT, MWL_SPIRANT_D, MWL_SPIRANT_G, the positional entries of ⟨b d g⟩ and the sandhi rules MWL_SPIRANT_D_ONSET, MWL_SPIRANT_B_ONSET and MWL_SPIRANT_G_ONSET (the initial consonant after a word-final trigger: ls dedos, lhuç del cielo, ls bonos, la bida) state them. A word-initial b or d after a vowel is a spirant, because LdV allows the word-initial stop only after a pause or a nasal (b) or after a pause, a nasal or l (d). For g he states the spirant \"intervocalico, e depois de s, l, r\" and the stop as \"Medial e inicial\" with no context, so the page does not decide a word-initial g after a vowel, and the spec keeps the stop there (la gata → [lɐ ˈɡatɐ]). The Convenção Ortográfica (1999), letters B, D and G (PDF pp. 13-14), agrees with LdV for b and d. The TigreGotico/mirandese_g2p gold disagrees in places; the notes of each rule give the counts. NASAL + STOP. A written ⟨m⟩ or ⟨n⟩ at the end of a syllable is the nasality of the vowel and not a consonant: ambos → [ˈɐ̃bus̺], santo → [ˈs̺ɐ̃tu], pongo → [ˈpõɡu], lhimpar → [ʎĩˈpaɾ] (AST_NASAL_ABSORB). The Convenção Ortográfica (1999), letter M (PDF p. 15): \"a letra m é utilizada para indicar a nasalidade da vogal antes de p e de b (eisemplo, amboubecer)\"; letter N (PDF p. 15): \"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)\". Its alphabet table (PDF p. 10) has [m] for molino and amar and \"nasal\" for palomba, lhimpar, sembrar and cumpadre, with the footnote \"Indicação de nasalidade da vogal precedente\". The stop stays a stop after the nasal vowel: letter B, \"oclusiva em posição inicial (buôno) e após vogal nasal (ambeija)\" (PDF p. 13), and letter G, \"oclusiva em posição inicial (gato) ou depois de vogal nasal (pongo)\" (PDF p. 14). The mirandese_g2p gold writes no nasal consonant before a stop (miranda [miˈɾɐ̃dɐ], antender [ɐ̃tɨ̃ˈdeɾ], brincote [bɾĩˈkote̞]). Disagreement: LdV (1900) keeps the nasal consonant before a stop, ã-mbos, sã-nto, lĩ-ndo, põ-ŋgo (pp. 187-188); the spec follows the Convenção. A word-final nasal is absorbed (MWL_NASAL_ABSORB_FINAL). The mid vowels [e o] give the broad mid nasals [ẽ õ] (AST_NASAL_e, AST_NASAL_o), and MWL_NASAL_E_OPEN does the same for [ɛ]. Leite de Vasconcellos (1900, vol. I, §6, p. 180) gives nasal e as \"Tão aberto como em berra\" and nasal o as \"Tão aberto como em obra\"; the nasal table (§24, p. 201) gives \"com e entre é e ê\" and \"com o entre ó e ô\". His e and o are the Spanish ones (§22, p. 198). HUMAN-GOLD CALIBRATION (TigreGotico/mirandese_g2p, 219 words) vs Vasconcelos, Estudos de Philologia Mirandesa vol.1: (4) THE RISING DIPHTHONGS. ⟨ie, iê⟩ is [je] and ⟨uo, uô⟩ is [wo], the values of the Convenção Ortográfica (1999): its alphabet table gives the i of tiêrra as [j] and the ê of abiêspra as [e] (PDF pp. 9-10), the u of puôrta as [w] (PDF p. 11) and the o of puôrta as [o] (PDF p. 10), and the section on the diphthongs says \"O ditongo [je] escreve-se yê na 3ª pessoa do singular do presente do indicativo do verbo ser\" (PDF p. 18). The spelling with no circumflex (tierra, puorta) has the same value. The mirandese_g2p gold writes [je] in 8 words and [jɛ] in 3, and [wo] in 6 words and [wɔ] in 2. The reading of Leite de Vasconcellos is the second candidate: for ⟨ie, iê⟩ [jɪ], where his ẹ̌ is the vowel \"entre o i do port. viu (na pronúncia de Lisboa) e o ê do port. cêrca\" and \"Não deve differir muito do i das palavras inglesas fill, fit, little\" (§2, p. 173), and in the diphthong it is \"o phenomeno normal\" (p. 182, Obs. 1); for ⟨uo, uô⟩ [ʊ], where his ọ̌ is \"Muito semelhante ao u do inglês full, butcher\" (p. 177), and (p. 182, Obs. 2) \"O ditongo ùọ̌ não é normal na falla mirandesa; só se ouve em emphase ou voz pausada\" and \"Como o som normal é ọ̌, indico-o nos textos sempre assim\". The Convenção writes the diphthongs \"uô e uôn (puôrta, fuônte)\" and says \"Muitas vezes, na fala de algumas localidades, estes ditongos reduzem-se à vogal média [o] ou nasal [õ]\" (letter O, PDF p. 15); it says \"Geralmente, o mirandês apresenta iê em palavras que em português têm [ɛ] aberto\" (\"Grafia dos ditongos\", PDF p. 18), and its footnote 13 gives the diphthongs the values [je] and [wo]: \"Actualmente a utilização destes ditongos é variável, sendo o aparecimento de [wo] menos frequente que o de [je]\". The same footnote agrees with LdV for his own village: \"noutras, como Duas Igrejas e Constantim, [wo] é esporádico\". Duas Igrejas is the central village that LdV describes, and a sporadic [wo] is his diphthong that \"só se ouve em emphase ou voz pausada\" (p. 182, Obs. 2). Ferreira et al. (2014, §3.4) list je, jen, wo and won in the Mirandese TTS phone set. The LdV vowels [jɪ] and [ʊ] are the second candidates, ranked below the values of the Convenção. (5) ⟨ei⟩→[ej] is kept as the normative central value; Vasconcelos v1 §11 p.184 records general oscillation ei~ai (eigual~aigual, beilar~bailar), so the gold s [ɐj]/[aj] realisations (purmeiro→[puɾˈmɐjɾu]) are attested free variants, not errors. (6) ⟨s, ss⟩ and intervocalic ⟨-s-⟩ stay apico-alveolar [s̺]/[z̺] (Vasconcelos v1 §12 p.191, \"análogo ao s castelhano\", word-initial and ⟨ss⟩; intervocalic voiced counterpart), distinct from dorsal ⟨c/ç/z⟩ — the medieval sibilant contrast; the gold s plain [s]/[z] is notational under-marking, so the apical diacritic is retained. UNSTRESSED VOWEL QUALITY. The published description of central Mirandese gives the values the spec uses. Leite de Vasconcelos, Estudos de Philologia Mirandesa I (1900), describes the speech of Duas-Igrejas, which is the central variety this spec targets. His letter table (§24, p. 200) reads unstressed ⟨o⟩ as the Portuguese unstressed o, i.e. [u]; unstressed ⟨u⟩ as \"quasi u port. em tu, rua\"; and unstressed ⟨e⟩ as the Portuguese \"e surdo\", example \"de\", i.e. [ɨ]. The vowel-by-vowel description agrees: /u/ is \"talvez mais fechado que em português, e parecido com o ou francês\", closer than Portuguese rather than centralised, and it occurs stressed and unstressed alike (§2). The centralised [ʉ] and half-open [e̞] that appear in part of the TigreGotico/mirandese_g2p gold are one contributor's narrower notation rather than a described norm: under the same 'central' dialect tag the gold writes 65 [u] against 36 [ʉ] with no environment separating them (ˈbʉɫtiʉ and ɐˈdultu are both closed syllables), and word-final ⟨e⟩ splits 20 [ɨ] against 3 [e̞]. The spec keeps the broad [u] and [ɨ]. CODA /l/ is velarised [ɫ] (caldo → [ˈkaɫdu], sol → [ˈs̺oɫ]). Leite de Vasconcellos (1900, vol. I, §13, p. 188) lists a separate lateral that \"Só existe em fim de syllaba (geralmente medial)\" and \"quando por si só constitue uma syllaba, como no artigo l antes de consoante\", with \"Este som existe em português em caldo, sol\". §3 (p. 179) has the preceding vowel velarise with it, and §113 states that every word-final -l inherited from Latin -L is \"gutturalizado\". He writes the sound ⟨ł⟩ \"só em notação phonetica\" and plain ⟨l⟩ \"no uso corrente\", which is a choice of spelling and not a second sound. The mirandese_g2p gold writes coda [l] 14 times against [ɫ] 6; the spec follows LdV. The velarisation of the preceding vowel is not modelled. SIBILANT VOICING. The apical ⟨s⟩ is voiced to [z̺] before a voiced consonant, inside a word and across words (asno, mesmo, ls nius), and final ⟨ç⟩ is [z] before a voiced consonant in the next word (lhuç del cielo → [ˈʎuz ˈdel ...]; MWL_S_VOICING, MWL_FINAL_S_VOICING, MWL_FINAL_C_VOICING): Leite de Vasconcellos (1900, vol. I, §13, p. 190): \"final de palavra antes de consoante sonora\" and \"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora\". Before a voiceless consonant, a vowel or a pause the sibilant stays voiceless. The article l before a consonant is [ɫ] (MWL_ARTICLE_L_VELAR). OPEN MID VOWELS. Leite de Vasconcellos (1900, vol. I, §22, p. 198): \"os sons portugueses é—è em pé e prègar, e ó—ò em pó e pòveiro, não existem na pronúncia normal mirandesa, mas são substituidos por sons que ficam respectivamente entre é—ê e ó—ô portugueses, isto é, por sons iguaes ao e, o hespanhoes\". So the stressed ⟨e⟩ and ⟨o⟩ with no accent mark are [e] and [o]. The letters ⟨é⟩ and ⟨ó⟩ are the open [ɛ] and [ɔ], the values of the Convenção Ortográfica (1999): pé → [ˈpɛ], més → [ˈmɛs̺], abó → [ɐˈβɔ], chapéu → [tʃɐˈpɛw], heirói → [ejˈɾɔj]. The Convenção says that the acute accent \"marca também a qualidade relativamente aberta das vogais a, e e o (yá, sés, nó)\" and that the circumflex \"indica a qualidade não aberta de e e de o (tiêrra, muôrte)\" (PDF p. 20), and that o \"Quando representa [ɔ] aberto em sílaba tónica de palavras agudas e esdrúxulas, recebe acento agudo (abó, bóbida)\" (letter O, PDF p. 15). Its alphabet table lists \"sé, précio, rebés, més, mirandés\" under [ɛ] and \"abó\" under [ɔ] (PDF pp. 9-10), with the footnotes \"Este som, em mirandês, tem um timbre intermédio, variável, entre [ɛ] e [e]\" and \"Este som tem em mirandês timbre intermédio, variável, entre [ɔ] e [o]\". The mirandese_g2p gold writes the open vowel in 6 of its 8 words with ⟨é⟩ or ⟨ó⟩ (francés [fɾɐ̃ˈsɛs̺], nó [ˈnɔ]; mirandés and stómado have the close one). The LdV vowels [e] and [o] are the second candidates of ⟨é⟩ and ⟨ó⟩. LIMIT: the same table lists beç under [ɛ] and seno under [e], and home and manolho under [ɔ]; the spelling does not show the height of a stressed ⟨e⟩ or ⟨o⟩ with no accent mark, and the gold has [o] in its 10 words with a plain stressed ⟨o⟩ (home [ˈome̞]). Plain ⟨e⟩ and ⟨o⟩ keep [e] and [o]. FINAL -ON AND ⟨OU⟩. ENDING \"on\" is the nasal vowel [õ] (Ferreira & Raposo 1999, the Convenção, \"Representação da nasalidade\"): the page (PDF p. 19) says \"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)\", and its alphabet table (PDF p. 10) gives a final n as \"Indicação da nasalidade da vogal precedente\" (pan, un, cien, cun). The mirandese_g2p gold writes [õ] in its 3 words in -on (son, ourganizaçon, çcriçon). The second reading is the nasal diphthong [ɵ̃w̃]: Vasconcelos (1900, vol. I, §110) gives \"-ONE- > -öũ\" (perdigöũ), with the base vowel ö that he writes in the diphthong öu. Guedes de Oliveira, Veloso & Fernández Rei (2022, slide 8) transcribe coraçon [kurɐsõw̃]; that reading is not in the lattice, because no gold set holds it for a final -on. LATTICE-HOLE EVIDENCE for \"on\": the mirandese_dict gold, which follows the notation of Vasconcelos, has 21 words in -on with [ɵ̃w̃]. With [õ] as the only reading, the top 10 and the top 50 (word_candidates) hold a form in [ɵ̃w̃] for 0 of the 21. With the list, the top 10 holds one for 18 of the 21; the other 3 (lhion, region) end in -ion, and that ending has one reading. ENDING \"ion\" is [jõ] for the same reason (Ferreira & Raposo 1999), and it is needed because the tokenizer reads ⟨io⟩ as one grapheme and ENDING \"on\" would drop the glide. ⟨ou⟩ is [ow]: the mirandese_g2p gold writes [ow] in its 14 words with ⟨ou⟩ (sou, you, douro, ouropeu), and Guedes de Oliveira, Veloso & Fernández Rei (2022, slide 8) give \"Diphthongization of [o] > [ow]\" (oubrigar). Vasconcelos (1900, vol. I, pp. 174, 183) writes the diphthong \"öu\" (töuro, pöuco) with a central first element, and [ɵw] is the second candidate. LdV's footnote says \"Em sendinês parece que se diz -ão\", which mwl-x-sendim states. LdV (§110 a, p. 257) gives non > nó, and nũ when proclitic, so the word exception non is [ˈno]. ORDERING BASIS for \"on\" and ⟨ou⟩: rank 1 is the reading of the Convenção (letter N, PDF p. 15: \"indica a nasalidade da vogal em fim de vocábulo (lhion)\") and of the native-speaker gold; the reading of Vasconcelos (1900) is ranked below it. No source prints a velar nasal consonant after the vowel of a final -on. ENDING \"ius\" is [iws̺] (Ferreira & Raposo 1999, the Convenção, rule 2.1.1: \"riu, rius, niu, nius\", and Dius in its list of the diphthong iu). ENDING \"ies\" is [ɪəs̺], the plural of a final ⟨ie⟩ (Vasconcelos 1901, vol. II, p. 35, column \"Mir. central e raiano\": \"tìệ\", \"tìệs\", and the verb form \"jantarìệs\"): dies, mies. ENDING \"ues\" is [ʊəs̺], the plural of a final ⟨ue⟩ (Vasconcelos 1901, vol. II, p. 36, the same column: \"dùệs\"): dues, sues. The value of the vowels is that of the singular (§11 of vol. I, below), and the plural ⟨s⟩ is the apical [s̺] of every final ⟨s⟩. FINAL -IE AND -UE. Leite de Vasconcellos (1900, vol. I, §11, p. 185, Obs. 4): \"Digraphos como -ùệ em tùệ (tua), -ìệ em tìệ (tia) ... não são ditongos propriamente ditos, mas verdadeiros dissyllabos\", and \"Em um manuscrito mirandês moderno lê-se ruo (rua) e fazie, pudie, tenie\". His ì is the lax i (p. 174: \"Este som ì é muito semelhante ou quasi igual a ẹ̌\"), his ù is the lax u (p. 177: \"Este som não differe de ọ̌, ou, se differe, é tão leve a differença, que a não distingo\"), and his ệ is the indistinct e [ə] (p. 178). So a written final ⟨ie⟩ is [ɪə] and a final ⟨ue⟩ is [ʊə] (positional entries): two syllables, with the stress on the first vowel. The two vowels carry no syllable dot; two IPA vowels with no non-syllabic mark are two syllables. -ie is an oxytone ending (final_stress_endings), so the stress falls on the i and the vowels before it reduce as in any pretonic syllable (p. 200): fazie → [fɐˈzɪə], tenie → [tɨˈnɪə], as fazer → [fɐˈzeɾ]. The Convenção Ortográfica (1999), 2.1.2.1 (PDF p. 20), writes these words with no accent: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\". A written accent keeps the stress where it is written: série → [ˈs̺eɾɪə], superfície → [s̺upɨɾˈfisɪə]. LdV gives no unstressed final -ie, and his ẹ̌ \"só póde ser tonico de origem\" (p. 173), so the tail of série is the spec's reading and not a citation. A final ⟨-ue⟩ is the same hiatus: §67 (p. 232) gives rü(g)a > \"rùệ\", \"e em send. ru\", and vol. II (p. 28) gives \"rùệ em Duas-Igrejas\", so rue → [ˈrʊə]. The one-syllable spellings tie, die, mie, frie, tue and sue (tìệ p. 185, dìệ and frìệ p. 225, mìệ p. 174, tùệ and sùệ p. 177) are word exceptions with the stress written out, because the syllabifier counts a final ⟨ie⟩ or ⟨ue⟩ as one syllable and would otherwise put the stress mark on the [ə]. pie is a word exception with the diphthong of Latin Ĕ: §50 (p. 219) gives pĕde > \"pi̊ẹ̌\", one syllable, so pie → [ˈpje], with the value of the diphthong ⟨ie⟩. LIMIT: the spelling does not show which one-syllable -ie words have the diphthong of Ĕ (pie) and which have the hiatus of Latin ī + a (tie). A one-syllable -ie word that is not a word exception gets [ɪə]. The Convenção Ortográfica (1999), footnote 19 (PDF p. 20), records the final syllable of mie, tenie, darie, die as \"quer hiato [íe] (Duas Igrejas), quer ditongo [je] (Malhadas), quer monotongação em [e] (Ifanes), quer monotongação em [i] (Sendim)\". Duas Igrejas has LdV's hiatus. Disagreement, named locality: Malhadas has the diphthong [je]. Malhadas is not one of the Raiano villages that mwl-x-ifanes covers (LdV vol. II, p. 28: \"A raia sêcca mirandesa é constituida pelas seguintes aldeias: Paradella, Ifanez, Constantim, Cicouro e S. Martinho de Angueira\"), and no child spec models it. The ending -ien is not split. Central quien and bien have the diphthong (quĩẹ̌̃ p. 220, bĩẹ̌̃ p. 180; quien → [ˈkjẽ], bien → [ˈbjẽ]) and the verb ending fugien is fugìḙ̃ (p. 185). The two have the same spelling, so fugien is [fuˈʒjẽ], with the diphthong, and not LdV's [fuˈʒɪə̃]. FINAL -UO. LdV's ọ̌ \"creio que só se encontra em syllaba tonica de origem\" (p. 177), so a word-final unstressed ⟨-uo⟩ after a written accent is not the diphthong; it is the hiatus of an unstressed u and an unstressed o, both [u] (p. 200): mútuo → [ˈmutuu], indibíduo → [ĩndiˈβiðuu] (positional entry). LIMIT: a pretonic ⟨uo⟩ (fuortemente) keeps [wo], and a one-syllable final ⟨uo⟩ (duo) gets [uu]. NOTATION OF THE QUOTES. LdV's diacritics are written as follows: ẹ̌ is his e with a caron below [ɪ], ẹ̥ (e̥) his e with a ring below, the \"e surdo\" [ɨ], ḙ (ệ) his e with a caret below [ə] (p. 178), ọ̌ his o with a caron below [ʊ], i̊ his i with a ring above in the diphthong i̊ẹ̌, ʒ his letter for the voiced dorsal sibilant written ⟨z⟩ (p. 190: \"corresponde physiologicamente, como consoante sonora, ao ç\"), and đ his letter for the spirant [ð] (p. 188). NASAL + VOWEL. The words ũa, ũas, algũa and algũas have [ŋ] between the nasal vowel and the vowel (Leite de Vasconcellos 1900, vol. I, §13, p. 192: \"ũŋa\"), and they are word exceptions because an inserted [ŋ] would move the stress (see MWL_NASAL_VELAR_ONSET for the sandhi rule).",
   "sources": [
+    {
+      "id": "guedes_veloso_fernandez_rei2022",
+      "author": "Guedes de Oliveira, Pedro; Veloso, João & Fernández Rei, Elisa",
+      "year": 2022,
+      "title": "A first approach on the phonology of Mirandese language: the neutral declaratives and interrogatives",
+      "publisher": "10èmes rencontres du Réseau Français de Phonologie (RFP 2022), Porto; HAL hal-04608677",
+      "url": "https://hal.science/hal-04608677",
+      "pages": null,
+      "notes": "READ (PDF of the slides; slide 8). The table of that slide gives \"Diphthongization of [o] > [ow]\" (oubrigar) and, under \"Nasal diphthongs\", coraçon [kurɐsõw̃] and eimbierno [ɐ̃j̃bjernu]."
+    },
     {
       "id": "ferreira1995",
       "author": "Ferreira, M.B.",
@@ -68,6 +78,16 @@
       "url": "https://archive.org/details/estudosdephilolo01vascuoft",
       "pages": "173-180, 187-191, 200-201, 237-239, 265",
       "notes": "Foundational description of Mirandese phonology, including the six-sibilant system. Based on the speech of Duas-Igrejas (central Mirandese). §2 (pp. 173-179) describes each vowel; §13 (pp. 187 ff.) each consonant, including the coda-only velarised lateral; §24 (p. 200) tabulates the phonetic value of every letter by syllable type, and is the locator for unstressed ⟨o⟩ = Portuguese [u], unstressed ⟨u⟩ = [u], unstressed ⟨e⟩ = Portuguese \"e surdo\" [ɨ]. §24 (p. 201) tabulates the nasal vowels, including the \"e surdo\" nasal ẽ̥ [ɨ̃]. §§75-77 (pp. 237-239) give unstressed initial en- → ã-, medial -en- → ẽ̥ [ɨ̃], and final -em → the intermediate ḙ̃ [ə̃] (central, defined p. 178, nasal p. 180) or ẽ̥ [ɨ̃] (Sendinês). §113 (p. 265) covers word-final -l from Latin -L."
+    },
+    {
+      "id": "vasconcelos1901",
+      "author": "Vasconcelos, J. Leite de",
+      "year": 1901,
+      "title": "Estudos de Philologia Mirandesa, vol. II",
+      "publisher": "Imprensa Nacional, Lisboa",
+      "url": null,
+      "pages": "35-36",
+      "notes": "Vol. II, pp. 35-36: the differences between Sendinês and the Mirandese of the rest of the region, in two-column tables (Send. against Mir. central e raiano). The tables print the plural of a final -ie and -ue: tìệ, tìệs; dùệs."
     },
     {
       "id": "convencao1999",
@@ -117,7 +137,6 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": "mira1251",
   "iso639_3": "mwl",
   "stress": {
     "onset_clusters": ["bl", "br", "bɫ", "bɾ", "bʀ", "bʁ", "bʎ", "bχ", "dr", "dɾ", "dʀ", "dʁ", "dʎ", "dχ", "fl", "fr", "fɫ", "fɾ", "fʀ", "fʁ", "fʎ", "fχ", "kl", "kr", "kɫ", "kɾ", "kʀ", "kʁ", "kʎ", "kχ", "pl", "pr", "pɫ", "pɾ", "pʀ", "pʁ", "pʎ", "pχ", "tr", "tɾ", "tʀ", "tʁ", "tʎ", "tχ", "vl", "vr", "vɫ", "vɾ", "vʀ", "vʁ", "vʎ", "vχ", "ðr", "ðɾ", "ðʀ", "ðʁ", "ðʎ", "ðχ", "ɡl", "ɡr", "ɡɫ", "ɡɾ", "ɡʀ", "ɡʁ", "ɡʎ", "ɡχ", "ɣl", "ɣr", "ɣɫ", "ɣɾ", "ɣʀ", "ɣʁ", "ɣʎ", "ɣχ", "βl", "βr", "βɫ", "βɾ", "βʀ", "βʁ", "βʎ", "βχ"],
@@ -134,7 +153,11 @@
       "us",
       "ns",
       "ão",
-      "ie"
+      "ie",
+      "ien",
+      "ies",
+      "i",
+      "u"
     ],
     "penult_stress_endings": [],
     "marked_vowels": [
@@ -147,10 +170,15 @@
       "ẽ",
       "ĩ",
       "õ",
-      "ũ"
+      "ũ",
+      "ê",
+      "ô"
     ],
     "stress_mark": "ˈ",
     "coda_liquid_capture": true,
+    "diphthongs": ["iou", "iei", "uei", "uou", "iai", "uai", "iê", "ie", "ié", "uô", "uo", "uó", "uá", "ue", "ué", "ai", "ái", "au", "áu", "ei", "éi", "êi", "eu", "éu", "êu", "oi", "ói", "ou", "óu", "ui", "iu", "ão", "ãe", "õe"],
+    "ipa_diphthongs": ["ɪə", "ʊə", "uu"],
+    "final_diphthongs": {"diphthongs": ["iu", "ui"], "finals": ["s"]},
     "cliticless_words": [
       "l",
       "la",
@@ -179,9 +207,14 @@
       "te",
       "se",
       "bos",
-      "del"
+      "del",
+      "nũ",
+      "nun",
+      "cumo",
+      "mos",
+      "le"
     ],
-    "notes": "Convenção Ortográfica da Língua Mirandesa (1999) accentuation, Portuguese-based: paroxytone default; written accent (acute or tilde) overrides. Oxytone-attracting endings reflect Mirandese orthography: consonant-final r/l/z/ç (rapaç, Pertual, falar) and the final nasals written with -n in the Asturleonese manner — -in (camin, Sendin), -un, and the systematically oxytone -on class from Latin -ōnem (naçon, coraçon, Associaçon). Unmarked -an/-en verb endings stay paroxytone as in Portuguese -am/-em. The ending -ie is oxytone: the stress falls on the i of the hiatus (fazie, tenie, Marie), which the Convenção writes with no accent (2.1.2.1, PDF p. 20: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\"). del is a clitic: Leite de Vasconcellos (1900, vol. I, p. 188) writes it dẹ̥l, with the \"e surdo\". cliticless_words are the monosyllabic function words (definite article l/la/ls/las and its prep+article contractions, the prepositions and coordinating conjunctions, and the enclitic object pronouns) that lean prosodically on their host and carry no word stress (Convenção §L article paradigm; the same proclitic/enclitic inventory #527 marks for Portuguese, given in Mirandese orthography)."
+    "notes": "Convenção Ortográfica da Língua Mirandesa (1999) accentuation, Portuguese-based: paroxytone default; written accent (acute or tilde) overrides. Oxytone-attracting endings reflect Mirandese orthography: consonant-final r/l/z/ç (rapaç, Pertual, falar) and the final nasals written with -n in the Asturleonese manner — -in (camin, Sendin), -un, and the systematically oxytone -on class from Latin -ōnem (naçon, coraçon, Associaçon). A word that ends in ⟨i⟩ or ⟨u⟩ is oxytone, and this holds for the falling diphthongs: the Convenção (Regras de acentuação, 2.1.1) says that no accent is needed on \"as palavras agudas\" that end in -ç, -r, -l, -n \"e ainda as que terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui) seguidas ou não de -s (oubi, oubis; peru, perus; andai, andais; cantei; riu, rius, niu, nius, morriu, fui)\". So falou, cantei, comiu, comi, eiqui and mirai have the stress on the last syllable. The same rule names the oxytones in n (nien, baron, coraçon), and ⟨-ien⟩ is oxytone for that reason (tamien, bien, fazien); the mirandese_g2p gold writes tamien [tɐˈmjẽ]. A paroxytone in n has an acute accent in the norm (2.2.2: \"As palavras graves terminadas em -ç, -r, -l, -n e que tenham vogal oral ou nasal na sílaba tónica recebem acento agudo (lápeç, álbun, cánten, póngan, ampeçórun, stubírun)\"), but texts often write the third person plural with no accent, so unmarked -an/-en verb endings stay paroxytone as in Portuguese -am/-em. The ending -ie is oxytone: the stress falls on the i of the hiatus (fazie, tenie, Marie), which the Convenção writes with no accent (2.1.2.1, PDF p. 20: \"As palavras como mie (pronome possessivo), tenie, tenerie, darie, (formas verbais), Marie, die, não são acentuadas\"). del is a clitic: Leite de Vasconcellos (1900, vol. I, p. 188) writes it dẹ̥l, with the \"e surdo\". Leite de Vasconcellos (1900, vol. I) names as proclitic or unstressed: l (p. 208: \"Na expressão mirandesa l pai por le pai, a primeira parte é proclitica\"), an (p. 237: \"A preposição in, por isso que é sempre proclitica\"; p. 257), cun (p. 251: \"emprega-se sempre procliticamente\"), nũ (p. 257: \"nũ, tambem de non quando proclitico\"), cumo (p. 231: \"quasi sempre proclitica\") and the atonic pronouns me, te, lo, la, mos, bos, los, las and, in the dative, le (p. 467: \"Os pronomes atonos\"). The form nũ is his phonetic form. The Convenção (PDF p. 19) writes a final nasal as vowel + n (\"Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)\"), so the text form nun is listed with nũ. The words mas, para, pa, al, als and quem are not listed: no page read here calls them unstressed (quem is proclitic only as a relative pronoun, and the spelling does not tell the two uses apart). The adverb múi is not listed: Vasconcellos (p. 246) calls it proclitic only in his phonetic form, and the Convenção (rule 2.1.1) writes the ending ui with no accent and lists muito, so no source makes mui or muito proclitic in the written norm. The conjunction u is not listed: Vasconcellos (p. 232) gives it as proclitic only before a vowel, the spec cannot apply that scope, and modern text writes ou. Other listed words, such as de, a, por, i, e, que and se, rest on their class of function words and not on a page of Leite de Vasconcellos. cliticless_words are the monosyllabic function words (definite article l/la/ls/las and its prep+article contractions, the prepositions and coordinating conjunctions, and the enclitic object pronouns) that lean prosodically on their host and carry no word stress (Convenção §L article paradigm; the same proclitic/enclitic inventory #527 marks for Portuguese, given in Mirandese orthography). VOWEL SEQUENCES. The list diphthongs holds the sequences that are one syllable for the stress rules. The falling diphthongs are the ones of the Convenção (\"Grafia dos ditongos\", 2, PDF pp. 18-19): \"ai: aire, hai, naide, páixaro\", \"au: acauso, auga, frauga, calhau\", \"éu: chapéu, piléu, mantéu\", \"eu: lheuga\", \"oi: hoije, coixo, noijo, camboio\", \"ói: heirói\", \"ui: uitenta, muito, nuite, bui, cuiro, apuis, puial, guira\", \"iu: Dius, friu, niu, ardiu, miu, morriu, comiu\", with ei and ou. The rising ones in the list are ⟨iê ie⟩ and ⟨uô uo⟩. The Convenção names two more (PDF p. 18: \"há também os ditongos crescentes ua (qual, quarto, guapa) e ia\"), and neither is in the list. The three examples of ⟨ua⟩ have ⟨qu⟩ or ⟨gu⟩, where the ⟨u⟩ belongs to the consonant letter group, so qual, auga and lhéngua need no entry. After another consonant, a final ⟨ua⟩ with no accent mark counts as two syllables, as ⟨ia⟩ does: rule 2.3.1 gives an accent mark to a word with the stress before the two vowels, so atua and situa have the stress on the ⟨u⟩ ([ɐˈtuɐ], [s̺iˈtuɐ]), and státua, mútua and tábua have [wɐ] after the stress (positional entries of ⟨ua⟩). Rule 2.3.1 lists no word in ⟨ua⟩; the spellings atua, situa, státua, mútua and tábua are those of the Mirandese Wikipedia. A rising letter pair before a falling diphthong is one syllable: ⟨iou iei uei uou iai uai⟩ are in the list and in the letter table (criou [ˈkɾjow], criei [ˈkɾjej], cuntinuou [kũtiˈnwow], nueira [ˈnwejɾɐ], biaige [ˈbjajʒɨ], usuairo). No cited source prints a word of these shapes. The reading joins the glide that the letter table gives ⟨i u⟩ before a vowel with the falling diphthong of the Convenção list, and the reading with a full vowel ([iej], [uej], [iaj], [uaj]) is the second candidate. A falling diphthong before a vowel keeps its syllable, so the stress of meia, maio, praia and feio is on the diphthong: the letter table gives the ⟨i⟩ of camboio as [j] (PDF p. 10), and the mirandese_g2p gold has maias [ˈmajɐs̺]. A final ⟨iu⟩ or ⟨ui⟩ after a vowel is the stressed diphthong (final_diphthongs: caiu, saiu), by rule 2.1.1. A vowel sequence that is not in the list is a hiatus: poeta, patear, and a written accent on the second vowel (caídos, paíç, raízes). The acute and the circumflex both mark the stressed syllable (Convenção, \"Acento\", 1: \"Os sinais utilizados na marcação da tonicidade são o acento agudo (stubírun) [...]; o acento circunflexo, que indica a qualidade não aberta de e e de o (tiêrra, muôrte)\"), so ⟨ê ô⟩ are in marked_vowels. An unstressed final ⟨ia⟩ or ⟨io⟩ is not in the list: rule 2.3.1 gives these words an accent as \"palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio, própio, notícia, defrência, óndia, fácele, carátele)\", which counts the two vowels as two syllables. The reading after the stress is [jɐ] for ⟨ia⟩ and [iu] for ⟨io⟩ (positional entries): the gold has bergáncia [bɨɾˈɣɐ̃sjɐ], and brício [ˈbɾisiʉ] and dóndio with two vowels; [iɐ] is the second candidate of ⟨ia⟩. A stressed ⟨ia⟩ is the hiatus [iɐ]; the Mirandese spelling of these words is ⟨ie⟩, so this reading serves words in the Portuguese spelling. The plural of a final ⟨ie⟩ or ⟨ue⟩ and a final ⟨ius⟩ are grammatical endings (see the notes of the spec). The word pies is [ˈpjes̺], the plural of pie. The word guira is [ˈɡujɾɐ]: the Convenção lists it under the diphthong ui, and the positional entry of ⟨gu⟩ before ⟨i⟩ would read [ɡi]. The words ua, uas, algua, alguas, nua, nuas, dua and duas are ⟨ũa⟩ and its compounds with no tilde (Convenção, PDF p. 19: \"recomenda-se o emprego de til sobre o u (ũa, algũa, etc.). Se isso não for possível por dificuldades técnicas, admite-se a sua omissão\"). The list ipa_diphthongs names the phone pairs that one written nucleus gives ([ɪə] and [ʊə] of a final ⟨ie⟩ and ⟨ue⟩, [uu] of a final unstressed ⟨uo⟩), so that the stress mark goes before the syllable of the written nucleus. LIMIT: the list reads the ⟨iu⟩ of biuola as a diphthong, and the gold has [biˈwolɐ]."
   },
   "graphemes": {
     "j": [
@@ -202,11 +235,14 @@
       "ʒ"
     ],
     "y": [
-      "ʝ",
-      "j"
+      "j",
+      "ʝ"
     ],
     "ê": [
       "e"
+    ],
+    "ô": [
+      "o"
     ],
     "e": [
       "e"
@@ -215,37 +251,83 @@
       "o"
     ],
     "é": [
-      "e",
-      "ɛ"
+      "ɛ",
+      "e"
     ],
     "ó": [
-      "o",
-      "ɔ"
+      "ɔ",
+      "o"
     ],
     "éu": [
+      "ɛw",
       "ew"
     ],
+    "ái": [
+      "aj"
+    ],
+    "áu": [
+      "aw"
+    ],
+    "éi": [
+      "ɛj",
+      "ej"
+    ],
+    "êi": [
+      "ej"
+    ],
+    "êu": [
+      "ew"
+    ],
+    "ói": [
+      "ɔj",
+      "oj"
+    ],
+    "iou": [
+      "jow",
+      "jɵw"
+    ],
     "ou": [
+      "ow",
       "ɵw"
     ],
     "v": [
       "b"
     ],
     "ie": [
-      "jɪ",
-      "je"
+      "je",
+      "jɪ"
     ],
     "iê": [
-      "jɪ",
-      "je"
+      "je",
+      "jɪ"
     ],
     "uo": [
-      "ʊ",
-      "wo"
+      "wo",
+      "ʊ"
+    ],
+    "uei": [
+      "wej",
+      "uej"
+    ],
+    "iei": [
+      "jej",
+      "iej"
+    ],
+    "uou": [
+      "wow",
+      "wɵw"
+    ],
+    "iai": [
+      "jaj",
+      "iaj"
+    ],
+    "uai": [
+      "waj",
+      "uaj"
     ],
     "uô": [
-      "ʊ",
-      "wo"
+      "wo",
+      "ʊ"
     ],
     "ui": [
       "uj"
@@ -277,6 +359,9 @@
       ]
     },
     "io": {
+      "posttonic": [
+        "iu"
+      ],
       "word_final": [
         "iu"
       ]
@@ -284,6 +369,23 @@
     "iu": {
       "word_final": [
         "iw"
+      ]
+    },
+    "ia": {
+      "posttonic": [
+        "jɐ",
+        "iɐ"
+      ],
+      "nucleus_stressed": [
+        "iɐ"
+      ]
+    },
+    "ua": {
+      "posttonic": [
+        "wɐ"
+      ],
+      "nucleus_stressed": [
+        "uɐ"
       ]
     },
     "b": {
@@ -326,7 +428,7 @@
         "z"
       ],
       "word_final": [
-        "z"
+        "s"
       ]
     },
     "v": {
@@ -438,9 +540,9 @@
       "syllable_position": "coda",
       "preceded_by": "vowel",
       "followed_by_phoneme": [
-        "f", "s̺", "z̺", "s", "z", "ʃ", "ʒ", "l", "ɫ", "ʎ", "ɾ", "r", "tʃ", "ɲ", "m", "n", "v", "h"
+        "p", "b", "t", "d", "k", "ɡ", "f", "s̺", "z̺", "s", "z", "ʃ", "ʒ", "l", "ɫ", "ʎ", "ɾ", "r", "tʃ", "ɲ", "m", "n", "v", "h"
       ],
-      "notes": "The coda nasal consonant is absorbed into the nasal vowel before a fricative, an affricate, a liquid or another nasal: honra → [ˈõɾɐ]. Before a stop it is kept, and MWL_NASAL_LABIAL and MWL_NASAL_VELAR give it the place of the stop. Word-finally it is absorbed (MWL_NASAL_ABSORB_FINAL). Leite de Vasconcellos (1900, vol. I, §13, p. 187): \"Em palavras como ambos, sĩẹ̌mpre, não é mera resonancia nasal, pois, se denota que a vogal precedente se nasala, indíca tambem que entre ella e o p e b immediatos se intercala a consoante nasal m\"; and for santo, lindo, pongo (p. 188): \"indíca tambem que entre ella e a consoante seguinte se desenvolve n ou ŋ\", with the transcriptions \"ã-mbos\", \"sã-nto\", \"lĩ-ndo\", \"põ-ŋgo\". His examples are all stops. No source gives a kept nasal before another consonant, so the inherited absorption stays there. Disagreement: the TigreGotico/mirandese_g2p gold writes the nasal vowel with no nasal consonant before a stop (santo → [ˈsɐ̃tu]). No modern source says so. The Convenção Ortográfica (1999), letters M and N (PDF p. 15), says that m \"é utilizada para indicar a nasalidade da vogal antes de p e de b\" and that n \"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)\", which describes the spelling and not the pronunciation. The gold alone is not a citation, so the nasal consonant stays."
+      "notes": "The coda nasal consonant is absorbed into the nasal vowel before every consonant: honra → [ˈõɾɐ], santo → [ˈs̺ɐ̃tu], ambos → [ˈɐ̃bus̺], pongo → [ˈpõɡu]. Word-finally it is absorbed (MWL_NASAL_ABSORB_FINAL). The Convenção Ortográfica (1999), letters M and N (PDF p. 15), says that m \"é utilizada para indicar a nasalidade da vogal antes de p e de b\" and that n \"indica a nasalidade da vogal em fim de vocábulo (lhion) e antes de qualquer consoante que não seja p ou b (canto)\". Its table of letters and sounds (PDF p. 10) has two rows for each letter: [m] (molino, amar) against \"nasal\" (palomba, lhimpar, sembrar, cumpadre), and [n] (naide, ganado) against \"nasal\" (pan, un, cien), with the footnotes \"Indicação de nasalidade da vogal precedente\" and \"Indicação da nasalidade da vogal precedente\". The stop after it is a stop \"após vogal nasal (ambeija)\" (letter B, PDF p. 13). The TigreGotico/mirandese_g2p gold writes the nasal vowel with no nasal consonant before a stop (santo → [ˈsɐ̃tu]). Disagreement: Leite de Vasconcellos (1900, vol. I, §13, p. 187) keeps a nasal consonant before a stop: \"Em palavras como ambos, sĩẹ̌mpre, não é mera resonancia nasal, pois, se denota que a vogal precedente se nasala, indíca tambem que entre ella e o p e b immediatos se intercala a consoante nasal m\"; and for santo, lindo, pongo (p. 188): \"indíca tambem que entre ella e a consoante seguinte se desenvolve n ou ŋ\", with the transcriptions \"ã-mbos\", \"sã-nto\", \"lĩ-ndo\", \"põ-ŋgo\". His examples are all stops. The spec follows the Convenção. The table is a table of letters and sounds, and its sound for the letter in palomba and pan is \"nasal\" and not [m] or [n]; so the Convenção gives the letter no consonant sound there. It prints no full transcription of such a word. A rule has one output, so the reading of 1900 is not kept as a second candidate."
     },
     {
       "id": "MWL_NASAL_ABSORB_FINAL",
@@ -453,31 +555,6 @@
       "preceded_by": "vowel",
       "word_final": true,
       "notes": "A word-final nasal consonant is absorbed into the vowel: pan → [ˈpɐ̃], fin → [ˈfĩ], comun → [kuˈmũ]. Leite de Vasconcellos (1900, vol. I, §110, p. 257) lists pane > pã, fine > fĩ and commune > comũ, and says: \"o n desappareceu, sim, como consoante, mas transformando-se em resonancia nasal que se applicou á vogal antecedente\". The Convenção Ortográfica (1999), letter N (PDF p. 15), writes the nasality of a word-final vowel with n (lhion)."
-    },
-    {
-      "id": "MWL_NASAL_LABIAL",
-      "phonemes": [
-        "n"
-      ],
-      "surface": "m",
-      "followed_by_phoneme": [
-        "p",
-        "b",
-        "m"
-      ],
-      "notes": "Nasal place assimilation (Mateus & d'Andrade 2000 §3; general Ibero-Romance): a coda /n/ agrees in place with a following labial stop/nasal, surfacing as [m]. Leite de Vasconcellos (1900, vol. I, §13, p. 187) writes the nasal before p and b as m: \"ã-mbos, sĩẹ̌-mpre\"."
-    },
-    {
-      "id": "MWL_NASAL_VELAR",
-      "phonemes": [
-        "n"
-      ],
-      "surface": "ŋ",
-      "followed_by_phoneme": [
-        "k",
-        "ɡ"
-      ],
-      "notes": "Nasal place assimilation (Mateus & d'Andrade 2000 §3): a coda /n/ agrees in place with a following velar stop, surfacing as [ŋ]. Leite de Vasconcellos (1900, vol. I, §13, p. 188): \"mõ-ŋcas, põ-ŋgo\". Ferreira et al. (2014, §3.4) list the velar nasal ng in the Mirandese TTS phone set."
     },
     {
       "id": "MWL_SPIRANT_B",
@@ -525,7 +602,7 @@
       ],
       "surface": "jɪ̃",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the lax diphthong nucleus [jɪ] (⟨ie, iê⟩) before a tautosyllabic coda nasal: bien → [ˈbjɪ̃], siempre → [ˈs̺jɪ̃mpɾɨ]. Leite de Vasconcellos (1900, vol. I, §6, p. 180): \"ẹ̌ — Só no ditongo iẹ̌; ex.: bĩẹ̌̃\", and §110 (p. 257): bene > bĩẹ̌̃. His ẹ̌ is the vowel \"entre o i do port. viu (na pronúncia de Lisboa) e o ê do port. cêrca\" (p. 173). MWL_NASAL_DIPHTHONG_JE does the same for the second candidate [je]."
+      "notes": "Nasalisation of the second candidate of ⟨ie, iê⟩, the lax diphthong nucleus [jɪ], before a tautosyllabic coda nasal: bien → [ˈbjɪ̃] when [jɪ] is chosen. Leite de Vasconcellos (1900, vol. I, §6, p. 180): \"ẹ̌ — Só no ditongo iẹ̌; ex.: bĩẹ̌̃\", and §110 (p. 257): bene > bĩẹ̌̃. His ẹ̌ is the vowel \"entre o i do port. viu (na pronúncia de Lisboa) e o ê do port. cêrca\" (p. 173). MWL_NASAL_DIPHTHONG_JE does the same for the first candidate [je]."
     },
     {
       "id": "MWL_NASAL_U_LAX",
@@ -534,7 +611,42 @@
       ],
       "surface": "ʊ̃",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the lax back vowel [ʊ] (⟨uo, uô⟩) before a tautosyllabic coda nasal: fuonte → [ˈfʊ̃ntɨ]. Leite de Vasconcellos (1900, vol. I, §6, p. 180): \"ọ̌ — Ex.: fọ̌nte\". MWL_NASAL_DIPHTHONG_WO does the same for the second candidate [wo]."
+      "notes": "Nasalisation of the second candidate of ⟨uo, uô⟩, the lax back vowel [ʊ], before a tautosyllabic coda nasal: fuonte → [ˈfʊ̃tɨ] when [ʊ] is chosen. Leite de Vasconcellos (1900, vol. I, §6, p. 180): \"ọ̌ — Ex.: fọ̌nte\". MWL_NASAL_DIPHTHONG_WO does the same for the first candidate [wo]."
+    },
+    {
+      "id": "MWL_NASAL_DIPHTHONG_JA",
+      "phonemes": [
+        "ja"
+      ],
+      "surface": "jɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of the rising diphthong ⟨ia⟩ before a tautosyllabic coda nasal: criando → [ˈkɾjɐ̃du], negociante → [nɨɣuˈsjɐ̃tɨ]. The Convenção Ortográfica (1999), letter A (PDF p. 13): \"Tal como as outras vogais, representa uma vogal nasal se é seguida de m ou n homossilábico\"; its alphabet table (PDF p. 9) gives [ɐ̃] for antes and mandil. The inherited AST_NASAL_a keys on the phoneme /a/ and does not match the diphthong."
+    },
+    {
+      "id": "MWL_NASAL_DIPHTHONG_WA",
+      "phonemes": [
+        "wa"
+      ],
+      "surface": "wɐ̃",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of the rising diphthong ⟨ua⟩ before a tautosyllabic coda nasal: Luanda → [ˈlwɐ̃dɐ]. The Convenção Ortográfica (1999), letter A (PDF p. 13): \"Tal como as outras vogais, representa uma vogal nasal se é seguida de m ou n homossilábico\"; its alphabet table (PDF p. 9) gives [ɐ̃] for antes and mandil. The Convenção (PDF p. 18) names the rising diphthongs: \"há também os ditongos crescentes ua (qual, quarto, guapa) e ia\"."
+    },
+    {
+      "id": "MWL_NASAL_A_OF_IA_UA",
+      "phonemes": [
+        "ɐ"
+      ],
+      "surface": "ɐ̃",
+      "grapheme": [
+        "ia",
+        "ua"
+      ],
+      "followed_by": "coda_nasal",
+      "followed_by_phoneme": [
+        "n",
+        "m"
+      ],
+      "notes": "Nasalisation of the [ɐ] of ⟨ia⟩ and ⟨ua⟩ before the nasal of the same syllable, as in a third person plural: fian → [ˈfiɐ̃], cámbian → [ˈkɐ̃bjɐ̃], atuan → [ɐˈtuɐ̃], aguan → [ˈaɣwɐ̃]. The Convenção Ortográfica (1999), letter N (PDF p. 15), says that n \"indica a nasalidade da vogal em fim de vocábulo (lhion)\", and letter A (PDF p. 13) says that a \"representa uma vogal nasal se é seguida de m ou n homossilábico\". The letter table of this spec gives ⟨ia⟩ and ⟨ua⟩ a value of two sounds, and MWL_NASAL_A_REDUCED acts only on a letter whose whole value is [ɐ]; the phoneme context lets this rule act on the second sound."
     },
     {
       "id": "MWL_NASAL_DIPHTHONG_JE",
@@ -544,7 +656,7 @@
       ],
       "surface": "jẽ",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the second candidate of ⟨ie, iê⟩, the rising diphthong [je] (and open [jɛ]), before a tautosyllabic coda nasal: bien → [ˈbjẽ] when [je] is chosen. The first candidate is [jɪ] (MWL_NASAL_DIPHTHONG_JI). Leite de Vasconcellos (1900, vol. I, §2, p. 173) gives the nucleus as ẹ̌, \"Não deve differir muito do i das palavras inglesas fill, fit, little\", and (p. 182, Obs. 1) \"é este o phenomeno normal\". Disagreement: the Convenção Ortográfica (1999), \"Grafia dos ditongos\" (PDF p. 18), says \"Geralmente, o mirandês apresenta iê em palavras que em português têm [ɛ] aberto\", and its footnote 13 gives the diphthong as [je]: \"sendo o aparecimento de [wo] menos frequente que o de [je]\". Ferreira et al. (2014, §3.4) list je and the nasal diphthong jen in the Mirandese TTS phone set; the mirandese_g2p gold writes [je]. With [jɪ] as the only candidate, the top 10 (word_candidates, k=10) holds [je] or [jẽ] in 0 of 12 mirandese_g2p gold words, so [je] is admitted as the second candidate."
+      "notes": "Nasalisation of ⟨ie, iê⟩, the rising diphthong [je] (and open [jɛ]), before a tautosyllabic coda nasal: bien → [ˈbjẽ], tamien → [tɐˈmjẽ], diente → [ˈdjẽtɨ]. The Convenção Ortográfica (1999), \"Grafia dos ditongos\" (PDF p. 18), says \"Geralmente, o mirandês apresenta iê em palavras que em português têm [ɛ] aberto\", and its footnote 13 gives the diphthong as [je]: \"sendo o aparecimento de [wo] menos frequente que o de [je]\". Ferreira et al. (2014, §3.4) list je and the nasal diphthong jen in the Mirandese TTS phone set; the mirandese_g2p gold writes [je] (tamien [tɐˈmjẽ]). Disagreement: Leite de Vasconcellos (1900, vol. I, §2, p. 173) gives the nucleus as ẹ̌, \"Não deve differir muito do i das palavras inglesas fill, fit, little\", and (p. 182, Obs. 1) \"é este o phenomeno normal\"; his [jɪ] is the second candidate (MWL_NASAL_DIPHTHONG_JI)."
     },
     {
       "id": "MWL_NASAL_DIPHTHONG_WO",
@@ -554,7 +666,7 @@
       ],
       "surface": "wõ",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of the second candidate of ⟨uo, uô⟩, the rising diphthong [wo] (and open [wɔ]), before a tautosyllabic coda nasal: fuonte → [ˈfwõntɨ] when [wo] is chosen. The first candidate is [ʊ] (MWL_NASAL_U_LAX). Leite de Vasconcellos (1900, vol. I, §2, p. 177) gives ọ̌ as \"Muito semelhante ao u do inglês full, butcher\", and (p. 182, Obs. 2): \"O ditongo ùọ̌ não é normal na falla mirandesa; só se ouve em emphase ou voz pausada\" and \"Como o som normal é ọ̌, indico-o nos textos sempre assim\". Disagreement: the Convenção Ortográfica (1999), letter O (PDF p. 15), writes \"dos ditongos uô e uôn (puôrta, fuônte)\" and says \"Muitas vezes, na fala de algumas localidades, estes ditongos reduzem-se à vogal média [o] ou nasal [õ]\"; its footnote 13 (PDF p. 18) says \"sendo o aparecimento de [wo] menos frequente que o de [je]\". Ferreira et al. (2014, §3.4) list wo and the nasal diphthong won in the Mirandese TTS phone set; the mirandese_g2p gold writes [wo]. The same footnote 13 agrees with LdV for his village: \"noutras, como Duas Igrejas e Constantim, [wo] é esporádico\". With [ʊ] as the only candidate, the top 10 (word_candidates, k=10) holds [wo] or [wõ] in 0 of 11 mirandese_g2p gold words, so [wo] is admitted as the second candidate."
+      "notes": "Nasalisation of ⟨uo, uô⟩, the rising diphthong [wo] (and open [wɔ]), before a tautosyllabic coda nasal: fuonte → [ˈfwõtɨ], cuonta → [ˈkwõtɐ]. The Convenção Ortográfica (1999), letter O (PDF p. 15), writes \"dos ditongos uô e uôn (puôrta, fuônte)\" and says \"Muitas vezes, na fala de algumas localidades, estes ditongos reduzem-se à vogal média [o] ou nasal [õ]\"; its footnote 13 (PDF p. 18) says \"sendo o aparecimento de [wo] menos frequente que o de [je]\". Ferreira et al. (2014, §3.4) list wo and the nasal diphthong won in the Mirandese TTS phone set; the mirandese_g2p gold writes [wo]. Disagreement: Leite de Vasconcellos (1900, vol. I, §2, p. 177) gives ọ̌ as \"Muito semelhante ao u do inglês full, butcher\", and (p. 182, Obs. 2): \"O ditongo ùọ̌ não é normal na falla mirandesa; só se ouve em emphase ou voz pausada\" and \"Como o som normal é ọ̌, indico-o nos textos sempre assim\". The same footnote 13 agrees with LdV for his village: \"noutras, como Duas Igrejas e Constantim, [wo] é esporádico\". His [ʊ] is the second candidate (MWL_NASAL_U_LAX)."
     },
     {
       "id": "MWL_NASAL_E_OPEN",
@@ -563,7 +675,16 @@
       ],
       "surface": "ẽ",
       "followed_by": "coda_nasal",
-      "notes": "Nasalisation of open-mid [ɛ] before a tautosyllabic coda nasal, to the broad mid nasal [ẽ]: lhéngua → [ˈʎẽŋɡwɐ] when [ɛ] is chosen. [ɛ] occurs only as the second candidate of ⟨é⟩. Leite de Vasconcellos (1900, vol. I, §6, p. 180) gives nasal e as \"Tão aberto como em berra\" and nasal o as \"Tão aberto como em obra\"; the nasal table (§24, p. 201) gives \"com e entre é e ê\" and \"com o entre ó e ô\". His Mirandese e and o are \"menos abertos que os nossos\" (§4, p. 179), the Spanish e and o (§22, p. 198: \"sons iguaes ao e, o hespanhoes\"), so the nasal vowel is the mid vowel, written [ẽ õ]. Counterpart of MWL_NASAL_E_REDUCED for the stressed realisation."
+      "notes": "Nasalisation of open-mid [ɛ] before a tautosyllabic coda nasal, to the broad mid nasal [ẽ]: lhéngua → [ˈʎẽɡwɐ]. [ɛ] is the value of ⟨é⟩. Leite de Vasconcellos (1900, vol. I, §6, p. 180) gives nasal e as \"Tão aberto como em berra\" and nasal o as \"Tão aberto como em obra\"; the nasal table (§24, p. 201) gives \"com e entre é e ê\" and \"com o entre ó e ô\". His Mirandese e and o are \"menos abertos que os nossos\" (§4, p. 179), the Spanish e and o (§22, p. 198: \"sons iguaes ao e, o hespanhoes\"), so the nasal vowel is the mid vowel, written [ẽ õ]. Disagreement of notation: the Convenção Ortográfica (1999), letter E (PDF p. 14), says that e before n or m of the same syllable \"representa, em posição tónica, uma vogal nasal aberta (benga)\", and its table (PDF p. 9) writes \"[ɛ̃] benga\"; footnote 1 of the same table says of [ɛ] \"Este som, em mirandês, tem um timbre intermédio, variável, entre [ɛ] e [e]\". The mirandese_g2p gold writes [ẽ] in 8 words (sendo, drento) and [ɛ̃] in 1 (lhéngua, which it also has with [ẽ]). The stressed nasal vowel has no second height to contrast with, so the spec keeps the one symbol [ẽ]. Counterpart of MWL_NASAL_E_REDUCED for the stressed realisation."
+    },
+    {
+      "id": "MWL_NASAL_O_OPEN",
+      "phonemes": [
+        "ɔ"
+      ],
+      "surface": "õ",
+      "followed_by": "coda_nasal",
+      "notes": "Nasalisation of open-mid [ɔ], the value of ⟨ó⟩, before a tautosyllabic coda nasal, to the mid nasal [õ]: dóndio → [ˈdõdiu]. The Convenção Ortográfica (1999), table of letters and sounds (PDF p. 10), has one nasal value for the letter o: \"[õ] honra, selombra\". The mirandese_g2p gold writes dóndio [dõdiʉ]. Counterpart of MWL_NASAL_E_OPEN."
     },
     {
       "id": "AST_NASAL_e",
@@ -607,6 +728,19 @@
         "z"
       ],
       "notes": "The apical s is voiced before a voiced consonant inside a word: asno → [ˈaz̺nu]. Leite de Vasconcellos (1900, vol. I, §13, p. 190), on the voiced apical: \"Medial (e intervocalico), final de palavra antes de consoante sonora\", with the examples rosa, asno, sabel and ls nius; and on the voiceless apical: \"Final de syllaba (antes de consoante surda)\". The Convenção Ortográfica (1999), § S, lists mesmo, smagar and cismar. Before a voiceless consonant s stays [s̺]: pasta. The glides [j w] are not treated as voiced consonants, because no source cited here says so."
+    },
+    {
+      "id": "MWL_A_OPEN_BEFORE_CODA_L",
+      "phonemes": [
+        "ɐ"
+      ],
+      "surface": "a",
+      "followed_by": "coda",
+      "followed_by_phoneme": [
+        "l",
+        "ɫ"
+      ],
+      "notes": "An unstressed ⟨a⟩ is the open [a] in a syllable that ends in ⟨l⟩: salmuira → [s̺aɫˈmujɾɐ], caldico → [kaɫˈdiku]. The Convenção Ortográfica (1999), letter A (PDF p. 13): \"A letra a representa uma vogal aberta se está em sílaba oral tónica (cacho, amai). Tem o mesmo valor em algumas sílabas átonas, como as que terminam em -l (salmuira) e as que perderam o acento principal (banamente, bastamente), assim como em algumas palavras de origem erudita (batizado). Representa uma vogal fechada se está em outras posições átonas.\" Its alphabet table (PDF p. 9) lists caldico under [a]. LIMIT: the adverbs in -mente and the learned words of the same sentence keep [ɐ]; the spelling does not show them."
     },
     {
       "id": "MWL_L_VELAR",
@@ -665,6 +799,45 @@
         "ɾ"
       ],
       "notes": "⟨g⟩ is the spirant [ɣ] after s, l and r: algo → [ˈaɫɣu], lhargo → [ˈʎaɾɣu], esgrimir → [ɨz̺ɣɾiˈmiɾ]. Leite de Vasconcellos (1900, vol. I, §13, p. 192): \"apparece nas mesmas condições que nesta lingoa: intervocalico, e depois de s, l, r\". After a nasal the stop stays (pongo). The Convenção Ortográfica (1999), letter G (PDF p. 14), gives the spirant \"designadamente entre vogais (fago) e depois de r (lhargo)\" and does not name s and l."
+    },
+    {
+      "id": "MWL_SPIRANT_B_BEFORE_R",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "β",
+      "preceded_by": "vowel",
+      "followed_by_phoneme": [
+        "ɾ"
+      ],
+      "citation_status": "inferred",
+      "notes": "⟨b⟩ and ⟨v⟩ after an oral vowel and before ⟨r⟩ are the spirant [β]: pobre → [ˈpoβɾɨ], abril → [ɐˈβɾiɫ], lhibro → [ˈʎiβɾu]. No source names ⟨br⟩. Leite de Vasconcellos (1900, vol. I, §13, p. 187) lists the stop b \"no princípio de palavra (depois de pausa ou de nasal), e no meio de palavra depois de nasal (m)\" and the spirant \"entre vogaes, e depois de consoante sonora\". The Convenção Ortográfica (1999), letter B (PDF p. 13), gives the stop \"em posição inicial (buôno) e após vogal nasal (ambeija)\" and the fricative \"entre vogais (abe) ou depois de consoante sonora (orbelhaca)\". After a vowel and before r the stop is in neither stop list, so the spirant follows by elimination. After a nasal and at the start of a word the stop stays (ambre, brabo)."
+    },
+    {
+      "id": "MWL_SPIRANT_D_BEFORE_R",
+      "phonemes": [
+        "d"
+      ],
+      "surface": "ð",
+      "preceded_by": "vowel",
+      "followed_by_phoneme": [
+        "ɾ"
+      ],
+      "citation_status": "inferred",
+      "notes": "⟨d⟩ after an oral vowel and before ⟨r⟩ is the spirant [ð]: padre → [ˈpaðɾɨ], piedra → [ˈpjeðɾɐ], quadro → [ˈkwaðɾu]. No source names ⟨dr⟩. Leite de Vasconcellos (1900, vol. I, §13, p. 188) lists the stop d \"no principio de palavra (depois de pausa, de nasal e de l), e no meio, depois de nasal ou de consoante que não seja s, ʒ ou r\" and the spirant \"Intervocalico, e depois de s, ç (ʒ) e r\". The Convenção Ortográfica (1999), letter D (PDF p. 14), gives the stop \"em início de palavra (dei) e depois de nasal (mundo) e de l (caldo)\" and the fricative \"entre vogais (bida) ou depois de r (berde)\". After a vowel and before r the stop is in neither stop list, so the spirant follows by elimination from the two lists. After a nasal, after l and at the start of a word the stop stays (andrina, dreito)."
+    },
+    {
+      "id": "MWL_SPIRANT_G_BEFORE_R",
+      "phonemes": [
+        "ɡ"
+      ],
+      "surface": "ɣ",
+      "preceded_by": "vowel",
+      "followed_by_phoneme": [
+        "ɾ"
+      ],
+      "citation_status": "inferred",
+      "notes": "⟨g⟩ after an oral vowel and before ⟨r⟩ is the spirant [ɣ]: negro → [ˈneɣɾu], agre → [ˈaɣɾɨ]. No source names ⟨gr⟩. The Convenção Ortográfica (1999), letter G (PDF p. 14), gives the stop \"em posição inicial (gato) ou depois de vogal nasal (pongo)\" and the fricative \"designadamente entre vogais (fago) e depois de r (lhargo)\"; after a vowel and before r the stop is not in its list, so the spirant follows by elimination. Leite de Vasconcellos (1900, vol. I, §13, p. 192) is weaker for ⟨g⟩ than for ⟨b⟩ and ⟨d⟩: he gives the spirant \"intervocalico, e depois de s, l, r\", and his stop paragraph (\"Medial e inicial\") gives no restriction, so he alone does not exclude the stop. After a nasal and at the start of a word the stop stays (sangre, grande)."
     }
   ],
   "sandhi_rules": [
@@ -682,7 +855,7 @@
       "left_context": "(?<!t)s$",
       "right_context": "^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]",
       "transform": "z",
-      "notes": "Word-final ⟨ç⟩ is [z] before a voiced consonant in the next word: lhuç del cielo → [ˈʎuz ˈdel ...]. Leite de Vasconcellos (1900, vol. I, §13, p. 190): \"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora: lhuç dẹ̥l ci̊ẹ̌lo (pronúncia: lhuʒ đẹ̥l çi̊ẹ̌lṷ)\". The Convenção Ortográfica (1999), § Ç: \"paç de la tiêrra\" is read with [z]. Written final ⟨z⟩ is [z] already."
+      "notes": "Word-final ⟨ç⟩ is [z] before a voiced consonant in the next word: lhuç del cielo → [ˈʎuz ˈdel ...]. Leite de Vasconcellos (1900, vol. I, §13, p. 190): \"em fim de palavra só póde ouvir-se quando a palavra seguinte começa por consoante sonora: lhuç dẹ̥l ci̊ẹ̌lo (pronúncia: lhuʒ đẹ̥l çi̊ẹ̌lṷ)\". The Convenção Ortográfica (1999), § Ç: \"paç de la tiêrra\" is read with [z]. A written final ⟨z⟩ reads as the final ⟨ç⟩ (citation status inferred): the Convenção (PDF p. 17, letter Z) says \"Não se utiliza esta letra em fim de palavra\", so a final ⟨z⟩ is a spelling outside the norm, and it gets the value that the norm gives the final predorsal sibilant (PDF p. 13): diz → [ˈdis], diz de → [ˈdiz ðɨ]. A ⟨z⟩ at the start or inside a word does not change."
     },
     {
       "id": "MWL_ARTICLE_L_VELAR",
@@ -698,7 +871,7 @@
       "left_context": "(?:[ãẽĩõũ]|[ɐɨɪʊə]\u0303)$",
       "right_context": "^(ˈ?)(?=[aeiouɐɨɪʊəɵáéíóú])",
       "right_transform": "\\1ŋ",
-      "notes": "Leite de Vasconcellos (1900, vol. I, §13, p. 192): the velar nasal is \"Medial, isto é, entre nasal e vogal, quer pertencentes á mesma palavra, quer a palavras diversas\", with the examples \"ũŋa, bĩẹ̌̃ ŋ alto\". A nasal vowel at the end of a word and a vowel at the start of the next word give an initial [ŋ]: bien alto → [ˈbjɪ̃ ˈŋaɫtu]. His footnote doubts that the sound is heard word-finally after a nasal vowel before a pause, so a pause blocks the rule. Inside a word the same sound is carried by the word exceptions ũa, ũas, algũa and algũas, because the syllabifier counts ⟨ũa⟩ as one syllable and an inserted [ŋ] would move the stress. LdV p. 257 §109 Obs. 3 says \"Em mirandês diz-se ũŋa e ũ\". The mirandese_g2p gold writes [ˈũŋɐ] for ũa. Disagreement on the scope of [ŋ]: the modern sources limit it to a stressed nasal u before a vowel. Ferreira et al. (2014, §2, p. 88): \"contextual intervocalic velar nasal [ŋ] after a stressed nasal /u/ preceding a vowel\". The Convenção Ortográfica (1999), \"Representação da nasalidade\" (PDF p. 19): \"Um caso particular é o do artigo indefinido feminino e de alguns pronomes indefinidos, onde u nasal é seguido de a, quer em hiato quer com uma transição nasal velar\", so it also allows the hiatus with no [ŋ]. LdV gives [ŋ] after any nasal vowel before a vowel, in the same word or across words (bĩẹ̌̃ ŋ alto), and the spec follows LdV: pan i bino → [ˈpɐ̃ ŋi ˈbinu]."
+      "notes": "Leite de Vasconcellos (1900, vol. I, §13, p. 192): the velar nasal is \"Medial, isto é, entre nasal e vogal, quer pertencentes á mesma palavra, quer a palavras diversas\", with the examples \"ũŋa, bĩẹ̌̃ ŋ alto\". A nasal vowel at the end of a word and a vowel at the start of the next word give an initial [ŋ]: bien alto → [ˈbjɪ̃ ˈŋaɫtu]. His footnote doubts that the sound is heard word-finally after a nasal vowel before a pause, so a pause blocks the rule. Inside a word the same sound is carried by the word exceptions ũa, ũas, algũa and algũas, because the syllabifier counts ⟨ũa⟩ as one syllable and an inserted [ŋ] would move the stress. LdV p. 257 §109 Obs. 3 says \"Em mirandês diz-se ũŋa e ũ\". The mirandese_g2p gold writes [ˈũŋɐ] for ũa. The Convenção (PDF p. 19, \"Representação da nasalidade\") says of ũa and algũa that the nasal u is followed by a \"quer em hiato quer com uma transição nasal velar\", so it allows both the hiatus and the velar nasal transition. The word exceptions keep the form with [ŋ] that Vasconcellos transcribes (ũŋa, p. 192); they do not offer the hiatus. Disagreement on the scope of [ŋ]: the modern sources limit it to a stressed nasal u before a vowel. Ferreira et al. (2014, §2, p. 88): \"contextual intervocalic velar nasal [ŋ] after a stressed nasal /u/ preceding a vowel\". The Convenção Ortográfica (1999), \"Representação da nasalidade\" (PDF p. 19): \"Um caso particular é o do artigo indefinido feminino e de alguns pronomes indefinidos, onde u nasal é seguido de a, quer em hiato quer com uma transição nasal velar\", so it also allows the hiatus with no [ŋ]. LdV gives [ŋ] after any nasal vowel before a vowel, in the same word or across words (bĩẹ̌̃ ŋ alto), and the spec follows LdV: pan i bino → [ˈpɐ̃ ŋi ˈbinu]."
     },
     {
       "id": "MWL_SPIRANT_D_ONSET",
@@ -706,7 +879,7 @@
       "left_context": "(?:[sz]̺?|ɾ|[aeiouɐɨɪʊəɛɔɵjw])$",
       "right_context": "^(ˈ?)d",
       "right_transform": "\\1ð",
-      "notes": "The initial ⟨d⟩ of a word is the spirant [ð] after a word-final s, ç (ʒ), r or vowel: ls dedos → [ɫz̺ ˈðeðus̺], lhuç del cielo → [ˈʎuz ðɨɫ ˈsjɪlu], de dous → [dɨ ˈðɵws̺]. Leite de Vasconcellos (1900, vol. I, §13, p. 188) gives the spirant \"Intervocalico, e depois de s, ç (ʒ) e r\" with the examples \"ls dedos, lhuç dẹ̥l ci̊ẹ̌lo\", and the stop \"no principio de palavra (depois de pausa, de nasal e de l)\". After a vowel the initial d is between vowels, which is not one of the stop contexts. After l or a nasal the initial d stays a stop, and a nasal vowel does not trigger the rule. His dẹ̥l has the \"e surdo\", so del is a clitic with no stress (cliticless_words)."
+      "notes": "The initial ⟨d⟩ of a word is the spirant [ð] after a word-final s, ç (ʒ), r or vowel: ls dedos → [ɫz̺ ˈðeðus̺], lhuç del cielo → [ˈʎuz ðɨɫ ˈsjɪlu], de dous → [dɨ ˈðows̺]. Leite de Vasconcellos (1900, vol. I, §13, p. 188) gives the spirant \"Intervocalico, e depois de s, ç (ʒ) e r\" with the examples \"ls dedos, lhuç dẹ̥l ci̊ẹ̌lo\", and the stop \"no principio de palavra (depois de pausa, de nasal e de l)\". After a vowel the initial d is between vowels, which is not one of the stop contexts. After l or a nasal the initial d stays a stop, and a nasal vowel does not trigger the rule. His dẹ̥l has the \"e surdo\", so del is a clitic with no stress (cliticless_words)."
     },
     {
       "id": "MWL_SPIRANT_B_ONSET",
@@ -727,18 +900,21 @@
   ],
   "grammatical_endings": {
     "on": [
-      "ɵ̃w̃",
-      "õ"
+      "õ",
+      "ɵ̃w̃"
     ],
-    "ion": "jɵ̃w̃"
+    "ion": "jõ",
+    "ius": "iws̺",
+    "ies": "ɪəs̺",
+    "ues": "ʊəs̺"
   },
   "word_exceptions": {
     "l": "l",
     "la": "lɐ",
     "ls": "ɫs̺",
     "las": "lɐs̺",
-    "quien": "ˈkjɪ̃",
-    "pie": "ˈpjɪ",
+    "quien": "ˈkjẽ",
+    "pie": "ˈpje",
     "tie": "ˈtɪə",
     "die": "ˈdɪə",
     "mie": "ˈmɪə",
@@ -749,9 +925,19 @@
     "ũas": "ˈũŋɐs̺",
     "algũa": "ɐɫˈɣũŋɐ",
     "algũas": "ɐɫˈɣũŋɐs̺",
-    "non": "ˈno"
+    "non": "ˈno",
+    "ye": "ˈje",
+    "guira": "ˈɡujɾɐ",
+    "pies": "ˈpjes̺",
+    "ua": "ˈũŋɐ",
+    "uas": "ˈũŋɐs̺",
+    "algua": "ɐɫˈɣũŋɐ",
+    "alguas": "ɐɫˈɣũŋɐs̺",
+    "nua": "ˈnũŋɐ",
+    "nuas": "ˈnũŋɐs̺",
+    "dua": "ˈdũŋɐ",
+    "duas": "ˈdũŋɐs̺"
   },
-  "wikidata_qid": "Q13330",
   "phoible_id": "mira1251",
   "location": {
     "latitude": 41.5375,

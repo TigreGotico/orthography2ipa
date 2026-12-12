@@ -5,8 +5,6 @@
   "script_type": "abugida",
   "quality": "research",
   "iso639_3": "new",
-  "glottolog_code": "newa1246",
-  "wikidata_qid": "Q33979",
   "graphemes_base": "hi",
   "graphemes": {
     "ः": [
@@ -36,13 +34,22 @@
     "न्ह": [
       "nʱ"
     ],
+    "ऩ्ह": [
+      "nʱ"
+    ],
     "म्ह": [
       "mʱ"
     ],
     "ल्ह": [
       "lʱ"
     ],
+    "ऴ्ह": [
+      "lʱ"
+    ],
     "र्ह": [
+      "ɾʱ"
+    ],
+    "ऱ्ह": [
       "ɾʱ"
     ],
     "ा": [
@@ -429,7 +436,7 @@
     "ui",
     "ei"
   ],
-  "parent": "x-clade-sino1245",
+  "inherits": "x-clade-sino1245",
   "ancestors": [
     {
       "code": "x-clade-sino1245",
@@ -6056,9 +6063,380 @@
         "ʈʰ",
         "ʋ"
       ]
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_b",
+      "phonemes": [
+        "bə"
+      ],
+      "surface": "bə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_bʱ",
+      "phonemes": [
+        "bʱə"
+      ],
+      "surface": "bʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_dʒ",
+      "phonemes": [
+        "dʒə"
+      ],
+      "surface": "dʒə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_dʒɲ",
+      "phonemes": [
+        "dʒɲə"
+      ],
+      "surface": "dʒɲə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_dʒʱ",
+      "phonemes": [
+        "dʒʱə"
+      ],
+      "surface": "dʒʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_d̪",
+      "phonemes": [
+        "d̪ə"
+      ],
+      "surface": "d̪ə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_d̪ʱ",
+      "phonemes": [
+        "d̪ʱə"
+      ],
+      "surface": "d̪ʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_f",
+      "phonemes": [
+        "fə"
+      ],
+      "surface": "fə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_j",
+      "phonemes": [
+        "jə"
+      ],
+      "surface": "jə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_k",
+      "phonemes": [
+        "kə"
+      ],
+      "surface": "kə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_kʃ",
+      "phonemes": [
+        "kʃə"
+      ],
+      "surface": "kʃə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_kʰ",
+      "phonemes": [
+        "kʰə"
+      ],
+      "surface": "kʰə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_l",
+      "phonemes": [
+        "lə"
+      ],
+      "surface": "lə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_m",
+      "phonemes": [
+        "mə"
+      ],
+      "surface": "mə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_n",
+      "phonemes": [
+        "nə"
+      ],
+      "surface": "nə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_p",
+      "phonemes": [
+        "pə"
+      ],
+      "surface": "pə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_pʰ",
+      "phonemes": [
+        "pʰə"
+      ],
+      "surface": "pʰə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_q",
+      "phonemes": [
+        "qə"
+      ],
+      "surface": "qə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_s",
+      "phonemes": [
+        "sə"
+      ],
+      "surface": "sə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_tʃ",
+      "phonemes": [
+        "tʃə"
+      ],
+      "surface": "tʃə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_tʃʰ",
+      "phonemes": [
+        "tʃʰə"
+      ],
+      "surface": "tʃʰə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_t̪",
+      "phonemes": [
+        "t̪ə"
+      ],
+      "surface": "t̪ə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_t̪ɾ",
+      "phonemes": [
+        "t̪ɾə"
+      ],
+      "surface": "t̪ɾə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_t̪ʰ",
+      "phonemes": [
+        "t̪ʰə"
+      ],
+      "surface": "t̪ʰə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_x",
+      "phonemes": [
+        "xə"
+      ],
+      "surface": "xə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_z",
+      "phonemes": [
+        "zə"
+      ],
+      "surface": "zə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ŋ",
+      "phonemes": [
+        "ŋə"
+      ],
+      "surface": "ŋə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɖ",
+      "phonemes": [
+        "ɖə"
+      ],
+      "surface": "ɖə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɖʱ",
+      "phonemes": [
+        "ɖʱə"
+      ],
+      "surface": "ɖʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɡ",
+      "phonemes": [
+        "ɡə"
+      ],
+      "surface": "ɡə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɡj",
+      "phonemes": [
+        "ɡjə"
+      ],
+      "surface": "ɡjə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɡʱ",
+      "phonemes": [
+        "ɡʱə"
+      ],
+      "surface": "ɡʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɣ",
+      "phonemes": [
+        "ɣə"
+      ],
+      "surface": "ɣə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɦ",
+      "phonemes": [
+        "ɦə"
+      ],
+      "surface": "ɦə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɲ",
+      "phonemes": [
+        "ɲə"
+      ],
+      "surface": "ɲə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɳ",
+      "phonemes": [
+        "ɳə"
+      ],
+      "surface": "ɳə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɽ",
+      "phonemes": [
+        "ɽə"
+      ],
+      "surface": "ɽə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɽʱ",
+      "phonemes": [
+        "ɽʱə"
+      ],
+      "surface": "ɽʱə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɾ",
+      "phonemes": [
+        "ɾə"
+      ],
+      "surface": "ɾə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ɾɪ",
+      "phonemes": [
+        "ɾɪə"
+      ],
+      "surface": "ɾɪə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʂ",
+      "phonemes": [
+        "ʂə"
+      ],
+      "surface": "ʂə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʃ",
+      "phonemes": [
+        "ʃə"
+      ],
+      "surface": "ʃə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʃɾ",
+      "phonemes": [
+        "ʃɾə"
+      ],
+      "surface": "ʃɾə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʈ",
+      "phonemes": [
+        "ʈə"
+      ],
+      "surface": "ʈə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʈʰ",
+      "phonemes": [
+        "ʈʰə"
+      ],
+      "surface": "ʈʰə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
+    },
+    {
+      "id": "HI_SCHWA_MEDIAL_RETAINED_ʋ",
+      "phonemes": [
+        "ʋə"
+      ],
+      "surface": "ʋə",
+      "notes": "NEWAR OVERRIDE of inherited Hindi rule: Newar does not delete medial inherent vowels in consonant clusters the way Hindi's metrical schwa-deletion algorithm does (Genetti 2007; Hale & Shrestha 2006 -- Newar retains the written vowel; the Hindi VC_CV medial-deletion algorithm of Narasimhan, Sproat & Kiraz 2004 is not attested for Newar). Identity mapping neutralizes HI_SCHWA_MEDIAL_RETAINED_*/HI_SCHWA_KEEP_* for this language: e.g. कथु 'k ə tʰ u' (WikiPron new_deva_narrow), not the Hindi-style deleted medial schwa."
     }
   ],
   "inherent_vowel": "ə",
+  "consonant_marks": [
+    "़"
+  ],
   "dependent_vowels": [
     "य्",
     "ाय्",

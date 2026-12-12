@@ -59,9 +59,10 @@ def test_postalveolars_and_affricate():
     assert spec.graphemes["x"] == ["ʃ"]
     assert spec.graphemes["j"] == ["ʒ"]
     assert spec.graphemes["ch"] == ["tʃ"]  # still an affricate, unlike EP
-    # LdV §13 p. 191: "Como o y castelhano normal em yo" = [ʝ]; the Convenção
-    # (letter Y, PDF p. 17) gives the glide [j], the second candidate
-    assert spec.graphemes["y"] == ["ʝ", "j"]
+    # the Convenção (alphabet table and letter Y, PDF pp. 11, 17) gives the glide
+    # [j]; LdV §13 p. 191, "Como o y castelhano normal em yo" = [ʝ], is the
+    # second candidate
+    assert spec.graphemes["y"] == ["j", "ʝ"]
 
 
 # --- initial l and the lh / nh digraphs ----------------------------------
@@ -91,19 +92,21 @@ def test_vnh_trigraph_keeps_palatal_nasal():
 
 def test_leonese_diphthongs_central():
     g = _t("mwl")
-    # ⟨ie⟩ → [jɪ] and ⟨uo⟩ → [ʊ]: LdV writes the nuclei ẹ̌ "tiẹ̌rra" (p. 173)
-    # and ọ̌ "pọ̌rta" (p. 226); the diphthongs [je] and [wo] are the second
-    # candidates (see tests/test_mirandese_ldv_spec.py)
-    assert g.transcribe("tierra") == "ˈtjɪrɐ"
-    assert g.transcribe("puorta") == "ˈpʊɾtɐ"
+    # ⟨ie⟩ → [je] and ⟨uo⟩ → [wo] (Convenção, footnote 13); the nuclei of LdV,
+    # ẹ̌ "tiẹ̌rra" (p. 173) and ọ̌ "pọ̌rta" (p. 226), are the second candidates
+    # (see tests/test_mirandese_ldv_spec.py)
+    assert g.transcribe("tierra") == "ˈtjerɐ"
+    assert g.transcribe("puorta") == "ˈpwoɾtɐ"
 
 
 # --- allophony (B8) ---------------------------------------------------------
 
-def test_nasal_place_assimilation_rules_present():
-    spec = get("mwl")
-    ids = {r.id for r in spec.allophone_rules}
-    assert {"MWL_NASAL_LABIAL", "MWL_NASAL_VELAR"} <= ids
+def test_no_rule_keeps_a_nasal_consonant_before_a_stop():
+    # Convenção, letters M and N: the letter marks the nasality of the vowel
+    ids = {r.id for r in get("mwl").allophone_rules}
+    assert not {"MWL_NASAL_LABIAL", "MWL_NASAL_VELAR"} & ids
+    absorb = next(r for r in get("mwl").allophone_rules if r.id == "AST_NASAL_ABSORB")
+    assert {"p", "b", "t", "d", "k", "ɡ"} <= set(absorb.followed_by_phoneme)
 
 
 def test_spirants_declared_in_inventory():
@@ -128,6 +131,15 @@ def test_sendim_monophthongisation():
     assert g.transcribe("puorta") == "ˈpuɾtɐ"
 
 
+def test_sendim_ser_third_person_is_i():
+    # Convenção p. 18, fn 13: "em Sendim existe [i] em lugar de [je]";
+    # mirandese_g2p Sendinês rows: ye "(ˈj)i", yê "ˈji".
+    g = _t("mwl-x-sendim")
+    assert g.transcribe("ye") == "ˈi"
+    assert g.transcribe("yê") == "ˈi"
+    assert _t("mwl").transcribe("ye") == "ˈje"
+
+
 def test_sendim_depalatalisation():
     g = _t("mwl-x-sendim")
     # ⟨lh⟩ -> /l/ and no initial-l palatalisation (isolate the lateral: use
@@ -148,11 +160,12 @@ def test_sendim_inherits_sibilants():
 # --- Ifanês (Raiano / Northern) ---------------------------------------------
 
 def test_ifanes_tracks_central():
-    """Ifanês has no documented segmental delta from Central Mirandese;
-    it keeps the diphthongs [je]/[wo] and /ʎ/ (only Sendinês diverges)."""
+    """Ifanês keeps the diphthong [wo] and /ʎ/ of Central Mirandese; its one
+    segmental delta is [e] for ⟨ie⟩ (Convenção, footnote 13)."""
     gi, gc = _t("mwl-x-ifanes"), _t("mwl")
-    for w in ["tierra", "puorta", "lhobo", "luç", "danho", "bizarro"]:
+    for w in ["puorta", "lhobo", "luç", "danho", "bizarro"]:
         assert gi.transcribe(w) == gc.transcribe(w)
+    assert gi.transcribe("tierra") == "ˈterɐ"
 
 
 def test_ifanes_promoted_to_research():
@@ -174,24 +187,24 @@ def test_intervocalic_b_spirantises_to_beta():
     # /b/ between vowels lenites to [β] (gold: haber→ɐˈβeɾ, rabudo→rɐˈβudu)
     assert g.transcribe("haber") == "ɐˈβeɾ"
     assert g.transcribe("rabudo") == "rɐˈβuðu"
-    assert g.transcribe("nuobo") == "ˈnʊβu"
+    assert g.transcribe("nuobo") == "ˈnwoβu"
 
 
 def test_word_initial_and_post_nasal_b_stays_a_stop():
     g = _t("mwl")
     # word-initial ⟨b⟩ is a stop; only the intervocalic one lenites
     assert g.transcribe("bibal") == "biˈβaɫ"
-    # post-nasal ⟨b⟩ keeps the stop, and LdV keeps the nasal consonant before
-    # it (§13 p. 187: "ã-mbos")
-    assert g.transcribe("ambos") == "ˈɐ̃mbus̺"
-    assert g.transcribe("cambo") == "ˈkɐ̃mbu"
+    # ⟨b⟩ after a nasal vowel keeps the stop (Convenção, letter B: "após vogal
+    # nasal (ambeija)"), with no nasal consonant before it
+    assert g.transcribe("ambos") == "ˈɐ̃bus̺"
+    assert g.transcribe("cambo") == "ˈkɐ̃bu"
 
 
 def test_d_after_a_nasal_or_l_is_a_stop():
     # LdV §13 p. 188: the stop d exists "depois de nasal ou de consoante que
     # não seja s, ç ou r" (mundo, caldo)
     g = _t("mwl")
-    assert g.transcribe("mundo") == "ˈmũndu"
+    assert g.transcribe("mundo") == "ˈmũdu"
     assert g.transcribe("caldo") == "ˈkaɫdu"
 
 
@@ -199,7 +212,7 @@ def test_intervocalic_g_spirantises_via_positional_layer():
     # intervocalic ⟨g⟩ → [ɣ] is handled at the positional_graphemes layer, so
     # no allophone rule is needed and none double-applies after a glide
     g = _t("mwl")
-    assert g.transcribe("mogadouro") == "muɣɐˈðɵwɾu"
+    assert g.transcribe("mogadouro") == "muɣɐˈðowɾu"
     # ⟨g⟩ after the glide of a falling diphthong keeps the stop (gold: eigual
     # → [ɐjˈɡwal]); a naive /ɡ/→[ɣ] allophone rule would wrongly lenite it
     # the native gold has eigual [ɐjˈɡwal]: ⟨gu⟩ keeps the glide
@@ -232,14 +245,13 @@ class TestConvencaoWave:
         return orthography2ipa.transcribe(w, "mwl").replace("ˈ", "")
 
     def test_am_prefix_nasalises_before_voiceless_stop(self):
-        # AN/AM = /ɐ̃/ before a voiceless stop, and LdV keeps the m (p. 187)
-        assert self._t("amportante").startswith("ɐ̃mp")
+        # AN/AM = /ɐ̃/ before a voiceless stop, with no nasal consonant (Convenção, letter M)
+        assert self._t("amportante").startswith("ɐ̃p")
 
     def test_amb_nasalises_vowel_before_voiced_stop(self):
         # stem-internal ⟨amb/anb/ang/and⟩: the nasal digraph nasalises the
-        # vowel and the nasal consonant stays before the stop (LdV §13
-        # p. 187: "ã-mbos"); the gold absorbs it and is not followed
-        assert self._t("ambos") == "ɐ̃mbus̺"
+        # vowel, and the stop stays a stop "após vogal nasal" (Convenção, letter B)
+        assert self._t("ambos") == "ɐ̃bus̺"
 
     def test_ui_is_a_falling_diphthong(self):
         # fui [fuj] — the falling-diphthong system is preserved
@@ -262,6 +274,6 @@ def test_mwl_coda_liquid_stress_placement():
     assert g.transcribe_word("burmeilho") == "buɾˈmejʎu"
     assert g.transcribe_word("armano") == "ɐɾˈmanu"
     # a rising ⟨lh⟩+glide onset (mu-lhier) is NOT a falling cluster: kept intact
-    assert g.transcribe_word("mulhier") == "muˈʎjɪɾ"
+    assert g.transcribe_word("mulhier") == "muˈʎjeɾ"
     # a valid rising obstruent+liquid onset (⟨bl⟩) is not captured
     assert g.transcribe_word("arble").startswith("ˈaɾβl")

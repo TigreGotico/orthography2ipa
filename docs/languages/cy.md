@@ -1,5 +1,13 @@
 # Welsh (`cy`)
 
+<!-- agent-hint
+covers: what the `cy` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/cy.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Welsh is a Brythonic language, written in the Latin script. Glottolog places it in Argentina and United Kingdom. The `cy` spec is at the research tier. It cites 3 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
@@ -57,7 +65,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `cy` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14760 | 0.1823 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `cy` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14467 | 0.1809 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `cy` | generated | espeak-derived | CC BY 4.0 | 4662 | 0.2985 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `cy` | generated | epitran-derived | CC0 1.0 | 18701 | 0.1172 | no |
 <!-- atlas:datasets end -->

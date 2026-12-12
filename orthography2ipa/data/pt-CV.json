@@ -1,11 +1,10 @@
 {
   "code": "pt-CV",
-  "glottolog_code": null,
   "name": "Cape Verdean Portuguese",
   "script": "Latin",
   "quality": "skeleton",
   "script_type": "alphabet",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
@@ -49,7 +48,7 @@
       "notes": "Cape Verdean Creole (Kriolu/Kabuverdianu) adstrate: the dominant vernacular of Cape Verde, spoken by virtually all Cape Verdeans as L1. Heavy bidirectional influence with Portuguese. Cape Verdean Creole is itself descended from Portuguese."
     }
   ],
-  "notes": "Cape Verdean Portuguese (Português de Cabo Verde): the formal/L2 variety of Portuguese, the co-official language of Cape Verde. THIS IS DISTINCT FROM Cape Verdean Creole (Kabuverdianu/Kriolu, ISO kea): the Creole is the L1 vernacular of virtually the whole population, itself a Portuguese-lexified creole formed from 16th-17th-century Portuguese and West African languages that 'se diferenciava sobretudo com relação às vogais átonas' (Freitas 2017:154). This spec models the Portuguese, not the creole. GROUNDED / FLAGGED FEATURES: like other Lusophone-African emerging norms, the Portuguese of Cape Verde is reported to show (1) reduced-to-absent EP unstressed-vowel reduction (spelling-closer vocalism), (2) coda /s/ kept alveolar [s] rather than palatalised [ʃ], (3) an alveolar rather than uvular rhotic, (4) intervocalic /b d g/ kept as plosives rather than the EP spirants [β ð ɣ], and (5) a dental, non-velarised /l/. HONESTY LIMIT (hard rule 9): no accessible instrumental phonology of Cape Verdean PORTUGUESE (as opposed to the Creole) could be obtained and read for this pass — the CV-Portuguese feature list above rests on the general Lusophone-African pattern (cf. Undolo 2014 for Angola, read) plus the secondary Wikipedia description (flagged), while the read primary (Freitas 2017) covers the Creole. Features 1-5 are therefore provisional; this variety is deliberately kept at SKELETON tier (no read Cape-Verdean-Portuguese phonology source exists — the only variety-specific primary read, Freitas 2017, is about the Creole) and must not be promoted without a read CV-Portuguese source. Contrast pt-AO and pt-MZ, which are research tier because each has a read primary for its own variety (Undolo 2014, Nhatuve 2019). Two Creole macro-varieties (Sotavento/Santiago, Barlavento/São Vicente) underlie sub-regional variation.",
+  "notes": "Cape Verdean Portuguese (Português de Cabo Verde): the formal/L2 variety of Portuguese, the co-official language of Cape Verde. THIS IS DISTINCT FROM Cape Verdean Creole (Kabuverdianu/Kriolu, ISO kea): the Creole is the L1 vernacular of virtually the whole population, itself a Portuguese-lexified creole formed from 16th-17th-century Portuguese and West African languages that 'se diferenciava sobretudo com relação às vogais átonas' (Freitas 2017:154). This spec models the Portuguese, not the creole. GROUNDED / FLAGGED FEATURES: like other Lusophone-African emerging norms, the Portuguese of Cape Verde is reported to show (1) reduced-to-absent EP unstressed-vowel reduction (spelling-closer vocalism), (2) coda /s/ kept alveolar [s] rather than palatalised [ʃ], (3) an alveolar rather than uvular rhotic, (4) intervocalic /b d g/ kept as plosives rather than the EP spirants [β ð ɣ], and (5) a dental, non-velarised /l/. HONESTY LIMIT (hard rule 9): no accessible instrumental phonology of Cape Verdean PORTUGUESE (as opposed to the Creole) could be obtained and read for this pass — feature 1 rests on the Angolan pattern (Undolo 2014, read, for vowel reduction only) and features 2-5 on the secondary Wikipedia description (flagged). Undolo's Angolan data does not support feature 2: the Angolan coda is palato-alveolar [ʃ] (pt-AO), while the read primary (Freitas 2017) covers the Creole. Features 1-5 are therefore provisional; this variety is deliberately kept at SKELETON tier (no read Cape-Verdean-Portuguese phonology source exists — the only variety-specific primary read, Freitas 2017, is about the Creole) and must not be promoted without a read CV-Portuguese source. Contrast pt-AO and pt-MZ, which are research tier because each has a read primary for its own variety (Undolo 2014, Nhatuve 2019). Two Creole macro-varieties (Sotavento/Santiago, Barlavento/São Vicente) underlie sub-regional variation.",
   "sources": [
     {
       "id": "lang2009",
@@ -152,6 +151,42 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Cape Verdean Portuguese. No source for the vowel of ⟨ex⟩ before a consonant in this variety was read, so its output stays what it was. The pt-PT rule gives ⟨ex⟩ the diphthong of the pt-PT ⟨ei⟩, [ej]."
+    },
+    {
+      "id": "PT_INITIAL_EX_VOICED",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for Cape Verdean Portuguese. No source for the reading of word-initial ⟨ex⟩ before a vowel in this variety was read, so its output stays what it was. The pt-PT rule gives the ⟨x⟩ the value [z]."
+    },
     {
       "id": "PT_LEX_OPEN_E_SUFFIX",
       "phonemes": [],
@@ -273,7 +308,7 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "Cape Verdean Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "Cape Verdean Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. UNSOURCED: no consulted source describes the coda sibilant of this variety. The only hit leans against an alveolar coda: en.wikipedia 'Cape Verdean Portuguese' gives word-initial es- as [ʃ] or [ʒ] (wiki tier, word-initial es- only). The open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -282,7 +317,7 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Cape Verdean Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "Cape Verdean Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. UNSOURCED: no consulted source describes the coda sibilant of this variety. The only hit leans against an alveolar coda: en.wikipedia 'Cape Verdean Portuguese' gives word-initial es- as [ʃ] or [ʒ] (wiki tier, word-initial es- only). The open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -393,12 +428,6 @@
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -417,12 +446,6 @@
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -435,33 +458,15 @@
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -516,12 +521,6 @@
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
       "phonemes": [],
       "surface": "i",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -631,14 +630,248 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Cape Verdean Portuguese. PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. This spec writes its strong rhotic as [r] (carro [ˈkaru]), not [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PREFIX_EX_VOICED",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_HEX_GZ",
+      "phonemes": [],
+      "surface": "ɡz",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_PALATAL_WORDS",
+      "phonemes": [],
+      "surface": "ʃ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_STEMS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_FINAL_KS",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_E",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_AFTER_O",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_X_KS_A_I",
+      "phonemes": [],
+      "surface": "ks",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_E_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_OPEN_O_BEFORE_X_KS",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_S_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "s",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_STRONG_STEM_ER_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRONG_PRETERITE_EMOS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_IONAR_OPEN",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_NOME",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_ORES",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ORES_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZES_ESES_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZAS_ESAS_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ONHOS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_FOSSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_ERAM",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_PREPALATAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
     }
   ],
-  "wikidata_qid": "Q5035141",
   "location": {
     "latitude": 14.917719,
     "longitude": -23.509156,
     "source": "wikidata",
     "notes": "Praia. The formal L2 Portuguese of Cape Verde — the capital stands in for the archipelago. [Wikidata Q3751 P625]"
   },
-  "word_exceptions_base": "pt-PT"
+  "word_exceptions_base": "pt-PT",
+  "collapse_geminates": true
 }

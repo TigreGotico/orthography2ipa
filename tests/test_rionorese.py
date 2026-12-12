@@ -5,7 +5,7 @@ and encoded in orthography2ipa/data/ast-PT-x-rionor.json.
 
 Two test levels:
 - resolve_grapheme(): tests positional_graphemes (context-sensitive rules)
-- PhonetokTokenizer.ipa_best(): tests flat grapheme tokenization (no positional context)
+- the tokenizer lattice (best_ipa): tests flat grapheme tokenization (no positional context)
 
 Note: The PhonetokTokenizer uses only spec.graphemes (flat lookup).
 Positional rules in spec.positional_graphemes are tested via resolve_grapheme().
@@ -15,6 +15,7 @@ import pytest
 import orthography2ipa
 from orthography2ipa.types import GraphemePosition
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -51,7 +52,7 @@ class TestRegistryLoad:
         assert {"Indo-European", "Romance", "Ibero-Romance"} <= set(rionor.family_path)
 
     def test_parent(self, rionor):
-        assert rionor.parent == "ast-PT-x-medieval"
+        assert rionor.inherits == "ast-PT-x-medieval"
 
     def test_has_graphemes(self, rionor):
         assert len(rionor.graphemes) > 0
@@ -63,7 +64,7 @@ class TestRegistryLoad:
         assert len(rionor.positional_graphemes) > 0
 
     def test_in_available_codes(self):
-        assert "ast-PT-x-rionor" in orthography2ipa.available_codes()
+        assert "ast-PT-x-rionor" in orthography2ipa.available_codes(include_stubs=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -312,7 +313,7 @@ class TestPositionalGraphemes:
 # ═══════════════════════════════════════════════════════════════════════════
 
 class TestTokenizerTranscription:
-    """Word-level transcription using PhonetokTokenizer.ipa_best().
+    """Word-level transcription using the PhonetokTokenizer lattice.
 
     The tokenizer uses the flat graphemes table without positional context.
     Only words with no context-sensitive graphemes (c, g, r, qu) are tested here.
@@ -320,20 +321,20 @@ class TestTokenizerTranscription:
 
     def test_dixu(self, tok):
         """dixu → diʃu (x→ʃ)."""
-        assert tok.ipa_best("dixu") == "diʃu"
+        assert best_ipa(tok, "dixu") == "diʃu"
 
     def test_tchamar(self, tok):
         """tchamar → tʃamaɾ (tch→tʃ, default r→ɾ)."""
-        result = tok.ipa_best("tchamar")
+        result = best_ipa(tok, "tchamar")
         assert result.startswith("tʃama")
 
     def test_cassa(self, tok):
         """cassa → kasa (c before a → k default, ss→s)."""
-        assert tok.ipa_best("cassa") == "kasa"
+        assert best_ipa(tok, "cassa") == "kasa"
 
     def test_baliente(self, tok):
         """baliente → baljente (v→b betacism implied; b→b, ie→je, n, t, e)."""
-        result = tok.ipa_best("baliente")
+        result = best_ipa(tok, "baliente")
         assert "b" in result
         assert "je" in result
 
@@ -348,17 +349,16 @@ class TestTokenizerTranscription:
 
     def test_irmau(self, tok):
         """irmau → iɾmaw (au→aw)."""
-        result = tok.ipa_best("irmau")
+        result = best_ipa(tok, "irmau")
         assert "aw" in result
 
     def test_riu(self, tok):
-        """riu → ɾju (iu→ju)."""
-        result = tok.ipa_best("riu")
-        assert "ju" in result
+        """Final ⟨iu⟩ is [iw] (Macias 2003, pp. 24-25)."""
+        assert best_ipa(tok, "riu") == "riw"
 
     def test_puarta(self, tok):
         """puârta → pwɐɾta (uâ→wɐ, Macias 2003, p. 26)."""
-        result = tok.ipa_best("puârta")
+        result = best_ipa(tok, "puârta")
         assert "wɐ" in result
 
     def test_pan_nasal(self):
@@ -372,12 +372,12 @@ class TestTokenizerTranscription:
 
     def test_xusticia_x(self, tok):
         """xusticia: x is always ʃ."""
-        result = tok.ipa_best("xusticia")
+        result = best_ipa(tok, "xusticia")
         assert result.startswith("ʃ")
 
     def test_y_glide(self, tok):
         """y → j (single character)."""
-        assert tok.ipa_best("y") == "j"
+        assert best_ipa(tok, "y") == "j"
 
     def test_tokenizer_handles_tch(self, tok):
         """Tokenizer matches tch as a single trigraph token (not t+ch)."""
@@ -415,12 +415,38 @@ class TestAncestry:
 
     def test_rionor_related_to_es(self, rionor):
         """Rionorese is related to Spanish (Castilian adstrate, shared features)."""
-        from orthography2ipa.distance import ancestry_similarity
-        es = orthography2ipa.get("es-ES")
-        sim = ancestry_similarity(rionor, es)
+        import linguatag
+        sim = linguatag.ancestry_similarity(rionor.code, "es-ES")
         assert sim >= 0.0  # some ancestry through Leonese trunk
 
     def test_rionor_has_medieval_parent(self, rionor):
         """Rionorese primary ancestor is ast-PT-x-medieval."""
         codes = [a.code for a in rionor.ancestors]
         assert "ast-PT-x-medieval" in codes
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Word forms that Macias (2003) prints (issue #2853). The rules and their
+# quotes are in the spec notes and the stress notes.
+# ═══════════════════════════════════════════════════════════════════════════
+
+MACIAS_FORMS = [
+    # final ⟨iu⟩ is one stressed syllable [iw]
+    ("riu", "ˈriw"),
+    ("tiu", "ˈtiw"),
+    ("friu", "ˈfɾiw"),
+    # -au from -ado and -ão is the tonic syllable
+    ("pasmau", "pasˈmaw"),
+    ("tchamau", "tʃaˈmaw"),
+    ("irmau", "iɾˈmaw"),
+    # -uma > -ua with the nasality on [u]
+    ("algua", "alˈɡũa"),
+    ("ua", "ˈũa"),
+    # ⟨ié⟩ is the diphthong [jɛ]
+    ("iérades", "ˈjɛɾaðes"),
+]
+
+
+@pytest.mark.parametrize("word,expected", MACIAS_FORMS)
+def test_macias_2003_forms(word, expected):
+    assert orthography2ipa.G2P("ast-PT-x-rionor").transcribe(word) == expected

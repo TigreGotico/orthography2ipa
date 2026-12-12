@@ -1,5 +1,13 @@
 # Oromo (`om`)
 
+<!-- agent-hint
+covers: what the `om` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/om.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Oromo is a Cushitic language, written in the Latin script. Glottolog places it in Ethiopia and Sudan. The `om` spec is at the research tier. It cites 4 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -58,7 +66,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `om` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 519 | 0.1026 | yes |
+| `kaikki` ([kaikki.org](https://kaikki.org/dictionary/)) | `om` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 13380 | 0.1001 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

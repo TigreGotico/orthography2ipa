@@ -1,5 +1,13 @@
 # Benchmarks
 
+<!-- agent-hint
+covers: how far a PER from this project can be trusted, how the harness computes it and how to reproduce it
+source: `scripts/benchmark.py`, `benchmarks/results.json`
+generated: no
+verify: `PYTHONPATH=$PWD python scripts/benchmark.py --list`
+see: `docs/evaluation/datasets.md`, `docs/evaluation/generated/scoreboard.md`
+-->
+
 A benchmark number from this project is the phoneme error rate (PER) of the engine against one gold dataset for one language. This page says how far such a number can be trusted, how the harness computes it, and how to reproduce and diagnose it. A provenance tier says where a gold transcription came from. It does not say whether the transcription is right about the language, and this page is where that difference is defined.
 
 [Benchmark gold datasets](datasets.md) catalogues every gold dataset with its source, licence, tier and caveats, and lists the candidates this project examined and refused. The measured numbers are on the [scoreboard](generated/scoreboard.md) and in [`benchmarks/results.json`](../../benchmarks/results.json). The cross-system view is [comparison.md](generated/comparison.md). [Gold defects](gold_defects.md) records individual gold rows with a measured defect.
@@ -13,6 +21,12 @@ PYTHONPATH=$PWD python scripts/benchmark.py --dataset portuguese_unified --lang 
 ```
 
 `--list` prints every registered dataset with the languages it covers. The other two commands download the gold file on the first run and read it from the cache after that. They print `n`, `covered`, PER, WER and the `Oracle@3` and `Oracle@5` figures of the row. `--no-topk` skips the oracle, and `--limit N` scores only the first `N` gold pairs.
+
+## Gold cache
+
+The harness keeps downloaded gold files in one directory for the whole machine, so all worktrees of the repository share it. The directory is `$O2I_BENCH_CACHE` when that variable is set. Otherwise it is `$XDG_CACHE_HOME/orthography2ipa/benchmark`, and `~/.cache/orthography2ipa/benchmark` when `XDG_CACHE_HOME` is not set. A leading `~` and a relative path in `O2I_BENCH_CACHE` are expanded to an absolute path. Each download goes to a temporary file in that directory and is renamed into place, so two runs that write at the same time never leave a partial file.
+
+To reuse an existing cache, move the old `.benchmark_cache/` directory of a checkout to the new location, or point `O2I_BENCH_CACHE` at it. Gold files carry no absolute paths, so a moved directory works as is. The `lexicon_keys/` subdirectory names each file with a fingerprint that includes the espeak source path and the installed versions. A checkout with other values misses and extracts again; it never reads a stale file. The IR parity tools accept `--cache DIR` and `--gold-cache DIR` to read another directory.
 
 ## Provenance and reliability (read this before trusting any number)
 
@@ -47,6 +61,7 @@ Such a dataset has a tier per language in `PROVENANCE_BY_LANG`, and `provenance_
 | `expert-human` | IPA curated by phoneticians, trained annotators or native speakers. | Bound by the notation of the team. Often small and not peer-validated here. |
 | `lexicon-derived` | Human lexicographers, through the notation of a published dictionary. | Dictionary conventions are not surface phonetics. A mechanical transform, such as ARPABET to IPA, can add its own errors. |
 | `crowd-scraped` | Community edits on Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron) or [Wiktextract](https://github.com/tatuylonen/wiktextract). | Quality is uneven per language. Some entries are the output of an editor's rule or a Wiktionary module. |
+| `lexicon-unverified` | A published lexicon from an institution whose source does not document how the transcriptions were made: by hand, by rule or both. | The method is unknown, so a divergence can be an error of the lexicon. It gates like its neighbours and never certifies `production`. |
 | `machine-generated` | The output of a tool that this project does not compete with. | A low PER means agreement with that tool, not correctness. |
 | `espeak-derived` | The output of [espeak-ng](https://github.com/espeak-ng/espeak-ng), directly or through a wrapper such as [phonemizer](https://github.com/bootphon/phonemizer) or [G2P+](https://github.com/codebyzeb/g2p-plus). | Never gates. This project scores itself against espeak-ng, so a divergence can mean that this engine is right. |
 | `epitran-derived` | The output of [epitran](https://github.com/dmort27/epitran). | Never gates, for the same reason as `espeak-derived`. Still diagnostic, because epitran is a rule system. |
@@ -70,9 +85,19 @@ Never use the scoreboard to move a spec toward an `llm-generated` or `llm-correc
 
 A row with a `machine-generated`, `espeak-derived`, `epitran-derived` or `lupo-derived` tier needs one more check. Before you treat it as a gap to close, count how often the gold writes the phoneme that the spec emits. A segment that the gold writes in a fair share of the words where it belongs is a real target. A segment that the gold never writes, however often the orthography asks for it, is a ceiling set by the tool that made the gold. No tuning of the spec closes it. The [German `ipa_childes` row](datasets.md#german-de-de-the-epitran-row-measures-a-ceiling-not-a-defect) and the [Guaraní `vox_communis` row](datasets.md#coverage-hole-in-guaraní-gn) show this failure at two scales.
 
+## Pinned gold
+
+The board reads its gold from two Hugging Face datasets, [o2i-words-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-words-benchmark) and [o2i-sentences-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-sentences-benchmark). `benchmarks/gold_pins.json` names each dataset at a full commit sha, and lists the languages that each `source` has at that commit. A live upstream file can change between two fetches. A pinned commit cannot, so two runs of the same tree score the same words.
+
+Each dataset row holds one text with its readings: `ipa` and the `alternates`. A text that occurs in several rows of one source scores once, against every reading of every row. A run with a cap takes the words in the order of their lowest row id. The id is a hash, so the capped sample does not follow the alphabet.
+
+To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha.
+
+Five sources have no upstream licence, so they are not in the datasets: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. The board reads them with their own loaders in `scripts/benchmark.py`. The other loaders read the upstream sources. They build the datasets and feed the fold and correction tools, and the board does not call them.
+
 ## Corrections overlays
 
-Some upstream gold sets carry a defect that is visible from outside and that can be repaired without a guess. An overlay ships that repair. It is a small committed file with one row per corrected gold entry. Each row records the spelling, the reading that upstream shipped and the reading that replaces it, with the reason and the authority for the correction. The upstream file is never edited. `scripts/build_gold_corrections.py` writes the overlays into `orthography2ipa/data/gold/corrections/`, and `scripts/benchmark.py` applies them.
+Some upstream gold sets carry a defect that is visible from outside and that can be repaired without a guess. An overlay ships that repair. It is a small committed file with one row per corrected gold entry. Each row records the spelling, the reading that upstream shipped and the reading that replaces it, with the reason and the authority for the correction. The upstream file is never edited. `scripts/build_gold_corrections.py` writes the overlays into `orthography2ipa/data/gold/corrections/`. The corrected sets are separate sources in the pinned gold.
 
 A correction may come only from the orthography of the word or from a fetched citation. It may never come from what orthography2ipa outputs. A gold repaired with the answers of this project is circular. Its board row looks excellent and measures nothing, because the engine is scored against a copy of itself.
 
@@ -89,6 +114,30 @@ Each overlay is described with its dataset: [`portuguese_unified_corrected`](dat
 ## How a score is computed
 
 PER is the Levenshtein edit distance between the hypothesis and the reference IPA, divided by the length of the reference. Both are counted in Unicode code points after NFC normalization. A row reports the mean of the per-word PERs over the words it covers. WER is the share of covered words with any error. A word for which the engine writes nothing is not covered and adds nothing to either figure.
+
+### Segment PER
+
+`scripts/benchmark.py --dataset D --lang L --segment-per` also prints the segment PER of the shared PER board. It counts phone segments, not code points:
+
+1. Apply NFD. Write ʧ ʤ ʦ ʣ as t͡ʃ d͡ʒ t͡s d͡z.
+2. Remove stress marks, syllable dots, joiners and spaces.
+3. Make one segment from each base symbol, with its combining marks and its modifier letters (ʰ ʲ ʷ ˠ ˤ ː ˑ). A tie bar joins the next base symbol into the same segment.
+4. Score each word against its closest gold variant. A word with an empty transcription counts as the deletion of its gold. The PER is the sum of the edits over the sum of the gold segments (micro), not the mean of the word PERs.
+
+The segment PER applies no notation fold, and it reads the raw transcriptions of the engine and the gold. The board columns use the code-point PER.
+
+### Per-source notation folds
+
+`scripts/source_notation_per.py` scores the pt-BR `portuguese_unified` rows with per-source notation folds. It prints the code-point PER and the segment PER, each unfolded and folded. A fold applies only to a gold reading from a source whose own rows show no contrast for it, and it changes the hypothesis into the notation of that source. The Michaelis rows have three folds. The file `benchmarks/fold_labels.json` names each fold, its source and its count, and the script reads the fold names from it:
+
+| Fold | Change | Michaelis usage |
+| :--- | :--- | :--- |
+| `michaelis_ã` | [ɐ̃] → [ã] | No ⟨ã⟩ word writes [ɐ̃]. |
+| `michaelis_no_palatal` | [t͡ʃ d͡ʒ] → [t d] before [i ĩ ɪ j] | Almost no ⟨ti di⟩ word writes a palatal. |
+| `michaelis_final_r` | In a verb, the final rhotic of the gold does not count when the hypothesis has none. | Almost every -ar, -er, -ir word writes the final r. |
+
+`michaelis_final_r` is not a notation fold. It accepts an optional deletion that Callou, Moraes & Leite (1998: 66) give as much more frequent in verbs than in other words, so it applies only to a reading from a row with the POS `VERB`. The board columns stay unfolded. `scripts/source_notation_per.py --write` writes `benchmarks/notation_folds.json`, and the scoreboard shows those rows in a section of their own, which never gates.
+
 
 Gold rows are grouped by word. A hypothesis is scored against every gold variant of its word, and the lowest PER counts. A sentence-level gold entry, such as a `4catac` row, is transcribed with `G2P.transcribe`, so the word-final rules of each word still apply. A single-word entry goes through `G2P.transcribe_word`.
 
@@ -120,15 +169,65 @@ The committed scoreboard ([`docs/evaluation/generated/scoreboard.md`](generated/
 python3 -c "import json; r = json.load(open('benchmarks/results.json')); print(len(r), 'rows,', len({x['dataset'] for x in r}), 'datasets')"
 ```
 
+The chart below shows how the PER of the board rows spreads inside each quality tier. The scoreboard table has the exact values.
+
+![Histograms of row PER per quality tier; the research tier holds most of the rows and spreads widest.](../img/per_distribution.png)
+
+`docs/img/plot_per_distribution.py` draws this figure from `benchmarks/results.json`.
+
+The next chart sets the lexicon-free o2i PER against the rules-only espeak-ng PER. It keeps only rows with gold-tier references that neither engine wrote, as the "beats espeak" rule of the comparison page requires, and it leaves out every lexicon-backed column. The [comparison page](generated/comparison.md) has the table.
+
+![Scatter of o2i against rules-only espeak-ng PER on gold-tier rows; most dots lie above the equal line, where o2i is lower.](../img/o2i_vs_espeak.png)
+
+`docs/img/plot_o2i_vs_espeak.py` draws this figure from `benchmarks/comparison.json`.
+
 `--limit N` exists for fast ad-hoc runs. It applies the same cap to every language, never a different cap per language. One loader stays bounded in a full run: [`hitz_basque_ipa`](datasets.md#hitz-basque-wikipedia-ipa-corpus-hitz_basque_ipa) stops after `_HITZ_BASQUE_MAX_PARAGRAPHS` paragraphs. That is a paging bound that applies to every language alike, not a sampling limit.
 
-A `--scoreboard` run with `--lang` or `--dataset` rescores only those rows. It merges them into the committed board and keeps every other row as it was. [contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
+A `--scoreboard` run with `--lang` or `--dataset` rescores only those rows. It merges them into the committed board and keeps every other row as it was. Each run prints the rows in and the rows out, and one diff line for each changed field of each changed row:
+
+```text
+rows in: 743 committed, 1 rescored; rows out: 743
+rows changed: 1
+  ~ wikipron/pt-PT: per 0.2 -> 0.19
+``` [contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
 
 ### The CI regression sample
 
 A pull-request job cannot rerun the full scoreboard. A sampled run compared against the full baseline would compare two different slices and report false regressions. The gate therefore never mixes slices. The script `scripts/check_benchmark_regression.py` rescores every row at one uniform sample, `benchmark.CI_SAMPLE_LIMIT` (1000 rows). It compares the result with a separate baseline committed at the same cap, `benchmarks/results_ci_sample.json`, which `python scripts/benchmark.py --ci-sample` writes. Both sides are sliced the same way, so a flagged regression is a real change in PER.
 
+`--ci-sample --lang L --dataset D` rescores only the sample rows of that language and dataset, and keeps every other row byte for byte. It prints the same summary as a `--scoreboard` run: rows in, rows out, and a diff of each changed row. A run without `--lang` and `--dataset` rescores the whole sample and prints the same summary.
+
+In a pull request, the baseline is the sample committed on the base branch, which the script reads with `--base-ref origin/dev`. A pull request that regenerates the board commits its own sample, and a comparison with that copy would compare the change with itself. When the change makes a row worse on purpose, name the row on a `Board-Rows:` line in the pull request body, for example `Board-Rows: pt-PT/wikipron`. The row then reports as `declared` and does not block. `Board-Rows: all` declares no row for this gate. When the base sample was scored with a different harness version or sample cap, no row can be compared with it. The gate then uses the sample in the checkout and prints why.
+
 A row fails the gate when its PER worsens by more than the epsilon, which defaults to 0.005 and which `--epsilon` changes. It also fails when its `stress_acc` drops by more than that epsilon. A row that cannot gate reports its worsening as `drifted`, not `regressed`, and does not block. The gate also fails closed when fewer than 20 rows score at all (`MIN_SCORED_ROWS`), so a failure to load the datasets cannot pass as green.
+
+### The results summary
+
+`benchmarks/results_summary.json` is the file to copy board numbers from. It holds one row for each dataset and language of `benchmarks/results.json`, with these fields:
+
+| Field | Value |
+| :--- | :--- |
+| `dataset`, `lang` | The identity of the row. |
+| `gold_source` | Where the gold comes from. |
+| `gold_provenance` | How the gold was made. |
+| `reliability_tier` | The reliability tier of the row. |
+| `gating` | Whether the row may qualify or block a language. |
+| `headline` | Whether the row stands for its language (see below). |
+| `n` | The number of scored words. |
+| `strict_per` | The board PER, with no notation fold. |
+| `folded_per`, `folds` | The PER with the per-source notation folds, and the fold names. `null` and `[]` when no fold applies. |
+
+The top level gives `o2i_version`, `o2i_git_sha` (the `HEAD` commit of the tree that wrote the file), `harness_version` and `min_n`. The file `benchmarks/gold_sources.json` defines the gold source, the provenance and the dataset-wide tier of each dataset. `scripts/benchmark.py` reads the tiers from that file.
+
+The function `benchmark.headline_row` picks the headline row of a language. It takes the gating rows, or all rows when no row gates. Of those, it keeps the rows with `n` of at least `MIN_N` (1000), or all of them when no row reaches it. Then the row on the most trusted reliability tier wins, then the row with the largest `n`, then the first dataset name.
+
+A `--scoreboard` run writes the summary. This command writes it from the committed board, with no scoring:
+
+```bash
+python scripts/benchmark.py --results-summary
+```
+
+`tests/test_results_summary.py` fails when the committed summary does not match the committed board.
 
 ### Stale board rows
 

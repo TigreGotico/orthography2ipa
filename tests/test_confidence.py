@@ -12,7 +12,7 @@ pin the load-bearing contracts:
   and winner rarity, checked on synthetic slots;
 * **determinism** — identical input yields an identical number;
 * **byte-identical** — adding the signal does not perturb ``ipa`` output
-  (``transcribe`` / ``ipa_best`` / the scoreboard are unchanged), and the
+  (``transcribe`` / the lattice top / the scoreboard are unchanged), and the
   read never mutates the lattice.
 """
 import math
@@ -28,6 +28,7 @@ from orthography2ipa.phonetok import (
     slot_confidence,
 )
 from orthography2ipa.registry import get
+from tests.tok_best import best_ipa
 
 
 def _slot(*costs: float) -> SegmentSlot:
@@ -180,8 +181,8 @@ class TestByteIdentical:
             assert detailed.ipa == e.transcribe(w)
             _ = e.word_confidence(w)
             assert e.transcribe_detailed(w).ipa == detailed.ipa
-            # ipa_best is untouched by the new read.
-            assert tok.ipa_best(w) == tok.ipa_best(w)
+            # the lattice top is untouched by the new read.
+            assert best_ipa(tok, w) == best_ipa(tok, w)
 
     def test_confidence_read_does_not_mutate_lattice(self):
         e = G2P("en-GB")

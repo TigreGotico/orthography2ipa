@@ -1,7 +1,15 @@
 # Colombian Spanish (Coastal) (`es-CO-x-costa`)
 
+<!-- agent-hint
+covers: what the `es-CO-x-costa` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/es-CO-x-costa.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Colombian Spanish (Coastal) is an Ibero-Romance variety, written in the Latin script. Its code names Colombia. The `es-CO-x-costa` spec is at the research tier. It cites 5 sources and has 1 scored dataset.
+Colombian Spanish (Coastal) is an Ibero-Romance variety, written in the Latin script. Its code names Colombia. The `es-CO-x-costa` spec is at the research tier. It cites 6 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -27,7 +35,7 @@ The notes of the spec file open with these words:
 
 > Colombian coastal (costeño, Cartagena, Barranquilla, Santa Marta). Full Caribbean phonology: aspiration, [ŋ], liquid neutralisation, -d deletion. Phonologically divergent from Bogotá highland.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1986 to 2011. [Sources](#sources) lists them. The spec file writes 3 of the 61 spellings of its letter table and takes the other 58 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1982 to 2011. [Sources](#sources) lists them. The spec file writes 3 of the 61 spellings of its letter table and takes the other 58 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/es-CO-x-costa.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -41,13 +49,14 @@ No spec names `es-CO-x-costa` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 2 of them support.
+The spec cites 6 works. 1 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
 
 1. <a id="src-hualde2005"></a>Hualde, J.I. (2005). *The Sounds of Spanish*. Cambridge University Press.
 2. <a id="src-fontanella_de_weinberg1992"></a>Fontanella de Weinberg, M.B. (1992). *El español de América*. MAPFRE.
 3. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 4. <a id="src-lipski_overview"></a>Lipski, John M. (2011). *Geographical and Social Varieties of Spanish: An Overview*. In J.I. Hualde, A. Olarrea & E. O'Rourke (eds.), The Handbook of Hispanic Linguistics, Wiley-Blackwell. Cited: pp. 1-26. [johnlipski.github.io](https://johnlipski.github.io/geo.pdf)
 5. <a id="src-lipski1986"></a>Lipski, John M. (1986). *Reduction of Spanish Word-Final /s/ and /n/*. Canadian Journal of Linguistics / Revue canadienne de linguistique 31(2). Cited: p. 140, pp. 146-147.
+6. <a id="src-montes_giraldo1982"></a>Montes Giraldo, José Joaquín (1982). *El español de Colombia: propuesta de clasificación dialectal*. Thesaurus 37(1). Cited: p. 36.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -63,7 +72,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 64 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 35 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -78,12 +87,12 @@ The spec can emit 64 segments. They come from the letter table, the positional r
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
-| Close | i | u |
+| Close | i i̯ | u u̯ |
 | Close-mid | e | o |
 | Open-mid | ɛ | ɔ |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [ai̯] [aj] [au̯] [aw] [ei̯] [ej] [eu̯] [ew] [ia] [ie] [io] [ja] [je] [jo] [ju] [ks] [oi̯] [oj] [ua] [ue] [uo] [w] [wa] [we] [wi] [wo] [ɟʝ] [ɡw] [ɡwe] [ɡwi] [ʝa] [ʝe] [ʝo].
+Sequences that the spec writes as one unit: [w] [ɟʝ].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -171,7 +180,7 @@ The spec applies 7 allophone rules after the letters are read. The change column
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
-| `CODA_S_ASPIRATION` | /s/ → [h], in the coda | - | Lipski's 1994 |
+| `CODA_S_ASPIRATION` | /s/ → [h], in the coda | - | [Montes 1982](#src-montes_giraldo1982), Lipski's 1994, Espejo Olaya 2007 |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
@@ -183,6 +192,8 @@ The spec applies 6 rules across a word boundary. The contexts are regular expres
 | `ES_EXT_FINAL_N_LABIAL` | `[nŋ]$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | [Lipski 2011](#src-lipski_overview), [Lipski 1986](#src-lipski1986), Navarro Tomás 1918 |
 | `ES_EXT_FINAL_N_CORONAL` | `[nŋ]$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | [Lipski 2011](#src-lipski_overview), [Lipski 1986](#src-lipski1986), Navarro Tomás 1918 |
 | `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | [Lipski 2011](#src-lipski_overview), [Lipski 1986](#src-lipski1986), Navarro Tomás 1918 |
+
+The spec switches off 1 inherited rules: `ES_S_VOICING`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

@@ -44,7 +44,7 @@ Non-syllabic vocoids are written j and w, never i̯ u̯.
 - Falling diphthongs: ai [aj], ei [ej], oi [oj], ui [uj], ou [ow], au [aw]; e.g. [ˈowtɾu] outro, [pɾiˈmejɾu] primeiro. Mirandese keeps ou and ei as diphthongs.
 - Nasal diphthongs carry tilde on both parts: [ɐ̃w̃], [jɐ̃w̃], [ɐ̃j̃]; e.g. [kɐ̃ˈsɐ̃w̃] cançon, [nɐˈsjɐ̃w̃] naçion.
 - Rising: word-initial y and ⟨i, u⟩ before a vowel in the same syllable are [j] and [w].
-- Sendinês has no Leonese rising diphthong: ⟨ie, iê⟩ is [i] and ⟨uo, uô⟩ is [u] (Central [jɪ] and [ʊ] are not used).
+- Sendinês has no Leonese rising diphthong: ⟨ie, iê⟩ is [i] and ⟨uo, uô⟩ is [u] (Central [je] and [wo] are not used).
 - Final ⟨ie⟩ is [i] and final ⟨ue⟩ is [u] ([ˈti], [ˈru]).
 - The -ien exceptions are a hiatus [ˈiɨ̃], with no glide.
 

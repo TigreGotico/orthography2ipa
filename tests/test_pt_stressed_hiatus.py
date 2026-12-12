@@ -30,10 +30,22 @@ EP_HIATUS = [
     ("juízes", "ʒuˈizɨʃ"),
     ("atribuído", "ɐtɾibuˈidu"),
     ("contribuí", "kõtɾibuˈi"),
-    ("viúva", "viˈuvɐ"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
-    ("reúne", "ʁɨˈunɨ"),
+    # A pretonic ⟨e⟩ before the accented vowel is the glide [j]
+    # (PT_PRETONIC_E_GLIDE). Infopédia (TigreGotico/infopedia-pt-ipa):
+    # conteúdo "kõˈtjudu", peúga "ˈpjuɡɐ".
+    ("reúne", "ˈʁjunɨ"),
+    ("reúso", "ˈʁjuzu"),
+    ("reúnem", "ˈʁjunɐ̃j̃"),
+    ("conteúdo", "kõˈtjudu"),
+    ("peúga", "ˈpjuɡɐ"),
+    # A pretonic ⟨i⟩ before the accented vowel is the glide [j] too
+    # (PT_PRETONIC_I_GLIDE_U). Infopédia: viúva "ˈvjuvɐ".
+    ("viúva", "ˈvjuvɐ"),
+    # After ⟨a⟩ the hiatus stays. Infopédia: saúde "sɐˈud(ə)", país "pɐˈiʃ".
+    ("saúde", "sɐˈudɨ"),
+    ("país", "pɐˈiʃ"),
 ]
 
 

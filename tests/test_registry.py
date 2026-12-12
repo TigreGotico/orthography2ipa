@@ -51,10 +51,10 @@ class TestRegistryGet:
         with pytest.raises(KeyError, match="unsupported language:"):
             get("xx-nonexistent-code")
 
-    def test_keyerror_message_lists_available(self):
+    def test_keyerror_message_names_how_to_list_codes(self):
         with pytest.raises(KeyError) as exc_info:
             get("zzzz")
-        assert "Available" in str(exc_info.value)
+        assert "available_codes" in str(exc_info.value)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -105,6 +105,7 @@ class TestPrivateUseSpellings:
     @pytest.mark.parametrize("spelling,canonical", [
         ("pt-BR-x-sao-paulo", "pt-BR-x-sp"),
         ("pt-BR-x-rio-janeiro", "pt-BR-x-rj"),
+        ("pt-BR-x-pb", "pt-BR-x-paraiba"),
         ("pt-PT-x-lisboa", "pt-PT-x-lisbon"),
     ])
     def test_consumer_spellings_are_aliases(self, spelling, canonical):

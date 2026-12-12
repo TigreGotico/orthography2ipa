@@ -1,7 +1,15 @@
 # Arabic (`ar`)
 
+<!-- agent-hint
+covers: what the `ar` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ar.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 5 sources and has 5 scored datasets.
+Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 25 countries. The `ar` spec is at the research tier. It cites 10 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -60,7 +68,7 @@ The transform touches only the codepoints of those two blocks. A global NFKC wou
 
 ### Gemination: shadda
 
-A consonant with shadda (U+0651) is a geminate, and this holds for every consonant, the glides ي and و included (Ryding 2005, ch. 2, pp. 15-16, and Watson 2002). The function `_expand_arabic_gemination` doubles the base consonant and drops the shadda, so the grapheme table sees two ordinary consonant slots. It accepts both orders of the mark cluster: consonant, shadda, harakat, and consonant, harakat, shadda. The two orders render alike, and NFC does not reorder them.
+A consonant with shadda (U+0651) is a geminate, and this holds for every consonant, the glides ي and و included (Ryding 2005, ch. 2, pp. 15-16, and Watson 2002). The function `expand_arabic_gemination` doubles the base consonant and drops the shadda, so the grapheme table sees two ordinary consonant slots. It accepts both orders of the mark cluster: consonant, shadda, harakat, and consonant, harakat, shadda. The two orders render alike, and NFC does not reorder them.
 
 ```python
 >>> orthography2ipa.transcribe("عَمَّ", "ar")
@@ -155,13 +163,12 @@ What blocks the change is inheritance. `ar` is the grapheme base of the whole di
 
 ## Weak points
 
-The engine works one word at a time, and three Arabic processes need more than that.
+The engine works one word at a time, and two Arabic processes need more than that.
 
 - A word-final ة that carries no written vowel reads as the pausal /a/. In an iḍāfa it should be /at/, and only the following word shows that.
 - Pausal dropping of the case vowels needs to know where the utterance ends.
-- Sun-letter assimilation on undiacritized text needs a morphological split of the attached article, which the grapheme table cannot make.
 
-The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
+On undiacritized text, the word-initial article ال assimilates to a following sun letter by the letter class alone (Wright 1896 vol. I §14): الشمس begins aʃʃ-. A word that begins with ال but has no article, such as الذي or a form VIII verb like التزام, is a word exception. The spec reads only fully vocalised text, and most Arabic text is not vocalised. So the PER on the plain WikiPron set is much higher than on the same set with restored tashkeel (see [Datasets](#datasets) below). The [Gold benchmark](#gold-benchmark) section explains where the remaining error comes from.
 
 The rules and this page cite Wright (1896) for the matres lectionis, the jazma and hamzat al-waṣl. The `sources` list of `ar.json` does not include that grammar, so the generated [Sources](#sources) list below leaves it out.
 
@@ -178,13 +185,18 @@ These specs name `ar` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 10 works. 1 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
-1. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
-2. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
-3. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
-4. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
-5. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
+1. <a id="src-wright1896_glides"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 7, 9.
+2. <a id="src-wright1896_hamza"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1896). *A Grammar of the Arabic Language, vol. I, 3rd edition*. Cambridge University Press (reprint Librairie du Liban, 1996). Cited: 16-17.
+3. <a id="src-wright1898_pause"></a>Wright, W. (rev. W. Robertson Smith and M. J. de Goeje) (1898). *A Grammar of the Arabic Language, vol. II, 3rd edition*. Cambridge University Press. Cited: 368.
+4. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
+5. <a id="src-thelwall1990"></a>Thelwall, R. and Sa'Adeddin, M.A. (1990). *Illustrations of the IPA: Arabic*. Journal of the International Phonetic Association, 20(2), 37-39. Cited: 37-39. [phoible.org](https://phoible.org/sources/arb_thelwall1990)
+6. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
+7. <a id="src-versteegh2001"></a>Versteegh, K. (2001). *The Arabic Language*. Edinburgh University Press.
+8. <a id="src-ryding2005"></a>Ryding, K.C. (2005). *A Reference Grammar of Modern Standard Arabic*. Cambridge University Press. Cited: 15-35.
+9. <a id="src-gairdner1925"></a>Gairdner, W. H. T. (1925). *The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)*. Oxford University Press (Humphrey Milford), London. Cited: 46-47.
+10. <a id="src-abdelmassih1979"></a>Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M. (1979). *A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)*. Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor. Cited: 36.
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -204,9 +216,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3139 | yes |
-| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1721 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3774 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14268 | 0.3133 | yes |
+| `wikipron_ar_diacritized` | `ar` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 14240 | 0.1708 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `ar` | generated | machine-generated | MIT, each file its own | 857160 | 0.3779 | yes |
 | `arabic_tts` | `ar` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0707 | no |
 | `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `ar` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0707 | no |
 <!-- atlas:datasets end -->
@@ -214,7 +226,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 216 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 44 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -234,7 +246,7 @@ The spec can emit 216 segments. They come from the letter table, the positional 
 | Near-open | æ |  |
 | Open | a aː | ɑ ɑː |
 
-Sequences that the spec writes as one unit: [add] [adˤdˤ] [aj] [aja] [ajaː] [aji] [ajj] [aju] [al] [all] [allaːh] [an] [ann] [arr] [ass] [asˤsˤ] [at] [att] [atˤtˤ] [aw] [awa] [awaː] [awi] [awu] [aww] [azz] [aðð] [aðˤðˤ] [aʃʃ] [aːj] [aθθ] [bi] [bidd] [bidˤdˤ] [bil] [bill] [binn] [birr] [biss] [bisˤsˤ], and 133 more.
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -246,14 +258,16 @@ Each letter or letter group of the spec with its readings. The first reading is 
 |:--|:--|:--|
 | ⟨ء⟩ | [ʔ] |  |
 | ⟨آ⟩ | [ʔaː] |  |
-| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
+| ⟨أ⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] · word final [ʔ] · word initial [ʔa] |
 | ⟨أَ⟩ | [ʔa] |  |
 | ⟨أُ⟩ | [ʔu] |  |
 | ⟨أُو⟩ | [ʔuː] |  |
+| ⟨أْ⟩ | [ʔ] |  |
 | ⟨ؤ⟩ | [ʔ] |  |
 | ⟨إ⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨إِ⟩ | [ʔi] |  |
 | ⟨إِي⟩ | [ʔiː] |  |
+| ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
 | ⟨ال⟩ | [al] [a] |  |
@@ -484,8 +498,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ · word initial [ʔi] |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] · word initial [ʔa] |
+| ⟨ٱُ⟩ | [u] | default [u] · word initial [ʔu] |
+| ⟨ٱِ⟩ | [i] | default [i] · word initial [ʔi] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨ک⟩ | [k] |  |
 | ⟨ڪ⟩ | [k] |  |
@@ -494,16 +511,35 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (25): ⟨الله⟩ [ɑɫɫɑːh], ⟨اللَّه⟩ [ɑɫɫɑːh], ⟨اللَّهَ⟩ [ɑɫɫɑːha], ⟨اللَّهُ⟩ [ɑɫɫɑːhu], ⟨اللَّهِ⟩ [ɑɫɫɑːhi], ⟨اللّٰه⟩ [ɑɫɫɑːh], ⟨ذلك⟩ [ðaːlika], ⟨ذَلِك⟩ [ðaːlik], ⟨ذَلِكَ⟩ [ðaːlika], ⟨لكن⟩ [laːkin], ⟨لكنّ⟩ [laːkinna], ⟨لَكِن⟩ [laːkin], ⟨لَكِنَّ⟩ [laːkinna], ⟨لَكِنْ⟩ [laːkin], ⟨هذا⟩ [haːðaː], ⟨هذه⟩ [haːðihi], ⟨هذي⟩ [haːðiː], ⟨هَذَا⟩ [haːðaː], ⟨هَذِه⟩ [haːðih], ⟨هَذِهِ⟩ [haːðihi], ⟨هَذِي⟩ [haːðiː], ⟨هٰذَا⟩ [haːðaː], ⟨والله⟩ [waɫɫɑːh], ⟨وَالله⟩ [waɫɫɑːh], ⟨وَاللَّه⟩ [waɫɫɑːh].
+Whole-word exceptions (65): ⟨التاع⟩ [iltaːʕa], ⟨التباس⟩ [iltibaːs], ⟨التبس⟩ [iltabasa], ⟨التجأ⟩ [iltadʒaʔa], ⟨التجاء⟩ [iltidʒaːʔ], ⟨التحاق⟩ [iltiħaːq], ⟨التحام⟩ [iltiħaːm], ⟨التحف⟩ [iltaħafa], ⟨التحق⟩ [iltaħaqa], ⟨التحم⟩ [iltaħama], ⟨التذ⟩ [iltaðða], ⟨التزام⟩ [iltizaːm], ⟨التزامات⟩ [iltizaːmaːt], ⟨التزم⟩ [iltazama], ⟨التصاق⟩ [iltisˤaːq], ⟨التصق⟩ [iltasˤaqa], ⟨التف⟩ [iltaffa], ⟨التفات⟩ [iltifaːt], ⟨التفاتة⟩ [iltifaːta], ⟨التفاف⟩ [iltifaːf], ⟨التفت⟩ [iltafata], ⟨التقاء⟩ [iltiqaːʔ], ⟨التقاط⟩ [iltiqaːtˤ], ⟨التقام⟩ [iltiqaːm], ⟨التقط⟩ [iltaqatˤa], ⟨التقم⟩ [iltaqama], ⟨التقى⟩ [iltaqaː], ⟨التماس⟩ [iltimaːs], ⟨التهاب⟩ [iltihaːb], ⟨التهب⟩ [iltahaba], and 35 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 21 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 44 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
+| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
+| `AR_GLIDE_YA_BEFORE_ITS_VOWEL` | /iː/ → [ij], before [aː] | ⟨قِياس⟩ [qijaːs] | - |
+| `AR_GLIDE_YA_BEFORE_ALIF_TANWIN` | /iː/ → [ij], before ⟨اً⟩ | ⟨ثَانِياً⟩ [θaːnijan] | - |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Wright 1896](#src-wright1896_glides), [Wright 1896](#src-wright1896_hamza) |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DHAL` | insert [ð] after /ð/, spelled ⟨ذ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_RA` | insert [r] after /r/, spelled ⟨ر⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAY` | insert [z] after /z/, spelled ⟨ز⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SIN` | insert [s] after /s/, spelled ⟨س⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SHIN` | insert [ʃ] after /ʃ/, spelled ⟨ش⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SAD` | insert [sˤ] after /sˤ/, spelled ⟨ص⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAD` | insert [dˤ] after /dˤ/, spelled ⟨ض⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAH` | insert [ðˤ] after /ðˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | [Ryding 2005](#src-ryding2005) |
 | `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
@@ -517,20 +553,25 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
-| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
-| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002) |
+| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
+| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), [Gairdner 1925](#src-gairdner1925), [Abdel-Massih 1979](#src-abdelmassih1979) |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | [Ryding 2005](#src-ryding2005) |
-| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | [Ryding 2005](#src-ryding2005) |
+| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː], spelled ⟨ي⟩ | ⟨مِصْرِيّ⟩ [misˤrijj] | [Ryding 2005](#src-ryding2005) |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | [Watson 2002](#src-watson2002), [Ryding 2005](#src-ryding2005) |
+| `AR_GLIDE_YA_BEFORE_VOWELLED_YA` | /iː/ → [ij], before ⟨ِي⟩ | - | - |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | [Ryding 2005](#src-ryding2005) |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | [Wright 1896](#src-wright1896_glides), [Wright 1896](#src-wright1896_hamza) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="كِتَاب|مَكْتُوب|مكتوب|اَلشَّمْسُ|اَلْقَمَرُ|فِي الشَّمْسِ|اسْأَل|مِصْرِيّ|صَبَاح|طَبِيب|قَالَ|حَتَّى" -->

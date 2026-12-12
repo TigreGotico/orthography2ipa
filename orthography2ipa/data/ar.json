@@ -8,6 +8,9 @@
   "graphemes_base": "arb",
   "allophones_base": "arb",
   "graphemes": {
+    "أْ": [
+      "ʔ"
+    ],
     "ض": [
       "dˤ"
     ],
@@ -60,6 +63,12 @@
   "positional_graphemes": {
     "أ": {
       "before_vowel": [
+        "ʔ"
+      ],
+      "word_initial": [
+        "ʔa"
+      ],
+      "word_final": [
         "ʔ"
       ],
       "default": [
@@ -125,6 +134,39 @@
   "allophones": {},
   "sources": [
     {
+      "id": "wright1896_glides",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "7, 9",
+      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively'; 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
+      "wikipedia_url": null
+    },
+    {
+      "id": "wright1896_hamza",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "16-17",
+      "notes": "Hamza seats أ ؤ ئ. §15, p. 16: 'Elif, when it is not a mere letter of prolongation, but a consonant, pronounced like the spiritus lenis, is distinguished by the mark ء hèmza'; the examples include رَأْس, where the seat with sukūn is the bare consonant. §16, p. 17: 'ى and و take hèmza, when they stand in place of an elif hèmzatum'. So the seat letter is the consonant /ʔ/ and adds no vowel: أْ is /ʔ/ (تَأْثِير /taʔθiːr/). The word-final أ with no vowel mark read as /ʔ/ (نَبَأ /nabaʔ/) is the pausal reading; see wright1898_pause. A one-letter أ is the word-initial reading /ʔa/.",
+      "wikipedia_url": null
+    },
+    {
+      "id": "wright1898_pause",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1898,
+      "title": "A Grammar of the Arabic Language, vol. II, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "368",
+      "notes": "Part IV, §224, p. 368: 'As a general rule, all final short vowels, both of the noun and verb, are dropped in prose'. The hamza-final pausal readings (نَبَأ /nabaʔ/, يَقْرَأ /jaqraʔ/) follow from this general rule; §224 does not give them as attested examples.",
+      "wikipedia_url": null
+    },
+    {
       "id": "watson2002",
       "author": "Watson, J.C.E.",
       "year": 2002,
@@ -174,6 +216,26 @@
       "url": null,
       "pages": "15-35",
       "notes": "Ch. 2 'Phonology and script', read for the arbtok engine-improvement work: doubling of consonants (gemination) and the approximants/semivowels waaw & yaa as consonants (pp. 15–16); 'Strong hamza is a regular consonant and is pronounced under all circumstances' (p. 16); long vowels /ii/ /uu/ spelled with yaaʾ/waaw (pp. 25–27); 'Diphthongs and glides' — the diphthongs are /aw/ and /ay/, short-vowel + following semivowel (pp. 29–30). Also MSA emphatic (velarized/pharyngealized) consonants and their backing effect on adjacent vowels; four-emphatic inventory /tˤ dˤ sˤ ðˤ/ (pp. 33–35)."
+    },
+    {
+      "id": "gairdner1925",
+      "author": "Gairdner, W. H. T.",
+      "year": 1925,
+      "title": "The Phonetics of Arabic: A Phonetic Inquiry and Practical Manual for the Pronunciation of Classical Arabic and of one Colloquial (the Egyptian)",
+      "publisher": "Oxford University Press (Humphrey Milford), London",
+      "url": null,
+      "pages": "46-47",
+      "notes": "Read in the saved page images. Ch. VII, p. 46: the rules hold for classical and colloquial Arabic in almost all respects; Rule 1 (a-phoneme after a modifying consonant gives the backed value); p. 47 Rule 2 (short a before a strongly-modifying consonant) and Rule 3 (long a gives the back long vowel)."
+    },
+    {
+      "id": "abdelmassih1979",
+      "author": "Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M.",
+      "year": 1979,
+      "title": "A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)",
+      "publisher": "Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor",
+      "url": null,
+      "pages": "36",
+      "notes": "Read in the saved page image. Entry ALLOPHONE, p. 36: Egyptian Arabic /a/ has a front and a back allophone in the environments of non-emphatic and emphatic consonants respectively."
     }
   ],
   "wikipedia": [
@@ -189,9 +251,158 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": "stan1318",
-  "notes": "Modern Standard Arabic (MSA). Inherits its grapheme/allophone inventory from Classical Arabic (arb) via graphemes_base/allophones_base, with one MSA-specific override: ض is transcribed [dˤ] (emphatic alveolar stop), not the Classical lateral-fricative [ɮˤ] Sibawayhi describes and arb.json retains — MSA has merged ض onto the plosive series (Watson 2002; Standard_Arabic_phonology). INPUT CONTRACT / KNOWN LIMITATION: this spec assumes fully-diacritized (fully tashkeel-marked) input. Standard written MSA text omits short-vowel diacritics (fatḥa/ḍamma/kasra/sukūn/shadda/tanwīn) almost everywhere outside the Quran, children's books, and pedagogical material; undiacritized input is NOT disambiguated by this spec (no morphological/statistical diacritic-restoration is implemented) and will transcribe incorrectly or incompletely wherever short vowels or gemination are orthographically absent. To degrade gracefully on undiacritized skeletons the hamza carriers أ/إ fall back to their hamza+vowel default readings (ʔa/ʔi) and the matres ا/ي/و default to their long-vowel readings medially/finally. ENGINE IMPROVEMENTS (arbtok migration): (1) LIGATURE / PRESENTATION-FORM NORMALIZATION — the engine decomposes Arabic Presentation Forms-A/B (U+FB50–FDFF, U+FE70–FEFF), incl. the lam-alif ligatures ﻻ/ﻷ/ﻵ/ﻹ, to their canonical letters before tokenization, so ﻻ → [laː] (was empty). Arabic-script-scoped; no other script touched. (2) GEMINATION — shadda (ّ) now geminates its consonant (a doubled consonant, not a stranded length mark), for ALL consonants incl. the glides ي/و, via a normalization-time transform handling both C+shadda+harakat and C+harakat+shadda orderings: عَمَّ → [ʕamma], عُيِّنَ → [ʕujjina], قَوَّاس → [qawwaːs] (Ryding 2005 ch.2, pp.15–16; Watson 2002). This replaces the old inherited ّ → ː mapping. The greedy ـِي digraph is corrected by the AR_GLIDE_* allophone rules: a glide before another vowel or before its own geminate copy is consonantal, not length, so the nisba suffixes read ـِيّ /-ijj/ and ـِيَّة /-ijja/ (مِصْرِيّ misˤrijj, حُرِّيَّة ħurrijja) while a quiescent glide stays long (فِي fiː). (3) ar-LEAF SPEC FIXES — يَ/وَ are onsets /ja/,/wa/ (not diphthongs; diphthongs /aj/,/aw/ come from fatḥa-first َي/َو; Ryding 2005 pp.29–30); أ/إ are bare /ʔ/ before a written vowel with the vowel from the harakat (Ryding 2005 p.16 'strong hamza is a regular consonant'), so إِيْمَان → [ʔiːmaːn] (no ʔiiː doubling); word-final ي/و prefer the long-vowel reading via positional_graphemes word_final (يُصَلِّي → …[iː]; Ryding 2005 pp.25–27); ة after a harakat is the pausal /a/ (the preceding fatḥa supplies it) so مَدْرَسَة → [madrasa]; but a ة that CARRIES a vowel of its own is pronounced /t/ (before_vowel → [t]) — the tāʾ marbūṭa is only silent at a pause, and a case ending or an iḍāfa is not a pause: مَدِينَةُ الطِّفْل is [madiːnatu tˤtˤifl], not [madiːnau …] (Ryding 2005 §2.3.2). Remaining engine limits (need sentence/cross-word context, left unmodeled): ة construct-state /at/ in iḍāfa; pausal iʿrāb and word-final ا; cross-word sun-letter assimilation (see AR_SUN_ASSIMILATION). sandhi_rules is inherited directly from arb (AR_SUN_ASSIMILATION, AR_HAMZAT_WASL, AR_PAUSAL_TANWIN) with no leaf-level override; AR_SUN_ASSIMILATION only fires between whitespace-separated tokens and therefore does NOT trigger on standard Arabic orthography, where the definite article ال- is written attached to the following word as one token — see docs/languages/ar.md and the rule's own notes for detail. No stress block is declared: MSA word stress is quantity-sensitive (driven by syllable weight, not written vowel-length-independent orthography) and highly register/dialect-variable in connected speech, so it is not reliably orthography-predictable; this exempts the spec from the research-tier stress requirement per docs/specs/quality_tiers.md. Gold benchmark: CUNY-CL/wikipron 'ara_arab_broad.tsv' (Wiktionary-sourced broad IPA transcriptions, community-curated, ~17.5k pairs) registered as the 'ar' entry of the 'wikipron' dataset in scripts/benchmark.py, matching the precedent already used for gl/es/pt in this project. EMPHATIC SPREADING: this spec now models pharyngealization (emphasis) spreading via allophone_rules (AR_EMPH_BACK_*): short /a/ and long /aː/ back to [ɑ]/[ɑː] when adjacent to an emphatic consonant /tˤ dˤ sˤ ðˤ/ (Watson 2002 ch. Emphasis; Ryding 2005 §2). HONESTY NOTE ON THE GOLD: the registered 'ar wikipron' gold is a BROAD Wiktionary transcription that writes the backed vowel as plain /a/, so it cannot reward the (correct) narrow [ɑ] realisation; activating the rule therefore adds a small uniform penalty (~+0.0015 PER, well below the 0.005 benchmark-regression epsilon). This is the same broad-gold limitation documented for the Catalan nasal-assimilation pilot (docs/engine/allophony.md); the rule is retained because it is linguistically correct and the movement is within measurement noise. Sun-letter /l/ assimilation is handled by the inherited AR_SUN_ASSIMILATION sandhi rule (not duplicated here); it fires only across whitespace-separated tokens, so with the article ال written attached it does not trigger on standard orthography (see its rule notes). MEASURED UNDECIDABLE-INPUT CEILING. The input contract above is stated as a limitation; this is what it costs, measured. Exactly one of the 1,292,417 ipadict rows (857,160 distinct headwords) carries any ḥaraka at all — نشاشيبِيّ, one kasra in the whole file — while the gold transcriptions are fully vocalised: 29.3% of their characters are short vowels, counting a short vowel and a long one as different segments, since the abjad writes the long vowels. Deleting every short vowel from the gold and rescoring with the harness's own scorer gives PER 0.2808 over 857,160 scored headwords (scripts/omission_score.py, which computes it through the scorer's own normalisation and edit distance), which is what a spec that emitted perfect consonants and long vowels and simply omitted the short vowels would score, and is therefore the omission score for the ipadict row. An omission score is not a lower bound. Deleting a segment and guessing it wrong cost the same single edit, so a spec that guesses the likeliest value beats omission whenever the guess lands, and rows do come in below it. That row stands at 0.3774, so about 9.7 PER points separate the score from the omission score. That gap is rule error and is tractable; the omission score covers undecidable input that no grapheme table can recover. A gap above the omission score is a defect hypothesis, not an excuse: Hebrew sat above its own omission score for what looked like the same structural reason and the excess turned out to be a real defect, an unmapped geresh. The WikiPron row is the direct proof. Not one of its 14,272 input words carries a ḥaraka, its short-vowel omission score is 0.2425, and the row scores 0.3139 — but the SAME gold with the input auto-diacritized (the wikipron_ar_diacritized row, wired in scripts/benchmark.py) scores 0.1721, below that omission score. Vocalisation is worth about 14 PER points, more than any grapheme-table change could be worth. No dialect row has such a companion: the diacritized loader is registered for ar alone, and extending it to the dialect rows is the single highest-value follow-up in the Arabic family. Such a companion has to be labelled restored-MSA input rather than native vocalisation — the restorer targets MSA and Classical Arabic, so what it writes onto dialect orthography is an MSA reading, and a dialect row scored against it measures the spec plus that assumption.",
+  "notes": "Modern Standard Arabic (MSA). Inherits its grapheme/allophone inventory from Classical Arabic (arb) via graphemes_base/allophones_base, with one MSA-specific override: ض is transcribed [dˤ] (emphatic alveolar stop), not the Classical lateral-fricative [ɮˤ] Sibawayhi describes and arb.json retains — MSA has merged ض onto the plosive series (Watson 2002; Standard_Arabic_phonology). INPUT CONTRACT / KNOWN LIMITATION: this spec assumes fully-diacritized (fully tashkeel-marked) input. Standard written MSA text omits short-vowel diacritics (fatḥa/ḍamma/kasra/sukūn/shadda/tanwīn) almost everywhere outside the Quran, children's books, and pedagogical material; undiacritized input is NOT disambiguated by this spec (no morphological/statistical diacritic-restoration is implemented) and will transcribe incorrectly or incompletely wherever short vowels or gemination are orthographically absent. To degrade gracefully on undiacritized skeletons the hamza carriers أ/إ fall back to their hamza+vowel default readings (ʔa/ʔi) and the matres ا/ي/و default to their long-vowel readings medially/finally. ENGINE IMPROVEMENTS (arbtok migration): (1) LIGATURE / PRESENTATION-FORM NORMALIZATION — the engine decomposes Arabic Presentation Forms-A/B (U+FB50–FDFF, U+FE70–FEFF), incl. the lam-alif ligatures ﻻ/ﻷ/ﻵ/ﻹ, to their canonical letters before tokenization, so ﻻ → [laː] (was empty). Arabic-script-scoped; no other script touched. (2) GEMINATION — shadda (ّ) now geminates its consonant (a doubled consonant, not a stranded length mark), for ALL consonants incl. the glides ي/و, via a normalization-time transform handling both C+shadda+harakat and C+harakat+shadda orderings: عَمَّ → [ʕamma], عُيِّنَ → [ʕujjina], قَوَّاس → [qawwaːs] (Ryding 2005 ch.2, pp.15–16; Watson 2002). This replaces the old inherited ّ → ː mapping. The greedy ـِي digraph is corrected by the AR_GLIDE_* allophone rules: a glide before another vowel or before its own geminate copy is consonantal, not length, so the nisba suffixes read ـِيّ /-ijj/ and ـِيَّة /-ijja/ (مِصْرِيّ misˤrijj, حُرِّيَّة ħurrijja) while a quiescent glide stays long (فِي fiː). (3) ar-LEAF SPEC FIXES — يَ/وَ are onsets /ja/,/wa/ (not diphthongs; diphthongs /aj/,/aw/ come from fatḥa-first َي/َو; Ryding 2005 pp.29–30); أ/إ are bare /ʔ/ before a written vowel with the vowel from the harakat (Ryding 2005 p.16 'strong hamza is a regular consonant'), so إِيْمَان → [ʔiːmaːn] (no ʔiiː doubling); word-final ي/و prefer the long-vowel reading via positional_graphemes word_final (يُصَلِّي → …[iː]; Ryding 2005 pp.25–27); ة after a harakat is the pausal /a/ (the preceding fatḥa supplies it) so مَدْرَسَة → [madrasa]; but a ة that CARRIES a vowel of its own is pronounced /t/ (before_vowel → [t]) — the tāʾ marbūṭa is only silent at a pause, and a case ending or an iḍāfa is not a pause: مَدِينَةُ الطِّفْل is [madiːnatu tˤtˤifl], not [madiːnau …] (Ryding 2005 §2.3.2). Remaining engine limits (need sentence/cross-word context, left unmodeled): ة construct-state /at/ in iḍāfa; pausal iʿrāb and word-final ا; cross-word sun-letter assimilation (see AR_SUN_ASSIMILATION). sandhi_rules is inherited directly from arb (AR_SUN_ASSIMILATION, AR_HAMZAT_WASL, AR_PAUSAL_TANWIN) with no leaf-level override; AR_SUN_ASSIMILATION fires between whitespace-separated tokens; the attached article ال- inside a word assimilates through the AR_SUN_ARTICLE_* allophone rules (see BARE SUN-LETTER ARTICLE below). No stress block is declared: MSA word stress is quantity-sensitive (driven by syllable weight, not written vowel-length-independent orthography) and highly register/dialect-variable in connected speech, so it is not reliably orthography-predictable; this exempts the spec from the research-tier stress requirement per docs/specs/quality_tiers.md. Gold benchmark: CUNY-CL/wikipron 'ara_arab_broad.tsv' (Wiktionary-sourced broad IPA transcriptions, community-curated, ~17.5k pairs) registered as the 'ar' entry of the 'wikipron' dataset in scripts/benchmark.py, matching the precedent already used for gl/es/pt in this project. EMPHATIC SPREADING: this spec now models pharyngealization (emphasis) spreading via allophone_rules (AR_EMPH_BACK_*): short /a/ and long /aː/ back to [ɑ]/[ɑː] when adjacent to an emphatic consonant /tˤ dˤ sˤ ðˤ/ (Watson 2002 ch. Emphasis; Ryding 2005 §2). HONESTY NOTE ON THE GOLD: the registered 'ar wikipron' gold is a BROAD Wiktionary transcription that writes the backed vowel as plain /a/, so it cannot reward the (correct) narrow [ɑ] realisation; activating the rule therefore adds a small uniform penalty (~+0.0015 PER, well below the 0.005 benchmark-regression epsilon). This is the same broad-gold limitation documented for the Catalan nasal-assimilation pilot (docs/engine/allophony.md); the rule is retained because it is linguistically correct and the movement is within measurement noise. Sun-letter /l/ assimilation is handled by the inherited AR_SUN_ASSIMILATION sandhi rule (not duplicated here); it fires only across whitespace-separated tokens. Inside a word, the AR_SUN_ARTICLE_* allophone rules assimilate the attached article. MEASURED UNDECIDABLE-INPUT CEILING. The input contract above is stated as a limitation; this is what it costs, measured. Exactly one of the 1,292,417 ipadict rows (857,160 distinct headwords) carries any ḥaraka at all — نشاشيبِيّ, one kasra in the whole file — while the gold transcriptions are fully vocalised: 29.3% of their characters are short vowels, counting a short vowel and a long one as different segments, since the abjad writes the long vowels. Deleting every short vowel from the gold and rescoring with the harness's own scorer gives PER 0.2808 over 857,160 scored headwords (scripts/omission_score.py, which computes it through the scorer's own normalisation and edit distance), which is what a spec that emitted perfect consonants and long vowels and simply omitted the short vowels would score, and is therefore the omission score for the ipadict row. An omission score is not a lower bound. Deleting a segment and guessing it wrong cost the same single edit, so a spec that guesses the likeliest value beats omission whenever the guess lands, and rows do come in below it. That row stands at 0.3783, so about 9.8 PER points separate the score from the omission score. That gap is rule error and is tractable; the omission score covers undecidable input that no grapheme table can recover. A gap above the omission score is a defect hypothesis, not an excuse: Hebrew sat above its own omission score for what looked like the same structural reason and the excess turned out to be a real defect, an unmapped geresh. The WikiPron row is the direct proof. Not one of its 14,272 input words carries a ḥaraka, its short-vowel omission score is 0.2425, and the row scores 0.3129 — but the SAME gold with the input auto-diacritized (the wikipron_ar_diacritized row, wired in scripts/benchmark.py) scores 0.1721, below that omission score. Vocalisation is worth about 14 PER points, more than any grapheme-table change could be worth. No dialect row has such a companion: the diacritized loader is registered for ar alone, and extending it to the dialect rows is the single highest-value follow-up in the Arabic family. Such a companion has to be labelled restored-MSA input rather than native vocalisation — the restorer targets MSA and Classical Arabic, so what it writes onto dialect orthography is an MSA reading, and a dialect row scored against it measures the spec plus that assumption. BARE SUN-LETTER ARTICLE. Undiacritized text writes no shadda, so the AR_SUN_ARTICLE_* allophone rules give the word-initial article the value of a following sun letter other than ل; the letter's own slot supplies the second half of the geminate: الشمس begins aʃʃ-. The article stays its own slot. A word that carries any haraka keeps the lām as written. Wright 1896 vol. I §14, p. 15: the euphonic tèšdīd is used \"(a) With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\". The relative pronouns (الذي allaðiː) and the l-initial form VIII words (التزام iltizaːm) also begin with ال+C and are word_exceptions.",
   "allophone_rules": [
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": ["al"],
+      "surface": "a",
+      "grapheme": ["ال"],
+      "word_initial": true,
+      "followed_by_grapheme": ["ت", "ث", "د", "ذ", "ر", "ز", "س", "ش", "ن"],
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The lām of the bare word-initial article assimilates to a following sun letter (Wright 1896 vol. I §14, p. 15). Only an undiacritized word: a written shadda carries the assimilation itself, and a vocalized word without one keeps the lām as written. AR_SUN_GEMINATE_* doubles the sun letter with this lect's own value of it. Wright's list also has ل (الليل); the plain reading of ال+ل already gives the geminate ll, so ل has no AR_SUN_GEMINATE rule."
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": ["al"],
+      "surface": "ɑ",
+      "grapheme": ["ال"],
+      "word_initial": true,
+      "followed_by_grapheme": ["ص", "ض", "ط", "ظ"],
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "As AR_SUN_ARTICLE before an emphatic sun letter; the article vowel is backed next to the emphatic, as AR_EMPH_BACK_A_BEFORE does for a written vowel."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TA",
+      "phonemes": ["t"],
+      "append": "t",
+      "grapheme": ["ت"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ت after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_THA",
+      "phonemes": ["θ"],
+      "append": "θ",
+      "grapheme": ["ث"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ث after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAL",
+      "phonemes": ["d"],
+      "append": "d",
+      "grapheme": ["د"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter د after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DHAL",
+      "phonemes": ["ð"],
+      "append": "ð",
+      "grapheme": ["ذ"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ذ after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_RA",
+      "phonemes": ["r"],
+      "append": "r",
+      "grapheme": ["ر"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ر after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAY",
+      "phonemes": ["z"],
+      "append": "z",
+      "grapheme": ["ز"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ز after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SIN",
+      "phonemes": ["s"],
+      "append": "s",
+      "grapheme": ["س"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter س after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SHIN",
+      "phonemes": ["ʃ"],
+      "append": "ʃ",
+      "grapheme": ["ش"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ش after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_SAD",
+      "phonemes": ["sˤ"],
+      "append": "sˤ",
+      "grapheme": ["ص"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ص after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_DAD",
+      "phonemes": ["dˤ"],
+      "append": "dˤ",
+      "grapheme": ["ض"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ض after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_TAH",
+      "phonemes": ["tˤ"],
+      "append": "tˤ",
+      "grapheme": ["ط"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ط after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_ZAH",
+      "phonemes": ["ðˤ"],
+      "append": "ðˤ",
+      "grapheme": ["ظ"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ظ after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
+    {
+      "id": "AR_SUN_GEMINATE_NUN",
+      "phonemes": ["n"],
+      "append": "n",
+      "grapheme": ["ن"],
+      "preceded_by_grapheme": ["ال"],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": ["ً", "ٌ", "ٍ", "َ", "ُ", "ِ", "ّ", "ْ"],
+      "notes": "The sun letter ن after the bare word-initial article doubles: the assimilated lām becomes a copy of it (AR_SUN_ARTICLE)."
+    },
     {
       "id": "AR_EMPH_BACK_A_AFTER",
       "phonemes": [
@@ -205,7 +416,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis (pharyngealization) spreading: short /a/ backs to [ɑ] when it follows an emphatic consonant /tˤ dˤ sˤ ðˤ (zˤ)/. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis (pharyngealization) spreading: short /a/ backs to [ɑ] when it follows an emphatic consonant /tˤ dˤ sˤ ðˤ (zˤ)/. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_A_BEFORE",
@@ -220,7 +431,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading (leftward): short /a/ backs to [ɑ] before an adjacent emphatic consonant. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading (leftward): short /a/ backs to [ɑ] before an adjacent emphatic consonant. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 47, Rule 2: «The strongly-modifying consonants, when preceded by a short a-vowel, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_AA_AFTER",
@@ -235,7 +446,7 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading: long /aː/ backs to [ɑː] after an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading: long /aː/ backs to [ɑː] after an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
     },
     {
       "id": "AR_EMPH_BACK_AA_BEFORE",
@@ -250,7 +461,25 @@
         "ðˤ",
         "zˤ"
       ],
-      "notes": "Emphasis spreading (leftward): long /aː/ backs to [ɑː] before an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 'Emphasis', pp. 267-286: pharyngealization spreads bidirectionally within the phonological word, backing low vowels."
+      "notes": "Emphasis spreading (leftward): long /aː/ backs to [ɑː] before an adjacent emphatic. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked: pharyngealization spreads bidirectionally within the phonological word, backing low vowels. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 47, Rule 3: «The strongly-modifying consonants, when preceded by a long a-vowel, give it the value ɑ:» Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively»."
+    },
+    {
+      "id": "AR_EMPH_BACK_AL_AFTER",
+      "phonemes": [
+        "al"
+      ],
+      "surface": "ɑl",
+      "preceded_by_phoneme": [
+        "tˤ",
+        "dˤ",
+        "sˤ",
+        "ðˤ",
+        "zˤ"
+      ],
+      "notes": "AR_EMPH_BACK_A_AFTER for the article reading al, which the sun-letter rules keep as one segment. Watson 2002, The Phonology and Morphology of Arabic (OUP), ch. 10 'Emphasis', pages not checked. Gairdner 1925, The Phonetics of Arabic, p. 46: «The rules hold good for both classical and colloquial Arabic in almost all respects». Gairdner 1925, p. 46, Rule 1: «All the modifying consonants, when followed by the a-phoneme, give it the value ɒ.» The rule for an article-like ⟨ال⟩ after an emphatic follows from Gairdner Rule 1, p. 46; no source states it for this sequence. Egyptian evidence: Abdel-Massih, Abdel-Malek and Badawi 1979, A Comprehensive Study of Egyptian Arabic vol. 3, p. 36: «In Egyptian Arabic /a/ has the allophones [...] in the environments of non-emphatic (q.v.) and emphatic consonants respectively».",
+      "source_id": "gairdner1925",
+      "locator": "p. 46, Rule 1",
+      "citation_status": "inferred"
     },
     {
       "id": "AR_GLIDE_YA_BEFORE_GEMINATE",
@@ -272,6 +501,9 @@
       "preceded_by_phoneme": [
         "iː"
       ],
+      "grapheme": [
+        "ي"
+      ],
       "notes": "The second half of the geminated nisba yāʾ. A shadda doubles the yāʾ (Wright I §14), so the ⟨ِي⟩ digraph is followed by the glide's own copy, which word-finally takes the long-vowel reading from the positional table — giving iːiː. The pair is a geminate consonant, not two long vowels: the first half becomes the consonantal /ij/ (AR_GLIDE_YA_BEFORE_GEMINATE) and this copy becomes /j/, so ـِيّ ends /ijj/, never /ijiː/ — مِصْرِيّ /misˤrijj/, عَلِيّ /ʕalijj/ (Ryding 2005 §5.4.1). Conditioned on the PRECEDING slot's underlying /iː/, which is what the rescorer sees: rules read their neighbours before rescoring, not after."
     },
     {
@@ -292,6 +524,52 @@
       "notes": "The ⟨ِي⟩ mater-lectionis digraph reads as long /iː/ only when the yāʾ is QUIESCENT (bears no vowel of its own). A yāʾ after its homorganic short vowel is length solely 'when it closes the syllable'; otherwise it 'retains its consonantal power' and syllabifies as the onset of the next vowel (Wright, A Grammar of the Arabic Language, 3rd ed., I §4; Watson 2002 §2.6.1: onsets are obligatory, so a high vowel before another vowel resolves as V.GV). The grapheme table matches the digraph greedily and so swallows a consonantal glide too. This rule restores it in the context that proves it: a following yāʾ — either the glide's own geminate copy from a shadda (Wright I §14: shadda doubles the semivowels), which is the nisba suffix ـِيّ /-ijj/ and ـِيَّة /-ijja/ (Ryding 2005 §5.4.1), or a consonantal yāʾ onset. Without it حُرِّيَّة reads ħurriːja and مِصْرِيّ reads misˤriːiː."
     },
     {
+      "id": "AR_GLIDE_YA_BEFORE_VOWELLED_YA",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_grapheme": [
+        "ِي"
+      ],
+      "notes": "A ⟨ِي⟩ before a second ⟨ِي⟩: the second yāʾ is the letter of prolongation of the kasra before it, and that kasra is the vowel of the first yāʾ, so the first yāʾ is a consonant (the inference of AR_GLIDE_YA_BEFORE_ITS_VOWEL from Wright I §6, p. 9). The pair reads /ijiː/. AR_GLIDE_YA_GEMINATE_COPY does not act on the second slot, because that rule is for the bare copy that a shadda makes.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "AR_LONG_I_AFTER_VOWELLED_GLIDE",
+      "phonemes": [
+        "j"
+      ],
+      "surface": "ː",
+      "preceded_by_phoneme": [
+        "ji",
+        "wi"
+      ],
+      "grapheme": ["ي"],
+      "notes": "A bare yāʾ after a vowelled glide slot that ends in kasra (/wi/, /ji/) adds the length that makes the kasra a long ī. The grapheme table has composite keys that consume a vowelled glide together with its own vowel (َوِ awi, وُ wu, يِ ji, َوُ awu), so the letter that follows is left as a bare slot whose default reading is the glide. A glide that carries a vowel mark or a shadda is its own grapheme (يَ, وَ, يي, وو), so a bare slot after one is quiescent and is the letter of prolongation: طَوِيل /tˤawiːl/. Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9: \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively ... in which case these letters are called حروف المد, literae productionis, 'letters of prolongation.' The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō\". ",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_LONG_U_AFTER_VOWELLED_GLIDE",
+      "phonemes": [
+        "w"
+      ],
+      "surface": "ː",
+      "preceded_by_phoneme": [
+        "ju",
+        "wu"
+      ],
+      "grapheme": ["و"],
+      "notes": "A bare wāw after a vowelled glide slot that ends in ḍamma (/wu/, /ju/) adds the length that makes the ḍamma a long ū. The grapheme table has composite keys that consume a vowelled glide together with its own vowel (َوِ awi, وُ wu, يِ ji, َوُ awu), so the letter that follows is left as a bare slot whose default reading is the glide. A glide that carries a vowel mark or a shadda is its own grapheme (يَ, وَ, يي, وو), so a bare slot after one is quiescent and is the letter of prolongation: دَاوُود /daːwuːd/. Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9: \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively ... in which case these letters are called حروف المد, literae productionis, 'letters of prolongation.' The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō\". ",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "cited"
+    },
+    {
       "id": "AR_GLIDE_WAW_CONSONANTAL",
       "phonemes": [
         "uː"
@@ -309,7 +587,7 @@
       "notes": "The wāw counterpart of AR_GLIDE_YA_CONSONANTAL: the ⟨ُو⟩ digraph is long /uː/ only when the wāw is quiescent. Before its own geminate copy or a consonantal wāw it keeps its consonantal power — أُبُوَّة /ʔubuwwa/ (Wright I §4, §14)."
     }
   ],
-  "parent": "xpa",
+  "inherits": "xpa",
   "ancestors": [
     {
       "code": "xpa",
@@ -380,23 +658,63 @@
     "والله": "waɫɫɑːh",
     "وَالله": "waɫɫɑːh",
     "وَاللَّه": "waɫɫɑːh",
-    "اللّٰه": "ɑɫɫɑːh"
+    "اللّٰه": "ɑɫɫɑːh",
+    "الذي": "allaðiː",
+    "التي": "allatiː",
+    "الذين": "allaðiːna",
+    "اللذان": "allaðaːni",
+    "اللتان": "allataːni",
+    "اللاتي": "allaːtiː",
+    "اللواتي": "allawaːtiː",
+    "التباس": "iltibaːs",
+    "التبس": "iltabasa",
+    "التجاء": "iltidʒaːʔ",
+    "التحاق": "iltiħaːq",
+    "التحام": "iltiħaːm",
+    "التحق": "iltaħaqa",
+    "التذ": "iltaðða",
+    "التزام": "iltizaːm",
+    "التصاق": "iltisˤaːq",
+    "التصق": "iltasˤaqa",
+    "التف": "iltaffa",
+    "التفات": "iltifaːt",
+    "التفاف": "iltifaːf",
+    "التقاط": "iltiqaːtˤ",
+    "التقام": "iltiqaːm",
+    "التقط": "iltaqatˤa",
+    "التماس": "iltimaːs",
+    "التهاب": "iltihaːb",
+    "التهب": "iltahaba",
+    "التهم": "iltahama",
+    "التواء": "iltiwaːʔ",
+    "التوى": "iltawaː",
+    "التقى": "iltaqaː",
+    "التفت": "iltafata",
+    "التزم": "iltazama",
+    "التحم": "iltaħama",
+    "التجأ": "iltadʒaʔa",
+    "التحف": "iltaħafa",
+    "التقم": "iltaqama",
+    "التاع": "iltaːʕa",
+    "التزامات": "iltizaːmaːt",
+    "التفاتة": "iltifaːta",
+    "التقاء": "iltiqaːʔ"
   },
   "audit": {
     "wikipron": {
       "conclusion": "input_limited",
-      "measured": "Not one of the 14,272 wikipron input words carries a haraka (short-vowel diacritic); Wiktionary files Arabic entries at the unvocalized page title (Wiktionary:About_Arabic / Wiktionary:Arabic_entry_guidelines, 'Entry name') even though headword-line templates show the vocalized form, so the scraped input column is a consonant-plus-long-vowel skeleton. Scoring the spec's own output against the gold with the short vowels removed from both sides gives the folded PER, which is what the spec scores on the material the orthography does supply. scripts/folded_per.py computes it: 0.1656 over 14,268 covered words (--lang ar --dataset wikipron --segments 'a i u'), the value valid_ceiling.wikipron records. scripts/omission_score.py measures the omission score, which is a different quantity. The row measures 0.3139. The omission score, what a spec scores when it emits nothing for the unwritten vowels, is 0.2425 over 14,272 words (scripts/omission_score.py --lang ar --dataset wikipron --segments 'a i u'); the two are different quantities and neither is a lower bound. The wikipron_ar_diacritized row (input re-vocalized with an ONNX diacritizer) scores 0.1721, below both, confirming vocalization -- not spec defects -- is the dominant cost.",
+      "measured": "Not one of the 14,272 wikipron input words carries a haraka (short-vowel diacritic); Wiktionary files Arabic entries at the unvocalized page title (Wiktionary:About_Arabic / Wiktionary:Arabic_entry_guidelines, 'Entry name') even though headword-line templates show the vocalized form, so the scraped input column is a consonant-plus-long-vowel skeleton. Scoring the spec's own output against the gold with the short vowels removed from both sides gives the folded PER, which is what the spec scores on the material the orthography does supply. scripts/folded_per.py computes it: 0.165 over 14,268 covered words (--lang ar --dataset wikipron --segments 'a i u'), the value valid_ceiling.wikipron records. scripts/omission_score.py measures the omission score, which is a different quantity. The row measures 0.3129. The omission score, what a spec scores when it emits nothing for the unwritten vowels, is 0.2425 over 14,272 words (scripts/omission_score.py --lang ar --dataset wikipron --segments 'a i u'); the two are different quantities and neither is a lower bound. The wikipron_ar_diacritized row (input re-vocalized with an ONNX diacritizer) scores 0.1721, below both, confirming vocalization -- not spec defects -- is the dominant cost.",
       "reference": "spec notes; see the 'MEASURED UNDECIDABLE-INPUT CEILING' paragraph in this file's notes"
     },
     "ipadict": {
       "conclusion": "input_limited",
-      "measured": "Exactly 1 of 857,160 ipa-dict headwords (the Buckwalter Arabic Morphological Analyzer's word column, ordinary written Arabic) carries any haraka, while the paired IPA gold is fully vocalized (29.3% of its characters are short vowels, counting a short vowel and a long one as different segments, since the abjad writes the long vowels) -- this is the same undiacritized-input contract ar.json's own notes declare (MSA prose omits short-vowel diacritics outside the Quran and pedagogical text; Ryding 2005). Deleting every short vowel from the gold and rescoring gives PER 0.2808 over 857,160 headwords (scripts/omission_score.py), the omission score for a spec that gets every consonant and long vowel right and simply cannot supply vowels the input never wrote. The row measures 0.3774, roughly 9.7 PER points above it. That is not a lower bound: a spec that guesses the likeliest vowel beats omission whenever the guess lands. This 0.2808 figure is documented here in the spec notes but is NOT registered as a valid_ceiling: the ipadict row (n=857,160) was not rescored to carry it, so there is no committed board measurement to back it.",
+      "measured": "Exactly 1 of 857,160 ipa-dict headwords (the Buckwalter Arabic Morphological Analyzer's word column, ordinary written Arabic) carries any haraka, while the paired IPA gold is fully vocalized (29.3% of its characters are short vowels, counting a short vowel and a long one as different segments, since the abjad writes the long vowels) -- this is the same undiacritized-input contract ar.json's own notes declare (MSA prose omits short-vowel diacritics outside the Quran and pedagogical text; Ryding 2005). Deleting every short vowel from the gold and rescoring gives PER 0.2808 over 857,160 headwords (scripts/omission_score.py), the omission score for a spec that gets every consonant and long vowel right and simply cannot supply vowels the input never wrote. The row measures 0.3783, roughly 9.8 PER points above it. That is not a lower bound: a spec that guesses the likeliest vowel beats omission whenever the guess lands. This 0.2808 figure is documented here in the spec notes but is NOT registered as a valid_ceiling: the ipadict row (n=857,160) was not rescored to carry it, so there is no committed board measurement to back it.",
       "reference": "spec notes; see the 'MEASURED UNDECIDABLE-INPUT CEILING' paragraph in this file's notes"
     }
   },
   "valid_ceiling": {
     "wikipron": {
-      "per": 0.1656,
+      "per": 0.165,
       "folded": "short vowels (harakat)",
       "citation": "Wiktionary files Arabic entries at the unvocalized page title (Wiktionary:About_Arabic), so the wikipron input column carries no harakat. This is the folded PER: the spec's own output scored against the gold with the short vowels removed from both sides, which is what the spec scores on the material the orthography does supply. Reproduce it with scripts/folded_per.py --lang ar --dataset wikipron --segments 'a i u'. It is a different quantity from the omission score, which removes the vowels from the hypothesis only; see this file's notes."
     }

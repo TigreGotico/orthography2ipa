@@ -1,5 +1,13 @@
 # Arabic (Buckwalter transliteration) (`ar-Latn-x-buckwalt`)
 
+<!-- agent-hint
+covers: what the `ar-Latn-x-buckwalt` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ar-Latn-x-buckwalt.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/ar.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Arabic (Buckwalter transliteration) is a Central Semitic variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `ar-Latn-x-buckwalt` spec is at the research tier. It cites 1 source and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -54,27 +62,27 @@ No dataset on the board scores this spec. See the [dataset catalogue](../evaluat
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 63 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 76 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Pharyngeal | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | b |  |  | d dˤ t tˤ |  |  | k | q |  | ʔ |
+| Plosive | b bː |  |  | d dː dˤ dˤː t tː tˤ tˤː |  |  | k kː | q qː |  | ʔ ʔː |
 | Affricate |  |  |  |  | dʒ |  |  |  |  |  |
-| Nasal | m |  |  | n |  |  | ŋ |  |  |  |
-| Trill |  |  |  | r |  |  |  |  |  |  |
-| Fricative |  | f | ð ðˤ θ | s sˤ z | ʃ |  | x ɣ |  | ħ ʕ | h |
-| Lateral fricative |  |  |  | ɮˤ |  |  |  |  |  |  |
-| Approximant |  |  |  |  |  | j |  |  |  |  |
-| Lateral approximant |  |  |  | l ɫ |  |  |  |  |  |  |
+| Nasal | m mː |  |  | n nː |  |  | ŋ ŋː |  |  |  |
+| Trill |  |  |  | r rː |  |  |  |  |  |  |
+| Fricative |  | f fː | ð ðː ðˤ ðˤː θ θː | s sː sˤ sˤː z zː | ʃ ʃː ʒː |  | x xː ɣ ɣː |  | ħ ħː ʕ ʕː | h hː |
+| Lateral fricative |  |  |  | ɮˤ ɮˤː |  |  |  |  |  |  |
+| Approximant |  |  |  |  |  | j jː |  |  |  |  |
+| Lateral approximant |  |  |  | l lː ɫ ɫː |  |  |  |  |  |  |
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
 | Close | i iː | u uː |
 | Near-close | ɪ ɪː | ʊ ʊː |
-| Near-open | æ |  |
+| Near-open | æ æː |  |
 | Open | a aː | ɑ ɑː |
 
-Sequences that the spec writes as one unit: [aj] [al] [an] [at] [aw] [ij] [in] [ja] [jaː] [ji] [un] [uw] [w] [wa] [waː] [wu] [ʔa] [ʔaː] [ʔi] [ː].
+Sequences that the spec writes as one unit: [w] [wː].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -91,30 +99,34 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨<⟩ | [ʔi] | before vowel [ʔ] · default [ʔi] |
 | ⟨>⟩ | [ʔa] | before vowel [ʔ] · default [ʔa] |
 | ⟨A⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [ʔ] [aː] |
-| ⟨a⟩ | [a] |  |
 | ⟨Aa⟩ | [aː] |  |
-| ⟨aA⟩ | [aː] |  |
 | ⟨Al⟩ | [al] [a] |  |
-| ⟨aw⟩ | [aw] |  |
-| ⟨aY⟩ | [aː] |  |
-| ⟨ay⟩ | [aj] |  |
-| ⟨b⟩ | [b] |  |
 | ⟨D⟩ | [dˤ] |  |
-| ⟨d⟩ | [d] |  |
 | ⟨E⟩ | [ʕ] |  |
 | ⟨F⟩ | [an] |  |
+| ⟨H⟩ | [ħ] |  |
+| ⟨K⟩ | [in] |  |
+| ⟨N⟩ | [un] |  |
+| ⟨S⟩ | [sˤ] |  |
+| ⟨T⟩ | [tˤ] |  |
+| ⟨Y⟩ | [aː] |  |
+| ⟨Z⟩ | [ðˤ] |  |
+| ⟨a⟩ | [a] |  |
+| ⟨aA⟩ | [aː] |  |
+| ⟨aY⟩ | [aː] |  |
+| ⟨aw⟩ | [aw] |  |
+| ⟨ay⟩ | [aj] |  |
+| ⟨b⟩ | [b] |  |
+| ⟨d⟩ | [d] |  |
 | ⟨f⟩ | [f] |  |
 | ⟨g⟩ | [ɣ] |  |
-| ⟨H⟩ | [ħ] |  |
 | ⟨h⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
 | ⟨iy⟩ | [iː] |  |
 | ⟨j⟩ | [dʒ] |  |
-| ⟨K⟩ | [in] |  |
 | ⟨k⟩ | [k] |  |
 | ⟨l⟩ | [l] |  |
 | ⟨m⟩ | [m] |  |
-| ⟨N⟩ | [un] |  |
 | ⟨n⟩ | [n] |  |
 | ⟨o⟩ | ∅ |  |
 | ⟨ow⟩ | [w] |  |
@@ -122,9 +134,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨p⟩ | [a] [at] | after vowel ∅ · default [a] [at] |
 | ⟨q⟩ | [q] |  |
 | ⟨r⟩ | [r] |  |
-| ⟨S⟩ | [sˤ] |  |
 | ⟨s⟩ | [s] |  |
-| ⟨T⟩ | [tˤ] |  |
 | ⟨t⟩ | [t] |  |
 | ⟨u⟩ | [u] |  |
 | ⟨uw⟩ | [uː] |  |
@@ -134,12 +144,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨waA⟩ | [waː] |  |
 | ⟨wu⟩ | [wu] |  |
 | ⟨x⟩ | [x] |  |
-| ⟨Y⟩ | [aː] |  |
 | ⟨y⟩ | [j] [iː] | default [j] [iː] · word final [iː] [j] |
 | ⟨ya⟩ | [ja] |  |
 | ⟨yaA⟩ | [jaː] |  |
 | ⟨yi⟩ | [ji] |  |
-| ⟨Z⟩ | [ðˤ] |  |
 | ⟨z⟩ | [z] |  |
 | ⟨|⟩ | [ʔaː] |  |
 | ⟨}⟩ | [ʔ] |  |
@@ -151,10 +159,29 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 21 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 44 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
+| `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
+| `AR_GLIDE_YA_BEFORE_ITS_VOWEL` | /iː/ → [ij], before [aː] | ⟨قِياس⟩ [qijaːs] | - |
+| `AR_GLIDE_YA_BEFORE_ALIF_TANWIN` | /iː/ → [ij], before ⟨اً⟩ | ⟨ثَانِياً⟩ [θaːnijan] | - |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | Wright 1896 |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DHAL` | insert [ð] after /ð/, spelled ⟨ذ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_RA` | insert [r] after /r/, spelled ⟨ر⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAY` | insert [z] after /z/, spelled ⟨ز⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SIN` | insert [s] after /s/, spelled ⟨س⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SHIN` | insert [ʃ] after /ʃ/, spelled ⟨ش⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_SAD` | insert [sˤ] after /sˤ/, spelled ⟨ص⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_DAD` | insert [dˤ] after /dˤ/, spelled ⟨ض⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_TAH` | insert [tˤ] after /tˤ/, spelled ⟨ط⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_ZAH` | insert [ðˤ] after /ðˤ/, spelled ⟨ظ⟩, after ⟨ال⟩, with more context in the spec | - | - |
+| `AR_SUN_GEMINATE_NUN` | insert [n] after /n/, spelled ⟨ن⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_WASL_EPENTHESIS` | /ʔ/ → [ʔi], word-initially, before a consonant | ⟨اسْأَل⟩ [ʔisʔal] | Ryding 2005 |
 | `AR_EMPHASIS_SPREAD_A_AFTER` | /a/ → [ɑ], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_A_BEFORE` | /a/ → [ɑ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
@@ -168,20 +195,25 @@ The spec applies 21 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
-| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
-| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
-| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
-| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002 |
+| `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
-| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
+| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː], spelled ⟨ي⟩ | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | Watson 2002, Ryding 2005 |
+| `AR_GLIDE_YA_BEFORE_VOWELLED_YA` | /iː/ → [ij], before ⟨ِي⟩ | - | - |
+| `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
+| `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
 
-The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
+| `AR_HAMZAT_WASL_WORD` | `[aiueoɑæə]ː?$` | `^([ˈˌ]?)ʔ[aiuɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^(?:ٱ\|ا(?=.*[ً-ْ]))` | right ∅ | - | Wright 1896 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

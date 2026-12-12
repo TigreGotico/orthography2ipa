@@ -44,6 +44,7 @@ from orthography2ipa.types import (
     StressRules,
     fields_missing_inheritance_decision,
 )
+from tests.tok_best import best_ipa
 
 
 # ─── helpers ───────────────────────────────────────────────────────────
@@ -61,7 +62,7 @@ def _tok_best(spec, word):
     """Tokenizer-path best transcription with the spec's rules applied."""
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 # ─── Mechanism: devoicing word-finally ONLY ────────────────────────────
@@ -82,7 +83,7 @@ def test_absent_allophone_rules_byte_identical():
     assert compile_allophone_rescorer(plain.allophone_rules) is None
     tok = PhonetokTokenizer(plain)
     for w in ("dad", "ad", "da", "aada"):
-        assert tok.ipa_best(w) == tok.ipa_best(w, rescorer=None) == \
+        assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None) == \
             _tok_best(plain, w)
 
 
@@ -146,10 +147,9 @@ def test_stress_condition_fires_only_on_unstressed_engine_path():
     # not itself reduce), inject a synthetic 'unstressed /a/ → [ɐ]' rule and
     # confirm only the unstressed 'a' of "casa" (paroxytone: first syllable
     # stressed) is rewritten.
-    eng = G2P("es-ES", apply_allophony=False)
     rule = AllophoneRule(id="RED_A", phonemes=("a",), surface="ɐ",
                          stress="unstressed")
-    eng._rescorers = (AllophoneRescorer((rule,)),)
+    eng = G2P("es-ES", apply_allophony=False, rescorer=AllophoneRescorer((rule,)))
     out = eng.transcribe_word("casa")
     assert "ɐ" in out          # the unstressed final 'a' reduced
     assert out.count("a") >= 1  # the stressed 'a' stayed full
@@ -221,9 +221,9 @@ def test_composition_with_user_rescorer():
     tok = PhonetokTokenizer(spec)
     allo = compile_allophone_rescorer(spec.allophone_rules)
     # User rescorer promotes 'c'→/k/; then allophony rewrites word-final /k/→q.
-    assert tok.ipa_best("ac", rescorer=[PromoteK(), allo]) == "aq"
+    assert best_ipa(tok, "ac", rescorer=[PromoteK(), allo]) == "aq"
     # Order matters: allophony first sees /s/ on top (no /k/), so no rewrite.
-    assert tok.ipa_best("ac", rescorer=[allo, PromoteK()]) == "ak"
+    assert best_ipa(tok, "ac", rescorer=[allo, PromoteK()]) == "ak"
 
 
 # ─── apply_allophony toggle ────────────────────────────────────────────
@@ -231,8 +231,6 @@ def test_composition_with_user_rescorer():
 def test_apply_allophony_toggle():
     on = G2P("ca")                        # default True
     off = G2P("ca", apply_allophony=False)
-    assert on._allophone_rescorer is not None
-    assert off._allophone_rescorer is None
     # 'fred' devoices word-final /d/ → [t] only when allophony is on.
     assert on.transcribe_word("fred").endswith("t")
     assert off.transcribe_word("fred").endswith("d")
@@ -242,7 +240,7 @@ def test_apply_allophony_noop_for_spec_without_rules():
     # A spec that declares no rules is unaffected by the (default-on) toggle.
     # ``fi`` stands in for the rules-free case; es-ES used to and no longer
     # can — it declares ES_TRILL_AFTER_CORONAL / ES_NASAL_LABIAL.
-    assert G2P("fi")._allophone_rescorer is None
+    assert not G2P("fi").spec.allophone_rules
     assert G2P("pt").transcribe("casa") == \
         G2P("pt", apply_allophony=False).transcribe("casa")
 

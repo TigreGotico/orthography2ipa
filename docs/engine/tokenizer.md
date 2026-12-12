@@ -1,8 +1,38 @@
 # Tokenizer
 
-`PhonetokTokenizer`, in `orthography2ipa.phonetok`, splits text into the graphemes of one language spec and expands each grapheme into its IPA candidates. The same class works for every spec in the registry, because all language knowledge comes from the spec. This page covers tokenization, maximal munch, the beam search (`ipa_beam`), allophone expansion and special characters. The [pronunciation lattice](lattice.md) page covers the per-grapheme lattice, its costs, rescoring and the confidence signal.
+<!-- agent-hint
+covers: how `PhonetokTokenizer` splits text into graphemes and expands each one into its IPA candidates
+source: `orthography2ipa/phonetok.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest "tests/test_docs_examples.py::test_example_prints_its_text_block[docs/engine/tokenizer.md]" "tests/test_docs_hint_sources.py::test_hint_sources_exist[docs/engine/tokenizer.md]"`
+see: `docs/engine/lattice.md`, `docs/engine/positional_graphemes.md`
+-->
+
+`PhonetokTokenizer`, in `orthography2ipa.phonetok`, splits text into the graphemes of one language spec and expands each grapheme into its IPA candidates. The same class works for every spec in the registry, because all language knowledge comes from the spec. This page covers tokenization, maximal munch, the n-best readings of a word (`G2P.candidates`), allophone expansion and special characters. The [pronunciation lattice](lattice.md) page covers the per-grapheme lattice, its costs, rescoring and the confidence signal.
 
 ## Core concepts
+
+The diagram shows the steps of `tokenize`. The scan tries the five kinds of token in this order at each position. A punctuation or digit match yields to a grapheme that claims the span, and a character with no trie entry can still become a grapheme through its canonical decomposition.
+
+```mermaid
+flowchart TD
+    A["prepare: NFC, fold_diacritics, script rewrites"] --> B{"next position"}
+    B --> C["_WS_RE: WHITESPACE"]
+    B --> D["_PUNCT_RE: PUNCTUATION"]
+    B --> E["_DIGIT_RE: DIGIT"]
+    B --> F["_GraphemeTrie.longest_match: GRAPHEME"]
+    D -->|a grapheme claims the span| F
+    E -->|a grapheme claims the span| F
+    F -->|no trie entry| I["NFD decomposition: every piece a grapheme"]
+    I -->|decomposes to a grapheme| J["GRAPHEME"]
+    I -->|a piece is unmapped| G["single character: UNKNOWN"]
+    C --> H["list of Token"]
+    D --> H
+    E --> H
+    F --> H
+    J --> H
+    G --> H
+```
 
 ### Maximal munch
 
@@ -10,11 +40,13 @@ At each position the tokenizer takes the longest grapheme key in the spec's tabl
 
 ```python
 import orthography2ipa
+from orthography2ipa import G2P
 from orthography2ipa.phonetok import PhonetokTokenizer
 
 tok = PhonetokTokenizer(orthography2ipa.get("pt-PT"))
+g2p = G2P("pt-PT")
 for word in ("chuva", "lhano"):
-    print(word, [t.grapheme for t in tok.grapheme_tokens(word)], tok.ipa_best(word))
+    print(word, [t.grapheme for t in tok.grapheme_tokens(word)], g2p.candidates(word)[0].ipa)
 ```
 
 ```text
@@ -26,8 +58,9 @@ A spec can name multigraphs in `prevocalic_glide_backoff`. Each one ends in a gl
 
 ```python
 tok = PhonetokTokenizer(orthography2ipa.get("li"))
+g2p = G2P("li")
 for word in ("geweun", "kew"):
-    print(word, [t.grapheme for t in tok.grapheme_tokens(word)], tok.ipa_best(word))
+    print(word, [t.grapheme for t in tok.grapheme_tokens(word)], g2p.candidates(word)[0].ipa)
 ```
 
 ```text
@@ -40,9 +73,9 @@ kew ['k', 'ew'] kæw
 Many graphemes map to several IPA values. The number of whole-word readings is the product of the candidate counts of its graphemes, so it grows fast with word length. English ⟨ice⟩ has three candidates for ⟨i⟩ and two for ⟨c⟩. The final ⟨e⟩ has four: its silent word-final reading from the positional table, and the three values of the flat table. That gives 24 readings:
 
 ```python
-tok = PhonetokTokenizer(orthography2ipa.get("en-GB"))
-print(len(tok.ipa_beam("ice", beam_width=-1)))
-for path in tok.ipa_beam("ice", beam_width=4):
+g2p = G2P("en-GB")
+print(len(g2p.candidates("ice", beam_width=-1)))
+for path in g2p.candidates("ice", beam_width=4):
     print(path)
 ```
 
@@ -56,7 +89,7 @@ IPAPath('ɪs', score=1.0)
 
 A [beam search](https://en.wikipedia.org/wiki/Beam_search) keeps only the `beam_width` cheapest partial readings at each grapheme. Every candidate has a cost, and a reading's score is the sum of the costs of its candidates. Without candidate weights the cost is the rank: the first candidate costs 0, the second 1, and so on. A spec can attach weights to a grapheme, and then the cost is `-log p`. [How cost works](lattice.md#how-cost-works) explains the two cost regimes and gives the weight format.
 
-The rank comes from the context, not only from the flat grapheme table. The beam resolves each grapheme through the spec's [positional overrides](positional_graphemes.md). In ⟨ice⟩ the flat table lists /k/ first for ⟨c⟩, but the override for a ⟨c⟩ before a front vowel ranks /s/ first. The word-final ⟨e⟩ ranks its silent reading first for the same reason.
+The rank comes from the context, not only from the flat grapheme table. `G2P.candidates` resolves each grapheme through the spec's [positional overrides](positional_graphemes.md). In ⟨ice⟩ the flat table lists /k/ first for ⟨c⟩, but the override for a ⟨c⟩ before a front vowel ranks /s/ first. The word-final ⟨e⟩ ranks its silent reading first for the same reason.
 
 ## Classes
 
@@ -83,10 +116,10 @@ A `Token` is a frozen dataclass with these fields.
 | `kind` | `TokenKind` | The kind of token |
 | `grapheme` | `str` | The table key it matched, lower-cased for `GRAPHEME` tokens and in its original case for the others |
 | `ipa` | `tuple[str, ...]` | The flat-table IPA candidates, empty for every kind except `GRAPHEME` |
-| `position` | `int` | Character offset into the normalised input |
+| `position` | `int` | Character offset into the prepared text, the string that `prepare(text)` returns |
 | `length` | `int` | Number of characters the token consumed |
 
-The `grapheme` key is not always the full input span. An abugida consonant followed by a virama matches the bare consonant key and consumes the virama too. Use `length`, or `token.text_span(text)` on the normalised text, to recover the characters that the token consumed.
+The `grapheme` key is not always the full input span. An abugida consonant followed by a virama matches the bare consonant key and consumes the virama too. Use `length`, or `token.text_span(prepared)` on the string that `prepare` returns, to recover the characters that the token consumed.
 
 ```python
 tok = PhonetokTokenizer(orthography2ipa.get("es"))
@@ -103,7 +136,7 @@ Token(GRAPHEME, 'o', [o|ɔ], pos=3)
 
 ### `IPAPath`
 
-`ipa_beam` returns a list of `IPAPath` objects. Each one is a whole reading of the input.
+`G2P.candidates` returns a list of `IPAPath` objects. Each one is a whole reading of the input.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -135,7 +168,9 @@ Each key takes the form that `tokenize` gives the text: lower case, NFC, and wit
 
 ### `tokenize(text)`
 
-`tokenize` returns every token, including whitespace and punctuation, so the structure of the text survives. Before the scan, it normalises the text to NFC and removes the diacritics the spec lists in `fold_diacritics`. For an Arabic-script spec, it also decomposes presentation forms and, if the spec models shadda, expands gemination.
+`tokenize` returns every token, including whitespace and punctuation, so the structure of the text survives. Before the scan, it normalises the text to NFC and removes the diacritics the spec lists in `fold_diacritics`.
+
+For an Arabic-script spec, it also decomposes presentation forms. A spec that declares the shadda ⟨ّ⟩ gets the same step, whatever its `script` label says. For such a spec, the tokenizer also expands gemination. `acq` and `ssh` are examples: their label is `Zyyy`, and they read Arabic letters. Persian declares no shadda, so its text keeps the shadda mark. For a Gurmukhi spec, it rewrites each addak and the consonant letter after it to the letter, a virama and the letter again, which reads as two consonant slots. [`prepare(text)`](#preparetext) returns the string after these steps.
 
 The scan then goes left to right. At each position it tries whitespace, punctuation, digits, the longest grapheme, and finally a single unknown character, in that order. A grapheme wins over punctuation when the spec claims the punctuation characters, as Tetum does with the apostrophe.
 
@@ -161,38 +196,30 @@ PUNCTUATION   '.'       ()
 
 The `ipa` on a token is the flat-table list. It does not apply positional overrides. Two helpers wrap `tokenize`: `graphemes(text)` returns the `grapheme` string of every token, and `grapheme_tokens(text)` returns the `GRAPHEME` tokens only.
 
-### `ipa_beam(text, ...)`
+### `prepare(text)`
+
+`prepare` returns the string that `tokenize` scans: the text after the normalisation and the script rewrites above. The `position` and `length` of each token index into this string, not into the raw input. The two strings differ when a step changes the text. A Gurmukhi addak is one example: ⟨ਪੱਗ⟩ has three characters, and its prepared form has four. A prepared string does not change when you prepare it again.
 
 ```python
-def ipa_beam(
-    self,
-    text: str,
-    *,
-    beam_width: int = 8,
-    expand_allophones: bool = False,
-    word_separator: str = " ",
-    include_special: bool = False,
-    length_norm: bool = False,
-    diversity: float = 0.0,
-    rescorer=None,
-) -> List[IPAPath]: ...
+tok_pa = PhonetokTokenizer(orthography2ipa.get("pa"))
+prepared = tok_pa.prepare("ਪੱਗ")
+print(len(prepared), [t.text_span(prepared) for t in tok_pa.tokenize(prepared)])
 ```
 
-| Parameter | Default | Effect |
-| --- | --- | --- |
-| `beam_width` | `8` | Maximum number of partial readings kept at each grapheme. `-1` keeps all of them |
-| `expand_allophones` | `False` | Branch each phoneme into its variants from `spec.allophones` (see [Allophone expansion](#allophone-expansion)) |
-| `word_separator` | `" "` | The string written for a whitespace token when `include_special` is true |
-| `include_special` | `False` | Write whitespace, punctuation, digits and unknown characters into the reading as literal strings |
-| `length_norm` | `False` | Report each score as the mean cost per segment |
-| `diversity` | `0.0` | Demote readings that are near copies of a better one |
-| `rescorer` | `None` | One `LatticeRescorer` or a list of them, applied before the beam picks a path (see [Rescoring the lattice](lattice.md#rescoring-the-lattice)) |
+```text
+4 ['ਪ', 'ਗ੍', 'ਗ']
+```
 
-`ipa_beam` returns the readings sorted by score, best first:
+### `G2P.candidates(word, ...)`
 
 ```python
-tok_es = PhonetokTokenizer(orthography2ipa.get("es"))
-for p in tok_es.ipa_beam("ciudad", beam_width=6):
+def candidates(self, word: str, *, beam_width: int = 8) -> List[IPAPath]: ...
+```
+
+`beam_width` is the number of partial readings kept at each grapheme. `-1` keeps all of them. The method returns the readings sorted by score, best first, and equal scores sort by their joined segments:
+
+```python
+for p in G2P("es").candidates("ciudad", beam_width=6):
     print(f"score={p.score:.1f}  /{p.ipa}/")
 ```
 
@@ -205,25 +232,9 @@ score=2.0  /kjuðad/
 score=2.0  /θjudad/
 ```
 
-`length_norm=True` divides each score by the number of segments. The beam still prunes on the raw cost. All readings of one word share a segment count, so the order stays the same and only the scale changes. The normalised score lets you compare inputs of different lengths.
+The readings come from the grapheme table alone. They carry no stress marks, and no allophone rule, cross-word rule or word exception changes them. For the single best reading of a word with all of these stages, call `G2P.transcribe_word`. To rescore the candidates of one grapheme, use a `LatticeRescorer` on `ipa_lattice` (see [Rescoring the lattice](lattice.md#rescoring-the-lattice)).
 
-`diversity=λ`, with λ above zero, re-ranks the returned readings by Maximal Marginal Relevance (Carbonell & Goldstein 1998, *The use of MMR, diversity-based reranking for reordering documents and producing summaries*, SIGIR). The best reading stays first. Each next pick minimises its score plus λ times its largest segment overlap with a reading already picked. On a long word, the raw beam fills with readings that differ from the best one in a single grapheme. This pass pushes them down. The score values themselves do not change.
-
-```python
-tok = PhonetokTokenizer(orthography2ipa.get("en-GB"))
-for kwargs in ({}, {"diversity": 5.0}):
-    paths = tok.ipa_beam("weather", beam_width=8, **kwargs)
-    print([(p.ipa, round(p.score, 2)) for p in paths[:4]])
-```
-
-```text
-[('wiːðəɹ', 0.22), ('wiːθəɹ', 1.22), ('wɛðəɹ', 1.22), ('wiːðɜːɹ', 1.61)]
-[('wiːðəɹ', 0.22), ('wɛθəɹ', 2.22), ('wiːθəɹ', 1.22), ('wɛðəɹ', 1.22)]
-```
-
-### `ipa_best(text, ...)`
-
-`ipa_best` returns the IPA string of the best reading. It is equal to `ipa_beam(text, beam_width=1)[0].ipa`, and it takes the same `expand_allophones`, `word_separator`, `include_special` and `rescorer` arguments.
+`PhonetokTokenizer` does not read the `composition` table, the position `stem_initial` or the rule conditions `stem_initial` and `stem_final`. They apply in `G2P` (the IR route) only.
 
 ### `ipa_lattice(text, ...)`
 
@@ -231,17 +242,16 @@ for kwargs in ({}, {"diversity": 5.0}):
 
 ## Allophone expansion
 
-With `expand_allophones=True`, the beam branches each phoneme into the variants that `spec.allophones` lists for it. The first variant keeps the phoneme's cost. Each later variant adds 0.5 per place down the list.
+With `expand_allophones=True`, `ipa_lattice` adds to the candidates of each slot the variants that `spec.allophones` lists for each phoneme. The first variant keeps the phoneme's cost. Each later variant adds 0.5 per place down the list.
 
 ```python
 tok = PhonetokTokenizer(orthography2ipa.get("es"))
-for p in tok.ipa_beam("habla", beam_width=10, expand_allophones=True):
-    print(p.score, p.ipa)
+slots = tok.ipa_lattice("habla", expand_allophones=True)
+print([(c.ipa, c.cost) for c in slots[2].candidates])
 ```
 
 ```text
-0.0 abla
-0.5 aβla
+[('b', 0.0), ('β', 0.5)]
 ```
 
 This expansion ignores context. It lists the surface variants, for example to generate pronunciation variants or to count allophones, and it does not choose between them. The context-conditioned choice of an allophone is the job of the spec's `allophone_rules`, which the full engine runs. See [allophony.md](allophony.md).
@@ -309,13 +319,13 @@ Neighbours are word-local. They never cross a whitespace, punctuation, digit or 
 
 ### Span
 
-`span` gives the `(start, end)` character offsets of the grapheme. The offsets index the NFC-normalised input that `tokenize()` reads, and `grapheme` is lower-cased. The exact contract is:
+`span` gives the `(start, end)` character offsets of the grapheme. The offsets index the string that `PhonetokTokenizer.prepare(text)` returns, and `grapheme` is lower-cased. The slice can also hold a virama that the grapheme consumed (hi ⟨भक्त⟩ gives the slice `क्` for the grapheme `क`). The contract is:
 
-```python
-unicodedata.normalize("NFC", text)[start:end].lower() == grapheme
+```text
+tokenizer.prepare(text)[start:end].lower().startswith(grapheme)
 ```
 
-A raw `text[start:end]` against the caller's string matches only when that string is already lower-case NFC. It fails for upper-case input and for NFD input.
+A raw `text[start:end]` against the caller's string matches only when `prepare` leaves that string unchanged. It fails for upper-case input, for NFD input, and for text that `prepare` rewrites, such as a Gurmukhi addak (⟨ਪੱਗ⟩ gives the span `(3, 4)` for the last ⟨ਗ⟩, past the end of the 3-character input).
 
 ### Class predicates
 
@@ -349,15 +359,15 @@ print(c_readings("cecina"), c_readings("cocí"), c_readings("acción"))
 
 `is_front` already covers ⟨e i y⟩ and their accented forms, so the rule cannot drift from the rest of the library's vowel classification.
 
-### The beam uses the context model
+### The lattice uses the context model
 
-`ipa_beam`, `ipa_best` and `ipa_lattice` build a `TokenSequence` internally. They resolve each grapheme against the spec's [positional overrides](positional_graphemes.md) through the shared resolver in `orthography2ipa.positional`, the same resolver the full `G2P` engine uses. The standalone beam is therefore context-aware, and it is not a flat product of the grapheme table.
+`ipa_lattice` builds a `TokenSequence` internally. They resolve each grapheme against the spec's [positional overrides](positional_graphemes.md) through the shared resolver in `orthography2ipa.positional`, the same resolver the full `G2P` engine uses. The standalone lattice is therefore context-aware, and it is not a flat product of the grapheme table.
 
-Some stages exist only in the engine. The engine adds syllable and stress context, so the stress-conditioned positions fire there and not in the standalone beam. It also runs the spec's `allophone_rules`, its `word_exceptions` and `grammatical_endings`, cross-word sandhi and stress marking.
+Some stages exist only in the engine. The engine adds syllable and stress context, so the stress-conditioned positions fire there and not in the standalone lattice. It also runs the spec's `allophone_rules`, its `word_exceptions` and `grammatical_endings`, cross-word sandhi and stress marking.
 
 ## Performance
 
-The trie is built once, at construction, and every later call reuses it. The cost of `tokenize()` is O(n·k), where n is the text length and k is the longest grapheme key. The cost of `ipa_beam()` is O(n · beam_width · candidates per grapheme), which suits words and short phrases. The context view of `tokenize_with_context()` adds one O(n) pass. Its neighbour lookups `prev`, `next` and `at` are O(1). For a long document, tokenize one sentence at a time.
+The trie is built once, at construction, and every later call reuses it. The cost of `tokenize()` is O(n·k), where n is the text length and k is the longest grapheme key. The cost of `ipa_lattice()` is O(n · candidates per grapheme), which suits words and short phrases. The context view of `tokenize_with_context()` adds one O(n) pass. Its neighbour lookups `prev`, `next` and `at` are O(1). For a long document, tokenize one sentence at a time.
 
 ---
-[← Architecture](architecture.md) · [Home](../index.md) · [The pronunciation lattice →](lattice.md)
+[← Host-side plugins](plugins.md) · [Home](../index.md) · [The pronunciation lattice →](lattice.md)

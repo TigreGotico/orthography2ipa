@@ -160,6 +160,9 @@
     "न": [
       "n"
     ],
+    "ऩ": [
+      "n"
+    ],
     "प": [
       "p"
     ],
@@ -182,6 +185,9 @@
     "र": [
       "ɾ"
     ],
+    "ऱ": [
+      "ɾ"
+    ],
     "ल": [
       "l"
     ],
@@ -189,6 +195,9 @@
       "ʋ"
     ],
     "ळ": [
+      "ɭ"
+    ],
+    "ऴ": [
       "ɭ"
     ],
     "ड़": [
@@ -212,6 +221,9 @@
     "न्ह": [
       "nʱ"
     ],
+    "ऩ्ह": [
+      "nʱ"
+    ],
     "ण्ह": [
       "ɳʱ"
     ],
@@ -221,10 +233,16 @@
     "ळ्ह": [
       "ɭʱ"
     ],
+    "ऴ्ह": [
+      "ɭʱ"
+    ],
     "व्ह": [
       "ʋʱ"
     ],
     "र्ह": [
+      "ɾʱ"
+    ],
+    "ऱ्ह": [
       "ɾʱ"
     ]
   },
@@ -398,7 +416,7 @@
       "ɾʱ"
     ]
   },
-  "parent": "sa",
+  "inherits": "sa",
   "ancestors": [
     {
       "code": "sa",
@@ -419,10 +437,13 @@
       "notes": "Dravidian substrate from pre-IA population of Goa"
     }
   ],
-  "notes": "Konkani, 22nd scheduled language of India (1992). Spoken in Goa (official), Karnataka, and Kerala. Multiple scripts: Devanagari (official Goa), Kannada, Roman; this spec reads the Devanagari orthography. Strong Dravidian substrate features: retroflex ⟨ळ⟩ = [ɭ]. Close to Marathi but considered a separate language by speakers.\n\nThe inherent vowel of a consonant letter is deleted word-finally and in the VC_CV environment, as in the other modern Indo-Aryan languages and unlike Sanskrit, the parent spec; the rules are in allophone_rules.\n\nThe mid vowels are /e ɛ o ɔ/ and Devanagari marks no length on ⟨े⟩/⟨ो⟩, so those matras read short, with the open-mid quality as a second candidate. The affricate series /ts dz/ and /tʃ dʒ/ are both written ⟨च⟩/⟨ज⟩ and are not recoverable from the spelling, so both are in the lattice. The rhotic is an alveolar tap and ⟨ह⟩ is a glottal fricative; a sonorant in conjunct with ⟨ह⟩ is one murmured segment (म्हस [mʱəs]).\n\n⟨ऋ⟩/⟨ृ⟩ (vocalic r) were missing from the grapheme table, which silently dropped the segment rather than reading it as the tap-plus-vowel reflex Indo-Aryan languages give the old Sanskrit syllabic r̩ (Masica 1991, ch. 4). The kaikki gold has two occurrences, both after ⟨क⟩: कृपेन [kɾupɛːn] and संस्कृताय [sə̃skɾitɑːj], one with /u/ and one with /i/; /ɾɪ/ is kept as the first candidate and /ɾu/ as the second. ⟨ऑ⟩/⟨ॉ⟩ (candra o) and ⟨ॅ⟩ (candra e) were likewise missing; they mark English-loan vowels Devanagari has no native letter for. The kaikki gold has one occurrence of each — ऑगस्ट [æɡəsʈ], मॅरी [mæɾiː] — both /æ/, so /æ/ is the first candidate for all three graphemes; /ɔ/ and /ɛ/ are kept as second candidates, the values the broader candra-vowel convention documents and Marathi's spec (an adstrate ancestor here) carries.",
+  "notes": "Konkani, 22nd scheduled language of India (1992). Spoken in Goa (official), Karnataka, and Kerala. Multiple scripts: Devanagari (official Goa), Kannada, Roman; this spec reads the Devanagari orthography. Strong Dravidian substrate features: retroflex ⟨ळ⟩ = [ɭ]. Close to Marathi but considered a separate language by speakers.\n\nThe inherent vowel of a consonant letter is deleted word-finally and in the VC_CV environment, as in the other modern Indo-Aryan languages and unlike Sanskrit, the parent spec; the rules are in allophone_rules.\n\nThe mid vowels are /e ɛ o ɔ/ and Devanagari marks no length on ⟨े⟩/⟨ो⟩, so those matras read short, with the open-mid quality as a second candidate. The affricate series /ts dz/ and /tʃ dʒ/ are both written ⟨च⟩/⟨ज⟩ and are not recoverable from the spelling, so both are in the lattice. The rhotic is an alveolar tap and ⟨ह⟩ is a glottal fricative; a sonorant in conjunct with ⟨ह⟩ is one murmured segment (म्हस [mʱəs]).\n\n⟨ऋ⟩/⟨ृ⟩ (vocalic r) were missing from the grapheme table, which silently dropped the segment rather than reading it as the tap-plus-vowel reflex Indo-Aryan languages give the old Sanskrit syllabic r̩ (Masica 1991, ch. 4). The kaikki gold has two occurrences, both after ⟨क⟩: कृपेन [kɾupɛːn] and संस्कृताय [sə̃skɾitɑːj], one with /u/ and one with /i/; /ɾɪ/ is kept as the first candidate and /ɾu/ as the second. ⟨ऑ⟩/⟨ॉ⟩ (candra o) and ⟨ॅ⟩ (candra e) were likewise missing; they mark English-loan vowels Devanagari has no native letter for. The kaikki gold has one occurrence of each — ऑगस्ट [æɡəsʈ], मॅरी [mæɾiː] — both /æ/, so /æ/ is the first candidate for all three graphemes; /ɔ/ and /ɛ/ are kept as second candidates, the values the broader candra-vowel convention documents and Marathi's spec (an adstrate ancestor here) carries. This spec reads ⟨ऩ⟩, ⟨ऱ⟩ and ⟨ऴ⟩ as their base letters ⟨न⟩ [n], ⟨र⟩ [ɾ] and ⟨ळ⟩ [ɭ], because the inventory has no separate phoneme for them.",
   "quality": "research",
   "script_type": "abugida",
   "inherent_vowel": "ə",
+  "consonant_marks": [
+    "़"
+  ],
   "iso639_3": "kok",
   "sources": [
     {
@@ -487,6 +508,36 @@
       "pages": null,
       "notes": "Source for the CKK vowel table, the alveolar flap /ɾ/, and the glottal fricative /h/.",
       "wikipedia_url": null
+    },
+    {
+      "id": "unicode16_ch12",
+      "author": "The Unicode Consortium",
+      "year": 2024,
+      "title": "The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)",
+      "publisher": "The Unicode Consortium",
+      "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/",
+      "pages": null,
+      "notes": "Rule R5: \"In conformance with the ISCII standard, the half-consonant form RRA h is represented as eyelash-RA. This form of RA is commonly used in writing Marathi and Newari.\" The paragraph before Table 12-8: \"Marathi also makes use of the “eyelash” form of the letter RA, as discussed in rule R5.\""
+    },
+    {
+      "id": "unicode16_nameslist",
+      "author": "The Unicode Consortium",
+      "year": 2024,
+      "title": "Unicode 16.0.0 NamesList.txt",
+      "publisher": "The Unicode Consortium",
+      "url": "https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt",
+      "pages": null,
+      "notes": "U+0929 DEVANAGARI LETTER NNNA: \"for transcribing Dravidian alveolar n\"; U+0931 DEVANAGARI LETTER RRA: \"for transcribing Dravidian alveolar r\", \"half form is represented as \\\"Eyelash RA\\\"\"; U+0934 DEVANAGARI LETTER LLLA: \"for transcribing Dravidian l\". Each letter is canonically equivalent to its base letter plus U+093C (0928, 0930, 0933), and is not a composition exclusion."
+    },
+    {
+      "id": "katre1942",
+      "author": "Katre, S. M.",
+      "year": 1942,
+      "title": "The Formation of Konkani",
+      "publisher": "Karnatak Publishing House, Bombay (Annals of the Bhandarkar Oriental Research Institute)",
+      "url": "https://archive.org/details/in.ernet.dli.2015.143353",
+      "pages": "8, 10, 12-13, 52, 57",
+      "notes": "A historical study of Konkani from Middle Indo-Aryan. Read from page images: §15 (p. 8), §17 (p. 10), §§22-23 (pp. 12-13), §§81-82 (p. 52), §93 (p. 57). The scan's text layer is poor."
     }
   ],
   "wikipedia": [
@@ -496,8 +547,6 @@
     "start_year": 1700,
     "end_year": null
   },
-  "glottolog_code": "goan1235",
-  "wikidata_qid": "Q34239",
   "location": {
     "latitude": 15.2732,
     "longitude": 74.2098,
@@ -520,7 +569,10 @@
         "ग",
         "घ"
       ],
-      "notes": "Anusvara before a stop is a homorganic nasal CONSONANT, not nasalization of the preceding vowel: रंग [ɾəŋɡ], हिंदी [hindiː], लांब [laːmb], वैकुंठ [ʋəikuɳʈʰ], पांच [paːntʃ]. The anusvara sign writes the nasal of a nasal+stop cluster, and the nasal assimilates to the following stop's place; it is only before a non-stop (fricative, glide, word edge) that it surfaces as nasalization on the vowel -- गांव [ɡãːʋ], हांसप [hãːsəp] (Masica 1991, on the anusvara and homorganic nasals in modern Indo-Aryan Devanagari orthography)."
+      "notes": "Anusvara before a stop is a homorganic nasal CONSONANT, not nasalization of the preceding vowel: रंग [ɾəŋɡ], हिंदी [hindiː], लांब [laːmb], वैकुंठ [ʋəikuɳʈʰ], पांच [paːntʃ]. The anusvara sign writes the nasal of a nasal+stop cluster, and the nasal assimilates to the following stop's place; it is only before a non-stop (fricative, glide, word edge) that it surfaces as nasalization on the vowel -- गांव [ɡãːʋ], हांसप [hãːsəp] (Masica 1991, on the anusvara and homorganic nasals in modern Indo-Aryan Devanagari orthography). Katre 1942, §93, p. 57: the velar nasal and the palatal nasal «exist only in combination with their class consonants, though in actual orthography only the anusvāra is shown». Ashok & Dutta 2021, Table 5, p. 8, write «aŋ.gəɳ.ə» and «kãŋ.kəɳ.ə» with the velar nasal before g and k; the second form also nasalises the vowel before the nasal, which the spec rule excludes. Neither source states the rule for the sign before the four velar letters. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §93, p. 57; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_ANUSVARA_PALATAL",
@@ -537,7 +589,10 @@
         "ज",
         "झ"
       ],
-      "notes": "Anusvara before a palatal surfaces as a coronal nasal [n] in this variety rather than assimilating to [ɲ]: gold data shows 7/11 tokens as [n] against 2 as [ɲ]. See KOK_ANUSVARA_VELAR for the general anusvara-as-homorganic-nasal-consonant analysis."
+      "notes": "Anusvara before a palatal surfaces as a coronal nasal [n] in this variety rather than assimilating to [ɲ]: gold data shows 7/11 tokens as [n] against 2 as [ɲ]. See KOK_ANUSVARA_VELAR for the general anusvara-as-homorganic-nasal-consonant analysis. Katre 1942, §93, p. 57: the velar and the palatal nasal «exist only in combination with their class consonants», which gives a palatal [ɲ] and not the spec output [n]. §82, p. 52: «Konkani does not show real palatals» (the affricates are palato-alveolar and dento-alveolar), which makes a coronal [n] plausible before them, but the page does not state it. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The sources do not state the spec output.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §93, p. 57; §82, p. 52",
+      "citation_status": "unsourced"
     },
     {
       "id": "KOK_ANUSVARA_RETROFLEX",
@@ -554,7 +609,7 @@
         "ड",
         "ढ"
       ],
-      "notes": "Anusvara -> homorganic retroflex nasal; see KOK_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic retroflex nasal; see KOK_ANUSVARA_VELAR. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §93, p. 57: «Only three nasals have independent existence», and the cerebral nasal is one of them; no page states that the anusvara takes the retroflex place before a retroflex stop, and no example in Ashok & Dutta 2021 or Fadte 2023 shows a retroflex nasal before a retroflex stop."
     },
     {
       "id": "KOK_ANUSVARA_DENTAL",
@@ -571,7 +626,10 @@
         "द",
         "ध"
       ],
-      "notes": "Anusvara -> homorganic dental nasal; see KOK_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic dental nasal; see KOK_ANUSVARA_VELAR. Ashok & Dutta 2021, Table 5, p. 8: the Central Kerala Konkani form «man.d̪u:.ɾi» (mat) has a dental nasal before a dental stop. The page transcribes the word and does not state a rule for the anusvara sign.",
+      "source_id": "ashok_dutta2021",
+      "locator": "Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_ANUSVARA_LABIAL",
@@ -588,7 +646,10 @@
         "ब",
         "भ"
       ],
-      "notes": "Anusvara -> homorganic labial nasal; see KOK_ANUSVARA_VELAR."
+      "notes": "Anusvara -> homorganic labial nasal; see KOK_ANUSVARA_VELAR. Ashok & Dutta 2021, Table 5, p. 8: the Central Kerala Konkani form «am.bɔ» (mango) has a labial nasal before a labial stop. The page transcribes the word and does not state a rule for the anusvara sign.",
+      "source_id": "ashok_dutta2021",
+      "locator": "Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_b",
@@ -608,7 +669,10 @@
       "surface": "bʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_dz",
@@ -618,7 +682,10 @@
       "surface": "dz",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_dzʱ",
@@ -628,7 +695,10 @@
       "surface": "dzʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_dʒ",
@@ -638,7 +708,10 @@
       "surface": "dʒ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_dʒʱ",
@@ -648,7 +721,10 @@
       "surface": "dʒʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_d̪",
@@ -658,7 +734,10 @@
       "surface": "d̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_d̪ʱ",
@@ -668,7 +747,10 @@
       "surface": "d̪ʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_h",
@@ -678,7 +760,10 @@
       "surface": "h",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_j",
@@ -688,7 +773,10 @@
       "surface": "j",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_k",
@@ -698,7 +786,10 @@
       "surface": "k",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_kʰ",
@@ -708,7 +799,10 @@
       "surface": "kʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_l",
@@ -718,7 +812,10 @@
       "surface": "l",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_m",
@@ -728,7 +825,10 @@
       "surface": "m",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_n",
@@ -738,7 +838,10 @@
       "surface": "n",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_p",
@@ -748,7 +851,10 @@
       "surface": "p",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_pʰ",
@@ -758,7 +864,10 @@
       "surface": "pʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_s",
@@ -768,7 +877,10 @@
       "surface": "s",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ts",
@@ -778,7 +890,10 @@
       "surface": "ts",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_tsʰ",
@@ -788,7 +903,10 @@
       "surface": "tsʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_tʃ",
@@ -798,7 +916,10 @@
       "surface": "tʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_tʃʰ",
@@ -808,7 +929,10 @@
       "surface": "tʃʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_t̪",
@@ -818,7 +942,10 @@
       "surface": "t̪",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_t̪ʰ",
@@ -828,7 +955,10 @@
       "surface": "t̪ʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ŋ",
@@ -838,7 +968,10 @@
       "surface": "ŋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɖ",
@@ -848,7 +981,10 @@
       "surface": "ɖ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɖʱ",
@@ -858,7 +994,10 @@
       "surface": "ɖʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɡ",
@@ -868,7 +1007,10 @@
       "surface": "ɡ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɡʱ",
@@ -878,7 +1020,10 @@
       "surface": "ɡʱ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɭ",
@@ -888,7 +1033,10 @@
       "surface": "ɭ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɲ",
@@ -898,7 +1046,10 @@
       "surface": "ɲ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɳ",
@@ -908,7 +1059,10 @@
       "surface": "ɳ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɽ",
@@ -918,7 +1072,10 @@
       "surface": "ɽ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ɾ",
@@ -928,7 +1085,10 @@
       "surface": "ɾ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ʂ",
@@ -938,7 +1098,10 @@
       "surface": "ʂ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ʃ",
@@ -948,7 +1111,10 @@
       "surface": "ʃ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ʈ",
@@ -958,7 +1124,10 @@
       "surface": "ʈ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ʈʰ",
@@ -968,7 +1137,10 @@
       "surface": "ʈʰ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_FINAL_ʋ",
@@ -978,7 +1150,10 @@
       "surface": "ʋ",
       "word_initial": false,
       "word_final": true,
-      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b."
+      "notes": "Word-final schwa deletion; see KOK_SCHWA_FINAL_b. Katre 1942, §15, p. 8: «The northern group of Konkani dialects following in the footsteps of other NI-A. languages, drop the final vowel.» §17, p. 10: «But s. and gs. and to some extent x. and the southern-most dialect of Konkani spoken in Cochin have preserved this vowel.» The deletion matches the northern dialect group only; the other dialects keep the final vowel. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule. The examples of §16 do not name this segment. Ashok & Dutta 2021, Table 5, p. 8, give the Central Kerala Konkani form «əɭ.ʃi:.gə» with a final schwa, so the sources split by dialect.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §15, p. 8; §17, p. 10; Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_KEEP_b",
@@ -1076,7 +1251,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_dz",
@@ -1125,7 +1300,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_dzʱ",
@@ -1174,7 +1349,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_dʒ",
@@ -1223,7 +1398,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_dʒʱ",
@@ -1272,7 +1447,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_d̪",
@@ -1321,7 +1496,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_d̪ʱ",
@@ -1370,7 +1545,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_h",
@@ -1419,7 +1594,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_j",
@@ -1468,7 +1643,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_k",
@@ -1517,7 +1692,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. Ashok & Dutta 2021, Table 5, p. 8: the Central Kerala Konkani form «kãŋ.kəɳ.ə» (bangle) keeps the schwa after the nasal coda ŋ, which fits the guard in one of its contexts. The page states no rule or guard; the form is an instance in one variety (Central Kerala, Latin-script data), not Goan Devanagari.",
+      "source_id": "ashok_dutta2021",
+      "locator": "Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_KEEP_kʰ",
@@ -1566,7 +1744,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_l",
@@ -1615,7 +1793,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_m",
@@ -1664,7 +1842,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_n",
@@ -1713,7 +1891,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_p",
@@ -1762,7 +1940,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_pʰ",
@@ -1811,7 +1989,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_s",
@@ -1860,7 +2038,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ts",
@@ -1909,7 +2087,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_tsʰ",
@@ -1958,7 +2136,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_tʃ",
@@ -2007,7 +2185,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_tʃʰ",
@@ -2056,7 +2234,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_t̪",
@@ -2105,7 +2283,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_t̪ʰ",
@@ -2154,7 +2332,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ŋ",
@@ -2203,7 +2381,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɖ",
@@ -2252,7 +2430,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɖʱ",
@@ -2301,7 +2479,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɡ",
@@ -2350,7 +2528,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. Ashok & Dutta 2021, Table 5, p. 8: the Central Kerala Konkani form «aŋ.gəɳ.ə» (yard) keeps the schwa after the nasal coda ŋ, which fits the guard in one of its contexts. The page states no rule or guard; the form is an instance in one variety (Central Kerala, Latin-script data), not Goan Devanagari.",
+      "source_id": "ashok_dutta2021",
+      "locator": "Ashok & Dutta 2021, Table 5, p. 8",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_KEEP_ɡʱ",
@@ -2399,7 +2580,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɭ",
@@ -2448,7 +2629,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɲ",
@@ -2497,7 +2678,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɳ",
@@ -2546,7 +2727,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɽ",
@@ -2595,7 +2776,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ɾ",
@@ -2644,7 +2825,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ʂ",
@@ -2693,7 +2874,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ʃ",
@@ -2742,7 +2923,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ʈ",
@@ -2791,7 +2972,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ʈʰ",
@@ -2840,7 +3021,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_KEEP_ʋ",
@@ -2889,7 +3070,7 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b."
+      "notes": "Guard for the VC_CV medial rule; see KOK_SCHWA_KEEP_b. UNSOURCED: no saved source states this rule for this segment. Katre 1942, §81, p. 52, gives only the historical loss of «certain short vowels between consonants», and the syllabification table of Ashok & Dutta 2021 (Table 5, p. 8) has no form of this segment after a consonant coda."
     },
     {
       "id": "KOK_SCHWA_MEDIAL_b",
@@ -2989,7 +3170,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_dz",
@@ -3039,7 +3223,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_dzʱ",
@@ -3089,7 +3276,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_dʒ",
@@ -3139,7 +3329,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_dʒʱ",
@@ -3189,7 +3382,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_d̪",
@@ -3239,7 +3435,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_d̪ʱ",
@@ -3289,7 +3488,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_h",
@@ -3339,7 +3541,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_j",
@@ -3389,7 +3594,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_k",
@@ -3439,7 +3647,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_kʰ",
@@ -3489,7 +3700,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_l",
@@ -3539,7 +3753,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_m",
@@ -3589,7 +3806,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_n",
@@ -3639,7 +3859,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_p",
@@ -3689,7 +3912,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_pʰ",
@@ -3739,7 +3965,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_s",
@@ -3789,7 +4018,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ts",
@@ -3839,7 +4071,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_tsʰ",
@@ -3889,7 +4124,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_tʃ",
@@ -3939,7 +4177,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_tʃʰ",
@@ -3989,7 +4230,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_t̪",
@@ -4039,7 +4283,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_t̪ʰ",
@@ -4089,7 +4336,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ŋ",
@@ -4139,7 +4389,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɖ",
@@ -4189,7 +4442,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɖʱ",
@@ -4239,7 +4495,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɡ",
@@ -4289,7 +4548,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɡʱ",
@@ -4339,7 +4601,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɭ",
@@ -4389,7 +4654,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɲ",
@@ -4439,7 +4707,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɳ",
@@ -4489,7 +4760,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɽ",
@@ -4539,7 +4813,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ɾ",
@@ -4589,7 +4866,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ʂ",
@@ -4639,7 +4919,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ʃ",
@@ -4689,7 +4972,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ʈ",
@@ -4739,7 +5025,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ʈʰ",
@@ -4789,7 +5078,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     },
     {
       "id": "KOK_SCHWA_MEDIAL_ʋ",
@@ -4839,7 +5131,10 @@
         "ʈʰ",
         "ʋ"
       ],
-      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b."
+      "notes": "Medial VC_CV schwa deletion; see KOK_SCHWA_MEDIAL_b. Katre 1942, §81, p. 52: the fourth stage of the consonant development is the loss of final vowels «and certain short vowels between consonants» (the page names neither the vowels nor this segment). §22, pp. 12-13: «the Sk. and Pk. penultimate is slurred over in pronunciation, with the result that in the existing forms it is completely lost», and «the penultimate has been slurred over completely» in nx. and gx., while in s. and gs. the penultimate is lost and the final vowel stays. Neither passage gives the VC_CV environment that the spec rule names. Katre describes the historical development from Middle Indo-Aryan, not a present-day pronunciation rule.",
+      "source_id": "katre1942",
+      "locator": "Katre 1942, §81, p. 52; §22, pp. 12-13",
+      "citation_status": "partial"
     }
   ]
 }
