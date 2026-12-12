@@ -426,6 +426,8 @@ def load_json_spec(code: str) -> LanguageSpec:
                     ar.get("preceded_by_grapheme", ())),
                 followed_by_grapheme=tuple(
                     ar.get("followed_by_grapheme", ())),
+                followed_by_grapheme_2=tuple(
+                    ar.get("followed_by_grapheme_2", ())),
                 followed_by_grapheme_not=tuple(
                     ar.get("followed_by_grapheme_not", ())),
                 word_contains_grapheme=tuple(

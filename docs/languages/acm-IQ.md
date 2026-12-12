@@ -9,7 +9,7 @@ see: `docs/languages/ar-x-mashriqi.md`, `docs/languages/a-z.md`, `docs/specs/qua
 -->
 
 <!-- atlas:summary begin -->
-Iraqi Arabic (Baghdad / gilit) is a Central Semitic language, written in the Arabic script. Its code names Iraq. The `acm-IQ` spec is at the research tier. It cites 5 sources and has 4 scored datasets.
+Iraqi Arabic (Baghdad / gilit) is a Central Semitic language, written in the Arabic script. Its code names Iraq. The `acm-IQ` spec is at the research tier. It cites 6 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Iraqi Arabic, Baghdad Muslim / southern 'gilit' variety (the sedentary koine of Muslim Baghdad, Bedouin-type in origin). The gilit/qeltu split is the defining Mesopotamian isogloss, named after the reflex of the word 'I said': Muslim Baghdad gilit vs Mosul/Jewish/Christian qeltu (Blanc 1964, §2, §3.26).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1963 to 2020. [Sources](#sources) lists them. The spec file writes 37 of the 259 spellings of its letter table and takes the other 222 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1963 to 2025. [Sources](#sources) lists them. The spec file writes 37 of the 259 spellings of its letter table and takes the other 222 from [Proto-Mashriqi Arabic](ar-x-mashriqi.md) `ar-x-mashriqi`.
 
 The [spec file](../../orthography2ipa/data/acm-IQ.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -56,13 +56,14 @@ These specs name `acm-IQ` as their parent. They are sorted by country, and a lec
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-blanc1964"></a>Blanc, H. (1964). *Communal Dialects in Baghdad*. Harvard University Press (Harvard Middle Eastern Monographs X). Cited: 25-28.
-2. <a id="src-jasim2020"></a>Jasim, M. (2020). *Tafxiːm in the vowels of Muslawi Qəltu and Baghdadi Gilit dialects of Arabic (PhD thesis)*. Newcastle University. [theses.ncl.ac.uk](https://theses.ncl.ac.uk/jspui/bitstream/10443/4899/1/Jasim%20M%202020.pdf)
-3. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
-4. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
-5. <a id="src-erwin1963"></a>Erwin, W.M. (1963). *A Short Reference Grammar of Iraqi Arabic*. Georgetown University Press.
+1. <a id="src-alrashed2025"></a>Alrashed, A. (2025). *The Phonemic Status of Affricates in Qassimi Arabic*. International Journal of Linguistics Studies 5(5). Cited: 24. [doi.org](https://doi.org/10.32996/ijls.2025.5.5.3)
+2. <a id="src-blanc1964"></a>Blanc, H. (1964). *Communal Dialects in Baghdad*. Harvard University Press (Harvard Middle Eastern Monographs X). Cited: 25-28.
+3. <a id="src-jasim2020"></a>Jasim, M. (2020). *Tafxiːm in the vowels of Muslawi Qəltu and Baghdadi Gilit dialects of Arabic (PhD thesis)*. Newcastle University. [theses.ncl.ac.uk](https://theses.ncl.ac.uk/jspui/bitstream/10443/4899/1/Jasim%20M%202020.pdf)
+4. <a id="src-watson2002"></a>Watson, J.C.E. (2002). *The Phonology and Morphology of Arabic*. Oxford University Press.
+5. <a id="src-holes2004"></a>Holes, C. (2004). *Modern Arabic: Structures, Functions, and Varieties*. Georgetown University Press.
+6. <a id="src-erwin1963"></a>Erwin, W.M. (1963). *A Short Reference Grammar of Iraqi Arabic*. Georgetown University Press.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -378,7 +379,7 @@ Whole-word exceptions (1): ⟨كِيلُو⟩ [kiːluː].
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 52 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 54 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -426,10 +427,12 @@ The spec applies 52 allophone rules after the letters are read. The change colum
 | `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
 | `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
-| `IQ_GILIT_AFFRIC_K_BEFORE` | /k/ → [tʃ], before [i] [iː] [j] [e] [eː] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_GILIT_AFFRIC_K_AFTER` | /k/ → [tʃ], after [i] [iː] [j] [e] [eː] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
-| `IQ_GILIT_AFFRIC_G_BEFORE` | /ɡ/ → [dʒ], before [i] [iː] [j] [e] [eː] | ⟨qaf⟩ [dʒ] | [Blanc 1964](#src-blanc1964) |
+| `IQ_GILIT_K_STOP_BEFORE_GLIDE` | /k/ → [k], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [kija] | [Alrashed 2025](#src-alrashed2025) |
+| `IQ_GILIT_AFFRIC_K_BEFORE` | /k/ → [tʃ], before [i] [iː] [j] [e] [eː] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_GILIT_AFFRIC_G_AFTER` | /ɡ/ → [dʒ], after [i] [iː] [j] [e] [eː] | ⟨qaf⟩ [dʒ] | [Blanc 1964](#src-blanc1964) |
+| `IQ_GILIT_G_STOP_BEFORE_GLIDE` | /ɡ/ → [ɡ], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [ɡija] | [Alrashed 2025](#src-alrashed2025) |
+| `IQ_GILIT_AFFRIC_G_BEFORE` | /ɡ/ → [dʒ], before [i] [iː] [j] [e] [eː] | ⟨qaf⟩ [dʒ] | [Blanc 1964](#src-blanc1964) |
 | `IQ_EMPH_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_EMPH_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |
 | `IQ_EMPH_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] | - | [Blanc 1964](#src-blanc1964), [Jasim 2020](#src-jasim2020) |

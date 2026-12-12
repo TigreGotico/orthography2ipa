@@ -14,7 +14,7 @@
   },
   "acm-IQ": {
    "cited": 8,
-   "inferred": 0,
+   "inferred": 2,
    "partial": 0,
    "unsourced": 3
   },
@@ -32,7 +32,7 @@
   },
   "acx-OM": {
    "cited": 1,
-   "inferred": 0,
+   "inferred": 1,
    "partial": 0,
    "unsourced": 0
   },
@@ -50,7 +50,7 @@
   },
   "afb": {
    "cited": 5,
-   "inferred": 0,
+   "inferred": 2,
    "partial": 0,
    "unsourced": 1
   },
@@ -58,6 +58,12 @@
    "cited": 1,
    "inferred": 0,
    "partial": 2,
+   "unsourced": 0
+  },
+  "afb-SA-x-dawasir": {
+   "cited": 0,
+   "inferred": 2,
+   "partial": 0,
    "unsourced": 0
   },
   "apc": {
@@ -140,7 +146,7 @@
   },
   "ars-SA": {
    "cited": 8,
-   "inferred": 1,
+   "inferred": 3,
    "partial": 0,
    "unsourced": 1
   },

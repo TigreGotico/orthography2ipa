@@ -9,7 +9,7 @@ see: `docs/languages/ar-x-peninsul.md`, `docs/languages/a-z.md`, `docs/specs/qua
 -->
 
 <!-- atlas:summary begin -->
-Omani Arabic is a Central Semitic language, written in the Arabic script. Its code names Oman. The `acx-OM` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
+Omani Arabic is a Central Semitic language, written in the Arabic script. Its code names Oman. The `acx-OM` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Omani Arabic, a conservative Peninsular variety of the southeastern coast, genetically Peninsular (inherits ar-x-peninsul DIRECTLY, not the Gulf node).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 2 works, from 2016 to 2026. [Sources](#sources) lists them. The spec file writes 34 of the 252 spellings of its letter table and takes the other 218 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 2016 to 2026. [Sources](#sources) lists them. The spec file writes 34 of the 252 spellings of its letter table and takes the other 218 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/acx-OM.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -56,10 +56,11 @@ These specs name `acx-OM` as their parent. They are sorted by country, and a lec
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 2 works. 2 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 3 works. 3 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
-2. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
+1. <a id="src-alrashed2025"></a>Alrashed, A. (2025). *The Phonemic Status of Affricates in Qassimi Arabic*. International Journal of Linguistics Studies 5(5). Cited: 24. [doi.org](https://doi.org/10.32996/ijls.2025.5.5.3)
+2. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
+3. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -365,7 +366,7 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 49 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 50 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -417,6 +418,7 @@ The spec applies 49 allophone rules after the letters are read. The change colum
 | `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `OM_K_STOP_BEFORE_GLIDE` | /k/ → [k], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [kija] | [Alrashed 2025](#src-alrashed2025) |
 | `OM_K_AFFRICATION` | /k/ → [tʃ], before [i] [iː] | - | [Al-Balushi 2016](#src-albalushi2016), Holes 2013 |
 
 The spec applies 1 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.

@@ -492,6 +492,7 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
         if cls is not None:
             slot.append(_neighbor(cls, k, code))
     for name, k, negate in (("preceded_by_grapheme", -1, False), ("followed_by_grapheme", 1, False),
+                            ("followed_by_grapheme_2", 2, False),
                             ("followed_by_grapheme_not", 1, True)):
         wanted = getattr(rule, name)
         if wanted:
