@@ -12,6 +12,8 @@ import warnings
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import linguatag
+
 from orthography2ipa.types import (
     AllophoneRule,
     Ancestor,
@@ -620,6 +622,14 @@ def load_json_spec(code: str) -> LanguageSpec:
         except (KeyError, ValueError):
             classification_parent = None
     family_path = _derive_family_path(classification_parent)
+    node = raw["code"]
+    if (not raw.get("clade") and parent_lang == linguatag.parent(node)
+            and linguatag.language_scope(node) in ("collection", "macrolanguage")):
+        # A family node sits directly under its linguatag parent, so no x-clade
+        # stub above it carries the family name; linguatag does.
+        node_path = linguatag.family_path(node)
+        if node_path[:len(family_path)] == family_path:
+            family_path = node_path
     # An explicit ``family`` names a grouping that is not a clade.
     family = raw.get("family") or " > ".join(family_path)
 
