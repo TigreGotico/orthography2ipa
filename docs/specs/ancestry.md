@@ -24,7 +24,7 @@ A distance metric that adds ancestry to the phonological comparison separates th
 
 The ancestry graph has two kinds of node above the languages: reconstructed proto-languages and classification-only clade nodes.
 
-A proto-language, such as `ine` (Proto-Indo-European) or `la-x-hispania` (Hispanic Vulgar Latin), is a reconstructed language. It has phonology and a grapheme table, and it is a data ancestor: a descendant can inherit graphemes, sandhi rules and allophone rules from it. A proto-language whose reconstruction has no data yet, such as `bnt` (Proto-Bantu), has no grapheme table and is only a node of the graph.
+A proto-language, such as `ine` (Proto-Indo-European) or `la-x-hispania` (Hispanic Vulgar Latin), is a reconstructed language. It has phonology and a grapheme table, and it is a data ancestor: a descendant can inherit graphemes, sandhi rules and allophone rules from it. A group node with no grapheme table, such as `bnt` (the ISO 639-5 group Bantu languages), is only a node of the graph.
 
 A clade node, such as `x-clade-roma1334` (Romance) or `x-clade-west2793` (West Germanic), is classification only. It has `"clade": true`, empty `graphemes` and `allophones`, and the quality tier `stub`. It is never a source of inherited data. It puts the classification hierarchy into the one ancestry graph, so that no spec carries a hand-kept family string.
 

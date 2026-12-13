@@ -414,7 +414,7 @@ Stubs (6): Judeo-Tunisian Arabic `aeb-x-judeo`, Judeo-Moroccan Arabic `aju`, Anc
 | [Proto-West-Semitic](https://tigregotico.github.io/orthography2ipa/#sem-x-west) | `sem-x-west` | research | Afro-Asiatic > Semitic |
 | [Proto-Arabic (Old Arabic)](https://tigregotico.github.io/orthography2ipa/#xpa) | `xpa` | research | Afro-Asiatic > Semitic > Central Semitic |
 
-Stubs (14): Proto-Bantu (family node) `bnt`, Proto-Kartvelian (family node) `ccs`, Proto-Chadic (family node) `cdc`, Proto-Cushitic (family node) `cus`, Proto-Dravidian (family node) `dra`, Proto-Japonic (family node) `jpx`, Proto-Koreanic (family node) `pko`, Proto-Malayo-Polynesian (family node) `poz`, Proto-Ethiopian-Semitic (family node) `sem-x-ethiopic`, Proto-Sino-Tibetan (family node) `sit`, Proto-Tai-Kadai (family node) `tai`, Proto-Turkic (family node) `trk`, Proto-Uralic (family node) `urj`, Proto-Mongolic (family node) `xgn`.
+Stubs (14): Bantu languages (family node) `bnt`, Proto-Kartvelian (family node) `ccs`, Proto-Chadic (family node) `cdc`, Proto-Cushitic (family node) `cus`, Proto-Dravidian (family node) `dra`, Proto-Japonic (family node) `jpx`, Proto-Koreanic (family node) `pko`, Proto-Malayo-Polynesian (family node) `poz`, Proto-Ethiopian-Semitic (family node) `sem-x-ethiopic`, Proto-Sino-Tibetan (family node) `sit`, Proto-Tai-Kadai (family node) `tai`, Proto-Turkic (family node) `trk`, Proto-Uralic (family node) `urj`, Proto-Mongolic (family node) `xgn`.
 
 ## Kana
 

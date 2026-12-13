@@ -24,7 +24,7 @@ Kirundi (Rundi) is a Bantu language, written in the Latin script. Glottolog plac
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`rn` in the data explorer](https://tigregotico.github.io/orthography2ipa/#rn) |
 | Spec file | [`rn.json`](../../orthography2ipa/data/rn.json) |
 <!-- atlas:header end -->

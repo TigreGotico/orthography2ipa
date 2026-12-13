@@ -103,7 +103,7 @@ def test_is_family_flags_ended_ancestor_stages_not_living_languages():
     assert langs["es-ES"]["is_family"] is False
     # Pure ancestry stubs ("… (family node)", proto-language nodes) carry tier
     # `stub` and often no timespan — they must still be flagged as groupings.
-    assert langs["bnt"]["is_family"] is True   # Proto-Bantu (family node)
+    assert langs["bnt"]["is_family"] is True   # Bantu languages (family node)
     assert langs["afa"]["is_family"] is True   # Afroasiatic (family node)
     # Clade nodes are groupings by definition.
     assert langs["x-clade-roma1334"]["is_family"] is True

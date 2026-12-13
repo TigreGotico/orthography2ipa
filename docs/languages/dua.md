@@ -24,7 +24,7 @@ Duala is a Bantu language, written in the Latin script. Glottolog places it in C
 | Region | [Africa](by-region.md#africa) > [Cameroon](by-region.md#cameroon) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`dua` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dua) |
 | Spec file | [`dua.json`](../../orthography2ipa/data/dua.json) |
 <!-- atlas:header end -->

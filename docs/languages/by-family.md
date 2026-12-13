@@ -765,7 +765,7 @@ Stubs (1119): Ghotuo `aaa`, Alumu-Tesu `aab`, Abé `aba`, Bankon `abb`, Abanyom 
 | [Yao (Chiyao)](yao.md) (page) | `yao` | research | Latin |
 | [Zulu](zu.md) (page) | `zu` | research | Latin |
 
-Stubs (4): Proto-Bantu (family node) `bnt`, Kimbundu (Mbundu) `kmb`, Southern Ndebele `nr`, Swazi `ss`.
+Stubs (4): Bantu languages (family node) `bnt`, Kimbundu (Mbundu) `kmb`, Southern Ndebele `nr`, Swazi `ss`.
 
 ## Austroasiatic
 
