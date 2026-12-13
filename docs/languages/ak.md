@@ -25,7 +25,7 @@ Akan (Twi-Fante) is an Atlantic-Congo language, written in the Latin script. Glo
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1850, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Child lects | 2, see [Related lects](#related-lects) |
 | Explorer | [`ak` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ak) |
 | Spec file | [`ak.json`](../../orthography2ipa/data/ak.json) |

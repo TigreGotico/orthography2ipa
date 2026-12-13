@@ -35,7 +35,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-afro1255",
+ "inherits": "afa",
  "phonemes": [
   "r̪|r",
   "r̪̰|r̰",

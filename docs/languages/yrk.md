@@ -22,7 +22,7 @@ Nenets is an Uralic language, written in the Cyrillic script. Glottolog places i
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`yrk` in the data explorer](https://tigregotico.github.io/orthography2ipa/#yrk) |
 | Spec file | [`yrk.json`](../../orthography2ipa/data/yrk.json) |
 <!-- atlas:header end -->

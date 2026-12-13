@@ -5,7 +5,7 @@
   "script_type": "abugida",
   "quality": "stub",
   "graphemes": {},
-  "inherits": "x-clade-taik1256",
+  "inherits": "tai",
   "ancestors": [
     {
       "code": "x-clade-taik1256",

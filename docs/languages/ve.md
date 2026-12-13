@@ -24,7 +24,7 @@ Venda is an Atlantic-Congo language, written in the Latin script. Glottolog plac
 | Region | [Africa](by-region.md#africa) > [Botswana](by-region.md#botswana), [South Africa](by-region.md#south-africa), [Zimbabwe](by-region.md#zimbabwe) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ve` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ve) |
 | Spec file | [`ve.json`](../../orthography2ipa/data/ve.json) |
 <!-- atlas:header end -->

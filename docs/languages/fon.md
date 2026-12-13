@@ -24,7 +24,7 @@ Fon is an Atlantic-Congo language, written in the Latin script. Glottolog places
 | Region | [Africa](by-region.md#africa) > [Benin](by-region.md#benin), [Togo](by-region.md#togo) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`fon` in the data explorer](https://tigregotico.github.io/orthography2ipa/#fon) |
 | Spec file | [`fon.json`](../../orthography2ipa/data/fon.json) |
 <!-- atlas:header end -->

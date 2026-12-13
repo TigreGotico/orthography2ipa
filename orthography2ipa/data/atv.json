@@ -35,7 +35,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-turk1311",
+ "inherits": "trk",
  "phonemes": [
   "c",
   "cçː",

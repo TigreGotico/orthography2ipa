@@ -22,7 +22,7 @@ Turoyo is a Central Semitic language, written in the Syriac script. Glottolog pl
 | Region | [Africa](by-region.md#several-macroareas), [Eurasia](by-region.md#several-macroareas) |
 | Script | [Syriac](by-script.md#syriac) (abjad) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Central Semitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cent2236) `x-clade-cent2236` |
+| Ancestor | [Proto-Central-Semitic](https://tigregotico.github.io/orthography2ipa/#sem-x-central) `sem-x-central` |
 | Explorer | [`tru` in the data explorer](https://tigregotico.github.io/orthography2ipa/#tru) |
 | Spec file | [`tru.json`](../../orthography2ipa/data/tru.json) |
 <!-- atlas:header end -->

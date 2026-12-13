@@ -25,7 +25,7 @@ Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1857, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ee` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ee) |
 | Spec file | [`ee.json`](../../orthography2ipa/data/ee.json) |
 <!-- atlas:header end -->

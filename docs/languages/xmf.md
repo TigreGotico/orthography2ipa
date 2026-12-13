@@ -24,7 +24,7 @@ Mingrelian is a Kartvelian language, written in the Georgian (Mkhedruli) script.
 | Region | [Eurasia](by-region.md#eurasia) > [Georgia](by-region.md#georgia) |
 | Script | [Georgian (Mkhedruli)](by-script.md#georgian-mkhedruli) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Kartvelian](https://tigregotico.github.io/orthography2ipa/#x-clade-kart1248) `x-clade-kart1248` |
+| Parent | [Proto-Kartvelian (family node)](https://tigregotico.github.io/orthography2ipa/#ccs) `ccs` |
 | Explorer | [`xmf` in the data explorer](https://tigregotico.github.io/orthography2ipa/#xmf) |
 | Spec file | [`xmf.json`](../../orthography2ipa/data/xmf.json) |
 <!-- atlas:header end -->

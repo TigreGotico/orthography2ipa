@@ -23,7 +23,7 @@ Karakalpak is a Turkic language, written in the Latin script. Glottolog places i
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`kaa` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kaa) |
 | Spec file | [`kaa.json`](../../orthography2ipa/data/kaa.json) |
 <!-- atlas:header end -->

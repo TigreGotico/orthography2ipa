@@ -25,7 +25,7 @@ Nuosu is a Sino-Tibetan language, written in the Yi script. Glottolog places it 
 | Script | [Yi](by-script.md#yi) (syllabary) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1974, living |
-| Parent | [Sino-Tibetan](https://tigregotico.github.io/orthography2ipa/#x-clade-sino1245) `x-clade-sino1245` |
+| Parent | [Proto-Sino-Tibetan (family node)](https://tigregotico.github.io/orthography2ipa/#sit) `sit` |
 | Explorer | [`ii` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ii) |
 | Spec file | [`ii.json`](../../orthography2ipa/data/ii.json) |
 <!-- atlas:header end -->

@@ -25,7 +25,7 @@ Herero is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1880, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`hz` in the data explorer](https://tigregotico.github.io/orthography2ipa/#hz) |
 | Spec file | [`hz.json`](../../orthography2ipa/data/hz.json) |
 <!-- atlas:header end -->

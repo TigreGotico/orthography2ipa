@@ -25,7 +25,7 @@ Northern Ndebele is a Bantu language, written in the Latin script. Glottolog pla
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1830, living |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`nd` in the data explorer](https://tigregotico.github.io/orthography2ipa/#nd) |
 | Spec file | [`nd.json`](../../orthography2ipa/data/nd.json) |
 <!-- atlas:header end -->

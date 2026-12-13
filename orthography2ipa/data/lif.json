@@ -5,7 +5,7 @@
   "script_type": "abugida",
   "quality": "stub",
   "graphemes": {},
-  "inherits": "x-clade-sino1245",
+  "inherits": "sit",
   "ancestors": [
     {
       "code": "x-clade-sino1245",

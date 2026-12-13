@@ -24,7 +24,7 @@ Dzongkha is a Sino-Tibetan language, written in the Tibetan script. Glottolog pl
 | Region | [Eurasia](by-region.md#eurasia) > [Bhutan](by-region.md#bhutan), [China](by-region.md#china), [India](by-region.md#india), [Nepal](by-region.md#nepal) |
 | Script | [Tibetan](by-script.md#tibetan) (abugida) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Sino-Tibetan](https://tigregotico.github.io/orthography2ipa/#x-clade-sino1245) `x-clade-sino1245` |
+| Parent | [Proto-Sino-Tibetan (family node)](https://tigregotico.github.io/orthography2ipa/#sit) `sit` |
 | Explorer | [`dz` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dz) |
 | Spec file | [`dz.json`](../../orthography2ipa/data/dz.json) |
 <!-- atlas:header end -->

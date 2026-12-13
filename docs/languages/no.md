@@ -26,7 +26,7 @@ Norwegian is a North Germanic language, written in the Latin script. Glottolog p
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1500, living |
-| Parent | [North Germanic](https://tigregotico.github.io/orthography2ipa/#x-clade-nort3160) `x-clade-nort3160` |
+| Ancestor | [Proto-North Germanic (Proto-Norse)](https://tigregotico.github.io/orthography2ipa/#gem-x-north) `gem-x-north` |
 | Child lects | 2, see [Related lects](#related-lects) |
 | Explorer | [`no` in the data explorer](https://tigregotico.github.io/orthography2ipa/#no) |
 | Spec file | [`no.json`](../../orthography2ipa/data/no.json) |

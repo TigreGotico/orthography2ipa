@@ -25,7 +25,7 @@ Fula (Fulah / Fulfulde / Pular) is an Atlantic-Congo language, written in the La
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1800, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Child lects | 2, see [Related lects](#related-lects) |
 | Explorer | [`ff` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ff) |
 | Spec file | [`ff.json`](../../orthography2ipa/data/ff.json) |

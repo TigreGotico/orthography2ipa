@@ -24,7 +24,7 @@ Dangme (Adangme) is an Atlantic-Congo language, written in the Latin script. Glo
 | Region | [Africa](by-region.md#africa) > [Ghana](by-region.md#ghana) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ada` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ada) |
 | Spec file | [`ada.json`](../../orthography2ipa/data/ada.json) |
 <!-- atlas:header end -->

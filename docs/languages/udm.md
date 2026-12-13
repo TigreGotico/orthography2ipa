@@ -25,7 +25,7 @@ Udmurt is an Uralic language, written in the Cyrillic script. Glottolog places i
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1775, living |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`udm` in the data explorer](https://tigregotico.github.io/orthography2ipa/#udm) |
 | Spec file | [`udm.json`](../../orthography2ipa/data/udm.json) |
 <!-- atlas:header end -->

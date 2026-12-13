@@ -1,7 +1,7 @@
 {
   "code": "so",
   "name": "Somali",
-  "inherits": "x-clade-cush1243",
+  "inherits": "cus",
   "script": "Latin",
   "script_type": "alphabet",
   "iso639_3": "som",

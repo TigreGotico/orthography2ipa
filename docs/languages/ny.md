@@ -25,7 +25,7 @@ Chichewa (Nyanja) is a Bantu language, written in the Latin script. Glottolog pl
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`ny` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ny) |
 | Spec file | [`ny.json`](../../orthography2ipa/data/ny.json) |
 <!-- atlas:header end -->

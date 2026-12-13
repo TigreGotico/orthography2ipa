@@ -22,7 +22,7 @@ Middle Irish (900-1200) is a Goidelic language, written in the Latin script. Glo
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Goidelic](https://tigregotico.github.io/orthography2ipa/#x-clade-goid1240) `x-clade-goid1240` |
+| Ancestor | [Proto-Goidelic (reconstructed)](https://tigregotico.github.io/orthography2ipa/#cel-x-goidelic) `cel-x-goidelic` |
 | Explorer | [`mga` in the data explorer](https://tigregotico.github.io/orthography2ipa/#mga) |
 | Spec file | [`mga.json`](../../orthography2ipa/data/mga.json) |
 <!-- atlas:header end -->

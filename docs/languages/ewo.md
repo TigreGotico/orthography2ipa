@@ -24,7 +24,7 @@ Ewondo is a Bantu language, written in the Latin script. Glottolog places it in 
 | Region | [Africa](by-region.md#africa) > [Cameroon](by-region.md#cameroon) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`ewo` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ewo) |
 | Spec file | [`ewo.json`](../../orthography2ipa/data/ewo.json) |
 <!-- atlas:header end -->
