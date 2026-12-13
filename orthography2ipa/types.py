@@ -1871,7 +1871,7 @@ class LanguageSpec:
     as steps in the ancestry chain, which is where :attr:`family_path` (and
     therefore :attr:`family`) is read from.
 
-    A reconstructed PROTO-LANGUAGE (Proto-Bantu, Hispanic Vulgar Latin) is
+    A reconstructed PROTO-LANGUAGE (Proto-Indo-European, Hispanic Vulgar Latin) is
     *not* a clade: it is a language, it carries graphemes, and it legitimately
     acts as a data ancestor."""
 
