@@ -25,7 +25,7 @@ Albanian is an Albanian language, written in the Latin script. Glottolog places 
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1462, living |
-| Parent | [Albanian](https://tigregotico.github.io/orthography2ipa/#x-clade-alba1267) `x-clade-alba1267` |
+| Ancestor | [Proto-Indo-European (reconstructed)](https://tigregotico.github.io/orthography2ipa/#ine) `ine` |
 | Child lects | 4, see [Related lects](#related-lects) |
 | Explorer | [`sq` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sq) |
 | Spec file | [`sq.json`](../../orthography2ipa/data/sq.json) |

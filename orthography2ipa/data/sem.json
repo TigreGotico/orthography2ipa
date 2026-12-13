@@ -1,7 +1,7 @@
 {
   "code": "sem",
   "name": "Proto-Semitic",
-  "inherits": "x-clade-semi1276",
+  "inherits": "afa",
   "script": "IPA-reconstruction",
   "script_type": "reconstruction",
   "graphemes": {
