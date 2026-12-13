@@ -24,7 +24,7 @@ Kongo is a Bantu language, written in the Latin script. Glottolog places it in A
 | Region | [Africa](by-region.md#africa) > [Angola](by-region.md#angola), [Congo - Brazzaville](by-region.md#congo---brazzaville), [Congo - Kinshasa](by-region.md#congo---kinshasa) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`kg` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kg) |
 | Spec file | [`kg.json`](../../orthography2ipa/data/kg.json) |
 <!-- atlas:header end -->

@@ -25,7 +25,7 @@ Northern Sotho (Sepedi) is a Bantu language, written in the Latin script. Glotto
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`nso` in the data explorer](https://tigregotico.github.io/orthography2ipa/#nso) |
 | Spec file | [`nso.json`](../../orthography2ipa/data/nso.json) |
 <!-- atlas:header end -->
