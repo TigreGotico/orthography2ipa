@@ -178,7 +178,7 @@ class TestNasalDigraphs:
     def test_on_final_naçon(self, mwl):
         """CON-NAS: ⟨naçon⟩ → oxytone with final [õ] (§ Acento -on class)."""
         result = mwl.transcribe("naçon")
-        assert result == "nɐˈsõ"
+        assert result == "nɐˈs̻õ"
 
     def test_en_before_vowel_stays_literal(self, mwl):
         """CON-NAS: ⟨en⟩ before vowel is not the nasal digraph (arena → -ena-)."""
@@ -313,7 +313,7 @@ class TestOxytonesWithNoAccentMark:
 
     @pytest.mark.parametrize("word, expected", [
         ("tamien", "tɐˈmjẽ"),    # mirandese_g2p gold: tamien tɐˈmjẽ
-        ("fazien", "fɐˈzjẽ"),
+        ("fazien", "fɐˈz̻jẽ"),
         ("bien", "ˈbjẽ"),
     ])
     def test_a_word_in_ien_is_stressed_on_the_last_syllable(self, mwl, word, expected):

@@ -142,7 +142,7 @@ def test_f_is_unchanged(dialect):
 @pytest.mark.parametrize("word, expected", [
     ("asno", f"ˈa{Z}nu"),       # p. 190 "asno"
     ("mesmo", f"ˈme{Z}mu"),     # Convenção S "mesmo"
-    ("cismar", f"si{Z}ˈmaɾ"),   # Convenção S "cismar"
+    ("cismar", "s\u033biz\u033aˈmaɾ"),   # Convenção S "cismar"
 ])
 def test_apical_s_is_voiced_before_a_voiced_consonant_in_a_word(dialect, word, expected):
     assert ipa(dialect, word) == nfc(expected)
@@ -220,10 +220,10 @@ def test_lh_is_not_velarised():
 # item 21 ---------------------------------------------------------------------
 
 @pytest.mark.parametrize("dialect, text, expected", [
-    ("mwl", "lhuç del cielo", "ˈʎuz"),             # p. 190 "lhuç del cielo"
-    ("mwl-x-ifanes", "lhuç del cielo", "ˈʎuz"),
-    ("mwl-x-sendim", "lhuç del cielo", "ˈluz"),    # Sendinês lh = [l]
-    ("mwl", "paç de la tiêrra", "ˈpaz"),           # Convenção Ç
+    ("mwl", "lhuç del cielo", "ˈʎuz̻"),             # p. 190 "lhuç del cielo"
+    ("mwl-x-ifanes", "lhuç del cielo", "ˈʎuz̻"),
+    ("mwl-x-sendim", "lhuç del cielo", "ˈluz̻"),    # Sendinês lh = [l]
+    ("mwl", "paç de la tiêrra", "ˈpaz̻"),           # Convenção Ç
 ])
 def test_final_c_cedilla_is_voiced_before_a_voiced_consonant(dialect, text, expected):
     assert first_word(dialect, text) == expected
@@ -231,16 +231,16 @@ def test_final_c_cedilla_is_voiced_before_a_voiced_consonant(dialect, text, expe
 
 @pytest.mark.parametrize("text", ["lhuç pai", "lhuç", "lhuç amigos"])
 def test_final_c_cedilla_is_unchanged_before_a_voiceless_consonant_vowel_or_pause(text):
-    assert first_word("mwl", text) == "ˈʎus"
+    assert first_word("mwl", text) == "ˈʎus̻"
 
 
 def test_final_c_cedilla_is_not_voiced_across_a_comma():
-    assert first_word("mwl", "lhuç, del cielo").rstrip(",") == "ˈʎus"
+    assert first_word("mwl", "lhuç, del cielo").rstrip(",") == "ˈʎus̻"
 
 
 def test_final_z_is_unchanged_before_a_voiced_consonant():
     # z already has the voiced value of the Porto z (p. 190)
-    assert first_word("mwl", "paz del") == "ˈpaz"
+    assert first_word("mwl", "paz del") == "ˈpaz̻"
 
 
 # item 22 and the cited rules ---------------------------------------------------
@@ -305,7 +305,7 @@ def test_new_rules_cite_ldv_with_a_page():
     ("lindo", "ˈlĩdu"),             # p. 188 "lĩ-ndo"
     ("mundo", "ˈmũdu"),             # p. 180 "mundo", p. 188 n before d
     ("pongo", "ˈpõɡu"),             # p. 188 "põ-ŋgo"
-    ("cinco", "ˈsĩku"),             # p. 180 "cinco", p. 188 "mõ-ŋcas"
+    ("cinco", "ˈs̻ĩku"),             # p. 180 "cinco", p. 188 "mõ-ŋcas"
 ])
 def test_no_nasal_consonant_before_a_stop(dialect, word, expected):
     # Convenção, letter M: "indicar a nasalidade da vogal antes de p e de b"; letter N:
@@ -369,7 +369,7 @@ def test_sendines_uo_is_u(word, expected):
     ("fierro", "ˈfjeru"),              # p. 220 "fĩẹ̌rro"
     ("bien", "ˈbjẽ"),                  # p. 180 "bĩẹ̌̃"
     ("quien", "ˈkjẽ"),                 # p. 220 "quĩẹ̌̃"
-    ("cien", "ˈsjẽ"),                  # p. 220 "cĩẹ̌̃"
+    ("cien", "ˈs̻jẽ"),                  # p. 220 "cĩẹ̌̃"
 ])
 def test_ie_is_the_diphthong_je(word, expected):
     assert ipa("mwl", word) == nfc(expected)
@@ -382,7 +382,7 @@ def test_ie_is_the_diphthong_je(word, expected):
     # p. 185 Obs. 4 as ḙ̃ or ẽ̥, so the vowel both pages give is ẽ̥ [ɨ̃]
     ("bien", "ˈbiɨ̃"),
     ("quien", "ˈkiɨ̃"),                 # p. 220 "quíẽ", p. 185 "kíẽ̥"
-    ("cien", f"ˈ{S[0]}iɨ̃"),            # p. 220 "cíẽ"
+    ("cien", "ˈs\u033biɨ̃"),            # p. 220 "cíẽ"
 ])
 def test_sendines_ie_is_i(word, expected):
     assert ipa("mwl-x-sendim", word) == nfc(expected)
@@ -399,7 +399,7 @@ def test_sendines_proclitic_ien_reduces_to_i_nasal(text, expected):
 
 def test_sendines_proclitic_cien():
     # p. 220 Obs. 2 "cĩ pessoas"
-    assert first_word("mwl-x-sendim", "cien pessonas") == "sĩ"
+    assert first_word("mwl-x-sendim", "cien pessonas") == "s̻ĩ"
 
 
 def test_sendines_ien_before_a_pause_is_not_proclitic():
@@ -428,7 +428,7 @@ def test_the_accented_e_and_o_are_open(dialect, word, expected):
 
 @pytest.mark.parametrize("word, expected", [
     ("ber", "ˈbeɾ"),                   # p. 173 "ber"
-    ("certo", "ˈseɾtu"),               # p. 173 "certo"
+    ("certo", "ˈs̻eɾtu"),               # p. 173 "certo"
     ("probe", "ˈpɾoβɨ"),               # p. 174 "probe"; b between vowels: p. 187
 ])
 def test_the_stressed_e_and_o_have_no_open_candidate(dialect, word, expected):
@@ -442,7 +442,7 @@ def test_the_stressed_e_and_o_have_no_open_candidate(dialect, word, expected):
     ("dedo", "ˈdeðu"),                 # p. 188 "ls dedos"
     ("tarde", "ˈtaɾðɨ"),               # p. 188 "tarde"
     ("berde", "ˈbeɾðɨ"),               # p. 188 "depois de ... r"
-    ("cudiçoso", f"kuðiˈsoz̺u"),        # p. 188 "codiçoso"
+    ("cudiçoso", f"kuðiˈs̻oz̺u"),        # p. 188 "codiçoso"
 ])
 def test_d_is_a_spirant_between_vowels_and_after_s_z_r(dialect, word, expected):
     assert ipa(dialect, word) == nfc(expected)
@@ -547,7 +547,7 @@ def test_eu_is_unchanged(dialect):
 
 @pytest.mark.parametrize("word, expected", [
     ("son", f"ˈ{S}õ"),                 # mirandese_g2p gold: son ˈsõ
-    ("coraçon", "kuɾɐˈsõ"),            # the Convenção: "Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"
+    ("coraçon", "kuɾɐˈs̻õ"),            # the Convenção: "Em fim de palavra adopta-se a escrita Vogal + n (coraçon, melon, freijon)"
     ("perdigon", "pɨɾðiˈɣõ"),
     ("lhion", "ˈʎjõ"),                 # the Convenção, letter N: "indica a nasalidade da vogal em fim de vocábulo (lhion)"
     ("non", "ˈno"),                    # §110 a, p. 257 "non > nó"
@@ -559,7 +559,7 @@ def test_final_on_is_the_nasal_vowel(word, expected):
 
 @pytest.mark.parametrize("word, expected", [
     ("son", f"ˈ{S}ɐ̃w̃"),                # p. 257 note: "em sendinês ... -ão"
-    ("coraçon", "kuɾɐˈsɐ̃w̃"),
+    ("coraçon", "kuɾɐˈs̻ɐ̃w̃"),
 ])
 def test_sendines_final_on_is_ao(word, expected):
     assert ipa("mwl-x-sendim", word) == nfc(expected)
@@ -648,7 +648,7 @@ def test_sendines_final_ue(word, expected):
 # the stress is on the i; the vowels before it are pretonic and reduce (p. 200:
 # atonic a [ɐ], e [ɨ], o and u [u]), exactly as in fazer [fɐˈzeɾ]
 @pytest.mark.parametrize("word, expected", [
-    ("fazie", "fɐˈzɪə"),               # p. 185 "fazie"
+    ("fazie", "fɐˈz̻ɪə"),               # p. 185 "fazie"
     ("pudie", "puˈðɪə"),               # p. 185 "pudie"; d between vowels, p. 188
     ("tenie", "tɨˈnɪə"),               # p. 185 "tenie"
     ("comie", "kuˈmɪə"),
@@ -663,7 +663,7 @@ def test_a_longer_word_in_ie_has_the_stress_on_the_i(word, expected):
 
 
 @pytest.mark.parametrize("word, expected", [
-    ("fazie", "fɐˈzi"),                # p. 225 "ti": the i keeps the stress
+    ("fazie", "fɐˈz̻i"),                # p. 225 "ti": the i keeps the stress
     ("tenie", "tɨˈni"),
 ])
 def test_sendines_longer_word_in_ie_has_the_stress_on_the_i(word, expected):

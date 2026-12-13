@@ -73,7 +73,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 60 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 59 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -82,7 +82,7 @@ The spec can emit 60 segments. They come from the letter table, the positional r
 | Nasal | m |  |  | n |  | ɲ | ŋ |  |
 | Trill |  |  |  | r |  |  |  |  |
 | Tap |  |  |  | ɾ |  |  |  |  |
-| Fricative | β | f | ð | s s̺ s̻ z z̺ z̻ | ʃ ʒ | ʝ | ɣ | h |
+| Fricative | β | f | ð | s̺ s̻ z z̺ z̻ | ʃ ʒ | ʝ | ɣ | h |
 | Approximant |  |  |  |  |  | j j̃ |  |  |
 | Lateral approximant |  |  |  | l ɫ |  | ʎ |  |  |
 
@@ -109,7 +109,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ai⟩ | [aj] |  |
 | ⟨au⟩ | [aw] |  |
 | ⟨b⟩ | [b] | after consonant [b] · intervocalic [b] [β] · word initial [b] |
-| ⟨c⟩ | [k] [s] | before e [s] · before i [s] |
+| ⟨c⟩ | [k] [s̻] | before e [s̻] · before i [s̻] |
 | ⟨ch⟩ | [tʃ] |  |
 | ⟨d⟩ | [d] | after consonant [d] · intervocalic [ð] [d] · word initial [d] |
 | ⟨e⟩ | [e] | nucleus stressed [e] · nucleus unstressed [ɨ] · pretonic [ɨ] · word final [ɨ] |
@@ -165,13 +165,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨x⟩ | [ʃ] |  |
 | ⟨y⟩ | [j] [ʝ] | word final [j] |
 | ⟨yy⟩ | [kʲ] |  |
-| ⟨z⟩ | [z] | intervocalic [z] · word final [s] · word initial [z] |
+| ⟨z⟩ | [z̻] | intervocalic [z̻] · word final [s̻] · word initial [z̻] |
 | ⟨á⟩ | [a] |  |
 | ⟨ái⟩ | [aj] |  |
 | ⟨áu⟩ | [aw] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
-| ⟨ç⟩ | [s] |  |
+| ⟨ç⟩ | [s̻] |  |
 | ⟨é⟩ | [ɛ] [e] |  |
 | ⟨éi⟩ | [ɛj] [ej] |  |
 | ⟨éu⟩ | [ɛw] [ew] |  |
@@ -193,7 +193,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ ⟨ã⟩ ⟨ẽ⟩ ⟨ĩ⟩ ⟨õ⟩ ⟨ũ⟩ ⟨ê⟩ ⟨ô⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-z⟩ ⟨-ç⟩ ⟨-in⟩ ⟨-un⟩ ⟨-on⟩ ⟨-is⟩ ⟨-us⟩ ⟨-ns⟩ ⟨-ão⟩ ⟨-ie⟩ ⟨-ien⟩ ⟨-ies⟩ ⟨-i⟩ ⟨-u⟩.
 
-Whole-word exceptions (20): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈsiɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
+Whole-word exceptions (20): ⟨algua⟩ [ɐɫˈɣũŋɐ], ⟨alguas⟩ [ɐɫˈɣũŋɐs̺], ⟨algũa⟩ [ɐɫˈɣũŋɐ], ⟨algũas⟩ [ɐɫˈɣũŋɐs̺], ⟨bien⟩ [ˈbiɨ̃], ⟨cien⟩ [ˈs̻iɨ̃], ⟨dua⟩ [ˈdũŋɐ], ⟨duas⟩ [ˈdũŋɐs̺], ⟨guira⟩ [ˈɡujɾɐ], ⟨l⟩ [l], ⟨non⟩ [ˈno], ⟨nua⟩ [ˈnũŋɐ], ⟨nuas⟩ [ˈnũŋɐs̺], ⟨quien⟩ [ˈkiɨ̃], ⟨ua⟩ [ˈũŋɐ], ⟨uas⟩ [ˈũŋɐs̺], ⟨ye⟩ [ˈi], ⟨yê⟩ [ˈi], ⟨ũa⟩ [ˈũŋɐ], ⟨ũas⟩ [ˈũŋɐs̺].
 
 Grammatical endings: ⟨-ion⟩ [jɐ̃w̃], ⟨-ius⟩ [iws̺], ⟨-on⟩ [ɐ̃w̃], ⟨-ues⟩ [us̺].
 <!-- atlas:spelling end -->
@@ -228,8 +228,8 @@ The spec applies 29 allophone rules after the letters are read. The change colum
 | `MWL_S_VOICING` | /s̺/ → [z̺], before [b] [d] [ɡ] [β] [ð] [ɣ] [m] [n] and 7 more | ⟨asno⟩ [ˈaz̺nu] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_A_OPEN_BEFORE_CODA_L` | /ɐ/ → [a], before a coda, before [l] [ɫ] | ⟨salmuira⟩ [s̺aɫˈmujɾɐ] | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_L_VELAR` | /l/ → [ɫ], in the coda | ⟨caldo⟩ [ˈkaɫdu] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_SPIRANT_D` | /d/ → [ð], after [s̺] [z̺] [s] [z] [ɾ] | ⟨tarde⟩ [ˈtaɾðɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_SPIRANT_B_AFTER_CONSONANT` | /b/ → [β], after [l] [ɫ] [ʎ] [ɾ] [r] [s̺] [z̺] [z] and 1 more | ⟨silba⟩ [ˈs̺iɫβɐ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_SPIRANT_D` | /d/ → [ð], after [s̺] [z̺] [s̻] [z̻] [ɾ] | ⟨tarde⟩ [ˈtaɾðɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_SPIRANT_B_AFTER_CONSONANT` | /b/ → [β], after [l] [ɫ] [ʎ] [ɾ] [r] [s̺] [z̺] [z̻] and 1 more | ⟨silba⟩ [ˈs̺iɫβɐ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_G` | /ɡ/ → [ɣ], after [s̺] [z̺] [l] [ɫ] [ɾ] | ⟨algo⟩ [ˈaɫɣu] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_B_BEFORE_R` | /b/ → [β], after a vowel, before [ɾ] | ⟨pobre⟩ [ˈpoβɾɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_D_BEFORE_R` | /d/ → [ð], after a vowel, before [ɾ] | ⟨padre⟩ [ˈpaðɾɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
@@ -240,13 +240,13 @@ The spec applies 8 rules across a word boundary. The contexts are regular expres
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `MWL_FINAL_S_VOICING` | `s̺$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̺] | ⟨ls nius⟩ [ɫz̺ ˈnjus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_FINAL_C_VOICING` | `(?<!t)s$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z] | ⟨diz de⟩ [ˈdiz ðɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_FINAL_C_VOICING` | `(?<!t)s̻$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̻] | ⟨diz de⟩ [ˈdiz̻ ðɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_ARTICLE_L_VELAR` | `^l$` | `^ˈ?[pbtdkɡfsʃʒzmnɲlʎɾrβðɣ]` | left [ɫ] | ⟨l pai⟩ [ɫ ˈpaj] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_NASAL_VELAR_ONSET` | `(?:[ãẽĩõũ]\|[ɐɨɪʊə]̃)$` | `^(ˈ?)(?=[aeiouɐɨɪʊəɵáéíóú])` | right [ŋ] | ⟨bien alto⟩ [ˈbjɪ̃ ˈŋaɫtu] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900), Ferreira et al. 2014 |
-| `MWL_SPIRANT_D_ONSET` | `(?:[sz]̺?\|ɾ\|[aeiouɐɨɪʊəɛɔɵjw])$` | `^(ˈ?)d` | right [ð] | ⟨ls dedos⟩ [ɫz̺ ˈðeðus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_SPIRANT_B_ONSET` | `(?:[sz]̺?\|[lɫɾ]\|[aeiouɐɨɪʊəɛɔɵjw])$` | `^(ˈ?)b` | right [β] | ⟨ls bonos⟩ [ɫz̺ ˈβonus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_SPIRANT_D_ONSET` | `(?:[sz][̺̻]?\|ɾ\|[aeiouɐɨɪʊəɛɔɵjw])$` | `^(ˈ?)d` | right [ð] | ⟨ls dedos⟩ [ɫz̺ ˈðeðus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_SPIRANT_B_ONSET` | `(?:[sz][̺̻]?\|[lɫɾ]\|[aeiouɐɨɪʊəɛɔɵjw])$` | `^(ˈ?)b` | right [β] | ⟨ls bonos⟩ [ɫz̺ ˈβonus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_G_ONSET` | `(?:s̺\|[lɫɾ])$` | `^(ˈ?)ɡ` | right [ɣ] | ⟨l gato⟩ [ɫ ˈɣatu] | [Vasconcelos 1900](#src-vasconcelos1900) |
-| `MWL_SENDIM_IEN_PROCLITIC` | `^ˈ?([bβks])iɨ̃$` | `^.` | left [ĩ] | ⟨bien feito⟩ [bĩ ˈfejtu] | [Vasconcelos 1900](#src-vasconcelos1900) |
+| `MWL_SENDIM_IEN_PROCLITIC` | `^ˈ?([bβk]\|s̻)iɨ̃$` | `^.` | left [ĩ] | ⟨bien feito⟩ [bĩ ˈfejtu] | [Vasconcelos 1900](#src-vasconcelos1900) |
 
 The spec switches off 16 inherited rules: `AST_GLIDE_I_RISING`, `AST_GLIDE_U_RISING`, `AST_GLIDE_I_FALLING`, `AST_GLIDE_U_FALLING`, `AST_SPIRANT_B`, `AST_SPIRANT_D`, `AST_SPIRANT_G`, `AST_SPIRANT_G_INITIAL`, `AST_AFFRICATE_Y_INITIAL`, `AST_TRILL_AFTER_L_N_S`, `AST_NASAL_LABIAL`, `AST_NASAL_VELAR`, `AST_NASAL_FINAL`, `AST_VOICE_S`, `AST_VOICE_THETA`, `AST_VOICE_SH`.
 <!-- atlas:rules end -->

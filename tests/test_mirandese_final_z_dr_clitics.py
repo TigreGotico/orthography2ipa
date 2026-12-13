@@ -24,13 +24,13 @@ def ipa(text, code="mwl"):
 
 
 @pytest.mark.parametrize("word, want", [
-    ("diz", "ˈdis"),
-    ("diz de", "ˈdiz ðɨ"),
-    ("diz tu", "ˈdis ˈtu"),
-    ("paç", "ˈpas"),
-    ("paç de la casa", "ˈpaz ðɨ lɐ ˈkaz̺ɐ"),
-    ("zona", "ˈzonɐ"),
-    ("fazer", "fɐˈzeɾ"),
+    ("diz", "ˈdis̻"),
+    ("diz de", "ˈdiz̻ ðɨ"),
+    ("diz tu", "ˈdis̻ ˈtu"),
+    ("paç", "ˈpas̻"),
+    ("paç de la casa", "ˈpaz̻ ðɨ lɐ ˈkaz̺ɐ"),
+    ("zona", "ˈz̻onɐ"),
+    ("fazer", "fɐˈz̻eɾ"),
 ])
 def test_final_z_reads_as_final_ç(word, want):
     for code in CODES:

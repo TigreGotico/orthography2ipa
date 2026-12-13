@@ -24,11 +24,11 @@ def _t(code):
 # --- the sibilant system (hallmark) -----------------------------------------
 
 def test_apical_s_marked_dorsal_c_z_plain():
-    """Apical ⟨s⟩ carries the ̺ diacritic; dorso-dental ⟨c,ç,z⟩ are plain."""
+    """Apical ⟨s⟩ carries the ̺ diacritic; predorsal ⟨c,ç,z⟩ carry the ̻ diacritic."""
     spec = get("mwl")
-    assert spec.graphemes["ç"] == ["s"]
-    assert spec.graphemes["z"] == ["z"]
-    assert "s" in spec.graphemes["c"]
+    assert spec.graphemes["ç"] == ["s̻"]
+    assert spec.graphemes["z"] == ["z̻"]
+    assert "s̻" in spec.graphemes["c"]
     # apical series keeps the ̺ diacritic (word-initial / coda)
     s_pos = spec.positional_graphemes["s"]
     from orthography2ipa.types import GraphemePosition
@@ -38,14 +38,13 @@ def test_apical_s_marked_dorsal_c_z_plain():
 
 def test_predorsal_sibilant_transcription():
     g = _t("mwl")
-    # ⟨c⟩ before front vowel and ⟨ç⟩ -> plain /s/. The word-final ⟨-io⟩ ending
+    # ⟨c⟩ before front vowel and ⟨ç⟩ -> laminal /s̻/. The word-final ⟨-io⟩ ending
     # stays in hiatus [iu] (not the rising glide [jo]), per the mirandese_g2p
     # human gold (brício -> [ˈbɾisiʉ]); see the io/iu word_final positional.
-    assert g.transcribe("brício") == "ˈbɾisiu"
-    assert g.transcribe("rapaç").endswith("s")
-    # ⟨z⟩ -> plain /z/
-    assert "z" in g.transcribe("bizarro")
-    assert "z̻" not in g.transcribe("bizarro")
+    assert g.transcribe("brício") == "ˈbɾis̻iu"
+    assert g.transcribe("rapaç").endswith("s̻")
+    # ⟨z⟩ -> laminal /z̻/
+    assert g.transcribe("bizarro") == "biˈz̻aru"
 
 
 def test_apical_s_transcription():
@@ -71,8 +70,8 @@ def test_initial_l_is_plain_l():
     g = _t("mwl")
     # LdV §13 p. 188: l is "Como em português na palavra lapa"; the Latin
     # initial L that became [ʎ] is written lh (§111 p. 259)
-    assert g.transcribe("luç") == "ˈlus"
-    assert g.transcribe("lhuç") == "ˈʎus"
+    assert g.transcribe("luç") == "ˈlus̻"
+    assert g.transcribe("lhuç") == "ˈʎus̻"
 
 
 def test_lh_and_nh_digraphs():
@@ -149,12 +148,12 @@ def test_sendim_depalatalisation():
     # ulho, so a medial ⟨lh⟩ stays [ʎ]
     assert g.transcribe("lhado") == "ˈlaðu"
     assert g.transcribe("alhá") == "ɐˈʎa"
-    assert g.transcribe("luç") == "ˈlus"
+    assert g.transcribe("luç") == "ˈlus̻"
 
 
 def test_sendim_inherits_sibilants():
     # graphemes_base=mwl -> Sendinês keeps the Central sibilant system
-    assert get("mwl-x-sendim").graphemes["ç"] == ["s"]
+    assert get("mwl-x-sendim").graphemes["ç"] == ["s̻"]
 
 
 # --- Ifanês (Raiano / Northern) ---------------------------------------------
