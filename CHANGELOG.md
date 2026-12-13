@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.1.5a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.5a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.4a3...10.1.5a1)
+
+**Merged pull requests:**
+
+- fix: name the bnt node as the Bantu languages group [\#3305](https://github.com/TigreGotico/orthography2ipa/pull/3305) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.1.4a3](https://github.com/TigreGotico/orthography2ipa/tree/10.1.4a3) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.4a2...10.1.4a3)
@@ -385,10 +393,6 @@
 ## [9.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/8.2.2a1...9.0.0a1)
-
-**Breaking changes:**
-
-- refactor!: remove the sentence rescorer hook and the unused lm module [\#3144](https://github.com/TigreGotico/orthography2ipa/pull/3144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [8.2.2a1](https://github.com/TigreGotico/orthography2ipa/tree/8.2.2a1) (2026-12-06)
 
