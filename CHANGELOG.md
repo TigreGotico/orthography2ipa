@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.1.4a3](https://github.com/TigreGotico/orthography2ipa/tree/10.1.4a3) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.4a2...10.1.4a3)
+
+**Merged pull requests:**
+
+- refactor: inherit from the linguatag node, not the old x-clade alias [\#3303](https://github.com/TigreGotico/orthography2ipa/pull/3303) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.1.4a2](https://github.com/TigreGotico/orthography2ipa/tree/10.1.4a2) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.4a1...10.1.4a2)
