@@ -32,7 +32,7 @@ M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -336,7 +336,7 @@ local LAYOUT = Ob{
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
                  left_spelling = PAT, right_spelling = PAT,
-                 left_joined_spelling = PAT, right_joined_spelling = PAT, pause = I_}),
+                 left_joined_spelling = PAT, right_joined_spelling = PAT, pause = I_, word = I_, at = OPAQUE}),
   dialect = Lt(STEP),
   char_maps = Ob{casefold = Lt(Pr(I_, S_)), plain_lower = Lt(Pr(I_, S_)), nfd = Lt(Pr(I_, S_)),
                  ccc = Lt(Lt(I_)), compose = Lt(Lt(I_)), presentation = Lt(Pr(I_, S_)), fold = SSET},
@@ -3709,6 +3709,16 @@ end
 function P:_sandhi(words, surfaces, pausal, joined)
   local result = copy(words)
   for i = 1, #result do
+    local left = to_cps(result[i])
+    for _, rule in ipairs(self.ir.sandhi) do
+      if T(rule.word) and self:_at_holds(rule.at, i, pausal)
+          and self:_side_holds(rule, "left", left, surfaces[i], joined[i]) then
+        result[i] = self:_sub(rule.left, rule.left_out, left)
+        break
+      end
+    end
+  end
+  for i = 1, #result do
     if pausal[i] then
       local left = to_cps(result[i])
       for _, rule in ipairs(self.ir.sandhi) do
@@ -3722,7 +3732,7 @@ function P:_sandhi(words, surfaces, pausal, joined)
       local left_done, right_done = false, false
       for _, rule in ipairs(self.ir.sandhi) do
         if left_done and right_done then break end
-        if not T(rule.pause) and self:_side_holds(rule, "left", left, surfaces[i], joined[i])
+        if not T(rule.pause) and not T(rule.word) and self:_side_holds(rule, "left", left, surfaces[i], joined[i])
             and self:_side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1]) then
           if rule.left_out ~= nil and not left_done then
             result[i] = self:_sub(rule.left, rule.left_out, left)
@@ -3742,6 +3752,15 @@ end
 -- The side pattern finds a match in the IPA and, when the rule has them, the
 -- spelling pattern finds a match in the surface of the word and the joined
 -- spelling pattern in its joined spelling.
+function P:_at_holds(at, i, pausal)
+  local start, after_pause = i == 1, i > 1 and pausal[i - 1]
+  if at == nil then return true end
+  if at == "start" then return start end
+  if at == "after_pause" then return after_pause end
+  if at == "start_or_after_pause" then return start or after_pause end
+  error("unknown sandhi position: " .. tostring(at))
+end
+
 function P:_side_holds(rule, side, ipa, surface, joined)
   local node = rule[side]
   if psearch(node, ipa, 0, group_count(node)) == nil then return false end

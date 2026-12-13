@@ -86,6 +86,22 @@ pt-PT transcribe dois pães: ˈdojʃ ˈpɐ̃j̃ʃ -> ˈdojʒ ˈpɐ̃j̃ʃ
 pt-PT transcribe dois bolos: ˈdojʒ ˈboluʃ -> ˈdojʒ ˈboluʃ
 ```
 
+A rule with `"scope": "word"` changes one word and has no `right`. It has `left`, `left_out`, and optionally `left_spelling` and `at`. The value of `at` is `start` (the first word of the input), `after_pause` (a word after a pause mark), `start_or_after_pause` or `any`, which is the default. The interpreter applies the word rules to each word before the pair rules, in list order, and the first rule that matches a word rewrites it. The rules of the example are invented: they put a marker before a word that starts with the letter ⟨e⟩ at the start of the input, and before a word that starts with ⟨o⟩ after a comma.
+
+`docs/ir/examples/fragments/sandhi_word.json`:
+
+```json
+{"ir_version": 1, "langs": ["pt-PT"],
+ "sandhi": [{"scope": "word", "at": "start", "left": "^([ˈˌ]*)", "left_spelling": "^e", "left_out": "E\\1"},
+            {"scope": "word", "at": "after_pause", "left": "^([ˈˌ]*)", "left_spelling": "^o", "left_out": "O\\1"}]}
+```
+
+```text
+pt-PT transcribe ema ovo: ˈemɐ ˈovu -> Eˈemɐ ˈovu
+pt-PT transcribe ema, ovo: ˈemɐ ˈovu -> Eˈemɐ Oˈovu
+pt-PT transcribe ovo ema: ˈovu ˈemɐ -> ˈovu ˈemɐ
+```
+
 ## `syllable`
 
 The `syllable` part holds tables for the written syllable splitter: glides, pairs that split, hiatus, stem cuts, prefix boundaries, seams, onsets and foreign units. A table of a fragment replaces the table of the spec with the same name as a whole. The example is the file that the conformance vectors use. It splits ⟨rr⟩ between two syllables, keeps the vowels of ⟨boo⟩ in one nucleus, and lets the onset table of the fragment replace the onset table of the spec.
