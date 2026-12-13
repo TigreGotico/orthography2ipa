@@ -24,7 +24,7 @@ Zazaki is an Iranian language, written in the Latin script. Glottolog places it 
 | Region | [Eurasia](by-region.md#eurasia) > [Türkiye](by-region.md#türkiye) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`diq` in the data explorer](https://tigregotico.github.io/orthography2ipa/#diq) |
 | Spec file | [`diq.json`](../../orthography2ipa/data/diq.json) |
 <!-- atlas:header end -->

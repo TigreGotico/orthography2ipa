@@ -23,7 +23,7 @@ Mansi is an Uralic language, written in the Cyrillic script. Glottolog places it
 | Region | [Eurasia](by-region.md#eurasia) > [Russia](by-region.md#russia) |
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`mns` in the data explorer](https://tigregotico.github.io/orthography2ipa/#mns) |
 | Spec file | [`mns.json`](../../orthography2ipa/data/mns.json) |
 <!-- atlas:header end -->

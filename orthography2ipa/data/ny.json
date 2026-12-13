@@ -1,7 +1,7 @@
 {
   "code": "ny",
   "name": "Chichewa (Nyanja)",
-  "inherits": "x-clade-narr1281",
+  "inherits": "bnt",
   "script": "Latin",
   "quality": "research",
   "script_type": "alphabet",

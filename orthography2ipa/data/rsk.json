@@ -228,7 +228,7 @@
   "wikipedia": [
     "https://en.wikipedia.org/wiki/Pannonian_Rusyn_Wikipedia"
   ],
-  "inherits": "x-clade-slav1255",
+  "inherits": "sla",
   "ancestors": [
     {
       "code": "x-clade-slav1255",

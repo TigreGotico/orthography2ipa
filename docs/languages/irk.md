@@ -23,7 +23,7 @@ Iraqw is an Afro-Asiatic language, written in the Latin script. Glottolog places
 | Region | [Africa](by-region.md#africa) > [Tanzania](by-region.md#tanzania) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Afro-Asiatic](https://tigregotico.github.io/orthography2ipa/#x-clade-afro1255) `x-clade-afro1255` |
+| Parent | [Afroasiatic (family node)](https://tigregotico.github.io/orthography2ipa/#afa) `afa` |
 | Explorer | [`irk` in the data explorer](https://tigregotico.github.io/orthography2ipa/#irk) |
 | Spec file | [`irk.json`](../../orthography2ipa/data/irk.json) |
 <!-- atlas:header end -->

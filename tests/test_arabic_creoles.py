@@ -36,7 +36,7 @@ def test_sudanic_creole_clade_groups_juba_and_nubi():
     # Hung under the Semitic clade (Glottolog gives the group no single code);
     # the Arabic lexifier link lives on each member's ancestors[], not by
     # inheritance, so the creoles do not pick up mainstream-Arabic allophony.
-    assert clade.inherits == "x-clade-semi1276"
+    assert clade.inherits == "sem"
     for code in ("pga", "kcn"):
         lexifiers = {a.code for a in get(code).ancestors if a.role.value == "lexifier"}
         assert "apd-SD" in lexifiers

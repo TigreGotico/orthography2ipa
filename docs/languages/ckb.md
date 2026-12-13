@@ -25,7 +25,7 @@ Central Kurdish (Sorani) is an Iranian language, written in the Arabic script. G
 | Script | [Arabic](by-script.md#arabic) (abjad) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1920, living |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`ckb` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ckb) |
 | Spec file | [`ckb.json`](../../orthography2ipa/data/ckb.json) |
 <!-- atlas:header end -->

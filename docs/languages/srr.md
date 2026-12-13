@@ -24,7 +24,7 @@ Serer (Seereer) is an Atlantic-Congo language, written in the Latin script. Glot
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 2005, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`srr` in the data explorer](https://tigregotico.github.io/orthography2ipa/#srr) |
 | Spec file | [`srr.json`](../../orthography2ipa/data/srr.json) |
 <!-- atlas:header end -->

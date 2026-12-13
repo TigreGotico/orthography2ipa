@@ -24,7 +24,7 @@ Võro is an Uralic language, written in the Latin script. Glottolog places it in
 | Region | [Eurasia](by-region.md#eurasia) > [Estonia](by-region.md#estonia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`vro` in the data explorer](https://tigregotico.github.io/orthography2ipa/#vro) |
 | Spec file | [`vro.json`](../../orthography2ipa/data/vro.json) |
 <!-- atlas:header end -->

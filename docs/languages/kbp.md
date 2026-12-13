@@ -24,7 +24,7 @@ Kabiye is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Region | [Africa](by-region.md#africa) > [Benin](by-region.md#benin), [Ghana](by-region.md#ghana), [Togo](by-region.md#togo) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`kbp` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kbp) |
 | Spec file | [`kbp.json`](../../orthography2ipa/data/kbp.json) |
 <!-- atlas:header end -->

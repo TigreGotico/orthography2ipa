@@ -21,7 +21,7 @@ Nupe is an Atlantic-Congo language, written in the Latin script. Glottolog place
 | Region | [Africa](by-region.md#several-macroareas), [North America](by-region.md#several-macroareas) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`nup` in the data explorer](https://tigregotico.github.io/orthography2ipa/#nup) |
 | Spec file | [`nup.json`](../../orthography2ipa/data/nup.json) |
 <!-- atlas:header end -->

@@ -111,7 +111,7 @@
       "notes": "Confirms intervocalic/pre-semivowel fricative allophony of b/p ([β]/[ɸ] between vowels, w, and y)."
     }
   ],
-  "inherits": "x-clade-narr1281",
+  "inherits": "bnt",
   "ancestors": [
     {
       "code": "x-clade-narr1281",

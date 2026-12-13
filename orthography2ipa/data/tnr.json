@@ -147,7 +147,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-atla1278",
+ "inherits": "nic",
  "script_type": "alphabet",
  "wikipedia": [
   "https://en.wikipedia.org/wiki/M%C3%A9nik_language"

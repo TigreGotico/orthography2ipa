@@ -25,7 +25,7 @@ Zhuang is a Tai-Kadai language, written in the Latin script. Glottolog places it
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1957, living |
-| Parent | [Tai-Kadai](https://tigregotico.github.io/orthography2ipa/#x-clade-taik1256) `x-clade-taik1256` |
+| Parent | [Proto-Tai-Kadai (family node)](https://tigregotico.github.io/orthography2ipa/#tai) `tai` |
 | Explorer | [`za` in the data explorer](https://tigregotico.github.io/orthography2ipa/#za) |
 | Spec file | [`za.json`](../../orthography2ipa/data/za.json) |
 <!-- atlas:header end -->

@@ -239,7 +239,7 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point."
   },
-  "inherits": "x-clade-indo1319",
+  "inherits": "ine",
   "script_type": "alphabet",
   "orthography_standard": {
     "name": "Rohingya Language Council Latin alphabet",

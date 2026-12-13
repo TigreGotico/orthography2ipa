@@ -139,7 +139,7 @@
     "source": "glottolog",
     "notes": "Yaoundé region, Centre Region, Cameroon — Glottolog's representative point for Ewondo."
   },
-  "inherits": "x-clade-narr1281",
+  "inherits": "bnt",
   "ancestors": [
     {
       "code": "x-clade-narr1281",

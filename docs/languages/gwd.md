@@ -23,7 +23,7 @@ Gawwada is an Afro-Asiatic language, written in the Latin script. Glottolog plac
 | Region | [Africa](by-region.md#africa) > [Ethiopia](by-region.md#ethiopia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Afro-Asiatic](https://tigregotico.github.io/orthography2ipa/#x-clade-afro1255) `x-clade-afro1255` |
+| Parent | [Afroasiatic (family node)](https://tigregotico.github.io/orthography2ipa/#afa) `afa` |
 | Explorer | [`gwd` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gwd) |
 | Spec file | [`gwd.json`](../../orthography2ipa/data/gwd.json) |
 <!-- atlas:header end -->

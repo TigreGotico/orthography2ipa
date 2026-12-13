@@ -24,7 +24,7 @@ Newar is a Sino-Tibetan language, written in the Devanagari script. Glottolog pl
 | Region | [Eurasia](by-region.md#eurasia) > [India](by-region.md#india), [Nepal](by-region.md#nepal) |
 | Script | [Devanagari](by-script.md#devanagari) (abugida) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Sino-Tibetan](https://tigregotico.github.io/orthography2ipa/#x-clade-sino1245) `x-clade-sino1245` |
+| Parent | [Proto-Sino-Tibetan (family node)](https://tigregotico.github.io/orthography2ipa/#sit) `sit` |
 | Explorer | [`new` in the data explorer](https://tigregotico.github.io/orthography2ipa/#new) |
 | Spec file | [`new.json`](../../orthography2ipa/data/new.json) |
 <!-- atlas:header end -->

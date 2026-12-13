@@ -25,7 +25,7 @@ Pashto (Standard Afghan) is an Iranian language, written in the Arabic script. G
 | Script | [Arabic](by-script.md#arabic) (abjad) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1000, living |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`ps` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ps) |
 | Spec file | [`ps.json`](../../orthography2ipa/data/ps.json) |
 <!-- atlas:header end -->

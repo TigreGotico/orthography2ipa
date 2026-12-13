@@ -21,7 +21,7 @@ Kusaal is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Region | [Africa](by-region.md#several-macroareas), [North America](by-region.md#several-macroareas) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`kus` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kus) |
 | Spec file | [`kus.json`](../../orthography2ipa/data/kus.json) |
 <!-- atlas:header end -->

@@ -25,7 +25,7 @@ Yakut is a Turkic language, written in the Cyrillic script. Glottolog places it 
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1939, living |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`sah` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sah) |
 | Spec file | [`sah.json`](../../orthography2ipa/data/sah.json) |
 <!-- atlas:header end -->

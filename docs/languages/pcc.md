@@ -22,7 +22,7 @@ Bouyei is a Tai-Kadai language, written in the Latin script. Glottolog places it
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Tai-Kadai](https://tigregotico.github.io/orthography2ipa/#x-clade-taik1256) `x-clade-taik1256` |
+| Parent | [Proto-Tai-Kadai (family node)](https://tigregotico.github.io/orthography2ipa/#tai) `tai` |
 | Explorer | [`pcc` in the data explorer](https://tigregotico.github.io/orthography2ipa/#pcc) |
 | Spec file | [`pcc.json`](../../orthography2ipa/data/pcc.json) |
 <!-- atlas:header end -->
