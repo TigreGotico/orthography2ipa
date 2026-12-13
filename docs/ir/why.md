@@ -49,7 +49,7 @@ The parity run compares the loom host with the Python package.
 | Conformance vectors, error cases | 1 | 1 | 0 |
 | Gold sentences (188 lects) | 6,369 | 6,369 | 0 |
 
-The table is one recorded run: orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`, on the 151 vector files of that version. The vector set of this revision has 154 files, so 3 of them are not in the run. The Python and Lua interpreters of this revision are checked on every file ([vectors.md](vectors.md)).
+The table is one recorded run: orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`, on the 151 vector files of that version. The vector set of this revision has 155 files, so 4 of them are not in the run. The Python and Lua interpreters of this revision are checked on every file ([vectors.md](vectors.md)).
 
 The run skipped 36 syllable cases, because a loom host does not call the splitter. It skipped 1 vector file with 21 cases, because that file needs donor interpreters and the loom host of the run did not read `loom.phonemizer.donors`.
 <!-- parity:end -->

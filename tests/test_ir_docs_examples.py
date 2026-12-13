@@ -156,7 +156,8 @@ def test_the_readme_block_is_the_one_of_the_docs_standard():
 # --- fragments.md ---------------------------------------------------------------------
 
 FRAGMENT_FILES = ["docs/ir/examples/fragments/words.json", "tests/data/ir_fragment_respell.json",
-                  "docs/ir/examples/fragments/sandhi.json", "tests/data/ir_fragment_syllable.json",
+                  "docs/ir/examples/fragments/sandhi.json", "docs/ir/examples/fragments/sandhi_word.json",
+                  "tests/data/ir_fragment_syllable.json",
                   "tests/data/ir_fragment_stress_words.json", "tests/data/ir_fragment_contact.json",
                   "docs/ir/examples/fragments/unsupported.json"]
 CLAIM = re.compile(r"^(\S+) (transcribe|syllables) (.+?): (.*?) -> (.*)$")
@@ -184,11 +185,11 @@ def test_the_claims_of_the_page_hold():
                 got = (_run(_interpreter(code, None), mode, text), _run(_interpreter(code, index), mode, text))
                 assert got == (before, after), line
                 checked += 1
-    assert checked == 16
+    assert checked == 19
 
 
 def test_the_unsupported_part_changes_no_ir():
-    fragment = json.loads((ROOT / FRAGMENT_FILES[6]).read_text(encoding="utf-8"))
+    fragment = json.loads((ROOT / FRAGMENT_FILES[7]).read_text(encoding="utf-8"))
     assert fragment["unsupported"]
     assert build_ir("pt-PT", fragments=[fragment]) == build_ir("pt-PT")
 
@@ -203,7 +204,7 @@ def test_the_export_records_the_unsupported_names(tmp_path):
     gguf = pytest.importorskip("gguf")
     from orthography2ipa.export_to_loom import main
     out = tmp_path / "voice.gguf"
-    path = ROOT / FRAGMENT_FILES[6]
+    path = ROOT / FRAGMENT_FILES[7]
     main(["--langs", "pt-PT", "--fragment", str(path), "--out", str(out)])
     field = gguf.GGUFReader(str(out)).fields["loom.phonemizer.unsupported"].contents()
     assert list(field) == json.loads(path.read_text(encoding="utf-8"))["unsupported"]

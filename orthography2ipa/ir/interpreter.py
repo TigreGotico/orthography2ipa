@@ -2689,6 +2689,14 @@ class Interpreter:
     def _sandhi(self, words: List[str], surfaces: List[str], pausal: List[bool],
                 joined: List[str]) -> List[str]:
         result = list(words)
+        word_rules = [rule for rule in self.ir["sandhi"] if "word" in rule]
+        for i in range(len(result)):
+            left = [ord(c) for c in result[i]]
+            for rule in word_rules:
+                if self._at_holds(rule.get("at"), i, pausal) and self._side_holds(
+                        rule, "left", left, surfaces[i], joined[i]):
+                    result[i] = self._sub(rule["left"], rule["left_out"], left)
+                    break
         for i in range(len(result)):
             if pausal[i]:
                 left = [ord(c) for c in result[i]]
@@ -2702,7 +2710,7 @@ class Interpreter:
             for rule in self.ir["sandhi"]:
                 if left_done and right_done:
                     break
-                if "pause" in rule:
+                if "pause" in rule or "word" in rule:
                     continue
                 if not (self._side_holds(rule, "left", left, surfaces[i], joined[i])
                         and self._side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1])):
@@ -2722,6 +2730,15 @@ class Interpreter:
         (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words."""
         return [words[k - 1].surface + "-" + w.surface if k and w.hyphen_joined else w.surface
                 for k, w in enumerate(words)]
+
+    @staticmethod
+    def _at_holds(at: Optional[str], i: int, pausal: List[bool]) -> bool:
+        """Word *i* is where a word-scope rule applies: ``start`` is the first word,
+        ``after_pause`` a word whose previous word is pausal; no *at* is any word."""
+        start, after_pause = i == 0, i > 0 and pausal[i - 1]
+        if at is None:
+            return True
+        return {"start": start, "after_pause": after_pause, "start_or_after_pause": start or after_pause}[at]
 
     @staticmethod
     def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: str) -> bool:

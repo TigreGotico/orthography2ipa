@@ -976,6 +976,8 @@ _FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupp
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
+_SANDHI_WORD_KEYS = {"left", "left_out", "left_spelling", "scope", "at"}
+_SANDHI_AT = ("start", "after_pause", "start_or_after_pause", "any")
 
 
 def merge_fragments(fragments: Sequence[dict], ir_version: int,
@@ -1279,7 +1281,10 @@ def _sandhi_rule(rule: dict) -> dict:
 
     A pair rule has ``left`` and ``right`` patterns (an absent one matches every word) and
     at least one of ``left_out`` and ``right_out``. A pause rule has ``"pause": true``, a
-    ``left`` pattern and ``left_out``, and has no right word.
+    ``left`` pattern and ``left_out``, and has no right word. A word-scope rule has
+    ``"scope": "word"``, a ``left`` pattern, ``left_out``, optionally ``left_spelling``, and
+    optionally ``at``, one of ``start``, ``after_pause``, ``start_or_after_pause`` and
+    ``any`` (the default).
 
     Raises:
         ValueError: a key outside those of the rule kind, a text that is not a string, a
@@ -1289,7 +1294,15 @@ def _sandhi_rule(rule: dict) -> dict:
     pause = rule.get("pause", False)
     if pause is not False and pause is not True:
         raise ValueError(f"fragment sandhi rule {rule!r}: pause must be true or false")
-    allowed = _SANDHI_PAUSE_KEYS if pause else _SANDHI_PAIR_KEYS
+    word = "scope" in rule
+    if word and rule["scope"] != "word":
+        raise ValueError(f"fragment sandhi rule {rule!r}: scope must be \"word\"")
+    if word and pause:
+        raise ValueError(f"fragment sandhi rule {rule!r}: a word-scope rule cannot have pause")
+    at = rule.get("at", "any")
+    if word and at not in _SANDHI_AT:
+        raise ValueError(f"fragment sandhi rule {rule!r}: at must be one of {', '.join(_SANDHI_AT)}")
+    allowed = _SANDHI_WORD_KEYS if word else _SANDHI_PAUSE_KEYS if pause else _SANDHI_PAIR_KEYS
     unknown = sorted(set(rule) - allowed - {"pause"})
     if unknown:
         raise ValueError(f"fragment sandhi key {unknown[0]!r} is not allowed in {rule!r}")
@@ -1298,11 +1311,12 @@ def _sandhi_rule(rule: dict) -> dict:
             raise ValueError(f"fragment sandhi key {key!r} in {rule!r}: the value must be a string")
     if "left_out" not in rule and "right_out" not in rule:
         raise ValueError(f"fragment sandhi rule {rule!r} has no left_out or right_out")
-    if pause and not rule.get("left"):
-        raise ValueError(f"fragment sandhi rule {rule!r}: a pause rule needs a left pattern")
+    if (pause or word) and not rule.get("left"):
+        raise ValueError(f"fragment sandhi rule {rule!r}: a {'pause' if pause else 'word-scope'} "
+                         "rule needs a left pattern")
     try:
         item: dict = {"left": compile_pattern(rule.get("left", ""))}
-        if not pause:
+        if not (pause or word):
             item["right"] = compile_pattern(rule.get("right", ""))
         item["obligatory"] = 1
         for side in ("left", "right"):
@@ -1315,6 +1329,10 @@ def _sandhi_rule(rule: dict) -> dict:
         raise ValueError(f"fragment sandhi rule {rule!r}: {err}") from err
     if pause:
         item["pause"] = 1
+    if word:
+        item["word"] = 1
+        if at != "any":
+            item["at"] = at
     return item
 
 

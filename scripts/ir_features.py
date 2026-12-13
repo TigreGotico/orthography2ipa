@@ -94,6 +94,11 @@ def _sandhi_pause(ir: dict) -> None:
         ir["sandhi"] = [r for r in ir["sandhi"] if not r.get("pause")]
 
 
+def _sandhi_word(ir: dict) -> None:
+    if "sandhi" in ir:
+        ir["sandhi"] = [r for r in ir["sandhi"] if not r.get("word")]
+
+
 def _sandhi_spelling(ir: dict) -> None:
     for rule in ir.get("sandhi", ()):
         rule.pop("left_spelling", None)
@@ -185,6 +190,7 @@ ABLATIONS: Dict[str, Callable[[dict], None]] = {
     "sandhi_spelling": _sandhi_spelling,
     "sandhi_joined": _sandhi_joined,
     "sandhi_pause": _sandhi_pause,
+    "sandhi_word": _sandhi_word,
     "rewrite": lambda ir: _clear(ir, "rewrites"),
     "endings": lambda ir: ir.pop("endings", None),
     "inherent": lambda ir: ir.pop("inherent", None),
