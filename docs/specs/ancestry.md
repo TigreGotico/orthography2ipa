@@ -170,7 +170,7 @@ The ancestry chains of the Iberian Romance languages use these pre-Roman and con
 | `txr` | Tartessian (Southwestern) | none | south-western Iberia. Glottolog [`tart1237`](https://glottolog.org/resource/languoid/id/tart1237), family `Unclassifiable` |
 | `xaq` | Aquitanian (Proto-Basque) | `x-clade-vascon` | the ancestor of `eu` |
 | `phn` | Phoenician/Punic | `x-clade-semi1276` | Semitic, coastal trading colonies |
-| `cel` | Proto-Celtic (reconstructed) | `x-clade-celt1248` | the parent of Celtiberian |
+| `cel` | Proto-Celtic (reconstructed) | `ine` | the parent of Celtiberian |
 
 ## Ancestry similarity
 

@@ -601,7 +601,7 @@ def ancestry_chain(code: str) -> List[str]:
     """Return the ``inherits`` chain above *code*, nearest ancestor first.
 
     Includes the classification-only clade nodes the chain passes through
-    (``["ber", "x-clade-berb1260", "afa", "x-clade-afro1255"]``).
+    (``["x-clade-vascon"]`` for ``xaq``).
     """
     chain: List[str] = []
     seen = {resolve(code)}

@@ -36,3 +36,9 @@ def test_nic_stays_on_its_stub_because_linguatag_has_no_name_for_it():
     spec = get("nic")
     assert spec.inherits == "x-clade-atla1278"
     assert spec.family_path == ("Atlantic-Congo",)
+
+
+def test_khi_is_an_areal_grouping_with_no_family():
+    spec = get("khi")
+    assert spec.inherits is None
+    assert spec.family_path == ()
