@@ -173,12 +173,12 @@ def test_changes_with_every_parent_edit_that_reaches_the_spec(monkeypatch, tmp_p
 
 
 def test_changes_with_a_graphemes_base_off_the_parent_chain(monkeypatch, tmp_path):
-    raw = json.loads(json_loader._index["aae"].read_text(encoding="utf-8"))
+    raw = json.loads(json_loader._index["aao"].read_text(encoding="utf-8"))
     base = raw["graphemes_base"]
-    assert base not in ancestry_chain("aae")
-    before = spec_revision("aae")
+    assert base not in ancestry_chain("aao")
+    before = spec_revision("aao")
     edit_spec(monkeypatch, tmp_path, base, add_grapheme)
-    assert spec_revision("aae") != before
+    assert spec_revision("aao") != before
 
 
 def test_unchanged_by_an_unrelated_spec(monkeypatch, tmp_path):
