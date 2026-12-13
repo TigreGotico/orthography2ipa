@@ -1,5 +1,9 @@
 # Changelog
 
+## [10.3.0a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.0a1...10.3.0a2)
+
 ## [10.3.0a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.2.1a1...10.3.0a1)
@@ -385,10 +389,6 @@
 ## [9.0.5a1](https://github.com/TigreGotico/orthography2ipa/tree/9.0.5a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.0.4a2...9.0.5a1)
-
-**Merged pull requests:**
-
-- fix\(it\): -oide is a diphthong with open o; plurals in -ìe; eroi [\#3158](https://github.com/TigreGotico/orthography2ipa/pull/3158) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.0.4a2](https://github.com/TigreGotico/orthography2ipa/tree/9.0.4a2) (2026-12-06)
 
