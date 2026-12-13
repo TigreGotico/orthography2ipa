@@ -2,14 +2,18 @@
 """Move ``inherits`` from an old ``x-clade-*`` tag to the linguatag node that replaced it.
 
 linguatag keeps a rename row for each merged clade (``linguatag.renamed_tags``). A child moves to
-the node only when the compiled IR of every spec that depends on the child stays byte for byte the
-same (the ``source`` block, which holds the commit, is left out). A child that would change an IR
-keeps its old parent.
+the node only when the compiled IR and the family path of every spec that depends on the child stay
+byte for byte the same (the ``source`` block, which holds the commit, is left out). A child that
+would change one keeps its old parent.
 
     python scripts/migrate_inherits.py --check   # fail when a child could still move
     python scripts/migrate_inherits.py --write   # move every child that can move
 
-A target that has no spec file (``gem-x-west``) never receives a child: the loader needs the file.
+A target that has no spec file (``gem-x-west``, ``alv``) never receives a child: the loader needs the file.
+
+A node that inherits from its own old clade tag moves to ``linguatag.parent(node)`` under the same
+gate. The field goes away when the node has no parent, and the node stays when the parent is an
+x-clade tag or has no spec file.
 """
 import argparse
 import hashlib
@@ -23,6 +27,8 @@ from pathlib import Path
 import linguatag
 
 DATA = Path(__file__).resolve().parent.parent / "orthography2ipa" / "data"
+# A node whose own old tag no longer renames to it: linguatag maps x-clade-atla1278 to ``alv``, not ``nic``.
+OWN_TAG = {"nic": "x-clade-atla1278"}
 INHERITS = re.compile(r'("inherits"\s*:\s*")([^"]+)(")')
 
 
@@ -38,13 +44,15 @@ def parent_of(code):
 
 
 def ir_digest(code):
-    """Per top-level key sha256 of the IR of *code*, or the error text."""
+    """Per top-level key sha256 of the IR of *code* plus its family path, or the error text."""
+    import orthography2ipa
     from orthography2ipa.ir.compiler import build_ir
     try:
         ir = build_ir(code)
     except Exception as err:  # a spec that cannot compile is a result too
         return {"error": f"{type(err).__name__}: {err}"}
     ir.pop("source")
+    ir["family_path"] = list(orthography2ipa.get(code).family_path)
     return {key: hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             for key, value in ir.items()}
 
@@ -76,40 +84,60 @@ def first_difference(before, after):
 
 
 def rewrite(code, old, new):
+    """Set ``inherits`` of *code* to *new*, or drop the field when *new* is None."""
     path = DATA / f"{code}.json"
     text = path.read_text(encoding="utf-8")
-    path.write_text(INHERITS.sub(lambda m: m.group(1) + new + m.group(3) if m.group(2) == old else m.group(0),
-                                 text, count=1), encoding="utf-8")
+    if new is None:
+        text = re.sub(r'^[ \t]*"inherits"\s*:\s*"' + re.escape(old) + r'",?[ \t]*\n', "", text, count=1, flags=re.M)
+    else:
+        text = INHERITS.sub(lambda m: m.group(1) + new + m.group(3) if m.group(2) == old else m.group(0),
+                            text, count=1)
+    path.write_text(text, encoding="utf-8")
+
+
+def node_moves(parents, target):
+    """{node: (old tag, new parent or None)} for each node that inherits from its own old clade tag.
+
+    The new parent is ``linguatag.parent(node)``. A parent that is an x-clade tag or has no spec
+    file keeps the node where it is.
+    """
+    out = {}
+    for code, old in parents.items():
+        if target.get(old) == code or (old and OWN_TAG.get(code) == old):
+            new = linguatag.parent(code)
+            if new is None or (DATA / f"{new}.json").exists() and not new.startswith("x-clade-"):
+                out[code] = (old, new)
+    return out
 
 
 def plan():
-    """Return (children, children that move, {kept child: reason}) for the tree as it is."""
+    """Return (all specs in scope {code: old}, {code: (old, new)} that move, {kept code: reason})."""
     target = aliases()
     parents = {path.stem: parent_of(path.stem) for path in DATA.glob("*.json")}
-    children = {code: parent for code, parent in parents.items() if parent in target}
-    moved = dict(children)
-    kept = {}
-    originals = dict(children)
-    # a node that inherits from its own child would close a cycle
-    while True:
-        mapped = {code: target[old] if code in moved else parents[code] for code, old in children.items()}
-        looped = [code for code in moved if code in _chain(code, {**parents, **mapped})]
-        if not looped:
-            break
-        for code in looped:
-            kept[code] = "cycle: the node inherits from the child"
-            del moved[code]
+    in_scope = {code: parent for code, parent in parents.items()
+                if parent in target or (parent and OWN_TAG.get(code) == parent)}
+    nodes = node_moves(parents, target)
+    kept = {code: "node keeps its parent: " + str(linguatag.parent(code))
+            for code in in_scope if (target.get(in_scope[code]) == code or code in OWN_TAG) and code not in nodes}
+    moved = {code: (old, nodes[code][1] if code in nodes else target[old])
+             for code, old in in_scope.items() if code not in kept}
+    mapped = {code: new for code, (old, new) in moved.items()}
+    looped = [code for code in moved if code in _chain(code, {**parents, **mapped})]
+    for code in looped:
+        kept[code] = "cycle: the node inherits from the child"
+        del moved[code]
     if not moved:
-        return originals, moved, kept
+        return in_scope, moved, kept
     watched = descendants(moved, parents)
     before = measure(watched)
     while moved:
-        for code, old in moved.items():
-            rewrite(code, old, target[old])
+        snapshot = {code: (DATA / f"{code}.json").read_text(encoding="utf-8") for code in moved}
+        for code, (old, new) in moved.items():
+            rewrite(code, old, new)
         after = measure(watched)
         broken = {c for c in watched if after[c] != before[c]}
-        for code, old in moved.items():
-            rewrite(code, target[old], old)
+        for code, text in snapshot.items():
+            (DATA / f"{code}.json").write_text(text, encoding="utf-8")
         if not broken:
             break
         # a child is kept when it differs itself or when a spec below it differs
@@ -118,7 +146,7 @@ def plan():
                 if child in moved:
                     kept[child] = "first differing field: " + first_difference(before[code], after[code])
                     del moved[child]
-    return originals, moved, kept
+    return in_scope, moved, kept
 
 
 def _chain(code, parents):
@@ -143,13 +171,12 @@ def main():
             json.dump(dict(zip(codes, pool.map(ir_digest, codes, chunksize=50))), sys.stdout)
         return 0
     originals, moved, kept = plan()
-    target = aliases()
     print(f"children in: {len(originals)}  rewritten: {len(moved)}  kept: {len(kept)}")
     for code, field in sorted(kept.items()):
         print(f"kept {code}  parent {originals[code]}  {field}")
     if args.write:
-        for code, old in moved.items():
-            rewrite(code, old, target[old])
+        for code, (old, new) in moved.items():
+            rewrite(code, old, new)
         return 0
     return 1 if moved else 0
 
