@@ -3,8 +3,10 @@
 The Convenção Ortográfica da Língua Mirandesa (1999), section S-, -SS-, -S-
 (PDF p. 16), says that ⟨s ss⟩ are apical sibilants and that ⟨ç z⟩ are
 predorsal sibilants, and it gives the pair coser [kuz̺er] / cozer [kuzer].
-Leite de Vasconcellos (1900, vol. I, §13, p. 190) describes ⟨ç⟩ as a
-"linguo-dental sibilante". The spec marks the apical series with U+033A and
+Leite de Vasconcellos (1900, vol. I, §13, pp. 189-190) gives ⟨c ç z⟩ the value
+of "o ç do Porto", a slightly more forward variant of the linguo-dental
+sibilante of Lisbon. The Convenção prints the predorsal series as plain [z];
+the spec follows its description and marks both series. The spec marks the apical series with U+033A and
 the predorsal series with U+033B, so a feature system does not read both
 series as apical.
 """
