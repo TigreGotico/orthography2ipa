@@ -40,7 +40,7 @@ def test_the_spelling_with_no_circumflex_has_the_same_value(with_accent, plain):
 
 @pytest.mark.parametrize("word, want", [
     # "estes ditongos são invariavelmente marcados ... tanto em sílaba oral como em nasal"
-    ("tiêmpo", "ˈtjẽpu"), ("fuônte", "ˈfwõtɨ"), ("bien", "ˈbjẽ"), ("cien", "ˈsjẽ"),
+    ("tiêmpo", "ˈtjẽpu"), ("fuônte", "ˈfwõtɨ"), ("bien", "ˈbjẽ"), ("cien", "ˈs̻jẽ"),
 ])
 def test_rising_diphthongs_before_a_nasal(word, want):
     assert ipa(word) == want

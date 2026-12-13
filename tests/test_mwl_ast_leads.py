@@ -202,8 +202,8 @@ class TestP6SibilantContrast:
         assert "s̺" in mwl.transcribe("sol")
 
     def test_predorsal_and_apical_distinct(self, mwl):
-        # 'calece' (soft c → predorsal [s]) vs 'sol' (apical [s̺]) differ
-        assert "lesɨ" in mwl.transcribe("calece")   # plain [s]
+        # 'calece' (soft c → predorsal [s̻]) vs 'sol' (apical [s̺]) differ
+        assert "les̻ɨ" in mwl.transcribe("calece")   # laminal [s̻]
         assert "s̺" in mwl.transcribe("sol")          # apical [s̺]
 
 

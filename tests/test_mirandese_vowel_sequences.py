@@ -38,7 +38,7 @@ def test_falling_diphthong(word, want):
     # rule 2.1.1: a final iu after a vowel is the stressed diphthong
     ("caiu", "kɐˈiw"), ("saiu", "s̺ɐˈiw"),
     # a written accent on the second vowel makes a hiatus
-    ("caídos", "kɐˈiðus̺"), ("paíç", "pɐˈis"), ("raízes", "rɐˈizɨs̺"),
+    ("caídos", "kɐˈiðus̺"), ("paíç", "pɐˈis̻"), ("raízes", "rɐˈiz̻ɨs̺"),
     ("biúba", "biˈuβɐ"), ("pertués", "pɨɾtuˈɛs̺"),
     # a sequence that is not a diphthong is a hiatus
     ("poeta", "puˈetɐ"), ("patear", "pɐtɨˈaɾ"),
@@ -50,10 +50,10 @@ def test_hiatus(word, want):
 @pytest.mark.parametrize("word, want", [
     # rule 2.3.1: "palavras esdrúxulas e pseudo esdrúxulas (próssimo, Márcio,
     # própio, notícia, defrência, óndia, fácele, carátele)"
-    ("notícia", "nuˈtisjɐ"), ("defrência", "dɨˈfɾẽsjɐ"), ("óndia", "ˈõdjɐ"),
-    ("Márcio", "ˈmaɾsiu"), ("própio", "ˈpɾɔpiu"),
-    ("bergáncia", "bɨɾˈɣɐ̃sjɐ"),        # mirandese_g2p: the same string
-    ("notícias", "nuˈtisjɐs̺"), ("própios", "ˈpɾɔpius̺"),
+    ("notícia", "nuˈtis̻jɐ"), ("defrência", "dɨˈfɾẽs̻jɐ"), ("óndia", "ˈõdjɐ"),
+    ("Márcio", "ˈmaɾs̻iu"), ("própio", "ˈpɾɔpiu"),
+    ("bergáncia", "bɨɾˈɣɐ̃s̻jɐ"),        # mirandese_g2p: the same string
+    ("notícias", "nuˈtis̻jɐs̺"), ("própios", "ˈpɾɔpius̺"),
     # no accent mark: the stress is on the i (words in the Portuguese spelling)
     ("maria", "mɐˈɾiɐ"), ("matias", "mɐˈtiɐs̺"),
 ])
