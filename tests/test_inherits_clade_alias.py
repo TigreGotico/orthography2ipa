@@ -6,7 +6,7 @@ import orthography2ipa
 
 
 @pytest.mark.parametrize("code, old, node", [
-    ("ine", "x-clade-indo1319", "ine"),
+    ("sc", "x-clade-sard1257", "sc"),
     ("gem-x-ingvaeon", "x-clade-west2793", "gem-x-west"),
 ])
 def test_old_clade_parent_resolves_to_node(code, old, node):

@@ -3,7 +3,7 @@
   "name": "Proto-Italic",
   "script": "IPA-reconstruction",
   "script_type": "reconstruction",
-  "inherits": "x-clade-ital1284",
+  "inherits": "ine",
   "graphemes": {
     "p": [
       "p"
