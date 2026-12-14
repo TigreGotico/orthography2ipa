@@ -184,6 +184,14 @@ The pages under `evaluation/generated/` are written by scripts.
 | [behaviour_is_data.md](contributing/behaviour_is_data.md) | How to add a behaviour as data, when the IR needs another mechanism, and the IR guards |
 | [silver_correction.md](contributing/silver_correction.md) | How to correct the IPA of the silver sentence sets with Claude |
 
+### Orthographies
+
+| Page | Covers |
+| :--- | :--- |
+| [index.md](orthographies/index.md) | The provisional working spellings for varieties with no official spelling |
+| [rionor.md](orthographies/rionor.md) | The working spelling of Rionorês: letters, digraphs, accents, stress and the normalization of a transcript |
+| [guadrami.md](orthographies/guadrami.md) | The working spelling of Guadramilês as a list of differences from Rionorês, with the variants of one transcript |
+
 ### Evaluation
 
 | Page | Covers |

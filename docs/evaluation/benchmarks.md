@@ -445,4 +445,4 @@ The table is a snapshot, not a CI-gated check. It has no ground truth to regress
 Stress placement alone rules out a byte-exact replacement almost everywhere. Segmental similarity shows how close the phone sequences are, and the oov-rate decides whether a swap can work. A near-zero oov-rate means that a symbol-mapping shim is enough. A high one means that a per-symbol translation table must be built and validated before a swap. English is the clear case: espeak-ng writes the TRAP vowel as ⟨a⟩ where this engine writes ⟨æ⟩. A low oov-rate shows output of a shape compatible with espeak-ng, not linguistic correctness, so this table never replaces the gold scoreboard.
 
 ---
-[← Silver IPA correction](../contributing/silver_correction.md) · [Home](../index.md) · [Benchmark gold datasets →](datasets.md)
+[← Guadramilês working orthography](../orthographies/guadrami.md) · [Home](../index.md) · [Benchmark gold datasets →](datasets.md)
