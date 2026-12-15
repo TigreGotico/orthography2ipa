@@ -1003,8 +1003,8 @@
       "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
       "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
       "url": null,
-      "pages": "19-20, 62",
-      "notes": "§18, p. 19: the sign wasla over an alif marks the elision of the spiritus lenis of a word-initial hemza vowel that the final vowel of the preceding word absorbs. §19, pp. 19-20: the elision applies to the article, the imperatives of form I, and the perfect, imperative and infinitive of forms VII-X. §99, p. 62: the prosthetic vowel is kesra when the second radical is pronounced with fetha or kesra, damma when it is pronounced with damma; fetha is never a prosthetic vowel. Page numbers come from the running heads of the saved djvu text.",
+      "pages": "19-21, 62",
+      "notes": "§18, p. 19: the sign wasla over an alif marks the elision of the spiritus lenis of a word-initial hemza vowel that the final vowel of the preceding word absorbs. §19, pp. 19-20: the elision applies to the article, the imperatives of form I, and the perfect, imperative and infinitive of forms VII-X. §99, p. 62: the prosthetic vowel is kesra when the second radical is pronounced with fetha or kesra, damma when it is pronounced with damma; fetha is never a prosthetic vowel. Page numbers come from the running heads of the saved djvu text. §20 (a), p. 21: 'A short vowel simply absorbs the alif conjunctionis with its vowel'.",
       "wikipedia_url": null
     },
     {
@@ -1762,6 +1762,58 @@
       "word_initial": true,
       "followed_by": "consonant",
       "notes": "Hamzat al-waṣl prosthesis (Wright I §19–20; Ryding 2005 §2.10): a word-initial bare waṣl ʼalif before a sukūn consonant takes the default prosthetic vowel /i/, giving [ʔiC…] not the illegal [ʔC…] onset (اسْأَل → [ʔisʔal], اشْتَرَيْت → [ʔiʃtarajt], اتَّصِل → [ʔittasˤil]). The /u/ of u-stem imperatives (اُكْتُب → [ʔuktub]) is written as ḍamma on the ʼalif and read directly, so only the unmarked default needs supplying. Fires only on the bare ʼalif's vowelless /ʔ/; hamzat-qatʕ ء/أ/إ carry their own vowel ([ʔV]) and never match."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA_EMPHATIC",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "followed_by_phoneme": [
+        "tˤ",
+        "dˤ",
+        "sˤ",
+        "ðˤ",
+        "zˤ",
+        "ɮˤ"
+      ],
+      "followed_by_3": "any",
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "AR_WASL_ALIF_AFTER_FA before an emphatic consonant: the short vowel is backed as AR_EMPHASIS_SPREAD_A_BEFORE does, because one rule fires per slot."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "followed_by_3": "any",
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "The same rule as AR_WASL_ALIF_AFTER_WA for the proclitic fa-: فَاسْتَقْبَلَ /fastaqbala/. The fatḥa of fa- absorbs the alif and its vowel (Wright 1896, I §20 (a), p. 21). A letter must follow the sukūn, so a pausal form keeps its long ā: فَازْ /faːz/."
     },
     {
       "id": "AR_EMPHASIS_SPREAD_A_AFTER",

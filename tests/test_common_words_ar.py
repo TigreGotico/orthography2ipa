@@ -12,6 +12,7 @@ CASES = [
     # waṣl alif after the proclitic wa-/fa-: silent, adds no length
     ("وَاسْمُهُ", "ˈwasmuhu"),
     ("فَاسْتَقْبَلَ", "fasˈtaqbala"),
+    ("فَاضْطَرَبَ", "fɑdˤˈtˤɑraba"),  # short and backed before an emphatic
     # guarding alif after the final wāw of a plural verb
     ("دَعَوْا", "ˈdaʕaw"),
     # alif maqṣūra with tanwīn fatḥ is read -an
@@ -19,6 +20,10 @@ CASES = [
     # controls
     ("اسْمُهُ", "ˈʔismuhu"),  # after a pause the waṣl alif is read ʔi
     ("وَادٍ", "ˈwaːdin"),  # a real long ā after wa-
+    # pausal forms: the sukūn is word-final, so the ā belongs to the stem
+    ("وَادْ", "ˈwaːd"),
+    ("فَازْ", "ˈfaːz"),
+    ("كَتَبُوا", "ˈkatabuː"),
 ]
 
 
@@ -30,3 +35,12 @@ def g2p():
 @pytest.mark.parametrize("text, expected", CASES)
 def test_common_word(g2p, text, expected):
     assert g2p.transcribe(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("فَاسْتَقْبَلَ", "fasˈtaqbala"),
+    ("فَاضْطَرَبَ", "fɑɮˤˈtˤɑraba"),
+    ("فَازْ", "ˈfaːz"),
+])
+def test_wasl_alif_after_fa_in_classical_arabic(text, expected):
+    assert G2P("arb").transcribe(text) == expected
