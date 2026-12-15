@@ -345,7 +345,7 @@ Stubs (192): Ngelima `agh`, Ali `aiy`, Asoa `asv`, Aushi `auh`, Bangba `bbe`, Ba
 | [Senhaja de Srair (Berber)](sjs.md) (page) | `sjs` | research | Afro-Asiatic > Berber |
 | [Central Atlas Tamazight](tzm.md) (page) | `tzm` | research | Afro-Asiatic > Berber |
 
-Stubs (6): Kabyle-Atlas Berber `ber-x-kabyle-atlas`, Bantu languages (family node) `bnt`, Proto-Chadic (family node) `cdc`, Proto-Cushitic (family node) `cus`, Karekare `kai`, Proto-Ethiopian-Semitic (family node) `sem-x-ethiopic`.
+Stubs (7): Kabyle-Atlas Berber `ber-x-kabyle-atlas`, Bantu languages (family node) `bnt`, Proto-Chadic (family node) `cdc`, Proto-Cushitic (family node) `cus`, Karekare `kai`, Khoisan (contact node) `khi`, Proto-Ethiopian-Semitic (family node) `sem-x-ethiopic`.
 
 ### Côte d’Ivoire
 
@@ -3112,8 +3112,6 @@ Stubs (1): Finnish Sign Language `fse`.
 | [Interslavic](isv.md) (page) | `isv` | research | Constructed |
 | [Nigerian Pidgin (Naijá)](pcm.md) (page) | `pcm` | research | Creole |
 | [Aquitanian (Proto-Basque)](https://tigregotico.github.io/orthography2ipa/#xaq) | `xaq` | research | Vasconic |
-
-Stubs (1): Khoisan (contact node) `khi`.
 
 ## North America
 
