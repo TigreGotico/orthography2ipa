@@ -217,18 +217,19 @@ def test_ar_explicit_alif_wasla_elides_after_proclitic():
     assert _bare("ar", "فَٱشْتَغَل") == "faʃtaɣal"
 
 
-def test_ar_bare_alif_wasl_is_not_disambiguated():
-    """The BARE-alif waṣl is honestly left unresolved — no reliable discriminator.
+def test_ar_bare_alif_wasl_is_resolved_only_by_shape():
+    """A waṣl alif after wa-/fa- is silent where its shape is distinctive.
 
-    ar notes: "A bare alif after a proclitic (⟨وَاشْتَرَيْت⟩) is NOT reliably
-    disambiguable from a genuine long-/aː/ mater: the sukūn that would mark the
-    waṣl also closes an ordinary /aː/ syllable (⟨فَات⟩ /faːt/, ⟨واحِد⟩ /waːħid/,
-    ⟨واسِع⟩ /waːsiʕ/)". The pin: the common maters are preserved, and the bare
-    waṣl form keeps its (over-long) reading until spelled with ⟨ٱ⟩.
+    Forms VII, VIII and X and the nouns ism, ibn and ithnān (Wright I §19 (c)
+    and (d), pp. 19-20) lose the alif after a short vowel (§20 (a), p. 21). A
+    sukūn alone is no evidence, because it also closes an ordinary /aː/
+    syllable, so a form I imperative keeps the over-long reading until it is
+    spelled with ⟨ٱ⟩.
     """
     assert _bare("ar", "فَات") == "faːt"          # mater preserved
     assert _bare("ar", "واحِد") == "waːħid"        # mater preserved
-    assert _bare("ar", "وَاشْتَرَيْت") == "waːʃtarajt"  # bare waṣl: not resolved
+    assert _bare("ar", "وَاشْتَرَيْت") == "waʃtarajt"  # form VIII
+    assert _bare("ar", "وَاضْرِبْ") == "waːdˤrib"  # form I imperative: not resolved
 
 
 def test_ar_wasl_epenthesis_word_initial():

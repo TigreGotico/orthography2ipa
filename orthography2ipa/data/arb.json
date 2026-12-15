@@ -1315,6 +1315,7 @@
         "اِلْغ",
         "اِلْه",
         "وية",
+        "ىً",
         "ٱل"
       ],
       "notes": "The key ⟨ال⟩ and the keys that start with it are the definite article only at the start of a word or after a proclitic. Stem-internally after ⟨ِي⟩ the alif is the letter of prolongation of the fatḥa of a yāʾ that bears a vowel, so كِيالَة reads /kijaːla/ and not */kiːala/: a yāʾ that bears its own vowel is a consonant, by the same inference as AR_GLIDE_YA_BEFORE_ITS_VOWEL from Wright I §2, p. 7 (ي and و are precisely our y and w) and §3, p. 7 (the letters ا ي و also serve to write the long vowels) and §6, p. 9 (they are letters of prolongation after the short vowel of their own kind). The tokenizer takes the longest key, so the article key still reads the alif and the lām, and this rule only reads the neighbour that the key supplies. The key ⟨وية⟩ is in the list because its first reading begins with a vowel. scripts/gen_glide_article_keys.py computes the list from every Arabic spec, so the one rule serves all lects. arbtok's ConsonantalGlideRescorer reads the same yāʾ as a consonant before a vowel-initial slot (issue 3296).",
@@ -1776,9 +1777,17 @@
         "ف"
       ],
       "preceded_by_2": "word_boundary",
+      "followed_by_phoneme_3": [
+        "t",
+        "tˤ"
+      ],
       "followed_by_grapheme_2": [
         "ْ"
       ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "AR_WASL_ALIF_AFTER_FA_DERIVED before an emphatic consonant: the short vowel is backed as AR_EMPHASIS_SPREAD_A_BEFORE does, because one rule fires per slot.",
       "followed_by_phoneme": [
         "tˤ",
         "dˤ",
@@ -1786,15 +1795,10 @@
         "ðˤ",
         "zˤ",
         "ɮˤ"
-      ],
-      "followed_by_3": "any",
-      "source_id": "wright1896_wasla",
-      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
-      "citation_status": "cited",
-      "notes": "AR_WASL_ALIF_AFTER_FA before an emphatic consonant: the short vowel is backed as AR_EMPHASIS_SPREAD_A_BEFORE does, because one rule fires per slot."
+      ]
     },
     {
-      "id": "AR_WASL_ALIF_AFTER_FA",
+      "id": "AR_WASL_ALIF_AFTER_FA_DERIVED",
       "phonemes": [
         "aː"
       ],
@@ -1806,14 +1810,96 @@
         "ف"
       ],
       "preceded_by_2": "word_boundary",
+      "followed_by_phoneme_3": [
+        "t",
+        "tˤ"
+      ],
       "followed_by_grapheme_2": [
         "ْ"
       ],
-      "followed_by_3": "any",
       "source_id": "wright1896_wasla",
       "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
       "citation_status": "cited",
-      "notes": "The same rule as AR_WASL_ALIF_AFTER_WA for the proclitic fa-: فَاسْتَقْبَلَ /fastaqbala/. The fatḥa of fa- absorbs the alif and its vowel (Wright 1896, I §20 (a), p. 21). A letter must follow the sukūn, so a pausal form keeps its long ā: فَازْ /faːz/."
+      "notes": "After the proclitic fa-, the alif of the perfect, imperative and verbal noun of forms VIII and X: the consonant with sukūn stands before the ⟨ت⟩ or ⟨ط⟩ of the stem is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA_FORM_VII",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_phoneme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "After the proclitic fa-, the alif of form VII: the ⟨ن⟩ of the stem carries the sukūn is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA_ISM",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "followed_by_phoneme_3": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (d) and §20 (a), pp. 20 and 21",
+      "citation_status": "cited",
+      "notes": "After the proclitic fa-, the alif of the noun اسْم is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA_IBN",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_phoneme": [
+        "b",
+        "θ"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (d) and §20 (a), pp. 20 and 21",
+      "citation_status": "cited",
+      "notes": "After the proclitic fa-, the alif of the nouns ابْن, ابْنَة and اثْنَان is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
     },
     {
       "id": "AR_EMPHASIS_SPREAD_A_AFTER",

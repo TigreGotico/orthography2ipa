@@ -24,6 +24,9 @@ CASES = [
     ("وَادْ", "ˈwaːd"),
     ("فَازْ", "ˈfaːz"),
     ("كَتَبُوا", "ˈkatabuː"),
+    ("وَانْكَسَرَ", "wanˈkasara"),  # form VII
+    ("وَابْنُهُ", "ˈwabnuhu"),  # ibn
+    ("طَوِيل", "tˤɑˈwiːl"),  # the guarding-alif rule leaves awi whole
 ]
 
 
@@ -44,3 +47,11 @@ def test_common_word(g2p, text, expected):
 ])
 def test_wasl_alif_after_fa_in_classical_arabic(text, expected):
     assert G2P("arb").transcribe(text) == expected
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    ("apc", "فَاهْمَة", "ˈfaːhma"),
+    ("afb", "وَاقْفَة", "ˈwaːɡfa"),
+])
+def test_a_dialect_participle_keeps_its_long_vowel(lang, text, expected):
+    assert G2P(lang).transcribe(text) == expected
