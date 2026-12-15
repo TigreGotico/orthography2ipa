@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Proto-Mashriqi (Eastern) Arabic, GROUPING NODE (glue node) for Egyptian (arz-EG), Sudanese (apd-SD), Chadian/Nigerian West-Sudanic (shu-TD → shu-NG) and the Levantine subtree (apc → apc-SY/apc-LB/apc-JO/apc-PS), plus Mesopotamian acm-IQ/ar-IQ-x-qeltu.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 2000 to 2014. [Sources](#sources) lists them. The spec file writes 43 of the 255 spellings of its letter table and takes the other 212 from [Arabic](ar.md) `ar`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 2000 to 2014. [Sources](#sources) lists them. The spec file writes 43 of the 256 spellings of its letter table and takes the other 213 from [Arabic](ar.md) `ar`.
 
 The [spec file](../../orthography2ipa/data/ar-x-mashriqi.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -304,6 +304,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨وِالنن⟩ | [winn] |  |
 | ⟨وِٱ⟩ | [wi] |  |
 | ⟨ى⟩ | [aː] |  |
+| ⟨ىً⟩ | [an] |  |
 | ⟨ي⟩ | [j] [iː] | default [j] [iː] · word final [iː] [j] |
 | ⟨يي⟩ | [jj] |  |
 | ⟨يَ⟩ | [ja] |  |
@@ -369,7 +370,7 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 45 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 49 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -406,6 +407,10 @@ The spec applies 45 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | [Watson 2002](#src-watson2002), Davis 1995, Card 1983 |
+| `AR_WASL_ALIF_AFTER_WA` | /waː/ → [wa], word-initially, with more context in the spec | ⟨وَاسْمُهُ⟩ [wasmuhu] | - |
+| `AR_WASL_ALIF_AFTER_FA_EMPHATIC` | /aː/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ], spelled ⟨َا⟩, after ⟨ف⟩, with more context in the spec | - | - |
+| `AR_WASL_ALIF_AFTER_FA` | /aː/ → [a], spelled ⟨َا⟩, after ⟨ف⟩, with more context in the spec | ⟨فَاسْتَقْبَلَ⟩ [fastaqbala] | - |
+| `AR_ALIF_AL_FARIQA` | /aː/ → ∅, word-finally, spelled ⟨ا⟩, after ⟨ْ⟩, with more context in the spec | - | - |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | [Watson 2002](#src-watson2002), Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |

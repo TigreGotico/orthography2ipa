@@ -29,6 +29,9 @@
     "وَا": [
       "waː"
     ],
+    "ىً": [
+      "an"
+    ],
     "يَا": [
       "jaː"
     ],
@@ -133,6 +136,17 @@
   },
   "allophones": {},
   "sources": [
+    {
+      "id": "wright1896_wasla",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press",
+      "url": null,
+      "pages": "11, 12, 19, 21",
+      "notes": "Read in the rendered page images. §7 rem. a, p. 11: after wāw at the end of a word 'alif is often written, particularly in the plural of verbs', e.g. نَصَرُوا, 'This alif, in itself quite superfluous (alif otiosum), is intended to guard against the possibility of the preceding wāw being separated from the body of the word', called the guarding or separating alif. §8 rem. a, p. 12: ً takes an alif after all consonants except ة, 'However, when it precedes a ى, no alif is written, as in هُدًى'; 'This alif in no way affects the quantity of the vowel, which is always short: bābăn, riḥăn'. §18, p. 19: when the vowels with hamza at the start of a word are absorbed by the final vowel of the preceding word, the elision is marked by the sign wasla; §19 (c), p. 19: this holds for the alif of the perfect, imperative and nomen actionis of forms VII and following, with the example وَاسْتُعْمِلَ 'and he was appointed governor'. §20 (a), p. 21: 'A short vowel simply absorbs the alif conjunctionis with its vowel'.",
+      "wikipedia_url": null
+    },
     {
       "id": "wright1896_glides",
       "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
@@ -253,6 +267,92 @@
   },
   "notes": "Modern Standard Arabic (MSA). Inherits its grapheme/allophone inventory from Classical Arabic (arb) via graphemes_base/allophones_base, with one MSA-specific override: ض is transcribed [dˤ] (emphatic alveolar stop), not the Classical lateral-fricative [ɮˤ] Sibawayhi describes and arb.json retains — MSA has merged ض onto the plosive series (Watson 2002; Standard_Arabic_phonology). INPUT CONTRACT / KNOWN LIMITATION: this spec assumes fully-diacritized (fully tashkeel-marked) input. Standard written MSA text omits short-vowel diacritics (fatḥa/ḍamma/kasra/sukūn/shadda/tanwīn) almost everywhere outside the Quran, children's books, and pedagogical material; undiacritized input is NOT disambiguated by this spec (no morphological/statistical diacritic-restoration is implemented) and will transcribe incorrectly or incompletely wherever short vowels or gemination are orthographically absent. To degrade gracefully on undiacritized skeletons the hamza carriers أ/إ fall back to their hamza+vowel default readings (ʔa/ʔi) and the matres ا/ي/و default to their long-vowel readings medially/finally. ENGINE IMPROVEMENTS (arbtok migration): (1) LIGATURE / PRESENTATION-FORM NORMALIZATION — the engine decomposes Arabic Presentation Forms-A/B (U+FB50–FDFF, U+FE70–FEFF), incl. the lam-alif ligatures ﻻ/ﻷ/ﻵ/ﻹ, to their canonical letters before tokenization, so ﻻ → [laː] (was empty). Arabic-script-scoped; no other script touched. (2) GEMINATION — shadda (ّ) now geminates its consonant (a doubled consonant, not a stranded length mark), for ALL consonants incl. the glides ي/و, via a normalization-time transform handling both C+shadda+harakat and C+harakat+shadda orderings: عَمَّ → [ʕamma], عُيِّنَ → [ʕujjina], قَوَّاس → [qawwaːs] (Ryding 2005 ch.2, pp.15–16; Watson 2002). This replaces the old inherited ّ → ː mapping. The greedy ـِي digraph is corrected by the AR_GLIDE_* allophone rules: a glide before another vowel or before its own geminate copy is consonantal, not length, so the nisba suffixes read ـِيّ /-ijj/ and ـِيَّة /-ijja/ (مِصْرِيّ misˤrijj, حُرِّيَّة ħurrijja) while a quiescent glide stays long (فِي fiː). (3) ar-LEAF SPEC FIXES — يَ/وَ are onsets /ja/,/wa/ (not diphthongs; diphthongs /aj/,/aw/ come from fatḥa-first َي/َو; Ryding 2005 pp.29–30); أ/إ are bare /ʔ/ before a written vowel with the vowel from the harakat (Ryding 2005 p.16 'strong hamza is a regular consonant'), so إِيْمَان → [ʔiːmaːn] (no ʔiiː doubling); word-final ي/و prefer the long-vowel reading via positional_graphemes word_final (يُصَلِّي → …[iː]; Ryding 2005 pp.25–27); ة after a harakat is the pausal /a/ (the preceding fatḥa supplies it) so مَدْرَسَة → [madrasa]; but a ة that CARRIES a vowel of its own is pronounced /t/ (before_vowel → [t]) — the tāʾ marbūṭa is only silent at a pause, and a case ending or an iḍāfa is not a pause: مَدِينَةُ الطِّفْل is [madiːnatu tˤtˤifl], not [madiːnau …] (Ryding 2005 §2.3.2). Remaining engine limits (need sentence/cross-word context, left unmodeled): ة construct-state /at/ in iḍāfa; pausal iʿrāb and word-final ا; cross-word sun-letter assimilation (see AR_SUN_ASSIMILATION). sandhi_rules is inherited directly from arb (AR_SUN_ASSIMILATION, AR_HAMZAT_WASL, AR_PAUSAL_TANWIN) with no leaf-level override; AR_SUN_ASSIMILATION fires between whitespace-separated tokens; the attached article ال- inside a word assimilates through the AR_SUN_ARTICLE_* allophone rules (see BARE SUN-LETTER ARTICLE below). No stress block is declared: MSA word stress is quantity-sensitive (driven by syllable weight, not written vowel-length-independent orthography) and highly register/dialect-variable in connected speech, so it is not reliably orthography-predictable; this exempts the spec from the research-tier stress requirement per docs/specs/quality_tiers.md. Gold benchmark: CUNY-CL/wikipron 'ara_arab_broad.tsv' (Wiktionary-sourced broad IPA transcriptions, community-curated, ~17.5k pairs) registered as the 'ar' entry of the 'wikipron' dataset in scripts/benchmark.py, matching the precedent already used for gl/es/pt in this project. EMPHATIC SPREADING: this spec now models pharyngealization (emphasis) spreading via allophone_rules (AR_EMPH_BACK_*): short /a/ and long /aː/ back to [ɑ]/[ɑː] when adjacent to an emphatic consonant /tˤ dˤ sˤ ðˤ/ (Watson 2002 ch. Emphasis; Ryding 2005 §2). HONESTY NOTE ON THE GOLD: the registered 'ar wikipron' gold is a BROAD Wiktionary transcription that writes the backed vowel as plain /a/, so it cannot reward the (correct) narrow [ɑ] realisation; activating the rule therefore adds a small uniform penalty (~+0.0015 PER, well below the 0.005 benchmark-regression epsilon). This is the same broad-gold limitation documented for the Catalan nasal-assimilation pilot (docs/engine/allophony.md); the rule is retained because it is linguistically correct and the movement is within measurement noise. Sun-letter /l/ assimilation is handled by the inherited AR_SUN_ASSIMILATION sandhi rule (not duplicated here); it fires only across whitespace-separated tokens. Inside a word, the AR_SUN_ARTICLE_* allophone rules assimilate the attached article. MEASURED UNDECIDABLE-INPUT CEILING. The input contract above is stated as a limitation; this is what it costs, measured. Exactly one of the 1,292,417 ipadict rows (857,160 distinct headwords) carries any ḥaraka at all — نشاشيبِيّ, one kasra in the whole file — while the gold transcriptions are fully vocalised: 29.3% of their characters are short vowels, counting a short vowel and a long one as different segments, since the abjad writes the long vowels. Deleting every short vowel from the gold and rescoring with the harness's own scorer gives PER 0.2808 over 857,160 scored headwords (scripts/omission_score.py, which computes it through the scorer's own normalisation and edit distance), which is what a spec that emitted perfect consonants and long vowels and simply omitted the short vowels would score, and is therefore the omission score for the ipadict row. An omission score is not a lower bound. Deleting a segment and guessing it wrong cost the same single edit, so a spec that guesses the likeliest value beats omission whenever the guess lands, and rows do come in below it. That row stands at 0.3783, so about 9.8 PER points separate the score from the omission score. That gap is rule error and is tractable; the omission score covers undecidable input that no grapheme table can recover. A gap above the omission score is a defect hypothesis, not an excuse: Hebrew sat above its own omission score for what looked like the same structural reason and the excess turned out to be a real defect, an unmapped geresh. The WikiPron row is the direct proof. Not one of its 14,272 input words carries a ḥaraka, its short-vowel omission score is 0.2425, and the row scores 0.3129 — but the SAME gold with the input auto-diacritized (the wikipron_ar_diacritized row, wired in scripts/benchmark.py) scores 0.1721, below that omission score. Vocalisation is worth about 14 PER points, more than any grapheme-table change could be worth. No dialect row has such a companion: the diacritized loader is registered for ar alone, and extending it to the dialect rows is the single highest-value follow-up in the Arabic family. Such a companion has to be labelled restored-MSA input rather than native vocalisation — the restorer targets MSA and Classical Arabic, so what it writes onto dialect orthography is an MSA reading, and a dialect row scored against it measures the spec plus that assumption. BARE SUN-LETTER ARTICLE. Undiacritized text writes no shadda, so the AR_SUN_ARTICLE_* allophone rules give the word-initial article the value of a following sun letter other than ل; the letter's own slot supplies the second half of the geminate: الشمس begins aʃʃ-. The article stays its own slot. A word that carries any haraka keeps the lām as written. Wright 1896 vol. I §14, p. 15: the euphonic tèšdīd is used \"(a) With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\". The relative pronouns (الذي allaðiː) and the l-initial form VIII words (التزام iltizaːm) also begin with ال+C and are word_exceptions.",
   "allophone_rules": [
+    {
+      "id": "AR_WASL_ALIF_AFTER_WA",
+      "phonemes": [
+        "waː"
+      ],
+      "surface": "wa",
+      "word_initial": true,
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "After the proclitic wa-, an alif whose next consonant carries sukūn is the hamzat al-waṣl of the following word. A short vowel absorbs it, so the alif adds no length: وَاسْمُهُ /wasmuhu/, وَاسْتُعْمِلَ /wastuʕmila/ (Wright 1896, I §19 (c), p. 19; §20 (a), p. 21). The examples of §19 all show the waṣl alif before a consonant with sukūn (اسْمَعْ, اُقْتُلْ, اسْتُعْمِلَ), so that sukūn is the written cue; a long ā before a vowelled consonant is left alone: وَادٍ keeps /waːdin/."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA_EMPHATIC",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "followed_by_phoneme": [
+        "tˤ",
+        "dˤ",
+        "sˤ",
+        "ðˤ",
+        "zˤ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "AR_WASL_ALIF_AFTER_FA before an emphatic consonant: the short vowel is backed as AR_EMPH_BACK_A_BEFORE does, because one rule fires per slot."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_FA",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "َا"
+      ],
+      "preceded_by_grapheme": [
+        "ف"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "The same rule as AR_WASL_ALIF_AFTER_WA for the proclitic fa-: فَاسْتَقْبَلَ /fastaqbala/. The fatḥa of fa- absorbs the alif and its vowel (Wright 1896, I §20 (a), p. 21)."
+    },
+    {
+      "id": "AR_ALIF_AL_FARIQA",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "",
+      "grapheme": [
+        "ا"
+      ],
+      "word_final": true,
+      "preceded_by_grapheme": [
+        "ْ"
+      ],
+      "preceded_by_phoneme_2": [
+        "aw",
+        "uw"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §7 rem. a, p. 11",
+      "citation_status": "cited",
+      "notes": "The alif after a final wāw with sukūn, as in the plural verb دَعَوْا, is the guarding or separating alif and is silent: it only keeps the wāw from being read as the conjunction wa- (Wright 1896, I §7 rem. a, p. 11). Final only, because a medial alif after wāw is a long vowel."
+    },
     {
       "id": "AR_SUN_ARTICLE",
       "phonemes": ["al"],

@@ -1,0 +1,32 @@
+"""Waṣl alif after wa-/fa-, silent guarding alif, and ىً read -an.
+
+Rules: Wright 1896, A Grammar of the Arabic Language, vol. I, §7 rem. a (p. 11),
+§8 rem. a (p. 12), §19 (c) (p. 19), §20 (a) (p. 21). The gold is derived by hand
+from those rules; the stress mark follows the spec's quantity-sensitive stress.
+"""
+import pytest
+
+from orthography2ipa.g2p import G2P
+
+CASES = [
+    # waṣl alif after the proclitic wa-/fa-: silent, adds no length
+    ("وَاسْمُهُ", "ˈwasmuhu"),
+    ("فَاسْتَقْبَلَ", "fasˈtaqbala"),
+    # guarding alif after the final wāw of a plural verb
+    ("دَعَوْا", "ˈdaʕaw"),
+    # alif maqṣūra with tanwīn fatḥ is read -an
+    ("هُدىً", "ˈhudan"),
+    # controls
+    ("اسْمُهُ", "ˈʔismuhu"),  # after a pause the waṣl alif is read ʔi
+    ("وَادٍ", "ˈwaːdin"),  # a real long ā after wa-
+]
+
+
+@pytest.fixture(scope="module")
+def g2p():
+    return G2P("ar")
+
+
+@pytest.mark.parametrize("text, expected", CASES)
+def test_common_word(g2p, text, expected):
+    assert g2p.transcribe(text) == expected

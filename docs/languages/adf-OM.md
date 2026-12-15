@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Coastal Dhofari Arabic, the Arabic of Salalah and the Dhofar coast of southern Oman. INPUT CONTRACT: transcribes orthography+harakat. It hangs off acx-OM and declares one delta, which is a range rather than a value.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2004 to 2013. [Sources](#sources) lists them. The spec file writes 1 of the 252 spellings of its letter table and takes the other 251 from [Omani Arabic](acx-OM.md) `acx-OM`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2004 to 2013. [Sources](#sources) lists them. The spec file writes 1 of the 253 spellings of its letter table and takes the other 252 from [Omani Arabic](acx-OM.md) `acx-OM`.
 
 The [spec file](../../orthography2ipa/data/adf-OM.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -293,6 +293,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨وِالنن⟩ | [winn] |  |
 | ⟨وِٱ⟩ | [wi] |  |
 | ⟨ى⟩ | [aː] |  |
+| ⟨ىً⟩ | [an] |  |
 | ⟨ي⟩ | [j] [iː] | default [j] [iː] · word final [iː] [j] |
 | ⟨يي⟩ | [jj] |  |
 | ⟨يَ⟩ | [ja] |  |
@@ -355,7 +356,7 @@ Stress falls on the antepenult by default. Stress is sensitive to syllable weigh
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 51 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 55 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -392,6 +393,10 @@ The spec applies 51 allophone rules after the letters are read. The change colum
 | `AR_EMPHASIS_SPREAD_U_BEFORE` | /u/ → [ʊ], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_AFTER` | /uː/ → [ʊː], after an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
 | `AR_EMPHASIS_SPREAD_UU_BEFORE` | /uː/ → [ʊː], before an emphatic consonant | - | Watson 2002, Davis 1995, Card 1983 |
+| `AR_WASL_ALIF_AFTER_WA` | /waː/ → [wa], word-initially, with more context in the spec | ⟨وَاسْمُهُ⟩ [wasmuhu] | - |
+| `AR_WASL_ALIF_AFTER_FA_EMPHATIC` | /aː/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ], spelled ⟨َا⟩, after ⟨ف⟩, with more context in the spec | - | - |
+| `AR_WASL_ALIF_AFTER_FA` | /aː/ → [a], spelled ⟨َا⟩, after ⟨ف⟩, with more context in the spec | ⟨فَاسْتَقْبَلَ⟩ [fastaqbala] | - |
+| `AR_ALIF_AL_FARIQA` | /aː/ → ∅, word-finally, spelled ⟨ا⟩, after ⟨ْ⟩, with more context in the spec | - | - |
 | `AR_EMPH_BACK_A_AFTER` | /a/ → [ɑ], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
