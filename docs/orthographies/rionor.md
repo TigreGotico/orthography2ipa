@@ -124,7 +124,7 @@ Notes on the vowel groups:
 | Macias also prints ‹-um› for the same ending. | Macias p. 26 | *metienum*, *prendenum* |
 | A nasal consonant can be lost in some words. | Macias p. 27 | *home* (homem), *bô* (bom) |
 
-The spec lists ‹algua› and ‹ua› as word exceptions with a nasal [ũ]. The same letters also write oral forms, such as *cua* (com a), so the spec does not apply the nasal value to every ‹ua›.
+The spec lists ‹algua› and ‹ua› as word exceptions with a nasal [ũ]. Macias glosses *cua* as "com uma" (p. 28: *cua piedra*, *cua fia*). The spec reads ‹ua› as oral except in *algua* and *ua*. That oral reading is the spec's own choice, with no source: it is an open point.
 
 ## Diacritics
 
@@ -176,6 +176,7 @@ The default in the last row is not a Rionorês rule. As a working rule with no s
 - The sound of the result of -lh-: [ʎ] or [j].
 - The vowel quality of ‹uô›, and the choice between acute and circumflex.
 - The stress of third person plural forms such as *tchamaban* (Macias p. 26). Macias prints them with no accent. The spec stresses a final syllable that ends in ‹n›. If the stress stays where Portuguese *chamavam* has it, the two do not agree.
+- *cua* ("com uma", Macias p. 28) and other ‹ua› words: oral or nasal. The spec reads ‹ua› as oral except in *algua* and *ua*, with no source.
 - The letters ‹k›, ‹w›, ‹oi› and ‹ui›. No Rionorês form is printed for them.
 
 ---

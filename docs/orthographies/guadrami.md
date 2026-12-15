@@ -12,7 +12,7 @@ This spelling is a provisional working representation for computational work (G2
 
 ## What this page is
 
-Guadramilês is the Astur-Leonese variety of Guadramil, in the district of Bragança. It has no official spelling. The spec `ast-PT-x-guadrami` takes all its graphemes from the spec `ast-PT-x-rionor`. This page therefore lists only the differences from the [Rionorês spelling](rionor.md). Any point that this page does not list follows that page.
+Guadramilês is the Astur-Leonese variety of Guadramil, in the district of Bragança. It has no official spelling. The spec `ast-PT-x-guadrami` takes all its graphemes from the spec `ast-PT-x-rionor`. This page therefore lists only the differences from the [Rionorês spelling](rionor.md). A grapheme that this page does not list has the value that the Rionorês page gives. Word-level exceptions of the Rionorês spec do not apply: the guadrami spec has none.
 
 Where a source gives no evidence for a point, the table says "no source". Such a point keeps the Rionorês spelling or stays open.
 
@@ -22,7 +22,7 @@ Where a source gives no evidence for a point, the table says "no source". Such a
 | :--- | :--- |
 | Esquisse | Leite de Vasconcellos (1901), *Esquisse d'une dialectologie portugaise*, §§151-152, pp. 200-201. |
 | EPM II | Leite de Vasconcellos (1901), *Estudos de Philologia Mirandesa*, vol. II, pp. 54-55. |
-| ALEPG_Guadramil_5 | ALEPG_Guadramil_5 (CLUL TEITOK), "O casamento e a boda", recorded in 1976. The speakers are INF 1 and INF 2, and the interviewer is JS. |
+| ALEPG_Guadramil_5 | ALEPG_Guadramil_5 (CLUL TEITOK), "O casamento e a boda", recorded in 1976. The speakers are INF 1 and INF 2, and the interviewer is JS. Utterance ids u-N are the `id` attributes of the TEI file; u-19 to u-36 repeat u-1 to u-18. A copy of the TEI file as served is in the papers library. |
 
 Vasconcelos writes with a phonetic notation. It has dots, tildes and diaeresis marks on vowels. This page keeps the base letters and drops those marks in the working spelling. The tables print a form as Vasconcelos prints it, and name the mark where it matters.
 
@@ -100,6 +100,7 @@ Use the rules of the [Rionorês page](rionor.md#normalizing-a-field-transcript).
 - The sound of the result of -lh- in the speech of today.
 - The past tense endings -ei, -este and -ónẽ in an ordinary spelling.
 - The masculine article: ‹o› or ‹ou›.
+- *ua* and *algua*: the rionor spec lists them as word exceptions with a nasal [ũ] (Macias p. 25), but the guadrami spec has no word exceptions, so it reads them as oral (*ua* [ˈwa]). No Guadramil source gives these words.
 - The one transcript with text has two speakers, and it was recorded in 1976. A larger body of transcripts can change the choices above.
 
 ---
