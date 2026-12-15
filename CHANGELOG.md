@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.3.2a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.2a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.1a1...10.3.2a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): require linguatag 7.5.11a1 [\#3329](https://github.com/TigreGotico/orthography2ipa/pull/3329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.1a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.1a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.0a4...10.3.1a1)
