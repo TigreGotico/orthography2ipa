@@ -174,26 +174,15 @@ def assign_computed_tones(graphemes: Sequence[str], segments: Sequence[str],
                           rules, atoms: Sequence[str] = ()) -> str:
     """Write each syllable's tone into *segments*, per the spec's tone rules.
 
-    Some orthographies do not spell tone with a tone letter at all: they
-    spell it with the SHAPE of the syllable — the class its initial
-    consonant belongs to, whether the rime is checked, how long the vowel
-    is, and which of the tone marks (if any) rides the initial. Thai and
-    the other Tai orthographies are the clear case. The tone of such a
-    syllable is not in any one grapheme, so no grapheme table can carry
-    it and :func:`dock_tone_marks` has nothing to move; it has to be
-    computed from the syllable once the syllable exists.
-
-    *graphemes* and *segments* are the parallel per-slot arrays of one
-    reading: the grapheme key each slot matched, and the IPA it produced
-    (``""`` for a slot that spells no segment). The tone letter is
-    appended at the end of its syllable, where IPA writes it; a spec
-    whose transcription convention puts it on the nucleus instead reads
-    it back with :func:`dock_tone_marks`.
-
-    Every fact consulted — which letters belong to which class, which
-    marks exist, which codas check a syllable, and the class × shape ×
-    mark table itself — comes from *rules*, so this function names no
-    language and no script.
+    Some orthographies spell tone with the shape of the syllable and not with a tone
+    letter: the class of the initial consonant, whether the rime is checked, the vowel
+    length and the tone mark on the initial (Thai and the other Tai orthographies). No
+    grapheme table can carry that, so the tone is computed once the syllable exists.
+    *graphemes* and *segments* are the parallel per-slot arrays of one reading: the
+    grapheme key of each slot and its IPA (``""`` for a slot that spells no segment). The
+    tone letter is appended at the end of its syllable. A spec whose convention puts it on
+    the nucleus reads it back with :func:`dock_tone_marks`. Every fact comes from *rules*,
+    so this function names no language and no script.
     """
     sylls = _syllable_slots(segments)
     if not sylls:

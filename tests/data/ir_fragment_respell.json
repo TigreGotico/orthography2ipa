@@ -1,0 +1,4 @@
+{"ir_version": 1, "langs": ["pt-PT"],
+ "respell": {"words": {"acção": "ação", "phyton": "biton"},
+             "rewrite": [{"pattern": "ph", "template": "f", "source": "invented test row"},
+                         {"pattern": "fy", "template": "fi", "source": "invented test row: it reads the output of the row before"}]}}

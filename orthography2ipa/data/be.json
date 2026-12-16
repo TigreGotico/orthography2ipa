@@ -481,7 +481,7 @@
       "ʊ"
     ]
   },
-  "parent": "x-clade-east1426",
+  "inherits": "x-clade-east1426",
   "notes": "Standard Belarusian (Tarashkevitsa/Narkamaŭka). Distinctive features: ⟨г⟩ = [ɣ] (voiced velar fricative, not plosive), ⟨ў⟩ = [w] (unique letter for non-syllabic /w/), pervasive аканне (unstressed /ɔ/ → [a]), яканне (unstressed /ɛ/ → [i] after soft consonants), full affricate writing: ⟨дз⟩ = [dz], ⟨дж⟩ = [dʒ].",
   "quality": "research",
   "script_type": "alphabet",
@@ -498,6 +498,16 @@
       "wikipedia_url": "https://en.wikipedia.org/wiki/Slavic_languages"
     },
     {
+      "id": "chahouski_chahouskaya2010",
+      "author": "Čachoŭski, H. K. & Čachoŭskaja, T. L.",
+      "year": 2010,
+      "title": "Suchasnaja bielaruskaja mova. Fanietyka. Fanalohija. Arfaepija (electronic lecture course)",
+      "publisher": "Belarusian State University, Philological Faculty",
+      "url": null,
+      "pages": "105",
+      "notes": "Printed p. 105: dzekanne and cekanne, no change at a morpheme seam."
+    },
+    {
       "id": "mayo1993",
       "author": "Mayo, P.",
       "year": 1993,
@@ -506,6 +516,15 @@
       "url": null,
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "valochka_zelianka2012",
+      "author": "Valochka, G. M. & Zelianko, V. U.",
+      "year": 2012,
+      "title": "Bielaruskaja mova. 5-9 klasy. Vyvuchaem bielaruski pravapis (3rd ed.)",
+      "publisher": "Aversev, Minsk",
+      "pages": "126",
+      "notes": "School aid for the 2008 orthography law. Read from the saved PDF."
     }
   ],
   "wikipedia": [
@@ -517,9 +536,7 @@
     "start_year": 1300,
     "end_year": null
   },
-  "glottolog_code": "bela1254",
   "iso639_3": "bel",
-  "wikidata_qid": "Q9091",
   "wals_code": "blr",
   "location": {
     "latitude": 53.2307,
@@ -596,7 +613,9 @@
         "fʲ",
         "ʋʲ"
       ],
-      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]. s/z also soften before soft labials: звер [zʲvʲer]."
+      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]. s/z also soften before soft labials: звер [zʲvʲer]. Chahouski & Chahouskaya, p. 41: «Цвѐрдыя зубныя [з], [с] не спалучаюцца з наступнымі мяккімі зычнымі ([з], [с] становяцца мяккімі), за выключэннем заднеязычных [h'], [к'], [х']».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 41"
     },
     {
       "id": "BE_REGR_PALAT_z",
@@ -617,7 +636,9 @@
         "fʲ",
         "ʋʲ"
       ],
-      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]. s/z also soften before soft labials: звер [zʲvʲer]."
+      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]. s/z also soften before soft labials: звер [zʲvʲer]. Chahouski & Chahouskaya, p. 41: «Цвѐрдыя зубныя [з], [с] не спалучаюцца з наступнымі мяккімі зычнымі ([з], [с] становяцца мяккімі), за выключэннем заднеязычных [h'], [к'], [х']».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 41"
     },
     {
       "id": "BE_REGR_PALAT_n",
@@ -633,7 +654,10 @@
         "zʲ",
         "lʲ"
       ],
-      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive palatalization before soft dentals (Mayo (1993) Belarusian, in Comrie & Corbett (eds.) The Slavonic Languages, Routledge, phonology section): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 41: hard [н] does not combine with a following soft consonant; p. 105: [л], [н] before soft [z'], [ц'], [н'], [ј] are soft. The source names л' as a trigger for the softening of [л] only. As a trigger for [н] it is not found.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 41 and 105",
+      "citation_status": "partial"
     },
     {
       "id": "BE_REGR_DEVOICE_b",
@@ -658,7 +682,9 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76: «перад глухімі зычнымі звонкія рэалізуюцца ў глухіх варыянтах: лы[ш]ка, но[ш]ка, пру[х]кі, ло[т]ка».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76"
     },
     {
       "id": "BE_REGR_DEVOICE_d",
@@ -683,7 +709,9 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76: «перад глухімі зычнымі звонкія рэалізуюцца ў глухіх варыянтах: лы[ш]ка, но[ш]ка, пру[х]кі, ло[т]ка».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76"
     },
     {
       "id": "BE_REGR_DEVOICE_ɡ",
@@ -708,7 +736,10 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 26: [г]-[к] is a voicing pair «найчасцей у сярэдзіне запазычаных слоў». The pair is not general.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 26 and 76",
+      "citation_status": "partial"
     },
     {
       "id": "BE_REGR_DEVOICE_z",
@@ -733,7 +764,9 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76: «перад глухімі зычнымі звонкія рэалізуюцца ў глухіх варыянтах: лы[ш]ка, но[ш]ка, пру[х]кі, ло[т]ка».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76"
     },
     {
       "id": "BE_REGR_DEVOICE_ʐ",
@@ -758,7 +791,9 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76: «перад глухімі зычнымі звонкія рэалізуюцца ў глухіх варыянтах: лы[ш]ка, но[ш]ка, пру[х]кі, ло[т]ка».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76"
     },
     {
       "id": "BE_REGR_DEVOICE_v",
@@ -783,7 +818,10 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 26: «глухія [ф], [ф'] не маюць адпаведных звонкіх ([в], [в'] – санорныя!)». Page 75 lists the voicing pairs, and [в] has none. The source treats [в] as a sonorant, so it does not devoice.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 26 and 75",
+      "citation_status": "partial"
     },
     {
       "id": "BE_REGR_DEVOICE_dz",
@@ -808,7 +846,10 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76, gives the general devoicing rule. The source treats дз as the soft [z'], and the rule's output is hard.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76",
+      "citation_status": "partial"
     },
     {
       "id": "BE_REGR_DEVOICE_ɣ",
@@ -833,7 +874,9 @@
         "sʲ",
         "xʲ"
       ],
-      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]."
+      "notes": "Regressive devoicing before voiceless obstruents (Mayo 1993): адкласці [atkɫasʲtsʲi]. Chahouski & Chahouskaya, p. 76: «перад глухімі зычнымі звонкія рэалізуюцца ў глухіх варыянтах: лы[ш]ка, но[ш]ка, пру[х]кі, ло[т]ка».",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 76"
     },
     {
       "id": "BE_PALAT_dz",
@@ -848,7 +891,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне) Source: Чахоўскі & Чахоўская, Сучасная беларуская мова. Фанетыка. Фаналогія. Арфаэпія (BSU lecture course), p. 105: «Зычныя [д] і [т] перад наступнымі ётавымі галоснымі е, ё, ю, я, і, а таксама перад зычнымі [в'], [м'] пераходзяць адпаведна ў [z'] (дзеканне) і [ц'] (цеканне)» (the source writes дз' as z'); «не адбываецца на стыку марфем: а[д]весці, па[д]мерзнуць». Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9, p. 53, agrees.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 105"
     },
     {
       "id": "BE_PALAT_ts",
@@ -863,7 +908,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне) Source: Чахоўскі & Чахоўская, Сучасная беларуская мова. Фанетыка. Фаналогія. Арфаэпія (BSU lecture course), p. 105: «Зычныя [д] і [т] перад наступнымі ётавымі галоснымі е, ё, ю, я, і, а таксама перад зычнымі [в'], [м'] пераходзяць адпаведна ў [z'] (дзеканне) і [ц'] (цеканне)» (the source writes дз' as z'); «не адбываецца на стыку марфем: а[д]весці, па[д]мерзнуць». Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9, p. 53, agrees.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 105"
     },
     {
       "id": "BE_PALAT_d",
@@ -878,7 +925,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне) Source: Чахоўскі & Чахоўская, Сучасная беларуская мова. Фанетыка. Фаналогія. Арфаэпія (BSU lecture course), p. 105: «Зычныя [д] і [т] перад наступнымі ётавымі галоснымі е, ё, ю, я, і, а таксама перад зычнымі [в'], [м'] пераходзяць адпаведна ў [z'] (дзеканне) і [ц'] (цеканне)» (the source writes дз' as z'); «не адбываецца на стыку марфем: а[д]весці, па[д]мерзнуць». Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9, p. 53, agrees.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 105"
     },
     {
       "id": "BE_PALAT_t",
@@ -893,7 +942,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне) Source: Чахоўскі & Чахоўская, Сучасная беларуская мова. Фанетыка. Фаналогія. Арфаэпія (BSU lecture course), p. 105: «Зычныя [д] і [т] перад наступнымі ётавымі галоснымі е, ё, ю, я, і, а таксама перад зычнымі [в'], [м'] пераходзяць адпаведна ў [z'] (дзеканне) і [ц'] (цеканне)» (the source writes дз' as z'); «не адбываецца на стыку марфем: а[д]весці, па[д]мерзнуць». Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9, p. 53, agrees.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, p. 105"
     },
     {
       "id": "BE_PALAT_n",
@@ -908,7 +959,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_ɫ",
@@ -923,7 +976,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_s",
@@ -938,7 +993,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_z",
@@ -953,7 +1010,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_b",
@@ -968,7 +1027,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_v",
@@ -983,7 +1044,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_m",
@@ -998,7 +1061,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_p",
@@ -1013,7 +1078,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_f",
@@ -1028,7 +1095,9 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Palatalised before a soft vowel letter. Valochka & Zelianko (2012), p. 8: «Літары е, ё, ю, я, і пасля зычных абазначаюць мяккасць зычных і адпаведныя гукі [э], [о], [у], [а], [і]», with газета — га[з’э]та, лёд — [л’о]д, вясна — [в’а]сна.",
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 8"
     },
     {
       "id": "BE_PALAT_nː",
@@ -1043,7 +1112,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_PALAT_lː",
@@ -1058,7 +1130,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_PALAT_sː",
@@ -1073,7 +1148,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_PALAT_zː",
@@ -1088,7 +1166,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_PALAT_tsː",
@@ -1103,7 +1184,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_PALAT_dzː",
@@ -1118,7 +1202,10 @@
         "ja",
         "i"
       ],
-      "notes": "palatalised before a soft vowel letter; д/т surface as дз/ц (дзеканне, цеканне)"
+      "notes": "Soft geminate. Chahouski & Chahouskaya (BSU course text), pp. 94 and 104, give the soft geminates насе[н':]е, ма[з':]ю, кало[с':]е, жы[ц':]ѐ and разво[ддз']е. The source gives no general rule text for them.",
+      "source_id": "chahouski_chahouskaya2010",
+      "locator": "Chahouski & Chahouskaya, BSU course text, pp. 94 and 104",
+      "citation_status": "partial"
     },
     {
       "id": "BE_DEIOTA_je",
@@ -1126,7 +1213,7 @@
         "je"
       ],
       "surface": "e",
-      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel",
+      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel Source: Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9 (a school aid for the 2008 orthography law), p. 43: [й] + vowel 'ў пачатку слова, пасля галосных, апострафа, раздзяляльнага мяккага знака і ў'. The source also lists the context after ў. Valochka & Zelianko (2012), p. 43, print the examples з’ява, аб’ём, пад’ехаць, калье and налью. They do not print Дар'я or Ілья.",
       "preceded_by_phoneme": [
         "b",
         "d",
@@ -1156,7 +1243,9 @@
         "ɫ",
         "ʂ",
         "ʐ"
-      ]
+      ],
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 43"
     },
     {
       "id": "BE_DEIOTA_jo",
@@ -1164,7 +1253,7 @@
         "jo"
       ],
       "surface": "o",
-      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel",
+      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel Source: Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9 (a school aid for the 2008 orthography law), p. 43: [й] + vowel 'ў пачатку слова, пасля галосных, апострафа, раздзяляльнага мяккага знака і ў'. The source also lists the context after ў. Valochka & Zelianko (2012), p. 43, print the examples з’ява, аб’ём, пад’ехаць, калье and налью. They do not print Дар'я or Ілья.",
       "preceded_by_phoneme": [
         "b",
         "d",
@@ -1194,7 +1283,9 @@
         "ɫ",
         "ʂ",
         "ʐ"
-      ]
+      ],
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 43"
     },
     {
       "id": "BE_DEIOTA_ju",
@@ -1202,7 +1293,7 @@
         "ju"
       ],
       "surface": "u",
-      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel",
+      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel Source: Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9 (a school aid for the 2008 orthography law), p. 43: [й] + vowel 'ў пачатку слова, пасля галосных, апострафа, раздзяляльнага мяккага знака і ў'. The source also lists the context after ў. Valochka & Zelianko (2012), p. 43, print the examples з’ява, аб’ём, пад’ехаць, калье and налью. They do not print Дар'я or Ілья.",
       "preceded_by_phoneme": [
         "b",
         "d",
@@ -1232,7 +1323,9 @@
         "ɫ",
         "ʂ",
         "ʐ"
-      ]
+      ],
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 43"
     },
     {
       "id": "BE_DEIOTA_ja",
@@ -1240,7 +1333,7 @@
         "ja"
       ],
       "surface": "a",
-      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel",
+      "notes": "iotation survives word-initially, after a vowel, after the separating apostrophe (Дар'я [darja]) and after the soft sign (Ілья [jilʲja]); it is lost only after a plain consonant, which palatalises instead. Keyed on the preceding BOUNDARY phoneme, not the grapheme: ⟨лі⟩ is one grapheme that ends in a vowel Source: Валочка & Зелянка (2012), Вывучаем беларускі правапіс 5-9 (a school aid for the 2008 orthography law), p. 43: [й] + vowel 'ў пачатку слова, пасля галосных, апострафа, раздзяляльнага мяккага знака і ў'. The source also lists the context after ў. Valochka & Zelianko (2012), p. 43, print the examples з’ява, аб’ём, пад’ехаць, калье and налью. They do not print Дар'я or Ілья.",
       "preceded_by_phoneme": [
         "b",
         "d",
@@ -1270,7 +1363,9 @@
         "ɫ",
         "ʂ",
         "ʐ"
-      ]
+      ],
+      "source_id": "valochka_zelianka2012",
+      "locator": "Valochka & Zelianko 2012, p. 43"
     }
   ]
 }

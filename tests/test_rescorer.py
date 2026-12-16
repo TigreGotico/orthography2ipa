@@ -8,7 +8,7 @@ selection. These tests pin the load-bearing contracts:
 * a context-conditioned **ban** changes the selected path only where the
   context matches, and is inert elsewhere;
 * a **reorder** (promote a lower-ranked candidate) changes
-  ``ipa_best``-via-lattice;
+  the lattice top;
 * **composition** — two rescorers apply in order, the second seeing the
   first's output;
 * the **no-rescorer** path is byte-identical to pre-B4 behaviour;
@@ -27,6 +27,7 @@ from orthography2ipa.rescorer import (
     RescoreContext,
     normalize_rescorers,
 )
+from tests.tok_best import best_ipa
 
 
 # ─── Toy rescorers ─────────────────────────────────────────────────────
@@ -88,8 +89,8 @@ class RecordStress(LatticeRescorer):
 def test_ban_changes_path_when_context_matches():
     # pt 'c' before front vowel 'e' → default /s/; ban /s/ leaves /k/.
     tok = PhonetokTokenizer(get("pt"))
-    assert tok.ipa_best("ce").startswith("s")
-    banned = tok.ipa_best("ce", rescorer=BanIPABeforeFront("s"))
+    assert best_ipa(tok, "ce").startswith("s")
+    banned = best_ipa(tok, "ce", rescorer=BanIPABeforeFront("s"))
     assert "s" not in banned
     assert banned.startswith("k")
 
@@ -97,12 +98,12 @@ def test_ban_changes_path_when_context_matches():
 def test_ban_is_inert_when_context_does_not_match():
     # 'c' before back vowel 'a' → /k/; the front-vowel ban never fires.
     tok = PhonetokTokenizer(get("pt"))
-    base = tok.ipa_best("casa")
-    with_rescorer = tok.ipa_best("casa", rescorer=BanIPABeforeFront("s"))
+    base = best_ipa(tok, "casa")
+    with_rescorer = best_ipa(tok, "casa", rescorer=BanIPABeforeFront("s"))
     assert with_rescorer == base
 
 
-# ─── Reorder changes ipa_best-via-lattice ──────────────────────────────
+# ─── Reorder changes the lattice top ──────────────────────────────
 
 def test_reorder_promotes_candidate_in_lattice_and_best():
     tok = PhonetokTokenizer(get("pt"))
@@ -111,10 +112,10 @@ def test_reorder_promotes_candidate_in_lattice_and_best():
     slots = tok.ipa_lattice("casa", rescorer=r)
     a_slots = [s for s in slots if s.grapheme == "a"]
     assert a_slots and all(s.top.ipa == "ɐ" for s in a_slots)
-    # ipa_best-via-lattice == concatenation of slot tops.
+    # lattice top == concatenation of slot tops.
     via_lattice = "".join(s.top.ipa for s in slots)
-    assert via_lattice == tok.ipa_best("casa", rescorer=r)
-    assert via_lattice != tok.ipa_best("casa")  # actually changed
+    assert via_lattice == best_ipa(tok, "casa", rescorer=r)
+    assert via_lattice != best_ipa(tok, "casa")  # actually changed
 
 
 # ─── Composition: second rescorer sees the first's output ──────────────
@@ -150,7 +151,7 @@ def test_composition_order_matters():
     # Order [promote, ban]: promote first, ban only affects front-vowel
     # contexts, so both 'a's in "casa" stay 'ɐ' (neither precedes a front
     # vowel). Composition still runs cleanly in order.
-    out = tok.ipa_best("casa", rescorer=[promote_a, ban_schwa])
+    out = best_ipa(tok, "casa", rescorer=[promote_a, ban_schwa])
     assert out == "kɐzɐ"
 
 
@@ -161,11 +162,7 @@ def test_no_rescorer_byte_identical(lang):
     tok = PhonetokTokenizer(get(lang))
     words = ["casa", "cena", "weather", "chien", "the", "gato"]
     for w in words:
-        assert tok.ipa_best(w) == tok.ipa_best(w, rescorer=None)
-        base = tok.ipa_beam(w, beam_width=6)
-        also = tok.ipa_beam(w, beam_width=6, rescorer=None)
-        assert [(p.ipa, p.score) for p in base] == \
-               [(p.ipa, p.score) for p in also]
+        assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None)
         base_lat = tok.ipa_lattice(w)
         also_lat = tok.ipa_lattice(w, rescorer=None)
         assert [(s.grapheme, s.candidates) for s in base_lat] == \
@@ -179,7 +176,7 @@ def test_noop_rescorer_matches_default():
 
     tok = PhonetokTokenizer(get("en-GB"))
     for w in ["weather", "through", "thought"]:
-        assert tok.ipa_best(w, rescorer=NoOp()) == tok.ipa_best(w)
+        assert best_ipa(tok, w, rescorer=NoOp()) == best_ipa(tok, w)
 
 
 def test_engine_default_path_byte_identical():
@@ -193,8 +190,8 @@ def test_engine_default_path_byte_identical():
 
 def test_empty_return_deletes_slot_in_beam():
     tok = PhonetokTokenizer(get("pt"))
-    base = tok.ipa_best("casa")
-    out = tok.ipa_best("casa", rescorer=DeleteGrapheme("s"))
+    base = best_ipa(tok, "casa")
+    out = best_ipa(tok, "casa", rescorer=DeleteGrapheme("s"))
     # 's' contributes no segment; the rest is unchanged.
     assert "z" not in out and "s" not in out
     assert len(out) < len(base)
@@ -213,11 +210,8 @@ def test_delete_every_slot_yields_empty_not_crash():
         def rescore(self, slot, context):
             return []
 
-    assert tok.ipa_best("casa", rescorer=DeleteAll()) == ""
+    assert best_ipa(tok, "casa", rescorer=DeleteAll()) == ""
     assert tok.ipa_lattice("casa", rescorer=DeleteAll()) == []
-    # beam still returns a (degenerate, empty) path rather than crashing.
-    paths = tok.ipa_beam("casa", beam_width=4, rescorer=DeleteAll())
-    assert paths and paths[0].ipa == ""
 
 
 # ─── Stress availability differs by entry path (documented) ────────────
@@ -233,7 +227,7 @@ def test_engine_path_supplies_stress_context():
 
 def test_tokenizer_path_has_no_stress_context():
     r = RecordStress()
-    PhonetokTokenizer(get("pt")).ipa_best("casa", rescorer=r)
+    best_ipa(PhonetokTokenizer(get("pt")), "casa", rescorer=r)
     assert all(is_s is None for _, is_s in r.seen)
 
 
@@ -327,5 +321,5 @@ def test_composed_delete_then_read_prev_does_not_crash():
 def test_composed_delete_then_read_prev_beam_does_not_crash():
     tok = PhonetokTokenizer(get("pt"))
     # Same composition through the beam: must complete without IndexError.
-    out = tok.ipa_best("casa", rescorer=[DeleteGrapheme("c"), ReadPrevTop()])
+    out = best_ipa(tok, "casa", rescorer=[DeleteGrapheme("c"), ReadPrevTop()])
     assert "k" not in out and out  # 'c' deleted, rest transcribed

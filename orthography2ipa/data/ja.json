@@ -214,10 +214,10 @@
       "o"
     ],
     "ん": [
-      "N"
+      "ɴ"
     ],
     "っ": [
-      "Q"
+      "ʔ"
     ],
     "ー": [
       "ː"
@@ -457,10 +457,10 @@
       "o"
     ],
     "ン": [
-      "N"
+      "ɴ"
     ],
     "ッ": [
-      "Q"
+      "ʔ"
     ],
     "ガ": [
       "ɡa"
@@ -981,7 +981,7 @@
     "ɲ": [
       "ɲ"
     ],
-    "N": [
+    "ɴ": [
       "m",
       "n",
       "ŋ",
@@ -1077,6 +1077,34 @@
       "url": null,
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "okada1991",
+      "author": "Okada, H.",
+      "year": 1991,
+      "title": "Japanese",
+      "publisher": "Journal of the International Phonetic Association 21(2), 94-96",
+      "doi": "10.1017/S002510030000445X",
+      "pages": "94-96",
+      "notes": "Illustration of the IPA. Page 95 read from a page render."
+    },
+    {
+      "id": "youngberg2021",
+      "author": "Youngberg, C.",
+      "year": 2021,
+      "title": "Representing the moraic nasal in Japanese: evidence from Tōkyō, Ōsaka and Kagoshima",
+      "publisher": "Glossa 6(1)",
+      "url": "https://www.glossa-journal.org/article/id/5443/",
+      "notes": "Open access. Reports Vance 2008 and Labrune 2012 second hand."
+    },
+    {
+      "id": "kawahara2006",
+      "author": "Kawahara, S.",
+      "year": 2006,
+      "title": "A faithfulness ranking projected from a perceptibility scale: The case of [+voice] in Japanese",
+      "publisher": "Language 82(3); accepted manuscript ROA-749",
+      "url": "https://roa.rutgers.edu/files/749-0605/749-KAWAHARA-0-0.PDF",
+      "notes": "The saved copy is the accepted manuscript, so its pages are not the journal pages."
     }
   ],
   "wikipedia": [
@@ -1090,9 +1118,8 @@
     "start_year": 800,
     "end_year": null
   },
-  "glottolog_code": "nucl1643",
   "iso639_3": "jpn",
-  "parent": "jpx",
+  "inherits": "jpx",
   "ancestors": [
     {
       "code": "jpx",
@@ -1125,7 +1152,6 @@
       "notes": "English adstrate: modern loanwords (gairaigo)."
     }
   ],
-  "wikidata_qid": "Q5287",
   "phoible_id": "nucl1643",
   "wals_code": "jpn",
   "location": {
@@ -1138,237 +1164,279 @@
     {
       "id": "JA_Q_GEMINATE_K",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "k",
       "followed_by_phoneme": [
         "k"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95: «Syllable-final (moraic) forms of these and other voiceless obstruents occur as the first part of geminates, e.g. /happo:/ 'firing', /jatto/ 'at last', /gakko:/ 'school', /hossa/ 'attack (of disease)'.» Copying the following consonant is read from the examples.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95"
     },
     {
       "id": "JA_Q_GEMINATE_KY",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "kʲ",
       "followed_by_phoneme": [
         "kʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_G",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ɡ",
       "followed_by_phoneme": [
         "ɡ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Kawahara 2006, § 2.1: «Although voiced geminates are prohibited in the native vocabulary of Japanese ... they are allowed in recent loanwords», with beddo, baddo, baggu, doggu, habburu and webbu. The voiced geminate occurs in loanwords only.",
+      "source_id": "kawahara2006",
+      "locator": "Kawahara 2006, § 2.1, quote p. 4, data pp. 3-7 of the accepted manuscript (ROA-749)"
     },
     {
       "id": "JA_Q_GEMINATE_GY",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ɡʲ",
       "followed_by_phoneme": [
         "ɡʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GEMINATE_P",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "p",
       "followed_by_phoneme": [
         "p"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95: «Syllable-final (moraic) forms of these and other voiceless obstruents occur as the first part of geminates, e.g. /happo:/ 'firing', /jatto/ 'at last', /gakko:/ 'school', /hossa/ 'attack (of disease)'.» Copying the following consonant is read from the examples.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95"
     },
     {
       "id": "JA_Q_GEMINATE_PY",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "pʲ",
       "followed_by_phoneme": [
         "pʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_B",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "b",
       "followed_by_phoneme": [
         "b"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Kawahara 2006, § 2.1: «Although voiced geminates are prohibited in the native vocabulary of Japanese ... they are allowed in recent loanwords», with beddo, baddo, baggu, doggu, habburu and webbu. The voiced geminate occurs in loanwords only.",
+      "source_id": "kawahara2006",
+      "locator": "Kawahara 2006, § 2.1, quote p. 4, data pp. 3-7 of the accepted manuscript (ROA-749)"
     },
     {
       "id": "JA_Q_GEMINATE_BY",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "bʲ",
       "followed_by_phoneme": [
         "bʲ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GEMINATE_T",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "t",
       "followed_by_phoneme": [
         "t"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95: «Syllable-final (moraic) forms of these and other voiceless obstruents occur as the first part of geminates, e.g. /happo:/ 'firing', /jatto/ 'at last', /gakko:/ 'school', /hossa/ 'attack (of disease)'.» Copying the following consonant is read from the examples.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95"
     },
     {
       "id": "JA_Q_GEMINATE_D",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "d",
       "followed_by_phoneme": [
         "d"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Kawahara 2006, § 2.1: «Although voiced geminates are prohibited in the native vocabulary of Japanese ... they are allowed in recent loanwords», with beddo, baddo, baggu, doggu, habburu and webbu. The voiced geminate occurs in loanwords only.",
+      "source_id": "kawahara2006",
+      "locator": "Kawahara 2006, § 2.1, quote p. 4, data pp. 3-7 of the accepted manuscript (ROA-749)"
     },
     {
       "id": "JA_Q_GEMINATE_S",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "s",
       "followed_by_phoneme": [
         "s"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95: «Syllable-final (moraic) forms of these and other voiceless obstruents occur as the first part of geminates, e.g. /happo:/ 'firing', /jatto/ 'at last', /gakko:/ 'school', /hossa/ 'attack (of disease)'.» Copying the following consonant is read from the examples.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95"
     },
     {
       "id": "JA_Q_GEMINATE_Z",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "z",
       "followed_by_phoneme": [
         "z"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GEMINATE_SH",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ɕ",
       "followed_by_phoneme": [
         "ɕ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_ZH",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ʑ",
       "followed_by_phoneme": [
         "ʑ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GEMINATE_F",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ɸ",
       "followed_by_phoneme": [
         "ɸ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_HY",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ç",
       "followed_by_phoneme": [
         "ç"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_H",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "h",
       "followed_by_phoneme": [
         "h"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95, names «other voiceless obstruents» as the first part of geminates. It gives no example for this segment.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_V",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "v",
       "followed_by_phoneme": [
         "v"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GEMINATE_VOICELESS_AFFRICATE",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "t",
       "followed_by_phoneme": [
         "ts",
         "tɕ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. Okada 1991, p. 95: «The geminate form of /ts/ is /tts/», as in /kuttsukemasita/. The source gives no example for the tɕ half.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_Q_GEMINATE_VOICED_AFFRICATE",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "d",
       "followed_by_phoneme": [
         "dz",
         "dʑ"
       ],
-      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012."
+      "notes": "The moraic obstruent /Q/ (っ/ッ) is placeless: it surfaces as the closure half of a geminate, copying the following consonant. Affricates geminate on their stop portion ([tts], [ttɕ]). Vance 2008; Labrune 2012. UNSOURCED: no saved source gives an example of this geminate. Okada 1991 and Kawahara 2006 do not list it. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_Q_GLOTTAL_DEFAULT",
       "phonemes": [
-        "Q"
+        "ʔ"
       ],
       "surface": "ʔ",
-      "notes": "/Q/ with no following obstruent to geminate — word-final, or before a vowel or sonorant — is an abrupt glottal closure, the sharp cut-off of interjections such as あっ. Vance 2008; Labrune 2012."
+      "notes": "/Q/ with no following obstruent to geminate — word-final, or before a vowel or sonorant — is an abrupt glottal closure, the sharp cut-off of interjections such as あっ. Vance 2008; Labrune 2012. UNSOURCED: Okada 1991 says nothing about a glottal closure for /Q/. Youngberg 2021, p. 3, quotes Yoshida 2003 on a glottal stop after a vowel-final word before a pause, which is not /Q/. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_N_ASSIMILATE_LABIAL",
       "phonemes": [
-        "N"
+        "ɴ"
       ],
       "surface": "m",
       "followed_by_phoneme": [
@@ -1379,12 +1447,14 @@
         "m",
         "mʲ"
       ],
-      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: labial here. Vance 2008; Labrune 2012."
+      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: labial here. Vance 2008; Labrune 2012. Youngberg 2021, p. 5: «N assimilates to a following consonant and is realised as [n], [m], or [ŋ] preceding an alveolar, bilabial or velar consonant». Data on p. 2: [tombo], [giŋko:].",
+      "source_id": "youngberg2021",
+      "locator": "Youngberg 2021, Glossa 6(1), pp. 2 and 5"
     },
     {
       "id": "JA_N_ASSIMILATE_CORONAL",
       "phonemes": [
-        "N"
+        "ɴ"
       ],
       "surface": "n",
       "followed_by_phoneme": [
@@ -1394,12 +1464,15 @@
         "ts",
         "dz"
       ],
-      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: coronal here. Vance 2008; Labrune 2012."
+      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: coronal here. Vance 2008; Labrune 2012. Youngberg 2021, p. 2, gives [kantaN] and [honto]: n before an alveolar stop. No saved source gives an example for ts, dz or n. Okada 1991, p. 95, says that /z/ may be [dz] after /N/.",
+      "source_id": "youngberg2021",
+      "locator": "Youngberg 2021, Glossa 6(1), pp. 2 and 5; Okada 1991, p. 95",
+      "citation_status": "partial"
     },
     {
       "id": "JA_N_ASSIMILATE_PALATAL",
       "phonemes": [
-        "N"
+        "ɴ"
       ],
       "surface": "ɲ",
       "followed_by_phoneme": [
@@ -1407,12 +1480,13 @@
         "dʑ",
         "ɲ"
       ],
-      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: palatal here. Vance 2008; Labrune 2012."
+      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: palatal here. Vance 2008; Labrune 2012. UNSOURCED: no saved source gives ɲ before tɕ or dʑ. Vance 2008 and Labrune 2012 are named with no locator and were not read.",
+      "citation_status": "unsourced"
     },
     {
       "id": "JA_N_ASSIMILATE_VELAR",
       "phonemes": [
-        "N"
+        "ɴ"
       ],
       "surface": "ŋ",
       "followed_by_phoneme": [
@@ -1421,15 +1495,20 @@
         "ɡ",
         "ɡʲ"
       ],
-      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: velar here. Vance 2008; Labrune 2012."
+      "notes": "The moraic nasal /N/ (ん/ン) has no place of its own and takes the place of the following consonant: velar here. Vance 2008; Labrune 2012. Youngberg 2021, p. 5: «N assimilates to a following consonant and is realised as [n], [m], or [ŋ] preceding an alveolar, bilabial or velar consonant». Data on p. 2: [tombo], [giŋko:].",
+      "source_id": "youngberg2021",
+      "locator": "Youngberg 2021, Glossa 6(1), pp. 2 and 5"
     },
     {
       "id": "JA_N_UVULAR_DEFAULT",
       "phonemes": [
-        "N"
+        "ɴ"
       ],
       "surface": "ɴ",
-      "notes": "/N/ with no oral closure to copy — word-final, or before a fricative, a glide or a vowel — is a uvular nasal. In those same environments it is often weakened further to a nasalised vocoid that nasalises the preceding vowel; that realisation modifies the neighbouring vowel rather than this segment, so the citation form is given here. Vance 2008; Labrune 2012."
+      "notes": "/N/ with no oral closure to copy — word-final, or before a fricative, a glide or a vowel — is a uvular nasal. In those same environments it is often weakened further to a nasalised vocoid that nasalises the preceding vowel; that realisation modifies the neighbouring vowel rather than this segment, so the citation form is given here. Vance 2008; Labrune 2012. Okada 1991, p. 95: word-finally before a pause /N/ is typically a uvular nasal or a nasalised vowel; before a vowel, an approximant, /h/ or /s/ it is a nasalised vowel. Youngberg 2021, p. 3, reports a uvular nasal, a nasal glide [ɰ̃] or a nasal vocoid [ɯ̃] for word-final N. No saved source gives a uvular nasal before a vowel, an approximant, h or s.",
+      "source_id": "okada1991",
+      "locator": "Okada 1991, JIPA 21(2), p. 95; Youngberg 2021, Glossa 6(1), p. 3",
+      "citation_status": "partial"
     }
   ]
 }

@@ -1,7 +1,15 @@
 # Eastern Andalusian Spanish (`es-ES-x-andalusi-e`)
 
+<!-- agent-hint
+covers: what the `es-ES-x-andalusi-e` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/es-ES-x-andalusi-e.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Eastern Andalusian Spanish is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-andalusi-e` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
+Eastern Andalusian Spanish is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-andalusi-e` spec is at the research tier. It cites 4 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Eastern Andalusian (Granada, Almería, Jaén). Maintains distinción (/θ/ vs /s/) but shares aspiration with west. Distinctive vowel opening when final -s is deleted, creating near-phonemic open/closed vowel pairs (approaching 10-vowel system): perros [ˈpɛrɔ] vs perro [ˈpero]. Affricate [tʃ] preserved (no deaffrication).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1960 to 2005. [Sources](#sources) lists them. The spec file writes 2 of the 61 spellings of its letter table and takes the other 59 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1960 to 2018. [Sources](#sources) lists them. The spec file writes 2 of the 61 spellings of its letter table and takes the other 59 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/es-ES-x-andalusi-e.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -43,11 +51,12 @@ No spec names `es-ES-x-andalusi-e` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 3 works. 0 of them have a DOI or a URL.
+The spec cites 4 works. 0 of them have a DOI or a URL. The spec file holds a note on what 1 of them support.
 
 1. <a id="src-hualde2005"></a>Hualde, J.I. (2005). *The Sounds of Spanish*. Cambridge University Press.
 2. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 3. <a id="src-zamora_vicente1960"></a>Zamora Vicente, A. (1960). *Dialectología española*. Gredos.
+4. <a id="src-lipski2018_dialects"></a>Lipski, John M. (2018). *Dialects of Spanish and Portuguese*. In C. Boberg, J. Nerbonne & D. Watt (eds.), The Handbook of Dialectology, ch. 30, Wiley-Blackwell. Cited: p. 501.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -63,7 +72,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 67 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 38 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -78,14 +87,14 @@ The spec can emit 67 segments. They come from the letter table, the positional r
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
-| Close | i | u |
+| Close | i i̯ | u u̯ |
 | Near-close | ɪ | ʊ |
 | Close-mid | e | o |
 | Open-mid | ɛ | ɔ |
 | Near-open | æ |  |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [ai̯] [aj] [au̯] [aw] [ei̯] [ej] [eu̯] [ew] [ia] [ie] [io] [ja] [je] [jo] [ju] [ks] [oi̯] [oj] [ua] [ue] [uo] [w] [wa] [we] [wi] [wo] [ɟʝ] [ɡw] [ɡwe] [ɡwi] [ʝa] [ʝe] [ʝo].
+Sequences that the spec writes as one unit: [w] [ɟʝ].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -173,10 +182,10 @@ The spec applies 10 allophone rules after the letters are read. The change colum
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
-| `EAND_OPEN_E_BEFORE_S` | /e/ → [ɛ], before [h] | ⟨tres⟩ [ˈtɾɛ(h)] | Navarro Tomas 1939 |
-| `EAND_OPEN_O_BEFORE_S` | /o/ → [ɔ], before [h] | ⟨estos⟩ [ˈɛhtɔ] | Navarro Tomas 1939 |
-| `EAND_OPEN_A_BEFORE_S` | /a/ → [æ], before [h] | ⟨tazas⟩ [ˈtaθæ] | Navarro Tomas 1939 |
-| `EAND_DELETE_FINAL_H` | /h/ → ∅, word-finally | ⟨las tres⟩ [læ ˈtɾɛ] | - |
+| `EAND_OPEN_E_BEFORE_S` | /e/ → [ɛ], before [h] | ⟨tres⟩ [ˈtɾɛ(h)] | [Lipski 2018](#src-lipski2018_dialects), Navarro Tomas 1939 |
+| `EAND_OPEN_O_BEFORE_S` | /o/ → [ɔ], before [h] | ⟨estos⟩ [ˈɛhtɔ] | [Lipski 2018](#src-lipski2018_dialects), Navarro Tomas 1939 |
+| `EAND_OPEN_A_BEFORE_S` | /a/ → [æ], before [h] | ⟨tazas⟩ [ˈtaθæ] | - |
+| `EAND_DELETE_FINAL_H` | /h/ → ∅, word-finally | ⟨las tres⟩ [læ ˈtɾɛ] | [Lipski 2018](#src-lipski2018_dialects) |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
@@ -188,6 +197,8 @@ The spec applies 6 rules across a word boundary. The contexts are regular expres
 | `ES_EXT_FINAL_N_LABIAL` | `[nŋ]$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
 | `ES_EXT_FINAL_N_CORONAL` | `[nŋ]$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
 | `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
+
+The spec switches off 1 inherited rules: `ES_S_VOICING`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

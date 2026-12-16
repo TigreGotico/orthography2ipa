@@ -37,12 +37,12 @@
       "ʒ"
     ],
     "الثث": [
-      "att",
-      "ass"
+      "itt",
+      "iss"
     ],
     "اَلثث": [
-      "att",
-      "ass"
+      "itt",
+      "iss"
     ],
     "لِلثث": [
       "litt",
@@ -65,12 +65,12 @@
       "kass"
     ],
     "الذذ": [
-      "add",
-      "azz"
+      "idd",
+      "izz"
     ],
     "اَلذذ": [
-      "add",
-      "azz"
+      "idd",
+      "izz"
     ],
     "لِلذذ": [
       "lidd",
@@ -134,6 +134,546 @@
       "iːwa",
       "eːwa",
       "jwa"
+    ],
+    "ال": [
+      "il"
+    ],
+    "الء": [
+      "ilʔ"
+    ],
+    "الأ": [
+      "ilʔ"
+    ],
+    "الإ": [
+      "ilʔ"
+    ],
+    "الؤ": [
+      "ilʔ"
+    ],
+    "الئ": [
+      "ilʔ"
+    ],
+    "الآ": [
+      "ilʔaː"
+    ],
+    "الع": [
+      "ilʕ"
+    ],
+    "الح": [
+      "ilħ"
+    ],
+    "اله": [
+      "ilh"
+    ],
+    "الخ": [
+      "ilx"
+    ],
+    "الغ": [
+      "ilɣ"
+    ],
+    "الْء": [
+      "ilʔ"
+    ],
+    "الْأ": [
+      "ilʔ"
+    ],
+    "الْإ": [
+      "ilʔ"
+    ],
+    "الْؤ": [
+      "ilʔ"
+    ],
+    "الْئ": [
+      "ilʔ"
+    ],
+    "الْآ": [
+      "ilʔaː"
+    ],
+    "الْع": [
+      "ilʕ"
+    ],
+    "الْح": [
+      "ilħ"
+    ],
+    "الْه": [
+      "ilh"
+    ],
+    "الْخ": [
+      "ilx"
+    ],
+    "الْغ": [
+      "ilɣ"
+    ],
+    "اَل": [
+      "il"
+    ],
+    "اَلء": [
+      "ilʔ"
+    ],
+    "اَلأ": [
+      "ilʔ"
+    ],
+    "اَلإ": [
+      "ilʔ"
+    ],
+    "اَلؤ": [
+      "ilʔ"
+    ],
+    "اَلئ": [
+      "ilʔ"
+    ],
+    "اَلآ": [
+      "ilʔaː"
+    ],
+    "اَلع": [
+      "ilʕ"
+    ],
+    "اَلح": [
+      "ilħ"
+    ],
+    "اَله": [
+      "ilh"
+    ],
+    "اَلخ": [
+      "ilx"
+    ],
+    "اَلغ": [
+      "ilɣ"
+    ],
+    "اَلْء": [
+      "ilʔ"
+    ],
+    "اَلْأ": [
+      "ilʔ"
+    ],
+    "اَلْإ": [
+      "ilʔ"
+    ],
+    "اَلْؤ": [
+      "ilʔ"
+    ],
+    "اَلْئ": [
+      "ilʔ"
+    ],
+    "اَلْآ": [
+      "ilʔaː"
+    ],
+    "اَلْع": [
+      "ilʕ"
+    ],
+    "اَلْح": [
+      "ilħ"
+    ],
+    "اَلْه": [
+      "ilh"
+    ],
+    "اَلْخ": [
+      "ilx"
+    ],
+    "اَلْغ": [
+      "ilɣ"
+    ],
+    "اِل": [
+      "il"
+    ],
+    "اِلء": [
+      "ilʔ"
+    ],
+    "اِلأ": [
+      "ilʔ"
+    ],
+    "اِلإ": [
+      "ilʔ"
+    ],
+    "اِلؤ": [
+      "ilʔ"
+    ],
+    "اِلئ": [
+      "ilʔ"
+    ],
+    "اِلآ": [
+      "ilʔaː"
+    ],
+    "اِلع": [
+      "ilʕ"
+    ],
+    "اِلح": [
+      "ilħ"
+    ],
+    "اِله": [
+      "ilh"
+    ],
+    "اِلخ": [
+      "ilx"
+    ],
+    "اِلغ": [
+      "ilɣ"
+    ],
+    "اِلْء": [
+      "ilʔ"
+    ],
+    "اِلْأ": [
+      "ilʔ"
+    ],
+    "اِلْإ": [
+      "ilʔ"
+    ],
+    "اِلْؤ": [
+      "ilʔ"
+    ],
+    "اِلْئ": [
+      "ilʔ"
+    ],
+    "اِلْآ": [
+      "ilʔaː"
+    ],
+    "اِلْع": [
+      "ilʕ"
+    ],
+    "اِلْح": [
+      "ilħ"
+    ],
+    "اِلْه": [
+      "ilh"
+    ],
+    "اِلْخ": [
+      "ilx"
+    ],
+    "اِلْغ": [
+      "ilɣ"
+    ],
+    "التت": [
+      "itt"
+    ],
+    "اَلتت": [
+      "itt"
+    ],
+    "اِلتت": [
+      "itt"
+    ],
+    "لِلتت": [
+      "litt"
+    ],
+    "وَالتت": [
+      "watt"
+    ],
+    "فَالتت": [
+      "fatt"
+    ],
+    "بِالتت": [
+      "bitt"
+    ],
+    "كَالتت": [
+      "katt"
+    ],
+    "وِالتت": [
+      "witt"
+    ],
+    "الدد": [
+      "idd"
+    ],
+    "اَلدد": [
+      "idd"
+    ],
+    "اِلدد": [
+      "idd"
+    ],
+    "لِلدد": [
+      "lidd"
+    ],
+    "وَالدد": [
+      "wadd"
+    ],
+    "فَالدد": [
+      "fadd"
+    ],
+    "بِالدد": [
+      "bidd"
+    ],
+    "كَالدد": [
+      "kadd"
+    ],
+    "وِالدد": [
+      "widd"
+    ],
+    "الرر": [
+      "irr"
+    ],
+    "اَلرر": [
+      "irr"
+    ],
+    "اِلرر": [
+      "irr"
+    ],
+    "لِلرر": [
+      "lirr"
+    ],
+    "وَالرر": [
+      "warr"
+    ],
+    "فَالرر": [
+      "farr"
+    ],
+    "بِالرر": [
+      "birr"
+    ],
+    "كَالرر": [
+      "karr"
+    ],
+    "وِالرر": [
+      "wirr"
+    ],
+    "الزز": [
+      "izz"
+    ],
+    "اَلزز": [
+      "izz"
+    ],
+    "اِلزز": [
+      "izz"
+    ],
+    "لِلزز": [
+      "lizz"
+    ],
+    "وَالزز": [
+      "wazz"
+    ],
+    "فَالزز": [
+      "fazz"
+    ],
+    "بِالزز": [
+      "bizz"
+    ],
+    "كَالزز": [
+      "kazz"
+    ],
+    "وِالزز": [
+      "wizz"
+    ],
+    "السس": [
+      "iss"
+    ],
+    "اَلسس": [
+      "iss"
+    ],
+    "اِلسس": [
+      "iss"
+    ],
+    "لِلسس": [
+      "liss"
+    ],
+    "وَالسس": [
+      "wass"
+    ],
+    "فَالسس": [
+      "fass"
+    ],
+    "بِالسس": [
+      "biss"
+    ],
+    "كَالسس": [
+      "kass"
+    ],
+    "وِالسس": [
+      "wiss"
+    ],
+    "الشش": [
+      "iʃʃ"
+    ],
+    "اَلشش": [
+      "iʃʃ"
+    ],
+    "اِلشش": [
+      "iʃʃ"
+    ],
+    "لِلشش": [
+      "liʃʃ"
+    ],
+    "وَالشش": [
+      "waʃʃ"
+    ],
+    "فَالشش": [
+      "faʃʃ"
+    ],
+    "بِالشش": [
+      "biʃʃ"
+    ],
+    "كَالشش": [
+      "kaʃʃ"
+    ],
+    "وِالشش": [
+      "wiʃʃ"
+    ],
+    "الصص": [
+      "isˤsˤ"
+    ],
+    "اَلصص": [
+      "isˤsˤ"
+    ],
+    "اِلصص": [
+      "isˤsˤ"
+    ],
+    "لِلصص": [
+      "lisˤsˤ"
+    ],
+    "وَالصص": [
+      "wasˤsˤ"
+    ],
+    "فَالصص": [
+      "fasˤsˤ"
+    ],
+    "بِالصص": [
+      "bisˤsˤ"
+    ],
+    "كَالصص": [
+      "kasˤsˤ"
+    ],
+    "وِالصص": [
+      "wisˤsˤ"
+    ],
+    "الضض": [
+      "idˤdˤ"
+    ],
+    "اَلضض": [
+      "idˤdˤ"
+    ],
+    "اِلضض": [
+      "idˤdˤ"
+    ],
+    "لِلضض": [
+      "lidˤdˤ"
+    ],
+    "وَالضض": [
+      "wadˤdˤ"
+    ],
+    "فَالضض": [
+      "fadˤdˤ"
+    ],
+    "بِالضض": [
+      "bidˤdˤ"
+    ],
+    "كَالضض": [
+      "kadˤdˤ"
+    ],
+    "وِالضض": [
+      "widˤdˤ"
+    ],
+    "الطط": [
+      "itˤtˤ"
+    ],
+    "اَلطط": [
+      "itˤtˤ"
+    ],
+    "اِلطط": [
+      "itˤtˤ"
+    ],
+    "لِلطط": [
+      "litˤtˤ"
+    ],
+    "وَالطط": [
+      "watˤtˤ"
+    ],
+    "فَالطط": [
+      "fatˤtˤ"
+    ],
+    "بِالطط": [
+      "bitˤtˤ"
+    ],
+    "كَالطط": [
+      "katˤtˤ"
+    ],
+    "وِالطط": [
+      "witˤtˤ"
+    ],
+    "الظظ": [
+      "idˤdˤ",
+      "izˤzˤ"
+    ],
+    "اَلظظ": [
+      "idˤdˤ",
+      "izˤzˤ"
+    ],
+    "اِلظظ": [
+      "idˤdˤ",
+      "izˤzˤ"
+    ],
+    "لِلظظ": [
+      "lidˤdˤ",
+      "lizˤzˤ"
+    ],
+    "وَالظظ": [
+      "wadˤdˤ",
+      "wazˤzˤ"
+    ],
+    "فَالظظ": [
+      "fadˤdˤ",
+      "fazˤzˤ"
+    ],
+    "بِالظظ": [
+      "bidˤdˤ",
+      "bizˤzˤ"
+    ],
+    "كَالظظ": [
+      "kadˤdˤ",
+      "kazˤzˤ"
+    ],
+    "وِالظظ": [
+      "widˤdˤ",
+      "wizˤzˤ"
+    ],
+    "اللل": [
+      "ill"
+    ],
+    "اَللل": [
+      "ill"
+    ],
+    "اِللل": [
+      "ill"
+    ],
+    "لِللل": [
+      "lill"
+    ],
+    "وَاللل": [
+      "wall"
+    ],
+    "فَاللل": [
+      "fall"
+    ],
+    "بِاللل": [
+      "bill"
+    ],
+    "كَاللل": [
+      "kall"
+    ],
+    "وِاللل": [
+      "will"
+    ],
+    "النن": [
+      "inn"
+    ],
+    "اَلنن": [
+      "inn"
+    ],
+    "اِلنن": [
+      "inn"
+    ],
+    "لِلنن": [
+      "linn"
+    ],
+    "وَالنن": [
+      "wann"
+    ],
+    "فَالنن": [
+      "fann"
+    ],
+    "بِالنن": [
+      "binn"
+    ],
+    "كَالنن": [
+      "kann"
+    ],
+    "وِالنن": [
+      "winn"
     ]
   },
   "allophones_base": "ar-x-mashriqi",
@@ -165,7 +705,7 @@
       "ɡ"
     ]
   },
-  "parent": "ar-x-mashriqi",
+  "inherits": "ar-x-mashriqi",
   "ancestors": [
     {
       "code": "ar-x-mashriqi",
@@ -216,6 +756,16 @@
       "notes": "Lexicon with transcriptions confirming jim→ɡ and qaf→ʔ reflexes."
     },
     {
+      "id": "abdelmassih1979",
+      "author": "Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M.",
+      "year": 1979,
+      "title": "A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)",
+      "publisher": "Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor",
+      "url": null,
+      "pages": "83",
+      "notes": "Read in the saved page image. Entry DEFINITE ARTICLE: FORM, p. 83: 'In EA, the definite article is /il-/'."
+    },
+    {
       "id": "holes2004",
       "author": "Holes, C.",
       "year": 2004,
@@ -248,9 +798,75 @@
     "start_year": 1400,
     "end_year": null
   },
-  "glottolog_code": "egyp1253",
   "iso639_3": "arz",
   "allophone_rules": [
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE in ar. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, p. 83, 'Definite article: form': 'In EA, the definite article is /il-/'; the /l/ assimilates obligatorily to a following dental consonant or /ʃ/, and the examples ittaman, issamaka, iʃʃams show the article with no word before it. The page gives the sounds, not the Arabic letters, so the letter list is this spec's own reading.",
+      "source_id": "abdelmassih1979",
+      "locator": "p. 83, Definite article: form",
+      "citation_status": "cited"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE_EMPHATIC in ar. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, p. 83, 'Definite article: form': 'In EA, the definite article is /il-/'; the /l/ assimilates obligatorily to a following dental consonant or /ʃ/, and the examples ittaman, issamaka, iʃʃams show the article with no word before it. The page gives the sounds, not the Arabic letters, so the letter list is this spec's own reading.",
+      "source_id": "abdelmassih1979",
+      "locator": "p. 83, Definite article: form",
+      "citation_status": "cited"
+    },
     {
       "id": "AR_EG_EMPH_BACK_A_AFTER",
       "phonemes": [
@@ -317,7 +933,7 @@
         "aj"
       ],
       "surface": "eː",
-      "notes": "Cairene monophthongization (Watson 2002 ch.2: Classical /aj/ → [eː], bajt→beːt; Mitchell 1956; Badawi & Hinds 1986 passim, e.g. feːn 'where'). Geminate [jj] (izzajjak) is a CjjV sequence, not the /aj/ diphthong atom, and is untouched — same tokenization behaviour as HEJ_MONO_AY/QAS_MONO_AY."
+      "notes": "Cairene monophthongization (Watson 2002 ch.2: Classical /aj/ → [eː], bajt→beːt; Mitchell 1956; Badawi & Hinds 1986 passim, e.g. feːn 'where'). Geminate [jj] (izzajjak) is a CjjV sequence, not the /aj/ diphthong atom, and is untouched — same tokenization behaviour as HEJ_MONO_AY."
     },
     {
       "id": "EG_MONO_AW",
@@ -328,7 +944,6 @@
       "notes": "Cairene monophthongization (Watson 2002 ch.2: Classical /aw/ → [oː], lawn→loːn; Mitchell 1956). Geminate [ww] (ɡaww) is not the diphthong atom and is untouched."
     }
   ],
-  "wikidata_qid": "Q29919",
   "phoible_id": "egyp1253",
   "wals_code": "aeg",
   "location": {
@@ -364,7 +979,11 @@
     ]
   },
   "word_exceptions": {
-    "ثَانْيَة": "sanja"
+    "ثَانْيَة": "sanja",
+    "الللَه": "alˈlaːh",
+    "الللٰه": "alˈlaːh",
+    "الللَٰه": "alˈlaːh",
+    "اللله": "alˈlaːh"
   },
   "audit": {
     "wikipron": {
@@ -424,5 +1043,17 @@
         "ajiː"
       ]
     }
-  }
+  },
+  "sandhi_rules": [
+    {
+      "id": "EG_WASL_IL_ARTICLE",
+      "name": "hamzat-al-wasl (il- article) elision",
+      "left_context": "[aiueoɑæə]ː?$",
+      "right_context": "^i(?=l|[tdrzsʃʒnθð]ˈ?[tdrzsʃʒnθð]|[tdszð]ˤ)",
+      "transform": null,
+      "right_transform": "",
+      "obligatory": true,
+      "notes": "The Cairene article il- loses its i after a vowel-final word: fiː lˈbiːt, fiː sˈsaːʕa (also the assimilated sun article). The inherited arb rule AR_HAMZAT_WASL_ARTICLE matches only an a seat. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, 'Definite article: form': 'In EA, the definite article is /il-/', and l- after a vowel."
+    }
+  ]
 }

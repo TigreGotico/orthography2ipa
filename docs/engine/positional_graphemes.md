@@ -1,5 +1,13 @@
 # Positional Graphemes
 
+<!-- agent-hint
+covers: how `positional_graphemes` give a letter different IPA candidates by its position or its neighbours
+source: `orthography2ipa/phonetok.py`, `orthography2ipa/types.py:GraphemePosition`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_positional_beam.py "tests/test_docs_examples.py::test_example_prints_what_its_comment_says[docs/engine/positional_graphemes.md]" "tests/test_docs_hint_sources.py::test_hint_sources_exist[docs/engine/positional_graphemes.md]"`
+see: `docs/engine/allophony.md`, `docs/contributing/spec_authoring.md`
+-->
+
 The `positional_graphemes` field refines the flat `graphemes` table by context. Many letters change their sound with their position in the word or with their neighbours. A positional entry states which IPA candidates apply in one environment. The engine builds an ordered list of the positions a grapheme stands in, and it uses the first position that the spec declares.
 
 The field serves transcription. A positional entry does not change the phoneme inventory.
@@ -41,6 +49,7 @@ These positions describe the word edges and the neighbours:
 |---|---|---|
 | `word_initial` | first grapheme of the word | Spanish ⟨r⟩ is the trill [r] |
 | `word_final` | last grapheme of the word | Spanish ⟨d⟩ is [ð] |
+| `stem_initial` | first letter of the slot starts the second part of a compound or prefixed word, as the `composition` table finds it. It ranks before `intervocalic`, and the IR route (`G2P`) only emits it | Italian ⟨s⟩ is [s] in *girasole*, against [z] in *casa* |
 | `intervocalic` | between two vowel graphemes of one word | Spanish ⟨b d g⟩ lenite to [β ð ɣ] |
 | `before_vowel`, `after_vowel` | next to any vowel grapheme | Brazilian ⟨l⟩ stays [l] before a vowel |
 | `before_consonant`, `after_consonant` | next to any consonant grapheme | Brazilian ⟨l⟩ is [w] before a consonant |
@@ -80,7 +89,13 @@ A vowel grapheme and a grapheme whose first IPA candidate holds a vowel both tak
 
 The enum also holds `onset`, `coda`, `intervocalic_cross_word`, `consonantal` and `vocalic`. The engine never emits these five, so an entry under one of them never fires in a transcription. Only a direct call to `resolve_grapheme` reads them. The test `test_positional_graphemes_never_key_on_inert_coda` in `tests/test_data_quality.py` refuses a spec that keys on `coda`. Use `word_final` or `before_consonant` for a consonant in the coda. Use an allophone rule with `syllable_position: "coda"` for real coda phonology. Cross-word effects belong in `sandhi_rules`.
 
-The docstrings in `orthography2ipa/types.py` carry the citations for each position. Kenstowicz (1994), *Phonology in Generative Grammar*, Hayes (2009), *Introductory Phonology*, and Zsiga (2013), *The Sounds of Language*, describe the general environments.
+The positions are standard environments of phonological description. Kenstowicz (1994), *Phonology in Generative Grammar*, Hayes (2009), *Introductory Phonology*, and Zsiga (2013), *The Sounds of Language*, describe them. Each one has a typical use:
+
+- Word boundaries (`word_initial`, `word_final`): German final devoicing, and the aspiration of English word-initial stops.
+- `intervocalic`: the commonest context of lenition. Spanish /b d ɡ/ become [β ð ɣ] between vowels, Portuguese intervocalic /s/ becomes [z], and Latin intervocalic voicing gave the Romance forms.
+- `intervocalic_cross_word`: a consonant at a word boundary with a vowel on each side, as in French liaison and the Portuguese resyllabification of a final /s/ before a vowel-initial word.
+- Syllable positions (`onset`, `nucleus`, `coda`): English /l/ is clear [l] in an onset and dark [ɫ] in a coda, and Korean neutralises obstruents in a coda.
+- `default`: the fallback, equal to the context-free `graphemes` mapping.
 
 ## Resolution order
 
@@ -101,6 +116,18 @@ The docstrings in `orthography2ipa/types.py` carry the citations for each positi
 | 11 | `nucleus`, then `default` |
 
 `orthography2ipa.positional.positional_candidates` walks this list and returns the candidates of the first position the spec declares. If the grapheme has a positional entry, the winning candidates rank first and the flat candidates follow them. The beam keeps the full search space this way. If no position matches, the flat table and its weights apply.
+
+The diagram below shows how `resolve_branches` uses the list to pick the candidates of one grapheme.
+
+```mermaid
+flowchart TD
+    A["grapheme_positions: ordered list"] --> B["positional_candidates"]
+    B --> C{"a declared position matches"}
+    C -->|yes| D["positional candidates first, then flat candidates; rank costs"]
+    C -->|no| E["flat table; candidate weights apply"]
+    D --> F["build_branches"]
+    E --> F
+```
 
 A spec can therefore declare a class rule and a narrower letter rule together. With `before_front_vowel` and `before_e` on one grapheme, ⟨e⟩ takes the `before_e` entry and every other front vowel takes the class entry. A vowel letter that a spec reads as the glide /j/ is both a front vowel and a palatal. The vowel class comes first, so `before_front_vowel` outranks `before_palatal` for that neighbour.
 
@@ -124,7 +151,6 @@ This Italian-style demo spec has one class entry for ⟨c⟩:
 
 ```python
 from orthography2ipa import G2P
-from orthography2ipa.registry import _cache
 from orthography2ipa.types import LanguageSpec
 
 demo = LanguageSpec(
@@ -135,8 +161,7 @@ demo = LanguageSpec(
     allophones={},
     positional_graphemes={"c": {"before_front_vowel": ["tʃ"]}},
 )
-_cache["x-demo"] = demo
-eng = G2P("x-demo")
+eng = G2P("x-demo", spec=demo)
 
 eng.transcribe_word("ce")   # 'tʃe'
 eng.transcribe_word("cé")   # 'tʃe'
@@ -169,8 +194,7 @@ demo2 = LanguageSpec(
     allophones={},
     positional_graphemes={"e": {"before_palatal": ["ɐ"]}},
 )
-_cache["x-demo2"] = demo2
-eng = G2P("x-demo2")
+eng = G2P("x-demo2", spec=demo2)
 
 eng.transcribe_word("elh")   # 'ɐʎ'
 eng.transcribe_word("enh")   # 'ɐɲ'
@@ -205,19 +229,20 @@ The proxy is only as good as the syllable boundary. A syllabifier that maximises
 
 A spec can declare `stress.secondary_stress`. A syllable that heads a secondary foot then takes `nucleus_secondary` and no unstressed position. It takes neither `nucleus_unstressed` nor its aperture pair, because such a syllable is not weak (Liberman & Prince 1977, Hayes 1995 ch. 3). If the spec declares nothing for `nucleus_secondary`, the grapheme falls through to its default mapping, which is the full vowel. The reduction entries then reach only the syllables with no stress. A spec without the declaration does not change.
 
-## The engine and the standalone beam
+## The engine and the standalone lattice
 
-The standalone tokenizer beam (`PhonetokTokenizer.ipa_beam` and `ipa_best`) reads the same positional entries as the engine. Both call `orthography2ipa.positional.resolve_branches`, so the two paths cannot drift apart.
+The standalone tokenizer lattice (`PhonetokTokenizer.ipa_lattice`) reads the same positional entries as the engine. The lattice calls `orthography2ipa.positional.resolve_branches`, and the compiler lowers the same entries into the IR that the engine runs.
 
 ```python
 from orthography2ipa import get
 from orthography2ipa.phonetok import PhonetokTokenizer
 
-G2P("es-ES").transcribe_word("cena")             # 'ˈθena'
-PhonetokTokenizer(get("es-ES")).ipa_best("cena")  # 'θena'
+G2P("es-ES").transcribe_word("cena")                       # 'ˈθena'
+slots = PhonetokTokenizer(get("es-ES")).ipa_lattice("cena")
+"".join(s.top.ipa for s in slots)                          # 'θena'
 ```
 
-The beam has no stress context and no syllabification. So the stress positions and the aperture positions fire on the engine path only, and the beam adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference. The engine gives `flœʁ` from the closed syllable, and `ipa_best` gives `fløʁ` from the default entry. Every other position resolves the same on both paths.
+The lattice has no stress context and no syllabification. So the stress positions and the aperture positions fire on the engine path only, and the lattice adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference. The engine gives `flœʁ` from the closed syllable, and the top of the lattice gives `fløʁ` from the default entry. Every other position resolves the same on both paths.
 
 ## Reading positions from Python
 

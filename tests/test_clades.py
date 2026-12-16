@@ -5,6 +5,7 @@ ancestry graph: no phonology, never a data-inheritance source. ``family`` is
 read off the clade nodes on a spec's parent chain rather than hand-maintained
 in every JSON file.
 """
+from linguatag import catalog_ids
 import json
 import pathlib
 
@@ -51,10 +52,10 @@ def test_clade_is_cited(code):
     raw = json.loads((DATA_DIR / f"{code}.json").read_text(encoding="utf-8"))
     assert raw["wikipedia"], f"{code}: no Wikipedia citation"
     assert raw["sources"], f"{code}: no source"
-    if raw.get("glottolog_code") is None:
+    if catalog_ids(code).get("glottolog_code") is None:
         # A glue node Glottolog does not carve the same way must say so.
         assert "Glottolog" in raw["notes"], (
-            f"{code}: no glottolog_code and no note explaining why")
+            f"{code}: no Glottolog code and no note explaining why")
 
 
 @pytest.mark.parametrize("code", CLADES)
@@ -69,8 +70,8 @@ def test_clade_is_never_a_data_base(code):
 
 
 def test_clades_are_not_listed_as_languages():
-    assert not set(available_codes()) & set(CLADES)
-    assert set(CLADES) <= set(available_codes(include_clades=True))
+    assert not set(available_codes(include_stubs=True)) & set(CLADES)
+    assert set(CLADES) <= set(available_codes(include_clades=True, include_stubs=True))
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -132,7 +133,7 @@ def test_explicit_family_overrides_the_derived_path():
 
 
 def test_every_language_has_a_family():
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         assert get(code).family, f"{code}: no family"
 
 
@@ -173,6 +174,6 @@ def test_clade_parent_does_not_break_rule_inheritance():
 
 
 def test_ancestry_graph_is_acyclic_through_clades():
-    for code in available_codes(include_clades=True):
+    for code in available_codes(include_clades=True, include_stubs=True):
         chain = ancestry_chain(code)
         assert len(chain) == len(set(chain)), f"{code}: cyclic chain {chain}"

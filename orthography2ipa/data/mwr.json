@@ -1,0 +1,26 @@
+{
+  "code": "mwr",
+  "name": "Marwari",
+  "script": "Devanagari",
+  "graphemes": {},
+  "allophones": {},
+  "inherits": "raj",
+  "notes": "ISO 639-3 'mwr' is a MACROLANGUAGE code. The ISO 639-3 macrolanguage mapping lists these member languages: Dhundari (dhd), Mewari (mtr), Marwari (Pakistan) (mve), Marwari (India) (rwr), Shekhawati (swv) and Merwari (wry). This spec is a REGISTRY STUB, not a modelled G2P target. It has no grapheme table. So get('mwr') names Marwari and never answers with the spec of one member. A grapheme table belongs here only with a cited description of the Marwari orthography and sound system.",
+  "quality": "stub",
+  "script_type": "abugida",
+  "iso639_3": "mwr",
+  "sources": [
+    {
+      "id": "iso639-3-2024",
+      "author": "SIL International",
+      "year": 2024,
+      "title": "ISO 639-3 code tables",
+      "publisher": "SIL International",
+      "url": "https://iso639-3.sil.org/"
+    }
+  ],
+  "urls": [
+    "https://iso639-3.sil.org/code/mwr",
+    "https://glottolog.org/resource/languoid/id/marw1260"
+  ]
+}

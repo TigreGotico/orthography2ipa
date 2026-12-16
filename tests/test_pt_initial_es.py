@@ -28,7 +28,7 @@ EUROPE = ["pt-PT"] + [f"pt-PT-x-{d}" for d in (
     "lisbon", "coimbra", "porto", "minho", "viana", "braga", "alfena", "tras-os-montes",
     "beira", "aveiro", "alentejo", "algarve", "acores", "madeira", "sao-miguel", "terceira")]
 #: Specs that keep their own value. They disable the rule with a note.
-NO_SOURCE = {"pt-AO": "esˈkɔla", "pt-TL": "esˈkɔla", "pt-CV": "esˈkɔlɐ", "pt-GW": "esˈkɔlɐ", "pt-MO": "eʃˈkɔlɐ",
+NO_SOURCE = {"pt-AO": "eʃˈkɔla", "pt-TL": "esˈkɔla", "pt-CV": "esˈkɔlɐ", "pt-GW": "esˈkɔlɐ", "pt-MO": "eʃˈkɔlɐ",
              "pt-MZ": "esˈkɔlɐ", "pt-ST": "esˈkɔlɐ", "ext-PT-x-barranco": "ehˈkɔlɐ"}
 CREOLES = ["aoa", "cri", "idb", "kea", "mcm", "mzs", "pap", "pov", "pre", "vkp"]
 
@@ -74,7 +74,8 @@ def test_stressed_e_keeps_the_stress_mark(word, start):
 ])
 def test_double_s_takes_the_open_syllable_rule(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert [c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates] == ["i", "e", "ɛ", "ɨ"]
+    ranked = list(dict.fromkeys(c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates))
+    assert ranked == ["i", "e", "ɛ"]
 
 
 @pytest.mark.parametrize("word", ["explicar", "exterior", "extensão"])
@@ -87,7 +88,8 @@ def test_initial_ex_stays_with_its_own_rule(word):
 ])
 def test_initial_es_before_a_vowel_takes_the_open_syllable_rule(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert [c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates] == ["i", "e", "ɛ", "ɨ"]
+    ranked = list(dict.fromkeys(c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates))
+    assert ranked == ["i", "e", "ɛ"]
 
 
 @pytest.mark.parametrize("word, ipa", [

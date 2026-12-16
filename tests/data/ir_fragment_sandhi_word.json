@@ -1,0 +1,10 @@
+{
+ "ir_version": 1,
+ "sandhi": [
+  {"scope": "word", "at": "start", "left": "^([ˈˌ]*)", "left_spelling": "^a", "left_out": "A\\1"},
+  {"scope": "word", "at": "after_pause", "left": "^([ˈˌ]*)", "left_spelling": "^e", "left_out": "E\\1"},
+  {"scope": "word", "at": "start_or_after_pause", "left": "^([ˈˌ]*)", "left_spelling": "^o", "left_out": "O\\1"},
+  {"scope": "word", "at": "any", "left": "^([ˈˌ]*)", "left_spelling": "^u", "left_out": "U\\1"},
+  {"scope": "word", "left": "^([ˈˌ]*)", "left_spelling": "^a", "left_out": "X\\1"}
+ ]
+}

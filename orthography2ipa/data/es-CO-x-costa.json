@@ -80,7 +80,7 @@
       ]
     }
   },
-  "parent": "es-ES",
+  "inherits": "es-ES",
   "notes": "Colombian coastal (costeño — Cartagena, Barranquilla, Santa Marta). Full Caribbean phonology: aspiration, [ŋ], liquid neutralisation, -d deletion. Phonologically divergent from Bogotá highland. WORD-FINAL /n/ IS VELAR [ŋ] before a pause, a vowel, a glide or a velar, and takes the place of a following consonant by the es-ES rules ES_EXT_FINAL_N_LABIAL and ES_EXT_FINAL_N_CORONAL (un peso [um ˈpeso], en la [en la]). Lipski (2011, p. 7): «Velarization of phrase-final /n/ is the rule in Galicia and parts of Asturias, Extremadura, Andalusia, the Canary Islands, all Caribbean and Central American dialects, along the Pacific coast of Colombia, Peru, and Ecuador, and sporadically in the Andean highlands. Word-final prevocalic nasals are typically also velarized in these dialects»; the Caribbean region of the same overview (p. 3, list (2)) includes the Caribbean coast of Colombia.",
   "quality": "research",
   "script_type": "alphabet",
@@ -135,6 +135,16 @@
       "url": null,
       "pages": "p. 140; pp. 146-147",
       "notes": "READ (papers/iberian/lipski_reduction_word-final_s_n.pdf, scan page images). p. 140: rule (4) n → ŋ / __ # [−cons]. pp. 146-147: word-final preconsonantal /n/ takes the normal homorganic assimilation."
+    },
+    {
+      "id": "montes_giraldo1982",
+      "author": "Montes Giraldo, José Joaquín",
+      "year": 1982,
+      "title": "El español de Colombia: propuesta de clasificación dialectal",
+      "publisher": "Thesaurus 37(1)",
+      "url": null,
+      "pages": "p. 36",
+      "notes": "READ (saved article). p. 36 gives the coastal reflexes of implosive /s/ from the author's surveys in Córdoba, Sucre and Bolívar."
     }
   ],
   "wikipedia": [
@@ -145,7 +155,6 @@
     "start_year": 1700,
     "end_year": null
   },
-  "glottolog_code": null,
   "iso639_3": "spa",
   "location": {
     "latitude": 10.983333,
@@ -161,7 +170,16 @@
       ],
       "surface": "h",
       "syllable_position": "coda",
-      "notes": "Lowland coda /s/ lenition (aspiration tier of Lipski's 1994 cline): syllable-final /s/ (from ⟨s⟩ and seseante ⟨z⟩) weakens to the glottal aspirate [h] (esta=[ˈehta], los=[loh], diez=[djeh])."
+      "notes": "Lowland coda /s/ lenition (aspiration tier of Lipski's 1994 cline): syllable-final /s/ (from ⟨s⟩ and seseante ⟨z⟩) weakens to the glottal aspirate [h] (esta=[ˈehta], los=[loh], diez=[djeh]). Source check: Montes Giraldo (1982), p. 36, writes «En posición implosiva es normalmente aspirada» and, for the surveyed localities of Sucre and Bolívar, «La aspiración o pérdida de la -s, aunque predominante, no es constante, y alterna, aun en el mismo informante, con otras soluciones». Espejo Olaya (2007, PDF p. 4, secondary) writes «en el superdialecto costeño se aspira, se suprime o se asimila». The sources give aspiration as the usual outcome beside loss and assimilation. They do not state aspiration alone.",
+      "source_id": "montes_giraldo1982",
+      "locator": "p. 36",
+      "citation_status": "partial"
+    },
+    {
+      "id": "ES_S_VOICING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: ES_S_VOICING voices a coda /s/ before a voiced consonant. This spec aspirates or deletes its coda /s/, and the voicing rule of es-ES would take the segment first, so it is switched off here and the coda keeps the reading of this spec."
     }
   ]
 }

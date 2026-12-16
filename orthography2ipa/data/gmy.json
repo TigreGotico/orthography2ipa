@@ -5,10 +5,9 @@
   "script_type": "syllabary",
   "quality": "stub",
   "iso639_3": "gmy",
-  "glottolog_code": "myce1242",
   "graphemes": {},
   "allophones": {},
-  "parent": "x-clade-gree1276",
+  "inherits": "x-clade-gree1276",
   "ancestors": [
     {
       "code": "x-clade-gree1276",
@@ -31,7 +30,7 @@
     "https://en.wikipedia.org/wiki/Mycenaean_Greek"
   ],
   "urls": [
-    "https://glottolog.org/resource/languoid/id/myce1242"
+    "https://glottolog.org/resource/languoid/id/myce1241"
   ],
   "timespan": {
     "start_year": -1600,

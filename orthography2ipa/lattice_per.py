@@ -1,59 +1,14 @@
 """lattice_per — pronunciation-fair phoneme error rate against the lattice.
 
-Scoring an ASR hypothesis (or any phone sequence) against a *single*
-reference transcription punishes the model for every legitimate
-pronunciation variant the reference happens not to use: optional sandhi
-fired or not, dialectal allophone choices, cliticization variants. The
-candidate lattice already encodes the set of pronunciations a speaker of
-the lect could validly have produced for the reference text, so the fair
-score is the **oracle edit distance** — the minimum, over all lattice
-paths, of the segment-level edit distance to the hypothesis. A hypothesis
-is only charged for segments that are wrong on *every* valid reading.
-
-Two readings are always admissible:
-
-1. every path through the sentence lattice
-   (:meth:`~orthography2ipa.g2p.G2P.sentence_lattice` — each grapheme
-   slot's ranked candidates, per word, pre-sandhi), and
-2. the engine's final reading (:func:`~orthography2ipa.transcribe`),
-   which includes cross-word sandhi and sentence rescorers that the raw
-   lattice deliberately does not apply.
-
-The oracle distance is the minimum over both, computed without path
-enumeration: a Levenshtein frontier is pushed through the lattice slot by
-slot (each slot contributes the elementwise-minimum frontier over its
-candidates), which is the edit-distance transducer composed with the
-acyclic lattice.
-
-Costs are unit by default. With ``weighted=True`` substitutions cost the
-articulatory feature distance between the two segments
-(:func:`orthography2ipa.feats.phonetic_distance`, in ``[0, 1]``) instead
-of ``1`` — a laminal/apical sibilant confusion then costs a fraction of a
-stop/vowel confusion, turning PER into a graded phonological error rate.
-Insertions and deletions stay at ``1``.
-
-Normalization: PER = oracle distance / segment count of the engine's
-final reading of the reference. The oracle *path* length is not tracked
-(different paths have different lengths); the final reading is the single
-deterministic denominator, stated here so scores are comparable across
-runs.
-
-Honesty caveat: the metric inherits the lect spec's correctness. A spec
-that is too permissive makes every hypothesis look good; scoring against
-a lect whose spec is thin under-reports errors. Report the lect and the
-engine version next to any number.
-
-Usage::
-
-    >>> from orthography2ipa.lattice_per import lattice_per
-    >>> r = lattice_per("es̻ pada", "ez bada", "eu")
-    >>> r.distance, round(r.per, 4), r.variant_credit
-    (1.0, 0.1667, 0.0)
-    >>> r = lattice_per("es baða", "ez bada", "eu")
-    >>> r.distance, round(r.per, 4), round(r.variant_credit, 4)
-    (1.0, 0.1667, 0.1667)
-
-    The values depend on the ``eu`` spec and change when it changes.
+The score is the oracle edit distance: the minimum, over every path of the sentence
+lattice and the engine's final reading, of the segment-level edit distance to the
+hypothesis. A Levenshtein frontier goes through the lattice slot by slot, with no
+path enumeration. Costs are unit. With ``weighted=True`` a substitution costs the
+feature distance of :func:`orthography2ipa.feats.phonetic_distance`, and insertions
+and deletions stay at ``1``. PER is the oracle distance over the segment count of
+the engine's final reading, one fixed denominator. The metric inherits the
+correctness of the lect spec, so report the lect and the engine version with a
+number. See ``docs/engine/lattice_per.md``.
 """
 from __future__ import annotations
 
@@ -179,27 +134,17 @@ class LatticePER:
 def lattice_per(hyp_ipa: str, ref_text: str, lang: str, *,
                 weighted: bool = False,
                 beam_width: int = 8) -> LatticePER:
-    """Pronunciation-fair phoneme error rate of *hyp_ipa* against the
-    pronunciations the *lang* lect admits for *ref_text*.
+    """Pronunciation-fair phoneme error rate of *hyp_ipa* against the pronunciations that
+    the *lang* lect admits for *ref_text*.
 
-    Parameters:
-        hyp_ipa: Hypothesis phone string (IPA; whitespace and stress
-            marks are ignored). Typically ASR phone output, or the
-            phonemized form of an ASR word hypothesis.
-        ref_text: Reference **orthographic** text; its pronunciation
-            lattice is built with the *lang* lect spec.
-        lang: Lect code the reference is transcribed under.
-        weighted: When true, substitution costs are articulatory feature
-            distances in ``[0, 1]`` instead of ``1`` (insertions and
-            deletions stay ``1``), yielding a graded phonological error
-            rate.
-        beam_width: Candidate beam per grapheme slot, as in
-            :meth:`~orthography2ipa.g2p.G2P.sentence_lattice`.
+    *hyp_ipa* is a phone string (whitespace and stress marks are ignored), typically ASR
+    phone output. *ref_text* is the reference orthographic text, and its lattice is
+    built with the *lang* spec. With *weighted*, a substitution costs the feature distance
+    in ``[0, 1]`` and insertions and deletions stay ``1``. *beam_width* is the candidate
+    beam per grapheme slot, as in :meth:`~orthography2ipa.g2p.G2P.sentence_lattice`.
 
-    Returns:
-        A :class:`LatticePER`. ``per`` is the headline figure;
-        ``top_per`` is what naive single-reference PER would have said;
-        ``variant_credit`` is the difference.
+    Returns a :class:`LatticePER`: ``per`` is the headline figure, ``top_per`` is what
+    single-reference PER would say, and ``variant_credit`` is the difference.
     """
     from orthography2ipa import G2P
 
@@ -209,7 +154,7 @@ def lattice_per(hyp_ipa: str, ref_text: str, lang: str, *,
     hyp = _segments(hyp_ipa)
     sub_cost = _sub_cost_featural if weighted else _sub_cost_unit
 
-    # Reading 2: the final engine output (sandhi, sentence rescorers).
+    # Reading 2: the final engine output, sandhi included.
     f = [float(j) for j in range(len(hyp) + 1)]
     for seg in top_segments:
         f = _advance(f, seg, hyp, sub_cost)

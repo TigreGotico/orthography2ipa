@@ -1,11 +1,10 @@
 {
   "code": "pt-MZ",
-  "glottolog_code": null,
   "name": "Mozambican Portuguese",
   "script": "Latin",
   "quality": "research",
   "script_type": "alphabet",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
@@ -123,6 +122,16 @@
       "url": "https://ler.letras.up.pt/uploads/ficheiros/9921.pdf",
       "pages": "201-204",
       "notes": "Read in full. Review of Gonçalves (2010): PM emerges from L2 acquisition by children with Bantu L1s (p.202, only ~6.5% of Mozambicans have Portuguese as L1); ch. 2 of the monograph describes the phonic properties of the educated PM subvariety (p.203, citing Gonçalves 2010:25)."
+    },
+    {
+      "id": "portal_fonetica_maputo",
+      "author": "Portal da Língua Portuguesa (ILTEC)",
+      "year": 2026,
+      "title": "Dicionário Fonético, details pages exame, existir, exato, êxito, exótico and exemplo, Maputo (padrão) reading",
+      "publisher": "Instituto de Linguística Teórica e Computacional (ILTEC)",
+      "url": "https://www.portaldalinguaportuguesa.org/index.php?action=fonetica&region=lbx&act=details&id=13796",
+      "pages": null,
+      "notes": "READ (saved details page of each entry; each page lists every variety). The pages carry no publication year; the year is the year of access. The Portal hosts a rule-based generator of pronunciation lexica (Ashby et al. 2012, Interspeech 2012); the pages do not say whether a reading is generated or edited by hand, so a reading shows what this one resource gives and is not an independent attestation."
     }
   ],
   "wikipedia": [
@@ -142,7 +151,6 @@
   "iso639_3": "por",
   "positional_graphemes": {
     "s": {
-
       "word_final": [
         "s"
       ],
@@ -163,7 +171,6 @@
       "intervocalic": [
         "ɾ"
       ],
-
       "word_final": [
         "ɾ"
       ]
@@ -211,13 +218,62 @@
       ]
     },
     "z": {
-
       "word_final": [
         "z"
       ]
     }
   },
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Mozambican Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Mozambican Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Mozambican Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_U_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Mozambican Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
+    {
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Mozambican Portuguese. No source for the vowel of ⟨ex⟩ before a consonant in this variety was read, so its output stays what it was. The pt-PT rule gives ⟨ex⟩ the diphthong of the pt-PT ⟨ei⟩, [ej]."
+    },
+    {
+      "id": "PT_INITIAL_EX_VOICED",
+      "phonemes": [
+        "ʃ"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "ê"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by": "vowel",
+      "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Maputo standard variety (region mpx), writes this consonant as [z] in exame [e.zˈɐ.mɨ], existir [e.ziʃ.tˈiɾ], exato [e.zˈa.tu], êxito [ˈe.zi.tu], exótico [e.zˈɔ.ti.ku] and exemplo [e.zˈẽ.plu]. The Maputo non-standard variety (region map) writes [z] in the same six words: exame [ɛ.zˈã.mɨ], existir [ɛ.ziʃ.θˈiɾ], exato [ɛ.zˈaːk.θʊ], êxito [ˈɛ.zi.tʰʊ], exótico [ɛ.zˈɔ.ti.kʰʊ], exemplo [ɛ.zˈẽjm.plʊ]. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. The reading is inherited from pt-PT. Source check: the Portal details pages write this consonant as [z] in the Maputo column: exame «Maputo (padrão) e.zˈɐ.mɨ», existir «Maputo (padrão) e.ziʃ.tˈiɾ», exato «Maputo (padrão) e.zˈa.tu», êxito «Maputo (padrão) ˈe.zi.tu», exótico «Maputo (padrão) e.zˈɔ.ti.ku», exemplo «Maputo (padrão) e.zˈẽ.plu». The pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
+      "source_id": "portal_fonetica_maputo",
+      "locator": "details pages exame, existir, exato, êxito, exótico, exemplo (Maputo, padrão)",
+      "citation_status": "partial"
+    },
     {
       "id": "PT_LEX_REDUCED_O",
       "phonemes": [],
@@ -345,7 +401,7 @@
       ],
       "surface": "s",
       "syllable_position": "coda",
-      "notes": "Mozambican Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes."
+      "notes": "Mozambican Portuguese keeps an alveolar coda /s/ (no Lisbon 'chiado'); this overrides the inherited pt-PT PT_CODA_S_HUSH rule by id, matching the alveolar coda already declared in this spec's positional_graphemes. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau."
     },
     {
       "id": "PT_CODA_Z_HUSH",
@@ -354,7 +410,8 @@
       ],
       "surface": "z",
       "syllable_position": "coda",
-      "notes": "Mozambican Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id."
+      "notes": "UNSOURCED: no saved source states the coda /z/ of this variety. Mozambican Portuguese keeps an alveolar coda /z/; overrides the inherited pt-PT PT_CODA_Z_HUSH rule by id. UNSOURCED: no consulted source describes the coda sibilant of this variety; the open Mozambique papers cover only the lexicon and /ei/, and none was found for Cape Verde or Guinea-Bissau.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_FINAL_EM_NUCLEUS",
@@ -483,12 +540,6 @@
       "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_LIQUID_CODA",
       "phonemes": [],
       "surface": "ɛ",
@@ -507,12 +558,6 @@
       "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_INITIAL_E_CODA_CANDIDATE_OPEN",
       "phonemes": [],
       "surface": "ɛ",
@@ -525,33 +570,15 @@
       "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_A_OPEN",
       "phonemes": [],
       "surface": "a",
       "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
-      "id": "PT_CODA_L_A_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɐ",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
       "id": "PT_CODA_L_E_OPEN",
       "phonemes": [],
       "surface": "ɛ",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_L_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_L rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -606,12 +633,6 @@
       "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
       "phonemes": [],
       "surface": "i",
-      "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
-      "phonemes": [],
-      "surface": "ɨ",
       "notes": "DISABLED for Mozambican Portuguese. The PT_CODA_STOP rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
@@ -721,14 +742,182 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Mozambican Portuguese. PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. This spec writes its strong rhotic as [r] (carro [ˈkaru]), not [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_STRONG_STEM_ER_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRONG_PRETERITE_EMOS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_IONAR_OPEN",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_NOME",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_ORES",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ORES_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZES_ESES_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZAS_ESAS_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ONHOS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_FOSSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_ERAM",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_PREPALATAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
     }
   ],
-  "wikidata_qid": "Q4373398",
   "location": {
     "latitude": -25.968889,
     "longitude": 32.573333,
     "source": "wikidata",
     "notes": "Maputo. A national L2 variety: the capital stands in for the country. Weak. [Wikidata Q3889 P625]"
   },
-  "word_exceptions_base": "pt-PT"
+  "word_exceptions_base": "pt-PT",
+  "collapse_geminates": true
 }

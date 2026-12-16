@@ -13,7 +13,6 @@ from orthography2ipa.phonetok import Candidate
 from orthography2ipa.plugins import SandhiPlugin
 from orthography2ipa.registry import MissingPlugin
 from orthography2ipa.rescorer import LatticeRescorer
-from orthography2ipa.sentence import SentenceRescorer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
 
 CATALAN = "els amics, de casa"
@@ -67,7 +66,6 @@ def test_rescore_equals_rescorer_on_the_plain_beam():
     field = G2P("es-ES", spec=spec, pipeline=Pipeline(rescore=(rescorer,)))
     old = G2P("es-ES", spec=spec, rescorer=rescorer)
 
-    assert not field._needs_context_beam
     assert field.transcribe_word("ac") == old.transcribe_word("ac")
     assert field.transcribe_word("ac") != G2P("es-ES", spec=spec).transcribe_word("ac")
 
@@ -79,7 +77,6 @@ def test_rescore_equals_rescorer_on_the_positional_beam():
     old = G2P("es-ES", rescorer=rescorer)
     sentence = "las casas"
 
-    assert field._needs_context_beam
     assert field.transcribe(sentence) == old.transcribe(sentence)
     assert field.transcribe(sentence) != G2P("es-ES").transcribe(sentence)
     assert field.word_candidates("casa") == old.word_candidates("casa")
@@ -157,16 +154,10 @@ def test_a_sandhi_that_returns_another_length_raises():
         engine.transcribe(CATALAN)
 
 
-class Sentence(SentenceRescorer):
-    def rescore(self, word, context):
-        return word.ipa
-
-
 @OLD_ARGUMENT
 @pytest.mark.parametrize("field, old", [
     ({"rescore": (Promote("c", "k"),)}, {"rescorer": Promote("c", "k")}),
     ({"rescore": (Promote("c", "k"),)}, {"plugins": {"rescore": "anything"}}),
-    ({"sandhi": Recording()}, {"sentence_rescorer": Sentence()}),
     ({"sandhi": Recording()}, {"plugins": {"sandhi": "anything"}}),
 ])
 def test_an_old_argument_and_a_field_cannot_both_be_set(field, old):

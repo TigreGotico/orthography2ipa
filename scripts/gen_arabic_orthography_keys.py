@@ -34,8 +34,8 @@ language-agnostic):
    IPA-only ``sandhi_rules`` that see the left word's IPA but not that its final
    /a/ came from ``ة`` — cannot distinguish it from a lexical final /a/
    (``أَنَا الْوَلَد``), so a boundary [t]-rule there would over-generate. The
-   grapheme-aware construct detection lives in the opt-in ``SentenceRescorer``
-   seam (``orthography2ipa.sentence``), not on the default ``transcribe`` path.
+   grapheme-aware construct detection needs a ``Pipeline(sandhi=...)`` plugin,
+   which gets the spelling of each word.
    Honest scope: vocalise the construct's case vowel to trigger the liaison.
 4. **Tanwīn fatḥ + silent alif/ʼalif maqṣūra** (Ryding 2005 §2.4): the alif
    written after ً is a spelling seat, not /aː/ — ``جِدًّا`` → /dʒiddan/.
@@ -56,7 +56,10 @@ language-agnostic):
 
 Idempotent: re-running produces the same specs. Run after changing any
 Arabic letter mapping so the derived keys stay in sync.
+
+    python scripts/gen_arabic_orthography_keys.py --write | --check
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -253,12 +256,22 @@ VOWELS = {"\u064e": "a", "\u064f": "u", "\u0650": "i"}
 # grouping nodes are untouched.
 ARTICLE_VOWEL = {
     "apc-LB": "i",
+    # Cairene: /il-/ everywhere, before a sun letter and before a guttural too.
+    # Willmore (1905): "the definite article il ..., which is indeclinable";
+    # il 'arab "the Arabs", il 'arabiya, il hamdu li llah; 12 forms of il 'arab
+    # in the book and none of al 'arab. Abdel-Massih et al. (1979, vol. 3,
+    # "Definite article: form"): "In EA, the definite article is /il-/".
+    "arz-EG": "i",
 }
+# Lects whose article keeps its own vowel before a guttural onset, as the
+# ARTICLE_GUTT_ONSET comment above describes for other /il/ dialects.
+ARTICLE_NO_GUTTURAL_A = frozenset({"arz-EG"})
 # Lects that also raise the vowel of the SUN-assimilated article (اِسّوق /issuːʔ/,
 # اِدّكّان /iddukkaːn/). Beiruti and Emirati keep /a/ before a sun letter even
 # though their moon article is /il/ (النّور /annuːr/, السّوق /assuːɡ/), so only
 # lects with a fully raised article are listed.
 ARTICLE_SUN_VOWEL = {
+    "arz-EG": "i",
 }
 # Guttural/laryngeal onset letters that keep the article's low /a/.
 ARTICLE_GUTT_ONSET = {
@@ -267,7 +280,7 @@ ARTICLE_GUTT_ONSET = {
 }
 
 
-def article_keys(vowel):
+def article_keys(vowel, guttural_a=True):
     """Definite-article grapheme keys for a lect whose article vowel is *vowel*.
 
     Emits the bare article before a moon letter (\u0627\u064e\u0644/\u0627\u0644/\u0627\u0650\u0644 \u2192 /Vl/) and the
@@ -282,7 +295,7 @@ def article_keys(vowel):
         # both the bare and the suk\u016bn-bearing forms are keyed.
         for lam in (orth, orth + SUKUN):
             for g, onset in ARTICLE_GUTT_ONSET.items():
-                out[lam + g] = ["al" + onset]
+                out[lam + g] = [("a" if guttural_a else vowel) + "l" + onset]
     return out
 
 
@@ -359,8 +372,15 @@ def base_keys(letter_ipa, article_vowel=None):
     return out
 
 
-def main():
+def main(argv=None) -> int:
     import orthography2ipa
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec files")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when a spec file differs, write nothing")
+    args = ap.parse_args(argv)
 
     # effective single-letter values per lect (inheritance resolved)
     effective = {}
@@ -375,10 +395,10 @@ def main():
         spec = orthography2ipa.get(code)
         chain = []
         cur = spec
-        while getattr(cur, "parent", None):
-            chain.append(cur.parent)
+        while cur.inherits:
+            chain.append(cur.inherits)
             try:
-                cur = orthography2ipa.get(cur.parent)
+                cur = orthography2ipa.get(cur.inherits)
             except Exception:
                 break
         return chain
@@ -417,7 +437,8 @@ def main():
                 if diff:
                     graphemes.update(sun_keys(diff))
             if code in ARTICLE_VOWEL:
-                graphemes.update(article_keys(ARTICLE_VOWEL[code]))
+                graphemes.update(article_keys(ARTICLE_VOWEL[code],
+                                              guttural_a=code not in ARTICLE_NO_GUTTURAL_A))
             if code in ARTICLE_SUN_VOWEL:
                 graphemes.update(
                     sun_keys(effective[code],
@@ -433,11 +454,21 @@ def main():
         spec["graphemes"] = graphemes
         after = json.dumps(spec.get("graphemes"), sort_keys=True, ensure_ascii=False)
         if before != after or code in ("arb", "ar"):
-            path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n",
-                            encoding="utf-8")
-            changed.append(code)
+            if args.check:
+                # ar.json keeps compact arrays, so compare parsed content, not text
+                if spec != json.loads(path.read_text(encoding="utf-8")):
+                    changed.append(code)
+            else:
+                path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8")
+                changed.append(code)
+    if args.check:
+        for code in changed:
+            print(f"stale: {DATA / (code + '.json')}")
+        return 1 if changed else 0
     print("updated:", ", ".join(changed))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -92,8 +92,11 @@ def test_a_catalan_written_accent_keeps_the_mark(word, onset):
 
 
 @pytest.mark.parametrize("word, onset", [
-    ("teatro", "a"),
-    ("diabo", "a"),
+    # Pretonic ⟨e⟩ before a vowel is the glide (PT_PRETONIC_E_GLIDE), so the
+    # stressed syllable of teatro starts at the onset [tj].
+    ("teatro", "tj"),
+    # Infopédia: diabo [ˈdjabu] (PT_PRETONIC_I_GLIDE).
+    ("diabo", "dj"),
     ("havaiano", "j"),
     ("coiote", "j"),
 ])
@@ -133,6 +136,6 @@ def test_where_the_transcription_lost_a_syllable(
 
 
 @pytest.mark.xfail(strict=True, reason="⟨y⟩ reads as a nucleus, not as the "
-                   "glide of jérsei [ˈʒɛrsɐj]")
+                   "glide of jérsei [ˈʒɛrsɐj]", raises=AssertionError)
 def test_jersey_reads_as_jersei(pipeline):
     assert reading("jersey", "pt-PT", pipeline) == "ˈʒɛɾsej"

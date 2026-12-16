@@ -1,12 +1,20 @@
 # European Portuguese dialects (pt-PT-x-*)
 
+<!-- agent-hint
+covers: how the regional European Portuguese specs inherit from `pt-PT` and what each one changes
+source: `orthography2ipa/data/pt-PT-x-*.json`, `tests/test_cited_rules_portuguese_dialects.py`, `tests/test_ep_lisbon.py`, `tests/test_ep_north.py`, `tests/test_ep_insular.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -c 'import re,sys;from orthography2ipa import transcribe as t;p=sys.argv[1];r=[(re.search(r"\[\x60(pt-\w\w-x-[a-z-]+)\x60\]",l)[1],w,f) for l in open(p,encoding="utf-8") if l.startswith("| [\x60pt-") for w,f in re.findall(r"\x60([^\x60]+)\x60 \[([^]]+)\]",l)];b=[x for x in r if t(x[1],x[0])!=x[2]];print(len(r),b);sys.exit(bool(b) or not r)' docs/languages/pt-PT-dialects.md`
+see: `docs/languages/pt-PT.md`, `docs/languages/pt-BR-dialects.md`, `docs/evaluation/generated/scoreboard.md`
+-->
+
 The `pt-PT-x-*` specs model the regional speech of mainland Portugal, Madeira and the Azores. Each one is a delta spec over [pt-PT](pt-PT.md): it inherits the whole standard and declares only what its region changes. This page first explains how the inheritance works. One table then compares the defining features of every lect. Each lect then has its own section, with its sources, its rules and their conditions, and its known gaps.
 
 Every transcription on this page is real output of `orthography2ipa.transcribe(text, code)`. For the scores of each spec, see [../evaluation/generated/scoreboard.md](../evaluation/generated/scoreboard.md).
 
 ## How the dialect specs inherit from pt-PT
 
-Every spec on this page sets `parent` to `pt-PT`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `pt-PT`. So each dialect starts from the full standard. It gets the vowel reduction, the coda nasalisation, the dark coda /l/, the coda *chiado*, the external /s/-sandhi and the word lists. It also gets what `pt-PT` itself takes from its own base, `pt-PT-x-medieval`.
+Every spec on this page sets `inherits` to `pt-PT`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `pt-PT`. So each dialect starts from the full standard. It gets the vowel reduction, the coda nasalisation, the dark coda /l/, the coda *chiado*, the external /s/-sandhi and the word lists. It also gets what `pt-PT` itself takes from its own base, `pt-PT-x-medieval`.
 
 The dictionary fields `graphemes`, `allophones`, `positional_graphemes` and `word_exceptions` merge key by key (`InheritanceMode.BASE_MERGE`). An own entry replaces the `pt-PT` entry with the same key, and every other key is inherited. In `positional_graphemes` the key is the grapheme. So an own map for ⟨s⟩ replaces the whole ⟨s⟩ map of `pt-PT`. A position that the dialect leaves out of that map falls back to the grapheme table, not to the `pt-PT` value for that position.
 
@@ -47,7 +55,7 @@ The table gives the features that set each lect apart from `pt-PT`. The lects ru
 | [`pt-PT-x-coimbra`](#conimbricense-pt-pt-x-coimbra) | Coimbra | the standard values, plus [ʒ] for a final /s/ before a vowel | `os olhos` [uʒ ˈɔʎuʃ] |
 | [`pt-PT-x-lisbon`](#lisbon-pt-pt-x-lisbon) | Lisbon, Estremadura | stressed ⟨e⟩ to [ɐ] before a palatal<br>⟨ei⟩ [ɐj]<br>⟨ou⟩ [o] | `espelho` [iʃˈpɐʎu], `leite` [ˈlɐjtɨ] |
 | [`pt-PT-x-alentejo`](#alentejano-pt-pt-x-alentejo) | Alto Alentejo | stressed /u/ to [y]<br>final unstressed high vowels deleted<br>⟨-d-⟩ deleted<br>⟨ei ou⟩ monophthongs | `sul` [ˈsyɫ], `gosto` [ˈɡɔʃt], `nada` [ˈnaɐ] |
-| [`pt-PT-x-algarve`](#algarvio-pt-pt-x-algarve) | Algarve | stressed /u/ to [y]<br>word-final /s/ [ʒ]<br>⟨ei ou⟩ monophthongs | `tudo` [ˈtydu], `mas` [ˈmaʒ], `leite` [ˈletɨ] |
+| [`pt-PT-x-algarve`](#algarvio-pt-pt-x-algarve) | Algarve | stressed /u/ to [y]<br>word-final /s/ [ʒ]<br>⟨ei ou⟩ monophthongs | `tudo` [ˈtydu], `mas` [ˈmɐʒ], `leite` [ˈletɨ] |
 | [`pt-PT-x-madeira`](#madeiran-pt-pt-x-madeira) | Madeira | /l/ to [ʎ] after /i/<br>⟨-ões -ães -ãos⟩ as a nasal vowel plus [n] | `quilo` [ˈkiʎu], `cães` [ˈkɐ̃ns] |
 | [`pt-PT-x-acores`](#azorean-pt-pt-x-acores) | Azores, general node | stressed /u/ to [y] before an onset consonant only<br>⟨ou⟩ [ow]<br>[ʒ] for a final /s/ before a vowel | `número` [ˈnymɨɾu], `azul` [ɐˈzuɫ] |
 | [`pt-PT-x-sao-miguel`](#micaelense-pt-pt-x-sao-miguel) | São Miguel | every stressed /u/ to [y]<br>⟨oi ou⟩ [ø]<br>⟨ei⟩ [e]<br>/l/ to [ʎ] after /i/<br>[ʒ] for a final /s/ before a vowel | `azul` [ɐˈzyɫ], `pouco` [ˈpøku], `leite` [ˈletɨ], `quilo` [ˈkiʎu] |
@@ -103,7 +111,7 @@ The specs for the Beira, the Alentejo, the Algarve, the Azores and São Miguel f
 | `pt-PT-x-beira` | `BEI_U_NO_FRONT_AFTER_BILABIAL`, `BEI_U_FRONTING` | stressed nucleus, not after /p b m/ |
 | `pt-PT-x-alentejo` | `ALE_U_NO_FRONT_AFTER_BILABIAL`, `ALE_U_FRONTING` | stressed nucleus, not after /p b m/ |
 | `pt-PT-x-algarve` | `ALG_U_NO_FRONT_AFTER_BILABIAL`, `ALG_U_FRONTING` | stressed nucleus, not after /p b m/ |
-| `pt-PT-x-acores` | `ACO_U_KEEP_BEFORE_CODA`, `ACO_STRESSED_U_FRONTING` | stressed, before an onset consonant, not before a coda liquid or sibilant |
+| `pt-PT-x-acores` | `ACO_STRESSED_U_FRONTING` | stressed, before a consonant |
 | `pt-PT-x-sao-miguel` | `SM_U_FRONTING` | every stressed /u/ |
 
 A guard rule comes first and rewrites /u/ to [u]. Because the first matching rule fixes the surface, the fronting rule after it does not fire in that context.
@@ -270,7 +278,7 @@ Known gaps and features not modelled:
 
 The spec has the apical-only sibilants and the grapheme betacism of the [Minhoto](#minhoto-pt-pt-x-minho) table: `sol` [ˈs̺ɔɫ], `cedo` [ˈs̺edu], `zebra` [ˈz̺ɛbɾɐ], `vaca` [ˈbakɐ], `uva` [ˈuβɐ]. Word-final ⟨-em⟩ is [ẽj̃] (`bem` [ˈbẽj̃]). The rule note cites Leite de Vasconcellos (1901, §44n) and Viana & Rocha (2006) for the northern close-mid nucleus. A pretonic ⟨en⟩ is [ẽ] as in `pt-PT` (`pensar` [pẽˈsaɾ]).
 
-The local vowel breaking (*Brechung*) of stressed mid vowels comes from regional dialect literature, not from Cintra or Álvarez Pérez. The spec lists it only as allophone variants ([e͜ɐ], [ɛ͜ɐ], [o͜ɐ], [ɔ͜ɐ]), not as default output. It also lists [χ] as a variant of /ʁ/. Porto's diphthongisation is not applied, and the spec has no retroflex sibilants (see the [Minhoto](#minhoto-pt-pt-x-minho) section).
+The local vowel breaking (*Brechung*) of stressed mid vowels comes from regional dialect literature, not from Cintra or Álvarez Pérez. The spec lists it only as allophone variants ([eɐ], [ɛɐ], [oɐ], [ɔɐ]), not as default output. It also lists [χ] as a variant of /ʁ/. Porto's diphthongisation is not applied, and the spec has no retroflex sibilants (see the [Minhoto](#minhoto-pt-pt-x-minho) section).
 
 ## Beira Litoral (pt-PT-x-aveiro)
 
@@ -304,7 +312,7 @@ He places it inside *"uma profunda alteração de timbre de todo o sistema vocá
 | `turistas` (pretonic /u/) | [tuˈɾiʃtɐʃ] | [tuˈɾiʃtɐʃ] |
 | `do` (clitic) | [du] | [du] |
 
-The mainland change is a chain shift of the whole stressed vowel system. So it fronts the vowel even before a coda liquid (`sul` [ˈs̺yɫ]). The spec does not carry the island guard `ACO_U_KEEP_BEFORE_CODA`, which rests on Rogers (1948) for São Miguel and has no mainland source. The proclitic guard in `word_exceptions` pins `o` [o], `os` [oʃ], `no` [nu], `nos` [nɔʃ], `do` [du], `dos` [dɔʃ], `ao` [ɐu], `aos` [ɐɔʃ], `pelo` [pɛlu], `pelos` [pɛluʃ], `um` [ˈum] and `uns` [ˈunʃ].
+The mainland change is a chain shift of the whole stressed vowel system. So it fronts the vowel even before a coda liquid (`sul` [ˈs̺yɫ]). The proclitic guard in `word_exceptions` pins `o` [o], `os` [oʃ], `no` [nu], `nos` [nɔʃ], `do` [du], `dos` [dɔʃ], `ao` [ɐu], `aos` [ɐɔʃ], `pelo` [pɛlu], `pelos` [pɛluʃ], `um` [ˈum] and `uns` [ˈunʃ].
 
 Known gaps:
 
@@ -395,7 +403,7 @@ The primary source for the deletion is Brissos (2014), an acoustic study of cent
 | dark coda /l/ | inherited `allophone_rules` | `sol` [ˈsɔɫ] |
 | coda /s/ to [ʃ] | inherited `allophone_rules` | `gosto` [ˈɡɔʃt] |
 
-The examples `leite` and `outro` also show the final-vowel deletion. The spec lists [ɛ͡ɐ] as a variant of /ɛ/.
+The examples `leite` and `outro` also show the final-vowel deletion. The spec lists [ɛɐ] as a variant of /ɛ/.
 
 The `ep_dialects` gold for this spec is a light, near-standard reading. It writes final vowels in full and does not show the /u/ fronting or the final-vowel deletion. So both rules lower the agreement with that small, unvalidated set, while they are the cited realisations. The same holds for the inherited dark /l/ and the deleted /d/, where the gold writes a clear [l] and a kept [d]. The rules stay, because the difference is a limit of the gold.
 
@@ -424,7 +432,7 @@ So `no mar` gives [nu ˈmaɾ].
 |:---|:---|:---|
 | ⟨ei⟩ to [e] | `graphemes` | `leite` [ˈletɨ] |
 | ⟨ou⟩ to [o] | `graphemes` | `outro` [ˈotɾu] |
-| word-final ⟨s⟩ to [ʒ] | `positional_graphemes` | `mas` [ˈmaʒ], `estás` [iʃˈtaʒ], `muitos amigos` [ˈmũj̃tuʒ ɐˈmiɡuʒ] |
+| word-final ⟨s⟩ to [ʒ] | `positional_graphemes` | `mas` [ˈmɐʒ], `estás` [iʃˈtaʒ], `muitos amigos` [ˈmũj̃tuʒ ɐˈmiɡuʒ] |
 | unstressed ⟨e o⟩ to [ɨ u] | inherited `positional_graphemes` | `pedir` [pɨˈdiɾ], `telefone` [tɨlɨˈfɔnɨ], `comida` [kuˈmidɐ] |
 | word-final ⟨-em⟩ to [ẽj̃] | `PT_FINAL_EM_*` switched off | `bem` [ˈbẽj̃], `homens` [ˈɔmẽʒ] |
 | dark coda /l/ | inherited `allophone_rules` | `sol` [ˈsɔɫ] |
@@ -470,14 +478,13 @@ Known gaps:
 
 `pt-PT-x-acores` is the general node for the Azores. The archipelago has nine islands with large differences between them. The spec models the strongest realisation of the /u/ fronting, that of the São Miguel class, and documents the limit between islands. The `ep_dialects` and `clup_dialect` gold sets for this code are of the Terceira type. Sources: Rogers (1948), Mateus & d'Andrade (2000), and the native-speaker video "The 8 accents" (*Portuguese With Leo*).
 
-The most typical Azorean feature is the fronting of a stressed /u/ to [y]. Rogers (1948) documents it in the eastern islands (São Miguel), and `tu` [ˈty] is its shibboleth. Two rules apply in order (see [Stressed /u/ fronting](#stressed-u-fronting)):
+The most typical Azorean feature is the fronting of a stressed /u/ to [y]. Silva (2008: 4) documents it for São Miguel, and `tu` [ˈty] is its shibboleth. One rule applies (see [Stressed /u/ fronting](#stressed-u-fronting)):
 
 | Rule | Change | Example |
 |:---|:---|:---|
-| `ACO_U_KEEP_BEFORE_CODA` | /u/ stays [u] before a coda liquid or sibilant | `azul` [ɐˈzuɫ], `Furnas` [ˈfuɾnɐʃ] |
-| `ACO_STRESSED_U_FRONTING` | stressed /u/ to [y] before an onset consonant | `número` [ˈnymɨɾu], `muda` [ˈmydɐ] |
+| `ACO_STRESSED_U_FRONTING` | stressed /u/ to [y] before a consonant | `número` [ˈnymɨɾu], `cruz` [ˈkɾyʃ], `azul` [ɐˈzyɫ] |
 
-The guard is an identity rewrite (u to u). Its only job is to match first, so the fronting cannot apply in a closed syllable. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
+The fronting also applies before a coda. Silva (2008: 4) gives [kryʃ] `cruz` and [ɐ'zyl] `azul` for São Miguel. Blayer (2004: 54) lists [ü] for Flores, Corvo, Pico, Graciosa, São Miguel and Santa Maria, with no coda condition. The word-final `tu` is pinned in `word_exceptions` as [ˈty], because a word-boundary condition would also match a sentence-final unstressed /u/. An unstressed /u/ never fronts: `cozido` [kuˈzidu] (pretonic), `rápido` [ˈʁapidu] (final), `vulcão` [vuɫˈkɐ̃w̃].
 
 The fronting rule needs a following onset consonant, which a bare `o`, `do`, `no` or `ao` never has. The spec also pins every clitic in `word_exceptions`: `o` [u], `os` [uʃ], `no` [nu], `nos` [nuʃ], `do` [du], `dos` [duʃ], `ao` [aw], `aos` [awʃ], `pelo` [ˈpelu], `pelos` [ˈpeluʃ], `um` [ˈũ], `uns` [ˈũʃ]. The article `o` is [u], never [y].
 

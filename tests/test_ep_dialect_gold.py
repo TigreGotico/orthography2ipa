@@ -203,7 +203,9 @@ class TestAcores:
         eng = _t("pt-PT-x-acores")
         assert "ow" in bare(eng.transcribe_word("ouro"))
 
-    def test_fronting_blocked_before_coda(self):
-        """A stressed /u/ before a tautosyllabic coda liquid stays [u]."""
+    def test_fronting_before_coda(self):
+        """Stressed /u/ fronts before a coda: Silva (2008: 4) [kryʃ] cruz, [ɐ'zyl] azul."""
         eng = _t("pt-PT-x-acores")
-        assert "y" not in bare(eng.transcribe_word("azul"))
+        assert bare(eng.transcribe_word("cruz")) == "kɾyʃ"
+        assert bare(eng.transcribe_word("azul")) == "ɐzyɫ"
+        assert bare(eng.transcribe_word("custa")) == "kyʃtɐ"

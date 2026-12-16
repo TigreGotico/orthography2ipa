@@ -1,5 +1,13 @@
 # Farefare (Frafra) (`gur`)
 
+<!-- agent-hint
+covers: what the `gur` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/gur.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Farefare (Frafra) is an Atlantic-Congo language, written in the Latin script. Glottolog places it in the Africa and North America macroareas. The `gur` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -14,7 +22,7 @@ Farefare (Frafra) is an Atlantic-Congo language, written in the Latin script. Gl
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`gur` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gur) |
 | Spec file | [`gur.json`](../../orthography2ipa/data/gur.json) |
 <!-- atlas:header end -->

@@ -17,8 +17,9 @@ import unicodedata
 
 import pytest
 
-from orthography2ipa import get
+from orthography2ipa import available_codes, get
 from orthography2ipa.g2p import G2P
+from orthography2ipa.vowels import IPA_VOWEL_SYMBOLS as _VOWELS
 
 
 def _t(code, word):
@@ -42,50 +43,56 @@ def _nfd(code, word):
 def test_pt_pt_declares_the_coda_rules():
     ids = [r.id for r in get("pt-PT").allophone_rules]
     assert ids == [
-        "PT_FINAL_EM_NUCLEUS", "PT_FINAL_EM_GLIDE", "PT_FINAL_AM_GLIDE",
-        "PT_FINAL_ENS_NUCLEUS", "PT_FINAL_ENS_GLIDE",
-        "PT_FINAL_EN_NUCLEUS", "PT_FINAL_EN_CODA",
-        "PT_NASAL_A_RAISE", "PT_STRESSED_A_BEFORE_NASAL", "PT_NASAL_E_RAISE", "PT_NASAL_O_RAISE",
-        "PT_NASAL_O_UNRED", "PT_NASAL_E_UNRED", "PT_INITIAL_ES_RAISE",
-        "PT_CODA_L_DARK", "PT_CODA_S_BEFORE_ZH_INTERNAL",
-        "PT_CODA_S_VOICING_INTERNAL", "PT_CODA_S_HUSH", "PT_CODA_Z_HUSH",
-        "PT_STRONG_R_AFTER_CODA",
-        "PT_LEX_OPEN_ER", "PT_ER_CLOSE",
-        "PT_LEX_CLOSE_O", "PT_LEX_CLOSE_E", "PT_LEX_REDUCED_O",
-        "PT_LEX_NASAL_UI", "PT_LEX_NASAL_UI_GLIDE",
-        "PT_LEX_OPEN_O", "PT_LEX_OPEN_E",
-        "PT_LEX_REDUCED_A", "PT_LEX_PARA_CANDIDATE_VERB",
-        "PT_LEX_FUNCTION_CLOSE_E", "PT_LEX_FUNCTION_OPEN_E",
-        "PT_LEX_FUNCTION_CLOSE_O", "PT_LEX_FUNCTION_OPEN_O",
-        "PT_LEX_TODO_CLOSE", "PT_LEX_TODO_CANDIDATE_OPEN",
-        "PT_LEX_VOCE_OPEN_O", "PT_LEX_SOB_CLOSE_O",
-        "PT_LEX_OPEN_E_SUFFIX", "PT_LEX_OPEN_O_SUFFIX",
-        "PT_SUFFIX_EZ_CLOSE", "PT_SUFFIX_EZA_ESA_CLOSE", "PT_SUFFIX_EMA_CLOSE",
-        "PT_SUFFIX_ESCO_CLOSE", "PT_SUFFIX_OR_CLOSE", "PT_SUFFIX_OSO_CLOSE",
-        "PT_SUFFIX_ONHO_CLOSE", "PT_SUFFIX_DORA_CLOSE", "PT_SUFFIX_DORA_CANDIDATE_OPEN",
-        "PT_LEX_OIDAR_CLOSE", "PT_SUFFIX_OIDE_OPEN",
-        "PT_LEX_OIA_CLOSE", "PT_SUFFIX_OIA_OPEN", "PT_SUFFIX_OICO_OPEN",
-        "PT_DERIV_OICAMENTE_OPEN", "PT_DERIV_OICIDADE_OPEN",
-        "PT_LEX_X_S", "PT_LEX_CLITIC_O", "PT_LEX_AO_A", "PT_LEX_AO_GLIDE",
-        "PT_INITIAL_O_KEEP_BEFORE_CODA_NASAL", "PT_INITIAL_O_OPEN",
-        "PT_INITIAL_O_CANDIDATE_U", "PT_INITIAL_O_CANDIDATE_O",
-        "PT_INITIAL_HO_KEEP_BEFORE_CODA_NASAL", "PT_INITIAL_HO_OPEN",
-        "PT_INITIAL_HO_CANDIDATE_U", "PT_INITIAL_HO_CANDIDATE_O",
-        "PT_INITIAL_E_OPEN", "PT_INITIAL_E_OPEN_CANDIDATE_E",
-        "PT_INITIAL_E_OPEN_CANDIDATE_OPEN", "PT_INITIAL_E_OPEN_CANDIDATE_REDUCED",
-        "PT_INITIAL_E_LIQUID_CODA", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_E",
-        "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_I", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_REDUCED",
-        "PT_CODA_STOP_INITIAL_E_OPEN", "PT_CODA_STOP_INITIAL_E_CANDIDATE_E",
-        "PT_CODA_STOP_INITIAL_E_CANDIDATE_I", "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
+        "PT_GU_GLIDE", "PT_QU_GLIDE", "PT_QU_GLIDE_EQUI",
+        "PT_QU_GLIDE_EQUINO",
+        "PT_EX_CONSONANT_GLIDE", "PT_INITIAL_EX_VOICED", "PT_FINAL_EM_NUCLEUS",
+        "PT_FINAL_EM_GLIDE", "PT_FINAL_AM_GLIDE", "PT_FINAL_ENS_NUCLEUS",
+        "PT_FINAL_ENS_GLIDE", "PT_FINAL_EN_NUCLEUS", "PT_FINAL_EN_CODA",
+        "PT_NASAL_A_RAISE", "PT_STRESSED_A_BEFORE_NASAL", "PT_NASAL_E_RAISE",
+        "PT_NASAL_O_RAISE", "PT_NASAL_O_UNRED", "PT_NASAL_E_UNRED",
+        "PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_I_GLIDE",
+        "PT_PRETONIC_I_GLIDE_LIQUID", "PT_PRETONIC_I_GLIDE_U", "PT_PRETONIC_I_GLIDE_U_LIQUID",
+        "PT_INITIAL_ES_RAISE", "PT_CODA_L_DARK", "PT_CODA_S_BEFORE_ZH_INTERNAL",
+        "PT_CODA_S_VOICING_INTERNAL", "PT_INITIAL_S_BEFORE_CONSONANT", "PT_CODA_S_HUSH",
+        "PT_CODA_Z_HUSH", "PT_STRONG_R_AFTER_CODA", "PT_STRONG_STEM_ER_OPEN",
+        "PT_LEX_OPEN_ER", "PT_ER_CLOSE", "PT_LEX_CLOSE_O",
+        "PT_LEX_CLOSE_E", "PT_LEX_REDUCED_O", "PT_LEX_NASAL_UI",
+        "PT_LEX_NASAL_UI_GLIDE", "PT_LEX_OPEN_O", "PT_LEX_OPEN_E",
+        "PT_LEX_REDUCED_A", "PT_LEX_PARA_CANDIDATE_VERB", "PT_LEX_FUNCTION_CLOSE_E",
+        "PT_LEX_FUNCTION_OPEN_E", "PT_LEX_FUNCTION_CLOSE_O", "PT_LEX_FUNCTION_OPEN_O",
+        "PT_LEX_TODO_CLOSE", "PT_LEX_TODO_CANDIDATE_OPEN", "PT_LEX_VOCE_OPEN_O",
+        "PT_LEX_SOB_CLOSE_O", "PT_LEX_OPEN_E_SUFFIX", "PT_LEX_OPEN_O_SUFFIX",
+        "PT_SUFFIX_EZ_CLOSE", "PT_SUFFIX_EZA_ESA_CLOSE", "PT_STRONG_PRETERITE_EMOS_OPEN",
+        "PT_LEX_OPEN_E_BEFORE_NASAL", "PT_LEX_OPEN_O_BEFORE_NASAL", "PT_VERB_IONAR_OPEN",
+        "PT_LEX_VERB_OPEN_E_BEFORE_NASAL", "PT_LEX_VERB_OPEN_O_BEFORE_NASAL", "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+        "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL", "PT_STRESSED_O_BEFORE_NASAL_CLOSE", "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+        "PT_LEX_CLOSE_O_NOME", "PT_STRESSED_O_HIATUS_CLOSE", "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+        "PT_LEX_OPEN_ORES", "PT_SUFFIX_ORES_CLOSE", "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+        "PT_SUFFIX_EZES_ESES_CLOSE", "PT_SUFFIX_EZAS_ESAS_CLOSE", "PT_SUFFIX_ONHOS_CLOSE",
+        "PT_LEX_NOUN_CLOSE_O", "PT_LEX_NOUN_CLOSE_E", "PT_LEX_CLOSE_O_FOSSE",
+        "PT_LEX_OPEN_E_ERAM", "PT_SUFFIX_EMA_CLOSE", "PT_SUFFIX_ESCO_CLOSE",
+        "PT_SUFFIX_OR_CLOSE", "PT_SUFFIX_OSO_CLOSE", "PT_SUFFIX_ONHO_CLOSE",
+        "PT_SUFFIX_DORA_CLOSE", "PT_SUFFIX_DORA_CANDIDATE_OPEN", "PT_LEX_OIDAR_CLOSE",
+        "PT_SUFFIX_OIDE_OPEN", "PT_LEX_OIA_CLOSE", "PT_SUFFIX_OIA_OPEN",
+        "PT_SUFFIX_OICO_OPEN", "PT_DERIV_OICAMENTE_OPEN", "PT_DERIV_OICIDADE_OPEN",
+        "PT_LEX_X_S", "PT_LEX_CLITIC_O", "PT_LEX_AO_A",
+        "PT_LEX_AO_GLIDE", "PT_INITIAL_O_KEEP_BEFORE_CODA_NASAL", "PT_INITIAL_O_OPEN",
+        "PT_INITIAL_O_CANDIDATE_U", "PT_INITIAL_O_CANDIDATE_O", "PT_INITIAL_HO_KEEP_BEFORE_CODA_NASAL",
+        "PT_INITIAL_HO_OPEN", "PT_INITIAL_HO_CANDIDATE_U", "PT_INITIAL_HO_CANDIDATE_O",
+        "PT_INITIAL_E_OPEN", "PT_INITIAL_E_OPEN_CANDIDATE_E", "PT_INITIAL_E_OPEN_CANDIDATE_OPEN",
+        "PT_INITIAL_E_LIQUID_CODA", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_E", "PT_INITIAL_E_LIQUID_CODA_CANDIDATE_I",
+        "PT_CODA_STOP_INITIAL_E_OPEN", "PT_CODA_STOP_INITIAL_E_CANDIDATE_E", "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
         "PT_CODA_STOP_E_OPEN", "PT_CODA_STOP_E_CANDIDATE_REDUCED", "PT_CODA_STOP_E_CANDIDATE_CLOSE",
         "PT_CODA_STOP_O_OPEN", "PT_CODA_STOP_O_CANDIDATE_REDUCED", "PT_CODA_STOP_O_CANDIDATE_CLOSE",
-        "PT_INITIAL_E_CODA_CANDIDATE_OPEN", "PT_INITIAL_E_CODA_CANDIDATE_I",
-        "PT_INITIAL_E_CODA_CANDIDATE_REDUCED",
-        "PT_CODA_L_A_OPEN", "PT_CODA_L_A_CANDIDATE_REDUCED",
-        "PT_CODA_L_E_OPEN", "PT_CODA_L_E_CANDIDATE_REDUCED",
-        "PT_CODA_L_O_CLOSE", "PT_CODA_L_O_CANDIDATE_OPEN", "PT_CODA_L_O_CANDIDATE_REDUCED",
-        "PT_STRESSED_E_PREPALATAL_CLOSE", "PT_STRESSED_E_PREPALATAL_CANDIDATE_LISBON",
-        "PT_STRESSED_E_PREPALATAL_CANDIDATE_OPEN",
+        "PT_INITIAL_E_CODA_CANDIDATE_OPEN", "PT_INITIAL_E_CODA_CANDIDATE_I", "PT_CODA_L_A_OPEN",
+        "PT_CODA_L_E_OPEN", "PT_CODA_L_O_CLOSE", "PT_CODA_L_O_CANDIDATE_OPEN",
+        "PT_CODA_L_O_CANDIDATE_REDUCED", "PT_LEX_OPEN_E_PREPALATAL", "PT_STRESSED_E_PREPALATAL_CLOSE",
+        "PT_STRESSED_E_PREPALATAL_CANDIDATE_LISBON", "PT_STRESSED_E_PREPALATAL_CANDIDATE_OPEN", "PT_X_KS",
+        "PT_X_KS_WORDS", "PT_X_S", "PT_X_PREFIX_EX_VOICED",
+        "PT_X_HEX_GZ", "PT_X_PALATAL_WORDS", "PT_X_KS_STEMS",
+        "PT_X_FINAL_KS", "PT_X_KS_AFTER_E", "PT_X_KS_AFTER_O",
+        "PT_X_KS_A_I", "PT_INITIAL_E_BEFORE_X_VOICED", "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+        "PT_PREFIX_E_BEFORE_X_VOICED", "PT_OPEN_E_BEFORE_X_KS", "PT_OPEN_O_BEFORE_X_KS",
     ]
 
 
@@ -303,3 +310,42 @@ def test_ss_is_the_plain_alveolar_outside_the_apical_zone(lang):
 def test_ss_stays_apical_where_the_lect_declares_it(lang):
     assert get(lang).graphemes["ss"] == ["s̺"]
     assert "s̺" in _t(lang, "isso")
+
+
+# ─── a broken vowel is two segments ────────────────────────────────────
+
+_PT_LECTS = sorted(code for code in available_codes(include_stubs=True) if code.startswith("pt-"))
+
+
+@pytest.mark.parametrize("lang", _PT_LECTS)
+def test_no_portuguese_lect_ties_a_vowel_sequence(lang):
+    # The tie bar joins two symbols into one consonant, an affricate or a
+    # double articulation. A broken vowel is two vowels, written [eɐ].
+    spec = get(lang)
+    surfaces = [s for readings in spec.allophones.values() for s in readings or ()]
+    tied = [s for s in surfaces
+            if any(a in _VOWELS and t in "͜͡" and b in _VOWELS
+                   for a, t, b in zip(s, s[1:], s[2:]))]
+    assert tied == []
+
+
+def test_alfena_and_alentejo_write_the_broken_vowel_untied():
+    alfena = get("pt-PT-x-alfena").allophones
+    assert [alfena[v] for v in ("e", "ɛ", "o", "ɔ")] == [
+        ["e", "eɐ"], ["ɛ", "ɛɐ"], ["o", "oɐ"], ["ɔ", "ɔɐ"]]
+    assert get("pt-PT-x-alentejo").allophones["ɛ"] == ["ɛ", "ɛɐ"]
+
+
+def test_pinguim_keeps_its_glide_in_every_inflection():
+    """#2665: the plural and the diminutive keep the [w] of pinguim."""
+    g = G2P("pt-PT")
+    assert g.transcribe("pinguim") == "pĩˈɡwĩ"
+    assert g.transcribe("pinguins") == "pĩˈɡwĩʃ"
+    assert g.transcribe("pinguinzinho") == "pĩɡwĩˈziɲu"
+
+
+def test_the_diminutive_of_pinga_keeps_a_silent_u():
+    """pinguinha is pinga + -inha: Infopédia pinguinhas [pĩˈɡiɲɐʃ]."""
+    g = G2P("pt-PT")
+    assert g.transcribe("pinguinhas") == "pĩˈɡiɲɐʃ"
+    assert g.transcribe("pinguineira") == "pĩɡwiˈnejɾɐ"

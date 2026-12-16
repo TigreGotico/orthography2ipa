@@ -1,69 +1,15 @@
-"""rescorer — the lattice rescoring seam (Workstream B4).
+"""rescorer — the lattice rescoring seam.
 
-The structured pronunciation lattice (:mod:`orthography2ipa.phonetok`,
-Workstream B3) resolves each grapheme into a slot of ranked
-``(ipa, cost)`` :class:`~orthography2ipa.phonetok.Candidate`\\ s. A
-*rescorer* is the extension point that lets a downstream rule cascade —
-arbtok's sun-letter assimilation, tugaphone's silent-``e`` — run over the
-**shared** lattice instead of forking a parallel tokenizer. It re-costs
-(and may reorder, add, drop, or delete) a slot's candidates as a pure
-function of that slot and its context, before the beam selects a path.
+A rescorer re-costs, reorders, adds, drops or deletes the candidates of one
+lattice slot, as a pure function of the slot and its :class:`RescoreContext`.
+It runs after branch resolution and before beam path selection, over the fully
+resolved lattice, so a list of rescorers applies in order and each sees the
+output of the one before. The allophone pass is a rescorer.
 
-Pipeline position
------------------
-A rescorer runs **after** positional/weight branch generation
-(:func:`orthography2ipa.positional.resolve_branches`, i.e. the E2.1 −log P
-costing) and **before** beam path selection::
-
-    normalize → tokenize → resolve branches (positional + weights)
-                              │
-                              ▼
-                     ┌─ rescore (B4)  ← this module; also where B8 allophony plugs in
-                     │      │
-                     ▼      ▼
-                 beam path selection → stress → sandhi → dialect
-
-Because every rescorer is a pure function of ``(slot, context)`` over the
-*fully resolved* lattice — it sees the pre-rescore candidates of every
-neighbouring slot, not a partial beam path — rescorers **compose**: a list
-is applied in order and each one sees the previous one's output. This is
-the same stage where the B8 post-lexical allophone pass attaches (a
-phoneme→surface rewrite is exactly a rescorer that replaces a slot's IPA
-with its context-conditioned realisation).
-
-Absent a rescorer (the default), the lattice and beam behave byte-for-byte
-as before — the seam adds nothing to the default path.
-
-Context and what is available where
------------------------------------
-:class:`RescoreContext` exposes the current slot's B1
-:class:`~orthography2ipa.phonetok.GraphemeContext` (word-local ``prev``/
-``next`` graphemes and phonological-class predicates), the resolved
-neighbouring **slots** (``prev_slot``/``next_slot``, word-local), the
-slot's position in the word, and — *where available* — syllable/stress
-information.
-
-**Stress availability differs by entry path, honestly:**
-
-- The **engine** path (:meth:`orthography2ipa.g2p.G2P.transcribe`,
-  :meth:`~orthography2ipa.g2p.G2P.ipa_lattice`) computes syllabification
-  and stress, so ``context.syll_idx`` / ``context.stressed_syll_idx`` /
-  ``context.is_stressed`` are populated.
-- The **standalone tokenizer** path
-  (:meth:`orthography2ipa.phonetok.PhonetokTokenizer.ipa_beam` /
-  ``ipa_lattice``) has no sentence-level stress detection, so those fields
-  are ``None`` / ``None`` / ``None``. A rescorer that needs stress must
-  guard for ``None`` (and can, if it chooses, no-op when stress is
-  unavailable — exactly as the stress-conditioned positional rules do).
-
-Empty-candidate return
-----------------------
-A rescorer may return an **empty** sequence for a slot. This is a
-*feature*, not an error: the slot is **deleted** — it contributes no
-segment to any beam path and is dropped from ``ipa_lattice`` output. This
-is how a silent-grapheme rule (tugaphone silent-``e``) is expressed. The
-beam never crashes on it (an empty branch list is skipped, leaving the
-running hypotheses untouched).
+An empty return deletes the slot. ``context.syll_idx``, ``stressed_syll_idx``
+and ``is_stressed`` are ``None`` on the standalone tokenizer path, which has no
+stress detection, so a rescorer that needs stress guards for ``None``.
+Design and examples: ``docs/engine/lattice.md``.
 """
 from __future__ import annotations
 
@@ -112,7 +58,7 @@ class RescoreContext:
     word-relative arithmetic on ``index`` never crosses a word boundary."""
 
     grapheme: "GraphemeContext"
-    """The B1 context view for this grapheme: word-local ``prev``/``next``
+    """The context view for this grapheme: word-local ``prev``/``next``
     grapheme access and ``is_vowel``/``is_consonant``/``is_front``/
     ``is_back`` predicates (single source of truth =
     :mod:`orthography2ipa.vowels`)."""
@@ -207,30 +153,17 @@ class RescoreContext:
 class LatticeRescorer(ABC):
     """A pure, composable re-costing pass over one lattice slot.
 
-    Implement :meth:`rescore` to return the slot's new candidate list.
-    Returning the slot's existing ``candidates`` unchanged is a no-op;
-    returning a re-costed / reordered / filtered / extended list changes
-    what the beam selects; returning an **empty** sequence deletes the slot
-    (see the module docstring). The returned candidates are re-sorted by
-    ``cost`` (ties broken by IPA) before the beam consumes them, so a
-    rescorer expresses "promote candidate X" simply by lowering X's cost.
-
-    A rescorer is applied identically on the standalone tokenizer beam and
-    the full engine — the only difference is that ``context.is_stressed``
-    and the syllable fields are ``None`` on the tokenizer path (documented
-    in the module docstring). Keep :meth:`rescore` free of global state so
-    a list of rescorers composes deterministically.
-
-    Example — a mini assimilation rule (c → /s/ before a front vowel)::
+    :meth:`rescore` returns the slot's new candidate list. Returning ``candidates`` unchanged
+    is a no-op, and an empty sequence deletes the slot. The beam re-sorts the result by
+    ``(cost, ipa)``, so a rescorer promotes a candidate by lowering its cost. It runs the same
+    way on the tokenizer beam and the engine, except that ``context.is_stressed`` and the
+    syllable fields are ``None`` on the tokenizer path. Keep it free of global state.
 
         class CBeforeFront(LatticeRescorer):
             def rescore(self, slot, context):
-                nxt = context.next_slot
-                if slot.grapheme == "c" and nxt and context.grapheme.next \\
-                        and context.grapheme.next.is_front:
-                    return [Candidate("s", 0.0)] + [
-                        c for c in slot.candidates if c.ipa != "s"
-                    ]
+                nxt = context.grapheme.next
+                if slot.grapheme == "c" and nxt and nxt.is_front:
+                    return [Candidate("s", 0.0)] + [c for c in slot.candidates if c.ipa != "s"]
                 return slot.candidates
     """
 
@@ -281,23 +214,15 @@ def apply_rescorers(
 ) -> List["SegmentSlot"]:
     """Apply *rescorers* in order to every slot, returning new slots.
 
-    *slots* are the fully resolved (post positional + weight) slots of the
-    input, aligned 1:1 with *contexts* (the B1 grapheme views). The slots
-    are segmented into **word runs** using the word-local ``contexts`` (a
-    grapheme with ``ctx.prev is None`` begins a new word); every
-    :class:`RescoreContext` is handed only its own word's slots and a
-    word-local ``index``, so a rescorer's ``slots``/``index`` never cross a
-    word boundary on either entry path.
-
-    For each rescorer, in order, every slot is rebuilt from that rescorer's
-    returned candidates (re-sorted by ``(cost, ipa)``); the next rescorer
-    therefore sees the previous one's output. A rescorer that returns an
-    empty sequence leaves a slot with empty ``candidates`` — the caller
-    (beam or lattice) treats that as a deleted slot, and a later rescorer in
-    the chain sees an emptied neighbour as ``None`` via
-    :attr:`RescoreContext.prev_slot`/:attr:`~RescoreContext.next_slot`.
-
-    Pure: it never mutates *slots* (frozen dataclasses) and holds no state.
+    *slots* are the resolved slots, aligned 1:1 with the grapheme views *contexts*. The
+    slots are cut into word runs (a grapheme with ``ctx.prev is None`` begins a word), and
+    each :class:`RescoreContext` gets only the slots of its own word and a word-local
+    ``index``. For each rescorer in order, every slot is rebuilt from the returned
+    candidates, re-sorted by ``(cost, ipa)``, so the next rescorer sees the output of the
+    previous one. An empty return leaves a slot with empty ``candidates``, which the caller
+    treats as deleted, and a later rescorer sees it as ``None`` through
+    :attr:`RescoreContext.prev_slot` and :attr:`~RescoreContext.next_slot`. It never
+    mutates *slots* and holds no state.
     """
     from orthography2ipa.phonetok import SegmentSlot
 

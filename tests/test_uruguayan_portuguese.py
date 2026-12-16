@@ -40,7 +40,7 @@ class TestRegistrationAndAncestry:
         assert spec.quality.value == "research"
 
     def test_parent_is_brazilian_portuguese(self, spec):
-        assert spec.parent == "pt-BR"
+        assert spec.inherits == "pt-BR"
 
     def test_spanish_adstrate_declared(self, spec):
         roles = {a.code: a.role.value for a in spec.ancestors}
@@ -114,6 +114,20 @@ class TestBrazilianBaseRetained:
         ],
     )
     def test_whole_word(self, g2p, word, expected):
+        assert g2p.transcribe(word) == expected
+
+    @pytest.mark.parametrize(
+        "word,expected",
+        [
+            ("adepto", "aˈdeptu"),
+            ("aspecto", "asˈpektu"),
+            ("opto", "ˈoptu"),
+            ("sexo", "ˈseksu"),
+            ("paradoxo", "paɾaˈdoksu"),
+        ],
+    )
+    def test_brazilian_open_vowel_rules_are_off(self, g2p, word, expected):
+        """No source of this spec gives the height before ct, pt or x read [ks]."""
         assert g2p.transcribe(word) == expected
 
     def test_v_not_betacised(self, g2p):
