@@ -2048,7 +2048,7 @@ class TestGermanFinalIg:
         assert self._t("Königin") == "køːnɪɡɪn"
 
     def test_other_final_g_just_devoices(self):
-        assert self._t("Tag") == "tak"
+        assert self._t("Tag") == "taːk"
         assert self._t("Weg") == "vɛk"
 
     def test_final_ik_is_untouched(self):

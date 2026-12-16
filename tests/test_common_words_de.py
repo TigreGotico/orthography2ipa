@@ -210,10 +210,35 @@ def test_loan_v_stays_v(word):
     assert "v" in _t(word)
 
 
+@pytest.mark.parametrize(
+    "word, ipa",
+    [("Tag", "ˈtaːk"), ("Zug", "ˈtsuːk"), ("Chef", "ˈʃɛf"), ("Chefs", "ˈʃɛfs")],
+)
+def test_listed_long_vowel_and_french_ch_words(word, ipa):
+    """DWDS Tag [taːk], Zug [ʦuːk], Chef [ʃɛf]. Vowel length before one final
+    consonant letter is lexical (Regelwerk 2018, printed p. 18), so these are
+    word entries. ⟨ch⟩ is [ʃ] in Chef (Regelwerk, printed p. 31, § 2.8)."""
+    assert _t(word) == ipa
+
+
+@pytest.mark.parametrize(
+    "word, ipa",
+    [("Vater", "ˈfaːtɐ"), ("Stadt", "ˈʃtat"), ("sechs", "ˈzɛks"),
+     ("Vase", "ˈvaːzə"), ("Tage", "ˈtaːɡə"), ("Städte", "ˈʃtɛtə"),
+     ("Bücher", "ˈbyːçɐ"), ("Wachs", "ˈvaks"), ("lachst", "ˈlaxst")],
+)
+def test_common_word_controls(word, ipa):
+    """DWDS Stadt [ʃtat], Wachs [vaks], Vater [ˈfaːtɐ]. Vase has ⟨v⟩ for [v] in
+    a loan (Regelwerk § 30); Städte keeps [t] (Regelwerk, printed p. 18, Stadt
+    against statt); lachst has a boundary before ⟨st⟩, so ⟨ch⟩ is [x], not
+    [ks]. Tage and Bücher: open syllable and ach/ich-Laut rules."""
+    assert _t(word) == ipa
+
+
 @pytest.mark.xfail(strict=True, reason="de-DE vowel length in a monosyllable, issue 2973")
 @pytest.mark.parametrize(
     "word, ipa",
-    [("Tag", "ˈtaːk"), ("Zug", "ˈtsuːk"), ("Buch", "ˈbuːx"),
+    [("Buch", "ˈbuːx"),
      ("Rad", "ˈʁaːt"), ("Weg", "ˈveːk"), ("Bad", "ˈbaːt"), ("Lob", "ˈloːp"),
      ("Tür", "ˈtyːɐ̯")],
 )
