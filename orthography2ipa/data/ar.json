@@ -144,7 +144,7 @@
       "publisher": "Cambridge University Press",
       "url": null,
       "pages": "11, 12, 19-21",
-      "notes": "Read in the rendered page images. §7 rem. a, p. 11: after wāw at the end of a word 'alif is often written, particularly in the plural of verbs', e.g. نَصَرُوا, 'This alif, in itself quite superfluous (alif otiosum), is intended to guard against the possibility of the preceding wāw being separated from the body of the word', called the guarding or separating alif. §8 rem. a, p. 12: ً takes an alif after all consonants except ة, 'However, when it precedes a ى, no alif is written, as in هُدًى'; 'This alif in no way affects the quantity of the vowel, which is always short: bābăn, riḥăn'. §18, p. 19: when the vowels with hamza at the start of a word are absorbed by the final vowel of the preceding word, the elision is marked by the sign wasla; §19 (c), p. 19: this holds for the alif of the perfect, imperative and nomen actionis of forms VII and following, with the example وَاسْتُعْمِلَ 'and he was appointed governor'. §20 (a), p. 21: 'A short vowel simply absorbs the alif conjunctionis with its vowel'.",
+      "notes": "Read in the rendered page images. §7 rem. a, p. 11: after wāw at the end of a word 'alif is often written, particularly in the plural of verbs', e.g. نَصَرُوا, 'This alif, in itself quite superfluous (alif otiosum), is intended to guard against the possibility of the preceding wāw being separated from the body of the word', called the guarding or separating alif. §8 rem. a, p. 12: ً takes an alif after all consonants except ة, 'However, when it precedes a ى, no alif is written, as in هُدًى'; 'This alif in no way affects the quantity of the vowel, which is always short: bābăn, riḥăn'. §18, p. 19: when the vowels with hamza at the start of a word are absorbed by the final vowel of the preceding word, the elision is marked by the sign wasla; §19 (c), p. 19: this holds for the alif of the perfect, imperative and nomen actionis of forms VII and following, with the example وَاسْتُعْمِلَ 'and he was appointed governor'. §20 (a), p. 21: 'A short vowel simply absorbs the ělif conjunctionis with its vowel'.",
       "wikipedia_url": null
     },
     {
@@ -275,7 +275,24 @@
       "surface": "wa",
       "word_initial": true,
       "followed_by_phoneme_3": [
-        "t",
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "ْ"
+      ],
+      "source_id": "wright1896_wasla",
+      "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
+      "citation_status": "cited",
+      "notes": "After the proclitic wa-, the alif of the perfect, imperative or verbal noun of form VIII or X is the hamzat al-waṣl: the consonant after the alif has a sukūn, and the ⟨ت⟩ of the stem follows it. The short vowel of the proclitic absorbs the alif, so the alif adds no length (Wright 1896, I §19 (c), p. 19; §20 (a), p. 21: «A short vowel simply absorbs the ělif conjunctionis with its vowel»). The rule reads at most three slots past the alif, so it cannot see whether the ⟨ت⟩ or the third consonant carries a vowel. A rare word with the same first three letters therefore also loses its length (فَانْلَة, فَارْتْ); the tests list them as strict xfails."
+    },
+    {
+      "id": "AR_WASL_ALIF_AFTER_WA_DERIVED_EMPHATIC_T",
+      "phonemes": [
+        "waː"
+      ],
+      "surface": "wa",
+      "word_initial": true,
+      "followed_by_phoneme_3": [
         "tˤ"
       ],
       "followed_by_grapheme_2": [
@@ -284,7 +301,14 @@
       "source_id": "wright1896_wasla",
       "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
       "citation_status": "cited",
-      "notes": "After the proclitic wa-, the alif of the perfect, imperative and verbal noun of forms VIII and X: the consonant with sukūn stands before the ⟨ت⟩ or ⟨ط⟩ of the stem is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+      "followed_by_phoneme": [
+        "sˤ",
+        "dˤ",
+        "ðˤ",
+        "zˤ",
+        "ɮˤ"
+      ],
+      "notes": "The same rule for form VIII after ⟨ص ض ظ⟩, where the ⟨ت⟩ of the stem is written ⟨ط⟩ (اصْطَفَى, اضْطَرَبَ). The ⟨ط⟩ counts only after an emphatic, because ā + consonant + sukūn + ⟨ط⟩ is also the stem of an ordinary noun (وَاسْطَة /waːstˤa/)."
     },
     {
       "id": "AR_WASL_ALIF_AFTER_WA_FORM_VII",
@@ -302,7 +326,8 @@
       "source_id": "wright1896_wasla",
       "locator": "vol. I, §19 (c) and §20 (a), pp. 19 and 21",
       "citation_status": "cited",
-      "notes": "After the proclitic wa-, the alif of form VII: the ⟨ن⟩ of the stem carries the sukūn is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+      "followed_by_3": "consonant",
+      "notes": "After the proclitic wa-, the alif of form VII is the hamzat al-waṣl: the ⟨ن⟩ of the stem has a sukūn, and the first radical follows it. The short vowel of the proclitic absorbs the alif (Wright 1896, I §19 (c), p. 19; §20 (a), p. 21: «A short vowel simply absorbs the ělif conjunctionis with its vowel»). A consonant must follow the ⟨ن⟩, so a pausal word such as فَانْ keeps its long ā. The rule reads at most three slots past the alif, so it cannot see whether the ⟨ت⟩ or the third consonant carries a vowel. A rare word with the same first three letters therefore also loses its length (فَانْلَة, فَارْتْ); the tests list them as strict xfails."
     },
     {
       "id": "AR_WASL_ALIF_AFTER_WA_ISM",
@@ -323,7 +348,7 @@
       "source_id": "wright1896_wasla",
       "locator": "vol. I, §19 (d) and §20 (a), pp. 20 and 21",
       "citation_status": "cited",
-      "notes": "After the proclitic wa-, the alif of the noun اسْم is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+      "notes": "After the proclitic wa-, the alif of the noun اسْم is the hamzat al-waṣl (Wright 1896, I §19 (d), p. 20). The short vowel of the proclitic absorbs it, so the alif adds no length (§20 (a), p. 21: «A short vowel simply absorbs the ělif conjunctionis with its vowel»)."
     },
     {
       "id": "AR_WASL_ALIF_AFTER_WA_IBN",
@@ -345,7 +370,7 @@
       "source_id": "wright1896_wasla",
       "locator": "vol. I, §19 (d) and §20 (a), pp. 20 and 21",
       "citation_status": "cited",
-      "notes": "After the proclitic wa-, the alif of the nouns ابْن, ابْنَة and اثْنَان is the hamzat al-waṣl. The short vowel of the proclitic absorbs it, so the alif adds no length (Wright 1896, I §20 (a), p. 21: «A short vowel simply absorbs the elif conjunctionis with its vowel»). The rule names the waṣl shapes one by one, because a sukūn alone does not mark the waṣl: it also closes a long /aː/ (pausal فَازْ, the dialect participle فَاهْمَة). A form I imperative (وَاضْرِبْ) has no shape of its own and keeps the long reading."
+      "notes": "After the proclitic wa-, the alif of the nouns ابْن, ابْنَة and اثْنَان is the hamzat al-waṣl (Wright 1896, I §19 (d), p. 20). The short vowel of the proclitic absorbs it, so the alif adds no length (§20 (a), p. 21: «A short vowel simply absorbs the ělif conjunctionis with its vowel»)."
     },
     {
       "id": "AR_ALIF_AL_FARIQA",

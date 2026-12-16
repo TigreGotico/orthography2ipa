@@ -55,3 +55,19 @@ def test_wasl_alif_after_fa_in_classical_arabic(text, expected):
 ])
 def test_a_dialect_participle_keeps_its_long_vowel(lang, text, expected):
     assert G2P(lang).transcribe(text) == expected
+
+
+@pytest.mark.parametrize("lang", ["ar", "arz-EG", "apc", "afb", "ars-SA", "ary-MA"])
+@pytest.mark.parametrize("text, expected", [
+    ("وَاسْطَة", "ˈwaːstˤɑ"),  # a noun: ⟨ط⟩ after a plain ⟨س⟩ is no form VIII
+    ("فَانْ", "ˈfaːn"),  # pausal: no consonant after the ⟨ن⟩
+    ("وَاصْطَفَى", "ˈwasˤtˤɑfaː"),  # form VIII after ⟨ص⟩; light penult, so the stress falls on the antepenult
+])
+def test_wasl_controls(lang, text, expected):
+    assert G2P(lang).transcribe(text) == expected
+
+
+@pytest.mark.xfail(strict=True, reason="the rule reads three slots past the alif and cannot see the vowel of the fourth")
+@pytest.mark.parametrize("text, expected", [("فَانْلَة", "ˈfaːnla"), ("فَارْتْ", "ˈfaːrt")])
+def test_wasl_lookalikes_beyond_the_rule_window(text, expected):
+    assert G2P("ar").transcribe(text) == expected
