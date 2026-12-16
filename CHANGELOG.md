@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.3.3a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.3a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.2a2...10.3.3a1)
+
+**Merged pull requests:**
+
+- fix\(de-DE\): Chef, Tag and Zug as cited word exceptions [\#3332](https://github.com/TigreGotico/orthography2ipa/pull/3332) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.2a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.2a2) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.2a1...10.3.2a2)
