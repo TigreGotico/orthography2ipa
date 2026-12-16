@@ -209,7 +209,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2066 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1943 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1942 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3979 | no |
 <!-- atlas:datasets end -->
 
