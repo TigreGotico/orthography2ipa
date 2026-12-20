@@ -503,7 +503,7 @@ class TestExtremaduran:
         _assert_first(_grapheme(self.spec, "ç"), "θ", label="ç")
 
     def test_ll_keeps_palatal_lateral(self):
-        """ll → [ʎ] (§9 p. 17, §24 p. 31): no yeísmo."""
+        """ll → [ʎ] (§9 p. 17, §24 p. 32): no yeísmo."""
         _assert_first(_grapheme(self.spec, "ll"), "ʎ", label="ll")
 
     def test_f_is_bilabial(self):
@@ -511,29 +511,37 @@ class TestExtremaduran:
         _assert_first(_grapheme(self.spec, "f"), "ɸ", label="f")
 
     def test_h_j_x_are_h(self):
-        """h, j, x → [h] (§7 p. 15, §§15-17 pp. 23-24)."""
+        """h, j, x → [h] (h: §15 p. 23; j, x: §7 p. 15, §§16-17 p. 24)."""
         for g in "hjx":
             _assert_first(_grapheme(self.spec, g), "h", label=g)
 
     def test_s_before_consonant_aspirates(self):
-        """Pre-consonantal s → [h] (§35 pp. 38-39)."""
+        """Pre-consonantal s → [h] (inferred from §35 p. 39)."""
         coda = _positional(self.spec, "s", GraphemePosition.BEFORE_CONSONANT)
         _assert_first(coda, "h", label="s/BEFORE_CONSONANT")
 
     def test_s_between_vowels_is_voiced(self):
-        """Intervocalic s → [z] (§8 p. 16, §34 p. 37)."""
+        """Intervocalic s → [z] (§8 d p. 16, §34 p. 37)."""
         iv = _positional(self.spec, "s", GraphemePosition.INTERVOCALIC)
         _assert_first(iv, "z", label="s/INTERVOCALIC")
 
     def test_g_before_e_is_h(self):
-        """g before e → [h] (§8 p. 16)."""
+        """g before e → [h] (§8 b p. 16)."""
         be = _positional(self.spec, "g", GraphemePosition.BEFORE_E)
         _assert_first(be, "h", label="g/BEFORE_E")
 
-    def test_final_u_and_i_are_lax(self):
-        """Word-final u, i → [ʊ], [ɪ] (p. 14)."""
-        _assert_first(_positional(self.spec, "u", GraphemePosition.WORD_FINAL), "ʊ", label="u")
-        _assert_first(_positional(self.spec, "i", GraphemePosition.WORD_FINAL), "ɪ", label="i")
+    def test_final_unstressed_u_and_i_are_lax(self):
+        """Unstressed word-final u → [ʊ] (pp. 39, 89, 138); i → [ɪ] (inferred from p. 14)."""
+        rules = {r.id: r for r in self.spec.allophone_rules}
+        for rule_id, phoneme, surface in (("EXT_FINAL_U_LAX", "u", "ʊ"), ("EXT_FINAL_I_LAX", "i", "ɪ")):
+            rule = rules[rule_id]
+            assert (rule.phonemes, rule.surface) == ((phoneme,), surface)
+            assert rule.word_final is True and rule.stress == "unstressed"
+
+    def test_qu_before_a_o_u_is_kw(self):
+        """qu before a, o, u → [kw] (§19 d p. 27)."""
+        for pos in (GraphemePosition.BEFORE_A, GraphemePosition.BEFORE_O, GraphemePosition.BEFORE_U):
+            _assert_first(_positional(self.spec, "qu", pos), "kw", label=f"qu/{pos.name}")
 
 
 # ═══════════════════════════════════════════════════════════════════════════

@@ -35,9 +35,9 @@ Extremaduran is an Ibero-Romance language, written in the Latin script. Glottolo
 
 The notes of the spec file open with these words:
 
-> Estremeñu (ISO 639-3 ext): the Asturleonese language of Extremadura, written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño, §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14).
+> Estremeñu (ISO 639-3 ext), written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño, §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 10 of the 64 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 18 of the 72 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/ext.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -63,7 +63,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1625 | no |
+| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1522 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -117,11 +117,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨güe⟩ | [ɡwe] |  |
 | ⟨güi⟩ | [ɡwi] |  |
 | ⟨h⟩ | [h] |  |
-| ⟨i⟩ | [i] | word final [ɪ] |
+| ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
+| ⟨iai⟩ | [jai̯] |  |
 | ⟨ie⟩ | [je] |  |
+| ⟨iei⟩ | [jei̯] |  |
+| ⟨ii⟩ | [i̯i] |  |
 | ⟨io⟩ | [jo] |  |
-| ⟨iu⟩ | [ju] | word final [jʊ] |
+| ⟨iu⟩ | [ju] |  |
 | ⟨iá⟩ | [ja] | default [ja] · word initial [ia] |
 | ⟨ié⟩ | [je] | default [je] · word initial [ie] |
 | ⟨ió⟩ | [jo] | default [jo] · word initial [io] |
@@ -133,20 +136,25 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨n⟩ | [n] | before consonant [n] [ŋ] · word final [n] [ŋ] |
 | ⟨o⟩ | [o] [ɔ] |  |
 | ⟨oi⟩ | [oi̯] | before vowel [oj] · default [oi̯] |
+| ⟨ou⟩ | [ou̯] |  |
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
-| ⟨qu⟩ | [k] |  |
+| ⟨qu⟩ | [k] | before a [kw] · before o [kw] · before u [kw] · default [k] |
 | ⟨r⟩ | [ɾ] | before consonant [ɾ] · intervocalic [ɾ] · word final [ɾ] · word initial [r] |
 | ⟨rr⟩ | [r] |  |
 | ⟨s⟩ | [s] | before consonant [h] · intervocalic [z] |
 | ⟨ss⟩ | [s] |  |
 | ⟨t⟩ | [t] |  |
 | ⟨tx⟩ | [tʃ] |  |
-| ⟨u⟩ | [u] | word final [ʊ] |
+| ⟨u⟩ | [u] |  |
 | ⟨ua⟩ | [wa] |  |
+| ⟨uai⟩ | [wai̯] |  |
 | ⟨ue⟩ | [we] |  |
+| ⟨uei⟩ | [wei̯] |  |
+| ⟨ueu⟩ | [weu̯] |  |
 | ⟨ui⟩ | [wi] |  |
 | ⟨uo⟩ | [wo] |  |
+| ⟨uu⟩ | [u̯u] |  |
 | ⟨uá⟩ | [wa] | default [wa] · word initial [ua] |
 | ⟨ué⟩ | [we] | default [we] · word initial [ue] |
 | ⟨uó⟩ | [wo] | default [wo] · word initial [uo] |
@@ -173,7 +181,7 @@ Whole-word exceptions (1): ⟨i⟩ [i].
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 7 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 10 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -184,8 +192,11 @@ The spec applies 7 allophone rules after the letters are read. The change column
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
 | `EXT_TRILL_AFTER_ASPIRATED_S` | /ɾ/ → [r], after [h], after ⟨s⟩ | - | - |
+| `EXT_FINAL_U_LAX` | /u/ → [ʊ], word-finally, unstressed | ⟨aptu⟩ [ˈaʰt̪ʰʊ] | - |
+| `EXT_FINAL_IU_LAX` | /ju/ → [jʊ], word-finally, unstressed | - | - |
+| `EXT_FINAL_I_LAX` | /i/ → [ɪ], word-finally, unstressed | - | - |
 
-The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 7 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
@@ -195,6 +206,7 @@ The spec applies 6 rules across a word boundary. The contexts are regular expres
 | `ES_EXT_FINAL_N_LABIAL` | `[nŋ]$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
 | `ES_EXT_FINAL_N_CORONAL` | `[nŋ]$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
 | `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | Navarro Tomás 1918, Lipski 2011, Lipski 1986 |
+| `EXT_S_VOICED_BETWEEN_VOWELS` | `s$` | `^[ˈˌ]?[aeiouɛɔ]` | left [z] | - | - |
 
 The spec switches off 1 inherited rules: `ES_S_VOICING`.
 <!-- atlas:rules end -->

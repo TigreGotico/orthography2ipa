@@ -415,14 +415,15 @@ def test_ext_keeps_theta_and_eth():
 
 
 def test_ext_preconsonantal_s_aspirates():
-    """OSCEC §35 pp. 38-39: ⟨s⟩ before a consonant is aspirated, aptu
-    [ˈaʰt̪ʰʊ]; a word-final ⟨s⟩ stays [s] (p. 88 [ˈsaβ̞anas])."""
+    """OSCEC §35 p. 39 (inferred): ⟨s⟩ before a consonant is aspirated, as the
+    learned coda of aptu [ˈaʰt̪ʰʊ]; a word-final ⟨s⟩ before a pause stays [s]
+    (p. 89 [ˈsaβ̞anas])."""
     assert bare("ext", "estos").startswith("eh")
     assert bare("ext", "estos").endswith("s")
 
 
 def test_ext_ll_keeps_palatal_lateral():
-    """OSCEC §9 p. 17, §24 p. 31: ⟨ll⟩ is [ʎ], with no yeísmo.
+    """OSCEC §9 p. 17, §24 p. 32: ⟨ll⟩ is [ʎ], with no yeísmo.
 
     Minimal pair by variety: Asturian keeps /ʎ/ on the same digraph.
     """
@@ -431,7 +432,7 @@ def test_ext_ll_keeps_palatal_lateral():
 
 
 def test_ext_j_and_h_are_h():
-    """OSCEC §7 p. 15, §§15-17 pp. 23-24: ⟨j⟩, ⟨x⟩ and ⟨h⟩ are [h]."""
+    """OSCEC §7 p. 15 (j, x), §§15-17 pp. 23-24 (h, j, x): ⟨j⟩, ⟨x⟩ and ⟨h⟩ are [h]."""
     assert bare("ext", "jota").startswith("h")
     assert bare("ext", "hijo").startswith("hih")
 
