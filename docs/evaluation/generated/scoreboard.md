@@ -347,7 +347,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | fa | wikipron | 9279 | 0.3943 | - | - | 0.3742 | 0.3702 | 0.0177 | 0.0178 | [0.3913, 0.3974] | 0.0170 | research | crowd-scraped |
 | fa-x-enp | wikipron | 9279 | 0.2381 | - | - | 0.2121 | 0.2064 | 0.1230 | 0.1258 | [0.2353, 0.2410] | 0.1024 | research | crowd-scraped |
 | fax | spain_romance_tts | 20 | 0.0334‡ | - | - | - | - | - | - | [0.0177, 0.0521] | 0.5000 | research | llm-corrected |
-| fax | wikipron | 655 | 0.1008 | - | - | 0.0564 | 0.0542 | 0.7053 | 0.7176 | [0.0906, 0.1103] | 0.5099 | research | crowd-scraped |
+| fax | wikipron | 655 | 0.1016 | - | - | 0.0572 | 0.0550 | 0.7008 | 0.7130 | [0.0918, 0.1110] | 0.5053 | research | crowd-scraped |
 | fi | ipadict | 92836 | 0.0609 | 1.0000 | - | 0.0609 | 0.0609 | 0.5012 | 0.5012 | [0.0604, 0.0614] | 0.5012 | research | machine-generated |
 | fi | vox_communis | 13324 | 0.0037‡ | - | - | 0.0037 | 0.0037 | 0.9678 | 0.9678 | [0.0033, 0.0041] | 0.9678 | research | epitran-derived |
 | fi | wikipron | 168808 | 0.0184 | - | - | 0.0184 | 0.0184 | 0.8173 | 0.8173 | [0.0182, 0.0186] | 0.8171 | research | crowd-scraped |

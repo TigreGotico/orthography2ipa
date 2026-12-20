@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Mañegu, the Fala of San Martín de Trevejo. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the one San Martín difference that the spelling shows: a voiced prepalatal fricative after ⟨n⟩ is the africate [dʒ] (naranjéira [naɾanˈdʒejɾa]) (Carrasco González 2024, pp. 102-103, §7.3).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 70 from [A Fala (Xalimego)](fax.md) `fax`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 73 from [A Fala (Xalimego)](fax.md) `fax`.
 
 The [spec file](../../orthography2ipa/data/fax-x-manhegu.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -113,12 +113,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
+| ⟨iai⟩ | [jaj] |  |
+| ⟨iau⟩ | [jaw] |  |
 | ⟨ie⟩ | [je] |  |
+| ⟨iei⟩ | [jej] |  |
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨ié⟩ | [je] |  |
 | ⟨iéi⟩ | [jej] |  |
-| ⟨iéu⟩ | [jew] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -141,6 +143,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨u⟩ | [u] |  |
 | ⟨ua⟩ | [wa] |  |
+| ⟨uai⟩ | [waj] |  |
 | ⟨ue⟩ | [we] |  |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |

@@ -66,7 +66,7 @@ BASE = {
     "animais": "aniˈmajs",    # p. 37 animais, with the plural of -al
     "metai": "meˈtaj",        # p. 55: metai
     "bebéu": "beˈβew",        # p. 100 rule 2: éu is a tonic diphthong
-    "cuéllu": "ˈkweʎu",       # p. 101 rule 4: ué is a rising diphthong
+    "cuéllu": "ˈkweʎu",       # p. 100 rule 2: ué is a rising diphthong
     "o hómi da casa": "o ˈomi da ˈkaza",  # p. 101 rule 5: o and da are atonic
     "o cantau de que": "o kanˈtaw de ke",  # p. 101 rule 5: o, de and que are atonic
 }
@@ -177,3 +177,15 @@ def test_atonic_le_and_por():
     "(Costas González 1992, pp. 94 and 105); the spelling does not show the difference."))
 def test_imperfect_abais_is_paroxytone():
     assert engine("fax").transcribe_word("chegabais") == "tʃeˈɣaβajs"
+
+
+# A rising glide before a falling diphthong makes one syllable.
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("word, ipa", [
+    ("cuairil", "kwajˈɾil"),        # lexicon thesis entry 186: [kwai̯.ˈɾil]
+    ("universiai", "unibeɾˈsjaj"),  # Grupo Xálima 2018, p. 54
+    ("anunciau", "anunˈθjaw"),      # participle in -au from a lost d (p. 56 cantau)
+    ("fieitais", "fjejˈtajs"),      # Costas González 1992, p. 91
+])
+def test_glide_before_falling_diphthong(lect, word, ipa):
+    assert engine(lect).transcribe_word(word) == ipa

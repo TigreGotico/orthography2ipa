@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Valverdeiru, the Fala of Valverde del Fresno. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the Valverde differences that the spelling shows.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes 3 of the 70 spellings of its letter table and takes the other 67 from [A Fala (Xalimego)](fax.md) `fax`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes 3 of the 73 spellings of its letter table and takes the other 70 from [A Fala (Xalimego)](fax.md) `fax`.
 
 The [spec file](../../orthography2ipa/data/fax-x-valverd.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -114,12 +114,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
+| ⟨iai⟩ | [jaj] |  |
+| ⟨iau⟩ | [jaw] |  |
 | ⟨ie⟩ | [je] |  |
+| ⟨iei⟩ | [jej] |  |
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨ié⟩ | [je] |  |
 | ⟨iéi⟩ | [jej] |  |
-| ⟨iéu⟩ | [jew] |  |
 | ⟨j⟩ | [ʃ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -142,6 +144,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨u⟩ | [u] |  |
 | ⟨ua⟩ | [wa] |  |
+| ⟨uai⟩ | [waj] |  |
 | ⟨ue⟩ | [we] |  |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |

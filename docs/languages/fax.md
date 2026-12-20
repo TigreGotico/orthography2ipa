@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 70 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 73 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -74,7 +74,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fax` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 655 | 0.1008 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fax` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 655 | 0.1016 | yes |
 | `spain_romance_tts` | `fax` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0334 | no |
 <!-- atlas:datasets end -->
 
@@ -129,12 +129,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨h⟩ | ∅ |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
+| ⟨iai⟩ | [jaj] |  |
+| ⟨iau⟩ | [jaw] |  |
 | ⟨ie⟩ | [je] |  |
+| ⟨iei⟩ | [jej] |  |
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨ié⟩ | [je] |  |
 | ⟨iéi⟩ | [jej] |  |
-| ⟨iéu⟩ | [jew] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -157,6 +159,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨t⟩ | [t] |  |
 | ⟨u⟩ | [u] |  |
 | ⟨ua⟩ | [wa] |  |
+| ⟨uai⟩ | [waj] |  |
 | ⟨ue⟩ | [we] |  |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |
