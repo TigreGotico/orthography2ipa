@@ -163,6 +163,15 @@
     ],
     "iau": [
       "jau̯"
+    ],
+    "hiei": [
+      "ʝei̯"
+    ],
+    "iái": [
+      "jai̯"
+    ],
+    "uái": [
+      "wai̯"
     ]
   },
   "positional_graphemes": {
@@ -219,6 +228,70 @@
       ],
       "word_final": [
         "u̯u"
+      ]
+    },
+    "iis": {
+      "default": [
+        "iis"
+      ],
+      "word_final": [
+        "i̯is"
+      ]
+    },
+    "uus": {
+      "default": [
+        "uus"
+      ],
+      "word_final": [
+        "u̯us"
+      ]
+    },
+    "ay": {
+      "default": [
+        "ai̯"
+      ],
+      "before_vowel": [
+        "aʝ"
+      ]
+    },
+    "ey": {
+      "default": [
+        "ei̯"
+      ],
+      "before_vowel": [
+        "eʝ"
+      ]
+    },
+    "oy": {
+      "default": [
+        "oi̯"
+      ],
+      "before_vowel": [
+        "oʝ"
+      ]
+    },
+    "uy": {
+      "default": [
+        "ui̯"
+      ],
+      "before_vowel": [
+        "uʝ"
+      ]
+    },
+    "uay": {
+      "default": [
+        "wai̯"
+      ],
+      "before_vowel": [
+        "waʝ"
+      ]
+    },
+    "uey": {
+      "default": [
+        "wei̯"
+      ],
+      "before_vowel": [
+        "weʝ"
       ]
     }
   },
@@ -352,7 +425,15 @@
       "lus",
       "llu",
       "mus",
-      "vus"
+      "vus",
+      "ti",
+      "li",
+      "lis",
+      "lli",
+      "lla",
+      "llas",
+      "llus",
+      "mos"
     ],
     "default_position": -2,
     "final_stress_endings": [
@@ -475,7 +556,8 @@
       "eu̯",
       "ou̯",
       "i̯i",
-      "u̯u"
+      "u̯u",
+      "ui̯"
     ]
   },
   "allophone_rules": [

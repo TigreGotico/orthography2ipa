@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Estremeñu (ISO 639-3 ext), written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño, §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 27 of the 81 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 30 of the 84 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/ext.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -118,6 +118,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨güei⟩ | [ɡwei̯] |  |
 | ⟨güi⟩ | [ɡwi] |  |
 | ⟨h⟩ | [h] |  |
+| ⟨hiei⟩ | [ʝei̯] |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
 | ⟨iai⟩ | [jai̯] |  |
@@ -128,6 +129,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [ju] |  |
 | ⟨iá⟩ | [ja] | default [ja] · word initial [ia] |
+| ⟨iái⟩ | [jai̯] |  |
 | ⟨ié⟩ | [je] | default [je] · word initial [ie] |
 | ⟨ió⟩ | [jo] | default [jo] · word initial [io] |
 | ⟨j⟩ | [h] |  |
@@ -158,6 +160,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨uo⟩ | [wo] |  |
 | ⟨uu⟩ | [u̯u] | before vowel [uw] · default [uu] · word final [u̯u] |
 | ⟨uá⟩ | [wa] | default [wa] · word initial [ua] |
+| ⟨uái⟩ | [wai̯] |  |
 | ⟨ué⟩ | [we] | default [we] · word initial [ue] |
 | ⟨uó⟩ | [wo] | default [wo] · word initial [uo] |
 | ⟨v⟩ | [b] | intervocalic [β] |

@@ -143,3 +143,40 @@ def test_diphthong_spelling(word, ipa):
 def test_object_clitic_lu_is_atonic():
     # §77 p. 62: palrá-lu, the infinitive before an l-clitic; lu is the unstressed object pronoun
     assert G.transcribe("palrá-lu") == "palˈra lʊ"
+
+
+ROUND_FOUR = [
+    # p. 82: «te hay descubiertu»; a final ⟨y⟩ after a vowel closes a falling diphthong
+    ("hay", "ˈhai̯"),
+    ("muy", "ˈmui̯"),
+    # §74 d p. 61: hiei, hieis, hiein are one syllable, like veis, leis, creis
+    ("hiei", "ˈʝei̯"),
+    ("hieis", "ˈʝei̯s"),
+    # §66 c p. 58: saliáis carries the accent on á
+    ("saliáis", "saˈljai̯s"),
+    # §56 p. 49: final ⟨uu⟩ is [u̯u]; the plural keeps it
+    ("antiguus", "anˈtiɣu̯us"),
+]
+
+
+@pytest.mark.parametrize("word, ipa", ROUND_FOUR)
+def test_round_four_words(word, ipa):
+    assert G.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("text, ipa", [
+    # §77 p. 62 and §102 p. 77: the enclitic series mi mus, ti vus, lu/llu, la/lla, li/lli is atonic
+    ("cogé-li", "koˈhe lɪ"),
+    ("sacá-lla", "saˈka ʎa"),
+    # p. 49: the proclitic mos
+    ("mos pegarun", "mos peˈɣaɾun"),
+])
+def test_enclitics_are_atonic(text, ipa):
+    assert G.transcribe(text) == ipa
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "p. 43 puts puiendu with piiendu: the i is semiconsonantal, [puˈjendʊ]; "
+    "the ⟨ui⟩ grapheme gives [wi]."))
+def test_puiendu_semiconsonant_i():
+    assert G.transcribe_word("puiendu") == "puˈjendʊ"
