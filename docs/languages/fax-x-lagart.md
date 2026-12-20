@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Lagarteiru, the Fala of Eljas. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the two Eljas differences that the spelling shows. (1) A voiced prepalatal fricative after ⟨n⟩ is the africate [dʒ] (naranjéira [naɾanˈdʒejɾa]) (Carrasco González 2024, pp. 102-103, §7.3).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 67 from [A Fala (Xalimego)](fax.md) `fax`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 2 works, from 2018 to 2024. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 70 from [A Fala (Xalimego)](fax.md) `fax`.
 
 The [spec file](../../orthography2ipa/data/fax-x-lagart.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -118,6 +118,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨ié⟩ | [je] |  |
+| ⟨iéi⟩ | [jej] |  |
+| ⟨iéu⟩ | [jew] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -144,6 +146,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |
 | ⟨ué⟩ | [we] |  |
+| ⟨uéi⟩ | [wej] |  |
 | ⟨v⟩ | [b] |  |
 | ⟨x⟩ | [ʃ] |  |
 | ⟨y⟩ | [ʝ] |  |

@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 67 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 70 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -133,6 +133,8 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨ié⟩ | [je] |  |
+| ⟨iéi⟩ | [jej] |  |
+| ⟨iéu⟩ | [jew] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -159,6 +161,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |
 | ⟨ué⟩ | [we] |  |
+| ⟨uéi⟩ | [wej] |  |
 | ⟨v⟩ | [b] |  |
 | ⟨x⟩ | [ʃ] |  |
 | ⟨y⟩ | [ʝ] |  |

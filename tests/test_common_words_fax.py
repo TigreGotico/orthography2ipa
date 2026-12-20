@@ -157,3 +157,23 @@ def test_unaccented_word_with_unexpected_stress(lect, word, ipa):
     "[ŋ] as a coda segment, and gl-ES has the same defect"))
 def test_stress_mark_stands_before_the_onset_nh():
     assert engine("fax").transcribe("dinheiru") == "diˈŋejɾu"
+
+
+# Lexicon thesis (fala_lexico_diferencial_valdexalima_tesis.pdf), entry 38: VIEIRU [ˈbjei̯.ɾu].
+# An accented ⟨éi⟩ after a glide stays one diphthong (Carrasco 2024, p. 104, Acentuación 1.2).
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("word, ipa", [("viéiru", "ˈbjejɾu"), ("buéi", "ˈbwej")])
+def test_accented_ei_after_a_glide(lect, word, ipa):
+    assert engine(lect).transcribe_word(word) == ipa
+
+
+def test_atonic_le_and_por():
+    # Carrasco 2024, p. 101, rule 5 example: «non [nun] le deixaban»; the tesoro p. 56 names por.
+    assert engine("fax").transcribe("le deixaban por a casa") == "le dejˈʃaβan poɾ a ˈkaza"
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "A final -ais is stressed (chegais, cidais), but the imperfect chegabais is paroxytone "
+    "(Costas González 1992, pp. 94 and 105); the spelling does not show the difference."))
+def test_imperfect_abais_is_paroxytone():
+    assert engine("fax").transcribe_word("chegabais") == "tʃeˈɣaβajs"
