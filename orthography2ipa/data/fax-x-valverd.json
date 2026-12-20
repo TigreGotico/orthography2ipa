@@ -48,16 +48,16 @@
   },
   "inherits": "fax",
   "iso639_3": "fax",
-  "notes": "Valverdeiru, the Fala of Valverde del Fresno. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the Valverde differences that the spelling shows. (1) Every ⟨s⟩ and ⟨ss⟩ is [s], also between vowels (casa [ˈkasa]): Valverde speakers always say these sibilants as voiceless, however the word is written (Carrasco González 2024, p. 102, §7.1). (2) ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʃ], the same sound as ⟨x⟩ (quéiju [ˈkejʃu]) (p. 102, §7.2). (3) ⟨dz⟩ is [θ], also between vowels (nari, naridzis, dzagal), where the base has [d] (p. 103, §7.5; Grupo Xálima 2019, pp. 54-55: [θ] in all cases in Valverde). (4) In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩ the vowel stays nasal and [ŋ] follows it (chãs [ˈtʃɐ̃ŋs], coraçõs [koˈɾaθõŋs]) (Grupo Xálima 2019, p. 51, p. 52). Not stated: the velar fricative [χ] that Valverde speakers use in Castilian loans is written ⟨jh⟩ and ⟨gh⟩ in all varieties, and the base already reads it. The Valverde article ⟨o⟩ as [u] and the retention of word-initial ⟨d⟩ in dinheiro (p. 51, p. 54) have no spelling cue.",
+  "notes": "Valverdeiru, the Fala of Valverde del Fresno. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the Valverde differences that the spelling shows. (1) Every ⟨s⟩ and ⟨ss⟩ is [s], also between vowels (casa [ˈkasa]): Valverde speakers always say these sibilants as voiceless, however the word is written (Carrasco González 2024, p. 102, §7.1). (2) ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʃ], the same sound as ⟨x⟩ (quéiju [ˈkejʃu]) (p. 102, §7.2). (3) ⟨dz⟩ is [θ], also between vowels (nari, naridzis, dzagal), where the base has [d] (p. 103, §7.5; Grupo Xálima 2018, pp. 54-55: [θ] in all cases in Valverde). (4) In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩ the vowel stays nasal and [ŋ] follows it (chãs [ˈtʃãŋs], coraçõs [koɾaˈθõŋs]) (Grupo Xálima 2018, p. 51, p. 52). Not stated: the velar fricative [χ] that Valverde speakers use in Castilian loans is written ⟨jh⟩ and ⟨gh⟩ in all varieties, and the base already reads it. The Valverde article ⟨o⟩ as [u] and the retention of word-initial ⟨d⟩ in dinheiro (p. 51, p. 54) have no spelling cue.",
   "quality": "research",
   "script_type": "alphabet",
   "allophone_rules": [
     {
       "id": "FAX_ORAL_A_BEFORE_PLURAL_S",
       "phonemes": [
-        "ɐ̃"
+        "ã"
       ],
-      "surface": "ɐ̃ŋ",
+      "surface": "ãŋ",
       "followed_by_phoneme": [
         "s"
       ],
@@ -65,7 +65,7 @@
       "source_id": "grupo_xalima_tesoro",
       "locator": "p. 51",
       "citation_status": "cited",
-      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨ã⟩: chãs [ˈtʃãŋs] (Grupo Xálima 2019, p. 51), where Eljas and San Martín say [ˈtʃás]."
+      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨ã⟩: chãs [ˈtʃãŋs] (Grupo Xálima 2018, p. 51), where Eljas and San Martín say [ˈtʃás]."
     },
     {
       "id": "FAX_ORAL_O_BEFORE_PLURAL_S",
@@ -80,19 +80,19 @@
       "source_id": "grupo_xalima_tesoro",
       "locator": "p. 52",
       "citation_status": "cited",
-      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨õ⟩: coraçõs cora[ˈθõŋ]s (Grupo Xálima 2019, p. 52), where Eljas and San Martín say cora[ˈθo]s."
+      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨õ⟩: coraçõs cora[ˈθõŋ]s (Grupo Xálima 2018, p. 52), where Eljas and San Martín say cora[ˈθo]s."
     }
   ],
   "sources": [
     {
       "id": "grupo_xalima_tesoro",
       "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
-      "year": 2019,
+      "year": 2018,
       "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
-      "publisher": "Diputación de Cáceres",
+      "publisher": "Alcántara 87, Diputación de Cáceres",
       "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
-      "pages": "37-56",
-      "notes": "Read directly (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]. Year approximate."
+      "pages": "31-58",
+      "notes": "Read directly; PDF page 1 is p. 31 of Alcántara 87 (2018) (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]."
     },
     {
       "id": "carrasco_gonzalez2024",

@@ -172,10 +172,10 @@
       "wo"
     ],
     "ão": [
-      "ɐ̃w̃"
+      "ãw̃"
     ],
     "ã": [
-      "ɐ̃"
+      "ã"
     ],
     "õ": [
       "õ"
@@ -197,6 +197,15 @@
     ],
     "ói": [
       "oj"
+    ],
+    "éu": [
+      "ew"
+    ],
+    "ué": [
+      "we"
+    ],
+    "ié": [
+      "je"
     ]
   },
   "allophones": {
@@ -405,7 +414,7 @@
     {
       "id": "FAX_ORAL_A_BEFORE_PLURAL_S",
       "phonemes": [
-        "ɐ̃"
+        "ã"
       ],
       "surface": "a",
       "followed_by_phoneme": [
@@ -415,7 +424,7 @@
       "source_id": "grupo_xalima_tesoro",
       "locator": "p. 37, p. 51",
       "citation_status": "cited",
-      "notes": "In the plural of a word with a final ⟨ã⟩, Eljas and San Martín have an oral vowel: chãs [ˈtʃás], and Valverde has a nasal vowel with [ŋ]: chãs [ˈtʃãŋs] (Grupo Xálima 2019, p. 37, p. 51). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
+      "notes": "In the plural of a word with a final ⟨ã⟩, Eljas and San Martín have an oral vowel: chãs [ˈtʃás], and Valverde has a nasal vowel with [ŋ]: chãs [ˈtʃãŋs] (Grupo Xálima 2018, p. 37, p. 51). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
     },
     {
       "id": "FAX_ORAL_O_BEFORE_PLURAL_S",
@@ -430,11 +439,11 @@
       "source_id": "grupo_xalima_tesoro",
       "locator": "p. 37, p. 52",
       "citation_status": "cited",
-      "notes": "In the plural of a word with a final ⟨õ⟩, Eljas and San Martín have an oral vowel: coraçõs cora[ˈθo]s, and Valverde has a nasal vowel with [ŋ]: cora[ˈθõŋ]s (Grupo Xálima 2019, p. 37, p. 52). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
+      "notes": "In the plural of a word with a final ⟨õ⟩, Eljas and San Martín have an oral vowel: coraçõs cora[ˈθo]s, and Valverde has a nasal vowel with [ŋ]: cora[ˈθõŋ]s (Grupo Xálima 2018, p. 37, p. 52). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
     }
   ],
   "inherits": "gl-ES",
-  "notes": "A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu). This spec reads the orthography of Carrasco González (2024, pp. 99-105) as a lagarteiru or mañegu speaker says it, because these two varieties keep every contrast that the orthography writes. The specs fax-x-valverd, fax-x-lagart and fax-x-manhegu state the differences between the villages. VOWELS. The tonic system is /i e a o u/ and the language has no /ɛ ɔ/ (Costas González 1992, pp. 86-87), so ⟨é ó⟩ and ⟨e o⟩ read [e o]. The inherited rules GL_OPEN_O and GL_RAISE_O_BEFORE_NASAL write [ɔ], and this spec switches them off. A written accent marks a tonic ⟨e⟩ or ⟨o⟩ (Carrasco González 2024, p. 100, rules 1 and 4, and p. 104, Acentuación 1.1). An accented ⟨éi⟩ or ⟨ói⟩ is one diphthong [ej] [oj] (p. 104, Acentuación 1.2: póicu, léiti, déixu). Final atonic ⟨i⟩ and ⟨u⟩ read [i] and [u] (p. 100, rule 3). STRESS. A written accent marks the stressed vowel. For an unaccented word the orthography refers to the Castilian rules (Carrasco González 2024, p. 105, Acentuación 2): a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the penultimate syllable, and a word that ends in another consonant is stressed on the last syllable. The block states these rules and the Castilian written accents. The language has its own ISO 639-3 code, so the block of gl-ES does not apply. The orthography writes every tonic ⟨e⟩ and ⟨o⟩ of a polysyllable with an accent (p. 104, Acentuación 1.1). The engine does not use this fact. It stresses an unaccented ⟨e⟩ or ⟨o⟩ by the Castilian rule (ovelha [oˈbeʎa], pedra [ˈpeðɾa]). SIBILANTS. Intervocalic ⟨s⟩ is [z] (casa) and ⟨ss⟩ is [s] (passal) (Carrasco González 2024, p. 102, §7.1). In other positions ⟨s⟩ is [s]. ⟨x⟩ is [ʃ] (quéixa), and ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʒ] (quéiju) (p. 102, §7.2). ⟨jh⟩ and ⟨gh⟩ are [χ] (p. 103, §7.4: jhóta). ⟨z⟩ before ⟨a o u⟩, ⟨c⟩ before ⟨e i⟩ and ⟨ç⟩ are [θ] (p. 103, §7.5: zapatu, carcil; Grupo Xálima 2019, p. 38 moça, p. 39 poçu, p. 53 caça). ⟨dz⟩ is [d], with the same lenition between vowels as ⟨d⟩ (p. 103, §7.5: nari, naridzis, dzagal; Grupo Xálima 2019, pp. 54-55 [ð̞]). The two sources use ⟨z⟩ differently: Grupo Xálima 2019 (pp. 54-55) writes ⟨z⟩ for the [ð̞] of Eljas and San Martín, and Carrasco González 2024 writes ⟨dz⟩ for it and ⟨z⟩ for [θ]. This spec follows Carrasco González 2024. OTHER CONSONANTS. ⟨ll⟩ is [ʎ], ⟨ñ⟩ is [ɲ], ⟨y⟩ is [ʝ] (p. 103, §8: ya), ⟨nh⟩ is [ŋ] (p. 103, §9: unha) and ⟨h⟩ is silent (p. 104, §10: hómi). ⟨b⟩ and ⟨v⟩ are [b], with [β] between vowels. ⟨f⟩ stays [f] (Grupo Xálima 2019, p. 37: F- is kept, and the neighbouring Astur-Leonese varieties of the Sierra de Gata have /x-/ instead). Grupo Xálima 2019 (pp. 37 and 51) writes ⟨nh⟩ for a palatal nasal (caminhu), where Carrasco González 2024 writes ⟨ñ⟩ for it and ⟨nh⟩ for [ŋ]. This spec follows Carrasco González 2024. NASAL VOWELS. In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩, lagarteiru and mañegu have an oral vowel (chãs [ˈtʃas], coraçõs [koˈɾaθos]), and valverdeiru keeps a nasal vowel with [ŋ] (Grupo Xálima 2019, p. 37, p. 51, p. 52). OUT OF SCOPE. Grapheme-to-IPA rules cannot state these traits, because the spelling does not show them: final -e > -i and -o > -u metaphony, implosive ⟨r⟩ and ⟨l⟩ read [l] (a final ⟨-r⟩ of an infinitive is always [l], except in por; Grupo Xálima 2019, p. 56), loss of intervocalic ⟨d⟩ (pp. 54-55), loss of final ⟨z⟩ (p. 55), the article ⟨o⟩ as [o] in San Martín and [u] in Eljas and Valverde (p. 51), and the preterite cantaram (valverdeiru) against cantórim (lagarteiru, mañegu) (p. 39).",
+  "notes": "A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu). This spec reads the orthography of Carrasco González (2024, pp. 99-105) as a lagarteiru or mañegu speaker says it, because these two varieties keep every contrast that the orthography writes. The specs fax-x-valverd, fax-x-lagart and fax-x-manhegu state the differences between the villages. VOWELS. The tonic system is /i e a o u/ and the language has no /ɛ ɔ/ (Costas González 1992, pp. 86-87), so ⟨é ó⟩ and ⟨e o⟩ read [e o]. The inherited rules GL_OPEN_O and GL_RAISE_O_BEFORE_NASAL write [ɔ], and this spec switches them off. A written accent marks a tonic ⟨e⟩ or ⟨o⟩ (Carrasco González 2024, p. 100, rule 1, and p. 104, Acentuación 1.1). An accented ⟨éi⟩ or ⟨ói⟩ is one diphthong [ej] [oj] (p. 104, Acentuación 1.2: póicu, léiti, déixu). Final atonic ⟨i⟩ and ⟨u⟩ read [i] and [u] (p. 100, rule 3). STRESS. A written accent marks the stressed vowel. The orthography accents only the cases of Acentuación 1, and it allows a writer to add the Castilian accents (Carrasco González 2024, p. 105, Acentuación 2). The default for an unaccented word is inferred from that rule and is not stated by the source: a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the penultimate syllable, and a word that ends in another consonant is stressed on the last syllable. Four endings are stressed on the last syllable by the sources: final ⟨ã⟩ and ⟨õ⟩, also before plural ⟨s⟩ (Grupo Xálima 2018, p. 37 «palabras agudas»: chã, coraçõ; p. 52 cora[ˈθo]s), and the endings ⟨ai au ais aus⟩ that come from a lost intervocalic ⟨d⟩ (Grupo Xálima 2018, p. 55 metai, p. 56 cantau, comiu, poi; Costas González 1992, p. 94: cidai, bondai, realidai). The ending ⟨iu⟩ is not in the list, because colegiu is stressed on the penultimate syllable and partiu on the last one. The atonic particles of Carrasco González (2024, p. 101, rule 5) take no stress: o, os, a, as, de, do, da, dos, das, en, no, na, nos, nas, e, que, cun, con. LIMIT. The 2024 norm never accents a tonic ⟨a i u⟩, so an unaccented word has its stress from the Castilian rule, and the rule is wrong for a word that the orthography writes without an accent and the speakers stress otherwise: narí [naˈɾi] (Carrasco González 2023 and the Valdexálima lexicon thesis, entry 174) and cárcil [ˈkaɾθil] (Carrasco González 2023 writes cárcil), where the engine gives [ˈnaɾi] and [kaɾˈθil]. The engine holds no word list for these words. The language has its own ISO 639-3 code, so the block of gl-ES does not apply. The orthography writes every tonic ⟨e⟩ and ⟨o⟩ of a polysyllable with an accent (p. 104, Acentuación 1.1). The engine does not use this fact. It stresses an unaccented ⟨e⟩ or ⟨o⟩ by the Castilian rule (ovelha [oˈbeʎa], pedra [ˈpeðɾa]). SIBILANTS. Intervocalic ⟨s⟩ is [z] (casa) and ⟨ss⟩ is [s] (passal) (Carrasco González 2024, p. 102, §7.1). In other positions ⟨s⟩ is [s]. ⟨x⟩ is [ʃ] (quéixa), and ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʒ] (quéiju) (p. 102, §7.2). ⟨jh⟩ and ⟨gh⟩ are [χ] (p. 103, §7.4: jhóta). ⟨z⟩ before ⟨a o u⟩, ⟨c⟩ before ⟨e i⟩ and ⟨ç⟩ are [θ] (p. 103, §7.5: zapatu, carcil; Grupo Xálima 2018, p. 38 moça, p. 39 poçu, p. 53 caça). ⟨dz⟩ is [d], with the same lenition between vowels as ⟨d⟩ (p. 103, §7.5: nari, naridzis, dzagal; Grupo Xálima 2018, pp. 54-55 [ð̞]). The two sources use ⟨z⟩ differently: Grupo Xálima 2018 (pp. 54-55) writes ⟨z⟩ for the [ð̞] of Eljas and San Martín, and Carrasco González 2024 writes ⟨dz⟩ for it and ⟨z⟩ for [θ]. This spec follows Carrasco González 2024. OTHER CONSONANTS. ⟨ll⟩ is [ʎ], ⟨ñ⟩ is [ɲ], ⟨y⟩ is [ʝ] (p. 103, §8: ya), ⟨nh⟩ is [ŋ] (p. 103, §9: unha) and ⟨h⟩ is silent (p. 104, §10: hómi). ⟨b⟩ and ⟨v⟩ are [b], with [β] between vowels. Carrasco González (2024, p. 104, §10) says only that ⟨b v k w h⟩ follow the Spanish rules, so ⟨v⟩ as [b] is inferred from that rule. ⟨f⟩ stays [f] (Grupo Xálima 2018, p. 37: F- is kept, and the neighbouring Astur-Leonese varieties of the Sierra de Gata have /x-/ instead). Grupo Xálima 2018 (pp. 37 and 51) writes ⟨nh⟩ for a palatal nasal (caminhu), where Carrasco González 2024 writes ⟨ñ⟩ for it and ⟨nh⟩ for [ŋ]. This spec follows Carrasco González 2024. NASAL VOWELS. ⟨ã⟩ is [ã], because the language has five vowels and no /ɐ/ (Costas González 1992, p. 87; Grupo Xálima 2018, p. 51 writes [ˈtʃãŋs]). In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩, lagarteiru and mañegu have an oral vowel (chãs [ˈtʃas], coraçõs [koɾaˈθos]), and valverdeiru keeps a nasal vowel with [ŋ] (Grupo Xálima 2018, p. 37, p. 51, p. 52). OUT OF SCOPE. Grapheme-to-IPA rules cannot state these traits, because the spelling does not show them: final -e > -i and -o > -u metaphony, implosive ⟨r⟩ and ⟨l⟩ read [l] (a final ⟨-r⟩ of an infinitive is always [l], except in por; Grupo Xálima 2018, p. 56), loss of intervocalic ⟨d⟩ (pp. 54-55), loss of final ⟨z⟩ (p. 55), the article ⟨o⟩ as [o] in San Martín and [u] in Eljas and Valverde (p. 51), and the preterite cantaram (valverdeiru) against cantórim (lagarteiru, mañegu) (p. 39).",
   "quality": "research",
   "script_type": "alphabet",
   "iso639_3": "fax",
@@ -442,12 +451,12 @@
     {
       "id": "grupo_xalima_tesoro",
       "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
-      "year": 2019,
+      "year": 2018,
       "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
-      "publisher": "Diputación de Cáceres",
+      "publisher": "Alcántara 87, Diputación de Cáceres",
       "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
-      "pages": "37-56",
-      "notes": "Read directly (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]. Year approximate."
+      "pages": "31-58",
+      "notes": "Read directly; PDF page 1 is p. 31 of Alcántara 87 (2018) (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]."
     },
     {
       "id": "carrasco_fala2023",
@@ -496,8 +505,8 @@
       "title": "Breve caracterización das falas (fundamentalmente galegas) do val do río das Ellas",
       "publisher": "Cadernos de Lingua 6, Real Academia Galega",
       "url": "https://doi.org/10.32766/cdl.6.585",
-      "pages": "86-87",
-      "notes": "Read from the page images. p. 86, § 2 'Inexistencia de oposición ɛ/e, ɔ/o': 'nestas non existen os fonemas /ɛ/, /ɔ/, por moito que poidamos rexistrar realizacións abertas moi esporadicamente'. p. 87 gives the tonic vowel system /i e a o u/."
+      "pages": "86-87, 94",
+      "notes": "Read from the page images. p. 86, § 2 'Inexistencia de oposición ɛ/e, ɔ/o': 'nestas non existen os fonemas /ɛ/, /ɔ/, por moito que poidamos rexistrar realizacións abertas moi esporadicamente'. p. 87 gives the tonic vowel system /i e a o u/. p. 94, § 14 gives -TATE > -dai: realidai, bondai, cidai, and the plurals veidais, bondais."
     },
     {
       "id": "carrasco_gonzalez2024",
@@ -623,7 +632,15 @@
       "b",
       "p",
       "g",
-      "m"
+      "m",
+      "ã",
+      "õ",
+      "ãs",
+      "õs",
+      "ai",
+      "au",
+      "ais",
+      "aus"
     ],
     "penult_stress_endings": [
       "n",
@@ -699,8 +716,21 @@
     ],
     "stress_mark": "ˈ",
     "cliticless_words": [
+      "o",
+      "os",
       "a",
+      "as",
+      "de",
+      "do",
       "da",
+      "dos",
+      "das",
+      "en",
+      "no",
+      "na",
+      "nos",
+      "nas",
+      "e",
       "que",
       "cun",
       "con"

@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 64 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 67 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -48,9 +48,9 @@ The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with 
 
 These specs name `fax` as their parent. They are sorted by country, and a lect with no recorded country comes last.
 
-- [A Fala of Eljas (lagarteiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-lagart) `fax-x-lagart`: Portugal, Spain, research tier
-- [A Fala of San Martín de Trevejo (mañegu)](https://tigregotico.github.io/orthography2ipa/#fax-x-manhegu) `fax-x-manhegu`: Portugal, Spain, research tier
-- [A Fala of Valverde del Fresno (valverdeiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-valverd) `fax-x-valverd`: Portugal, Spain, research tier
+- [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) `fax-x-lagart`: Portugal, Spain, research tier
+- [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) `fax-x-manhegu`: Portugal, Spain, research tier
+- [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) `fax-x-valverd`: Portugal, Spain, research tier
 <!-- atlas:lects end -->
 
 <!-- atlas:sources begin -->
@@ -58,12 +58,12 @@ These specs name `fax` as their parent. They are sorted by country, and a lect w
 
 The spec cites 7 works. 4 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
-1. <a id="src-grupo_xalima_tesoro"></a>Grupo de Estudo d'A Fala (Grupo Xálima) (2019). *A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño*. Diputación de Cáceres. Cited: 37-56. [archivo.dip-caceres.es](https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf)
+1. <a id="src-grupo_xalima_tesoro"></a>Grupo de Estudo d'A Fala (Grupo Xálima) (2018). *A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño*. Alcántara 87, Diputación de Cáceres. Cited: 31-58. [archivo.dip-caceres.es](https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf)
 2. <a id="src-carrasco_fala2023"></a>Carrasco González, J.M. (2023). *A Fala (do Val de Xálima)*. eHumanista/IVITRA 24. [dehesa.unex.es](https://dehesa.unex.es/)
 3. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 4. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press.
 5. <a id="src-alarcos_llorach1994"></a>Alarcos Llorach, E. (1994). *Gramática de la Lengua Española*. Espasa.
-6. <a id="src-costas_gonzalez1992"></a>Costas González, X. H. (1992). *Breve caracterización das falas (fundamentalmente galegas) do val do río das Ellas*. Cadernos de Lingua 6, Real Academia Galega. Cited: 86-87. [doi.org](https://doi.org/10.32766/cdl.6.585)
+6. <a id="src-costas_gonzalez1992"></a>Costas González, X. H. (1992). *Breve caracterización das falas (fundamentalmente galegas) do val do río das Ellas*. Cadernos de Lingua 6, Real Academia Galega. Cited: 86-87, 94. [doi.org](https://doi.org/10.32766/cdl.6.585)
 7. <a id="src-carrasco_gonzalez2024"></a>Carrasco González, J. M. (2024). *Propuesta ortográfica de la Universidad de Extremadura para la fala*. Limite 18, 99-105. Cited: 99-105. [doi.org](https://doi.org/10.17398/1888-4067.18.99)
 <!-- atlas:sources end -->
 
@@ -75,7 +75,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fax` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 655 | 0.1008 | yes |
-| `spain_romance_tts` | `fax` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0387 | no |
+| `spain_romance_tts` | `fax` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0334 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -98,8 +98,8 @@ The spec can emit 37 segments. They come from the letter table, the positional r
 |:--|:-:|:-:|:-:|
 | Close | i |  | u |
 | Close-mid | e |  | o õ |
-| Near-open |  | ɐ ɐ̃ |  |
-| Open | a |  |  |
+| Near-open |  | ɐ |  |
+| Open | a ã |  |  |
 
 Sequences that the spec writes as one unit: [w] [w̃].
 <!-- atlas:inventory end -->
@@ -132,6 +132,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ie⟩ | [je] |  |
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
+| ⟨ié⟩ | [je] |  |
 | ⟨j⟩ | [ʒ] |  |
 | ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
@@ -157,16 +158,18 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ue⟩ | [we] |  |
 | ⟨ui⟩ | [uj] |  |
 | ⟨uo⟩ | [wo] |  |
+| ⟨ué⟩ | [we] |  |
 | ⟨v⟩ | [b] |  |
 | ⟨x⟩ | [ʃ] |  |
 | ⟨y⟩ | [ʝ] |  |
 | ⟨z⟩ | [θ] |  |
 | ⟨á⟩ | [a] |  |
-| ⟨ã⟩ | [ɐ̃] |  |
-| ⟨ão⟩ | [ɐ̃w̃] |  |
+| ⟨ã⟩ | [ã] |  |
+| ⟨ão⟩ | [ãw̃] |  |
 | ⟨ç⟩ | [θ] |  |
 | ⟨é⟩ | [e] |  |
 | ⟨éi⟩ | [ej] |  |
+| ⟨éu⟩ | [ew] |  |
 | ⟨ê⟩ | [e] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
@@ -176,7 +179,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨õ⟩ | [õ] |  |
 | ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩ ⟨-ã⟩ ⟨-õ⟩ ⟨-ãs⟩ ⟨-õs⟩ ⟨-ai⟩ ⟨-au⟩ ⟨-ais⟩ ⟨-aus⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -196,8 +199,8 @@ The spec applies 12 allophone rules after the letters are read. The change colum
 | `GL_STOP_BEFORE_IDENTICAL_B` | /β/ → [b], before [β] | - | Regueira 2010, Freixeiro Mato 1998 |
 | `GL_STOP_BEFORE_IDENTICAL_D` | /ð/ → [d], before [ð] | - | Regueira 2010, Freixeiro Mato 1998 |
 | `GL_STOP_BEFORE_IDENTICAL_G` | /ɣ/ → [ɡ], before [ɣ] | - | Regueira 2010, Freixeiro Mato 1998 |
-| `FAX_ORAL_A_BEFORE_PLURAL_S` | /ɐ̃/ → [a], before [s], with more context in the spec | - | [Grupo 2019](#src-grupo_xalima_tesoro) |
-| `FAX_ORAL_O_BEFORE_PLURAL_S` | /õ/ → [o], before [s], with more context in the spec | - | [Grupo 2019](#src-grupo_xalima_tesoro) |
+| `FAX_ORAL_A_BEFORE_PLURAL_S` | /ã/ → [a], before [s], with more context in the spec | - | [Grupo 2018](#src-grupo_xalima_tesoro) |
+| `FAX_ORAL_O_BEFORE_PLURAL_S` | /õ/ → [o], before [s], with more context in the spec | - | [Grupo 2018](#src-grupo_xalima_tesoro) |
 
 The spec switches off 2 inherited rules: `GL_OPEN_O`, `GL_RAISE_O_BEFORE_NASAL`.
 <!-- atlas:rules end -->
@@ -217,4 +220,4 @@ No downstream repository of the TigreGotico organisation covers this spec. The [
 <!-- atlas:related end -->
 
 ---
-[← Languages from A to Z](a-z.md) · [Home](../index.md) · [Abkhaz →](ab.md)
+[← Languages from A to Z](a-z.md) · [Home](../index.md) · [A Fala of Eljas →](fax-x-lagart.md)

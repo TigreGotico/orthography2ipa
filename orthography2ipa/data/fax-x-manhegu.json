@@ -7,7 +7,7 @@
   "positional_graphemes_base": "fax",
   "inherits": "fax",
   "iso639_3": "fax",
-  "notes": "Mañegu, the Fala of San Martín de Trevejo. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the one San Martín difference that the spelling shows: a voiced prepalatal fricative after ⟨n⟩ is the africate [dʒ] (naranjéira [naɾanˈdʒejɾa]) (Carrasco González 2024, pp. 102-103, §7.3). An atonic ⟨ei⟩ stays a diphthong (deixal [dejˈʃal]), and a stressed ⟨ei⟩ is also a diphthong (déixu [ˈdejʃu]) (p. 104, Acentuación 1.2). The article ⟨o⟩ is [o] in San Martín, where Eljas and Valverde have [u] (Grupo Xálima 2019, p. 51). The spelling does not show it.",
+  "notes": "Mañegu, the Fala of San Martín de Trevejo. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the one San Martín difference that the spelling shows: a voiced prepalatal fricative after ⟨n⟩ is the africate [dʒ] (naranjéira [naɾanˈdʒejɾa]) (Carrasco González 2024, pp. 102-103, §7.3). An atonic ⟨ei⟩ stays a diphthong (deixal [dejˈʃal]), and a stressed ⟨ei⟩ is also a diphthong (déixu [ˈdejʃu]) (p. 104, Acentuación 1.2). The article ⟨o⟩ is [o] in San Martín, where Eljas and Valverde have [u] (Grupo Xálima 2018, p. 51). The spelling does not show it.",
   "quality": "research",
   "script_type": "alphabet",
   "allophone_rules": [
@@ -30,12 +30,12 @@
     {
       "id": "grupo_xalima_tesoro",
       "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
-      "year": 2019,
+      "year": 2018,
       "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
-      "publisher": "Diputación de Cáceres",
+      "publisher": "Alcántara 87, Diputación de Cáceres",
       "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
-      "pages": "37-56",
-      "notes": "Read directly (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]. Year approximate."
+      "pages": "31-58",
+      "notes": "Read directly; PDF page 1 is p. 31 of Alcántara 87 (2018) (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]."
     },
     {
       "id": "carrasco_gonzalez2024",

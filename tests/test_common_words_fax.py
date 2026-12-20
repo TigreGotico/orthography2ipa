@@ -36,11 +36,9 @@ BASE = {
     "quéiju": "ˈkejʒu",       # §7.2 p. 102: ⟨j⟩ is [ʒ]
     "quéixa": "ˈkejʃa",       # §7.2 p. 102: ⟨x⟩ is [ʃ]
     "naranjéira": "naɾanˈʒejɾa",  # §7.3 p. 102-103: ⟨j⟩ after ⟨n⟩
-    "nari": "ˈnaɾi",          # §7.5 p. 103
     "naridzis": "naˈɾiðis",   # §7.5 p. 103: ⟨dz⟩ is [d], lenited between vowels
     "dzagal": "daˈɣal",       # §7.5 p. 103: ⟨dz⟩ is [d]
     "zapatu": "θaˈpatu",      # §7.5 p. 103: ⟨z⟩ before a is [θ]
-    "carcil": "kaɾˈθil",      # §7.5 p. 103: ⟨c⟩ before i is [θ]
     "ya": "ˈʝa",             # §8 p. 103: ⟨y⟩ is [ʝ]
     "collél": "koˈʎel",       # §9 p. 103: ⟨ll⟩ is [ʎ]
     "puñu": "ˈpuɲu",          # §9 p. 103: ⟨ñ⟩ is [ɲ]
@@ -53,25 +51,38 @@ BASE = {
     "deixal": "dejˈʃal",      # §6 p. 102, Acentuación 1.2 p. 104: [ei] in San Martín
     "déixu": "ˈdejʃu",        # Acentuación 1.2 p. 104: [ei] in San Martín and Eljas
     "jhóta": "ˈχota",         # §7.4 p. 103: ⟨jh⟩ is [χ]
-    # Grupo Xálima (2019)
+    # Grupo Xálima (2018)
     "caça": "ˈkaθa",          # p. 53: ⟨ç⟩ is [θ]
     "poçu": "ˈpoθu",          # p. 39: ⟨ç⟩ is [θ]
     "nossa": "ˈnosa",         # p. 38: ⟨ss⟩ is /s/
     "fumu": "ˈfumu",          # p. 37: F- is kept
     "chãs": "ˈtʃas",          # p. 51: [ˈtʃás] in Eljas and San Martín
-    "coraçõs": "koˈɾaθos",    # p. 52: cora[ˈθo]s in Eljas and San Martín
+    "coraçõs": "koɾaˈθos",    # p. 52: cora[ˈθo]s in Eljas and San Martín; p. 37 «palabras agudas»
+    "coraçõ": "koɾaˈθõ",      # p. 37: coraçõ is an oxytone
+    "chã": "ˈtʃã",            # p. 37: chã is an oxytone; p. 51 [ˈtʃãŋs] writes ã
+    "irmã": "iɾˈmã",          # p. 37: a final ⟨ã⟩ is stressed
+    "cantau": "kanˈtaw",      # p. 56: cantau; p. 55 the -ado ending
+    "cidai": "θiˈðaj",        # p. 55 cidai; Costas González 1992, p. 94 cidai
+    "animais": "aniˈmajs",    # p. 37 animais, with the plural of -al
+    "metai": "meˈtaj",        # p. 55: metai
+    "bebéu": "beˈβew",        # p. 100 rule 2: éu is a tonic diphthong
+    "cuéllu": "ˈkweʎu",       # p. 101 rule 4: ué is a rising diphthong
+    "o hómi da casa": "o ˈomi da ˈkaza",  # p. 101 rule 5: o and da are atonic
+    "o cantau de que": "o kanˈtaw de ke",  # p. 101 rule 5: o, de and que are atonic
 }
 
 # differences of a village from the base
 DELTA = {
     "fax-x-valverd": {
         "casa": "ˈkasa",              # §7.1 p. 102: Valverde [s]
+        "o hómi da casa": "o ˈomi da ˈkasa",  # §7.1 p. 102: Valverde [s]
         "quéiju": "ˈkejʃu",           # §7.2 p. 102: Valverde [ʃ]
         "naranjéira": "naɾanˈʃejɾa",  # §7.2 p. 102: ⟨j⟩ is [ʃ]; no [dʒ] (§7.3)
         "naridzis": "naˈɾiθis",       # §7.5 p. 103: Valverde [θ]
         "dzagal": "θaˈɣal",           # §7.5 p. 103: Valverde [θ]
-        "chãs": "ˈtʃɐ̃ŋs",              # Grupo Xálima p. 51: [ˈtʃãŋs]
-        "coraçõs": "koˈɾaθõŋs",       # Grupo Xálima p. 52: cora[ˈθõŋ]s
+        "chãs": "ˈtʃãŋs",             # Grupo Xálima p. 51: [ˈtʃãŋs]
+        "coraçõs": "koɾaˈθõŋs",       # Grupo Xálima p. 52: cora[ˈθõŋ]s
+        "coraçõ": "koɾaˈθõ",
     },
     "fax-x-lagart": {
         "naranjéira": "naɾanˈdʒejɾa",  # §7.3 p. 102-103: Eljas [dʒ]
@@ -127,3 +138,22 @@ def test_lect_quality_and_location():
         spec = registry.get(lect)
         assert spec.quality == "research"
         assert spec.location.latitude == latitude
+
+
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("word, ipa", [
+    ("nari", "naˈɾi"),      # thesis entry 174 NARÍ [na.ˈɾi]; the norm writes no accent
+    ("carcil", "ˈkaɾθil"),  # Carrasco González 2023 writes cárcil
+])
+@pytest.mark.xfail(strict=True, reason=(
+    "the 2024 norm never accents a tonic a, i or u, so the Castilian default "
+    "cannot recover the stress of narí and cárcil"))
+def test_unaccented_word_with_unexpected_stress(lect, word, ipa):
+    assert engine(lect).transcribe(word) == ipa
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "the stress mark falls after the onset ⟨nh⟩ [ŋ]: the syllable judge treats "
+    "[ŋ] as a coda segment, and gl-ES has the same defect"))
+def test_stress_mark_stands_before_the_onset_nh():
+    assert engine("fax").transcribe("dinheiru") == "diˈŋejɾu"

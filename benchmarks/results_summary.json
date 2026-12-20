@@ -1,6 +1,6 @@
 {
  "o2i_version": "10.3.3a2",
- "o2i_git_sha": "8bc1ba9569060bfc9c605027887d4b985c289f29",
+ "o2i_git_sha": "28a283db5058d2913439b65b783b5ab5020a140d",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -3965,7 +3965,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0387,
+   "strict_per": 0.0334,
    "folded_per": null,
    "folds": []
   },

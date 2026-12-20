@@ -714,9 +714,9 @@ Stubs (1): Western Kayah `kyu`.
 | [Fang (Cameroon)](https://tigregotico.github.io/orthography2ipa/#fak) | `fak` | skeleton | Atlantic-Congo |
 | [Fante](fat.md) (page) | `fat` | research | Atlantic-Congo |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
-| [A Fala of Eljas (lagarteiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-lagart) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
-| [A Fala of San Martín de Trevejo (mañegu)](https://tigregotico.github.io/orthography2ipa/#fax-x-manhegu) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
-| [A Fala of Valverde del Fresno (valverdeiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-valverd) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Fula (Fulah / Fulfulde / Pular)](ff.md) (page) | `ff` | research | Atlantic-Congo |
 | [Maasina Fulfulde](https://tigregotico.github.io/orthography2ipa/#ffm) | `ffm` | skeleton | Atlantic-Congo |
 | [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |

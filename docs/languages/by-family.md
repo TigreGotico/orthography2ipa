@@ -1648,9 +1648,9 @@ Stubs (1): Istro-Romanian `ruo`.
 | [Venezuelan Spanish](es-VE.md) (page) | `es-VE` | research | Latin |
 | [Extremaduran](ext.md) (page) | `ext` | research | Latin |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Latin |
-| [A Fala of Eljas (lagarteiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-lagart) | `fax-x-lagart` | research | Latin |
-| [A Fala of San Martín de Trevejo (mañegu)](https://tigregotico.github.io/orthography2ipa/#fax-x-manhegu) | `fax-x-manhegu` | research | Latin |
-| [A Fala of Valverde del Fresno (valverdeiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-valverd) | `fax-x-valverd` | research | Latin |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Latin |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Latin |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Latin |
 | [Galician](gl-ES.md) (page) | `gl-ES` | research | Latin |
 | [Central Galician](gl-ES-x-central.md) (page) | `gl-ES-x-central` | research | Latin |
 | [Eonavian (Galician-Asturian, gallego-asturiano)](gl-ES-x-eonavia.md) (page) | `gl-ES-x-eonavia` | research | Latin |
