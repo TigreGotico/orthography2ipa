@@ -26,6 +26,7 @@ A Fala (Xalimego) is an Ibero-Romance language, written in the Latin script. Glo
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1500, living |
 | Parent | [Galician](gl-ES.md) `gl-ES` |
+| Child lects | 3, see [Related lects](#related-lects) |
 | Explorer | [`fax` in the data explorer](https://tigregotico.github.io/orthography2ipa/#fax) |
 | Spec file | [`fax.json`](../../orthography2ipa/data/fax.json) |
 <!-- atlas:header end -->
@@ -35,9 +36,9 @@ A Fala (Xalimego) is an Ibero-Romance language, written in the Latin script. Glo
 
 The notes of the spec file open with these words:
 
-> A Fala (Xalimego/Fala de Xálima). Galician-Portuguese linguistic island in Cáceres, Extremadura. Three local varieties: Valverdeiru (Valverde del Fresno), Lagarteiro (Eljas), Mañegu (San Martín de Trevejo). ~5,000, 10,000 speakers.
+> A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 58 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1992 to 2024. [Sources](#sources) lists them. The spec file writes all 64 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -45,7 +46,11 @@ The [spec file](../../orthography2ipa/data/fax.json) holds the full notes, with 
 <!-- atlas:lects begin -->
 ## Related lects
 
-No spec names `fax` as its parent.
+These specs name `fax` as their parent. They are sorted by country, and a lect with no recorded country comes last.
+
+- [A Fala of Eljas (lagarteiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-lagart) `fax-x-lagart`: Portugal, Spain, research tier
+- [A Fala of San Martín de Trevejo (mañegu)](https://tigregotico.github.io/orthography2ipa/#fax-x-manhegu) `fax-x-manhegu`: Portugal, Spain, research tier
+- [A Fala of Valverde del Fresno (valverdeiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-valverd) `fax-x-valverd`: Portugal, Spain, research tier
 <!-- atlas:lects end -->
 
 <!-- atlas:sources begin -->
@@ -59,7 +64,7 @@ The spec cites 7 works. 4 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press.
 5. <a id="src-alarcos_llorach1994"></a>Alarcos Llorach, E. (1994). *Gramática de la Lengua Española*. Espasa.
 6. <a id="src-costas_gonzalez1992"></a>Costas González, X. H. (1992). *Breve caracterización das falas (fundamentalmente galegas) do val do río das Ellas*. Cadernos de Lingua 6, Real Academia Galega. Cited: 86-87. [doi.org](https://doi.org/10.32766/cdl.6.585)
-7. <a id="src-carrasco_gonzalez2024"></a>Carrasco González, J. M. (2024). *Propuesta ortográfica de la Universidad de Extremadura para la fala*. Limite 18, 99-105. Cited: 100, 104. [doi.org](https://doi.org/10.17398/1888-4067.18.99)
+7. <a id="src-carrasco_gonzalez2024"></a>Carrasco González, J. M. (2024). *Propuesta ortográfica de la Universidad de Extremadura para la fala*. Limite 18, 99-105. Cited: 99-105. [doi.org](https://doi.org/10.17398/1888-4067.18.99)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -69,23 +74,23 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fax` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 655 | 0.0932 | yes |
-| `spain_romance_tts` | `fax` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0358 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fax` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 655 | 0.1008 | yes |
+| `spain_romance_tts` | `fax` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0387 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 36 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 37 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
-| Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
+| Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Plosive | b p |  |  | d t |  |  | k ɡ |  |
 | Affricate |  |  |  |  | tʃ |  |  |  |
 | Nasal | m |  |  | n |  | ɲ | ŋ |  |
 | Trill |  |  |  | r |  |  |  |  |
 | Tap |  |  |  | ɾ |  |  |  |  |
-| Fricative | β | f | ð θ | s z | ʃ ʒ |  | ɣ | h |
+| Fricative | β | f | ð θ | s z | ʃ ʒ | ʝ | ɣ | χ |
 | Approximant |  |  |  |  |  | j |  |  |
 | Lateral approximant |  |  |  | l |  | ʎ |  |  |
 
@@ -113,11 +118,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨c⟩ | [k] [θ] | before e [θ] · before i [θ] |
 | ⟨ch⟩ | [tʃ] |  |
 | ⟨d⟩ | [d] | default [d] · intervocalic [ð] |
+| ⟨dz⟩ | [d] | default [d] · intervocalic [ð] |
 | ⟨e⟩ | [e] |  |
 | ⟨ei⟩ | [ej] |  |
 | ⟨eu⟩ | [ew] |  |
-| ⟨f⟩ | [f] | default [f] · word initial [f] [h] |
+| ⟨f⟩ | [f] |  |
 | ⟨g⟩ | [ɡ] [ʒ] | before e [ʒ] · before i [ʒ] · default [ɡ] · intervocalic [ɣ] |
+| ⟨gh⟩ | [χ] |  |
 | ⟨gu⟩ | [ɡ] | before a [ɡw] · before e [ɡ] · before i [ɡ] · before o [ɡw] · default [ɡ] |
 | ⟨h⟩ | ∅ |  |
 | ⟨i⟩ | [i] |  |
@@ -126,13 +133,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [iw] |  |
 | ⟨j⟩ | [ʒ] |  |
+| ⟨jh⟩ | [χ] |  |
 | ⟨k⟩ | [k] |  |
 | ⟨l⟩ | [l] |  |
 | ⟨lh⟩ | [ʎ] |  |
 | ⟨ll⟩ | [ʎ] |  |
 | ⟨m⟩ | [m] |  |
 | ⟨n⟩ | [n] |  |
-| ⟨nh⟩ | [ɲ] |  |
+| ⟨nh⟩ | [ŋ] |  |
 | ⟨o⟩ | [o] |  |
 | ⟨oi⟩ | [oj] |  |
 | ⟨ou⟩ | [ow] |  |
@@ -141,7 +149,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨qu⟩ | [k] |  |
 | ⟨r⟩ | [ɾ] | before consonant [ɾ] · intervocalic [ɾ] · onset [ɾ] · word final [ɾ] · word initial [r] |
 | ⟨rr⟩ | [r] |  |
-| ⟨s⟩ | [s] | default [s] · intervocalic [s] [z] |
+| ⟨s⟩ | [s] | default [s] · intervocalic [z] |
 | ⟨ss⟩ | [s] |  |
 | ⟨t⟩ | [t] |  |
 | ⟨u⟩ | [u] |  |
@@ -151,27 +159,30 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨uo⟩ | [wo] |  |
 | ⟨v⟩ | [b] |  |
 | ⟨x⟩ | [ʃ] |  |
+| ⟨y⟩ | [ʝ] |  |
 | ⟨z⟩ | [θ] |  |
 | ⟨á⟩ | [a] |  |
 | ⟨ã⟩ | [ɐ̃] |  |
 | ⟨ão⟩ | [ɐ̃w̃] |  |
-| ⟨ç⟩ | [s] |  |
+| ⟨ç⟩ | [θ] |  |
 | ⟨é⟩ | [e] |  |
+| ⟨éi⟩ | [ej] |  |
 | ⟨ê⟩ | [e] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] |  |
+| ⟨ói⟩ | [oj] |  |
 | ⟨ô⟩ | [o] |  |
 | ⟨õ⟩ | [õ] |  |
 | ⟨ú⟩ | [u] |  |
 
-The spec declares no stress rule.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 10 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 12 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -185,6 +196,8 @@ The spec applies 10 allophone rules after the letters are read. The change colum
 | `GL_STOP_BEFORE_IDENTICAL_B` | /β/ → [b], before [β] | - | Regueira 2010, Freixeiro Mato 1998 |
 | `GL_STOP_BEFORE_IDENTICAL_D` | /ð/ → [d], before [ð] | - | Regueira 2010, Freixeiro Mato 1998 |
 | `GL_STOP_BEFORE_IDENTICAL_G` | /ɣ/ → [ɡ], before [ɣ] | - | Regueira 2010, Freixeiro Mato 1998 |
+| `FAX_ORAL_A_BEFORE_PLURAL_S` | /ɐ̃/ → [a], before [s], with more context in the spec | - | [Grupo 2019](#src-grupo_xalima_tesoro) |
+| `FAX_ORAL_O_BEFORE_PLURAL_S` | /õ/ → [o], before [s], with more context in the spec | - | [Grupo 2019](#src-grupo_xalima_tesoro) |
 
 The spec switches off 2 inherited rules: `GL_OPEN_O`, `GL_RAISE_O_BEFORE_NASAL`.
 <!-- atlas:rules end -->

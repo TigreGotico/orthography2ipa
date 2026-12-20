@@ -1,0 +1,117 @@
+{
+  "code": "fax-x-valverd",
+  "name": "A Fala of Valverde del Fresno (valverdeiru)",
+  "script": "Latin",
+  "graphemes_base": "fax",
+  "graphemes": {
+    "j": [
+      "ʃ"
+    ],
+    "g": [
+      "ɡ",
+      "ʃ"
+    ],
+    "dz": [
+      "θ"
+    ]
+  },
+  "allophones_base": "fax",
+  "positional_graphemes_base": "fax",
+  "positional_graphemes": {
+    "g": {
+      "default": [
+        "ɡ"
+      ],
+      "before_e": [
+        "ʃ"
+      ],
+      "before_i": [
+        "ʃ"
+      ],
+      "intervocalic": [
+        "ɣ"
+      ]
+    },
+    "s": {
+      "intervocalic": [
+        "s"
+      ]
+    },
+    "dz": {
+      "default": [
+        "θ"
+      ],
+      "intervocalic": [
+        "θ"
+      ]
+    }
+  },
+  "inherits": "fax",
+  "iso639_3": "fax",
+  "notes": "Valverdeiru, the Fala of Valverde del Fresno. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the Valverde differences that the spelling shows. (1) Every ⟨s⟩ and ⟨ss⟩ is [s], also between vowels (casa [ˈkasa]): Valverde speakers always say these sibilants as voiceless, however the word is written (Carrasco González 2024, p. 102, §7.1). (2) ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʃ], the same sound as ⟨x⟩ (quéiju [ˈkejʃu]) (p. 102, §7.2). (3) ⟨dz⟩ is [θ], also between vowels (nari, naridzis, dzagal), where the base has [d] (p. 103, §7.5; Grupo Xálima 2019, pp. 54-55: [θ] in all cases in Valverde). (4) In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩ the vowel stays nasal and [ŋ] follows it (chãs [ˈtʃɐ̃ŋs], coraçõs [koˈɾaθõŋs]) (Grupo Xálima 2019, p. 51, p. 52). Not stated: the velar fricative [χ] that Valverde speakers use in Castilian loans is written ⟨jh⟩ and ⟨gh⟩ in all varieties, and the base already reads it. The Valverde article ⟨o⟩ as [u] and the retention of word-initial ⟨d⟩ in dinheiro (p. 51, p. 54) have no spelling cue.",
+  "quality": "research",
+  "script_type": "alphabet",
+  "allophone_rules": [
+    {
+      "id": "FAX_ORAL_A_BEFORE_PLURAL_S",
+      "phonemes": [
+        "ɐ̃"
+      ],
+      "surface": "ɐ̃ŋ",
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "grupo_xalima_tesoro",
+      "locator": "p. 51",
+      "citation_status": "cited",
+      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨ã⟩: chãs [ˈtʃãŋs] (Grupo Xálima 2019, p. 51), where Eljas and San Martín say [ˈtʃás]."
+    },
+    {
+      "id": "FAX_ORAL_O_BEFORE_PLURAL_S",
+      "phonemes": [
+        "õ"
+      ],
+      "surface": "õŋ",
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "grupo_xalima_tesoro",
+      "locator": "p. 52",
+      "citation_status": "cited",
+      "notes": "Valverde keeps the nasal vowel with [ŋ] in the plural of a word with a final ⟨õ⟩: coraçõs cora[ˈθõŋ]s (Grupo Xálima 2019, p. 52), where Eljas and San Martín say cora[ˈθo]s."
+    }
+  ],
+  "sources": [
+    {
+      "id": "grupo_xalima_tesoro",
+      "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
+      "year": 2019,
+      "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
+      "publisher": "Diputación de Cáceres",
+      "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
+      "pages": "37-56",
+      "notes": "Read directly (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]. Year approximate."
+    },
+    {
+      "id": "carrasco_gonzalez2024",
+      "author": "Carrasco González, J. M.",
+      "year": 2024,
+      "title": "Propuesta ortográfica de la Universidad de Extremadura para la fala",
+      "publisher": "Limite 18, 99-105",
+      "url": "https://doi.org/10.17398/1888-4067.18.99",
+      "pages": "99-105",
+      "notes": "Read from the saved text. p. 100: vowels and accents (véllu, pórta, léiti). p. 102: sibilants (§7.1 casa, passal; §7.2 quéiju, quéixa). p. 103: §7.3 naranjéira, §7.4 jhóta, §7.5 dz and z, §8 y, §9 nh. p. 104: §10 h, Acentuación 1.1 and 1.2 (the written accent marks the tonic e and o, and the tonic diphthongs ei and oi). p. 105: Acentuación 2 (Castilian accent rules)."
+    }
+  ],
+  "wikipedia": [
+    "https://en.wikipedia.org/wiki/Fala_language"
+  ],
+  "location": {
+    "latitude": 40.2221,
+    "longitude": -6.87848,
+    "source": "wikidata",
+    "notes": "Valverde del Fresno — the village of valverdeiru. [Wikidata Q24011970 P625]"
+  }
+}

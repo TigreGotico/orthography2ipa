@@ -14,7 +14,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-![Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747.](../img/atlas_family.png)
+![Specs per top-level family, 7,408 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 750.](../img/atlas_family.png)
 
 `docs/img/plot_atlas_family.py` draws this figure from the table under it.
 
@@ -100,7 +100,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Huavean](#huavean) | 4 |
 | [Huitotoan](#huitotoan) | 5 |
 | [Ijoid](#ijoid) | 10 |
-| [Indo-European](#indo-european) | 747 |
+| [Indo-European](#indo-european) | 750 |
 | [Iroquoian](#iroquoian) | 9 |
 | [Isolate](#isolate) | 113 |
 | [Iwaidjan Proper](#iwaidjan-proper) | 3 |
@@ -1648,6 +1648,9 @@ Stubs (1): Istro-Romanian `ruo`.
 | [Venezuelan Spanish](es-VE.md) (page) | `es-VE` | research | Latin |
 | [Extremaduran](ext.md) (page) | `ext` | research | Latin |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Latin |
+| [A Fala of Eljas (lagarteiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-lagart) | `fax-x-lagart` | research | Latin |
+| [A Fala of San Martín de Trevejo (mañegu)](https://tigregotico.github.io/orthography2ipa/#fax-x-manhegu) | `fax-x-manhegu` | research | Latin |
+| [A Fala of Valverde del Fresno (valverdeiru)](https://tigregotico.github.io/orthography2ipa/#fax-x-valverd) | `fax-x-valverd` | research | Latin |
 | [Galician](gl-ES.md) (page) | `gl-ES` | research | Latin |
 | [Central Galician](gl-ES-x-central.md) (page) | `gl-ES-x-central` | research | Latin |
 | [Eonavian (Galician-Asturian, gallego-asturiano)](gl-ES-x-eonavia.md) (page) | `gl-ES-x-eonavia` | research | Latin |
