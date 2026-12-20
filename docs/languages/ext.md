@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Estremeñu (ISO 639-3 ext), written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño, §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 18 of the 72 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 27 of the 81 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/ext.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -115,14 +115,16 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨gu⟩ | [ɡ] | before a [ɡw] · before e [ɡ] · before i [ɡ] · before o [ɡw] · default [ɡ] |
 | ⟨gü⟩ | [ɡw] |  |
 | ⟨güe⟩ | [ɡwe] |  |
+| ⟨güei⟩ | [ɡwei̯] |  |
 | ⟨güi⟩ | [ɡwi] |  |
 | ⟨h⟩ | [h] |  |
 | ⟨i⟩ | [i] |  |
 | ⟨ia⟩ | [ja] |  |
 | ⟨iai⟩ | [jai̯] |  |
+| ⟨iau⟩ | [jau̯] |  |
 | ⟨ie⟩ | [je] |  |
 | ⟨iei⟩ | [jei̯] |  |
-| ⟨ii⟩ | [i̯i] |  |
+| ⟨ii⟩ | [i̯i] | before vowel [ij] · default [ii] · word final [i̯i] |
 | ⟨io⟩ | [jo] |  |
 | ⟨iu⟩ | [ju] |  |
 | ⟨iá⟩ | [ja] | default [ja] · word initial [ia] |
@@ -154,7 +156,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ueu⟩ | [weu̯] |  |
 | ⟨ui⟩ | [wi] |  |
 | ⟨uo⟩ | [wo] |  |
-| ⟨uu⟩ | [u̯u] |  |
+| ⟨uu⟩ | [u̯u] | before vowel [uw] · default [uu] · word final [u̯u] |
 | ⟨uá⟩ | [wa] | default [wa] · word initial [ua] |
 | ⟨ué⟩ | [we] | default [we] · word initial [ue] |
 | ⟨uó⟩ | [wo] | default [wo] · word initial [uo] |
@@ -164,13 +166,20 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨y⟩ | [ʝ] [i] | before vowel [ʝ] · default [i] |
 | ⟨z⟩ | [ð] |  |
 | ⟨á⟩ | [a] |  |
+| ⟨ái⟩ | [ai̯] |  |
+| ⟨áu⟩ | [au̯] |  |
 | ⟨ç⟩ | [θ] |  |
 | ⟨é⟩ | [e] |  |
+| ⟨éi⟩ | [ei̯] |  |
+| ⟨éu⟩ | [eu̯] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
 | ⟨ó⟩ | [o] |  |
+| ⟨ói⟩ | [oi̯] |  |
+| ⟨óu⟩ | [ou̯] |  |
 | ⟨ú⟩ | [u] |  |
 | ⟨ü⟩ | [w] |  |
+| ⟨üei⟩ | [wei̯] |  |
 | ⟨ý⟩ | [i] |  |
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩ ⟨-ión⟩ ⟨-ad⟩ ⟨-or⟩ ⟨-al⟩ ⟨-ay⟩ ⟨-ey⟩ ⟨-oy⟩ ⟨-uy⟩ ⟨-ai⟩ ⟨-ei⟩ ⟨-oi⟩ ⟨-au⟩ ⟨-eu⟩ ⟨-ou⟩ ⟨-ais⟩ ⟨-eis⟩ ⟨-ois⟩ ⟨-aus⟩ ⟨-eus⟩ ⟨-ous⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.

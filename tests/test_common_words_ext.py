@@ -85,7 +85,9 @@ CASES = [
     ("quairil", "kwai̯ˈɾil"),
     # p. 87 [pɾoβ̞iˈtu]: a stressed final u is [u]; a stressed final i is [i] by symmetry
     ("vi", "ˈbi"),
-    ("lu", "ˈlu"),
+    # §66 d p. 58: tirurí, escravitú are oxytones with a written accent
+    ("tirurí", "tiɾuˈɾi"),
+    ("escravitú", "ehkɾaβiˈtu"),
     # §56 p. 49, §68 p. 59: final ii and uu are single nuclei [i̯i], [u̯u]
     ("especii", "ehˈpeθi̯i"),
     ("motuu", "ˈmotu̯u"),
@@ -118,3 +120,26 @@ def test_s_between_vowels_across_a_word_boundary_is_voiced():
 def test_s_before_a_consonant_across_a_word_boundary_stays_s():
     # §34 p. 37: s at the end of a syllable is /s/; p. 89 keeps final [s] before a pause.
     assert G.transcribe("mas casa") == "ˈmas ˈkaza"
+
+
+ACCENTED_DIPHTHONGS = [
+    # §71 b p. 60: abrigüeis is in the same list as Paraguai (no accent, stress on ei)
+    ("abrigüeis", "aβɾiˈɣwei̯s"),
+    # p. 39 cáussula; p. 41 alvéitari; p. 89 salteáus: the accent is on the first vowel of a falling diphthong
+    ("cáussula", "ˈkau̯sula"),
+    ("alvéitari", "alˈβei̯taɾɪ"),
+    ("salteáus", "salteˈau̯s"),
+    # §51 p. 43: piiendu, piiera have a semiconsonant i; §56 p. 49 limits [i̯i] to the end of a word
+    ("piiendu", "piˈjendʊ"),
+    ("piiera", "piˈjeɾa"),
+]
+
+
+@pytest.mark.parametrize("word, ipa", ACCENTED_DIPHTHONGS)
+def test_diphthong_spelling(word, ipa):
+    assert G.transcribe_word(word) == ipa
+
+
+def test_object_clitic_lu_is_atonic():
+    # §77 p. 62: palrá-lu, the infinitive before an l-clitic; lu is the unstressed object pronoun
+    assert G.transcribe("palrá-lu") == "palˈra lʊ"

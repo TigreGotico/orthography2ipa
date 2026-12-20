@@ -11,7 +11,7 @@
       "code": "ast-x-leon",
       "role": "parent",
       "weight": 0.6,
-      "notes": "Asturleonese: Extremaduran is classed as an Astur-Leonese language by the sources in `wikipedia` and by ISO 639-3. The OSCEC norm does not state a descent, and no source in this spec sets the weight 0.6: it is the spec's own estimate (unsourced)."
+      "notes": "Asturleonese: Extremaduran is classed as an Astur-Leonese language by the sources in `wikipedia`; the ISO 639-3 entry gives no classification. The OSCEC norm does not state a descent, and no source in this spec sets the weight 0.6: it is the spec's own estimate (unsourced)."
     },
     {
       "code": "es-ES",
@@ -50,7 +50,7 @@
       "notes": "Lusitanian: the Celtic language of pre-Roman Extremadura, known mainly from place names."
     }
   ],
-  "notes": "Estremeñu (ISO 639-3 ext), written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño; §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14). An unstressed word-final ⟨u⟩ is [ʊ]: aptu [ˈaʰt̪ʰʊ] (p. 39), [ˈtɾuhʊ] (p. 89), caḅu [ˈkabʊ], tuḅu [ˈtubʊ] (p. 138). A stressed final ⟨u⟩ stays [u]: [pɾoβ̞iˈtu] (p. 87). An unstressed word-final ⟨i⟩ is [ɪ]. This value is inferred by symmetry from the /I/ of vidi /ˈbid̪I/ and azeiti /aˈðeit̪I/ (p. 14) and from the attested [ʊ]; the norm shows no transcription with [ɪ]. A stressed final ⟨i⟩ stays [i]. The final ⟨iu⟩ of estudiu (§8 d p. 16) takes [jʊ] by the same inference. ⟨b v⟩ are /b/ with the Spanish lenition after a vowel (§7 p. 15, §§12-13 pp. 19, 21; [β̞] on pp. 87, 89). ⟨d⟩ is /d/ with the Spanish lenition (§7 p. 15). ⟨f⟩ is [ɸ] (§7 p. 15, §14 p. 22). ⟨h⟩ is [h] (§15 p. 23). ⟨j x⟩ are [h] (§7 p. 15, §§16-17 p. 24). ⟨g⟩ before a, o, u and consonants is [ɡ], with lenition; ⟨g⟩ before e, i is [h]; ⟨gu⟩ before e, i is [ɡ]; ⟨gü⟩ is [ɡw] (§8 b p. 16, §9 p. 17). ⟨c⟩ before a, o, u, r, l is [k]. ⟨c⟩ before e, i and ⟨ç⟩ are [θ] (§8 a p. 16, §20 p. 28). ⟨qu⟩ before e, i is [k] (§19 a p. 27); before a, o, u it is [kw]: quandu, quairil (§19 d p. 27), quaira (§69 p. 59). ⟨z⟩ is [ð] (§7 p. 15, §21 p. 29). ⟨s⟩ at the start or end of a syllable is [s] (§8 d p. 16, §34 p. 37). ⟨s⟩ between vowels is [z], inside a word and across a word boundary: hermosu, mas acá, las ovejas (§8 d p. 16), las ojas (§34 p. 37). A sandhi rule models the boundary case. A pause blocks it: the transcription on p. 89 keeps the final [s] of [ˈsaβ̞anas]. ⟨ss⟩ is [s] (§9 p. 17, §26 p. 33). ⟨s⟩ before a consonant inside a word is [h]. This value is inferred: §35 p. 39 says that a learned coda consonant is aspirated, aptu [ˈaʰt̪ʰʊ], and §34 a p. 38 spells the coda with ⟨s⟩ before any consonant, but the norm gives no transcription of such an ⟨s⟩. ⟨r⟩ is [ɾ], and [r] at the start of a word and after l, n, s (§8 c p. 16, §33 p. 37); ⟨rr⟩ is [r] (§9 p. 17). ⟨ll⟩ is [ʎ], with no yeísmo (§9 p. 17, §24 p. 32). ⟨y⟩ before a vowel is [ʝ] (§7 p. 15, §23 p. 31). ⟨ch⟩ is [tʃ] (§9 p. 17, §27 p. 33). ⟨ñ⟩ is [ɲ] (§7 p. 15). The diphthongs are written ai ei oi au eu ou (outubri, §68 p. 59). The triphthongs uai uei ueu iai iei are one syllable nucleus (§69 p. 59: quaira, pueu, copiais). The final ⟨ii⟩ and ⟨uu⟩ are the diphthongs [i̯i] and [u̯u] (§56 p. 49, §68 p. 59: especii, asfissii, antiguu, motuu). Stress follows the Spanish rule (§§65-66 pp. 57-58, §71 pp. 59-60): a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the next-to-last syllable. A word with another final consonant is stressed on the last syllable. A written acute accent marks the stressed vowel. An unmarked word-final falling diphthong or triphthong (ai ei oi au eu ou, alone or before ⟨s⟩) is stressed: museu, pratau, hazei, tirai, pueu, Paraguai (§71 'No se acentúan' a, b, p. 60). The final ⟨ii⟩ and ⟨uu⟩ count as one syllable, so especii and motuu are stressed on the next-to-last syllable. The conjunction is written i (§55 p. 50) and is an atonic clitic: [i] in [... ˈuŋ að̪ ɾeˈð̪o͂ŋ i ˈð̪o ...] (p. 89). The Spanish rule that makes [r] after n, l and s (ES_TRILL_AFTER_CORONAL) stays. Not modelled: the aspiration of a learned coda consonant (b p f m c g t d before a consonant, §35 p. 39), the voicing of [s] before a voiced consonant, and ⟨s⟩ before a word that starts with a glide. The spec writes the spelling, so the spoken forms of the dialects, such as the aspiration of ⟨h⟩ and the loss of final ⟨d⟩, are outside it.",
+  "notes": "Estremeñu (ISO 639-3 ext), written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño; §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14). An unstressed word-final ⟨u⟩ is [ʊ]: aptu [ˈaʰt̪ʰʊ] (p. 39), [ˈtɾuhʊ] (p. 89), caḅu [ˈkabʊ], tuḅu [ˈtubʊ] (p. 138). A stressed final ⟨u⟩ stays [u]: [pɾoβ̞iˈtu] (p. 87). An unstressed word-final ⟨i⟩ is [ɪ]. This value is inferred by symmetry from the /I/ of vidi /ˈbid̪I/ and azeiti /aˈðeit̪I/ (p. 14) and from the attested [ʊ]; the norm shows no transcription with [ɪ]. A stressed final ⟨i⟩ stays [i]. The final ⟨iu⟩ of estudiu (§8 d p. 16) takes [jʊ] by the same inference. ⟨b v⟩ are /b/ with the Spanish lenition after a vowel (§7 p. 15, §§12-13 pp. 19, 21; [β̞] on pp. 87, 89). ⟨d⟩ is /d/ with the Spanish lenition (§7 p. 15). ⟨f⟩ is [ɸ] (§7 p. 15, §14 p. 22). ⟨h⟩ is [h] (§15 p. 23). ⟨j x⟩ are [h] (§7 p. 15, §§16-17 p. 24). ⟨g⟩ before a, o, u and consonants is [ɡ], with lenition; ⟨g⟩ before e, i is [h]; ⟨gu⟩ before e, i is [ɡ]; ⟨gü⟩ is [ɡw] (§8 b p. 16, §9 p. 17). ⟨c⟩ before a, o, u, r, l is [k]. ⟨c⟩ before e, i and ⟨ç⟩ are [θ] (§8 a p. 16, §20 p. 28). ⟨qu⟩ before e, i is [k] (§19 a p. 27); before a, o, u it is [kw]: quandu, quairil (§19 d p. 27), quaira (§69 p. 59). ⟨z⟩ is [ð] (§7 p. 15, §21 p. 29). ⟨s⟩ at the start or end of a syllable is [s] (§8 d p. 16, §34 p. 37). ⟨s⟩ between vowels is [z], inside a word and across a word boundary: hermosu, mas acá, las ovejas (§8 d p. 16), las ojas (§34 p. 37). A sandhi rule models the boundary case. The rule does not apply across a pause; this is inferred, because the source gives no example of a final s before a pause and a vowel (p. 89 shows [ˈsaβ̞anas] at the end of an utterance). ⟨ss⟩ is [s] (§9 p. 17, §26 p. 33). ⟨s⟩ before a consonant inside a word is [h]. This value is inferred: §35 p. 39 says that a learned coda consonant is aspirated, aptu [ˈaʰt̪ʰʊ], and §34 a p. 38 spells the coda with ⟨s⟩ before any consonant, but the norm gives no transcription of such an ⟨s⟩. ⟨r⟩ is [ɾ], and [r] at the start of a word and after l, n, s (§8 c p. 16, §33 p. 37); ⟨rr⟩ is [r] (§9 p. 17). ⟨ll⟩ is [ʎ], with no yeísmo (§9 p. 17, §24 p. 32). ⟨y⟩ before a vowel is [ʝ] (§7 p. 15, §23 p. 31). ⟨ch⟩ is [tʃ] (§9 p. 17, §27 p. 33). ⟨ñ⟩ is [ɲ] (§7 p. 15). The diphthongs are written ai ei oi au eu ou (outubri, §68 p. 59). The triphthongs uai uei ueu iai iei are one syllable nucleus (§69 p. 59: quaira, pueu, copiais). The final ⟨ii⟩ and ⟨uu⟩ are the diphthongs [i̯i] and [u̯u] (§56 p. 49, §68 p. 59: especii, asfissii, antiguu, motuu). Stress follows the Spanish rule (§§65-66 pp. 57-58, §71 pp. 59-60): a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the next-to-last syllable. A word with another final consonant is stressed on the last syllable. A written acute accent marks the stressed vowel. An unmarked word-final falling diphthong or triphthong (ai ei oi au eu ou, alone or before ⟨s⟩) is stressed: museu, pratau, hazei, tirai, pueu, Paraguai (§71 'No se acentúan' a, b, p. 60). The final ⟨ii⟩ and ⟨uu⟩ count as one syllable, so especii and motuu are stressed on the next-to-last syllable. The conjunction is written i (§55 p. 50) and is an atonic clitic: [i] in [... ˈuŋ að̪ ɾeˈð̪o͂ŋ i ˈð̪o ...] (p. 89). The Spanish rule that makes [r] after n, l and s (ES_TRILL_AFTER_CORONAL) stays. Not modelled: the aspiration of a learned coda consonant (b p f m c g t d before a consonant, §35 p. 39), the voicing of [s] before a voiced consonant, and ⟨s⟩ before a word that starts with a glide. The spec writes the spelling, so the spoken forms of the dialects, such as the aspiration of ⟨h⟩ and the loss of final ⟨d⟩, are outside it.",
   "sources": [
     {
       "id": "carmona_garcia2017_oscec",
@@ -136,6 +136,33 @@
     ],
     "uu": [
       "u̯u"
+    ],
+    "ái": [
+      "ai̯"
+    ],
+    "áu": [
+      "au̯"
+    ],
+    "éi": [
+      "ei̯"
+    ],
+    "éu": [
+      "eu̯"
+    ],
+    "ói": [
+      "oi̯"
+    ],
+    "óu": [
+      "ou̯"
+    ],
+    "üei": [
+      "wei̯"
+    ],
+    "güei": [
+      "ɡwei̯"
+    ],
+    "iau": [
+      "jau̯"
     ]
   },
   "positional_graphemes": {
@@ -170,6 +197,28 @@
       ],
       "default": [
         "k"
+      ]
+    },
+    "ii": {
+      "default": [
+        "ii"
+      ],
+      "before_vowel": [
+        "ij"
+      ],
+      "word_final": [
+        "i̯i"
+      ]
+    },
+    "uu": {
+      "default": [
+        "uu"
+      ],
+      "before_vowel": [
+        "uw"
+      ],
+      "word_final": [
+        "u̯u"
       ]
     }
   },
@@ -298,7 +347,12 @@
       "su",
       "mis",
       "tus",
-      "sus"
+      "sus",
+      "lu",
+      "lus",
+      "llu",
+      "mus",
+      "vus"
     ],
     "default_position": -2,
     "final_stress_endings": [
@@ -502,7 +556,7 @@
       "source_id": "carmona_garcia2017_oscec",
       "locator": "§8 d, p. 16; §34, p. 37",
       "citation_status": "cited",
-      "notes": "⟨s⟩ between vowels is /z/, also across a word boundary: mas acá «más acá», las ovejas (§8 d, p. 16), las ojas (§34, p. 37). A pause blocks the rule: the transcription on p. 89 keeps [s] before a pause."
+      "notes": "⟨s⟩ between vowels is /z/, also across a word boundary: mas acá «más acá», las ovejas (§8 d, p. 16), las ojas (§34, p. 37). The rule does not apply across a pause; this is inferred, because the source gives no example of a final s before a pause and a vowel."
     }
   ]
 }
