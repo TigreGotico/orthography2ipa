@@ -79,3 +79,13 @@ CASES = [
 @pytest.mark.parametrize("word, ipa", CASES)
 def test_oscec_word(word, ipa):
     assert G.transcribe_word(word) == ipa
+
+
+def test_conjunction_i_is_an_atonic_clitic():
+    # §55 (printed number 58), p. 50: the copulative conjunction is always written i.
+    assert G.transcribe("el perru i la gata") == "el ˈperʊ i la ˈɣata"
+
+
+def test_r_after_aspirated_s_is_a_trill():
+    # §33 a, p. 37: r after s is /r/ (israelín, desrabillau); §35 pp. 38-39: coda s aspirates.
+    assert G.transcribe_word("desrabillau") == "dehraβiˈʎau̯"

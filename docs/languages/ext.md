@@ -63,7 +63,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1655 | no |
+| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1625 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -166,12 +166,14 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ý⟩ | [i] |  |
 
 Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩ ⟨-ión⟩ ⟨-ad⟩ ⟨-or⟩ ⟨-al⟩ ⟨-ay⟩ ⟨-ey⟩ ⟨-oy⟩ ⟨-uy⟩ ⟨-ai⟩ ⟨-ei⟩ ⟨-oi⟩ ⟨-au⟩ ⟨-eu⟩ ⟨-ou⟩ ⟨-ais⟩ ⟨-eis⟩ ⟨-ois⟩ ⟨-aus⟩ ⟨-eus⟩ ⟨-ous⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
+
+Whole-word exceptions (1): ⟨i⟩ [i].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 6 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 7 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -181,6 +183,7 @@ The spec applies 6 allophone rules after the letters are read. The change column
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | Navarro Tomás 1918 |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | Navarro Tomás 1918 |
+| `EXT_TRILL_AFTER_ASPIRATED_S` | /ɾ/ → [r], after [h], after ⟨s⟩ | - | - |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 

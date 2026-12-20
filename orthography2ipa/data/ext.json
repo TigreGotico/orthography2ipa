@@ -256,6 +256,7 @@
       "tras",
       "para",
       "y",
+      "i",
       "e",
       "o",
       "u",
@@ -386,7 +387,7 @@
       "üéi"
     ],
     "stress_mark": "ˈ",
-    "notes": "OSCEC §§65-66, 71, pp. 57-59: the Spanish rule, with a stressed unmarked final falling diphthong (museu, pratau, hazei, tirai)."
+    "notes": "OSCEC §§65-66, 71, pp. 57-59: the Spanish rule, with a stressed unmarked final falling diphthong (museu, pratau, hazei, tirai). The conjunction is always written i (OSCEC §55, printed number 58, p. 50) and is an atonic clitic like Spanish y."
   },
   "allophone_rules": [
     {
@@ -394,6 +395,26 @@
       "phonemes": [],
       "surface": "",
       "notes": "DISABLED: a coda ⟨s⟩ before a consonant is [h] (Carmona García 2017, §35 pp. 38-39), so the Castilian voicing of /s/ before a voiced consonant has no [s] to act on."
+    },
+    {
+      "id": "EXT_TRILL_AFTER_ASPIRATED_S",
+      "phonemes": [
+        "ɾ"
+      ],
+      "surface": "r",
+      "preceded_by_phoneme": [
+        "h"
+      ],
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "source_id": "carmona_garcia2017_oscec",
+      "locator": "§33 a, p. 37",
+      "citation_status": "cited",
+      "notes": "r after s is the trill /r/ (israelín, desrabillau, OSCEC §33 a, p. 37). The s before it aspirates to [h], so the inherited ES_TRILL_AFTER_CORONAL, which looks for /s/, does not fire."
     }
-  ]
+  ],
+  "word_exceptions": {
+    "i": "i"
+  }
 }

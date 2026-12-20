@@ -339,7 +339,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | eu-x-zuberera | spain_romance_tts | 20 | 0.0226‡ | - | - | - | - | - | - | [0.0100, 0.0376] | 0.6000 | research | llm-corrected |
 | evn | northeuralex | 1132 | 0.0970 | - | - | 0.0970 | 0.0970 | 0.5088 | 0.5088 | [0.0903, 0.1046] | 0.5088 | research | lexicon-derived |
 | evn | wikipron | 145 | 0.2447 | - | - | 0.2447 | 0.2447 | 0.1241 | 0.1241 | [0.2199, 0.2686] | 0.1241 | research | crowd-scraped |
-| ext | spain_romance_tts | 20 | 0.1655‡ | - | - | - | - | - | - | [0.1279, 0.2012] | 0.0500 | research | llm-corrected |
+| ext | spain_romance_tts | 20 | 0.1625‡ | - | - | - | - | - | - | [0.1247, 0.1989] | 0.0500 | research | llm-corrected |
 | ext-PT-x-barranco | barranquenho_dict | 1508 | 0.0566‡ | 0.9137 | - | 0.0272 | 0.0204 | 0.8329 | 0.8740 | [0.0517, 0.0616] | 0.6996 | research | llm-corrected |
 | ext-PT-x-barranco | portuguese_tts | 20 | 0.0405‡ | - | - | - | - | - | - | [0.0225, 0.0596] | 0.4000 | research | llm-corrected |
 | ext-PT-x-barranco | primary_sources | 10† | 0.2912‡ | - | - | 0.2352 | 0.2352 | 0.4000 | 0.4000 | n too small | 0.3000 | research | expert-human |
