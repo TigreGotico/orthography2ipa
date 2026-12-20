@@ -113,7 +113,6 @@
         ""
       ],
       "word_final": [
-        "h",
         ""
       ]
     },
@@ -135,10 +134,34 @@
         "s",
         "θ"
       ]
+    },
+    "r": {
+      "word_initial": [
+        "r"
+      ],
+      "intervocalic": [
+        "ɾ"
+      ],
+      "before_consonant": [
+        "ɾ"
+      ],
+      "word_final": [
+        ""
+      ]
+    },
+    "l": {
+      "word_final": [
+        ""
+      ]
+    },
+    "z": {
+      "word_final": [
+        ""
+      ]
     }
   },
   "inherits": "es-ES",
-  "notes": "Western Andalusian (Sevilla, Cádiz, Huelva, Córdoba, Málaga). Most phonologically innovative Castilian variety. Hallmarks: coda /s/ → [h] or ∅ (aspiration/deletion), /x/ → [h], universal yeísmo, seseo or ceceo (varies by locality), CH deaffrication [tʃ] → [ʃ] in Cádiz/Sevilla area, coda liquid neutralisation (/l/ ↔ /ɾ/), extreme lenition with consonant deletion, final -n velarisation. Basis for much of Latin American Spanish phonology. WORD-FINAL /n/ IS VELAR [ŋ] before a pause, a vowel, a glide or a velar, and takes the place of a following consonant by the es-ES rules ES_EXT_FINAL_N_LABIAL and ES_EXT_FINAL_N_CORONAL (un peso [um ˈpeso], en la [en la]). Lipski (2011, p. 7): «Velarization of phrase-final /n/ is the rule in Galicia and parts of Asturias, Extremadura, Andalusia, the Canary Islands, all Caribbean and Central American dialects, along the Pacific coast of Colombia, Peru, and Ecuador, and sporadically in the Andean highlands. Word-final prevocalic nasals are typically also velarized in these dialects»; the quote names Andalusia.",
+  "notes": "Western Andalusian (Sevilla, Cádiz, Huelva, Córdoba, Málaga). Most phonologically innovative Castilian variety. Hallmarks: coda /s/ → [h] or ∅ (aspiration/deletion), /x/ → [h], universal yeísmo, seseo or ceceo (varies by locality), CH deaffrication [tʃ] → [ʃ] in Cádiz/Sevilla area, coda liquid neutralisation (/l/ ↔ /ɾ/), extreme lenition with consonant deletion, final -n velarisation. Basis for much of Latin American Spanish phonology. WORD-FINAL /n/ IS VELAR [ŋ] before a pause, a vowel, a glide or a velar, and takes the place of a following consonant by the es-ES rules ES_EXT_FINAL_N_LABIAL and ES_EXT_FINAL_N_CORONAL (un peso [um ˈpeso], en la [en la]). Lipski (2011, p. 7): «Velarization of phrase-final /n/ is the rule in Galicia and parts of Asturias, Extremadura, Andalusia, the Canary Islands, all Caribbean and Central American dialects, along the Pacific coast of Colombia, Peru, and Ecuador, and sporadically in the Andean highlands. Word-final prevocalic nasals are typically also velarized in these dialects»; the quote names Andalusia. THE LOST FINAL CONSONANTS: a word-final -r, -l, -d and -s is lost before a pause (ALEA VI maps 1699 and 1700, PDF p. 181, for -l and -r; map 1690, PDF p. 173, for -d; map 1718, PDF p. 190, for -s): comer [koˈme], sol [ˈso], pared [paˈɾe], las casas [lah ˈkasa]. Before a vowel of the next word the -s is [s] (map 1707, PDF p. 185). Before a consonant it is [h] (Lipski 2018, p. 501). The restoration of -r and -l in connected speech is not modelled, because no source read states it. A word that starts with a glide takes no restored -s. THE VOWEL BEFORE A LOST -s: the west has no vowel opening before -s (Herrero de Haro 2019, p. 412; ALEA VI map 1696 has no symbol at any Huelva point), so the spec writes none. The abstract of Herrero de Haro (2024, Variación 1, preliminary ALIAA study; only the abstract was read) reports opening as far as Huelva and Cádiz. SIBILANTS: the default is seseo. The province of Huelva has distinción in the Sierra, and seseo and ceceo by village (ALEA VI map 1705, PDF p. 184; Regan 2020, p. 163). The lects es-ES-x-encinas and es-ES-x-sansilv state one village each.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -192,6 +215,66 @@
       "url": null,
       "pages": "p. 140; pp. 146-147",
       "notes": "READ (papers/iberian/lipski_reduction_word-final_s_n.pdf, scan page images). p. 140: rule (4) n → ŋ / __ # [−cons]. pp. 146-147: word-final preconsonantal /n/ takes the normal homorganic assimilation."
+    },
+    {
+      "id": "alea_vi_1973",
+      "author": "Llorente, Antonio and Manuel Alvar (con la colaboración de José Mondéjar)",
+      "year": 1973,
+      "title": "Atlas lingüístico y etnográfico de Andalucía, tomo VI: Fonética y Fonología. Morfología. Sintaxis",
+      "publisher": "Universidad de Granada / CSIC",
+      "url": "https://www.adurcal.com/enlaces/mancomunidad/linguistico/tomo-vi.pdf",
+      "pages": "maps 1690, 1696, 1699, 1700, 1705, 1707, 1708, 1715, 1716, 1717, 1718, 1719, 1720",
+      "notes": "READ from the facsimile page images (the text layer is unusable). Point H 100 is Encinasola and H 501 is San Silvestre de Guzmán (tomo I, map 1). Citations read «ALEA VI, map N (PDF p. P)»."
+    },
+    {
+      "id": "lipski2018_dialects",
+      "author": "Lipski, John M.",
+      "year": 2018,
+      "title": "Dialects of Spanish and Portuguese",
+      "publisher": "In C. Boberg, J. Nerbonne & D. Watt (eds.), The Handbook of Dialectology, ch. 30, Wiley-Blackwell",
+      "url": null,
+      "pages": "p. 501",
+      "notes": "READ (saved chapter). p. 501: «In the southern regions, syllable‐ and word‐final /s/ is aspirated to [h] or elided.» and «In southern Spain and the Canary Islands, word‐final /l/ and /ɾ/ are routinely elided, whereas in preconsonantal contexts the two liquids are frequently ­neutralized, most often in favor of [ɾ].»"
+    },
+    {
+      "id": "herrero_de_haro2019",
+      "author": "Herrero de Haro, Alfredo",
+      "year": 2019,
+      "title": "Catorce vocales del andaluz oriental: producción y percepción de /i/, /e/, /a/, /o/ y /u/ en posición final y ante /-s/, /-r/ y /-θ/ subyacentes en Almería",
+      "publisher": "Nueva Revista de Filología Hispánica 67(2): 411-446",
+      "url": "https://doi.org/10.24201/nrfh.v67i2.3525",
+      "pages": "p. 412",
+      "notes": "READ. p. 412: «el andaluz oriental, con abertura vocálica ante /-s/ subyacente, y el andaluz occidental, sin abertura vocálica ante /-s/ subyacente (Villena Ponsoda 2000)». CC BY-NC 4.0."
+    },
+    {
+      "id": "herrero_de_haro2024",
+      "author": "Herrero de Haro, Alfredo",
+      "year": 2024,
+      "title": "La extensión de la abertura vocálica de las vocales medias en Andalucía: análisis preliminar del Atlas Lingüístico Interactivo de los Acentos de Andalucía (ALIAA)",
+      "publisher": "VARIACIÓN. Revista de variación y cambio lingüístico 1(1)",
+      "url": "https://doi.org/10.30827/3020.9854rvcl.1.1.2024.31106",
+      "pages": "abstract",
+      "notes": "ONLY THE ABSTRACT READ (Crossref record). It reports: «la abertura vocálica parece haberse extendido hacia el occidente, hasta el punto de encontrarla en Huelva y Cádiz, las únicas dos provincias en las que el ALEA no había encontrado este fenómeno». Preliminary study."
+    },
+    {
+      "id": "regan2020",
+      "author": "Regan, Brendan",
+      "year": 2020,
+      "title": "The split of a fricative merger due to dialect contact and societal changes: A sociophonetic study on Andalusian Spanish read-speech",
+      "publisher": "Language Variation and Change 32(2): 159-190",
+      "url": "https://doi.org/10.1017/S0954394520000113",
+      "pages": "p. 163",
+      "notes": "READ. p. 163: «la sierra de Aracena (the north of the province where distinción is the norm)». CC BY 4.0."
+    },
+    {
+      "id": "navarro1918",
+      "author": "Navarro Tomás, T.",
+      "year": 1918,
+      "title": "Manual de pronunciación española",
+      "publisher": "Centro de Estudios Históricos, Madrid",
+      "url": "https://archive.org/details/manualdepronunci00navauoft",
+      "pages": "§ 47 p. 39; § 50 p. 41; § 82 pp. 63-64; § 87 p. 66; § 101-102 pp. 75-77; § 111 p. 86; § 122 pp. 100-102; § 128-129 pp. 108-109; § 133 pp. 111-112; § 149 p. 134; § 156 p. 140",
+      "notes": "First edition, read in the archive.org scan. § 47: written y in the diphthongs ay, ey, oy is the semivowel [i̯]. § 122: y in syllable onset is the palatal fricative (cayado, ayer, bueyes, hoyo, ayuda). §§ 82, 101-102, 128-129: b, d, g are stops only after a pause and after a nasal (d also after l), and fricatives everywhere else, across words too. § 156: an unaccented word of two or more syllables that ends in a consonant other than n or s is oxytone (vivac, querub). § 87: a word-final n before a word-initial p or b is [m] (un buen baile, en pie, sin par). § 133: a syllable-final n before a velar is the velar nasal [ŋ], inside a word (cinco, banco, monja) and across words (en casa, sin gana). §§ 111, 149 give the same [ŋ] in cinco, nunca and lonja."
     }
   ],
   "wikipedia": [
@@ -215,6 +298,63 @@
       "phonemes": [],
       "surface": "",
       "notes": "DISABLED: ES_S_VOICING voices a coda /s/ before a voiced consonant. This spec aspirates or deletes its coda /s/, and the voicing rule of es-ES would take the segment first, so it is switched off here and the coda keeps the reading of this spec."
+    },
+    {
+      "id": "ESW_X_ASPIRATION",
+      "phonemes": [
+        "x"
+      ],
+      "surface": "h",
+      "notes": "The Castilian velar fricative /x/ (⟨j⟩, ⟨g⟩ before e or i) is the voiceless aspirate [h]: jamón [haˈmoŋ], gente [ˈhente]. ALEA VI map 1716 (PDF p. 189) marks an aspirated pharyngeal voiceless sound [h] at almost every Huelva point, among them H 501.",
+      "source_id": "alea_vi_1973",
+      "locator": "map 1716, PDF p. 189",
+      "citation_status": "cited"
+    },
+    {
+      "id": "ES_NASAL_VELAR",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ŋ",
+      "followed_by_phoneme": [
+        "k",
+        "ɡ",
+        "ɣ",
+        "w"
+      ],
+      "syllable_position": "coda",
+      "notes": "Overrides the es-ES rule without /x/. Here /x/ is the aspirate [h] (ESW_X_ASPIRATION), not a velar consonant. Navarro Tomás (1918, § 133, pp. 111-112) gives [ŋ] before a velar consonant, and no source in this spec gives [ŋ] before [h]. So a coda nasal is [ŋ] only before k ɡ ɣ w.",
+      "source_id": "navarro1918",
+      "locator": "§ 133, pp. 111-112",
+      "citation_status": "cited"
+    }
+  ],
+  "sandhi_rules": [
+    {
+      "id": "ESW_FINAL_S_BEFORE_VOWEL",
+      "name": "final-s-before-vowel",
+      "left_context": "(.)$",
+      "right_context": "^[ˈˌ]?[aeiouɛɔæ]",
+      "transform": "\\1s",
+      "left_spelling": "[sz]$",
+      "obligatory": true,
+      "notes": "A word-final -s is lost before a pause and comes back as a voiceless [s] before a word that starts with a vowel: las casas [la ˈkasa] before a pause, los ojos [los ˈoho]. ALEA VI map 1718 (PDF p. 190) shows no conservation of final absolute -s at any point in the Huelva lowland, and map 1707 (PDF p. 185) shows the reappearance of -s as a voiceless s at most Huelva points. A word that starts with a glide is not covered.",
+      "source_id": "alea_vi_1973",
+      "locator": "maps 1707, 1718, PDF pp. 185, 190",
+      "citation_status": "cited"
+    },
+    {
+      "id": "ESW_FINAL_S_BEFORE_CONSONANT",
+      "name": "final-s-before-consonant",
+      "left_context": "(.)$",
+      "right_context": "^[ˈˌ]?[^aeiouɛɔæjw]",
+      "transform": "\\1h",
+      "left_spelling": "[sz]$",
+      "obligatory": true,
+      "notes": "A word-final -s is the aspirate [h] before a word that starts with a consonant: los niños [loh ˈniɲo], las casas bonitas [lah ˈkasah βoˈnita]. Lipski (2018, p. 501): «In the southern regions, syllable‐ and word‐final /s/ is aspirated to [h] or elided.» The source does not say which context takes which variant.",
+      "source_id": "lipski2018_dialects",
+      "locator": "ch. 30, p. 501",
+      "citation_status": "partial"
     }
   ]
 }

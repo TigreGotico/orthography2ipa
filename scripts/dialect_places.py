@@ -599,6 +599,12 @@ PLACES: dict[str, dict] = {
     "es-ES-x-andalusi-w": dict(
         qid="Q8717", label="Seville", country="Spain",
         note="Seville — the centre of the western Andalusian area."),
+    "es-ES-x-encinas": dict(
+        qid="Q1445340", label="Encinasola", country="Spain",
+        note="Encinasola, the village of ALEA point H 100."),
+    "es-ES-x-sansilv": dict(
+        qid="Q1630178", label="San Silvestre de Guzmán", country="Spain",
+        note="San Silvestre de Guzmán, the village of ALEA point H 501."),
     "es-ES-x-andalusi-e": dict(
         qid="Q8810", label="Granada", country="Spain",
         note="Granada — a representative city of the eastern Andalusian area "

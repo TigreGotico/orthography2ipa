@@ -42,7 +42,7 @@ INHERIT = [
     "es-CL-x-chilote", "es-CO", "es-CO-x-costa", "es-CO-x-paisa",
     "es-CO-x-santande", "es-CO-x-valluno", "es-CR", "es-CU", "es-DO", "es-EC",
     "es-EC-x-andino", "es-EC-x-costa", "es-ES-x-andalusi-e",
-    "es-ES-x-andalusi-w", "es-ES-x-cantabri", "es-ES-x-murcia", "es-GQ",
+    "es-ES-x-cantabri", "es-ES-x-murcia", "es-GQ",
     "es-GT", "es-MX", "es-MX-x-costa", "es-MX-x-norte", "es-MX-x-yucatan",
     "es-NI", "es-PA", "es-PE", "es-PE-x-amazonia", "es-PE-x-andino",
     "es-PE-x-lima", "es-PR", "es-PY", "es-UY", "es-VE", "es-VE-x-andino",
@@ -50,8 +50,8 @@ INHERIT = [
 ]
 # The specs whose /x/ is [h] by an allophone rule; they keep the rule for k ɡ ɣ w.
 H_BY_RULE = [
-    "es-CO-x-llanero", "es-CO-x-pacifico", "es-ES-x-canarias",
-    "es-ES-x-extremad", "es-HN", "es-SV", "es-VE-x-llanero",
+    "es-CO-x-llanero", "es-CO-x-pacifico", "es-ES-x-andalusi-w",
+    "es-ES-x-canarias", "es-ES-x-extremad", "es-HN", "es-SV", "es-VE-x-llanero",
 ]
 CREOLES = ["cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"]
 # The specs whose grapheme table spells ⟨j⟩ and ⟨g⟩ before a front vowel [h].

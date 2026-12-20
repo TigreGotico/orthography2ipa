@@ -14,7 +14,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-![Specs per script, 7,405 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77.](../img/atlas_script.png)
+![Specs per script, 7,407 in all. The largest: Zyyy 6,144, Latin 954, Arabic 77.](../img/atlas_script.png)
 
 `docs/img/plot_atlas_script.py` draws this figure from the table under it.
 
@@ -52,7 +52,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Kayah Li](#kayah-li) | 1 |
 | [Khmer](#khmer) | 1 |
 | [Lao](#lao) | 1 |
-| [Latin](#latin) | 952 |
+| [Latin](#latin) | 954 |
 | [Latn](#latn) | 1 |
 | [Limbu](#limbu) | 1 |
 | [Linear B](#linear-b) | 1 |
@@ -679,9 +679,11 @@ Stubs (1): Western Kayah `kyu`.
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Cantabrian Spanish (Montañés)](es-ES-x-cantabri.md) (page) | `es-ES-x-cantabri` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of Encinasola (Huelva)](es-ES-x-encinas.md) (page) | `es-ES-x-encinas` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Extremaduran Spanish (Extremeño)](es-ES-x-extremad.md) (page) | `es-ES-x-extremad` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Castilian](https://tigregotico.github.io/orthography2ipa/#es-ES-x-medieval) | `es-ES-x-medieval` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Murcian Spanish (Panocho)](es-ES-x-murcia.md) (page) | `es-ES-x-murcia` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of San Silvestre de Guzmán (Huelva)](es-ES-x-sansilv.md) (page) | `es-ES-x-sansilv` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Equatoguinean Spanish](https://tigregotico.github.io/orthography2ipa/#es-GQ) | `es-GQ` | skeleton | Indo-European > Italic > Romance > Ibero-Romance |
 | [Guatemalan Spanish](https://tigregotico.github.io/orthography2ipa/#es-GT) | `es-GT` | skeleton | Indo-European > Italic > Romance > Ibero-Romance |
 | [Mexican Spanish (Highland)](es-MX.md) (page) | `es-MX` | research | Indo-European > Italic > Romance > Ibero-Romance |

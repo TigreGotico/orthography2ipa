@@ -143,11 +143,11 @@ class TestSpanishWesternAndalusian:
         _assert_first(coda, "h", label="s/BEFORE_CONSONANT")
         assert "" in coda, "s/CODA should include ∅ deletion"
 
-    def test_s_word_final_aspiration(self):
-        """Word-final /s/ → [h, ∅]."""
+    def test_s_word_final_loss(self):
+        """Word-final /s/ is lost before a pause (ALEA VI map 1718); the sandhi rules restore it."""
         wf = _positional(self.spec, "s", GraphemePosition.WORD_FINAL)
         assert wf is not None, "s/WORD_FINAL positional missing"
-        _assert_first(wf, "h", label="s/WORD_FINAL")
+        _assert_first(wf, "", label="s/WORD_FINAL")
 
     def test_x_lenition_to_h(self):
         """x → [h] (velar fricative weakens to glottal)."""

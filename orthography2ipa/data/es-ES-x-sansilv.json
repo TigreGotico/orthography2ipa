@@ -1,0 +1,121 @@
+{
+  "code": "es-ES-x-sansilv",
+  "name": "Spanish of San Silvestre de Guzmán (Huelva)",
+  "script": "Latin",
+  "script_type": "alphabet",
+  "quality": "research",
+  "graphemes_base": "es-ES-x-andalusi-w",
+  "graphemes": {
+    "c": [
+      "k",
+      "θ",
+      "s"
+    ],
+    "s": [
+      "θ",
+      "h"
+    ],
+    "z": [
+      "θ",
+      "s"
+    ]
+  },
+  "allophones_base": "es-ES-x-andalusi-w",
+  "allophones": {
+    "ɾ": [
+      "ɾ",
+      "ɹ"
+    ],
+    "l": [
+      "l",
+      "ɹ"
+    ]
+  },
+  "positional_graphemes_base": "es-ES-x-andalusi-w",
+  "positional_graphemes": {
+    "s": {
+      "word_initial": [
+        "θ"
+      ],
+      "intervocalic": [
+        "θ"
+      ],
+      "before_consonant": [
+        "h",
+        ""
+      ],
+      "word_final": [
+        ""
+      ]
+    },
+    "c": {
+      "before_e": [
+        "θ",
+        "s"
+      ],
+      "before_i": [
+        "θ",
+        "s"
+      ]
+    }
+  },
+  "inherits": "es-ES-x-andalusi-w",
+  "ancestors": [
+    {
+      "code": "es-ES-x-andalusi-w",
+      "role": "parent",
+      "weight": 0.9,
+      "notes": "Western Andalusian base"
+    }
+  ],
+  "notes": "Spanish of San Silvestre de Guzmán (Huelva), a village of the Andévalo near the Guadiana (ALEA point H 501). It differs from the western Andalusian base in these points, each read on the ALEA VI maps: (1) ceceo: ⟨s⟩, ⟨z⟩ and ⟨c⟩ before e or i are all [θ] (map 1705, PDF p. 184): casa [ˈkaθa], sol [ˈθo]; (2) /x/ is the voiceless aspirate [h] (map 1716, PDF p. 189); (3) final -l, -r and -d are lost (maps 1699, 1700, 1690); (4) an implosive /l/ or /ɾ/ before a consonant is neutralised in the voiced alveolar fricative [ɹ] (map 1720, PDF p. 191): árbol [ˈaɹβo], verdad [beɹˈða]; (5) the -s that comes back before a vowel is [θ] (map 1707, PDF p. 185: reappearance of the interdental in the ceceo zones): los ojos [loθ ˈoho]. A final -s before a pause is lost (map 1718). The type of the sibilant (map 1708) has no sign that can be read for this point, so the spec states no sibilant type. Sources are the ALEA maps only.",
+  "sources": [
+    {
+      "id": "alea_vi_1973",
+      "author": "Llorente, Antonio and Manuel Alvar (con la colaboración de José Mondéjar)",
+      "year": 1973,
+      "title": "Atlas lingüístico y etnográfico de Andalucía, tomo VI: Fonética y Fonología. Morfología. Sintaxis",
+      "publisher": "Universidad de Granada / CSIC",
+      "url": "https://www.adurcal.com/enlaces/mancomunidad/linguistico/tomo-vi.pdf",
+      "pages": "maps 1690, 1696, 1699, 1700, 1705, 1707, 1708, 1715, 1716, 1717, 1718, 1719, 1720",
+      "notes": "READ from the facsimile page images (the text layer is unusable). Point H 100 is Encinasola and H 501 is San Silvestre de Guzmán (tomo I, map 1). Citations read «ALEA VI, map N (PDF p. P)»."
+    }
+  ],
+  "iso639_3": "spa",
+  "location": {
+    "latitude": 37.3894253,
+    "longitude": -7.3478655,
+    "source": "wikidata",
+    "notes": "San Silvestre de Guzmán, the village of ALEA point H 501. [Wikidata Q1630178 P625]"
+  },
+  "allophone_rules": [
+    {
+      "id": "SANSILV_CODA_LIQUID_FRICATIVE",
+      "phonemes": [
+        "l",
+        "ɾ"
+      ],
+      "surface": "ɹ",
+      "followed_by": "consonant",
+      "notes": "An implosive /l/ or /ɾ/ before a consonant is neutralised in the voiced alveolar fricative [ɹ]: árbol [ˈaɹβo], alto [ˈaɹto]. ALEA VI map 1720 (PDF p. 191) marks neutralisation in [ɹ] at H 501. A final -l or -r is lost before this rule applies.",
+      "source_id": "alea_vi_1973",
+      "locator": "map 1720, PDF p. 191",
+      "citation_status": "cited"
+    }
+  ],
+  "sandhi_rules": [
+    {
+      "id": "ESW_FINAL_S_BEFORE_VOWEL",
+      "name": "final-s-before-vowel",
+      "left_context": "(.)$",
+      "right_context": "^[ˈˌ]?[aeiouɛɔæ]",
+      "transform": "\\1θ",
+      "left_spelling": "[sz]$",
+      "obligatory": true,
+      "notes": "At San Silvestre de Guzmán the -s that comes back before a vowel is the interdental [θ]: los ojos [loθ ˈoho]. ALEA VI map 1707 (PDF p. 185) marks the reappearance of the interdental in the ceceo zones at H 501. A final -s before a pause is lost.",
+      "source_id": "alea_vi_1973",
+      "locator": "map 1707, PDF p. 185",
+      "citation_status": "cited"
+    }
+  ]
+}

@@ -505,6 +505,8 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Southern Russian](ru-x-southern.md) | `ru-x-southern` | research | Indo-European > Balto-Slavic > Slavic > East Slavic |
 | [Southern Sotho (Sesotho)](st.md) | `st` | research | Atlantic-Congo > Bantu |
 | [Southern Yukaghir](yux.md) | `yux` | research | Yukaghir |
+| [Spanish of Encinasola (Huelva)](es-ES-x-encinas.md) | `es-ES-x-encinas` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of San Silvestre de Guzmán (Huelva)](es-ES-x-sansilv.md) | `es-ES-x-sansilv` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Sranan Tongo](srn.md) | `srn` | research | English Creole |
 | [Standard Moroccan Tamazight](zgh.md) | `zgh` | research | Afro-Asiatic > Berber |
 | [Sudanese Arabic](apd-SD.md) | `apd-SD` | research | Afro-Asiatic > Semitic > Central Semitic |
@@ -1680,6 +1682,8 @@ Stubs (117): Rabha `rah`, Rade `rad`, Raetic `xrr`, Rahambuu `raz`, Rajah Kabuns
 | [Southern Sotho (Sesotho)](st.md) (page) | `st` | research | Atlantic-Congo > Bantu |
 | [Southern Toussian](https://tigregotico.github.io/orthography2ipa/#wib) | `wib` | skeleton | Atlantic-Congo |
 | [Southern Yukaghir](yux.md) (page) | `yux` | research | Yukaghir |
+| [Spanish of Encinasola (Huelva)](es-ES-x-encinas.md) (page) | `es-ES-x-encinas` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of San Silvestre de Guzmán (Huelva)](es-ES-x-sansilv.md) (page) | `es-ES-x-sansilv` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Sranan Tongo](srn.md) (page) | `srn` | research | English Creole |
 | [Sri Lanka Portuguese Creole](https://tigregotico.github.io/orthography2ipa/#idb) | `idb` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Standard Moroccan Tamazight](zgh.md) (page) | `zgh` | research | Afro-Asiatic > Berber |

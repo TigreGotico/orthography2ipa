@@ -2782,9 +2782,11 @@ Stubs (1): Korean Sign Language `kvk`.
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Cantabrian Spanish (Montañés)](es-ES-x-cantabri.md) (page) | `es-ES-x-cantabri` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of Encinasola (Huelva)](es-ES-x-encinas.md) (page) | `es-ES-x-encinas` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Extremaduran Spanish (Extremeño)](es-ES-x-extremad.md) (page) | `es-ES-x-extremad` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Castilian](https://tigregotico.github.io/orthography2ipa/#es-ES-x-medieval) | `es-ES-x-medieval` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Murcian Spanish (Panocho)](es-ES-x-murcia.md) (page) | `es-ES-x-murcia` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [Spanish of San Silvestre de Guzmán (Huelva)](es-ES-x-sansilv.md) (page) | `es-ES-x-sansilv` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Basque (Euskara)](eu.md) (page) | `eu` | research | Vasconic |
 | [Extremaduran](ext.md) (page) | `ext` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |

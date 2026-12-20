@@ -14,7 +14,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-![Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747.](../img/atlas_family.png)
+![Specs per top-level family, 7,407 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 749.](../img/atlas_family.png)
 
 `docs/img/plot_atlas_family.py` draws this figure from the table under it.
 
@@ -100,7 +100,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Huavean](#huavean) | 4 |
 | [Huitotoan](#huitotoan) | 5 |
 | [Ijoid](#ijoid) | 10 |
-| [Indo-European](#indo-european) | 747 |
+| [Indo-European](#indo-european) | 749 |
 | [Iroquoian](#iroquoian) | 9 |
 | [Isolate](#isolate) | 113 |
 | [Iwaidjan Proper](#iwaidjan-proper) | 3 |
@@ -1630,9 +1630,11 @@ Stubs (1): Istro-Romanian `ruo`.
 | [Western Andalusian Spanish](es-ES-x-andalusi-w.md) (page) | `es-ES-x-andalusi-w` | research | Latin |
 | [Canarian Spanish](es-ES-x-canarias.md) (page) | `es-ES-x-canarias` | research | Latin |
 | [Cantabrian Spanish (Montañés)](es-ES-x-cantabri.md) (page) | `es-ES-x-cantabri` | research | Latin |
+| [Spanish of Encinasola (Huelva)](es-ES-x-encinas.md) (page) | `es-ES-x-encinas` | research | Latin |
 | [Extremaduran Spanish (Extremeño)](es-ES-x-extremad.md) (page) | `es-ES-x-extremad` | research | Latin |
 | [Castilian](https://tigregotico.github.io/orthography2ipa/#es-ES-x-medieval) | `es-ES-x-medieval` | research | Latin |
 | [Murcian Spanish (Panocho)](es-ES-x-murcia.md) (page) | `es-ES-x-murcia` | research | Latin |
+| [Spanish of San Silvestre de Guzmán (Huelva)](es-ES-x-sansilv.md) (page) | `es-ES-x-sansilv` | research | Latin |
 | [Equatoguinean Spanish](https://tigregotico.github.io/orthography2ipa/#es-GQ) | `es-GQ` | skeleton | Latin |
 | [Guatemalan Spanish](https://tigregotico.github.io/orthography2ipa/#es-GT) | `es-GT` | skeleton | Latin |
 | [Mexican Spanish (Highland)](es-MX.md) (page) | `es-MX` | research | Latin |

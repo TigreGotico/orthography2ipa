@@ -292,7 +292,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | es-ES | primary_sources | 41 | 0.0232 | 1.0000 | - | 0.0232 | 0.0232 | 0.9024 | 0.9024 | [0.0041, 0.0496] | 0.9024 | research | expert-human |
 | es-ES | spain_romance_tts | 20 | 0.0029‡ | - | - | - | - | - | - | [0.0000, 0.0073] | 0.9000 | research | llm-corrected |
 | es-ES-x-andalusi-e | spain_romance_tts | 20 | 0.0991‡ | - | - | - | - | - | - | [0.0704, 0.1320] | 0.1500 | research | llm-corrected |
-| es-ES-x-andalusi-w | spain_romance_tts | 20 | 0.0504‡ | - | - | - | - | - | - | [0.0368, 0.0647] | 0.1500 | research | llm-corrected |
+| es-ES-x-andalusi-w | spain_romance_tts | 20 | 0.0398‡ | - | - | - | - | - | - | [0.0236, 0.0583] | 0.3500 | research | llm-corrected |
 | es-ES-x-canarias | spain_romance_tts | 20 | 0.0000‡ | - | - | - | - | - | - | [0.0000, 0.0000] | 1.0000 | research | llm-corrected |
 | es-ES-x-cantabri | spain_romance_tts | 20 | 0.0270‡ | - | - | - | - | - | - | [0.0136, 0.0404] | 0.5000 | research | llm-corrected |
 | es-ES-x-extremad | spain_romance_tts | 20 | 0.0052‡ | - | - | - | - | - | - | [0.0000, 0.0107] | 0.8500 | research | llm-corrected |
