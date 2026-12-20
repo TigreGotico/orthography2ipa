@@ -55,12 +55,11 @@ H_BY_RULE = [
 ]
 CREOLES = ["cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"]
 # The specs whose grapheme table spells ⟨j⟩ and ⟨g⟩ before a front vowel [h].
-H_SPELLING = ["es-CU", "es-DO", "es-MX-x-yucatan"]
+H_SPELLING = ["es-CU", "es-DO", "es-MX-x-yucatan", "ext"]
 J_IS_X = [c for c in INHERIT if c not in H_SPELLING]
 J_IS_H = H_BY_RULE + H_SPELLING
-# ext spells ⟨j⟩ [x] but ⟨g⟩ before a front vowel [h].
-GI_IS_X = [c for c in J_IS_X if c != "ext"]
-GI_IS_H = J_IS_H + ["ext"]
+GI_IS_X = J_IS_X
+GI_IS_H = J_IS_H
 
 
 def _nasal_before(ipa, consonants):

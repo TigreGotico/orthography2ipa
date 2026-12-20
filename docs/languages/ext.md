@@ -9,7 +9,7 @@ see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-Extremaduran is an Ibero-Romance language, written in the Latin script. Glottolog places it in Portugal and Spain. The `ext` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
+Extremaduran is an Ibero-Romance language, written in the Latin script. Glottolog places it in Portugal and Spain. The `ext` spec is at the research tier. It cites 1 source and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -35,9 +35,9 @@ Extremaduran is an Ibero-Romance language, written in the Latin script. Glottolo
 
 The notes of the spec file open with these words:
 
-> Extremaduran (extremeñu), the transitional Castilian-Leonese dialect of the Autonomous Community of Extremadura (Badajoz and Cáceres provinces). Classified variously as a southern dialect of Castilian or as an independent Ibero-Romance variety.
+> Estremeñu (ISO 639-3 ext): the Asturleonese language of Extremadura, written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño, §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1960 to 2002. [Sources](#sources) lists them. The spec file writes 3 of the 61 spellings of its letter table and takes the other 58 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 1 work, from 2017. [Sources](#sources) lists them. The spec file writes 10 of the 64 spellings of its letter table and takes the other 54 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/ext.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,11 +51,9 @@ No spec names `ext` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 3 works. 0 of them have a DOI or a URL.
+The spec cites 1 works. 0 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
-2. <a id="src-alarcos_llorach1994"></a>Alarcos Llorach, E. (1994). *Gramática de la Lengua Española*. Espasa.
-3. <a id="src-zamora_vicente1960"></a>Zamora Vicente, A. (1960). *Dialectología española*. Gredos.
+1. <a id="src-carmona_garcia2017_oscec"></a>Carmona García, I. (2017). *Ortografía del extremeño*. Academia de la Llingua Estremeña, OSCEC.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -65,13 +63,13 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0480 | no |
+| `spain_romance_tts` | `ext` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.1655 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 35 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 42 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -80,18 +78,19 @@ The spec can emit 35 segments. They come from the letter table, the positional r
 | Nasal | m |  |  | n |  | ɲ | ŋ |  |  |
 | Trill |  |  |  | r |  |  |  |  |  |
 | Tap |  |  |  | ɾ |  |  |  |  |  |
-| Fricative | β | f | ð | s | ʃ | ʝ | x ɣ | χ | h |
+| Fricative | ɸ β | f | ð θ | s s̺ z |  | ʝ | x ɣ | χ | h |
 | Approximant |  |  |  |  |  | j |  |  |  |
-| Lateral approximant |  |  |  | l |  |  |  |  |  |
+| Lateral approximant |  |  |  | l |  | ʎ |  |  |  |
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
 | Close | i i̯ | u u̯ |
+| Near-close | ɪ | ʊ |
 | Close-mid | e | o |
 | Open-mid | ɛ | ɔ |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [w].
+Sequences that the spec writes as one unit: [w] [ɟʝ].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -105,30 +104,31 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ai⟩ | [ai̯] | before vowel [aj] · default [ai̯] |
 | ⟨au⟩ | [au̯] | before vowel [aw] · default [au̯] |
 | ⟨b⟩ | [b] | intervocalic [β] |
-| ⟨c⟩ | [k] [s] | before e [s] · before i [s] |
+| ⟨c⟩ | [k] [θ] | before e [θ] · before i [θ] |
 | ⟨ch⟩ | [tʃ] |  |
-| ⟨d⟩ | [d] | intervocalic [ð] · word final ∅ [ð] |
+| ⟨d⟩ | [d] | intervocalic [ð] · word final [ð] |
 | ⟨e⟩ | [e] [ɛ] |  |
 | ⟨ei⟩ | [ei̯] | before vowel [ej] · default [ei̯] |
 | ⟨eu⟩ | [eu̯] | before vowel [ew] · default [eu̯] |
-| ⟨f⟩ | [f] | intervocalic [f] · word initial [h] [f] |
-| ⟨g⟩ | [ɡ] [x] | before e [h] [x] · before i [h] [x] · intervocalic [ɣ] |
+| ⟨f⟩ | [ɸ] |  |
+| ⟨g⟩ | [ɡ] [h] | before e [h] · before i [h] · intervocalic [ɣ] |
 | ⟨gu⟩ | [ɡ] | before a [ɡw] · before e [ɡ] · before i [ɡ] · before o [ɡw] · default [ɡ] |
+| ⟨gü⟩ | [ɡw] |  |
 | ⟨güe⟩ | [ɡwe] |  |
 | ⟨güi⟩ | [ɡwi] |  |
-| ⟨h⟩ | ∅ |  |
-| ⟨i⟩ | [i] |  |
+| ⟨h⟩ | [h] |  |
+| ⟨i⟩ | [i] | word final [ɪ] |
 | ⟨ia⟩ | [ja] |  |
 | ⟨ie⟩ | [je] |  |
 | ⟨io⟩ | [jo] |  |
-| ⟨iu⟩ | [ju] |  |
+| ⟨iu⟩ | [ju] | word final [jʊ] |
 | ⟨iá⟩ | [ja] | default [ja] · word initial [ia] |
 | ⟨ié⟩ | [je] | default [je] · word initial [ie] |
 | ⟨ió⟩ | [jo] | default [jo] · word initial [io] |
-| ⟨j⟩ | [x] |  |
+| ⟨j⟩ | [h] |  |
 | ⟨k⟩ | [k] |  |
 | ⟨l⟩ | [l] |  |
-| ⟨ll⟩ | [j] [ʝ] |  |
+| ⟨ll⟩ | [ʎ] |  |
 | ⟨m⟩ | [m] |  |
 | ⟨n⟩ | [n] | before consonant [n] [ŋ] · word final [n] [ŋ] |
 | ⟨o⟩ | [o] [ɔ] |  |
@@ -136,12 +136,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨p⟩ | [p] |  |
 | ⟨q⟩ | [k] |  |
 | ⟨qu⟩ | [k] |  |
-| ⟨r⟩ | [ɾ] | before consonant [ɾ] [h] · intervocalic [ɾ] · word final [ɾ] [h] · word initial [r] |
+| ⟨r⟩ | [ɾ] | before consonant [ɾ] · intervocalic [ɾ] · word final [ɾ] · word initial [r] |
 | ⟨rr⟩ | [r] |  |
-| ⟨s⟩ | [s] | before consonant [h] ∅ · word final [h] ∅ |
+| ⟨s⟩ | [s] | before consonant [h] · intervocalic [z] |
+| ⟨ss⟩ | [s] |  |
 | ⟨t⟩ | [t] |  |
 | ⟨tx⟩ | [tʃ] |  |
-| ⟨u⟩ | [u] |  |
+| ⟨u⟩ | [u] | word final [ʊ] |
 | ⟨ua⟩ | [wa] |  |
 | ⟨ue⟩ | [we] |  |
 | ⟨ui⟩ | [wi] |  |
@@ -151,10 +152,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨uó⟩ | [wo] | default [wo] · word initial [uo] |
 | ⟨v⟩ | [b] | intervocalic [β] |
 | ⟨w⟩ | [w] |  |
-| ⟨x⟩ | [ks] [s] | before consonant [s] |
+| ⟨x⟩ | [h] | before consonant [s] |
 | ⟨y⟩ | [ʝ] [i] | before vowel [ʝ] · default [i] |
-| ⟨z⟩ | [s] |  |
+| ⟨z⟩ | [ð] |  |
 | ⟨á⟩ | [a] |  |
+| ⟨ç⟩ | [θ] |  |
 | ⟨é⟩ | [e] |  |
 | ⟨í⟩ | [i] |  |
 | ⟨ñ⟩ | [ɲ] |  |
@@ -163,7 +165,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ü⟩ | [w] |  |
 | ⟨ý⟩ | [i] |  |
 
-Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩ ⟨-ión⟩ ⟨-ad⟩ ⟨-or⟩ ⟨-al⟩ ⟨-ay⟩ ⟨-ey⟩ ⟨-oy⟩ ⟨-uy⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
+Stress falls on the penult by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-r⟩ ⟨-l⟩ ⟨-d⟩ ⟨-z⟩ ⟨-j⟩ ⟨-x⟩ ⟨-k⟩ ⟨-f⟩ ⟨-t⟩ ⟨-c⟩ ⟨-b⟩ ⟨-p⟩ ⟨-g⟩ ⟨-m⟩ ⟨-ión⟩ ⟨-ad⟩ ⟨-or⟩ ⟨-al⟩ ⟨-ay⟩ ⟨-ey⟩ ⟨-oy⟩ ⟨-uy⟩ ⟨-ai⟩ ⟨-ei⟩ ⟨-oi⟩ ⟨-au⟩ ⟨-eu⟩ ⟨-ou⟩ ⟨-ais⟩ ⟨-eis⟩ ⟨-ois⟩ ⟨-aus⟩ ⟨-eus⟩ ⟨-ous⟩. These endings take the penult: ⟨-n⟩ ⟨-s⟩ ⟨-ns⟩.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->

@@ -405,78 +405,40 @@ def test_an_latin_f_initial_is_preserved():
 # Extremaduran
 # ═══════════════════════════════════════════════════════════════════════════
 
-def test_ext_seseo_merges_theta_into_s():
-    """Extremaduran notes (González Salgado 2000; Zamora Vicente 1960): "(1)
-    SESEO (complete in most areas): /θ/ = /s/ — ⟨c⟩ before e/i and ⟨z⟩ → /s/,
-    merging distinción into seseo."
-
-    Minimal pair by variety: Aragonese keeps the distinción on the same word.
+def test_ext_keeps_theta_and_eth():
+    """OSCEC (Carmona García 2017): ⟨c⟩ before e, i is [θ] (§8 p. 16) and ⟨z⟩ is
+    [ð] (§21 p. 29). The Aragonese distinción gives the same [θ] for ⟨c⟩.
     """
-    assert bare("ext", "cinco").startswith("s")
-    assert bare("ext", "zapato").startswith("s")
+    assert bare("ext", "cinco").startswith("θ")
+    assert bare("ext", "zapato").startswith("ð")
     assert bare("an", "cinco").startswith("θ")
 
 
-def test_ext_word_final_s_aspirates():
-    """Extremaduran notes: "(2) ASPIRATION OF WORD-FINAL AND PRE-CONSONANTAL
-    /s/: coda /s/ → [h] or deleted — one of the most salient features; 'estos
-    hombres' [ˈehtoh ˈõmbɾeh]."
-    """
-    assert bare("ext", "estos").endswith("h")
-    assert phrase("ext", "estos hombres")[1].endswith("h")
-
-
 def test_ext_preconsonantal_s_aspirates():
-    """Extremaduran notes: "(2) ASPIRATION OF WORD-FINAL AND PRE-CONSONANTAL
-    /s/: coda /s/ → [h] or deleted ... 'estos hombres' [ˈehtoh ˈõmbɾeh]."
-
-    The isolated segment is the syllable-coda /s/ of ⟨es-tos⟩, which the
-    citation writes as [h].
-    """
+    """OSCEC §35 pp. 38-39: ⟨s⟩ before a consonant is aspirated, aptu
+    [ˈaʰt̪ʰʊ]; a word-final ⟨s⟩ stays [s] (p. 88 [ˈsaβ̞anas])."""
     assert bare("ext", "estos").startswith("eh")
+    assert bare("ext", "estos").endswith("s")
 
 
-def test_ext_word_final_d_is_deleted():
-    """Extremaduran notes: "(5) WORD-FINAL /d/ → [∅]: verdad [berˈdá] (complete
-    elision more frequent than standard Castilian [ð])."
-    """
-    # The /d/ after /ɾ/ is the spirant inherited from es-ES (Navarro Tomás
-    # 1918, § 101); only the final /d/ is at issue here.
-    assert bare("ext", "verdad") == "beɾða"
-
-
-def test_ext_yeismo():
-    """Extremaduran notes: "(4) YEÍSMO: ⟨ll⟩ = ⟨y⟩ = /j/ or /ʝ/ (majority of
-    speakers ...)."
+def test_ext_ll_keeps_palatal_lateral():
+    """OSCEC §9 p. 17, §24 p. 31: ⟨ll⟩ is [ʎ], with no yeísmo.
 
     Minimal pair by variety: Asturian keeps /ʎ/ on the same digraph.
     """
-    assert "ʎ" not in bare("ext", "calle")
+    assert "ʎ" in bare("ext", "calle")
     assert "ʎ" in bare("ast", "llobu")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="notes cite 'jota' [ˈhota]; the engine keeps the Castilian velar "
-           "fricative: [xota]", raises=AssertionError,
-)
-def test_ext_velar_fricative_weakens_to_h():
-    """Extremaduran notes: "(7) /x/ → [h]: the velar fricative weakens to [h] in
-    many Extremaduran registers — 'jota' [ˈhota]"."""
+def test_ext_j_and_h_are_h():
+    """OSCEC §7 p. 15, §§15-17 pp. 23-24: ⟨j⟩, ⟨x⟩ and ⟨h⟩ are [h]."""
     assert bare("ext", "jota").startswith("h")
+    assert bare("ext", "hijo").startswith("hih")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="notes cite hijo [ˈhiho] (F- aspiration + /x/ → [h]); the engine "
-           "gives [ixo] — the ⟨h⟩ is silent and the ⟨j⟩ stays velar", raises=AssertionError,
-)
-def test_ext_f_aspiration_gives_an_audible_h():
-    """Extremaduran notes: "(3) F- ASPIRATION (rural/archaic): Latin F- → [h] in
-    many rural areas (hacer [ˈhaθeɾ], hijo [ˈhiho]) — shared with Andalusian
-    and attributed to Leonese substrate."
-    """
-    assert bare("ext", "hijo").startswith("h")
+def test_ext_f_is_bilabial():
+    """OSCEC §14 p. 22: ⟨f⟩ is [ɸ]."""
+    assert bare("ext", "fogu").startswith("ɸ")
 
 
 # ═══════════════════════════════════════════════════════════════════════════

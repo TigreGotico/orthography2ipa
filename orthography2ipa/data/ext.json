@@ -6,194 +6,61 @@
   "graphemes_base": "es-ES",
   "allophones_base": "es-ES",
   "positional_graphemes_base": "es-ES",
-  "graphemes": {
-    "c": [
-      "k",
-      "s"
-    ],
-    "z": [
-      "s"
-    ],
-    "ll": [
-      "j",
-      "ʝ"
-    ]
-  },
-  "allophones": {
-    "θ": null,
-    "s": [
-      "s",
-      "h",
-      ""
-    ],
-    "ʝ": [
-      "j",
-      "ʝ",
-      "ʃ"
-    ]
-  },
-  "positional_graphemes": {
-    "c": {
-      "before_e": [
-        "s"
-      ],
-      "before_i": [
-        "s"
-      ]
-    },
-    "s": {
-      "before_consonant": [
-        "h",
-        ""
-      ],
-      "word_final": [
-        "h",
-        ""
-      ]
-    },
-    "f": {
-      "word_initial": [
-        "h",
-        "f"
-      ],
-      "intervocalic": [
-        "f"
-      ]
-    },
-    "b": {
-      "intervocalic": [
-        "β"
-      ]
-    },
-    "d": {
-      "intervocalic": [
-        "ð"
-      ],
-      "word_final": [
-        "",
-        "ð"
-      ]
-    },
-    "g": {
-      "before_e": [
-        "h",
-        "x"
-      ],
-      "before_i": [
-        "h",
-        "x"
-      ],
-      "intervocalic": [
-        "ɣ"
-      ]
-    },
-    "r": {
-      "word_initial": [
-        "r"
-      ],
-      "intervocalic": [
-        "ɾ"
-      ],
-      "before_consonant": [
-        "ɾ",
-        "h"
-      ],
-      "word_final": [
-        "ɾ",
-        "h"
-      ]
-    },
-    "n": {
-      "before_consonant": [
-        "n",
-        "ŋ"
-      ],
-      "word_final": [
-        "n",
-        "ŋ"
-      ]
-    },
-    "x": {
-      "before_consonant": [
-        "s"
-      ]
-    }
-  },
   "ancestors": [
     {
-      "code": "es-ES",
+      "code": "ast-x-leon",
       "role": "parent",
-      "weight": 0.72,
-      "notes": "Standard Castilian Spanish: primary ancestor and prestige norm. Extremaduran developed in the 13th–15th c. as Castilian spread southward into Extremadura, mixing with pre-existing Leonese/Asturleonese settlers from the Reconquista repopulation."
+      "weight": 0.6,
+      "notes": "Asturleonese: estremeñu descends from the Leonese of the settlers who repopulated Extremadura. Carmona García (2017, p. 5 and §14 p. 22) derives the written ⟨f⟩ and the aspirated ⟨h⟩ from it."
     },
     {
-      "code": "ast-x-leon",
+      "code": "es-ES",
       "role": "adstrate",
-      "weight": 0.12,
-      "notes": "Asturleonese/Leonese adstrate: Extremadura was originally repopulated largely by settlers from León and the Leonese meseta in the 12th–14th c. Leonese features persist as substrate: F- aspiration (fazer→hacer→[ˈhaθeɾ]), strong aspiration of word-final /s/, some archaic diphthongisation in conservative rural registers."
+      "weight": 0.25,
+      "notes": "Castilian Spanish: the contact language and the writing habit. The spec inherits its stress rules and its consonant lenition."
     },
     {
       "code": "roa-x-galaico-pt",
       "role": "adstrate",
       "weight": 0.06,
-      "notes": "Galaico-Portuguese western border contact: Extremadura shares a long border with Portugal (Alentejo, Beira Baixa). The western zone (Valencia de Alcántara, Olivenza border area) shows Portuguese-contact features including seseo and vocalic influence. Olivençan Portuguese itself is a distinct contact variety."
+      "notes": "Galaico-Portuguese: the western border of Extremadura touches Portugal."
     },
     {
       "code": "xaa",
       "role": "adstrate",
-      "weight": 0.05,
-      "notes": "Andalusi Arabic: pre-Reconquista population of Extremadura was largely Arabophone Mozarabic or Muslim; Arabic-origin place names are abundant (Mérida, Cáceres, Badajoz, Alburquerque, Almendralejo). Limited phonological influence."
+      "weight": 0.04,
+      "notes": "Andalusi Arabic: the source of many place names. Its effect on the phonology is small."
     },
     {
       "code": "mxi",
       "role": "adstrate",
       "weight": 0.03,
-      "notes": "Mozarabic substrate: Extremaduran Mozarabs were absorbed into the Castilian/Leonese repopulation. Some conservative Ibero-Romance features may reflect Mozarabic conservatism."
+      "notes": "Mozarabic: absorbed into the Leonese and Castilian settlement."
     },
     {
       "code": "xce",
       "role": "substrate",
       "weight": 0.01,
-      "notes": "Vettonian/Celtiberian substrate: pre-Roman Celtic-speaking population of Extremadura (Vettones). Primarily lexical (some place names)."
+      "notes": "Vettonian: the Celtic language of pre-Roman Extremadura, known mainly from place names."
     },
     {
       "code": "xlg",
       "role": "substrate",
       "weight": 0.01,
-      "notes": "Lusitanian substrate: pre-Roman Celtic-speaking population of Extremadura. Primarily lexical (some place names)."
+      "notes": "Lusitanian: the Celtic language of pre-Roman Extremadura, known mainly from place names."
     }
   ],
-  "notes": "Extremaduran (extremeñu) — the transitional Castilian-Leonese dialect of the Autonomous Community of Extremadura (Badajoz and Cáceres provinces). Classified variously as a southern dialect of Castilian or as an independent Ibero-Romance variety. KEY FEATURES: (1) SESEO (complete in most areas): /θ/ = /s/ — ⟨c⟩ before e/i and ⟨z⟩ → /s/, merging distinción into seseo. Some northern Cáceres retains partial distinción under Castilian prestige pressure. (2) ASPIRATION OF WORD-FINAL AND PRE-CONSONANTAL /s/: coda /s/ → [h] or deleted — one of the most salient features; 'estos hombres' [ˈehtoh ˈõmbɾeh]. (3) F- ASPIRATION (rural/archaic): Latin F- → [h] in many rural areas (hacer [ˈhaθeɾ], hijo [ˈhiho]) — shared with Andalusian and attributed to Leonese substrate (Basque-contact F→H change). (4) YEÍSMO: ⟨ll⟩ = ⟨y⟩ = /j/ or /ʝ/ (majority of speakers; some older rural registers retain /ʎ/). (5) WORD-FINAL /d/ → [∅]: verdad [berˈdá] (complete elision more frequent than standard Castilian [ð]). (6) STRONG INTERVOCALIC LENITION: continued from Castilian, with further weakening in rapid speech. (7) /x/ → [h]: the velar fricative weakens to [h] in many Extremaduran registers — 'jota' [ˈhota]. Note: Extremaduran (estremeñu) is also used to refer to a distinct Asturleonese-descendant dialect spoken in the Sierra de Gata/Campo Arañuelo area (closer to ast-PT-x-medieval); this JSON models the Castilian-base variety. Sources: González Salgado (2000) *Cartografía lingüística de Extremadura*, Martínez González (2002), Zamora Vicente (1960) *Dialectología española*.",
+  "notes": "Estremeñu (ISO 639-3 ext): the Asturleonese language of Extremadura, written in the OSCEC norm (Carmona García 2017, Ortografía del extremeño; §n is the section number, p. n the printed page, equal to the PDF page). The spec reads the norm letter by letter. Vowels a e i o u are [a e i o u] (§7 p. 14). Word-final unstressed ⟨u⟩ and ⟨i⟩ are [ʊ] and [ɪ]: vidi /ˈbid̪I/ (p. 14), aptu [ˈaʰt̪ʰʊ] (p. 38), tuḅu [ˈtubʊ] (p. 138). ⟨b v⟩ are /b/ with the Spanish lenition after a vowel (§7 p. 15, §§12-13 pp. 19, 21; p. 88 has [β̞]). ⟨d⟩ is /d/ with the Spanish lenition (§7 p. 15). ⟨f⟩ is [ɸ] (§7 p. 15, §14 p. 22). ⟨h j x⟩ are [h] (§7 p. 15, §§15-17 pp. 23-24). ⟨g⟩ before a, o, u and consonants is [ɡ], with lenition; ⟨g⟩ before e, i is [h]; ⟨gu⟩ before e, i is [ɡ]; ⟨gü⟩ is [ɡw] (§8 p. 16, §9 p. 17). ⟨c⟩ before a, o, u, r, l and ⟨qu⟩ are [k]. ⟨c⟩ before e, i and ⟨ç⟩ are [θ] (§8 p. 16, §20 p. 28). ⟨z⟩ is [ð] (§7 p. 15, §21 p. 29). ⟨s⟩ between vowels inside a word is [z] (§8 p. 16, §34 p. 37). ⟨s⟩ at the start of a word, after a consonant and at the end of a word is [s] (§8 p. 16; the transcription on p. 88 keeps [s] before a pause). ⟨ss⟩ is [s] (§9 p. 17, §26 p. 33). ⟨s⟩ before a consonant is aspirated to [h] (§35 pp. 38-39: aptu, etnografía). ⟨r⟩ is [ɾ], and [r] at the start of a word and after a consonant (§8 p. 16, §33 p. 37); ⟨rr⟩ is [r] (§9 p. 17). ⟨ll⟩ is [ʎ], with no yeísmo (§9 p. 17, §24 p. 31). ⟨y⟩ before a vowel is [ʝ] (§7 p. 15, §23 p. 30). ⟨ch⟩ is [tʃ] (§9 p. 17, §27). ⟨ñ⟩ is [ɲ] (§7 p. 15). Stress follows the Spanish rule (§§65-66, 71, pp. 57-59): a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the next-to-last syllable. A word with another final consonant is stressed on the last syllable. A written acute accent marks the stressed vowel. An unmarked word-final falling diphthong (ai ei oi au eu ou, alone or before ⟨s⟩) is stressed: museu, pratau, hazei, tirai (§71 'No se acentúan' a, pp. 58-59). The Spanish rule that makes [r] after n, l and s (ES_TRILL_AFTER_CORONAL) stays. Not modelled: the aspiration of a learned coda consonant (b p f m c g t d before a consonant, §35 p. 39) and the voicing of [s] before a voiced consonant. The spec writes the spelling, so the spoken forms of the dialects, such as the aspiration of ⟨h⟩ and the loss of final ⟨d⟩, are outside it.",
   "sources": [
     {
-      "id": "penny2002",
-      "author": "Penny, R.",
-      "year": 2002,
-      "title": "A History of the Spanish Language",
-      "publisher": "Cambridge University Press",
+      "id": "carmona_garcia2017_oscec",
+      "author": "Carmona García, I.",
+      "year": 2017,
+      "title": "Ortografía del extremeño",
+      "publisher": "Academia de la Llingua Estremeña, OSCEC",
       "url": null,
       "pages": null,
-      "notes": null
-    },
-    {
-      "id": "alarcos_llorach1994",
-      "author": "Alarcos Llorach, E.",
-      "year": 1994,
-      "title": "Gramática de la Lengua Española",
-      "publisher": "Espasa",
-      "url": null,
-      "pages": null,
-      "notes": null
-    },
-    {
-      "id": "zamora_vicente1960",
-      "author": "Zamora Vicente, A.",
-      "year": 1960,
-      "title": "Dialectología española",
-      "publisher": "Gredos",
-      "url": null,
-      "pages": null,
-      "notes": null
+      "notes": "Printed page equals PDF page."
     }
   ],
   "wikipedia": [
@@ -214,12 +81,319 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point for Extremaduran."
   },
+  "graphemes": {
+    "f": [
+      "ɸ"
+    ],
+    "h": [
+      "h"
+    ],
+    "j": [
+      "h"
+    ],
+    "x": [
+      "h"
+    ],
+    "z": [
+      "ð"
+    ],
+    "ç": [
+      "θ"
+    ],
+    "ll": [
+      "ʎ"
+    ],
+    "gü": [
+      "ɡw"
+    ],
+    "ss": [
+      "s"
+    ],
+    "g": [
+      "ɡ",
+      "h"
+    ]
+  },
+  "positional_graphemes": {
+    "g": {
+      "before_e": [
+        "h"
+      ],
+      "before_i": [
+        "h"
+      ],
+      "intervocalic": [
+        "ɣ"
+      ]
+    },
+    "s": {
+      "intervocalic": [
+        "z"
+      ],
+      "before_consonant": [
+        "h"
+      ]
+    },
+    "u": {
+      "word_final": [
+        "ʊ"
+      ]
+    },
+    "i": {
+      "word_final": [
+        "ɪ"
+      ]
+    },
+    "iu": {
+      "word_final": [
+        "jʊ"
+      ]
+    }
+  },
+  "stress": {
+    "onset_clusters": [
+      "bl",
+      "br",
+      "bɫ",
+      "bɾ",
+      "bʀ",
+      "bʁ",
+      "bʎ",
+      "bχ",
+      "dr",
+      "dɾ",
+      "dʀ",
+      "dʁ",
+      "dʎ",
+      "dχ",
+      "fl",
+      "fr",
+      "fɫ",
+      "fɾ",
+      "fʀ",
+      "fʁ",
+      "fʎ",
+      "fχ",
+      "kl",
+      "kr",
+      "kɫ",
+      "kɾ",
+      "kʀ",
+      "kʁ",
+      "kʎ",
+      "kχ",
+      "pl",
+      "pr",
+      "pɫ",
+      "pɾ",
+      "pʀ",
+      "pʁ",
+      "pʎ",
+      "pχ",
+      "tr",
+      "tɾ",
+      "tʀ",
+      "tʁ",
+      "tʎ",
+      "tχ",
+      "vl",
+      "vr",
+      "vɫ",
+      "vɾ",
+      "vʀ",
+      "vʁ",
+      "vʎ",
+      "vχ",
+      "ðr",
+      "ðɾ",
+      "ðʀ",
+      "ðʁ",
+      "ðʎ",
+      "ðχ",
+      "ɡl",
+      "ɡr",
+      "ɡɫ",
+      "ɡɾ",
+      "ɡʀ",
+      "ɡʁ",
+      "ɡʎ",
+      "ɡχ",
+      "ɣl",
+      "ɣr",
+      "ɣɫ",
+      "ɣɾ",
+      "ɣʀ",
+      "ɣʁ",
+      "ɣʎ",
+      "ɣχ",
+      "βl",
+      "βr",
+      "βɫ",
+      "βɾ",
+      "βʀ",
+      "βʁ",
+      "βʎ",
+      "βχ"
+    ],
+    "cliticless_words": [
+      "el",
+      "la",
+      "lo",
+      "los",
+      "las",
+      "un",
+      "una",
+      "unos",
+      "unas",
+      "al",
+      "del",
+      "a",
+      "de",
+      "en",
+      "con",
+      "por",
+      "sin",
+      "tras",
+      "para",
+      "y",
+      "e",
+      "o",
+      "u",
+      "ni",
+      "que",
+      "si",
+      "me",
+      "te",
+      "se",
+      "le",
+      "les",
+      "nos",
+      "os",
+      "mi",
+      "tu",
+      "su",
+      "mis",
+      "tus",
+      "sus"
+    ],
+    "default_position": -2,
+    "final_stress_endings": [
+      "r",
+      "l",
+      "d",
+      "z",
+      "j",
+      "x",
+      "k",
+      "f",
+      "t",
+      "c",
+      "b",
+      "p",
+      "g",
+      "m",
+      "ión",
+      "ad",
+      "or",
+      "al",
+      "ay",
+      "ey",
+      "oy",
+      "uy",
+      "ai",
+      "ei",
+      "oi",
+      "au",
+      "eu",
+      "ou",
+      "ais",
+      "eis",
+      "ois",
+      "aus",
+      "eus",
+      "ous"
+    ],
+    "penult_stress_endings": [
+      "n",
+      "s",
+      "ns"
+    ],
+    "marked_vowels": [
+      "á",
+      "é",
+      "í",
+      "ó",
+      "ú"
+    ],
+    "diphthongs": [
+      "ai",
+      "ái",
+      "ia",
+      "iá",
+      "au",
+      "áu",
+      "ua",
+      "uá",
+      "ei",
+      "éi",
+      "ie",
+      "ié",
+      "eu",
+      "éu",
+      "ue",
+      "ué",
+      "oi",
+      "ói",
+      "io",
+      "ió",
+      "ou",
+      "óu",
+      "uo",
+      "uó",
+      "iu",
+      "ui",
+      "iú",
+      "uí",
+      "iai",
+      "iái",
+      "iau",
+      "iáu",
+      "iei",
+      "iéi",
+      "ieu",
+      "iéu",
+      "ioi",
+      "iói",
+      "iou",
+      "ióu",
+      "uai",
+      "uái",
+      "uau",
+      "uáu",
+      "uei",
+      "uéi",
+      "ueu",
+      "uéu",
+      "uoi",
+      "uói",
+      "uou",
+      "uóu",
+      "üe",
+      "üé",
+      "üi",
+      "üí",
+      "üei",
+      "üéi"
+    ],
+    "stress_mark": "ˈ",
+    "notes": "OSCEC §§65-66, 71, pp. 57-59: the Spanish rule, with a stressed unmarked final falling diphthong (museu, pratau, hazei, tirai)."
+  },
   "allophone_rules": [
     {
       "id": "ES_S_VOICING",
       "phonemes": [],
       "surface": "",
-      "notes": "DISABLED: ES_S_VOICING voices a coda /s/ before a voiced consonant. Its source describes the Castilian standard of Spain, and no source for this language was opened, so the rule is switched off here."
+      "notes": "DISABLED: a coda ⟨s⟩ before a consonant is [h] (Carmona García 2017, §35 pp. 38-39), so the Castilian voicing of /s/ before a voiced consonant has no [s] to act on."
     }
   ]
 }
