@@ -102,3 +102,15 @@ def test_words_without_a_source_keep_their_stress(word):
 def test_nun_and_nu_with_tilde_before_a_verb():
     assert ipa("nun sei") == "nũ ˈs̺ej"
     assert ipa("nũ sei") == "nũ ˈs̺ej"
+
+
+@pytest.mark.parametrize("word, want", [
+    ("frauga", "ˈfɾawɣɐ"),
+    ("leigo", "ˈlejɣu"),
+    ("eigreija", "ejˈɣɾejʒɐ"),
+])
+def test_g_after_the_glide_of_a_falling_diphthong_is_a_spirant(word, want):
+    # The glide counts as the vowel before ⟨g⟩, before a vowel and before ⟨r⟩
+    # alike (MWL_SPIRANT_G_BEFORE_R). frauga is a mirandese_g2p gold row.
+    for code in CODES:
+        assert ipa(word, code) == want, code
