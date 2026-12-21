@@ -4,7 +4,9 @@ Leite de Vasconcellos (1900, vol. I) gives the reduced forms for proclitic use o
 §110 a (p. 257), non > nó, "excepto em nũ, tambem de non quando proclitico"; §63
 (p. 231), in cumo "o ō está representado por u, por a palavra ser quasi sempre
 proclitica". A proclitic leans on the next word, so a word alone or before a pause
-keeps its stress.
+keeps its stress. LdV gives nó for non-proclitic non, so [ˈnũ] for a written nun
+before a pause is the reading of the spelling, not a form LdV attests; the tonic
+form of cumo is attested in §63.
 """
 import pytest
 
