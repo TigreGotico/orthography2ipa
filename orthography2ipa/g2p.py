@@ -450,10 +450,11 @@ class G2P:
 
     def _ir_word(self, it, wr, width: int, lexicon) -> WordTranscription:
         """The :class:`WordTranscription` of the interpreter's word result *wr*."""
-        unmapped, coverage = self._unmapped_chars(wr.word)
+        override = wr.forced or wr.override
+        # A lexicon entry or forced IPA supplies the whole word, so no letter is lost.
+        unmapped, coverage = ((), 1.0) if override else self._unmapped_chars(wr.word)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
-        override = wr.forced or wr.override
         confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(wr.word))
         candidates = tuple(IPAPath(segs, cost / 1_000_000) for segs, cost in wr.paths) if width > 1 else ()
         return WordTranscription(word=unicodedata.normalize("NFC", wr.word), ipa=wr.ipa, candidates=candidates,

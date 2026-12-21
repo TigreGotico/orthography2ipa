@@ -158,7 +158,7 @@ A word can hold characters that the grapheme table of the spec does not cover, s
 | `"log"` | One `logging.warning` per distinct `(lang, word)` pair |
 | `"raise"` | `UnmappedScriptError` for that word, in place of a result |
 
-`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
+`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. A word that a lexicon entry or forced IPA supplies has no unmapped characters: it does not warn, its `unmapped` is empty and its `coverage` is 1.0. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
 
 ### Per-word confidence
 
