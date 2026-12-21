@@ -7,7 +7,6 @@ from orthography2ipa import G2P, get
 from orthography2ipa.stress import detect_stress
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3343")
 @pytest.mark.parametrize("accented,plain", [
     ("dát", "dat"),
     ("nóg", "nog"),
@@ -26,7 +25,6 @@ def test_an_acute_stress_mark_keeps_the_base_reading(accented, plain):
     assert not [w for w in caught if "UnmappedGraphemeWarning" in str(w.message)]
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3343")
 def test_an_acute_stress_mark_selects_the_stressed_syllable():
     stress = get("nl-NL").stress
     assert detect_stress("voorkómen", stress, lang="nl-NL") == 1
