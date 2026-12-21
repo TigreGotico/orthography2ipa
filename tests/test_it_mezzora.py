@@ -9,13 +9,11 @@ from orthography2ipa import G2P, inventory
 MEZZORA = ["mezzora", "mezz'ora", "mezz\u2019ora"]
 
 
-@pytest.mark.xfail(strict=True, reason="orthography2ipa#3344")
 @pytest.mark.parametrize("word", MEZZORA)
 def test_mezzora_has_close_e_and_voiced_zz(word):
     assert G2P("it-IT").transcribe_word(word) == "meˈdːzora"
 
 
-@pytest.mark.xfail(strict=True, reason="orthography2ipa#3344")
 def test_elided_mezzora_in_a_sentence():
     assert G2P("it-IT").transcribe("una mezz'ora fa") == "ˈuna meˈdːzora ˈfa"
 
