@@ -1,9 +1,10 @@
 """Mirandese nun and cumo lose their stress only before a host word.
 
 Leite de Vasconcellos (1900, vol. I) gives the reduced forms for proclitic use only:
-§110 a (p. 257), non > nó, "excepto em nũ, também de non quando proclitico"; §63
-(p. 231), cumo has u "por a palavra ser quasi sempre proclitica". A proclitic leans on
-the next word, so a word alone or before a pause keeps its stress.
+§110 a (p. 257), non > nó, "excepto em nũ, tambem de non quando proclitico"; §63
+(p. 231), in cumo "o ō está representado por u, por a palavra ser quasi sempre
+proclitica". A proclitic leans on the next word, so a word alone or before a pause
+keeps its stress.
 """
 import pytest
 
@@ -20,7 +21,6 @@ def ipa(text, code):
     return _G[code].transcribe(text)
 
 
-@pytest.mark.xfail(strict=True, reason="nun and cumo are in cliticless_words at every position")
 @pytest.mark.parametrize("code", CODES)
 @pytest.mark.parametrize("text, want", [
     ("nun", "ˈnũ"),
