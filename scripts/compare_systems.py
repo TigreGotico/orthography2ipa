@@ -1521,12 +1521,11 @@ def build_espeak_lexicon_tsv(o2i_lang: str) -> Optional[str]:
 # and every extraction is cached WITH its provenance.
 
 #: Where extracted lexicon key sets are cached, one JSON per
-#: (engine, language, source fingerprint). Under ``.benchmark_cache``
-#: (gitignored) because some of these key sets are derived from data this
-#: repo must never carry: espeak-ng's GPL dictsource wordlists, and
+#: (engine, language, source fingerprint). Under the benchmark cache,
+#: outside the repository, because some of these key sets are derived from
+#: data this repo must never carry: espeak-ng's GPL dictsource wordlists, and
 #: arbtok's corpus-mined HF stem lexicon.
-LEXICON_KEY_CACHE_DIR = os.path.join(REPO_ROOT, ".benchmark_cache",
-                                     "lexicon_keys")
+LEXICON_KEY_CACHE_DIR = os.path.join(benchmark.CACHE_DIR, "lexicon_keys")
 
 #: Below this many residual gold words, a tier row is reported as
 #: "insufficient residual gold" instead of ranked: a PER over a couple of
@@ -1999,7 +1998,7 @@ def lexicon_keys_for(spec: LexiconTierEngine, lang: str,
     if extracted is None:
         return None
     os.makedirs(LEXICON_KEY_CACHE_DIR, exist_ok=True)
-    tmp = path + ".tmp"
+    tmp = path + f".part-{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump({"provenance": extracted.provenance,
                    "keys": sorted(extracted.keys)}, fh, ensure_ascii=False)
@@ -2219,7 +2218,8 @@ _ARBTOK_SAME_SOURCE_DATASETS = _O2I_SAME_SOURCE_DATASETS
 #: a genuine external reference, not another tool's (or o2i's own) output.
 #: These are the only tiers a "beats espeak" claim can be made from without
 #: a qualifier. See benchmark.RELIABILITY_TIERS for the full tier order.
-_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped"})
+_GOLD_TIERS = frozenset({"expert-human", "lexicon-derived", "crowd-scraped",
+                         "lexicon-unverified"})
 
 #: The remaining tiers: the reference IS another tool's output (or an
 #: LLM's, with no error model at all). A row on one of these measures
@@ -4106,7 +4106,7 @@ def _details_block_lines(rows: List[dict], scoreboard_note: str,
     if gold_comparable:
         lines.append(
             f"- **Gold-tier** (expert-human / lexicon-derived / "
-            f"crowd-scraped primary gold): o2i beats espeak on "
+            f"crowd-scraped / lexicon-unverified primary gold): o2i beats espeak on "
             f"{gold_wins} of {len(gold_comparable)} comparable languages."
         )
     else:
@@ -4225,15 +4225,11 @@ def write_comparison(
         "and udarnik. \"How to read this\" below counts the rows of each "
         "system.",
         "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" '
-        'srcset="../charts/o2i-vs-espeak.dark.svg">',
-        f'  <img alt="o2i against rules-only espeak-ng on gold-tier rows: '
-        f'o2i has the lower PER on {o2i_lower} of {len(espeak_pairs)} rows." '
-        'src="../charts/o2i-vs-espeak.light.svg">',
-        "</picture>",
+        f"![o2i against rules-only espeak-ng on gold-tier rows: "
+        f"o2i has the lower PER on {o2i_lower} of {len(espeak_pairs)} rows.]"
+        "(../../img/o2i_vs_espeak.png)",
         "",
-        "`scripts/gen_doc_charts.py` makes this figure from "
+        "`docs/img/plot_o2i_vs_espeak.py` draws this figure from "
         "`benchmarks/comparison.json`.",
         "",
         "Every number is a **PER (Phoneme Error Rate)**: lower is "

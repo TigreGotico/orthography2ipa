@@ -22,7 +22,7 @@ Zaza is an Iranian language, written in the Latin script. Glottolog places it in
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`zza` in the data explorer](https://tigregotico.github.io/orthography2ipa/#zza) |
 | Spec file | [`zza.json`](../../orthography2ipa/data/zza.json) |
 <!-- atlas:header end -->

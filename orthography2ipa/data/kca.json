@@ -282,7 +282,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-ural1272",
+ "inherits": "urj",
  "phonemes": [
   "c",
   "j",

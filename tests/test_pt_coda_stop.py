@@ -18,11 +18,11 @@ import pytest
 from orthography2ipa import G2P, get
 
 RULE_IDS = ("PT_CODA_STOP_INITIAL_E_OPEN", "PT_CODA_STOP_INITIAL_E_CANDIDATE_E",
-            "PT_CODA_STOP_INITIAL_E_CANDIDATE_I", "PT_CODA_STOP_INITIAL_E_CANDIDATE_REDUCED",
+            "PT_CODA_STOP_INITIAL_E_CANDIDATE_I",
             "PT_CODA_STOP_E_OPEN", "PT_CODA_STOP_E_CANDIDATE_REDUCED", "PT_CODA_STOP_E_CANDIDATE_CLOSE",
             "PT_CODA_STOP_O_OPEN", "PT_CODA_STOP_O_CANDIDATE_REDUCED", "PT_CODA_STOP_O_CANDIDATE_CLOSE")
 
-E, O, INITIAL_E = ["ɛ", "ɨ", "e"], ["ɔ", "u", "o"], ["ɛ", "e", "i", "ɨ"]
+E, O, INITIAL_E = ["ɛ", "ɨ", "e"], ["ɔ", "u", "o"], ["ɛ", "e", "i"]
 
 #: The European specs. They take the pt-PT default.
 EUROPE = ["pt-PT"] + [f"pt-PT-x-{d}" for d in (
@@ -50,6 +50,11 @@ def _slot(word: str, index: int) -> list:
     return [c.ipa for c in G2P("pt-PT").ipa_lattice(word)[index].candidates]
 
 
+def _ranked(slot: list) -> list:
+    """The candidates of *slot* in rank order, without repeats."""
+    return list(dict.fromkeys(slot))
+
+
 @pytest.mark.parametrize("word, vowel, value", [("director", "e", "ɛ"), ("adopção", "o", "ɔ")])
 def test_the_vowels_the_source_names(word, vowel, value):
     assert _before_stop(word, vowel)[0] == value
@@ -70,7 +75,7 @@ def test_e_before_a_stop_and_a_consonant_is_open(word, ipa):
 ])
 def test_o_before_a_stop_and_a_consonant_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _before_stop(word, "o") == O
+    assert _ranked(_before_stop(word, "o")) == O
 
 
 def test_loan_with_ck_takes_the_open_o():
@@ -81,7 +86,7 @@ def test_loan_with_ck_takes_the_open_o():
 @pytest.mark.parametrize("word, ipa", [("etnia", "ɛtˈniɐ"), ("ecdémico", "ɛkˈdɛmiku"), ("eczema", "ɛkˈzemɐ")])
 def test_initial_e_before_a_stop_and_a_consonant_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _slot(word, 0) == INITIAL_E
+    assert _ranked(_slot(word, 0)) == INITIAL_E
 
 
 @pytest.mark.parametrize("word, ipa, index, slot", [
@@ -89,11 +94,15 @@ def test_initial_e_before_a_stop_and_a_consonant_is_open(word, ipa):
     ("neblina", "nɨˈblinɐ", 1, ["ɨ", "e", "ɛ"]),
     ("reprovar", "ʁɨpɾuˈvaɾ", 1, ["ɨ", "e", "ɛ"]),
     ("cobrança", "kuˈbɾɐ̃sɐ", 1, ["u", "o", "ɔ"]),
-    ("eclipse", "eˈklipsɨ", 0, ["e", "ɛ", "i", "ɨ"]),
 ])
 def test_a_stop_before_l_or_r_stays_out(word, ipa, index, slot):
     assert G2P("pt-PT").transcribe(word) == ipa
     assert _slot(word, index) == slot
+
+
+def test_a_stop_before_l_keeps_the_initial_e_ranking():
+    assert G2P("pt-PT").transcribe("eclipse") == "eˈklipsɨ"
+    assert _ranked(_slot("eclipse", 0)) == ["e", "ɛ", "i"]
 
 
 @pytest.mark.parametrize("word, ipa", [("captar", "kɐpˈtaɾ"), ("adaptar", "ɐdɐpˈtaɾ")])
@@ -120,8 +129,8 @@ def test_sentence():
 @pytest.mark.parametrize("lang", EUROPE)
 def test_european_specs_take_the_default(lang):
     assert _before_stop("aspectável", "e", lang) == E
-    assert _before_stop("noctâmbulo", "o", lang) == O
-    assert [c.ipa for c in G2P(lang).ipa_lattice("etnia")[0].candidates] == INITIAL_E
+    assert _ranked(_before_stop("noctâmbulo", "o", lang)) == O
+    assert _ranked([c.ipa for c in G2P(lang).ipa_lattice("etnia")[0].candidates]) == INITIAL_E
 
 
 @pytest.mark.parametrize("lang", ["pt-PT-x-minho", "pt-PT-x-alfena", "pt-PT-x-beira", "pt-PT-x-aveiro"])

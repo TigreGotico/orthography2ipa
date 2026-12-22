@@ -457,7 +457,9 @@
     "l"
    ],
    "word_final": true,
-   "notes": "Spirantization of word-final /t/ is blocked after /l/ (e.g., tamellalt 'egg' → [θaməllalt], not *[θaməllaθ]). Bedar, Quellec & Tifrit (2022) attest /lθ,lð/ → [lt,ld] as a general cluster rule in Chemini Kabyle, not restricted to word-final position; this spec keeps the rule word-final-only pending confirmation that the same blocking holds word-medially."
+   "notes": "Spirantization of word-final /t/ is blocked after /l/ (e.g., tamellalt 'egg' → [θaməllalt], not *[θaməllaθ]). Bedar, Quellec & Tifrit (2022) attest /lθ,lð/ → [lt,ld] as a general cluster rule in Chemini Kabyle, not restricted to word-final position; this spec keeps the rule word-final-only pending confirmation that the same blocking holds word-medially. « [t] après /l/ ou /n/ ṯamllalt « œuf » »",
+   "source_id": "chaker2004_kabylie_la_langue",
+   "locator": "Chaker 2004, Kabylie : la langue, §12 (PDF p.4)"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_DH_EMPH_AFTER_N",
@@ -468,7 +470,10 @@
    "preceded_by_phoneme": [
     "n"
    ],
-   "notes": "Spirantization of /dˤ/ is blocked after a homorganic nasal /n/. Based on Kossmann & Stroomer (1997)/analogy and native-speaker judgment; not covered by Bedar, Quellec & Tifrit (2022), whose study treats only the non-emphatic non-strident fricatives /β, θ, ð, ç, ʝ/."
+   "notes": "Spirantization of /dˤ/ is blocked after a homorganic nasal /n/. Based on Kossmann & Stroomer (1997)/analogy and native-speaker judgment; not covered by Bedar, Quellec & Tifrit (2022), whose study treats only the non-emphatic non-strident fricatives /β, θ, ð, ç, ʝ/. Chaker (2015, P33) states that spirantization can be blocked after the coronals /r/, /l/ and /n/; it does not mention the emphatic /dˤ/.",
+   "source_id": "chaker2015_p33",
+   "locator": "Chaker 2015, P33, printed p.8 (PDF p.9)",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_D_AFTER_L",
@@ -479,7 +484,9 @@
    "preceded_by_phoneme": [
     "l"
    ],
-   "notes": "Spirantization of /d/ is blocked after /l/ (e.g., Ldi 'open' → [ldi], not [lði])."
+   "notes": "Spirantization of /d/ is blocked after /l/ (e.g., Ldi 'open' → [ldi], not [lði]). « [d], après /l/ ou /n/ anda « où ? » (comparez avec : aniḏa) aldun « plomb » »",
+   "source_id": "chaker2004_kabylie_la_langue",
+   "locator": "Chaker 2004, Kabylie : la langue, §12 (PDF p.4)"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_T_AFTER_M",
@@ -490,7 +497,9 @@
    "preceded_by_phoneme": [
     "m"
    ],
-   "notes": "Spirantization of /t/ is blocked after /m/ (e.g., tasemmumt → [tasemmumt], not [tasemmumθ]). Attested for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mθ/ → [mt]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mθ]); this spec follows the Chemini/Aït Mengellat pattern."
+   "notes": "Spirantization of /t/ is blocked after /m/ (e.g., tasemmumt → [tasemmumt], not [tasemmumθ]). Attested for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mθ/ → [mt]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mθ]); this spec follows the Chemini/Aït Mengellat pattern. « [θasumta] oreiller » The saved Bedar, Quellec & Tifrit page gives this datum for one native speaker of Chemini only and says the post-/m/ occlusivisation is variable; the Aït Mengellat, Boghni and Makouda statements are not in the saved page.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_D_AFTER_M",
@@ -501,7 +510,9 @@
    "preceded_by_phoneme": [
     "m"
    ],
-   "notes": "Spirantization of /d/ is blocked after /m/ (e.g., θamda 'pond' → [θamda], not [θamða]). Corroborated for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mð/ → [md]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mð]); this spec follows the Chemini/Aït Mengellat pattern."
+   "notes": "Spirantization of /d/ is blocked after /m/ (e.g., θamda 'pond' → [θamda], not [θamða]). Corroborated for Chemini and Aït Mengellat Kabyle by Bedar, Quellec & Tifrit (2022): /mð/ → [md]. Boghni and Makouda do not show this occlusivization (spirantization survives: [mð]); this spec follows the Chemini/Aït Mengellat pattern. « [θamda] bassin » The saved Bedar, Quellec & Tifrit page gives this datum for one native speaker of Chemini only and says the post-/m/ occlusivisation is variable; the Aït Mengellat, Boghni and Makouda statements are not in the saved page.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_K_AFTER_CONSONANT",
@@ -572,7 +583,10 @@
     "jː",
     "wː"
    ],
-   "notes": "Spirantization of /k/ is blocked after any consonant, including geminates: /k/ → [ç] only post-vocalically or word-initially (native-speaker judgment). The sonorant cases (after /r, l, n, m/) are corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /ç/ occlusivizes to [k] after all four sonorants r, l, n, m — the only one of the five non-strident fricatives with occlusivization across all sonorant contexts."
+   "notes": "Spirantization of /k/ is blocked after any consonant, including geminates: /k/ → [ç] only post-vocalically or word-initially (native-speaker judgment). The sonorant cases (after /r, l, n, m/) are corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /ç/ occlusivizes to [k] after all four sonorants r, l, n, m — the only one of the five non-strident fricatives with occlusivization across all sonorant contexts. Bedar, Quellec & Tifrit (2022) state that gemination causes occlusivization of fricatives and give /ç/ → [k] after /r, l, n, m/; they do not treat the other consonants.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT",
@@ -642,7 +656,10 @@
     "jː",
     "wː"
    ],
-   "notes": "Spirantization of /ɡ/ is blocked after any consonant EXCEPT /m/: /ɡ/ → [ʝ] post-vocalically, word-initially, and after /m/. Bedar, Quellec & Tifrit (2022) document /mʝ/ → [mʝ] in Chemini Kabyle before /ə, i, a/; before /u/, /ʝ/ instead debuccalizes to [mh], consistently across Chemini, Boghni, and Makouda. The following-vowel conditioning is not modeled by this rule engine (no mechanism for a following-vowel-sensitive exception to a preceding-consonant rule) — see KNOWN LIMITS. The sonorant cases after /r, l, n/ are corroborated by the same study: /ʝ/ occlusivizes after r, l, n but not after m."
+   "notes": "Spirantization of /ɡ/ is blocked after any consonant EXCEPT /m/: /ɡ/ → [ʝ] post-vocalically, word-initially, and after /m/. Bedar, Quellec & Tifrit (2022) document /mʝ/ → [mʝ] in Chemini Kabyle before /ə, i, a/; before /u/, /ʝ/ instead debuccalizes to [mh], consistently across Chemini, Boghni, and Makouda. The following-vowel conditioning is not modeled by this rule engine (no mechanism for a following-vowel-sensitive exception to a preceding-consonant rule) — see KNOWN LIMITS. The sonorant cases after /r, l, n/ are corroborated by the same study: /ʝ/ occlusivizes after r, l, n but not after m. Bedar, Quellec & Tifrit (2022) state that /ʝ/ stays [mʝ] after /m/ and occlusivizes after /r, l, n/ in Chemini Kabyle; they do not treat blocking after other consonants.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_SPIRANT_K",
@@ -682,7 +699,7 @@
     "ɡ"
    ],
    "surface": "ʝ",
-   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. Kossmann & Stroomer (1997) p.469 lists g → ʝ or j for Riffian but has no argaz → [arʝaz] example (the word argaz occurs only on p.468, in the Tashelhit labialization section), so that example is UNSOURCED. In Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
+   "notes": "Spirantization of the lax velar stop: /ɡ/ → [ʝ], post-vocalically and word-initially; blocked after any consonant except /m/ (KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT); see that rule's notes for the vowel-conditioned [mh] exception. Chaker (2004) p.4 §12 gives Kabyle g as a stop [g] after /r/ and /n/ (argu 'rêver', ngef 'haleter'), which this rule's blocking rule KAB_BLOCK_SPIRANT_G_AFTER_CONSONANT already implements, and writes the spirant as g > g̲ ([γ]) (§11); the spec's ʝ follows Bedar, Quellec & Tifrit (2022) for Chemini Kabyle, so the spirant symbol is a CONFLICT between sources. Kossmann & Stroomer (1997) p.469 lists g → ʝ or j for Riffian but has no argaz → [arʝaz] example (the word argaz occurs only on p.468, in the Tashelhit labialization section), so that example is UNSOURCED. In Kabyle, argaz surfaces with a stop [arɡaz]. Geminate ⟨gg⟩ = /ɡː/ stays a stop in all contexts."
   },
   {
    "id": "KAB_SPIRANT_DH_EMPH",
@@ -698,7 +715,10 @@
     "ɣ"
    ],
    "surface": "ʁ",
-   "notes": "/ɣ/ is realized as the uvular fricative [ʁ] in all positions, including word-finally (e.g., tifinaɣ → [θifinɑʁ], bbeɣ 'to dive' → [bːəʁ]). No word-final devoicing to [χ] is documented for Kabyle. The broad velar symbol [ɣ] is retained as a documented variant in the allophones table."
+   "notes": "/ɣ/ is realized as the uvular fricative [ʁ] in all positions, including word-finally (e.g., tifinaɣ → [θifinɑʁ], bbeɣ 'to dive' → [bːəʁ]). No word-final devoicing to [χ] is documented for Kabyle. The broad velar symbol [ɣ] is retained as a documented variant in the allophones table. Chaker (2015, P33) states that [x] is the contextual devoiced realization of /ɣ/, found only in direct contact with a voiceless consonant; it does not state [ʁ] for /ɣ/ in all positions.",
+   "source_id": "chaker2015_p33",
+   "locator": "Chaker 2015, P33, printed p.10 (PDF p.11)",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_GH_GEM_UVULAR_REALIZATION",
@@ -706,7 +726,7 @@
     "ɣː"
    ],
    "surface": "ʁː",
-   "notes": "Geminate ⟨ɣɣ⟩ = /ɣː/ is realized as long uvular [ʁː]; see KAB_GH_UVULAR_REALIZATION."
+   "notes": "Geminate ⟨ɣɣ⟩ = /ɣː/ is realized as long uvular [ʁː]; see KAB_GH_UVULAR_REALIZATION. UNSOURCED: no saved source states it (Chaker 2015 P33, Bedar 2022, Chaker 2004 Kabylie and Kossmann & Stroomer 1997 were read and do not state it)."
   },
   {
    "id": "KAB_A_BACKING",
@@ -758,7 +778,7 @@
     "ɣ",
     "ɣː"
    ],
-   "notes": "Vowel backing: /a/ → [ɑ] after emphatic and uvular consonants, singleton or geminate (see KAB_A_BACKING)."
+   "notes": "Vowel backing: /a/ → [ɑ] after emphatic and uvular consonants, singleton or geminate (see KAB_A_BACKING). UNSOURCED: no saved source states it. Chaker 2015 P33 (printed p.15) gives only a schwa coloured before a following emphatic ([awŏḍ]), which is another vowel and another direction."
   },
   {
    "id": "KAB_A_DEFAULT",
@@ -766,7 +786,7 @@
     "a"
    ],
    "surface": "æ",
-   "notes": "Default realization of /a/ as [æ] when not backed by emphatic/uvular context (Kossmann & Stroomer 1997 p.463; Wikipedia)."
+   "notes": "Default realization of /a/ as [æ] when not backed by emphatic/uvular context. Kossmann & Stroomer (1997) p.463 say only, for Berber in general, that /a/ ranges from [ɑ] to [æ] according to the context; the page names no default and no Kabyle conditions. The choice of [æ] as the default is this spec's convention (inferred), not a quotation."
   },
   {
    "id": "KAB_I_CLOSED",
@@ -775,7 +795,7 @@
    ],
    "surface": "ɪ",
    "followed_by": "consonant_cluster",
-   "notes": "Vowel lowering: /i/ → [ɪ] in closed syllables (before consonant clusters)."
+   "notes": "Vowel lowering: /i/ → [ɪ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2004 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /i/)."
   },
   {
    "id": "KAB_U_CLOSED",
@@ -784,7 +804,7 @@
    ],
    "surface": "ʊ",
    "followed_by": "consonant_cluster",
-   "notes": "Vowel lowering: /u/ → [ʊ] in closed syllables (before consonant clusters)."
+   "notes": "Vowel lowering: /u/ → [ʊ] in closed syllables (before consonant clusters). UNSOURCED: no saved source states it (Chaker 2004 Kabylie §21 and Chaker 2015 P33 were read and state no closed-syllable lowering of /u/)."
   },
   {
    "id": "KAB_N_VELAR_ASSIM",
@@ -804,7 +824,10 @@
     "χː",
     "ɣː"
    ],
-   "notes": "Nasal place assimilation: /n/ → [ŋ] before a dorsal (velar/uvular) consonant. Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nç, nʝ/ → [ŋk, ŋɡ]."
+   "notes": "Nasal place assimilation: /n/ → [ŋ] before a dorsal (velar/uvular) consonant. Corroborated for Chemini Kabyle by Bedar, Quellec & Tifrit (2022): /nç, nʝ/ → [ŋk, ŋɡ]. Bedar, Quellec & Tifrit (2022) give /nç, nʝ/ → [ŋk, ŋɡ] only; they do not state /n/ → [ŋ] before uvulars.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_N_LABIAL_ASSIM",
@@ -820,7 +843,10 @@
     "m",
     "mː"
    ],
-   "notes": "Nasal place assimilation: /n/ → [m] before a labial consonant."
+   "notes": "Nasal place assimilation: /n/ → [m] before a labial consonant. Bedar, Quellec & Tifrit (2022) give /nβ/ → [mb] only; they do not state /n/ → [m] before other labials.",
+   "source_id": "bedar_quellec_tifrit_2022",
+   "locator": "Bedar, Quellec & Tifrit 2022, p.1",
+   "citation_status": "partial"
   },
   {
    "id": "KAB_N_PALATAL_ASSIM",
@@ -832,10 +858,10 @@
     "j",
     "jː"
    ],
-   "notes": "Nasal place assimilation: /n/ → [ɲ] before a palatal consonant /j/."
+   "notes": "Nasal place assimilation: /n/ → [ɲ] before a palatal consonant /j/. UNSOURCED: no saved source states it (Bedar 2022 and Chaker 2015 P33 were read and state no /n/ before /j/)."
   }
  ],
- "notes": "Kabyle (Taqbaylit), Northern Berber (Amazigh) language of Kabylia, north-eastern Algeria, ~5-7 million speakers (Kossmann & Stroomer 1997, Berber Phonology, p.461). INPUT CONTRACT: this spec expects text in the standardised Berber LATIN alphabet (the tamaziɣt/INALCO orthography descending from Mammeri's conventions, used by the Kabyle Wikipedia, the press, and Naït-Zerrad's teaching grammars). Tifinagh (the neo-Tifinagh abjad-alphabet) is a secondary script for Kabyle and is not modelled here; a Tifinagh text must be transliterated to the Latin orthography first. Hallmark grapheme->IPA correspondences: c=/ʃ/, č=/t͡ʃ/, ǧ=/d͡ʒ/, j=/ʒ/, ɣ=/ɣ/, deterministically realised uvular [ʁ] (the Kabyle norm, all positions; broad [ɣ] documented as variant), x=/χ/, ḥ=/ħ/, ɛ=/ʕ/, q=/q/, and the emphatic (pharyngealized) series ṛ ṣ ḍ ṭ ẓ = /rˤ sˤ dˤ tˤ zˤ/ (Proto-Berber had only ḍ and ẓ pharyngealized; the rest are Arabic-integrated — Kossmann & Stroomer 1997 p.464). ORTHOGRAPHIC NOTE — THE 'v' QUESTION: native Kabyle words are written with ⟨b⟩ only; /b/ surfaces as [b] (post-consonantal, e.g. zembil [zəmbil]), [bː] (geminate, e.g. abba 'father' [æbːæ], bbeɣ [bːəʁ]) or the lax bilabial fricative [β] (e.g. abrid 'path' [æβrið]) — never labiodental [v]. Spellings like ⟨avrid⟩ mishear the bilabial [β]; [v] is absent from the native inventory. The ⟨v⟩→[v] and ⟨p⟩→[p] mappings serve unassimilated loanwords and foreign names only. Three phonemic vowels /a i u/ with wide context-dependent realisation (a:[a~ɑ~æ], i:[e~i], u:[o~u]; Kossmann & Stroomer 1997 p.463); ⟨e⟩ writes the epenthetic schwa [ə], largely predictable from syllable structure / sonority and mostly non-phonemic (ibid. p.463 §23.4.2). THE SIGNATURE FEATURE is SPIRANTIZATION (modelled as allophone_rules): the lax (non-geminate) stops b d t k g ḍ surface as the fricatives [β ð θ ç ʝ ðˤ], while the tense (geminate) stops — written by doubling the letter (bb dd tt kk gg ḍḍ) and mapped to the distinct long phonemes /bː dː tː kː ɡː dˤː/ — remain stops and are never spirantized (Kossmann & Stroomer 1997 p.466: 'Spirantization never affects tense consonants'; the lax:tense opposition is durational, p.465). e.g. igenni 'sky' → [iʝənni], adrar 'mountain' → [aðrar]. SOURCING CAVEAT: the worked spirantization examples and the homorganic-nasal blocking rule on pp.468-469 are given in Kossmann & Stroomer specifically for the Beni Said Riffian dialect (§23.7.1), not for Kabyle directly — the source's only Kabyle-specific statement is the general remark (§23.5.1, p.466) that spirantization 'reaches its culminating points in Riffian and Kabyle.' These rules are extended to Kabyle here by analogy, corroborated in several cases by Bedar, Quellec & Tifrit (2022) for Chemini Kabyle specifically. The generalized post-consonant blocking rules for k/ɡ rest on native-speaker judgment, with the sonorant cases (after r/l/n/m) corroborated by Bedar, Quellec & Tifrit (2022). KNOWN LIMITS (documented, not modelled): (1) morphophonological gemination alternations (geminated ɣ surfaces as qq, geminated w as bb, geminated y as gg) are lexical/morphological and are not derivable from the Latin spelling; (2) word-boundary sandhi (n+w → bb/pp, d+t → ts) is not modelled; (3) full vowel allophony (i→e, u→o) is only partially covered; (4) Kabyle stress is largely non-distinctive and predictable, and is not marked here; (5) recent loanwords (especially French technical loans such as itiknikanen ← techniciens) may escape spirantization and keep their stops — the spec models the native phonology categorically; (6) /mʝ/ before /u/ surfaces as debuccalized [mh] rather than [mʝ] — not modelled, as this rule engine has no following-vowel-conditioning mechanism on preceding-consonant rules; (7) post-/m/ occlusivization of /t,d/ (KAB_BLOCK_SPIRANT_T_AFTER_M, KAB_BLOCK_SPIRANT_D_AFTER_M) is dialect-particular (Chemini/Aït Mengellat pattern); Boghni/Makouda are not modelled as an alternative; (8) intervocalic -ti- (asiti, susiti) and sk-clusters (askar-type) remain open verification items — tirmitin is confirmed to spirantize both t's ([θɪrmiθin]), but French loans like itiknikanen keep their stop word-internally, a lexical exception this rule engine cannot express. Labiovelarized kʷ gʷ are usually left unwritten in the standard orthography and are not modelled.",
+ "notes": "Kabyle (Taqbaylit), Northern Berber (Amazigh) language of Kabylia, north-eastern Algeria, ~7 million speakers (Kossmann & Stroomer 1997, Berber Phonology, p.461: Kabyle is spoken by approximately 7 million). INPUT CONTRACT: this spec expects text in the standardised Berber LATIN alphabet (the tamaziɣt/INALCO orthography descending from Mammeri's conventions, used by the Kabyle Wikipedia, the press, and Naït-Zerrad's teaching grammars). Tifinagh (the neo-Tifinagh abjad-alphabet) is a secondary script for Kabyle and is not modelled here; a Tifinagh text must be transliterated to the Latin orthography first. Hallmark grapheme->IPA correspondences: c=/ʃ/, č=/t͡ʃ/, ǧ=/d͡ʒ/, j=/ʒ/, ɣ=/ɣ/, deterministically realised uvular [ʁ] (the Kabyle norm, all positions; broad [ɣ] documented as variant), x=/χ/, ḥ=/ħ/, ɛ=/ʕ/, q=/q/, and the emphatic (pharyngealized) series ṛ ṣ ḍ ṭ ẓ = /rˤ sˤ dˤ tˤ zˤ/ (Proto-Berber had only ḍ and ẓ pharyngealized; the rest are Arabic-integrated — Kossmann & Stroomer 1997 p.464). ORTHOGRAPHIC NOTE — THE 'v' QUESTION: native Kabyle words are written with ⟨b⟩ only; /b/ surfaces as [b] (post-consonantal, e.g. zembil [zəmbil]), [bː] (geminate, e.g. abba 'father' [æbːæ], bbeɣ [bːəʁ]) or the lax bilabial fricative [β] (e.g. abrid 'path' [æβrið]) — never labiodental [v]. Spellings like ⟨avrid⟩ mishear the bilabial [β]; [v] is absent from the native inventory. The ⟨v⟩→[v] and ⟨p⟩→[p] mappings serve unassimilated loanwords and foreign names only. Three phonemic vowels /a i u/ with wide context-dependent realisation (a:[a~ɑ~æ], i:[e~i], u:[o~u]; Kossmann & Stroomer 1997 p.463); ⟨e⟩ writes the epenthetic schwa [ə], largely predictable from syllable structure / sonority and mostly non-phonemic (ibid. p.463 §23.4.2). THE SIGNATURE FEATURE is SPIRANTIZATION (modelled as allophone_rules): the lax (non-geminate) stops b d t k g ḍ surface as the fricatives [β ð θ ç ʝ ðˤ], while the tense (geminate) stops — written by doubling the letter (bb dd tt kk gg ḍḍ) and mapped to the distinct long phonemes /bː dː tː kː ɡː dˤː/ — remain stops and are never spirantized (Kossmann & Stroomer 1997 p.466: 'Spirantization never affects tense consonants'; the lax:tense opposition is durational, p.465). e.g. igenni 'sky' → [iʝənni], adrar 'mountain' → [aðrar]. SOURCING CAVEAT: the worked spirantization examples and the homorganic-nasal blocking rule on pp.468-469 are given in Kossmann & Stroomer specifically for the Beni Said Riffian dialect (§23.7.1), not for Kabyle directly — the source's only Kabyle-specific statement is the general remark (§23.5.1, p.466) that spirantization 'reaches its culminating points in Riffian and Kabyle.' These rules are extended to Kabyle here by analogy, corroborated in several cases by Bedar, Quellec & Tifrit (2022) for Chemini Kabyle specifically. The generalized post-consonant blocking rules for k/ɡ rest on native-speaker judgment, with the sonorant cases (after r/l/n/m) corroborated by Bedar, Quellec & Tifrit (2022). KNOWN LIMITS (documented, not modelled): (1) morphophonological gemination alternations (geminated ɣ surfaces as qq, geminated w as bb, geminated y as gg) are lexical/morphological and are not derivable from the Latin spelling; (2) word-boundary sandhi (n+w → bb/pp, d+t → ts) is not modelled; (3) full vowel allophony (i→e, u→o) is only partially covered; (4) Kabyle stress is largely non-distinctive and predictable, and is not marked here; (5) recent loanwords (especially French technical loans such as itiknikanen ← techniciens) may escape spirantization and keep their stops — the spec models the native phonology categorically; (6) /mʝ/ before /u/ surfaces as debuccalized [mh] rather than [mʝ] — not modelled, as this rule engine has no following-vowel-conditioning mechanism on preceding-consonant rules; (7) post-/m/ occlusivization of /t,d/ (KAB_BLOCK_SPIRANT_T_AFTER_M, KAB_BLOCK_SPIRANT_D_AFTER_M) is dialect-particular (Chemini/Aït Mengellat pattern); Boghni/Makouda are not modelled as an alternative; (8) intervocalic -ti- (asiti, susiti) and sk-clusters (askar-type) remain open verification items — tirmitin is confirmed to spirantize both t's ([θɪrmiθin]), but French loans like itiknikanen keep their stop word-internally, a lexical exception this rule engine cannot express. Labiovelarized kʷ gʷ are usually left unwritten in the standard orthography and are not modelled.",
  "inherits": "ber-x-kabyle-atlas",
  "ancestors": [
   {
@@ -977,6 +1003,26 @@
    "url": "https://huggingface.co/boffire",
    "pages": null,
    "notes": "Primary (corpus evidence). 31,085 samples / 21,260 unique words from boffire/tatoeba-en-kab, boffire/nllb_en_kab, boffire/kabyle-english-TM, boffire/kabyle-english-translatewiki. Blocked clusters richly attested (rk, lk, nk, fk, tk, rg, ng, zg); exotic clusters (xk, qk, zk, ɣk) unattested."
+  },
+  {
+   "id": "chaker2015_p33",
+   "author": "Chaker, Salem",
+   "year": 2015,
+   "title": "P33. Phonologie & Phonétique",
+   "publisher": "Encyclopédie Berbère (HAL hal-01780808)",
+   "url": "https://amu.hal.science/hal-01780808v1",
+   "pages": null,
+   "notes": "Overview of Berber phonology and phonetics; not Kabyle-specific. Read for the spirantization blocking after coronals (printed p.8), the realization of [x] as the devoiced contextual variant of /ɣ/ (printed p.10) and the contextual conditioning of vowels by emphatic consonants (printed p.15)."
+  },
+  {
+   "id": "chaker2004_kabylie_la_langue",
+   "author": "Chaker, Salem",
+   "year": 2004,
+   "title": "Kabylie : La langue",
+   "publisher": "Edisud (Encyclopédie berbère 26)",
+   "url": "http://encyclopedieberbere.revues.org/1431",
+   "pages": "pp. 4055-4066",
+   "notes": "Kabyle description. Read for the stop realizations after /l/ and /n/ in §12 (PDF p.4) and the spirant series of §11 (PDF p.4)."
   }
  ],
  "wikipedia": [

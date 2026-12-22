@@ -131,7 +131,7 @@ print("\n" + "=" * 60)
 print("5. Language specs with sandhi rules")
 print("=" * 60)
 
-codes_to_check = orthography2ipa.available_codes()
+codes_to_check = orthography2ipa.available_codes(include_stubs=True)
 found = []
 for code in codes_to_check:
     try:

@@ -122,7 +122,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-atla1278",
+ "inherits": "nic",
  "script_type": "alphabet",
  "wikipedia": [
   "https://en.wikipedia.org/wiki/Mwera_language"

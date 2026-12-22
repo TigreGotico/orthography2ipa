@@ -258,7 +258,7 @@
     "source": "glottolog",
     "notes": "Douala, Littoral Region, Cameroon — Glottolog's representative point for Duala."
   },
-  "inherits": "x-clade-narr1281",
+  "inherits": "bnt",
   "ancestors": [
     {
       "code": "x-clade-narr1281",

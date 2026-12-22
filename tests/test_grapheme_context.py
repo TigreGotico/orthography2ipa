@@ -4,7 +4,7 @@ Validates :class:`GraphemeContext` / :class:`TokenSequence`:
 - word-local neighbour access (prev/next/at/neighbors) incl. boundaries
 - character spans
 - phonological-class predicates delegating to vowels.py
-- additivity: tokenize()/grapheme_tokens()/ipa_best() unchanged
+- additivity: tokenize()/grapheme_tokens()/lattice top unchanged
 """
 import pytest
 
@@ -21,6 +21,7 @@ from orthography2ipa.vowels import (
     is_front_vowel,
     is_orthographic_vowel,
 )
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -263,15 +264,15 @@ def test_tokenize_output_unchanged(tok_pt):
         assert base == via_ctx
 
 
-def test_grapheme_tokens_and_ipa_best_unchanged(tok_pt):
+def test_grapheme_tokens_and_lattice_best_unchanged(tok_pt):
     # snapshot a few known transcriptions and confirm the context layer
     # neither changes them nor is required to obtain them.
     for w in _CORPUS:
         gt_before = tok_pt.grapheme_tokens(w)
-        ipa_before = tok_pt.ipa_best(w)
+        ipa_before = best_ipa(tok_pt, w)
         seq = tok_pt.tokenize_with_context(w)  # build context view
         gt_after = tok_pt.grapheme_tokens(w)
-        ipa_after = tok_pt.ipa_best(w)
+        ipa_after = best_ipa(tok_pt, w)
         assert gt_before == gt_after
         assert ipa_before == ipa_after
         # the context view wraps exactly the grapheme tokens

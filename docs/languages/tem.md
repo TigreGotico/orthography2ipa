@@ -24,7 +24,7 @@ Temne is an Atlantic-Congo language, written in the Latin script. Glottolog plac
 | Region | [Africa](by-region.md#africa) > [Guinea](by-region.md#guinea), [Sierra Leone](by-region.md#sierra-leone) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`tem` in the data explorer](https://tigregotico.github.io/orthography2ipa/#tem) |
 | Spec file | [`tem.json`](../../orthography2ipa/data/tem.json) |
 <!-- atlas:header end -->

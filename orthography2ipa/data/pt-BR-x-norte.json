@@ -556,7 +556,8 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
+      "notes": "UNSOURCED: Lima and Scherre (2018), p. 32, state a palatal coda sibilant for Recife, not this raising rule. The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising.",
+      "citation_status": "unsourced"
     },
     {
       "id": "BR_RAISE_FINAL_OS",
@@ -571,7 +572,8 @@
         "ʃ"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising."
+      "notes": "UNSOURCED: Lima and Scherre (2018), p. 32, state a palatal coda sibilant for Recife, not this raising rule. The palatal coda sibilant of this variety is [ʃ], so the base rule must also match [ʃ]; the plural endings raise as in the base (dentes, ovos). UNSOURCED: no consulted source describes the raising of final -es/-os before the palatal coda [ʃ] in this variety. Lima & Scherre (2018: 32), citing Macedo (2004), give Recife a palatal coda 'sem restrição contextual de ocorrência'; that covers the coda, not the raising.",
+      "citation_status": "unsourced"
     },
     {
       "id": "BR_CODA_X",

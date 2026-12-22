@@ -48,7 +48,7 @@ The [spec file](../../orthography2ipa/data/sa.json) holds the full notes, with t
 
 These specs name `sa` as their parent. They are sorted by country, and a lect with no recorded country comes last.
 
-- [Assamese](as.md) `as`: Bangladesh, Bhutan, India, production tier
+- [Assamese](as.md) `as`: Bangladesh, Bhutan, India, research tier
 - [Hindi](hi.md) `hi`: Bangladesh, Bhutan, India, Nepal, research tier
 - [Bengali](bn.md) `bn`: Bangladesh, India, Nepal, research tier
 - [Gujarati](gu.md) `gu`: Bangladesh, India, Pakistan, research tier

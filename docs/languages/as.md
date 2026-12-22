@@ -9,7 +9,7 @@ see: `docs/languages/sa.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Assamese is an Indo-Aryan language, written in the Bengali script. Glottolog places it in Bangladesh, Bhutan and India. The `as` spec is at the production tier. It cites 4 sources and has 2 scored datasets.
+Assamese is an Indo-Aryan language, written in the Bengali script. Glottolog places it in Bangladesh, Bhutan and India. The `as` spec is at the research tier. It cites 4 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -23,7 +23,7 @@ Assamese is an Indo-Aryan language, written in the Bengali script. Glottolog pla
 | Family | [Indo-European](by-family.md#indo-european) > [Indo-Iranian > Indo-Aryan](by-family.md#indo-european--indo-iranian--indo-aryan) |
 | Region | [Eurasia](by-region.md#eurasia) > [Bangladesh](by-region.md#bangladesh), [Bhutan](by-region.md#bhutan), [India](by-region.md#india) |
 | Script | [Bengali](by-script.md#bengali) (abugida) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1400, living |
 | Parent | [Sanskrit](sa.md) `sa` |
 | Explorer | [`as` in the data explorer](https://tigregotico.github.io/orthography2ipa/#as) |

@@ -22,7 +22,7 @@ Assyrian Neo-Aramaic is a Central Semitic language, written in the Syriac script
 | Region | [Africa](by-region.md#several-macroareas), [Eurasia](by-region.md#several-macroareas) |
 | Script | [Syriac](by-script.md#syriac) (abjad) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Central Semitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cent2236) `x-clade-cent2236` |
+| Ancestor | [Proto-Central-Semitic](https://tigregotico.github.io/orthography2ipa/#sem-x-central) `sem-x-central` |
 | Explorer | [`aii` in the data explorer](https://tigregotico.github.io/orthography2ipa/#aii) |
 | Spec file | [`aii.json`](../../orthography2ipa/data/aii.json) |
 <!-- atlas:header end -->

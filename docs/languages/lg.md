@@ -23,7 +23,7 @@ Luganda is a Bantu language, written in the Latin script. Glottolog places it in
 | Region | [Africa](by-region.md#africa) > [Uganda](by-region.md#uganda) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`lg` in the data explorer](https://tigregotico.github.io/orthography2ipa/#lg) |
 | Spec file | [`lg.json`](../../orthography2ipa/data/lg.json) |
 <!-- atlas:header end -->

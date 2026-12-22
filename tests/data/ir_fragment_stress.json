@@ -1,0 +1,8 @@
+{
+  "ir_version": 1,
+  "langs": ["pt-PT"],
+  "stress": {
+    "noncohering_suffixes": [],
+    "final_stress_endings": ["r", "l", "x", "i"]
+  }
+}

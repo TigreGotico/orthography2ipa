@@ -23,7 +23,7 @@ Tumbuka is a Bantu language, written in the Latin script. Glottolog places it in
 | Region | [Africa](by-region.md#africa) > [Malawi](by-region.md#malawi), [Zambia](by-region.md#zambia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`tum` in the data explorer](https://tigregotico.github.io/orthography2ipa/#tum) |
 | Spec file | [`tum.json`](../../orthography2ipa/data/tum.json) |
 <!-- atlas:header end -->

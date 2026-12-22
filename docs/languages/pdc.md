@@ -25,7 +25,7 @@ Pennsylvania German (Pennsylvania Dutch) is a Germanic language, written in the 
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1700, living |
-| Parent | [Germanic](https://tigregotico.github.io/orthography2ipa/#x-clade-germ1287) `x-clade-germ1287` |
+| Ancestor | [Proto-Germanic (reconstructed)](https://tigregotico.github.io/orthography2ipa/#gem) `gem` |
 | Explorer | [`pdc` in the data explorer](https://tigregotico.github.io/orthography2ipa/#pdc) |
 | Spec file | [`pdc.json`](../../orthography2ipa/data/pdc.json) |
 <!-- atlas:header end -->

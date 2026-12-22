@@ -1,43 +1,14 @@
-"""What the writing does not say — and admitting it.
+"""What the writing does not say, and admitting it.
 
-An abjad does not write its short vowels. Standard Arabic spells ⟨كتب⟩ and
-leaves the reader to decide between *kataba*, *kutiba*, *kutub* and *kattaba* —
-the choice is morphological and syntactic, and the letters carry none of it.
-
-The engine has always had to produce *something* for such a word, so it falls
-back on a default reading. That is the only sensible thing to do, and it is also
-a **guess dressed as an answer**: the output is a confident IPA string with no
-signal that the vowels in it were invented. A caller cannot tell a transcription
-the orthography determined from one the engine made up.
-
-This module closes that gap. It does not change any transcription and it does
-not restore the missing marks — diacritic restoration is a statistical,
-morphosyntactic problem that no grapheme table can express, and it belongs to a
-diacritizer, not here. What it does is make the *silence* visible:
-
-* :func:`is_underdetermined` — is this word's reading a guess?
-* :func:`underdetermined_positions` — exactly which letters the reading invented
-  a vowel for;
-* :func:`mark_density` — how much of the word the writing actually determines.
-
-:attr:`~orthography2ipa.types.LanguageSpec.script_type` already recorded that an
-orthography *is* an abjad, but the fact sat there as inert metadata. Paired with
-:attr:`~orthography2ipa.types.LanguageSpec.optional_marks` it becomes
-operational.
-
-## Why this is the substrate for diacritization
-
-Restoring the marks is a search: for each underdetermined position, which vowel?
-Framed that way it is a **free generation** problem over the whole space of
-readings. But the spec already knows which readings a bare letter *licenses* —
-that is what the grapheme table is — so the search is really a **path selection**
-over a constrained candidate set, which is a far smaller and far safer problem.
-A diacritizer that scores licensed candidates cannot invent a reading the
-orthography forbids; a diacritizer that generates freely can, and does.
-
-That integration belongs downstream, in the library that knows about both the
-diacritizer and the lattice. What belongs *here* is the honest report of where
-the ambiguity is.
+An abjad leaves out its short vowels, so the engine returns a default reading
+that looks like an answer. This module changes no transcription and restores no
+mark. It reports where the spelling leaves the reading open:
+:func:`is_underdetermined` (is the reading a guess), :func:`underdetermined_positions`
+(the letters that got an invented vowel) and :func:`mark_density` (how much of
+the word the writing determines). They pair ``script_type`` with
+``optional_marks``. Diacritic restoration belongs to a diacritizer, which can
+score the candidates that the grapheme table licenses. See
+``docs/specs/data_model.md`` (Underdetermined readings).
 """
 
 from __future__ import annotations

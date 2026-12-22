@@ -24,7 +24,7 @@ Talysh is an Iranian language, written in the Latin script. Glottolog places it 
 | Region | [Eurasia](by-region.md#eurasia) > [Azerbaijan](by-region.md#azerbaijan), [Iran](by-region.md#iran), [Russia](by-region.md#russia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`tly` in the data explorer](https://tigregotico.github.io/orthography2ipa/#tly) |
 | Spec file | [`tly.json`](../../orthography2ipa/data/tly.json) |
 <!-- atlas:header end -->

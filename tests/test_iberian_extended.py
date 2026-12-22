@@ -1039,7 +1039,8 @@ class TestAsturianOccidental:
     def test_h_allophone_inherited(self):
         """h allophone is inherited from base ast (not locally overridden)."""
         # No local allophones block in occidental — inherited silently
-        pass
+        assert _allophone(self.spec, "h") == ["h"]
+        assert _allophone(self.spec, "h") == _allophone(_load("ast"), "h")
 
     def test_ll_dot_che_vaqueira(self):
         """ḷḷ notation for che vaqueira is now deprecated in spec; only l.l and ts are encoded.
@@ -1319,10 +1320,9 @@ class TestMiraneseIfanes:
         request.cls.spec = _load(self.LANGUAGE_CODE)
 
     def test_ie_tilde_tracks_central(self):
-        """iê keeps the Central diphthong [jɪ] (Raiano does not monophthongise,
-        unlike Sendinese which reduces it to [i]). The nucleus is Leite de
-        Vasconcellos's ẹ̌ (v1 §2, p. 173)."""
-        _assert_first(_grapheme(self.spec, "iê"), "jɪ", label="iê")
+        """iê is [e] in Ifanes (Convenção 1999, footnote 13: "Numas localidades,
+        como Ifanes, verifica-se a redução de [je] para [e]"); Sendinese has [i]."""
+        _assert_first(_grapheme(self.spec, "iê"), "e", label="iê")
 
     def test_parent_is_mwl(self):
         assert self.spec.inherits == "mwl"

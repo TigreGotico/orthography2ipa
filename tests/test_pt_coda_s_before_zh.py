@@ -99,7 +99,7 @@ MARKS = set("ˈˌ")
 def test_rule_specs_are_every_spec_with_the_rule():
     from orthography2ipa.registry import available_codes
     found = set()
-    for code in available_codes():
+    for code in available_codes(include_stubs=True):
         try:
             rules = get(code).sandhi_rules or ()
         except Exception:

@@ -25,7 +25,7 @@ Oromo is a Cushitic language, written in the Latin script. Glottolog places it i
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1991, living |
-| Parent | [Cushitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cush1243) `x-clade-cush1243` |
+| Parent | [Proto-Cushitic (family node)](https://tigregotico.github.io/orthography2ipa/#cus) `cus` |
 | Explorer | [`om` in the data explorer](https://tigregotico.github.io/orthography2ipa/#om) |
 | Spec file | [`om.json`](../../orthography2ipa/data/om.json) |
 <!-- atlas:header end -->

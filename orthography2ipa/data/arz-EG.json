@@ -756,6 +756,16 @@
       "notes": "Lexicon with transcriptions confirming jim→ɡ and qaf→ʔ reflexes."
     },
     {
+      "id": "abdelmassih1979",
+      "author": "Abdel-Massih, E. T., Abdel-Malek, Z. N. and Badawi, E.-S. M.",
+      "year": 1979,
+      "title": "A Comprehensive Study of Egyptian Arabic, vol. 3: A Reference Grammar of Egyptian Arabic (preliminary edition)",
+      "publisher": "Center for Near Eastern and North African Studies, University of Michigan, Ann Arbor",
+      "url": null,
+      "pages": "83",
+      "notes": "Read in the saved page image. Entry DEFINITE ARTICLE: FORM, p. 83: 'In EA, the definite article is /il-/'."
+    },
+    {
       "id": "holes2004",
       "author": "Holes, C.",
       "year": 2004,
@@ -821,7 +831,10 @@
         "ّ",
         "ْ"
       ],
-      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE in ar."
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE in ar. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, p. 83, 'Definite article: form': 'In EA, the definite article is /il-/'; the /l/ assimilates obligatorily to a following dental consonant or /ʃ/, and the examples ittaman, issamaka, iʃʃams show the article with no word before it. The page gives the sounds, not the Arabic letters, so the letter list is this spec's own reading.",
+      "source_id": "abdelmassih1979",
+      "locator": "p. 83, Definite article: form",
+      "citation_status": "cited"
     },
     {
       "id": "AR_SUN_ARTICLE_EMPHATIC",
@@ -849,7 +862,10 @@
         "ّ",
         "ْ"
       ],
-      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE_EMPHATIC in ar."
+      "notes": "This lect's own article vowel and letter value; see AR_SUN_ARTICLE_EMPHATIC in ar. Abdel-Massih, Abdel-Malek & Badawi (1979), vol. 3, p. 83, 'Definite article: form': 'In EA, the definite article is /il-/'; the /l/ assimilates obligatorily to a following dental consonant or /ʃ/, and the examples ittaman, issamaka, iʃʃams show the article with no word before it. The page gives the sounds, not the Arabic letters, so the letter list is this spec's own reading.",
+      "source_id": "abdelmassih1979",
+      "locator": "p. 83, Definite article: form",
+      "citation_status": "cited"
     },
     {
       "id": "AR_EG_EMPH_BACK_A_AFTER",

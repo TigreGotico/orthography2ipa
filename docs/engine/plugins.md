@@ -47,7 +47,7 @@ The interpreter has four fixed hooks, the fields of `orthography2ipa.ir.interpre
 | `text(run) -> run` | on each plain run of the input, before the interpreter prepares it | the normalize plugins, then the deprecated `normalizer` |
 | `rescore(word, tokens, slots, syllables, stressed) -> slots` | on the beam slots of each word, before the allophony pass of the IR | `Pipeline(rescore=...)` and the rescore plugins |
 | `syllables(word) -> syllables or None` | in place of the written syllable division of the IR | `Pipeline(syllabifier=...)` |
-| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | the sentence rescorers, then `Pipeline(sandhi=...)` or the sandhi plugins |
+| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | `Pipeline(sandhi=...)` or the sandhi plugins |
 
 The sentence stage runs in this order: the words, the IR sandhi, the `sandhi` hook, the dialect program, NFC.
 
@@ -105,7 +105,6 @@ The `spec` argument of `G2P` is compiled with `build_ir(code, spec=...)` for tha
 | Rescorer | `Pipeline(rescore=...)`, a plugin of the `orthography2ipa.rescore` entry points | `rescore` |
 | Syllabifier | `Pipeline(syllabifier=...)` | `syllables` |
 | Sandhi | `Pipeline(sandhi=...)`, a plugin of the `orthography2ipa.sandhi` entry points | `sandhi` |
-| Sentence rescorer | the `sentence_rescorer` argument | `sandhi` |
 | Forced pronunciation | `<phoneme ph="...">` markup in the text | interpreter argument |
 | Caller spec | the `spec` argument of `G2P` | compile option |
 | Board option | `expose_ambiguous_endings=False` | compile option |
@@ -115,9 +114,9 @@ The entry-point groups other than the two lexicon groups are deprecated. [archit
 
 ## What an export leaves out
 
-`export_to_loom` writes the IR of each language and the Lua interpreter. It writes no Python, so no extension of the table above goes into the GGUF. The Lua interpreter has no host hooks, and loom carries no lexicon.
+`export_to_loom` writes the IR of each language and the Lua interpreter. It writes no Python, so no extension of the table above goes into the GGUF. The Lua interpreter has no host hooks. The lexicon of an engine (`Pipeline(lexicon=...)`) travels as the `words` table of the IR.
 
-A voice that was trained with a host-side extension therefore gets other phonemes in loom. Train a voice for loom with `G2P(lang, pipeline=Pipeline(lexicon={}))`, so that it reads no lexicon and runs on the IR alone. [loom_export.md](../guide/loom_export.md) gives the export steps, and [revisions.md](../guide/revisions.md) says which revision to record.
+A voice that was trained with a host-side extension therefore gets other phonemes in loom. A voice that uses only `Pipeline(lexicon=...)` and the spec keeps its phonemes in loom, because the export writes the lexicon into the IR. [loom_export.md](../guide/loom_export.md) gives the export steps, and [revisions.md](../guide/revisions.md) says which revision to record.
 
 ---
 [← Compiler, IR and interpreters](ir.md) · [Home](../index.md) · [Tokenizer →](tokenizer.md)

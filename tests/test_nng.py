@@ -6,7 +6,7 @@ nasal-vowel system, sourced from the citations carried in
 ``orthography2ipa/data/ngh.json``: the linguo-pulmonic contour click series
 (click + delayed uvular release) and the circumflex alternate nasalization
 diacritic. Words are drawn from the cached wikipron gold
-(``.benchmark_cache/ngh_latn_broad.tsv``); the IPA is the value the cited
+(``ngh_latn_broad.tsv`` in the gold cache); the IPA is the value the cited
 description predicts, not a value read back from any engine.
 
 Run with:

@@ -22,7 +22,7 @@ Laz is a Kartvelian language, written in the Georgian script. Glottolog places i
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Georgian](by-script.md#georgian) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Kartvelian](https://tigregotico.github.io/orthography2ipa/#x-clade-kart1248) `x-clade-kart1248` |
+| Parent | [Proto-Kartvelian (family node)](https://tigregotico.github.io/orthography2ipa/#ccs) `ccs` |
 | Explorer | [`lzz` in the data explorer](https://tigregotico.github.io/orthography2ipa/#lzz) |
 | Spec file | [`lzz.json`](../../orthography2ipa/data/lzz.json) |
 <!-- atlas:header end -->

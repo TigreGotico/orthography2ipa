@@ -14,24 +14,26 @@ import argparse
 import json
 import os
 import sys
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 
-def _language_count() -> int:
-    """Number of catalogued languages (clade-only helper nodes excluded),
-    computed from the registry so the help text never goes stale."""
+def _language_counts() -> Tuple[int, int]:
+    """Languages with rules, and stubs (clade nodes excluded)."""
     from orthography2ipa.registry import available_codes
 
-    return len(available_codes())
+    ruled = len(available_codes())
+    return ruled, len(available_codes(include_stubs=True)) - ruled
 
 
 def _build_parser() -> argparse.ArgumentParser:
     """Build the top-level argument parser with subcommands."""
+    ruled, stubs = _language_counts()
     parser = argparse.ArgumentParser(
         prog="orthography2ipa",
         description=(
             f"Grapheme-to-IPA mappings and phonological tools for "
-            f"{_language_count()} languages."
+            f"{ruled} languages with cited rules, plus {stubs} stub specs "
+            f"that name a language and hold no rules."
         ),
     )
     parser.add_argument(
@@ -48,6 +50,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_list.add_argument(
         "--family", type=str, default=None,
         help="Filter codes to a single family (e.g. Romance).",
+    )
+    p_list.add_argument(
+        "--include-stubs", action="store_true",
+        help="Also list the stub specs, which hold no cited rules.",
     )
     p_list.add_argument(
         "--json", action="store_true", dest="as_json",
@@ -164,12 +170,17 @@ def _cmd_list(args: argparse.Namespace) -> None:
             for fam, codes in sorted(families.items()):
                 print(f"{fam}: {', '.join(sorted(codes))}")
     else:
-        codes = sorted(available_codes())
+        codes = available_codes(include_stubs=args.include_stubs)
         if args.as_json:
             print(json.dumps(codes, ensure_ascii=False, indent=2))
         else:
             for c in codes:
                 print(c)
+        if not args.include_stubs:
+            sys.stdout.flush()
+            stubs = len(available_codes(include_stubs=True)) - len(codes)
+            print(f"{len(codes)} languages with rules; {stubs} stub specs "
+                  f"not listed (--include-stubs).", file=sys.stderr)
 
 
 def _cmd_info(args: argparse.Namespace) -> None:

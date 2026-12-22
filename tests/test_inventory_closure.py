@@ -38,7 +38,7 @@ from orthography2ipa.vowels import SONORITY_LIQUID, SONORITY_STOP, sonority_clas
 
 #: Every spec, clade nodes included — a clade carries no phonology and so emits
 #: nothing, but sweeping it costs nothing and proves the property is total.
-ALL_CODES = sorted(available_codes(include_clades=True))
+ALL_CODES = sorted(available_codes(include_clades=True, include_stubs=True))
 
 
 def _segments_written(spec, atoms) -> set:

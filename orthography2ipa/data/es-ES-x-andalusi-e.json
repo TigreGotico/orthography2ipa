@@ -119,6 +119,16 @@
       "url": null,
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "lipski2018_dialects",
+      "author": "Lipski, John M.",
+      "year": 2018,
+      "title": "Dialects of Spanish and Portuguese",
+      "publisher": "In C. Boberg, J. Nerbonne & D. Watt (eds.), The Handbook of Dialectology, ch. 30, Wiley-Blackwell",
+      "url": null,
+      "pages": "p. 501",
+      "notes": "READ (saved chapter). p. 501: «In eastern Andalusia, loss of word‐final /s/ is reflected in laxing of the preceding vowel.»"
     }
   ],
   "wikipedia": [
@@ -146,7 +156,10 @@
       "followed_by_phoneme": [
         "h"
       ],
-      "notes": "Eastern Andalusian vocalismo abierto: the mid/low vowel before an aspirated or lost /s/ opens, and the open vowel becomes the sole surviving cue to the plural / 2sg morpheme once the -s itself is gone (Navarro Tomas 1939, El acento andaluz / vocalismo; Cruz Ortiz, Sociofonetica andaluza). ⟨e⟩ before the [h] reflex of coda/final -s opens to [ɛ]: tres [ˈtɾɛ(h)], puestas [ˈpwɛhtæ]. Fires on the phoneme-level right-neighbour [h] (the only source of [h] in the eastern lect, since ⟨j⟩ keeps its velar [x] here)."
+      "notes": "Eastern Andalusian vocalismo abierto: the mid/low vowel before an aspirated or lost /s/ opens, and the open vowel becomes the sole surviving cue to the plural / 2sg morpheme once the -s itself is gone (Navarro Tomas 1939, El acento andaluz / vocalismo; Cruz Ortiz, Sociofonetica andaluza). ⟨e⟩ before the [h] reflex of coda/final -s opens to [ɛ]: tres [ˈtɾɛ(h)], puestas [ˈpwɛhtæ]. Fires on the phoneme-level right-neighbour [h] (the only source of [h] in the eastern lect, since ⟨j⟩ keeps its velar [x] here). Source check: Lipski (2018), ch. 30, p. 501, writes «In eastern Andalusia, loss of word‐final /s/ is reflected in laxing of the preceding vowel» and shows it with «perro [‘pe.ro] “dog” versus perros [‘pɛ.rɔ] “dogs.”», that is e to [ɛ] and o to [ɔ] before a lost final /s/. The sources give the context of a lost final /s/ and one example. They do not state the opening before an aspirated [h] or before a word-internal coda s.",
+      "source_id": "lipski2018_dialects",
+      "locator": "ch. 30, p. 501",
+      "citation_status": "partial"
     },
     {
       "id": "EAND_OPEN_O_BEFORE_S",
@@ -157,7 +170,10 @@
       "followed_by_phoneme": [
         "h"
       ],
-      "notes": "⟨o⟩ before the [h] reflex of coda/final -s opens to [ɔ]: estos [ˈɛhtɔ], kilos [ˈkilɔ], euros [ˈɛwɾɔ] (Navarro Tomas 1939; Cruz Ortiz). See EAND_OPEN_E_BEFORE_S."
+      "notes": "⟨o⟩ before the [h] reflex of coda/final -s opens to [ɔ]: estos [ˈɛhtɔ], kilos [ˈkilɔ], euros [ˈɛwɾɔ] (Navarro Tomas 1939; Cruz Ortiz). See EAND_OPEN_E_BEFORE_S. Source check: Lipski (2018), ch. 30, p. 501, writes «In eastern Andalusia, loss of word‐final /s/ is reflected in laxing of the preceding vowel» and shows it with «perro [‘pe.ro] “dog” versus perros [‘pɛ.rɔ] “dogs.”», that is e to [ɛ] and o to [ɔ] before a lost final /s/. The sources give the context of a lost final /s/ and one example. They do not state the opening before an aspirated [h] or before a word-internal coda s.",
+      "source_id": "lipski2018_dialects",
+      "locator": "ch. 30, p. 501",
+      "citation_status": "partial"
     },
     {
       "id": "EAND_OPEN_A_BEFORE_S",
@@ -168,7 +184,8 @@
       "followed_by_phoneme": [
         "h"
       ],
-      "notes": "⟨a⟩ before the [h] reflex of coda/final -s opens to [æ]: tazas [ˈtaθæ], las [ˈlæ], buenas [ˈbwenæ] (Navarro Tomas 1939; Cruz Ortiz). High vowels /i u/ resist opening and are deliberately not rewritten (buscas [ˈbuhkæ], not [ˈbʊhkæ])."
+      "notes": "UNSOURCED: Herrero de Haro (2019), p. 57, writes that vowels open before a deleted /-s/, not that /a/ becomes [æ]. ⟨a⟩ before the [h] reflex of coda/final -s opens to [æ]: tazas [ˈtaθæ], las [ˈlæ], buenas [ˈbwenæ] (Navarro Tomas 1939; Cruz Ortiz). High vowels /i u/ resist opening and are deliberately not rewritten (buscas [ˈbuhkæ], not [ˈbʊhkæ]).",
+      "citation_status": "unsourced"
     },
     {
       "id": "EAND_DELETE_FINAL_H",
@@ -177,7 +194,10 @@
       ],
       "surface": "",
       "word_final": true,
-      "notes": "After the preceding vowel has opened, a WORD-FINAL aspirated -s is dropped, so the open vowel alone marks the plural: las tres [læ ˈtɾɛ], los libros [lɔ ˈliβɾɔ]. A word-INTERNAL coda [h] (before a consonant) is kept: estos [ˈɛhtɔ] retains the first [h]. Ordered after the opening rules so the [h] has already conditioned the vowel before it is removed. RESIDUAL / honest scoping: true leftward VOWEL HARMONY across an intervening consonant (the euros e-opening, [ˈɛwɾɔ], where the stressed vowel is not itself adjacent to an -s) is NOT modelled — the allophone layer's neighbour conditions are segment-adjacent (immediate, or one grapheme away by class), so an autosegmental vowel-tier that skips consonants is not expressible here. Only LOCAL opening (a mid/low vowel immediately before the [h] of -s) is applied; this matches the arbitrated gold everywhere except the single euros-type token, which stays half-open."
+      "notes": "After the preceding vowel has opened, a WORD-FINAL aspirated -s is dropped, so the open vowel alone marks the plural: las tres [læ ˈtɾɛ], los libros [lɔ ˈliβɾɔ]. A word-INTERNAL coda [h] (before a consonant) is kept: estos [ˈɛhtɔ] retains the first [h]. Ordered after the opening rules so the [h] has already conditioned the vowel before it is removed. RESIDUAL / honest scoping: true leftward VOWEL HARMONY across an intervening consonant (the euros e-opening, [ˈɛwɾɔ], where the stressed vowel is not itself adjacent to an -s) is NOT modelled — the allophone layer's neighbour conditions are segment-adjacent (immediate, or one grapheme away by class), so an autosegmental vowel-tier that skips consonants is not expressible here. Only LOCAL opening (a mid/low vowel immediately before the [h] of -s) is applied; this matches the arbitrated gold everywhere except the single euros-type token, which stays half-open. Source check: Lipski (2018), ch. 30, p. 501: «In eastern Andalusia, loss of word‐final /s/ is reflected in laxing of the preceding vowel». The page states the loss of word-final /s/ and the laxing of the preceding vowel. It does not state that an aspirated [h] is the stage before the loss, nor that a word-internal [h] stays.",
+      "source_id": "lipski2018_dialects",
+      "locator": "ch. 30, p. 501",
+      "citation_status": "partial"
     },
     {
       "id": "ES_S_VOICING",

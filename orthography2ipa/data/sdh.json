@@ -91,7 +91,7 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point."
   },
-  "inherits": "x-clade-indo1319",
+  "inherits": "ine",
   "ancestors": [
     {
       "code": "x-clade-indo1319",

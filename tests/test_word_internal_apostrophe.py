@@ -64,7 +64,7 @@ def test_every_english_spec_declares_or_inherits_it(code):
 
 
 def test_no_other_spec_opts_in():
-    declared = {code for code in o2i.available_codes()
+    declared = {code for code in o2i.available_codes(include_stubs=True)
                 if load_json_spec(code).word_internal_apostrophe}
     assert ENGLISH <= declared
     assert {c for c in declared if not c.startswith(DECLARING_PREFIXES)} == set()

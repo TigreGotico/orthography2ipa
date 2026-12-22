@@ -29,7 +29,7 @@ Usage::
     python scripts/check_unmapped_graphemes.py --lang enm          # one language
     python scripts/check_unmapped_graphemes.py --dataset wikipron  # one dataset, every language it gates
 
-Only gating languages whose gold is already cached under ``.benchmark_cache``
+Only gating languages whose gold is already cached in the gold cache
 are scored — this avoids triggering a download for every registered dataset.
 Network access is blocked for the duration of the run, so any dataset/lang
 combination without a local cache hit is skipped, not fetched.

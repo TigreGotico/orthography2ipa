@@ -95,7 +95,8 @@ def test_a_catalan_written_accent_keeps_the_mark(word, onset):
     # Pretonic ⟨e⟩ before a vowel is the glide (PT_PRETONIC_E_GLIDE), so the
     # stressed syllable of teatro starts at the onset [tj].
     ("teatro", "tj"),
-    ("diabo", "a"),
+    # Infopédia: diabo [ˈdjabu] (PT_PRETONIC_I_GLIDE).
+    ("diabo", "dj"),
     ("havaiano", "j"),
     ("coiote", "j"),
 ])

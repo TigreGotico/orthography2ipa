@@ -101,7 +101,7 @@ class TestStressIntegration:
 
     def test_marked_vowels_are_graphemes(self):
         """Stress-marked vowels a spec declares must be transcribable."""
-        for code in available_codes():
+        for code in available_codes(include_stubs=True):
             spec = get(code)
             if spec.stress is None or spec.quality is QualityTier.STUB:
                 continue

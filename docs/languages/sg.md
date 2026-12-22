@@ -25,7 +25,7 @@ Sango is an Atlantic-Congo language, written in the Latin script. Glottolog plac
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`sg` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sg) |
 | Spec file | [`sg.json`](../../orthography2ipa/data/sg.json) |
 <!-- atlas:header end -->

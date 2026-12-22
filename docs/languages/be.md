@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Belarusian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 6 countries. The `be` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
+Belarusian is an East Slavic language, written in the Cyrillic script. Glottolog places it in 6 countries. The `be` spec is at the research tier. It cites 4 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Standard Belarusian (Tarashkevitsa/Narkamaŭka). Distinctive features: ⟨г⟩ = [ɣ] (voiced velar fricative, not plosive), ⟨ў⟩ = [w] (unique letter for non-syllabic /w/), pervasive аканне (unstressed /ɔ/ → [a]), яканне (unstressed /ɛ/ → [i] after soft consonants), full affricate writing: ⟨дз⟩ = [dz], ⟨дж⟩ = [dʒ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 3 works, from 1993 to 2010. [Sources](#sources) lists them. The spec file writes all 110 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1993 to 2012. [Sources](#sources) lists them. The spec file writes all 110 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/be.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,11 +51,12 @@ No spec names `be` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 3 works. 0 of them have a DOI or a URL. The spec file holds a note on what 1 of them support.
+The spec cites 4 works. 0 of them have a DOI or a URL. The spec file holds a note on what 2 of them support.
 
 1. <a id="src-comrie_corbett1993"></a>Comrie, B. & Corbett, G. (eds.) (1993). *The Slavonic Languages*. Routledge.
 2. <a id="src-chahouski_chahouskaya2010"></a>Čachoŭski, H. K. & Čachoŭskaja, T. L. (2010). *Suchasnaja bielaruskaja mova. Fanietyka. Fanalohija. Arfaepija (electronic lecture course)*. Belarusian State University, Philological Faculty. Cited: 105.
 3. <a id="src-mayo1993"></a>Mayo, P. (1993). *Belorussian*. in B. Comrie & G. Corbett (eds.), The Slavonic Languages.
+4. <a id="src-valochka_zelianka2012"></a>Valochka, G. M. & Zelianko, V. U. (2012). *Bielaruskaja mova. 5-9 klasy. Vyvuchaem bielaruski pravapis (3rd ed.)*. Aversev, Minsk. Cited: 126.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -239,25 +240,25 @@ The spec applies 34 allophone rules after the letters are read. The change colum
 | `BE_PALAT_ts` | /ts/ → [tsʲ], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_d` | /d/ → [dzʲ], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_t` | /t/ → [tsʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_n` | /n/ → [nʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_ɫ` | /ɫ/ → [lʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_s` | /s/ → [sʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_z` | /z/ → [zʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_b` | /b/ → [bʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_v` | /v/ → [vʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_m` | /m/ → [mʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_p` | /p/ → [pʲ], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_PALAT_f` | /f/ → [fʲ], before [je] [jo] [ju] [ja] [i] | - | - |
+| `BE_PALAT_n` | /n/ → [nʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_ɫ` | /ɫ/ → [lʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_s` | /s/ → [sʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_z` | /z/ → [zʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_b` | /b/ → [bʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_v` | /v/ → [vʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_m` | /m/ → [mʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_p` | /p/ → [pʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_PALAT_f` | /f/ → [fʲ], before [je] [jo] [ju] [ja] [i] | - | [Valochka 2012](#src-valochka_zelianka2012) |
 | `BE_PALAT_nː` | /nː/ → [nʲː], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_lː` | /lː/ → [lʲː], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_sː` | /sː/ → [sʲː], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_zː` | /zː/ → [zʲː], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_tsː` | /tsː/ → [tsʲː], before [je] [jo] [ju] [ja] [i] | - | - |
 | `BE_PALAT_dzː` | /dzː/ → [dzʲː], before [je] [jo] [ju] [ja] [i] | - | - |
-| `BE_DEIOTA_je` | /je/ → [e], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | - |
-| `BE_DEIOTA_jo` | /jo/ → [o], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | - |
-| `BE_DEIOTA_ju` | /ju/ → [u], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | - |
-| `BE_DEIOTA_ja` | /ja/ → [a], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | ⟨Дар'я⟩ [darja] | - |
+| `BE_DEIOTA_je` | /je/ → [e], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_DEIOTA_jo` | /jo/ → [o], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_DEIOTA_ju` | /ju/ → [u], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | - | [Valochka 2012](#src-valochka_zelianka2012) |
+| `BE_DEIOTA_ja` | /ja/ → [a], after [b] [d] [dz] [dzː] [f] [j] [k] [lː] and 20 more | ⟨Дар'я⟩ [darja] | [Valochka 2012](#src-valochka_zelianka2012) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

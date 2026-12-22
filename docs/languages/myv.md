@@ -24,7 +24,7 @@ Erzya is an Uralic language, written in the Cyrillic script. Glottolog places it
 | Region | [Eurasia](by-region.md#eurasia) > [Azerbaijan](by-region.md#azerbaijan), [Belarus](by-region.md#belarus), [Estonia](by-region.md#estonia), [Kazakhstan](by-region.md#kazakhstan), [Latvia](by-region.md#latvia), [Lithuania](by-region.md#lithuania), [Russia](by-region.md#russia), [Ukraine](by-region.md#ukraine) |
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`myv` in the data explorer](https://tigregotico.github.io/orthography2ipa/#myv) |
 | Spec file | [`myv.json`](../../orthography2ipa/data/myv.json) |
 <!-- atlas:header end -->

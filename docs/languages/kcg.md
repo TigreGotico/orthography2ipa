@@ -24,7 +24,7 @@ Tyap is an Atlantic-Congo language, written in the Latin script. Glottolog place
 | Region | [Africa](by-region.md#africa) > [Nigeria](by-region.md#nigeria) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`kcg` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kcg) |
 | Spec file | [`kcg.json`](../../orthography2ipa/data/kcg.json) |
 <!-- atlas:header end -->

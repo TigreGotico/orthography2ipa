@@ -35,7 +35,7 @@
       "notes": "The Zeelandic spelling norm. Defines its signs by comparison with Standard Dutch and gives no IPA; deliberately pan-dialectal, so its graphemes do not map to single IPA values."
     }
   ],
-  "inherits": "x-clade-germ1287",
+  "inherits": "gem",
   "ancestors": [
     {
       "code": "x-clade-germ1287",

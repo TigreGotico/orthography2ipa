@@ -24,7 +24,7 @@ Kikuyu is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Region | [Africa](by-region.md#africa) > [Kenya](by-region.md#kenya) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ki` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ki) |
 | Spec file | [`ki.json`](../../orthography2ipa/data/ki.json) |
 <!-- atlas:header end -->

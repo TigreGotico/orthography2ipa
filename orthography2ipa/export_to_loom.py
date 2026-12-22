@@ -1,46 +1,18 @@
 """Export compiled o2i IRs as one self-contained loom GGUF.
 
-The file carries one compiled IR (docs/ir/o2i-ir-v1.md) per requested
-language and the Lua interpreter that runs it. Nothing else of the spec data
-goes in: the compiler has already resolved inheritance, so the IR of a
-language is its whole closure. A voice exports the languages it was trained
-with, and ``rev`` compiles them from the spec data of that git ref, so the
-file keeps the rules that produced its training phonemes.
-
-The file is a loom phonemizer of kind ``lua``. ``loom.phonemizer.script`` is
-the interpreter, and ``loom.phonemizer.data.<lang>`` is the IR JSON of each
-language. loom passes only numbers between host and script; ``lang`` is a
-0-based index into ``loom.text.languages``:
-
-* the host defines ``phonemizer_data(lang) -> string``, and the script calls it
-  the first time it needs a language;
-* ``phonemize(codepoints, lang) -> ipa, unmapped`` returns the IPA and the
-  codepoints that the transcription drops (``Interpreter.unmapped``);
-* ``syllables(codepoints, lang[, mode]) -> codepoints, stressed, dropped``
-  returns the text with "." between the syllables of each word, the 0-based
-  stressed syllable of each word (-1: no stress), and the dropped codepoints
-  as ``phonemize`` gives them (``Interpreter.syllabify_text``). *mode* is
-  "written" (the default: car.ro, pas.so) or "phonological" (ca.rro, the
-  syllables of the transcription);
-* a language with a ``contact`` part (docs/ir/o2i-ir-v1.md, 3.5.1) reads
-  its loanwords with a donor IR. ``loom.phonemizer.donors`` lists the donor
-  codes, and ``loom.phonemizer.data.<donor>`` holds each donor IR. The
-  ``lang`` of ``phonemizer_data`` counts the languages first, then the donors
-  in list order. A donor is not in ``loom.text.languages``, and the script
-  refuses to phonemize with it. The script holds the index and the
-  ``donor_words`` of each donor;
-* ``set_lexicon(lang, entries)`` merges ``{word codepoints, ipa codepoints}``
-  pairs into the run-time lexicon of the language. The ruleset does not cover
-  it, so the host records it.
+The file holds one compiled IR (docs/ir/o2i-ir-v1.md) per requested language
+and the Lua interpreter that runs it, as a loom phonemizer of kind ``lua``.
+The IR holds the whole inheritance closure, so no other spec data goes in.
+``rev`` compiles the languages from the spec data of that git ref.
 
     python -m orthography2ipa.export_to_loom --langs pt-PT,kab --out X.gguf [--rev REF] [--fragment PATH ...]
 
-A fragment is a JSON file of plugin data (docs/ir/o2i-ir-v1.md, 3.5). The export
-merges each ``--fragment`` into the IR of each language in its scope and records the sha256
-of each fragment in the ruleset through each IR revision. The names that the fragments list as
-``unsupported`` go to ``loom.phonemizer.unsupported``: the rules the plugin still runs as a host hook.
-
 Python callers use :func:`export_to_loom`, which returns the metadata it writes.
+A bundle holds no host hook: with ``engines``, the export raises
+:class:`HostHooksError` for an engine that has one, unless
+``allow_host_hooks=True``, which records the dropped hooks in
+``loom.phonemizer.dropped_host_hooks``. The Lua entry points, the donor
+layout and the fragments are in ``docs/guide/loom_export.md``.
 """
 import argparse
 import json
@@ -48,8 +20,10 @@ from importlib import resources
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from orthography2ipa.g2p import G2P
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir, contact_entries, fragment_digest, fragment_unsupported
+from orthography2ipa.registry import resolve
 from orthography2ipa.version import VERSION_STR
 
 ARCHITECTURE = "o2i"
@@ -64,6 +38,57 @@ _INERT_TOPOLOGY = {
     "nodes": [],
     "output": "o2i.ruleset",
 }
+
+
+class HostHooksError(ValueError):
+    """An engine to export has host hooks, which a bundle cannot carry."""
+
+
+def host_hooks(engine: G2P) -> List[str]:
+    """The non-empty host hooks of *engine* as ``"H5 rescore: name"`` strings, in stage order.
+
+    The lexicon (H4) is not a hook: the export writes it as a ``words`` table
+    (:func:`lexicon_fragments`).
+    The ``syllables`` hook has no H-number (docs/ir/o2i-ir-v1.md, 3.7.5) and
+    reads ``"S5 syllables: name"``. H0 is the markup of the input, which an
+    engine does not hold.
+    """
+    pipeline, stages = engine.pipeline, engine._stage_plugins
+    found = []
+    if pipeline.expand is not None:
+        found.append(("H1", "expand", _label(pipeline.expand)))
+    if pipeline.mark is not None:
+        found.append(("H2", "mark", _label(pipeline.mark)))
+    normalizers = ([engine.normalizer] if engine.normalizer is not None else []) + stages.get("normalize")
+    found += [("H3", "normalize", _label(n)) for n in normalizers]
+    if pipeline.syllabifier is not None:
+        found.append(("S5", "syllables", _label(pipeline.syllabifier)))
+    found += [("H5", "rescore", _label(r)) for r in engine._host_rescorers]
+    sandhi = [pipeline.sandhi] if pipeline.sandhi is not None else stages.get("sandhi")
+    found += [("H7", "sandhi", _label(p)) for p in sandhi]
+    return [f"{h} {stage}: {name}" for h, stage, name in found]
+
+
+def lexicon_fragments(engines: Sequence[G2P]) -> List[dict]:
+    """The ``words`` fragment of each engine with a pipeline lexicon, scoped to its language.
+
+    A fragment ranks after the spec exceptions and before the rules, as the lexicon does. Two
+    engines of one language need the same lexicon.
+
+    Raises:
+        ValueError: two engines of one language have different lexicons, or a key of a
+            lexicon is not lowercase NFC.
+    """
+    tables: Dict[str, dict] = {}
+    for engine in engines:
+        table = dict(engine.pipeline.lexicon or {})
+        if table and tables.setdefault(engine.lang, table) != table:
+            raise ValueError(f"export_to_loom: two engines of {engine.lang} have different lexicons")
+    return [{"ir_version": 1, "langs": [lang], "words": table} for lang, table in tables.items()]
+
+
+def _label(hook) -> str:
+    return getattr(hook, "__qualname__", None) or type(hook).__qualname__
 
 
 def compile_irs(codes: List[str], rev: Optional[str] = None,
@@ -188,21 +213,22 @@ def phonemizer_identity(code: str, revision: str) -> Dict[str, Optional[str]]:
 
 def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] = None,
                    expect_revisions: Optional[Dict[str, str]] = None,
-                   fragments: Sequence[dict] = ()) -> dict:
+                   fragments: Sequence[dict] = (), engines: Sequence[G2P] = (),
+                   allow_host_hooks: bool = False) -> dict:
     """Write the GGUF of *langs* to *out_path* and return the metadata it holds.
 
-    Without a git checkout of orthography2ipa, the export compiles the
-    installed data, and *data_ref* must be ``None``. *expect_revisions* maps a
-    language to its IR revision (``layout.spec_revision``, the value of
-    the ruleset), not to ``orthography2ipa.spec_revision``. A
-    language whose IR revision differs stops the export before any file is
-    written. *fragments* are plugin fragments merged into each language in their scope; the
-    metadata lists their sha256 digests and the rules they name as unsupported.
+    Without a git checkout, the export compiles the installed data, and *data_ref* must be
+    ``None``. *expect_revisions* maps a language to its IR revision (``layout.spec_revision``,
+    the value of the ruleset), not to ``orthography2ipa.spec_revision``. A differing revision
+    stops the export before any file is written. *fragments* are plugin fragments merged into
+    each language in their scope, and the metadata lists their sha256 digests and the rules
+    they name as unsupported. *engines* are the engines that the bundle stands for; the lexicon of
+    an engine goes in as a ``words`` table. An engine with a host hook stops the export unless *allow_host_hooks* is true, and the file then
+    lists each dropped hook in ``dropped_host_hooks``.
 
-    Raises:
-        RuntimeError: *data_ref* is set and orthography2ipa is not a git checkout.
-        ValueError: *expect_revisions* names a language that is not exported,
-            or a revision differs.
+    Raises ``HostHooksError`` for such an engine, ``RuntimeError`` when *data_ref* is set and
+    this is not a git checkout, and ``ValueError`` when an engine has a language that *langs*
+    does not hold, or *expect_revisions* names an unexported language or a revision differs.
     """
     import numpy as np
     from gguf import GGUFWriter
@@ -212,10 +238,19 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     if data_ref is not None and compiler._checkout() is None:
         raise RuntimeError(f"data_ref={data_ref!r} needs a git checkout of orthography2ipa; "
                            f"an installed package exports only its own data (data_ref=None)")
+    stray = sorted({engine.lang for engine in engines} - {resolve(code) for code in langs})
+    if stray:
+        raise ValueError(f"engines of languages that are not exported: {', '.join(stray)}")
+    dropped = [f"{engine.lang} {hook}" for engine in engines for hook in host_hooks(engine)]
+    if dropped and not allow_host_hooks:
+        raise HostHooksError(
+            "a loom bundle carries no host hook, and these engines have some: " + "; ".join(dropped)
+            + ". Move the behaviour into a plugin fragment, or pass allow_host_hooks=True to export without it")
     expect_revisions = expect_revisions or {}
     unknown = sorted(set(expect_revisions) - set(langs))
     if unknown:
         raise ValueError(f"expect_revisions names languages that are not exported: {', '.join(unknown)}")
+    fragments = [*fragments, *lexicon_fragments(engines)]
     irs = compile_irs(langs, data_ref, fragments)
     donors = compile_donors(irs, data_ref, fragments)
     check_donors(langs, list(donors))
@@ -232,6 +267,7 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
         "fragments": [fragment_digest(f) for f in fragments],
         "unsupported": fragment_unsupported(fragments),
         "donors": list(donors),
+        "dropped_host_hooks": dropped,
     }
     writer = GGUFWriter(str(out_path), ARCHITECTURE)
     writer.add_string("loom.task", "text2phonemes")
@@ -241,10 +277,12 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     writer.add_array("loom.text.languages", langs)
     writer.add_string("loom.phonemizer.kind", "lua")
     writer.add_string("loom.phonemizer.ruleset", meta["ruleset"])
+    writer.add_string("loom.phonemizer.spec_version", ".".join(map(str, layout.SPEC_VERSION)))
     writer.add_string("loom.phonemizer.script",
                       driver_script(len(langs), {code: words for code, (_, words) in donors.items()}))
     for code in langs:
         writer.add_string(f"loom.phonemizer.data.{code}", ir_json(irs[code]))
+        writer.add_string(f"loom.phonemizer.min_spec_version.{code}", layout.min_spec_version(irs[code]))
         if meta["phonemes"][code]:
             writer.add_array(f"loom.phonemizer.phonemes.{code}", meta["phonemes"][code])
     if donors:
@@ -253,6 +291,8 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
         writer.add_string(f"loom.phonemizer.data.{code}", ir_json(doc))
     if meta["unsupported"]:
         writer.add_array("loom.phonemizer.unsupported", meta["unsupported"])
+    if dropped:
+        writer.add_array("loom.phonemizer.dropped_host_hooks", dropped)
     writer.add_string("loom.phonemizer.identity", json.dumps(meta["phonemizer_identity"], sort_keys=True))
     writer.add_string("model.graph_topology", json.dumps(_INERT_TOPOLOGY))
     writer.add_tensor("o2i.ruleset", np.zeros(1, dtype=np.float32))
@@ -261,6 +301,29 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     writer.write_tensors_to_file()
     writer.close()
     return meta
+
+
+_COMPILE_DEFAULTS = {"dialect_profile": None, "apply_stress": True, "apply_allophony": True,
+                     "apply_sandhi": True, "expand_allophones": False, "expose_ambiguous_endings": True}
+
+
+def export_engine(engine: G2P, out_path: Path, *, allow_host_hooks: bool = False, **kw) -> dict:
+    """Write the GGUF of the language of *engine* to *out_path*, and return its metadata.
+
+    The bundle holds the IR of the registry spec with the fragments of the
+    engine's pipeline. *kw* goes to :func:`export_to_loom`.
+
+    Raises:
+        HostHooksError: *engine* has a host hook and *allow_host_hooks* is false.
+        ValueError: *engine* has a caller spec or a compile option that is not the
+            default, so the bundle would not stand for it.
+    """
+    changed = [name for name, default in _COMPILE_DEFAULTS.items() if getattr(engine, name) != default]
+    if engine._caller_spec or changed:
+        raise ValueError(f"export_engine: the bundle holds the IR of the registry spec with default options, "
+                         f"and this engine has {'a caller spec' if engine._caller_spec else ', '.join(changed)}")
+    return export_to_loom([engine.lang], out_path, fragments=[*kw.pop("fragments", ()), *engine.pipeline.fragments],
+                          engines=[engine], allow_host_hooks=allow_host_hooks, **kw)
 
 
 def main(argv: Optional[List[str]] = None) -> None:

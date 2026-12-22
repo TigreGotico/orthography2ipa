@@ -2,8 +2,8 @@
 ajt, aju, yhd, rif, gnc, plus the he -> hbo ancestry rewire.
 
 Chains exercised:
-    xpu -> phn -> x-clade-semi1276
-    uga -> x-clade-semi1276
+    xpu -> phn -> sem
+    uga -> sem
     hbo -> sem-x-central          he -> hbo -> sem-x-central
     jrb -> arb                    (macrolanguage collective, not a clade)
     ajt -> jrb / aeb-TN            aju -> jrb / ary-MA           yhd -> jrb / acm-IQ
@@ -32,12 +32,12 @@ class TestPunicUnderPhoenician:
         assert orthography2ipa.get("xpu").quality is QualityTier.STUB
 
     def test_chain_reaches_semitic_clade(self):
-        assert orthography2ipa.get("phn").parent == "x-clade-semi1276"
+        assert orthography2ipa.get("phn").parent == "sem"
 
 
 class TestUgaritic:
     def test_parent(self):
-        assert orthography2ipa.get("uga").parent == "x-clade-semi1276"
+        assert orthography2ipa.get("uga").parent == "sem"
 
     def test_has_grapheme_table(self):
         # Ugaritic is research-quality: the 30-sign transliteration table is

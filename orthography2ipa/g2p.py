@@ -1,21 +1,17 @@
-"""g2p — Top-level grapheme→IPA engine.
+"""g2p — top-level grapheme→IPA engine.
 
-One obvious call to transcribe text in any covered language::
+One call transcribes text in any covered language::
 
     >>> import orthography2ipa
     >>> orthography2ipa.transcribe("olá mundo", "pt")
     'ɔˈla ˈmũdu'
 
-:class:`G2P` compiles its spec to the IR (``docs/ir/o2i-ir-v1.md``) and runs
-it on :class:`~orthography2ipa.ir.interpreter.Interpreter`. The engine runs
-around the interpreter what a spec cannot hold: the lexicon, the
-``Pipeline`` steps and the declared plugins, which the interpreter calls
-through its host hooks.
-
-The engine is intentionally self-contained: it never loads external
-G2P implementations. Downstream engines (arbtok for Arabic, tugaphone
-for Portuguese) *consume* this library — its spec data, tokenizer,
-stress rules and base types — and own their richer pipelines.
+:class:`G2P` compiles its spec to the IR (``docs/ir/o2i-ir-v1.md``) and runs it on
+:class:`~orthography2ipa.ir.interpreter.Interpreter`. The engine runs around the
+interpreter what a spec cannot hold: the lexicon, the ``Pipeline`` steps and the
+declared plugins, which the interpreter calls through its host hooks. It never
+loads external G2P implementations. Downstream engines (arbtok, tugaphone)
+consume this library and own their richer pipelines.
 """
 from __future__ import annotations
 
@@ -51,7 +47,7 @@ from orthography2ipa.phonetok import (
     lattice_confidence,
     slot_confidence,
 )
-from orthography2ipa.phonetok import _PUNCT_RE as _WORD_PUNCT_RE
+from orthography2ipa.phonetok import _DIGIT_RE, _PUNCT_RE as _WORD_PUNCT_RE
 from orthography2ipa.pipeline import Pipeline, _check_mark, _cut_marked
 from orthography2ipa.reliability import pooled, word_reliability
 from orthography2ipa.vowels import is_ipa_vowel
@@ -62,11 +58,7 @@ from orthography2ipa.registry import _get_declared_plugins, get, resolve
 from orthography2ipa.sentence import (
     Position,
     SentenceLattice,
-    SentenceRescorer,
-    SentenceRescorerArg,
     WordSlot,
-    apply_sentence_rescorers,
-    normalize_sentence_rescorers,
     span_position,
 )
 from orthography2ipa.stress import plugin_syllables
@@ -235,8 +227,7 @@ _STAGE_FIELDS = {
 _STAGE_FIELDS_TEXT = ", ".join(f"{field} for {stage!r}" for stage, field in _STAGE_FIELDS.items())
 
 
-def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer,
-                  sentence_rescorer) -> Tuple[str, ...]:
+def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer) -> Tuple[str, ...]:
     """The plugin stages that *pipeline*'s fields take over.
 
     Raises :class:`ValueError` when a caller also passes the old argument for a
@@ -246,13 +237,12 @@ def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer,
         ("normalize", pipeline.expand is not None or pipeline.mark is not None,
          "normalizer=", normalizer is not None),
         ("rescore", bool(pipeline.rescore), "rescorer=", rescorer is not None),
-        ("sandhi", pipeline.sandhi is not None, "sentence_rescorer=",
-         sentence_rescorer is not None),
+        ("sandhi", pipeline.sandhi is not None, "", False),
     )
     for stage, field_set, old, old_set in pairs:
         if field_set and (old_set or named.get(stage)):
             raise ValueError(
-                f"{old} and plugins={{{stage!r}: ...}} cannot run with "
+                f"{old + ' and ' if old else ''}plugins={{{stage!r}: ...}} cannot run with "
                 f"{_STAGE_FIELDS[stage]}: pass the field")
     return tuple(stage for stage, field_set, *_ in pairs if field_set)
 
@@ -277,97 +267,11 @@ class _StagePlugins:
 class G2P:
     """Grapheme→IPA engine for one language.
 
-    Parameters
-    ----------
-    lang : str
-        Language code; resolved like :func:`orthography2ipa.get` (bare
-        tags, ISO 639-3 aliases and nearest-match all work).
-    spec : Optional[LanguageSpec]
-        Run on this spec instead of the registry's. For a caller whose spec
-        is a variation on a shipped one — a ``dataclasses.replace`` copy
-        that teaches the stress rules one more written accent, say — this is
-        the way to build the engine on it, because the engine compiles the
-        spec to its IR and never reads the attribute again. A spec the
-        compiler refuses raises
-        :class:`~orthography2ipa.ir.compiler.IRUnsupportedFeature` at the
-        first transcription. The engine never writes to the spec, so the
-        registry's shared object is unaffected either way; *lang* is still
-        resolved, and still names the language the result is reported under.
-    expand_allophones : bool
-        Enumerate surface variants: branch the beam over every allophone of
-        each phoneme from ``spec.allophones``, at ``+0.5`` cost per rank after
-        the first. This
-        *inflates* the search space with every variant; it does not pick the
-        contextually-correct one. Use it to see all surface possibilities.
-        Independent of :paramref:`apply_allophony` (the realisation path).
-    apply_allophony : bool
-        Apply the spec's declarative ``allophone_rules`` — the post-lexical
-        ``phoneme → surface`` realisation pass — as a rescorer after phoneme
-        selection and the caller's rescorers, and before stress marks and
-        sandhi. Default ``True``. A spec that declares no ``allophone_rules``
-        gives the same output either way. Set ``False`` to force
-        broad/phonemic output even for a spec that declares rules. See
-        :mod:`orthography2ipa.allophony`.
-    dialect_profile : Optional[str]
-        ``DIALECT_PROFILES`` key applied to the sentence IPA that
-        :meth:`transcribe` and :meth:`transcribe_detailed` return
-        (see :func:`orthography2ipa.apply_transform`). The word methods do
-        not apply it.
-    apply_sandhi : bool
-        Apply the spec's cross-word ``sandhi_rules`` (default). ``False``
-        does not turn off ``Pipeline(sandhi=...)``.
-    apply_stress : bool
-        Insert stress marks when the spec declares stress rules
-        (default).
-    normalizer : Optional[Callable[[str], str]]
-        Deprecated: use ``Pipeline(expand=...)`` or ``Pipeline(mark=...)``.
-        Pre-G2P text preparation (diacritization, number expansion);
-        identity when omitted.
-    rescorer, sentence_rescorer, plugins
-        Deprecated: use ``Pipeline(rescore=...)``, ``Pipeline(sandhi=...)``
-        and the ``Pipeline`` field of each stage. Each old argument that is
-        not ``None`` warns :class:`DeprecationWarning`. An old argument for a
-        stage whose ``Pipeline`` field is also set raises :class:`ValueError`.
-    pipeline : Optional[Pipeline]
-        The steps for this engine alone: ``lexicon``, ``syllabifier``,
-        ``expand``, ``mark``, ``rescore`` and ``sandhi`` (see
-        :class:`~orthography2ipa.pipeline.Pipeline`). Another engine in the
-        same process does not see them.
-    on_unmapped : str
-        How to react when a word contains characters absent from the
-        spec's grapheme table (e.g. feeding Hanzi to a pinyin-only spec,
-        or precomposed Hangul to a compatibility-jamo spec). One of:
-
-        - ``"warn"`` (default): the uncovered characters contribute
-          nothing to ``ipa``, and each uncovered letter or combining mark
-          (Unicode category ``L*`` or ``M*``) and each uncovered digit
-          (``N*``) emits
-          :class:`~orthography2ipa.exceptions.UnmappedGraphemeWarning`
-          once per engine and character. Punctuation, symbols and
-          spaces do not warn, and a stub spec does not warn per
-          character.
-        - ``"ignore"``: the same output with no signal. Inspect
-          :attr:`WordTranscription.unmapped` /
-          :attr:`WordTranscription.coverage` via
-          :meth:`transcribe_detailed` to detect this after the fact.
-        - ``"log"``: the same output, plus a ``logging.warning`` emitted
-          once per distinct ``(lang, word)`` pair.
-        - ``"raise"``: raises
-          :class:`~orthography2ipa.exceptions.UnmappedScriptError`
-          instead of returning a result for that word.
-
-        In every mode, an engine on a stub spec warns
-        :class:`~orthography2ipa.exceptions.StubSpecWarning` once, when
-        it is built.
-    allow_undeclared_phonemes : bool
-        Accept forced ``<phoneme ph="...">`` IPA that holds a segment
-        outside the spec's declared inventory. Default ``False``: such a
-        forced reading raises :class:`~orthography2ipa.markup.MarkupError`.
-    expose_ambiguous_endings : bool
-        Let a list-valued ``grammatical_endings`` entry add its lower-ranked
-        readings to the beam (default). The 1-best output is the same either
-        way. The benchmark scoreboard sets it ``False``, so that its oracle
-        columns measure ranking error only.
+    ``lang`` resolves like :func:`orthography2ipa.get`. The keyword options are
+    documented in ``docs/guide/getting_started.md`` (Engine options). ``normalizer``,
+    ``rescorer`` and ``plugins`` are deprecated in favour of
+    ``Pipeline`` fields, and an old argument for a stage whose ``Pipeline`` field
+    is also set raises :class:`ValueError`.
     """
 
     def __init__(
@@ -385,13 +289,11 @@ class G2P:
         pipeline: Optional[Pipeline] = None,
         on_unmapped: str = "warn",
         rescorer: RescorerArg = None,
-        sentence_rescorer: SentenceRescorerArg = None,
         allow_undeclared_phonemes: bool = False,
         expose_ambiguous_endings: bool = True,
     ) -> None:
         for name, value, stage in (("normalizer", normalizer, "normalize"),
-                                   ("rescorer", rescorer, "rescore"),
-                                   ("sentence_rescorer", sentence_rescorer, "sandhi")):
+                                   ("rescorer", rescorer, "rescore")):
             if value is not None:
                 _warn_deprecated(f"G2P({name}=...)", _STAGE_FIELDS[stage])
         if plugins is not None:
@@ -400,7 +302,7 @@ class G2P:
         self.pipeline: Pipeline = pipeline or Pipeline()
         named = _as_names(plugins or {})
         field_stages = _field_stages(
-            self.pipeline, named, normalizer, rescorer, sentence_rescorer)
+            self.pipeline, named, normalizer, rescorer)
         #: Whether a list-valued ``grammatical_endings`` entry adds its
         #: lower-ranked readings to the beam. 1-best is unaffected.
         self.expose_ambiguous_endings = expose_ambiguous_endings
@@ -447,13 +349,8 @@ class G2P:
         self.on_unmapped = on_unmapped
         self._warned_unmapped: Set[Tuple[str, str]] = set()
         self._warned_graphemes: Set[str] = set()
-        # Sentence-scope (cross-word) rescorers are caller-supplied only; an
-        # empty tuple means the sentence seam never runs.
-        self._sentence_rescorers: Tuple[SentenceRescorer, ...] = (
-            normalize_sentence_rescorers(sentence_rescorer))
-        self._lattice_cache: Dict[Tuple[str, int], List[SegmentSlot]] = {}
+        self._lattice_cache: Dict[Tuple[str, bool], Tuple[List[Token], List[SegmentSlot]]] = {}
         self._caller_spec = spec is not None
-        self._ir_width = 1
 
     @cached_property
     def _interpreter(self):
@@ -487,29 +384,38 @@ class G2P:
             rescore=self._ir_rescore if self._host_rescorers else None,
             syllables=(lambda word: plugin_syllables(word, self.lang, self.pipeline.syllabifier))
             if self.pipeline.syllabifier is not None else None,
-            sandhi=self._ir_sandhi if self._sandhi_plugins or self._sentence_rescorers else None)
+            sandhi=self._ir_sandhi if self._sandhi_plugins else None)
         return it if hooks == ir_kinds.Hooks() else it.with_hooks(hooks)
+
+    @staticmethod
+    def _phonetok_tokens(tokens) -> List[Token]:
+        """The interpreter's grapheme *tokens* as tokenizer tokens, the type rescorers read."""
+        return [Token(TokenKind.GRAPHEME, t.grapheme, t.readings, t.position, t.length)
+                for t in tokens]
+
+    def _run_contexts(self, g_tokens) -> List[GraphemeContext]:
+        """Neighbour contexts of *g_tokens*. A gap in the word (an unknown
+        character) ends a run of neighbours, as on the tokenizer beam."""
+        contexts = []
+        start = 0
+        for i, tok in enumerate(g_tokens):
+            if i and tok.position != g_tokens[i - 1].position + g_tokens[i - 1].length:
+                start = i
+            if i == start:
+                run: list = []
+            run.append(GraphemeContext(tok, i, run, i - start, self.spec.vowel_graphemes))
+            contexts.append(run[-1])
+        return contexts
 
     def _ir_rescore(self, word: str, tokens, slots, syllables, stressed):
         """Run the caller's rescorers on the beam slots of *word*. A cost
         crosses from integer micro-units to a float and back by
         ``round(cost * 1_000_000)``, the rule the compiler costs the IR by."""
-        g_tokens = [Token(TokenKind.GRAPHEME, t.grapheme, t.readings, t.position, t.length)
-                    for t in tokens]
+        g_tokens = self._phonetok_tokens(tokens)
         if syllables is not None:
             contexts = flat_contexts(g_tokens, self.spec.vowel_graphemes)
         else:
-            # Without syllable context a gap in the word (an unknown
-            # character) ends a run of neighbours, as on the tokenizer beam.
-            contexts = []
-            start = 0
-            for i, tok in enumerate(g_tokens):
-                if i and tok.position != g_tokens[i - 1].position + g_tokens[i - 1].length:
-                    start = i
-                if i == start:
-                    run: list = []
-                run.append(GraphemeContext(tok, i, run, i - start, self.spec.vowel_graphemes))
-                contexts.append(run[-1])
+            contexts = self._run_contexts(g_tokens)
         seg_slots = [SegmentSlot(grapheme=t.grapheme, span=(t.position, t.position + t.length),
                                  candidates=tuple(Candidate(ipa, cost / 1_000_000) for ipa, cost in slot))
                      for t, slot in zip(g_tokens, slots)]
@@ -519,12 +425,7 @@ class G2P:
 
     def _ir_sandhi(self, ipa_words: List[str], surfaces: List[str],
                    pausal: List[bool]) -> List[str]:
-        """The sentence rescorers, then the sandhi plugins."""
-        if self._sentence_rescorers:
-            words = [ir_kinds._Word(s, pausal=p) for s, p in zip(surfaces, pausal)]
-            transcribed = [WordTranscription(word=s, ipa=ipa) for s, ipa in zip(surfaces, ipa_words)]
-            lattice = self._build_sentence_lattice(words, transcribed, self._ir_width)
-            ipa_words = apply_sentence_rescorers(lattice, self._sentence_rescorers)
+        """The sandhi plugins, in order."""
         for plugin in self._sandhi_plugins:
             rewritten = plugin.apply(list(ipa_words), surfaces, pausal, self.lang)
             if len(rewritten) != len(ipa_words):
@@ -550,7 +451,6 @@ class G2P:
 
     def _transcribe_ir(self, it, text: str, width: int) -> TranscriptionResult:
         lexicon = self._ir_lexicon()
-        self._ir_width = width
         result = it.transcribe_runs(self._ir_runs(text), width=width, lexicon=lexicon)
         words = tuple(self._ir_word(it, wr, width, lexicon) for wr in result.words)
         return TranscriptionResult(ipa=result.ipa, words=words, lang=self.lang)
@@ -568,7 +468,9 @@ class G2P:
 
     def _ir_word(self, it, wr, width: int, lexicon) -> WordTranscription:
         """The :class:`WordTranscription` of the interpreter's word result *wr*."""
-        unmapped, coverage = self._unmapped_chars(wr.word)
+        override = wr.forced or wr.override
+        read = "" if wr.forced else self._rules_part(wr.word) if wr.override else wr.word
+        unmapped, coverage = self._unmapped_chars(wr.word, read)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
         if wr.forced:
@@ -643,7 +545,7 @@ class G2P:
     ) -> SentenceLattice:
         """The whole utterance as an ordered :class:`~orthography2ipa.sentence.SentenceLattice`.
 
-        It applies no sentence rescorer and no sandhi: its ``ipa`` is the
+        It applies no sandhi: its ``ipa`` is the
         per-word reading after stress.
         """
         width = self._width(search, beam_width)
@@ -750,34 +652,50 @@ class G2P:
                     self._ir_surface(it, word), width, context=False, allophony=False)]
 
     def ipa_lattice(
-        self, word: str, *, beam_width: int = 8
+        self,
+        word: str,
+        *,
+        beam_width: int = 8,
+        rescorer: RescorerArg = None,
+        stress_context: bool = True,
     ) -> List[SegmentSlot]:
         """Structured pronunciation lattice for a single *word*.
 
         One :class:`~orthography2ipa.phonetok.SegmentSlot` per grapheme
-        token, in surface order, with ranked ``-log P`` candidates under
-        stress context. It is built before stress marks, sandhi,
-        ``word_exceptions`` and the ``grammatical_endings`` rewrite.
+        token, in surface order, with ranked ``-log P`` candidates. It is
+        built before stress marks, sandhi, ``word_exceptions`` and the
+        ``grammatical_endings`` rewrite.
+
+        *stress_context* gives the slots the word's stress and syllable
+        context (vowel reduction). With ``False`` each slot reads only its
+        neighbours. *rescorer* is a
+        :class:`~orthography2ipa.rescorer.LatticeRescorer` or a list of them.
+        They re-cost the slots in order, before the lattice keeps
+        *beam_width* candidates, and a slot left with no candidate is dropped.
         """
         keep = 2 ** 31 if beam_width < 0 else beam_width
-        cache_key = (word, keep)
+        cache_key = (word, stress_context)
         cached = self._lattice_cache.get(cache_key)
-        if cached is not None:
-            # A fresh list, so a caller that mutates it cannot change the cache.
-            return list(cached)
-        it = self._interpreter
-        result = [
-            SegmentSlot(grapheme=tok.grapheme, span=(tok.position, tok.position + tok.length),
-                        candidates=tuple(Candidate(ipa=ipa, cost=cost / 1_000_000)
-                                         for ipa, cost in cands[:keep]))
-            for tok, cands in it.lattice(self._ir_surface(it, word))]
-        self._lattice_cache[cache_key] = result
-        return list(result)
+        if cached is None:
+            it = self._interpreter
+            ir_tokens, cands = it._slots(self._ir_surface(it, word), stress_context)
+            cached = self._lattice_cache[cache_key] = (
+                self._phonetok_tokens(ir_tokens),
+                [SegmentSlot(grapheme=tok.grapheme, span=(tok.position, tok.position + tok.length),
+                             candidates=tuple(Candidate(ipa=ipa, cost=cost / 1_000_000)
+                                              for ipa, cost in slot))
+                 for tok, slot in zip(ir_tokens, cands)])
+        g_tokens, slots = cached
+        rescorers = normalize_rescorers(rescorer)
+        if rescorers:
+            slots = apply_rescorers(slots, self._run_contexts(g_tokens), rescorers)
+        return [SegmentSlot(grapheme=s.grapheme, span=s.span, candidates=s.candidates[:keep])
+                for s in slots if s.candidates[:keep]]
 
     def word_confidence(self, word: str, *, beam_width: int = 8) -> float:
         """The estimated chance, in ``[0.0, 1.0]``, that the transcription of
         *word* matches a gold transcription: the measured reliability of its
-        mappings times the grapheme ``coverage``. See ``docs/engine/confidence.md``.
+        mappings times the grapheme ``coverage``. See ``docs/guide/confidence.md``.
         """
         return self.confidence_breakdown(word, beam_width=beam_width).value
 
@@ -789,7 +707,8 @@ class G2P:
         A word with an override has lattice margin ``1.0`` and no slots.
         """
         override = self._interpreter._override_for(word, self._ir_lexicon())
-        unmapped, coverage = self._unmapped_chars(word)
+        read = word if override is None else self._rules_part(word)
+        unmapped, coverage = self._unmapped_chars(word, read)
         if override is not None:
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
@@ -928,13 +847,35 @@ class G2P:
         return out
 
 
-    def _unmapped_chars(self, word: str) -> Tuple[Tuple[str, ...], float]:
-        """The characters of the ``UNKNOWN`` and ``DIGIT`` tokens of *word*,
-        and the fraction of its characters that mapped."""
+    def unmapped(self, text: str) -> Tuple[str, ...]:
+        """The characters of *text* that no grapheme rule consumes, in order.
+
+        A digit counts as mapped, in any script the number token covers
+        (:meth:`transcribe_detailed` lists digits in ``unmapped``).
+        """
+        it = self._interpreter
+        return tuple(tok.grapheme for tok in it.tokenize(self._ir_surface(it, text))
+                     if tok.kind == ir_kinds.UNKNOWN and not _DIGIT_RE.match(tok.grapheme))
+
+    def _rules_part(self, word: str) -> str:
+        """The part of *word* that the rules read when the lexicon supplies it:
+        nothing for a whole-word entry, the elided clitic for an entry of its
+        host, else all of *word*."""
+        it, lexicon = self._interpreter, self._ir_lexicon()
+        if it._whole_word_override(word, lexicon) is not None:
+            return ""
+        for apostrophe, host in it._elided_hosts(word):
+            if it._whole_word_override(host, lexicon) is not None:
+                return word[:apostrophe]
+        return word
+
+    def _scan_chars(self, text: str) -> Tuple[List[str], int]:
+        """The characters of the ``UNKNOWN`` and ``DIGIT`` tokens of *text*, and
+        the count of its characters in word, unknown and digit tokens."""
         it = self._interpreter
         unmapped: List[str] = []
         total_chars = 0
-        for tok in it.tokenize(self._ir_surface(it, word)):
+        for tok in it.tokenize(self._ir_surface(it, text)) if text else ():
             if tok.kind == ir_kinds.WORD:
                 total_chars += tok.length
             elif tok.kind == ir_kinds.UNKNOWN:
@@ -943,10 +884,18 @@ class G2P:
             elif tok.kind == ir_kinds.DIGIT:
                 unmapped.extend(tok.grapheme)
                 total_chars += tok.length
+        return unmapped, total_chars
+
+    def _unmapped_chars(self, word: str, read: Optional[str] = None) -> Tuple[Tuple[str, ...], float]:
+        """The unmapped characters of *read*, the part of *word* that the rules
+        read (all of it by default), and the fraction of the characters of
+        *word* that mapped. A letter that the lexicon or forced IPA supplies is
+        mapped."""
+        unmapped, _ = self._scan_chars(word if read is None else read)
+        _, total_chars = self._scan_chars(word)
         if total_chars == 0:
             return (), 1.0
-        coverage = (total_chars - len(unmapped)) / total_chars
-        return tuple(unmapped), coverage
+        return tuple(unmapped), (total_chars - len(unmapped)) / total_chars
 
     def _handle_unmapped(self, word: str, unmapped: Tuple[str, ...]) -> None:
         if self.on_unmapped == "warn" and not self.is_stub:

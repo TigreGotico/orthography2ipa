@@ -1,7 +1,7 @@
 {
   "code": "phn",
   "name": "Phoenician/Punic",
-  "inherits": "x-clade-semi1276",
+  "inherits": "sem",
   "script": "Latin",
   "graphemes": {
     "ʾ": [

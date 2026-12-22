@@ -2048,7 +2048,7 @@ class TestGermanFinalIg:
         assert self._t("Königin") == "køːnɪɡɪn"
 
     def test_other_final_g_just_devoices(self):
-        assert self._t("Tag") == "tak"
+        assert self._t("Tag") == "taːk"
         assert self._t("Weg") == "vɛk"
 
     def test_final_ik_is_untouched(self):
@@ -2106,11 +2106,12 @@ class TestGermanBeatEspeakWave:
         return G2P("de-DE").transcribe(word)
 
     def test_dehnungs_h_lengthens_and_silences(self):
+        """Uhr [uːɐ̯] (DWDS) and fährt [ɐ̯] after a long vowel (Duden Aussprachewörterbuch, printed p. 69)."""
         assert self._t("Bahn") == "ˈbaːn"
         assert self._t("Sohn") == "ˈzoːn"
-        assert self._t("Uhr") == "ˈuːʁ"
+        assert self._t("Uhr") == "ˈuːɐ̯"
         assert self._t("ihn") == "ˈiːn"
-        assert self._t("fährt") == "ˈfɛːʁt"
+        assert self._t("fährt") == "ˈfɛːɐ̯t"
         # sehen keeps its [h] (dev-level): -ehen elision is not separable
         # from the pronounced-h before_vowel class (geheim, daher) without
         # morphology — documented trade-off, not a regression vs dev.
@@ -2184,10 +2185,11 @@ class TestDehnungsHPositional:
         assert "h" in self._t("woher")
 
     def test_h_silent_before_consonant_and_finally(self):
+        """Uhr [uːɐ̯] (DWDS) and fährt [ɐ̯] after a long vowel (Duden Aussprachewörterbuch, printed p. 69)."""
         assert self._t("Bahn") == "ˈbaːn"
         assert self._t("Sohn") == "ˈzoːn"
-        assert self._t("fährt") == "ˈfɛːʁt"
-        assert self._t("Uhr") == "ˈuːʁ"
+        assert self._t("fährt") == "ˈfɛːɐ̯t"
+        assert self._t("Uhr") == "ˈuːɐ̯"
 
 
 class TestSuffixStressClosedExceptions:

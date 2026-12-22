@@ -24,7 +24,7 @@ A distance metric that adds ancestry to the phonological comparison separates th
 
 The ancestry graph has two kinds of node above the languages: reconstructed proto-languages and classification-only clade nodes.
 
-A proto-language, such as `ine` (Proto-Indo-European) or `la-x-hispania` (Hispanic Vulgar Latin), is a reconstructed language. It has phonology and a grapheme table, and it is a data ancestor: a descendant can inherit graphemes, sandhi rules and allophone rules from it. A proto-language whose reconstruction has no data yet, such as `bnt` (Proto-Bantu), has no grapheme table and is only a node of the graph.
+A proto-language, such as `ine` (Proto-Indo-European) or `la-x-hispania` (Hispanic Vulgar Latin), is a reconstructed language. It has phonology and a grapheme table, and it is a data ancestor: a descendant can inherit graphemes, sandhi rules and allophone rules from it. A group node with no grapheme table, such as `bnt` (the ISO 639-5 group Bantu languages), is only a node of the graph.
 
 A clade node, such as `x-clade-roma1334` (Romance) or `x-clade-west2793` (West Germanic), is classification only. It has `"clade": true`, empty `graphemes` and `allophones`, and the quality tier `stub`. It is never a source of inherited data. It puts the classification hierarchy into the one ancestry graph, so that no spec carries a hand-kept family string.
 
@@ -170,28 +170,24 @@ The ancestry chains of the Iberian Romance languages use these pre-Roman and con
 | `txr` | Tartessian (Southwestern) | none | south-western Iberia. Glottolog [`tart1237`](https://glottolog.org/resource/languoid/id/tart1237), family `Unclassifiable` |
 | `xaq` | Aquitanian (Proto-Basque) | `x-clade-vascon` | the ancestor of `eu` |
 | `phn` | Phoenician/Punic | `x-clade-semi1276` | Semitic, coastal trading colonies |
-| `cel` | Proto-Celtic (reconstructed) | `x-clade-celt1248` | the parent of Celtiberian |
+| `cel` | Proto-Celtic (reconstructed) | `ine` | the parent of Celtiberian |
 
 ## Ancestry similarity
 
-`orthography2ipa.distance.ancestry_similarity(spec_a, spec_b)` returns a value from 0.0 to 1.0 that says how strongly the two ancestry graphs connect.
+`linguatag.ancestry_similarity(a, b)` takes two language codes and returns a value from 0.0 to 1.0 that says how closely the two languages are related.
 
-The function first traces every ancestor of each language through all the edges. The weight of a path is the product of the edge weights on it, and when several paths reach one ancestor, the strongest path counts. Clade nodes are skipped, and the trace stops after ten generations.
-
-For each ancestor that both languages reach, the function multiplies the two path weights, and the similarity is the largest of these products. When one language is itself an ancestor of the other, the result is the larger of its path weight and that shared-ancestor score. A language compared with itself returns 1.0, and the result is capped at 1.0.
+The function reads the parent tree of the `linguatag` catalog, not the `ancestors` weights of a spec. A language compared with itself returns 1.0. When one language is an ancestor of the other, the value falls with each parent step between them. When the two share an ancestor, the value depends on the depth at which the two lines part: two sister languages score higher than two languages of different branches. A direct contact link (a substrate, a superstrate, an adstrate or a lexifier) raises the value of a related pair a little. For a pair with no shared ancestor, the weight of the link is the whole value. Two languages with no shared ancestor and no contact link score 0.0.
 
 ```python
-from orthography2ipa.distance import ancestry_similarity
+import linguatag
 
-get = orthography2ipa.get
-ancestry_similarity(get("pt-PT"), get("pt-PT-x-porto"))   # 0.9
-ancestry_similarity(get("es"), get("pt"))                 # 0.5304000000000001
-ancestry_similarity(get("es"), get("ja"))                 # 0.0015342500000000005
+sim = linguatag.ancestry_similarity
+sim("pt-PT", "pt-PT-x-porto") > sim("pt-PT", "es-ES")    # True
+sim("es", "pt") > sim("es", "ru")                        # True
+sim("es", "ja")                                          # 0.0
 ```
 
-The products shrink fast along a long chain, so distant relatives score low. Spanish and Japanese still share a small score, because `ja` has an English adstrate and English reaches `ine` and `gem`. Two languages whose graphs never meet score 0.0.
-
-With `temporal_decay=True`, each edge weight also decays with the time gap between the ancestor and the descendant, when both specs carry a `timespan`. The factor is `exp(-gap / decay_halflife)`, and `decay_halflife` defaults to 1000 years. Despite its name, the parameter is an e-folding time. A gap of `decay_halflife` years leaves a factor of about 0.37, not 0.5. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
+The exact values belong to `linguatag` and move when its catalog gains a level. The order of the relations in one family is the stable part. A contact-only value is outside that order: it can be higher than the value of two remote relatives. [distance.md](../guide/distance.md) covers the other metrics that use ancestry.
 
 ## Writing ancestry for a language
 
@@ -236,8 +232,8 @@ Compute the coverage from the data. A printed figure goes stale as specs are add
 ```python
 from linguatag import catalog_ids
 
-codes = orthography2ipa.available_codes()                                        # languages
-clades = set(orthography2ipa.available_codes(include_clades=True)) - set(codes)  # clade nodes
+codes = orthography2ipa.available_codes(include_stubs=True)                      # languages
+clades = set(orthography2ipa.available_codes(include_stubs=True, include_clades=True)) - set(codes)  # clade nodes
 with_code = [c for c in codes if catalog_ids(c).get("glottolog_code")]          # languages with a Glottolog code
 families = orthography2ipa.available_families()                                  # codes grouped by family path
 

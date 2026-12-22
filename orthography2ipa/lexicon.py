@@ -1,102 +1,18 @@
 """Optional per-language IPA lexicon overlay.
 
-A **lexicon** is a ``word<TAB>ipa`` TSV — one pair per line, UTF-8,
-NFC-normalised, first-entry-wins. It is the unblocker for deep-orthography
-languages (English, Danish, Irish) whose rule systems cannot reach production
-accuracy from grapheme rules alone.
+A lexicon is a ``word<TAB>ipa`` TSV (UTF-8, NFC, first entry wins). Nothing is
+bundled. The caller supplies a lexicon and gives it to one engine through
+``Pipeline(lexicon=...)``. An engine with no lexicon takes the rules.
 
-**Nothing is bundled.** A lexicon is a word list, not a description of a
-language, so it is not this library's payload — shipping one would bloat the
-wheel and freeze a corpus into a release. The caller supplies it, from a local
-file, a URL, or a Hugging Face dataset id, and gives it to one engine::
+The transcription is a function of the spec, the input and the caller's
+explicit configuration, never of the environment. Installing a provider
+package only makes its lexicons discoverable, and entry points are read lazily:
+never at import and never during transcription. Precedence is
+``spec.word_exceptions``, then the engine's lexicon, then the rules.
 
-    from orthography2ipa import G2P, Pipeline, load_lexicon
-
-    lexicon = load_lexicon("/data/en-GB.tsv")                    # local file
-    lexicon = load_lexicon("https://example.org/en.tsv")         # URL
-    lexicon = load_lexicon("hf://TigreGotico/en-lexicon/en-GB.tsv")
-    engine = G2P("en-GB", pipeline=Pipeline(lexicon=lexicon))
-
-Remote sources are fetched on the first read and cached under
-``$XDG_CACHE_HOME/orthography2ipa``. An engine with no lexicon takes the rules,
-exactly as if this module did not exist.
-
-A package can also supply default lexicons, such as ``o2i-lexicons``
-(``uv pip install --prerelease=allow 'orthography2ipa[lexicons]'``).
-Installing it changes nothing: the caller reads a lexicon in code and gives it
-to the engine that wants it::
-
-    from orthography2ipa import G2P, Pipeline, packaged_lexicon
-
-    engine = G2P("en-GB", pipeline=Pipeline(lexicon=packaged_lexicon("en-GB")))
-
-Such a package declares one entry point per language code in the group
-``orthography2ipa.lexicons``. The entry point loads a callable that takes the
-code and returns the path of a local ``word<TAB>ipa`` file::
-
-    [project.entry-points."orthography2ipa.lexicons"]
-    "en-GB" = "o2i_lexicons:tsv_path"
-
-A package can supply two kinds of lexicon for a code. The **exceptions** are
-the words whose reading the spelling cannot determine, so no rule can reach
-them; :func:`packaged_lexicon` returns them. The **patches** are words that the
-rules get wrong although a rule could reach them. A patch repairs a known gap
-in the rules and leaves the package when a rule takes its word, so a caller
-reads the patches only when it asks for them::
-
-    engine = G2P("pt-PT", pipeline=Pipeline(
-        lexicon=packaged_lexicon("pt-PT", patches=True)))
-
-The patches come through a second group, ``orthography2ipa.lexicon_patches``,
-with the same callable signature::
-
-    [project.entry-points."orthography2ipa.lexicon_patches"]
-    "pt-PT" = "o2i_lexicons:patch_tsv_path"
-
-Design contract
----------------
-
-- **Per engine.** :func:`load_lexicon` and :func:`packaged_lexicon` return a
-  mapping and set no state. The engine that holds the mapping uses it, and
-  another engine in the process does not see it.
-- **Never implicit.** No lexicon is consulted unless the caller named one.
-  Installing a provider package only makes its lexicons discoverable
-  (:func:`packaged_lexicon_sources`): the transcription is a function of the
-  spec, the input and the caller's explicit configuration, never of the
-  environment. The library does not download anything on its own, and a
-  provider returns a local file.
-- **Same pathway as ``word_exceptions``.** :class:`~orthography2ipa.g2p.G2P`
-  folds a lexicon hit into the *exact* override path that
-  ``spec.word_exceptions`` uses — so a lexicon entry still routes through
-  stress-mark insertion and cross-word sandhi, and is reported with the same
-  ``confidence == 1.0`` (a certain answer).
-- **Precedence.** inline ``spec.word_exceptions`` > the engine's lexicon >
-  rules. An inline exception always wins over the sidecar; the sidecar always
-  wins over the grapheme/positional beam. Inside a packaged lexicon read with
-  ``patches=True``, an exception wins over a patch for the same word.
-- **Patches are opt-in.** Only ``packaged_lexicon(code, patches=True)`` reads
-  the patches. :func:`use_packaged_lexicons` never enables them.
-- **Discovery is lazy.** The ``orthography2ipa.lexicons`` entry points are read
-  only by :func:`packaged_lexicon`, :func:`packaged_lexicon_sources` and
-  :func:`use_packaged_lexicons`, once per process, never at import and never
-  during transcription. The ``orthography2ipa.lexicon_patches`` entry points
-  are read only when a call asks for the patches.
-
-Deprecated process-wide API
----------------------------
-
-:func:`register_lexicon`, :func:`set_lexicon_dir`,
-``$ORTHOGRAPHY2IPA_LEXICON_DIR``, :func:`use_packaged_lexicons`,
-:func:`clear_lexicons` and :func:`get_lexicon` act on the whole process: every
-engine that has no :attr:`~orthography2ipa.pipeline.Pipeline.lexicon` reads
-them. They keep working for one stable cycle and warn with the release that
-removes them. Their precedence is :func:`register_lexicon`, then
-:func:`set_lexicon_dir`, then an enabled packaged lexicon. A process-wide
-lexicon is read once per code, on first use, and cached for the process
-lifetime.
-
-``scripts/build_en_lexicon.py`` builds a CMUdict-derived ``en-GB.tsv`` you can
-load; see ``docs/guide/lexicon.md``.
+The process-wide API (``register_lexicon``, ``set_lexicon_dir``,
+``use_packaged_lexicons``, ``clear_lexicons``, ``get_lexicon``) is deprecated.
+Contract, entry-point groups and examples: ``docs/guide/lexicon.md``.
 """
 from __future__ import annotations
 
@@ -264,20 +180,14 @@ def clear_lexicons() -> None:
 def use_packaged_lexicons(codes: Optional[Iterable[str]] = None) -> List[str]:
     """Deprecated: enable the installed packaged lexicons for *codes*, or for all of them.
 
-    Every engine with no lexicon of its own reads an enabled lexicon, so this
-    changes the output of engines the caller did not name. Use
-    ``G2P(code, pipeline=Pipeline(lexicon=packaged_lexicon(code)))``.
-
-    A packaged lexicon comes from an installed package that declares an entry
-    point in the ``orthography2ipa.lexicons`` group. It ranks below
-    :func:`register_lexicon` and :func:`set_lexicon_dir`, and above the rules.
-    :func:`clear_lexicons` disables it again. Returns the enabled codes.
-
-    Raises
-    ------
-    LookupError
-        A code in *codes* has no installed provider. Asking for a lexicon that
-        is absent is an error, never a quiet fall back to the rules.
+    Every engine with no lexicon of its own reads an enabled lexicon, so this changes
+    engines that the caller did not name. Use
+    ``G2P(code, pipeline=Pipeline(lexicon=packaged_lexicon(code)))``. A packaged lexicon
+    comes from an installed package that declares an entry point in the
+    ``orthography2ipa.lexicons`` group. It ranks below :func:`register_lexicon` and
+    :func:`set_lexicon_dir`, above the rules, and :func:`clear_lexicons` disables it.
+    Returns the enabled codes. Raises ``LookupError`` when a code in *codes* has no
+    installed provider, never a quiet fall back to the rules.
     """
     _warn_deprecated("use_packaged_lexicons", "Pipeline(lexicon=packaged_lexicon(code))")
     providers = _packaged_providers()
@@ -315,21 +225,13 @@ def load_lexicon(source: Union[str, os.PathLike]) -> Dict[str, str]:
 def packaged_lexicon(code: str, patches: bool = False) -> Dict[str, str]:
     """The ``{word: ipa}`` mapping an installed package supplies for *code*.
 
-    The mapping holds the exceptions: the words whose reading the spelling
-    cannot determine. With *patches* ``True`` it also holds the patches, the
-    words that the rules get wrong although a rule could reach them. An
-    exception wins over a patch for the same word.
-
-    The mapping is the caller's to give to
-    :class:`~orthography2ipa.pipeline.Pipeline`, and this call sets no state.
-
-    Raises
-    ------
-    LookupError
-        No installed package supplies a lexicon file for *code*, or *patches*
-        is ``True`` and no installed package supplies a patch file for it.
-        Asking for a lexicon that is absent is an error, never a quiet fall
-        back to the rules.
+    The mapping holds the exceptions, the words whose reading the spelling cannot
+    determine. With *patches* ``True`` it also holds the patches, the words that the rules
+    get wrong although a rule could reach them, and an exception wins over a patch for the
+    same word. The caller gives the mapping to a :class:`~orthography2ipa.pipeline.Pipeline`,
+    and this call sets no state. Raises ``LookupError`` when no installed package supplies
+    a lexicon file for *code*, or a patch file when *patches* is ``True``, never a quiet
+    fall back to the rules.
     """
     resolved = resolve(code)
     path = _packaged_path(resolved)

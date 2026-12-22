@@ -9,7 +9,7 @@ see: `docs/languages/sa.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Marathi is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in India. The `mr` spec is at the research tier. It cites 6 sources and has 2 scored datasets.
+Marathi is an Indo-Aryan language, written in the Devanagari script. Glottolog places it in India. The `mr` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Standard Marathi (Maharashtra). No phonemic vowel length -- the script writes the Sanskrit length distinction but the language has lost it, so ⟨आ ई ऊ ए ओ⟩ are transcribed without a length mark and ⟨अ⟩ vs ⟨आ⟩ is a quality contrast [ə] vs [a]. ⟨ळ⟩ is the retroflex lateral flap [ɭ̆], a Marathi hallmark. ⟨र⟩ is a tap.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1991 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 79 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1894 to 2024. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes all 79 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/mr.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -55,7 +55,7 @@ These specs name `mr` as their parent. They are sorted by country, and a lect wi
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 3 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 7 works. 4 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-masica1991"></a>Masica, C. (1991). *The Indo-Aryan Languages*. Cambridge University Press.
 2. <a id="src-cardona_jain2003"></a>Cardona, G. & Jain, D. (eds.) (2003). *The Indo-Aryan Languages*. Routledge.
@@ -63,6 +63,7 @@ The spec cites 6 works. 3 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-unicode16_ch12"></a>The Unicode Consortium (2024). *The Unicode Standard, Version 16.0, Chapter 12: South and Central Asia-I (Devanagari)*. The Unicode Consortium. [unicode.org](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/)
 5. <a id="src-unicode16_nameslist"></a>The Unicode Consortium (2024). *Unicode 16.0.0 NamesList.txt*. The Unicode Consortium. [unicode.org](https://www.unicode.org/Public/16.0.0/ucd/NamesList.txt)
 6. <a id="src-wikipedia_marathi_phonology"></a>Wikipedia contributors (2024). *Marathi phonology*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Marathi_phonology)
+7. <a id="src-navalkar1894"></a>Navalkar, G. R. (1894). *The Student's Marathi Grammar (3rd edition)*. Education Society's Press, Bombay. Cited: 7, 17-19. [archive.org](https://archive.org/details/studentsmarathig0000nava)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -200,52 +201,52 @@ The spec applies 46 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `MR_SCHWA_FINAL_b` | /bə/ → [b], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_bʱ` | /bʱə/ → [bʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_dz` | /dzə/ → [dz], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_dzʱ` | /dzʱə/ → [dzʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_dʑ` | /dʑə/ → [dʑ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_dʑʱ` | /dʑʱə/ → [dʑʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_d̪` | /d̪ə/ → [d̪], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_d̪ʱ` | /d̪ʱə/ → [d̪ʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_j` | /jə/ → [j], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_k` | /kə/ → [k], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | ⟨अंकुश⟩ [əŋkuɕ] | [Masica 1991](#src-masica1991), Indo-Aryan Languages 1991 |
-| `MR_SCHWA_FINAL_kʰ` | /kʰə/ → [kʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_l` | /lə/ → [l], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_m` | /mə/ → [m], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_n` | /nə/ → [n], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_p` | /pə/ → [p], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_pʰ` | /pʰə/ → [pʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_s` | /sə/ → [s], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ts` | /tsə/ → [ts], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_tɕ` | /tɕə/ → [tɕ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_tɕʰ` | /tɕʰə/ → [tɕʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_t̪` | /t̪ə/ → [t̪], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɕ` | /ɕə/ → [ɕ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɖ` | /ɖə/ → [ɖ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɖʱ` | /ɖʱə/ → [ɖʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɡ` | /ɡə/ → [ɡ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɡʱ` | /ɡʱə/ → [ɡʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɦ` | /ɦə/ → [ɦ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɭ` | /ɭə/ → [ɭ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɭ̆` | /ɭ̆ə/ → [ɭ̆], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɲ` | /ɲə/ → [ɲ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɳ` | /ɳə/ → [ɳ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɽ` | /ɽə/ → [ɽ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ɾ` | /ɾə/ → [ɾ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ʂ` | /ʂə/ → [ʂ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | - |
-| `MR_ANUSVARA_VELAR` | /̃/ → [ŋ], spelled ⟨ं⟩, before ⟨क⟩ ⟨ख⟩ ⟨ग⟩ ⟨घ⟩ | ⟨अंक⟩ [əŋkə] | [Masica 1991](#src-masica1991), Indo-Aryan Languages 1991 |
-| `MR_ANUSVARA_PALATAL` | /̃/ → [n], spelled ⟨ं⟩, before ⟨च⟩ ⟨छ⟩ ⟨ज⟩ ⟨झ⟩ | ⟨अंजीर⟩ [ənd͡ʑiɾ] | - |
-| `MR_ANUSVARA_RETROFLEX` | /̃/ → [ɳ], spelled ⟨ं⟩, before ⟨ट⟩ ⟨ठ⟩ ⟨ड⟩ ⟨ढ⟩ | - | - |
-| `MR_ANUSVARA_DENTAL` | /̃/ → [n], spelled ⟨ं⟩, before ⟨त⟩ ⟨थ⟩ ⟨द⟩ ⟨ध⟩ | - | - |
-| `MR_ANUSVARA_LABIAL` | /̃/ → [m], spelled ⟨ं⟩, before ⟨प⟩ ⟨फ⟩ ⟨ब⟩ ⟨भ⟩ | - | - |
-| `MR_AFFRICATE_PALATAL_ts` | /ts/ → [tɕ], before [i] [e] [æ] [j] | - | [Dhongde 2009](#src-dhongde_wali2009), John Benjamins 2009 |
-| `MR_AFFRICATE_PALATAL_dz` | /dz/ → [dʑ], before [i] [e] [æ] [j] | - | - |
-| `MR_AFFRICATE_PALATAL_dzʱ` | /dzʱ/ → [dʑʱ], before [i] [e] [æ] [j] | - | - |
+| `MR_SCHWA_FINAL_b` | /bə/ → [b], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_bʱ` | /bʱə/ → [bʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_dz` | /dzə/ → [dz], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_dzʱ` | /dzʱə/ → [dzʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_dʑ` | /dʑə/ → [dʑ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_dʑʱ` | /dʑʱə/ → [dʑʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_d̪` | /d̪ə/ → [d̪], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_d̪ʱ` | /d̪ʱə/ → [d̪ʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_j` | /jə/ → [j], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_k` | /kə/ → [k], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | ⟨अंकुश⟩ [əŋkuɕ] | [Masica 1991](#src-masica1991), [Navalkar 1894](#src-navalkar1894), Indo-Aryan Languages 1991 |
+| `MR_SCHWA_FINAL_kʰ` | /kʰə/ → [kʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_l` | /lə/ → [l], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_m` | /mə/ → [m], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_n` | /nə/ → [n], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_p` | /pə/ → [p], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_pʰ` | /pʰə/ → [pʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_s` | /sə/ → [s], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ts` | /tsə/ → [ts], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_tɕ` | /tɕə/ → [tɕ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_tɕʰ` | /tɕʰə/ → [tɕʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_t̪` | /t̪ə/ → [t̪], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_t̪ʰ` | /t̪ʰə/ → [t̪ʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɕ` | /ɕə/ → [ɕ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɖ` | /ɖə/ → [ɖ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɖʱ` | /ɖʱə/ → [ɖʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɡ` | /ɡə/ → [ɡ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɡʱ` | /ɡʱə/ → [ɡʱ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɦ` | /ɦə/ → [ɦ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɭ` | /ɭə/ → [ɭ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɭ̆` | /ɭ̆ə/ → [ɭ̆], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɲ` | /ɲə/ → [ɲ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɳ` | /ɳə/ → [ɳ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɽ` | /ɽə/ → [ɽ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ɾ` | /ɾə/ → [ɾ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ʂ` | /ʂə/ → [ʂ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ʈ` | /ʈə/ → [ʈ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ʈʰ` | /ʈʰə/ → [ʈʰ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_SCHWA_FINAL_ʋ` | /ʋə/ → [ʋ], word-finally, after [a] [ə] [i] [u] [e] [o] [æ] [ɔ] and 38 more | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_ANUSVARA_VELAR` | /̃/ → [ŋ], spelled ⟨ं⟩, before ⟨क⟩ ⟨ख⟩ ⟨ग⟩ ⟨घ⟩ | ⟨अंक⟩ [əŋkə] | [Masica 1991](#src-masica1991), [Navalkar 1894](#src-navalkar1894), Indo-Aryan Languages 1991 |
+| `MR_ANUSVARA_PALATAL` | /̃/ → [n], spelled ⟨ं⟩, before ⟨च⟩ ⟨छ⟩ ⟨ज⟩ ⟨झ⟩ | ⟨अंजीर⟩ [ənd͡ʑiɾ] | [Navalkar 1894](#src-navalkar1894) |
+| `MR_ANUSVARA_RETROFLEX` | /̃/ → [ɳ], spelled ⟨ं⟩, before ⟨ट⟩ ⟨ठ⟩ ⟨ड⟩ ⟨ढ⟩ | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_ANUSVARA_DENTAL` | /̃/ → [n], spelled ⟨ं⟩, before ⟨त⟩ ⟨थ⟩ ⟨द⟩ ⟨ध⟩ | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_ANUSVARA_LABIAL` | /̃/ → [m], spelled ⟨ं⟩, before ⟨प⟩ ⟨फ⟩ ⟨ब⟩ ⟨भ⟩ | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_AFFRICATE_PALATAL_ts` | /ts/ → [tɕ], before [i] [e] [æ] [j] | - | [Dhongde 2009](#src-dhongde_wali2009), [Navalkar 1894](#src-navalkar1894), John Benjamins 2009 |
+| `MR_AFFRICATE_PALATAL_dz` | /dz/ → [dʑ], before [i] [e] [æ] [j] | - | [Navalkar 1894](#src-navalkar1894) |
+| `MR_AFFRICATE_PALATAL_dzʱ` | /dzʱ/ → [dʑʱ], before [i] [e] [æ] [j] | - | [Navalkar 1894](#src-navalkar1894) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

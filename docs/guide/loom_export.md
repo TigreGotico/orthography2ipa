@@ -10,6 +10,8 @@ see: docs/guide/revisions.md, docs/engine/ir.md, docs/engine/plugins.md
 
 This page writes the phonemizer of a voice into one GGUF file for [loom.cpp](https://github.com/loom-ai-org/loom.cpp). The file holds the Lua interpreter and the compiled IR of each language you name, and nothing else.
 
+To export the language of one engine and refuse an engine that has host hooks, call `export_engine` ([host-hooks.md](../ir/host-hooks.md)).
+
 ## Before you start
 
 The exporter needs the `loom` extra, which installs `gguf`:
@@ -62,7 +64,9 @@ loom.text.languages = ['pt-PT', 'kab']
 | :--- | :--- |
 | `loom.phonemizer.ruleset` | The package version, the data ref, and the IR revision of each language |
 | `loom.phonemizer.script` | The Lua interpreter and its entry points (Step 4) |
+| `loom.phonemizer.spec_version` | The IR spec version of the bundled interpreter, `1.<minor>` ([o2i-ir-v1.md](../ir/o2i-ir-v1.md), 8.6) |
 | `loom.phonemizer.data.<code>` | The IR of the language, as JSON |
+| `loom.phonemizer.min_spec_version.<code>` | The lowest spec version whose interpreter runs the IR of the language |
 | `loom.phonemizer.phonemes.<code>` | The phoneme set of the language |
 | `loom.phonemizer.identity` | One phonemizer identity for each language, as JSON |
 | `loom.phonemizer.unsupported` | The fragment rules that the file does not run |
@@ -176,6 +180,10 @@ cmake --build build/loom_host -j4 --target o2i_loom
 PYTHONPATH=$PWD .venv/bin/python scripts/loom_parity.py build/loom_host/o2i_loom "$(git -C ../loom.cpp rev-parse --short HEAD)"
 ```
 
+The script prints the counts and exits with code 1 when a text differs, when an error case is not refused, or when the host returns fewer outputs than it got texts. `--skip-gold` runs the conformance vectors only. The exported files are not signed, and loom refuses an unsigned file unless `LOOM_VERIFY` is `warn`. The script sets that value for the host when the caller does not set the variable.
+
+The `Loom Parity` workflow runs the script in CI against the loom.cpp commit of its `LOOM_SHA` line. A pull request that changes the interpreters, the export, the language data or the vectors runs the conformance vectors. A weekly run adds the gold sentences. The workflow keeps the result as an artifact and does not change `benchmarks/loom_parity.json`.
+
 ## Run the Lua interpreter without loom
 
 `interpreter.lua` also runs under plain LuaJIT. It reads an IR JSON file, then one line of decimal codepoints per text on standard input:
@@ -209,7 +217,7 @@ The codepoints `712 112 603 100 638 592` spell `ˈpɛdɾɐ`. With `syllables` in
 >>> out = Path(tempfile.mkdtemp()) / "voice.gguf"
 >>> meta = export_to_loom(["pt-PT", "kab"], out)
 >>> sorted(meta)
-['fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
+['donors', 'dropped_host_hooks', 'fragments', 'o2i_version', 'phonemes', 'phonemizer_identity', 'ruleset', 'spec_revisions', 'unsupported']
 >>> ruleset = GGUFReader(str(out)).fields["loom.phonemizer.ruleset"].contents()
 >>> all(f"{code}={rev}" in ruleset for code, rev in meta["spec_revisions"].items())
 True
@@ -224,7 +232,7 @@ An installed package that is not a git checkout exports its own spec data only. 
 
 ## What the file leaves out
 
-The file holds no lexicon and no Python extension. A voice trained with a lexicon or a rescorer gets other phonemes in loom ([plugins.md](../engine/plugins.md)).
+The file holds no Python extension. The lexicon of an engine goes in as a `words` table ([host-hooks.md](../ir/host-hooks.md)), and a rescorer does not. A voice trained with a rescorer gets other phonemes in loom ([plugins.md](../engine/plugins.md)).
 
 ---
 [← Word confidence](confidence.md) · [Home](../index.md) · [Revisions and pinning →](revisions.md)

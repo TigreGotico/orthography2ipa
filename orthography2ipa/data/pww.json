@@ -44,7 +44,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-sino1245",
+ "inherits": "sit",
  "phonemes": [
   "b",
   "d",
