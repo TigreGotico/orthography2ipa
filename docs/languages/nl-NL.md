@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1980 to 2016. [Sources](#sources) lists them. The spec file writes all 71 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1980 to 2016. [Sources](#sources) lists them. The spec file writes all 91 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -184,17 +184,37 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨z⟩ | [z] [s] | default [z] · word final [s] |
 | ⟨á⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
 | ⟨áá⟩ | [aː] |  |
+| ⟨ááuw⟩ | [ɑu] |  |
+| ⟨áí⟩ | [aːi] |  |
+| ⟨áú⟩ | [ɑu] |  |
+| ⟨áúw⟩ | [ɑu] |  |
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [eː] |  |
+| ⟨éé⟩ | [eː] |  |
+| ⟨ééuw⟩ | [eːu] |  |
+| ⟨éí⟩ | [ɛi] |  |
+| ⟨éú⟩ | [øː] |  |
 | ⟨ê⟩ | [ɛ] |  |
 | ⟨ë⟩ | [ə] |  |
+| ⟨í⟩ | [ɪ] | default [ɪ] · open syllable [i] |
+| ⟨íj⟩ | [ɛi] |  |
+| ⟨íé⟩ | [i] |  |
+| ⟨íéu⟩ | [jøː] |  |
+| ⟨íéuw⟩ | [iu] |  |
 | ⟨ï⟩ | [i] |  |
 | ⟨ó⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
 | ⟨óé⟩ | [u] |  |
+| ⟨óí⟩ | [ɔi] |  |
 | ⟨óó⟩ | [oː] |  |
+| ⟨óú⟩ | [ɑu] |  |
+| ⟨óúw⟩ | [ɑu] |  |
+| ⟨ú⟩ | [ʏ] | default [ʏ] · open syllable [y] |
+| ⟨úw⟩ | [yu] |  |
+| ⟨úí⟩ | [œy] |  |
+| ⟨úú⟩ | [y] |  |
 | ⟨ü⟩ | [y] |  |
 
-Stress falls on the first syllable by default. A written ⟨á⟩ ⟨ó⟩ marks the stressed vowel.
+Stress falls on the first syllable by default. A written ⟨á⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel.
 
 Whole-word exceptions (18): ⟨bevel⟩ [bəˈvɛl], ⟨gestel⟩ [χəˈstɛl], ⟨gezel⟩ [χəˈzɛl], ⟨gezwel⟩ [χəˈzʋɛl], ⟨matjok⟩ [ˈmaːtʃɔk], ⟨nestje⟩ [ˈnɛstʃə], ⟨tietjerk⟩ [ˈtitʃɛɹk], ⟨tjaffelen⟩ [ˈtʃɑfələn], ⟨tjalhuizum⟩ [ˈtʃɑlɦœyzʏm], ⟨tjanten⟩ [ˈtʃɑntən], ⟨tjap⟩ [ˈtʃɑp], ⟨tjappen⟩ [ˈtʃɑpən], ⟨tjaptjoi⟩ [ˈtʃɑptʃɔi], ⟨tjauwmin⟩ [ˈtʃɑumɪn], ⟨tjerkgaast⟩ [ˈtʃɛɹkχaːst], ⟨tjerkwerd⟩ [ˈtʃɛɹkʋəɹt], ⟨tjetten⟩ [ˈtʃɛtən], ⟨tjokvol⟩ [ˈtʃɔkfɔl].
 <!-- atlas:spelling end -->
