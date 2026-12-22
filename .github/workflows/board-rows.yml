@@ -7,6 +7,9 @@ name: Board Rows
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [feat/board-row-files]
+    paths: [".github/workflows/board-rows.yml"]
 
 permissions:
   contents: read
