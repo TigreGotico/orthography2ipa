@@ -19,6 +19,9 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | Page | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [A Fala (Xalimego)](fax.md) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Abkhaz](ab.md) | `ab` | research | Abkhaz-Adyge |
 | [Abruzzese](it-IT-x-abruzzo.md) | `it-IT-x-abruzzo` | research | Indo-European > Italic > Romance > Italo-Romance |
 | [Acehnese](ace.md) | `ace` | research | Austronesian |
@@ -607,6 +610,9 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Abidji](https://tigregotico.github.io/orthography2ipa/#abi) | `abi` | skeleton | Atlantic-Congo |
 | [Abkhaz](ab.md) (page) | `ab` | research | Abkhaz-Adyge |
 | [Abruzzese](it-IT-x-abruzzo.md) (page) | `it-IT-x-abruzzo` | research | Indo-European > Italic > Romance > Italo-Romance |

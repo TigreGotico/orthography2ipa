@@ -361,6 +361,17 @@ PLACES: dict[str, dict] = {
         note="Sendim — the southern Terra de Miranda village the sub-dialect is "
              "named for."),
 
+    # ── A Fala ────────────────────────────────────────────────────────────────
+    "fax-x-valverd": dict(
+        qid="Q24011970", label="Valverde del Fresno", country="Spain",
+        note="Valverde del Fresno — the village of valverdeiru."),
+    "fax-x-lagart": dict(
+        qid="Q24010203", label="Eljas", country="Spain",
+        note="Eljas — the village of lagarteiru."),
+    "fax-x-manhegu": dict(
+        qid="Q24012005", label="San Martín de Trevejo", country="Spain",
+        note="San Martín de Trevejo — the village of mañegu."),
+
     # ── European Portuguese ───────────────────────────────────────────────────
     "pt-PT-x-porto": dict(
         qid="Q36433", label="Porto", country="Portugal",

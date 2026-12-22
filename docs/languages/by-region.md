@@ -2527,6 +2527,9 @@ Stubs (8): Prussian `prg`, Polish Sign Language `pso`, Carpathian Romani `rmc`, 
 | [Extremaduran](ext.md) (page) | `ext` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Barranquenho](https://tigregotico.github.io/orthography2ipa/#ext-PT-x-barranco) | `ext-PT-x-barranco` | research | Mixed Language |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Mirandese](mwl.md) (page) | `mwl` | research | Indo-European > Italic > Romance > Ibero-Romance > Asturleonese |
 | [European Portuguese](https://tigregotico.github.io/orthography2ipa/#pt-PT) | `pt-PT` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Azorean Portuguese](https://tigregotico.github.io/orthography2ipa/#pt-PT-x-acores) | `pt-PT-x-acores` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -2788,6 +2791,9 @@ Stubs (1): Korean Sign Language `kvk`.
 | [Basque (Euskara)](eu.md) (page) | `eu` | research | Vasconic |
 | [Extremaduran](ext.md) (page) | `ext` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Galician](gl-ES.md) (page) | `gl-ES` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Central Galician](gl-ES-x-central.md) (page) | `gl-ES-x-central` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Eonavian (Galician-Asturian, gallego-asturiano)](gl-ES-x-eonavia.md) (page) | `gl-ES-x-eonavia` | research | Indo-European > Italic > Romance > Ibero-Romance |

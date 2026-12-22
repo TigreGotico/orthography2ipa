@@ -14,7 +14,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-![Specs per script, 7,405 in all. The largest: Zyyy 6,144, Latin 952, Arabic 77.](../img/atlas_script.png)
+![Specs per script, 7,408 in all. The largest: Zyyy 6,144, Latin 955, Arabic 77.](../img/atlas_script.png)
 
 `docs/img/plot_atlas_script.py` draws this figure from the table under it.
 
@@ -52,7 +52,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Kayah Li](#kayah-li) | 1 |
 | [Khmer](#khmer) | 1 |
 | [Lao](#lao) | 1 |
-| [Latin](#latin) | 952 |
+| [Latin](#latin) | 955 |
 | [Latn](#latn) | 1 |
 | [Limbu](#limbu) | 1 |
 | [Linear B](#linear-b) | 1 |
@@ -714,6 +714,9 @@ Stubs (1): Western Kayah `kyu`.
 | [Fang (Cameroon)](https://tigregotico.github.io/orthography2ipa/#fak) | `fak` | skeleton | Atlantic-Congo |
 | [Fante](fat.md) (page) | `fat` | research | Atlantic-Congo |
 | [A Fala (Xalimego)](fax.md) (page) | `fax` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Eljas (lagarteiru)](fax-x-lagart.md) (page) | `fax-x-lagart` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of San Martín de Trevejo (mañegu)](fax-x-manhegu.md) (page) | `fax-x-manhegu` | research | Indo-European > Italic > Romance > Ibero-Romance |
+| [A Fala of Valverde del Fresno (valverdeiru)](fax-x-valverd.md) (page) | `fax-x-valverd` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Fula (Fulah / Fulfulde / Pular)](ff.md) (page) | `ff` | research | Atlantic-Congo |
 | [Maasina Fulfulde](https://tigregotico.github.io/orthography2ipa/#ffm) | `ffm` | skeleton | Atlantic-Congo |
 | [Finnish](fi.md) (page) | `fi` | research | Uralic > Finnic |

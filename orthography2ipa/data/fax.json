@@ -48,7 +48,7 @@
       "θ"
     ],
     "ç": [
-      "s"
+      "θ"
     ],
     "d": [
       "d"
@@ -115,7 +115,7 @@
       "ʎ"
     ],
     "nh": [
-      "ɲ"
+      "ŋ"
     ],
     "rr": [
       "r"
@@ -172,13 +172,58 @@
       "wo"
     ],
     "ão": [
-      "ɐ̃w̃"
+      "ãw̃"
     ],
     "ã": [
-      "ɐ̃"
+      "ã"
     ],
     "õ": [
       "õ"
+    ],
+    "y": [
+      "ʝ"
+    ],
+    "dz": [
+      "d"
+    ],
+    "jh": [
+      "χ"
+    ],
+    "gh": [
+      "χ"
+    ],
+    "éi": [
+      "ej"
+    ],
+    "ói": [
+      "oj"
+    ],
+    "éu": [
+      "ew"
+    ],
+    "ué": [
+      "we"
+    ],
+    "ié": [
+      "je"
+    ],
+    "iéi": [
+      "jej"
+    ],
+    "uéi": [
+      "wej"
+    ],
+    "iai": [
+      "jaj"
+    ],
+    "iau": [
+      "jaw"
+    ],
+    "uai": [
+      "waj"
+    ],
+    "iei": [
+      "jej"
     ]
   },
   "allophones": {
@@ -204,8 +249,7 @@
       "k"
     ],
     "f": [
-      "f",
-      "h"
+      "f"
     ],
     "v": [
       "β"
@@ -271,6 +315,15 @@
     ],
     "u": [
       "u"
+    ],
+    "ʝ": [
+      "ʝ"
+    ],
+    "χ": [
+      "χ"
+    ],
+    "ŋ": [
+      "ŋ"
     ]
   },
   "positional_graphemes": {
@@ -312,21 +365,11 @@
         "ɣ"
       ]
     },
-    "f": {
-      "default": [
-        "f"
-      ],
-      "word_initial": [
-        "f",
-        "h"
-      ]
-    },
     "s": {
       "default": [
         "s"
       ],
       "intervocalic": [
-        "s",
         "z"
       ]
     },
@@ -363,6 +406,14 @@
       "default": [
         "ɡ"
       ]
+    },
+    "dz": {
+      "default": [
+        "d"
+      ],
+      "intervocalic": [
+        "ð"
+      ]
     }
   },
   "allophone_rules": [
@@ -377,10 +428,40 @@
       "phonemes": [],
       "surface": "",
       "notes": "Switches off the inherited gl-ES rule of the same id. A Fala has no /ɔ/ phoneme to raise (Costas González 1992: 86)."
+    },
+    {
+      "id": "FAX_ORAL_A_BEFORE_PLURAL_S",
+      "phonemes": [
+        "ã"
+      ],
+      "surface": "a",
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "grupo_xalima_tesoro",
+      "locator": "p. 37, p. 51",
+      "citation_status": "cited",
+      "notes": "In the plural of a word with a final ⟨ã⟩, Eljas and San Martín have an oral vowel: chãs [ˈtʃás], and Valverde has a nasal vowel with [ŋ]: chãs [ˈtʃãŋs] (Grupo Xálima 2018, p. 37, p. 51). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
+    },
+    {
+      "id": "FAX_ORAL_O_BEFORE_PLURAL_S",
+      "phonemes": [
+        "õ"
+      ],
+      "surface": "o",
+      "followed_by_phoneme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "grupo_xalima_tesoro",
+      "locator": "p. 37, p. 52",
+      "citation_status": "cited",
+      "notes": "In the plural of a word with a final ⟨õ⟩, Eljas and San Martín have an oral vowel: coraçõs cora[ˈθo]s, and Valverde has a nasal vowel with [ŋ]: cora[ˈθõŋ]s (Grupo Xálima 2018, p. 37, p. 52). The base reads the lagarteiru and mañegu value; fax-x-valverd states the Valverde value."
     }
   ],
   "inherits": "gl-ES",
-  "notes": "A Fala (Xalimego/Fala de Xálima). Galician-Portuguese linguistic island in Cáceres, Extremadura. Three local varieties: Valverdeiru (Valverde del Fresno), Lagarteiro (Eljas), Mañegu (San Martín de Trevejo). ~5,000–10,000 speakers. Preserves medieval Galician-Portuguese features with Leonese/Extremaduran influence (F- → [h] aspiration in some words). Betacism. Nasal vowels. Palatal [ʎ]. ISO 639-3: fax. VOWELS: A Fala has no /ɛ ɔ/ phonemes and a five-vowel tonic system /i e a o u/ (Costas González 1992: 86-87). The written accent of ⟨é ó⟩ marks a stressed mid vowel [e] [o] (Carrasco González 2024: 104), so ⟨e é o ó⟩ read [e] [o], and the inherited gl-ES rules GL_OPEN_O and GL_RAISE_O_BEFORE_NASAL, which write or rewrite [ɔ], are switched off. SIGNAL FEATURE — FOUR-WAY MEDIEVAL SIBILANT SYSTEM (Grupo Xálima tesoro p.38, table p.53): A Fala preserves the full voiced/voiceless sibilant contrast otherwise kept only by Portuguese — intervocalic ⟨s⟩ = voiced [z] (casa) vs ⟨ss⟩ = [s] (nossa); ⟨x⟩ = voiceless [ʃ] (queixu) vs ⟨j⟩ / ⟨g⟩ before e,i = voiced [ʒ] (queiju, ovelha) — hence ⟨j⟩ and ⟨g⟩(e,i) are mapped to [ʒ], NOT the voiceless [ʃ] of Castilian jota; plus interdental /θ/ from ⟨c⟩(e,i)/⟨ç⟩ (cincu, caça, poçu). So NO seseo and NO ceceo, and voicing is phonemic. SUB-VARIETY SPLIT (documented, not phoneme-split): medieval z (⟨z⟩ here defaulted to [θ]) is realised as a voiced interdental [ð̞] in lagarteiru/mañegu but merges to plain [θ] in valverdeiru (tesoro pp.54-55) — this spec keeps the valverdeiru [θ] default. Other per-variety/overlay traits out of grapheme->IPA scope: final-vowel metaphony -e>-i/-o>-u, implosive -r/-l -> [l], intervocalic -d- loss, final -z drop, preterite cantaram (valverdeiru) vs cantórim (lagarteiru/mañegu).",
+  "notes": "A Fala (Xalimego, Fala de Xálima) is a Galician-Portuguese language of three villages in Cáceres, Extremadura: Valverde del Fresno (valverdeiru), Eljas (lagarteiru) and San Martín de Trevejo (mañegu). This spec reads the orthography of Carrasco González (2024, pp. 99-105) as a lagarteiru or mañegu speaker says it, because these two varieties keep every contrast that the orthography writes. The specs fax-x-valverd, fax-x-lagart and fax-x-manhegu state the differences between the villages. VOWELS. The tonic system is /i e a o u/ and the language has no /ɛ ɔ/ (Costas González 1992, pp. 86-87), so ⟨é ó⟩ and ⟨e o⟩ read [e o]. The inherited rules GL_OPEN_O and GL_RAISE_O_BEFORE_NASAL write [ɔ], and this spec switches them off. A written accent marks a tonic ⟨e⟩ or ⟨o⟩ (Carrasco González 2024, p. 100, rule 1, and p. 104, Acentuación 1.1). An accented ⟨éi⟩ or ⟨ói⟩ is one diphthong [ej] [oj] (p. 104, Acentuación 1.2: póicu, déixu). Final atonic ⟨i⟩ and ⟨u⟩ read [i] and [u] (p. 100, rule 3). STRESS. A written accent marks the stressed vowel. The orthography accents only the cases of Acentuación 1, and it allows a writer to add the Castilian accents (Carrasco González 2024, p. 105, Acentuación 2). The default for an unaccented word is inferred from that rule and is not stated by the source: a word that ends in a vowel, ⟨n⟩ or ⟨s⟩ is stressed on the penultimate syllable, and a word that ends in another consonant is stressed on the last syllable. Four endings are stressed on the last syllable by the sources: final ⟨ã⟩ and ⟨õ⟩, also before plural ⟨s⟩ (Grupo Xálima 2018, p. 37 «palabras agudas»: chã, coraçõ; p. 52 cora[ˈθo]s), and the endings ⟨ai au ais aus⟩ that come from a lost intervocalic ⟨d⟩ (Grupo Xálima 2018, p. 55 metai, p. 56 cantau; Costas González 1992, p. 94: cidai, bondai, realidai). The ending ⟨iu⟩ is not in the list, because colegiu is stressed on the penultimate syllable and partiu on the last one. Carrasco González (2024, p. 101, rule 5) names the atonic classes (pronouns, adverbs, prepositions, articles, conjunctions) and gives que, cun and con, and le in its example sentence. The list of atonic words holds articles, prepositions, contractions, conjunctions and object clitics of those classes: o, os, a, as, de, do, da, dos, das, en, no, na, nos, nas, por, e, que, cun, con, me, te, se, le, les, lo, los. It is partial. LIMIT. A final ⟨-ais⟩ is stressed, which is right for chegais and cidais but wrong for the imperfect chegabais, cantabais (Costas González 1992, pp. 94 and 105, gives both types); the paroxytone -abais forms are a known error. LIMIT. The 2024 norm never accents a tonic ⟨a i u⟩, so an unaccented word has its stress from the Castilian rule, and the rule is wrong for a word that the orthography writes without an accent and the speakers stress otherwise: narí [naˈɾi] (Carrasco González 2023 and the Valdexálima lexicon thesis, entry 174) and cárcil [ˈkaɾθil] (Carrasco González 2023 writes cárcil), where the engine gives [ˈnaɾi] and [kaɾˈθil]. The engine holds no word list for these words. The language has its own ISO 639-3 code, so the block of gl-ES does not apply. The orthography writes every tonic ⟨e⟩ and ⟨o⟩ of a polysyllable with an accent (p. 104, Acentuación 1.1). The engine does not use this fact. It stresses an unaccented ⟨e⟩ or ⟨o⟩ by the Castilian rule (ovelha [oˈbeʎa], pedra [ˈpeðɾa]). SIBILANTS. Intervocalic ⟨s⟩ is [z] (casa) and ⟨ss⟩ is [s] (passal) (Carrasco González 2024, p. 102, §7.1). In other positions ⟨s⟩ is [s]. ⟨x⟩ is [ʃ] (quéixa), and ⟨j⟩ and ⟨g⟩ before ⟨e i⟩ are [ʒ] (quéiju) (p. 102, §7.2). ⟨jh⟩ and ⟨gh⟩ are [χ] (p. 103, §7.4: jhóta). ⟨z⟩ before ⟨a o u⟩, ⟨c⟩ before ⟨e i⟩ and ⟨ç⟩ are [θ] (p. 103, §7.5: zapatu, carcil; Grupo Xálima 2018, p. 38 moça, p. 39 poçu, p. 53 caça). ⟨dz⟩ is [d], with the same lenition between vowels as ⟨d⟩ (p. 103, §7.5: nari, naridzis, dzagal; Grupo Xálima 2018, pp. 54-55 [ð̞]). The two sources use ⟨z⟩ differently: Grupo Xálima 2018 (pp. 54-55) writes ⟨z⟩ for the [ð̞] of Eljas and San Martín, and Carrasco González 2024 writes ⟨dz⟩ for it and ⟨z⟩ for [θ]. This spec follows Carrasco González 2024. OTHER CONSONANTS. ⟨ll⟩ is [ʎ], ⟨ñ⟩ is [ɲ], ⟨y⟩ is [ʝ] (p. 103, §8: ya), ⟨nh⟩ is [ŋ] (p. 103, §9: unha) and ⟨h⟩ is silent (p. 104, §10: hómi). ⟨b⟩ and ⟨v⟩ are [b], with [β] between vowels. Carrasco González (2024, p. 104, §10) says only that ⟨b v k w h⟩ follow the Spanish rules, so ⟨v⟩ as [b] is inferred from that rule. ⟨f⟩ stays [f] (Grupo Xálima 2018, p. 37: F- is kept, and the neighbouring Astur-Leonese varieties of the Sierra de Gata have /x-/ instead). Grupo Xálima 2018 (pp. 37 and 51) writes ⟨nh⟩ for a palatal nasal (caminhu), where Carrasco González 2024 writes ⟨ñ⟩ for it and ⟨nh⟩ for [ŋ]. This spec follows Carrasco González 2024. NASAL VOWELS. ⟨ã⟩ has the vowel quality [a], because the language has five vowels and no /ɐ/ (Costas González 1992, p. 87). Costas (pp. 87-88) also says there are no pure nasal vowels: a final nasal is a vowel plus a velar nasal ([ˈtʃeɣãŋ]); the spec writes [ã] with no [ŋ], a known simplification (cf. Grupo Xálima 2018, p. 51 writes [ˈtʃãŋs]). In the plural of a word with a final ⟨ã⟩ or ⟨õ⟩, lagarteiru and mañegu have an oral vowel (chãs [ˈtʃas], coraçõs [koɾaˈθos]), and valverdeiru keeps a nasal vowel with [ŋ] (Grupo Xálima 2018, p. 37, p. 51, p. 52). OUT OF SCOPE. Grapheme-to-IPA rules cannot state these traits, because the spelling does not show them: final -e > -i and -o > -u metaphony, implosive ⟨r⟩ and ⟨l⟩ read [l] (a final ⟨-r⟩ of an infinitive is always [l], except in por; Grupo Xálima 2018, p. 56), loss of intervocalic ⟨d⟩ (pp. 54-55), loss of final ⟨z⟩ (p. 55), the article ⟨o⟩ as [o] in San Martín and [u] in Eljas and Valverde (p. 51), and the preterite cantaram (valverdeiru) against cantórim (lagarteiru, mañegu) (p. 39).",
   "quality": "research",
   "script_type": "alphabet",
   "iso639_3": "fax",
@@ -388,12 +469,12 @@
     {
       "id": "grupo_xalima_tesoro",
       "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
-      "year": 2019,
+      "year": 2018,
       "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
-      "publisher": "Diputación de Cáceres",
+      "publisher": "Alcántara 87, Diputación de Cáceres",
       "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
-      "pages": "37-56",
-      "notes": "Read directly (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p.37-39 Galician-Portuguese diagnostics (no Ĕ/Ŏ diphthongisation, F- preserved vs Sierra-de-Gata Astur-Leonese /x-/, -LL-/-NN- degemination, -N- loss, nasal vowels); p.38 & table p.53 the four-way sibilant system casa/z/ vs nossa/s/, queixu/ʃ/ vs queiju/ʒ/, interdental /θ/ — the basis for adding /ʒ/ and confirming the voiced intervocalic /z/; p.54-55 valverdeiru z→[θ] vs lagarteiru/mañegu [ð̞]. Year approximate."
+      "pages": "31-58",
+      "notes": "Read directly; PDF page 1 is p. 31 of Alcántara 87 (2018) (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]."
     },
     {
       "id": "carrasco_fala2023",
@@ -442,8 +523,8 @@
       "title": "Breve caracterización das falas (fundamentalmente galegas) do val do río das Ellas",
       "publisher": "Cadernos de Lingua 6, Real Academia Galega",
       "url": "https://doi.org/10.32766/cdl.6.585",
-      "pages": "86-87",
-      "notes": "Read from the page images. p. 86, § 2 'Inexistencia de oposición ɛ/e, ɔ/o': 'nestas non existen os fonemas /ɛ/, /ɔ/, por moito que poidamos rexistrar realizacións abertas moi esporadicamente'. p. 87 gives the tonic vowel system /i e a o u/."
+      "pages": "86-87, 94",
+      "notes": "Read from the page images. p. 86, § 2 'Inexistencia de oposición ɛ/e, ɔ/o': 'nestas non existen os fonemas /ɛ/, /ɔ/, por moito que poidamos rexistrar realizacións abertas moi esporadicamente'. p. 87 gives the tonic vowel system /i e a o u/. p. 94, § 14 gives -TATE > -dai: realidai, bondai, cidai, and the plurals veidais, bondais."
     },
     {
       "id": "carrasco_gonzalez2024",
@@ -452,8 +533,8 @@
       "title": "Propuesta ortográfica de la Universidad de Extremadura para la fala",
       "publisher": "Limite 18, 99-105",
       "url": "https://doi.org/10.17398/1888-4067.18.99",
-      "pages": "100, 104",
-      "notes": "p. 104, Acentuación 1.1: the written accent marks the tonic e and o 'con el fin de distinguir su pronunciación sistemática como vocales medias [e] y [o]' (pórta, véllu, léiti on p. 100)."
+      "pages": "99-105",
+      "notes": "Read from the saved text. p. 100: vowels and accents (véllu, pórta, léiti). p. 102: sibilants (§7.1 casa, passal; §7.2 quéiju, quéixa). p. 103: §7.3 naranjéira, §7.4 jhóta, §7.5 dz and z, §8 y, §9 nh. p. 104: §10 h, Acentuación 1.1 and 1.2 (the written accent marks the tonic e and o, and the tonic diphthongs ei and oi). p. 105: Acentuación 2 (Castilian accent rules)."
     }
   ],
   "wikipedia": [
@@ -468,5 +549,217 @@
     "longitude": -6.91452,
     "source": "glottolog",
     "notes": "Glottolog's representative point for Fala."
+  },
+  "stress": {
+    "onset_clusters": [
+      "bl",
+      "br",
+      "bɫ",
+      "bɾ",
+      "bʀ",
+      "bʁ",
+      "bʎ",
+      "bχ",
+      "dr",
+      "dɾ",
+      "dʀ",
+      "dʁ",
+      "dʎ",
+      "dχ",
+      "fl",
+      "fr",
+      "fɫ",
+      "fɾ",
+      "fʀ",
+      "fʁ",
+      "fʎ",
+      "fχ",
+      "kl",
+      "kr",
+      "kɫ",
+      "kɾ",
+      "kʀ",
+      "kʁ",
+      "kʎ",
+      "kχ",
+      "pl",
+      "pr",
+      "pɫ",
+      "pɾ",
+      "pʀ",
+      "pʁ",
+      "pʎ",
+      "pχ",
+      "tr",
+      "tɾ",
+      "tʀ",
+      "tʁ",
+      "tʎ",
+      "tχ",
+      "vl",
+      "vr",
+      "vɫ",
+      "vɾ",
+      "vʀ",
+      "vʁ",
+      "vʎ",
+      "vχ",
+      "ðr",
+      "ðɾ",
+      "ðʀ",
+      "ðʁ",
+      "ðʎ",
+      "ðχ",
+      "ɡl",
+      "ɡr",
+      "ɡɫ",
+      "ɡɾ",
+      "ɡʀ",
+      "ɡʁ",
+      "ɡʎ",
+      "ɡχ",
+      "ɣl",
+      "ɣr",
+      "ɣɫ",
+      "ɣɾ",
+      "ɣʀ",
+      "ɣʁ",
+      "ɣʎ",
+      "ɣχ",
+      "βl",
+      "βr",
+      "βɫ",
+      "βɾ",
+      "βʀ",
+      "βʁ",
+      "βʎ",
+      "βχ"
+    ],
+    "default_position": -2,
+    "final_stress_endings": [
+      "r",
+      "l",
+      "d",
+      "z",
+      "j",
+      "x",
+      "k",
+      "f",
+      "t",
+      "c",
+      "b",
+      "p",
+      "g",
+      "m",
+      "ã",
+      "õ",
+      "ãs",
+      "õs",
+      "ai",
+      "au",
+      "ais",
+      "aus"
+    ],
+    "penult_stress_endings": [
+      "n",
+      "s",
+      "ns"
+    ],
+    "marked_vowels": [
+      "á",
+      "é",
+      "í",
+      "ó",
+      "ú"
+    ],
+    "diphthongs": [
+      "ai",
+      "ái",
+      "ia",
+      "iá",
+      "au",
+      "áu",
+      "ua",
+      "uá",
+      "ei",
+      "éi",
+      "ie",
+      "ié",
+      "eu",
+      "éu",
+      "ue",
+      "ué",
+      "oi",
+      "ói",
+      "io",
+      "ió",
+      "ou",
+      "óu",
+      "uo",
+      "uó",
+      "iu",
+      "ui",
+      "iú",
+      "uí",
+      "iai",
+      "iái",
+      "iau",
+      "iáu",
+      "iei",
+      "iéi",
+      "ieu",
+      "iéu",
+      "ioi",
+      "iói",
+      "iou",
+      "ióu",
+      "uai",
+      "uái",
+      "uau",
+      "uáu",
+      "uei",
+      "uéi",
+      "ueu",
+      "uéu",
+      "uoi",
+      "uói",
+      "uou",
+      "uóu",
+      "üe",
+      "üé",
+      "üi",
+      "üí",
+      "üei",
+      "üéi"
+    ],
+    "stress_mark": "ˈ",
+    "cliticless_words": [
+      "o",
+      "os",
+      "a",
+      "as",
+      "de",
+      "do",
+      "da",
+      "dos",
+      "das",
+      "en",
+      "no",
+      "na",
+      "nos",
+      "nas",
+      "e",
+      "que",
+      "cun",
+      "con",
+      "por",
+      "me",
+      "te",
+      "se",
+      "le",
+      "les",
+      "lo",
+      "los"
+    ]
   }
 }

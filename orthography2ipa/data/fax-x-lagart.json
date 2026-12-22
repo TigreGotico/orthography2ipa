@@ -1,0 +1,67 @@
+{
+  "code": "fax-x-lagart",
+  "name": "A Fala of Eljas (lagarteiru)",
+  "script": "Latin",
+  "graphemes_base": "fax",
+  "allophones_base": "fax",
+  "positional_graphemes_base": "fax",
+  "positional_graphemes": {
+    "ei": {
+      "nucleus_unstressed": [
+        "i"
+      ]
+    }
+  },
+  "inherits": "fax",
+  "iso639_3": "fax",
+  "notes": "Lagarteiru, the Fala of Eljas. The spec inherits fax, which reads the orthography as lagarteiru and mañegu, and states the two Eljas differences that the spelling shows. (1) A voiced prepalatal fricative after ⟨n⟩ is the africate [dʒ] (naranjéira [naɾanˈdʒejɾa]) (Carrasco González 2024, pp. 102-103, §7.3). (2) An atonic ⟨ei⟩ is [i]: deixal [iˈʃal], deixaba [iˈʃaba], deixí [iˈʃi] (p. 102, §6; p. 104, Acentuación 1.2). A stressed ⟨ei⟩ is a diphthong: déixu [ˈdejʃu]. Carrasco González (2024, p. 102, §6) says that the reduction of atonic ⟨ei⟩ and ⟨oi⟩ is not systematic and differs between the varieties. Grupo Xálima (2018, p. 56, §6) states the reduction as a general rule, without a village: the correct pronunciation of an atonic ⟨ei⟩ is [i] (leitinho l[i]tinho), and of an atonic ⟨oi⟩ is [ui̯]. The spec applies the ⟨ei⟩ rule in Eljas, where Carrasco González (2024, p. 104) marks deixal [i], and it leaves San Martín with the diphthong, where the same page marks deixal [ei]. The ⟨oi⟩ reduction is not stated.",
+  "quality": "research",
+  "script_type": "alphabet",
+  "allophone_rules": [
+    {
+      "id": "FAX_AFFRICATE_AFTER_N",
+      "phonemes": [
+        "ʒ"
+      ],
+      "surface": "dʒ",
+      "preceded_by_phoneme": [
+        "n"
+      ],
+      "source_id": "carrasco_gonzalez2024",
+      "locator": "p. 102-103, §7.3",
+      "citation_status": "cited",
+      "notes": "After a nasal consonant, speakers of Eljas and San Martín say the africate [dʒ] where Valverde and the base have [ʒ]. Carrasco González (2024, pp. 102-103, §7.3) calls [dʒ] an allophone of [ʒ] that occurs in this context in a systematic way, and writes it ⟨j⟩ or ⟨g⟩ (naranjéira [naɾanˈdʒejɾa])."
+    }
+  ],
+  "sources": [
+    {
+      "id": "grupo_xalima_tesoro",
+      "author": "Grupo de Estudo d'A Fala (Grupo Xálima)",
+      "year": 2018,
+      "title": "A Fala de Xálima: valverdeiru, lagarteiru, manhegu. Un tesoro luso-extremeño",
+      "publisher": "Alcántara 87, Diputación de Cáceres",
+      "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-087-02.pdf",
+      "pages": "31-58",
+      "notes": "Read directly; PDF page 1 is p. 31 of Alcántara 87 (2018) (papers/iberian/fala_xalima_valverdeiru_lagarteiru_manhegu_tesoro.pdf). p. 37 F- kept, the Astur-Leonese neighbours have /x-/; plural nasal results chás and chãs, coraçôs and coraçõs. p. 38 casa /z/, nossa /s/, queixu /ʃ/, queiju /ʒ/, cuzinha /d/, moça /θ/. p. 39 cincu and poçu with /θ/, doze [doθi] in Valverde and [dodi] in Eljas and San Martín, the preterite cantaram and cantórim. p. 51 o [o] in San Martín and [u] in Eljas and Valverde, chãs [ˈtʃãŋs] or [ˈtʃás]. p. 52 coraçõs [ˈθõŋs] or [ˈθos], and the table of casa, genti and coxu. p. 53 caça, and ⟨z⟩ for [ð̞]. pp. 54-55 intervocalic [ð̞] in Eljas and San Martín against [θ] in Valverde. p. 56 final -r read [l]."
+    },
+    {
+      "id": "carrasco_gonzalez2024",
+      "author": "Carrasco González, J. M.",
+      "year": 2024,
+      "title": "Propuesta ortográfica de la Universidad de Extremadura para la fala",
+      "publisher": "Limite 18, 99-105",
+      "url": "https://doi.org/10.17398/1888-4067.18.99",
+      "pages": "99-105",
+      "notes": "Read from the saved text. p. 100: vowels and accents (véllu, pórta, léiti). p. 102: sibilants (§7.1 casa, passal; §7.2 quéiju, quéixa). p. 103: §7.3 naranjéira, §7.4 jhóta, §7.5 dz and z, §8 y, §9 nh. p. 104: §10 h, Acentuación 1.1 and 1.2 (the written accent marks the tonic e and o, and the tonic diphthongs ei and oi). p. 105: Acentuación 2 (Castilian accent rules)."
+    }
+  ],
+  "wikipedia": [
+    "https://en.wikipedia.org/wiki/Fala_language"
+  ],
+  "location": {
+    "latitude": 40.21648,
+    "longitude": -6.84616,
+    "source": "wikidata",
+    "notes": "Eljas — the village of lagarteiru. [Wikidata Q24010203 P625]"
+  }
+}

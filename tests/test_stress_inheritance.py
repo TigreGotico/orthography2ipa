@@ -150,12 +150,22 @@ class TestSameLanguageParent:
     # A language with its own ISO 639-3 code keeps parent for its genealogy
     # only. Angolar (aoa) is a creole under pt-PT; A Fala (fax) is a language
     # of the Galician branch (Glottolog fala1241) under gl-ES.
-    @pytest.mark.parametrize("code", ["aoa", "fax"])
-    def test_other_language_does_not_take_the_parent_block(self, code):
-        raw = json.loads((DATA / f"{code}.json").read_text())
+    def test_other_language_does_not_take_the_parent_block(self):
+        raw = json.loads((DATA / "aoa.json").read_text())
         assert not raw.get("stress") and not raw.get("graphemes_base")
         assert raw["iso639_3"] != get(raw["inherits"]).iso639_3
-        assert get(code).stress is None
+        assert get("aoa").stress is None
+
+    def test_fala_states_its_own_block(self):
+        raw = json.loads((DATA / "fax.json").read_text())
+        assert raw["stress"] and not raw.get("graphemes_base")
+        assert raw["iso639_3"] != get(raw["inherits"]).iso639_3
+        assert get("fax").stress != get("gl-ES").stress
+
+    @pytest.mark.parametrize("code", ["fax-x-valverd", "fax-x-lagart",
+                                      "fax-x-manhegu"])
+    def test_fala_village_takes_the_fala_block(self, code):
+        assert get(code).stress == get("fax").stress
 
 
 class TestCopiedBlockRemoved:

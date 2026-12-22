@@ -162,6 +162,10 @@ _ALIASES: Dict[str, str] = {
     # code reads the base.
     "pt-BR-x-brasilia": "pt-BR",
     "pt-PT-x-lisboa": "pt-PT-x-lisbon",
+    # The speakers' names for the three Fala varieties. The spec keys keep
+    # the private-use subtag at 8 characters or fewer.
+    "fax-x-valverdeiru": "fax-x-valverd",
+    "fax-x-lagarteiru": "fax-x-lagart",
     # Retired key of the Latin-script Etruscan spec. ISO 639-3 etr is Edolo;
     # Etruscan is ett. Kept for one stable cycle.
     "etr": "ett-Latn",

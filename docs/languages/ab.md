@@ -194,4 +194,4 @@ No downstream repository of the TigreGotico organisation covers this spec. The [
 <!-- atlas:related end -->
 
 ---
-[← A Fala](fax.md) · [Home](../index.md) · [Abruzzese →](it-IT-x-abruzzo.md)
+[← A Fala of Valverde del Fresno](fax-x-valverd.md) · [Home](../index.md) · [Abruzzese →](it-IT-x-abruzzo.md)
