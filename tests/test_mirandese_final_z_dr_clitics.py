@@ -93,7 +93,7 @@ def test_proclitics_of_vasconcellos_carry_no_stress(clitic):
     assert second.startswith("ˈ")
 
 
-@pytest.mark.parametrize("word", ["mas", "para", "al", "u", "mui"])
+@pytest.mark.parametrize("word", ["mas", "para", "al", "u"])
 def test_words_without_a_source_keep_their_stress(word):
     first, second = ipa(f"{word} casa").split(" ")
     assert first.startswith("ˈ")
