@@ -25,6 +25,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import check_board_freshness as cbf  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def no_row_files(tmp_path, monkeypatch):
+    """The stubbed boards have no row files unless a test writes one."""
+    monkeypatch.setattr(cbf.board_rows, "ROWS_DIR", str(tmp_path / "rows"))
+
+
 def _row(lang="lmo", dataset="wikipron", per=0.2917, limit=None):
     return {"lang": lang, "dataset": dataset, "per": per, "limit": limit}
 
@@ -56,7 +62,7 @@ class TestRescore:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (10, 10, [], 0.2892, 0.5))
         measured, reason = cbf.rescore(_row("lmo"))
         assert reason is None
@@ -78,7 +84,7 @@ class TestRescore:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (10, 0, [], 1.0, 1.0))
         with pytest.raises(RuntimeError):
             cbf.rescore(_row("lmo"))
@@ -117,7 +123,7 @@ class TestCheckEndToEnd:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (406, 406, [], measured_per, 0.5))
         return results, sample
 
@@ -138,7 +144,7 @@ class TestCheckEndToEnd:
                                 '"per": 0.2892, "stress_acc": 0.8, '
                                 '"n_stress": 40, "limit": null}]')
 
-        def measured(pairs, lang, strip_stress, broad, stress=None, dataset=None):
+        def measured(pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None):
             stress.eligible, stress.hits = 40, 30
             return 406, 406, [], 0.2892, 0.5
 
@@ -227,13 +233,39 @@ class TestCheckEndToEnd:
             "cmudict": (boom, ["lmo"]),
         })
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (406, 406, [], 0.2892, 0.5))
 
         assert cbf.check("origin/dev") == 0
         err = capsys.readouterr().err
         assert "1 of 2" in err
         assert "1 skipped" in err
+
+
+class TestRowFileHash:
+    """A change of the engine output that leaves the PER equal, such as a moved
+    stress mark, still makes the ``hyp_sha256`` of the row file stale."""
+
+    def _check(self, monkeypatch, tmp_path, committed_hyp):
+        TestCheckEndToEnd()._stub(monkeypatch, tmp_path, {"lmo"}, 0.2917)
+        monkeypatch.setattr(cbf, "gold_ids", lambda dataset, lang: {"ca": "1"})
+
+        def evaluate(pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None):
+            scored.append(("ca", "ˈka", 0.0))
+            return 1, 1, [], 0.2917, 0.0
+
+        monkeypatch.setattr(cbf, "evaluate_words", evaluate)
+        words = cbf.board_rows.word_rows([("ca", committed_hyp, 0.0)], {"ca": "1"})
+        cbf.board_rows.write({"lang": "lmo", "dataset": "wikipron",
+                              "hyp_sha256": cbf.board_rows.hyp_sha256(words)})
+        return cbf.check("origin/dev")
+
+    def test_a_changed_output_is_stale(self, tmp_path, monkeypatch, capsys):
+        assert self._check(monkeypatch, tmp_path, "ka") == 1
+        assert "committed hyp_sha256=" in capsys.readouterr().err
+
+    def test_the_same_output_is_fresh(self, tmp_path, monkeypatch):
+        assert self._check(monkeypatch, tmp_path, "ˈka") == 0
 
 
 class TestCiSampleBoardIsAlsoChecked:
@@ -265,7 +297,7 @@ class TestCiSampleBoardIsAlsoChecked:
         monkeypatch.setattr(cbf, "DATASETS",
                             {"wikipron": (fake_loader, ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (406, 406, [], measured_per, 0.5))
         return results, sample, seen_limits
 
@@ -323,7 +355,7 @@ class TestProgressAndInterruption:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (406, 406, [], 0.2892, 0.5))
 
         assert cbf.check("origin/dev") == 0
@@ -350,7 +382,7 @@ class TestProgressAndInterruption:
                             {"wikipron": (lambda lang, limit: ["pairs"],
                                           ["lmo"])})
         monkeypatch.setattr(cbf, "evaluate_words",
-                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None:
+                            lambda pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None:
                             (406, 406, [], 0.2892, 0.5))
 
         cbf.check("origin/dev")
@@ -440,7 +472,7 @@ class TestShardedRun:
             "cmudict": (loader("cmudict"), ["lmo"]),
         })
 
-        def evaluate(pairs, lang, strip_stress, broad, stress=None, dataset=None):
+        def evaluate(pairs, lang, strip_stress, broad, stress=None, dataset=None, scored=None):
             (lang, dataset), = pairs
             per = committed[f"{lang}/{dataset}"]
             if lang == stale_lang:

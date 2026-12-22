@@ -1,18 +1,19 @@
 # Board regeneration
 
 <!-- agent-hint
-covers: how to regenerate the five board files together and pass the board guards
+covers: how to regenerate the board files together and pass the board guards
 source: `scripts/benchmark.py`, `scripts/compare_systems.py`, `scripts/check_board_not_reverting.py`, `scripts/check_board_freshness.py`
 generated: no
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_check_board_not_reverting.py`
 see: `docs/evaluation/benchmarks.md`, `docs/evaluation/generated/scoreboard.md`
 -->
 
-The benchmark board is five files that must move together:
+The benchmark board is these files, which must move together:
 
 | File | Written by |
 |---|---|
 | `benchmarks/results.json` | `scripts/benchmark.py --scoreboard` |
+| `benchmarks/rows/<lang>/<dataset>.json` | `scripts/benchmark.py --scoreboard` |
 | `docs/evaluation/generated/scoreboard.md` | `scripts/benchmark.py --scoreboard` |
 | `benchmarks/results_ci_sample.json` | `scripts/benchmark.py --ci-sample` |
 | `benchmarks/comparison.json` | `scripts/compare_systems.py --scoreboard` |
@@ -76,7 +77,14 @@ PYTHONPATH=$PWD python scripts/compare_systems.py --scoreboard --lang fi
 
 `compare_systems.py --lang` accepts only the languages that
 `compare_systems.py --list` prints. Without `--lang`, each command rescores
-its whole board, which takes hours. A whole-board `--scoreboard` run also
+its whole board, which takes hours. The `Board Rows` workflow
+(`.github/workflows/board-rows.yml`) scores the whole board on hosted runners
+instead. Start it by hand on a branch, then unpack its `board-rows` artifact
+into `benchmarks/rows/`. `tests/test_board_rows.py` names each row whose scores
+moved. Rescore those rows with the scoped commands above. The `word-rows-*`
+artifacts hold the [engine output of each gold entry](../evaluation/benchmarks.md#the-row-files).
+
+A whole-board `--scoreboard` run also
 writes the [board environment](../evaluation/benchmarks.md#board-environment)
 file, which you read first when a row moves with no spec change.
 
@@ -131,8 +139,9 @@ in between.
 |---|---|---|
 | Benchmark regression | A CI-sample row that gets worse ([the CI regression sample](../evaluation/benchmarks.md#the-ci-regression-sample)) | `PYTHONPATH=$PWD python scripts/check_benchmark_regression.py --epsilon 0.005 --base-ref origin/dev --body-file pr-body.md` |
 | Row counts | A stale row ([stale board rows](../evaluation/benchmarks.md#stale-board-rows)). Run it after every regeneration. | `PYTHONPATH=$PWD python scripts/check_board_row_counts.py` |
-| Board freshness | A row that a touched spec owns, whose fresh score differs from the committed value in either board file | `PYTHONPATH=$PWD python scripts/check_board_freshness.py --base origin/dev` |
+| Board freshness | A row that a touched spec owns, whose fresh score differs from the committed value in either board file, or whose engine outputs no longer give the `hyp_sha256` of its row file | `PYTHONPATH=$PWD python scripts/check_board_freshness.py --base origin/dev` |
 | Board not reverting | A merge result that puts back a row value `dev` already moved past, or that grows a burn-down list | `PYTHONPATH=$PWD python scripts/check_board_not_reverting.py --base origin/dev --body-file pr-body.md` |
+| Row files in sync | A file of `benchmarks/rows/` that differs from the two board files or from the gold pin, and a row with no file | `PYTHONPATH=$PWD python -m pytest tests/test_board_rows.py` |
 | Scoreboard in sync | A `docs/evaluation/generated/scoreboard.md` that differs from what `results.json` renders | `PYTHONPATH=$PWD python -m pytest tests/test_thin_row_marker.py` |
 | Docs prose | A generated page that fails the prose lint (fix the generator, then regenerate) | `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py` |
 | Language atlas | An atlas block or index that differs from what the specs and `results.json` render | `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check` |

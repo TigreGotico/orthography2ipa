@@ -85,6 +85,7 @@ render. Each section carries a ``# ─── name ───`` header:
 ``build_scoreboard`` / ``write_scoreboard``
     Sweep every registered dataset/language, then render
     docs/evaluation/generated/scoreboard.md + benchmarks/results.json.
+    ``board_rows.py`` writes the same measurements as one file per row.
 ``lexicon-overlay report``
     The separate rules-only-vs-with-lexicon board (``--lexicon-report``);
     it writes its own docs page and never touches the main scoreboard.
@@ -96,6 +97,7 @@ import contextlib
 import csv
 import functools
 import glob
+import hashlib
 import json
 import os
 import random
@@ -121,6 +123,7 @@ GoldPair = Tuple[str, str]
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board_rows  # noqa: E402
 from bench_cache import bench_cache_dir  # noqa: E402
 from docs_nav import agent_hint, footer  # noqa: E402
 from orthography2ipa.vowels import is_ipa_vowel  # noqa: E402
@@ -300,6 +303,15 @@ _PUNCT_MARKS = "|‖,.;:!?¡¿\"«»—–-"
 #: would hide the fact that it had been. Nothing registered here is in that
 #: state; check for it before wiring a gold that carries the mark.
 _RECONSTRUCTION_MARK = "*"
+
+#: The pinned gold. ``collections`` holds two Hugging Face datasets at a full
+#: commit sha, and ``sources`` the languages each source has there.
+#: ``scripts/pin_gold.py --write`` writes the source index. ``upstream`` holds
+#: the pin of each source that stays out of the two datasets. A pin moves only
+#: in a PR that regenerates the board.
+GOLD_PINS_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_pins.json")
+with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
+    GOLD_PINS = json.load(_fh)
 
 _WIKIPRON_BASE = (
     "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrape/tsv/"
@@ -685,10 +697,6 @@ _WIKIPRON_FILES = {
     #     upstream WikiPron gold. Scores are honest first-pass baselines.
     "skr":        "skr_arab_broad.tsv",           # Saraiki, Shahmukhi, N~348
 }
-_MIRANDESE_URL = (
-    "https://huggingface.co/datasets/TigreGotico/mirandese_g2p"
-    "/resolve/main/mwl_dataset.tsv"
-)
 # orthography2ipa language tag → the value of the dataset's ``dialect``
 # column scored under it. The 218-entry ``mwl_dataset.tsv`` tags each row
 # ``central`` (the Central norm the Mirandese orthography is built on),
@@ -853,10 +861,6 @@ _HITZ_BASQUE_PAGE_SIZE = 100
 # paragraph is very low -- never let this loader crawl the full 1.67M rows
 _HITZ_BASQUE_MAX_PARAGRAPHS = 500
 
-_CLUP_URL = (
-    "https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa"
-    "/resolve/main/dataset.csv"
-)
 # ArquivoDialetalCLUP_ipa rows carry a "<locality>, <district>" region
 # label per sentence. District → orthography2ipa dialect tag, using the
 # same regional groupings as the existing pt-PT-x-* specs.  Districts
@@ -1028,10 +1032,6 @@ _IPA_CHILDES_PROVENANCE: Dict[str, str] = {
 }
 
 
-_IPA_BABYLM_BASE = (
-    "https://huggingface.co/datasets/phonemetransformers/IPA-BabyLM/"
-    "resolve/main/dev/{shard}.csv"
-)
 # Only the held-out ``dev`` split is read (never train_100M/train_10M — those
 # are the LM pre-training portions). The two dataset configs, ``strict`` and
 # ``strict-small``, differ ONLY in their train split; they share this dev split,
@@ -1074,8 +1074,7 @@ def load_ipa_babylm(lang: str, limit: int) -> List[Tuple[str, str]]:
     pairs: List[Tuple[str, str]] = []
     seen = set()
     for shard in _IPA_BABYLM_SHARDS:
-        url = _IPA_BABYLM_BASE.format(shard=shard)
-        text = _fetch(url, f"ipa_babylm_dev_{shard}.csv")
+        text = _fetch_upstream("ipa_babylm", f"dev/{shard}.csv")
         reader = csv.DictReader(text.splitlines())
         for row in reader:
             sentence = (row.get("text") or "").strip()
@@ -1536,6 +1535,15 @@ def _fetch(url: str, name: str) -> str:
         return fh.read()
 
 
+def _fetch_upstream(dataset: str, path: str) -> str:
+    """The text of file *path* of the Hugging Face dataset behind *dataset*,
+    at its ``upstream`` pin."""
+    pin = GOLD_PINS["upstream"][dataset]
+    return _fetch(
+        f"https://huggingface.co/datasets/{pin['repo']}/resolve/{pin['revision']}/{path}",
+        f"{dataset}_{pin['revision']}_{os.path.basename(path)}")
+
+
 # ─── dataset loaders ────────────────────────────────────────────────────────
 
 def load_wikipron(lang: str, limit: int) -> List[Tuple[str, str]]:
@@ -1741,7 +1749,7 @@ def load_mirandese(lang: str, limit: int) -> List[Tuple[str, str]]:
     Mirandese IPA dictionary; see docs/evaluation/benchmarks.md "Provenance".
     """
     dialect = _MIRANDESE_DIALECTS[lang]
-    text = _fetch(_MIRANDESE_URL, "mirandese_g2p.tsv")
+    text = _fetch_upstream("mirandese_g2p", "mwl_dataset.tsv")
     pairs = []
     for line in text.strip().splitlines()[1:]:
         parts = line.split("\t")
@@ -2314,7 +2322,7 @@ def load_clup_dialect(lang: str, limit: int) -> List[Tuple[str, str]]:
     locality match) falling back to ``_CLUP_DISTRICT_MAP`` (district
     match); rows whose district has no corresponding spec are skipped.
     """
-    text = _fetch(_CLUP_URL, "clup_dialect.csv")
+    text = _fetch_upstream("clup_dialect", "dataset.csv")
     pairs = []
     reader = csv.reader(text.strip().splitlines())
     next(reader)  # skip header
@@ -2831,7 +2839,8 @@ def load_alphacep_ru_book(lang: str, limit: int) -> List[Tuple[str, str]]:
         return []
     from huggingface_hub import hf_hub_download
     path = hf_hub_download(
-        repo_id="alphacep/biggest-ru-book-cleanup",
+        repo_id=GOLD_PINS["upstream"]["alphacep_ru_book"]["repo"],
+        revision=GOLD_PINS["upstream"]["alphacep_ru_book"]["revision"],
         filename="metadata-phones-ids.csv.dev",
         repo_type="dataset",
     )
@@ -3058,8 +3067,13 @@ def load_coruss_ru(lang: str, limit: int) -> List[Tuple[str, str]]:
     if lang != "ru":
         return []
     import rarfile  # optional; skip the row when unavailable
-    archive = _fetch_file(
-        "https://russpeech.spbu.ru/SLOVARI/slovari.rar", "coruss_slovari.rar")
+    pin = GOLD_PINS["upstream"]["coruss_ru"]
+    archive = _fetch_file(pin["repo"], "coruss_slovari.rar")
+    with open(archive, "rb") as fh:
+        found = "sha256:" + hashlib.sha256(fh.read()).hexdigest()
+    if found != pin["revision"]:
+        raise ValueError(f"{archive} is {found}, but benchmarks/gold_pins.json "
+                         f"pins {pin['revision']}")
     pairs: List[Tuple[str, str]] = []
     seen = set()
     with rarfile.RarFile(archive) as rf:
@@ -3124,14 +3138,6 @@ def llm_corrected_path(dataset: str) -> str:
 #: *lang* returns an empty list rather than raising.
 DatasetLoader = Callable[[str, int], List[GoldPair]]
 
-#: The pinned gold: two Hugging Face datasets at a full commit sha, and the
-#: languages each ``source`` has there. ``scripts/pin_gold.py --write`` writes
-#: the source index. A pin moves only in a PR that regenerates the board.
-GOLD_PINS_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_pins.json")
-with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
-    GOLD_PINS = json.load(_fh)
-
-
 PINNED_GOLD_URL = "https://huggingface.co/datasets/{repo}/resolve/{revision}/data/{lang}.jsonl"
 
 
@@ -3172,10 +3178,29 @@ def load_pinned_gold(source: str, lang: str, limit: int) -> List[GoldPair]:
     return [(text, reading) for text, word in words for reading in word]
 
 
+def gold_origin(dataset: str) -> Dict[str, str]:
+    """The ``repo`` and ``revision`` that the gold of *dataset* is pinned to."""
+    entry = GOLD_PINS["sources"].get(dataset)
+    if entry is None:
+        return GOLD_PINS["upstream"][dataset]
+    return GOLD_PINS["collections"][entry["collection"]]
+
+
+def gold_ids(dataset: str, lang: str) -> Dict[str, str]:
+    """Each text of a pinned gold set mapped to its gold id, the lowest id of
+    its rows. Empty for an ``upstream`` source, whose rows carry no id."""
+    if dataset not in GOLD_PINS["sources"]:
+        return {}
+    ids: Dict[str, str] = {}
+    for row in read_pinned_gold(dataset, lang, ("id", "text")):
+        ids[row["text"]] = min(row["id"], ids.get(row["text"], row["id"]))
+    return ids
+
+
 #: The CLIPS Italian lexicon (ILC-CNR), phonetic layer, at a full commit sha.
 #: ``disagreements.tsv`` of the same revision holds the rows whose SAMPA and
 #: DMI columns disagree; the board never reads it.
-CLIPS_IT_REVISION = "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1"
+CLIPS_IT_REVISION = GOLD_PINS["upstream"]["clips_it"]["revision"]
 CLIPS_IT_URL = ("https://huggingface.co/datasets/"
                 "TigreGotico/clips-italian-lexicon-ipa/resolve/{revision}/"
                 "data/clips_it.tsv")
@@ -3980,17 +4005,18 @@ def evaluate_words(pairs: Sequence[GoldPair], lang: str, strip_stress: bool,
                    broad: bool, stress: Optional[StressTally] = None,
                    lexicon: Optional[Mapping[str, str]] = None,
                    dataset: Optional[str] = None,
+                   scored: Optional[List[board_rows.ScoredWord]] = None,
                    ) -> Tuple[int, int, List[float], float, float]:
     """Like :func:`evaluate` but also returns the per-word PER list, so
     callers (e.g. :func:`bootstrap_per_ci`) can resample it. The point
     estimates returned here (``n``, ``covered``, ``per``, ``wer``) are
     computed the exact same way as :func:`evaluate` — byte-identical
-    scoreboard numbers. *stress* and *lexicon* are passed through to
-    :func:`evaluate_words_oracle`.
+    scoreboard numbers. *stress*, *lexicon* and *scored* are passed through
+    to :func:`evaluate_words_oracle`.
     """
     n, covered, pers, per, wer, _oracle = evaluate_words_oracle(
         pairs, lang, strip_stress, broad, oracle_ks=(), stress=stress,
-        lexicon=lexicon, dataset=dataset)
+        lexicon=lexicon, dataset=dataset, scored=scored)
     return n, covered, pers, per, wer
 
 
@@ -4001,6 +4027,7 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                           stress: Optional[StressTally] = None,
                           lexicon: Optional[Mapping[str, str]] = None,
                           dataset: Optional[str] = None,
+                          scored: Optional[List[board_rows.ScoredWord]] = None,
                           ) -> Tuple[int, int, List[float], float, float,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
@@ -4020,6 +4047,9 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
     the injected movement itself — the separate reachability number that
     docs/evaluation/benchmarks.md requires to be reported under its own heading and
     never folded into ranking error. It cannot change the 1-best numbers.
+
+    A *scored* list, when given, receives ``(text, engine output, PER)`` for
+    each covered entry. The output is the raw one, before any fold.
 
     A *stress* tally, when given, counts the stress column from the same
     1-best transcriptions (see :func:`stress_matches`). It reads the
@@ -4071,9 +4101,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
             # it cost Catalan ~7 and English ~16 PER points.
             transcribe = (engine.transcribe if _is_multiword(word)
                           else engine.transcribe_word)
-            raw_hyp = transcribe(word)
-            if hyp_fold:
-                raw_hyp = hyp_fold(raw_hyp)
+            output = transcribe(word)
+            raw_hyp = hyp_fold(output) if hyp_fold else output
             hyp = normalize(raw_hyp, strip_stress, broad, extra_strip=extra)
         except Exception:
             continue
@@ -4102,6 +4131,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
         per = _score(hyp)
         pers.append(per)
         wrong += per > 0
+        if scored is not None:
+            scored.append((word, output, per))
 
         if ks:
             # Oracle: the same _score, over the engine's top-k readings
@@ -4328,6 +4359,8 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                      only_langs: Optional[Sequence[str]] = None,
                      only_datasets: Optional[Sequence[str]] = None,
                      expose_ambiguous_endings: bool = False,
+                     on_row: Optional[Callable[
+                         [dict, int, List[board_rows.ScoredWord]], None]] = None,
                      ) -> List[dict]:
     """Run every registered gold dataset/language combination and
     return deterministic scoreboard rows sorted by language tag.
@@ -4364,6 +4397,10 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
     then MERGES the result into the committed set (see
     :func:`merge_scoreboard_rows`). A subset run scores each row exactly
     as the full run does — no row depends on which others ran with it.
+
+    ``on_row`` is called after each row with the row, the number of gold
+    texts that got no score, and the ``scored`` list of
+    :func:`evaluate_words_oracle`.
     """
     effective = sys.maxsize if limit is None else limit
     rows: List[dict] = []
@@ -4380,12 +4417,14 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                       file=sys.stderr)
                 continue
             stress = StressTally()
+            scored: Optional[List[board_rows.ScoredWord]] = [] if on_row else None
             n, covered, pers, per, wer, oracle_res = evaluate_words_oracle(
                 pairs, lang, strip_stress=True, broad=True,
                 oracle_ks=ORACLE_KS if oracle else (),
                 expose_ambiguous_endings=expose_ambiguous_endings,
                 stress=stress,
                 dataset=dataset_name,
+                scored=scored,
             )
             if covered == 0:
                 # A zero-coverage result is a broken loader, a dead upstream
@@ -4454,8 +4493,24 @@ def build_scoreboard(limit: Optional[int], oracle: bool = False,
                     lang, expose_ambiguous_endings)
                 if injected:
                     rows[-1]["oracle_injected_alternatives"] = injected
+            if on_row:
+                on_row(rows[-1], n - covered, scored)
     rows.sort(key=lambda r: (r["lang"], r["dataset"]))
     return rows
+
+
+def board_row_document(row: dict, n_skipped: int, words: List[dict]) -> dict:
+    """The ``benchmarks/rows`` document of a full-gold *row*.
+
+    *words* are its :func:`board_rows.word_rows`. The CI sample of the row is
+    scored here, so both halves of the document come from one tree.
+    """
+    from orthography2ipa import __version__, spec_revision
+    lang, dataset = row["lang"], row["dataset"]
+    (sample,) = build_scoreboard(CI_SAMPLE_LIMIT, only_langs=[lang],
+                                 only_datasets=[dataset])
+    return board_rows.document(row, sample, n_skipped, words, __version__,
+                               spec_revision(lang), gold_origin(dataset))
 
 
 #: Distribution names of the optional packages that shape a row: those a
@@ -5127,8 +5182,9 @@ def main() -> None:
                     help="also print the micro segment PER of the shared board rule")
     ap.add_argument("--scoreboard", action="store_true",
                     help="Run every registered gold dataset/language "
-                         "combination and write docs/evaluation/generated/scoreboard.md + "
-                         "benchmarks/results.json")
+                         "combination and write docs/evaluation/generated/scoreboard.md, "
+                         "benchmarks/results.json and one "
+                         "benchmarks/rows/<lang>/<dataset>.json for each row")
     ap.add_argument("--ci-sample", action="store_true",
                     help="Write the CI regression baseline "
                          "benchmarks/results_ci_sample.json — every dataset/"
@@ -5158,7 +5214,13 @@ def main() -> None:
                     help="Rewrite quality_tier in benchmarks/results.json and "
                          "benchmarks/results_ci_sample.json from the specs, "
                          "with no scoring")
+    ap.add_argument("--rows-out", metavar="DIR",
+                    help="With --scoreboard, or with --dataset alone, also "
+                         "write DIR/<lang>/<dataset>.jsonl: the gold id, the "
+                         "engine output, exact and PER of each scored entry")
     args = ap.parse_args()
+    if args.rows_out and not (args.scoreboard or args.dataset):
+        ap.error("--rows-out needs --scoreboard or --dataset")
 
     if args.refresh_quality_tier:
         refresh_quality_tier()
@@ -5183,6 +5245,8 @@ def main() -> None:
         return
 
     if args.ci_sample:
+        if args.rows_out:
+            ap.error("--rows-out does not work with --ci-sample")
         # 1-best only, deliberately (and by default): the regression gate
         # compares point-estimate PER and must never drift onto an oracle.
         # --lang/--dataset narrow the run and MERGE the result into the
@@ -5218,6 +5282,18 @@ def main() -> None:
         # into the committed scoreboard; without them the whole board is
         # rescored from scratch.
         subset = bool(args.lang or args.dataset)
+        documents: List[dict] = []
+
+        def keep_row(row: dict, n_skipped: int,
+                     scored: List[board_rows.ScoredWord]) -> None:
+            words = board_rows.word_rows(
+                scored, gold_ids(row["dataset"], row["lang"]))
+            if args.rows_out:
+                board_rows.write_word_rows(
+                    args.rows_out, row["lang"], row["dataset"], words)
+            if args.limit is None:
+                documents.append(board_row_document(row, n_skipped, words))
+
         # The published scoreboard is the ONE caller that opts into the
         # oracle; build_scoreboard defaults it off so the CI gate and any
         # future call site never inherit the ~1.6x cost by accident.
@@ -5225,6 +5301,7 @@ def main() -> None:
             args.limit, oracle=not args.no_topk,
             only_langs=[args.lang] if args.lang else None,
             only_datasets=[args.dataset] if args.dataset else None,
+            on_row=keep_row,
         )
         committed = read_scoreboard_rows()
         require_committed_rows(
@@ -5241,6 +5318,12 @@ def main() -> None:
         print("\n".join(report_row_changes(committed, rescored, rows)))
         write_scoreboard(rows)
         write_results_summary(rows)
+        for document in documents:
+            board_rows.write(document)
+        if not subset:
+            board_rows.remove_others(rows)
+        print(f"wrote {len(documents)} row file(s) to "
+              f"{os.path.relpath(board_rows.ROWS_DIR, REPO_ROOT)}")
         print(f"wrote {len(rows)} rows to "
               f"{os.path.relpath(SCOREBOARD_MD, REPO_ROOT)}, "
               f"{os.path.relpath(SCOREBOARD_JSON, REPO_ROOT)} and "
@@ -5258,13 +5341,19 @@ def main() -> None:
         sys.exit(f"{args.dataset} supports: {langs}")
 
     pairs = loader(lang, sys.maxsize if args.limit is None else args.limit)
+    scored: List[board_rows.ScoredWord] = []
     n, covered, _pers, per, wer, oracle_res = evaluate_words_oracle(
         pairs, lang,
         strip_stress=not args.keep_stress,
         broad=not args.narrow,
         oracle_ks=() if args.no_topk else ORACLE_KS,
         dataset=args.dataset,
+        scored=scored,
     )
+    if args.rows_out:
+        board_rows.write_word_rows(
+            args.rows_out, lang, args.dataset,
+            board_rows.word_rows(scored, gold_ids(args.dataset, lang)))
     line = (f"{args.dataset} lang={lang} n={n} covered={covered} "
             f"PER={per:.4f} WER={wer:.4f}")
     if args.segment_per:

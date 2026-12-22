@@ -17,6 +17,8 @@ on:
       - "scripts/check_board_freshness.py"
       - "benchmarks/results.json"
       - "benchmarks/results_ci_sample.json"
+      - "benchmarks/rows/**"
+      - "scripts/board_rows.py"
       - "docs/evaluation/generated/scoreboard.md"
       - "tests/data/**"
       # The burn-down list the same guard ratchets; without it here, a pull

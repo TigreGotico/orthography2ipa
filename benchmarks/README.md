@@ -16,6 +16,8 @@ here, so never edit one by hand. The procedure is in
 |---|---|---|
 | `results.json` | Every board row on the full gold set: PER, `n`, confidence interval, `provenance`, `gating` | `scripts/benchmark.py --scoreboard` |
 | `results_ci_sample.json` | The same rows at a uniform sample of 1000 words, the baseline of the CI regression gate | `scripts/benchmark.py --ci-sample` |
+| `rows/<lang>/<dataset>.json` | One file per board row: the scores of the full run and of the CI sample, the gold revision, the engine version and a hash of the engine output ([fields](../docs/evaluation/benchmarks.md#the-row-files)) | `scripts/benchmark.py --scoreboard` |
+| `gold_pins.json` | The revision of every gold source, and the languages of each pinned one | `scripts/pin_gold.py --write` writes the language index |
 | `comparison.json` | The same gold rows scored by espeak-ng, epitran, gruut and other systems | `scripts/compare_systems.py --scoreboard` |
 | `lexicon_results.json` | Rules-only PER against PER with a lexicon | `scripts/benchmark.py --lexicon-report` |
 | `espeak_agreement.json` | Symbol-level agreement with espeak-ng | `scripts/espeak_agreement.py` |
