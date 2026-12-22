@@ -29,3 +29,37 @@ def test_an_acute_stress_mark_selects_the_stressed_syllable():
     stress = get("nl-NL").stress
     assert detect_stress("voorkómen", stress, lang="nl-NL") == 1
     assert detect_stress("vóórkomen", stress, lang="nl-NL") == 0
+
+
+# Taalunie (2016), Technische Handleiding, section 12.2, p. 119: on a vowel
+# written with more than one letter the mark goes on the first two letters,
+# "al is dat bij de ij technisch zelden mogelijk": écht, één, góéd, sáái, wíjk.
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3343")
+@pytest.mark.parametrize("accented,plain", [
+    ("wíjk", "wijk"),
+    ("kúnnen", "kunnen"),
+    ("lí", "li"),
+    ("één", "een"),
+    ("díé", "die"),
+    ("dúúr", "duur"),
+    ("néús", "neus"),
+    ("kléín", "klein"),
+    ("áúto", "auto"),
+    ("hóút", "hout"),
+    ("húís", "huis"),
+    ("níéuw", "nieuw"),
+    ("tróúw", "trouw"),
+])
+def test_a_mark_on_i_u_or_a_two_letter_vowel_keeps_the_base_reading(accented, plain):
+    g2p = G2P("nl-NL")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        assert g2p.transcribe(accented) == g2p.transcribe(plain)
+    assert not [w for w in caught if "UnmappedGraphemeWarning" in str(w.message)]
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3343")
+def test_a_mark_on_i_or_u_selects_the_stressed_syllable():
+    stress = get("nl-NL").stress
+    assert detect_stress("uitkíjken", stress, lang="nl-NL") == 1
+    assert detect_stress("úítkijken", stress, lang="nl-NL") == 0
