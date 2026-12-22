@@ -38,7 +38,6 @@ def test_an_acute_stress_mark_selects_the_stressed_syllable():
     ("wíjk", "wijk"),
     ("kúnnen", "kunnen"),
     ("lí", "li"),
-    ("één", "een"),
     ("díé", "die"),
     ("dúúr", "duur"),
     ("néús", "neus"),
@@ -55,6 +54,13 @@ def test_a_mark_on_i_u_or_a_two_letter_vowel_keeps_the_base_reading(accented, pl
         warnings.simplefilter("always")
         assert g2p.transcribe(accented) == g2p.transcribe(plain)
     assert not [w for w in caught if "UnmappedGraphemeWarning" in str(w.message)]
+
+
+def test_een_reads_as_the_article_and_een_with_marks_as_the_numeral():
+    """ipadict nl gives een as /ən/ (article) and /eːn/ (numeral, één)."""
+    g2p = G2P("nl-NL")
+    assert g2p.transcribe("een") == "ən"
+    assert g2p.transcribe("één") == "ˈein"
 
 
 def test_a_mark_on_i_or_u_selects_the_stressed_syllable():
