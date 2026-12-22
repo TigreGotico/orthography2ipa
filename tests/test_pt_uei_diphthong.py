@@ -18,7 +18,7 @@ from orthography2ipa.registry import available_codes, get
 
 PORTUGUESE_SPECS = sorted(
     code for code in available_codes(include_stubs=True)
-    if "uei" in get(code).graphemes and not code.startswith("gl-")
+    if "uei" in get(code).graphemes and not code.startswith("gl-") and code != "ext"
 )
 
 

@@ -479,11 +479,9 @@ class TestSpanishLatinAmerican:
 
 @pytest.mark.iberian
 class TestExtremaduran:
-    """Extremaduran — ext.
+    """Estremeñu — ext, OSCEC norm (Carmona García 2017, carmona_garcia2017_oscec).
 
-    Asturleonese-descended variety of Extremadura. Seseo (c/z→s),
-    θ phoneme nulled (not inherited), coda-/s/ aspiration/deletion,
-    F-initial aspiration (Leonese substrate), yeísmo.
+    Section and page numbers are those of the printed text.
     """
 
     LANGUAGE_CODE = "ext"
@@ -492,70 +490,58 @@ class TestExtremaduran:
     def spec(self, request):
         request.cls.spec = _load(self.LANGUAGE_CODE)
 
-    def test_c_seseo(self):
-        """c → [k, s] — seseo."""
-        vals = _grapheme(self.spec, "c")
-        _assert_contains(vals, "k", "s", label="c")
-        assert "θ" not in vals
+    def test_c_keeps_theta(self):
+        """c → [k, θ] (§8 p. 16): no seseo."""
+        _assert_contains(_grapheme(self.spec, "c"), "k", "θ", label="c")
 
-    def test_z_seseo(self):
-        """z → s — seseo."""
-        _assert_first(_grapheme(self.spec, "z"), "s", label="z")
+    def test_z_is_eth(self):
+        """z → [ð] (§7 p. 15, §21 p. 29)."""
+        _assert_first(_grapheme(self.spec, "z"), "ð", label="z")
 
-    def test_ll_yeismo(self):
-        """ll → [j, ʝ] (yeísmo, with j primary in Extremaduran)."""
-        vals = _grapheme(self.spec, "ll")
-        _assert_contains(vals, "j", "ʝ", label="ll")
+    def test_c_cedilla_is_theta(self):
+        """ç → [θ] (§20 p. 28)."""
+        _assert_first(_grapheme(self.spec, "ç"), "θ", label="ç")
 
-    def test_theta_allophone_nulled(self):
-        """θ allophone is null — /θ/ merged out (seseo complete)."""
-        _assert_allophone_null(self.spec, "θ")
+    def test_ll_keeps_palatal_lateral(self):
+        """ll → [ʎ] (§9 p. 17, §24 p. 32): no yeísmo."""
+        _assert_first(_grapheme(self.spec, "ll"), "ʎ", label="ll")
 
-    def test_s_coda_aspiration(self):
-        """Coda s → [h, ∅] — strong aspiration/deletion."""
+    def test_f_is_bilabial(self):
+        """f → [ɸ] (§7 p. 15, §14 p. 22)."""
+        _assert_first(_grapheme(self.spec, "f"), "ɸ", label="f")
+
+    def test_h_j_x_are_h(self):
+        """h, j, x → [h] (h: §15 p. 23; j, x: §7 p. 15, §§16-17 p. 24)."""
+        for g in "hjx":
+            _assert_first(_grapheme(self.spec, g), "h", label=g)
+
+    def test_s_before_consonant_aspirates(self):
+        """Pre-consonantal s → [h] (inferred from §35 p. 39)."""
         coda = _positional(self.spec, "s", GraphemePosition.BEFORE_CONSONANT)
-        assert coda is not None
         _assert_first(coda, "h", label="s/BEFORE_CONSONANT")
-        assert "" in coda
 
-    def test_s_word_final_aspiration(self):
-        """Word-final s → [h, ∅]."""
-        wf = _positional(self.spec, "s", GraphemePosition.WORD_FINAL)
-        assert wf is not None
-        _assert_first(wf, "h", label="s/WORD_FINAL")
+    def test_s_between_vowels_is_voiced(self):
+        """Intervocalic s → [z] (§8 d p. 16, §34 p. 37)."""
+        iv = _positional(self.spec, "s", GraphemePosition.INTERVOCALIC)
+        _assert_first(iv, "z", label="s/INTERVOCALIC")
 
-    def test_f_word_initial_aspiration(self):
-        """Word-initial f → [h, f] (Leonese substrate F-aspiration)."""
-        wi = _positional(self.spec, "f", GraphemePosition.WORD_INITIAL)
-        assert wi is not None
-        _assert_first(wi, "h", label="f/WORD_INITIAL")
-        assert "f" in wi
-
-    def test_c_before_e_seseo(self):
-        """c before e → s (seseo)."""
-        be = _positional(self.spec, "c", GraphemePosition.BEFORE_E)
-        assert be is not None
-        _assert_first(be, "s", label="c/BEFORE_E")
-
-    def test_g_before_e_velar_fricative(self):
-        """g before e → h/x (Extremaduran velar fricative, not /s/)."""
+    def test_g_before_e_is_h(self):
+        """g before e → [h] (§8 b p. 16)."""
         be = _positional(self.spec, "g", GraphemePosition.BEFORE_E)
-        assert be is not None
-        assert "h" in be or "x" in be, f"g before e should yield h or x in Extremaduran, got {be}"
+        _assert_first(be, "h", label="g/BEFORE_E")
 
-    def test_d_word_final_deletion(self):
-        """Word-final d → ∅ (or ð)."""
-        wf = _positional(self.spec, "d", GraphemePosition.WORD_FINAL)
-        assert wf is not None
-        assert "" in wf
+    def test_final_unstressed_u_and_i_are_lax(self):
+        """Unstressed word-final u → [ʊ] (pp. 39, 89, 138); i → [ɪ] (inferred from p. 14)."""
+        rules = {r.id: r for r in self.spec.allophone_rules}
+        for rule_id, phoneme, surface in (("EXT_FINAL_U_LAX", "u", "ʊ"), ("EXT_FINAL_I_LAX", "i", "ɪ")):
+            rule = rules[rule_id]
+            assert (rule.phonemes, rule.surface) == ((phoneme,), surface)
+            assert rule.word_final is True and rule.stress == "unstressed"
 
-    def test_s_allophone_aspiration(self):
-        """s allophone list includes h and ∅."""
-        _assert_contains(_allophone(self.spec, "s"), "h", "", label="s allophone")
-
-    def test_yod_allophone_variety(self):
-        """ʝ allophone includes j and ʃ — yeísmo variants."""
-        _assert_contains(_allophone(self.spec, "ʝ"), "j", "ʃ", label="ʝ allophone")
+    def test_qu_before_a_o_u_is_kw(self):
+        """qu before a, o, u → [kw] (§19 d p. 27)."""
+        for pos in (GraphemePosition.BEFORE_A, GraphemePosition.BEFORE_O, GraphemePosition.BEFORE_U):
+            _assert_first(_positional(self.spec, "qu", pos), "kw", label=f"qu/{pos.name}")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
