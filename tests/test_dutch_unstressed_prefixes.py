@@ -50,7 +50,7 @@ def test_prefix_is_unstressed(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("bede", "ˈbeidə"),
-    ("beste", "ˈbeistə"),
+    ("beste", "ˈbɛstə"),
 ])
 def test_final_open_syllable_keeps_initial_stress(nl, word, ipa):
     assert nl.transcribe(word) == ipa

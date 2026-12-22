@@ -43,7 +43,7 @@
    "unsourced": 3
   },
   "af": {
-   "cited": 0,
+   "cited": 3,
    "inferred": 5,
    "partial": 0,
    "unsourced": 0
@@ -823,8 +823,8 @@
    "unsourced": 0
   },
   "nl-BE": {
-   "cited": 4,
-   "inferred": 0,
+   "cited": 21,
+   "inferred": 1,
    "partial": 0,
    "unsourced": 0
   },
@@ -835,7 +835,13 @@
    "unsourced": 0
   },
   "nl-NL": {
-   "cited": 19,
+   "cited": 138,
+   "inferred": 2,
+   "partial": 17,
+   "unsourced": 0
+  },
+  "nl-NL-x-limburg": {
+   "cited": 5,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0

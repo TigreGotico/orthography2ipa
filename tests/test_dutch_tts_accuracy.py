@@ -1,0 +1,468 @@
+"""Exact Dutch readings that a voice trained on the output must learn.
+
+Expected values are pronunciations from these sources, written in the
+notation of the specs. Where ipadict has a lax first vowel in a loan (station,
+nationaal), the tense vowel is that of WikiPron:
+
+- ipadict: ipa-dict nl (INT pronunciation data). It writes [x] for nl-NL [χ],
+  drops the final [n] after schwa, and writes [eː øː oː] for nl-NL
+  [ei øy ou], or [eᵊ øᵊ oᵊ] before r.
+- WikiPron, nld broad.
+- ANS: Algemene Nederlandse Spraakkunst (e-ans.ivdnt.org), by section.
+- Gussenhoven, "Dutch", JIPA 22, 1992.
+
+A case marked "guard" holds a reading that a neighbouring rule must not change.
+"""
+import pytest
+
+from orthography2ipa import G2P
+
+#: The segments and the stressed vowel are right. The engine puts the stress mark inside the cluster (#3359).
+MARK_PLACE = pytest.mark.xfail(strict=True, reason="#3359: the stress mark splits a consonant cluster that no Dutch syllable starts with")
+
+
+@pytest.fixture(scope="module")
+def nl():
+    return G2P("nl-NL")
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("de", "də"),
+    ("het", "ət"),
+    ("een", "ən"),
+    ("je", "jə"),
+    ("ze", "zə"),
+    ("we", "ʋə"),
+    ("me", "mə"),
+    ("te", "tə"),
+    ("van", "ˈvɑn"),  # guard
+    ("niet", "ˈnit"),  # guard
+])
+def test_weak_function_words(nl, word, ipa):
+    """ipadict gives /də ət ən jə zə tə/; ANS §1.2.5.1 on grammatical morphemes."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("nodig", "ˈnoudəχ"),
+    ("rustig", "ˈrʏstəχ"),
+    ("aardig", "ˈaːɹdəχ"),
+    ("handig", "ˈɦɑndəχ"),
+    ("prettig", "ˈprɛtəχ"),
+    ("gezellig", "χəˈzɛləχ"),
+    ("krachtig", "ˈkrɑχtəχ"),
+    ("hongerig", "ˈɦɔŋərəχ"),
+    ("koning", "ˈkounɪŋ"),  # guard
+    ("honing", "ˈɦounɪŋ"),  # guard
+])
+def test_ig_has_schwa(nl, word, ipa):
+    """ANS §1.2.5.1 and ipadict: the suffix -ig is [əχ]."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("politie", "pouˈlitsi"),
+    ("vakantie", "vaːˈkɑnsi"),
+    ("informatie", "ɪnfɔɹˈmaːtsi"),
+    ("traditie", "traːˈditsi"),
+    ("positie", "pouˈzitsi"),
+    ("actie", "ˈɑksi"),
+    ("functie", "ˈfʏŋksi"),
+    ("directie", "diːˈrɛksi"),
+    ("suggestie", "sʏˈχɛsti"),
+    ("kwestie", "ˈkʋɛsti"),
+    ("nationaal", "naːtʃouˈnaːl"),
+    ("station", "staːˈtʃɔn"),
+])
+def test_tie_and_tion(nl, word, ipa):
+    """ipadict: -tie is [tsi], and [si] after n; -ctie [ksi], -stie [sti]."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("best", "ˈbɛst"),  # guard
+    ("beste", "ˈbɛstə"),
+    ("lastig", "ˈlɑstəχ"),
+    ("taxi", "ˈtɑksi"),
+    ("lach", "ˈlɑχ"),  # guard
+    ("pech", "ˈpɛχ"),  # guard
+    ("kachel", "ˈkɑχəl"),
+    ("lichaam", "ˈlɪχaːm"),
+    ("richel", "ˈrɪχəl"),
+])
+def test_lax_vowel_before_s_cluster_ch_and_x(nl, word, ipa):
+    """ANS §1.2.1.3: a lax vowel stands before these clusters; ipadict."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("ingang", "ˈɪŋχɑŋ"),
+    ("ingaan", "ˈɪŋχaːn"),
+    ("ongeveer", "ɔŋχəˈveᵊɹ"),
+    ("ongeluk", "ˈɔŋχəlʏk"),
+    ("aangenaam", "ˈaːŋχənaːm"),
+    ("ongelooflijk", "ɔŋχəˈlouflək"),
+    ("aangeven", "ˈaːŋχeivən"),
+    ("ingeven", "ˈɪŋχeivən"),
+])
+def test_g_after_on_aan_in_stays_a_fricative(nl, word, ipa):
+    """ipadict: the n is [ŋ] and the g is still pronounced."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    pytest.param("opvallend", "ɔpˈfɑlənt", marks=MARK_PLACE),
+    ("opgave", "ˈɔpχaːvə"),  # guard
+    ("advies", "ɑtˈfis"),
+    ("opzij", "ɔpˈsɛi"),
+    ("afzeggen", "ˈɑfsɛχən"),
+])
+def test_progressive_voicing_assimilation(nl, word, ipa):
+    """ANS §1.3.2 and §1.5.2.1: a fricative loses voice after a voiceless obstruent."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("zakdoek", "ˈzɑɡduk"),
+    ("voetbal", "ˈvudbɑl"),
+    ("asbest", "ˈɑzbɛst"),
+    ("zesde", "ˈzɛzdə"),
+    ("liefde", "ˈlivdə"),
+    ("opdoen", "ˈɔbdun"),
+    ("hoofdstuk", "ˈɦouftstʏk"),  # guard: no voiced stop follows
+    ("kwetsbaar", "ˈkʋɛtsbaːɹ"),  # guard: [s] after [t] stays voiceless
+])
+def test_regressive_voicing_assimilation(nl, word, ipa):
+    """ANS §1.3.2 and §1.5.2.1: a stop or fricative takes voice before [b d].
+
+    The blocked kwetsbaar follows WikiPron /k ʋ ɛ t s b aː r/.
+    """
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("aanpak", "ˈaːmpɑk"),
+    ("inpakken", "ˈɪmpɑkən"),
+    ("aanbod", "ˈaːmbɔt"),
+    ("onpraktisch", "ɔmˈprɑktis"),
+    ("inbreken", "ˈɪmbreikən"),
+    ("onbekend", "ɔmbəˈkɛnt"),
+    ("aankomen", "ˈaːŋkoumən"),  # guard
+    ("aankoop", "ˈaːŋkoup"),  # guard
+    ("onweer", "ˈɔnʋeᵊɹ"),  # guard: no assimilation before [ʋ] in ipadict
+])
+def test_n_takes_the_place_of_the_next_consonant(nl, word, ipa):
+    """ANS §1.5.2.2: [n] of on-, aan- and in- assimilates in place; ipadict."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("vasthouden", "ˈvɑstɦɑudən"),
+    ("uithalen", "ˈœytɦaːlən"),
+    ("onthouden", "ɔntˈɦɑudən"),
+    ("uithoek", "ˈœytɦuk"),
+    ("thee", "ˈtei"),  # guard: one [t]
+    ("thuis", "ˈtœys"),  # guard
+    ("thema", "ˈteimaː"),  # guard
+])
+def test_t_and_h_across_a_boundary(nl, word, ipa):
+    """ipadict: t|h is [t ɦ] across a boundary, and th in a loan is [t]."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("gesprek", "χəˈsprɛk"),
+    ("geschreven", "χəˈsχreivən"),
+    ("bedrag", "bəˈdrɑχ"),
+    ("verstaan", "vəɹˈstaːn"),
+    ("gevaar", "χəˈvaːɹ"),
+    ("terug", "təˈrʏχ"),
+    ("bestaan", "bəˈstaːn"),
+    ("gesloten", "χəˈsloutən"),
+])
+def test_prefix_schwa(nl, word, ipa):
+    """ANS §1.6.4.4: be-, ge- and ver- are unstressed with schwa; ipadict, WikiPron."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, onset, stem", [
+    ("besmet", "bə", "smɛt"),
+    ("gesneden", "χə", "sneidən"),
+    ("ontsnappen", "ɔnt", "snɑpən"),
+])
+def test_prefix_before_an_s_cluster_keeps_the_stem_stressed(nl, word, onset, stem):
+    """ANS §1.6.4.4 and ipadict /bə.ˈsmɛt/, /ɔnt.ˈsnɑ.pə/.
+
+    The place of the stress mark inside the cluster is not asserted: only that
+    it stands after the prefix vowel and before the stem vowel.
+    """
+    out = nl.transcribe(word)
+    assert out.replace("ˈ", "") == onset + stem
+    stem_vowel = len(onset) + 2
+    assert 1 < out.index("ˈ") <= stem_vowel
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("elkaar", "ɛlˈkaːɹ"),
+    ("meteen", "məˈtein"),
+    ("telefoon", "teiləˈfoun"),
+    ("televisie", "teiləˈvizi"),
+])
+def test_pretonic_e(nl, word, ipa):
+    """ipadict /ɛl.ˈkaːr/, /mə.ˈteːn/, /teː.lə.ˈfoːn/, /teː.lə.ˈviː.ziː/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("opstaan", "ˈɔpstaːn"),  # guard
+    ("afmaken", "ˈɑfmaːkən"),  # guard
+    ("afstand", "ˈɑfstɑnt"),  # guard
+    ("opeten", "ˈɔpeitən"),
+    ("afval", "ˈɑfɑl"),
+    ("vandaag", "vɑnˈdaːχ"),
+    ("vanaf", "vɑˈnɑf"),
+    ("vanavond", "vɑˈnaːvɔnt"),
+    ("vanzelf", "vɑnˈzɛlf"),
+    ("open", "ˈoupən"),  # guard: no prefix op-
+    ("opening", "ˈoupənɪŋ"),  # guard
+])
+def test_op_af_van_compounds(nl, word, ipa):
+    """ipadict: the parts of a compound keep their own vowels and syllables."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("muziek", "myˈzik"),
+    ("natuurlijk", "naːˈtyːɹlək"),
+    ("alleen", "ɑˈlein"),
+    ("omdat", "ɔmˈdɑt"),
+    ("waarom", "ʋaːˈrɔm"),
+    ("daarna", "daːɹˈnaː"),
+    ("vooral", "voᵊˈrɑl"),
+    ("ineens", "ɪˈneins"),
+    ("misschien", "mɪˈsχin"),
+    ("hoewel", "ɦuˈʋɛl"),
+    ("daarom", "ˈdaːrɔm"),  # guard
+])
+def test_stress_of_loans_and_adverbs(nl, word, ipa):
+    """ipadict stress marks; ANS §1.6.1 and §1.6.5.4."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # [d] before [b]: ipadict /ɔn.ˈzɪɣd.baːr/; [χ] as in WikiPron /ɔnzɪxtbaːr/.
+    ("onzichtbaar", "ɔnˈzɪχdbaːɹ"),
+    ("openbaar", "oupənˈbaːɹ"),
+    ("voorzichtig", "voᵊɹˈzɪχtəχ"),
+    ("onmogelijk", "ɔnˈmouχələk"),
+    ("uiteindelijk", "œyˈtɛindələk"),
+    pytest.param("verantwoordelijk", "vərɑntˈʋoᵊɹdələk", marks=MARK_PLACE),
+    ("aantrekkelijk", "aːnˈtrɛkələk"),
+    pytest.param("aanwezigheid", "aːnˈʋeizəχɦɛit", marks=MARK_PLACE),
+    ("mogelijk", "ˈmouχələk"),  # guard
+    ("vriendelijk", "ˈvrindələk"),  # guard
+    ("eindelijk", "ˈɛindələk"),  # guard
+])
+def test_stress_before_baar_ig_lijk_and_igheid(nl, word, ipa):
+    """ANS §1.6.4.3, table 1 (stress-shifting suffixes), and ipadict."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("calqueren", "kɑlˈkeᵊrən"),
+    ("repareren", "reipaːˈreᵊrən"),
+    ("organiseren", "ɔɹχaːniˈzeᵊrən"),
+    ("studeren", "styˈdeᵊrən"),
+    ("noteren", "nouˈteᵊrən"),
+    ("waarderen", "ʋaːɹˈdeᵊrən"),
+    ("parkeren", "pɑɹˈkeᵊrən"),
+    ("herinneren", "ɦɛˈrɪnərən"),
+    ("luisteren", "ˈlœystərən"),  # guard
+    ("veranderen", "vəˈrɑndərən"),  # guard
+    ("verbeteren", "vəɹˈbeitərən"),  # guard
+])
+def test_stress_of_eren_verbs(nl, word, ipa):
+    """ipadict: a loan verb in -eren stresses [eᵊ]; a native verb does not."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("basis", "ˈbaːzɪs"),
+    ("dosis", "ˈdouzɪs"),
+    ("crisis", "ˈkrizɪs"),
+    ("visie", "ˈvizi"),
+    ("risico", "ˈrizikou"),
+    ("positie", "pouˈzitsi"),
+    ("fase", "ˈfaːzə"),
+    ("analyse", "aːnaːˈlizə"),
+])
+def test_intervocalic_loan_s_is_voiced(nl, word, ipa):
+    """ipadict and WikiPron give [z] in these loans."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    ("nl-BE", "politie", "poːˈlisi"),  # WikiPron /p oː l i s i/
+    ("nl-BE", "vakantie", "vaːˈkɑnsi"),
+    ("nl-BE", "het", "ɦət"),  # ANS §1.5.1.2: hət
+    ("nl-BE", "nodig", "ˈnoːdəx"),
+    ("nl-BE", "gaan", "ˈɣaːn"),  # guard
+    ("nl-BE", "gezin", "ɣəˈzɪn"),  # guard
+    ("nl-BE", "liggen", "ˈlɪɣən"),  # guard
+])
+def test_belgian_dutch(lang, word, ipa):
+    """WikiPron for [si] in -tie; Verhoeven (JIPA 35, 2005) for [ɣ] and velar [x]."""
+    assert G2P(lang).transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    ("nl-BE-x-antwerp", "het", "ɦət"),
+    ("nl-BE-x-antwerp", "vakantie", "vaːˈkɑnsi"),
+    ("nl-BE-x-antwerp", "nodig", "ˈnoːdəx"),
+    ("nl-NL-x-polder", "politie", "pouˈlitsi"),
+    ("nl-NL-x-polder", "het", "ət"),
+    ("nl-NL-x-polder", "nodig", "ˈnoudəχ"),
+    ("nl-NL-x-groninge", "politie", "pouˈlitsi"),
+    ("nl-NL-x-groninge", "een", "ən"),
+    ("nl-NL-x-groninge", "nodig", "ˈnoudəχ"),
+    ("nl-NL-x-limburg", "politie", "pouˈlitsi"),
+    ("nl-NL-x-limburg", "de", "də"),
+    ("nl-NL-x-limburg", "nodig", "ˈnoudəx"),
+])
+def test_regional_specs_inherit_the_readings(lang, word, ipa):
+    """The regional specs keep the parent reading of weak words, -ig and -tie."""
+    assert G2P(lang).transcribe(word) == ipa
+
+
+# ipadict: ophouden /ˈɔp.hɑu.də/, ophalen /ˈɔp.haː.lə/, opnemen /ˈɔp.neː.mə/,
+# meenemen /ˈmeː.neː.mə/, goedkoopheid /xuːt.ˈkoːp.hɛit/. Dutch writes [f] as ⟨f⟩, and ⟨ph⟩ is [f] only in names.
+@pytest.mark.parametrize("word, ipa", [
+    ("ophouden", "ˈɔpɦɑudən"),
+    ("ophalen", "ˈɔpɦaːlən"),
+    ("opnemen", "ˈɔpneimən"),
+    ("meenemen", "ˈmeineimən"),
+    ("goedkoopheid", "χutˈkoupɦɛit"),
+])
+def test_p_and_h_of_two_parts(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+def test_ph_in_a_name_is_f(nl):  # guard
+    assert "f" in nl.transcribe("Sophie")
+
+
+# ipadict: belangrijk /bə.ˈlɑŋ.rɛik/, vindingrijk /ˈvɪn.dɪŋ.rɛik/, binnenkort, pizza, schadevergoeding, kruising.
+@pytest.mark.parametrize("word, ipa", [
+    ("belangrijk", "bəˈlɑŋrɛik"),
+    ("vindingrijk", "ˈvɪndɪŋrɛik"),
+    ("ingrijpen", "ˈɪŋχrɛipən"),
+    ("mazzel", "ˈmɑzəl"),
+    ("puzzel", "ˈpʏzəl"),
+    ("schadevergoeding", "ˈsχaːdəvəɹχudɪŋ"),
+    ("kruising", "ˈkrœysɪŋ"),
+    ("luxe", "ˈlyksə"),
+    ("lijkkist", "ˈlɛikɪst"),
+    ("bijdrage", "ˈbɛidraːχə"),
+    ("ouderen", "ˈɑudərən"),
+    ("geschreeuw", "χəˈsχreːu"),
+])
+def test_rules_do_not_reach_across_a_boundary(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, segments", [
+    ("binnenkort", "bɪnəŋkɔɹt"),
+    ("buitenkant", "bœytəŋkɑnt"),
+    ("pistool", "pistoul"),
+])
+def test_segments_across_a_boundary(nl, word, segments):
+    assert nl.transcribe(word).replace("ˈ", "") == segments
+
+
+# ipadict has a schwa in each of these syllables: inderdaad /ɪn.dər.ˈdaːt/, operatie /oː.pə.ˈraː.tsiː/.
+@pytest.mark.parametrize("word, ipa", [
+    ("alsjeblieft", "ɑlʃəˈblift"),
+    ("inderdaad", "ɪndəɹˈdaːt"),
+    ("luitenant", "lœytəˈnɑnt"),
+    ("operatie", "oupəˈraːtsi"),
+    ("interessant", "ɪntərɛˈsɑnt"),
+    ("appartement", "ɑpɑɹtəˈmɛnt"),
+    ("boerderij", "buɹdəˈrɛi"),
+    ("element", "eiləˈmɛnt"),
+    ("illegaal", "ɪləˈχaːl"),
+    ("tevreden", "təˈvreidən"),
+    ("plezier", "pləˈziːɹ"),
+])
+def test_medial_pretonic_e_is_a_schwa(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+# ipadict: directeur, identiteit and commentaar keep [ɛ] before the cluster.
+@pytest.mark.parametrize("word, vowel", [
+    ("directeur", "ɛk"), ("identiteit", "ɛnt"), ("commentaar", "ɛnt"), ("agressief", "ɛs"),
+])
+def test_medial_pretonic_e_before_a_loan_cluster(nl, word, vowel):  # guard
+    assert vowel in nl.transcribe(word).replace("ˈ", "")
+
+
+# ANS §1.2.5.1 for the weak forms; ipadict: zo'n /ˈzoːn/.
+@pytest.mark.parametrize("text, ipa", [
+    ("in 't huis", "ˈɪn ət ˈɦœys"),
+    ("’t is", "ət ˈɪs"),
+    ("m'n boek", "mən ˈbuk"),
+    ("z’n boek", "zən ˈbuk"),
+    ("'s avonds", "əs ˈaːvɔnts"),
+    ("zo'n", "ˈzoun"),
+    ("foto's", "ˈfoutous"),
+    ("auto’s", "ˈɑutous"),
+    ("'hallo'", "ɦɑˈlou"),
+])
+def test_apostrophe_in_running_text(nl, text, ipa):
+    assert nl.transcribe(text) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("cafés", "kaːˈfeis"),
+    ("Eén", "ˈein"),
+    ("écht", "ˈɛχt"),
+    ("hét", "ˈɦɛt"),
+])
+def test_e_acute(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    ("nl-BE", "beryl", "beːˈril"),
+    ("nl-BE", "militair", "miliˈtɛːr̥"),
+    ("nl-BE", "foto's", "ˈfoːtoːs"),
+    ("nl-NL-x-limburg", "militair", "miliˈtɛːr"),
+])
+def test_each_variety_keeps_its_own_values(lang, word, ipa):
+    assert G2P(lang).transcribe(word) == ipa
+
+
+@MARK_PLACE
+@pytest.mark.parametrize("word, ipa", [("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("ontslaan", "ɔntˈslaːn")])
+def test_mark_before_the_stressed_onset(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+# A quotation mark is not part of the word. The words cover final devoicing, weak forms, prefixes, -tie and -os.
+@pytest.mark.parametrize("lang", ["nl-NL", "nl-BE"])
+@pytest.mark.parametrize("quoted", ["'{}'", "’{}’", "‘{}’", "'{}", "{}'", '"{}"'])
+def test_a_quoted_word_reads_like_the_bare_word(lang, quoted):
+    g2p = G2P(lang)
+    for word in ("goed", "heb", "vriend", "slag", "de", "het", "waarom", "gewoon", "terug", "politie", "foto's"):
+        assert g2p.transcribe(quoted.format(word)) == g2p.transcribe(word), word
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("aflevering", "ˈɑfleivərɪŋ"),
+    ("opbrengst", "ˈɔbrɛŋst"),
+    ("zojuist", "zouˈjœyst"),
+    ("optimist", "ɔptiˈmɪst"),
+    ("opa's", "ˈoupaːs"),
+    ("taxi's", "ˈtɑksis"),
+])
+def test_stems_and_plurals(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
