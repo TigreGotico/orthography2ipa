@@ -536,6 +536,26 @@
       "url": "https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/",
       "pages": null,
       "notes": "READ (open web page). Elision deletes an unstressed word-final vowel before a vowel-initial word and is written with an apostrophe: la astrazione → l'astrazione [lastraˈʦjone], una ora → un'ora [uˈnora], di essere → d'essere [ˈdesːere], senz'altro [senˈʦaltro]. Each elided clitic and its host carry one stress mark."
+    },
+    {
+      "id": "collins_it2026",
+      "author": "Collins",
+      "year": 2026,
+      "title": "Collins Italian-English Dictionary",
+      "publisher": "HarperCollins Publishers",
+      "url": "https://www.collinsdictionary.com/dictionary/italian-english/mezzora",
+      "pages": "s.v. mezzora",
+      "notes": "READ (open web page). 'mezzora or mezz’ora [medˈdzora]', feminine noun 'half an hour'. The online edition gives no edition year; the year is the year of the page footer (© Collins 2026)."
+    },
+    {
+      "id": "olivetti2026",
+      "author": "Olivetti Media Communication",
+      "year": 2026,
+      "title": "Dizionario Italiano Olivetti",
+      "publisher": "Olivetti Media Communication",
+      "url": "https://www.dizionario-italiano.it/dizionario-italiano.php?lemma=MEZZORA100",
+      "pages": "s.v. mezzora",
+      "notes": "READ (open web page). 'pronuncia: /medˈdzora/'. The online dictionary gives no edition year; the year is the year the page was read."
     }
   ],
   "wikipedia": [
@@ -1985,7 +2005,7 @@
         "battezza",
         "mezzora"
       ],
-      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/dzdz, ↓tsts/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo' and '/QQ÷ qq/: bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza is [tːs] (p. 92 '-zz- (non suff.) /-qq-/') and so are pezzo and bellezza (p. 92 '-zz- /-qq-/'). mezzora is the noun 'half an hour'. Its unstressed ⟨e⟩ is close and its ⟨zz⟩ is voiced: Collins Italian-English Dictionary, s.v. mezzora (https://www.collinsdictionary.com/dictionary/italian-english/mezzora), 'mezzora or mezz’ora [medˈdzora]'; Dizionario Italiano Olivetti, s.v. mezzora (https://www.dizionario-italiano.it/dizionario-italiano.php?lemma=MEZZORA100), 'pronuncia: /medˈdzora/'. Treccani, La grammatica italiana, 'Mezzo o mezza?' (https://www.treccani.it/enciclopedia/mezzo-o-mezza_(La-grammatica-italiana)/) says 'L’elisione è obbligatoria nell’espressione mezz’ora'. The elided spelling mezz'ora, with U+0027 or U+2019, matches the row mezzora, because the apostrophe is not a grapheme of the word. The standalone token mezz' is outside this rule: a token-final apostrophe is not word-internal."
+      "notes": "The ⟨zz⟩ of these words is [ddz], first in DìPIn (Canepari 2026, §3.6 p. 92 '/dzdz, ↓tsts/: rozzo, gazza, analizzo, realizzo, organizzano, battezza/-o, mezza/-o' and '/QQ, qq/: razzo' and '/QQ÷ qq/: bazza'). The headwords print it too: mezzo (metà) ˈmɛddzo p. 655, razzo (un) ˈraddzo p. 797, rozzo ˈroddzo p. 821, grezzo ˈɡreddzo p. 542, gazza ˈɡaddza p. 520, bazza ˈbaddza p. 303, battezzo batˈteddzo p. 302. The spec writes the long affricate of ⟨zz⟩ as [dːz], the value its grapheme table already lists. The homographs keep the first listed value: razza (specie) is [tːs], razza (pesce) is [dːz] (p. 92, p. 797), and mezzo (fradicio) is ˈmetstso (p. 655). pizza is [tːs] (p. 92 '-zz- (non suff.) /-qq-/') and so are pezzo and bellezza (p. 92 '-zz- /-qq-/'). mezzora is the noun 'half an hour'. Its unstressed ⟨e⟩ is close and its ⟨zz⟩ is voiced: Collins (2026), Italian-English Dictionary, s.v. mezzora, 'mezzora or mezz’ora [medˈdzora]'; Olivetti (2026), Dizionario Italiano, s.v. mezzora, 'pronuncia: /medˈdzora/'. Treccani, La grammatica italiana, 'Mezzo o mezza?' (https://www.treccani.it/enciclopedia/mezzo-o-mezza_(La-grammatica-italiana)/) says 'L’elisione è obbligatoria nell’espressione mezz’ora'. The elided spelling mezz'ora, with U+0027 or U+2019, matches the row mezzora, because the apostrophe is not a grapheme of the word. The standalone token mezz' is outside this rule: a token-final apostrophe is not word-internal."
     },
     {
       "id": "IT_Z_VOICED_WORD_SINGLE",
