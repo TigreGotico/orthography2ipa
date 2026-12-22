@@ -24,7 +24,6 @@ def test_a_word_without_an_entry_still_warns():
     assert word.unmapped == ("ø",)
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3348")
 def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter():
     g2p = G2P("fr-FR", pipeline=Pipeline(lexicon={"avion": "avjɔ̃"}), on_unmapped="raise")
     with pytest.raises(UnmappedScriptError):
@@ -35,7 +34,6 @@ def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter
     assert word.coverage == pytest.approx(6 / 7)
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3348")
 def test_a_lexicon_word_has_the_same_confidence_in_both_views():
     g2p = G2P("nl-NL", pipeline=Pipeline(lexicon={"jørgen": "jœrən"}))
     word = g2p.transcribe_detailed("Jørgen").words[0]
