@@ -171,6 +171,16 @@
       "notes": "Second, fully revised edition, Antwerpen; first edition 1978"
     },
     {
+      "id": "gussenhoven1992",
+      "author": "Gussenhoven, C.",
+      "year": 1992,
+      "title": "Dutch",
+      "publisher": "Journal of the International Phonetic Association",
+      "url": "https://doi.org/10.1017/S002510030000459X",
+      "pages": "45-47",
+      "notes": "Illustrations of the IPA, JIPA 22(1-2)"
+    },
+    {
       "id": "ans_morfemen",
       "author": "Algemene Nederlandse Spraakkunst",
       "year": 2020,
@@ -400,6 +410,106 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): aangenaam ˈaːŋ.ɣə.naːm. ANS §1.2.1.3 has the same sequence in hangar (hɑŋɣar), and §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_FULL_E_IN_GEVEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "g",
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem of geven: aangeven, opgeven, uitgever. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_VERB_STEM",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "b",
+        "r",
+        "l",
+        "m",
+        "n",
+        "t",
+        "k",
+        "w",
+        "p",
+        "s",
+        "z",
+        "h",
+        "c",
+        "f",
+        "d",
+        "v",
+        "ch",
+        "sch"
+      ],
+      "followed_by_grapheme": [
+        "v",
+        "k",
+        "d",
+        "g",
+        "z",
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before one of ⟨v k d g z t⟩ and a final ⟨-en -er⟩: afbreken, toespreken, voorlezen, opeten, afwegen. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_NEMEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "e",
+        "i"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem of nemen: opnemen, meenemen, deelnemer, onderneming. Belgian Dutch keeps the long monophthong."
     }
   ],
   "grammatical_endings": {

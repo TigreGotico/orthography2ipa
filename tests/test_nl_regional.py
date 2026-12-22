@@ -211,8 +211,8 @@ def test_limburg_keeps_its_values_when_nl_nl_moves(tmp_path, monkeypatch):
     assert child.transcribe("bergen") == "ˈbɛrxən"
     assert child.transcribe("door") == "ˈdoᵊr"
     assert child.transcribe("vier").startswith("ˈv")
-    assert moved.transcribe("lachen") == "ˈlaːhən"
-    assert child.transcribe("lachen") == "ˈlaːxən"
+    assert moved.transcribe("lachen") == "ˈlɑhən"
+    assert child.transcribe("lachen") == "ˈlɑxən"
     assert child.transcribe("school") == "ˈsxoul"
     assert child.transcribe("Albrecht") == "ˈɑlbrɛxt"
     assert child.transcribe("tjerkgaast") == "ˈtʃɛrkxaːst"

@@ -1072,19 +1072,90 @@
   "stress": {
     "default_position": 1,
     "final_stress_endings": [
-      "ent",
+      "ment",
+      "dent",
+      "cent",
+      "sent",
+      "lent",
+      "tent",
+      "rent",
+      "gent",
+      "nent",
+      "ïënt",
+      "uent",
       "teit",
       "oneel",
       "ieel",
       "ueel",
       "ineel",
-      "iek",
+      "siek",
+      "tiek",
+      "riek",
+      "niek",
+      "liek",
+      "diek",
+      "miek",
+      "giek",
+      "hiek",
+      "fiek",
+      "muziek",
       "ist",
-      "ief",
-      "aal",
+      "tief",
+      "sief",
+      "chief",
+      "arief",
+      "cief",
+      "caal",
+      "saal",
+      "gaal",
+      "faal",
+      "naal",
+      "iaal",
+      "raal",
+      "daal",
+      "eaal",
+      "ormaal",
+      "imaal",
+      "etaal",
+      "utaal",
+      "otaal",
+      "ntaal",
+      "ikaal",
+      "okaal",
       "air",
-      "eur",
-      "aat",
+      "teur",
+      "seur",
+      "neur",
+      "lleur",
+      "ieur",
+      "cheur",
+      "ffeur",
+      "sadeur",
+      "udeur",
+      "ceur",
+      "iaat",
+      "oraat",
+      "uraat",
+      "araat",
+      "iraat",
+      "eraat",
+      "craat",
+      "ivaat",
+      "ikaat",
+      "ocaat",
+      "ldaat",
+      "idaat",
+      "anaat",
+      "enaat",
+      "inaat",
+      "onaat",
+      "imaat",
+      "ormaat",
+      "ultaat",
+      "ulaat",
+      "olaat",
+      "opaat",
+      "skaat",
       "logie",
       "grafie",
       "nomie",
@@ -1092,12 +1163,41 @@
       "graaf",
       "theek",
       "foon",
-      "eem",
-      "iel",
+      "bleem",
+      "steem",
+      "czeem",
+      "iadeem",
+      "tiel",
+      "biel",
+      "ciel",
+      "riel",
+      "miel",
+      "eniel",
+      "fiel",
+      "siel",
+      "giel",
       "ieus",
-      "uut",
+      "nuut",
+      "tuut",
+      "kruut",
+      "cuut",
+      "puut",
+      "luut",
+      "buut",
       "oir",
-      "ant",
+      "tant",
+      "sant",
+      "nant",
+      "iant",
+      "gant",
+      "mant",
+      "cant",
+      "vant",
+      "eant",
+      "rant",
+      "alant",
+      "dant",
+      "ikant",
       "erij",
       "eerd",
       "teres",
@@ -1138,7 +1238,11 @@
       "tterie",
       "sserie",
       "pedie",
-      "rmie"
+      "rmie",
+      "eert",
+      "foor",
+      "ndoor",
+      "emin"
     ],
     "penult_stress_endings": [
       "ie",
@@ -1156,7 +1260,6 @@
       "esse",
       "itis",
       "aire",
-      "ande",
       "asme",
       "abel",
       "ibel",
@@ -1168,7 +1271,6 @@
       "seren",
       "ueren",
       "lleren",
-      "nneren",
       "rreren",
       "ireren",
       "ureren",
@@ -1194,7 +1296,6 @@
       "sbaar",
       "fbaar",
       "dbaar",
-      "nbaar",
       "aalbaar",
       "oelbaar",
       "telbaar",
@@ -1239,7 +1340,32 @@
       "oderen",
       "atteren",
       "ormeren",
-      "ogeren"
+      "ogeren",
+      "eerde",
+      "eerden",
+      "wekkend",
+      "menteren",
+      "mitteren",
+      "tiveren",
+      "cuteren",
+      "sisteren",
+      "senteren",
+      "rigeren",
+      "vesteren",
+      "testeren",
+      "sorberen",
+      "penderen",
+      "uderen",
+      "oteren",
+      "arderen",
+      "arkeren",
+      "opereren",
+      "cepteren",
+      "proberen",
+      "ngbaar",
+      "wbaar",
+      "oonbaar",
+      "ooflijk"
     ],
     "marked_vowels": [
       "á",
@@ -1381,7 +1507,9 @@
       "mogelijk",
       "eindelijk",
       "oordelijk",
-      "middellijk"
+      "middellijk",
+      "ichtigheid",
+      "ezigheid"
     ],
     "syllable_tables": {
       "prefix_boundaries": {
@@ -1570,6 +1698,35 @@
       "tenminste": 2,
       "gebaar": 1,
       "tussendoor": 1,
+      "openbaar": 1,
+      "station": 1,
+      "opzij": 1,
+      "vanzelf": 1,
+      "herinneren": 3,
+      "herinnerd": 2,
+      "herinnert": 2,
+      "herinnering": 3,
+      "terugkeren": 3,
+      "terugkeert": 2,
+      "teruggekeerd": 3,
+      "omgekeerd": 3,
+      "regeren": 2,
+      "methode": 2,
+      "museum": 2,
+      "theater": 2,
+      "exact": 1,
+      "opvallend": 2,
+      "onbekend": 1,
+      "onbekende": 2,
+      "hoewel": 1,
+      "analyse": 2,
+      "analyses": 2,
+      "verantwoordelijkheid": 4,
+      "verantwoordelijkheden": 5,
+      "aanwezig": 2,
+      "aanwezige": 3,
+      "aanwezigen": 3,
+      "goedkoopheid": 2,
       "vanmorgen": 2,
       "vanmiddag": 2,
       "vanwege": 2,
@@ -1577,6 +1734,46 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "NL_TENSE_E_BEFORE_R_Y",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eᵊ",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "y"
+      ],
+      "source_id": "gussenhoven1992",
+      "locator": "p. 46",
+      "citation_status": "cited",
+      "notes": "A single ⟨r⟩ before ⟨y⟩ starts the next syllable, so the ⟨e⟩ before it is tense: beryl. Tense [eː] is centring before /r/ (Gussenhoven 1992: 46)."
+    },
+    {
+      "id": "NL_OPENBAAR_SCHWA",
+      "phonemes": [
+        "eː",
+        "ɛ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "word": [
+        "openbaar",
+        "openbare",
+        "openbaarheid"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: openbaar oː.pə.ˈbaːr. The schwa of open stays before the stressed suffix."
+    },
     {
       "id": "NL_TE_ME_DE_SCHWA",
       "phonemes": [
@@ -1884,6 +2081,771 @@
       "locator": "§1.2.5.1",
       "citation_status": "partial",
       "notes": "ANS §1.2.5.1, table 2: \"er ɛr\". The adverb er keeps its vowel in the compounds eraan, erin, erop, eruit, erover, erom. The words and the contexts that the page does not name are inferences of this spec."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_NG_CH_X",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "ng",
+        "nk",
+        "ch",
+        "x",
+        "sj"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ng nk ch x⟩: voorrecht, verlengen, index."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_B",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "b"
+      ],
+      "followed_by_grapheme_2": [
+        "b"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_D",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_F",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "f"
+      ],
+      "followed_by_grapheme_2": [
+        "f"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_G",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "followed_by_grapheme_2": [
+        "g"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_K",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "k"
+      ],
+      "followed_by_grapheme_2": [
+        "k"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_P",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "p"
+      ],
+      "followed_by_grapheme_2": [
+        "p"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_T",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a doubled consonant letter: afzeggen, opzetten, uittrekken. The spelling doubles a consonant only after a lax vowel."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_L",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "followed_by_phoneme_3": [
+        "ə",
+        "ɪ",
+        "i",
+        "eː",
+        "ɛ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ll mm nn ss⟩ and a further ⟨e i⟩: voorstellen, voorstelling, afremmen. Before another letter the two consonants belong to two parts of a compound (gisterennacht)."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_M",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "m"
+      ],
+      "followed_by_phoneme_3": [
+        "ə",
+        "ɪ",
+        "i",
+        "eː",
+        "ɛ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ll mm nn ss⟩ and a further ⟨e i⟩: voorstellen, voorstelling, afremmen. Before another letter the two consonants belong to two parts of a compound (gisterennacht)."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_N",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "n"
+      ],
+      "followed_by_phoneme_3": [
+        "ə",
+        "ɪ",
+        "i",
+        "eː",
+        "ɛ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ll mm nn ss⟩ and a further ⟨e i⟩: voorstellen, voorstelling, afremmen. Before another letter the two consonants belong to two parts of a compound (gisterennacht)."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_DOUBLE_S",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_phoneme_3": [
+        "ə",
+        "ɪ",
+        "i",
+        "eː",
+        "ɛ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ll mm nn ss⟩ and a further ⟨e i⟩: voorstellen, voorstelling, afremmen. Before another letter the two consonants belong to two parts of a compound (gisterennacht)."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CONSONANT",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "k",
+        "g",
+        "d",
+        "f",
+        "p"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨k g d f p⟩: gesprek, onderweg, zandbed."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CLUSTER_R",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "k",
+        "f",
+        "m",
+        "g",
+        "p"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final cluster that no ending has: netwerk, onderwerp, zichzelf, protest, perfect."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CLUSTER_L",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "k",
+        "f",
+        "p"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final cluster that no ending has: netwerk, onderwerp, zichzelf, protest, perfect."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CLUSTER_S",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "t",
+        "p"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final cluster that no ending has: netwerk, onderwerp, zichzelf, protest, perfect."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CLUSTER_C",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final cluster that no ending has: netwerk, onderwerp, zichzelf, protest, perfect."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_CLUSTER_E_R",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "k",
+        "f",
+        "v",
+        "p"
+      ],
+      "followed_by_phoneme_3": [
+        "ə"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨r l⟩ + ⟨k f v p m⟩ and a further ⟨e⟩: bewerken, medewerker, onderwerpen."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_CLUSTER_E_L",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "k",
+        "f",
+        "v",
+        "p"
+      ],
+      "followed_by_phoneme_3": [
+        "ə"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨r l⟩ + ⟨k f v p m⟩ and a further ⟨e⟩: bewerken, medewerker, onderwerpen."
+    },
+    {
+      "id": "NL_FULL_E_IN_GEVEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "g",
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem of geven: aangeven, opgeven, uitgever."
+    },
+    {
+      "id": "NL_FULL_E_IN_VERB_STEM",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "b",
+        "r",
+        "l",
+        "m",
+        "n",
+        "t",
+        "k",
+        "w",
+        "p",
+        "s",
+        "z",
+        "h",
+        "c",
+        "f",
+        "d",
+        "v",
+        "ch",
+        "sch"
+      ],
+      "followed_by_grapheme": [
+        "v",
+        "k",
+        "d",
+        "g",
+        "z",
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before one of ⟨v k d g z t⟩ and a final ⟨-en -er⟩: afbreken, toespreken, voorlezen, opeten, afwegen."
+    },
+    {
+      "id": "NL_HER_IN_LAX",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "h"
+      ],
+      "word": [
+        "herinneren",
+        "herinner",
+        "herinnert",
+        "herinnerd",
+        "herinnerde",
+        "herinnering",
+        "herinneringen",
+        "herinneringsvermogen"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: herinneren hɛr.ˈɪ.nə.rə, herinnering hɛr.ˈɪ.nə.rɪŋ. The prefix her- keeps its lax vowel before the vowel of the stem."
+    },
+    {
+      "id": "NL_TELE_SCHWA",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "preceded_by_phoneme_2": [
+        "ɛ"
+      ],
+      "preceded_by_3": "consonant",
+      "followed_by_grapheme": [
+        "f",
+        "v",
+        "g",
+        "p"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: telefoon teː.lə.ˈfoːn, televisie teː.lə.ˈviː.ziː. The second vowel of tele- is reduced."
+    },
+    {
+      "id": "NL_OP_LAX_BEFORE_VOWEL",
+      "phonemes": [
+        "oː"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "p"
+      ],
+      "word": [
+        "opeens",
+        "opeten",
+        "opofferen",
+        "opoffering",
+        "opeisen",
+        "oponthoud",
+        "opeenvolging"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: opeten ˈɔp.eː.tə. The prefix op- keeps its lax vowel before the vowel of the stem; open and opera do not have the prefix."
+    },
+    {
+      "id": "NL_FULL_E_IN_NEMEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "e",
+        "i"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem of nemen: opnemen, meenemen, deelnemer, onderneming."
+    },
+    {
+      "id": "NL_OPHELIA_F",
+      "phonemes": [
+        "f"
+      ],
+      "surface": "f",
+      "grapheme": [
+        "ph"
+      ],
+      "word": [
+        "ophelia"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "inferred",
+      "notes": "The name Ophelia does not have the prefix op-, so ⟨ph⟩ keeps the [f] that the grapheme table gives it."
+    },
+    {
+      "id": "NL_P_H_AFTER_LONG_VOWEL",
+      "phonemes": [
+        "f"
+      ],
+      "surface": "pɦ",
+      "grapheme": [
+        "ph"
+      ],
+      "preceded_by_grapheme": [
+        "aa",
+        "ee",
+        "oo",
+        "uu",
+        "ie",
+        "oe",
+        "eu",
+        "ui",
+        "ij",
+        "ei"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨ph⟩ is the end of one part and the start of the next in 153 words, and [f] in 2 (dauphin, sophisticated): heuphoogte, aanloophaven, goedkoopheid. A vowel of two letters before ⟨ph⟩ marks a Dutch first part."
+    },
+    {
+      "id": "NL_OP_H",
+      "phonemes": [
+        "f"
+      ],
+      "surface": "pɦ",
+      "grapheme": [
+        "ph"
+      ],
+      "preceded_by_grapheme": [
+        "o"
+      ],
+      "preceded_by_2": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ophouden ˈɔp.hɑu.də, ophalen ˈɔp.haː.lə. In a word that starts with ⟨oph⟩ the ⟨p⟩ ends the prefix op- and the ⟨h⟩ starts the stem."
+    },
+    {
+      "id": "NL_OP_LAX_BEFORE_H",
+      "phonemes": [
+        "oː"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ph"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ophouden ˈɔp.hɑu.də. The prefix op- keeps its lax vowel before ⟨h⟩."
+    },
+    {
+      "id": "NL_LOAN_S_Z_FINAL_E",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "a",
+        "e",
+        "o",
+        "u",
+        "y",
+        "eu",
+        "oe",
+        "ui"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "partial",
+      "notes": "INT pronunciation data (ipa-dict nl): a single ⟨s⟩ between a vowel letter and a final ⟨e⟩ is [z] in 332 words and [s] in 31: fase, analyse, diagnose.",
+      "followed_by_2": "word_boundary"
+    },
+    {
+      "id": "NL_LAX_A_BEFORE_VELD",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "g",
+        "k",
+        "t",
+        "d"
+      ],
+      "followed_by_grapheme_2": [
+        "veld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): slagveld ˈslɑx.fɛlt. The consonant before -veld closes the first part of the compound."
     },
     {
       "id": "NL_LAX_A_BEFORE_S_CLUSTER",
@@ -2220,7 +3182,8 @@
         "l",
         "n",
         "w",
-        "j"
+        "j",
+        "v"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -2235,6 +3198,9 @@
       "surface": "ɑ",
       "grapheme": [
         "a"
+      ],
+      "preceded_by_grapheme": [
+        "v"
       ],
       "word": [
         "vanaf",
