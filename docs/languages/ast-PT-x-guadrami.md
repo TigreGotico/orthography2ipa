@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Guadramilese is an Asturleonese variety, written in the Latin script. Its code names Portugal. The `ast-PT-x-guadrami` spec is at the research tier. It cites 5 sources and has 1 scored dataset.
+Guadramilese is an Asturleonese variety, written in the Latin script. Its code names Portugal. The `ast-PT-x-guadrami` spec is at the research tier. It cites 7 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Guadramilese (guadramilés). SUB-ZONE DIPHTHONG NOTE (from Frías-Conde, El Habla de Sanabria, p. 3): The Guadramil sub-zone (Portuguese side) shows more extreme /wo/ diphthongization than the Spanish-side Sanabrian varieties: *cuorpo* (corpo), *cuarda* (corda), *muarto* (morto).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 5 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 79 from [Rionorese](ast-PT-x-rionor.md) `ast-PT-x-rionor`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1900 to 2005. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 79 from [Rionorese](ast-PT-x-rionor.md) `ast-PT-x-rionor`.
 
 The [spec file](../../orthography2ipa/data/ast-PT-x-guadrami.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,13 +50,15 @@ No spec names `ast-PT-x-guadrami` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 5 works. 1 of them have a DOI or a URL. The spec file holds a note on what 2 of them support.
+The spec cites 7 works. 3 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
-1. <a id="src-frias_conde_sanabria"></a>Frías-Conde, Xavier (2005). *El Habla de Sanabria*. CES Don Bosco (UCM), ISR Romania Minor. Cited: p. 3.
-2. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
-3. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press.
-4. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
-5. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa (Vol. II)*. Imprensa Nacional, Lisboa. Cited: 54. [archive.org](https://archive.org/details/estudosdephilolo02vascuoft)
+1. <a id="src-vasconcellos1901_esquisse"></a>Leite de Vasconcellos, J. (1901). *Esquisse d'une dialectologie portugaise*. Paris / Lisboa. Cited: 199-201. [archive.org](https://archive.org/details/esquissedunedia00vascgoog)
+2. <a id="src-alepg_guadramil_5"></a>ALEPG (Atlas Linguístico e Etnográfico de Portugal e da Galiza), CLUL (1976). *O casamento e a boda (ALEPG_Guadramil_5), Guadramil*. CLUL TEITOK corpus madison. [teitok.clul.ul.pt](http://teitok.clul.ul.pt/madison/index.php?action=file&cid=ALEPG_Guadramil_5)
+3. <a id="src-frias_conde_sanabria"></a>Frías-Conde, Xavier (2005). *El Habla de Sanabria*. CES Don Bosco (UCM), ISR Romania Minor. Cited: p. 3.
+4. <a id="src-ferreira1995"></a>Ferreira, M.B. (1995). *Variação linguística: perspectiva dialectológica*. Universidade de Lisboa.
+5. <a id="src-mateus_dandrade2000"></a>Mateus, M.H.M. & d'Andrade, E. (2000). *The Phonology of Portuguese*. Oxford University Press.
+6. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
+7. <a id="src-vasconcelos1900"></a>Vasconcelos, J. Leite de (1900). *Estudos de Philologia Mirandesa (Vol. II)*. Imprensa Nacional, Lisboa. Cited: 54. [archive.org](https://archive.org/details/estudosdephilolo02vascuoft)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->

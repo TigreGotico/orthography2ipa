@@ -124,7 +124,7 @@ The table holds seven other kinds of entry:
 | The bare ISO 639-3 code of a variety, mapped to the spec keyed by that code | `arz` to `arz-EG`, `bar` to `bar-AT`, `pnb` to `pnb-PK`, and `ajp`, which SIL retired into `apc`, to `apc-JO` |
 | A key that a spec had before it took its canonical key, mapped to that spec | `ar-EG` to `arz-EG`, `ar-SA-x-najd` to `ars-SA`, `de-x-bavarian` to `bar-AT`, `cbk-x-ternate` to `cbk-PH-x-ternate` |
 | An individual-language code that `macro=True` standardisation would collapse into its macrolanguage, mapped to itself | `quz`, which would otherwise become `qu`, and `diq`, which would become `zza` |
-| An ISO 639-3 code whose variety has its spec under another key | `twi` to `tw` |
+| An ISO 639-3 code whose variety has its spec under another key | `twi` to `tw`, `fil` to `tl` |
 | A private-use tag, mapped to the spec that holds the variety | `pt-PT-x-barrancos` to `ext-PT-x-barranco`, `pt-BR-x-sao-paulo` to `pt-BR-x-sp`, `ar-x-hijazi` to `acw-SA` |
 | A script tag of a spec that reads both alphabets of its language, so that the tag resolves exactly to that spec | `bs-Cyrl` to `bs`, and `cnr-Cyrl-ME` to `cnr` |
 | A region or script tag too far from the bare tag of its spec to match | `yue-HK`, `yue-MO` and `yue-Hant` to `yue` |
@@ -132,6 +132,8 @@ The table holds seven other kinds of entry:
 Galician has one standard spec, `gl-ES`, and the bare tag `gl` resolves to it. The variety codes `gl-x-central`, `gl-x-occidental`, `gl-x-oriental`, `gl-x-eonavia` and `gl-x-reintegrado` resolve to the `gl-ES-x-*` spec of the same variety. `_ALIASES` in `registry.py` holds the full table.
 
 Dutch has one Netherlands standard spec, `nl-NL`. The bare tag `nl`, the ISO 639-3 code `nld` and the ISO 639-2/B code `dut` resolve to it exactly. `nl-BE`, `af` and `vls` take `nl-NL` as their parent.
+
+Filipino has no spec of its own. The code `fil` resolves exactly to `tl`, the Tagalog spec: the CLDR language aliases give `tl` as the legacy code of `fil`, and `linguatag.lang_distance("fil", "tl")` is 0. A regional tag such as `fil-PH` reaches `tl` as a nearest match.
 
 An old key that is the ISO 639-3 code of another language is not kept as an alias. `aja` was the key of Aja (Benin), which is `ajg-BJ` in the registry, and it is the code of Aja (South Sudan), so `aja` names no spec. In the same way, `tmg` is the code of Ternateño, the extinct creole of the Moluccas, and does not name `cbk-PH-x-ternate`, the spec of Ternate Chabacano of Cavite.
 

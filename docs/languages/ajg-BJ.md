@@ -25,7 +25,7 @@ Aja (Adja) is an Atlantic-Congo language, written in the Latin script. Its code 
 | Region | [Africa](by-region.md#africa) > [Benin](by-region.md#benin) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ajg-BJ` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ajg-BJ) |
 | Spec file | [`ajg-BJ.json`](../../orthography2ipa/data/ajg-BJ.json) |
 <!-- atlas:header end -->

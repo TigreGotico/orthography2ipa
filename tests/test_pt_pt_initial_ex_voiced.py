@@ -2,8 +2,7 @@
 
 The European values come from the Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety), which writes the unstressed initial vowel [i] and the ⟨x⟩ as [z]: exame
 [i.zˈɐ.mɨ], exausto [i.zˈawʃ.tu], existir [i.ziʃ.tˈiɾ], exótico [i.zˈɔ.ti.ku], exato [i.zˈa.tu].
-The Portal vowel is not asserted: the engine's initial vowel is [e] in pt-PT and [ɐ] in Lisbon, a separate question. Each test
-compares the output after that vowel with the Portal string after its vowel.
+The Portal vowel is [i]. ``PT_INITIAL_E_BEFORE_X_VOICED`` gives it, and ``test_the_initial_vowel_is_i`` compares it.
 """
 import pytest
 
@@ -25,6 +24,12 @@ LANGS = ["pt-PT", "pt-PT-x-lisbon", "pt-PT-x-coimbra"]
 @pytest.mark.parametrize("word, rest", PORTAL_AFTER_VOWEL.items())
 def test_initial_ex_vowel_is_z_after_the_initial_vowel(lang, word, rest):
     assert transcribe(word, lang)[1:] == rest
+
+
+@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("word", PORTAL_AFTER_VOWEL)
+def test_the_initial_vowel_is_i(lang, word):
+    assert transcribe(word, lang)[0] == "i"
 
 
 @pytest.mark.parametrize("lang", LANGS)

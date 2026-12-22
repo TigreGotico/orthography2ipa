@@ -10,7 +10,7 @@ assimilation, and whole Kabyle words.
 Two levels:
 - spec.graphemes: the orthography->phoneme table.
 - orthography2ipa.transcribe(): the full engine, which applies allophone_rules
-  (spirantization). PhonetokTokenizer.ipa_best() is the flat (context-free)
+  (spirantization). the tokenizer lattice (``best_ipa``) is the flat (context-free)
   grapheme path, which does NOT spirantize — useful to prove the spirantization
   lives in the allophone layer.
 """
@@ -19,6 +19,7 @@ import pytest
 import orthography2ipa
 from orthography2ipa.types import QualityTier
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 @pytest.fixture(scope="module")
@@ -169,8 +170,8 @@ class TestSpirantization:
     def test_flat_path_does_not_spirantize(self, tok):
         """The context-free grapheme path keeps the underlying stops: the
         spirantization is genuinely in the allophone layer, not the map."""
-        assert tok.ipa_best("argaz") == "arɡaz"
-        assert tok.ipa_best("adrar") == "adrar"
+        assert best_ipa(tok, "argaz") == "arɡaz"
+        assert best_ipa(tok, "adrar") == "adrar"
 
 
 class TestGeminateRetention:

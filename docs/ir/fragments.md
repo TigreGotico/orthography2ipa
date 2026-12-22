@@ -65,8 +65,8 @@ pt-PT-x-lisbon transcribe wifi: wiˈfi -> wiˈfi
 
 ```text
 pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> ɐˈsɐ̃w̃
-pt-PT transcribe phylo: ˈpilu -> ˈfilu
-pt-PT transcribe phyton: ˈpitõ -> ˈbitõ
+pt-PT transcribe phylo: ˈfilu -> ˈfilu
+pt-PT transcribe phyton: ˈfitõ -> ˈbitõ
 pt-PT transcribe casa: ˈkazɐ -> ˈkazɐ
 ```
 
@@ -84,6 +84,22 @@ A `sandhi` rule changes the IPA at the edge of two words. `left` and `right` are
 ```text
 pt-PT transcribe dois pães: ˈdojʃ ˈpɐ̃j̃ʃ -> ˈdojʒ ˈpɐ̃j̃ʃ
 pt-PT transcribe dois bolos: ˈdojʒ ˈboluʃ -> ˈdojʒ ˈboluʃ
+```
+
+A rule with `"scope": "word"` changes one word and has no `right`. It has `left`, `left_out`, and optionally `left_spelling` and `at`. The value of `at` is `start` (the first word of the input), `after_pause` (a word after a pause mark), `start_or_after_pause` or `any`, which is the default. The interpreter applies the word rules to each word before the pair rules, in list order, and the first rule that matches a word rewrites it. The rules of the example are invented: they put a marker before a word that starts with the letter ⟨e⟩ at the start of the input, and before a word that starts with ⟨o⟩ after a comma.
+
+`docs/ir/examples/fragments/sandhi_word.json`:
+
+```json
+{"ir_version": 1, "langs": ["pt-PT"],
+ "sandhi": [{"scope": "word", "at": "start", "left": "^([ˈˌ]*)", "left_spelling": "^e", "left_out": "E\\1"},
+            {"scope": "word", "at": "after_pause", "left": "^([ˈˌ]*)", "left_spelling": "^o", "left_out": "O\\1"}]}
+```
+
+```text
+pt-PT transcribe ema ovo: ˈemɐ ˈovu -> Eˈemɐ ˈovu
+pt-PT transcribe ema, ovo: ˈemɐ ˈovu -> Eˈemɐ Oˈovu
+pt-PT transcribe ovo ema: ˈovu ˈemɐ -> ˈovu ˈemɐ
 ```
 
 ## `syllable`

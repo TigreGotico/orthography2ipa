@@ -131,13 +131,15 @@ These names served plugin discovery by entry point, or a lexicon for the whole p
 | `G2P(rescorer=...)` | `g2p` | `Pipeline(rescore=...)` | None |
 | `G2P(plugins=...)` | `g2p` | The `Pipeline` field of each stage | arbtok (tests) |
 
+`PhonetokTokenizer.ipa_beam` and `PhonetokTokenizer.ipa_best` are removed. Use `G2P.candidates` or `G2P.transcribe`, or `PhonetokTokenizer.ipa_lattice`. `ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`.
+
 At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 
 `SyllabifierPlugin` and `SandhiPlugin` stay, because `Pipeline.syllabifier` and `Pipeline.sandhi` take them. Their `language_codes` property defaults to an empty list, and the engine does not read it.
 
 ## Surfaces that leave the default output unchanged
 
-The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa`, `ipa_best` or the scoreboard, whether a caller reads them or not.
+The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa` or the scoreboard, whether a caller reads them or not.
 
 ### Unmapped characters
 
@@ -156,7 +158,7 @@ A word can hold characters that the grapheme table of the spec does not cover, s
 | `"log"` | One `logging.warning` per distinct `(lang, word)` pair |
 | `"raise"` | `UnmappedScriptError` for that word, in place of a result |
 
-`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
+`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. A letter that a lexicon entry or forced IPA supplies is mapped. Thus a supplied word does not warn, its `unmapped` is empty and its `coverage` is 1.0. When an entry supplies only the host of an elided clitic, the letters of the clitic still count. `transcribe_detailed`, `word_confidence` and `confidence_breakdown` give the same values. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
 
 ### Per-word confidence
 

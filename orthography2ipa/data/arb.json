@@ -728,6 +728,15 @@
     "ٱل": [
       "al"
     ],
+    "ٱِ": [
+      "i"
+    ],
+    "ٱُ": [
+      "u"
+    ],
+    "ٱَ": [
+      "a"
+    ],
     "ٱ": [
       ""
     ],
@@ -900,7 +909,7 @@
       "right_transform": "\\1",
       "right_spelling": "^(?:ٱ|ا(?=.*[ً-ْ]))",
       "obligatory": true,
-      "notes": "A word spelled with alif waṣla (ٱ), or with a bare alif (ا) in a word that carries ḥarakāt, starts with hamzat al-waṣl. An undiacritized bare alif is often a hamza seat written without its hamza (احمد, امريكا), so the rule leaves it alone. After a vowel-final word its glottal stop and prothetic vowel elide: huwa ʔibnu → huwa bnu, fiː ʔistiqbaːl → fiː stiqbaːl, hija ʔimraʔatun → hija mraʔatun (Wright 1896, I §§18-19, pp. 19-20: 'When the vowels with hèmza ..., at the commencement of a word, are absorbed by the final vowel of the preceding word'; the cases are the imperatives of form I, the perfect, imperative and masdar of forms VII-X, and ibn, ibna, ithnān, ithnatān, imruʔ, imraʔa, ist, ism). The spelling gate leaves hamzat qatʕ (أ إ آ) untouched. Utterance-initially the word keeps ʔ and its vowel."
+      "notes": "A word spelled with alif waṣla (ٱ), or with a bare alif (ا) in a word that carries ḥarakāt, starts with hamzat al-waṣl. An undiacritized bare alif is often a hamza seat written without its hamza (احمد, امريكا), so the rule leaves it alone. After a vowel-final word its glottal stop and prothetic vowel elide: huwa ʔibnu → huwa bnu, fiː ʔistiqbaːl → fiː stiqbaːl, hija ʔimraʔatun → hija mraʔatun (Wright 1896, I §§18-19, pp. 19-20: 'When the vowels with hèmza ..., at the commencement of a word, are absorbed by the final vowel of the preceding word'; the cases are the imperatives of form I, the perfect, imperative and masdar of forms VII-X, and ibn, ibna, ithnān, ithnatān, imruʔ, imraʔa, ist, ism). The spelling gate leaves hamzat qatʕ (أ إ آ) untouched. Utterance-initially the word keeps ʔ and its vowel, so the alif waṣla reads as ʔ plus the helper vowel: ٱبْن /ʔibn/, ٱسْم /ʔism/ (Wright 1896, I §99, p. 62: the prosthetic vowel is kesra when the second radical has fatḥa or kasra and damma when it has damma, and never fatḥa). The grapheme ٱ gives ʔi only at the start of a word and nothing after a proclitic (لِٱبْنِهِ /libnihi/, Wright I §18); ٱ with a written vowel mark (ٱِ ٱُ ٱَ) gives ʔ plus that vowel at the start of a word, so the vowel is not doubled. An unmarked ٱ reads i even before a stem whose second radical has damma (the ḍamma case of §99 is not visible to the spec)."
     }
   ],
   "notes": "Classical Arabic (العربية الفصحى, al-ʿArabiyya al-fuṣḥā). The variety of the Quran and pre-Islamic poetry (~6th–9th c. CE). All modern Arabic dialects descend from spoken Classical Arabic (not from Modern Standard Arabic / MSA). 28-consonant inventory. KEY CLASSICAL FEATURES: (1) ض /ɮˤ/ — emphatic LATERAL fricative (described by Sibawayhi as a lateral sound; modern dialects shift to /dˤ/ or /zˤ/); (2) ث /θ/ and ذ /ð/ fully preserved as interdentals; (3) ء /ʔ/ always realised (not dropped); (4) ق /q/ always uvular (no urban ʔ variant); (5) all three short vowels (/a i u/) fully pronounced (no deletion); (6) word-final case vowels (iʿrāb) pronounced; (7) diphthongs /aj/ and /aw/ preserved (not monophthongised). Source: Sibawayhi, al-Kitāb (8th c.); Wright (1896); Watson (2002). Tā' marbūṭa: realized [at] when a vowel follows (inflected, non-pausal context) and [a] pre-pausally — Classical behaviour per Watson (2002) and Versteegh (2001); encoded positionally (before_vowel). CONFUSABLE AND FORMATTING CODEPOINTS: three Unicode characters that occur in real Arabic-script text had no grapheme entry anywhere in this family, and a character with no entry is dropped without an error, so every occurrence was deleted in silence. ک KEHEH is the Persian/Urdu/Sindhi shape of kaf (annotated '= kaf mashkula') and is read here exactly as ك — [k]. ی FARSI YEH is annotated for Arabic as well as Persian, Urdu and Kashmiri, and is read exactly as ي — [j] or the mater lectionis [iː]. ـ TATWEEL is the kashida, inserted to stretch a word for justification and carrying no sound, so it maps to the empty string: the deletion is now stated instead of accidental, the treatment ٱ ALEF WASLA already had. ہ HEH GOAL is deliberately NOT added — Unicode assigns it to Urdu, and it occurs in none of the Arabic gold. The alternates are listed as bare letters only; a keheh or farsi yeh carrying a harakat does not match the diacritised digraph keys and falls back to the bare letter plus the mark, which yields the same phonemes. VARIANT LETTER FORMS ھ ڪ ٲ. These are not borrowed consonants and carry no sound of their own: each is another way of writing a letter this spec already has, so each reads exactly what its base letter reads and no phone is introduced anywhere. Two facts, each cited. What the letters ARE: the Unicode names are normative and state the base letter outright — HEH DOACHASHMEE, SWASH KAF, ALEF WITH WAVY HAMZA ABOVE. That they occur this way in Arabic text, and unanimously: over the five transcript files of the phone-label pool, all 16 ‹ھ› tokens are ‹ه› words (ھل، تجاھل، اليھم), all 7 ‹ڪ› tokens are ‹ك› words (يمڪن، ڪتابي، لڪن), all 3 ‹ٲ› tokens are ‹أ› words (ٲعطاني، الٲساتذة). That second half is a DATASET citation and is weighed as one: it says these spellings occur, not that they are correct. The counts are small and the unanimity is what carries them. THESE READINGS MIRROR THEIR BASE LETTERS BY CONSTRUCTION and a test asserts it, so a later change to ‹ه›, ‹ك› or ‹أ› cannot leave the variant behind reading something the base no longer does. The letters keep their own, different values in the specs that use them as letters in their own right — kas, ckb, ur, ug and others — which is why this entry sits on the Arabic base node and not in those.",
@@ -924,7 +933,7 @@
       "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
       "url": null,
       "pages": "7, 9",
-      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
+      "notes": "§2, p. 7: 'و and ي are precisely our w and y'. §6, p. 9: 'The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively'; 'The combinations ـِي and ـُو must always be pronounced ī and ū, not ē and ō'. The text does not state the reading of a glide before a vowel in a word.",
       "wikipedia_url": null
     },
     {
@@ -985,6 +994,17 @@
       "url": null,
       "pages": "15",
       "notes": "§14, p. 15: \"The euphonic tèšdīd always follows a vowelless consonant, which, though expressed in writing, is, to avoid harshness of sound, passed over in pronunciation and assimilated to a following consonant.\" §14(a): \"With the letters ت, ث, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ل, ن, (dentals, sibilants, and liquids,) after the article اَلْ\", with the examples èt-tèmru and èš-šèmsu.",
+      "wikipedia_url": null
+    },
+    {
+      "id": "wright1896_wasla",
+      "author": "Wright, W. (rev. W. Robertson Smith and M. J. de Goeje)",
+      "year": 1896,
+      "title": "A Grammar of the Arabic Language, vol. I, 3rd edition",
+      "publisher": "Cambridge University Press (reprint Librairie du Liban, 1996)",
+      "url": null,
+      "pages": "19-20, 62",
+      "notes": "§18, p. 19: the sign wasla over an alif marks the elision of the spiritus lenis of a word-initial hemza vowel that the final vowel of the preceding word absorbs. §19, pp. 19-20: the elision applies to the article, the imperatives of form I, and the perfect, imperative and infinitive of forms VII-X. §99, p. 62: the prosthetic vowel is kesra when the second radical is pronounced with fetha or kesra, damma when it is pronounced with damma; fetha is never a prosthetic vowel. Page numbers come from the running heads of the saved djvu text.",
       "wikipedia_url": null
     },
     {
@@ -1060,6 +1080,38 @@
         "a"
       ]
     },
+    "ٱ": {
+      "word_initial": [
+        "ʔi"
+      ],
+      "default": [
+        ""
+      ]
+    },
+    "ٱِ": {
+      "word_initial": [
+        "ʔi"
+      ],
+      "default": [
+        "i"
+      ]
+    },
+    "ٱُ": {
+      "word_initial": [
+        "ʔu"
+      ],
+      "default": [
+        "u"
+      ]
+    },
+    "ٱَ": {
+      "word_initial": [
+        "ʔa"
+      ],
+      "default": [
+        "a"
+      ]
+    },
     "أ": {
       "word_initial": [
         "ʔa"
@@ -1109,6 +1161,165 @@
       "notes": "The ⟨ُو⟩ digraph reads as long /uː/ only when the wāw is quiescent. Before a slot that starts with a vowel the wāw is the onset of that vowel and stays a consonant after its damma short vowel: أَحُوَل /ʔaħuwal/. Wright writes that و and ي are precisely our w and y (vol. I, §2, p. 7) and that the combinations ـِي and ـُو must always be pronounced ī and ū (§6, p. 9), which is the quiescent reading. The prevocalic consonant reading is inferred from the two statements together; Wright does not state it for words. A bare و or ي after the digraph is excluded, because the table reads it as its own long vowel, a hiatus: the Maghrebi first person plural ⟨ـِيو⟩ keeps /iːuː/.",
       "source_id": "wright1896_glides",
       "locator": "vol. I, §2, p. 7; §6, p. 9",
+      "citation_status": "partial"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_ITS_VOWEL",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_phoneme": [
+        "aː"
+      ],
+      "notes": "A ⟨ِي⟩ whose yāʾ has a vowel of its own is the consonant. Before a bare alif the writer marked the kasra and left the fatḥa of the yāʾ unwritten, and the alif shows that fatḥa: قِياس /qijaːs/, سِياسة /sijaːsa/, رِياض /rijaːdˤ/, لِيبِيا /liːbijaː/, صِيام /sˤijaːm/. Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9: \"The long vowels ā, ī, ū, are indicated by placing the marks of the short vowels before the letters ا, ي, and و, respectively\". So the alif of prolongation stands after a fatḥa, and that fatḥa belongs to the yāʾ; a yāʾ with a vowel is not a letter of prolongation. The reading is an inference from §6: Wright gives no example with the fatḥa left out. Without the rule the word has two vowels with no consonant between them (ˈqiːaːs). The rule acts only where the bare alif reads /aː/, so it does not act in a spec that reads a bare alif as a hamza seat. It stands before the emphasis rules, so the glide is decided before the vowel quality. A bare و or ي after the digraph is not in the context, and the Maghrebi ـِيو stays /iːuː/.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_ALIF_TANWIN",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "followed_by_grapheme": [
+        "اً"
+      ],
+      "notes": "The same inference as AR_GLIDE_YA_BEFORE_ITS_VOWEL for the spelling that puts the tanwīn on the alif: ثَانِياً /θaːnijan/, عَالِياً /ʕaːlijan/, قَاضِياً /qaːdˤijan/. The tanwīn is the vowel of the yāʾ, so the yāʾ is not a letter of prolongation (Wright, vol. I, §6, p. 9; no example of this spelling there). The spelling with the tanwīn on the yāʾ (ثَانِيًا) has the consonant by the letter table. The context is the letters ⟨اً⟩ and not the phoneme, so that the rule does not make the tanwīn one unit for the other rules.",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §6, p. 9",
+      "citation_status": "inferred"
+    },
+    {
+      "id": "AR_GLIDE_YA_BEFORE_ARTICLE_KEY",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "ij",
+      "grapheme": [
+        "ِي"
+      ],
+      "followed_by_grapheme": [
+        "ال",
+        "الء",
+        "الآ",
+        "الأ",
+        "الؤ",
+        "الإ",
+        "الئ",
+        "التت",
+        "الثث",
+        "الح",
+        "الخ",
+        "الدد",
+        "الذذ",
+        "الرر",
+        "الزز",
+        "السس",
+        "الشش",
+        "الصص",
+        "الضض",
+        "الطط",
+        "الظظ",
+        "الع",
+        "الغ",
+        "اللل",
+        "اللله",
+        "الله",
+        "النن",
+        "اله",
+        "الْء",
+        "الْآ",
+        "الْأ",
+        "الْؤ",
+        "الْإ",
+        "الْئ",
+        "الْح",
+        "الْخ",
+        "الْع",
+        "الْغ",
+        "الْه",
+        "اَل",
+        "اَلء",
+        "اَلآ",
+        "اَلأ",
+        "اَلؤ",
+        "اَلإ",
+        "اَلئ",
+        "اَلتت",
+        "اَلثث",
+        "اَلح",
+        "اَلخ",
+        "اَلدد",
+        "اَلذذ",
+        "اَلرر",
+        "اَلزز",
+        "اَلسس",
+        "اَلشش",
+        "اَلصص",
+        "اَلضض",
+        "اَلطط",
+        "اَلظظ",
+        "اَلع",
+        "اَلغ",
+        "اَللل",
+        "اَلنن",
+        "اَله",
+        "اَلْء",
+        "اَلْآ",
+        "اَلْأ",
+        "اَلْؤ",
+        "اَلْإ",
+        "اَلْئ",
+        "اَلْح",
+        "اَلْخ",
+        "اَلْع",
+        "اَلْغ",
+        "اَلْه",
+        "اِل",
+        "اِلء",
+        "اِلآ",
+        "اِلأ",
+        "اِلؤ",
+        "اِلإ",
+        "اِلئ",
+        "اِلتت",
+        "اِلثث",
+        "اِلح",
+        "اِلخ",
+        "اِلدد",
+        "اِلذذ",
+        "اِلرر",
+        "اِلزز",
+        "اِلسس",
+        "اِلشش",
+        "اِلصص",
+        "اِلضض",
+        "اِلطط",
+        "اِلظظ",
+        "اِلع",
+        "اِلغ",
+        "اِللل",
+        "اِلنن",
+        "اِله",
+        "اِلْء",
+        "اِلْآ",
+        "اِلْأ",
+        "اِلْؤ",
+        "اِلْإ",
+        "اِلْئ",
+        "اِلْح",
+        "اِلْخ",
+        "اِلْع",
+        "اِلْغ",
+        "اِلْه",
+        "وية",
+        "ٱل"
+      ],
+      "notes": "The key ⟨ال⟩ and the keys that start with it are the definite article only at the start of a word or after a proclitic. Stem-internally after ⟨ِي⟩ the alif is the letter of prolongation of the fatḥa of a yāʾ that bears a vowel, so كِيالَة reads /kijaːla/ and not */kiːala/: a yāʾ that bears its own vowel is a consonant, by the same inference as AR_GLIDE_YA_BEFORE_ITS_VOWEL from Wright I §2, p. 7 (ي and و are precisely our y and w) and §3, p. 7 (the letters ا ي و also serve to write the long vowels) and §6, p. 9 (they are letters of prolongation after the short vowel of their own kind). The tokenizer takes the longest key, so the article key still reads the alif and the lām, and this rule only reads the neighbour that the key supplies. The key ⟨وية⟩ is in the list because its first reading begins with a vowel. scripts/gen_glide_article_keys.py computes the list from every Arabic spec, so the one rule serves all lects. arbtok's ConsonantalGlideRescorer reads the same yāʾ as a consonant before a vowel-initial slot (issue 3296).",
+      "source_id": "wright1896_glides",
+      "locator": "vol. I, §2–3, p. 7; §6, p. 9",
       "citation_status": "partial"
     },
     {

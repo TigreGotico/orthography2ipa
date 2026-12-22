@@ -117,7 +117,7 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `Candidate` | class | One ranked IPA option for a single lattice slot. |
 | `GraphemeContext` | class | A context-aware view over one GRAPHEME `Token`. |
 | `IPAPath` | class | One possible IPA transcription path through a token sequence. |
-| `PhonetokTokenizer` | class | Language-agnostic grapheme tokenizer with IPA beam expansion. |
+| `PhonetokTokenizer` | class | Language-agnostic grapheme tokenizer with an IPA lattice. |
 | `SegmentSlot` | class | One position in the structured pronunciation lattice. |
 | `Token` | class | A single token emitted by `PhonetokTokenizer`. |
 | `TokenKind` | class | Classification of a single token produced by the tokenizer. |

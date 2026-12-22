@@ -5,7 +5,7 @@ and encoded in orthography2ipa/data/ast-PT-x-rionor.json.
 
 Two test levels:
 - resolve_grapheme(): tests positional_graphemes (context-sensitive rules)
-- PhonetokTokenizer.ipa_best(): tests flat grapheme tokenization (no positional context)
+- the tokenizer lattice (best_ipa): tests flat grapheme tokenization (no positional context)
 
 Note: The PhonetokTokenizer uses only spec.graphemes (flat lookup).
 Positional rules in spec.positional_graphemes are tested via resolve_grapheme().
@@ -15,6 +15,7 @@ import pytest
 import orthography2ipa
 from orthography2ipa.types import GraphemePosition
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -312,7 +313,7 @@ class TestPositionalGraphemes:
 # ═══════════════════════════════════════════════════════════════════════════
 
 class TestTokenizerTranscription:
-    """Word-level transcription using PhonetokTokenizer.ipa_best().
+    """Word-level transcription using the PhonetokTokenizer lattice.
 
     The tokenizer uses the flat graphemes table without positional context.
     Only words with no context-sensitive graphemes (c, g, r, qu) are tested here.
@@ -320,20 +321,20 @@ class TestTokenizerTranscription:
 
     def test_dixu(self, tok):
         """dixu → diʃu (x→ʃ)."""
-        assert tok.ipa_best("dixu") == "diʃu"
+        assert best_ipa(tok, "dixu") == "diʃu"
 
     def test_tchamar(self, tok):
         """tchamar → tʃamaɾ (tch→tʃ, default r→ɾ)."""
-        result = tok.ipa_best("tchamar")
+        result = best_ipa(tok, "tchamar")
         assert result.startswith("tʃama")
 
     def test_cassa(self, tok):
         """cassa → kasa (c before a → k default, ss→s)."""
-        assert tok.ipa_best("cassa") == "kasa"
+        assert best_ipa(tok, "cassa") == "kasa"
 
     def test_baliente(self, tok):
         """baliente → baljente (v→b betacism implied; b→b, ie→je, n, t, e)."""
-        result = tok.ipa_best("baliente")
+        result = best_ipa(tok, "baliente")
         assert "b" in result
         assert "je" in result
 
@@ -348,16 +349,16 @@ class TestTokenizerTranscription:
 
     def test_irmau(self, tok):
         """irmau → iɾmaw (au→aw)."""
-        result = tok.ipa_best("irmau")
+        result = best_ipa(tok, "irmau")
         assert "aw" in result
 
     def test_riu(self, tok):
         """Final ⟨iu⟩ is [iw] (Macias 2003, pp. 24-25)."""
-        assert tok.ipa_best("riu") == "riw"
+        assert best_ipa(tok, "riu") == "riw"
 
     def test_puarta(self, tok):
         """puârta → pwɐɾta (uâ→wɐ, Macias 2003, p. 26)."""
-        result = tok.ipa_best("puârta")
+        result = best_ipa(tok, "puârta")
         assert "wɐ" in result
 
     def test_pan_nasal(self):
@@ -371,12 +372,12 @@ class TestTokenizerTranscription:
 
     def test_xusticia_x(self, tok):
         """xusticia: x is always ʃ."""
-        result = tok.ipa_best("xusticia")
+        result = best_ipa(tok, "xusticia")
         assert result.startswith("ʃ")
 
     def test_y_glide(self, tok):
         """y → j (single character)."""
-        assert tok.ipa_best("y") == "j"
+        assert best_ipa(tok, "y") == "j"
 
     def test_tokenizer_handles_tch(self, tok):
         """Tokenizer matches tch as a single trigraph token (not t+ch)."""

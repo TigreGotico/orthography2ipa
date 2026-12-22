@@ -26,7 +26,7 @@ Bosnian is a Slavic language, written in the Latin script. Glottolog places it i
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1850, living |
-| Parent | [Slavic](https://tigregotico.github.io/orthography2ipa/#x-clade-slav1255) `x-clade-slav1255` |
+| Ancestor | [Proto-Slavic](https://tigregotico.github.io/orthography2ipa/#sla) `sla` |
 | Explorer | [`bs` in the data explorer](https://tigregotico.github.io/orthography2ipa/#bs) |
 | Spec file | [`bs.json`](../../orthography2ipa/data/bs.json) |
 <!-- atlas:header end -->

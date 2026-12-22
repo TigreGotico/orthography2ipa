@@ -252,6 +252,8 @@ sandhi[].right_spelling: pat
 sandhi[].left_joined_spelling: pat
 sandhi[].right_joined_spelling: pat
 sandhi[].pause: i
+sandhi[].word: i
+sandhi[].at: opaque
 dialect: list of object
 dialect[].gate: gate
 dialect[].kind: opaque
@@ -679,12 +681,12 @@ beam(slots, width):
   B = [([], 0)]
   for slot in slots:
     if slot.cands empty: continue
-    B = expand(B, slot.cands, width)             # phonetok.py _expand_beam
+    B = expand(B, slot.cands, width)             # interpreter.py _expand
   sort B by (cost, ipa codepoints, creation index)
   return B
 ```
 
-`constrain_nasal_carriers` scans each slot whose only reading is the standalone nasal tilde, walks back over earlier slots while they can be empty, and keeps in each only the empty reading and readings whose carrier tail is in the carrier set (the carrier tail is the char before the split point below; the carrier set is char bit `nasal_carrier`). `expand` (`_expand_beam`) appends each candidate to each path. For the tilde it splices onto the previous non-empty segment when its tail is a carrier: the tilde goes at the split point of the last non-empty segment: walk back from its end over chars with bit `length`, and over chars with bit `combining` that are not the tilde itself (`_splice_nasal_tilde`). The splice also appends an empty segment, and a path with no non-empty segment gets the tilde as a new segment, emits an empty segment when the tail is itself a tilde, and drops the extension otherwise. When no extension survives, it extends without the carrier test. Inside `expand`, paths sort by cost with a stable sort, then truncate to `width`. The creation index is the position of the path in the unsorted extension list: parent rank first, then candidate index. `width` is 1 for greedy search and the requested width for beam search (`G2P._width`).
+`constrain_nasal_carriers` scans each slot whose only reading is the standalone nasal tilde, walks back over earlier slots while they can be empty, and keeps in each only the empty reading and readings whose carrier tail is in the carrier set (the carrier tail is the char before the split point below; the carrier set is char bit `nasal_carrier`). `expand` (`_expand` in `orthography2ipa/ir/interpreter.py`) appends each candidate to each path. For the tilde it splices onto the previous non-empty segment when its tail is a carrier: the tilde goes at the split point of the last non-empty segment: walk back from its end over chars with bit `length`, and over chars with bit `combining` that are not the tilde itself (`_splice` in `orthography2ipa/ir/interpreter.py`). The splice also appends an empty segment, and a path with no non-empty segment gets the tilde as a new segment, emits an empty segment when the tail is itself a tilde, and drops the extension otherwise. When no extension survives, it extends without the carrier test. Inside `expand`, paths sort by cost with a stable sort, then truncate to `width`. The creation index is the position of the path in the unsorted extension list: parent rank first, then candidate index. `width` is 1 for greedy search and the requested width for beam search (`G2P._width`).
 
 ### 3.4 Positional readings (S6)
 
@@ -776,7 +778,7 @@ So a host lexicon hit on the raw key beats an exception on the stripped key. The
 
 `word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is `word.exceptions`, then the host lexicon, then `word.words`, looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of eight parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling` and `"pause": true` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of eight parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling`, `"pause": true` and `"scope": "word"` with `at` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the host's override. The join segments the clitic's IPA with primitive 11 and reads the `ipa_vowel` bit of each segment.
 
@@ -1363,6 +1365,10 @@ dock(ipa):
 
 ```
 sandhi(words, surfaces, joined, pausal):
+  for i in 0 .. len(words)-1:                                # word-scope rules, before every pair
+    for rule in sandhi where rule.word:
+      if at_holds(rule.at, i) and search(rule.left, words[i]) and spelled(rule, "left", i):
+        words[i] = sub(rule.left, words[i], rule.left_out); break
   for i in 0 .. len(words)-1:
     if pausal[i]:                                            # a word at a pause
       for rule in sandhi where rule.pause:
@@ -1371,7 +1377,7 @@ sandhi(words, surfaces, joined, pausal):
       continue
     L, R = words[i], words[i+1]
     left_done = right_done = false
-    for rule in sandhi where not rule.pause:
+    for rule in sandhi where not rule.pause and not rule.word:
       if left_done and right_done: break
       mL = search(rule.left, L) and spelled(rule, "left", i)
       mR = search(rule.right, R) and spelled(rule, "right", i+1)
@@ -1385,11 +1391,16 @@ spelled(rule, side, k) = spelling(rule[side + "_spelling"], surfaces[k])
 
 joined[k] = surfaces[k-1] + "-" + surfaces[k]   if k > 0 and word k is hyphen_joined
           = surfaces[k]                         otherwise
+
+at_holds(at, i) = at is absent
+               or (at == "start" and i == 0)
+               or (at == "after_pause" and i > 0 and pausal[i-1])
+               or (at == "start_or_after_pause" and (i == 0 or (i > 0 and pausal[i-1])))
 ```
 
 "Has" tests that the key is present: a rule with no `left_out` leaves the left word alone, and an empty template `[]` still applies and deletes the match. Each search reads the two words as they stood before this pair was rewritten. The last word of a text is always at a pause, so `words[i+1]` exists whenever `pausal[i]` is false. The compiler writes `obligatory`, and the v1 interpreter does not read it: `G2P` never passes `obligatory_only`, so every rule applies. `sub` is Python `re.sub` with count 0: it replaces every non-overlapping match from left to right. `left_out` and `right_out` are templates `[["lit", s], ["group", n], ...]`. An unmatched group is empty. 43 rules (46 fields) use a group in a template.
 
-`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. The host hook H7 receives the surfaces, not the joined spellings.
+`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. A rule with `word` set to 1 is a word-scope rule. It has `left`, `left_out` and optionally `left_spelling` and `at`, and no `right`, `right_out`, joined spelling or `pause`. It changes one word and has no right word. `at` is one of `start` (the first word of the input), `after_pause` (a word whose previous word is pausal) and `start_or_after_pause`; a rule with no `at` applies at every word. A fragment writes it as `"scope": "word"` and `"at"`, where `"at": "any"` is the same as no `at`. Before any pair or pause rule, the interpreter tests each word against the word-scope rules in list order, and the first rule that matches rewrites the word once. The pair rules and the pause rules then read the rewritten words. The position of a word does not depend on a rewrite: `pausal` comes from the punctuation. An `at` that is not one of the three values is an error in the interpreter. The semantics version of the field is `sandhi_word`. It is additive, and an IR with no word-scope rule has the manifest and the revision it had. An interpreter that does not know `sandhi_word` refuses an IR that uses it. The host hook H7 receives the surfaces, not the joined spellings.
 
 The spec's own rules come first in the list. A plugin fragment adds rules after them (3.5). A word whose IPA is empty is a word: a rule reads it as the empty string, and a pair rule does not look past it.
 
@@ -1776,7 +1787,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `stress` allophone values `pretonic`, `posttonic` | `syll idx_lt_stressed`, `not` |
 | `preceded_by_3`, `followed_by_3` | class predicate at offset ±3 |
 | `preceded_by_surface_phoneme_2` | `top_seg_in -2 1 set`: the last segment of the top candidate two slots back, over the pass input |
-| `preceded_by_grapheme`, `followed_by_grapheme`, `followed_by_grapheme_not` | `entry_in ±1`, `not` |
+| `preceded_by_grapheme`, `followed_by_grapheme`, `followed_by_grapheme_2`, `followed_by_grapheme_not` | `entry_in ±1`, `entry_in 2`, `not` |
 | `word_contains_grapheme`, `_not` | `word_has`, `not word_has`: a substring test over the lowercased source word. This needed the new primitive 12. |
 | `requires_other_nucleus`, `followed_by_nucleus` | `["top_nucleus","other"]` and `["top_nucleus","later"]`, negated when the field is false. The test reads each slot's top candidate on the pass input, so a silent ⟨e⟩ (top candidate `""`) does not count. |
 | `surface`, `append` | precomputed `out` strings |
@@ -1845,6 +1856,7 @@ An optional field that changes output has its own version too. The manifest list
 | `sandhi[].left_spelling`, `sandhi[].right_spelling` | `sandhi_spelling` |
 | `sandhi[].left_joined_spelling`, `sandhi[].right_joined_spelling` | `sandhi_joined` |
 | `sandhi[].pause` | `sandhi_pause` |
+| `sandhi[].word`, `sandhi[].at` | `sandhi_word` |
 | `allophone_map` | `allophone_map` |
 | `syllable.closed_hiatus`, `syllable.final_diphthongs`, `syllable.hiatus_endings` | `hiatus` |
 | `syllable.semivowels` | `semivowels` |
@@ -1997,7 +2009,7 @@ Each change removes a runtime phonetic or Unicode test. Each one is measured bef
 
 ### 9.3 Digits
 
-- Old: digit tokens inside a word are dropped by the context beam. `'a 12 b'` gives `'ɐ ˈb'`. The fallback `word if best is None` never fires, because `ipa_beam` always returns a path.
+- Old: digit tokens inside a word are dropped by the context beam. `'a 12 b'` gives `'ɐ ˈb'`. The fallback `word if best is None` never fires, because the context beam always returns a path.
 - New: the same. A digit that no key claims is an UNKNOWN-like boundary under 9.2. IR v1 keeps the fallback rule as written, with zero measured effect.
 - Why: digits need a text normaliser, which is host step H3.
 - Effect: none measured.

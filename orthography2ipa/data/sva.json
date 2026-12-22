@@ -35,7 +35,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-kart1248",
+ "inherits": "ccs",
  "phonemes": [
   "b",
   "dz",

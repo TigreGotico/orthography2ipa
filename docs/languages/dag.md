@@ -24,7 +24,7 @@ Dagbani is an Atlantic-Congo language, written in the Latin script. Glottolog pl
 | Region | [Africa](by-region.md#africa) > [Ghana](by-region.md#ghana), [Togo](by-region.md#togo) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`dag` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dag) |
 | Spec file | [`dag.json`](../../orthography2ipa/data/dag.json) |
 <!-- atlas:header end -->

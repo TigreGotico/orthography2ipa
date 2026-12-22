@@ -24,7 +24,7 @@ Lingala is an Atlantic-Congo language, written in the Latin script. Glottolog pl
 | Region | [Africa](by-region.md#africa) > [Central African Republic](by-region.md#central-african-republic), [Congo - Brazzaville](by-region.md#congo---brazzaville), [Congo - Kinshasa](by-region.md#congo---kinshasa) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ln` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ln) |
 | Spec file | [`ln.json`](../../orthography2ipa/data/ln.json) |
 <!-- atlas:header end -->

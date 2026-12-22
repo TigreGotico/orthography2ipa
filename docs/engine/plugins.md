@@ -114,9 +114,9 @@ The entry-point groups other than the two lexicon groups are deprecated. [archit
 
 ## What an export leaves out
 
-`export_to_loom` writes the IR of each language and the Lua interpreter. It writes no Python, so no extension of the table above goes into the GGUF. The Lua interpreter has no host hooks, and loom carries no lexicon.
+`export_to_loom` writes the IR of each language and the Lua interpreter. It writes no Python, so no extension of the table above goes into the GGUF. The Lua interpreter has no host hooks. The lexicon of an engine (`Pipeline(lexicon=...)`) travels as the `words` table of the IR.
 
-A voice that was trained with a host-side extension therefore gets other phonemes in loom. Train a voice for loom with `G2P(lang, pipeline=Pipeline(lexicon={}))`, so that it reads no lexicon and runs on the IR alone. [loom_export.md](../guide/loom_export.md) gives the export steps, and [revisions.md](../guide/revisions.md) says which revision to record.
+A voice that was trained with a host-side extension therefore gets other phonemes in loom. A voice that uses only `Pipeline(lexicon=...)` and the spec keeps its phonemes in loom, because the export writes the lexicon into the IR. [loom_export.md](../guide/loom_export.md) gives the export steps, and [revisions.md](../guide/revisions.md) says which revision to record.
 
 ---
 [← Compiler, IR and interpreters](ir.md) · [Home](../index.md) · [Tokenizer →](tokenizer.md)

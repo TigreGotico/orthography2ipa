@@ -9,7 +9,7 @@ see: `docs/languages/ar-x-peninsul.md`, `docs/languages/a-z.md`, `docs/specs/qua
 -->
 
 <!-- atlas:summary begin -->
-Proto-Gulf Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 9 countries. The `afb` spec is at the research tier. It cites 12 sources and has 3 scored datasets.
+Proto-Gulf Arabic is a Central Semitic language, written in the Arabic script. Glottolog places it in 9 countries. The `afb` spec is at the research tier. It cites 13 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Proto-Gulf Arabic (Khaleeji), abstract ancestor node for Emirati (afb-AE), Bahraini (afb-BH), Kuwaiti (afb-KW) and Qatari (afb-QA), Omani (acx-OM) is genetically Peninsular and inherits ar-x-peninsul directly.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1970 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 263 spellings of its letter table and takes the other 211 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 13 works, from 1970 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 52 of the 266 spellings of its letter table and takes the other 214 from [Proto-Peninsular Arabic](ar-x-peninsul.md) `ar-x-peninsul`.
 
 The [spec file](../../orthography2ipa/data/afb.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -58,20 +58,21 @@ These specs name `afb` as their parent. They are sorted by country, and a lect w
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 12 works. 8 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 13 works. 9 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
-1. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
-2. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
-3. <a id="src-szreder_derrick2023"></a>Szreder, M. & Derrick, D. (2023). *Phonological conditioning of affricate variability in Emirati Arabic*. Journal of the International Phonetic Association. Cited: 54(1):146-164. [doi.org](https://doi.org/10.1017/S0025100323000166)
-4. <a id="src-altaisan2019"></a>Al Taisan, Huda Ahmed (2019). *Uvulars Alternation in Hasawi Arabic: A Harmonic Serialism Approach*. International Journal of Cognitive and Language Sciences 13(9). [doi.org](https://doi.org/10.5281/zenodo.3461938)
-5. <a id="src-holes1990"></a>Holes, Clive (1990). *Gulf Arabic*. Routledge (Croom Helm Descriptive Grammars).
-6. <a id="src-qafisheh1977"></a>Qafisheh, Hamdi A. (1977). *A Short Reference Grammar of Gulf Arabic*. University of Arizona Press.
-7. <a id="src-gulf_arabic_wiki"></a>Wikipedia contributors (2026). *Gulf Arabic*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Gulf_Arabic)
-8. <a id="src-mater_lectionis_wiki"></a>Wikipedia contributors (2026). *Mater lectionis*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Mater_lectionis)
-9. <a id="src-khalifa2016"></a>Khalifa, S., Habash, N., Abdulrahim, D. & Hassan, S. (2016). *A Large Scale Corpus of Gulf Arabic*. Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC 2016), Portorož, Slovenia. Cited: §3, §4 Orthography Guidelines, Table 3. [arxiv.org](https://arxiv.org/abs/1609.02960)
-10. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
-11. <a id="src-qafisheh1970"></a>Qafisheh, Hamdi A. (1970). *Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic*. University of Arizona Environmental Research Laboratory, Tucson (ERIC ED 070 357). Cited: 7.
-12. <a id="src-feghali2008"></a>Feghali, Habaka J. (2008). *Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman. Grammar, Dialogues, and Lexicon*. Dunwoody Press. Cited: 64-65.
+1. <a id="src-alrashed2025"></a>Alrashed, A. (2025). *The Phonemic Status of Affricates in Qassimi Arabic*. International Journal of Linguistics Studies 5(5). Cited: 24. [doi.org](https://doi.org/10.32996/ijls.2025.5.5.3)
+2. <a id="src-alshammari2026"></a>Alshammari, K. K. (2026). *An Optimality-Theoretic Account of Velar Affrication in Northern Najdi Arabic*. Journal of Language Teaching and Research 17(4). Cited: 1333-1341. [doi.org](https://doi.org/10.17507/jltr.1704.19)
+3. <a id="src-albalushi2016"></a>Al-Balushi, R. (2016). *Omani Arabic: More than a Dialect*. Macrolinguistics 4(1). Cited: 80-125. [macrolinguistics.nju.edu.cn](https://macrolinguistics.nju.edu.cn/23/17/c27354a467735/page.htm)
+4. <a id="src-szreder_derrick2023"></a>Szreder, M. & Derrick, D. (2023). *Phonological conditioning of affricate variability in Emirati Arabic*. Journal of the International Phonetic Association. Cited: 54(1):146-164. [doi.org](https://doi.org/10.1017/S0025100323000166)
+5. <a id="src-altaisan2019"></a>Al Taisan, Huda Ahmed (2019). *Uvulars Alternation in Hasawi Arabic: A Harmonic Serialism Approach*. International Journal of Cognitive and Language Sciences 13(9). [doi.org](https://doi.org/10.5281/zenodo.3461938)
+6. <a id="src-holes1990"></a>Holes, Clive (1990). *Gulf Arabic*. Routledge (Croom Helm Descriptive Grammars).
+7. <a id="src-qafisheh1977"></a>Qafisheh, Hamdi A. (1977). *A Short Reference Grammar of Gulf Arabic*. University of Arizona Press.
+8. <a id="src-gulf_arabic_wiki"></a>Wikipedia contributors (2026). *Gulf Arabic*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Gulf_Arabic)
+9. <a id="src-mater_lectionis_wiki"></a>Wikipedia contributors (2026). *Mater lectionis*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/wiki/Mater_lectionis)
+10. <a id="src-khalifa2016"></a>Khalifa, S., Habash, N., Abdulrahim, D. & Hassan, S. (2016). *A Large Scale Corpus of Gulf Arabic*. Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC 2016), Portorož, Slovenia. Cited: §3, §4 Orthography Guidelines, Table 3. [arxiv.org](https://arxiv.org/abs/1609.02960)
+11. <a id="src-unicode_arabic_chart"></a>The Unicode Consortium (2025). *The Unicode Standard, code chart: Arabic (Range 0600-06FF)*. Unicode, Inc. [unicode.org](https://www.unicode.org/charts/PDF/U0600.pdf)
+12. <a id="src-qafisheh1970"></a>Qafisheh, Hamdi A. (1970). *Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic*. University of Arizona Environmental Research Laboratory, Tucson (ERIC ED 070 357). Cited: 7.
+13. <a id="src-feghali2008"></a>Feghali, Habaka J. (2008). *Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman. Grammar, Dialogues, and Lexicon*. Dunwoody Press. Cited: 64-65.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -81,9 +82,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3782 | yes |
-| `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0650 | no |
-| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0538 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `afb` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 614 | 0.3764 | yes |
+| `arabic_tts` | `afb` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0638 | no |
+| `gold20_arabic` ([TigreGotico/arabic-dialects-gold20](https://huggingface.co/datasets/TigreGotico/arabic-dialects-gold20)) | `afb` | silver | llm-corrected | CC BY 4.0 | 20 | 0.0527 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -133,7 +134,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨إْ⟩ | [ʔ] |  |
 | ⟨ئ⟩ | [ʔ] |  |
 | ⟨ا⟩ | [ʔ] [aː] | default [aː] [ʔ] · word initial [i] [a] |
-| ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [il] [al] |
+| ⟨ال⟩ | [al] [a] | default [al] [a] · word initial [al] [il] |
 | ⟨التت⟩ | [att] |  |
 | ⟨الثث⟩ | [aθθ] [att] |  |
 | ⟨الدد⟩ | [add] |  |
@@ -371,8 +372,11 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ْو⟩ | [w] |  |
 | ⟨ْي⟩ | [j] |  |
 | ⟨ٰ⟩ | [aː] |  |
-| ⟨ٱ⟩ | ∅ |  |
+| ⟨ٱ⟩ | ∅ | default ∅ |
 | ⟨ٱل⟩ | [al] |  |
+| ⟨ٱَ⟩ | [a] | default [a] |
+| ⟨ٱُ⟩ | [u] | default [u] |
+| ⟨ٱِ⟩ | [i] | default [i] |
 | ⟨ٲ⟩ | [ʔa] |  |
 | ⟨پ⟩ | [p] |  |
 | ⟨چ⟩ | [tʃ] |  |
@@ -385,20 +389,23 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the antepenult by default. Stress is sensitive to syllable weight.
 
-Whole-word exceptions (1): ⟨سَاكِن⟩ [saːkin].
+Whole-word exceptions (2): ⟨اللي⟩ [illi], ⟨سَاكِن⟩ [saːkin].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 47 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 53 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `AR_GLIDE_YA_BEFORE_VOWEL` | /iː/ → [ij], before a vowel, spelled ⟨ِي⟩, with more context in the spec | ⟨أَتْشِيُوت⟩ [ʔatʃijuːt] | - |
 | `AR_GLIDE_WAW_BEFORE_VOWEL` | /uː/ → [uw], before a vowel, spelled ⟨ُو⟩, with more context in the spec | ⟨أَحُوَل⟩ [ʔaħuwal] | - |
-| `AR_SUN_ARTICLE` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
-| `AR_SUN_ARTICLE_EMPHATIC` | /il/ → [i], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_GLIDE_YA_BEFORE_ITS_VOWEL` | /iː/ → [ij], before [aː] | ⟨قِياس⟩ [qijaːs] | - |
+| `AR_GLIDE_YA_BEFORE_ALIF_TANWIN` | /iː/ → [ij], before ⟨اً⟩ | ⟨ثَانِياً⟩ [θaːnijan] | - |
+| `AR_GLIDE_YA_BEFORE_ARTICLE_KEY` | /iː/ → [ij], spelled ⟨ِي⟩, before ⟨ال⟩ ⟨الء⟩ ⟨الآ⟩ ⟨الأ⟩ ⟨الؤ⟩ ⟨الإ⟩ ⟨الئ⟩ ⟨التت⟩ and 107 more | - | - |
+| `AR_SUN_ARTICLE` | /al/ → [a], word-initially, spelled ⟨ال⟩, before ⟨ت⟩ ⟨ث⟩ ⟨د⟩ ⟨ذ⟩ ⟨ر⟩ ⟨ز⟩ ⟨س⟩ ⟨ش⟩ and 1 more, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
+| `AR_SUN_ARTICLE_EMPHATIC` | /al/ → [ɑ], word-initially, spelled ⟨ال⟩, before ⟨ص⟩ ⟨ض⟩ ⟨ط⟩ ⟨ظ⟩, with more context in the spec | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 | `AR_SUN_GEMINATE_TA` | insert [t] after /t/, spelled ⟨ت⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_THA` | insert [θ] after /θ/, spelled ⟨ث⟩, after ⟨ال⟩, with more context in the spec | - | - |
 | `AR_SUN_GEMINATE_DAL` | insert [d] after /d/, spelled ⟨د⟩, after ⟨ال⟩, with more context in the spec | - | - |
@@ -431,8 +438,9 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 | `AR_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_EMPH_BACK_AL_AFTER` | /al/ → [ɑl], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_GLIDE_YA_BEFORE_GEMINATE` | /iː/ → [ij], before [iː] | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
-| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː] | ⟨ends⟩ [ijj] | Ryding 2005 |
+| `AR_GLIDE_YA_GEMINATE_COPY` | /iː/ → [j], after [iː], spelled ⟨ي⟩ | ⟨مِصْرِيّ⟩ [misˤrijj] | Ryding 2005 |
 | `AR_GLIDE_YA_CONSONANTAL` | /iː/ → [ij], before [j] [ja] [ji] [ju] [jaː] [jiː] [juː] | ⟨ـِيّ⟩ [-ijj] | Watson 2002, Ryding 2005 |
+| `AR_GLIDE_YA_BEFORE_VOWELLED_YA` | /iː/ → [ij], before ⟨ِي⟩ | - | - |
 | `AR_LONG_I_AFTER_VOWELLED_GLIDE` | /j/ → [ː], after [ji] [wi], spelled ⟨ي⟩ | ⟨طَوِيل⟩ [tˤawiːl] | - |
 | `AR_LONG_U_AFTER_VOWELLED_GLIDE` | /w/ → [ː], after [ju] [wu], spelled ⟨و⟩ | ⟨دَاوُود⟩ [daːwuːd] | - |
 | `AR_GLIDE_WAW_CONSONANTAL` | /uː/ → [uw], before [w] [wa] [wi] [wu] [waː] [wiː] [wuː] | ⟨أُبُوَّة⟩ [ʔubuwwa] | - |
@@ -440,15 +448,17 @@ The spec applies 47 allophone rules after the letters are read. The change colum
 | `AR_PEN_EMPH_BACK_A_BEFORE` | /a/ → [ɑ], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_AFTER` | /aː/ → [ɑː], after [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
 | `AR_PEN_EMPH_BACK_AA_BEFORE` | /aː/ → [ɑː], before [tˤ] [dˤ] [sˤ] [ðˤ] [zˤ] | - | Watson 2002, Gairdner 1925, Abdel-Massih, Abdel-Malek and Badawi 1979 |
+| `GULF_K_STOP_BEFORE_GLIDE` | /k/ → [k], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [kija] | [Alrashed 2025](#src-alrashed2025) |
 | `GULF_K_AFFRICATION` | /k/ → [tʃ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Mustafawi 2006, Ingham 1994 |
+| `GULF_G_STOP_BEFORE_GLIDE` | /ɡ/ → [ɡ], before ⟨ِي⟩, with more context in the spec | ⟨كِيا⟩ [ɡija] | [Alrashed 2025](#src-alrashed2025) |
 | `GULF_G_AFFRICATION` | /ɡ/ → [dʒ], before [i] [iː] | - | [Alshammari 2026](#src-alshammari2026), Matar 1969 |
 
-The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 2 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
 | `AR_HAMZAT_WASL_ARTICLE` | `[aiueoɑæə]ː?$` | `^[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])` | right ∅ | - | Ryding 2005 |
-| `AR_GULF_WASL_IL_ARTICLE` | `[aiueoɑæə]ː?$` | `^i(?=l)` | right ∅ | - | [Qafisheh 1970](#src-qafisheh1970) |
+| `AR_GULF_ARTICLE_I_AFTER_CONSONANT` | `[^aiueoɑæəɪʊɛɔɐː]$` | `^([ˈˌ]?)[aɑ](?=[^aeiouɑɐæɪʊəɛɔː])`, spelled `^ال(?![لً-ْٰ]+ه[ً-ْٰ]*(?:م[ً-ْ]*)?$)` | right [i] | - | [Qafisheh 1970](#src-qafisheh1970), [Feghali 2008](#src-feghali2008) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

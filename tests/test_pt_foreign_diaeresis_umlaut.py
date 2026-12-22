@@ -25,7 +25,7 @@ CASES = [
     ("pt-PT", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-PT", "Noël", "nuˈeɫ", 2),
     ("pt-PT", "Saül", "sɐˈuɫ", 2),
-    ("pt-PT", "Raphaël", "ʁɐpɐˈeɫ", 3),
+    ("pt-PT", "Raphaël", "ʁɐfɐˈeɫ", 3),
     ("pt-PT", "Moïse", "muˈizɨ", 3),
     # Infopédia: mülleriano "muləˈrjɐnu" (PT_PRETONIC_I_GLIDE).
     ("pt-PT", "mülleriano", "mulɨˈɾjɐnu", 4),

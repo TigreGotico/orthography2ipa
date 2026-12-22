@@ -83,6 +83,28 @@
   "graphemes_base": "ar",
   "allophones_base": "arb",
   "positional_graphemes_base": "ar",
+  "positional_graphemes": {
+    "ٱ": {
+      "default": [
+        ""
+      ]
+    },
+    "ٱِ": {
+      "default": [
+        "i"
+      ]
+    },
+    "ٱُ": {
+      "default": [
+        "u"
+      ]
+    },
+    "ٱَ": {
+      "default": [
+        "a"
+      ]
+    }
+  },
   "graphemes": {
     "ث": [
       "t",

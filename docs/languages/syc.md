@@ -22,7 +22,7 @@ Classical Syriac is a Central Semitic language, written in the Syriac script. Gl
 | Region | [Africa](by-region.md#several-macroareas), [Eurasia](by-region.md#several-macroareas) |
 | Script | [Syriac](by-script.md#syriac) (abjad) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Central Semitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cent2236) `x-clade-cent2236` |
+| Ancestor | [Proto-Central-Semitic](https://tigregotico.github.io/orthography2ipa/#sem-x-central) `sem-x-central` |
 | Explorer | [`syc` in the data explorer](https://tigregotico.github.io/orthography2ipa/#syc) |
 | Spec file | [`syc.json`](../../orthography2ipa/data/syc.json) |
 <!-- atlas:header end -->

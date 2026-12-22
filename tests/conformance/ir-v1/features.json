@@ -261,7 +261,7 @@
  ],
  "node.word_has": [
   "pt-BR-x-pr.jsonl",
-  7
+  1
  ],
  "node.word_in": [
   "da.jsonl",
@@ -326,6 +326,10 @@
  "sandhi_spelling": [
   "ar+arbtok.jsonl",
   6
+ ],
+ "sandhi_word": [
+  "pt-PT-sandhi-word.jsonl",
+  16
  ],
  "seam_closed_next": [
   "pt-PT.jsonl",
@@ -429,7 +433,7 @@
  ],
  "word_has": [
   "pt-BR-x-pr.jsonl",
-  7
+  1
  ],
  "words": [
   "pt-PT+words.jsonl",

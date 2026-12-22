@@ -3,7 +3,7 @@
   "name": "Proto-Germanic (reconstructed)",
   "script": "IPA-reconstruction",
   "script_type": "reconstruction",
-  "inherits": "x-clade-germ1287",
+  "inherits": "ine",
   "graphemes": {
     "p": [
       "p"

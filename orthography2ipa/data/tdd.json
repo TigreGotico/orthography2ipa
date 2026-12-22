@@ -20,7 +20,7 @@
       "notes": "Language identity, script and code cross-references."
     }
   ],
-  "inherits": "x-clade-taik1256",
+  "inherits": "tai",
   "ancestors": [
     {
       "code": "x-clade-taik1256",

@@ -24,7 +24,7 @@ Shona is a Bantu language, written in the Latin script. Glottolog places it in B
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1931, living |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`sn` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sn) |
 | Spec file | [`sn.json`](../../orthography2ipa/data/sn.json) |
 <!-- atlas:header end -->

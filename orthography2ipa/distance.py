@@ -16,7 +16,7 @@ import linguatag
 from dataclasses import dataclass
 from typing import Dict, List, Set, Tuple
 
-from orthography2ipa.feats import NUM_FEATURES, phonetic_distance, vectorize_phones
+from orthography2ipa.feats import NUM_FEATURES, _profile, phonetic_distance, vectorize_phones
 from orthography2ipa.types import LanguageSpec, WeightedDistance
 
 __all__ = [
@@ -236,11 +236,22 @@ def inventory_distance(spec_a: LanguageSpec, spec_b: LanguageSpec) -> InventoryD
     def _mean_min_dist(src: Set[str], tgt: Set[str]) -> float:
         if not src or not tgt:
             return 1.0
+        # A vowel against a consonant is 1.0, so only the segments of the
+        # class of ``s`` need a call.
+        by_class = {True: [], False: []}
+        for t in tgt:
+            by_class[bool(_profile(t)[0])].append(t)
         total = 0.0
         for s in src:
             if s in tgt:
                 continue  # segment_distance(s, s) is 0.0
-            total += min(segment_distance(s, t) for t in tgt)
+            vowel = bool(_profile(s)[0])
+            best = 1.0 if by_class[not vowel] else None
+            for t in by_class[vowel]:
+                d = segment_distance(s, t)
+                if best is None or d < best:
+                    best = d
+            total += best
         return total / len(src)
 
     fwd = _mean_min_dist(set_a, set_b)

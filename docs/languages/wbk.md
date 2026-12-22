@@ -22,7 +22,7 @@ Waigali is an Indo-Iranian language, written in the Latin script. Glottolog plac
 | Region | [Eurasia](by-region.md#several-macroareas), [Papunesia](by-region.md#several-macroareas), [South America](by-region.md#several-macroareas) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Indo-Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-indo1320) `x-clade-indo1320` |
+| Ancestor | [Proto-Indo-Iranian](https://tigregotico.github.io/orthography2ipa/#iir) `iir` |
 | Explorer | [`wbk` in the data explorer](https://tigregotico.github.io/orthography2ipa/#wbk) |
 | Spec file | [`wbk.json`](../../orthography2ipa/data/wbk.json) |
 <!-- atlas:header end -->

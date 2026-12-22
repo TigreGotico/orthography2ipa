@@ -742,6 +742,174 @@
       "phonemes": [],
       "surface": "ʁ",
       "notes": "DISABLED for Mozambican Portuguese. PT_STRONG_R_AFTER_CODA gives an ⟨r⟩ after a coda consonant or a nasal vowel the pt-PT strong rhotic [ʁ]. This spec writes its strong rhotic as [r] (carro [ˈkaru]), not [ʁ]. No source for this context in this language was read, so its output stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_INITIAL_E_BEFORE_X_VOICED_EXO",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_PREFIX_E_BEFORE_X_VOICED",
+      "phonemes": [],
+      "surface": "i",
+      "notes": "DISABLED for Mozambican Portuguese. The rule gives [i] to the ⟨e⟩ of ⟨ex⟩ before a vowel, as Lisbon has. The Portal da Língua Portuguesa readings for this variety do not have [i] there (exame, existir), so the vowel stays what it was."
+    },
+    {
+      "id": "PT_STRONG_STEM_ER_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRONG_PRETERITE_EMOS_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_IONAR_OPEN",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_VERB_OPEN_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_E_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_BEFORE_NASAL_CLOSE_PLURAL",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_NOME",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_STRESSED_O_HIATUS_CLOSE_ENDING",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_ORES",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ORES_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_SIBILANT_PLURAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZES_ESES_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_EZAS_ESAS_CLOSE",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_SUFFIX_ONHOS_CLOSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_NOUN_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_CLOSE_O_FOSSE",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_ERAM",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_LEX_OPEN_E_PREPALATAL",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Mozambican Portuguese. The rule sets the height of a stressed vowel in European Portuguese. No source for this context in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
     }
   ],
   "location": {

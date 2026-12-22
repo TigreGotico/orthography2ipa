@@ -24,7 +24,7 @@ Limburgish is a Germanic language, written in the Latin script. Glottolog places
 | Region | [Eurasia](by-region.md#eurasia) > [Belgium](by-region.md#belgium), [Germany](by-region.md#germany), [Netherlands](by-region.md#netherlands) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Germanic](https://tigregotico.github.io/orthography2ipa/#x-clade-germ1287) `x-clade-germ1287` |
+| Ancestor | [Proto-Germanic (reconstructed)](https://tigregotico.github.io/orthography2ipa/#gem) `gem` |
 | Child lects | 1, see [Related lects](#related-lects) |
 | Explorer | [`li` in the data explorer](https://tigregotico.github.io/orthography2ipa/#li) |
 | Spec file | [`li.json`](../../orthography2ipa/data/li.json) |

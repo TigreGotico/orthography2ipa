@@ -41,7 +41,7 @@ def test_include_stubs_adds_every_stub_and_no_clade():
     assert len(codes) == 7405
     assert "aao" in codes
     assert "pt-PT" in codes
-    assert len(available_codes(include_clades=True, include_stubs=True)) == 7680
+    assert len(available_codes(include_clades=True, include_stubs=True)) == 7672
 
 
 def test_listing_the_codes_opens_no_spec(monkeypatch):
@@ -55,7 +55,7 @@ def test_listing_the_codes_opens_no_spec(monkeypatch):
 
     monkeypatch.setattr(Path, "open", counting_open)
     monkeypatch.setattr(registry, "get", lambda *a, **k: pytest.fail("loaded a spec"))
-    assert len(available_codes(include_clades=True, include_stubs=True)) == 7680
+    assert len(available_codes(include_clades=True, include_stubs=True)) == 7672
     assert opened == []
 
 

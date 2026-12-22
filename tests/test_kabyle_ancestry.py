@@ -71,11 +71,10 @@ class TestKabAncestry:
 
     def test_intermediate_links_up(self):
         assert orthography2ipa.get("ber-x-kabyle-atlas").parent == "ber"
-        # Proto-Berber hangs under the Berber clade node, which hangs under the
-        # `afa` node: the chain is unchanged, the classification step explicit.
-        assert ancestry_chain("ber-x-kabyle-atlas")[:4] == [
-            "ber", "x-clade-berb1260", "afa", "x-clade-afro1255"]
-        assert orthography2ipa.get("x-clade-afro1255").parent is None
+        # Berber hangs under Afro-Asiatic, a top-level family with no parent.
+        assert ancestry_chain("ber-x-kabyle-atlas") == ["ber", "afa"]
+        assert orthography2ipa.get("afa").parent is None
+        assert orthography2ipa.get("ber-x-kabyle-atlas").family_path[:2] == ("Afro-Asiatic", "Berber")
 
 
 # ---------------------------------------------------------------------------

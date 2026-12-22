@@ -106,6 +106,9 @@ FRAGMENT_VECTORS = {
         "model", "Model", "computer", "jazz", "bank", "thinking", "the", "كتاب", "كتاب model", "Bank كبير")),
     "pt-PT-respell": ("pt-PT", DATA / "ir_fragment_respell.json", (
         "acção", "Acção", "phylo", "Phylo", "phyton", "casa", "phylo acção casa")),
+    "pt-PT-sandhi-word": ("pt-PT", DATA / "ir_fragment_sandhi_word.json", (
+        "ana", "ema", "ovo", "uva", "ana ana", "ema ema", "ema, ema", "ovo ovo", "ovo, ovo", "uva uva",
+        "casa ana", "casa, ana", "casa ema", "casa, ema", "casa, ovo, ana ovo", "casa, uva")),
     "pt-PT-stress": ("pt-PT", DATA / "ir_fragment_stress.json", (
         "rapidamente", "feliz", "falar", "casa", "rapidamente feliz")),
     "pt-PT-stress-words": ("pt-PT", DATA / "ir_fragment_stress_words.json", (

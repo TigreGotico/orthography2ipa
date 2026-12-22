@@ -1,4 +1,4 @@
-"""Citation status of every rule of every non-stub spec.
+"""Citation status of every rule of every spec, stubs included.
 
 A rule is an entry of ``allophone_rules`` or ``sandhi_rules``. An
 allophone rule with an inherited id and no ``phonemes`` only switches the
@@ -111,8 +111,6 @@ def compute() -> Dict[str, object]:
     specs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(DATA_DIR.glob("*.json"))}
     per_spec: Dict[str, Dict[str, int]] = {}
     for code, spec in specs.items():
-        if spec.get("quality", "research") == "stub":
-            continue
         names = source_names(spec)
         inherited = inherited_rule_ids(code, specs)
         counts = dict.fromkeys(STATES, 0)

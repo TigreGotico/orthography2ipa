@@ -22,7 +22,7 @@ Khalaj is a Turkic language, written in the Latin script. Glottolog places it in
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`klj` in the data explorer](https://tigregotico.github.io/orthography2ipa/#klj) |
 | Spec file | [`klj.json`](../../orthography2ipa/data/klj.json) |
 <!-- atlas:header end -->

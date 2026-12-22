@@ -860,6 +860,11 @@ class AllophoneRule:
     overlay, and an empty ``phonemes`` disables an inherited rule. A bare string
     for ``phonemes`` becomes a 1-tuple. ``append`` and ``surface`` exclude each
     other. ``mutates_neighbor`` needs ``mutates_neighbor_side``.
+
+    ``followed_by_grapheme_2`` lists the source graphemes that may stand two
+    slots ahead. It is the twin of ``followed_by_grapheme`` one slot further,
+    for a trigger that ``followed_by_phoneme_2`` cannot name because the first
+    reading of the letter is shared with another letter (Arabic alif and hamza).
     """
     id: str
     phonemes: Tuple[str, ...]
@@ -896,6 +901,7 @@ class AllophoneRule:
     followed_by_phoneme_3: Tuple[str, ...] = ()
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
+    followed_by_grapheme_2: Tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -921,6 +927,9 @@ class AllophoneRule:
         object.__setattr__(
             self, "followed_by_grapheme",
             tuple(g.lower() for g in self.followed_by_grapheme))
+        object.__setattr__(
+            self, "followed_by_grapheme_2",
+            tuple(g.lower() for g in self.followed_by_grapheme_2))
         object.__setattr__(
             self, "followed_by_grapheme_not",
             tuple(g.lower() for g in self.followed_by_grapheme_not))
@@ -1862,7 +1871,7 @@ class LanguageSpec:
     as steps in the ancestry chain, which is where :attr:`family_path` (and
     therefore :attr:`family`) is read from.
 
-    A reconstructed PROTO-LANGUAGE (Proto-Bantu, Hispanic Vulgar Latin) is
+    A reconstructed PROTO-LANGUAGE (Proto-Indo-European, Hispanic Vulgar Latin) is
     *not* a clade: it is a language, it carries graphemes, and it legitimately
     acts as a data ancestor."""
 

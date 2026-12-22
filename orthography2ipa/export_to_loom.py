@@ -47,6 +47,8 @@ class HostHooksError(ValueError):
 def host_hooks(engine: G2P) -> List[str]:
     """The non-empty host hooks of *engine* as ``"H5 rescore: name"`` strings, in stage order.
 
+    The lexicon (H4) is not a hook: the export writes it as a ``words`` table
+    (:func:`lexicon_fragments`).
     The ``syllables`` hook has no H-number (docs/ir/o2i-ir-v1.md, 3.7.5) and
     reads ``"S5 syllables: name"``. H0 is the markup of the input, which an
     engine does not hold.
@@ -59,14 +61,30 @@ def host_hooks(engine: G2P) -> List[str]:
         found.append(("H2", "mark", _label(pipeline.mark)))
     normalizers = ([engine.normalizer] if engine.normalizer is not None else []) + stages.get("normalize")
     found += [("H3", "normalize", _label(n)) for n in normalizers]
-    if pipeline.lexicon:
-        found.append(("H4", "lexicon", f"{len(pipeline.lexicon)} entries"))
     if pipeline.syllabifier is not None:
         found.append(("S5", "syllables", _label(pipeline.syllabifier)))
     found += [("H5", "rescore", _label(r)) for r in engine._host_rescorers]
     sandhi = [pipeline.sandhi] if pipeline.sandhi is not None else stages.get("sandhi")
     found += [("H7", "sandhi", _label(p)) for p in sandhi]
     return [f"{h} {stage}: {name}" for h, stage, name in found]
+
+
+def lexicon_fragments(engines: Sequence[G2P]) -> List[dict]:
+    """The ``words`` fragment of each engine with a pipeline lexicon, scoped to its language.
+
+    A fragment ranks after the spec exceptions and before the rules, as the lexicon does. Two
+    engines of one language need the same lexicon.
+
+    Raises:
+        ValueError: two engines of one language have different lexicons, or a key of a
+            lexicon is not lowercase NFC.
+    """
+    tables: Dict[str, dict] = {}
+    for engine in engines:
+        table = dict(engine.pipeline.lexicon or {})
+        if table and tables.setdefault(engine.lang, table) != table:
+            raise ValueError(f"export_to_loom: two engines of {engine.lang} have different lexicons")
+    return [{"ir_version": 1, "langs": [lang], "words": table} for lang, table in tables.items()]
 
 
 def _label(hook) -> str:
@@ -204,8 +222,8 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     the value of the ruleset), not to ``orthography2ipa.spec_revision``. A differing revision
     stops the export before any file is written. *fragments* are plugin fragments merged into
     each language in their scope, and the metadata lists their sha256 digests and the rules
-    they name as unsupported. *engines* are the engines that the bundle stands for. An engine
-    with a host hook stops the export unless *allow_host_hooks* is true, and the file then
+    they name as unsupported. *engines* are the engines that the bundle stands for; the lexicon of
+    an engine goes in as a ``words`` table. An engine with a host hook stops the export unless *allow_host_hooks* is true, and the file then
     lists each dropped hook in ``dropped_host_hooks``.
 
     Raises ``HostHooksError`` for such an engine, ``RuntimeError`` when *data_ref* is set and
@@ -232,6 +250,7 @@ def export_to_loom(langs: List[str], out_path: Path, *, data_ref: Optional[str] 
     unknown = sorted(set(expect_revisions) - set(langs))
     if unknown:
         raise ValueError(f"expect_revisions names languages that are not exported: {', '.join(unknown)}")
+    fragments = [*fragments, *lexicon_fragments(engines)]
     irs = compile_irs(langs, data_ref, fragments)
     donors = compile_donors(irs, data_ref, fragments)
     check_donors(langs, list(donors))

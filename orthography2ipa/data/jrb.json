@@ -8,6 +8,28 @@
  "clade": false,
  "graphemes": {},
  "allophones": {},
+ "positional_graphemes": {
+  "ٱ": {
+   "default": [
+    ""
+   ]
+  },
+  "ٱِ": {
+   "default": [
+    "i"
+   ]
+  },
+  "ٱُ": {
+   "default": [
+    "u"
+   ]
+  },
+  "ٱَ": {
+   "default": [
+    "a"
+   ]
+  }
+ },
  "inherits": "arb",
  "ancestors": [
   {

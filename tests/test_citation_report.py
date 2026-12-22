@@ -116,8 +116,11 @@ def test_arabic_worked_example_has_explicit_fields():
     for rid in ("AR_LONG_I_AFTER_VOWELLED_GLIDE", "AR_LONG_U_AFTER_VOWELLED_GLIDE"):
         rule = rules[rid]
         assert (rule["source_id"], rule["locator"], rule["citation_status"]) == (
-            "wright1896_hamza", "vol. I, §6, p. 9", "cited")
+            "wright1896_glides", "vol. I, §6, p. 9", "cited")
     assert "Wright, A Grammar of the Arabic Language, 3rd ed., vol. I, §6, p. 9" in rules[rid]["notes"]
+    # the locator is a page of the source record that the rule names
+    record = {s["id"]: s for s in ar["sources"]}["wright1896_glides"]
+    assert "9" in record["pages"].replace(" ", "").split(",")
 
 
 def _spec(**rule):
@@ -245,3 +248,12 @@ def test_a_sandhi_override_is_counted():
 def test_totals_are_computed_from_the_rows_and_not_stored():
     assert "totals" not in COMMITTED
     assert report.totals(_SYNTHETIC) == {"cited": 4, "inferred": 2, "partial": 4, "unsourced": 1001}
+
+
+def test_every_rule_of_every_spec_gets_a_status():
+    specs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(report.DATA_DIR.glob("*.json"))}
+    rules = sum(len(_count(specs, code)) for code in specs)
+    statused = sum(sum(c.values()) for c in FRESH["specs"].values())
+    assert rules == statused
+    stubs = [c for c, s in specs.items() if s.get("quality") == "stub" and _count(specs, c)]
+    assert stubs and set(stubs) <= set(FRESH["specs"])

@@ -1320,10 +1320,9 @@ class TestMiraneseIfanes:
         request.cls.spec = _load(self.LANGUAGE_CODE)
 
     def test_ie_tilde_tracks_central(self):
-        """iê keeps the Central diphthong [jɪ] (Raiano does not monophthongise,
-        unlike Sendinese which reduces it to [i]). The nucleus is Leite de
-        Vasconcellos's ẹ̌ (v1 §2, p. 173)."""
-        _assert_first(_grapheme(self.spec, "iê"), "jɪ", label="iê")
+        """iê is [e] in Ifanes (Convenção 1999, footnote 13: "Numas localidades,
+        como Ifanes, verifica-se a redução de [je] para [e]"); Sendinese has [i]."""
+        _assert_first(_grapheme(self.spec, "iê"), "e", label="iê")
 
     def test_parent_is_mwl(self):
         assert self.spec.inherits == "mwl"

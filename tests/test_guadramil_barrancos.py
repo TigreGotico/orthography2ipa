@@ -4,7 +4,7 @@
 
 Guadramilese is phonologically identical to Rionorese (inherits all rules via
 graphemes_base). Tests verify registry loading and that Rionorese phonological
-rules are correctly inherited, then check documented isoglosses from Paper III.
+rules are correctly inherited, then check the citations of the lect notes.
 
 Barranquenho is Portuguese-based with Spanish adstrate influence. Tests verify
 key overrides: betacism (v→b), aspirated h, alveolar rhotics, tch trigraph.
@@ -15,6 +15,7 @@ import orthography2ipa
 from orthography2ipa.types import AncestorRole
 from orthography2ipa.types import GraphemePosition
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -119,6 +120,37 @@ class TestGuadramilInheritsRionorese:
     def test_v_phoneme_absent(self, guadramil):
         """/v/ is not a phoneme in Guadramilese (inherited betacism)."""
         assert guadramil.allophones.get("v") is None
+
+
+class TestGuadramilCitations:
+    """The notes cite primary sources only. Vasconcellos (1901, p. 200) gives
+    the masculine article as öu; the spec has no article rule and writes o."""
+
+    def test_notes_cite_no_synthetic_source(self, guadramil):
+        for banned in ("Paper III", "Miro (2026)", "Miro 2026", "One Recording", "audio-confirmed"):
+            assert banned not in guadramil.notes
+
+    def test_notes_record_vasconcellos_article(self, guadramil):
+        assert "masculine article öu" in guadramil.notes
+        assert "p. 200" in guadramil.notes
+        assert "ALEPG_Guadramil_5" in guadramil.notes
+
+    def test_source_ids(self, guadramil):
+        pages = {s.id: s.pages for s in guadramil.sources}
+        assert pages["vasconcellos1901_esquisse"] == "199-201"
+        assert "alepg_guadramil_5" in pages
+
+    def test_article_has_no_rule_and_writes_o(self, guadramil):
+        assert guadramil.graphemes.get("o") == ["o"]
+        assert guadramil.graphemes.get("öu") is None
+
+    def test_convention_sheet_has_no_synthetic_citation(self):
+        from pathlib import Path
+        sheet = Path(orthography2ipa.__file__).parent / "data/gold/conventions/ast-PT-x-guadrami.md"
+        text = sheet.read_text(encoding="utf-8")
+        for banned in ("Paper III", "Miro 2026", "Miro (2026)"):
+            assert banned not in text
+        assert "öu" in text
 
 
 class TestGuadramilDistance:
@@ -289,7 +321,7 @@ class TestBarrancosTokenizer:
 
     def test_rr_produces_trill(self, barrancos_tok):
         """rr → r (not ʁ as in standard pt-PT)."""
-        result = barrancos_tok.ipa_best("rra")
+        result = best_ipa(barrancos_tok, "rra")
         assert "r" in result
         assert "ʁ" not in result
 

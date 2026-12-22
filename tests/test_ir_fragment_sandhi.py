@@ -109,12 +109,61 @@ def test_a_word_inside_a_sentence_keeps_its_ending_until_a_pause():
     assert engine.transcribe("قَلَمٌ، كِتَابٌ.") == "ˈqalam kiˈtaːb"
 
 
+WORD = {"scope": "word", **FINAL}
+
+
+@pytest.mark.parametrize("rule, text, expected", [
+    ({**WORD, "at": "start"}, "casa mesa", "ˈkazA ˈmezɐ"),
+    ({**WORD, "at": "start"}, "casa", "ˈkazA"),
+    ({**WORD, "at": "start"}, "casa mesa, casa", "ˈkazA ˈmezɐ ˈkazɐ"),
+    ({**WORD, "at": "after_pause"}, "casa mesa, casa", "ˈkazɐ ˈmezɐ ˈkazA"),
+    ({**WORD, "at": "after_pause"}, "casa mesa", "ˈkazɐ ˈmezɐ"),
+    ({**WORD, "at": "start_or_after_pause"}, "casa mesa, casa", "ˈkazA ˈmezɐ ˈkazA"),
+    ({**WORD, "at": "any"}, "casa mesa, casa", "ˈkazA ˈmezA ˈkazA"),
+    ({**WORD}, "casa mesa", "ˈkazA ˈmezA"),
+    ({**WORD, "at": "start", "left_spelling": "^m"}, "casa mesa", "ˈkazɐ ˈmezɐ"),
+    ({**WORD, "at": "start", "left_spelling": "^m"}, "mesa casa", "ˈmezA ˈkazɐ"),
+])
+def test_a_word_rule_applies_where_its_position_holds(rule, text, expected, tmp_path):
+    assert both(fragment(rule), text, tmp_path) == expected
+
+
+def test_the_first_matching_word_rule_of_a_word_wins(tmp_path):
+    first = {**WORD, "at": "start"}
+    second = {"scope": "word", "left": "ɐ$", "left_out": "B"}
+    assert both(fragment(first, second), "casa mesa", tmp_path) == "ˈkazA ˈmezB"
+    assert both(fragment(second, first), "casa mesa", tmp_path) == "ˈkazB ˈmezB"
+
+
+def test_a_word_rule_applies_before_the_pair_rules(tmp_path):
+    pair = {"left": "A$", "right": "^(ˈ?)m", "right_out": "\\1Q"}
+    assert both(fragment(pair), "casa mesa", tmp_path) == "ˈkazɐ ˈmezɐ"
+    assert both(fragment(WORD, pair), "casa mesa", tmp_path) == "ˈkazA ˈQezA"
+    assert both(fragment(pair, WORD), "casa mesa", tmp_path) == "ˈkazA ˈQezA"
+
+
+def test_a_pause_rule_reads_the_output_of_a_word_rule(tmp_path):
+    pause = {"pause": True, "left": "A$", "left_out": "B"}
+    assert both(fragment(WORD, pause), "casa mesa", tmp_path) == "ˈkazA ˈmezB"
+
+
+def test_a_word_rule_is_a_marked_ir_rule():
+    ir = lambda *rules: build_ir("kab", fragments=(fragment(*rules),))
+    assert ir({**WORD, "at": "start"})["sandhi"][0] == {
+        "left": ir(FINAL)["sandhi"][0]["left"], "left_out": ir(FINAL)["sandhi"][0]["left_out"],
+        "obligatory": 1, "word": 1, "at": "start"}
+    assert "at" not in ir({**WORD, "at": "any"})["sandhi"][0]
+    assert "at" not in ir(WORD)["sandhi"][0]
+    assert "sandhi_word=1" in layout.manifest(ir(WORD))
+    assert "sandhi_word" not in layout.manifest(ir(FINAL)) and "sandhi_word" not in layout.manifest(ir({"pause": True, **FINAL}))
+
+
 @pytest.mark.parametrize("code", ["pt-PT", "en-GB", "fa", "ko"])
 def test_no_fragment_leaves_the_ir_byte_identical(code):
     plain = layout.encode(build_ir(code))
     empty = layout.encode(build_ir(code, fragments=({"ir_version": 1},)))
     assert layout.canonical_bytes(empty) == layout.canonical_bytes(plain)
-    assert not {"sandhi_spelling", "sandhi_joined", "sandhi_pause"} & set(plain["primitives"])
+    assert not {"sandhi_spelling", "sandhi_joined", "sandhi_pause", "sandhi_word"} & set(plain["primitives"])
 
 
 def test_the_new_fields_have_their_own_semantics_versions():
@@ -134,10 +183,11 @@ def test_the_revision_covers_the_rules():
     assert len({plain, one, other}) == 3
 
 
-@pytest.mark.parametrize("field, version", [("sandhi_pause", 2), ("sandhi_spelling", 2), ("sandhi_joined", 2)])
+@pytest.mark.parametrize("field, version", [("sandhi_pause", 2), ("sandhi_spelling", 2), ("sandhi_joined", 2),
+                                           ("sandhi_word", 2)])
 def test_both_interpreters_refuse_a_newer_condition(field, version, tmp_path):
     doc = layout.encode(build_ir("pt-PT", fragments=(fragment(
-        {"pause": True, **FINAL, "left_spelling": "^m", "left_joined_spelling": "^m"}),)))
+        {"pause": True, **FINAL, "left_spelling": "^m", "left_joined_spelling": "^m"}, WORD),)))
     assert field in doc["primitives"]
     doc["primitives"][field] = version
     with pytest.raises(IRVersionError, match=field):
@@ -148,10 +198,10 @@ def test_both_interpreters_refuse_a_newer_condition(field, version, tmp_path):
     assert lua.stdout.startswith("E ") and f"unsupported primitive version: {field}" in lua.stdout
 
 
-@pytest.mark.parametrize("field", ["sandhi_pause", "sandhi_spelling", "sandhi_joined"])
+@pytest.mark.parametrize("field", ["sandhi_pause", "sandhi_spelling", "sandhi_joined", "sandhi_word"])
 def test_an_interpreter_without_the_condition_refuses_the_ir(field, monkeypatch):
     doc = layout.encode(build_ir("pt-PT", fragments=(fragment(
-        {"pause": True, **FINAL, "left_spelling": "^m", "left_joined_spelling": "^m"}),)))
+        {"pause": True, **FINAL, "left_spelling": "^m", "left_joined_spelling": "^m"}, WORD),)))
     monkeypatch.delitem(layout.SEMANTICS, field)
     with pytest.raises(IRVersionError, match=field):
         Interpreter(doc)
@@ -171,6 +221,15 @@ def test_an_interpreter_without_the_condition_refuses_the_ir(field, monkeypatch)
     ({"ir_version": 1, "sandhi": [{"left": "a(?=b)*", "left_out": ""}]}, "a\\(\\?=b\\)\\*"),
     ({"ir_version": 1, "sandhi": [{"left": "a", "left_out": "\\q"}]}, "template"),
     ({"ir_version": 1, "sandhi": [{"left": "a", "left_out": "", "left_spelling": "\\b"}]}, "left_spelling|\\\\b"),
+    ({"ir_version": 1, "sandhi": [{"scope": "pair", "left": "a", "left_out": ""}]}, "scope must be"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "pause": True, "left": "a", "left_out": ""}]}, "cannot have pause"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "at": "middle", "left": "a", "left_out": ""}]}, "at must be"),
+    ({"ir_version": 1, "sandhi": [{"at": "start", "left": "a", "left_out": ""}]}, "at"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "left": "a", "left_out": "", "right": "b"}]}, "right"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "left": "a", "right_out": "b"}]}, "right_out"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "left": "a", "left_out": "", "left_joined_spelling": "b"}]},
+     "left_joined_spelling"),
+    ({"ir_version": 1, "sandhi": [{"scope": "word", "left_out": "x"}]}, "needs a left pattern"),
     ({"ir_version": 1, "unsupported": [3]}, "unsupported"),
     ({"ir_version": 1, "rescore": []}, "rescore"),
     ({"ir_version": 2, "sandhi": []}, "2"),

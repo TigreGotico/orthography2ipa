@@ -24,7 +24,7 @@ Kurdish (Kurmanji) is an Iranian language, written in the Latin script. Glottolo
 | Region | [Eurasia](by-region.md#eurasia) > [Armenia](by-region.md#armenia), [Azerbaijan](by-region.md#azerbaijan), [Iran](by-region.md#iran), [Iraq](by-region.md#iraq), [Jordan](by-region.md#jordan), [Kuwait](by-region.md#kuwait), [Syria](by-region.md#syria), [Turkmenistan](by-region.md#turkmenistan) and 1 more |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`ku` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ku) |
 | Spec file | [`ku.json`](../../orthography2ipa/data/ku.json) |
 <!-- atlas:header end -->

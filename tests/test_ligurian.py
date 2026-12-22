@@ -9,13 +9,14 @@ nasalisation allophone layer, and accent-marked stress.
 Two levels:
 - spec.graphemes / spec.resolve_grapheme(): the grapheme table.
 - orthography2ipa.transcribe(): the full engine (positional + allophony +
-  stress). PhonetokTokenizer.ipa_best() is the flat (context-free) path.
+  stress). the tokenizer lattice (``best_ipa``) is the flat (context-free) path.
 """
 import pytest
 
 import orthography2ipa
 from orthography2ipa.types import GraphemePosition, QualityTier
 from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.tok_best import best_ipa
 
 
 @pytest.fixture(scope="module")
@@ -125,7 +126,7 @@ class TestDegemination:
 
     def test_word_degemination(self, tok):
         """xatta 'cat' -> ʒata (x=ʒ + total degemination of tt)."""
-        assert tok.ipa_best("xatta") == "ʒata"
+        assert best_ipa(tok, "xatta") == "ʒata"
 
 
 # ---------------------------------------------------------------------------

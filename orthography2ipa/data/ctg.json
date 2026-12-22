@@ -272,7 +272,7 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point."
   },
-  "inherits": "x-clade-indo1319",
+  "inherits": "ine",
   "script_type": "abugida",
   "orthography_standard": {
     "name": "Bengali script (informal, no official standard)",

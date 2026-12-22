@@ -5,7 +5,7 @@
   "script_type": "reconstruction",
   "quality": "stub",
   "graphemes": {},
-  "inherits": "x-clade-iran1269",
+  "inherits": "ira",
   "ancestors": [
     {
       "code": "x-clade-iran1269",

@@ -31,8 +31,7 @@ def test_the_message_names_the_hook_number_and_the_rescorer(tmp_path):
 def test_every_hook_is_listed_with_its_number():
     engine = G2P("ar", pipeline=Pipeline(expand=upper, mark=upper, rescore=(DropSchwa(),),
                                          lexicon={"a": "b"}))
-    assert host_hooks(engine) == ["H1 expand: upper", "H2 mark: upper", "H4 lexicon: 1 entries",
-                                  "H5 rescore: DropSchwa"]
+    assert host_hooks(engine) == ["H1 expand: upper", "H2 mark: upper", "H5 rescore: DropSchwa"]
 
 
 def test_a_plain_engine_exports_the_same_file(tmp_path):

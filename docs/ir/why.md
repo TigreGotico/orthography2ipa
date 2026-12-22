@@ -49,7 +49,7 @@ The parity run compares the loom host with the Python package.
 | Conformance vectors, error cases | 1 | 1 | 0 |
 | Gold sentences (188 lects) | 6,369 | 6,369 | 0 |
 
-The table is one recorded run: orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`, on the 151 vector files of that version. The vector set of this revision has 154 files, so 3 of them are not in the run. The Python and Lua interpreters of this revision are checked on every file ([vectors.md](vectors.md)).
+The table is one recorded run: orthography2ipa 7.138.0a1 and loom.cpp commit `4ef50a3f4`, on the 151 vector files of that version. The vector set of this revision has 155 files, so 4 of them are not in the run. The Python and Lua interpreters of this revision are checked on every file ([vectors.md](vectors.md)).
 
 The run skipped 36 syllable cases, because a loom host does not call the splitter. It skipped 1 vector file with 21 cases, because that file needs donor interpreters and the loom host of the run did not read `loom.phonemizer.donors`.
 <!-- parity:end -->
@@ -62,7 +62,7 @@ A part of the library that stays in Python brings back the separate program. The
 
 ## Limits
 
-- The host hooks do not travel. A bundle carries no rescorer, no plugin syllabifier, no lexicon function and no markup step. The export refuses an engine that has one. [host-hooks.md](host-hooks.md) lists each hook and the fragment part that replaces it.
+- The host hooks do not travel. A bundle carries no rescorer, no plugin syllabifier, no markup step and no lexicon function. The lexicon of an engine is a table, and it travels as the IR `words` table. The export refuses an engine that has one. [host-hooks.md](host-hooks.md) lists each hook and the fragment part that replaces it.
 - The IR does not expand numbers or dates. A caller expands them before the phonemizer.
 - The Lua interpreter offers no lattice view, no phoneme markup and no per-word confidence ([run_ir_in_lua.md](../guide/run_ir_in_lua.md)).
 

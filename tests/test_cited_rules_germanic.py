@@ -609,7 +609,7 @@ def test_de_auslautverhaertung_g():
     de-DE notes: "obstruents devoiced word-finally (b→p, d→t, g→k, v→f)."
     Hall (2003).
     """
-    assert _t("de-DE", "Tag") == "tak"
+    assert _t("de-DE", "Tag") == "taːk"
 
 
 def test_de_auslautverhaertung_v():
