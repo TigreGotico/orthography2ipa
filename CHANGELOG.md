@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.3.4a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.3a2...10.3.4a1)
+
+**Merged pull requests:**
+
+- fix\(it-IT\): read the zz of mezzora and mezz'ora as voiced dːz [\#3346](https://github.com/TigreGotico/orthography2ipa/pull/3346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.3a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.3a2) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.3a1...10.3.3a2)
@@ -369,10 +377,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.4a1...9.1.5a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): drop the candidates that a printed source excludes; cite or mark the rest [\#3185](https://github.com/TigreGotico/orthography2ipa/pull/3185) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [9.1.4a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.4a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.3a1...9.1.4a1)
@@ -380,10 +384,6 @@
 ## [9.1.3a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.3a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a2...9.1.3a1)
-
-**Merged pull requests:**
-
-- fix\(tests\): assert the order of ancestry relations, not the values of linguatag [\#3184](https://github.com/TigreGotico/orthography2ipa/pull/3184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a2) (2026-12-07)
 
