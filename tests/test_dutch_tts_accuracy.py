@@ -1,7 +1,8 @@
 """Exact Dutch readings that a voice trained on the output must learn.
 
 Expected values are pronunciations from these sources, written in the
-notation of the specs:
+notation of the specs. Where ipadict has a lax first vowel in a loan (station,
+nationaal), the tense vowel is that of WikiPron:
 
 - ipadict: ipa-dict nl (INT pronunciation data). It writes [x] for nl-NL [χ],
   drops the final [n] after schwa, and writes [eː øː oː] for nl-NL
@@ -17,7 +18,7 @@ import pytest
 from orthography2ipa import G2P
 
 #: The segments and the stressed vowel are right. The engine puts the stress mark inside the cluster (#3359).
-MARK_PLACE = pytest.mark.xfail(strict=True, reason="#3359: the stress mark splits a cluster at a prefix boundary")
+MARK_PLACE = pytest.mark.xfail(strict=True, reason="#3359: the stress mark splits a consonant cluster that no Dutch syllable starts with")
 
 
 @pytest.fixture(scope="module")
@@ -348,3 +349,99 @@ def test_p_and_h_of_two_parts(nl, word, ipa):
 
 def test_ph_in_a_name_is_f(nl):  # guard
     assert "f" in nl.transcribe("Sophie")
+
+
+# ipadict: belangrijk /bə.ˈlɑŋ.rɛik/, vindingrijk /ˈvɪn.dɪŋ.rɛik/, binnenkort, pizza, schadevergoeding, kruising.
+@pytest.mark.parametrize("word, ipa", [
+    ("belangrijk", "bəˈlɑŋrɛik"),
+    ("vindingrijk", "ˈvɪndɪŋrɛik"),
+    ("ingrijpen", "ˈɪŋχrɛipən"),
+    ("mazzel", "ˈmɑzəl"),
+    ("puzzel", "ˈpʏzəl"),
+    ("schadevergoeding", "ˈsχaːdəvəɹχudɪŋ"),
+    ("kruising", "ˈkrœysɪŋ"),
+    ("luxe", "ˈlyksə"),
+    ("lijkkist", "ˈlɛikɪst"),
+    ("bijdrage", "ˈbɛidraːχə"),
+    ("ouderen", "ˈɑudərən"),
+    ("geschreeuw", "χəˈsχreːu"),
+])
+def test_rules_do_not_reach_across_a_boundary(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, segments", [
+    ("binnenkort", "bɪnəŋkɔɹt"),
+    ("buitenkant", "bœytəŋkɑnt"),
+    ("pistool", "pistoul"),
+])
+def test_segments_across_a_boundary(nl, word, segments):
+    assert nl.transcribe(word).replace("ˈ", "") == segments
+
+
+# ipadict has a schwa in each of these syllables: inderdaad /ɪn.dər.ˈdaːt/, operatie /oː.pə.ˈraː.tsiː/.
+@pytest.mark.parametrize("word, ipa", [
+    ("alsjeblieft", "ɑlʃəˈblift"),
+    ("inderdaad", "ɪndəɹˈdaːt"),
+    ("luitenant", "lœytəˈnɑnt"),
+    ("operatie", "oupəˈraːtsi"),
+    ("interessant", "ɪntərɛˈsɑnt"),
+    ("appartement", "ɑpɑɹtəˈmɛnt"),
+    ("boerderij", "buɹdəˈrɛi"),
+    ("element", "eiləˈmɛnt"),
+    ("illegaal", "ɪləˈχaːl"),
+    ("tevreden", "təˈvreidən"),
+    ("plezier", "pləˈziːɹ"),
+])
+def test_medial_pretonic_e_is_a_schwa(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+# ipadict: directeur, identiteit and commentaar keep [ɛ] before the cluster.
+@pytest.mark.parametrize("word, vowel", [
+    ("directeur", "ɛk"), ("identiteit", "ɛnt"), ("commentaar", "ɛnt"), ("agressief", "ɛs"),
+])
+def test_medial_pretonic_e_before_a_loan_cluster(nl, word, vowel):  # guard
+    assert vowel in nl.transcribe(word).replace("ˈ", "")
+
+
+# ANS §1.2.5.1 for the weak forms; ipadict: zo'n /ˈzoːn/.
+@pytest.mark.parametrize("text, ipa", [
+    ("in 't huis", "ˈɪn ət ˈɦœys"),
+    ("’t is", "ət ˈɪs"),
+    ("m'n boek", "mən ˈbuk"),
+    ("z’n boek", "zən ˈbuk"),
+    ("'s avonds", "əs ˈaːvɔnts"),
+    ("zo'n", "ˈzoun"),
+    ("foto's", "ˈfoutous"),
+    ("auto’s", "ˈɑutous"),
+    ("'hallo'", "ˈɦɑlou"),
+])
+def test_apostrophe_in_running_text(nl, text, ipa):
+    assert nl.transcribe(text) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("cafés", "kaːˈfeis"),
+    ("Eén", "ˈein"),
+    ("écht", "ˈɛχt"),
+    ("hét", "ˈɦɛt"),
+])
+def test_e_acute(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    ("nl-BE", "beryl", "beːˈril"),
+    ("nl-BE", "militair", "miliˈtɛːr̥"),
+    ("nl-BE", "foto's", "ˈfoːtoːs"),
+    ("nl-NL-x-limburg", "militair", "miliˈtɛːr"),
+])
+def test_each_variety_keeps_its_own_values(lang, word, ipa):
+    assert G2P(lang).transcribe(word) == ipa
+
+
+@MARK_PLACE
+@pytest.mark.parametrize("word, ipa", [("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("ontslaan", "ɔntˈslaːn")])
+def test_mark_before_the_stressed_onset(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
