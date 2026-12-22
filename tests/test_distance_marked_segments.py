@@ -86,8 +86,8 @@ def test_laminal_mark_costs_one_feature():
     assert segment_distance("s̻", "s") == pytest.approx(2 / 47)
 
 
-def test_apical_mark_adds_nothing_to_a_non_distributed_base():
-    assert segment_distance("s̺", "s") == 0.0
+def test_apical_mark_has_a_small_cost():
+    assert segment_distance("s̺", "s") == pytest.approx(1 / 16)
 
 
 def test_dental_mark_is_outside_the_table():

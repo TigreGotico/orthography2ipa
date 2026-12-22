@@ -1,7 +1,7 @@
 """Feature vectors of affricates, apical and laminal sibilants, and [ɦ].
 
 Expected values follow the feature definitions in the module docstring and the
-IPA chart (IPA Handbook, 1999):
+IPA chart (IPA Handbook, 1999; not consulted):
 
 * An affricate is a stop with a fricative release: [-continuant,
   +delayed_release], with the place and voicing of its fricative part.
@@ -64,3 +64,39 @@ def test_laminal_is_distributed(phone):
 def test_apical_s_is_nearest_plain_s():
     others = ["ʃ", "z", "t", "θ", "ʂ"]
     assert all(phonetic_distance("s̺", "s") < phonetic_distance("s̺", o) for o in others)
+
+
+@pytest.mark.parametrize("affricate, fricative", [
+    ("t͡ɕ", "ɕ"), ("tɕ", "ɕ"), ("d͡ʑ", "ʑ"), ("ʈ͡ʂ", "ʂ"), ("ɖʐ", "ʐ"),
+    ("p͡f", "f"), ("pf", "f"), ("b͡v", "v"), ("p͡ɸ", "ɸ"), ("t̠ʃ", "ʃ"),
+    ("t͡θ", "θ"), ("t͡ɬ", "ɬ"), ("d͡ɮ", "ɮ"), ("c͡ç", "ç"), ("k͡x", "x"),
+    ("kx", "x"), ("q͡χ", "χ"), ("t͡ɕː", "ɕː"), ("p͡fʲ", "fʲ"), ("ts̺", "s̺"),
+])
+def test_every_affricate_differs_from_its_fricative(affricate, fricative):
+    vec = vectorize_phones(affricate)
+    assert vec[CONTINUANT] is False
+    assert vec[DELAYED_RELEASE] is True
+    assert phonetic_distance(affricate, fricative) > 0.0
+
+
+@pytest.mark.parametrize("cluster", ["ps", "ks", "th", "tv"])
+def test_a_cluster_is_not_an_affricate(cluster):
+    assert vectorize_phones(cluster)[DELAYED_RELEASE] is False
+
+
+@pytest.mark.parametrize("long, short, fricative", [
+    ("tʃː", "tʃ", "ʃ"), ("t͡ɕː", "t͡ɕ", "ɕ"), ("p͡fː", "p͡f", "f"),
+])
+def test_length_costs_less_than_the_stop_part(long, short, fricative):
+    assert phonetic_distance(long, short) < phonetic_distance(short, fricative)
+
+
+@pytest.mark.parametrize("apical, plain", [("s̺", "s"), ("z̺", "z")])
+def test_apical_mark_has_a_small_cost(apical, plain):
+    assert phonetic_distance(apical, plain) == pytest.approx(1 / 16)
+
+
+def test_apical_and_laminal_are_further_apart_than_either_from_plain():
+    contrast = phonetic_distance("s̺", "s̻")
+    assert contrast > phonetic_distance("s̺", "s")
+    assert contrast > phonetic_distance("s̻", "s")
