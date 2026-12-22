@@ -273,4 +273,4 @@ The report has two sets of columns. The full columns score every gold word, so e
 [spec_authoring.md](../contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one) gives the rule for contributors: supply a lexicon, never bundle one.
 
 ---
-[← Use the command line](command_line.md) · [Home](../index.md) · [Export a phonemizer to loom →](loom_export.md)
+[← Use the command line](command_line.md) · [Home](../index.md) · [Word confidence →](confidence.md)
