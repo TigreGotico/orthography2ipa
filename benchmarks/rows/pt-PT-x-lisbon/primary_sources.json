@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-lisbon",
+ "dataset": "primary_sources",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:5d870f4ad93d6a2c017f46786b7f46bb8a26313d2c1008c793fb4185898a4c81",
+ "provenance": "expert-human",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "72504b48ab2d32980272a65770e977ef1fb65b6205caa8001eb857a2c860eec8",
+ "full": {
+  "n": 33,
+  "per": 0.0288,
+  "per_ci_low": 0.0061,
+  "per_ci_high": 0.0591,
+  "stress_acc": 1.0,
+  "n_stress": 25,
+  "exact_match": 0.8788,
+  "oracle_per_top3": 0.0288,
+  "oracle_exact_top3": 0.8788,
+  "oracle_per_top5": 0.0288,
+  "oracle_exact_top5": 0.8788,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 33
+ },
+ "ci_sample": {
+  "n": 33,
+  "per": 0.0288,
+  "per_ci_low": 0.0061,
+  "per_ci_high": 0.0591,
+  "stress_acc": 1.0,
+  "n_stress": 25,
+  "exact_match": 0.8788
+ }
+}

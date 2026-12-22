@@ -1,0 +1,37 @@
+{
+ "lang": "ru",
+ "dataset": "alphacep_ru_book",
+ "dataset_repo": "alphacep/biggest-ru-book-cleanup",
+ "dataset_revision": "9db94d2630387de26ac9da08d13e2a9c5c733842",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:23505ab31a0a14672d256082b3e8a37314bb4c72789b5746517e9d86eca7a840",
+ "provenance": "machine-generated",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "17cdbcdd5acecf23278478c88cb31ca571793f2af574e32c3dec166392b7ef39",
+ "full": {
+  "n": 6175,
+  "per": 0.238,
+  "per_ci_low": 0.2351,
+  "per_ci_high": 0.2406,
+  "stress_acc": 0.4936,
+  "n_stress": 5738,
+  "exact_match": 0.064,
+  "oracle_per_top3": 0.1239,
+  "oracle_exact_top3": 0.3151,
+  "oracle_per_top5": 0.0835,
+  "oracle_exact_top5": 0.5014,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 6175
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.2372,
+  "per_ci_low": 0.2297,
+  "per_ci_high": 0.2453,
+  "stress_acc": 0.5115,
+  "n_stress": 868,
+  "exact_match": 0.095
+ }
+}

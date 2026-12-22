@@ -1,0 +1,37 @@
+{
+ "lang": "ban",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:ecfcc40742fdbda3cf2e4ac4289cea9877addb27826f8024942e03c1c382dc67",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "33c64514aacabd85fc5ab588426f96d659be9fffbf593e2a8ec9ba718e9f53c4",
+ "full": {
+  "n": 299,
+  "per": 0.163,
+  "per_ci_low": 0.1478,
+  "per_ci_high": 0.1767,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.3378,
+  "oracle_per_top3": 0.1355,
+  "oracle_exact_top3": 0.4013,
+  "oracle_per_top5": 0.1313,
+  "oracle_exact_top5": 0.4214,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 299
+ },
+ "ci_sample": {
+  "n": 299,
+  "per": 0.163,
+  "per_ci_low": 0.1478,
+  "per_ci_high": 0.1767,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.3378
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "lang": "ext-PT-x-barranco",
+ "dataset": "barranquenho_dict",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:72607f7e9be260c21b1b7529275f142181e5ed3172f8ea2d800c7a3782a62a89",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "be78d2593ede65d75301053b7c79039023ce0f34b528644551686a468ea27f13",
+ "full": {
+  "n": 1508,
+  "per": 0.0566,
+  "per_ci_low": 0.0517,
+  "per_ci_high": 0.0616,
+  "stress_acc": 0.9137,
+  "n_stress": 1483,
+  "exact_match": 0.6996,
+  "oracle_per_top3": 0.0272,
+  "oracle_exact_top3": 0.8329,
+  "oracle_per_top5": 0.0204,
+  "oracle_exact_top5": 0.874,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 1508
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.0563,
+  "per_ci_low": 0.0505,
+  "per_ci_high": 0.0629,
+  "stress_acc": 0.9145,
+  "n_stress": 982,
+  "exact_match": 0.7
+ }
+}

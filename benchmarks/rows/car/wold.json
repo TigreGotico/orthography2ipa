@@ -1,0 +1,37 @@
+{
+ "lang": "car",
+ "dataset": "wold",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:f4eb832fd7255ea327d16c6db76cf549ef8253c0718381e3dbe75d7b676c57d6",
+ "provenance": "lexicon-derived",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "a0d59c02323fd58710e4b0860fb780ea0da52d57ee3b6e4d4b32191d5ce62a33",
+ "full": {
+  "n": 1191,
+  "per": 0.14,
+  "per_ci_low": 0.1328,
+  "per_ci_high": 0.1476,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2762,
+  "oracle_per_top3": 0.14,
+  "oracle_exact_top3": 0.2762,
+  "oracle_per_top5": 0.14,
+  "oracle_exact_top5": 0.2762,
+  "oracle_fallback_words": 86,
+  "oracle_scored_words": 1105
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.1407,
+  "per_ci_low": 0.1326,
+  "per_ci_high": 0.1486,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.269
+ }
+}
