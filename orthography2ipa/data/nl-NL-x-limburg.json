@@ -336,6 +336,125 @@
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): congres kɔŋ.ˈɣrɛs, aangrijpen, steengroeve. The ⟨g⟩ before ⟨r⟩ opens the next syllable. After another vowel ⟨ng⟩ is usually the end of the first part and stays [ŋ]: belangrijk bə.ˈlɑŋ.rɛik, vindingrijk, kettingreactie."
     },
     {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: heengaan ˈheːŋ.ɣaːn, binnengaan ˈbɪ.nə.ɣaːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GE_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "h",
+        "k",
+        "m",
+        "s",
+        "v",
+        "w",
+        "z"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GI_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "d",
+        "f",
+        "s"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GING_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ng"
+      ],
+      "preceded_by_phoneme_2": [
+        "n",
+        "p",
+        "t",
+        "d"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
       "id": "NL_NG_BEFORE_R_INITIAL",
       "phonemes": [
         "ŋ"

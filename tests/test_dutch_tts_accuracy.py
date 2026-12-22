@@ -466,3 +466,103 @@ def test_a_quoted_word_reads_like_the_bare_word(lang, quoted):
 ])
 def test_stems_and_plurals(nl, word, ipa):
     assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("opmerking", "ˈɔpmɛɹkɪŋ"),
+    ("samenwerking", "ˈsaːmənʋɛɹkɪŋ"),
+    ("samenleving", "ˈsaːmənleivɪŋ"),
+    ("afdeling", "ˈɑvdeilɪŋ"),
+    ("beoordeling", "bəˈoᵊɹdeilɪŋ"),
+    ("uitzending", "ˈœytsɛndɪŋ"),
+    ("afspelen", "ˈɑfspeilən"),
+    ("ingesteld", "ˈɪŋχəstɛlt"),
+    ("voorstel", "ˈvoᵊɹstɛl"),
+    ("toestel", "ˈtustɛl"),
+    ("omzet", "ˈɔmzɛt"),
+    ("vrijwel", "ˈvrɛiʋɛl"),
+    ("keldervenster", "ˈkɛldəɹvɛnstəɹ"),
+    ("winkelcentrum", "ˈʋɪŋkəlsɛntrʏm"),
+    ("topsnelheid", "ˈtɔpsnɛlɦɛit"),
+    ("eenentwintig", "ˈeinɛntʋɪntəχ"),
+    ("maatregel", "ˈmaːtreiχəl"),
+    ("onderwereld", "ˈɔndəɹʋeᵊrəlt"),
+    ("losgeld", "ˈlɔsχɛlt"),
+])
+def test_full_e_in_the_second_part_of_a_word(nl, word, ipa):
+    """ipadict: the ⟨e⟩ of a stem keeps its full vowel after the stress."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("tekening", "ˈteikənɪŋ"),
+    ("wandeling", "ˈʋɑndəlɪŋ"),
+    ("handeling", "ˈɦɑndəlɪŋ"),
+    ("borstel", "ˈbɔɹstəl"),
+    ("duizend", "ˈdœyzənt"),
+    ("duizenden", "ˈdœyzəndən"),
+    ("appel", "ˈɑpəl"),
+])
+def test_schwa_of_an_ending_stays(nl, word, ipa):  # guard
+    """ipadict: these words have a suffix or a simple stem with a schwa."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("beveiliging", "bəˈvɛiləχɪŋ"),
+    ("bevestiging", "bəˈvɛstəχɪŋ"),
+    ("uitnodiging", "ˈœytnoudəχɪŋ"),
+    ("verdediging", "vəɹˈdeidəχɪŋ"),
+])
+def test_ig_before_ing_has_a_schwa(nl, word, ipa):
+    """ipadict: beveiliging /bə.ˈvɛi.lə.ɣɪŋ/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onderneming", "ɔndəɹˈneimɪŋ"),
+    ("onderzoeken", "ɔndəɹˈzukən"),
+    ("overtuigd", "ouvəɹˈtœyχt"),
+    ("overlijden", "ouvəɹˈlɛidən"),
+    ("herhalen", "ɦɛɹˈɦaːlən"),
+    ("terugkomen", "təˈrʏχkoumən"),
+    ("onderzoek", "ˈɔndəɹzuk"),  # guard
+    ("onderwerp", "ˈɔndəɹʋɛɹp"),  # guard
+    ("overval", "ˈouvəɹvɑl"),  # guard
+])
+def test_stress_after_a_native_prefix(nl, word, ipa):
+    """ANS §1.6.4.4, tables 2 and 3: the stem has the main stress in a prefixed verb. ipadict has each word."""
+    assert nl.transcribe(word) == ipa
+
+
+# The base of each form has its stress in ipadict; -e, -en and the bare stem of -eren do not move it.
+@pytest.mark.parametrize("word, ipa", [
+    ("controleer", "kɔntrouˈleᵊɹ"),
+    ("probeer", "prouˈbeᵊɹ"),
+    ("digitale", "diχiˈtaːlə"),
+    ("unieke", "yˈnikə"),
+    ("studenten", "styˈdɛntən"),
+    ("problemen", "prouˈbleimən"),
+    ("fantastische", "fɑnˈtɑstisə"),
+])
+def test_stress_of_inflected_loans(nl, word, ipa):
+    """ANS §1.6.4.2 names -eer and -iek as stressed suffixes; ipadict has digitaal, student, probleem and fantastisch /fɑn.ˈtɑs.tiːs/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onregelmatig", "ɔnreiχəlˈmaːtəχ"),
+    ("congregatie", "kɔŋχreiˈχaːtsi"),
+    ("tegengif", "ˈteiχəŋχɪf"),
+    ("inmenging", "ˈɪnmɛŋɪŋ"),  # guard
+    ("brengen", "ˈbrɛŋən"),  # guard
+])
+def test_reg_and_ng_across_a_boundary(nl, word, ipa):
+    """ipadict: onregelmatig /ɔn.reː.ɣəl.ˈmaː.təx/, tegengif /ˈteː.ɣə.ɣɪf/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word", ["geregistreerd", "gereguleerd", "geregisseerd", "gereserveerd"])
+def test_tense_e_of_the_stem_after_ge(nl, word):
+    """ipadict: registreren /reː.ɣiː.ˈstreː.rə/, gereserveerd /xə.reː.zər.ˈveːrt/."""
+    assert nl.transcribe(word).startswith("χərei")
