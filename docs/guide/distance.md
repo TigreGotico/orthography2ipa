@@ -88,6 +88,8 @@ A vowel against a consonant always returns 1.0, because the two classes are comp
 
 A segment with a combining mark takes the features of its base and the feature that the mark carries. A tone mark (acute, grave, circumflex, macron, caron and the other tone marks) carries no feature, so `segment_distance("á", "a")` is 0.0. A vowel-quality, tongue-root or phonation mark such as ⟨ ̞ ̝ ̟ ̈ ̆ ̤ ̰⟩ costs one feature at the uniform weight: `round(segment_distance("o̞", "o"), 4)` is 0.072. The syllabic mark U+0329 sets the syllabic feature. A syllabic consonant stays in the consonant class and costs one feature flip against its plain base: `round(segment_distance("m̩", "m"), 4)` is 0.1073. A mark on an unknown base still gives 1.0.
 
+The laminal mark ⟨ ̻⟩ sets the distributed feature and the apical mark ⟨ ̺⟩ clears it. Plain ⟨s z⟩ are not distributed, so `segment_distance("s̺", "s")` is 0.0 and `round(segment_distance("s̻", "s"), 4)` is 0.0426. The affricates ⟨tʃ dʒ ts dz⟩ are non-continuant segments with a delayed release, and a tie bar adds nothing to them. An affricate that carries a mark, such as ⟨tʃː⟩, takes the merged features of its two letters and stays continuant.
+
 The `strict` flag controls unknown segments:
 
 ```python

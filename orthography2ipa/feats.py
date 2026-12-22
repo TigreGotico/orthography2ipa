@@ -210,7 +210,7 @@ phone_features: Dict[str, List[Optional[bool]]] = {
           False, False, False, None, False, False, False],
     "l": [False, True, True, True, False, True, False, False, True, False, False, True, True, False, False, False,
           False, False, False, None, False, False, False],
-    "ɦ": [False, True, True, True, False, False, False, None, False, False, False, False, False, None, False, False,
+    "ɦ": [False, True, True, True, False, False, False, None, True, False, False, False, False, None, False, False,
           False, False, False, None, False, False, False],
     # Vowels (oral)
     "ɑ": [True, True, False, True, None, False, False, None, True, False, False, False, False, False, False, False,
@@ -317,6 +317,13 @@ phone_features: Dict[str, List[Optional[bool]]] = {
           False, True, True, True, False, False, True],
 }
 
+# Affricates: a stop with a fricative release, so [-continuant, +delayed_release]
+# with the place and voicing of the fricative part.
+for _affricate, _fricative in (("tʃ", "ʃ"), ("dʒ", "ʒ"), ("ts", "s"), ("dz", "z")):
+    _vec = list(phone_features[_fricative])
+    _vec[3], _vec[4] = False, True
+    phone_features[_affricate] = _vec
+
 # ---------------------------------------------------------------------------
 # vowel_features / consonant_features:
 #   Feature index sets used when computing similarity metrics.
@@ -353,7 +360,9 @@ consonant_features = {
 modifiers = {
     "ː": {20: True},  # length mark: [+long]
 
-    " ̻": {13: True},  # laminal articulation: [+distributed]
+    "̻": {13: True},  # laminal articulation: [+distributed]
+
+    "̺": {13: False},  # apical articulation: [-distributed]
 
     "ˤ": {  # pharyngealization: typically [+back, +low]
         16: True,
@@ -487,13 +496,16 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
     if not phones:
         raise ValueError("Phone is empty or None.")
 
-    # --- Step 1: normalize irregular phones ---
+    # --- Step 1: normalize irregular phones; a tie bar only joins symbols ---
+    phones = phones.replace("\u0361", "").replace("\u035c", "")
     if phones in _bad_phones:
         phones = _bad_phones[phones]
 
     # Fast path: a single symbol needs no merging.
     if len(phones) == 1 and phones in phone_features:
         return phone_features[phones]
+    if phones in phone_features:
+        return tuple(phone_features[phones])
 
     # A precomposed letter that has no table entry (á, ä, ṳ) splits into its
     # base and its combining marks. Table entries (ã, ç) stay whole.

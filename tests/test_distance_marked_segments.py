@@ -81,10 +81,17 @@ def test_syllabic_consonant_is_a_syllable_nucleus(phone):
     assert _is_vowel_phone(phone)
 
 
-def test_place_marks_are_not_neutral():
-    # Dental, apical and laminal marks stay outside the table. The weighted
-    # lattice PER prices them as one feature flip.
-    assert segment_distance("s̻", "s") == 1.0
+def test_laminal_mark_costs_one_feature():
+    # The distributed weight is 1/58 on a consonant scale of 47/58, doubled.
+    assert segment_distance("s̻", "s") == pytest.approx(2 / 47)
+
+
+def test_apical_mark_adds_nothing_to_a_non_distributed_base():
+    assert segment_distance("s̺", "s") == 0.0
+
+
+def test_dental_mark_is_outside_the_table():
+    assert segment_distance("s̪", "s") == 1.0
 
 
 @pytest.mark.parametrize("marked,base", [("o̞", "o"), ("ä", "a"), ("i̤", "i"), ("e̘", "e"), ("ḛ", "e")])
