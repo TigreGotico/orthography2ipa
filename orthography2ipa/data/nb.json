@@ -93,6 +93,25 @@
       "url": "https://bora.uib.no/handle/1956/15694",
       "pages": "3, 6, 24, 27, 28, 29, 31",
       "notes": "Norwegian-language phonology text (distinct from Kristoffersen 2000). Analyses the Norwegian low back vowel as a single phoneme /ɑ/, not /a/, and gives it at both quantities without a front allophone: p.3 katt [kɑt] vs kart [kɑʈ]; p.6 \"/hɑt/, hatt (subst.), /lɑːt/ lat (adj.)\"; p.24 bestemt form /mɑɲ/ mann realised [mɑːɲ]; p.29 the footnote on minimal Norwegian word shape gives ha as [hɑː] and hatt as [hɑt]. PDF fetched via the Wayback Machine snapshot of the BORA bitstream (the live BORA page now serves a client-rendered app that does not return the file directly). pp. 27, 28 and 31 transcribe ⟨ng⟩ words with a short vowel: [1sɑŋ] sang, [1klɑŋ] klang, [1sprɑŋ] sprang, [1lɑŋ] lang, [1lɛŋt] lengt, /rɑːr tiŋ/ rar ting."
+    },
+    {
+      "id": "ntnu_now",
+      "author": "Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S.",
+      "year": 2011,
+      "title": "Norwegian on the Web: Pronunciation",
+      "publisher": "NTNU",
+      "url": "https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf",
+      "pages": "21",
+      "notes": "Learner course text. The year comes from the PDF metadata. Read from the saved PDF."
+    },
+    {
+      "id": "berg_aa2022",
+      "author": "Berg, I. & Aa, L. I.",
+      "year": 2022,
+      "title": "Palatalisering av velarer: Historie, variasjon og normering",
+      "publisher": "In Hagen, K., Kristoffersen, G. & Vangsnes, Ø. A. (eds.), Språk i arkiva, Novus forlag",
+      "pages": "21",
+      "notes": "Read from the saved PDF."
     }
   ],
   "wikipedia": [
@@ -413,7 +432,10 @@
         "k"
       ],
       "word_initial": false,
-      "notes": "The palatal reading of ⟨k⟩ before a front vowel (kino [çiːnu], kylling [çʏlːɪŋ]) is the reading of a word-initial ⟨k⟩; inside a word the letter stays [k] before the same vowels: kake [kɑːkə], leke [leːkə], peker [peːkər], frøken [frøːkən], bakeri [bɑːkəriː] (Kristoffersen 2000, the palatalisation of the velars, which he describes for the onset of a stressed syllable; the medial cases where it does hold, begynne, are stressed loan onsets and are left as residue). The positional table reads ⟨k⟩ as ç before every front vowel; this rule restores [k] wherever the ⟨k⟩ is not word-initial. Measured on the ipa_childes gold: 75 words carry a medial ⟨k⟩ before a front vowel letter, the gold writes k in 72 and ç in 3, and this spec wrote ç in all 75 before the rule."
+      "notes": "The palatal reading of ⟨k⟩ before a front vowel (kino [çiːnu], kylling [çʏlːɪŋ]) is the reading of a word-initial ⟨k⟩; inside a word the letter stays [k] before the same vowels: kake [kɑːkə], leke [leːkə], peker [peːkər], frøken [frøːkən], bakeri [bɑːkəriː] (Kristoffersen 2000, the palatalisation of the velars, which he describes for the onset of a stressed syllable; the medial cases where it does hold, begynne, are stressed loan onsets and are left as residue). The positional table reads ⟨k⟩ as ç before every front vowel; this rule restores [k] wherever the ⟨k⟩ is not word-initial. Measured on the ipa_childes gold: 75 words carry a medial ⟨k⟩ before a front vowel letter, the gold writes k in 72 and ç in 3, and this spec wrote ç in all 75 before the rule. Berg & Aa (2022), p. 21: «I framlyd er dette allment i norsk (ord som kinn og gift), variasjonen gjelder i innlyd». The source gives no reason why standard Bokmål fixes the initial-only pattern, and medial palatalisation varies by dialect. The NB Uttale lexicon gives kino 'çɪː.nʊ and kake \"kɑː.kə.",
+      "source_id": "berg_aa2022",
+      "locator": "Berg & Aa 2022, p. 21; NB Uttale lexicon, entries kino, kake",
+      "citation_status": "partial"
     },
     {
       "id": "NB_VELAR_G_SOFTENING_INITIAL_ONLY",
@@ -425,7 +447,10 @@
         "g"
       ],
       "word_initial": false,
-      "notes": "The same restriction for ⟨g⟩: gi [jiː], gynge [jʏŋə] and gjerne [jæːɳə] word-initially, but dagen [dɑːɡən], eget [eːɡət], hage [hɑːɡə], lege [leːɡə] inside a word (Kristoffersen 2000, the same section). Measured on the ipa_childes gold: 43 words carry a medial ⟨g⟩ before a front vowel letter, the gold writes ɡ in 40 and j in 3, and this spec wrote j in all 43 before the rule."
+      "notes": "The same restriction for ⟨g⟩: gi [jiː], gynge [jʏŋə] and gjerne [jæːɳə] word-initially, but dagen [dɑːɡən], eget [eːɡət], hage [hɑːɡə], lege [leːɡə] inside a word (Kristoffersen 2000, the same section). Measured on the ipa_childes gold: 43 words carry a medial ⟨g⟩ before a front vowel letter, the gold writes ɡ in 40 and j in 3, and this spec wrote j in all 43 before the rule. Berg & Aa (2022), p. 21: «I framlyd er dette allment i norsk (ord som kinn og gift), variasjonen gjelder i innlyd». The source gives no reason why standard Bokmål fixes the initial-only pattern, and medial palatalisation varies by dialect. The NB Uttale lexicon gives gi 'jɪː and dagen \"dɑː.gən.",
+      "source_id": "berg_aa2022",
+      "locator": "Berg & Aa 2022, p. 21; NB Uttale lexicon, entries gi, dagen",
+      "citation_status": "partial"
     },
     {
       "id": "NB_SHORTEN_A",
@@ -433,8 +458,10 @@
         "ɑː"
       ],
       "surface": "ɑ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity); short ⟨a⟩ keeps the same backness as long ⟨a⟩, kristoffersen2015",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity); short ⟨a⟩ keeps the same backness as long ⟨a⟩, kristoffersen2015 Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives tak 'tɑːk, takk 'tɑk.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries tak, takk"
     },
     {
       "id": "NB_SHORTEN_E",
@@ -442,8 +469,10 @@
         "eː"
       ],
       "surface": "ɛ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives sete \"seː.tə, sette \"sɛ.tə.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries sete, sette"
     },
     {
       "id": "NB_SHORTEN_I",
@@ -451,8 +480,10 @@
         "iː"
       ],
       "surface": "ɪ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives vin 'vɪːn, vinn 'vɪn.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries vin, vinn"
     },
     {
       "id": "NB_SHORTEN_O",
@@ -460,8 +491,11 @@
         "uː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives bukk 'bʊk with [ʊ] and rotte \"rɔ.tə with [ɔ]; the rule gives [ɔ].",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries bukk, rotte",
+      "citation_status": "partial"
     },
     {
       "id": "NB_SHORTEN_U",
@@ -469,8 +503,11 @@
         "ʉː"
       ],
       "surface": "ʉ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The saved lexicon rows give one pair for this vowel: mule \"mʉː.lə and mulle \"mʉ.lə.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries mule, mulle",
+      "citation_status": "partial"
     },
     {
       "id": "NB_SHORTEN_Y",
@@ -478,8 +515,10 @@
         "yː"
       ],
       "surface": "ʏ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives ny 'nyː, nytt 'nʏt.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries ny, nytt"
     },
     {
       "id": "NB_SHORTEN_Æ",
@@ -487,8 +526,11 @@
         "æː"
       ],
       "surface": "æ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The saved lexicon rows give no minimal pair for this vowel: bære \"bæː.rə is long and ferd 'færd is short.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries bære, ferd",
+      "citation_status": "partial"
     },
     {
       "id": "NB_SHORTEN_Ø",
@@ -496,8 +538,10 @@
         "øː"
       ],
       "surface": "œ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives nøt 'nøːt, nøtt 'nœt.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries nøt, nøtt"
     },
     {
       "id": "NB_SHORTEN_Å",
@@ -505,8 +549,10 @@
         "oː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity) Hillestad et al., Norwegian on the Web: Pronunciation, p. 12: «If a vowel is followed by one consonant, it is long, if it is followed by double consonants or a consonant cluster, it is short». The NB Uttale lexicon gives våt 'voːt, vått 'vɔt.",
+      "followed_by": "consonant_cluster",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 12; NB Uttale lexicon, entries våt, vått"
     },
     {
       "id": "NB_SHORTEN_A_BEFORE_NG",
@@ -618,7 +664,9 @@
         "l"
       ],
       "word_final": true,
-      "notes": "⟨d⟩ is silent word-finally after ⟨n l⟩ (land, kveld); the cluster still shortens the preceding vowel. Root-medial ⟨nd ld⟩ (andre, hundre, vindu) is unaffected and keeps the /d/. This is a positional flag, not a morphological one: it cannot tell a genuinely root-medial cluster from a stem+suffix boundary, so it also (correctly, by accident) leaves the /d/ in stem-final ⟨nd ld⟩ before a suffix or compound boundary where Bokmål still elides it (landet, abildene) — see o2i #61."
+      "notes": "⟨d⟩ is silent word-finally after ⟨n l⟩ (land, kveld); the cluster still shortens the preceding vowel. Root-medial ⟨nd ld⟩ (andre, hundre, vindu) is unaffected and keeps the /d/. This is a positional flag, not a morphological one: it cannot tell a genuinely root-medial cluster from a stem+suffix boundary, so it also (correctly, by accident) leaves the /d/ in stem-final ⟨nd ld⟩ before a suffix or compound boundary where Bokmål still elides it (landet, abildene) — see o2i #61. Hillestad et al., p. 9: «< d > is silent in < ld, nd, rd > and may be silent in the end of syllables after a vowel», with kald /'kɑl/ and bord /'buːr/. The NB Uttale lexicon gives kald 'kɑl and kveld 'kvɛl.",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 9; NB Uttale lexicon, entries kald, kveld"
     },
     {
       "id": "NB_SILENT_D_BEFORE_T",
@@ -633,7 +681,9 @@
       "followed_by_phoneme": [
         "t"
       ],
-      "notes": "⟨d⟩ is also silent after ⟨n l⟩ when followed by /t/, word-final or not (endt, endte, avholdt, håndtak, abildtre): the /nt/ /lt/ cluster simplifies the same way as the word-final case above, so this sibling rule drops the word_final requirement and keys on the following phoneme instead (followed_by_phoneme, not followed_by_grapheme, so it still fires when the ⟨t⟩ is the head of a digraph grapheme like ⟨tr⟩)."
+      "notes": "⟨d⟩ is also silent after ⟨n l⟩ when followed by /t/, word-final or not (endt, endte, avholdt, håndtak, abildtre): the /nt/ /lt/ cluster simplifies the same way as the word-final case above, so this sibling rule drops the word_final requirement and keys on the following phoneme instead (followed_by_phoneme, not followed_by_grapheme, so it still fires when the ⟨t⟩ is the head of a digraph grapheme like ⟨tr⟩). The NB Uttale lexicon gives endt 'ɛnt and håndtak \"hɔn.ˌtɑːk. Hillestad et al., p. 9: «< d > is silent in < ld, nd, rd >».",
+      "source_id": "ntnu_now",
+      "locator": "Hillestad et al., p. 9; NB Uttale lexicon, entries endt, håndtak"
     }
   ],
   "valid_ceiling": {

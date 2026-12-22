@@ -4,6 +4,23 @@
   "script": "Latin",
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
+  "word_exceptions": {
+    "anestesia": "anesteˈsia",
+    "diagnosi": "diˈaɲɲosi",
+    "dialisi": "diˈalisi",
+    "analisi": "aˈnalisi",
+    "paralisi": "paˈralisi",
+    "prognosi": "ˈprɔɲɲosi",
+    "genesi": "ˈdʒɛnesi",
+    "fantasia": "fantaˈsia",
+    "poesia": "poeˈsia",
+    "eresia": "ereˈsia",
+    "ipocrisia": "ipokriˈsia",
+    "fantasie": "fantaˈsie",
+    "poesie": "poeˈsie",
+    "eresie": "ereˈsie",
+    "ipocrisie": "ipokriˈsie"
+  },
   "positional_graphemes": {
     "s": {
       "default": [

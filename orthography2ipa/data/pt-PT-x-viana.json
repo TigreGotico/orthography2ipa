@@ -96,7 +96,8 @@
       "followed_by_2": "consonant",
       "followed_by_3": "word_boundary",
       "surface": "e",
-      "notes": "Overridden for this northern variety with PT_FINAL_EM_NUCLEUS: the nucleus of the plural ⟨-ens⟩ is the close-mid [e], so it is [ẽj̃ʃ]. The sources are under PT_FINAL_EM_NUCLEUS in this spec."
+      "notes": "UNSOURCED: no saved source states the nucleus of the plural -ens for this variety. Overridden for this northern variety with PT_FINAL_EM_NUCLEUS: the nucleus of the plural ⟨-ens⟩ is the close-mid [e], so it is [ẽj̃ʃ]. The sources are under PT_FINAL_EM_NUCLEUS in this spec.",
+      "citation_status": "unsourced"
     },
     {
       "id": "PT_NASAL_E_UNRED",

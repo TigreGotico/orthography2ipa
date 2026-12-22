@@ -24,7 +24,7 @@ Ndonga is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Region | [Africa](by-region.md#africa) > [Angola](by-region.md#angola), [Namibia](by-region.md#namibia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ng` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ng) |
 | Spec file | [`ng.json`](../../orthography2ipa/data/ng.json) |
 <!-- atlas:header end -->

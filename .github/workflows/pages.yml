@@ -39,7 +39,7 @@ jobs:
       - name: Generate explorer page
         run: |
           . .venv/bin/activate
-          python scripts/gen_explorer.py
+          python scripts/gen_explorer.py --write
 
       - name: Prepare publish directory
         run: |

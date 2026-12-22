@@ -18,7 +18,7 @@ import unicodedata
 
 sys.path.insert(0, "scripts")
 
-from benchmark import (DATASETS, levenshtein, normalize,  # noqa: E402
+from benchmark import (DATASETS, HYP_FOLDS, levenshtein, normalize,  # noqa: E402
                        _prosody_marks)
 
 from orthography2ipa import G2P  # noqa: E402
@@ -37,6 +37,7 @@ def diagnose(lang: str, limit: int, k: int = 5, dataset: str = "wikipron"):
     engine = G2P(lang)
     it = engine._interpreter
     extra = _prosody_marks(lang)
+    fold = HYP_FOLDS.get(dataset, str)
     strip_stress, broad = True, True
 
     refs = {}
@@ -66,8 +67,8 @@ def diagnose(lang: str, limit: int, k: int = 5, dataset: str = "wikipron"):
         fin = []
         for p in paths[:k]:
             s = normalize(
-                unicodedata.normalize(
-                    "NFC", it._finalize(word, "".join(p[0]), p, collapse=True)),
+                fold(unicodedata.normalize(
+                    "NFC", it._finalize(word, "".join(p[0]), p, collapse=True))),
                 strip_stress, broad, extra_strip=extra)
             fin.append(s)
         if not fin or not fin[0]:

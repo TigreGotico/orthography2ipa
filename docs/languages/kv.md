@@ -25,7 +25,7 @@ Komi is an Uralic language, written in the Cyrillic script. Glottolog places it 
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1918, living |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`kv` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kv) |
 | Spec file | [`kv.json`](../../orthography2ipa/data/kv.json) |
 <!-- atlas:header end -->

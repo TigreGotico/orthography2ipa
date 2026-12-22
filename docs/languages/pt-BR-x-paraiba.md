@@ -27,7 +27,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## Parent and ancestry
 
-The spec sets `parent` to `pt-BR` and inherits Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. It shares four features with [`pt-BR-x-recife`](pt-BR-dialects.md#pernambucano-pt-br-x-recife): dental /t d/ before /i/, open pretonic vowels, the aspirate coda /R/, and the deletion of a word-final /R/. It differs from Recife in the coda /S/. The final vowels and the nasal diphthongs come from `pt-BR`.
+The spec sets `inherits` to `pt-BR` and takes Brazilian Portuguese through `graphemes_base`, `allophones_base` and `positional_graphemes_base`. It shares four features with [`pt-BR-x-recife`](pt-BR-dialects.md#pernambucano-pt-br-x-recife): dental /t d/ before /i/, open pretonic vowels, the aspirate coda /R/, and the deletion of a word-final /R/. It differs from Recife in the coda /S/. The final vowels and the nasal diphthongs come from `pt-BR`.
 
 ## Modelled features
 

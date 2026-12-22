@@ -25,7 +25,7 @@ Veps is an Uralic language, written in the Latin script. Glottolog places it in 
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1989, living |
-| Parent | [Uralic](https://tigregotico.github.io/orthography2ipa/#x-clade-ural1272) `x-clade-ural1272` |
+| Parent | [Proto-Uralic (family node)](https://tigregotico.github.io/orthography2ipa/#urj) `urj` |
 | Explorer | [`vep` in the data explorer](https://tigregotico.github.io/orthography2ipa/#vep) |
 | Spec file | [`vep.json`](../../orthography2ipa/data/vep.json) |
 <!-- atlas:header end -->

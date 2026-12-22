@@ -248,7 +248,7 @@ def test_ipa_babylm_is_espeak_derived():
 def test_ipa_childes_languages_are_real_spec_codes():
     from orthography2ipa import available_codes
 
-    unknown = sorted(set(_IPA_CHILDES_FOLDERS) - set(available_codes()))
+    unknown = sorted(set(_IPA_CHILDES_FOLDERS) - set(available_codes(include_stubs=True)))
     assert not unknown, f"ipa_childes languages with no spec: {unknown}"
 
 
@@ -319,12 +319,13 @@ class TestGatingFieldDerivedAndRendered:
         Portal da Língua Portuguesa rows left ``portuguese_unified`` for
         ``portal_lupo``: that removes the twelve ``portuguese_unified`` and
         ``portuguese_unified_corrected`` rows of the six Portal regions and
-        adds one ``portal_lupo`` row for each region."""
+        adds one ``portal_lupo`` row for each region. It was 743 before
+        ``clips_it`` was registered, and that set adds one row, ``it-IT``/``clips_it``."""
         path = os.path.join(
             os.path.dirname(__file__), "..", "benchmarks", "results.json")
         with open(path, encoding="utf-8") as fh:
             rows = json.load(fh)
-        assert len(rows) == 743
+        assert len(rows) == 744
         mismatched = [
             (r["lang"], r["dataset"]) for r in rows
             if r.get("gating")

@@ -32,11 +32,12 @@ def inputs(codes: List[str], args) -> List[List[str]]:
     its shipped gold TSV (orthography2ipa/data/gold/*/CODE.tsv)."""
     sys.path.insert(0, str(REPO / "scripts"))
     import benchmark
-    benchmark.CACHE_DIR = str(args.cache)
+    cache = str(args.cache) if args.cache else benchmark.CACHE_DIR
+    benchmark.CACHE_DIR = cache
     wikipron = [code for code in codes if code in benchmark._WIKIPRON_FILES]
     for code in wikipron:
         benchmark.load_wikipron(code, 1)
-    groups = [["--gold-langs", "--gold-cache", str(args.cache), "--limit", str(args.limit),
+    groups = [["--gold-langs", "--gold-cache", cache, "--limit", str(args.limit),
                *[arg for code in wikipron for arg in ("--lang", code)]]]
     for code in sorted(set(codes) - set(wikipron)):
         tsv = next((REPO / "orthography2ipa" / "data" / "gold").glob(f"*/{code}.tsv"), None)
@@ -77,7 +78,8 @@ def lua_failures(results: list) -> List[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limit", type=int, default=300)
-    ap.add_argument("--cache", type=Path, default=REPO / ".benchmark_cache")
+    ap.add_argument("--cache", type=Path, default=None,
+                    help="gold cache directory (default: the benchmark cache)")
     ap.add_argument("--out", type=Path, default=REPO / "ir-parity-reports")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,7 @@ see: `docs/languages/en-GB.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 8 sources and has 4 scored datasets.
+American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 9 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > General American (GA), reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark, see BROAD BY DECLARATION and the no-length-marks paragraph below).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 8 works, from 1953 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 7 of the 85 spellings of its letter table and takes the other 78 from [British English (RP)](en-GB.md) `en-GB`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 9 works, from 1953 to 2026. 1 of them is a Wikipedia article. [Sources](#sources) lists them. The spec file writes 7 of the 85 spellings of its letter table and takes the other 78 from [British English (RP)](en-GB.md) `en-GB`.
 
 The [spec file](../../orthography2ipa/data/en-US.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,7 +50,7 @@ No spec names `en-US` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 8 works. 1 of them have a DOI or a URL. The spec file holds a note on what 7 of them support.
+The spec cites 9 works. 2 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
 
 1. <a id="src-wells1982_vol3"></a>Wells, J.C. (1982). *Accents of English, Vol. 3: Beyond the British Isles*. Cambridge University Press.
 2. <a id="src-ladefoged1999_ame"></a>Ladefoged, P. (1999). *American English*. Cambridge University Press.
@@ -60,6 +60,7 @@ The spec cites 8 works. 1 of them have a DOI or a URL. The spec file holds a not
 6. <a id="src-labov2006_anae"></a>Labov, W., Ash, S. & Boberg, C. (2006). *The Atlas of North American English: Phonetics, Phonology and Sound Change*. Mouton de Gruyter.
 7. <a id="src-kretzschmar2004"></a>Kretzschmar, W.A. (2004). *Standard American English pronunciation*. Mouton de Gruyter.
 8. <a id="src-wp_english_orthography"></a>Wikipedia contributors (2026). *English orthography*. Wikipedia. Cited: Spelling-to-sound correspondences. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083)
+9. <a id="src-oald_online"></a>Oxford University Press (2026). *Oxford Advanced Learner's Dictionary (online), pronunciation entries*. Oxford University Press. Cited: entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow. [oxfordlearnersdictionaries.com](https://www.oxfordlearnersdictionaries.com/)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -229,7 +230,7 @@ The spec applies 38 allophone rules after the letters are read. The change colum
 | `EN_GB_ES_SYNCOPE` | /ɛ ə iː/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | [Wells 2008](#src-wells2008), Cruttenden 2014 |
 | `EN_GB_ES_VOICING_AFTER_MUTE_E` | /s/ → [z], word-finally, spelled ⟨s⟩, after ⟨e⟩, with more context in the spec | - | [Wells 2008](#src-wells2008), Cruttenden 2014 |
 | `EN_GB_ES_VOICING_AFTER_EPENTHESIS` | /s/ → [z], word-finally, spelled ⟨s⟩, after ⟨e⟩, with more context in the spec | - | [Wells 2008](#src-wells2008), Cruttenden 2014 |
-| `EN_GB_OING_HIATUS` | /ɔɪ/ → [oʊɪ], spelled ⟨oi⟩, before ⟨ng⟩, with more context in the spec | - | - |
+| `EN_GB_OING_HIATUS` | /ɔɪ/ → [oʊɪ], spelled ⟨oi⟩, before ⟨ng⟩, with more context in the spec | - | Carney 1994 |
 | `EN_GB_FINAL_E_SOLE_VOWEL` | ∅ → [i], word-finally, spelled ⟨e⟩, with more context in the spec | ⟨be⟩ [bi] | [Kenyon 1953](#src-kenyon1953) |
 | `EN_GB_FINAL_Y_MONOSYLLABLE` | /i/ → [aɪ], word-finally, spelled ⟨y⟩, with more context in the spec | ⟨my⟩ [maɪ] | [English orthography 2026](#src-wp_english_orthography) |
 | `EN_GB_UNSTRESSED_FINAL_OW` | /aʊ/ → [oʊ], word-finally, unstressed, spelled ⟨ow⟩ | - | [Wells 1982](#src-wells1982_vol3) |
@@ -237,7 +238,7 @@ The spec applies 38 allophone rules after the letters are read. The change colum
 | `EN_GB_UNSTRESSED_OW_BEFORE_ED` | /aʊ/ → [oʊ], unstressed, spelled ⟨ow⟩, before ⟨e⟩, with more context in the spec | - | [Wells 1982](#src-wells1982_vol3) |
 | `EN_GB_UNSTRESSED_OW_BEFORE_ING` | /aʊ/ → [oʊ], unstressed, spelled ⟨ow⟩, before ⟨i⟩, with more context in the spec | - | [Wells 1982](#src-wells1982_vol3) |
 | `EN_US_FINAL_S_VOICING_AFTER_TENSE_VOWEL` | /s/ → [z], word-finally, before a word boundary, after [i] [u] [eɪ] [oʊ] [aɪ] [aʊ] [ɔɪ] [ɑ] and 16 more, spelled ⟨s⟩ | ⟨days⟩ [deɪz] | [Wells 1982](#src-wells1982_vol3), [Kenyon 1953](#src-kenyon1953) |
-| `EN_US_LOT_PALM_MERGER` | /ɒ/ → [ɑ] | - | [Wells 1982](#src-wells1982_vol3) |
+| `EN_US_LOT_PALM_MERGER` | /ɒ/ → [ɑ] | ⟨lot⟩ [lɑːt] | [Wells 1982](#src-wells1982_vol3) |
 | `EN_US_NURSE_RCOLOURED` | /ɜːɹ/ → [ɝ] | - | [Wells 1982](#src-wells1982_vol3), [Ladefoged 2011](#src-ladefoged2011), [Kenyon 1953](#src-kenyon1953) |
 | `EN_US_LETTER_RCOLOURED` | /əɹ/ → [ɚ] | - | [Wells 1982](#src-wells1982_vol3), [Ladefoged 2011](#src-ladefoged2011), [Kenyon 1953](#src-kenyon1953) |
 | `EN_US_START_NO_LENGTH` | /ɑːɹ/ → [ɑɹ] | - | [Wells 1982](#src-wells1982_vol3), [Kenyon 1953](#src-kenyon1953), [Labov 2006](#src-labov2006_anae) |

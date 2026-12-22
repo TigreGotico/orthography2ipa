@@ -25,7 +25,7 @@ Luba-Katanga (Kiluba) is a Bantu language, written in the Latin script. Glottolo
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1900, living |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`lu` in the data explorer](https://tigregotico.github.io/orthography2ipa/#lu) |
 | Spec file | [`lu.json`](../../orthography2ipa/data/lu.json) |
 <!-- atlas:header end -->

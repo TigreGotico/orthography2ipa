@@ -58,7 +58,7 @@
   "source": "glottolog",
   "notes": "Glottolog's representative point."
  },
- "inherits": "x-clade-atla1278",
+ "inherits": "nic",
  "phonemes": [
   "j",
   "k",

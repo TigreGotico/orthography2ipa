@@ -25,7 +25,7 @@ Shan is a Tai-Kadai language, written in the Shan (Burmese-derived) script. Glot
 | Script | [Shan (Burmese-derived)](by-script.md#shan-burmese-derived) (abugida) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1500, living |
-| Parent | [Tai-Kadai](https://tigregotico.github.io/orthography2ipa/#x-clade-taik1256) `x-clade-taik1256` |
+| Parent | [Proto-Tai-Kadai (family node)](https://tigregotico.github.io/orthography2ipa/#tai) `tai` |
 | Explorer | [`shn` in the data explorer](https://tigregotico.github.io/orthography2ipa/#shn) |
 | Spec file | [`shn.json`](../../orthography2ipa/data/shn.json) |
 <!-- atlas:header end -->

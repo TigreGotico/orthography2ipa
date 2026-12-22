@@ -36,7 +36,7 @@ def test_registered_languages_are_real_spec_codes():
     tags, and no gold registered against a language the engine cannot load."""
     from orthography2ipa import available_codes
 
-    codes = set(available_codes())
+    codes = set(available_codes(include_stubs=True))
     unknown = sorted(set(_IPADICT_FILES) - codes)
     assert not unknown, f"ipadict langs with no spec: {unknown}"
 

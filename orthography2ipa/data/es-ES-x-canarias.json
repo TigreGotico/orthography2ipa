@@ -76,7 +76,10 @@
         "x"
       ],
       "surface": "h",
-      "notes": "Canarian /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is a glottal/pharyngeal aspirate [h], never the Castilian velar [x] — a defining Atlantic feature shared with Andalusian and Caribbean Spanish: cojo [ˈkoho], trabajo [tɾaˈβaho], coge [ˈkohe] (Hualde 2005, The Sounds of Spanish, ch. on Canarian and Caribbean varieties; Zamora Vicente 1960, Dialectología española §El español de Canarias). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] (which is a different phoneme) is untouched."
+      "notes": "Canarian /x/ (⟨j⟩ and ⟨g⟩ before front vowel) is a glottal/pharyngeal aspirate [h], never the Castilian velar [x] — a defining Atlantic feature shared with Andalusian and Caribbean Spanish: cojo [ˈkoho], trabajo [tɾaˈβaho], coge [ˈkohe] (Hualde 2005, The Sounds of Spanish, ch. on Canarian and Caribbean varieties; Zamora Vicente 1960, Dialectología española §El español de Canarias). Only the /x/ phoneme is rewritten; intervocalic /ɡ/→[ɣ] (which is a different phoneme) is untouched. Source check: Díaz Alayón (1990), p. 57, a survey of earlier studies, writes that in Santa Cruz de Tenerife there is more advance of «la sonorización y debilitamiento de la aspirada -/X/-». The page calls the Canarian /x/ an aspirate. It gives no [h] value and no rule for ⟨j⟩ and ⟨g⟩. This check did not read Hualde (2005) or Zamora Vicente (1960).",
+      "source_id": "diaz_alayon1990",
+      "locator": "p. 57",
+      "citation_status": "partial"
     },
     {
       "id": "ES_NASAL_VELAR",
@@ -91,7 +94,10 @@
         "w"
       ],
       "syllable_position": "coda",
-      "notes": "Overrides the es-ES rule without /x/. Here /x/ is the glottal [h] (CANARIAS_X_TO_H), not a velar consonant. Navarro Tomás (1918, § 133, pp. 111-112) gives [ŋ] before a velar consonant, and no source in this spec gives [ŋ] before [h]. ES_EXT_FINAL_N_VELAR also leaves a nasal unchanged before [h]. So a coda nasal is [ŋ] only before k ɡ ɣ w."
+      "notes": "Overrides the es-ES rule without /x/. Here /x/ is the glottal [h] (CANARIAS_X_TO_H), not a velar consonant. Navarro Tomás (1918, § 133, pp. 111-112) gives [ŋ] before a velar consonant, and no source in this spec gives [ŋ] before [h]. ES_EXT_FINAL_N_VELAR also leaves a nasal unchanged before [h]. So a coda nasal is [ŋ] only before k ɡ ɣ w. Source check: Navarro Tomás (1918), § 133, pp. 111-112: «La n final de sílaba, en contacto con una consonante velar siguiente, se asimila» to the velar articulation; the contact is complete before g and k, but it «no suele serlo ante la fricativa x y mucho menos ante la semiconsonante w». The page gives [ŋ] before velar consonants. It does not mention [h], and it gives [ŋ] before w as rarer than before g and k.",
+      "source_id": "navarro1918",
+      "locator": "§ 133, pp. 111-112",
+      "citation_status": "partial"
     },
     {
       "id": "ES_S_VOICING",
@@ -163,8 +169,18 @@
       "title": "Manual de pronunciación española",
       "publisher": "Centro de Estudios Históricos, Madrid",
       "url": "https://archive.org/details/manualdepronunci00navauoft",
-      "pages": "§ 87 p. 66",
-      "notes": "First edition, read in the archive.org scan. § 87: word-final n before a word-initial p or b is [m] (un buen baile, en pie, sin par)."
+      "pages": "§ 87 p. 66; § 133 pp. 111-112",
+      "notes": "First edition, read in the archive.org scan. § 87: word-final n before a word-initial p or b is [m] (un buen baile, en pie, sin par). § 133 (pp. 111-112): word-final n before a velar consonant takes the velar articulation."
+    },
+    {
+      "id": "diaz_alayon1990",
+      "author": "Díaz Alayón, Carmen",
+      "year": 1990,
+      "title": "Los estudios del español de Canarias",
+      "publisher": "Thesaurus 45(1)",
+      "url": null,
+      "pages": "p. 57",
+      "notes": "READ (saved article). A survey of earlier studies, so a secondary source. p. 57 reports that in Santa Cruz de Tenerife «la sonorización y debilitamiento de la aspirada -/X/-» is more advanced."
     }
   ],
   "wikipedia": [

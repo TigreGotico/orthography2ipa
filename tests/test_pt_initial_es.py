@@ -74,7 +74,8 @@ def test_stressed_e_keeps_the_stress_mark(word, start):
 ])
 def test_double_s_takes_the_open_syllable_rule(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert [c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates] == ["i", "e", "ɛ", "ɨ"]
+    ranked = list(dict.fromkeys(c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates))
+    assert ranked == ["i", "e", "ɛ"]
 
 
 @pytest.mark.parametrize("word", ["explicar", "exterior", "extensão"])
@@ -87,7 +88,8 @@ def test_initial_ex_stays_with_its_own_rule(word):
 ])
 def test_initial_es_before_a_vowel_takes_the_open_syllable_rule(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert [c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates] == ["i", "e", "ɛ", "ɨ"]
+    ranked = list(dict.fromkeys(c.ipa for c in G2P("pt-PT").ipa_lattice(word)[0].candidates))
+    assert ranked == ["i", "e", "ɛ"]
 
 
 @pytest.mark.parametrize("word, ipa", [

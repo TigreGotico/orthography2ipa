@@ -129,7 +129,7 @@ def test_the_arabic_specs_opt_in():
     from orthography2ipa import available_codes
 
     opted_in = {
-        code for code in available_codes()
+        code for code in available_codes(include_stubs=True)
         if (get(code).stress and get(code).stress.quantity_sensitive)
     }
     assert {"ar", "arb", "ars-SA", "acw-SA", "arz-EG"} <= opted_in
@@ -158,7 +158,7 @@ def test_the_arabic_specs_opt_in():
             code = base
         return code
 
-    inherits_from_arabic = {c for c in available_codes() if _graphemes_root(c) == "arb"}
+    inherits_from_arabic = {c for c in available_codes(include_stubs=True) if _graphemes_root(c) == "arb"}
     assert {"sqr", "xaa"} <= inherits_from_arabic
     assert not {"mt", "acy"} & inherits_from_arabic, (
         "a genetic parent is not a graphemes base")

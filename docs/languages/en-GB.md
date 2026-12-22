@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-British English (RP) is a West Germanic language, written in the Latin script. Its code names United Kingdom. The `en-GB` spec is at the research tier. It cites 15 sources and has 4 scored datasets.
+British English (RP) is a West Germanic language, written in the Latin script. Its code names United Kingdom. The `en-GB` spec is at the research tier. It cites 16 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -211,7 +211,7 @@ These specs name `en-GB` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 15 works. 5 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
+The spec cites 16 works. 6 of them have a DOI or a URL. The spec file holds a note on what 12 of them support.
 
 1. <a id="src-wells1982_vol1"></a>Wells, J.C. (1982). *Accents of English, Vol. 1: An Introduction*. Cambridge University Press.
 2. <a id="src-wells1982_vol2"></a>Wells, J.C. (1982). *Accents of English, Vol. 2: The British Isles*. Cambridge University Press.
@@ -228,6 +228,7 @@ The spec cites 15 works. 5 of them have a DOI or a URL. The spec file holds a no
 13. <a id="src-hayes1995"></a>Hayes, B. (1995). *Metrical Stress Theory: Principles and Case Studies*. University of Chicago Press.
 14. <a id="src-wp_english_orthography"></a>Wikipedia contributors (2026). *English orthography*. Wikipedia. Cited: Spelling-to-sound correspondences. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083)
 15. <a id="src-wp_english_auxiliary_verbs"></a>Wikipedia contributors (2026). *English auxiliary verbs*. Wikipedia. Cited: Unstressed and contracted forms of individual verbs. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=English_auxiliary_verbs&oldid=1380541835)
+16. <a id="src-oald_online"></a>Oxford University Press (2026). *Oxford Advanced Learner's Dictionary (online), pronunciation entries*. Oxford University Press. Cited: entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow. [oxfordlearnersdictionaries.com](https://www.oxfordlearnersdictionaries.com/)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -422,13 +423,13 @@ The spec applies 48 allophone rules after the letters are read. The change colum
 | `EN_GB_ES_SYNCOPE` | /ɛ ə iː/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ES_VOICING_AFTER_MUTE_E` | /s/ → [z], word-finally, spelled ⟨s⟩, after ⟨e⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ES_VOICING_AFTER_EPENTHESIS` | /s/ → [z], word-finally, spelled ⟨s⟩, after ⟨e⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
-| `EN_GB_OING_HIATUS` | /ɔɪ/ → [əʊɪ], spelled ⟨oi⟩, before ⟨ng⟩, with more context in the spec | - | [Carney 1994](#src-carney1994) |
+| `EN_GB_OING_HIATUS` | /ɔɪ/ → [əʊɪ], spelled ⟨oi⟩, before ⟨ng⟩, with more context in the spec | ⟨going⟩ [ˈɡəʊɪŋ] | [Carney 1994](#src-carney1994) |
 | `EN_GB_FINAL_E_SOLE_VOWEL` | ∅ → [iː], word-finally, spelled ⟨e⟩, with more context in the spec | ⟨be⟩ [biː] | [English orthography 2026](#src-wp_english_orthography) |
 | `EN_GB_FINAL_Y_MONOSYLLABLE` | /i/ → [aɪ], word-finally, spelled ⟨y⟩, with more context in the spec | ⟨my⟩ [maɪ] | [English orthography 2026](#src-wp_english_orthography) |
-| `EN_GB_UNSTRESSED_FINAL_OW` | /aʊ/ → [əʊ], word-finally, unstressed, spelled ⟨ow⟩ | - | - |
-| `EN_GB_UNSTRESSED_OW_BEFORE_S` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨s⟩, with more context in the spec | - | - |
-| `EN_GB_UNSTRESSED_OW_BEFORE_ED` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨e⟩, with more context in the spec | - | - |
-| `EN_GB_UNSTRESSED_OW_BEFORE_ING` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_UNSTRESSED_FINAL_OW` | /aʊ/ → [əʊ], word-finally, unstressed, spelled ⟨ow⟩ | ⟨yellow⟩ [ˈjeləʊ] | - |
+| `EN_GB_UNSTRESSED_OW_BEFORE_S` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨s⟩, with more context in the spec | ⟨follows⟩ [ˈfɒləʊz] | - |
+| `EN_GB_UNSTRESSED_OW_BEFORE_ED` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨e⟩, with more context in the spec | ⟨followed⟩ [ˈfɒləʊd] | - |
+| `EN_GB_UNSTRESSED_OW_BEFORE_ING` | /aʊ/ → [əʊ], unstressed, spelled ⟨ow⟩, before ⟨i⟩, with more context in the spec | ⟨following⟩ [ˈfɒləʊɪŋ] | - |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="pin|tap|button|butter|leaf|feel|ambitious|arrive|bathe|bird|city|dance|delicious|digestion" -->

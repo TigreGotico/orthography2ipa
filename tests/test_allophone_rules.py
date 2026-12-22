@@ -36,6 +36,7 @@ def _ipa(lang: str, word: str) -> str:
 from orthography2ipa.json_loader import _overlay_by_id
 from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
 from orthography2ipa.rescorer import LatticeRescorer
+from orthography2ipa.schema import AllophoneRuleModel
 from orthography2ipa.types import (
     FIELD_INHERITANCE,
     AllophoneRule,
@@ -44,6 +45,7 @@ from orthography2ipa.types import (
     StressRules,
     fields_missing_inheritance_decision,
 )
+from tests.tok_best import best_ipa
 
 
 # ─── helpers ───────────────────────────────────────────────────────────
@@ -61,7 +63,7 @@ def _tok_best(spec, word):
     """Tokenizer-path best transcription with the spec's rules applied."""
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 # ─── Mechanism: devoicing word-finally ONLY ────────────────────────────
@@ -82,7 +84,7 @@ def test_absent_allophone_rules_byte_identical():
     assert compile_allophone_rescorer(plain.allophone_rules) is None
     tok = PhonetokTokenizer(plain)
     for w in ("dad", "ad", "da", "aada"):
-        assert tok.ipa_best(w) == tok.ipa_best(w, rescorer=None) == \
+        assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None) == \
             _tok_best(plain, w)
 
 
@@ -220,9 +222,9 @@ def test_composition_with_user_rescorer():
     tok = PhonetokTokenizer(spec)
     allo = compile_allophone_rescorer(spec.allophone_rules)
     # User rescorer promotes 'c'→/k/; then allophony rewrites word-final /k/→q.
-    assert tok.ipa_best("ac", rescorer=[PromoteK(), allo]) == "aq"
+    assert best_ipa(tok, "ac", rescorer=[PromoteK(), allo]) == "aq"
     # Order matters: allophony first sees /s/ on top (no /k/), so no rewrite.
-    assert tok.ipa_best("ac", rescorer=[allo, PromoteK()]) == "ak"
+    assert best_ipa(tok, "ac", rescorer=[allo, PromoteK()]) == "ak"
 
 
 # ─── apply_allophony toggle ────────────────────────────────────────────
@@ -394,6 +396,24 @@ class TestOffsetContext:
         assert _ipa("uk", "Ізмір") == "izʲmʲir"
         # ⟨знання⟩ keeps a plain ⟨з⟩: the ⟨н⟩ after it is not softened by ⟨а⟩
         assert _ipa("uk", "знання") == "znanʲːa"
+
+    def test_a_grapheme_two_slots_ahead_decides(self):
+        """``followed_by_grapheme_2`` reads the letter after the next letter."""
+        rule = AllophoneRule(id="G2", phonemes=("k",), surface="x",
+                             followed_by_grapheme=("b",),
+                             followed_by_grapheme_2=("A",))
+        spec = _spec({"a": ["a"], "b": ["b"], "t": ["t"], "k": ["k"]}, (rule,))
+        assert _tok_best(spec, "kba") == "xba"   # a stands two ahead
+        assert _tok_best(spec, "kbt") == "kbt"   # t stands two ahead
+        assert _tok_best(spec, "kb") == "kb"     # nothing stands two ahead
+
+    def test_the_loader_and_the_schema_keep_followed_by_grapheme_2(self):
+        rule = next(r for r in get("afb").allophone_rules
+                    if r.id == "GULF_K_STOP_BEFORE_GLIDE")
+        assert "ا" in rule.followed_by_grapheme_2
+        model = AllophoneRuleModel(id="X", phonemes="k", surface="x",
+                                   followed_by_grapheme_2=["a"])
+        assert model.followed_by_grapheme_2 == ["a"]
 
 
 class TestRequiresOtherNucleus:

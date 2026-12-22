@@ -22,7 +22,7 @@ Sidamo is a Cushitic language, written in the Latin script. Glottolog places it 
 | Region | [Africa](by-region.md#africa) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Cushitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cush1243) `x-clade-cush1243` |
+| Parent | [Proto-Cushitic (family node)](https://tigregotico.github.io/orthography2ipa/#cus) `cus` |
 | Explorer | [`sid` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sid) |
 | Spec file | [`sid.json`](../../orthography2ipa/data/sid.json) |
 <!-- atlas:header end -->

@@ -43,8 +43,10 @@ The file name is `{dataset}_{lang}.jsonl`, with the hyphens of the language tag 
 `scripts/build_gold_corrections.py` writes every file in this folder again. It reads the upstream gold through the base loaders of `scripts/benchmark.py`, and each builder sees only the spelling and the reading. The build is deterministic: on an unchanged upstream cache it writes the committed bytes again. For each overlay it prints the upstream pairs it read and the rows it wrote. It also prints the counts of corrected and skipped rows.
 
 ```
-PYTHONPATH=. python scripts/build_gold_corrections.py
+PYTHONPATH=. python scripts/build_gold_corrections.py --write
 ```
+
+`--check` replaces `--write` to compare the committed files with a new build. It writes nothing and exits 1 with the name of each stale file.
 
 ## `vox_communis_vi.jsonl`
 

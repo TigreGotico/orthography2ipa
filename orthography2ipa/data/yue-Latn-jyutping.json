@@ -245,7 +245,7 @@
     "https://en.wikipedia.org/wiki/Cantonese"
   ],
   "urls": [
-    "https://glottolog.org/resource/languoid/id/cant1236",
+    "https://glottolog.org/resource/languoid/id/yuec1235",
     "https://lshk.org/jyutping-scheme/"
   ],
   "tone_inventory": {
@@ -305,7 +305,7 @@
       "code": "yue",
       "role": "parent",
       "weight": 1.0,
-      "notes": "Same ISO 639-3-less / Glottolog language (cant1236, Cantonese); this spec supplies the Jyutping Latin-romanization grapheme map that `yue.json`'s Han-script stub explicitly leaves for a romanization to fill, exactly as `nan-Latn-pehoeji` fills the same gap for `nan`."
+      "notes": "Same ISO 639-3-less / Glottolog language (yuec1235, Yue Chinese); this spec supplies the Jyutping Latin-romanization grapheme map that `yue.json`'s Han-script stub explicitly leaves for a romanization to fill, exactly as `nan-Latn-pehoeji` fills the same gap for `nan`."
     }
   ],
   "location": {

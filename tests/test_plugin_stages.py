@@ -115,7 +115,7 @@ def test_no_shipped_spec_names_a_plugin():
     and it ships no weights. The engine decides the pipeline; the spec describes
     the language."""
     from orthography2ipa import available_codes
-    named = [c for c in available_codes() if get(c).plugins]
+    named = [c for c in available_codes(include_stubs=True) if get(c).plugins]
     assert named == []
 
 

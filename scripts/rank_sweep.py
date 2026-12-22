@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, "scripts")
 
-from benchmark import (DATASETS, _prosody_marks, levenshtein,  # noqa: E402
+from benchmark import (DATASETS, HYP_FOLDS, _prosody_marks, levenshtein,  # noqa: E402
                        normalize)
 
 from orthography2ipa import G2P  # noqa: E402
@@ -21,6 +21,7 @@ def dump(lang: str, path: str, dataset: str = "wikipron") -> None:
     pairs = DATASETS[dataset][0](lang, sys.maxsize)
     engine = G2P(lang)
     extra = _prosody_marks(lang)
+    fold = HYP_FOLDS.get(dataset, str)
     refs = {}
     for word, gold in pairs:
         refs.setdefault(word, []).append(gold)
@@ -29,7 +30,7 @@ def dump(lang: str, path: str, dataset: str = "wikipron") -> None:
             if " " in word:
                 continue
             try:
-                hyp = normalize(engine.transcribe_word(word), True, True,
+                hyp = normalize(fold(engine.transcribe_word(word)), True, True,
                                 extra_strip=extra)
             except Exception:
                 continue

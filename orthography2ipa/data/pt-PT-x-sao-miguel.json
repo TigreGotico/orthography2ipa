@@ -55,7 +55,8 @@
         "i"
       ],
       "followed_by": "vowel",
-      "notes": "Insular palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], Filipa -> [fiˈʎipɐ]. SOURCING: attested for São Miguel by the 8-accents overview (Portuguese With Leo, native-speaker source, https://www.youtube.com/watch?v=pitj0XxYO7I), which groups São Miguel with Madeira for the /l/->[ʎ] after /i/ (Filipa -> 'Flhipa'). HONESTY: the São Miguel deep-dive (Portuguese With Leo, 'Sotaque e expressões dos Açores - São Miguel', https://www.youtube.com/watch?v=6IqeBcjK_fk) does NOT itself demonstrate this feature; it is modelled here from the overview and CORROBORATED by the Madeira deep-dive (https://www.youtube.com/watch?v=azx_3sbqwEA), where the same '-il -> -ilh' process is strongly and explicitly attested ('sempre que há um -i antes de um -l ... acrescentamos o som de lhe ao -l', quilómetro -> 'quilhómetro'), and by Segura (2013), who describes intervocalic /l/->[ʎ] palatalisation for the Atlantic islands. Same exact gate as pt-PT-x-madeira MAD_L_PALATALISATION: a preceding /i/ and a following vowel (an /l/ after any other front vowel is untouched: teleférico)."
+      "notes": "UNSOURCED: Lipski (2018), p. 503, states the /l/ palatalisation for Madeira, not for São Miguel. Insular palatalisation of an intervocalic /l/ to [ʎ] after /i/: quilo -> [ˈkiʎu], mochila -> [muˈʃiʎɐ], Filipa -> [fiˈʎipɐ]. SOURCING: attested for São Miguel by the 8-accents overview (Portuguese With Leo, native-speaker source, https://www.youtube.com/watch?v=pitj0XxYO7I), which groups São Miguel with Madeira for the /l/->[ʎ] after /i/ (Filipa -> 'Flhipa'). HONESTY: the São Miguel deep-dive (Portuguese With Leo, 'Sotaque e expressões dos Açores - São Miguel', https://www.youtube.com/watch?v=6IqeBcjK_fk) does NOT itself demonstrate this feature; it is modelled here from the overview and CORROBORATED by the Madeira deep-dive (https://www.youtube.com/watch?v=azx_3sbqwEA), where the same '-il -> -ilh' process is strongly and explicitly attested ('sempre que há um -i antes de um -l ... acrescentamos o som de lhe ao -l', quilómetro -> 'quilhómetro'), and by Segura (2013), who describes intervocalic /l/->[ʎ] palatalisation for the Atlantic islands. Same exact gate as pt-PT-x-madeira MAD_L_PALATALISATION: a preceding /i/ and a following vowel (an /l/ after any other front vowel is untouched: teleférico).",
+      "citation_status": "unsourced"
     },
     {
       "id": "SM_U_FRONTING",
@@ -101,7 +102,8 @@
         "êi"
       ],
       "followed_by": "coda_nasal",
-      "notes": "Guard for SM_EI_MONOPHTHONG. Before a coda nasal ⟨ei⟩ is nasal (hein, reimplantar), not the oral falling diphthong that the source reduces, so it keeps the pt-PT reading."
+      "notes": "UNSOURCED: no saved source states this guard. Guard for SM_EI_MONOPHTHONG. Before a coda nasal ⟨ei⟩ is nasal (hein, reimplantar), not the oral falling diphthong that the source reduces, so it keeps the pt-PT reading.",
+      "citation_status": "unsourced"
     },
     {
       "id": "SM_EI_MONOPHTHONG",

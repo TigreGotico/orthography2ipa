@@ -14,7 +14,7 @@ gold set (order 100 entries) can be dominated by exactly that.
 
 This script does not touch any spec or any board file. It reads the
 already-scored rows in benchmarks/results.json, reloads each row's gold
-from the on-disk ``.benchmark_cache`` (never fetching new data — a cache
+from the on-disk gold cache (never fetching new data — a cache
 miss makes the row unmeasurable and it is skipped, reported separately),
 splits the gold into a "trivial" and a "real-word" subset per the
 definition below, and scores each subset with the harness's own
@@ -228,9 +228,9 @@ def score_row(lang: str, dataset: str, board_n: int, board_per: float,
                 "trivial_per": None, "real_per": None, "gap": None}
 
     _, _, _, trivial_per, _ = evaluate_words(
-        trivial, lang, strip_stress=True, broad=True)
+        trivial, lang, strip_stress=True, broad=True, dataset=dataset)
     _, real_covered, _, real_per, _ = evaluate_words(
-        real, lang, strip_stress=True, broad=True) if real else \
+        real, lang, strip_stress=True, broad=True, dataset=dataset) if real else \
         (0, 0, [], None, None)
 
     gap = None if real_per is None else round(real_per - trivial_per, 4)

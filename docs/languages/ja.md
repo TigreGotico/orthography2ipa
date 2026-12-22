@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Japanese is a Japonic language, written in the Kana script. Glottolog places it in Japan. The `ja` spec is at the research tier. It cites 4 sources and has 2 scored datasets.
+Japanese is a Japonic language, written in the Kana script. Glottolog places it in Japan. The `ja` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -38,7 +38,7 @@ The notes of the spec file open with these words:
 
 > Standard Tokyo Japanese. Moraic structure: each kana = one mora. The moraic nasal /N/ and the moraic obstruent /Q/ are placeless archiphonemes realised by allophone_rules from the following segment.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1987 to 2012. [Sources](#sources) lists them. The spec file writes all 305 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1987 to 2021. [Sources](#sources) lists them. The spec file writes all 305 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/ja.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -52,12 +52,15 @@ No spec names `ja` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 0 of them have a DOI or a URL.
+The spec cites 7 works. 3 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
 
 1. <a id="src-vance1987"></a>Vance, T.J. (1987). *An Introduction to Japanese Phonology*. SUNY Press.
 2. <a id="src-vance2008"></a>Vance, T.J. (2008). *The Sounds of Japanese*. Cambridge University Press.
 3. <a id="src-labrune2012"></a>Labrune, L. (2012). *The Phonology of Japanese*. Oxford University Press.
 4. <a id="src-ladefoged_maddieson1996"></a>Ladefoged, P. & Maddieson, I. (1996). *The Sounds of the World's Languages*. Blackwell.
+5. <a id="src-okada1991"></a>Okada, H. (1991). *Japanese*. Journal of the International Phonetic Association 21(2), 94-96. Cited: 94-96. DOI [10.1017/S002510030000445X](https://doi.org/10.1017/S002510030000445X)
+6. <a id="src-youngberg2021"></a>Youngberg, C. (2021). *Representing the moraic nasal in Japanese: evidence from Tōkyō, Ōsaka and Kagoshima*. Glossa 6(1). [glossa-journal.org](https://www.glossa-journal.org/article/id/5443/)
+7. <a id="src-kawahara2006"></a>Kawahara, S. (2006). *A faithfulness ranking projected from a perceptibility scale: The case of [+voice] in Japanese*. Language 82(3), accepted manuscript ROA-749. [roa.rutgers.edu](https://roa.rutgers.edu/files/749-0605/749-KAWAHARA-0-0.PDF)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -418,32 +421,32 @@ The spec applies 26 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `JA_Q_GEMINATE_K` | /ʔ/ → [k], before [k] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_KY` | /ʔ/ → [kʲ], before [kʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_G` | /ʔ/ → [ɡ], before [ɡ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_K` | /ʔ/ → [k], before [k] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_KY` | /ʔ/ → [kʲ], before [kʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_G` | /ʔ/ → [ɡ], before [ɡ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Kawahara 2006](#src-kawahara2006) |
 | `JA_Q_GEMINATE_GY` | /ʔ/ → [ɡʲ], before [ɡʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_P` | /ʔ/ → [p], before [p] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_PY` | /ʔ/ → [pʲ], before [pʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_B` | /ʔ/ → [b], before [b] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_P` | /ʔ/ → [p], before [p] | ⟨e.g.⟩ [happo:] | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_PY` | /ʔ/ → [pʲ], before [pʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_B` | /ʔ/ → [b], before [b] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Kawahara 2006](#src-kawahara2006) |
 | `JA_Q_GEMINATE_BY` | /ʔ/ → [bʲ], before [bʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_T` | /ʔ/ → [t], before [t] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_D` | /ʔ/ → [d], before [d] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_S` | /ʔ/ → [s], before [s] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_T` | /ʔ/ → [t], before [t] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_D` | /ʔ/ → [d], before [d] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Kawahara 2006](#src-kawahara2006) |
+| `JA_Q_GEMINATE_S` | /ʔ/ → [s], before [s] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 | `JA_Q_GEMINATE_Z` | /ʔ/ → [z], before [z] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_SH` | /ʔ/ → [ɕ], before [ɕ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_SH` | /ʔ/ → [ɕ], before [ɕ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 | `JA_Q_GEMINATE_ZH` | /ʔ/ → [ʑ], before [ʑ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_F` | /ʔ/ → [ɸ], before [ɸ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_HY` | /ʔ/ → [ç], before [ç] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_H` | /ʔ/ → [h], before [h] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_F` | /ʔ/ → [ɸ], before [ɸ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_HY` | /ʔ/ → [ç], before [ç] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
+| `JA_Q_GEMINATE_H` | /ʔ/ → [h], before [h] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 | `JA_Q_GEMINATE_V` | /ʔ/ → [v], before [v] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_Q_GEMINATE_VOICELESS_AFFRICATE` | /ʔ/ → [t], before [ts] [tɕ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_Q_GEMINATE_VOICELESS_AFFRICATE` | /ʔ/ → [t], before [ts] [tɕ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 | `JA_Q_GEMINATE_VOICED_AFFRICATE` | /ʔ/ → [d], before [dz] [dʑ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
 | `JA_Q_GLOTTAL_DEFAULT` | /ʔ/ → [ʔ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_N_ASSIMILATE_LABIAL` | /ɴ/ → [m], before [p] [pʲ] [b] [bʲ] [m] [mʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_N_ASSIMILATE_CORONAL` | /ɴ/ → [n], before [t] [d] [n] [ts] [dz] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_N_ASSIMILATE_LABIAL` | /ɴ/ → [m], before [p] [pʲ] [b] [bʲ] [m] [mʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Youngberg 2021](#src-youngberg2021) |
+| `JA_N_ASSIMILATE_CORONAL` | /ɴ/ → [n], before [t] [d] [n] [ts] [dz] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 | `JA_N_ASSIMILATE_PALATAL` | /ɴ/ → [ɲ], before [tɕ] [dʑ] [ɲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_N_ASSIMILATE_VELAR` | /ɴ/ → [ŋ], before [k] [kʲ] [ɡ] [ɡʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
-| `JA_N_UVULAR_DEFAULT` | /ɴ/ → [ɴ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012) |
+| `JA_N_ASSIMILATE_VELAR` | /ɴ/ → [ŋ], before [k] [kʲ] [ɡ] [ɡʲ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Youngberg 2021](#src-youngberg2021) |
+| `JA_N_UVULAR_DEFAULT` | /ɴ/ → [ɴ] | - | [Vance 2008](#src-vance2008), [Labrune 2012](#src-labrune2012), [Okada 1991](#src-okada1991) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

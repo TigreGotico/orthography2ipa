@@ -16,12 +16,9 @@ PYTHONPATH=$PWD python scripts/espeak_agreement.py --scoreboard
 
 Machine-readable form: [`benchmarks/espeak_agreement.json`](../../../benchmarks/espeak_agreement.json).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../charts/espeak-agreement.dark.svg">
-  <img alt="Segmental agreement with espeak-ng: eo 0.97, the highest of 41 languages; ga 0.48, the lowest." src="../charts/espeak-agreement.light.svg">
-</picture>
+![Segmental agreement with espeak-ng: eo 0.97, the highest of 41 languages; ga 0.48, the lowest.](../../img/espeak_agreement.png)
 
-`scripts/gen_doc_charts.py` makes this figure from `benchmarks/espeak_agreement.json`.
+`docs/img/plot_espeak_agreement.py` draws this figure from `benchmarks/espeak_agreement.json`.
 
 | Lang | espeak voice | N | Exact | Exact (no stress) | Segmental | OOV rate |
 |---|---|---:|---:|---:|---:|---:|

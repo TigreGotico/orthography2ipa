@@ -201,19 +201,21 @@ def test_gulf_wasl_alif_has_no_glottal_onset():
     assert _t("ar-x-gulf", "إِثْم") == "ˈʔiθm"
 
 
-def test_gulf_definite_article_is_il_word_initially_only():
-    """The Gulf article is /il-/ (Holes 1990; Qafisheh 1977 — the afb gold has
-    an [ɪ] article vowel in 10 of its 15 ‹ال›-initial rows), but the inherited
-    ‹ال› key also matches word-internal alif+lam, so the article reading is
-    restricted to word-initial position."""
-    pg = get("ar-x-gulf").positional_graphemes["ال"]
+def test_gulf_definite_article_is_al_word_initially_only():
+    """The Gulf article of a word with no word before it is /al-/ (Qafisheh 1970
+    p. 7: 'al-ḥaal), with /il-/ as the second candidate; Kuwaiti keeps /il-/
+    (Yassin 1975 §1.4.6.2 p. 31: ʔilcibiir). The inherited ‹ال› key also matches
+    word-internal alif+lam, so the article reading is restricted to word-initial
+    position."""
     from orthography2ipa.types import GraphemePosition
-    assert pg[GraphemePosition.WORD_INITIAL][0] == "il"
+    assert get("ar-x-gulf").positional_graphemes["ال"][GraphemePosition.WORD_INITIAL] == ["al", "il"]
+    assert get("ar-KW").positional_graphemes["ال"][GraphemePosition.WORD_INITIAL] == ["il", "al"]
     for code in ("ar-x-gulf",) + GULF + ("ar-SA-x-sharqiyya", "ar-SA-x-dawasir"):
-        assert _t(code, "الْحِين") == "ilˈħiːn", code
+        vowel = "i" if code == "ar-KW" else "a"
+        assert _t(code, "الْحِين") == vowel + "lˈħiːn", code
         assert _t(code, "غَالِي") == "ˈʁaːliː", code  # internal ال is not the article
-        # a leaf lexicon override must not silently shadow the /il-/ rule
-        assert _t(code, "الْعِيش")[0] == "i", code
+        # afb-AE lists الْعِيش in word_exceptions with il
+        assert _t(code, "الْعِيش")[0] == ("i" if code == "ar-AE" else vowel), code
 
 
 def test_gulf_article_vowel_is_written_where_the_spelling_writes_one():
@@ -226,24 +228,28 @@ def test_gulf_article_vowel_is_written_where_the_spelling_writes_one():
 
 
 def test_gulf_article_vowel_elides_after_a_vowel_final_word():
-    """فِي الْمَدِينَة → [fiː lmaˈdiːna]: the article's /i/ drops after a
-    vowel-final word, as the MSA /a/ does. The inherited ``arb`` rule only
-    matches an /a/ seat, so the Gulf /il-/ needs AR_GULF_WASL_IL_ARTICLE."""
-    assert "AR_GULF_WASL_IL_ARTICLE" in {r.id for r in get("ar-x-gulf").sandhi_rules}
+    """فِي الْمَدِينَة → [fiː lmaˈdiːna]: the article vowel drops after a
+    vowel-final word when the stress mark is not on the article syllable (#3202)
+    (Qafisheh 1970 pp. 22-23: haaδi l-mudiira). The /a/ seat of
+    afb takes the inherited arb rule; the Kuwaiti /i/ seat takes
+    AR_GULF_WASL_IL_ARTICLE (Yassin 1975 p. 31: filbeet)."""
+    assert "AR_HAMZAT_WASL_ARTICLE" in {r.id for r in get("ar-x-gulf").sandhi_rules}
+    assert "AR_GULF_WASL_IL_ARTICLE" in {r.id for r in get("ar-KW").sandhi_rules}
     for code in ("ar-x-gulf",) + GULF + ("ar-SA-x-sharqiyya", "ar-SA-x-dawasir"):
         assert G2P(code).transcribe("فِي الْمَدِينَة") == "fiː lmaˈdiːna", code
-    # only the article's /i/ elides — an i-initial word keeps its vowel
+    # only the article's vowel elides — an i-initial word keeps its vowel
     assert _t("ar-x-gulf", "فِي اِسْم") == "fiː ˈism"
+    assert _t("ar-KW", "فِي اِسْم") == "fiː ˈism"
 
 
 def test_dawasir_inherits_the_gulf_reflexes():
     """Dawāsir Arabic is a Najdi-Bedouin core with a Gulf overlay and takes the
     Gulf reflexes through ``ar-SA-x-sharqiyya``: the ض/ظ merger (independently
-    documented for the variety), the uvular fricatives, and the /il-/ article
-    with /al-/ kept as the rank-2 candidate."""
+    documented for the variety), the uvular fricatives, and the /al-/ article
+    with /il-/ kept as the rank-2 candidate."""
     assert _t("ar-SA-x-dawasir", "ضَرَب") == "ˈðˤɑrab"
     assert _t("ar-SA-x-dawasir", "خُبُز") == "ˈχubuz"
-    assert _t("ar-SA-x-dawasir", "الْمَدِينَة") == "ilmaˈdiːna"
+    assert _t("ar-SA-x-dawasir", "الْمَدِينَة") == "almaˈdiːna"
 
 
 def test_gulf_cites_the_eastern_arabian_uvular_source():

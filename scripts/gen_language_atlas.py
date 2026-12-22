@@ -119,6 +119,7 @@ TIER_CLASS = {
     "expert-human": "gold",
     "lexicon-derived": "gold",
     "crowd-scraped": "gold",
+    "lexicon-unverified": "gold",
     "machine-generated": "generated",
     "espeak-derived": "generated",
     "epitran-derived": "generated",
@@ -223,7 +224,7 @@ class Atlas:
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
             self.raw[data["code"]] = data
-        self.codes = sorted(registry.available_codes())
+        self.codes = sorted(registry.available_codes(include_stubs=True))
         self.children: Dict[str, List[str]] = defaultdict(list)
         for code in self.codes:
             parent = self.raw.get(code, {}).get("inherits")
@@ -490,8 +491,8 @@ def _wikipedia(spec) -> Optional[str]:
 
 _TIER_MEANS = {
     "research": "a cited description, with stress and a measured gold",
-    "production": "a cited description, measured on a trusted gold of 500 "
-                  "words or more at the benchmark bar",
+    "production": "a cited description, measured on an expert or lexicon "
+                  "gold of 500 words or more at the benchmark bar",
 }
 
 
@@ -872,7 +873,8 @@ def _change(rule) -> str:
                           "followed_by_phoneme_2", "followed_by_phoneme_3",
                           "preceded_by_surface_phoneme_2",
                           "requires_other_nucleus", "followed_by_nucleus",
-                          "followed_by_grapheme_not", "word_contains_grapheme",
+                          "followed_by_grapheme_2", "followed_by_grapheme_not",
+                          "word_contains_grapheme",
                           "word_contains_grapheme_not", "mutates_neighbor")
             and getattr(rule, f.name) not in (None, (), "")]
     if rest:
@@ -1283,12 +1285,9 @@ def _entry(atlas: Atlas, code: str) -> str:
 
 
 def _figure(name: str, alt: str) -> List[str]:
-    return ["<picture>",
-            f'  <source media="(prefers-color-scheme: dark)" '
-            f'srcset="../evaluation/charts/{name}.dark.svg">',
-            f'  <img alt="{alt}" src="../evaluation/charts/{name}.light.svg">',
-            "</picture>", "",
-            "`scripts/gen_doc_charts.py` makes this figure from the table under it.", ""]
+    stem = name.replace("-", "_")
+    return [f"![{alt}](../img/{stem}.png)", "",
+            f"`docs/img/plot_{stem}.py` draws this figure from the table under it.", ""]
 
 
 def _ranked(counts: Dict[str, int], n: int) -> str:

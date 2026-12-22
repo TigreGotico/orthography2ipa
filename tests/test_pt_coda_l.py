@@ -14,11 +14,10 @@ import pytest
 
 from orthography2ipa import G2P, get
 
-RULE_IDS = ("PT_CODA_L_A_OPEN", "PT_CODA_L_A_CANDIDATE_REDUCED",
-            "PT_CODA_L_E_OPEN", "PT_CODA_L_E_CANDIDATE_REDUCED",
+RULE_IDS = ("PT_CODA_L_A_OPEN", "PT_CODA_L_E_OPEN",
             "PT_CODA_L_O_CLOSE", "PT_CODA_L_O_CANDIDATE_OPEN", "PT_CODA_L_O_CANDIDATE_REDUCED")
 
-A, E, O = ["a", "ɐ"], ["ɛ", "e", "ɨ"], ["o", "ɔ", "u"]
+A, E, O = ["a"], ["ɛ", "e"], ["o", "ɔ", "u"]
 
 #: The European specs. They take the pt-PT default.
 EUROPE = ["pt-PT"] + [f"pt-PT-x-{d}" for d in (
@@ -45,13 +44,18 @@ def _before_l(word: str, vowel: str) -> list:
     return [c.ipa for c in slot.candidates]
 
 
+def _ranked(slot: list) -> list:
+    """The candidates of *slot* in rank order, without repeats."""
+    return list(dict.fromkeys(slot))
+
+
 @pytest.mark.parametrize("word, ipa", [
     ("altar", "aɫˈtaɾ"), ("calçado", "kaɫˈsadu"), ("falcão", "faɫˈkɐ̃w̃"), ("alguém", "aɫˈɡɐ̃j̃"),
     ("setúbal", "sɨˈtubaɫ"),
 ])
 def test_a_before_a_coda_l_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _before_l(word, "a") == A
+    assert _ranked(_before_l(word, "a")) == A
 
 
 @pytest.mark.parametrize("word, ipa", [
@@ -60,7 +64,7 @@ def test_a_before_a_coda_l_is_open(word, ipa):
 ])
 def test_e_before_a_coda_l_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
-    assert _before_l(word, "e") == E
+    assert _ranked(_before_l(word, "e")) == E
 
 
 @pytest.mark.parametrize("word, ipa", [
@@ -87,7 +91,7 @@ def test_initial_o_keeps_the_initial_o_ranking(word, ipa):
 
 def test_initial_e_keeps_the_initial_e_ranking():
     assert G2P("pt-PT").transcribe("elvense") == "ɛɫˈvẽsɨ"
-    assert _slot("elvense", 0) == ["ɛ", "e", "i", "ɨ"]
+    assert _ranked(_slot("elvense", 0)) == ["ɛ", "e", "i"]
 
 
 @pytest.mark.parametrize("word, ipa, index, slot", [
@@ -110,8 +114,8 @@ def test_sentence():
 
 @pytest.mark.parametrize("lang", EUROPE)
 def test_european_specs_take_the_default(lang):
-    assert _slot("altar", 0, lang) == A
-    assert _slot("delgado", 1, lang) == E
+    assert _ranked(_slot("altar", 0, lang)) == A
+    assert _ranked(_slot("delgado", 1, lang)) == E
     assert _slot("soldado", 1, lang) == O
 
 

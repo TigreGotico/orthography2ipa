@@ -14,8 +14,8 @@ CHIADO = ["pt-BR-x-rj", "pt-BR-x-norte", "pt-BR-x-recife", "pt-BR-x-floripa", "p
 @pytest.mark.parametrize("word, ipa", [
     ("texto", "ˈtestu"),
     ("sexta", "ˈsestɐ"),
-    ("explicar", "espliˈka"),
-    ("expor", "esˈpo"),
+    ("explicar", "espliˈkaɾ"),
+    ("expor", "esˈpoɾ"),
     ("extra", "ˈestɾɐ"),
 ])
 def test_a_coda_x_is_the_alveolar_of_the_base(word, ipa):
@@ -33,7 +33,7 @@ def test_xc_before_a_front_vowel_is_one_s(word, ipa):
 
 def test_x_before_a_k_is_a_coda():
     """⟨c⟩ is [k] here, so ⟨x⟩ is a coda and ⟨xc⟩ is no digraph."""
-    assert transcribe("excluir", "pt-BR") == "eskluˈi"
+    assert transcribe("excluir", "pt-BR") == "eskluˈiɾ"
 
 
 @pytest.mark.parametrize("code", CHIADO)

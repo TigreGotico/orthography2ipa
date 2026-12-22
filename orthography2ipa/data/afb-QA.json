@@ -4,6 +4,9 @@
   "script": "Arabic",
   "graphemes_base": "afb",
   "allophones_base": "afb",
+  "word_exceptions": {
+    "اللي": "illi"
+  },
   "inherits": "afb",
   "ancestors": [
     {
@@ -13,7 +16,7 @@
       "notes": "Gulf Arabic base — inherits *q→[ɡ], velar affrication, interdental retention and emphatic spreading."
     }
   ],
-  "notes": "Qatari Arabic. Inherits the Gulf features: *q → [ɡ]; velar affrication /k/→[tʃ] and /ɡ/→[dʒ] before high front /i, iː/; interdentals /θ ð ðˤ/ retained (conservative). The inherited affrication rules are conditioned on high front /i, iː/ precisely to match Mustafawi's (2006, 2007) Qatari analysis, reported in Alshammari 2026 p.1335: 'the velar stop undergoes affrication only in the stem when adjacent to the high front vowels /i/ or /i:/'. Mustafawi further documents that affrication is blocked by [-high] segments, by adjacent emphatics, and by the OCP (near an identical/similar coronal), and is systematically absent from broken plurals, verbal nouns, verbs and participles (paradigmatic levelling) — these blocking environments are NOT modelled in the base rule and remain an engine limit. Somewhat stronger tribal/Bedouin character than urban Kuwaiti. Input contract: fully diacritised (tashkeel) Arabic.",
+  "notes": "Qatari Arabic. Inherits the Gulf features: *q → [ɡ]; velar affrication /k/→[tʃ] and /ɡ/→[dʒ] before high front /i, iː/; interdentals /θ ð ðˤ/ retained (conservative). The inherited affrication rules are conditioned on high front /i, iː/ precisely to match Mustafawi's (2006, 2007) Qatari analysis, reported in Alshammari 2026 p.1335: 'the velar stop undergoes affrication only in the stem when adjacent to the high front vowels /i/ or /i:/'. Mustafawi further documents that affrication is blocked by [-high] segments, by adjacent emphatics, and by the OCP (near an identical/similar coronal), and is systematically absent from broken plurals, verbal nouns, verbs and participles (paradigmatic levelling) — these blocking environments are NOT modelled in the base rule and remain an engine limit. Somewhat stronger tribal/Bedouin character than urban Kuwaiti. Input contract: fully diacritised (tashkeel) Arabic. The definite article follows afb: al with no word before it, i after a consonant-final word. No source for the article in Qatari Arabic is saved; Feghali 2008 §2.7.3 gives //ʔal-// for Kuwait, Bahrain, Qatar, UAE and Oman as a group. RELATIVE PRONOUN: the bare اللي is not the article, and word_exceptions reads it illi, the value of afb (Qafisheh 1970 p. 250, for Abu Dhabi: «The relative pronoun 'illi 'who, that; which; whom' is invariable»). No source for this variety is saved.",
   "quality": "research",
   "script_type": "abjad",
   "sources": [

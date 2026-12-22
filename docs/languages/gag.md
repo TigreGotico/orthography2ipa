@@ -25,7 +25,7 @@ Gagauz is a Turkic language, written in the Latin script. Glottolog places it in
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1957, living |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`gag` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gag) |
 | Spec file | [`gag.json`](../../orthography2ipa/data/gag.json) |
 <!-- atlas:header end -->

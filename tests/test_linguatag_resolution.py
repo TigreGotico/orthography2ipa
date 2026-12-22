@@ -87,7 +87,7 @@ def test_the_likely_script_does_not_tie_a_region_with_the_bare_language(tag, spe
 
 
 def test_every_regional_spec_is_named_with_its_likely_script():
-    regional = [code for code in available_codes()
+    regional = [code for code in available_codes(include_stubs=True)
                 if len(code.split("-")) == 2 and len(code.split("-")[1]) == 2]
     tags = {}
     for code in regional:

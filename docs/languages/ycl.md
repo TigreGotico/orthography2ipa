@@ -22,7 +22,7 @@ Lolopo is a Sino-Tibetan language, written in the Latin script. Glottolog places
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Sino-Tibetan](https://tigregotico.github.io/orthography2ipa/#x-clade-sino1245) `x-clade-sino1245` |
+| Parent | [Proto-Sino-Tibetan (family node)](https://tigregotico.github.io/orthography2ipa/#sit) `sit` |
 | Explorer | [`ycl` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ycl) |
 | Spec file | [`ycl.json`](../../orthography2ipa/data/ycl.json) |
 <!-- atlas:header end -->

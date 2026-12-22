@@ -137,7 +137,8 @@
       "preceded_by_grapheme": [
         "t"
       ],
-      "notes": "The ⟨ch⟩ of ⟨tch⟩ stays [ʃ], so the ⟨t⟩ and the ⟨ch⟩ give one affricate, as in pt-BR. CUIABA_AFFRIC_SH would make it [t͡ʃ] after the [t] of the ⟨t⟩, a doubled stop. pt.wiktionary gives tchau as '/tʃaʊ/', with one affricate. The rule stands before CUIABA_AFFRIC_SH, and the first rule that matches wins."
+      "notes": "UNSOURCED: pt.wiktionary tchau gives /tʃaʊ/ for general Portuguese, not this rule for Cuiabá. The ⟨ch⟩ of ⟨tch⟩ stays [ʃ], so the ⟨t⟩ and the ⟨ch⟩ give one affricate, as in pt-BR. CUIABA_AFFRIC_SH would make it [t͡ʃ] after the [t] of the ⟨t⟩, a doubled stop. pt.wiktionary gives tchau as '/tʃaʊ/', with one affricate. The rule stands before CUIABA_AFFRIC_SH, and the first rule that matches wins.",
+      "citation_status": "unsourced"
     },
     {
       "id": "CUIABA_AFFRIC_SH",

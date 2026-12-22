@@ -25,7 +25,7 @@ Zulu is a Bantu language, written in the Latin script. Glottolog places it in 5 
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1800, living |
-| Parent | [Proto-Bantu (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`zu` in the data explorer](https://tigregotico.github.io/orthography2ipa/#zu) |
 | Spec file | [`zu.json`](../../orthography2ipa/data/zu.json) |
 <!-- atlas:header end -->

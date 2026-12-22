@@ -17,7 +17,7 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
     usage: orthography2ipa [-h] [--version]
                            {list,info,transcribe,syllables,distance,validate} ...
 
-    Grapheme-to-IPA mappings and phonological tools for N languages.
+    Grapheme-to-IPA mappings and phonological tools for N languages with cited rules, plus N stub specs that name a language and hold no rules.
 
     positional arguments:
       {list,info,transcribe,syllables,distance,validate}
@@ -36,12 +36,14 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
 
 ## `orthography2ipa list`
 
-    usage: orthography2ipa list [-h] [--families] [--family FAMILY] [--json]
+    usage: orthography2ipa list [-h] [--families] [--family FAMILY]
+                                [--include-stubs] [--json]
 
     options:
       -h, --help       show this help message and exit
       --families       Group codes by language family.
       --family FAMILY  Filter codes to a single family (e.g. Romance).
+      --include-stubs  Also list the stub specs, which hold no cited rules.
       --json           Output as JSON.
 
 ## `orthography2ipa info`
@@ -78,6 +80,21 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
       --dialect-profile DIALECT_PROFILE
                             Dialect transform profile applied to the final IPA.
       --json                Output as JSON.
+
+## `orthography2ipa syllables`
+
+    usage: orthography2ipa syllables [-h] [--mode {written,phonological}]
+                                     code text
+
+    positional arguments:
+      code                  A BCP-47 or ISO-639-3 language code.
+      text                  The text to split.
+
+    options:
+      -h, --help            show this help message and exit
+      --mode {written,phonological}
+                            written: car.ro, pas.so (the default); phonological:
+                            ca.rro, the syllables of the transcription.
 
 ## `orthography2ipa distance`
 

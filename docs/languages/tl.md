@@ -16,6 +16,7 @@ Tagalog is an Austronesian language, written in the Latin script. Glottolog plac
 | Field | Value |
 |:--|:--|
 | Code | `tl` |
+| Aliases | `fil` |
 | ISO 639-3 | [tgl](https://iso639-3.sil.org/code/tgl), Tagalog |
 | Glottolog | [taga1270](https://glottolog.org/resource/languoid/id/taga1270), Tagalog |
 | Wikidata | [Q34057](https://www.wikidata.org/wiki/Q34057) |

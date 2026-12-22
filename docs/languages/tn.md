@@ -23,7 +23,7 @@ Tswana is a Bantu language, written in the Latin script. Glottolog places it in 
 | Region | [Africa](by-region.md#africa) > [Botswana](by-region.md#botswana), [Namibia](by-region.md#namibia), [South Africa](by-region.md#south-africa), [Zambia](by-region.md#zambia), [Zimbabwe](by-region.md#zimbabwe) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`tn` in the data explorer](https://tigregotico.github.io/orthography2ipa/#tn) |
 | Spec file | [`tn.json`](../../orthography2ipa/data/tn.json) |
 <!-- atlas:header end -->

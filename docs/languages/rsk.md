@@ -22,7 +22,7 @@ Pannonian Rusyn is a Slavic language, written in the Cyrillic script. Glottolog 
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Slavic](https://tigregotico.github.io/orthography2ipa/#x-clade-slav1255) `x-clade-slav1255` |
+| Ancestor | [Proto-Slavic](https://tigregotico.github.io/orthography2ipa/#sla) `sla` |
 | Explorer | [`rsk` in the data explorer](https://tigregotico.github.io/orthography2ipa/#rsk) |
 | Spec file | [`rsk.json`](../../orthography2ipa/data/rsk.json) |
 <!-- atlas:header end -->

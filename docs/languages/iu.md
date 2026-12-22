@@ -46,8 +46,8 @@ The [spec file](../../orthography2ipa/data/iu.json) holds the full notes, with t
 
 These specs name `iu` as their parent. They are sorted by country, and a lect with no recorded country comes last.
 
+- [Inuinnaqtun](https://tigregotico.github.io/orthography2ipa/#ikt) `ikt`: Canada, skeleton tier
 - [Inuktitut, Eastern Canadian (Latin script)](https://tigregotico.github.io/orthography2ipa/#iu-Latn) `iu-Latn`: Canada, skeleton tier
-- [Inuinnaqtun](https://tigregotico.github.io/orthography2ipa/#ikt) `ikt`: skeleton tier
 <!-- atlas:lects end -->
 
 <!-- atlas:sources begin -->

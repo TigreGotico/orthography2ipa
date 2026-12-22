@@ -1,19 +1,13 @@
 """features — pure-data linguistic feature export for downstream ML / CRF G2P.
 
-`orthography2ipa` ships **no trained weights**, which makes it an ideal
-*feature provider* for a downstream sequence model (a CRF or a small neural
-G2P). It already computes, per grapheme, everything such a model wants —
-phonological-class predicates, word-local neighbours, the ranked candidate
-lattice with `-log P` costs, and a per-word confidence signal. This module
-packages that structure as a clean, flat, JSON-able **feature view** so a CRF
-trains on linguistically-grounded features instead of raw character n-grams,
-and then plugs back in as a
-:class:`~orthography2ipa.rescorer.LatticeRescorer` over the shared lattice.
-
-The public entry point is :meth:`orthography2ipa.g2p.G2P.features`; this module
-holds the record types it returns. Everything here is a **pure read** — it
-never affects :meth:`~orthography2ipa.g2p.G2P.transcribe`. See
-``docs/engine/lattice.md#feature-export-for-a-learned-model`` for the CRF-as-rescorer pattern and a worked example.
+The package ships no trained weights, so it serves as a feature provider for a
+sequence model: per grapheme, the phonological-class predicates, the word-local
+neighbours, the ranked candidate lattice with ``-log P`` costs and a per-word
+confidence. This module holds the record types that
+:meth:`orthography2ipa.g2p.G2P.features` returns. It only reads, and never
+affects ``transcribe``. A trained model plugs back in as a
+:class:`~orthography2ipa.rescorer.LatticeRescorer`. See
+``docs/engine/lattice.md#feature-export-for-a-learned-model``.
 """
 from __future__ import annotations
 

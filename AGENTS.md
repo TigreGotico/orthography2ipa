@@ -14,7 +14,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `orthography2ipa/registry.py` | `get`, `resolve`, `available_codes` and the alias table |
 | `orthography2ipa/g2p.py`, `phonetok.py` | `G2P`, `transcribe`, the tokenizer, the lattice and beam search |
 | `orthography2ipa/allophony.py`, `stress.py`, `sandhi.py` | Allophone rules, stress and cross-word rules |
-| `orthography2ipa/distance.py`, `feats.py`, `script_distance.py` | The distance metrics |
+| `orthography2ipa/distance.py`, `feats.py` | The distance metrics |
 | `orthography2ipa/ir/` | The compiler, the IR schema and the Python and Lua interpreters ([ir.md](docs/engine/ir.md)) |
 | `orthography2ipa/export_to_loom.py` | One loom GGUF of the Lua interpreter and the IRs ([loom_export.md](docs/guide/loom_export.md)) |
 | `orthography2ipa/cli.py` | The `orthography2ipa` command |

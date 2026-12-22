@@ -313,6 +313,16 @@
       "url": "https://doi.org/10.1017/S0025100316000372",
       "pages": "349-357",
       "notes": "Velarized [ɫ]; в as ʋ/w/u̯ by position; unstressed ɛ,ɪ raising toward [e], u -> [ʊ], a -> [ɐ]; palatalization by iotated vowels and і; regressive dental palatalization."
+    },
+    {
+      "id": "bilodid1969",
+      "author": "Білодід, І. К. (ed.)",
+      "year": 1969,
+      "title": "Сучасна українська літературна мова. Вступ. Фонетика",
+      "publisher": "Наукова думка, Київ",
+      "url": "https://archive.org/details/bilodid1969",
+      "pages": "179, 183-184, 215-216, 405, 408, 416",
+      "notes": "Read from page images (printed pp. 179, 183, 184, 215, 216, 405, 408, 416)."
     }
   ],
   "wikipedia": [
@@ -433,7 +443,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The same page states the opposite for the other triggers of the spec: «Передньоязикові зімкнені [т], [д], [н], [л] перед усіма іншими пом’якшеними приголосними [р'], [к'], [г'], [м'], [б'], [в'], [ф'], [ш'], [ч'], [ж'], що звичайно вимовляються як напівм’які, асиміляційного впливу за цією ознакою не сприймають і не пом’якшуються» (трьох, палкі, твій, у колбі, у халві). The page backs only the dental-trigger part of the spec context; the spec lists b f k m p r x ɡ ɦ ʋ as triggers too.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_t",
@@ -471,7 +484,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The same page states the opposite for the other triggers of the spec: «Передньоязикові зімкнені [т], [д], [н], [л] перед усіма іншими пом’якшеними приголосними [р'], [к'], [г'], [м'], [б'], [в'], [ф'], [ш'], [ч'], [ж'], що звичайно вимовляються як напівм’які, асиміляційного впливу за цією ознакою не сприймають і не пом’якшуються» (трьох, палкі, твій, у колбі, у халві). The page backs only the dental-trigger part of the spec context; the spec lists b f k m p r x ɡ ɦ ʋ as triggers too.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_z",
@@ -509,7 +525,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні); p. 216: «Передньоязикові щілинні [с], [з] та африкати з свистячим складовим елементом [ц], [дз] на відміну від передньоязикових [д], [т], [н], [л] у позиції перед губними та [р] можуть пом’якшуватися, хоч і непослідовно» (світ, свято, цвіт). The page states dental assimilation and an optional, inconsistent softening before labials and р; it does not state softening before к г х ґ or f, which the spec lists as triggers, and it does not name the following soft vowel as a trigger.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_s",
@@ -547,7 +566,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні); p. 216: «Передньоязикові щілинні [с], [з] та африкати з свистячим складовим елементом [ц], [дз] на відміну від передньоязикових [д], [т], [н], [л] у позиції перед губними та [р] можуть пом’якшуватися, хоч і непослідовно» (світ, свято, цвіт). The page states dental assimilation and an optional, inconsistent softening before labials and р; it does not state softening before к г х ґ or f, which the spec lists as triggers, and it does not name the following soft vowel as a trigger.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_ts",
@@ -585,7 +607,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні); p. 216: «Передньоязикові щілинні [с], [з] та африкати з свистячим складовим елементом [ц], [дз] на відміну від передньоязикових [д], [т], [н], [л] у позиції перед губними та [р] можуть пом’якшуватися, хоч і непослідовно» (світ, свято, цвіт). The page states dental assimilation and an optional, inconsistent softening before labials and р; it does not state softening before к г х ґ or f, which the spec lists as triggers, and it does not name the following soft vowel as a trigger.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_ɫ",
@@ -623,7 +648,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The same page states the opposite for the other triggers of the spec: «Передньоязикові зімкнені [т], [д], [н], [л] перед усіма іншими пом’якшеними приголосними [р'], [к'], [г'], [м'], [б'], [в'], [ф'], [ш'], [ч'], [ж'], що звичайно вимовляються як напівм’які, асиміляційного впливу за цією ознакою не сприймають і не пом’якшуються» (трьох, палкі, твій, у колбі, у халві). The page backs only the dental-trigger part of the spec context; the spec lists b f k m p r x ɡ ɦ ʋ as triggers too.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215",
+      "citation_status": "partial"
     },
     {
       "id": "UK_ASSIM_PALAT_n",
@@ -661,7 +689,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ])"
+      "notes": "a dental softens before a consonant that is itself softened by a following soft vowel (⟨Індія⟩ [inʲˈdʲijɐ]). Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The same page states the opposite for the other triggers of the spec: «Передньоязикові зімкнені [т], [д], [н], [л] перед усіма іншими пом’якшеними приголосними [р'], [к'], [г'], [м'], [б'], [в'], [ф'], [ш'], [ч'], [ж'], що звичайно вимовляються як напівм’які, асиміляційного впливу за цією ознакою не сприймають і не пом’якшуються» (трьох, палкі, твій, у колбі, у халві). The page backs only the dental-trigger part of the spec context; the spec lists b f k m p r x ɡ ɦ ʋ as triggers too.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_nː",
@@ -679,7 +710,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: кохання, синню.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_ɫː",
@@ -697,7 +730,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: ллє, гілля.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_dː",
@@ -715,7 +750,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: гаддя, суддя.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_tː",
@@ -733,7 +770,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: життя, буття.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_zː",
@@ -751,7 +790,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: заліззя, галуззя.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_sː",
@@ -769,7 +810,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: колосся, віссю.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_tsː",
@@ -787,7 +830,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ])"
+      "notes": "a long consonant palatalises before a soft vowel just as its short counterpart does (⟨життя⟩ [ʒɪˈtʲːɑ], ⟨знання⟩ [znɐˈnʲːɑ]). Білодід 1969, розд. VIII, p. 408: «Для позначення двох м’яких передньоязикових фонем |д'|, |т'|, |з'|, |с'|, |ц'|, |л'|, |н'|, кожна з яких реалізується в одному довгому звукові, пишеться, як і для позначення відповідних шиплячих, по дві букви: суддя, буття, галуззя, віссю, міццю, гілля, синню» (p. 408) and «кохання — коха[н':а]» (p. 184). The pages print the long soft sound before я ю є, not before і or ь, which the spec also lists as triggers. Examples of the segment: міццю.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 408; розд. I, p. 184"
     },
     {
       "id": "UK_PALAT_rː",
@@ -823,7 +868,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (піт, біль, місто, віра, фігура), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has the soft vowels я ю є and the sign ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_ʋ",
@@ -841,7 +889,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (піт, біль, місто, віра, фігура); «Перед [а] в обмеженій кількості слів зберігає пом’якшення лише губний [в]: свято» (свято, цвях); and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has the soft vowels я ю є and the sign ь without this restriction.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_ɦ",
@@ -859,7 +910,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (кір, хід, гір), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has я ю є and ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_ɡ",
@@ -877,7 +931,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, p. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]»; the clause names the velars к г х and the pharyngeal г, and the page does not name ґ. P. 179: «Третю категорію становить група всіх інших палаталізованих приголосних»; the page prints the velar and the pharyngeal letters alike in that list and in the half-softening list that Шило gives for «[і]» («що бувають у позиції перед [і]»), so the images do not show [ґ'] apart from [г']. The spec also triggers before я ю є and ь, which the page does not state for ґ.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», p. 184; p. 179",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_d",
@@ -895,7 +952,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_z",
@@ -913,7 +972,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_k",
@@ -931,7 +992,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (кір, хід, гір), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has я ю є and ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_ɫ",
@@ -949,7 +1013,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_l",
@@ -967,7 +1033,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_m",
@@ -985,7 +1053,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (піт, біль, місто, віра, фігура), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has the soft vowels я ю є and the sign ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_n",
@@ -1003,7 +1074,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_p",
@@ -1021,7 +1094,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (піт, біль, місто, віра, фігура), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has the soft vowels я ю є and the sign ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_r",
@@ -1039,7 +1115,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183) (рід [р'ід]); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця) (ряба [р'а]ба). P. 184: «Приголосні [р], [ш], [ж], [ч] у такій самій позиції в літературній мові не пом’якшуються: косар, ходиш, ріж», where the position is the end of a word or syllable in which т д н л с з ц дз soften. The page does not state softening of р before ь, which the spec lists as a trigger.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_s",
@@ -1057,7 +1136,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_t",
@@ -1075,7 +1156,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_PALAT_f",
@@ -1093,7 +1176,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (піт, біль, місто, віра, фігура), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has the soft vowels я ю є and the sign ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_x",
@@ -1111,7 +1197,10 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183). P. 184: «Губні приголосні [п], [б], [м], [в], [ф], задньоязикові [к], [г], [х] та фарингальний [г] зовсім не пом’якшуються, крім позиції перед наступним [і]» (кір, хід, гір), and «Палаталізація губних, задньоязикового [к] і фарингального [г] можлива також перед голосними [а], [у] у словах іншомовного походження: бюст, бюро, бязь, пюре, кювет, гяур». The spec trigger list has я ю є and ь without this restriction to loanwords.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184",
+      "citation_status": "partial"
     },
     {
       "id": "UK_PALAT_ts",
@@ -1129,7 +1218,9 @@
         "i",
         "ʲ"
       ],
-      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it"
+      "notes": "palatalised before a soft vowel ⟨і ї є я ю⟩ or ⟨ь⟩; ⟨и⟩ /ɪ/ is HARD and never triggers it. Білодід 1969, розд. I, «Позиції пом’якшення приголосних»: «Усі приголосні пом’якшуються в позиції перед [і], хоч і далеко неоднаково» (p. 183); «Усі передньоязикові приголосні можуть пом’якшуватися не тільки перед [і], а й перед іншими голосними, крім [и], тобто перед [а], [о], [у], [е]» (pp. 183-184; тяга, тюпати, ця); «[т'], [д'], [н'], [л'], [с'], [з'], [ц'], [дз'] можуть пом’якшуватися в кінці слова та складу, наприклад: мить, повідь, кінь» (p. 184). The page words the later cases as optional («можуть пом’якшуватися») and has one /л/; it does not separate [ɫ] from [l].",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Позиції пом’якшення приголосних», pp. 183-184"
     },
     {
       "id": "UK_DEIOTA_jɛ",
@@ -1166,7 +1257,9 @@
         "ʋ",
         "ʒ"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation. Білодід 1969, розд. VIII, «Український алфавіт. Принципи орфографії», p. 405: «Після м’яких приголосних буквами я, ю, є звичайно передається по одній фонемі |а|, |у|, |е|: дятел, лялька, тяга, воля, людина, нюанс, тютюн, синє, могутнє» (p. 405). The page speaks of soft consonants, while the spec says plain consonant (a consonant letter without apostrophe or ь, which the page treats as soft); the spec list also has ʃ ʒ j, which the page does not address.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 405"
     },
     {
       "id": "UK_DEIOTA_ja",
@@ -1203,7 +1296,9 @@
         "ʋ",
         "ʒ"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation (⟨дядько⟩ [ˈdʲadʲko])"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation (⟨дядько⟩ [ˈdʲadʲko]). Білодід 1969, розд. VIII, «Український алфавіт. Принципи орфографії», p. 405: «Після м’яких приголосних буквами я, ю, є звичайно передається по одній фонемі |а|, |у|, |е|: дятел, лялька, тяга, воля, людина, нюанс, тютюн, синє, могутнє» (p. 405). The page speaks of soft consonants, while the spec says plain consonant (a consonant letter without apostrophe or ь, which the page treats as soft); the spec list also has ʃ ʒ j, which the page does not address.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 405"
     },
     {
       "id": "UK_DEIOTA_ji",
@@ -1270,7 +1365,9 @@
         "ʋ",
         "ʒ"
       ],
-      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent"
+      "notes": "⟨ь⟩ marks palatalisation of the preceding consonant, which the palatalisation rule applies; the sign itself is silent. Білодід 1969, розд. VIII, p. 408: «З цією метою вживається спеціальна буква ь, за якою в алфавіті закріплена лише ця її функція» (the mark of softness); p. 416: «та буква ь, що не має будь-якого звукового значення». The spec splits this into a palatalisation rule and a silent sign.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, pp. 408 and 416"
     },
     {
       "id": "UK_DEIOTA_ju",
@@ -1307,7 +1404,9 @@
         "ʋ",
         "ʒ"
       ],
-      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere"
+      "notes": "after a plain consonant the glide is absorbed into palatalisation; it survives elsewhere. Білодід 1969, розд. VIII, «Український алфавіт. Принципи орфографії», p. 405: «Після м’яких приголосних буквами я, ю, є звичайно передається по одній фонемі |а|, |у|, |е|: дятел, лялька, тяга, воля, людина, нюанс, тютюн, синє, могутнє» (p. 405) and «буквою ю — фонеми |йу|: юнак, юшка» elsewhere. The page speaks of soft consonants, while the spec says plain consonant (a consonant letter without apostrophe or ь, which the page treats as soft); the spec list also has ʃ ʒ j, which the page does not address.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. VIII, p. 405"
     },
     {
       "id": "UK_REGR_PALAT_s",
@@ -1330,7 +1429,9 @@
         "fʲ",
         "ʋʲ"
       ],
-      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. s/z also soften before soft labials: звер [zʲvʲer]."
+      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. s/z also soften before soft labials: звер [zʲvʲer]. Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні); «Передньоязикові щілинні [с], [з] та африкати з свистячим складовим елементом [ц], [дз] на відміну від передньоязикових [д], [т], [н], [л] у позиції перед губними та [р] можуть пом’якшуватися, хоч і непослідовно» (світ, свято, цвіт). The page backs both trigger sets of the spec, the soft dentals and the soft labials, and says that labial softening of с з is inconsistent. It does not mention the JIPA illustration that the note cites.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216"
     },
     {
       "id": "UK_REGR_PALAT_z",
@@ -1353,7 +1454,9 @@
         "fʲ",
         "ʋʲ"
       ],
-      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. s/z also soften before soft labials: звер [zʲvʲer]."
+      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. s/z also soften before soft labials: звер [zʲvʲer]. Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні); «Передньоязикові щілинні [с], [з] та африкати з свистячим складовим елементом [ц], [дз] на відміну від передньоязикових [д], [т], [н], [л] у позиції перед губними та [р] можуть пом’якшуватися, хоч і непослідовно» (світ, свято, цвіт). The page backs both trigger sets of the spec, the soft dentals and the soft labials, and says that labial softening of с з is inconsistent. It does not mention the JIPA illustration that the note cites.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», pp. 215-216"
     },
     {
       "id": "UK_REGR_PALAT_n",
@@ -1370,7 +1473,9 @@
         "lʲ",
         "tsʲ"
       ],
-      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]."
+      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The spec trigger list is the same set of consonants; the page does not state the result for дз.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215"
     },
     {
       "id": "UK_REGR_PALAT_t",
@@ -1387,7 +1492,9 @@
         "lʲ",
         "tsʲ"
       ],
-      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]."
+      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The spec trigger list is the same set of consonants; the page does not state the result for дз.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215"
     },
     {
       "id": "UK_REGR_PALAT_d",
@@ -1404,7 +1511,9 @@
         "lʲ",
         "tsʲ"
       ],
-      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]."
+      "notes": "Regressive palatalization of dentals before soft dentals (Pompino-Marschall, Pashchenko & Mołczanow (2017) Ukrainian, JIPA 47(3), consonant section): кістка [kʲisʲtʲkɐ]. Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215: «Так, передньоязикові приголосні [с], [з], [ц], [дз], [т], [д], [н], [л] уподібнюються за м’якістю наступними м’якими цієї ж групи» (дня, для, тління, зняти, навесні). The spec trigger list is the same set of consonants; the page does not state the result for дз.",
+      "source_id": "bilodid1969",
+      "locator": "Білодід 1969, розд. I, «Асиміляція за м’якістю», p. 215"
     }
   ]
 }

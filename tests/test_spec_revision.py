@@ -40,7 +40,6 @@ PATCH_GROUP = "orthography2ipa.lexicon_patches"
 NOT_ENGINE = {
     "distance": "distance metrics between languages; the package imports it, "
                 "transcription never calls it",
-    "script_distance": "distance between writing systems; not called by transcription",
     "underspecification": "reports where a reading is underdetermined; changes no output",
     "revision": "computes the revisions themselves",
     "version": "the release number; an alpha bumps it with no engine change",
@@ -174,12 +173,12 @@ def test_changes_with_every_parent_edit_that_reaches_the_spec(monkeypatch, tmp_p
 
 
 def test_changes_with_a_graphemes_base_off_the_parent_chain(monkeypatch, tmp_path):
-    raw = json.loads(json_loader._index["aae"].read_text(encoding="utf-8"))
+    raw = json.loads(json_loader._index["aao"].read_text(encoding="utf-8"))
     base = raw["graphemes_base"]
-    assert base not in ancestry_chain("aae")
-    before = spec_revision("aae")
+    assert base not in ancestry_chain("aao")
+    before = spec_revision("aao")
     edit_spec(monkeypatch, tmp_path, base, add_grapheme)
-    assert spec_revision("aae") != before
+    assert spec_revision("aao") != before
 
 
 def test_unchanged_by_an_unrelated_spec(monkeypatch, tmp_path):

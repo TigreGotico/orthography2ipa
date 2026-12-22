@@ -25,7 +25,7 @@ Gen (Mina) is an Atlantic-Congo language, written in the Latin script. Its code 
 | Region | [Africa](by-region.md#africa) > [Togo](by-region.md#togo) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`gej-TG` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gej-TG) |
 | Spec file | [`gej-TG.json`](../../orthography2ipa/data/gej-TG.json) |
 <!-- atlas:header end -->

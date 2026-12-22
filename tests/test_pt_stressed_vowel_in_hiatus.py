@@ -1,6 +1,6 @@
 """European Portuguese stressed ⟨e⟩ in ⟨-eem⟩ and stressed ⟨o⟩ in ⟨-oa -oas⟩.
 
-Sources are the notes of ``PT_EEM_CLOSE``, ``PT_OA_CLOSE`` and ``PT_OAS_CLOSE``:
+Sources are the notes of ``PT_EEM_CLOSE`` and the ``PT_STRESSED_O_HIATUS`` rules:
 
 * Acordo Ortográfico 1990, Base IX, point 7: the verb forms creem, deem,
   leem, veem and their compounds have a close stressed ⟨e⟩ in hiatus with
@@ -34,7 +34,7 @@ CIRCUMFLEX = {
 EEM_CONTROLS = {
     "tem": "ˈtɐ̃j̃", "têm": "ˈtɐ̃j̃", "vem": "ˈvɐ̃j̃", "vêm": "ˈvɐ̃j̃",
     "bem": "ˈbɐ̃j̃", "também": "tɐ̃ˈbɐ̃j̃", "quem": "ˈkɐ̃j̃",
-    "ontem": "ˈõtɐ̃j̃", "viagem": "viˈaʒɐ̃j̃",
+    "ontem": "ˈõtɐ̃j̃", "viagem": "ˈvjaʒɐ̃j̃",
 }
 OA = {
     "pessoa": "pɨˈsoɐ",

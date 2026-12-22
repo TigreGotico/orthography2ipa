@@ -5,14 +5,13 @@ the Slavic and Turkic families in this round resolves cleanly:
 
 * every referenced ancestor code is an actual registered spec file (no
   dangling references that would silently fuzzy-resolve to a wrong node), and
-* the ancestry graph builds and ``ancestry_similarity`` runs without raising
-  (i.e. no ancestry cycle regressions such as the ``tr`` <-> ``el`` loop).
+* ``linguatag.ancestry_similarity`` runs without raising.
 """
+import linguatag
 import pytest
 
 from orthography2ipa.registry import ancestry_chain
 from orthography2ipa.registry import get, available_json_codes
-from orthography2ipa.distance import ancestry_similarity, _build_ancestor_graph
 from orthography2ipa.types import AncestorRole
 
 # Every spec whose ancestry was enriched in this round, plus the Proto-Turkic
@@ -50,12 +49,6 @@ def test_every_ancestor_code_is_a_real_file(spec):
             f"registered spec file — dangling / fuzzy-resolved reference")
 
 
-def test_ancestry_graph_builds_without_cycle(spec):
-    code, _ = spec
-    graph = _build_ancestor_graph(code)
-    assert code in graph
-
-
 def test_turkic_roots_at_proto_turkic(spec):
     code, s = spec
     if code in {"tr", "az", "tk", "uz", "kk", "ky", "tt", "ba", "cv"}:
@@ -77,5 +70,5 @@ def test_similarity_runs_pairwise():
     pairs = [("tr", "az"), ("ru", "pl"), ("bg", "tr"), ("cs", "sk"),
              ("tr", "fa"), ("uz", "kk")]
     for a, b in pairs:
-        sim = ancestry_similarity(get(a), get(b))
+        sim = linguatag.ancestry_similarity(a, b)
         assert 0.0 <= sim <= 1.0

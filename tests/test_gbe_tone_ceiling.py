@@ -28,7 +28,7 @@ These tests pin the two numbers that together support that reading:
   from the notation gap.
 
 Both numbers are measured directly against the cached WikiPron TSVs
-(``.benchmark_cache/ewe_latn_broad.tsv``, ``guw_latn_broad.tsv``), the
+(``ewe_latn_broad.tsv`` in the gold cache, ``guw_latn_broad.tsv``), the
 same files ``scripts/benchmark.py --scoreboard`` scores against, so a
 change that quietly breaks a grapheme or allophone rule for either
 language moves the folded PER here and fails the test — see the module
@@ -46,7 +46,7 @@ import benchmark  # noqa: E402
 
 from orthography2ipa.g2p import G2P  # noqa: E402
 
-_CACHE = os.path.join(os.path.dirname(__file__), "..", ".benchmark_cache")
+_CACHE = benchmark.CACHE_DIR
 
 _TONE_COMBINING_MARKS = "́̀̄̌̋̏"  # acute, grave, macron,
 # caron, double-acute, inverted-breve — the tone diacritics these two

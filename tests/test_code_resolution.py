@@ -35,7 +35,7 @@ class TestBareDefaults:
 
     def test_every_bare_primary_resolves(self):
         """Every registered code's primary subtag must itself load."""
-        primaries = {code.split("-")[0] for code in available_codes()}
+        primaries = {code.split("-")[0] for code in available_codes(include_stubs=True)}
         failures = []
         for primary in sorted(primaries):
             try:

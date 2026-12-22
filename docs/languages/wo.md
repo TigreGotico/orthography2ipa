@@ -25,7 +25,7 @@ Wolof is an Atlantic-Congo language, written in the Latin script. Glottolog plac
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1971, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`wo` in the data explorer](https://tigregotico.github.io/orthography2ipa/#wo) |
 | Spec file | [`wo.json`](../../orthography2ipa/data/wo.json) |
 <!-- atlas:header end -->

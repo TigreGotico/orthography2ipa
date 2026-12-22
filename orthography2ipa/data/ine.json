@@ -1,7 +1,6 @@
 {
   "code": "ine",
   "name": "Proto-Indo-European (reconstructed)",
-  "inherits": "x-clade-indo1319",
   "script": "IPA-reconstruction",
   "phonemes": [
     "b",

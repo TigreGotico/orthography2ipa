@@ -15,9 +15,9 @@ SHEET = Path(__file__).resolve().parent.parent / "orthography2ipa/data/gold/conv
 @pytest.mark.parametrize("word, ipa", [
     ("mar", "ˈmaɾ"),              # the base keeps the coda tap
     ("irmão", "iɾˈmɐ̃w̃"),
-    ("falar", "faˈla"),            # BR_INFINITIVE_R_DROP
-    ("estar", "isˈta"),            # BR_INITIAL_ES_RAISE and the infinitive drop
-    ("desligar", "dezliˈɡa"),      # ⟨des⟩ has no raising rule
+    ("falar", "faˈlaɾ"),           # an infinitive keeps the tap
+    ("estar", "isˈtaɾ"),           # BR_INITIAL_ES_RAISE
+    ("desligar", "dezliˈɡaɾ"),     # ⟨des⟩ has no raising rule
     ("outro", "ˈowtɾu"),           # the spec keeps the diphthong
     ("vou", "ˈvow"),
     ("menino", "meˈnĩnu"),         # BR_NASAL_STRESSED_I
@@ -31,6 +31,6 @@ def test_the_sheet_and_the_spec_give_one_reading(word, ipa):
     assert G2P("pt-BR", expose_ambiguous_endings=False).transcribe_word(word) == ipa
 
 
-@pytest.mark.parametrize("stale", ["[ˈmaʁ]", "[faˈlaʁ]", "[ˈotɾu]", "[d͡ʒizliˈɡaʁ]", "⟨es-, ex-⟩"])
+@pytest.mark.parametrize("stale", ["[ˈmaʁ]", "[faˈlaʁ]", "[faˈla]", "[ˈotɾu]", "[d͡ʒizliˈɡaʁ]", "⟨es-, ex-⟩"])
 def test_the_sheet_drops_what_the_spec_does_not_write(stale):
     assert stale not in SHEET.read_text(encoding="utf-8")

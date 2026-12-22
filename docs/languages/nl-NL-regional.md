@@ -14,7 +14,7 @@ Every transcription on this page is real output of `orthography2ipa.transcribe(t
 
 ## How the regional specs inherit from nl-NL
 
-Every spec on this page sets `parent` to `nl-NL`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `nl-NL`. So each regional spec starts from the full standard. It gets the open-syllable vowel length, the final devoicing, the stress block, the allophone rules and the word exceptions of `nl-NL`. The engine does not inherit `collapse_geminates`, so each spec sets it to `true` again, as `nl-NL` does.
+Every spec on this page sets `inherits` to `nl-NL`. It also sets the four base keys `graphemes_base`, `allophones_base`, `positional_graphemes_base` and `word_exceptions_base` to `nl-NL`. So each regional spec starts from the full standard. It gets the open-syllable vowel length, the final devoicing, the stress block, the allophone rules and the word exceptions of `nl-NL`. The engine does not inherit `collapse_geminates`, so each spec sets it to `true` again, as `nl-NL` does.
 
 The dictionary fields `graphemes`, `allophones`, `positional_graphemes` and `word_exceptions` merge key by key. An own entry replaces the `nl-NL` entry with the same key, and every other key is inherited. In `positional_graphemes` the key is the grapheme. So an own map for ⟨g⟩ replaces the whole ⟨g⟩ map of `nl-NL`, and the spec must state every position it needs.
 

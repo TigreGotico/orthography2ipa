@@ -25,7 +25,7 @@ Jingpho (Kachin, Jinghpaw) is a Sino-Tibetan language, written in the Latin scri
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1890, living |
-| Parent | [Sino-Tibetan](https://tigregotico.github.io/orthography2ipa/#x-clade-sino1245) `x-clade-sino1245` |
+| Parent | [Proto-Sino-Tibetan (family node)](https://tigregotico.github.io/orthography2ipa/#sit) `sit` |
 | Explorer | [`kac` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kac) |
 | Spec file | [`kac.json`](../../orthography2ipa/data/kac.json) |
 <!-- atlas:header end -->

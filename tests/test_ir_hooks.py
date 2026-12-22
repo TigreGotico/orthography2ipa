@@ -1,7 +1,7 @@
 """The host hooks of the IR interpreter.
 
 Each runtime step a caller passes runs around the interpreter: a normalize
-plugin, a rescorer, a syllabifier, a sandhi plugin, a sentence rescorer, a
+plugin, a rescorer, a syllabifier, a sandhi plugin, a
 forced word, a caller spec and ``expose_ambiguous_endings=False``. Each test
 checks that the engine has an interpreter, that the output equals the rules
 engine's recorded output (``tests/frozen_rules.py``), and that the hook
@@ -18,7 +18,6 @@ from orthography2ipa.ir.interpreter import Interpreter
 from orthography2ipa.phonetok import Candidate
 from orthography2ipa.plugins import SandhiPlugin
 from orthography2ipa.rescorer import LatticeRescorer
-from orthography2ipa.sentence import SentenceRescorer
 from tests.frozen_rules import FrozenRules
 
 TEXT = "O rapaz comeu as maçãs, e a avó dormiu."
@@ -128,16 +127,6 @@ def test_sandhi_plugin_that_changes_the_word_count_raises():
 
     with pytest.raises(ValueError):
         ir("pt-PT", pipeline=Pipeline(sandhi=Drop())).transcribe("o gato")
-
-
-class _Upper(SentenceRescorer):
-    def rescore(self, word, context):
-        return context.this_word_ipa.upper() if word.index == 0 else context.this_word_ipa
-
-
-def test_sentence_rescorer_runs_on_the_ir_route():
-    out = both("es-ES", "el perro de Ramón", sentence_rescorer=_Upper())
-    assert out.split()[0] == G2P("es-ES").transcribe("el").upper()
 
 
 def test_normalize_plugin_runs_on_the_ir_route(monkeypatch):

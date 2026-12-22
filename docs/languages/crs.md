@@ -147,19 +147,19 @@ The spec applies 28 allophone rules after the letters are read. The change colum
 | `FR_NASAL_BLOCK_GEMINATE_IEN` | /jɛ̃/ → [jɛ], spelled ⟨ien⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | Tranel 1987, Walker 2001, Fouché 1959 |
 | `FR_NASAL_BLOCK_PREVOCALIC_OIN` | /wɛ̃/ → [wɛn], before a vowel, spelled ⟨oin⟩ | - | Tranel 1987, Walker 2001, Fouché 1959 |
 | `FR_NASAL_BLOCK_GEMINATE_OIN` | /wɛ̃/ → [wɛ], spelled ⟨oin⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | Tranel 1987, Walker 2001, Fouché 1959 |
-| `FR_NASAL_a` | /a/ → [ɑ̃], before a coda nasal | - | - |
-| `FR_NASAL_ə` | /ə/ → [ɑ̃], before a coda nasal | - | - |
-| `FR_NASAL_i` | /i/ → [ɛ̃], before a coda nasal | - | - |
-| `FR_NASAL_ɔ` | /ɔ/ → [ɔ̃], before a coda nasal | - | - |
-| `FR_NASAL_y` | /y/ → [œ̃], before a coda nasal | - | - |
-| `FR_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel | - | - |
+| `FR_NASAL_a` | /a/ → [ɑ̃], before a coda nasal | - | Martinon 1913 |
+| `FR_NASAL_ə` | /ə/ → [ɑ̃], before a coda nasal | - | Martinon 1913 |
+| `FR_NASAL_i` | /i/ → [ɛ̃], before a coda nasal | - | Martinon 1913 |
+| `FR_NASAL_ɔ` | /ɔ/ → [ɔ̃], before a coda nasal | - | Martinon 1913 |
+| `FR_NASAL_y` | /y/ → [œ̃], before a coda nasal | - | Martinon 1913 |
+| `FR_NASAL_ABSORB` | /n m/ → ∅, in the coda, after a vowel | - | Martinon 1913 |
 | `FR_E_CLOSED_MULTIGRAPH` | /ə/ → [ɛ], before a consonant cluster, spelled ⟨e⟩ | ⟨Abel⟩ [abɛl] | Tranel 1987, Walker 2001 |
 | `FR_O_FINAL_OPEN` | /ɔ/ → [o], word-finally, spelled ⟨o⟩ | ⟨mot⟩ [mo] | Tranel 1987 |
 | `FR_O_BEFORE_Z` | /ɔ/ → [o], before [z], spelled ⟨o⟩ | ⟨mot⟩ [mo] | Tranel 1987 |
 | `FR_AU_BEFORE_R` | /o/ → [ɔ], before [ʁ], spelled ⟨au⟩ | ⟨Laure⟩ [lɔʁ] | Fouché 1959, Tranel 1987, Walker 2001 |
 | `FR_EU_BEFORE_Z` | /œ/ → [ø], before [z], spelled ⟨eu⟩ | ⟨Deleuze⟩ [dəløz] | Fouché 1959, Tranel 1987, Walker 2001 |
 | `FR_C_HARD_BEFORE_OEU` | /s/ → [k], spelled ⟨c⟩, before ⟨œu⟩ | ⟨cœur⟩ [kœʁ] | Martinon 1913 |
-| `FR_AI_FINAL_CLOSE_MID` | /ɛ/ → [e], before a word boundary, spelled ⟨ai⟩ | ⟨j'ai⟩ [ʒe] | Walker 2001, Fouché 1959 |
+| `FR_AI_FINAL_CLOSE_MID` | /ɛ/ → [e], before a word boundary, spelled ⟨ai⟩ | ⟨j'ai⟩ [ʒe] | Walker 2001, Fouché 1959, Straka 1981 |
 | `FR_E_BEFORE_DOUBLED_CONSONANT` | /ə/ → [ɛ], spelled ⟨e⟩, before ⟨ll⟩ ⟨tt⟩ ⟨rr⟩, with more context in the spec | ⟨elle⟩ [ɛl] | Féry 2001, New et al. 2004 |
 | `CRS_NASAL_a` | /a/ → [ã], before a coda nasal | - | - |
 | `CRS_NASAL_e` | /e/ → [ɛ̃], before a coda nasal | - | - |

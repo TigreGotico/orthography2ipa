@@ -350,7 +350,7 @@
     "url": null,
     "notes": "Gaj's Latin alphabet; Cyrillic is also constitutionally co-official but rarely used."
   },
-  "inherits": "x-clade-slav1255",
+  "inherits": "sla",
   "ancestors": [
     {
       "code": "x-clade-slav1255",

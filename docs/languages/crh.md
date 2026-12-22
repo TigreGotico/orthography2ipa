@@ -24,7 +24,7 @@ Crimean Tatar is a Turkic language, written in the Latin script. Glottolog place
 | Region | [Eurasia](by-region.md#eurasia) > [Bulgaria](by-region.md#bulgaria), [Kyrgyzstan](by-region.md#kyrgyzstan), [Lithuania](by-region.md#lithuania), [Moldova](by-region.md#moldova), [Romania](by-region.md#romania), [Russia](by-region.md#russia), [Türkiye](by-region.md#türkiye), [Ukraine](by-region.md#ukraine) and 1 more |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`crh` in the data explorer](https://tigregotico.github.io/orthography2ipa/#crh) |
 | Spec file | [`crh.json`](../../orthography2ipa/data/crh.json) |
 <!-- atlas:header end -->

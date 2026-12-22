@@ -139,6 +139,15 @@ def test_pt_specs_declare_the_rule():
 
 
 def test_specs_outside_portuguese_do_not_declare_the_rule():
-    for code in ("gl-ES", "ext-PT-x-barranco", "mwl", "pt-PT-x-medieval"):
+    for code in ("gl-ES", "ext-PT-x-barranco", "pt-PT-x-medieval"):
         stress = get(code).stress
         assert stress is None or stress.final_diphthongs is None, code
+
+
+def test_mirandese_declares_the_rule_from_its_own_source():
+    # Convenção Ortográfica (1999), rule 2.1.1: the oxytones with no accent mark
+    # "terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui)
+    # seguidas ou não de -s (... riu, rius, niu, nius ...)"
+    rule = get("mwl").stress.final_diphthongs
+    assert rule.diphthongs == ("iu", "ui")
+    assert rule.finals == ("s",)

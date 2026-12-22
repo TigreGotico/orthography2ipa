@@ -9,7 +9,7 @@ see: `docs/languages/no.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Norwegian Bokmål is a North Germanic language, written in the Latin script. Glottolog places it in Norway. The `nb` spec is at the research tier. It cites 4 sources and has 3 scored datasets.
+Norwegian Bokmål is a North Germanic language, written in the Latin script. Glottolog places it in Norway. The `nb` spec is at the research tier. It cites 6 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Norwegian Bokmål, majority written standard (~85%), Urban East Norwegian phonology (Kristoffersen 2000).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 4 works, from 1976 to 2019. [Sources](#sources) lists them. The spec file writes 37 of the 81 spellings of its letter table and takes the other 44 from [Norwegian](no.md) `no`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1976 to 2022. [Sources](#sources) lists them. The spec file writes 37 of the 81 spellings of its letter table and takes the other 44 from [Norwegian](no.md) `no`.
 
 The [spec file](../../orthography2ipa/data/nb.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,12 +51,14 @@ No spec names `nb` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 6 works. 3 of them have a DOI or a URL. The spec file holds a note on what 5 of them support.
 
 1. <a id="src-haugen1976"></a>Haugen, E. (1976). *The Scandinavian Languages: An Introduction to their History*. Faber and Faber.
 2. <a id="src-kristoffersen2000"></a>Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press.
 3. <a id="src-phoible"></a>Moran, Steven & McCloy, Daniel (eds.) (2019). *PHOIBLE 2.0*. Max Planck Institute for the Science of Human History. [phoible.org](https://phoible.org/)
 4. <a id="src-kristoffersen2015"></a>Kristoffersen, G. (2015). *Innføring i norsk fonologi*. University of Bergen (Bergen Open Research Archive), 4th ed. Cited: 3, 6, 24, 27, 28, 29, 31. [bora.uib.no](https://bora.uib.no/handle/1956/15694)
+5. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21. [hf.ntnu.no](https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf)
+6. <a id="src-berg_aa2022"></a>Berg, I. & Aa, L. I. (2022). *Palatalisering av velarer: Historie, variasjon og normering*. In Hagen, K., Kristoffersen, G. & Vangsnes, Ø. A. (eds.), Språk i arkiva, Novus forlag. Cited: 21.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -196,8 +198,8 @@ The spec applies 22 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `NB_VELAR_K_SOFTENING_INITIAL_ONLY` | /ç/ → [k], not word-initially, spelled ⟨k⟩ | ⟨kake⟩ [kɑːkə] | [Kristoffersen 2000](#src-kristoffersen2000) |
-| `NB_VELAR_G_SOFTENING_INITIAL_ONLY` | /j/ → [ɡ], not word-initially, spelled ⟨g⟩ | ⟨dagen⟩ [dɑːɡən] | [Kristoffersen 2000](#src-kristoffersen2000) |
+| `NB_VELAR_K_SOFTENING_INITIAL_ONLY` | /ç/ → [k], not word-initially, spelled ⟨k⟩ | ⟨kake⟩ [kɑːkə] | [Kristoffersen 2000](#src-kristoffersen2000), [Berg 2022](#src-berg_aa2022) |
+| `NB_VELAR_G_SOFTENING_INITIAL_ONLY` | /j/ → [ɡ], not word-initially, spelled ⟨g⟩ | ⟨dagen⟩ [dɑːɡən] | [Kristoffersen 2000](#src-kristoffersen2000), [Berg 2022](#src-berg_aa2022) |
 | `NB_SHORTEN_A` | /ɑː/ → [ɑ], before a consonant cluster | - | - |
 | `NB_SHORTEN_E` | /eː/ → [ɛ], before a consonant cluster | - | - |
 | `NB_SHORTEN_I` | /iː/ → [ɪ], before a consonant cluster | - | - |
@@ -216,7 +218,7 @@ The spec applies 22 allophone rules after the letters are read. The change colum
 | `NB_SHORTEN_Æ_BEFORE_NG` | /æː/ → [æ], before ⟨ng⟩ | - | [Kristoffersen 2015](#src-kristoffersen2015) |
 | `NB_SHORTEN_Ø_BEFORE_NG` | /øː/ → [œ], before ⟨ng⟩ | - | [Kristoffersen 2015](#src-kristoffersen2015) |
 | `NB_SHORTEN_Å_BEFORE_NG` | /oː/ → [ɔ], before ⟨ng⟩ | - | [Kristoffersen 2015](#src-kristoffersen2015) |
-| `NB_SILENT_D` | /d/ → ∅, word-finally, after [n] [l] | - | - |
+| `NB_SILENT_D` | /d/ → ∅, word-finally, after [n] [l] | ⟨kald⟩ ['kɑl] | - |
 | `NB_SILENT_D_BEFORE_T` | /d/ → ∅, after [n] [l], before [t] | - | - |
 <!-- atlas:rules end -->
 

@@ -34,7 +34,7 @@ from collections import defaultdict
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_PAGE = "docs/reference/api.md"
 CLI_PAGE = "docs/reference/cli.md"
-SUBCOMMANDS = ("list", "info", "transcribe", "distance", "validate")
+SUBCOMMANDS = ("list", "info", "transcribe", "syllables", "distance", "validate")
 REFERENCE_CHECK = "`PYTHONPATH=$PWD python scripts/gen_reference_docs.py --check`"
 
 
@@ -130,9 +130,10 @@ def _help(args: list[str]) -> str:
          *args, "--help"],
         capture_output=True, text=True, env=env, check=True, cwd=REPO_ROOT,
     ).stdout
-    # The top-level description prints the live language count. The page
-    # shows N so that adding a spec does not make it stale.
-    return re.sub(r"tools for \d+ languages", "tools for N languages", out)
+    # The top-level description prints the live counts. The page shows N so
+    # that adding a spec does not make it stale.
+    return re.sub(r"tools for \d+ languages with cited\s+rules, plus \d+ stub",
+                  "tools for N languages with cited rules, plus N stub", out)
 
 
 def _indented(text: str) -> str:

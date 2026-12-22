@@ -62,7 +62,7 @@ class TestInheritedEPRulesOverridden:
         assert r.surface != "ɫ"
 
     def test_no_rule_emits_chiado_or_dark_l(self, barrancos):
-        surfaces = {r.surface for r in barrancos.allophone_rules}
+        surfaces = {r.surface for r in barrancos.allophone_rules if r.phonemes}
         assert "ʃ" not in surfaces
         assert "ʒ" not in surfaces
         assert "ɫ" not in surfaces

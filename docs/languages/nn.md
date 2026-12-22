@@ -9,7 +9,7 @@ see: `docs/languages/no.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.
 -->
 
 <!-- atlas:summary begin -->
-Norwegian Nynorsk is a North Germanic language, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `nn` spec is at the research tier. It cites 6 sources and has 2 scored datasets.
+Norwegian Nynorsk is a North Germanic language, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `nn` spec is at the research tier. It cites 7 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -37,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Norwegian Nynorsk, the minority written standard, codified on the western and inland dialects rather than on the Dano-Norwegian speech of the capital.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1976 to 2000. [Sources](#sources) lists them. The spec file writes all 42 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1976 to 2011. [Sources](#sources) lists them. The spec file writes all 42 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nn.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -51,7 +51,7 @@ No spec names `nn` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 0 of them have a DOI or a URL. The spec file holds a note on what each work supports.
+The spec cites 7 works. 1 of them have a DOI or a URL. The spec file holds a note on what each work supports.
 
 1. <a id="src-haugen1976"></a>Haugen, E. (1976). *The Scandinavian Languages: An Introduction to their History*. Faber and Faber.
 2. <a id="src-kristoffersen2000"></a>Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press.
@@ -59,6 +59,7 @@ The spec cites 6 works. 0 of them have a DOI or a URL. The spec file holds a not
 4. <a id="src-sandoy1985"></a>Sandøy, H. (1985). *Norsk dialektkunnskap*. Novus.
 5. <a id="src-beito1986"></a>Beito, O.T. (1986). *Nynorsk grammatikk: Lyd- og ordlære*. Det Norske Samlaget.
 6. <a id="src-vanvik1979"></a>Vanvik, A. (1979). *Norsk fonetikk*. Universitetet i Oslo.
+7. <a id="src-ntnu_now"></a>Hillestad, B., Husby, O., Øvregaard, Å. & Robbins, S. (2011). *Norwegian on the Web: Pronunciation*. NTNU. Cited: 21. [hf.ntnu.no](https://www.hf.ntnu.no/now/hardcopies/Pronunciation.pdf)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -170,7 +171,7 @@ The spec applies 14 allophone rules after the letters are read. The change colum
 | `NN_SHORTEN_EI` | /ɛɪː/ → [ɛɪ], before a consonant cluster | - | - |
 | `NN_SHORTEN_AU` | /œʊː/ → [œʊ], before a consonant cluster | - | - |
 | `NN_SHORTEN_ØY` | /œʏː/ → [œʏ], before a consonant cluster | - | - |
-| `NN_SILENT_D` | /d/ → ∅, word-finally, after [n] [l] | - | - |
+| `NN_SILENT_D` | /d/ → ∅, word-finally, after [n] [l] | ⟨kald⟩ ['kɑl] | - |
 | `NN_SILENT_D_AFTER_R` | /d/ → ∅, word-finally, after [r] | - | - |
 <!-- atlas:rules end -->
 
