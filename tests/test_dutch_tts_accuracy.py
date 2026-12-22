@@ -566,3 +566,66 @@ def test_reg_and_ng_across_a_boundary(nl, word, ipa):
 def test_tense_e_of_the_stem_after_ge(nl, word):
     """ipadict: registreren /reː.ɣiː.ˈstreː.rə/, gereserveerd /xə.reː.zər.ˈveːrt/."""
     assert nl.transcribe(word).startswith("χərei")
+
+
+# WikiPron (nld, broad) has these rows, with no stress mark: betekent [b ə t eː k ə n t], kruldistels [k r ʏ l d ɪ s t ə l s].
+@pytest.mark.parametrize("word, segments", [
+    ("betekent", "bəteikənt"),
+    ("oefent", "ufənt"),
+    ("omes", "ouməs"),
+    ("nevenstelling", "neivənstɛlɪŋ"),
+    ("slavenstaat", "slaːvənstaːt"),
+    ("Ravenstein", "raːvənstɛin"),
+    ("glanzende", "χlɑnzəndə"),
+    ("kruldistels", "krʏldɪstəls"),
+    ("levendige", "leivəndəχə"),
+    ("afrekenbaar", "aːfreikənbaːɹ"),
+    ("zakmes", "zɑkmɛs"),  # guard
+    ("scheermes", "sχeᵊɹmɛs"),  # guard
+    ("proces", "prousɛs"),  # guard: ipadict proces /proː.ˈsɛs/
+    ("serpent", "sɛɹpɛnt"),  # guard: ipadict serpent /sɛr.ˈpɛnt/
+])
+def test_schwa_of_an_inflected_form(nl, word, segments):
+    assert nl.transcribe(word).replace("ˈ", "") == segments
+
+
+# An inference: ipadict has the base (tekenen /ˈteː.kə.nə/, procedure /proː.sə.ˈdyː.rə/, ticket /ˈtɪ.kət/, investeerder /ɪn.vɛs.ˈteːr.dər/, openbaar /oː.pə.ˈbaːr/),
+# and the endings -t, -d, -s and -e add no full vowel and do not move the stress (ANS §1.6.4.2).
+@pytest.mark.parametrize("word, ipa", [
+    ("tekent", "ˈteikənt"),
+    ("rekent", "ˈreikənt"),
+    ("opent", "ˈoupənt"),
+    ("zegent", "ˈzeiχənt"),
+    ("dames", "ˈdaːməs"),
+    ("opnames", "ˈɔpnaːməs"),
+    ("procedures", "prousəˈdyːrəs"),
+    ("ambulances", "ɑmbyˈlɑnsəs"),
+    ("tickets", "ˈtɪkəts"),
+    ("bovenste", "ˈbouvənstə"),
+    ("omsingeld", "ɔmˈsɪŋəlt"),
+    ("openbare", "oupənˈbaːrə"),
+    ("herkent", "ɦɛɹˈkɛnt"),
+    ("gewelddadige", "χəʋɛlˈdaːdəχə"),
+    ("onbeantwoorde", "ɔmbəˈɑntʋoᵊɹdə"),
+    ("depressieve", "deiprɛˈsivə"),
+    ("investeer", "ɪnvɛˈsteᵊɹ"),
+    ("protesteer", "proutɛˈsteᵊɹ"),
+])
+def test_ending_keeps_the_reading_of_the_base(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("snijmes", "ˈsnɛimɛs"),  # guard
+    ("losgeld", "ˈlɔsχɛlt"),  # guard
+    ("ordeproblemen", "ˈɔɹdəproubleimən"),
+    ("depressief", "deiprɛˈsif"),
+])
+def test_full_e_of_the_base_stays(nl, word, ipa):
+    """ipadict: snijmes /ˈsnɛi.mɛs/, losgeld /ˈlɔs.xɛlt/, ordeproblemen /ˈɔr.də.proː.bleː.mə/, depressief /deː.prɛ.ˈsiːf/."""
+    assert nl.transcribe(word) == ipa
+
+
+def test_tolerering(nl):
+    """WikiPron: tolerering [t oː l ə r eː r ɪ ŋ]. ipadict: tolereren /toː.lə.ˈreː.rə/."""
+    assert nl.transcribe("tolerering") == "touləˈreᵊrɪŋ"

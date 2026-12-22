@@ -1040,6 +1040,9 @@
         "e"
       ],
       "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "enschede"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -1095,6 +1098,9 @@
         "n",
         "r"
       ],
+      "word_contains_grapheme_not": [
+        "skeeler"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -1118,6 +1124,9 @@
       ],
       "followed_by_grapheme_2": [
         "aa"
+      ],
+      "word_contains_grapheme_not": [
+        "skeeler"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -1171,6 +1180,36 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in schema: tijdschema ˈtɛit.sxeː.maː. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_PROBLEMEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "preceded_by_phoneme_2": [
+        "b"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "problemen"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the plural of a compound of probleem: ordeproblemen ˈɔr.də.proː.bleː.mə. Belgian Dutch keeps the long monophthong."
     },
     {
       "id": "NL_FULL_E_IN_VIDEO",
@@ -1268,6 +1307,9 @@
         "g"
       ],
       "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "regeer"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -1300,6 +1342,9 @@
         "oo",
         "u",
         "uu"
+      ],
+      "word_contains_grapheme_not": [
+        "present"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -1429,7 +1474,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "vowel",
@@ -1481,7 +1527,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "consonant",
@@ -1534,7 +1581,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "consonant",

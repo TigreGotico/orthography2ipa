@@ -1513,12 +1513,6 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_FULL_E_BEFORE_FINAL_S",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
       "id": "NL_FULL_E_IN_FLES",
       "phonemes": [],
       "surface": "",
@@ -1808,6 +1802,60 @@
     },
     {
       "id": "NL_EN_GING_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEWELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEDENK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_PRETONIC_E_BEFORE_LIQUID_ONSET",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_NT_CC",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_RES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MES_LONG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_PROBLEMEN",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
