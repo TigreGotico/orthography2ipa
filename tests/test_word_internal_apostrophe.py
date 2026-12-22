@@ -17,7 +17,9 @@ ENGLISH = {"en-AU", "en-CA", "en-GB", "en-GB-x-scotland", "en-IE", "en-US", "en-
 #: French and Italian write an elided clitic with its host
 #: (tests/test_french_elision.py, tests/test_elision_romance.py), and the
 #: Portuguese orthographic agreement writes contractions and elisions that way.
-DECLARING_PREFIXES = ("en-", "fr-", "it-IT", "pt-", "ext-PT-x-barranco")
+#: Dutch writes the mark inside the plural (foto's) and inside zo'n
+#: (tests/test_dutch_tts_accuracy.py).
+DECLARING_PREFIXES = ("en-", "fr-", "it-IT", "pt-", "ext-PT-x-barranco", "nl-")
 
 
 @pytest.fixture
@@ -76,7 +78,6 @@ def test_no_other_spec_opts_in():
     ("es-ES", "l'a", "ˈl a"),
     ("af", "'n man", "ˈə ˈman"),
     ("de-DE", "geht's", "ˈɡeːt ˈz"),
-    ("nl-NL", "zo'n", "ˈzou ˈn"),
 ])
 def test_an_elision_or_boundary_apostrophe_still_separates(lang, text, expected):
     # Values measured on the tree before the field existed.
@@ -214,9 +215,9 @@ def test_the_field_docs_name_no_boundary_example_that_is_one_word(name):
     window = text
     assert "l'amico" not in window and "``l'home``" not in window
     assert "`l'home`" not in window
-    for word, lang in (("geht's", "de-DE"), ("zo'n", "nl-NL")):
-        assert word in window
-        assert " " in o2i.transcribe(word, lang)
+    assert "zo'n" not in window
+    assert "geht's" in window
+    assert " " in o2i.transcribe("geht's", "de-DE")
 
 
 def test_the_french_sandhi_paragraph_matches_the_liaison_rules():

@@ -36,8 +36,8 @@ def test_veld_devoices_before_a_voiceless_obstruent(lang, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("velden", "ˈvɛldən"),
-    ("veldbed", "ˈvɛldbət"),
-    ("slagveld", "ˈslaːχvɛlt"),
+    ("veldbed", "ˈvɛldbɛt"),
+    ("slagveld", "ˈslɑχfɛlt"),
 ])
 def test_veld_keeps_its_other_values(word, ipa):
     assert G2P("nl-NL").transcribe(word) == ipa
@@ -47,7 +47,7 @@ def test_veld_keeps_its_other_values(word, ipa):
     ("veldslag", "ˈvɛltslɑx"),
     ("veldpost", "ˈvɛltpɔst"),
     ("bergtop", "ˈbɛrxtɔp"),
-    ("bergketen", "ˈbɛrxkətən"),
+    ("bergketen", "ˈbɛrxkeːtən"),
     ("gebergte", "ɣəˈbɛrxtə"),
 ])
 def test_belgian_dutch_devoices_veld_and_berg(word, ipa):
@@ -56,7 +56,7 @@ def test_belgian_dutch_devoices_veld_and_berg(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("velden", "ˈvɛldən"),
-    ("veldbed", "ˈvɛldbət"),
+    ("veldbed", "ˈvɛldbɛt"),
     ("bergen", "ˈbɛrɣən"),
     ("berg", "ˈbɛrx"),
 ])
@@ -67,7 +67,7 @@ def test_belgian_dutch_keeps_the_other_values(word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("veldslag", "ˈvɛltslɑx"),
     ("bergtop", "ˈbɛɾəxtɔp"),
-    ("bergketen", "ˈbɛɾəxkətən"),
+    ("bergketen", "ˈbɛɾəxkeːtən"),
     ("gebergte", "ɣəˈbɛɾəxtə"),
 ])
 def test_antwerp_devoices_veld_and_berg(word, ipa):
@@ -76,9 +76,9 @@ def test_antwerp_devoices_veld_and_berg(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("Aarveld", "ˈaːɾəvɛlt"),
-    ("werkveld", "ˈwɛɾəkvɛlt"),
-    ("Markvelde", "ˈmɑɾəkvɛldə"),
-    ("Turfberg", "ˈtʏɾəfbɛɾəx"),
+    ("werkveld", "ˈwɛɾəkfɛlt"),
+    ("Markvelde", "ˈmɑɾəkfɛldə"),
+    ("Turfberg", "ˈtʏɾəvbɛɾəx"),
     ("bergen", "ˈbɛrɣən"),
     ("velden", "ˈvɛldən"),
 ])

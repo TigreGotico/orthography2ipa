@@ -314,31 +314,6 @@ KNOWN_DEAD_RULES = {
     # grapheme table this spec is deliberately missing; revisit once yej gains
     # a sourced Hebrew-abjad grapheme table.
     "yej": {"EL_S_VOICING", "EL_GAMMA_FRONTING"},
-    # vls (West Flemish) declares inherits="nl-NL" with its own "graphemes": {} to
-    # inherit nl-NL's table wholesale, but (pre-existing, unrelated to the
-    # Germanic beat-espeak campaign that added these rules) that inheritance
-    # does not actually populate the plain vowel letters a/e/i/o/u for this
-    # spec -- G2P('vls').transcribe(...) already returns empty output for
-    # ordinary words before and after this change. With no 'a'/'e'/'i'/'o'/'u'
-    # slot at all, the open-syllable-lengthening rules inherited from nl-NL can
-    # never fire here.
-    # Same pre-existing "graphemes": {} inheritance gap accounts for the
-    # three rules the beat-espeak Dutch wave added: no 'g' slot means
-    # NL_CODA_DEVOICE_G's /ɣ/ target can't fire, and no 'i' slot means
-    # NL_UNSTRESSED_TENSE_I_FINAL / NL_UNSTRESSED_TENSE_I_HIATUS's /ɪ/
-    # target can't either. The same gap leaves no /eː øː oː/ slot for the six
-    # NL_MID_TENSE_* rules, no /r/ slot for NL_CODA_R_APPROXIMANT, and no
-    # ⟨veld⟩ slot for NL_CODA_DEVOICE_VELD, and no ⟨ij⟩ slot for NL_LIJK_SCHWA.
-    "vls": {"NL_CODA_DEVOICE_B", "NL_CODA_DEVOICE_D", "NL_CODA_DEVOICE_G",
-            "NL_CODA_DEVOICE_V", "NL_CODA_DEVOICE_Z",
-            "NL_UNSTRESSED_TENSE_I_FINAL", "NL_UNSTRESSED_TENSE_I_HIATUS",
-            "NL_HIGH_TENSE_LENGTHENING_BEFORE_R_U",
-            "NL_HIGH_TENSE_LENGTHENING_BEFORE_R_Y",
-            "NL_MID_TENSE_CENTRING_BEFORE_R_E", "NL_MID_TENSE_CENTRING_BEFORE_R_OE",
-            "NL_MID_TENSE_CENTRING_BEFORE_R_O", "NL_MID_TENSE_CLOSING_DIPHTHONG_E",
-            "NL_MID_TENSE_CLOSING_DIPHTHONG_OE", "NL_MID_TENSE_CLOSING_DIPHTHONG_O",
-            "NL_CODA_R_APPROXIMANT", "NL_CODA_DEVOICE_VELD", "NL_QU_FRENCH_K",
-            "NL_LIJK_SCHWA"},
     # Afrikaans has no /z/ (Donaldson, *A Grammar of Afrikaans*, Mouton de
     # Gruyter 1993, ch. 1: ⟨z⟩ is not part of the inventory, and ⟨s⟩ is
     # voiceless everywhere), so the /z/ member of nl-NL's coda-devoicing series
@@ -383,6 +358,8 @@ KNOWN_DEAD_PREFIXES = {"ta": ("TA_GEM",), "ml": ("TA_GEM",),
                        "kri": ("EN_GB_NONRHOTIC", "EN_GB_PREVOCALIC_R",
                                "EN_GB_FINAL_E_SOLE_VOWEL"),
                        "anr": ("MR_",), "dcc": ("MR_",),
+                       # vls inherits the nl-NL rule set and has no graphemes.
+                       "vls": ("NL_",),
                        # crs inherits the fr-FR rule set but has no schwa
                        # slot to match (its parent's open-e rule for ⟨ell⟩,
                        # ⟨ett⟩, ⟨err⟩ has nothing to rewrite there).
