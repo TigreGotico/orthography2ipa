@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 10 sources and has 4 scored datasets.
+Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 11 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 10 works, from 1980 to 2007. [Sources](#sources) lists them. The spec file writes all 66 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 11 works, from 1980 to 2016. [Sources](#sources) lists them. The spec file writes all 91 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -60,7 +60,7 @@ These specs name `nl-NL` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 10 works. 7 of them have a DOI or a URL. The spec file holds a note on what 9 of them support.
+The spec cites 11 works. 8 of them have a DOI or a URL. The spec file holds a note on what 10 of them support.
 
 1. <a id="src-gussenhoven1999"></a>Gussenhoven, C. (1999). *Dutch*. Cambridge University Press.
 2. <a id="src-vdHulst_ritter1999"></a>van der Hulst, H. & Ritter, N.A. (eds.) (1999). *The Syllable: Views and Facts*. Mouton de Gruyter.
@@ -72,6 +72,7 @@ The spec cites 10 works. 7 of them have a DOI or a URL. The spec file holds a no
 8. <a id="src-trommelen_zonneveld1989"></a>Trommelen, M. & Zonneveld, W. (1989). *Klemtoon en metrische fonologie*. Dick Coutinho, Muiderberg. Cited: 131-138. [dbnl.org](https://www.dbnl.org/tekst/trom001klem01_01/)
 9. <a id="src-dewulf2003"></a>De Wulf, C. (2003). *Procope van de h-*. Taal en Tongval. Cited: 216-231. [journal-archive.aup.nl](https://www.journal-archive.aup.nl/taal-en-tongval/jrg_2003_vol_55_-_procope_van_de_h-.pdf)
 10. <a id="src-trommelen_zonneveld1992"></a>Trommelen, M. & Zonneveld, W. (1992). *Schappelijke woorden*. De Nieuwe Taalgids 85. Cited: 115. [dbnl.org](https://www.dbnl.org/tekst/_taa008199201_01/_taa008199201_01_0013.php)
+11. <a id="src-taalunie2016"></a>Nederlandse Taalunie, Commissie Spelling (2016). *Technische Handleiding: Regels voor de officiële spelling van het Nederlands*. Nederlandse Taalunie. Cited: 119. [woordenlijst.org](https://woordenlijst.org/img/Technische_Handleiding.pdf)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -83,8 +84,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1803 | yes |
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2627 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2657 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3817 | no |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2656 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3816 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -181,14 +182,39 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨x⟩ | [ks] |  |
 | ⟨y⟩ | [i] [j] [ei̞] |  |
 | ⟨z⟩ | [z] [s] | default [z] · word final [s] |
+| ⟨á⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
+| ⟨áá⟩ | [aː] |  |
+| ⟨ááuw⟩ | [ɑu] |  |
+| ⟨áí⟩ | [aːi] |  |
+| ⟨áú⟩ | [ɑu] |  |
+| ⟨áúw⟩ | [ɑu] |  |
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [eː] |  |
+| ⟨éé⟩ | [eː] |  |
+| ⟨ééuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
+| ⟨éí⟩ | [ɛi] |  |
+| ⟨éú⟩ | [øː] |  |
 | ⟨ê⟩ | [ɛ] |  |
 | ⟨ë⟩ | [ə] |  |
+| ⟨í⟩ | [ɪ] | default [ɪ] · open syllable [i] |
+| ⟨íj⟩ | [ɛi] |  |
+| ⟨íé⟩ | [i] |  |
+| ⟨íéu⟩ | [jøː] |  |
+| ⟨íéuw⟩ | [iu] | before vowel [iʋ] · default [iu] |
 | ⟨ï⟩ | [i] |  |
+| ⟨ó⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
+| ⟨óé⟩ | [u] |  |
+| ⟨óí⟩ | [ɔi] |  |
+| ⟨óó⟩ | [oː] |  |
+| ⟨óú⟩ | [ɑu] |  |
+| ⟨óúw⟩ | [ɑu] |  |
+| ⟨ú⟩ | [ʏ] | default [ʏ] · open syllable [y] |
+| ⟨úw⟩ | [yu] | before vowel [yʋ] · default [yu] |
+| ⟨úí⟩ | [œy] |  |
+| ⟨úú⟩ | [y] |  |
 | ⟨ü⟩ | [y] |  |
 
-Stress falls on the first syllable by default.
+Stress falls on the first syllable by default. A written ⟨á⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel.
 
 Whole-word exceptions (18): ⟨bevel⟩ [bəˈvɛl], ⟨gestel⟩ [χəˈstɛl], ⟨gezel⟩ [χəˈzɛl], ⟨gezwel⟩ [χəˈzʋɛl], ⟨matjok⟩ [ˈmaːtʃɔk], ⟨nestje⟩ [ˈnɛstʃə], ⟨tietjerk⟩ [ˈtitʃɛɹk], ⟨tjaffelen⟩ [ˈtʃɑfələn], ⟨tjalhuizum⟩ [ˈtʃɑlɦœyzʏm], ⟨tjanten⟩ [ˈtʃɑntən], ⟨tjap⟩ [ˈtʃɑp], ⟨tjappen⟩ [ˈtʃɑpən], ⟨tjaptjoi⟩ [ˈtʃɑptʃɔi], ⟨tjauwmin⟩ [ˈtʃɑumɪn], ⟨tjerkgaast⟩ [ˈtʃɛɹkχaːst], ⟨tjerkwerd⟩ [ˈtʃɛɹkʋəɹt], ⟨tjetten⟩ [ˈtʃɛtən], ⟨tjokvol⟩ [ˈtʃɔkfɔl].
 <!-- atlas:spelling end -->

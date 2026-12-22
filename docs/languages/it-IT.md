@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 11 sources and has 4 scored datasets.
+Italian is an Italo-Romance language, written in the Latin script. Its code names Italy. The `it-IT` spec is at the research tier. It cites 13 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -113,7 +113,7 @@ These specs name `it-IT` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 11 works. 3 of them have a DOI or a URL. The spec file holds a note on what 8 of them support.
+The spec cites 13 works. 5 of them have a DOI or a URL. The spec file holds a note on what 10 of them support.
 
 1. <a id="src-malagoli1912"></a>Malagoli, G. (1912). *Ortoepia e ortografia italiana moderna, 2nd ed.*. Hoepli. Cited: 47, 117.
 2. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
@@ -126,6 +126,8 @@ The spec cites 11 works. 3 of them have a DOI or a URL. The spec file holds a no
 9. <a id="src-gili_fivela2010"></a>Gili Fivela, B. (2010). *Accento*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/accento_(Enciclopedia-dell'Italiano)/)
 10. <a id="src-calamai2011"></a>Calamai, S. (2011). *Vocali*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/vocali_(Enciclopedia-dell'Italiano)/)
 11. <a id="src-romito2010"></a>Romito, L. (2010). *Elisione*. Enciclopedia dell'Italiano, Istituto della Enciclopedia Italiana Treccani. [treccani.it](https://www.treccani.it/enciclopedia/elisione_(Enciclopedia-dell'Italiano)/)
+12. <a id="src-collins_it2026"></a>Collins (2026). *Collins Italian-English Dictionary*. HarperCollins Publishers. Cited: s.v. mezzora. [collinsdictionary.com](https://www.collinsdictionary.com/dictionary/italian-english/mezzora)
+13. <a id="src-olivetti2026"></a>Olivetti Media Communication (2026). *Dizionario Italiano Olivetti*. Olivetti Media Communication. Cited: s.v. mezzora. [dizionario-italiano.it](https://www.dizionario-italiano.it/dizionario-italiano.php?lemma=MEZZORA100)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -275,7 +277,7 @@ The spec applies 43 allophone rules after the letters are read. The change colum
 | `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_Z_STEMS_TS` | /tːs/ → [tːs], spelled ⟨zz⟩, in 204 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 9 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 10 listed words | - | [Canepari 2026](#src-canepari2026), [Collins 2026](#src-collins_it2026), [Olivetti 2026](#src-olivetti2026) |
 | `IT_Z_VOICED_WORD_SINGLE` | /ts/ → [ddz], spelled ⟨z⟩, in 3 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_Z_VOICED_ZANZARA` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩, in 1 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
