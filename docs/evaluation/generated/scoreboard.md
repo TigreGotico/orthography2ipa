@@ -537,9 +537,9 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | nio | northeuralex | 1024 | 0.0972 | - | - | 0.0887 | 0.0886 | 0.4834 | 0.4834 | [0.0901, 0.1038] | 0.4678 | research | lexicon-derived |
 | niv | northeuralex | 833 | 0.0695 | - | - | 0.0695 | 0.0695 | 0.7215 | 0.7215 | [0.0606, 0.0783] | 0.7215 | research | lexicon-derived |
 | niv | wikipron | 624 | 0.2246 | - | - | 0.2246 | 0.2246 | 0.3413 | 0.3413 | [0.2079, 0.2420] | 0.3413 | research | crowd-scraped |
-| nl-NL | ipa_childes | 8108 | 0.2657‡ | - | - | 0.2269 | 0.2171 | 0.2759 | 0.2822 | [0.2612, 0.2705] | 0.2327 | research | espeak-derived |
+| nl-NL | ipa_childes | 8108 | 0.2656‡ | - | - | 0.2268 | 0.2171 | 0.2759 | 0.2822 | [0.2611, 0.2704] | 0.2327 | research | espeak-derived |
 | nl-NL | ipadict | 117869 | 0.2627 | 0.6851 | - | 0.2372 | 0.2239 | 0.0833 | 0.0937 | [0.2618, 0.2634] | 0.0630 | research | machine-generated |
-| nl-NL | vox_communis | 25904 | 0.3817‡ | - | - | 0.3289 | 0.3104 | 0.0547 | 0.0605 | [0.3799, 0.3835] | 0.0332 | research | epitran-derived |
+| nl-NL | vox_communis | 25904 | 0.3816‡ | - | - | 0.3287 | 0.3102 | 0.0550 | 0.0608 | [0.3798, 0.3834] | 0.0334 | research | epitran-derived |
 | nl-NL | wikipron | 45872 | 0.1803 | - | - | 0.1520 | 0.1419 | 0.2815 | 0.2973 | [0.1790, 0.1816] | 0.2234 | research | crowd-scraped |
 | nmy | wikipron | 354 | 0.1091 | - | - | 0.1088 | 0.1088 | 0.5989 | 0.5989 | [0.0919, 0.1277] | 0.5989 | research | crowd-scraped |
 | nn | wikipron | 3829 | 0.2596 | - | - | 0.2058 | 0.1983 | 0.3949 | 0.4074 | [0.2511, 0.2680] | 0.3249 | research | crowd-scraped |
