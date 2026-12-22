@@ -16,16 +16,16 @@ see: `docs/engine/lattice.md`, `docs/guide/lexicon.md`
 from orthography2ipa import G2P
 
 pt = G2P("pt-PT")
-round(pt.word_confidence("casa"), 4)  # 0.2886
-round(pt.word_confidence("exame"), 4)  # 0.0235
-round(pt.word_confidence("pai"), 4)  # 0.412
+round(pt.word_confidence("casa"), 4)  # 0.2485
+round(pt.word_confidence("exame"), 4)  # 0.0064
+round(pt.word_confidence("pai"), 4)  # 0.455
 ```
 
-Every score is low, because the benchmark gold is strict. Of the pt-PT words in the training split, 33% match the gold exactly. A score of 0.41 means that about four words in ten with these mappings match. The order of the scores matters more than their size: ⟨casa⟩ scores higher than ⟨exame⟩, because ⟨x⟩ between vowels has a lexical reading that the rules do not predict. The breakdown shows the parts:
+Every score is low, because the benchmark gold is strict. Of the pt-PT words in the training split, 35% match the gold exactly. A score of 0.455 means that about one word in two with these mappings matches. The order of the scores matters more than their size: ⟨casa⟩ scores higher than ⟨exame⟩, because ⟨x⟩ between vowels has a lexical reading that the rules do not predict. The breakdown shows the parts:
 
 ```python
 b = pt.confidence_breakdown("casa")
-round(b.reliability, 4), b.coverage, b.level  # (0.2886, 1.0, 'low')
+round(b.reliability, 4), b.coverage, b.level  # (0.2485, 1.0, 'low')
 ```
 
 `value` is `reliability × coverage`. Coverage is the share of the characters of the word that map to a grapheme, so a word with an unmapped character scores lower.
@@ -36,15 +36,15 @@ Each language has a table, `orthography2ipa/confidence/<code>.json`. The table h
 
 The score of a word is the rate of the language, in log-odds, plus the shift of each unit that the table holds. A unit rate is `(right + 5 × prior) / (seen + 5)`, where `prior` is the rate of the language. This pulls a rare unit toward the language rate. A rate stays between 0.02 and 0.98.
 
-For ⟨pai⟩ in pt-PT, the language has 663 words right of 2,000, and the pooled rate over all languages is 0.3361. The language rate is (663 + 5 × 0.3361) / 2,005 = 0.3315, which is −0.7014 in log-odds. The word uses three units that the table holds:
+For ⟨pai⟩ in pt-PT, the language has 701 words right of 2,000, and the pooled rate over all languages is 0.3364. The language rate is (701 + 5 × 0.3364) / 2,005 = 0.3505, which is −0.6170 in log-odds. The word uses three units that the table holds:
 
 | Unit | Right of seen | Rate | Shift in log-odds |
 | :--- | :--- | :--- | :--- |
-| `^ p→p` | 44 of 146 | 0.3024 | −0.1347 |
-| `ai→aj` | 15 of 27 | 0.5205 | +0.7836 |
-| `p→p` | 101 of 378 | 0.2680 | −0.3033 |
+| `^ p→p` | 51 of 146 | 0.3494 | −0.0049 |
+| `ai→aj` | 15 of 27 | 0.5235 | +0.7111 |
+| `p→p` | 110 of 378 | 0.2918 | −0.2698 |
 
-The unit `ai→aj $` has fewer than 5 words and has no entry. The sum is −0.7014 − 0.1347 + 0.7836 − 0.3033 = −0.3557, and 1 / (1 + e^0.3557) = 0.412.
+The unit `ai→aj $` has fewer than 5 words and has no entry. The sum is −0.6170 − 0.0049 + 0.7111 − 0.2698 = −0.1805, and 1 / (1 + e^0.1805) = 0.455.
 
 A word that a lexicon or an exception gives has no mappings to count. It gets the measured rate of such words over all languages, `reliability.pooled()["override"]`. A word that markup forces, such as `<phoneme ph="...">`, scores 1.0.
 
@@ -62,14 +62,14 @@ These bounds are placeholders until the benchmark fits them on the dev split. Th
 
 ## Measured on the dev split
 
-The tables come from the training split. The measurement uses the dev split of the same dataset revision, which no table has seen, with the fit tiers `expert-human`, `lexicon-derived`, `crowd-scraped` and `llm-corrected`. A word is right when the segments of the transcription equal the segments of the gold or of an alternate. The set has 16,684 words in 274 languages, and 54.9% of them are right. `scripts/eval_confidence.py` writes `benchmarks/confidence_reliability.json`, and the numbers here come from that file.
+The tables come from the training split. The measurement uses the dev split of the same dataset revision, which no table has seen, with the fit tiers `expert-human`, `lexicon-derived`, `crowd-scraped` and `llm-corrected`. A word is right when the segments of the transcription equal the segments of the gold or of an alternate. The set has 16,684 words in 274 languages, and 56.1% of them are right. `scripts/eval_confidence.py` writes `benchmarks/confidence_reliability.json`, and the numbers here come from that file.
 
 | Score | AUROC | Kept at 0.3 | Kept at 0.5 | Kept at 0.7 | Kept at 0.9 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Reliability (`word_confidence`) | 0.770 | 43.3% words, 76.8% right | 30.1%, 80.5% | 20.5%, 82.6% | 8.5%, 85.1% |
-| Lattice margin × coverage (`lattice`) | 0.546 | 99.7%, 55.1% | 99.6%, 55.1% | 27.7%, 62.1% | 27.7%, 62.2% |
+| Reliability (`word_confidence`) | 0.773 | 44.6% words, 77.4% right | 30.8%, 81.5% | 19.2%, 83.1% | 8.3%, 86.3% |
+| Lattice margin × coverage (`lattice`) | 0.539 | 99.7%, 56.3% | 99.6%, 56.3% | 27.8%, 62.1% | 27.7%, 62.2% |
 
-AUROC is the chance that a right word scores higher than a wrong word. The lattice margin takes few distinct values, so it keeps almost all words at the lower cut-offs. The reliability score keeps 49.8% of the words at 75% precision, at a cut-off of 0.216. It keeps 1.5% of the words at 90% precision. The file also holds the AUROC of each language.
+AUROC is the chance that a right word scores higher than a wrong word. The lattice margin takes few distinct values, so it keeps almost all words at the lower cut-offs. The reliability score keeps 55.1% of the words at 75% precision, at a cut-off of 0.165. It keeps 4.2% of the words at 90% precision. The file also holds the AUROC of each language.
 
 ## Limits
 
@@ -77,7 +77,7 @@ AUROC is the chance that a right word scores higher than a wrong word. The latti
 - A language with no table gets the pooled rate of all languages for every word.
 - The score estimates agreement with the benchmark gold, including its notation. A correct transcription in another notation counts as a miss in the counts.
 - A unit seen in fewer than 5 words has no entry, so a rare spelling pattern moves the score less than it should.
-- The pooled override rate comes from the 7 override words of the training split, so it is a rough value.
+- The pooled override rate comes from the 16 override words of the training split, so it is a rough value.
 - The Lua interpreter and the IR do not carry the score. The tables are read in Python only.
 
 ---
