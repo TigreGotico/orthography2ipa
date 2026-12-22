@@ -415,7 +415,7 @@ def test_medial_pretonic_e_before_a_loan_cluster(nl, word, vowel):  # guard
     ("zo'n", "ˈzoun"),
     ("foto's", "ˈfoutous"),
     ("auto’s", "ˈɑutous"),
-    ("'hallo'", "ˈɦɑlou"),
+    ("'hallo'", "ɦɑˈlou"),
 ])
 def test_apostrophe_in_running_text(nl, text, ipa):
     assert nl.transcribe(text) == ipa
@@ -444,4 +444,25 @@ def test_each_variety_keeps_its_own_values(lang, word, ipa):
 @MARK_PLACE
 @pytest.mark.parametrize("word, ipa", [("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("ontslaan", "ɔntˈslaːn")])
 def test_mark_before_the_stressed_onset(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+# A quotation mark is not part of the word. The words cover final devoicing, weak forms, prefixes, -tie and -os.
+@pytest.mark.parametrize("lang", ["nl-NL", "nl-BE"])
+@pytest.mark.parametrize("quoted", ["'{}'", "’{}’", "‘{}’", "'{}", "{}'", '"{}"'])
+def test_a_quoted_word_reads_like_the_bare_word(lang, quoted):
+    g2p = G2P(lang)
+    for word in ("goed", "heb", "vriend", "slag", "de", "het", "waarom", "gewoon", "terug", "politie", "foto's"):
+        assert g2p.transcribe(quoted.format(word)) == g2p.transcribe(word), word
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("aflevering", "ˈɑfleivərɪŋ"),
+    ("opbrengst", "ˈɔbrɛŋst"),
+    ("zojuist", "zouˈjœyst"),
+    ("optimist", "ɔptiˈmɪst"),
+    ("opa's", "ˈoupaːs"),
+    ("taxi's", "ˈtɑksis"),
+])
+def test_stems_and_plurals(nl, word, ipa):
     assert nl.transcribe(word) == ipa
