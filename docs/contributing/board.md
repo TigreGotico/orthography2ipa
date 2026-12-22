@@ -14,6 +14,7 @@ The benchmark board is these files, which must move together:
 |---|---|
 | `benchmarks/results.json` | `scripts/benchmark.py --scoreboard` |
 | `benchmarks/rows/<lang>/<dataset>.json` | `scripts/benchmark.py --scoreboard` |
+| `benchmarks/results_summary.json` | `scripts/benchmark.py --scoreboard` |
 | `docs/evaluation/generated/scoreboard.md` | `scripts/benchmark.py --scoreboard` |
 | `benchmarks/results_ci_sample.json` | `scripts/benchmark.py --ci-sample` |
 | `benchmarks/comparison.json` | `scripts/compare_systems.py --scoreboard` |
@@ -75,12 +76,26 @@ PYTHONPATH=$PWD python scripts/benchmark.py --ci-sample --lang fi
 PYTHONPATH=$PWD python scripts/compare_systems.py --scoreboard --lang fi
 ```
 
+A spec can own rows of other languages: `fi` also gives the graphemes of `izh`, `krl` and `vot`. Commit the spec change, then list every row that it owns:
+
+```bash
+PYTHONPATH=$PWD python scripts/check_board_freshness.py --base origin/dev --plan-out plan.json
+```
+
+Run the first two commands for each language in the plan.
+
 `compare_systems.py --lang` accepts only the languages that
 `compare_systems.py --list` prints. Without `--lang`, each command rescores
 its whole board, which takes hours. The `Board Rows` workflow
 (`.github/workflows/board-rows.yml`) scores the whole board on hosted runners
-instead. Start it by hand on a branch, then unpack its `board-rows` artifact
-into `benchmarks/rows/`. `tests/test_board_rows.py` names each row whose scores
+instead. Start it by hand on a branch, then unpack its `board-rows` artifact:
+
+```bash
+gh workflow run board-rows.yml --ref <branch>
+gh run download <run-id> -n board-rows -D benchmarks/rows
+```
+
+`tests/test_board_rows.py` names each row whose scores
 moved. Rescore those rows with the scoped commands above. The `word-rows-*`
 artifacts hold the [engine output of each gold entry](../evaluation/benchmarks.md#the-row-files).
 
@@ -90,10 +105,13 @@ file, which you read first when a row moves with no spec change.
 
 The [language atlas](../languages/index.md) prints the board scores of each
 spec in the "Datasets" block of its page, so a board change makes those pages
-stale. After the board files, rewrite the atlas, then the navigation footers:
+stale. The [leaders page](../languages/leaders.md) prints them too. After the
+board files, rewrite the atlas and the leaders page, then the navigation
+footers:
 
 ```bash
 PYTHONPATH=$PWD python scripts/gen_language_atlas.py --write
+PYTHONPATH=$PWD python scripts/gen_leaders_doc.py --write
 python scripts/docs_nav.py --write
 ```
 
@@ -119,10 +137,13 @@ the pull request.
 ```bash
 PYTHONPATH=$PWD python -m pytest tests/test_compare_systems.py \
     tests/test_check_benchmark_regression.py tests/test_thin_row_marker.py \
+    tests/test_board_rows.py tests/test_results_summary.py \
     $(PYTHONPATH=$PWD python scripts/which_tests.py --lang fi)
 ```
 
-3. Run the four CI guards locally (see the table below).
+3. Commit, then run the four CI guards locally (see the table below). They
+   compare commits, so they do not see an uncommitted change. CI runs them
+   only when the pull request is ready for review, not on a draft.
 4. Fetch `origin/dev` and rebase before you push. Other pull requests merge
    board rows while you work. Check that their rows survive your files byte
    for byte, then run the tests again on the rebased tree.

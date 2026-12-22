@@ -132,10 +132,8 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 #: The board files this check verifies, keyed by their path in the repo,
 #: each paired with the command that refreshes a stale row in it and the
-#: files to commit afterwards. The full board is refreshed row-by-row
-#: (``build_scoreboard`` merges a subset run into the committed set); the CI
-#: sample has no such subsetting (``--ci-sample`` always rewrites the whole
-#: file from a uniform-limit run), so its fix command is file-wide.
+#: files to commit afterwards. A scoped run merges its row into the
+#: committed file and keeps every other row.
 BOARD_FIXES: Dict[str, Tuple[str, str]] = {
     "benchmarks/results.json": (
         "python scripts/benchmark.py --scoreboard --lang {lang} "
@@ -143,8 +141,8 @@ BOARD_FIXES: Dict[str, Tuple[str, str]] = {
         "the regenerated benchmarks/results.json, benchmarks/rows/ and "
         "docs/evaluation/generated/scoreboard.md."),
     "benchmarks/results_ci_sample.json": (
-        "python scripts/benchmark.py --ci-sample  # rewrites the WHOLE "
-        "sample file, no per-row subsetting",
+        "python scripts/benchmark.py --ci-sample --lang {lang} "
+        "--dataset {dataset}",
         "the regenerated benchmarks/results_ci_sample.json."),
 }
 

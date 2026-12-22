@@ -191,7 +191,9 @@ A `--scoreboard` run with `--lang` or `--dataset` rescores only those rows. It m
 rows in: 743 committed, 1 rescored; rows out: 743
 rows changed: 1
   ~ wikipron/pt-PT: per 0.2 -> 0.19
-``` [contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
+```
+
+[contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
 
 ### The CI regression sample
 
@@ -213,18 +215,33 @@ A row fails the gate when its PER worsens by more than the epsilon, which defaul
 | `dataset_repo`, `dataset_revision` | The gold source and its pin in `benchmarks/gold_pins.json`. |
 | `o2i_version` | The package version of the tree that scored the row. |
 | `spec_revision` | The `orthography2ipa.spec_revision` of the language in that tree. |
-| `provenance`, `gating`, `harness_version` | As in `results.json`. |
-| `n_skipped` | The number of gold texts for which the engine writes nothing. `full.n + n_skipped` is the number of distinct texts in the gold set. |
-| `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run, in the order of the gold ids. |
+| `provenance`, `gating` | As in `results.json`. |
+| `harness_version` | The version of the scoring method. Scores with different versions are not comparable. |
+| `ci_reproducible` | `false` for a dataset in `NOT_CI_REPRODUCIBLE` of `scripts/benchmark.py`. Other rows do not have the field. |
+| `n_skipped` | The number of gold texts of the full run for which the engine writes nothing. `full.n + n_skipped` is the number of distinct texts in the gold set. |
+| `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run. The text is UTF-8, and the lines are in the code-point order of the gold ids. |
 | `full`, `ci_sample` | The scores on the whole gold set and on the CI sample. Only `full` has the oracle fields. |
+
+Both score objects have these fields:
+
+| Field | Value |
+| :--- | :--- |
+| `n` | The number of scored texts. The CI sample takes at most 1000 gold entries, before the engine skips any. |
+| `per`, `per_ci_low`, `per_ci_high` | The PER and its [confidence interval](#confidence-intervals). |
+| `exact_match` | The share of texts with a PER of 0. |
+| `stress_acc`, `n_stress` | The stress accuracy and its number of eligible words. |
+| `oracle_per_top3`, `oracle_exact_top3`, `oracle_per_top5`, `oracle_exact_top5` | The top-k oracle scores. When `oracle_scored_words` is 0, they repeat the 1-best scores, so ignore them. |
+| `oracle_scored_words`, `oracle_fallback_words` | The number of texts with a candidate list, and the number that the oracle scores with the 1-best because they have none. |
 
 `hyp_sha256` changes when any output changes, also when the PER stays equal. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The rows of the six `upstream` sources have no id, so the text is the id.
 
-The engine outputs are too large for git. `--rows-out DIR` writes them to `DIR/<lang>/<dataset>.jsonl`, one object for each scored text with `id`, `hyp`, `exact` and `per`. It works with a `--scoreboard` run, and with `--dataset` alone, which changes no board file:
+The engine outputs are too large for git. `--rows-out DIR` writes them to `DIR/<lang>/<dataset>.jsonl`, one object for each scored text, in the order of the hash. `id` is the gold id, which the pinned dataset maps to its `text`. `hyp` is the raw engine output. `per` is rounded to four decimals, and `exact` is true when the PER is 0 after normalization, so `hyp` can still differ from the gold string. `--rows-out` works with a `--scoreboard` run, and with `--dataset` alone, which changes no board file:
 
 ```bash
 PYTHONPATH=$PWD python scripts/benchmark.py --dataset wikipron --lang fi --rows-out word-rows
 ```
+
+A run with `--limit` writes fewer lines than `full.n`, and they do not give the committed hash. To compare two trees that both have `--rows-out`, write one directory from each tree at the same `dataset_revision`, then join the lines on `id` and compare `hyp`.
 
 `tests/test_board_rows.py` fails when a row file does not match the two board files or the gold pin.
 
