@@ -1638,6 +1638,7 @@
       ],
       "preceded_by_2": "word_boundary",
       "followed_by_grapheme": [
+        "c",
         "s",
         "sch",
         "v",
