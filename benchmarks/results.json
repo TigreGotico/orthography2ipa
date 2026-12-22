@@ -10372,7 +10372,7 @@
   "per": 0.0852,
   "per_ci_low": 0.0751,
   "per_ci_high": 0.0952,
-  "stress_acc": 0.985,
+  "stress_acc": 0.9862,
   "n_stress": 868,
   "exact_match": 0.6788,
   "quality_tier": "research",
