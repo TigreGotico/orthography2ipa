@@ -1,5 +1,53 @@
 # Changelog
 
+## [10.3.5a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.4a1...10.3.5a1)
+
+**Merged pull requests:**
+
+- fix: a lexicon or forced word raises no unmapped warning [\#3349](https://github.com/TigreGotico/orthography2ipa/pull/3349) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [10.3.4a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.3a2...10.3.4a1)
+
+**Merged pull requests:**
+
+- fix\(it-IT\): read the zz of mezzora and mezz'ora as voiced dːz [\#3346](https://github.com/TigreGotico/orthography2ipa/pull/3346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [10.3.3a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.3a2) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.3a1...10.3.3a2)
+
+## [10.3.3a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.3a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.2a2...10.3.3a1)
+
+**Merged pull requests:**
+
+- fix\(de-DE\): Chef, Tag and Zug as cited word exceptions [\#3332](https://github.com/TigreGotico/orthography2ipa/pull/3332) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [10.3.2a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.2a2) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.2a1...10.3.2a2)
+
+## [10.3.2a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.2a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.1a1...10.3.2a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): require linguatag 7.5.11a1 [\#3329](https://github.com/TigreGotico/orthography2ipa/pull/3329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [10.3.1a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.1a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.0a4...10.3.1a1)
+
+**Merged pull requests:**
+
+- fix\(guadrami\): cite primary sources, drop synthetic Paper III citation [\#3325](https://github.com/TigreGotico/orthography2ipa/pull/3325) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.0a4](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a4) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.0a3...10.3.0a4)
@@ -317,10 +365,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.6a1...9.1.7a1)
 
-**Merged pull requests:**
-
-- fix\(it\): learned endings -eo, -eina, -osi, -orio; bio- and zoo-; proparoxytones in -ide and -colo; gli- in learned words [\#3187](https://github.com/TigreGotico/orthography2ipa/pull/3187) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [9.1.6a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.6a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.5a2...9.1.6a1)
@@ -337,10 +381,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.4a1...9.1.5a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): drop the candidates that a printed source excludes; cite or mark the rest [\#3185](https://github.com/TigreGotico/orthography2ipa/pull/3185) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [9.1.4a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.4a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.3a1...9.1.4a1)
@@ -349,26 +389,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a2...9.1.3a1)
 
-**Merged pull requests:**
-
-- fix\(tests\): assert the order of ancestry relations, not the values of linguatag [\#3184](https://github.com/TigreGotico/orthography2ipa/pull/3184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(it\): voiceless s after the first elements linfo-, lipo-, mio-, immuno-, condro- and arginino- [\#3183](https://github.com/TigreGotico/orthography2ipa/pull/3183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [9.1.2a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.2a1...9.1.2a2)
 
-**Merged pull requests:**
-
-- docs\(specs\): citation status and locators from the source check of twelve specs [\#3172](https://github.com/TigreGotico/orthography2ipa/pull/3172) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [9.1.2a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.1a3...9.1.2a1)
-
-**Merged pull requests:**
-
-- fix\(docs\): the es-ES to pt-PT temporal distance of linguatag 2.4.2a1 [\#3177](https://github.com/TigreGotico/orthography2ipa/pull/3177) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.1a3](https://github.com/TigreGotico/orthography2ipa/tree/9.1.1a3) (2026-12-07)
 
@@ -2896,15 +2923,15 @@
 
 ## [7.93.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.16a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.16a1)
-
-## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.14a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.16a1)
 
 ## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.15a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.15a1)
+
+## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.14a1)
 
 ## [7.93.13a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.13a1) (2026-09-17)
 
@@ -3336,15 +3363,15 @@
 
 ## [7.82.41a2](https://github.com/TigreGotico/orthography2ipa/tree/7.82.41a2) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.41a2)
-
-## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.41a1...7.82.40a6)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.41a1...7.82.41a2)
 
 ## [7.82.41a1](https://github.com/TigreGotico/orthography2ipa/tree/7.82.41a1) (2026-08-26)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.41a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a6...7.82.41a1)
+
+## [7.82.40a6](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a6) (2026-08-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.82.40a5...7.82.40a6)
 
 ## [7.82.40a5](https://github.com/TigreGotico/orthography2ipa/tree/7.82.40a5) (2026-08-26)
 
@@ -4536,15 +4563,15 @@
 
 ## [7.35.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.35.1a1) (2026-08-02)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.35.0a1...7.35.1a1)
-
-## [7.35.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.35.0a1) (2026-08-02)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.35.0a2...7.35.0a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.35.0a2...7.35.1a1)
 
 ## [7.35.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.35.0a2) (2026-08-02)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.34.1a1...7.35.0a2)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.35.0a1...7.35.0a2)
+
+## [7.35.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.35.0a1) (2026-08-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.34.1a1...7.35.0a1)
 
 ## [7.34.1a1](https://github.com/TigreGotico/orthography2ipa/tree/7.34.1a1) (2026-08-02)
 
@@ -4660,11 +4687,11 @@
 
 ## [7.24.0a6](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a6) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.23.0a4...7.24.0a6)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a1...7.24.0a6)
 
-## [7.23.0a4](https://github.com/TigreGotico/orthography2ipa/tree/7.23.0a4) (2026-07-16)
+## [7.24.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a1) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a4...7.23.0a4)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a4...7.24.0a1)
 
 ## [7.24.0a4](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a4) (2026-07-16)
 
@@ -4672,15 +4699,15 @@
 
 ## [7.24.0a3](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a3) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a5...7.24.0a3)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.23.0a4...7.24.0a3)
+
+## [7.23.0a4](https://github.com/TigreGotico/orthography2ipa/tree/7.23.0a4) (2026-07-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a5...7.23.0a4)
 
 ## [7.24.0a5](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a5) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a1...7.24.0a5)
-
-## [7.24.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a1) (2026-07-16)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a2...7.24.0a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.24.0a2...7.24.0a5)
 
 ## [7.24.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.24.0a2) (2026-07-16)
 
@@ -4804,23 +4831,23 @@
 
 ## [7.15.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.15.0a1) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.13.0a1...7.15.0a1)
-
-## [7.13.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.13.0a1) (2026-07-16)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.14.0a1...7.13.0a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.14.0a1...7.15.0a1)
 
 ## [7.14.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.14.0a1) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.12.0a1...7.14.0a1)
-
-## [7.12.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.12.0a1) (2026-07-16)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.14.0a2...7.12.0a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.14.0a2...7.14.0a1)
 
 ## [7.14.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.14.0a2) (2026-07-16)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.11.0a2...7.14.0a2)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.12.0a1...7.14.0a2)
+
+## [7.12.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.12.0a1) (2026-07-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.13.0a1...7.12.0a1)
+
+## [7.13.0a1](https://github.com/TigreGotico/orthography2ipa/tree/7.13.0a1) (2026-07-16)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.11.0a2...7.13.0a1)
 
 ## [7.11.0a2](https://github.com/TigreGotico/orthography2ipa/tree/7.11.0a2) (2026-07-16)
 

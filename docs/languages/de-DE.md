@@ -68,7 +68,7 @@ The spec states the rule as a `word_final` entry on ⟨b d g v⟩ in `positional
 
 The rule covers only the absolute end of the word. The engine has a `coda` position, but the spec does not use it for these letters. So a coda inside a word keeps its voiced value. The spec gives `ˈabʃiːt` for `Abschied` and `ˈjaɡt` for `Jagd`, where the grammars have [p] and [k].
 
-A single vowel letter before one final consonant letter stays short in the spec. The `DE_OPEN_SYLLABLE_*` rules lengthen a vowel only in an open syllable, and these words have a closed one. So the spec gives `ˈɡʁap` for `Grab`, `ˈtak` for `Tag` and `ˈbʁaf` for `brav`, where the table above has [aː].
+A single vowel letter before one final consonant letter stays short in the spec. The `DE_OPEN_SYLLABLE_*` rules lengthen a vowel only in an open syllable, and these words have a closed one. So the spec gives `ˈɡʁap` for `Grab`, `ˈʁat` for `Rad` and `ˈbʁaf` for `brav`, where the table above has [aː].
 
 The spec gives ⟨s⟩ the value [z] at the start of a word and between vowels, as in `sagen` [zaːɡən] and `lesen`. The `word_initial` entry does not check the next letter, so it also voices ⟨s⟩ before a consonant. The spec gives `ˈzkat` for `Skat`.
 
@@ -209,7 +209,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `de-DE` | gold | crowd-scraped | MIT, each file its own | 777785 | 0.2066 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1943 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `de` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 53010 | 0.1942 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `de-DE` | generated | epitran-derived | CC BY 4.0 | 24857 | 0.3979 | no |
 <!-- atlas:datasets end -->
 
@@ -310,7 +310,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. These endings take final stress: ⟨-ion⟩ ⟨-tät⟩ ⟨-ei⟩ ⟨-eur⟩ ⟨-ent⟩ ⟨-ant⟩ ⟨-enz⟩ ⟨-anz⟩ ⟨-ös⟩ ⟨-iv⟩ ⟨-ur⟩ ⟨-al⟩. These endings take the penult: ⟨-ieren⟩ ⟨-ismus⟩.
 
-Whole-word exceptions (73): ⟨achse⟩ [ˈaksə], ⟨achsel⟩ [ˈaksəl], ⟨ahmadinedschad⟩ [ˈaːmadɪnədʒat], ⟨akkusativ⟩ [ˈakuzatiːf], ⟨aserbaidschan⟩ [ˈaːzɛʁbaɪdʒan], ⟨büchse⟩ [ˈbʏksə], ⟨dachs⟩ [ˈdaks], ⟨dativ⟩ [ˈdaːtiːf], ⟨dessert⟩ [ˈdɛsɛʁt], ⟨divers⟩ [ˈdiːvɛʁs], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨drechseln⟩ [ˈdʁɛksəln], ⟨echse⟩ [ˈɛksə], ⟨extern⟩ [ˈɛkstɛʁn], ⟨fidschi⟩ [ˈfɪdʒi], ⟨flachs⟩ [ˈflaks], ⟨frevel⟩ [ˈfʁeːfəl], ⟨fuchs⟩ [ˈfʊks], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨gudscharati⟩ [ˈɡʊdʒaʁati], ⟨hadsch⟩ [ˈhadʒ], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨insofern⟩ [ˈɪnsɔfɛʁn], ⟨intern⟩ [ˈɪntɛʁn], ⟨inwiefern⟩ [ˈɪnviːfɛʁn], ⟨kambodscha⟩ [ˈkambɔdʒa], ⟨kilimandscharo⟩ [ˈkiːlɪmandʒaʁo], ⟨komintern⟩ [ˈkoːmɪntɛʁn], ⟨komparativ⟩ [ˈkɔmparatiːf], and 43 more in the spec file.
+Whole-word exceptions (77): ⟨achse⟩ [ˈaksə], ⟨achsel⟩ [ˈaksəl], ⟨ahmadinedschad⟩ [ˈaːmadɪnədʒat], ⟨akkusativ⟩ [ˈakuzatiːf], ⟨aserbaidschan⟩ [ˈaːzɛʁbaɪdʒan], ⟨büchse⟩ [ˈbʏksə], ⟨chef⟩ [ˈʃɛf], ⟨chefs⟩ [ˈʃɛfs], ⟨dachs⟩ [ˈdaks], ⟨dativ⟩ [ˈdaːtiːf], ⟨dessert⟩ [ˈdɛsɛʁt], ⟨divers⟩ [ˈdiːvɛʁs], ⟨drangsal⟩ [ˈdʁaŋzaːl], ⟨drechseln⟩ [ˈdʁɛksəln], ⟨echse⟩ [ˈɛksə], ⟨extern⟩ [ˈɛkstɛʁn], ⟨fidschi⟩ [ˈfɪdʒi], ⟨flachs⟩ [ˈflaks], ⟨frevel⟩ [ˈfʁeːfəl], ⟨fuchs⟩ [ˈfʊks], ⟨genitiv⟩ [ˈɡeːnitiːf], ⟨gudscharati⟩ [ˈɡʊdʒaʁati], ⟨hadsch⟩ [ˈhadʒ], ⟨imperativ⟩ [ˈɪmperatiːf], ⟨infinitiv⟩ [ˈɪnfinitiːf], ⟨insofern⟩ [ˈɪnsɔfɛʁn], ⟨intern⟩ [ˈɪntɛʁn], ⟨inwiefern⟩ [ˈɪnviːfɛʁn], ⟨kambodscha⟩ [ˈkambɔdʒa], ⟨kilimandscharo⟩ [ˈkiːlɪmandʒaʁo], and 47 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -359,7 +359,7 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 | graben | [ˈɡʁaːbən] |
 | Hund | [ˈhʊnt] |
 | Hunde | [ˈhʊndə] |
-| Tag | [ˈtak] |
+| Tag | [ˈtaːk] |
 | brav | [ˈbʁaf] |
 | Bach | [ˈbax] |
 | noch | [ˈnɔx] |

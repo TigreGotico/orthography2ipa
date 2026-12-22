@@ -16,7 +16,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs" / "languages"
 
 WORD_FORMS = [
     ("de-DE.md", "de-DE", "Grab", "ˈɡʁap"),
-    ("de-DE.md", "de-DE", "Tag", "ˈtak"),
+    ("de-DE.md", "de-DE", "Rad", "ˈʁat"),
     ("de-DE.md", "de-DE", "brav", "ˈbʁaf"),
     ("de-DE.md", "de-DE", "Buch", "ˈbʊx"),
     ("de-DE.md", "de-DE", "Chor", "ˈkɔʁ"),
