@@ -63,7 +63,6 @@ def test_a_mark_on_i_or_u_selects_the_stressed_syllable():
     assert detect_stress("úítkijken", stress, lang="nl-NL") == 0
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3343")
 @pytest.mark.parametrize("accented,plain", [
     ("níéuwe", "nieuwe"),
     ("kíéuwen", "kieuwen"),

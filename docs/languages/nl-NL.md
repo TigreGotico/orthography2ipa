@@ -191,7 +191,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [eː] |  |
 | ⟨éé⟩ | [eː] |  |
-| ⟨ééuw⟩ | [eːu] |  |
+| ⟨ééuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
 | ⟨éí⟩ | [ɛi] |  |
 | ⟨éú⟩ | [øː] |  |
 | ⟨ê⟩ | [ɛ] |  |
@@ -200,7 +200,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨íj⟩ | [ɛi] |  |
 | ⟨íé⟩ | [i] |  |
 | ⟨íéu⟩ | [jøː] |  |
-| ⟨íéuw⟩ | [iu] |  |
+| ⟨íéuw⟩ | [iu] | before vowel [iʋ] · default [iu] |
 | ⟨ï⟩ | [i] |  |
 | ⟨ó⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
 | ⟨óé⟩ | [u] |  |
@@ -209,7 +209,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨óú⟩ | [ɑu] |  |
 | ⟨óúw⟩ | [ɑu] |  |
 | ⟨ú⟩ | [ʏ] | default [ʏ] · open syllable [y] |
-| ⟨úw⟩ | [yu] |  |
+| ⟨úw⟩ | [yu] | before vowel [yʋ] · default [yu] |
 | ⟨úí⟩ | [œy] |  |
 | ⟨úú⟩ | [y] |  |
 | ⟨ü⟩ | [y] |  |
