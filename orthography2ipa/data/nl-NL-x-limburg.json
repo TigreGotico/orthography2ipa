@@ -162,6 +162,16 @@
       "url": "https://www.dbnl.org/tekst/paar001abnu01_01/",
       "pages": "VIII, X, XV, XVIII",
       "notes": "Second, fully revised edition, Antwerpen; first edition 1978"
+    },
+    {
+      "id": "ans_plaats",
+      "author": "Algemene Nederlandse Spraakkunst",
+      "year": 2020,
+      "title": "Assimilatie van articulatieplaats (§1.5.2.2)",
+      "publisher": "Instituut voor de Nederlandse Taal",
+      "url": "https://e-ans.ivdnt.org/topics/pid/topic-16007635433147268",
+      "pages": null,
+      "notes": null
     }
   ],
   "wikipedia": [
@@ -174,6 +184,85 @@
       "phonemes": [],
       "surface": "",
       "notes": "Disabled: the coda /r/ of Dutch Limburg is not the approximant of nl-NL. Van Bezooijen & van den Berg (2004, Taal en Tongval themanr. 17, p. 94) describe the region of one listener group: 'Het zuiden van Limburg, met een concentratie in Geleen. Dit is een gebied met vrijwel uitsluitend huig-r. De Gooise r komt hier nauwelijks of niet voor, evenmin als de tongpunt-r.' The Gooise r is the coda approximant: 'the approximant realisation of postvocalic r, the so-called Gooise r' (p. 86, abstract), and 'Het is, zoals gezegd, een approximant' (p. 91). So a coda /r/ keeps the consonantal [r] of the onset: door [ˈdoᵊr], vaart [ˈvaːrt]. nl-NL quotes Gussenhoven (1992, p. 46), '(the majority of speakers have a uvular, rather than alveolar, realization of /r/)', and declares its symbol: 'the [r] of the onset stands for the uvular of most speakers as well'. This is a background statement with no measurement, and it names South Limburg (Geleen); the spec's teacher towns are Geleen, Sittard and Roermond. Sebregts (2014) measures no city in Dutch Limburg; his ten cities are Amsterdam, Rotterdam, The Hague, Utrecht, Leiden, Nijmegen, Antwerp, Bruges, Ghent and Hasselt (pp. 49-50)."
+    },
+    {
+      "id": "NL_ON_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "o"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by": "vowel",
+      "source_id": "ans_plaats",
+      "locator": "§1.5.2.2",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative of Limburg. ANS §1.2.1.3 names \"hɑŋɣar\", with the fricative kept after the nasal. Where ⟨n⟩ ends the prefix on- or aan- and ⟨g⟩ starts the stem, the letters ⟨ng⟩ are two sounds: ongeveer [ɔŋχ-], aangenaam [aːŋχ-]. ANS §1.5.2.2, table 3 gives the place of the nasal (onklaar ɔŋklar)."
+    },
+    {
+      "id": "NL_IN_GE_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by_grapheme": [
+        "e",
+        "a",
+        "aa"
+      ],
+      "source_id": "ans_plaats",
+      "locator": "§1.5.2.2",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative of Limburg. ANS §1.2.1.3 names \"hɑŋɣar\", with the fricative kept after the nasal. Where ⟨n⟩ ends the prefix on- or aan- and ⟨g⟩ starts the stem, the letters ⟨ng⟩ are two sounds: ongeveer [ɔŋχ-], aangenaam [aːŋχ-]. ANS §1.5.2.2, table 3 gives the place of the nasal (onklaar ɔŋklar). The same holds for in- before ge- and ga-: ingewikkeld, ingang."
+    },
+    {
+      "id": "NL_NG_BEFORE_R",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "source_id": "ans_plaats",
+      "locator": "§1.5.2.2",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative of Limburg. ANS §1.2.1.3 names \"hɑŋɣar\", with the fricative kept after the nasal. Where ⟨n⟩ ends the prefix on- or aan- and ⟨g⟩ starts the stem, the letters ⟨ng⟩ are two sounds: ongeveer [ɔŋχ-], aangenaam [aːŋχ-]. ANS §1.5.2.2, table 3 gives the place of the nasal (onklaar ɔŋklar). No Dutch syllable ends in [ŋr], so the ⟨g⟩ before ⟨r⟩ is the onset fricative: ingrijpen, congres."
+    },
+    {
+      "id": "NL_AAN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "aa"
+      ],
+      "preceded_by_2": "word_boundary",
+      "followed_by": "vowel",
+      "source_id": "ans_plaats",
+      "locator": "§1.5.2.2",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative of Limburg. ANS §1.2.1.3 names \"hɑŋɣar\", with the fricative kept after the nasal. Where ⟨n⟩ ends the prefix on- or aan- and ⟨g⟩ starts the stem, the letters ⟨ng⟩ are two sounds: ongeveer [ɔŋχ-], aangenaam [aːŋχ-]. ANS §1.5.2.2, table 3 gives the place of the nasal (onklaar ɔŋklar)."
     }
-  ]
+  ],
+  "grammatical_endings_base": "nl-NL"
 }

@@ -71,5 +71,6 @@
   "wikipedia": [
     "https://nl.wikipedia.org/wiki/Poldernederlands",
     "https://en.wikipedia.org/wiki/Dutch_language#Polder_Dutch"
-  ]
+  ],
+  "grammatical_endings_base": "nl-NL"
 }

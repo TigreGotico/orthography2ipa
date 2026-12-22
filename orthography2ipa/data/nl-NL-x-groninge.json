@@ -105,5 +105,6 @@
   "wikipedia": [
     "https://nl.wikipedia.org/wiki/Zachte_g",
     "https://en.wikipedia.org/wiki/Dutch_phonology"
-  ]
+  ],
+  "grammatical_endings_base": "nl-NL"
 }
