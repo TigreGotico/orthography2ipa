@@ -108,7 +108,7 @@ import orthography2ipa
 from orthography2ipa.distance import inventory_distance
 
 inventory_distance(orthography2ipa.get("es"), orthography2ipa.get("pt-BR"))
-# InventoryDistance(jaccard=0.719, feature=0.069, shared=18/59)
+# InventoryDistance(jaccard=0.719, feature=0.052, shared=18/59)
 ```
 
 | Field | Type | Meaning |
@@ -130,7 +130,7 @@ Jaccard measures set overlap. It is 0.0 for identical inventories and 1.0 for no
 from orthography2ipa.distance import grapheme_divergence
 
 grapheme_divergence(orthography2ipa.get("es"), orthography2ipa.get("it"))
-# GraphemeDivergence(shared=45/87, ipa_dist=0.240, overlap=0.517)
+# GraphemeDivergence(shared=48/87, ipa_dist=0.230, overlap=0.552)
 
 grapheme_divergence(orthography2ipa.get("es"), orthography2ipa.get("ja"))
 # GraphemeDivergence(shared=0/366, ipa_dist=1.000, overlap=0.000)
@@ -197,7 +197,7 @@ combined = w_inventory × inventory.feature_mean + w_allophone × (1 - allophone
 from orthography2ipa.distance import phonological_distance
 
 phonological_distance(orthography2ipa.get("la"), orthography2ipa.get("it-IT"))
-# PhonologicalDistance(combined=0.266, inv=0.053, allo=0.414, [graph=0.108 not scored])
+# PhonologicalDistance(combined=0.272, inv=0.063, allo=0.414, [graph=0.110 not scored])
 ```
 
 | Field | Type | Meaning |
@@ -392,10 +392,10 @@ from orthography2ipa.distance import pairwise_distances
 
 langs = [orthography2ipa.get(c) for c in ("es", "pt", "it", "fr", "en")]
 matrix = pairwise_distances(langs, metric="combined")
-[round(d, 3) for d in matrix[0]]   # [0.0, 0.217, 0.265, 0.256, 0.376]
+[round(d, 3) for d in matrix[0]]   # [0.0, 0.22, 0.267, 0.259, 0.377]
 ```
 
-The `combined` metric has a narrow range. It gives 0.051 for `pt-BR` against `pt-PT` and 0.407 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
+The `combined` metric has a narrow range. It gives 0.044 for `pt-BR` against `pt-PT` and 0.404 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
 
 ---
 [← Revisions and pinning](revisions.md) · [Home](../index.md) · [Known limitations →](known_limitations.md)
