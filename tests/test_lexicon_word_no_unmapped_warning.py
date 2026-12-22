@@ -4,6 +4,7 @@ import warnings
 import pytest
 
 from orthography2ipa import G2P, Pipeline
+from orthography2ipa.exceptions import UnmappedScriptError
 
 
 def test_a_lexicon_word_raises_no_unmapped_warning():
@@ -21,3 +22,22 @@ def test_a_word_without_an_entry_still_warns():
     with pytest.warns(UserWarning, match="U\\+00F8"):
         word = g2p.transcribe_detailed("Bjørn").words[0]
     assert word.unmapped == ("ø",)
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3348")
+def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter():
+    g2p = G2P("fr-FR", pipeline=Pipeline(lexicon={"avion": "avjɔ̃"}), on_unmapped="raise")
+    with pytest.raises(UnmappedScriptError):
+        g2p.transcribe_detailed("dł'avion")
+    g2p = G2P("fr-FR", pipeline=Pipeline(lexicon={"avion": "avjɔ̃"}), on_unmapped="ignore")
+    word = g2p.transcribe_detailed("dł'avion").words[0]
+    assert word.unmapped == ("ł",)
+    assert word.coverage == pytest.approx(6 / 7)
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3348")
+def test_a_lexicon_word_has_the_same_confidence_in_both_views():
+    g2p = G2P("nl-NL", pipeline=Pipeline(lexicon={"jørgen": "jœrən"}))
+    word = g2p.transcribe_detailed("Jørgen").words[0]
+    assert g2p.word_confidence("Jørgen") == word.confidence == 1.0
+    assert g2p.confidence_breakdown("Jørgen").unmapped == ()
