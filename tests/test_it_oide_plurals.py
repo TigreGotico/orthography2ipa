@@ -81,7 +81,7 @@ PLURAL_ANALOGY = [
 PLURAL_GLIDE = [
     ("storie", "ˈstɔrje"),  # by analogy with storia, DìPIn p. 889 ˈstɔrja
     ("ciliegie", "tʃiˈljɛdʒe"), ("valigie", "vaˈlidʒe"),
-    ("camicie", "kaˈmitʃe"), ("province", "proˈvintʃe"), ("spiagge", "ˈspjadːʒe"),
+    ("camicie", "kaˈmitʃe"), ("province", "proˈvinʲtʃe"), ("spiagge", "ˈspjadːʒe"),
     ("colonie", "koˈlonje"), ("miserie", "miˈzerje"), ("materie", "maˈterje"),
 ]
 

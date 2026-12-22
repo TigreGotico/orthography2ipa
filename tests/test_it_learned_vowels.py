@@ -58,7 +58,7 @@ ROWS = [
     # proparoxytones
     ("epiglottide", "DìPIn p. 478 &epi'glOttide; De Mauro e | pi | glòt | ti | de", "epiˈɡlɔtːide"),
     ("carotide", "DìPIn p. 366 ka'rOtide", "kaˈrɔtide"),
-    ("foruncolo", "DìPIn p. 505 fo'runkolo; De Mauro fo | rùn | co | lo", "foˈrunkolo"),
+    ("foruncolo", "DìPIn p. 505 fo'runkolo prints a broad n; IT_N_ASSIMIL_VELAR (B&L 2005 p. 134) gives [ŋ]; De Mauro fo | rùn | co | lo", "foˈruŋkolo"),
     ("ventricolo", "DìPIn p. 956 ven'trikolo", "venˈtrikolo"),
     ("ridicolo", "DìPIn p. 807 ri'dikolo", "riˈdikolo"),
     # gli

@@ -2207,6 +2207,69 @@
       "notes": "Preconsonantal /s/ agrees in voicing with the following consonant: [z] before any voiced consonant, [s] before any voiceless one, with no contrast available in that position (Bertinetto & Loporcaro (2005) JIPA 35(2) 131-151, 'Consonants'; Krämer (2009) The Phonology of Italian (OUP) §5.3). sbagliare [zbaʎʎare], smettere [zmettere], snello [znɛllo], slitta [zlitta], sradicare [zradikare], svelto [zvɛlto], asma [azma] — against spero [spɛro], stella [stella], sfida [sfida]."
     },
     {
+      "id": "IT_N_ASSIMIL_VELAR",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ŋ",
+      "followed_by_phoneme": [
+        "k",
+        "ɡ",
+        "kw",
+        "ɡw"
+      ],
+      "source_id": "bertinetto_loporcaro2005",
+      "locator": "printed p. 134 (PDF p. 4)",
+      "citation_status": "cited",
+      "notes": "A nasal assimilates for place to a following consonant, glides excluded: Bertinetto & Loporcaro (2005), JIPA 35(2) 131-151, printed p. 134 (PDF p. 4): 'nasals categorically assimilate for place to following consonants (glides excluded): canto, anfora, fango, conscio', with canto printed [ˈkan̪to], anfora [ˈaɱfora], fango [ˈfaŋɡo] and conscio [ˈkɔnʲʃo]. DìPIn (Canepari 2026) simbolario pp. 8-9 prints the velar nasal in banca ('ba˙:ka) and the prevelar in vinco, but the headword cinque ('cinkwe, p. 396) prints a plain n — a broad-notation convention that conflicts with the paper's phonetic statement; the rule follows Bertinetto & Loporcaro. Both sources print a dental nasal before /t d/ (B&L canto [ˈkan̪to]; DìPIn simbolario p. 8 mondo 'mo<:do). No rule models the dental nasal: the plain n stays. B&L state the process is postlexical; cross-word sandhi is not modelled here. The rule fires before the [kw]/[ɡw] of ⟨qu gu⟩ (on the stop) and before the [ɡ] of ⟨gl⟩ read as a cluster (ganglio [ˈɡaŋɡljo]); ⟨gl⟩ read as [ʎ] does not trigger it."
+    },
+    {
+      "id": "IT_N_ASSIMIL_LABIODENTAL",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ɱ",
+      "followed_by_phoneme": [
+        "f",
+        "v"
+      ],
+      "source_id": "bertinetto_loporcaro2005",
+      "locator": "printed p. 134 (PDF p. 4)",
+      "citation_status": "cited",
+      "notes": "n → [ɱ] before /f v/: Bertinetto & Loporcaro (2005), printed p. 134 (PDF p. 4), anfora [aɱfora]. DìPIn (Canepari 2026) simbolario p. 8 prints the labiodental nasal in gonfio ('goM:fjo), but the headwords anfora ('anfora, p. 261) and conforto (kon'fOrto, p. 413) print a plain n — broad notation; the rule follows Bertinetto & Loporcaro."
+    },
+    {
+      "id": "IT_N_ASSIMIL_BILABIAL",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "m",
+      "followed_by_phoneme": [
+        "p",
+        "b"
+      ],
+      "source_id": "bertinetto_loporcaro2005",
+      "locator": "printed p. 134 (PDF p. 4)",
+      "citation_status": "cited",
+      "notes": "n → [m] before /p b/: Bertinetto & Loporcaro (2005), printed p. 134 (PDF p. 4) (categorical place assimilation). DìPIn (Canepari 2026) prints the headword input ('imput, p. 568) with the bilabial, and simbolario p. 8 gives un po' (un'pO) realised (um'pO)."
+    },
+    {
+      "id": "IT_N_ASSIMIL_PALATAL",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "nʲ",
+      "followed_by_phoneme": [
+        "tʃ",
+        "dʒ",
+        "ʃ"
+      ],
+      "source_id": "bertinetto_loporcaro2005",
+      "locator": "printed p. 134 (PDF p. 4)",
+      "citation_status": "cited",
+      "notes": "Before /tʃ dʒ ʃ/ the nasal is palatalised, conscio [ˈkɔnʲʃo]: Bertinetto & Loporcaro (2005), printed p. 134 (PDF p. 4). It is not the [ɲ] of ⟨gn⟩. The paper shows /ʃ/; /tʃ dʒ/ follow from its statement on place assimilation. DìPIn (Canepari 2026) simbolario p. 8 prints a postalveo-palatal nasal in pancia ('pa>:ca), distinct from the palatal of con gnocchi (kon'NOkki), but the headword concerto (kon'cErto, p. 411) prints a plain n — broad notation; the rule follows Bertinetto & Loporcaro."
+    },
+    {
       "id": "IT_E_CLOSE_ELL_WORDS",
       "phonemes": [
         "e",

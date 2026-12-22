@@ -96,7 +96,7 @@ SUFFIX_Z = [
 CLASS_WORDS = [
     ("fratello", "fraˈtɛlːo"), ("sorella", "soˈrɛlːa"), ("anello", "aˈnɛlːo"),            # -ell-
     ("partenza", "parˈtɛntsa"), ("firenze", "fiˈrɛntse"), ("sapienza", "saˈpjɛntsa"),    # -enz-
-    ("gente", "ˈdʒɛnte"), ("intelligente", "intelːiˈdʒɛnte"), ("incidente", "intʃiˈdɛnte"),  # -ent-
+    ("gente", "ˈdʒɛnte"), ("intelligente", "intelːiˈdʒɛnte"), ("incidente", "inʲtʃiˈdɛnte"),  # -ent-
     ("correndo", "koˈrːɛndo"), ("assumendo", "asːuˈmɛndo"), ("aprendo", "aˈprɛndo"),    # -endo
     ("niente", "ˈnjɛnte"), ("tiene", "ˈtjɛne"), ("gioiello", "dʒoˈjɛlːo"),             # ie
     ("buono", "ˈbwɔno"), ("suono", "ˈswɔno"), ("puoi", "ˈpwɔi"),                       # uo

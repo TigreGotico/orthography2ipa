@@ -1,0 +1,79 @@
+"""Italian nasal place assimilation.
+
+Sources (read in the papers library, Languages/Romance/Italian):
+- Bertinetto & Loporcaro (2005) JIPA 35(2) 131-151, printed p. 134 (PDF p. 4):
+  "nasals categorically assimilate for place to following consonants (glides
+  excluded): canto [ˈkan̪to] 'sing.1sg', anfora [ˈaɱfora] 'amphora', fango
+  [ˈfaŋɡo] 'mud', conscio [ˈkɔnʲʃo] 'aware'".
+- Canepari, DìPIn (2026), simbolario pp. 8-9: (M) /n/ labio-dentale, gonfio
+  /'gonfjo/ ('goM:fjo); (m) /n/ bilabiale, un po' //un'pO// → (um'pO);
+  (>) /n/ postalveo-palatale, pancia /'panca/ ('pa>:ca); (N) /n/ palatale,
+  con gnocchi //kon'NOkki//; (Ò) /n/ prevelare, vinco /'vinko/ ('viÒ:kø);
+  (˙) /n/ velare, banca /'banka/ ('ba˙:ka). Headword input 'imput p. 568.
+
+DìPIn headwords print a plain n in several of these words (cinque 'cinkwe
+p. 396, conforto kon'fOrto p. 413, concerto kon'cErto p. 411): a broad-notation
+convention that conflicts with the paper's phonetic statement; the rules follow
+Bertinetto & Loporcaro. The dental nasal before /t d/ (B&L canto [ˈkan̪to]; DìPIn mondo 'mo<:do) is not
+modelled.
+⟨gl⟩ read as the glide [ʎ] does not trigger the velar rule (B&L exclude glides); read as the cluster [ɡl] it does (ganglio [ˈɡaŋɡljo]).
+word_exceptions bypass the allophone pass entirely (engine design), so ganglio,
+anglicano and sinfonia keep their exception forms; the rules reach every other word.
+"""
+import pytest
+
+from orthography2ipa import G2P
+
+G = G2P("it-IT")
+
+VELAR = [
+    ("banco", "ˈbaŋko"), ("banca", "ˈbaŋka"), ("bianco", "ˈbjaŋko"),
+    ("stanco", "ˈstaŋko"), ("fango", "ˈfaŋɡo"), ("lungo", "ˈluŋɡo"),
+    ("vinco", "ˈviŋko"), ("cinque", "ˈtʃiŋkwe"), ("lingua", "ˈliŋɡwa"),
+    ("sangue", "ˈsaŋɡwe"), ("unghia", "ˈuŋɡja"), ("anguria", "aŋˈɡurja"),
+    ("ancora", "aŋˈkora"), ("panchina", "paŋˈkina"),
+]
+LABIODENTAL = [
+    ("anfora", "aɱˈfora"), ("gonfio", "ˈɡoɱfjo"), ("inverno", "iɱˈverno"),
+    ("invito", "iɱˈvito"), ("conforto", "koɱˈforto"), ("conforti", "koɱˈforti"),
+]
+BILABIAL = [("input", "ˈimput")]
+PALATAL = [
+    ("concerto", "konʲˈtʃerto"), ("concerti", "konʲˈtʃerti"),
+    ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"), ("angelo", "anʲˈdʒelo"),
+    ("conscio", "ˈkonʲʃo"), ("vincere", "vinʲˈtʃere"),
+]
+KEPT = [
+    ("nonna", "ˈnonːa"), ("anno", "ˈanːo"),    # written geminates
+    ("canto", "ˈkanto"), ("mondo", "ˈmondo"),  # before /t d/: dental, not modelled
+    ("antico", "anˈtiko"), ("campo", "ˈkampo"),
+    ("colonia", "koˈlonja"), ("arteria", "arˈterja"),      # glide excluded
+    ("pesca", "ˈpeska"), ("bene", "ˈbɛne"),                # controls
+    ("ganglio", "ˈɡanɡljo"), ("anglicano", "anɡliˈkano"),  # word_exceptions bypass allophony
+    ("sinfonia", "sinfoˈnia"),                             # word_exceptions bypass allophony
+]
+
+
+@pytest.mark.parametrize("word,expected", VELAR)
+def test_n_velar(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", LABIODENTAL)
+def test_n_labiodental(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", BILABIAL)
+def test_n_bilabial(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", PALATAL)
+def test_n_palatal(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", KEPT)
+def test_n_kept(word, expected):
+    assert G.transcribe_word(word) == expected

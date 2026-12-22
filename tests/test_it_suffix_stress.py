@@ -68,7 +68,7 @@ IFD_ANTEPENULT = [
 COUNTER = [
     ("gloria", "ˈɡlɔrja", 534), ("bestia", "ˈbestja", 312), ("furia", "ˈfurja", 511),
     ("aria", "ˈarja", 273), ("materia", "maˈterja", 641), ("premia", "ˈpremja", 771),
-    ("ingiuria", "inˈdʒurja", 567), ("penuria", "peˈnurja", 736),
+    ("ingiuria", "inʲˈdʒurja", 567), ("penuria", "peˈnurja", 736),
     ("antico", "anˈtiko", 264), ("ombelico", "ombeˈliko", 702),
     ("lombrico", "lomˈbriko", 612), ("pudico", "puˈdiko", 781),
     ("perimetro", "peˈrimetro", 739), ("sereno", "seˈreno", 855),
