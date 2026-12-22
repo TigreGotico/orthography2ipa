@@ -658,9 +658,11 @@ class TestDutchBeatEspeakWave:
 
     def test_isch_suffix_is_tense_i_not_lax(self):
         """The closed adjectival/toponymic suffix ⟨isch⟩ is [-is]
-        (⟨ch⟩ silent, ⟨i⟩ tense-but-short), not [-ɪs]."""
-        assert self._t("Arabisch") == "ˈaːraːbis"
-        assert self._t("Akkadisch") == "ˈɑkaːdis"
+        (⟨ch⟩ silent, ⟨i⟩ tense-but-short), not [-ɪs]. The stress is on the
+        syllable before the suffix (ANS §1.6.4.3; ipadict nl Arabisch
+        /aː.ˈraː.biːs/)."""
+        assert self._t("Arabisch") == "aːˈraːbis"
+        assert self._t("Akkadisch") == "ɑˈkaːdis"
 
     def test_unstressed_final_i_is_tense(self):
         """An unstressed word-final ⟨i⟩ is tense-but-short [i], not lax
@@ -714,7 +716,7 @@ class TestDutchBeatEspeakWave:
         wi-tje), the stem vowel must stay short: witje [ʋɪtjə], not
         [ʋiːtʲə]."""
         assert self._t("witje") == "ˈʋɪtjə"
-        assert self._t("achtjarig") == "ˈɑχtjaːrɪχ"
+        assert self._t("achtjarig") == "ˈɑχtjaːrəχ"
 
     def test_tautomorphemic_tj_loanwords_pinned_as_exceptions(self):
         """A small closed set of Malay/Indonesian loanwords and
