@@ -41,7 +41,7 @@ HEADWORDS = [
     ("glicerina", "ɡlitʃeˈrina"), # p. 534
     ("glicemia", "ɡlitʃeˈmia"),   # p. 533
     ("glifo", "ˈɡlifo"),          # p. 534
-    ("anglicano", "anɡliˈkano"),  # p. 262
+    ("anglicano", "aŋɡliˈkano"),  # p. 262, broad n; [ŋ] by B&L 2005 p. 134
     ("negligenza", "neɡliˈdʒɛntsa"),  # p. 685
     ("geroglifico", "dʒeroˈɡlifiko"), # p. 524
     ("domenica", "doˈmenika"),    # p. 460

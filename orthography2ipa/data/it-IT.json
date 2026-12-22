@@ -2214,14 +2214,12 @@
       "surface": "ŋ",
       "followed_by_phoneme": [
         "k",
-        "ɡ",
-        "kw",
-        "ɡw"
+        "ɡ"
       ],
       "source_id": "bertinetto_loporcaro2005",
       "locator": "printed p. 134 (PDF p. 4)",
       "citation_status": "cited",
-      "notes": "A nasal assimilates for place to a following consonant, glides excluded: Bertinetto & Loporcaro (2005), JIPA 35(2) 131-151, printed p. 134 (PDF p. 4): 'nasals categorically assimilate for place to following consonants (glides excluded): canto, anfora, fango, conscio', with canto printed [ˈkan̪to], anfora [ˈaɱfora], fango [ˈfaŋɡo] and conscio [ˈkɔnʲʃo]. DìPIn (Canepari 2026) simbolario pp. 8-9 prints the velar nasal in banca ('ba˙:ka) and the prevelar in vinco, but the headword cinque ('cinkwe, p. 396) prints a plain n — a broad-notation convention that conflicts with the paper's phonetic statement; the rule follows Bertinetto & Loporcaro. Both sources print a dental nasal before /t d/ (B&L canto [ˈkan̪to]; DìPIn simbolario p. 8 mondo 'mo<:do). No rule models the dental nasal: the plain n stays. B&L state the process is postlexical; cross-word sandhi is not modelled here. The rule fires before the [kw]/[ɡw] of ⟨qu gu⟩ (on the stop) and before the [ɡ] of ⟨gl⟩ read as a cluster (ganglio [ˈɡaŋɡljo]); ⟨gl⟩ read as [ʎ] does not trigger it."
+      "notes": "A nasal assimilates for place to a following consonant, glides excluded: Bertinetto & Loporcaro (2005), JIPA 35(2) 131-151, printed p. 134 (PDF p. 4): 'nasals categorically assimilate for place to following consonants (glides excluded): canto, anfora, fango, conscio', with canto printed [ˈkan̪to], anfora [ˈaɱfora], fango [ˈfaŋɡo] and conscio [ˈkɔnʲʃo]. DìPIn (Canepari 2026) simbolario pp. 8-9 prints the velar nasal in banca ('ba˙:ka) and the prevelar in vinco, but the headword cinque ('cinkwe, p. 396) prints a plain n — a broad-notation convention that conflicts with the paper's phonetic statement; the rule follows Bertinetto & Loporcaro. Both sources print a dental nasal before /t d/ (B&L canto [ˈkan̪to]; DìPIn simbolario p. 8 mondo 'mo<:do). No rule models the dental nasal: the plain n stays. B&L state the process is postlexical; cross-word sandhi is not modelled here. The rule fires before the stop of ⟨qu gu⟩ and before the [ɡ] of ⟨gl⟩ read as a cluster (ganglio [ˈɡaŋɡljo]); ⟨gl⟩ read as [ʎ] does not trigger it."
     },
     {
       "id": "IT_N_ASSIMIL_LABIODENTAL",
@@ -2267,7 +2265,7 @@
       "source_id": "bertinetto_loporcaro2005",
       "locator": "printed p. 134 (PDF p. 4)",
       "citation_status": "cited",
-      "notes": "Before /tʃ dʒ ʃ/ the nasal is palatalised, conscio [ˈkɔnʲʃo]: Bertinetto & Loporcaro (2005), printed p. 134 (PDF p. 4). It is not the [ɲ] of ⟨gn⟩. The paper shows /ʃ/; /tʃ dʒ/ follow from its statement on place assimilation. DìPIn (Canepari 2026) simbolario p. 8 prints a postalveo-palatal nasal in pancia ('pa>:ca), distinct from the palatal of con gnocchi (kon'NOkki), but the headword concerto (kon'cErto, p. 411) prints a plain n — broad notation; the rule follows Bertinetto & Loporcaro."
+      "notes": "Before /tʃ dʒ ʃ/ the nasal is palatalised, conscio [ˈkɔnʲʃo]: Bertinetto & Loporcaro (2005), printed p. 134 (PDF p. 4). It is not the [ɲ] of ⟨gn⟩. Printed p. 134 shows /ʃ/ (conscio [ˈkɔnʲʃo]) and printed p. 135 shows /dʒ/ (con gioia [konʲ ˈdʒoːja]); /tʃ/ follows from the statement on place assimilation. DìPIn (Canepari 2026) simbolario p. 8 prints a postalveo-palatal nasal in pancia ('pa>:ca), distinct from the palatal of con gnocchi (kon'NOkki), but the headword concerto (kon'cErto, p. 411) prints a plain n — broad notation; the rule follows Bertinetto & Loporcaro."
     },
     {
       "id": "IT_E_CLOSE_ELL_WORDS",
@@ -2737,7 +2735,7 @@
     "lirica": "ˈlirika",
     "glicerina": "ɡlitʃeˈrina",
     "glifo": "ˈɡlifo",
-    "anglicano": "anɡliˈkano",
+    "anglicano": "aŋɡliˈkano",
     "negligenza": "neɡliˈdʒɛntsa",
     "geroglifico": "dʒeroˈɡlifiko",
     "domenica": "doˈmenika",
@@ -2766,9 +2764,9 @@
     "bulimia": "buliˈmia",
     "polizia": "politˈtsia",
     "compagnia": "kompaɲˈɲia",
-    "malinconia": "malinkoˈnia",
+    "malinconia": "maliŋkoˈnia",
     "armonia": "armoˈnia",
-    "sinfonia": "sinfoˈnia",
+    "sinfonia": "siɱfoˈnia",
     "ironia": "iroˈnia",
     "agonia": "aɡoˈnia",
     "fantasia": "fantaˈzia",
@@ -2823,7 +2821,7 @@
     "cimatoria": "tʃimatoˈria",
     "entomocoria": "entomokoˈria",
     "idrocoria": "idrokoˈria",
-    "incisoria": "intʃizoˈria",
+    "incisoria": "inʲtʃizoˈria",
     "isocoria": "izokoˈria",
     "lettoria": "letːoˈria",
     "pretoria": "pretoˈria",
@@ -2839,7 +2837,7 @@
     "frigorie": "friɡoˈrie",
     "idrocorie": "idrokoˈrie",
     "imprenditorie": "imprenditoˈrie",
-    "incisorie": "intʃizoˈrie",
+    "incisorie": "inʲtʃizoˈrie",
     "isocorie": "izokoˈrie",
     "lettorie": "letːoˈrie",
     "porie": "poˈrie",
@@ -2890,9 +2888,9 @@
     "bulimie": "buliˈmie",
     "polizie": "politˈtsie",
     "compagnie": "kompaɲˈɲie",
-    "malinconie": "malinkoˈnie",
+    "malinconie": "maliŋkoˈnie",
     "armonie": "armoˈnie",
-    "sinfonie": "sinfoˈnie",
+    "sinfonie": "siɱfoˈnie",
     "ironie": "iroˈnie",
     "agonie": "aɡoˈnie",
     "fantasie": "fantaˈzie",
@@ -2924,7 +2922,7 @@
     "corporea": "korˈpɔrea",
     "corporei": "korˈpɔrei",
     "corporee": "korˈpɔree",
-    "incorporeo": "inkorˈpɔreo",
+    "incorporeo": "iŋkorˈpɔreo",
     "etereo": "eˈtɛreo",
     "osseo": "ˈɔsːeo",
     "endosseo": "enˈdɔsːeo",
@@ -2962,7 +2960,7 @@
     "biogenesi": "bioˈdʒɛnezi",
     "biogeno": "biˈɔdʒeno",
     "bioherma": "bioˈɛrma",
-    "bioingegneria": "bioindʒeɲɲeˈria",
+    "bioingegneria": "bioinʲdʒeɲɲeˈria",
     "bioma": "biˈɔma",
     "bionica": "biˈɔnika",
     "bioptico": "biˈɔptiko",
@@ -3004,7 +3002,7 @@
     "glielo": "ˈʎelo",
     "gliene": "ˈʎene",
     "gliommero": "ˈʎɔmːero",
-    "ganglio": "ˈɡanɡljo",
+    "ganglio": "ˈɡaŋɡljo",
     "negligente": "neɡliˈdʒɛnte"
   },
   "word_internal_apostrophe": true,

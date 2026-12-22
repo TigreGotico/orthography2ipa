@@ -14,7 +14,7 @@ from orthography2ipa import G2P
 ROWS = [
     # unstressed -eo after a consonant
     ("corporeo", "DìPIn p. 420 kor'pOreo; De Mauro cor | pò | re | o", "korˈpɔreo"),
-    ("incorporeo", "DìPIn p. 565 &inkor'pOreo", "inkorˈpɔreo"),
+    ("incorporeo", "DìPIn p. 565 &inkor'pOreo, broad n; [ŋ] by B&L 2005 p. 134", "iŋkorˈpɔreo"),
     ("etereo", "DìPIn p. 486 e'tEreo", "eˈtɛreo"),
     ("osseo", "DìPIn p. 711 'Osseo", "ˈɔsːeo"),
     ("endosseo", "DìPIn p. 476 en'dOsseo", "enˈdɔsːeo"),
@@ -64,7 +64,7 @@ ROWS = [
     # gli
     ("glia", "DìPIn p. 533 'glia", "ˈɡlia"),
     ("glittica", "DìPIn p. 534 'glittika", "ˈɡlitːika"),
-    ("ganglio", "DìPIn p. 517 'gangljo", "ˈɡanɡljo"),
+    ("ganglio", "DìPIn p. 517 'gangljo, broad n; [ŋ] by B&L 2005 p. 134", "ˈɡaŋɡljo"),
     ("gliommero", "DìPIn p. 534 *'LOmmero, p. 44", "ˈʎɔmːero"),
 ]
 

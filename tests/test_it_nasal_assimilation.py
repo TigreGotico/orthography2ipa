@@ -17,8 +17,8 @@ convention that conflicts with the paper's phonetic statement; the rules follow
 Bertinetto & Loporcaro. The dental nasal before /t d/ (B&L canto [ˈkan̪to]; DìPIn mondo 'mo<:do) is not
 modelled.
 ⟨gl⟩ read as the glide [ʎ] does not trigger the velar rule (B&L exclude glides); read as the cluster [ɡl] it does (ganglio [ˈɡaŋɡljo]).
-word_exceptions bypass the allophone pass entirely (engine design), so ganglio,
-anglicano and sinfonia keep their exception forms; the rules reach every other word.
+word_exceptions bypass the allophone pass, so each exception form writes the
+assimilated nasal itself.
 """
 import pytest
 
@@ -49,8 +49,18 @@ KEPT = [
     ("antico", "anˈtiko"), ("campo", "ˈkampo"),
     ("colonia", "koˈlonja"), ("arteria", "arˈterja"),      # glide excluded
     ("pesca", "ˈpeska"), ("bene", "ˈbɛne"),                # controls
-    ("ganglio", "ˈɡanɡljo"), ("anglicano", "anɡliˈkano"),  # word_exceptions bypass allophony
-    ("sinfonia", "sinfoˈnia"),                             # word_exceptions bypass allophony
+    # /s/ before the /ɡ/ of ⟨gu⟩ stays voiced (B&L 2005 p. 134)
+]
+S_VOICED = [
+    ("sguardo", "ˈzɡwardo"), ("disguido", "dizˈɡwido"),
+    ("sguazzare", "zɡwaˈtːsare"),
+]
+EXCEPTIONS = [
+    ("anglicano", "aŋɡliˈkano"), ("ganglio", "ˈɡaŋɡljo"),
+    ("incisoria", "inʲtʃizoˈria"), ("incisorie", "inʲtʃizoˈrie"),
+    ("incorporeo", "iŋkorˈpɔreo"), ("bioingegneria", "bioinʲdʒeɲɲeˈria"),
+    ("malinconia", "maliŋkoˈnia"), ("malinconie", "maliŋkoˈnie"),
+    ("sinfonia", "siɱfoˈnia"), ("sinfonie", "siɱfoˈnie"),
 ]
 
 
@@ -76,4 +86,14 @@ def test_n_palatal(word, expected):
 
 @pytest.mark.parametrize("word,expected", KEPT)
 def test_n_kept(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", S_VOICED)
+def test_s_stays_voiced_before_gu(word, expected):
+    assert G.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", EXCEPTIONS)
+def test_word_exceptions_assimilate(word, expected):
     assert G.transcribe_word(word) == expected

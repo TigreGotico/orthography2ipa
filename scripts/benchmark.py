@@ -3218,8 +3218,23 @@ def fold_falling_glides(ipa: str) -> str:
     return _FALLING_GLIDE.sub(lambda m: "i" if m.group(1) == "j" else "u", ipa)
 
 
-#: Dataset name to a rewrite of the engine output toward that gold's notation.
-HYP_FOLDS: Dict[str, Callable[[str], str]] = {"clips_it": fold_falling_glides}
+def fold_nasal_place(ipa: str) -> str:
+    """Write ``ŋ``, ``ɱ`` and ``nʲ`` as ``n``.
+
+    Lossy step toward a broad notation: ``clips_it`` and the Italian
+    ``wikipron`` gold write the nasal before a consonant as ``n``, so those
+    rows cannot test nasal place assimilation.
+    """
+    return ipa.replace("nʲ", "n").replace("ŋ", "n").replace("ɱ", "n")
+
+
+#: ``(dataset, language)`` to a rewrite of the engine output toward that
+#: gold's notation.
+HYP_FOLDS: Dict[Tuple[str, str], Callable[[str], str]] = {
+    ("clips_it", "it-IT"):
+        lambda ipa: fold_nasal_place(fold_falling_glides(ipa)),
+    ("wikipron", "it"): fold_nasal_place,
+}
 
 
 #: THE dataset registry: ``{name: (loader, [language, ...])}``. Every gold
@@ -4005,8 +4020,8 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
                                      Optional["OracleResult"]]:
     """:func:`evaluate_words` plus the top-k oracle PER.
 
-    *dataset* names the gold set the *pairs* come from. A set that has an
-    entry in :data:`HYP_FOLDS` has every engine output rewritten toward its
+    *dataset* names the gold set the *pairs* come from. A set and language with
+    an entry in :data:`HYP_FOLDS` has every engine output rewritten toward its
     notation before scoring. The gold is never touched.
 
     One scoring loop, one normalization, one distance function: passing
@@ -4052,7 +4067,7 @@ def evaluate_words_oracle(pairs: Sequence[GoldPair], lang: str,
         refs.setdefault(word, []).append(gold)
 
     extra = _prosody_marks(lang)
-    hyp_fold = HYP_FOLDS.get(dataset)
+    hyp_fold = HYP_FOLDS.get((dataset, lang))
     pers: List[float] = []
     wrong, covered = 0, 0
     ks = sorted({int(k) for k in oracle_ks})
