@@ -1264,6 +1264,30 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
+      "id": "NL_SH_S_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_H_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_S_ENGLISH_PART",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_H_ENGLISH_PART",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
       "id": "NL_LOAN_S_Z_BEFORE_I",
       "phonemes": [],
       "surface": "",

@@ -739,8 +739,8 @@ def test_stress_of_compounds(nl, word, ipa):
     ("wapenhandelaars", "ˈʋaːpənɦɑndəlaːɹs"),
     ("lichtschakel", "ˈlɪχtsχaːkəl"),
     ("tussenschakels", "ˈtʏsənsχaːkəls"),
-    ("terugvinden", "təˈryχfɪndən"),
-    ("terugvallen", "təˈryχfɑlən"),
+    ("terugvinden", "təˈrʏχfɪndən"),
+    ("terugvallen", "təˈrʏχfɑlən"),
     ("bedelaars", "ˈbeidəlaːɹs"),  # guard
     ("vrijmetselaars", "vrɛiˈmɛtsəlaːɹs"),  # guard
     ("onnozelaars", "ɔˈnouzəlaːɹs"),  # guard
@@ -748,6 +748,50 @@ def test_stress_of_compounds(nl, word, ipa):
 ])
 def test_stress_of_words_in_elaars_and_akel(nl, word, ipa):
     """ipadict: autohandelaar /ˈɑu.toː.hɑn.də.laːr/, tussenschakel /ˈtʉ.sə.sxaː.kəl/, terugvinden /tə.ˈrʉx.fɪn.də/, terugvallen /tə.ˈrʉx.fɑ.lə/, bedelaar /ˈbeː.də.laːr/, vrijmetselaar /vrɛi.ˈmɛt.sə.laːr/, onnozelaar /ɔ.ˈnoː.zə.laːr/. The plural keeps the stress of the singular. wapenhandelaars and lichtschakel are inferences from these compounds."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("terugval", "təˈrʏχfɑl"),
+    ("terugvinden", "təˈrʏχfɪndən"),
+    ("terugvoeren", "təˈrʏχfurən"),
+    ("terugverdienen", "təˈrʏχfəɹdinən"),
+    ("terugkomen", "təˈrʏχkoumən"),  # guard
+    ("vliegveld", "ˈvliχfɛlt"),  # guard
+])
+def test_terug_ends_its_own_syllable(nl, word, ipa):
+    """ipadict: terugval /tə.ˈrʉx.fɑl/, terugvinden /tə.ˈrʉx.fɪn.də/, terugvoeren /tə.ˈrʉx.fuː.rə/, terugverdienen /tə.ˈrʉx.fər.diː.nə/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("dashboard", "ˈdɑʃbouɑɹt"),
+    ("gecrasht", "χəˈkrɑʃt"),
+    ("workshop", "ˈʋɔɹkʃɔp"),
+    ("talkshow", "ˈtɑlkʃɔʋ"),
+    ("slaapshirt", "ˈslaːpʃɪɹt"),
+    ("huishouden", "ˈɦœysɦɑudən"),  # guard
+    ("bedrijfshygiene", "bəˈdrɛifsɦiχinə"),  # guard
+    ("bondshotel", "ˈbɔntsɦoutəl"),  # guard
+    ("loshaken", "ˈlɔsɦaːkən"),  # guard
+    ("ijshockey", "ˈɛisɦɔkəi"),  # guard
+    ("grasshopper", "ˈχrɑsɦɔpəɹ"),  # guard
+])
+def test_english_sh_inside_a_word(nl, word, ipa):
+    """The consonant [ʃ] is that of ipadict: dashboard /ˈdɛʃ.bɒːrt/, workshop /ˈʋʉrk.ʃɔp/, talkshow /ˈtɒːk.ʃoːʋ/. The English vowels of these words need a lexicon entry."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("verkoopprijs", "ˈvɛɹkouprɛis"),
+    ("verkooppunt", "ˈvɛɹkoupʏnt"),
+    ("verkoopcijfers", "ˈvɛɹkoupsɛifəɹs"),
+    ("verkoopster", "vəɹˈkoupstəɹ"),  # guard
+    ("verkopen", "vəɹˈkoupən"),  # guard
+    ("uitverkoop", "ˈœytfəɹkoup"),  # guard
+])
+def test_stress_of_compounds_with_the_noun_verkoop(nl, word, ipa):
+    """ipadict: verkoopprijs /ˈvɛr.koː.prɛis/, verkooppunt /ˈvɛr.koː.pʉnt/, verkoopster /vər.ˈkoːp.stər/, uitverkoop /ˈœyt.fər.koːp/. verkoopcijfers is an inference from the other compounds."""
     assert nl.transcribe(word) == ipa
 
 
