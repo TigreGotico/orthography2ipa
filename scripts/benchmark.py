@@ -2308,7 +2308,7 @@ def load_hitz_basque(lang: str, limit: int) -> List[Tuple[str, str]]:
 
 
 def load_clup_dialect(lang: str, limit: int) -> List[Tuple[str, str]]:
-    """European Portuguese dialect archive gold set (sentence-level),
+    """European Portuguese dialect archive gold set (passage-level),
     TigreGotico/ArquivoDialetalCLUP_ipa on Hugging Face — IPA
     transcriptions of the Arquivo Dialetal do Centro de Linguística da
     Universidade do Porto (CLUP, https://cl.up.pt/arquivo/) interview

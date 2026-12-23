@@ -214,9 +214,9 @@ A row fails the gate when its PER worsens by more than the epsilon, which defaul
 | `lang`, `dataset` | The identity of the row. |
 | `dataset_repo`, `dataset_revision` | The gold source and its pin in `benchmarks/gold_pins.json`: a Hugging Face dataset id and a commit sha. For `coruss_ru` they are the URL of a file and `sha256:<hash>`. |
 | `o2i_version` | The package version of the tree that scored the row. |
-| `spec_revision` | The `orthography2ipa.spec_revision` of the language in that tree. |
+| `spec_revision` | The `orthography2ipa.spec_revision` of the language in that tree, as `sha256:<hash>`. |
 | `provenance`, `gating` | As in `results.json`. |
-| `harness_version` | The version of the scoring method. Scores with different versions are not comparable. |
+| `harness_version` | The version of the scoring method, as a string. Scores with different versions are not comparable. |
 | `ci_reproducible` | `false` for a dataset in `NOT_CI_REPRODUCIBLE` of `scripts/benchmark.py`. Other rows do not have the field. |
 | `n_skipped` | The number of gold texts of the full run with no score: the engine raises an error, or its output is empty after normalization. `full.n + n_skipped` is the number of distinct texts that the loader gives. For the two pinned datasets, that is every distinct text of the source. The loaders of the `upstream` sources can leave texts out. |
 | `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run. The text is UTF-8, and the lines are in the code-point order of the gold ids. |
@@ -234,7 +234,7 @@ Both score objects have these fields, except the `oracle_*` fields, which only `
 | `oracle_scored_words`, `oracle_fallback_words` | The number of texts with a candidate list, and the number that the oracle scores with the 1-best because they have none. |
 | `oracle_injected_alternatives` | A list of `"<spec code> <ending>"` strings, for example `"fr-FR ent"`. They name the endings whose [injected alternatives](#injected-alternatives-do-not-count-as-ranking-error) the oracle leaves out. A language that declares none does not have the field. |
 
-`hyp_sha256` changes when any 1-best output changes, also when the PER stays equal. It does not cover the lower candidates, so a change there can move the oracle scores and keep the hash. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The rows of the six `upstream` sources have no id, so the text is the id.
+`hyp_sha256` changes when any 1-best output changes, also when the PER stays equal. It does not cover the lower candidates, so a change there can move the oracle scores and keep the hash. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The board uses no row id for the six `upstream` sources, so the text is the id.
 
 The engine outputs are too large for git. `--rows-out DIR` writes them to `DIR/<lang>/<dataset>.jsonl`, one object for each scored text, in the order of the hash. `id` is the gold id, which the pinned dataset maps to its `text`. `hyp` is the raw engine output. `per` is rounded to four decimals, and `exact` is true when the PER is 0 after normalization, so `hyp` can still differ from the gold string. `--rows-out` works with a `--scoreboard` run, and with `--dataset` alone, which changes no board file:
 

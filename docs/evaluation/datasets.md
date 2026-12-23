@@ -36,7 +36,7 @@ The tier column is the value of `provenance_for()`. "Per language" means that `P
 | `portal_lupo` | Lisbon, São Paulo, Rio de Janeiro, Angola, Mozambique and Timor-Leste | lupo-derived | The Portal da Língua Portuguesa rows of the same file | CC BY-SA 4.0 | Agreement with the LUPo generator. Never gates. |
 | `4catac` | Central, Balearic, North-Western and Valencian Catalan | expert-human | [projecte-aina/4catac](https://huggingface.co/datasets/projecte-aina/4catac) | CC BY 4.0 | Accent rules, at sentence level. |
 | `hitz_basque_ipa` | Basque | machine-generated | [HiTZ/wikipedia_basque_ipa](https://huggingface.co/datasets/HiTZ/wikipedia_basque_ipa) | CC BY-SA 4.0 | Agreement with the ahoNT phonemizer. |
-| `clup_dialect` | European Portuguese dialects | expert-human | [TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) | CC BY-NC-ND 2.5 PT | Hints. Most rows are tiny. |
+| `clup_dialect` | European Portuguese dialects | expert-human | [TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) | CC BY-NC-ND 2.5 PT | Hints. Each tag has 1 to 17 passages. |
 | `clips_it` | Italian (`it-IT`) | lexicon-unverified | [TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa), pinned at a full commit sha: the phonetic layer of the CLIPS Italian lexicon (ILC-CNR), SAMPA converted to IPA | CC BY-SA 4.0 | Stress and open or close `e` and `o` on many inflected forms. The source imported the pronunciations by automatic matching from the DMI lexicon and documents no method for the DMI transcriptions. The score measures agreement with this lexicon. 18,504 word forms that write the final accent as an apostrophe are not scored, because the spelling is not standard orthography. The set does not mark falling glides, so the row folds the engine's `j` and `w` after a vowel into `i` and `u`, and it cannot test hiatus against diphthong. |
 | `cmudict` | American English | lexicon-derived | [cmusphinx/cmudict](https://github.com/cmusphinx/cmudict) | BSD-style (CMU) | A floor for English spelling. |
 | `ipadict` | Icelandic, Japanese, Khmer, Korean, Persian, Vietnamese and many European languages | per language | [open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict) | MIT, each file its own | Depends on the file. |
@@ -269,7 +269,7 @@ The gold is sentence-level phonetics, with connected-speech reductions, liaison 
 
 ## CLUP dialect archive gold set (`clup_dialect`)
 
-[TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) holds sentence-level IPA transcriptions of interview excerpts from the [Arquivo Dialetal](https://cl.up.pt/arquivo/) of the Centro de Linguística da Universidade do Porto (CLUP). Students of the Faculdade de Letras of the university recorded the interviews. The `ipa` column is the phonetic transcription that the archive publishes with each sample. The dataset card names Pedro Tiago Martins as the transcriber. The licence is [CC BY-NC-ND 2.5 PT](https://creativecommons.org/licenses/by-nc-nd/2.5/pt/): credit the archive, make no commercial use, and share no changed copy. Each row carries a `"<locality>, <district>"` label. The loader maps a row to a tag by locality first, on an exact match, and then by district:
+[TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) holds passage-level IPA transcriptions of interview excerpts, 61 to 268 words in each scored passage, from the [Arquivo Dialetal](https://cl.up.pt/arquivo/) of the Centro de Linguística da Universidade do Porto (CLUP). Students of the Faculdade de Letras of the university recorded the interviews. The `ipa` column comes from the phonetic transcriptions that the archive publishes. Seven long samples hold only the first part of the text and of its transcription. The archive states that [Pedro Tiago Martins made all the transcriptions](https://cl.up.pt/arquivo/como/transcricoes.html). The licence is [CC BY-NC-ND 2.5 PT](https://creativecommons.org/licenses/by-nc-nd/2.5/pt/): credit the archive, make no commercial use, and share no changed copy. Each row carries a `"<locality>, <district>"` label. The loader maps a row to a tag by locality first, on an exact match, and then by district:
 
 | District or locality | Tag |
 |---|---|
@@ -286,7 +286,7 @@ The gold is sentence-level phonetics, with connected-speech reductions, liaison 
 | Portalegre | `pt-PT-x-alentejo` |
 | Alfena (locality in Porto) | `pt-PT-x-alfena` |
 
-Two rows, from Marinha Grande and Amor in the Leiria district, are excluded. Leiria straddles the boundary between the Estremadura and Beira Litoral dialects, and no spec here covers it, so the rows are dropped and not forced into a neighbour. The gold is connected speech, as in `ep_dialects`, so PER is higher than on the lexicon benchmarks. Most tags have only a handful of rows, so read the interval, not the point PER.
+Two rows, from Marinha Grande and Amor in the Leiria district, are excluded. Leiria straddles the boundary between the Estremadura and Beira Litoral dialects, and no spec here covers it, so the rows are dropped and not forced into a neighbour. The gold is connected speech, as in `ep_dialects`, so PER is higher than on the lexicon benchmarks. Each tag has fewer than 20 rows, so the board gives no interval. Read the PER as a hint only.
 
 ## Mirandese gold set
 
@@ -298,7 +298,7 @@ Two rows, from Marinha Grande and Amor in the Leiria district, are excluded. Lei
 | `sendinese` | `mwl-x-sendim` | The Sendim sub-dialect |
 | `raiano` | `mwl-x-ifanes` | The Raiano or Northern sub-dialect, whose Ifanês variety this repository tags `mwl-x-ifanes` |
 
-Its native-speaker provenance makes it the reference gold and the most trustworthy signal for Mirandese. It is separate from, and more reliable than, any synthetic Mirandese dictionary. It is small, and `mwl-x-ifanes` has only a few rows, so read the confidence interval.
+Its native-speaker provenance makes it the reference gold and the most trustworthy signal for Mirandese. It is separate from, and more reliable than, any synthetic Mirandese dictionary. It is small, and `mwl-x-ifanes` has only a few rows, so the board gives no interval for it.
 
 ## Barranquenho synthetic IPA dictionary (`barranquenho_dict`)
 
@@ -316,7 +316,7 @@ The board does not score the source IPA. It scores the label in `orthography2ipa
 |---|---|---|
 | `central`, `all` | `mwl` | The Central norm. `all` marks forms that every variety shares. |
 | `sendinês` | `mwl-x-sendim` | Southern Sendinês |
-| `raiano` | `mwl-x-ifanes` | Ifanês is the Northern or Raiano sub-dialect in this spec set. Only a few rows, so read the interval. |
+| `raiano` | `mwl-x-ifanes` | Ifanês is the Northern or Raiano sub-dialect in this spec set. Only a few rows, so the board gives no interval. |
 
 The provenance is the same as for `barranquenho_dict`. A large language model (Claude) wrote the IPA, conditioned on the *Convenção Ortográfica da Língua Mirandesa* and descriptive research on the sub-dialects. No phonetician verified it, and it can be wrong. The board scores the corrected label in `orthography2ipa/data/gold/mirandese_dict.llm-corrected.jsonl` at the `llm-corrected` tier, and the row is a direction only.
 

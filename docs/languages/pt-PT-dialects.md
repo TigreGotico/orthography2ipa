@@ -171,7 +171,7 @@ Known gaps:
 - A preconsonantal coda ⟨s⟩ keeps the inherited *chiado* [ʃ]: `festa` [ˈfɛʃtɐ], `gosto` [ˈɡɔʃtu]. Cintra's note 29 lists the [s̺] positions as *"s inicial e final e ss interior"* only.
 - The word-final [s̺] does not match the inherited prevocalic sandhi rule, which expects [ʃ]. So the sibilant stays [s̺] before a vowel: `estás a ver` [iʃˈtas̺ ɐ ˈbeɾ].
 - Porto's diphthongisation of the stressed close vowels is a Baixo-Minho and Douro-Litoral feature. Cintra (1971, p. 93) puts it in the other northern group, so this spec does not apply it.
-- The `clup_dialect` gold for this spec is small and sentence-level. It writes the apico-alveolar series in several ways ([ʃ], [ʂ], plain [s]). So correctness rests on the cited sources, not on the score.
+- The `clup_dialect` gold for this spec holds four passages. The archive [marks an apical alveolar fricative with a retroflex symbol](https://cl.up.pt/arquivo/como/transcricoes.html), so its plain [s] and [z] are not apical. The four passages have 8 retroflex symbols and 121 plain ones, so these speakers show few of the apical sibilants that the spec gives. The score cannot show the difference: it [drops the apical mark](../evaluation/benchmarks.md) of [s̺] and counts a retroflex symbol of the gold as an error. So correctness rests on the cited sources, not on the score.
 
 ## Transmontano (pt-PT-x-tras-os-montes)
 
@@ -380,7 +380,7 @@ Known gaps and features not modelled:
 - The own ⟨a⟩ and ⟨o⟩ maps replace the whole `pt-PT` maps for those graphemes. A stressed ⟨o⟩ then takes the close [o] of the grapheme table. So `bola` gives [ˈbolɐ], where `pt-PT` gives [ˈbɔlɐ].
 - Spirantisation of the voiced stops between vowels is a general EP process, not a Lisbon one. Every available `pt` gold is broad and writes the stops (see [pt-PT](pt-PT.md#not-modelled)).
 - The place of the sibilant (apico-alveolar or predorsodental), Cintra's primary North/South isogloss, is not encoded. Lisbon uses the predorsodental value that the base produces.
-- The `ep_dialects` and `clup_dialect` gold sets for Lisbon are small and unvalidated. They are not consistent in the pre-palatal context (they write `venho` with a plain front vowel), so they cannot reward the pre-palatal rule. The rule ships on the documented phonology.
+- The `ep_dialects` gold for Lisbon is small and not peer-validated. It is not consistent in the pre-palatal context: it writes `tenho` as `ˈtɐ̃ɲu`, but `venho` as `ˈbeɲu` and `seja` as `ˈseʒɐ`. So it cannot reward the pre-palatal rule. The `clup_dialect` gold for Lisbon has only five passages, with [ɐ] in five of the six cases of `tenho`. The rule ships on the documented phonology.
 
 ## Alentejano (pt-PT-x-alentejo)
 
