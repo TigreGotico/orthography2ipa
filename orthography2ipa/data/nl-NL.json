@@ -2194,7 +2194,30 @@
       "onafgemaakt": 3,
       "onafgemaakte": 4,
       "onafgewerkt": 3,
-      "onafgewerkte": 4
+      "onafgewerkte": 4,
+      "raket": 1,
+      "pakket": 1,
+      "banket": 1,
+      "parket": 1,
+      "boeket": 1,
+      "etiket": 1,
+      "loket": 1,
+      "bonket": 1,
+      "briket": 1,
+      "klinket": 1,
+      "koket": 1,
+      "musket": 1,
+      "piket": 1,
+      "plaket": 1,
+      "planket": 1,
+      "staket": 1,
+      "winket": 1,
+      "bouquet": 1,
+      "jacquet": 1,
+      "tourniquet": 1,
+      "raketten": 2,
+      "blanketten": 2,
+      "piketten": 2
     }
   },
   "allophone_rules": [
@@ -4600,7 +4623,8 @@
       ],
       "stress": "posttonic",
       "preceded_by_grapheme": [
-        "k"
+        "k",
+        "qu"
       ],
       "followed_by_grapheme": [
         "t"
@@ -4613,7 +4637,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨t⟩ after ⟨k⟩: pakket pɑ.ˈkɛt. In the English loans in ⟨-cket⟩ (ticket, cricket) it is a schwa."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨t⟩ after ⟨k⟩ or ⟨qu⟩: kerstpakket ˈkɛrst.pɑ.kɛt, tourniquet tuːr.niː.ˈkɛt. In the English loans in ⟨-cket⟩ (ticket, cricket) it is a schwa."
     },
     {
       "id": "NL_FULL_E_BEFORE_FINAL_T",

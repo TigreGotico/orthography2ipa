@@ -629,3 +629,18 @@ def test_full_e_of_the_base_stays(nl, word, ipa):
 def test_tolerering(nl):
     """WikiPron: tolerering [t oː l ə r eː r ɪ ŋ]. ipadict: tolereren /toː.lə.ˈreː.rə/."""
     assert nl.transcribe("tolerering") == "touləˈreᵊrɪŋ"
+
+
+@pytest.mark.parametrize("word, ending", [
+    ("raket", "raːˈkɛt"),
+    ("loket", "louˈkɛt"),
+    ("tourniquet", "niˈkɛt"),
+    ("raketten", "raːˈkɛtən"),
+    ("ticket", "ˈtɪkət"),  # guard
+    ("basket", "ˈbɑskɛt"),  # guard for the stress
+    ("activiteitenpakket", "ənpɑkɛt"),  # guard: the stress is not in pakket
+    ("kerstpakket", "ˈkɛɹstpɑkɛt"),  # guard
+])
+def test_stress_of_words_in_ket(nl, word, ending):
+    """ipadict: raket /raː.ˈkɛt/, tourniquet /tuːr.niː.ˈkɛt/, raketten /raː.ˈkɛ.tə/, basket /ˈbɑs.kət/, kerstpakket /ˈkɛrst.pɑ.kɛt/."""
+    assert nl.transcribe(word).endswith(ending)
