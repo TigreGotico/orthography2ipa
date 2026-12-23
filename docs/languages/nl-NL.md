@@ -94,10 +94,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1614 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2301 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2506 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3819 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1587 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2257 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2495 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3783 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -238,7 +238,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨úú⟩ | [y] |  |
 | ⟨ü⟩ | [y] | default [ʏ] · open syllable [y] |
 
-Stress falls on the first syllable by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ment⟩ ⟨-dent⟩ ⟨-cent⟩ ⟨-sent⟩ ⟨-lent⟩ ⟨-tent⟩ ⟨-rent⟩ ⟨-nent⟩ ⟨-ïënt⟩ ⟨-uent⟩ ⟨-teit⟩ ⟨-oneel⟩ ⟨-ieel⟩ ⟨-ueel⟩ ⟨-ineel⟩ ⟨-siek⟩ ⟨-tiek⟩ ⟨-riek⟩ ⟨-niek⟩ ⟨-liek⟩ ⟨-diek⟩ ⟨-miek⟩ ⟨-giek⟩ ⟨-hiek⟩ ⟨-fiek⟩ ⟨-muziek⟩ ⟨-tief⟩ ⟨-sief⟩ ⟨-chief⟩ ⟨-arief⟩ ⟨-cief⟩ ⟨-caal⟩ ⟨-saal⟩ ⟨-gaal⟩ ⟨-faal⟩ ⟨-naal⟩ ⟨-iaal⟩ ⟨-raal⟩ ⟨-daal⟩ ⟨-eaal⟩ ⟨-ormaal⟩ ⟨-imaal⟩ ⟨-etaal⟩ ⟨-utaal⟩ ⟨-otaal⟩ ⟨-ntaal⟩ ⟨-ikaal⟩ ⟨-okaal⟩ ⟨-air⟩ ⟨-teur⟩ ⟨-seur⟩ ⟨-neur⟩ ⟨-lleur⟩ ⟨-ieur⟩ ⟨-cheur⟩ ⟨-ffeur⟩ ⟨-sadeur⟩ ⟨-udeur⟩ ⟨-ceur⟩ ⟨-iaat⟩ ⟨-oraat⟩ ⟨-uraat⟩ ⟨-araat⟩ ⟨-iraat⟩ ⟨-eraat⟩ ⟨-craat⟩ ⟨-ivaat⟩ ⟨-ikaat⟩ ⟨-ocaat⟩ ⟨-ldaat⟩ ⟨-idaat⟩ ⟨-anaat⟩ ⟨-enaat⟩ ⟨-inaat⟩ ⟨-onaat⟩ ⟨-imaat⟩ ⟨-ormaat⟩ ⟨-ultaat⟩ ⟨-ulaat⟩ ⟨-olaat⟩ ⟨-opaat⟩ ⟨-skaat⟩ ⟨-logie⟩ ⟨-grafie⟩ ⟨-nomie⟩ ⟨-loog⟩ ⟨-graaf⟩ ⟨-theek⟩ ⟨-foon⟩ ⟨-bleem⟩ ⟨-steem⟩ ⟨-czeem⟩ ⟨-iadeem⟩ ⟨-tiel⟩ ⟨-biel⟩ ⟨-ciel⟩ ⟨-riel⟩ ⟨-miel⟩ ⟨-eniel⟩ ⟨-fiel⟩ ⟨-siel⟩ ⟨-giel⟩ ⟨-ieus⟩ ⟨-nuut⟩ ⟨-tuut⟩ ⟨-kruut⟩ ⟨-cuut⟩ ⟨-puut⟩ ⟨-luut⟩ ⟨-buut⟩ ⟨-oir⟩ ⟨-tant⟩ ⟨-sant⟩ ⟨-nant⟩ ⟨-iant⟩ ⟨-gant⟩ ⟨-mant⟩ ⟨-cant⟩ ⟨-vant⟩ ⟨-eant⟩ ⟨-rant⟩ ⟨-alant⟩ ⟨-dant⟩ ⟨-ikant⟩ ⟨-erij⟩ ⟨-eerd⟩ ⟨-teres⟩ ⟨-verlies⟩ ⟨-advies⟩ ⟨-servies⟩ ⟨-ëel⟩ ⟨-ëet⟩ ⟨-ënt⟩ ⟨-ïef⟩ ⟨-ïek⟩ ⟨-ïst⟩ ⟨-ëert⟩ ⟨-ëerd⟩ ⟨-trie⟩ ⟨-opie⟩ ⟨-omie⟩ ⟨-anie⟩ ⟨-cratie⟩ ⟨-thie⟩ ⟨-fonie⟩ ⟨-obie⟩ ⟨-amie⟩ ⟨-psie⟩ ⟨-hemie⟩ ⟨-ypie⟩ ⟨-ofie⟩ ⟨-odie⟩ ⟨-rchie⟩ ⟨-filie⟩ ⟨-rapie⟩ ⟨-nesie⟩ ⟨-ymie⟩ ⟨-genie⟩ ⟨-agie⟩ ⟨-ynie⟩ ⟨-tterie⟩ ⟨-sserie⟩ ⟨-pedie⟩ ⟨-rmie⟩ ⟨-eert⟩ ⟨-foor⟩ ⟨-ndoor⟩ ⟨-emin⟩ ⟨-agent⟩ ⟨-igent⟩ ⟨-rgent⟩ ⟨-nist⟩ ⟨-list⟩ ⟨-rist⟩ ⟨-tist⟩ ⟨-dist⟩ ⟨-sist⟩ ⟨-hist⟩ ⟨-cist⟩ ⟨-yist⟩ ⟨-guist⟩ ⟨-alist⟩ ⟨-imist⟩ ⟨-emist⟩ ⟨-omist⟩ ⟨-ivist⟩ ⟨-ervist⟩ ⟨-ogist⟩ ⟨-ergie⟩ ⟨-urgie⟩ ⟨-lerie⟩. These endings take the penult: ⟨-ie⟩ ⟨-ties⟩ ⟨-sies⟩ ⟨-isch⟩ ⟨-ische⟩ ⟨-isme⟩ ⟨-ator⟩ ⟨-ine⟩ ⟨-ade⟩ ⟨-ose⟩ ⟨-ette⟩ ⟨-esse⟩ ⟨-itis⟩ ⟨-aire⟩ ⟨-asme⟩ ⟨-abel⟩ ⟨-ibel⟩ ⟨-zaam⟩ ⟨-ijzelf⟩ ⟨-iseren⟩ ⟨-ceren⟩ ⟨-neren⟩ ⟨-seren⟩ ⟨-ueren⟩ ⟨-lleren⟩ ⟨-rreren⟩ ⟨-ireren⟩ ⟨-ureren⟩ ⟨-oreren⟩ ⟨-treren⟩ ⟨-rteren⟩ ⟨-cteren⟩ ⟨-ificeren⟩ ⟨-fieren⟩ ⟨-nieren⟩ ⟨-lieren⟩ ⟨-ideren⟩ ⟨-oleren⟩ ⟨-quieren⟩ ⟨-queren⟩ ⟨-gneren⟩ ⟨-teerde⟩ ⟨-iseerd⟩ ⟨-tbaar⟩ ⟨-kbaar⟩ ⟨-mbaar⟩ ⟨-pbaar⟩ ⟨-sbaar⟩ ⟨-fbaar⟩ ⟨-dbaar⟩ ⟨-aalbaar⟩ ⟨-oelbaar⟩ ⟨-telbaar⟩ ⟨-ulbaar⟩ ⟨-eerbaar⟩ ⟨-oorbaar⟩ ⟨-uurbaar⟩ ⟨-voerbaar⟩ ⟨-agbaar⟩ ⟨-aagbaar⟩ ⟨-uigbaar⟩ ⟨-oogbaar⟩ ⟨-eegbaar⟩ ⟨-sering⟩ ⟨-rdig⟩ ⟨-stig⟩ ⟨-oedig⟩ ⟨-atig⟩ ⟨-nnig⟩ ⟨-artig⟩ ⟨-illig⟩ ⟨-ldig⟩ ⟨-dadig⟩ ⟨-oelig⟩ ⟨-ttig⟩ ⟨-urlijk⟩ ⟨-eglijk⟩ ⟨-zichtig⟩ ⟨-lering⟩ ⟨-cering⟩ ⟨-ëren⟩ ⟨-ënten⟩ ⟨-ïsme⟩ ⟨-ïsche⟩ ⟨-reren⟩ ⟨-uleren⟩ ⟨-ileren⟩ ⟨-cieren⟩ ⟨-aferen⟩ ⟨-aleren⟩ ⟨-oderen⟩ ⟨-atteren⟩ ⟨-ormeren⟩ ⟨-ogeren⟩ ⟨-eerde⟩ ⟨-eerden⟩ ⟨-wekkend⟩ ⟨-menteren⟩ ⟨-mitteren⟩ ⟨-tiveren⟩ ⟨-cuteren⟩ ⟨-sisteren⟩ ⟨-senteren⟩ ⟨-rigeren⟩ ⟨-vesteren⟩ ⟨-testeren⟩ ⟨-sorberen⟩ ⟨-penderen⟩ ⟨-oteren⟩ ⟨-arderen⟩ ⟨-arkeren⟩ ⟨-opereren⟩ ⟨-cepteren⟩ ⟨-proberen⟩ ⟨-ngbaar⟩ ⟨-wbaar⟩ ⟨-oonbaar⟩ ⟨-ooflijk⟩ ⟨-kage⟩ ⟨-iage⟩ ⟨-otage⟩ ⟨-flage⟩ ⟨-urage⟩ ⟨-arage⟩ ⟨-agage⟩ ⟨-ssage⟩ ⟨-etage⟩ ⟨-nage⟩ ⟨-ntage⟩ ⟨-llage⟩ ⟨-gage⟩ ⟨-citeren⟩ ⟨-fiteren⟩ ⟨-riteren⟩ ⟨-siteren⟩ ⟨-miteren⟩ ⟨-biteren⟩ ⟨-diteren⟩ ⟨-niteren⟩ ⟨-viteren⟩ ⟨-tuderen⟩ ⟨-cluderen⟩ ⟨-luderen⟩ ⟨-rauderen⟩ ⟨-nuderen⟩.
+Stress falls on the first syllable by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ment⟩ ⟨-dent⟩ ⟨-cent⟩ ⟨-sent⟩ ⟨-lent⟩ ⟨-tent⟩ ⟨-rent⟩ ⟨-nent⟩ ⟨-ïënt⟩ ⟨-uent⟩ ⟨-teit⟩ ⟨-oneel⟩ ⟨-ieel⟩ ⟨-ueel⟩ ⟨-ineel⟩ ⟨-siek⟩ ⟨-tiek⟩ ⟨-riek⟩ ⟨-niek⟩ ⟨-liek⟩ ⟨-diek⟩ ⟨-miek⟩ ⟨-giek⟩ ⟨-hiek⟩ ⟨-fiek⟩ ⟨-muziek⟩ ⟨-tief⟩ ⟨-sief⟩ ⟨-chief⟩ ⟨-arief⟩ ⟨-cief⟩ ⟨-caal⟩ ⟨-saal⟩ ⟨-gaal⟩ ⟨-faal⟩ ⟨-naal⟩ ⟨-iaal⟩ ⟨-raal⟩ ⟨-daal⟩ ⟨-eaal⟩ ⟨-ormaal⟩ ⟨-imaal⟩ ⟨-etaal⟩ ⟨-utaal⟩ ⟨-otaal⟩ ⟨-ntaal⟩ ⟨-ikaal⟩ ⟨-okaal⟩ ⟨-air⟩ ⟨-teur⟩ ⟨-seur⟩ ⟨-neur⟩ ⟨-lleur⟩ ⟨-ieur⟩ ⟨-cheur⟩ ⟨-ffeur⟩ ⟨-sadeur⟩ ⟨-udeur⟩ ⟨-ceur⟩ ⟨-iaat⟩ ⟨-oraat⟩ ⟨-uraat⟩ ⟨-araat⟩ ⟨-iraat⟩ ⟨-eraat⟩ ⟨-craat⟩ ⟨-ivaat⟩ ⟨-ikaat⟩ ⟨-ocaat⟩ ⟨-ldaat⟩ ⟨-idaat⟩ ⟨-anaat⟩ ⟨-enaat⟩ ⟨-inaat⟩ ⟨-onaat⟩ ⟨-imaat⟩ ⟨-ormaat⟩ ⟨-ultaat⟩ ⟨-ulaat⟩ ⟨-olaat⟩ ⟨-opaat⟩ ⟨-skaat⟩ ⟨-logie⟩ ⟨-grafie⟩ ⟨-nomie⟩ ⟨-loog⟩ ⟨-graaf⟩ ⟨-theek⟩ ⟨-foon⟩ ⟨-steem⟩ ⟨-czeem⟩ ⟨-iadeem⟩ ⟨-tiel⟩ ⟨-biel⟩ ⟨-ciel⟩ ⟨-riel⟩ ⟨-miel⟩ ⟨-eniel⟩ ⟨-fiel⟩ ⟨-siel⟩ ⟨-giel⟩ ⟨-ieus⟩ ⟨-nuut⟩ ⟨-tuut⟩ ⟨-kruut⟩ ⟨-cuut⟩ ⟨-puut⟩ ⟨-luut⟩ ⟨-buut⟩ ⟨-oir⟩ ⟨-tant⟩ ⟨-sant⟩ ⟨-nant⟩ ⟨-iant⟩ ⟨-gant⟩ ⟨-mant⟩ ⟨-cant⟩ ⟨-vant⟩ ⟨-eant⟩ ⟨-rant⟩ ⟨-alant⟩ ⟨-dant⟩ ⟨-ikant⟩ ⟨-erij⟩ ⟨-eerd⟩ ⟨-teres⟩ ⟨-verlies⟩ ⟨-advies⟩ ⟨-servies⟩ ⟨-ëel⟩ ⟨-ëet⟩ ⟨-ënt⟩ ⟨-ïef⟩ ⟨-ïek⟩ ⟨-ïst⟩ ⟨-ëert⟩ ⟨-ëerd⟩ ⟨-trie⟩ ⟨-opie⟩ ⟨-omie⟩ ⟨-anie⟩ ⟨-cratie⟩ ⟨-thie⟩ ⟨-fonie⟩ ⟨-obie⟩ ⟨-amie⟩ ⟨-psie⟩ ⟨-hemie⟩ ⟨-ypie⟩ ⟨-ofie⟩ ⟨-odie⟩ ⟨-rchie⟩ ⟨-filie⟩ ⟨-rapie⟩ ⟨-nesie⟩ ⟨-ymie⟩ ⟨-genie⟩ ⟨-agie⟩ ⟨-ynie⟩ ⟨-tterie⟩ ⟨-sserie⟩ ⟨-pedie⟩ ⟨-rmie⟩ ⟨-eert⟩ ⟨-foor⟩ ⟨-ndoor⟩ ⟨-emin⟩ ⟨-agent⟩ ⟨-igent⟩ ⟨-rgent⟩ ⟨-nist⟩ ⟨-list⟩ ⟨-rist⟩ ⟨-tist⟩ ⟨-dist⟩ ⟨-sist⟩ ⟨-hist⟩ ⟨-cist⟩ ⟨-yist⟩ ⟨-guist⟩ ⟨-alist⟩ ⟨-imist⟩ ⟨-emist⟩ ⟨-omist⟩ ⟨-ivist⟩ ⟨-ervist⟩ ⟨-ogist⟩ ⟨-ergie⟩ ⟨-urgie⟩ ⟨-lerie⟩ ⟨-rkent⟩ ⟨-rveer⟩ ⟨-obeer⟩ ⟨-teer⟩ ⟨-seer⟩ ⟨-teurs⟩ ⟨-neer⟩ ⟨-ceer⟩ ⟨-reer⟩ ⟨-niem⟩ ⟨-nteel⟩ ⟨-rnij⟩ ⟨-ieer⟩ ⟨-irs⟩ ⟨-udeer⟩ ⟨-creet⟩ ⟨-joen⟩ ⟨-onoom⟩ ⟨-oscoop⟩ ⟨-uleer⟩ ⟨-ueer⟩ ⟨-ndeer⟩ ⟨-tants⟩ ⟨-seurs⟩ ⟨-sants⟩ ⟨-oleer⟩ ⟨-neurs⟩ ⟨-egeer⟩ ⟨-ormeer⟩ ⟨-arkeer⟩ ⟨-geen⟩ ⟨-enin⟩ ⟨-enier⟩ ⟨-ents⟩ ⟨-olet⟩ ⟨-eins⟩ ⟨-enop⟩ ⟨-ureel⟩ ⟨-niers⟩ ⟨-neens⟩ ⟨-liers⟩ ⟨-enuit⟩ ⟨-ciers⟩ ⟨-sier⟩ ⟨-arch⟩ ⟨-onet⟩ ⟨-orheen⟩. These endings take the penult: ⟨-ie⟩ ⟨-ties⟩ ⟨-sies⟩ ⟨-isch⟩ ⟨-isme⟩ ⟨-ator⟩ ⟨-ine⟩ ⟨-ade⟩ ⟨-ose⟩ ⟨-ette⟩ ⟨-esse⟩ ⟨-itis⟩ ⟨-aire⟩ ⟨-asme⟩ ⟨-abel⟩ ⟨-ibel⟩ ⟨-zaam⟩ ⟨-ijzelf⟩ ⟨-iseren⟩ ⟨-ceren⟩ ⟨-neren⟩ ⟨-seren⟩ ⟨-ueren⟩ ⟨-lleren⟩ ⟨-rreren⟩ ⟨-ireren⟩ ⟨-ureren⟩ ⟨-oreren⟩ ⟨-treren⟩ ⟨-rteren⟩ ⟨-cteren⟩ ⟨-ificeren⟩ ⟨-fieren⟩ ⟨-nieren⟩ ⟨-lieren⟩ ⟨-ideren⟩ ⟨-oleren⟩ ⟨-quieren⟩ ⟨-queren⟩ ⟨-gneren⟩ ⟨-teerde⟩ ⟨-iseerd⟩ ⟨-tbaar⟩ ⟨-kbaar⟩ ⟨-mbaar⟩ ⟨-pbaar⟩ ⟨-sbaar⟩ ⟨-fbaar⟩ ⟨-dbaar⟩ ⟨-aalbaar⟩ ⟨-oelbaar⟩ ⟨-telbaar⟩ ⟨-ulbaar⟩ ⟨-eerbaar⟩ ⟨-oorbaar⟩ ⟨-uurbaar⟩ ⟨-voerbaar⟩ ⟨-agbaar⟩ ⟨-aagbaar⟩ ⟨-uigbaar⟩ ⟨-oogbaar⟩ ⟨-eegbaar⟩ ⟨-sering⟩ ⟨-rdig⟩ ⟨-stig⟩ ⟨-oedig⟩ ⟨-atig⟩ ⟨-nnig⟩ ⟨-artig⟩ ⟨-illig⟩ ⟨-ldig⟩ ⟨-dadig⟩ ⟨-oelig⟩ ⟨-ttig⟩ ⟨-urlijk⟩ ⟨-eglijk⟩ ⟨-zichtig⟩ ⟨-lering⟩ ⟨-cering⟩ ⟨-ëren⟩ ⟨-ënten⟩ ⟨-ïsme⟩ ⟨-reren⟩ ⟨-uleren⟩ ⟨-ileren⟩ ⟨-cieren⟩ ⟨-aferen⟩ ⟨-aleren⟩ ⟨-oderen⟩ ⟨-atteren⟩ ⟨-ormeren⟩ ⟨-ogeren⟩ ⟨-eerde⟩ ⟨-eerden⟩ ⟨-wekkend⟩ ⟨-menteren⟩ ⟨-mitteren⟩ ⟨-tiveren⟩ ⟨-cuteren⟩ ⟨-sisteren⟩ ⟨-senteren⟩ ⟨-rigeren⟩ ⟨-vesteren⟩ ⟨-testeren⟩ ⟨-sorberen⟩ ⟨-penderen⟩ ⟨-oteren⟩ ⟨-arderen⟩ ⟨-arkeren⟩ ⟨-opereren⟩ ⟨-cepteren⟩ ⟨-proberen⟩ ⟨-ngbaar⟩ ⟨-wbaar⟩ ⟨-oonbaar⟩ ⟨-ooflijk⟩ ⟨-kage⟩ ⟨-iage⟩ ⟨-otage⟩ ⟨-flage⟩ ⟨-urage⟩ ⟨-arage⟩ ⟨-agage⟩ ⟨-ssage⟩ ⟨-etage⟩ ⟨-nage⟩ ⟨-ntage⟩ ⟨-llage⟩ ⟨-gage⟩ ⟨-citeren⟩ ⟨-fiteren⟩ ⟨-riteren⟩ ⟨-siteren⟩ ⟨-miteren⟩ ⟨-biteren⟩ ⟨-diteren⟩ ⟨-niteren⟩ ⟨-viteren⟩ ⟨-tuderen⟩ ⟨-cluderen⟩ ⟨-luderen⟩ ⟨-rauderen⟩ ⟨-nuderen⟩ ⟨-wezig⟩ ⟨-ducten⟩ ⟨-tember⟩ ⟨-vember⟩ ⟨-cember⟩ ⟨-ulteren⟩ ⟨-raderen⟩ ⟨-resteren⟩ ⟨-studenten⟩ ⟨-ieve⟩ ⟨-menten⟩ ⟨-nele⟩ ⟨-ieke⟩ ⟨-iele⟩ ⟨-teiten⟩ ⟨-tale⟩ ⟨-ages⟩ ⟨-erijen⟩ ⟨-nale⟩ ⟨-listen⟩ ⟨-iste⟩ ⟨-uchtig⟩ ⟨-ieme⟩ ⟨-erale⟩ ⟨-rering⟩ ⟨-rvering⟩ ⟨-vestering⟩ ⟨-akels⟩ ⟨-tanten⟩ ⟨-rkenbaar⟩ ⟨-winbaar⟩ ⟨-dienbaar⟩ ⟨-eenbaar⟩ ⟨-staanbaar⟩ ⟨-ades⟩ ⟨-tieken⟩ ⟨-tieven⟩ ⟨-nces⟩ ⟨-handig⟩ ⟨-ires⟩ ⟨-tente⟩ ⟨-ators⟩ ⟨-ranten⟩ ⟨-ologen⟩ ⟨-ioenen⟩ ⟨-keurig⟩ ⟨-ture⟩ ⟨-rele⟩ ⟨-dies⟩ ⟨-cale⟩ ⟨-akel⟩ ⟨-ressen⟩ ⟨-nisten⟩ ⟨-ures⟩ ⟨-ance⟩ ⟨-rveren⟩ ⟨-anteren⟩ ⟨-kanen⟩ ⟨-undig⟩ ⟨-rice⟩ ⟨-ante⟩ ⟨-ieuze⟩ ⟨-dente⟩ ⟨-ntele⟩ ⟨-zijnen⟩ ⟨-ete⟩ ⟨-sale⟩ ⟨-cure⟩ ⟨-cturen⟩ ⟨-nente⟩ ⟨-imale⟩ ⟨-tijnen⟩ ⟨-theken⟩ ⟨-nieken⟩ ⟨-eralen⟩ ⟨-craten⟩ ⟨-identen⟩ ⟨-andalen⟩ ⟨-liere⟩ ⟨-mente⟩ ⟨-lente⟩ ⟨-cente⟩ ⟨-tisten⟩ ⟨-santen⟩ ⟨-lieken⟩ ⟨-rmijnen⟩ ⟨-gale⟩ ⟨-eure⟩ ⟨-ueuze⟩ ⟨-tuten⟩ ⟨-rmele⟩ ⟨-uleuze⟩ ⟨-tielen⟩ ⟨-teuren⟩ ⟨-tenten⟩ ⟨-teinen⟩ ⟨-sieten⟩ ⟨-rmonen⟩ ⟨-mieten⟩ ⟨-manten⟩ ⟨-ivoren⟩ ⟨-inelen⟩ ⟨-histen⟩ ⟨-fielen⟩ ⟨-dieten⟩ ⟨-cisten⟩ ⟨-orieten⟩ ⟨-ikanten⟩ ⟨-centen⟩ ⟨-oire⟩ ⟨-airen⟩ ⟨-ervaren⟩ ⟨-joenen⟩.
 
 Whole-word exceptions (120): ⟨'k⟩ [ək], ⟨'m⟩ [əm], ⟨'n⟩ [ən], ⟨'r⟩ [ər], ⟨'s⟩ [əs], ⟨'t⟩ [ət], ⟨accu's⟩ [ˈɑkys], ⟨accu’s⟩ [ˈɑkys], ⟨alibi's⟩ [ˈaːlibis], ⟨alibi’s⟩ [ˈaːlibis], ⟨auto's⟩ [ˈɑutous], ⟨auto’s⟩ [ˈɑutous], ⟨bami's⟩ [ˈbaːmis], ⟨bami’s⟩ [ˈbaːmis], ⟨bevel⟩ [bəˈvɛl], ⟨camera's⟩ [ˈkaːməraːs], ⟨camera’s⟩ [ˈkaːməraːs], ⟨cello's⟩ [ˈsɛlous], ⟨cello’s⟩ [ˈsɛlous], ⟨cobra's⟩ [ˈkoubraːs], ⟨cobra’s⟩ [ˈkoubraːs], ⟨conto's⟩ [ˈkɔntous], ⟨conto’s⟩ [ˈkɔntous], ⟨d'r⟩ [dər], ⟨de⟩ [də], ⟨demo's⟩ [ˈdeimous], ⟨demo’s⟩ [ˈdeimous], ⟨disco's⟩ [ˈdɪskous], ⟨disco’s⟩ [ˈdɪskous], ⟨dogma's⟩ [ˈdɔχmaːs], and 90 more in the spec file.
 
@@ -248,15 +248,31 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 157 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 237 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `NL_TENSE_E_BEFORE_R_Y` | /eː/ → [eᵊ], spelled ⟨e⟩, before ⟨r⟩, with more context in the spec | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_TE_ME_DE_SCHWA` | /eː ɛ/ → [ə], unstressed, after a consonant, spelled ⟨e⟩, in 30 listed words, with more context in the spec | - | - |
-| `NL_PRECIES_SCHWA` | /eː/ → [ə], unstressed, spelled ⟨e⟩, in 3 listed words | - | - |
+| `NL_PRECIES_SCHWA` | /eː/ → [ə], unstressed, spelled ⟨e⟩, in 6 listed words | - | - |
 | `NL_ALLE_HELE_SCHWA` | /eː/ → [ə], unstressed, spelled ⟨e⟩, after ⟨l⟩, in 3 listed words | - | - |
 | `NL_ER_ADVERB` | /eː/ → [ɛ], spelled ⟨e⟩, in 15 listed words | - | - |
+| `NL_MEDIAL_E_SCHWA_ON_BEK` | /eː/ → [ə], pretonic, spelled ⟨e⟩, after ⟨b⟩, before ⟨k⟩ ⟨a⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_GEWELD` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, after ⟨w⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_GEDENK` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨nk⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_SCHWA_MEDE` | /eː/ → [ə], pretonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨p⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_TELEFOON` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨t⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_BEFORE_NSIE` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_BEFORE_TT` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_VERSI` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, after ⟨v⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_REKEN` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨k⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_REG` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_REF_RES` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨f⟩ ⟨p⟩ ⟨s⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_GEDE` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨f⟩ ⟨p⟩ ⟨t⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_EXPERIMENT` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨p⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_GENER` | /eː/ → [ei], pretonic, spelled ⟨e⟩, after ⟨g⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_PENS` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, after ⟨p⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_MEDIAL_E_IN_PRESTATIE` | /eː/ → [ɛ], pretonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_MEDIAL_E_VC_LAX_CLUSTER` | /eː/ → [ɛ], pretonic, after a consonant, spelled ⟨e⟩, before ⟨c⟩ ⟨k⟩ ⟨p⟩, with more context in the spec | - | - |
 | `NL_MEDIAL_E_VC_LAX_NT` | /eː/ → [ɛ], pretonic, after a consonant, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | - |
 | `NL_MEDIAL_E_VC_LAX_SS` | /eː/ → [ɛ], pretonic, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
@@ -288,11 +304,13 @@ The spec applies 157 allophone rules after the letters are read. The change colu
 | `NL_MEDIAL_E_CCC_TENSE_R_IEU` | /eː/ → [eᵊ], pretonic, after a consonant, spelled ⟨e⟩, before ⟨r⟩, with more context in the spec | - | - |
 | `NL_MEDIAL_E_CCC_SCHWA` | /eː/ → [ə], pretonic, after a consonant, before a consonant, spelled ⟨e⟩, with more context in the spec | - | - |
 | `NL_MEDIAL_E_AFTER_GLIDE_SCHWA` | /eː/ → [ə], pretonic, spelled ⟨e⟩, after ⟨ouw⟩ ⟨auw⟩ ⟨uw⟩ ⟨ieuw⟩ ⟨eeuw⟩ ⟨aai⟩ ⟨ooi⟩ ⟨oei⟩, before ⟨r⟩ | - | - |
+| `NL_TERUG_SCHWA` | /eː ɛ ə/ → [ə], spelled ⟨e⟩, after ⟨t⟩, before ⟨r⟩, with more context in the spec | - | - |
 | `NL_PREFIX_E_SCHWA` | /eː/ → [ə], unstressed, before a consonant, spelled ⟨e⟩, after ⟨b⟩ ⟨g⟩ ⟨ng⟩, with more context in the spec | - | - |
 | `NL_PREFIX_E_SCHWA_CLUSTER` | /eː/ → [ə], unstressed, spelled ⟨e⟩, after ⟨b⟩ ⟨g⟩ ⟨ng⟩, before ⟨c⟩ ⟨s⟩ ⟨sch⟩ ⟨v⟩ ⟨b⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ and 8 more, with more context in the spec | - | - |
 | `NL_PREFIX_E_SCHWA_VOWEL` | /eː/ → [ə], unstressed, before a vowel, spelled ⟨e⟩, after ⟨b⟩ ⟨g⟩, with more context in the spec | - | - |
 | `NL_PREFIX_E_SCHWA_BERG` | /eː/ → [ə], unstressed, spelled ⟨e⟩, after ⟨b⟩ ⟨g⟩, before ⟨berg⟩ ⟨veld⟩, with more context in the spec | - | - |
 | `NL_VER_SCHWA` | /eː/ → [ə], unstressed, spelled ⟨e⟩, after ⟨v⟩, before ⟨r⟩ | - | - |
+| `NL_PRETONIC_E_BEFORE_LIQUID_ONSET` | /eː/ → [ei], unstressed, spelled ⟨e⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨p⟩ ⟨t⟩, with more context in the spec | - | - |
 | `NL_PRETONIC_E_CLOSED` | /eː/ → [ɛ], unstressed, before a consonant, spelled ⟨e⟩, before ⟨l⟩ ⟨m⟩ ⟨n⟩ ⟨r⟩ ⟨s⟩ ⟨k⟩ ⟨c⟩ ⟨p⟩ and 10 more, with more context in the spec | ⟨elkaar⟩ [ɛlˈkaːɹ] | - |
 | `NL_PRETONIC_E_BEFORE_NG` | /eː/ → [ɛ], spelled ⟨e⟩, before ⟨ng⟩ ⟨nk⟩ ⟨x⟩ ⟨ch⟩ | - | - |
 | `NL_FULL_E_BEFORE_CH_X` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨ch⟩ ⟨x⟩ ⟨sj⟩ | - | - |
@@ -314,12 +332,11 @@ The spec applies 157 allophone rules after the letters are read. The change colu
 | `NL_FULL_E_BEFORE_FINAL_CLUSTER_L` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨l⟩, with more context in the spec | - | - |
 | `NL_FULL_E_BEFORE_FINAL_CLUSTER_S` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_FULL_E_BEFORE_FINAL_CLUSTER_C` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨c⟩, with more context in the spec | - | - |
-| `NL_FULL_E_BEFORE_CLUSTER_E_R` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨r⟩, with more context in the spec | - | - |
-| `NL_FULL_E_BEFORE_CLUSTER_E_L` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨l⟩, with more context in the spec | - | - |
 | `NL_FULL_E_IN_GEVEN` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨g⟩ ⟨ng⟩, before ⟨v⟩, with more context in the spec | - | - |
 | `NL_FULL_E_IN_VERB_STEM` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨b⟩ ⟨r⟩ ⟨l⟩ ⟨m⟩ ⟨n⟩ ⟨t⟩ ⟨k⟩ ⟨w⟩ and 10 more, before ⟨k⟩ ⟨d⟩ ⟨g⟩ ⟨z⟩ ⟨t⟩, with more context in the spec | - | - |
 | `NL_FULL_E_IN_LEVEREN` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨v⟩, with more context in the spec | - | - |
 | `NL_FULL_E_BEFORE_NG_NK_SUFFIX` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨ng⟩ ⟨nk⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_NGING` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨l⟩ ⟨m⟩ ⟨r⟩, before ⟨ng⟩, with more context in the spec | - | - |
 | `NL_FULL_E_IN_VERB_STEM_V` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨b⟩ ⟨r⟩ ⟨l⟩ ⟨m⟩ ⟨n⟩ ⟨t⟩ ⟨k⟩ ⟨w⟩ and 10 more, before ⟨v⟩, with more context in the spec | - | - |
 | `NL_HER_IN_LAX` | /eː/ → [ɛ], spelled ⟨e⟩, after ⟨h⟩, in 8 listed words | - | - |
 | `NL_OP_LAX_BEFORE_VOWEL` | /oː/ → [ɔ], word-initially, spelled ⟨o⟩, before ⟨p⟩, in 7 listed words | - | - |
@@ -328,6 +345,63 @@ The spec applies 157 allophone rules after the letters are read. The change colu
 | `NL_P_H_AFTER_LONG_VOWEL` | /f/ → [pɦ], spelled ⟨ph⟩, after ⟨aa⟩ ⟨ee⟩ ⟨oo⟩ ⟨uu⟩ ⟨ie⟩ ⟨oe⟩ ⟨eu⟩ ⟨ui⟩ and 2 more | - | - |
 | `NL_OP_H` | /f/ → [pɦ], spelled ⟨ph⟩, after ⟨o⟩, with more context in the spec | - | - |
 | `NL_OP_LAX_BEFORE_H` | /oː/ → [ɔ], word-initially, spelled ⟨o⟩, before ⟨ph⟩ | - | - |
+| `NL_FULL_E_KET` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨k⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_T` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨è⟩ ⟨ê⟩ ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨h⟩ and 20 more, before ⟨t⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_NT` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨v⟩ ⟨ng⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_NT_CC` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨k⟩ ⟨p⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_STOP_PAIR` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨c⟩ ⟨p⟩ ⟨k⟩ ⟨g⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_TS_DS` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨t⟩ ⟨d⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_WERK_WERP` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨w⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_MERK` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨m⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_STERVEN` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨t⟩ ⟨w⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_CES` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨c⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_RES` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_MES` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨m⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_MES_LONG` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨m⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_FLES` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_WEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨c⟩ ⟨w⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SPEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨p⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SPELBAAR` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨p⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_STEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨t⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_GESTELD` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨t⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_GELD` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨g⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_NGELD` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨ng⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_BEVEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨v⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_RT` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨c⟩ ⟨l⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_MODEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_STEM_ING` | /ə/ → [ei], posttonic, spelled ⟨e⟩, before ⟨v⟩ ⟨g⟩ ⟨k⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_DELEN` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_LEDIG` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨d⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_METING` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨m⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_ENIG` | /ə/ → [ei], posttonic, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_WEZIG` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨w⟩, before ⟨z⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_CENTRUM` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨c⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_STUDENT` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_REGEL` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨r⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_WERELD` | /ə/ → [eᵊ], posttonic, spelled ⟨e⟩, after ⟨w⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_STELSEL` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨t⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_FINAL_CE` | /ə/ → [ei], posttonic, spelled ⟨e⟩, before ⟨d⟩ ⟨g⟩ ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_TERREIN` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨t⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SPELEN` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨p⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_LEREN` | /ə/ → [eᵊ], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_LERAAR` | /ə/ → [eᵊ], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_LEPEL` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨p⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SNELHEID` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨n⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_MP` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨m⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_VEST` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨v⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_VENSTER` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨v⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SCHERM` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨ch⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_SCHEMA` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨ch⟩, before ⟨m⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_SSO` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_ZENDEN` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨z⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_PROBLEMEN` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨l⟩, before ⟨m⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_HEMD` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨h⟩, before ⟨m⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_HELD` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨h⟩, before ⟨l⟩ ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_ENERGIE` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨n⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_RESERVE` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨s⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_BEFORE_RS` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, after ⟨p⟩ ⟨v⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_ENTWINTIG` | /ə/ → [ɛ], posttonic, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `NL_FULL_E_IN_VIDEO` | /ə/ → [ei], posttonic, spelled ⟨e⟩, after ⟨d⟩, before ⟨o⟩, with more context in the spec | - | - |
 | `NL_TENSE_BEFORE_CLUSTER_I` | /i/ → [i], spelled ⟨i⟩, in 10 listed words | - | - |
 | `NL_TENSE_BEFORE_CLUSTER_U` | /y/ → [y], spelled ⟨u⟩, in 10 listed words | - | - |
 | `NL_LIJK_INITIAL` | /ɛi/ → [ɛi], spelled ⟨ij⟩, after ⟨l⟩, before ⟨k⟩, with more context in the spec | - | - |
@@ -358,7 +432,9 @@ The spec applies 157 allophone rules after the letters are read. The change colu
 | `NL_VAN_LAX` | /aː/ → [ɑ], spelled ⟨a⟩, after ⟨v⟩, in 7 listed words | - | - |
 | `NL_AD_LAX` | /aː/ → [ɑ], spelled ⟨a⟩, before ⟨d⟩, with more context in the spec | - | - |
 | `NL_WEG_LAX` | /eː/ → [ɛ], spelled ⟨e⟩, after ⟨w⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `NL_LAX_E_BEFORE_T_W` | /eː/ → [ɛ], after a consonant, spelled ⟨e⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `NL_IG_SCHWA_FINAL` | /ɪ i/ → [ə], unstressed, after a consonant, spelled ⟨i⟩, before ⟨g⟩, with more context in the spec | ⟨prachtig⟩ [ˈprɑχtəχ] | - |
+| `NL_IG_SCHWA_BEFORE_ING` | /ɪ i/ → [ə], posttonic, after a consonant, spelled ⟨i⟩, before ⟨g⟩, with more context in the spec | - | - |
 | `NL_IG_SCHWA_INFLECTED` | /ɪ i/ → [ə], unstressed, after a consonant, spelled ⟨i⟩, before ⟨g⟩, with more context in the spec | ⟨prachtig⟩ [ˈprɑχtəχ] | - |
 | `NL_TIO_AFTER_S` | /t/ → [t], after [s], before ⟨i⟩, with more context in the spec | - | - |
 | `NL_TIO_AFTER_CONSONANT` | /t/ → [ʃ], after a consonant, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
@@ -368,6 +444,10 @@ The spec applies 157 allophone rules after the letters are read. The change colu
 | `NL_INGENIEUR` | /ŋ/ → [nʒ], spelled ⟨ng⟩, in 2 listed words | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_IN_GE_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨i⟩, before ⟨e⟩ ⟨a⟩ ⟨aa⟩, with more context in the spec | - | - |
 | `NL_NG_BEFORE_R` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨aa⟩ ⟨o⟩ ⟨oo⟩ ⟨ee⟩ ⟨ui⟩, before ⟨r⟩ | - | - |
+| `NL_EN_G_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩ ⟨ee⟩, before ⟨a⟩ ⟨aa⟩ ⟨o⟩ ⟨oe⟩ ⟨oo⟩ ⟨ie⟩ ⟨ee⟩ ⟨u⟩ and 3 more, with more context in the spec | - | - |
+| `NL_EN_GE_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_EN_GI_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_EN_GING_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
 | `NL_NG_BEFORE_R_INITIAL` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, before ⟨r⟩, with more context in the spec | - | - |
 | `NL_AAN_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨aa⟩, with more context in the spec | - | - |
 | `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 52 more | - | - |
