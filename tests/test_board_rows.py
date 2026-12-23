@@ -92,12 +92,16 @@ def test_scoreboard_run_writes_the_row_file_and_the_word_rows(board, tmp_path):
     assert "oracle_per_top3" not in doc["ci_sample"]
 
 
-def test_word_rows_hold_the_raw_engine_output(board, tmp_path):
-    """The hash must see a stress mark and a narrow mark, which PER ignores."""
+def test_word_rows_hold_the_raw_engine_output(board, tmp_path, monkeypatch):
+    """The hash must see a stress mark, a narrow mark and a segment that a
+    notation fold rewrites, which PER ignores."""
+    monkeypatch.setitem(benchmark.HYP_FOLDS, "mirandese_g2p",
+                        lambda hyp: hyp.replace("k", "q"))
     board("--scoreboard", "--lang", "mwl", "--rows-out", str(tmp_path / "out"))
     line = (tmp_path / "out" / "mwl" / "mirandese_g2p.jsonl").read_text(
         encoding="utf-8").splitlines()[0]
     raw = G2P("mwl").transcribe_word("casa")
+    assert "k" in raw
     assert raw != benchmark.normalize(raw, strip_stress=True, broad=True)
     assert json.loads(line)["hyp"] == raw
 

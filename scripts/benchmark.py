@@ -69,7 +69,7 @@ render. Each section carries a ``# ─── name ───`` header:
     Each loader's docstring records where its IPA came from.
 ``DATASETS``
     The registry: every source of ``benchmarks/gold_pins.json`` through
-    :func:`load_pinned_gold`, and the five unlicensed sources through their
+    :func:`load_pinned_gold`, and the six other sources through their
     loaders. Each entry needs a :data:`PROVENANCE` tier.
 ``provenance / reliability tiers``
     :data:`RELIABILITY_TIERS`, :data:`PROVENANCE`, and

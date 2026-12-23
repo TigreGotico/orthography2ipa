@@ -212,7 +212,7 @@ A row fails the gate when its PER worsens by more than the epsilon, which defaul
 | Field | Value |
 | :--- | :--- |
 | `lang`, `dataset` | The identity of the row. |
-| `dataset_repo`, `dataset_revision` | The gold source and its pin in `benchmarks/gold_pins.json`. |
+| `dataset_repo`, `dataset_revision` | The gold source and its pin in `benchmarks/gold_pins.json`: a Hugging Face dataset id and a commit sha. For `coruss_ru` they are the URL of a file and `sha256:<hash>`. |
 | `o2i_version` | The package version of the tree that scored the row. |
 | `spec_revision` | The `orthography2ipa.spec_revision` of the language in that tree. |
 | `provenance`, `gating` | As in `results.json`. |
@@ -222,7 +222,7 @@ A row fails the gate when its PER worsens by more than the epsilon, which defaul
 | `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run. The text is UTF-8, and the lines are in the code-point order of the gold ids. |
 | `full`, `ci_sample` | The scores on the whole gold set and on the CI sample. Only `full` has the oracle fields. |
 
-Both score objects have these fields:
+Both score objects have these fields, except the `oracle_*` fields, which only `full` has:
 
 | Field | Value |
 | :--- | :--- |
@@ -232,7 +232,7 @@ Both score objects have these fields:
 | `stress_acc`, `n_stress` | The [stress accuracy](#stress-accuracy) and its number of eligible words. `stress_acc` is `null` when `n_stress` is less than 20. |
 | `oracle_per_top3`, `oracle_exact_top3`, `oracle_per_top5`, `oracle_exact_top5` | The top-k oracle scores. When `oracle_scored_words` is 0, they repeat the 1-best scores up to rounding, so ignore them. |
 | `oracle_scored_words`, `oracle_fallback_words` | The number of texts with a candidate list, and the number that the oracle scores with the 1-best because they have none. |
-| `oracle_injected_alternatives` | The readings that the oracle leaves out ([injected alternatives](#injected-alternatives-do-not-count-as-ranking-error)). Only `full` can have this field, and only for a language that declares such readings. |
+| `oracle_injected_alternatives` | A list of `"<spec code> <ending>"` strings, for example `"fr-FR ent"`. They name the endings whose [injected alternatives](#injected-alternatives-do-not-count-as-ranking-error) the oracle leaves out. A language that declares none does not have the field. |
 
 `hyp_sha256` changes when any 1-best output changes, also when the PER stays equal. It does not cover the lower candidates, so a change there can move the oracle scores and keep the hash. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The rows of the six `upstream` sources have no id, so the text is the id.
 

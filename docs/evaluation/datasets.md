@@ -269,7 +269,7 @@ The gold is sentence-level phonetics, with connected-speech reductions, liaison 
 
 ## CLUP dialect archive gold set (`clup_dialect`)
 
-[TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) holds sentence-level IPA transcriptions of interview excerpts from the [Arquivo Dialetal](https://cl.up.pt/arquivo/) of the Centro de Linguística da Universidade do Porto (CLUP). The interviews are expert university dialectology. The `ipa` column is the phonetic transcription that the archive publishes with each sample. The dataset card names Pedro Tiago Martins as the transcriber. The licence is [CC BY-NC-ND 2.5 PT](https://creativecommons.org/licenses/by-nc-nd/2.5/pt/). Each row carries a `"<locality>, <district>"` label. The loader maps a row to a tag by locality first, on an exact match, and then by district:
+[TigreGotico/ArquivoDialetalCLUP_ipa](https://huggingface.co/datasets/TigreGotico/ArquivoDialetalCLUP_ipa) holds sentence-level IPA transcriptions of interview excerpts from the [Arquivo Dialetal](https://cl.up.pt/arquivo/) of the Centro de Linguística da Universidade do Porto (CLUP). Students of the Faculdade de Letras of the university recorded the interviews. The `ipa` column is the phonetic transcription that the archive publishes with each sample. The dataset card names Pedro Tiago Martins as the transcriber. The licence is [CC BY-NC-ND 2.5 PT](https://creativecommons.org/licenses/by-nc-nd/2.5/pt/): credit the archive, make no commercial use, and share no changed copy. Each row carries a `"<locality>, <district>"` label. The loader maps a row to a tag by locality first, on an exact match, and then by district:
 
 | District or locality | Tag |
 |---|---|

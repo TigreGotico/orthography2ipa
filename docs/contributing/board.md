@@ -82,16 +82,21 @@ A spec can own rows of other languages: `fi` also gives the graphemes of `izh`, 
 PYTHONPATH=$PWD python scripts/check_board_freshness.py --base origin/dev --plan-out plan.json
 ```
 
-Run the first two commands for each language in the plan. An engine change
-moves rows too, but the freshness guard plans a row only when a spec file
-changes. Rescore the rows that an engine change moves in the same pull
-request, or the next change to one of their specs must rescore them.
+The `boards` part of `plan.json` names the `lang` of each row. Run the first
+two commands for each of these languages, and the third for each one that
+`compare_systems.py --list` prints. Do not commit `plan.json`.
+
+An engine change can move rows of any language, and the freshness guard does
+not report them, because it plans a row only when a spec file changes. Rescore
+the whole board with the `Board Rows` workflow below in the same pull request.
 
 `compare_systems.py --lang` accepts only the languages that
 `compare_systems.py --list` prints. Without `--lang`, each command rescores
 its whole board, which takes hours. The `Board Rows` workflow
 (`.github/workflows/board-rows.yml`) scores the whole board on hosted runners
-instead. Start it by hand on a branch, then unpack its `board-rows` artifact:
+instead. Push the branch and start the workflow on it, which needs write access
+to the repository. When its `collect` job passes, replace the row files with
+the `board-rows` artifact:
 
 ```bash
 gh workflow run board-rows.yml --ref <branch>
@@ -100,7 +105,8 @@ gh run download <run-id> -n board-rows -D benchmarks/rows
 ```
 
 `tests/test_board_rows.py` names each row whose scores
-moved. Rescore those rows with the scoped commands above. The `word-rows-*`
+moved. Rescore those rows with the scoped commands above, then commit all the
+row files of the run. The `word-rows-*`
 artifacts hold the [engine output of each gold entry](../evaluation/benchmarks.md#the-row-files).
 
 A whole-board `--scoreboard` run also
