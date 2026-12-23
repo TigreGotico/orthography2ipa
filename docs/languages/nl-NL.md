@@ -94,10 +94,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1587 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2256 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2495 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3784 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1586 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2255 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2496 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3783 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -248,7 +248,7 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 242 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 246 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -468,6 +468,10 @@ The spec applies 242 allophone rules after the letters are read. The change colu
 | `NL_SH_H_INITIAL` | /ɦ/ → ∅, spelled ⟨h⟩, after ⟨s⟩, with more context in the spec | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_SH_S_FINAL` | /s/ → [ʃ], spelled ⟨s⟩, before ⟨h⟩, with more context in the spec | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_SH_H_FINAL` | /ɦ/ → ∅, word-finally, spelled ⟨h⟩, after ⟨s⟩ | - | [Gussenhoven 1992](#src-gussenhoven1992) |
+| `NL_SH_S_BEFORE_CONSONANT` | /s/ → [ʃ], spelled ⟨s⟩, before ⟨h⟩, with more context in the spec | ⟨dashboard⟩ [ˈdɛʃ.bɒːrt] | - |
+| `NL_SH_H_BEFORE_CONSONANT` | /ɦ/ → ∅, spelled ⟨h⟩, after ⟨s⟩, before ⟨b⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ ⟨n⟩ and 5 more | ⟨dashboard⟩ [ˈdɛʃ.bɒːrt] | - |
+| `NL_SH_S_ENGLISH_PART` | /s/ → [ʃ], spelled ⟨s⟩, before ⟨h⟩, with more context in the spec | ⟨talkshow⟩ [ˈtɒːk.ʃoːʋ] | - |
+| `NL_SH_H_ENGLISH_PART` | /ɦ/ → ∅, spelled ⟨h⟩, after ⟨s⟩, with more context in the spec | ⟨talkshow⟩ [ˈtɒːk.ʃoːʋ] | - |
 | `NL_LOAN_S_Z_BEFORE_I` | /s/ → [z], after a vowel, spelled ⟨s⟩, before ⟨i⟩ ⟨ie⟩ | - | - |
 | `NL_LOAN_S_Z_ISE` | /s/ → [z], spelled ⟨s⟩, after ⟨i⟩, before ⟨a⟩ ⟨e⟩ ⟨ee⟩ | - | - |
 | `NL_RSA_P` | /p/ → [b], not word-initially, before [b] [d] | - | - |
