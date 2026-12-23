@@ -320,12 +320,14 @@ class TestGatingFieldDerivedAndRendered:
         ``portal_lupo``: that removes the twelve ``portuguese_unified`` and
         ``portuguese_unified_corrected`` rows of the six Portal regions and
         adds one ``portal_lupo`` row for each region. It was 743 before
-        ``clips_it`` was registered, and that set adds one row, ``it-IT``/``clips_it``."""
+        ``clips_it`` was registered, and that set adds one row, ``it-IT``/``clips_it``.
+        It was 744 without the ``wikipron_restored`` rows of ee, gmh, he
+        and yo."""
         path = os.path.join(
             os.path.dirname(__file__), "..", "benchmarks", "results.json")
         with open(path, encoding="utf-8") as fh:
             rows = json.load(fh)
-        assert len(rows) == 744
+        assert len(rows) == 748
         mismatched = [
             (r["lang"], r["dataset"]) for r in rows
             if r.get("gating")

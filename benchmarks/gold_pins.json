@@ -869,5 +869,31 @@
     "rif"
    ]
   }
+ },
+ "upstream": {
+  "alphacep_ru_book": {
+   "repo": "alphacep/biggest-ru-book-cleanup",
+   "revision": "9db94d2630387de26ac9da08d13e2a9c5c733842"
+  },
+  "clips_it": {
+   "repo": "TigreGotico/clips-italian-lexicon-ipa",
+   "revision": "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1"
+  },
+  "clup_dialect": {
+   "repo": "TigreGotico/ArquivoDialetalCLUP_ipa",
+   "revision": "51982378e0ca38a1687e0af689311b13ffea969d"
+  },
+  "coruss_ru": {
+   "repo": "https://russpeech.spbu.ru/SLOVARI/slovari.rar",
+   "revision": "sha256:34b9b45a828bad5f33cf4559f4e25f0f8f8af09bba9262496f7ea9dc0ed37dd4"
+  },
+  "ipa_babylm": {
+   "repo": "phonemetransformers/IPA-BabyLM",
+   "revision": "0c1221836a00470fcebb3f9a6d2c8aaafaef41e8"
+  },
+  "mirandese_g2p": {
+   "repo": "TigreGotico/mirandese_g2p",
+   "revision": "9a0039482f96236a23a3f569513abf358a6b4ba0"
+  }
  }
 }

@@ -40,6 +40,7 @@ def board(tmp_path, monkeypatch):
                         raising=False)
     monkeypatch.setattr(benchmark, "RESULTS_SUMMARY_JSON",
                         str(tmp_path / "results_summary.json"))
+    monkeypatch.setattr(benchmark.board_rows, "ROWS_DIR", str(tmp_path / "rows"))
     return results, committed
 
 

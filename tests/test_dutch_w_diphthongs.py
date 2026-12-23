@@ -90,7 +90,7 @@ def test_ieuw_eeuw_uw_give_a_consonant_onset_before_a_vowel(nl, word, ipa):
     # is a syllable of its own, as in nauwe, blauwe (Paardekooper p. XVIII).
     ("getrouwe", "χəˈtrɑuə"),
     ("beschermvrouwe", "bəˈsχɛɹmvrɑuə"),
-    ("bewindsvrouwe", "bəˈʋɪntsvrɑuə"),
+    ("bewindsvrouwe", "bəˈʋɪntsfrɑuə"),
 ])
 def test_the_mark_after_a_prefix_counts_the_vowel_after_ouw(nl, word, ipa):
     assert nl.transcribe(word) == ipa

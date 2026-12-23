@@ -1,0 +1,37 @@
+{
+ "lang": "pox",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:dc819ae77acc8ca4784d799ea3801dae6cdacb7e5abf579eb8ad648c50be673a",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 1,
+ "hyp_sha256": "62aad7236f985cf49a15dfa53fc282b3579ef0c87cb6fae39ee9b7eaa46c2187",
+ "full": {
+  "n": 314,
+  "per": 0.2538,
+  "per_ci_low": 0.236,
+  "per_ci_high": 0.2733,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.1975,
+  "oracle_per_top3": 0.2538,
+  "oracle_exact_top3": 0.1975,
+  "oracle_per_top5": 0.2538,
+  "oracle_exact_top5": 0.1975,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 314
+ },
+ "ci_sample": {
+  "n": 314,
+  "per": 0.2538,
+  "per_ci_low": 0.236,
+  "per_ci_high": 0.2733,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.1975
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-porto",
+ "dataset": "primary_sources",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:5da1d83079c57aa9372c72a58946e4879bc5b1a4ea7539fd76b6568a2d17156a",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "cbdab7f3b2c93e4ed7bb29d84833ce607a5357c949b1e2040de5cf285bc5660c",
+ "full": {
+  "n": 5,
+  "per": 0.1,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 5,
+  "exact_match": 0.6,
+  "oracle_per_top3": 0.0667,
+  "oracle_exact_top3": 0.8,
+  "oracle_per_top5": 0.0667,
+  "oracle_exact_top5": 0.8,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 5
+ },
+ "ci_sample": {
+  "n": 5,
+  "per": 0.1,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 5,
+  "exact_match": 0.6
+ }
+}
