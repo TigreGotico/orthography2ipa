@@ -971,7 +971,7 @@
     "there": "ðɛə",
     "where": "wɛə",
     "move": "muːv",
-    "prove": "pruːv",
+    "prove": "pɹuːv",
     "lose": "luːz",
     "whose": "huːz",
     "do": "duː",
@@ -1173,7 +1173,8 @@
     "great": "ɡɹeɪt",
     "little": "ˈlɪtəl",
     "old": "əʊld",
-    "swam": "swæm"
+    "swam": "swæm",
+    "hi": "haɪ"
   },
   "timespan": {
     "start_year": 1500,
@@ -1189,6 +1190,1850 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_ER_STRESSED_PRECONS",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨er⟩ before a consonant is the NURSE vowel: term, herd, person."
+    },
+    {
+      "id": "EN_GB_ER_STRESSED_FINAL",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "A stressed word-final ⟨er⟩ is the NURSE vowel: her, prefer."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_PRECONS",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "An unstressed ⟨er⟩ before a consonant is the schwa of starter: understand, brothers."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_FINAL",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "An unstressed word-final ⟨er⟩ is the schwa of starter: mother, later."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_PREVOCALIC",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "followed_by": "vowel",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "An unstressed ⟨er⟩ before a vowel is the schwa and [ɹ]: camera, opera."
+    },
+    {
+      "id": "EN_GB_WOR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "followed_by": "consonant",
+      "word_contains_grapheme_not": [
+        "worn",
+        "sword",
+        "swor",
+        "worr"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "⟨or⟩ after ⟨w⟩ and before a consonant is the NURSE vowel: word, work, worst. The table lists worn and sword as exceptions with the vowel of north; ⟨worr⟩ (worry) is another row."
+    },
+    {
+      "id": "EN_GB_EAR_INITIAL",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "ear"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "n",
+        "l",
+        "th"
+      ],
+      "word_contains_grapheme_not": [
+        "earless",
+        "earlobe"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "⟨ear⟩ at the start of a word and before ⟨n l th⟩ is the NURSE vowel: earn, early, earth."
+    },
+    {
+      "id": "EN_GB_EAR_STEMS",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heard",
+        "hearse",
+        "learn",
+        "pearl",
+        "search",
+        "yearn",
+        "dearth",
+        "unearth",
+        "unearn"
+      ],
+      "word_contains_grapheme_not": [
+        "clearn"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩",
+      "citation_status": "cited",
+      "notes": "⟨ear⟩ before a consonant of the same stem is the NURSE vowel: heard, pearl, yearn. Before a morpheme boundary it is the NEAR vowel (dearly, clearness), so the rule names the stems."
+    },
+    {
+      "id": "EN_GB_EAR_HEART",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heart",
+        "hearth",
+        "hearken"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "⟨ear⟩ is the START vowel in heart, hearth and hearken."
+    },
+    {
+      "id": "EN_GB_EA_DRESS",
+      "phonemes": [
+        "iː",
+        "ɛ",
+        "i"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "ea"
+      ],
+      "word_contains_grapheme": [
+        "head",
+        "dead",
+        "bread",
+        "dread",
+        "spread",
+        "thread",
+        "tread",
+        "ready",
+        "readi",
+        "stead",
+        "death",
+        "breath",
+        "heaven",
+        "heavy",
+        "heavi",
+        "weather",
+        "leather",
+        "feather",
+        "health",
+        "wealth",
+        "stealth",
+        "meant",
+        "dealt",
+        "dreamt",
+        "sweat",
+        "threat",
+        "deaf",
+        "pleasur",
+        "measur",
+        "treasur",
+        "pleasant",
+        "peasant",
+        "weapon",
+        "jealous",
+        "zealot",
+        "zealous",
+        "meadow",
+        "leapt",
+        "breakfast",
+        "breast",
+        "cleans",
+        "treach",
+        "leaven"
+      ],
+      "word_contains_grapheme_not": [
+        "breathe",
+        "breathi",
+        "cleaning",
+        "cleansh",
+        "sheath",
+        "meantime",
+        "sheading",
+        "deaff"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ea⟩; sound-to-spelling row /ɛ/",
+      "citation_status": "cited",
+      "notes": "⟨ea⟩ is [ɛ] in a closed set of stems: head, dead, ready, weather, health, deaf. The table gives /iː/ as the regular value and /ɛ/ for deaf and zealot, and spelling does not separate them. read and lead have both values and stay out."
+    },
+    {
+      "id": "EN_GB_EA_FACE",
+      "phonemes": [
+        "iː",
+        "ɛ",
+        "i"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "ea"
+      ],
+      "word_contains_grapheme": [
+        "break",
+        "great",
+        "steak"
+      ],
+      "word_contains_grapheme_not": [
+        "breakfast"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ea⟩",
+      "citation_status": "cited",
+      "notes": "⟨ea⟩ is [eɪ] in break, great and steak, the exceptions of the table."
+    },
+    {
+      "id": "EN_GB_UE_FINAL_AFTER_G",
+      "phonemes": [
+        "juː",
+        "uː"
+      ],
+      "surface": "",
+      "grapheme": [
+        "ue"
+      ],
+      "word_final": true,
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme_not": [
+        "argue"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ue⟩ after ⟨g⟩, word final",
+      "citation_status": "cited",
+      "notes": "A word-final ⟨ue⟩ after ⟨g⟩ is silent: league, tongue, dialogue. argue keeps its vowel."
+    },
+    {
+      "id": "EN_GB_GUE_DRESS",
+      "phonemes": [
+        "juː",
+        "uː"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "ue"
+      ],
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "guess",
+        "guest"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ue⟩ after ⟨g⟩, word medial",
+      "citation_status": "cited",
+      "notes": "⟨ue⟩ after ⟨g⟩ is [ɛ] in guess and guest."
+    },
+    {
+      "id": "EN_GB_GUI_PRICE",
+      "phonemes": [
+        "uː",
+        "ɪ"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "guide",
+        "guidi",
+        "guise"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ui⟩ after ⟨g⟩",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ after ⟨g⟩ is [aɪ] in guide and guise."
+    },
+    {
+      "id": "EN_GB_GUI_KIT",
+      "phonemes": [
+        "uː",
+        "ɪ"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "guil",
+        "guitar",
+        "guine"
+      ],
+      "word_contains_grapheme_not": [
+        "eguil",
+        "aiguil",
+        "beguin"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ui⟩ after ⟨g⟩",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ after ⟨g⟩ is [ɪ] in the stems guild, guilt, guitar and guinea. anguish and penguin keep [w], and ambiguity keeps its hiatus."
+    },
+    {
+      "id": "EN_GB_USING_AFTER_R",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ before one consonant and ⟨-ing⟩ is [uː] after ⟨r⟩: ruling, pruning."
+    },
+    {
+      "id": "EN_GB_YOD_AFTER_R",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "uː",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ",
+        "ʒ",
+        "j"
+      ],
+      "word_contains_grapheme_not": [
+        "reuni",
+        "reune",
+        "reus"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "[juː] loses its [j] after [ɹ] and the palatals: rule, true, June, chute, grew."
+    },
+    {
+      "id": "EN_GB_YOD_AFTER_CLUSTER_L",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "uː",
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "preceded_by_2": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
+      "citation_status": "cited",
+      "notes": "[juː] loses its [j] after a consonant and [l]: clue, blue, fluent, flew."
+    },
+    {
+      "id": "EN_GB_WHO",
+      "phonemes": [
+        "w",
+        "ʍ"
+      ],
+      "surface": "h",
+      "grapheme": [
+        "wh"
+      ],
+      "followed_by_grapheme": [
+        "o",
+        "ore",
+        "oe"
+      ],
+      "word_contains_grapheme_not": [
+        "whop",
+        "whorl",
+        "whoa",
+        "whoo",
+        "whomp",
+        "wholph",
+        "whorf"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨wh⟩ before ⟨o⟩",
+      "citation_status": "cited",
+      "notes": "⟨wh⟩ before ⟨o⟩ is [h]: who, whole. The table gives /w/ for whopping and whorl."
+    },
+    {
+      "id": "EN_GB_SILENT_T",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "s",
+        "f"
+      ],
+      "followed_by_grapheme": [
+        "l",
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "stle",
+        "stling",
+        "listen",
+        "hasten",
+        "fasten",
+        "glisten",
+        "moisten",
+        "christen",
+        "chasten",
+        "often",
+        "soften"
+      ],
+      "word_contains_grapheme_not": [
+        "stless",
+        "stlet",
+        "stley",
+        "gastling",
+        "firstling",
+        "nestling",
+        "oftent"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨t⟩ in -⟨sten, stle⟩",
+      "citation_status": "cited",
+      "notes": "⟨t⟩ is silent in the endings ⟨-stle⟩ and ⟨-sten⟩ of a stem: hasten, listens, rustling, thistles. The table gives /t/ for tungsten and listless, so the ⟨sten⟩ stems are named. often and soften follow them."
+    },
+    {
+      "id": "EN_GB_MN_FINAL",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨mn⟩",
+      "citation_status": "cited",
+      "notes": "The ⟨n⟩ of a word-final ⟨mn⟩ is silent: damn, column, autumn."
+    },
+    {
+      "id": "EN_GB_MB_FINAL",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "",
+      "grapheme": [
+        "b"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨mb⟩",
+      "citation_status": "cited",
+      "notes": "The ⟨b⟩ of a word-final ⟨mb⟩ is silent: bomb, lamb, thumb."
+    },
+    {
+      "id": "EN_GB_OMB_GOOSE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "tomb",
+        "womb"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme_not": [
+        "tombo",
+        "wombat"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in closed syllables",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [uː] in tomb and womb, the exceptions of the table."
+    },
+    {
+      "id": "EN_GB_OMB_GOAT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "comb",
+        "combs",
+        "combed",
+        "combing",
+        "honeycomb",
+        "honeycombs"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨omb⟩, comb",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is the GOAT vowel in comb."
+    },
+    {
+      "id": "EN_GB_IMB_PRICE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "climb"
+      ],
+      "source_id": "britfone301",
+      "locator": "entry CLIMB",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ is [aɪ] in climb."
+    },
+    {
+      "id": "EN_GB_CLOSED_RIVER",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "i"
+      ],
+      "word": [
+        "river",
+        "rivers",
+        "riverside",
+        "riverbank",
+        "giver",
+        "givers",
+        "liver",
+        "livers",
+        "shiver",
+        "shivers",
+        "sliver",
+        "slivers",
+        "quiver",
+        "quivers",
+        "deliver",
+        "delivers"
+      ],
+      "stress": "stressed",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, /ɪ/",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨ver⟩ is [ɪ] in river, giver, liver, shiver, sliver and quiver, where the table gives /ɪ/ for give and risen; driver and diver follow EN_GB_OPEN_I_ER."
+    },
+    {
+      "id": "EN_GB_O_STRUT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "mother",
+        "brother",
+        "smother",
+        "money",
+        "monk",
+        "month",
+        "monday",
+        "coming",
+        "love",
+        "loving",
+        "cover",
+        "above",
+        "shove",
+        "wonder",
+        "govern",
+        "compan",
+        "comfort",
+        "stomach",
+        "london",
+        "honey",
+        "dozen",
+        "sponge",
+        "tongue",
+        "among",
+        "color",
+        "other",
+        "income",
+        "nothing",
+        "front",
+        "comes",
+        "become",
+        "shovel"
+      ],
+      "word_contains_grapheme_not": [
+        "bother",
+        "pother",
+        "otherm",
+        "otherap",
+        "clove",
+        "plove",
+        "monkhood",
+        "comest",
+        "overt",
+        "slove",
+        "controver",
+        "monkton"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩, /ʌ/; o_e, /ʌ/",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [ʌ] in a closed set of stems: mother, brother, money, month, love, come, cover, front. Spelling does not separate them from bother, comet and clover."
+    },
+    {
+      "id": "EN_GB_OPEN_A_ING",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "having"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨a⟩ before one consonant letter and ⟨-ing⟩ has its open-syllable value: making, saving. A doubled consonant marks the short vowel (tapping)."
+    },
+    {
+      "id": "EN_GB_OPEN_A_Y",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "y"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨a⟩ before one consonant letter and a final ⟨y⟩ has its open-syllable value: lady, baby."
+    },
+    {
+      "id": "EN_GB_OPEN_A_ER",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "er"
+      ],
+      "word_contains_grapheme_not": [
+        "water",
+        "camer",
+        "average",
+        "lager",
+        "aager",
+        "swager"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨a⟩ before one consonant letter and ⟨er⟩ has its open-syllable value: paper, later."
+    },
+    {
+      "id": "EN_GB_OPEN_I_ING",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "living",
+        "giving"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨i⟩ before one consonant letter and ⟨-ing⟩ has its open-syllable value: writing, driving. A doubled consonant marks the short vowel (tapping)."
+    },
+    {
+      "id": "EN_GB_OPEN_I_ER",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "er"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨i⟩ before one consonant letter and ⟨er⟩ has its open-syllable value: writer, driver."
+    },
+    {
+      "id": "EN_GB_OPEN_O_ING",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "coming",
+        "loving",
+        "moving",
+        "losing",
+        "proving",
+        "shoving",
+        "doing"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨o⟩ before one consonant letter and ⟨-ing⟩ has its open-syllable value: hoping, smoking. A doubled consonant marks the short vowel (tapping)."
+    },
+    {
+      "id": "EN_GB_OPEN_O_Y",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "y"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "body",
+        "copy"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨o⟩ before one consonant letter and a final ⟨y⟩ has its open-syllable value: pony, holy."
+    },
+    {
+      "id": "EN_GB_OPEN_O_ER",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "er"
+      ],
+      "word_contains_grapheme_not": [
+        "cover",
+        "proper",
+        "hover",
+        "roger",
+        "goner",
+        "choler",
+        "doner"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨o⟩ before one consonant letter and ⟨er⟩ has its open-syllable value: joker, over."
+    },
+    {
+      "id": "EN_GB_OPEN_U_ING",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨u⟩ before one consonant letter and ⟨-ing⟩ has its open-syllable value: using, tuning. A doubled consonant marks the short vowel (tapping)."
+    },
+    {
+      "id": "EN_GB_OPEN_A_IES",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "ie"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z",
+        "d"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_A_Y before the inflected ⟨-ies⟩ and ⟨-ied⟩: babies, ladies."
+    },
+    {
+      "id": "EN_GB_OPEN_O_IES",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "ie"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z",
+        "d"
+      ],
+      "word_contains_grapheme_not": [
+        "bodie",
+        "copie"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_Y before the inflected ⟨-ies⟩ and ⟨-ied⟩: ponies, cronies."
+    },
+    {
+      "id": "EN_GB_OU_STRUT",
+      "phonemes": [
+        "aʊ",
+        "ʌ",
+        "uː"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "touch",
+        "young",
+        "couple",
+        "coupling",
+        "double",
+        "doubling",
+        "trouble",
+        "troubl",
+        "country",
+        "countries",
+        "cousin",
+        "southern"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩, /ʌ/ touch",
+      "citation_status": "cited",
+      "notes": "⟨ou⟩ is [ʌ] in a closed set of stems: touch, young, couple, double, trouble, country, cousin."
+    },
+    {
+      "id": "EN_GB_OU_GOOSE",
+      "phonemes": [
+        "aʊ",
+        "ʌ",
+        "uː"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "soup",
+        "group",
+        "youth",
+        "coupon",
+        "souven",
+        "routin",
+        "acoustic",
+        "boutique"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩, /uː/ soup",
+      "citation_status": "cited",
+      "notes": "⟨ou⟩ is [uː] in a closed set of stems: soup, group, youth, coupon, souvenir, routine."
+    },
+    {
+      "id": "EN_GB_OPEN_A_LE",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "p",
+        "t",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "able",
+        "adle",
+        "aple",
+        "acle",
+        "afle",
+        "atle",
+        "agle",
+        "azle"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, table",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨a⟩ before one consonant letter and ⟨le⟩ has its open-syllable value: table, cradle, maple."
+    },
+    {
+      "id": "EN_GB_OPEN_I_LE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "p",
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "ible",
+        "idle",
+        "itle",
+        "ifle",
+        "icle",
+        "iple"
+      ],
+      "word_contains_grapheme_not": [
+        "triple"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ before consonant and -⟨le⟩, idle, trifle",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨i⟩ before one consonant letter and ⟨le⟩ has its open-syllable value: idle, title, bible. The table gives triple as the exception."
+    },
+    {
+      "id": "EN_GB_SYLLABIC_LE",
+      "phonemes": [
+        "l"
+      ],
+      "surface": "əl",
+      "grapheme": [
+        "l"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
+      "citation_status": "cited",
+      "notes": "A word-final ⟨le⟩ after a consonant is a syllable of its own, [əl]: people, table, simple."
+    },
+    {
+      "id": "EN_GB_SYLLABIC_LES",
+      "phonemes": [
+        "l"
+      ],
+      "surface": "əl",
+      "grapheme": [
+        "l"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
+      "citation_status": "cited",
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨s⟩: tables, couples."
+    },
+    {
+      "id": "EN_GB_IE_FINAL_MONOSYLLABLE",
+      "phonemes": [
+        "aɪ",
+        "iː",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "ie"
+      ],
+      "word_final": true,
+      "requires_other_nucleus": false,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ie⟩ word-finally",
+      "citation_status": "cited",
+      "notes": "A word-final ⟨ie⟩ that is the only vowel of the word is [aɪ]: die, tie, vie."
+    },
+    {
+      "id": "EN_GB_IES_IED_MONOSYLLABLE",
+      "phonemes": [
+        "aɪ",
+        "iː",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme": [
+        "s",
+        "d"
+      ],
+      "followed_by_2": "word_boundary",
+      "requires_other_nucleus": false,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ie⟩ elsewhere, pied, skies",
+      "citation_status": "cited",
+      "notes": "⟨ie⟩ before a final ⟨s⟩ or ⟨d⟩ is [aɪ] when it is the only vowel of the word: skies, tried, dies."
+    },
+    {
+      "id": "EN_GB_EY_FINAL_MONOSYLLABLE",
+      "phonemes": [
+        "iː",
+        "eɪ",
+        "i"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "ey"
+      ],
+      "word_final": true,
+      "requires_other_nucleus": false,
+      "word_contains_grapheme_not": [
+        "key"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ei, ey⟩",
+      "citation_status": "cited",
+      "notes": "A word-final ⟨ey⟩ that is the only vowel of the word is [eɪ]: hey, grey, prey. key is the exception."
+    },
+    {
+      "id": "EN_GB_EY_FINAL_UNSTRESSED",
+      "phonemes": [
+        "iː"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ey"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ei, ey⟩ unstressed, word-final",
+      "citation_status": "cited",
+      "notes": "An unstressed word-final ⟨ey⟩ is the vowel of happy: monkey, money, valley."
+    },
+    {
+      "id": "EN_GB_LES_SILENT_E",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "iː",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
+      "citation_status": "cited",
+      "notes": "The ⟨e⟩ of ⟨-les⟩ after a consonant is silent; the schwa stands before the [l]: tables, couples."
+    },
+    {
+      "id": "EN_GB_SYLLABIC_LED",
+      "phonemes": [
+        "l"
+      ],
+      "surface": "əl",
+      "grapheme": [
+        "l"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "bled",
+        "fled",
+        "sled",
+        "pled"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
+      "citation_status": "cited",
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled."
+    },
+    {
+      "id": "EN_GB_WORR",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "or"
+      ],
+      "word_contains_grapheme": [
+        "worr"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨orr⟩ stressed, after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "⟨orr⟩ after ⟨w⟩ is [ʌɹ]: worry."
+    },
+    {
+      "id": "EN_GB_OR_Y",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "y"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨or⟩ before a final ⟨y⟩ keeps the vowel of north: story, glory, gory."
+    },
+    {
+      "id": "EN_GB_OR_ING",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_phoneme_2": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨or⟩ before ⟨-ing⟩ keeps the vowel of north: boring, storing."
+    },
+    {
+      "id": "EN_GB_OR_IES",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "s",
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨or⟩ before a final ⟨ies⟩ or ⟨ied⟩ keeps the vowel of north: stories."
+    },
+    {
+      "id": "EN_GB_IES_UNSTRESSED",
+      "phonemes": [
+        "aɪ",
+        "iː"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ie"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "s",
+        "d"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ie⟩ elsewhere, rabies",
+      "citation_status": "cited",
+      "notes": "An unstressed ⟨ie⟩ before a final ⟨s⟩ or ⟨d⟩ is the inflected final ⟨y⟩, the vowel of happy: babies, stories, carried."
+    },
+    {
+      "id": "EN_GB_S_BEFORE_E_STEMS",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "house",
+        "mouse",
+        "louse",
+        "grouse",
+        "spouse",
+        "case",
+        "base",
+        "chase",
+        "lease",
+        "crease",
+        "grease",
+        "cease",
+        "loose",
+        "goose",
+        "moose",
+        "noose"
+      ],
+      "word_contains_grapheme_not": [
+        "blouse",
+        "please",
+        "houses",
+        "spouses",
+        "housed",
+        "carcase",
+        "clease",
+        "toulouse",
+        "mulhouse",
+        "jalouse"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries HOUSE, CASE, BASE, CHASE, LEASE, LOOSE",
+      "citation_status": "cited",
+      "notes": "⟨s⟩ before a final ⟨e⟩ is [s] in a closed set of stems: house, case, base, chase, lease, loose. Spelling does not separate them from please, phrase and rouse."
+    },
+    {
+      "id": "EN_GB_OOR",
+      "phonemes": [
+        "uː",
+        "ʊ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "oo"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "word_contains_grapheme_not": [
+        "hoora",
+        "oorah",
+        "ooroo"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨oor⟩",
+      "citation_status": "cited",
+      "notes": "⟨oo⟩ before ⟨r⟩ is the vowel of door and floor. The table gives /ʊər/ for poor and moor and /ɔːr/ for door; poor has [ɔː] in most British speech."
+    },
+    {
+      "id": "EN_GB_YING_PRICE",
+      "phonemes": [
+        "j",
+        "i",
+        "iː",
+        "ɪ",
+        "aɪ"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y"
+      ],
+      "followed_by_phoneme_2": [
+        "ŋ"
+      ],
+      "word_contains_grapheme": [
+        "trying",
+        "crying",
+        "dying",
+        "lying",
+        "flying",
+        "drying",
+        "frying",
+        "spying",
+        "prying",
+        "denying",
+        "fying",
+        "relying"
+      ],
+      "word_contains_grapheme_not": [
+        "studying",
+        "tidying",
+        "parodying",
+        "entrying",
+        "bodying",
+        "dallying",
+        "rallying",
+        "tallying",
+        "sullying",
+        "bullying",
+        "jellying",
+        "bellying",
+        "ollying"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨y⟩",
+      "citation_status": "cited",
+      "notes": "⟨y⟩ of a verb in stressed ⟨-y⟩ keeps [aɪ] before ⟨-ing⟩: trying, flying, applying."
+    },
+    {
+      "id": "EN_GB_YING_HAPPY",
+      "phonemes": [
+        "j"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "y"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_phoneme_2": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨y⟩",
+      "citation_status": "cited",
+      "notes": "⟨y⟩ after a consonant and before ⟨-ing⟩ is the vowel of happy: carrying, studying."
+    },
+    {
+      "id": "EN_GB_SILENT_W",
+      "phonemes": [
+        "w"
+      ],
+      "surface": "",
+      "grapheme": [
+        "w"
+      ],
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "sword",
+        "answer"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨sw⟩, /s/ sword, answer",
+      "citation_status": "cited",
+      "notes": "The ⟨w⟩ of sword and answer is silent."
+    },
     {
       "id": "EN_GB_N_BEFORE_VELAR",
       "phonemes": [
@@ -1992,7 +3837,8 @@
     {
       "id": "EN_GB_PREVOCALIC_R_ER_GEMINATE",
       "phonemes": [
-        "əɹ"
+        "əɹ",
+        "ɜːɹ"
       ],
       "surface": "ɛ",
       "grapheme": [
@@ -2007,7 +3853,8 @@
     {
       "id": "EN_GB_PREVOCALIC_R_ER",
       "phonemes": [
-        "əɹ"
+        "əɹ",
+        "ɜːɹ"
       ],
       "surface": "ɛɹ",
       "grapheme": [

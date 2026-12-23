@@ -62,6 +62,16 @@
       "url": null,
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "wp_english_orthography",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "title": "English orthography",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083",
+      "pages": "Spelling-to-sound correspondences",
+      "notes": "Revision 1383244083. The vowel table gives ⟨e⟩ 'final, only vowel in word' /iː/ (be, she) and the word-final ⟨u⟩ cell; row ⟨y⟩ 'word-final' gives /aɪ/ (by, sky) and the unstressed word-final ⟨y⟩ /i/ (any, city, happy); the sound-to-spelling table lists 'y...e, ye' and 'eye' among the spellings of /aɪ/. Row ⟨ow⟩ gives 'unstressed' /oʊ/ (yellow, teabowl, landowner) and 'stressed' /aʊ/ (owl, allow) or /oʊ/ (own, alow); the consonant row ⟨r, rr, rh, rrh⟩ gives /r/ 'elsewhere' (ray, parrot, rhyme, diarrhoea)."
     }
   ],
   "wikipedia": [
@@ -80,6 +90,176 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_ER_STRESSED_PRECONS",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_STRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_STRESSED_FINAL",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_STRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_PRECONS",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_UNSTRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_FINAL",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_UNSTRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WOR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "followed_by": "consonant",
+      "word_contains_grapheme_not": [
+        "worn",
+        "sword",
+        "swor",
+        "worr"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_WOR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_INITIAL",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "n",
+        "l",
+        "th"
+      ],
+      "word_contains_grapheme_not": [
+        "earless",
+        "earlobe"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_INITIAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_STEMS",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heard",
+        "hearse",
+        "learn",
+        "pearl",
+        "search",
+        "yearn",
+        "dearth",
+        "unearth",
+        "unearn"
+      ],
+      "word_contains_grapheme_not": [
+        "clearn"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_STEMS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_HEART",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heart",
+        "hearth",
+        "hearken"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_HEART with the vowel of this accent."
+    },
     {
       "id": "EN_GB_NONRHOTIC_AR_PRECONS",
       "phonemes": [],

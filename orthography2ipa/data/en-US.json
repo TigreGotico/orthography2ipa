@@ -152,6 +152,16 @@
       "url": "https://github.com/cmusphinx/cmudict",
       "pages": null,
       "notes": "BSD-style licence, copyright 1993-2015. Backs the closed-class rows of word_exceptions, in the strong form."
+    },
+    {
+      "id": "wp_general_american",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "title": "General American English, revision 1390231782",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=General_American_English&oldid=1390231782",
+      "pages": null,
+      "notes": null
     }
   ],
   "wikipedia": [
@@ -197,6 +207,808 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "EN_GB_ER_STRESSED_PRECONS",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_STRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_STRESSED_FINAL",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ stressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_STRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_PRECONS",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_UNSTRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_FINAL",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_UNSTRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WOR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "followed_by": "consonant",
+      "word_contains_grapheme_not": [
+        "worn",
+        "sword",
+        "swor",
+        "worr"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_WOR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_INITIAL",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "n",
+        "l",
+        "th"
+      ],
+      "word_contains_grapheme_not": [
+        "earless",
+        "earlobe"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_INITIAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_STEMS",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heard",
+        "hearse",
+        "learn",
+        "pearl",
+        "search",
+        "yearn",
+        "dearth",
+        "unearth",
+        "unearn"
+      ],
+      "word_contains_grapheme_not": [
+        "clearn"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_STEMS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_HEART",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɑɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "heart",
+        "hearth",
+        "hearken"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_HEART with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_USING_AFTER_R",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "EN_GB_USING_AFTER_R with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_YOD_AFTER_R",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "u",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ",
+        "ʒ",
+        "j"
+      ],
+      "word_contains_grapheme_not": [
+        "reuni",
+        "reune",
+        "reus"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "EN_GB_YOD_AFTER_R with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_YOD_AFTER_CLUSTER_L",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "u",
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "preceded_by_2": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_YOD_AFTER_CLUSTER_L with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OMB_GOOSE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "tomb",
+        "womb"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme_not": [
+        "tombo",
+        "wombat"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in closed syllables",
+      "citation_status": "cited",
+      "notes": "EN_GB_OMB_GOOSE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OMB_GOAT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "comb",
+        "combs",
+        "combed",
+        "combing",
+        "honeycomb",
+        "honeycombs"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨omb⟩, comb",
+      "citation_status": "cited",
+      "notes": "EN_GB_OMB_GOAT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_ING",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "coming",
+        "loving",
+        "moving",
+        "losing",
+        "proving",
+        "shoving",
+        "doing"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_ING with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_Y",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "y"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "body",
+        "copy"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_Y with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_ER",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "er"
+      ],
+      "word_contains_grapheme_not": [
+        "cover",
+        "proper",
+        "hover",
+        "roger",
+        "goner",
+        "choler",
+        "doner"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_ER with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_ING",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_ING with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_IES",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "ie"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z",
+        "d"
+      ],
+      "word_contains_grapheme_not": [
+        "bodie",
+        "copie"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_IES with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OU_GOOSE",
+      "phonemes": [
+        "aʊ",
+        "ʌ",
+        "uː"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "soup",
+        "group",
+        "youth",
+        "coupon",
+        "souven",
+        "routin",
+        "acoustic",
+        "boutique"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩, /uː/ soup",
+      "citation_status": "cited",
+      "notes": "EN_GB_OU_GOOSE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_Y",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "y"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_Y with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_ING",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_phoneme_2": [
+        "ŋ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_ING with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_IES",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "s",
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_IES with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OOR",
+      "phonemes": [
+        "uː",
+        "ʊ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "oo"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "word_contains_grapheme_not": [
+        "hoora",
+        "oorah",
+        "ooroo"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨oor⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_OOR with the vowel of this accent."
+    },
+    {
+      "id": "EN_US_YOD_AFTER_CORONAL",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "u",
+      "stress": "stressed",
+      "preceded_by_phoneme": [
+        "t",
+        "d",
+        "n",
+        "s",
+        "z",
+        "l",
+        "θ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ue⟩ elsewhere, (GA: due, revenue)",
+      "citation_status": "cited",
+      "notes": "General American has no [j] after a coronal consonant in a stressed syllable: due, new, tune, suit. An unstressed syllable keeps it (value, continue)."
+    },
+    {
+      "id": "EN_US_NEAR_ONE_VOWEL",
+      "phonemes": [
+        "ɪəɹ"
+      ],
+      "surface": "ɪɹ",
+      "source_id": "wp_general_american",
+      "locator": "section 'R-colored vowels'",
+      "citation_status": "partial",
+      "notes": "[ɪɹ] for hear, year. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+    },
+    {
+      "id": "EN_US_SQUARE_ONE_VOWEL",
+      "phonemes": [
+        "ɛəɹ"
+      ],
+      "surface": "ɛɹ",
+      "source_id": "wp_general_american",
+      "locator": "section 'R-colored vowels'",
+      "citation_status": "partial",
+      "notes": "[ɛɹ] for care, hair. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+    },
+    {
+      "id": "EN_US_CURE_ONE_VOWEL",
+      "phonemes": [
+        "ʊəɹ"
+      ],
+      "surface": "ʊɹ",
+      "source_id": "wp_general_american",
+      "locator": "section 'R-colored vowels'",
+      "citation_status": "partial",
+      "notes": "[ʊɹ] for tour. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+    },
+    {
+      "id": "EN_US_CURE_YOD_ONE_VOWEL",
+      "phonemes": [
+        "jʊəɹ"
+      ],
+      "surface": "jʊɹ",
+      "source_id": "wp_general_american",
+      "locator": "section 'R-colored vowels'",
+      "citation_status": "partial",
+      "notes": "[jʊɹ] for pure. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+    },
+    {
+      "id": "EN_GB_PREVOCALIC_R_OR",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "followed_by": "vowel",
+      "source_id": "cmudict",
+      "locator": "entries FOREST, ORANGE, MORAL",
+      "citation_status": "cited",
+      "notes": "⟨or⟩ before a vowel is [ɔɹ] in General American: forest, orange, moral."
+    },
+    {
+      "id": "EN_US_ORR_LOT",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "or"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "word_contains_grapheme": [
+        "orrow",
+        "sorry"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨orr⟩, /ɑːr/ (GA) borrow, sorry",
+      "citation_status": "cited",
+      "notes": "⟨orr⟩ is [ɑɹ] in borrow, sorry and tomorrow."
+    },
+    {
+      "id": "EN_GB_PREVOCALIC_R_OR_GEMINATE",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "or"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "orrow",
+        "sorry"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries HORRIBLE, CORRIDOR, TORRENT",
+      "citation_status": "cited",
+      "notes": "⟨orr⟩ before a vowel is [ɔɹ] in General American: horrible, corridor."
+    },
     {
       "id": "EN_GB_ALL",
       "phonemes": [
@@ -1189,6 +2001,10 @@
     "old": "oʊld",
     "new": "nu",
     "long": "lɔŋ",
-    "swam": "swæm"
+    "swam": "swæm",
+    "hi": "haɪ",
+    "move": "muv",
+    "prove": "pɹuv",
+    "lose": "luz"
   }
 }
