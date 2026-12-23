@@ -1,0 +1,37 @@
+{
+ "lang": "egy",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:3dcdf451faa96222001be0a0ee948a4bf441ced079cff18c7013baac55ab6e40",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "18380f98b7d76724c3636e2b8430bac775c839f459b741614b8b7ace6cc318fd",
+ "full": {
+  "n": 2185,
+  "per": 0.0183,
+  "per_ci_low": 0.0157,
+  "per_ci_high": 0.021,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.8989,
+  "oracle_per_top3": 0.0178,
+  "oracle_exact_top3": 0.8993,
+  "oracle_per_top5": 0.0178,
+  "oracle_exact_top5": 0.8993,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 2185
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.0196,
+  "per_ci_low": 0.0152,
+  "per_ci_high": 0.024,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.901
+ }
+}

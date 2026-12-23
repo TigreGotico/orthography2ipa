@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Ghana and Togo. The `ee` spec is at the research tier. It cites 2 sources and has 1 scored dataset.
+Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Ghana and Togo. The `ee` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -65,6 +65,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ee` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 247 | 0.4445 | yes |
+| `wikipron_restored` | `ee` | gold | crowd-scraped | CC BY-SA 4.0 | 217 | 0.0007 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

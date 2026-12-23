@@ -6,12 +6,15 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import benchmark  # noqa: E402
 
-UNPINNED = {"mirandese_g2p", "clup_dialect", "ipa_babylm", "alphacep_ru_book", "coruss_ru", "clips_it"}
-
 
 def test_every_pin_is_a_full_commit_sha():
     for name, pin in benchmark.GOLD_PINS["collections"].items():
         assert re.fullmatch(r"[0-9a-f]{40}", pin["revision"]), name
+
+
+def test_every_upstream_pin_is_a_full_commit_sha_or_a_file_hash():
+    for name, pin in benchmark.GOLD_PINS["upstream"].items():
+        assert re.fullmatch(r"[0-9a-f]{40}|sha256:[0-9a-f]{64}", pin["revision"]), name
 
 
 def test_every_source_names_a_pinned_collection():
@@ -23,7 +26,7 @@ def test_every_source_names_a_pinned_collection():
 
 def test_the_registry_reads_every_pinned_source_and_only_the_listed_others():
     pinned = set(benchmark.GOLD_PINS["sources"])
-    assert set(benchmark.DATASETS) - pinned == UNPINNED
+    assert set(benchmark.DATASETS) - pinned == set(benchmark.GOLD_PINS["upstream"])
     for source in pinned:
         assert benchmark.DATASETS[source][1] == benchmark.GOLD_PINS["sources"][source]["langs"]
 

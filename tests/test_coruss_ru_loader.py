@@ -6,6 +6,7 @@ The archive is stubbed via a fake ``rarfile`` module and a patched
 completeness tests read the real archive from ``CACHE_DIR`` when it has been
 fetched, and are skipped otherwise.
 """
+import hashlib
 import os
 import re
 import sys
@@ -27,6 +28,9 @@ def _stub_archive(monkeypatch, tmp_path, rows, member="SLOVARI/READ/VAR-01"):
     body = "".join(f" {w} [{t}]      1\r\n" for w, t in rows) + " 1/0\r\n"
     dest = tmp_path / "coruss_slovari.rar"
     dest.write_bytes(body.encode("cp1251"))
+    monkeypatch.setitem(
+        benchmark.GOLD_PINS["upstream"]["coruss_ru"], "revision",
+        "sha256:" + hashlib.sha256(dest.read_bytes()).hexdigest())
     fetched = []
 
     class _FakeRarFile:
@@ -63,6 +67,14 @@ def test_palatalization_and_after_soft_e(monkeypatch, tmp_path):
     _stub_archive(monkeypatch, tmp_path, [("де+нь", "d'e:n'")])
 
     assert benchmark.load_coruss_ru("ru", 100) == [("день", "dʲˈenʲ")]
+
+
+def test_an_archive_that_is_not_the_pinned_one_is_refused(monkeypatch, tmp_path):
+    _stub_archive(monkeypatch, tmp_path, [("э+то", "et@")])
+    (tmp_path / "coruss_slovari.rar").write_bytes(b"changed upstream")
+
+    with pytest.raises(ValueError, match="gold_pins.json"):
+        benchmark.load_coruss_ru("ru", 100)
 
 
 def test_hard_e_stays_open_mid(monkeypatch, tmp_path):

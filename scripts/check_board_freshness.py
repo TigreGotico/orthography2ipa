@@ -19,7 +19,9 @@ tags to the spec they are scored against (inheritance included, so an edit to
 ``pt-PT.json`` also implicates ``pt-PT-x-lisbon``), and re-runs each such
 row's own gold loader against the current checkout. A row whose freshly
 measured PER or stress columns — rounded to the same four decimals the board
-stores — no longer match the committed values is stale, and the message names
+stores — no longer match the committed values is stale. So is a full-gold row
+whose engine outputs no longer give the ``hyp_sha256`` of its
+``benchmarks/rows`` file. A stale row fails the check, and the message names
 the row, the field, both numbers, and the exact command to refresh it.
 
 There are TWO committed board files and both are checked, independently,
@@ -117,8 +119,10 @@ from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+import board_rows  # noqa: E402
 from benchmark import (  # noqa: E402
-    CI_SAMPLE_JSON, DATASETS, evaluate_words, SCOREBOARD_JSON, StressTally,
+    CI_SAMPLE_JSON, DATASETS, evaluate_words, gold_ids, SCOREBOARD_JSON,
+    StressTally,
 )
 from check_board_not_reverting import (  # noqa: E402
     PackageUnavailable, SPEC_DIR, spec_ancestors,
@@ -128,19 +132,17 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 #: The board files this check verifies, keyed by their path in the repo,
 #: each paired with the command that refreshes a stale row in it and the
-#: files to commit afterwards. The full board is refreshed row-by-row
-#: (``build_scoreboard`` merges a subset run into the committed set); the CI
-#: sample has no such subsetting (``--ci-sample`` always rewrites the whole
-#: file from a uniform-limit run), so its fix command is file-wide.
+#: files to commit afterwards. A scoped run merges its row into the
+#: committed file and keeps every other row.
 BOARD_FIXES: Dict[str, Tuple[str, str]] = {
     "benchmarks/results.json": (
         "python scripts/benchmark.py --scoreboard --lang {lang} "
         "--dataset {dataset}",
-        "the regenerated benchmarks/results.json and "
+        "the regenerated benchmarks/results.json, benchmarks/rows/ and "
         "docs/evaluation/generated/scoreboard.md."),
     "benchmarks/results_ci_sample.json": (
-        "python scripts/benchmark.py --ci-sample  # rewrites the WHOLE "
-        "sample file, no per-row subsetting",
+        "python scripts/benchmark.py --ci-sample --lang {lang} "
+        "--dataset {dataset}",
         "the regenerated benchmarks/results_ci_sample.json."),
 }
 
@@ -230,7 +232,7 @@ def owned_rows(rows: List[dict], specs: set, repo=REPO_ROOT
 
 #: The measured row fields this check compares. A committed row that predates
 #: a field does not carry it, and that field is not compared for it.
-CHECKED_FIELDS = ("per", "stress_acc", "n_stress")
+CHECKED_FIELDS = ("per", "stress_acc", "n_stress", "hyp_sha256")
 
 
 def rescore(row: dict) -> Tuple[Optional[dict], Optional[str]]:
@@ -242,7 +244,7 @@ def rescore(row: dict) -> Tuple[Optional[dict], Optional[str]]:
     on rather than a differently-sized rescoring of it.
 
     Returns ``({field: value}, None)`` for every :data:`CHECKED_FIELDS`
-    entry on a real measurement, or ``(None, reason)`` when the gold could
+    entry on a real measurement (``hyp_sha256`` only when *row* carries it), or ``(None, reason)`` when the gold could
     not be fetched in this environment. Raises on a
     zero-coverage result — that is a real failure, not an environment
     limit, and callers must not swallow it the way a fetch failure is.
@@ -258,20 +260,25 @@ def rescore(row: dict) -> Tuple[Optional[dict], Optional[str]]:
     except Exception as exc:  # noqa: BLE001 - environment-dependent fetch
         return None, f"gold unavailable ({exc!r})"
     stress = StressTally()
+    scored: List[board_rows.ScoredWord] = []
     n, covered, _pers, per, _wer = evaluate_words(
         pairs, lang, strip_stress=True, broad=True, stress=stress,
-        dataset=dataset)
+        dataset=dataset, scored=scored)
     if covered == 0:
         raise RuntimeError(
             f"{dataset} lang={lang}: loader returned {n} pairs but scored "
             f"0 of them — a broken loader or a spec that dropped this "
             f"language, not an environment limit")
-    return {
+    measured = {
         "per": round(per, 4),
         "stress_acc": (None if stress.accuracy is None
                        else round(stress.accuracy, 4)),
         "n_stress": stress.eligible,
-    }, None
+    }
+    if "hyp_sha256" in row:
+        measured["hyp_sha256"] = board_rows.hyp_sha256(
+            board_rows.word_rows(scored, gold_ids(dataset, lang)))
+    return measured, None
 
 
 def assign_shards(weights: List[int], shard_words: int = SHARD_WORDS,
@@ -296,6 +303,12 @@ def assign_shards(weights: List[int], shard_words: int = SHARD_WORDS,
     return count, shards
 
 
+def _with_row_file_hash(row: dict) -> dict:
+    """The full-gold *row* with the ``hyp_sha256`` of its row file, if it has one."""
+    doc = board_rows.read(row["lang"], row["dataset"])
+    return {**row, "hyp_sha256": doc["hyp_sha256"]} if doc else row
+
+
 def plan(base: str, head: str = "HEAD", repo=REPO_ROOT,
          shard_words: int = SHARD_WORDS,
          max_shards: int = MAX_SHARDS) -> dict:
@@ -316,6 +329,8 @@ def plan(base: str, head: str = "HEAD", repo=REPO_ROOT,
         with open(path, encoding="utf-8") as fh:
             committed = json.load(fh)
         rows = owned_rows(committed, specs, repo=repo) if specs else []
+        if path == SCOREBOARD_JSON:
+            rows = [_with_row_file_hash(row) for row in rows]
         boards[rel_path] = [{"shard": 0, "row": row} for row in rows]
     entries = [e for rows in boards.values() for e in rows or ()]
     count, shards = assign_shards(

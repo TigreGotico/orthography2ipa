@@ -1,0 +1,37 @@
+{
+ "lang": "ar",
+ "dataset": "ipadict",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:365da36e822b17485ffad5c10cd2512bd4c52406cbada1a35cbd5f78fe339bff",
+ "provenance": "machine-generated",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "1c1918dc03d9208ca118b8aea7e7701450f869f0f21fa2504960c6b77ca00c1b",
+ "full": {
+  "n": 857160,
+  "per": 0.3779,
+  "per_ci_low": 0.3777,
+  "per_ci_high": 0.3781,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.003,
+  "oracle_per_top3": 0.3388,
+  "oracle_exact_top3": 0.0052,
+  "oracle_per_top5": 0.3343,
+  "oracle_exact_top5": 0.0057,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 857160
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.3771,
+  "per_ci_low": 0.3707,
+  "per_ci_high": 0.3829,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.005
+ }
+}

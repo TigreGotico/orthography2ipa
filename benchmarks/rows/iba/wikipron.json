@@ -1,0 +1,37 @@
+{
+ "lang": "iba",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:4891b7c4dfbd10b41c2664db1db3275afde4d05fcb7eaff0d84e37779a30d10d",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "4351d6485e4852f5acb959c845cb2f92542758691cf402f74e6b62fb804e011f",
+ "full": {
+  "n": 571,
+  "per": 0.1655,
+  "per_ci_low": 0.1534,
+  "per_ci_high": 0.178,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.3538,
+  "oracle_per_top3": 0.1151,
+  "oracle_exact_top3": 0.5184,
+  "oracle_per_top5": 0.1096,
+  "oracle_exact_top5": 0.5394,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 571
+ },
+ "ci_sample": {
+  "n": 571,
+  "per": 0.1655,
+  "per_ci_low": 0.1534,
+  "per_ci_high": 0.178,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.3538
+ }
+}
