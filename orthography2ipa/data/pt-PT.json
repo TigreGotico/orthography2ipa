@@ -616,6 +616,463 @@
       "citation_status": "inferred"
     },
     {
+      "id": "PT_FINAL_I_GLIDE",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. família [fɐˈmiljɐ], sério [ˈsɛɾju], história [iʃˈtɔɾjɐ]. WikiPron pt-PT has the glide in 2,838 of 2,891 (⟨-ia -io⟩) of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_PLURAL",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_I_GLIDE in the plural."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_LIQUID",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_I_GLIDE after ⟨r l⟩ that follow a vowel."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_LIQUID_PLURAL",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_I_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "partial",
+      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. WikiPron pt-PT has the glide in 316 of 320 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays. Infopédia writes the glide in área and vídeo as well."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_PLURAL",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "partial",
+      "notes": "PT_FINAL_E_GLIDE in the plural."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_LIQUID",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "partial",
+      "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_LIQUID_PLURAL",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "partial",
+      "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "u",
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. mágoa [ˈmaɡwɐ], assíduo [ɐˈsidwu], ténue [ˈtɛnwɨ]. WikiPron pt-PT has the glide in 58 of 62 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_PLURAL",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "u",
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_U_GLIDE in the plural."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_LIQUID",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "u",
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_U_GLIDE after ⟨r l⟩ that follow a vowel."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_LIQUID_PLURAL",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "u",
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "PT_FINAL_U_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
+    },
+    {
+      "id": "PT_FINAL_IE_VOWEL",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "preceded_by_2": "consonant",
+      "word_final": true,
+      "source_id": "infopedia_dlp",
+      "locator": "entry série",
+      "citation_status": "partial",
+      "notes": "The final ⟨e⟩ of the unstressed ending ⟨-ie⟩ is [i] after the glide: série [ˈsɛɾji], superfície [supɨɾˈfisji]. Infopédia writes ˈsɛrji (série). The glide is PT_FINAL_I_GLIDE."
+    },
+    {
+      "id": "PT_FINAL_IE_VOWEL_PLURAL",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "infopedia_dlp",
+      "locator": "entry série",
+      "citation_status": "partial",
+      "notes": "PT_FINAL_IE_VOWEL in the plural."
+    },
+    {
       "id": "PT_INITIAL_ES_RAISE",
       "phonemes": [
         "e"
