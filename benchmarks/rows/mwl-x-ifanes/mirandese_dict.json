@@ -1,0 +1,41 @@
+{
+ "lang": "mwl-x-ifanes",
+ "dataset": "mirandese_dict",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:342b98713104b7d7873cad72de56a88859f28fb160ef35c3d4bf8c067fb1d796",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "5f0226ca218fc25b5eed44bb6dc90e5633524b9a09b53edddb5d46c0339c95a5",
+ "full": {
+  "n": 4,
+  "per": 0.25,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.75,
+  "oracle_per_top3": 0.25,
+  "oracle_exact_top3": 0.75,
+  "oracle_per_top5": 0.25,
+  "oracle_exact_top5": 0.75,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 4,
+  "oracle_injected_alternatives": [
+   "mwl-x-ifanes ies",
+   "mwl-x-ifanes on"
+  ]
+ },
+ "ci_sample": {
+  "n": 4,
+  "per": 0.25,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.75
+ }
+}

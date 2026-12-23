@@ -1,0 +1,37 @@
+{
+ "lang": "pt-MZ",
+ "dataset": "portal_lupo",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:ae02d8969a6d01f1fd7f8be87584c13fdcacdc7e51b3f74ccff7a037fd57a847",
+ "provenance": "lupo-derived",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "68d0d96ba1f9a0474831c994496a08eff31c9ae5a379e7e06a860f06d2755b64",
+ "full": {
+  "n": 53143,
+  "per": 0.165,
+  "per_ci_low": 0.1637,
+  "per_ci_high": 0.1663,
+  "stress_acc": 0.9981,
+  "n_stress": 52833,
+  "exact_match": 0.2641,
+  "oracle_per_top3": 0.142,
+  "oracle_exact_top3": 0.3311,
+  "oracle_per_top5": 0.1267,
+  "oracle_exact_top5": 0.3853,
+  "oracle_fallback_words": 75,
+  "oracle_scored_words": 53068
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.1701,
+  "per_ci_low": 0.1612,
+  "per_ci_high": 0.1799,
+  "stress_acc": 0.999,
+  "n_stress": 995,
+  "exact_match": 0.249
+ }
+}

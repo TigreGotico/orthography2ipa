@@ -35,6 +35,7 @@ jobs:
       # here. A push to dev and a manual run keep all three.
       python_versions: ${{ github.event_name == 'pull_request' && '["3.12", "3.13"]' || '["3.11", "3.12", "3.13"]' }}
       install_extras: 'test'
+      test_timeout_minutes: 60
       system_deps: 'luajit'
       test_path: 'tests'
       # The language-atlas workflow checks that the committed atlas is current.

@@ -22,8 +22,9 @@ def _stub_hf_hub_download(monkeypatch, tmp_path, text):
     dest = tmp_path / "metadata-phones-ids.csv.dev"
     dest.write_text(text, encoding="utf-8")
 
-    def _fake(*, repo_id, filename, repo_type):
-        assert repo_id == "alphacep/biggest-ru-book-cleanup"
+    def _fake(*, repo_id, revision, filename, repo_type):
+        assert {"repo": repo_id, "revision": revision} == \
+            benchmark.GOLD_PINS["upstream"]["alphacep_ru_book"]
         assert filename == "metadata-phones-ids.csv.dev"
         assert repo_type == "dataset"
         return str(dest)
