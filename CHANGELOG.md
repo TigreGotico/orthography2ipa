@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.3.7a3](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a3) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a2...10.3.7a3)
+
+**Merged pull requests:**
+
+- ci: compare the benchmark with the base commit that the merge contains [\#3375](https://github.com/TigreGotico/orthography2ipa/pull/3375) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.7a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a1...10.3.7a2)
