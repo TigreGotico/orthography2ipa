@@ -1437,7 +1437,7 @@ class LanguageSpec:
     ``l'homme`` is [lɔm], one phonological word, and the clitic's consonant is
     not word-final. Off by default: in an orthography where the mark is a
     boundary that the spec does not model as part of one word (German
-    ``geht's``, Dutch ``zo'n``) it separates two words. An apostrophe at
+    ``geht's``) it separates two words. An apostrophe at
     the end of a token is unaffected. An apostrophe at the start of a token
     stays on the word only when ``word_exceptions`` or the lexicon lists the
     word with it (the detached English clitics ``'re`` and ``'ve``), so a
