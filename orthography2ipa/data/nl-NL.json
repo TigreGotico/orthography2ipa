@@ -1351,7 +1351,6 @@
       "urgie",
       "lerie",
       "rkent",
-      "rveer",
       "obeer",
       "teer",
       "seer",
@@ -1396,7 +1395,8 @@
       "sier",
       "arch",
       "onet",
-      "orheen"
+      "orheen",
+      "serveer"
     ],
     "penult_stress_endings": [
       "ie",
@@ -1548,35 +1548,15 @@
       "vember",
       "cember",
       "ulteren",
-      "raderen",
-      "resteren",
-      "studenten",
-      "ieve",
-      "menten",
-      "nele",
-      "ieke",
-      "iele",
-      "teiten",
-      "tale",
-      "ages",
       "erijen",
-      "nale",
-      "listen",
-      "iste",
       "uchtig",
       "ieme",
-      "erale",
-      "rering",
-      "rvering",
-      "vestering",
       "akels",
-      "tanten",
       "rkenbaar",
       "winbaar",
       "dienbaar",
       "eenbaar",
       "staanbaar",
-      "ades",
       "tieken",
       "tieven",
       "nces",
@@ -1584,36 +1564,21 @@
       "ires",
       "tente",
       "ators",
-      "ranten",
       "ologen",
       "ioenen",
       "keurig",
       "ture",
-      "rele",
-      "dies",
       "cale",
       "akel",
       "ressen",
       "nisten",
-      "ures",
       "ance",
-      "rveren",
-      "anteren",
-      "kanen",
-      "undig",
-      "rice",
-      "ante",
       "ieuze",
       "dente",
       "ntele",
-      "zijnen",
-      "ete",
-      "sale",
       "cure",
-      "cturen",
       "nente",
       "imale",
-      "tijnen",
       "theken",
       "nieken",
       "eralen",
@@ -1627,16 +1592,10 @@
       "tisten",
       "santen",
       "lieken",
-      "rmijnen",
-      "gale",
-      "eure",
       "ueuze",
       "tuten",
-      "rmele",
       "uleuze",
       "tielen",
-      "teuren",
-      "tenten",
       "teinen",
       "sieten",
       "rmonen",
@@ -1649,12 +1608,225 @@
       "dieten",
       "cisten",
       "orieten",
-      "ikanten",
-      "centen",
       "oire",
-      "airen",
-      "ervaren",
-      "joenen"
+      "joenen",
+      "presteren",
+      "rresteren",
+      "hanteren",
+      "planteren",
+      "nervaren",
+      "zikanten",
+      "paraderen",
+      "egraderen",
+      "ndermijnen",
+      "scenten",
+      "facturen",
+      "alisten",
+      "elisten",
+      "llisten",
+      "olisten",
+      "ulisten",
+      "amenten",
+      "rdementen",
+      "igementen",
+      "zelementen",
+      "plementen",
+      "enementen",
+      "rementen",
+      "issementen",
+      "rtementen",
+      "limenten",
+      "rtimenten",
+      "sumenten",
+      "aranten",
+      "eranten",
+      "granten",
+      "iranten",
+      "iltranten",
+      "onstranten",
+      "guranten",
+      "trering",
+      "serveren",
+      "itanten",
+      "ontanten",
+      "ptanten",
+      "estanten",
+      "utanten",
+      "iciteiten",
+      "diteiten",
+      "liteiten",
+      "miteiten",
+      "niteiten",
+      "riteiten",
+      "ositeiten",
+      "rsiteiten",
+      "titeiten",
+      "uiteiten",
+      "siviteiten",
+      "atenten",
+      "ittenten",
+      "ateuren",
+      "iteuren",
+      "oteuren",
+      "satijnen",
+      "ntijnen",
+      "rtijnen",
+      "stijnen",
+      "dozijnen",
+      "rozijnen",
+      "onairen",
+      "tairen",
+      "berale",
+      "ederale",
+      "nerale",
+      "terale",
+      "likanen",
+      "rikanen",
+      "lkanen",
+      "rkanen",
+      "ormele",
+      "bundig",
+      "dkundig",
+      "kkundig",
+      "lkundig",
+      "rkundig",
+      "skundig",
+      "tkundig",
+      "cades",
+      "iades",
+      "kkades",
+      "apades",
+      "sades",
+      "eages",
+      "kages",
+      "alages",
+      "sonages",
+      "arages",
+      "etages",
+      "otages",
+      "ficante",
+      "dante",
+      "fante",
+      "gante",
+      "iante",
+      "jante",
+      "kante",
+      "lante",
+      "mante",
+      "nante",
+      "rante",
+      "sante",
+      "itante",
+      "ntante",
+      "estante",
+      "utante",
+      "vante",
+      "edies",
+      "rieure",
+      "lleure",
+      "neure",
+      "ateure",
+      "iteure",
+      "oteure",
+      "ueure",
+      "legale",
+      "ubieke",
+      "iodieke",
+      "ifieke",
+      "rgieke",
+      "athieke",
+      "holieke",
+      "plieke",
+      "anieke",
+      "unieke",
+      "erieke",
+      "ntrieke",
+      "sieke",
+      "atieke",
+      "ntieke",
+      "ptieke",
+      "istieke",
+      "ystieke",
+      "biele",
+      "ciele",
+      "mofiele",
+      "giele",
+      "eniele",
+      "riele",
+      "ssiele",
+      "tiele",
+      "viele",
+      "sieve",
+      "atieve",
+      "ctieve",
+      "itieve",
+      "ntieve",
+      "ptieve",
+      "rtieve",
+      "stieve",
+      "utieve",
+      "ciste",
+      "diste",
+      "heiste",
+      "histe",
+      "ealiste",
+      "maliste",
+      "onaliste",
+      "raliste",
+      "taliste",
+      "ualiste",
+      "eliste",
+      "lliste",
+      "oliste",
+      "uliste",
+      "miste",
+      "niste",
+      "riste",
+      "siste",
+      "tiste",
+      "juiste",
+      "iviste",
+      "banale",
+      "enale",
+      "inale",
+      "nnale",
+      "onale",
+      "inele",
+      "ionele",
+      "morele",
+      "urele",
+      "price",
+      "atrice",
+      "lectrice",
+      "rectrice",
+      "basale",
+      "rsale",
+      "ssale",
+      "fatale",
+      "enatale",
+      "oetale",
+      "gitale",
+      "nitale",
+      "vitale",
+      "mentale",
+      "inentale",
+      "rontale",
+      "zontale",
+      "otale",
+      "utale",
+      "hures",
+      "pures",
+      "sures",
+      "tures",
+      "hete",
+      "iete",
+      "plete",
+      "rete",
+      "lerering",
+      "grering",
+      "orering",
+      "xiste",
+      "grafiste"
     ],
     "marked_vowels": [
       "á",
@@ -1693,7 +1865,6 @@
       "begel",
       "hervo",
       "overee",
-      "onaf",
       "onget",
       "overhee",
       "onderha",
@@ -1714,7 +1885,13 @@
       "daarb",
       "onderdr",
       "onderste",
-      "onderges"
+      "onderges",
+      "ona",
+      "onafha",
+      "onafs",
+      "onafz",
+      "onafw",
+      "oneven"
     ],
     "schwa_rimes": [
       "en",
@@ -1859,10 +2036,7 @@
       "wezigen",
       "ische",
       "ïsche",
-      "dige",
       "arium",
-      "nige",
-      "llige",
       "uchtige",
       "nium",
       "tbare",
@@ -1881,16 +2055,63 @@
       "eenbare",
       "staanbare",
       "oonbare",
-      "kkende",
       "elaars",
       "urlijke",
-      "alige",
-      "kige",
-      "ldigen",
-      "urige",
-      "vige",
-      "ierige",
-      "ingende"
+      "dringende",
+      "mringende",
+      "gierige",
+      "zierige",
+      "wekkende",
+      "eldigen",
+      "chuldigen",
+      "vuldigen",
+      "dalige",
+      "halige",
+      "malige",
+      "zalige",
+      "eftallige",
+      "rstallige",
+      "vallige",
+      "illige",
+      "ollige",
+      "burige",
+      "durige",
+      "keurige",
+      "meurige",
+      "lturige",
+      "dadige",
+      "olledige",
+      "oedige",
+      "rijdige",
+      "gtijdige",
+      "ktijdige",
+      "lzijdige",
+      "nzijdige",
+      "ldige",
+      "bandige",
+      "handige",
+      "jandige",
+      "lendige",
+      "wendige",
+      "ondige",
+      "bundige",
+      "dkundige",
+      "ikundige",
+      "lkundige",
+      "rkundige",
+      "tkundige",
+      "wkundige",
+      "bodige",
+      "nnodige",
+      "rdige",
+      "evoudige",
+      "thoekige",
+      "nekkige",
+      "rdanige",
+      "rijnige",
+      "zinnige",
+      "evige",
+      "ovige"
     ],
     "syllable_tables": {
       "prefix_boundaries": {
@@ -2190,11 +2411,6 @@
       "generaals": 1,
       "reserve": 2,
       "reserves": 2,
-      "onafgebroken": 4,
-      "onafgemaakt": 3,
-      "onafgemaakte": 4,
-      "onafgewerkt": 3,
-      "onafgewerkte": 4,
       "raket": 1,
       "pakket": 1,
       "banket": 1,
@@ -2217,7 +2433,110 @@
       "tourniquet": 1,
       "raketten": 2,
       "blanketten": 2,
-      "piketten": 2
+      "piketten": 2,
+      "onenig": 2,
+      "onenige": 3,
+      "onenigheden": 4,
+      "onevenwicht": 4,
+      "onbegrip": 3,
+      "onbehagen": 4,
+      "onverstand": 3,
+      "onverlaat": 3,
+      "onderdruk": 3,
+      "kwartfinale": 4,
+      "cupfinale": 4,
+      "tussenschakel": 4,
+      "uitschakel": 3,
+      "oudtante": 3,
+      "oudtantes": 3,
+      "onderhaar": 3,
+      "ondervrucht": 3,
+      "ondersteek": 3,
+      "erkerraam": 3,
+      "ondergeschoven": 5,
+      "oneer": 2,
+      "waardoorheen": 3,
+      "benige": 3,
+      "studenten": 2,
+      "politieke": 2,
+      "momenten": 2,
+      "documenten": 2,
+      "actrice": 2,
+      "activiteiten": 2,
+      "publieke": 2,
+      "experimenten": 2,
+      "elementen": 2,
+      "instrumenten": 2,
+      "constante": 2,
+      "procedures": 2,
+      "argumenten": 2,
+      "assistenten": 2,
+      "kritieke": 2,
+      "journaliste": 2,
+      "capaciteiten": 2,
+      "fragmenten": 2,
+      "docenten": 2,
+      "producenten": 2,
+      "anale": 2,
+      "structuren": 2,
+      "massages": 2,
+      "monumenten": 2,
+      "magazijnen": 2,
+      "directeuren": 2,
+      "termijnen": 2,
+      "salades": 2,
+      "festiviteiten": 2,
+      "accenten": 2,
+      "passages": 2,
+      "fabrikanten": 2,
+      "brigades": 2,
+      "reglementen": 2,
+      "fracturen": 2,
+      "regimenten": 2,
+      "percentages": 2,
+      "plantages": 2,
+      "karbonades": 2,
+      "parades": 2,
+      "tonele": 2,
+      "typiste": 2,
+      "redacteuren": 2,
+      "reportages": 2,
+      "redactrice": 2,
+      "subsidies": 2,
+      "investering": 2,
+      "eenvoudige": 3,
+      "ongelukkige": 3,
+      "deskundige": 3,
+      "verpleegkundige": 3,
+      "wiskundige": 3,
+      "oppervlakkige": 3,
+      "meervoudige": 3,
+      "verloskundige": 3,
+      "zelfstandige": 3,
+      "opstandige": 3,
+      "onpartijdige": 3,
+      "geneeskundige": 3,
+      "inspectrice": 2,
+      "instructrice": 2,
+      "resteren": 2,
+      "analiste": 2,
+      "parlementen": 2,
+      "atlete": 2,
+      "onkundig": 2,
+      "scheikundig": 2,
+      "bouwkundig": 2,
+      "werktuigkundig": 2,
+      "rekenkundig": 2,
+      "graderen": 2,
+      "collectante": 2,
+      "ambassadrice": 2,
+      "karmijnen": 2,
+      "harpiste": 2,
+      "jurering": 2,
+      "structurering": 2,
+      "reservering": 2,
+      "evenredig": 2,
+      "evenredige": 3
     }
   },
   "allophone_rules": [
@@ -2418,6 +2737,36 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable keeps a full lax vowel in the stem geweld: gewelddadig xə.ʋɛl.ˈdaː.dəx."
     },
     {
+      "id": "NL_MEDIAL_E_IN_ONEVEN",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "oneven"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in the stem even after on-: onevenredig ɔn.eː.vən.ˈreː.dəx."
+    },
+    {
       "id": "NL_MEDIAL_E_IN_GEDENK",
       "phonemes": [
         "eː"
@@ -2439,7 +2788,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable keeps a full lax vowel in the stem gedenk: gedenkwaardig xə.dɛŋ.ˈkʋaːr.dəx. After another consonant the ⟨n⟩ often ends a first part in -en: slavenkolonie."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable keeps a full lax vowel in the stem gedenk: gedenkwaardig xə.dɛŋk.ˈʋaːr.dəx. After another consonant the ⟨n⟩ often ends a first part in -en: slavenkolonie."
     },
     {
       "id": "NL_MEDIAL_E_SCHWA_MEDE",
@@ -2652,6 +3001,7 @@
         "uu"
       ],
       "word_contains_grapheme_not": [
+        "raref",
         "present"
       ],
       "source_id": "int2023",
@@ -2734,6 +3084,10 @@
       ],
       "followed_by_phoneme_3": [
         "r"
+      ],
+      "word_contains_grapheme_not": [
+        "generf",
+        "ogeneren"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -3593,7 +3947,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: terugkomen tə.ˈrʏx.koː.mə, terechtkomen tə.ˈrɛxt.koː.mə. The first syllable of terug and terecht is a schwa in their compounds too (ANS §1.2.5.1: te- tə)."
+      "notes": "INT pronunciation data: terugkomen tə.ˈrʉx.koː.mə, terechtkomen tə.ˈrɛxt.koː.mə. The first syllable of terug and terecht is a schwa in their compounds too (ANS §1.2.5.1: te- tə)."
     },
     {
       "id": "NL_PREFIX_E_SCHWA",
@@ -3749,7 +4103,9 @@
       ],
       "followed_by_3": "vowel",
       "word_contains_grapheme_not": [
-        "weg"
+        "weg",
+        "vetw",
+        "eclect"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -3812,6 +4168,44 @@
       "locator": "§1.2.1.3",
       "citation_status": "partial",
       "notes": "ANS §1.2.1.3: the velar nasal always follows a lax vowel. The words and the contexts that the page does not name are inferences of this spec."
+    },
+    {
+      "id": "NL_FULL_E_EN_GELD_SCHWA",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "engeld"
+      ],
+      "word_contains_grapheme_not": [
+        "ingeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
+        "strengeld",
+        "hengeld",
+        "zwengeld",
+        "jengeld",
+        "bengeld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem geld. Before that stem the linking -en- has a schwa: prijzengeld ˈprɛi.zə.ɣɛlt."
     },
     {
       "id": "NL_FULL_E_BEFORE_CH_X",
@@ -4382,6 +4776,30 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨ng nk⟩ + ⟨s t⟩: opbrengst ˈɔ.brɛŋst, golflengte."
     },
     {
+      "id": "NL_FULL_E_BEFORE_NKING",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "nk"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨nk⟩ and -ing: overdenking oː.vər.ˈdɛŋ.kɪŋ."
+    },
+    {
       "id": "NL_FULL_E_BEFORE_NGING",
       "phonemes": [
         "ə"
@@ -4631,6 +5049,7 @@
       ],
       "followed_by_2": "word_boundary",
       "word_contains_grapheme_not": [
+        "basket",
         "cket",
         "merket"
       ],
@@ -4683,10 +5102,15 @@
         "t"
       ],
       "followed_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "lemmet",
+        "target",
+        "starlet"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨t⟩, which no unstressed ending has after ⟨e⟩: omzet ˈɔm.zɛt."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨t⟩, because most such words are compounds or loans: omzet ˈɔm.zɛt. A few nouns have a schwa and are left out: lemmet ˈlɛ.mət, target ˈtɑr.ɣət, starlet ˈstɑr.lət."
     },
     {
       "id": "NL_FULL_E_BEFORE_FINAL_NT",
@@ -4762,6 +5186,9 @@
         "s",
         "d"
       ],
+      "word_contains_grapheme_not": [
+        "hennep"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -4785,6 +5212,7 @@
         "s"
       ],
       "word_contains_grapheme_not": [
+        "pellets",
         "ckets",
         "skets"
       ],
@@ -4845,6 +5273,9 @@
         "t",
         "b"
       ],
+      "word_contains_grapheme_not": [
+        "timmerk"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -4880,10 +5311,25 @@
         "eː",
         "ɪ"
       ],
+      "word_contains_grapheme": [
+        "sterven",
+        "stervend",
+        "sterving",
+        "stervel",
+        "zwerven",
+        "zwervend",
+        "zwerver",
+        "zwerving",
+        "swervel"
+      ],
+      "word_contains_grapheme_not": [
+        "stervenn",
+        "stervenst"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stems sterv- and zwerv-: uitsterven ˈœyt.stɛr.və."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stems sterv- and zwerv-: uitsterven ˈœyt.stɛr.və. In luistervink ˈlœys.tər.vɪŋk the ⟨v⟩ starts the second part."
     },
     {
       "id": "NL_FULL_E_BEFORE_FINAL_CES",
@@ -4967,6 +5413,17 @@
       "followed_by_2": "word_boundary",
       "preceded_by_2": "consonant",
       "word_contains_grapheme_not": [
+        "kermes",
+        "krommes",
+        "gasmes",
+        "iasmes",
+        "ritmes",
+        "nismes",
+        "lismes",
+        "tismes",
+        "rismes",
+        "cismes",
+        "dismes",
         "armes",
         "hermes",
         "olmes",
@@ -4976,7 +5433,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem mes after a consonant: zakmes ˈsɑk.mɛs. After a vowel ⟨-mes⟩ is the plural of a word in ⟨-me⟩ (dames, games) with a schwa."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem mes after a consonant: zakmes ˈzɑk.mɛs. After a vowel ⟨-mes⟩ is the plural of a word in ⟨-me⟩ (dames, games) with a schwa."
     },
     {
       "id": "NL_FULL_E_IN_MES_LONG",
@@ -5049,10 +5506,32 @@
         "l"
       ],
       "followed_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "wawel",
+        "wauwel"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before a final ⟨l⟩ after ⟨c w⟩: zowel zoː.ˈʋɛl, vrijwel ˈvrɛi.ʋɛl."
+    },
+    {
+      "id": "NL_FULL_E_GOSPEL_SCHWA",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "word": [
+        "gospel"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem spel. The loan gospel ˈɡɔs.pəl does not have that stem, so its ⟨e⟩ is a schwa."
     },
     {
       "id": "NL_FULL_E_IN_SPEL",
@@ -5077,12 +5556,15 @@
       "word_contains_grapheme_not": [
         "haspel",
         "wispel",
-        "mispel"
+        "mispel",
+        "lispel",
+        "nispel",
+        "smiespel"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem spel: voorspel ˈvoːr.spɛl. The nouns haspel and mispel have a schwa."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem spel: voorspel ˈvoːr.spɛl. The simple words haspel, mispel, kwispel, lispel and gospel have a schwa."
     },
     {
       "id": "NL_FULL_E_IN_SPELBAAR",
@@ -5105,6 +5587,14 @@
       ],
       "followed_by_grapheme_2": [
         "b"
+      ],
+      "word_contains_grapheme_not": [
+        "haspel",
+        "wispel",
+        "mispel",
+        "lispel",
+        "nispel",
+        "smiespel"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -5132,6 +5622,9 @@
       ],
       "followed_by_2": "word_boundary",
       "word_contains_grapheme_not": [
+        "nestel",
+        "pustel",
+        "bostel",
         "borstel",
         "worstel",
         "postel",
@@ -5168,10 +5661,13 @@
         "d"
       ],
       "preceded_by_3": "vowel",
+      "word_contains_grapheme_not": [
+        "nestel"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem stel before a final ⟨d⟩: ingesteld ˈɪŋ.xə.stɛlt."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem stel before a final ⟨d⟩: ingesteld ˈɪŋ.ɣə.stɛlt."
     },
     {
       "id": "NL_FULL_E_IN_GELD",
@@ -5194,6 +5690,11 @@
       ],
       "preceded_by_2": "consonant",
       "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "gorgeld",
+        "georgeld",
+        "murgeld"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -5221,16 +5722,19 @@
       "followed_by_3": "word_boundary",
       "word_contains_grapheme_not": [
         "ingeld",
-        "gemengeld",
-        "vermengeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
         "strengeld",
         "hengeld",
-        "bungeld"
+        "zwengeld",
+        "jengeld",
+        "bengeld"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem geld after ⟨n⟩: prijzengeld ˈprɛi.zə.ɣɛlt. The participles of verbs in -ngelen (omsingeld) have a schwa."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem geld after ⟨n⟩: prijzengeld ˈprɛi.zə.ɣɛlt. The participles of verbs in -ngelen (omsingeld, gemangeld, aangezwengeld) have a schwa."
     },
     {
       "id": "NL_FULL_E_IN_BEVEL",
@@ -5255,7 +5759,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the noun bevel: huiszoekingsbevel ˈhœy.su.kɪŋz.bə.vɛl."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the noun bevel: huiszoekingsbevel ˈhœy.suː.kɪŋz.bə.vɛl."
     },
     {
       "id": "NL_FULL_E_BEFORE_FINAL_RT",
@@ -5302,6 +5806,9 @@
       "followed_by_grapheme": [
         "l"
       ],
+      "word_contains_grapheme": [
+        "model"
+      ],
       "followed_by_2": "word_boundary",
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -5328,6 +5835,10 @@
       ],
       "followed_by_phoneme_3": [
         "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "levink",
+        "levinger"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -5363,6 +5874,10 @@
       "followed_by_phoneme_3": [
         "ŋ",
         "n"
+      ],
+      "word_contains_grapheme_not": [
+        "noordel",
+        "ordelint"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -5676,10 +6191,18 @@
       "followed_by_grapheme_2": [
         "e"
       ],
+      "word_contains_grapheme_not": [
+        "haspel",
+        "wispel",
+        "mispel",
+        "lispel",
+        "nispel",
+        "smiespel"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem speel: afspelen ˈɑf.speː.lə."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem speel: afspelen ˈɑf.speː.lə. The verbs in -spelen with a schwa (kwispelen ˈkʋɪs.pə.lə, haspelen, lispelen) are left out."
     },
     {
       "id": "NL_FULL_E_IN_LEREN",
@@ -6138,6 +6661,9 @@
         "eː",
         "ɪ"
       ],
+      "word_contains_grapheme_not": [
+        "schipperse"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -6161,6 +6687,9 @@
       ],
       "followed_by_phoneme_3": [
         "ʋ"
+      ],
+      "word_contains_grapheme": [
+        "entwintig"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -7265,6 +7794,46 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GELD_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋχ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "followed_by_phoneme_3": [
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "engeld"
+      ],
+      "word_contains_grapheme_not": [
+        "ingeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
+        "strengeld",
+        "hengeld",
+        "zwengeld",
+        "jengeld",
+        "bengeld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
     },
     {
       "id": "NL_NG_BEFORE_R_INITIAL",

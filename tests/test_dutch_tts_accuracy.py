@@ -637,10 +637,140 @@ def test_tolerering(nl):
     ("tourniquet", "niˈkɛt"),
     ("raketten", "raːˈkɛtən"),
     ("ticket", "ˈtɪkət"),  # guard
-    ("basket", "ˈbɑskɛt"),  # guard for the stress
+    ("basket", "ˈbɑskət"),
     ("activiteitenpakket", "ənpɑkɛt"),  # guard: the stress is not in pakket
     ("kerstpakket", "ˈkɛɹstpɑkɛt"),  # guard
 ])
 def test_stress_of_words_in_ket(nl, word, ending):
     """ipadict: raket /raː.ˈkɛt/, tourniquet /tuːr.niː.ˈkɛt/, raketten /raː.ˈkɛ.tə/, basket /ˈbɑs.kət/, kerstpakket /ˈkɛrst.pɑ.kɛt/."""
     assert nl.transcribe(word).endswith(ending)
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onafgedaan", "ɔˈnɑfχədaːn"),
+    ("onafgelost", "ɔˈnɑfχəlɔst"),
+    ("onafgerond", "ɔˈnɑfχərɔnt"),
+    ("onafgesloten", "ɔˈnɑfχəsloutən"),
+    ("onafgehandeld", "ɔˈnɑfχəɦɑndəlt"),
+    ("onafgebroken", "ɔˈnɑfχəbroukən"),  # guard
+    ("onafhankelijk", "ɔnɑfˈɦɑŋkələk"),  # guard
+])
+def test_stress_after_onaf(nl, word, ipa):
+    """ipadict: onafgedaan /ɔn.ˈɑf.xə.daːn/, onafgelost /ɔn.ˈɑf.xə.lɔst/, onafhankelijk /ɔn.ɑf.ˈhɑŋ.kə.lək/. onafgerond, onafgesloten and onafgehandeld are inferences from the same prefix."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onevenredig", "ɔneivənˈreidəχ"),
+    ("onevenredige", "ɔneivənˈreidəχə"),
+    ("onevenwicht", "ˈɔneivənʋɪχt"),
+    ("onenigheden", "ɔˈneinəχɦeidən"),
+    ("oneven", "ˈɔneivən"),  # guard
+    ("oneerlijk", "ɔˈneᵊɹlək"),  # guard
+])
+def test_on_before_even_and_enig(nl, word, ipa):
+    """ipadict: onevenredig /ɔn.eː.vən.ˈreː.dəx/, onenig /ɔn.ˈeː.nəx/, oneven /ˈɔn.eː.və/. onevenredige and onenigheden have the ending of the same words (ANS §1.6.4.2). The stress of onevenwicht is an inference from onbegrip /ˈɔm.bə.ɣrɪp/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("kwispelen", "ˈkʋɪspələn"),
+    ("haspelen", "ˈɦɑspələn"),
+    ("lispelen", "ˈlɪspələn"),
+    ("smiespelen", "ˈsmispələn"),
+    ("verhaspelen", "vəɹˈɦɑspələn"),
+    ("gelispel", "χəˈlɪspəl"),
+    ("gospel", "ˈχɔspəl"),
+    ("mispelboom", "ˈmɪspəlboum"),
+    ("voorspel", "ˈvoᵊɹspɛl"),  # guard
+])
+def test_schwa_of_nouns_and_verbs_in_spel(nl, word, ipa):
+    """ipadict: kwispelen /ˈkʋɪs.pə.lə/, haspelen /ˈhɑs.pə.lə/, lispelen /ˈlɪs.pə.lə/, smiespelen /ˈsmiːs.pə.lə/, verhaspelen /vər.ˈhɑs.pə.lə/, gelispel /xə.ˈlɪs.pəl/, gospel /ˈɡɔs.pəl/, mispelboom /ˈmɪs.pəl.boːm/, voorspel /ˈvoːr.spɛl/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("nestel", "ˈnɛstəl"),
+    ("genesteld", "χəˈnɛstəlt"),
+    ("pustel", "ˈpʏstəl"),
+    ("bostel", "ˈbɔstəl"),
+    ("voorstel", "ˈvoᵊɹstɛl"),  # guard
+    ("ingesteld", "ˈɪŋχəstɛlt"),  # guard
+])
+def test_schwa_of_nouns_in_stel(nl, word, ipa):
+    """ipadict: nestel /ˈnɛs.təl/, pustel /ˈpʉs.təl/, bostel /ˈbɔs.təl/, voorstel /ˈvoːr.stɛl/, ingesteld /ˈɪŋ.ɣə.stɛlt/. genesteld has the schwa of nestelen /ˈnɛs.tə.lə/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("luistervink", "ˈlœystəɹvɪŋk"),
+    ("monsterverbond", "ˈmɔnstəɹvəɹbɔnt"),
+    ("luisterverhaal", "ˈlœystəɹvəɹɦaːl"),
+    ("schipperse", "ˈsχɪpəɹsə"),
+    ("uitsterven", "ˈœytstɛɹvən"),  # guard
+])
+def test_er_before_a_second_part(nl, word, ipa):
+    """ipadict: luistervink /ˈlœys.tər.vɪŋk/, monsterverbond /ˈmɔn.stər.vər.bɔnt/, schipperse /ˈsxɪ.pər.sə/, uitsterven /ˈœyt.stɛr.və/. luisterverhaal has the same first part."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("geldboete", "ˈχɛldbutə"),
+    ("halfzoete", "ˈɦɑlfsutə"),
+    ("oudtante", "ˈɑutɑntə"),
+    ("aanverwante", "ˈaːnvəɹʋɑntə"),
+    ("kwartfinale", "ˈkʋɑɹtfinaːlə"),
+    ("geesteszieke", "ˈχeistəsikə"),
+    ("schoolkranten", "ˈsχoulkrɑntən"),
+    ("tussenschakel", "ˈtʏsənsχaːkəl"),
+    ("opgeviste", "ˈɔpχəvɪstə"),
+    ("uitgewiste", "ˈœytχəʋɪstə"),
+    ("tandraderen", "ˈtɑndraːdərən"),
+    ("politieke", "pouliˈtikə"),  # guard
+    ("interessante", "ɪntərɛˈsɑntə"),  # guard
+])
+def test_stress_of_compounds(nl, word, ipa):
+    """ipadict: geldboete /ˈxɛld.buː.tə/, oudtante /ˈɑu.tɑn.tə/, aanverwante /ˈaːn.vər.ʋɑn.tə/, kwartfinale /ˈkʋɑrt.fiː.naː.lə/, geesteszieke /ˈxeːs.tə.siː.kə/, tussenschakel /ˈtʉ.sə.sxaː.kəl/, schoolkrant /ˈsxoːl.krɑnt/, tandrad /ˈtɑnd.rɑt/. The stress of the first part in the other compounds and participles is an inference from these words."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("aangezwengeld", "ˈaːŋχəzʋɛŋəlt"),
+    ("gemangeld", "χəˈmɑŋəlt"),
+    ("gerangeld", "χəˈrɑŋəlt"),
+    ("gejengeld", "χəˈjɛŋəlt"),
+    ("gebengeld", "χəˈbɛŋəlt"),
+    ("gegorgeld", "χəˈχɔɹχəlt"),
+    ("prijzengeld", "ˈprɛizəŋχɛlt"),
+])
+def test_geld_and_verbs_in_gelen(nl, word, ipa):
+    """ipadict: jengelen /ˈjɛ.ŋə.lə/, gorgelen /ˈxɔr.ɣə.lə/, prijzengeld /ˈprɛi.zə.ɣɛlt/. The participles have the schwa of the infinitive."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onbegrip", "ˈɔmbəχrɪp"),
+    ("onbehagen", "ˈɔmbəɦaːχən"),
+    ("onverstand", "ˈɔnvəɹstɑnt"),
+    ("onverlaat", "ˈɔnvəɹlaːt"),
+    ("onderdruk", "ˈɔndəɹdrʏk"),
+    ("mijnentwil", "ˈmɛinəntʋɪl"),
+    ("onzentwil", "ˈɔnzəntʋɪl"),
+    ("gejodel", "χəˈjoudəl"),
+    ("onbekend", "ɔmbəˈkɛnt"),  # guard
+    ("eenentwintig", "ˈeinɛntʋɪntəχ"),  # guard
+])
+def test_nouns_with_an_initial_stress(nl, word, ipa):
+    """ipadict: onbegrip /ˈɔm.bə.ɣrɪp/, onbehagen /ˈɔm.bə.haː.ɣə/, onverstand /ˈɔn.vər.stɑnt/, onverlaat /ˈɔn.vər.laːt/, onderdruk /ˈɔn.dər.drʉk/, mijnentwil /ˈmɛi.nənt.ʋɪl/, onzentwil /ˈɔn.zənt.ʋɪl/, gejodel /xə.ˈjoː.dəl/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("lemmet", "ˈlɛmət"),
+    ("target", "ˈtɑɹχət"),
+    ("starlet", "ˈstɑɹlət"),
+    ("omzet", "ˈɔmzɛt"),  # guard
+])
+def test_schwa_before_a_final_t(nl, word, ipa):
+    """ipadict: lemmet /ˈlɛ.mət/, target /ˈtɑr.ɣət/, starlet /ˈstɑr.lət/, omzet /ˈɔm.zɛt/."""
+    assert nl.transcribe(word) == ipa

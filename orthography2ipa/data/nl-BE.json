@@ -604,6 +604,46 @@
       "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
     },
     {
+      "id": "NL_EN_GELD_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "followed_by_phoneme_3": [
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "engeld"
+      ],
+      "word_contains_grapheme_not": [
+        "ingeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
+        "strengeld",
+        "hengeld",
+        "zwengeld",
+        "jengeld",
+        "bengeld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
       "id": "NL_NG_BEFORE_R_INITIAL",
       "phonemes": [
         "ŋ"
@@ -831,6 +871,10 @@
       "followed_by_phoneme_3": [
         "ŋ"
       ],
+      "word_contains_grapheme_not": [
+        "levink",
+        "levinger"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
@@ -865,6 +909,10 @@
       "followed_by_phoneme_3": [
         "ŋ",
         "n"
+      ],
+      "word_contains_grapheme_not": [
+        "noordel",
+        "ordelint"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -1070,10 +1118,18 @@
       "followed_by_grapheme_2": [
         "e"
       ],
+      "word_contains_grapheme_not": [
+        "haspel",
+        "wispel",
+        "mispel",
+        "lispel",
+        "nispel",
+        "smiespel"
+      ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem speel: afspelen ˈɑf.speː.lə. Belgian Dutch keeps the long monophthong."
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem speel: afspelen ˈɑf.speː.lə. The verbs in -spelen with a schwa (kwispelen ˈkʋɪs.pə.lə, haspelen, lispelen) are left out. Belgian Dutch keeps the long monophthong."
     },
     {
       "id": "NL_FULL_E_IN_LEREN",
@@ -1236,6 +1292,36 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in video ˈviː.deː.joː and its compounds. Belgian Dutch keeps the long monophthong."
     },
     {
+      "id": "NL_MEDIAL_E_IN_ONEVEN",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "oneven"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in the stem even after on-: onevenredig ɔn.eː.vən.ˈreː.dəx. Belgian Dutch keeps the long monophthong."
+    },
+    {
       "id": "NL_MEDIAL_E_IN_TELEFOON",
       "phonemes": [
         "eː"
@@ -1344,6 +1430,7 @@
         "uu"
       ],
       "word_contains_grapheme_not": [
+        "raref",
         "present"
       ],
       "source_id": "int2023",
@@ -1426,6 +1513,10 @@
       ],
       "followed_by_phoneme_3": [
         "r"
+      ],
+      "word_contains_grapheme_not": [
+        "generf",
+        "ogeneren"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",

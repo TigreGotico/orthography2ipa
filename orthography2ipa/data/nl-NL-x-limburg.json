@@ -455,6 +455,46 @@
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
     },
     {
+      "id": "NL_EN_GELD_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "followed_by_phoneme_3": [
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "engeld"
+      ],
+      "word_contains_grapheme_not": [
+        "ingeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
+        "strengeld",
+        "hengeld",
+        "zwengeld",
+        "jengeld",
+        "bengeld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
       "id": "NL_NG_BEFORE_R_INITIAL",
       "phonemes": [
         "ŋ"
