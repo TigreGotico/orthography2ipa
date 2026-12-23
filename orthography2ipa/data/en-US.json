@@ -49,7 +49,7 @@
       "notes": "Middle English descent via colonial English"
     }
   ],
-  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow).",
+  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow). CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that CMUdict prints (what, does, their). A weak form is connected speech and no row gives it.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -142,6 +142,16 @@
       "url": "https://www.oxfordlearnersdictionaries.com/",
       "pages": "entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow",
       "notes": "Learner's dictionary, not a pronouncing dictionary. Each entry gives a British and a North American transcription. Read from the saved entry pages."
+    },
+    {
+      "id": "cmudict",
+      "author": "Carnegie Mellon University",
+      "year": 2015,
+      "title": "The CMU Pronouncing Dictionary",
+      "publisher": null,
+      "url": "https://github.com/cmusphinx/cmudict",
+      "pages": null,
+      "notes": "BSD-style licence, copyright 1993-2015. Backs the closed-class rows of word_exceptions, in the strong form."
     }
   ],
   "wikipedia": [
@@ -187,6 +197,358 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "EN_GB_ALL",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "ll",
+        "l"
+      ],
+      "word": [
+        "all",
+        "allspice",
+        "ball",
+        "balled",
+        "baller",
+        "ballers",
+        "balling",
+        "ballpark",
+        "ballroom",
+        "balls",
+        "baseball",
+        "basketball",
+        "befall",
+        "befaller",
+        "befallers",
+        "befalling",
+        "befalls",
+        "call",
+        "callback",
+        "called",
+        "caller",
+        "callers",
+        "calling",
+        "calls",
+        "downfall",
+        "enthrall",
+        "enthralled",
+        "enthraller",
+        "enthrallers",
+        "enthralling",
+        "enthralls",
+        "fall",
+        "fallen",
+        "faller",
+        "fallers",
+        "falling",
+        "falls",
+        "firewall",
+        "football",
+        "gall",
+        "galled",
+        "galling",
+        "galls",
+        "hall",
+        "halls",
+        "hallway",
+        "hallways",
+        "install",
+        "installed",
+        "installer",
+        "installers",
+        "installing",
+        "installs",
+        "mall",
+        "malls",
+        "nightfall",
+        "overall",
+        "overalls",
+        "pitfall",
+        "rainfall",
+        "recall",
+        "recalled",
+        "recaller",
+        "recallers",
+        "recalling",
+        "recalls",
+        "small",
+        "smaller",
+        "smallest",
+        "smallpox",
+        "snowball",
+        "squall",
+        "squalled",
+        "squaller",
+        "squallers",
+        "squalling",
+        "squalls",
+        "stall",
+        "stalled",
+        "staller",
+        "stallers",
+        "stalling",
+        "stalls",
+        "tall",
+        "taller",
+        "tallest",
+        "wall",
+        "walled",
+        "waller",
+        "wallers",
+        "walling",
+        "wallpaper",
+        "walls",
+        "waterfall",
+        "waterfalls"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨all⟩ morpheme-final",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ in ⟨all⟩ at the end of a morpheme is the THOUGHT vowel: call, fallout, smaller. Inside a morpheme it is [æ] (shallow, callous), and spelling does not show the boundary, so the rule names the words."
+    },
+    {
+      "id": "EN_GB_ALK",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "talk",
+        "walk",
+        "chalk",
+        "balk"
+      ],
+      "word_contains_grapheme_not": [
+        "balkan"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨alk⟩ morpheme-final",
+      "citation_status": "cited",
+      "notes": "⟨alk⟩ at the end of a morpheme has the THOUGHT vowel and no [l]: talk, walking, chalkboard. The silent ⟨l⟩ is EN_GB_ALK_SILENT_L. Learned words keep both sounds (alkali)."
+    },
+    {
+      "id": "EN_GB_ALT",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "d",
+        "t",
+        "w"
+      ],
+      "word_contains_grapheme": [
+        "salt",
+        "halt",
+        "malt",
+        "alter",
+        "walt",
+        "always",
+        "bald"
+      ],
+      "word_contains_grapheme_not": [
+        "shalt",
+        "alternat",
+        "asphalt",
+        "saltar",
+        "maltr",
+        "baldac",
+        "psalt",
+        "haltere"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨al⟩, always, bald",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before ⟨l⟩ and ⟨t d w⟩ is the THOUGHT vowel in the stems salt, halt, malt, alter, bald and always. The table gives /ɔːl/ for bald, always, walrus; British speech has [ɒ] beside [ɔː] (false)."
+    },
+    {
+      "id": "EN_GB_OLD",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "word_contains_grapheme_not": [
+        "moldov",
+        "moldav",
+        "doldr",
+        "oldham"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨old⟩",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ in ⟨old⟩ is the GOAT vowel: older, bold, told. The table gives /əld/ or /ɒld/ for scaffold, kobold, doldrums."
+    },
+    {
+      "id": "EN_GB_WA",
+      "phonemes": [
+        "æ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "preceded_by_grapheme": [
+        "w",
+        "wh",
+        "qu"
+      ],
+      "followed_by_grapheme_not": [
+        "k",
+        "ck",
+        "g",
+        "gg",
+        "ng",
+        "x",
+        "c",
+        "f"
+      ],
+      "word_contains_grapheme_not": [
+        "wank",
+        "wham",
+        "twat"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ after /w/ except before /k, ɡ, ŋ/",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ after /w/ (⟨w wh qu⟩) in a closed syllable is the LOT vowel, except before /k ɡ ŋ/: want, watch, swamp, wallet, quality. The table names swam as the exception; wham and wank have [æ] too."
+    },
+    {
+      "id": "EN_GB_OW_STEMS",
+      "phonemes": [
+        "aʊ"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "ow"
+      ],
+      "word_contains_grapheme": [
+        "know",
+        "show",
+        "grow",
+        "snow",
+        "blow",
+        "flow",
+        "slow",
+        "throw",
+        "bowl",
+        "owner"
+      ],
+      "word_contains_grapheme_not": [
+        "shower",
+        "growl",
+        "flower",
+        "knowledg",
+        "downer",
+        "towner",
+        "browner",
+        "crowner",
+        "frowner",
+        "drowner",
+        "gowner"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ow⟩ stressed",
+      "citation_status": "cited",
+      "notes": "⟨ow⟩ is the GOAT vowel in the stems know, show, grow, snow, blow, flow, slow, throw, low, own and bowl. The table gives /aʊ/ for owl, allow and /oʊ/ for own, alow, so the rule names the stems and the words; row, bow and sow have two readings and are left out."
+    },
+    {
+      "id": "EN_GB_OW_WORDS",
+      "phonemes": [
+        "aʊ"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "ow"
+      ],
+      "word": [
+        "low",
+        "lower",
+        "lowest",
+        "lowered",
+        "lowers",
+        "lowering",
+        "below",
+        "own",
+        "owns",
+        "owned",
+        "owning",
+        "mow",
+        "mows",
+        "mowed",
+        "mowing",
+        "mower",
+        "tow",
+        "tows",
+        "towed",
+        "towing",
+        "stow",
+        "stowed",
+        "bestow",
+        "bestowed"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ow⟩ stressed",
+      "citation_status": "cited",
+      "notes": "The words of EN_GB_OW_STEMS whose letters occur inside other words."
+    },
     {
       "id": "EN_US_FINAL_S_VOICING_AFTER_TENSE_VOWEL",
       "phonemes": [
@@ -826,6 +1188,7 @@
     "little": "ˈlɪtəl",
     "old": "oʊld",
     "new": "nu",
-    "long": "lɔŋ"
+    "long": "lɔŋ",
+    "swam": "swæm"
   }
 }
