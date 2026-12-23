@@ -212,10 +212,12 @@ def test_intervocalic_g_spirantises_via_positional_layer():
     # no allophone rule is needed and none double-applies after a glide
     g = _t("mwl")
     assert g.transcribe("mogadouro") == "muɣɐˈðowɾu"
-    # ⟨g⟩ after the glide of a falling diphthong keeps the stop (gold: eigual
-    # → [ɐjˈɡwal]); a naive /ɡ/→[ɣ] allophone rule would wrongly lenite it
-    # the native gold has eigual [ɐjˈɡwal]: ⟨gu⟩ keeps the glide
-    # before ⟨a⟩; the point here is only that /ɡ/ stays a stop
+    # A plain vowel + ⟨gu⟩ gives the spirant (agua [ˈaɣwɐ], ciguonha
+    # [s̻iˈɣwoɲɐ] in mwl; mwl-x-sendim gives [s̻iˈɣuɲɐ], its uo → u); a
+    # glide + ⟨gu⟩ gives the stop, as the native gold has it (eigual
+    # [ɐjˈɡwal], zeigual [zɐjˈɡwal]). The glide blocks the spirant before
+    # [w] but not before a vowel: the same gold has frauga [ˈfɾawɣɐ]
+    # (MWL_SPIRANT_G_BEFORE_R).
     assert g.transcribe("eigual") == "ejˈɡwaɫ"
 
 
