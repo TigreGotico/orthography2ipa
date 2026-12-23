@@ -17,6 +17,8 @@ on:
       - "scripts/check_board_freshness.py"
       - "benchmarks/results.json"
       - "benchmarks/results_ci_sample.json"
+      - "benchmarks/rows/**"
+      - "scripts/board_rows.py"
       - "docs/evaluation/generated/scoreboard.md"
       - "tests/data/**"
       # The burn-down list the same guard ratchets; without it here, a pull
@@ -43,6 +45,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The tested merge commit and its first parent, the baseline below.
+          fetch-depth: 2
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.0
@@ -75,12 +80,14 @@ jobs:
         # Refresh that sample file (scripts/benchmark.py --ci-sample)
         # whenever the full scoreboard is regenerated.
         #
-        # In a pull request the baseline is the BASE branch's committed
-        # sample, not the checkout's. A pull request that regenerates the
-        # board commits its own sample, and a comparison with that copy
-        # compares the change with itself. A row the pull request means to
-        # make worse is named on a `Board-Rows:` line of its body, read live
-        # so a re-run sees an edited body.
+        # In a pull request the baseline is the sample of the BASE commit that
+        # the tested merge contains (HEAD^1), not the checkout's. The tip of
+        # the base branch can be newer than the merge, and then a row that
+        # another pull request improved reads as a regression here. A pull
+        # request that regenerates the board commits its own sample, and a
+        # comparison with that copy compares the change with itself. A row the
+        # pull request means to make worse is named on a `Board-Rows:` line of
+        # its body, read live so a re-run sees an edited body.
         #
         # This job only reliably gates the self-contained gold datasets:
         # wikipron, mirandese and ipadict fetch their TSVs directly over
@@ -104,10 +111,9 @@ jobs:
         run: |
           BASE_ARGS=()
           if [ -n "$BASE_REF" ]; then
-            git fetch --no-tags --depth=1 origin "$BASE_REF"
             PR_BODY="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json body -q .body)"
             export PR_BODY
-            BASE_ARGS=(--base-ref "origin/$BASE_REF")
+            BASE_ARGS=(--base-ref "HEAD^1")
           fi
           PYTHONPATH=$PWD .venv/bin/python scripts/check_benchmark_regression.py --epsilon 0.005 "${BASE_ARGS[@]}"
 

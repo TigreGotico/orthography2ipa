@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-beira",
+ "dataset": "clup_dialect",
+ "dataset_repo": "TigreGotico/ArquivoDialetalCLUP_ipa",
+ "dataset_revision": "51982378e0ca38a1687e0af689311b13ffea969d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:ac867a642b04b7bb2901e6a6e8a075724accb363547bceba7868b389f88233fc",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "a7c7ec938baa92c21ccb1fb3aec3bf307b34d80d449aaa7d8e4ea98b10043f29",
+ "full": {
+  "n": 8,
+  "per": 0.292,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0,
+  "oracle_per_top3": 0.292,
+  "oracle_exact_top3": 0.0,
+  "oracle_per_top5": 0.292,
+  "oracle_exact_top5": 0.0,
+  "oracle_fallback_words": 8,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 8,
+  "per": 0.292,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0
+ }
+}
