@@ -146,7 +146,7 @@ def test_coda_obstruent_devoices_before_a_voiceless_obstruent(nl):
 # ── ⟨y⟩-final words: pinned on the MERGED #850 + #851 result ────────────
 
 @pytest.mark.parametrize("word,ipa", [
-    ("beryl", "bəˈril"),  # the spelling be- reads as the unstressed prefix
+    ("beryl", "beᵊˈril"),  # not the prefix be-: WikiPron /b eː r i l/
     ("butyl", "ˈbʏtil"),
     ("body", "ˈbɔdi"),
     ("baby", "ˈbɑbi"),
@@ -154,7 +154,8 @@ def test_coda_obstruent_devoices_before_a_voiceless_obstruent(nl):
 ])
 def test_y_final_words_current_behaviour(nl, word, ipa):
     """Pins ⟨y⟩-final words as they stand with #850 MERGED, and records a
-    known regression rather than hiding it.
+    known regression rather than hiding it. beryl is not a pin: it states the
+    source reading, a tense first vowel before r (Gussenhoven 1992, p. 46).
 
     ⟨y⟩ is not in the engine's closed orthographic-vowel inventory (⟨ý⟩
     is; bare ⟨y⟩ is a consonant letter by construction — see

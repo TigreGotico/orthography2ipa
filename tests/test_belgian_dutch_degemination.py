@@ -30,7 +30,7 @@ def be():
     ("hebben", "ˈɦɛbən"),
     ("zeggen", "ˈzɛɣən"),
     ("bakken", "ˈbɑkən"),
-    ("uittrekken", "ˈœytrəkən"),
+    ("uittrekken", "ˈœytrɛkən"),
     ("induffelde", "ˈɪndʏfəldə"),
 ])
 def test_doubled_consonant_letter_is_one_consonant(be, word, ipa):
