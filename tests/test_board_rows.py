@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 import benchmark  # noqa: E402
 import board_rows  # noqa: E402
+from orthography2ipa import G2P  # noqa: E402
 
 FULL = {(r["lang"], r["dataset"]): r for r in benchmark.read_scoreboard_rows()}
 SAMPLE = {(r["lang"], r["dataset"]): r for r in benchmark.read_ci_sample_rows()}
@@ -91,6 +92,16 @@ def test_scoreboard_run_writes_the_row_file_and_the_word_rows(board, tmp_path):
     assert "oracle_per_top3" not in doc["ci_sample"]
 
 
+def test_word_rows_hold_the_raw_engine_output(board, tmp_path):
+    """The hash must see a stress mark and a narrow mark, which PER ignores."""
+    board("--scoreboard", "--lang", "mwl", "--rows-out", str(tmp_path / "out"))
+    line = (tmp_path / "out" / "mwl" / "mirandese_g2p.jsonl").read_text(
+        encoding="utf-8").splitlines()[0]
+    raw = G2P("mwl").transcribe_word("casa")
+    assert raw != benchmark.normalize(raw, strip_stress=True, broad=True)
+    assert json.loads(line)["hyp"] == raw
+
+
 def test_capped_run_writes_no_row_file(board):
     board("--scoreboard", "--lang", "mwl", "--limit", "1")
     assert board_rows.keys() == []
@@ -100,6 +111,12 @@ def test_whole_board_run_removes_the_file_of_a_retired_row(board):
     board_rows.write({"lang": "zz", "dataset": "retired"})
     board("--scoreboard")
     assert board_rows.keys() == [("mwl", "mirandese_g2p")]
+
+
+def test_scoped_run_keeps_the_other_row_files(board):
+    board_rows.write({"lang": "zz", "dataset": "other"})
+    board("--scoreboard", "--lang", "mwl")
+    assert board_rows.keys() == [("mwl", "mirandese_g2p"), ("zz", "other")]
 
 
 def test_plain_run_writes_the_word_rows_and_no_row_file(board, tmp_path):
