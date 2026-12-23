@@ -245,7 +245,7 @@ def test_en_gb_lot_vowel_is_rounded():
 @pytest.mark.parametrize("word,expected", [
     ("car", "kɑː"),        # ɑːɹ, word-final
     ("park", "pɑːk"),      # ɑːɹ, pre-consonantal
-    ("father", "fæðə"),    # əɹ
+    ("father", "fɑːðə"),    # əɹ
     ("bird", "bɜːd"),      # ɜːɹ
     ("north", "nɔːθ"),     # ɔːɹ
     ("care", "kɛə"),       # ɛəɹ
