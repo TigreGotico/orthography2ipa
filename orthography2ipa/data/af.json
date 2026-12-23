@@ -862,18 +862,6 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_FULL_E_BEFORE_CLUSTER_E_R",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
-      "id": "NL_FULL_E_BEFORE_CLUSTER_E_L",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
       "id": "NL_FULL_E_IN_GEVEN",
       "phonemes": [],
       "surface": "",
@@ -1276,6 +1264,30 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
+      "id": "NL_SH_S_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_H_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_S_ENGLISH_PART",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_SH_H_ENGLISH_PART",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
       "id": "NL_LOAN_S_Z_BEFORE_I",
       "phonemes": [],
       "surface": "",
@@ -1379,6 +1391,528 @@
         "veld"
       ],
       "notes": "The Dutch contexts before [v z ɦ j] do not apply: WikiPron gives Afrikaans dwaal with [dv]. ⟨veld⟩ is one grapheme slot, and NL_CODA_DEVOICE_D names the grapheme ⟨d⟩, so it does not reach the [d] of the slot. This rule names the grapheme ⟨veld⟩ and devoices the last segment of the slot in the same context. Gussenhoven (1992, JIPA 22, p. 46): \"Voiced obstruents and /ɦ/ do not occur in the coda\". So veldkeuken is [ˈvɛltkøykən] and veldslag [ˈvɛltslɑχ]. Before a vowel the [d] is an onset and stays: velden [ˈvɛldən]. Before /b d/ it stays voiced, as in the other NL_CODA_DEVOICE_* rules (veldbed): the same page says that \"obstruents may be voiced before /b, d/\"."
+    },
+    {
+      "id": "NL_MEDIAL_E_SCHWA_ON_BEK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_SCHWA_MEDE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_TELEFOON",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_BEFORE_NSIE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_BEFORE_TT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_VERSI",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REKEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REF_RES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEDE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_EXPERIMENT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GENER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_PENS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_PRESTATIE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_TERUG_SCHWA",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_NGING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_KET",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_NT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_STOP_PAIR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_TS_DS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_WERK_WERP",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MERK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_STERVEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_FLES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_WEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SPEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SPELBAAR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_STEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_GESTELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_GELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_NGELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_BEVEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_RT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MODEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_STEM_ING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_DELEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEDIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_METING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_ENIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_WEZIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_CENTRUM",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_STUDENT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_REGEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_WERELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_STELSEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_TERREIN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SPELEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEREN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_LERAAR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEPEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SNELHEID",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_MP",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_VEST",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_VENSTER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SCHERM",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_SCHEMA",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_SSO",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_ZENDEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_HEMD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_HELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_ENERGIE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_RESERVE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_RS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_ENTWINTIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_VIDEO",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LAX_E_BEFORE_T_W",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_IG_SCHWA_BEFORE_ING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EN_GE_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EN_GI_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EN_GING_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEWELD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEDENK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_PRETONIC_E_BEFORE_LIQUID_ONSET",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_NT_CC",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_RES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_MES_LONG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_IN_PROBLEMEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_ONEVEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_EN_GELD_SCHWA",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_NKING",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_FULL_E_GOSPEL_SCHWA",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EN_GELD_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     }
   ],
   "collapse_geminates": true,
