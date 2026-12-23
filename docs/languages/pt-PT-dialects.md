@@ -171,7 +171,7 @@ Known gaps:
 - A preconsonantal coda ⟨s⟩ keeps the inherited *chiado* [ʃ]: `festa` [ˈfɛʃtɐ], `gosto` [ˈɡɔʃtu]. Cintra's note 29 lists the [s̺] positions as *"s inicial e final e ss interior"* only.
 - The word-final [s̺] does not match the inherited prevocalic sandhi rule, which expects [ʃ]. So the sibilant stays [s̺] before a vowel: `estás a ver` [iʃˈtas̺ ɐ ˈbeɾ].
 - Porto's diphthongisation of the stressed close vowels is a Baixo-Minho and Douro-Litoral feature. Cintra (1971, p. 93) puts it in the other northern group, so this spec does not apply it.
-- The `clup_dialect` gold for this spec is small, sentence-level and of undocumented IPA provenance. It writes the apico-alveolar series in several ways ([ʃ], [ʂ], plain [s]). So correctness rests on the cited sources, not on the score.
+- The `clup_dialect` gold for this spec is small and sentence-level. It writes the apico-alveolar series in several ways ([ʃ], [ʂ], plain [s]). So correctness rests on the cited sources, not on the score.
 
 ## Transmontano (pt-PT-x-tras-os-montes)
 

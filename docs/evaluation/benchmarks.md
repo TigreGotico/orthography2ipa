@@ -91,7 +91,7 @@ The board reads its gold from two Hugging Face datasets, [o2i-words-benchmark](h
 
 Each dataset row holds one text with its readings: `ipa` and the `alternates`. A text that occurs in several rows of one source scores once, against every reading of every row. A run with a cap takes the words in the order of their lowest row id. The id is a hash, so the capped sample does not follow the alphabet.
 
-Six sources stay out of the two datasets, and the board reads them with their own loaders in `scripts/benchmark.py`: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book`, `coruss_ru` and `clips_it`. The first five have no upstream licence. The `upstream` part of `benchmarks/gold_pins.json` pins each source. The revision is a commit sha of its Hugging Face dataset. `coruss_ru` is a file on a web server with no revisions, so its pin is the SHA-256 of the file, and the loader refuses a file with another hash.
+Six sources stay out of the two datasets, and the board reads them with their own loaders in `scripts/benchmark.py`: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book`, `coruss_ru` and `clips_it`. Four of them state no licence upstream: `mirandese_g2p`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. `clup_dialect` is under CC BY-NC-ND 2.5 PT, which permits no changed copy. The `upstream` part of `benchmarks/gold_pins.json` pins each source. The revision is a commit sha of its Hugging Face dataset. `coruss_ru` is a file on a web server with no revisions, so its pin is the SHA-256 of the file, and the loader refuses a file with another hash.
 
 To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha or a SHA-256.
 
@@ -218,7 +218,7 @@ A row fails the gate when its PER worsens by more than the epsilon, which defaul
 | `provenance`, `gating` | As in `results.json`. |
 | `harness_version` | The version of the scoring method. Scores with different versions are not comparable. |
 | `ci_reproducible` | `false` for a dataset in `NOT_CI_REPRODUCIBLE` of `scripts/benchmark.py`. Other rows do not have the field. |
-| `n_skipped` | The number of gold texts of the full run for which the engine writes nothing. `full.n + n_skipped` is the number of distinct texts in the gold set. |
+| `n_skipped` | The number of gold texts of the full run with no score: the engine raises an error, or its output is empty after normalization. `full.n + n_skipped` is the number of distinct texts that the loader gives. For the two pinned datasets, that is every distinct text of the source. The loaders of the `upstream` sources can leave texts out. |
 | `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run. The text is UTF-8, and the lines are in the code-point order of the gold ids. |
 | `full`, `ci_sample` | The scores on the whole gold set and on the CI sample. Only `full` has the oracle fields. |
 
@@ -227,13 +227,14 @@ Both score objects have these fields:
 | Field | Value |
 | :--- | :--- |
 | `n` | The number of scored texts. The CI sample takes at most 1000 gold entries, before the engine skips any. |
-| `per`, `per_ci_low`, `per_ci_high` | The PER and its [confidence interval](#confidence-intervals). |
+| `per`, `per_ci_low`, `per_ci_high` | The PER and its [confidence interval](#confidence-intervals). Both bounds are `null` when `n` is less than 20. |
 | `exact_match` | The share of texts with a PER of 0. |
-| `stress_acc`, `n_stress` | The stress accuracy and its number of eligible words. |
-| `oracle_per_top3`, `oracle_exact_top3`, `oracle_per_top5`, `oracle_exact_top5` | The top-k oracle scores. When `oracle_scored_words` is 0, they repeat the 1-best scores, so ignore them. |
+| `stress_acc`, `n_stress` | The [stress accuracy](#stress-accuracy) and its number of eligible words. `stress_acc` is `null` when `n_stress` is less than 20. |
+| `oracle_per_top3`, `oracle_exact_top3`, `oracle_per_top5`, `oracle_exact_top5` | The top-k oracle scores. When `oracle_scored_words` is 0, they repeat the 1-best scores up to rounding, so ignore them. |
 | `oracle_scored_words`, `oracle_fallback_words` | The number of texts with a candidate list, and the number that the oracle scores with the 1-best because they have none. |
+| `oracle_injected_alternatives` | The readings that the oracle leaves out ([injected alternatives](#injected-alternatives-do-not-count-as-ranking-error)). Only `full` can have this field, and only for a language that declares such readings. |
 
-`hyp_sha256` changes when any output changes, also when the PER stays equal. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The rows of the six `upstream` sources have no id, so the text is the id.
+`hyp_sha256` changes when any 1-best output changes, also when the PER stays equal. It does not cover the lower candidates, so a change there can move the oracle scores and keep the hash. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The rows of the six `upstream` sources have no id, so the text is the id.
 
 The engine outputs are too large for git. `--rows-out DIR` writes them to `DIR/<lang>/<dataset>.jsonl`, one object for each scored text, in the order of the hash. `id` is the gold id, which the pinned dataset maps to its `text`. `hyp` is the raw engine output. `per` is rounded to four decimals, and `exact` is true when the PER is 0 after normalization, so `hyp` can still differ from the gold string. `--rows-out` works with a `--scoreboard` run, and with `--dataset` alone, which changes no board file:
 

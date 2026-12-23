@@ -82,7 +82,10 @@ A spec can own rows of other languages: `fi` also gives the graphemes of `izh`, 
 PYTHONPATH=$PWD python scripts/check_board_freshness.py --base origin/dev --plan-out plan.json
 ```
 
-Run the first two commands for each language in the plan.
+Run the first two commands for each language in the plan. An engine change
+moves rows too, but the freshness guard plans a row only when a spec file
+changes. Rescore the rows that an engine change moves in the same pull
+request, or the next change to one of their specs must rescore them.
 
 `compare_systems.py --lang` accepts only the languages that
 `compare_systems.py --list` prints. Without `--lang`, each command rescores
@@ -92,6 +95,7 @@ instead. Start it by hand on a branch, then unpack its `board-rows` artifact:
 
 ```bash
 gh workflow run board-rows.yml --ref <branch>
+rm -rf benchmarks/rows   # gh does not overwrite a file
 gh run download <run-id> -n board-rows -D benchmarks/rows
 ```
 

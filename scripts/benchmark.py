@@ -64,10 +64,9 @@ render. Each section carries a ``# ─── name ───`` header:
     ``load_<name>(lang, limit) -> [GoldPair, ...]`` reads one upstream gold
     source. The board reads most sources from the pinned Hugging Face
     datasets through :func:`load_pinned_gold`. The upstream loaders build
-    those datasets and feed the fold and correction tools. Five sources
-    that have no upstream licence stay out of the datasets, and the board
-    reads them through their own loaders. Each loader's docstring records
-    where its IPA came from.
+    those datasets and feed the fold and correction tools. Six sources stay
+    out of the datasets, and the board reads them through their own loaders.
+    Each loader's docstring records where its IPA came from.
 ``DATASETS``
     The registry: every source of ``benchmarks/gold_pins.json`` through
     :func:`load_pinned_gold`, and the five unlicensed sources through their
@@ -3257,7 +3256,7 @@ HYP_FOLDS: Dict[str, Callable[[str], str]] = {"clips_it": fold_falling_glides}
 DATASETS: Dict[str, Tuple[DatasetLoader, List[str]]] = {
     **{source: (functools.partial(load_pinned_gold, source), entry["langs"])
        for source, entry in GOLD_PINS["sources"].items()},
-    # Sources with no upstream licence stay out of the pinned datasets.
+    # The sources that stay out of the pinned datasets.
     "mirandese_g2p": (load_mirandese, sorted(_MIRANDESE_DIALECTS)),
     "clup_dialect": (load_clup_dialect, _CLUP_LANGS),
     "clips_it": (load_clips_it, ["it-IT"]),
