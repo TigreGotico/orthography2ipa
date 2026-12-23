@@ -1219,7 +1219,8 @@ def detect_stress(
     """Return the 0-based index of the stressed syllable of *word*.
 
     Precedence: written accents (``rules.marked_vowels``), ``final_stress_endings``,
-    ``penult_stress_endings``, ``antepenult_stress_endings``, then
+    ``penult_stress_endings``, ``antepenult_stress_endings``,
+    ``second_stress_beginnings``, then
     ``rules.default_position``. A default that falls wholly inside an
     ``unstressed_prefixes`` entry moves to the first syllable after the prefix, unless
     that syllable is final and open or has a ``schwa_rimes`` rime. A monosyllable is
@@ -1275,6 +1276,10 @@ def detect_stress(
     for ending in sorted(rules.antepenult_stress_endings, key=len, reverse=True):
         if lowered.endswith(ending):
             return max(0, n - 3)
+
+    # the start-anchored twin of the ending rules (English about, control, remember)
+    if lowered.startswith(rules.second_stress_beginnings):
+        return 1
 
     # 5. default position, clamped into the word.
     #    Positive values anchor from the start (1 = first syllable).

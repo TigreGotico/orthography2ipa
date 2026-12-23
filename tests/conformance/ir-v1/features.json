@@ -16,8 +16,8 @@
   21
  ],
  "aperture": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "apostrophe_elision": [
   "fr-FR.jsonl",
@@ -30,10 +30,6 @@
  "bits": [
   "lo.jsonl",
   0
- ],
- "candidates": [
-  "en-GB.jsonl",
-  49
  ],
  "clitic_marks": [
   "pt-PT+words.jsonl",
@@ -176,8 +172,8 @@
   0
  ],
  "internal_apostrophe": [
-  "en-GB.jsonl",
-  28
+  "pt-BR.jsonl",
+  70
  ],
  "ipa_count": [
   "km.jsonl",
@@ -339,6 +335,10 @@
   "pt-PT.jsonl",
   209
  ],
+ "second_beginnings": [
+  "en-GB.jsonl",
+  119
+ ],
  "secondary": [
   "en-GB.jsonl",
   89
@@ -372,8 +372,8 @@
   209
  ],
  "syll.closed": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "syll.has_stress": [
   "ru.jsonl",

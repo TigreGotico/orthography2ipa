@@ -49,7 +49,7 @@
       "notes": "Middle English descent via colonial English"
     }
   ],
-  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow). CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that CMUdict prints (what, does, their). A weak form is connected speech and no row gives it.",
+  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow). CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that CMUdict prints (what, does, their). A weak form is connected speech and no row gives it. ENDING \"tures\" is [tʃɚz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃɚd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒɚz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒɚd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃɚz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃɚd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\").",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -208,6 +208,2505 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_GB_OPEN_E_WORDS",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "i"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "evil",
+        "jesus",
+        "legal",
+        "peter",
+        "secret",
+        "recent",
+        "decen",
+        "female",
+        "equal",
+        "vegan",
+        "penal",
+        "regal",
+        "lethal",
+        "cedar",
+        "zebra",
+        "fever",
+        "lever",
+        "evening",
+        "venus",
+        "previe",
+        "demon",
+        "genie",
+        "genius",
+        "peking",
+        "meter",
+        "metre",
+        "detail",
+        "felix",
+        "penis",
+        "species",
+        "ethan",
+        "theme",
+        "region",
+        "regional",
+        "retail",
+        "senior",
+        "deity",
+        "email",
+        "veto"
+      ],
+      "word_contains_grapheme_not": [
+        "devil",
+        "clever",
+        "beverage",
+        "secretar",
+        "legali",
+        "illegalit",
+        "several",
+        "demonst",
+        "academ",
+        "perimeter",
+        "ameter",
+        "eleven",
+        "seventeen",
+        "diameter",
+        "penalt",
+        "cemeter",
+        "equali",
+        "revenue",
+        "sevent",
+        "reven",
+        "seven",
+        "irregional",
+        "eleg",
+        "parameter",
+        "thermometer",
+        "kilometer",
+        "premet",
+        "vegeta",
+        "lieuten"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "cr",
+        "qu",
+        "th"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_E_WORDS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_WORDS",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "open",
+        "moment",
+        "notice",
+        "broken",
+        "token",
+        "spoken",
+        "stolen",
+        "woken",
+        "frozen",
+        "chosen",
+        "woven",
+        "focus",
+        "total",
+        "local",
+        "social",
+        "socia",
+        "ocean",
+        "photo",
+        "motel",
+        "rotat",
+        "donat",
+        "donor",
+        "motor",
+        "bonus",
+        "polar",
+        "solar",
+        "poland",
+        "roman",
+        "bogus",
+        "lotus",
+        "logan",
+        "joseph",
+        "global",
+        "rosar",
+        "vocal",
+        "focal",
+        "yoga",
+        "soda",
+        "sofa",
+        "cobra",
+        "noble",
+        "mobile",
+        "oval",
+        "crocus",
+        "sober",
+        "october",
+        "clover",
+        "program",
+        "profile",
+        "protein",
+        "potent",
+        "hormon",
+        "modem",
+        "explosi",
+        "corrosi",
+        "erosi",
+        "opus",
+        "oprah",
+        "owen",
+        "tokyo",
+        "gross",
+        "rolling",
+        "robot",
+        "homework",
+        "patrolling",
+        "nomad",
+        "coca",
+        "cola",
+        "soviet",
+        "omen",
+        "aroma",
+        "diploma"
+      ],
+      "word_contains_grapheme_not": [
+        "romantic",
+        "romance",
+        "abolocal",
+        "component",
+        "localit",
+        "socialit",
+        "associa",
+        "dissocia",
+        "sociat",
+        "propeller",
+        "impotent",
+        "omnipotent",
+        "protect",
+        "bosomoment",
+        "copen",
+        "solarium",
+        "polarit",
+        "polari",
+        "donate",
+        "processi",
+        "romania",
+        "yogurt",
+        "omenad",
+        "women",
+        "phenomen",
+        "abdomen",
+        "notori"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "ph",
+        "gr",
+        "br",
+        "t",
+        "cr",
+        "gl",
+        "bl"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_WORDS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_WORDS",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "human",
+        "humor",
+        "humour",
+        "music"
+      ],
+      "word_contains_grapheme_not": [
+        "humanit"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_WORDS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_CORONAL",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "student",
+        "stupid",
+        "tumor",
+        "tumour"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_CORONAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_GOAT_BEFORE_ST",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "ghost",
+        "host",
+        "most",
+        "post"
+      ],
+      "word_contains_grapheme_not": [
+        "foster",
+        "hostil",
+        "hostag",
+        "hostel",
+        "postur",
+        "impost",
+        "apost",
+        "ostr",
+        "preposter",
+        "riposte",
+        "compost",
+        "posterior",
+        "posterit",
+        "mostar",
+        "composto"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in closed syllables, /oʊ/ before ⟨st⟩ ghost, most",
+      "citation_status": "cited",
+      "notes": "EN_GB_GOAT_BEFORE_ST with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OLK_GOAT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "folk",
+        "yolk"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨olk⟩, yolk, folklore",
+      "citation_status": "cited",
+      "notes": "EN_GB_OLK_GOAT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_SUFFIX",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_grapheme_3": [
+        "f",
+        "l",
+        "m",
+        "n",
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "obeful",
+        "obeless",
+        "obeness",
+        "obement",
+        "oceful",
+        "oceless",
+        "oceness",
+        "ocement",
+        "odeful",
+        "odeless",
+        "odeness",
+        "odement",
+        "ofeful",
+        "ofeless",
+        "ofeness",
+        "ofement",
+        "ogeful",
+        "ogeless",
+        "ogeness",
+        "ogement",
+        "okeful",
+        "okeless",
+        "okeness",
+        "okement",
+        "oleful",
+        "oleless",
+        "oleness",
+        "olement",
+        "omeful",
+        "omeless",
+        "omeness",
+        "omement",
+        "oneful",
+        "oneless",
+        "oneness",
+        "onement",
+        "opeful",
+        "opeless",
+        "openess",
+        "opement",
+        "oseful",
+        "oseless",
+        "oseness",
+        "osement",
+        "oteful",
+        "oteless",
+        "oteness",
+        "otement",
+        "oveful",
+        "oveless",
+        "oveness",
+        "ovement",
+        "ozeful",
+        "ozeless",
+        "ozeness",
+        "ozement"
+      ],
+      "word_contains_grapheme_not": [
+        "omeness",
+        "lovel",
+        "element",
+        "management",
+        "loveless",
+        "oneness",
+        "agement",
+        "movement",
+        "implement",
+        "implem"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_SUFFIX with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_SUFFIX",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_grapheme_3": [
+        "f",
+        "l",
+        "m",
+        "n",
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "ubeful",
+        "ubeless",
+        "ubeness",
+        "ubement",
+        "uceful",
+        "uceless",
+        "uceness",
+        "ucement",
+        "udeful",
+        "udeless",
+        "udeness",
+        "udement",
+        "ufeful",
+        "ufeless",
+        "ufeness",
+        "ufement",
+        "ugeful",
+        "ugeless",
+        "ugeness",
+        "ugement",
+        "ukeful",
+        "ukeless",
+        "ukeness",
+        "ukement",
+        "uleful",
+        "uleless",
+        "uleness",
+        "ulement",
+        "umeful",
+        "umeless",
+        "umeness",
+        "umement",
+        "uneful",
+        "uneless",
+        "uneness",
+        "unement",
+        "upeful",
+        "upeless",
+        "upeness",
+        "upement",
+        "useful",
+        "useless",
+        "useness",
+        "usement",
+        "uteful",
+        "uteless",
+        "uteness",
+        "utement",
+        "uveful",
+        "uveless",
+        "uveness",
+        "uvement",
+        "uzeful",
+        "uzeless",
+        "uzeness",
+        "uzement"
+      ],
+      "word_contains_grapheme_not": [
+        "omeness",
+        "lovel",
+        "element",
+        "management",
+        "loveless",
+        "oneness",
+        "agement",
+        "movement",
+        "implement",
+        "implem"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_SUFFIX with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UR_UNSTRESSED_PRECONS",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_UNSTRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UR_UNSTRESSED_FINAL",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_UNSTRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UR_CURE_AFTER_R",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "ʊɹ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "stressed",
+      "preceded_by_grapheme": [
+        "r",
+        "j",
+        "l",
+        "s",
+        "pl"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "surinam"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ mural, curious",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_CURE_AFTER_R with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UR_CURE",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "jʊɹ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "stressed",
+      "followed_by": "vowel",
+      "followed_by_grapheme_not": [
+        "r",
+        "rr"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ mural, curious",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_CURE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AR_SQUARE",
+      "phonemes": [
+        "ɑːɹ",
+        "æɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "stressed",
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "scary",
+        "scari",
+        "staring",
+        "scaring",
+        "caring",
+        "sharing",
+        "daring",
+        "glaring",
+        "blaring",
+        "baring",
+        "preparing",
+        "comparing",
+        "declaring",
+        "sparing",
+        "squaring",
+        "vary",
+        "varia",
+        "variou",
+        "vario",
+        "mary",
+        "parent",
+        "aware",
+        "hilar",
+        "canary",
+        "dairy",
+        "librar",
+        "rarity",
+        "garish",
+        "wariness",
+        "wary",
+        "aquari",
+        "malaria"
+      ],
+      "word_contains_grapheme_not": [
+        "parenth",
+        "variet",
+        "summary",
+        "customary",
+        "primary",
+        "rosemary",
+        "infirmary",
+        "apparent",
+        "transparen",
+        "library",
+        "librar",
+        "grammary",
+        "cigar"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_SQUARE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ARE_SQUARE",
+      "phonemes": [
+        "ɑːɹ",
+        "æɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "stressed",
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "transparen"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+      "citation_status": "cited",
+      "notes": "EN_GB_ARE_SQUARE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_NEAR",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ",
+        "ɛɹ"
+      ],
+      "surface": "ɪɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "heroe",
+        "heros",
+        "zero",
+        "serie",
+        "query",
+        "queri",
+        "cereal",
+        "serum"
+      ],
+      "word_contains_grapheme_not": [
+        "heroin",
+        "heroic"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ before a spoken vowel, /ɪər/",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_NEAR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UL_JU",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "jə",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "k",
+        "ɡ",
+        "m",
+        "f",
+        "v"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "pular",
+        "gular",
+        "cular",
+        "culous",
+        "bular",
+        "bulous",
+        "pulous",
+        "bulary",
+        "mulat",
+        "culat",
+        "gulat",
+        "pulat",
+        "bulat",
+        "mulus",
+        "culus",
+        "pulari",
+        "culari",
+        "gulari",
+        "bulance",
+        "culum",
+        "gulariz",
+        "fulator"
+      ],
+      "word_contains_grapheme_not": [
+        "ghoul"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u; row ⟨u⟩ in open syllables",
+      "citation_status": "cited",
+      "notes": "EN_GB_UL_JU with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LET_IT",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "i"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "internet",
+        "alphabet",
+        "sunset",
+        "reset",
+        "outset",
+        "upset",
+        "cadet",
+        "ballet",
+        "buffet",
+        "gourmet",
+        "bouquet",
+        "chalet",
+        "cabaret",
+        "asset",
+        "intranet",
+        "ethernet",
+        "subset",
+        "onset",
+        "mindset",
+        "offset",
+        "soviet",
+        "quiet",
+        "diet",
+        "poet"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet, target",
+      "citation_status": "cited",
+      "notes": "EN_GB_LET_IT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LET_ITS",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "i"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "assets",
+        "sunsets",
+        "cadets",
+        "ballets",
+        "buffets",
+        "alphabets",
+        "soviets",
+        "diets",
+        "poets",
+        "subsets"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet, target",
+      "citation_status": "cited",
+      "notes": "EN_GB_LET_ITS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_FULL",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "uniform",
+        "platform",
+        "airport",
+        "passport",
+        "popcorn",
+        "unicorn",
+        "seaport",
+        "heliport",
+        "waveform",
+        "microform",
+        "landlord",
+        "overlord"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_PHONE_O",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "n",
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "phone",
+        "ozone",
+        "episode",
+        "cyclone",
+        "hormone",
+        "backbone",
+        "gemstone",
+        "limestone",
+        "milestone",
+        "tombstone"
+      ],
+      "word_contains_grapheme_not": [
+        "phonem",
+        "phonet"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o_e⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_PHONE_O with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AH_FINAL",
+      "phonemes": [
+        "æ",
+        "ə",
+        "ɑː",
+        "eɪ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "word": [
+        "ma",
+        "pa",
+        "ha",
+        "la",
+        "spa",
+        "bra",
+        "ta",
+        "fa"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ word-final",
+      "citation_status": "cited",
+      "notes": "EN_GB_AH_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OU_GOOSE_WORDS",
+      "phonemes": [
+        "aʊ",
+        "ʌ",
+        "uː",
+        "ʊ"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "ou"
+      ],
+      "word": [
+        "route",
+        "routes",
+        "routed"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩ elsewhere, soup, route",
+      "citation_status": "cited",
+      "notes": "EN_GB_OU_GOOSE_WORDS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OU_GOAT_SOUL",
+      "phonemes": [
+        "aʊ",
+        "ʌ",
+        "uː",
+        "ʊ"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "soul",
+        "shoulder",
+        "boulder",
+        "mould",
+        "poultr",
+        "smoulder"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩ elsewhere, soul",
+      "citation_status": "cited",
+      "notes": "EN_GB_OU_GOAT_SOUL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ERED",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "er",
+        "or",
+        "ur"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed, starter",
+      "citation_status": "cited",
+      "notes": "EN_GB_ERED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EARED",
+      "phonemes": [
+        "ɪəɹ"
+      ],
+      "surface": "ɪɹ",
+      "grapheme": [
+        "ear",
+        "eer"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩, /ɪər/ clear",
+      "citation_status": "cited",
+      "notes": "EN_GB_EARED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ARED",
+      "phonemes": [
+        "ɛəɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "are",
+        "air"
+      ],
+      "followed_by_grapheme": [
+        "d",
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "ared",
+        "aired"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨are, air⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_ARED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_COMPOUND_O",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "homework",
+        "homeland",
+        "homesick",
+        "hometown",
+        "homemade",
+        "notebook",
+        "spokesman"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
+      "citation_status": "cited",
+      "notes": "EN_GB_COMPOUND_O with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_CLOSING",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "closing"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_CLOSING with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LOSER",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "loser",
+        "losers",
+        "losing",
+        "movement",
+        "movements",
+        "movie",
+        "movies",
+        "mover",
+        "movers",
+        "removal",
+        "approval",
+        "disapproval",
+        "improvement",
+        "improvements",
+        "proven"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /uː/ proper to, who",
+      "citation_status": "cited",
+      "notes": "EN_GB_LOSER with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OX_CHECKED",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "x"
+      ],
+      "word_contains_grapheme": [
+        "oxes",
+        "oxed",
+        "oxing"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ before multiple consonants",
+      "citation_status": "cited",
+      "notes": "EN_GB_OX_CHECKED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_JU_M",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "jə",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme": [
+        "document",
+        "argument",
+        "accumul"
+      ],
+      "preceded_by_phoneme": [
+        "k",
+        "ɡ"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_JU_M with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_FULL",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "communic",
+        "reputat",
+        "tribute",
+        "computat",
+        "amputat"
+      ],
+      "followed_by_grapheme": [
+        "d",
+        "m",
+        "n",
+        "t",
+        "c"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_FULL_CORONAL",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "titude",
+        "costume",
+        "produce",
+        "reproduce",
+        "longitude",
+        "latitude"
+      ],
+      "followed_by_grapheme": [
+        "d",
+        "m",
+        "n",
+        "t",
+        "c"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_FULL_CORONAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_FULL_L",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "absolute",
+        "resolute",
+        "dissolute"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_FULL_L with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LU_INITIAL",
+      "phonemes": [
+        "juː"
+      ],
+      "surface": "u",
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme_not": [
+        "value",
+        "volum",
+        "curlew",
+        "failure"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩, ⟨ue⟩, ⟨ew⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_LU_INITIAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WORK",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "or"
+      ],
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "word_contains_grapheme": [
+        "work"
+      ],
+      "followed_by": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_WORK with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_FULL",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "alcohol",
+        "gunshot",
+        "laptop",
+        "desktop",
+        "headshot",
+        "snapshot",
+        "slingshot",
+        "teapot",
+        "hotspot",
+        "robot",
+        "jackpot"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ before multiple consonants",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_RECORD_OR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "record",
+        "transport",
+        "escort",
+        "airport",
+        "discord",
+        "import",
+        "export"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_RECORD_OR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OLL_GOAT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "roll",
+        "toll",
+        "poll"
+      ],
+      "followed_by_grapheme": [
+        "ll",
+        "l"
+      ],
+      "word_contains_grapheme_not": [
+        "trolley",
+        "pollen",
+        "pollut",
+        "apollo",
+        "polly",
+        "molly",
+        "toller",
+        "stollen",
+        "rollick",
+        "carroll",
+        "apoll",
+        "tollan"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in closed syllables before ⟨ll⟩, /oʊ/ roll",
+      "citation_status": "cited",
+      "notes": "EN_GB_OLL_GOAT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IR_PRICE",
+      "phonemes": [
+        "ɜːɹ",
+        "ɪɹ"
+      ],
+      "surface": "aɪɹ",
+      "grapheme": [
+        "ir"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "virus",
+        "siren",
+        "irish",
+        "iris",
+        "environ",
+        "firing",
+        "hiring",
+        "wiring",
+        "tiring",
+        "inspiring",
+        "admiring",
+        "requiring",
+        "retiring",
+        "expiring",
+        "acquiring",
+        "spiral",
+        "pirate",
+        "giro",
+        "aspiring",
+        "ireland"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ir⟩ before a vowel, /aɪr/ virus, wiring",
+      "citation_status": "cited",
+      "notes": "EN_GB_IR_PRICE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LU_OPEN",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "lucy",
+        "lucas",
+        "luna",
+        "lucid",
+        "ludic",
+        "illumin",
+        "lubric",
+        "lucif",
+        "lucrat",
+        "luke",
+        "illus",
+        "lurid",
+        "allud",
+        "fluid",
+        "salut",
+        "lucil"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_LU_OPEN with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_QUARTER",
+      "phonemes": [
+        "ɑːɹ",
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "word_contains_grapheme": [
+        "quarter"
+      ],
+      "followed_by": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_QUARTER with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IER_R",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "word_final": true,
+      "word_contains_grapheme": [
+        "sier",
+        "lier",
+        "pier",
+        "tier",
+        "dier",
+        "vier",
+        "rier",
+        "nier",
+        "mier",
+        "gier",
+        "kier",
+        "fier",
+        "bier",
+        "zier"
+      ],
+      "word_contains_grapheme_not": [
+        "soldier",
+        "premier",
+        "cashier",
+        "brigadier",
+        "chandelier",
+        "cavalier",
+        "frontier"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed, starter",
+      "citation_status": "cited",
+      "notes": "EN_GB_IER_R with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUND_WOUND",
+      "phonemes": [
+        "aʊ",
+        "uː",
+        "ʌ"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "ou"
+      ],
+      "word": [
+        "wounded",
+        "wounds",
+        "wound"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩, /uː/ soup, wound",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUND_WOUND with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_ELY",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_grapheme_3": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "bely",
+        "cely",
+        "dely",
+        "fely",
+        "gely",
+        "kely",
+        "lely",
+        "mely",
+        "nely",
+        "pely",
+        "sely",
+        "tely",
+        "vely",
+        "zely"
+      ],
+      "word_contains_grapheme_not": [
+        "lovely",
+        "somely",
+        "comely",
+        "prively"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_ELY with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_E_ELY",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_grapheme_3": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "bely",
+        "cely",
+        "dely",
+        "fely",
+        "gely",
+        "kely",
+        "lely",
+        "mely",
+        "nely",
+        "pely",
+        "sely",
+        "tely",
+        "vely",
+        "zely"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_E_ELY with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_ELY",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_grapheme_3": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "bely",
+        "cely",
+        "dely",
+        "fely",
+        "gely",
+        "kely",
+        "lely",
+        "mely",
+        "nely",
+        "pely",
+        "sely",
+        "tely",
+        "vely",
+        "zely"
+      ],
+      "word_contains_grapheme_not": [
+        "rudely",
+        "surely",
+        "solutely"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_ELY with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UNI_INITIAL",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "uniq",
+        "unit",
+        "univ",
+        "unif",
+        "unic",
+        "unio",
+        "unis"
+      ],
+      "word_contains_grapheme_not": [
+        "uninter"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_UNI_INITIAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_HEIR",
+      "phonemes": [
+        "iː",
+        "eɪ",
+        "aɪ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "ei"
+      ],
+      "word_contains_grapheme": [
+        "heir"
+      ],
+      "word_contains_grapheme_not": [
+        "their"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨eir⟩, /ɛər/ heir, madeira, their",
+      "citation_status": "cited",
+      "notes": "EN_GB_HEIR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IQUE_I",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "qu"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "nique",
+        "tique",
+        "sique"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, sound-to-spelling row /iː/, i...e machine",
+      "citation_status": "cited",
+      "notes": "EN_GB_IQUE_I with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUR_NORTH",
+      "phonemes": [
+        "aʊəɹ",
+        "ʊəɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "our"
+      ],
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "court",
+        "course",
+        "source",
+        "four",
+        "pour",
+        "mourn",
+        "bourbon"
+      ],
+      "word_contains_grapheme_not": [
+        "courtes"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨our⟩ stressed, /ɔːr/ four, courtesan, discourse",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUR_NORTH with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUR_NORTH_FINAL",
+      "phonemes": [
+        "aʊəɹ",
+        "ʊəɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "our"
+      ],
+      "word_final": true,
+      "word_contains_grapheme": [
+        "pour"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨our⟩ stressed, /ɔːr/ four, courtesan, discourse",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUR_NORTH_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUR_NORTH_PREVOCALIC",
+      "phonemes": [
+        "aʊəɹ",
+        "ʊəɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "our"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "pour"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨our⟩ stressed, /ɔːr/ four, courtesan, discourse",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUR_NORTH_PREVOCALIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_SQUARE_PREVOCALIC",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "swear",
+        "wear",
+        "bear",
+        "pear"
+      ],
+      "word_contains_grapheme_not": [
+        "beard",
+        "weary",
+        "wearie",
+        "wearil",
+        "wearis",
+        "weariness",
+        "appear",
+        "spear",
+        "pearl",
+        "bearnaise",
+        "repear"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere, /ɛər/ pear, bearish, wearing",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_SQUARE_PREVOCALIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_SQUARE",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "swear",
+        "wear",
+        "bear",
+        "pear"
+      ],
+      "word_contains_grapheme_not": [
+        "beard",
+        "weary",
+        "wearie",
+        "wearil",
+        "wearis",
+        "weariness",
+        "appear",
+        "spear",
+        "pearl",
+        "bearnaise",
+        "repear"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere, /ɛər/ pear, bearish, wearing",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_SQUARE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AUGH_BATH",
+      "phonemes": [
+        "ɔː",
+        "ɑː",
+        "ɒ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "au"
+      ],
+      "word_contains_grapheme": [
+        "laugh",
+        "draught"
+      ],
+      "word_contains_grapheme_not": [
+        "slaugh",
+        "flaugh"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨au⟩, /ɑː/ (RP), /æ/ (GA) laughter, draught",
+      "citation_status": "cited",
+      "notes": "EN_GB_AUGH_BATH with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OVE_GOOSE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "word_contains_grapheme": [
+        "mov",
+        "prove",
+        "proving",
+        "proval"
+      ],
+      "word_contains_grapheme_not": [
+        "proven",
+        "proverb"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /uː/ who, doable; o_e /uː/ move, lose",
+      "citation_status": "cited",
+      "notes": "EN_GB_OVE_GOOSE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ER_BEFORE_IV",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "ɪɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_phoneme": [
+        "i"
+      ],
+      "followed_by_2": "vowel",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ followed by a vowel, /ɪər/",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_BEFORE_IV with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AR_BEFORE_IV",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "marri",
+        "carri"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ followed by a vowel, /ɛər/ area, vary",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_BEFORE_IV with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_BEFORE_IV",
+      "phonemes": [
+        "ɔːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_2": "vowel",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ elsewhere, stressed, /ɔːr/ boring",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_BEFORE_IV with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_I_E_FLEECE",
+      "phonemes": [
+        "ɪ",
+        "aɪ",
+        "iː"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "machine",
+        "magazine",
+        "marine",
+        "routine",
+        "limousine",
+        "vaccine",
+        "ravine",
+        "sardine",
+        "cuisine",
+        "submarine",
+        "trampoline",
+        "gasoline",
+        "regime",
+        "prestige",
+        "elite",
+        "petite",
+        "police",
+        "fatigue",
+        "intrigue",
+        "suite",
+        "valentine-x",
+        "tangerine",
+        "nectarine"
+      ],
+      "word_contains_grapheme_not": [
+        "routinel-x",
+        "machinery-x",
+        "elites-x"
+      ],
+      "followed_by_grapheme": [
+        "n",
+        "c",
+        "t",
+        "m",
+        "g",
+        "gu"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨i_e⟩, /iː/ police, elite; sound-to-spelling row /iː/, i...e machine",
+      "citation_status": "cited",
+      "notes": "EN_GB_I_E_FLEECE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_BEFORE_CIV",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i",
+        "e"
+      ],
+      "followed_by_3": "vowel",
+      "word_contains_grapheme_not": [
+        "foliage-x",
+        "onion"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 53 and p. 182",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_BEFORE_CIV with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_E_BEFORE_CIV",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i",
+        "e"
+      ],
+      "followed_by_3": "vowel",
+      "word_contains_grapheme_not": [
+        "special",
+        "precious",
+        "discretion",
+        "premier",
+        "epider"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 53 and p. 182",
+      "citation_status": "cited",
+      "notes": "EN_GB_E_BEFORE_CIV with the vowel of this accent."
+    },
+    {
       "id": "EN_GB_WAR",
       "phonemes": [
         "ɑːɹ"
@@ -217,7 +2716,8 @@
         "ar"
       ],
       "preceded_by_phoneme": [
-        "w"
+        "w",
+        "kw"
       ],
       "stress": "stressed",
       "followed_by": "consonant",
@@ -239,7 +2739,8 @@
         "ar"
       ],
       "preceded_by_phoneme": [
-        "w"
+        "w",
+        "kw"
       ],
       "stress": "stressed",
       "word_final": true,
@@ -2371,6 +4872,483 @@
     "move": "muv",
     "prove": "pɹuv",
     "lose": "luz",
-    "sure": "ʃʊɹ"
+    "sure": "ʃʊɹ",
+    "area": "ˈɛɹiə",
+    "reward": "ɹɪˈwɔɹd",
+    "rewards": "ɹɪˈwɔɹdz",
+    "rewarded": "ɹɪˈwɔɹdɪd",
+    "rewarding": "ɹɪˈwɔɹdɪŋ",
+    "people": "ˈpipəl",
+    "peoples": "ˈpipəlz",
+    "pretty": "ˈpɹɪti",
+    "business": "ˈbɪznəs",
+    "businesses": "ˈbɪznəsɪz",
+    "water": "ˈwɔtɚ",
+    "waters": "ˈwɔtɚz",
+    "idea": "aɪˈdiə",
+    "ideas": "aɪˈdiəz",
+    "really": "ˈɹɪli",
+    "real": "ɹil",
+    "realize": "ˈɹilaɪz",
+    "realise": "ˈɹilaɪz",
+    "realized": "ˈɹilaɪzd",
+    "realised": "ˈɹilaɪzd",
+    "gonna": "ˈɡənə",
+    "john": "dʒɑn",
+    "johnny": "ˈdʒɑni",
+    "george": "dʒɔdʒ",
+    "colonel": "ˈkɝnəl",
+    "sergeant": "ˈsɑɹdʒənt",
+    "iron": "ˈaɪɹn",
+    "shoe": "ʃu",
+    "shoes": "ʃuz",
+    "aunt": "ænt",
+    "aunts": "ænts",
+    "owe": "oʊ",
+    "owed": "oʊd",
+    "owes": "oʊz",
+    "restaurant": "ˈɹɛstəɹɑnt",
+    "soldier": "ˈsoʊldʒɚ",
+    "soldiers": "ˈsoʊldʒɚz",
+    "theory": "ˈθɪɹi",
+    "theories": "ˈθɪɹiz",
+    "journey": "ˈdʒɝni",
+    "tongue": "tʌŋ",
+    "tongues": "tʌŋz",
+    "foreign": "ˈfɔɹən",
+    "foreigner": "ˈfɔɹənɚ",
+    "foreigners": "ˈfɔɹənɚz",
+    "forest": "ˈfɔɹəst",
+    "forests": "ˈfɔɹəsts",
+    "weight": "weɪt",
+    "knowledge": "ˈnɑlɪdʒ",
+    "suggest": "səɡˈdʒɛst",
+    "suggested": "səɡˈdʒɛstəd",
+    "suggesting": "səɡˈdʒɛstɪŋ",
+    "suggests": "səɡˈdʒɛsts",
+    "suggestion": "səɡˈdʒɛstʃən",
+    "suggestions": "səɡˈdʒɛstʃənz",
+    "wolf": "wʊlf",
+    "wolves": "wʊlvz",
+    "honour": "ˈɑnɚ",
+    "honor": "ˈɑnɚ",
+    "liar": "ˈlaɪɹ",
+    "liars": "ˈlaɪɹz",
+    "lawyer": "ˈlɔjɚ",
+    "lawyers": "ˈlɔjɚz",
+    "lieutenant": "luˈtɛnənt",
+    "parents": "ˈpɛɹənts",
+    "parent": "ˈpɛɹənt",
+    "leopard": "ˈlɛpɚd",
+    "leopards": "ˈlɛpɚdz",
+    "jeopardy": "ˈdʒɛpɚdi",
+    "director": "dɚˈɛktɚ",
+    "directors": "dɚˈɛktɚz",
+    "direct": "dɚˈɛkt",
+    "directly": "dɚˈɛktli",
+    "direction": "dɚˈɛkʃən",
+    "directions": "dɚˈɛkʃənz",
+    "directed": "dɚˈɛktəd",
+    "create": "kɹiˈeɪt",
+    "created": "kɹiˈeɪtɪd",
+    "creates": "kɹiˈeɪts",
+    "creating": "kɹiˈeɪtɪŋ",
+    "creation": "kɹiˈeɪʃən",
+    "creator": "kɹiˈeɪtɚ",
+    "creative": "kɹiˈeɪtɪv",
+    "creature": "ˈkɹitʃɚ",
+    "creatures": "ˈkɹitʃɚz",
+    "theatre": "ˈθiətɚ",
+    "theater": "ˈθiətɚ",
+    "career": "kəˈɹɪɹ",
+    "careers": "kəˈɹɪɹz",
+    "chinese": "tʃaɪˈniz",
+    "literally": "ˈlɪtɚəli",
+    "vehicle": "ˈviɪkəl",
+    "vehicles": "ˈviɪkəlz",
+    "modern": "ˈmɑdɚn",
+    "ruin": "ˈɹuɪn",
+    "ruined": "ˈɹuɪnd",
+    "fluid": "ˈfluɪd",
+    "suicide": "ˈsuɪsaɪd",
+    "ocean": "ˈoʊʃən",
+    "oceans": "ˈoʊʃənz",
+    "louis": "ˈluɪs",
+    "sean": "ʃɔn",
+    "pizza": "ˈpitsə",
+    "pizzas": "ˈpitsəz",
+    "poem": "ˈpoʊɪm",
+    "poems": "ˈpoʊɪmz",
+    "poet": "ˈpoʊɪt",
+    "poets": "ˈpoʊɪts",
+    "poetry": "ˈpoʊɪtɹi",
+    "weird": "wɪɹd",
+    "false": "fɔls",
+    "warrant": "ˈwɔɹənt",
+    "warrior": "ˈwɔɹiɚ",
+    "warriors": "ˈwɔɹiɚz",
+    "dossier": "ˈdɑsieɪ",
+    "hotel": "hoʊˈtɛl",
+    "hotels": "hoʊˈtɛlz",
+    "reality": "ɹiˈæləti",
+    "basically": "ˈbeɪsɪkəli",
+    "garage": "ɡəˈɹɑʒ",
+    "series": "ˈsɪɹiz",
+    "thy": "ðaɪ",
+    "thou": "ðaʊ",
+    "thee": "ði",
+    "key": "ki",
+    "quay": "ki",
+    "museum": "mjuˈziəm",
+    "heroine": "ˈhɛɹoʊɪn",
+    "vegetable": "ˈvɛdʒtəbəl",
+    "vegetables": "ˈvɛdʒtəbəlz",
+    "chocolate": "ˈtʃɔklət",
+    "chocolates": "ˈtʃɔkləts",
+    "comfortable": "ˈkʌmfɚtəbəl",
+    "biscuit": "ˈbɪskɪt",
+    "biscuits": "ˈbɪskɪts",
+    "circuit": "ˈsɝkɪt",
+    "circuits": "ˈsɝkɪts",
+    "choir": "ˈkwaɪɹ",
+    "castle": "ˈkæsəl",
+    "debt": "dɛt",
+    "answer": "ˈænsɚ",
+    "answers": "ˈænsɚz",
+    "answered": "ˈænsɚd",
+    "sword": "sɔɹd",
+    "swords": "sɔɹdz",
+    "yacht": "jɑt",
+    "salmon": "ˈsæmən",
+    "height": "haɪt",
+    "heights": "haɪts",
+    "bury": "ˈbɛɹi",
+    "buried": "ˈbɛɹid",
+    "police": "pəˈlis",
+    "champagne": "ʃæmˈpeɪn",
+    "campaign": "kæmˈpeɪn",
+    "campaigns": "kæmˈpeɪnz",
+    "machine": "məˈʃin",
+    "machines": "məˈʃinz",
+    "machinery": "məˈʃinəɹi",
+    "marine": "məˈɹin",
+    "marines": "məˈɹinz",
+    "parachute": "ˈpæɹəʃut",
+    "biology": "baɪˈɑlədʒi",
+    "quarrel": "ˈkwɔɹəl",
+    "january": "ˈdʒænjuɛɹi",
+    "february": "ˈfɛbjuɛɹi",
+    "wednesday": "ˈwɛnzdeɪ",
+    "saturday": "ˈsætɚdeɪ",
+    "forever": "fəɹˈɛvɚ",
+    "upset": "ʌpˈsɛt",
+    "situation": "sɪtʃuˈeɪʃən",
+    "situations": "sɪtʃuˈeɪʃənz",
+    "attorney": "əˈtɝni",
+    "attorneys": "əˈtɝniz",
+    "mistake": "mɪˈsteɪk",
+    "mistakes": "mɪˈsteɪks",
+    "mistaken": "mɪˈsteɪkən",
+    "amen": "eɪˈmɛn",
+    "awesome": "ˈɔsəm",
+    "awful": "ˈɔfəl",
+    "awfully": "ˈɔfəli",
+    "jesus": "ˈdʒizəs",
+    "ryan": "ˈɹaiən",
+    "brian": "ˈbɹaiən",
+    "karen": "ˈkɛɹən",
+    "louise": "luˈiz",
+    "maria": "məˈɹiə",
+    "california": "kæləˈfɔɹnjə",
+    "chicago": "ʃɪˈkɑɡoʊ",
+    "lisa": "ˈlisə",
+    "leo": "ˈlioʊ",
+    "video": "ˈvɪdioʊ",
+    "videos": "ˈvɪdioʊz",
+    "neighborhood": "ˈneɪbɚhʊd",
+    "neighbourhood": "ˈneɪbɚhʊd",
+    "neighbor": "ˈneɪbɚ",
+    "neighbour": "ˈneɪbɚ",
+    "neighbors": "ˈneɪbɚz",
+    "neighbours": "ˈneɪbɚz",
+    "grandma": "ˈɡɹænmɑ",
+    "grandpa": "ˈɡɹænpɑ",
+    "papa": "ˈpɑpə",
+    "weekend": "ˈwikɛnd",
+    "weekends": "ˈwikɛndz",
+    "cigarette": "sɪɡəˈɹɛt",
+    "cigarettes": "sɪɡəˈɹɛts",
+    "personal": "ˈpɝsənəl",
+    "personally": "ˈpɝsənəli",
+    "person": "ˈpɝsən",
+    "persons": "ˈpɝsənz",
+    "husband": "ˈhʌzbənd",
+    "husbands": "ˈhʌzbəndz",
+    "gentlemen": "ˈdʒɛntəlmən",
+    "gentleman": "ˈdʒɛntəlmən",
+    "conversation": "kɑnvɚˈseɪʃən",
+    "conversations": "kɑnvɚˈseɪʃənz",
+    "disappear": "dɪsəˈpɪɹ",
+    "disappeared": "dɪsəˈpɪɹd",
+    "disappointed": "dɪsəˈpɔɪntɪd",
+    "disappointment": "dɪsəˈpɔɪntmənt",
+    "disagree": "dɪsəˈɡɹi",
+    "disappearance": "dɪsəˈpɪɹəns",
+    "research": "ˈɹisɝtʃ",
+    "aside": "əˈsaɪd",
+    "cannot": "ˈkænɑt",
+    "jr": "ˈdʒunjɚ",
+    "mrs": "ˈmɪsɪz",
+    "pistol": "ˈpɪstəl",
+    "april": "ˈeɪpɹəl",
+    "library": "ˈlaɪbɹɛɹi",
+    "bravo": "ˈbɹɑvoʊ",
+    "guitar": "ɡɪˈtɑɹ",
+    "guitars": "ɡɪˈtɑɹz",
+    "coincidence": "koʊˈɪnsədəns",
+    "extraordinary": "ɪkˈstɹɔɹdənɛɹi",
+    "education": "ˌɛdʒəˈkeɪʃən",
+    "assure": "əˈʃʊɹ",
+    "assured": "əˈʃʊɹd",
+    "tuesday": "ˈtuzdeɪ",
+    "thursday": "ˈθɝzdeɪ",
+    "nuclear": "ˈnukliɚ",
+    "reaction": "ɹiˈækʃən",
+    "reactions": "ɹiˈækʃənz",
+    "margaret": "ˈmɑɹɡɹət",
+    "influence": "ˈɪnfluəns",
+    "russia": "ˈɹʌʃə",
+    "russian": "ˈɹʌʃən",
+    "russians": "ˈɹʌʃənz",
+    "asia": "ˈeɪʒə",
+    "asian": "ˈeɪʒən",
+    "centre": "ˈsɛntɚ",
+    "centres": "ˈsɛntɚz",
+    "deputy": "ˈdɛpjuti",
+    "ian": "ˈiən",
+    "scientific": "ˌsaiənˈtɪfɪk",
+    "chaos": "ˈkeɪɑs",
+    "procedure": "pɹəˈsidʒɚ",
+    "procedures": "pɹəˈsidʒɚz",
+    "represent": "ˌɹɛpɹɪˈzɛnt",
+    "represents": "ˌɹɛpɹɪˈzɛnts",
+    "recommend": "ˌɹɛkəˈmɛnd",
+    "recommended": "ˌɹɛkəˈmɛndɪd",
+    "interrupt": "ˌɪntəˈɹʌpt",
+    "interrupted": "ˌɪntəˈɹʌptɪd",
+    "interrupting": "ˌɪntəˈɹʌptɪŋ",
+    "surgeon": "ˈsɝdʒən",
+    "surgeons": "ˈsɝdʒənz",
+    "obey": "əˈbeɪ",
+    "obeyed": "əˈbeɪd",
+    "liquor": "ˈlɪkɚ",
+    "headache": "ˈhɛdeɪk",
+    "headaches": "ˈhɛdeɪks",
+    "stomachache": "ˈstʌməkeɪk",
+    "alexander": "ˌælɪɡˈzændɚ",
+    "opera": "ˈɑpəɹə",
+    "operas": "ˈɑpəɹəz",
+    "aaron": "ˈɛɹən",
+    "ruth": "ɹuθ",
+    "admiral": "ˈædməɹəl",
+    "possession": "pəˈzɛʃən",
+    "possess": "pəˈzɛs",
+    "possessed": "pəˈzɛst",
+    "owen": "ˈoʊɪn",
+    "muscle": "ˈmʌsəl",
+    "muscles": "ˈmʌsəlz",
+    "ambassador": "æmˈbæsədɚ",
+    "magnificent": "mæɡˈnɪfɪsənt",
+    "superior": "suˈpɪɹiɚ",
+    "potato": "pəˈteɪtoʊ",
+    "potatoes": "pəˈteɪtoʊz",
+    "colleague": "ˈkɑliɡ",
+    "colleagues": "ˈkɑliɡz",
+    "dessert": "dɪˈzɝt",
+    "desserts": "dɪˈzɝts",
+    "korea": "kəˈɹiə",
+    "korean": "kəˈɹiən",
+    "wisdom": "ˈwɪzdəm",
+    "proposal": "pɹəˈpoʊzəl",
+    "proposals": "pɹəˈpoʊzəlz",
+    "soviet": "ˈsoʊviət",
+    "abroad": "əˈbɹɔd",
+    "analysis": "əˈnælɪsɪs",
+    "diary": "ˈdaɪəɹi",
+    "casino": "kəˈsinoʊ",
+    "european": "ˌjʊɹəˈpiən",
+    "massage": "məˈsɑʒ",
+    "dramatic": "dɹəˈmætɪk",
+    "drama": "ˈdɹɑmə",
+    "patrol": "pəˈtɹoʊl",
+    "recall": "ɹɪˈkɔl",
+    "recorded": "ɹɪˈkɔɹdəd",
+    "recording": "ɹɪˈkɔɹdɪŋ",
+    "absolute": "ˈæbsəlut",
+    "smooth": "smuð",
+    "thus": "ðʌs",
+    "farewell": "ˌfɛɹˈwɛl",
+    "nearby": "ˌnɪɹˈbaɪ",
+    "everyday": "ˈɛvɹideɪ",
+    "michelle": "mɪˈʃɛl",
+    "nicole": "nɪˈkoʊl",
+    "christine": "kɹɪˈstin",
+    "rebecca": "ɹɪˈbɛkə",
+    "amanda": "əˈmændə",
+    "virginia": "vɚˈdʒɪniə",
+    "australia": "ɔˈstɹeɪljə",
+    "miami": "maɪˈæmi",
+    "diane": "daɪˈæn",
+    "jesse": "ˈdʒɛsi",
+    "chloe": "ˈkloʊi",
+    "sophie": "ˈsoʊfi",
+    "marie": "məˈɹi",
+    "noah": "ˈnoʊə",
+    "lincoln": "ˈlɪŋkən",
+    "malcolm": "ˈmælkəm",
+    "johnson": "ˈdʒɑnsən",
+    "joseph": "ˈdʒoʊzɪf",
+    "unhappy": "ənˈhæpi",
+    "unable": "əˈneɪbəl",
+    "uncomfortable": "ənˈkʌmfɚtəbəl",
+    "unbelievable": "ˌʌnbəˈlivəbəl",
+    "describe": "dɪˈskɹaɪb",
+    "fred": "fɹɛd",
+    "soul": "soʊl",
+    "warren": "ˈwɑɹən",
+    "insult": "ˈɪnsʌlt",
+    "comrade": "ˈkɑmɹeɪd",
+    "comrades": "ˈkɑmɹeɪdz",
+    "homework": "ˈhoʊmwɝk",
+    "makeup": "ˈmeɪkʌp",
+    "drawing": "ˈdɹɔɪŋ",
+    "drawings": "ˈdɹɔɪŋz",
+    "drawer": "dɹɔɹ",
+    "drawers": "dɹɔɹz",
+    "commissioner": "kəˈmɪʃənɚ",
+    "michael": "ˈmaɪkəl",
+    "london": "ˈlʌndən",
+    "apologize": "əˈpɑlədʒaɪz",
+    "apologise": "əˈpɑlədʒaɪz",
+    "apparently": "əˈpæɹəntli",
+    "apparent": "əˈpæɹənt",
+    "robert": "ˈɹɑbɚt",
+    "daniel": "ˈdænjəl",
+    "universe": "ˈjunɪvɝs",
+    "expert": "ˈɛkspɝt",
+    "experts": "ˈɛkspɝts",
+    "monsieur": "məˈsjɝ",
+    "therefore": "ˈðɛɹfɔɹ",
+    "authority": "əˈθɔɹəti",
+    "doug": "dʌɡ",
+    "lou": "lu",
+    "tyler": "ˈtaɪlɚ",
+    "favourite": "ˈfeɪvɹət",
+    "favorite": "ˈfeɪvɹət",
+    "favourites": "ˈfeɪvɹəts",
+    "favorites": "ˈfeɪvɹəts",
+    "anniversary": "ˌænəˈvɝsəɹi",
+    "personality": "ˌpɝsəˈnæləti",
+    "begun": "bɪˈɡʌn",
+    "refuse": "ɹɪˈfjuz",
+    "diana": "daɪˈænə",
+    "merely": "ˈmɪɹli",
+    "mere": "mɪɹ",
+    "capable": "ˈkeɪpəbəl",
+    "matthew": "ˈmæθju",
+    "goddamn": "ˈɡɑdæm",
+    "engine": "ˈɛndʒɪn",
+    "england": "ˈɪŋɡlənd",
+    "english": "ˈɪŋɡlɪʃ",
+    "relationship": "ɹiˈleɪʃənʃɪp",
+    "relationships": "ɹiˈleɪʃənʃɪps",
+    "organization": "ˌɔɹɡənəˈzeɪʃən",
+    "organisation": "ˌɔɹɡənəˈzeɪʃən",
+    "policeman": "pəˈlismən",
+    "policemen": "pəˈlismən",
+    "tour": "tʊɚ",
+    "ones": "wʌnz",
+    "gives": "ɡɪvz",
+    "narrator": "ˈnæɹeɪtɚ",
+    "cough": "ˈkɔf",
+    "coughs": "ˈkɔfs",
+    "coughed": "ˈkɔft",
+    "coughing": "ˈkɔfɪŋ",
+    "trough": "ˈtɹɔf",
+    "dough": "ˈdoʊ",
+    "doughnut": "ˈdoʊnʌt",
+    "doughnuts": "ˈdoʊnʌts",
+    "bough": "ˈbaʊ",
+    "boughs": "ˈbaʊz",
+    "plough": "ˈplaʊ",
+    "ploughed": "ˈplaʊd",
+    "drought": "ˈdɹaʊt",
+    "droughts": "ˈdɹaʊts",
+    "thorough": "ˈθɝoʊ",
+    "thoroughly": "ˈθɝoʊli",
+    "borough": "ˈbɝoʊ",
+    "boroughs": "ˈbɝoʊz",
+    "unknown": "ʌnˈnoʊn",
+    "darknet": "ˈdɑɹknɛt",
+    "café": "kæˈfeɪ",
+    "cafés": "kæˈfeɪz",
+    "cafe": "kæˈfeɪ",
+    "cafes": "kæˈfeɪz",
+    "cybercafé": "ˈsaɪbɚkæfeɪ",
+    "cliché": "kliˈʃeɪ",
+    "clichés": "kliˈʃeɪz",
+    "fiancé": "ˌfiɑnˈseɪ",
+    "fiancée": "ˌfiɑnˈseɪ",
+    "résumé": "ˈɹɛzəmeɪ",
+    "rhino": "ˈɹaɪnoʊ",
+    "severe": "sɪˈvɪɹ",
+    "severely": "sɪˈvɪɹli",
+    "sincere": "sɪnˈsɪɹ",
+    "sincerely": "sɪnˈsɪɹli",
+    "interfere": "ˌɪntɚˈfɪɹ",
+    "interfered": "ˌɪntɚˈfɪɹd",
+    "interference": "ˌɪntɚˈfɪɹəns",
+    "atmosphere": "ˈætməsfɪɹ",
+    "elsewhere": "ˌɛlsˈwɛɹ",
+    "variety": "vəˈɹaiəti",
+    "varieties": "vəˈɹaiətiz",
+    "society": "səˈsaiəti",
+    "societies": "səˈsaiətiz",
+    "anxiety": "æŋˈzaiəti",
+    "sobriety": "səˈbɹaiəti",
+    "association": "əˌsoʊsiˈeɪʃən",
+    "associations": "əˌsoʊsiˈeɪʃənz",
+    "react": "ɹiˈækt",
+    "reacted": "ɹiˈæktɪd",
+    "appreciate": "əˈpɹiʃieɪt",
+    "appreciated": "əˈpɹiʃieɪtɪd",
+    "piano": "piˈænoʊ",
+    "cooperate": "koʊˈɑpəɹeɪt",
+    "cooperation": "koʊˌɑpəˈɹeɪʃən",
+    "co-operate": "koʊˈɑpəɹeɪt",
+    "co-operation": "koʊˌɑpəˈɹeɪʃən",
+    "operate": "ˈɑpəɹeɪt",
+    "operated": "ˈɑpəɹeɪtɪd",
+    "operating": "ˈɑpəɹeɪtɪŋ",
+    "operator": "ˈɑpəɹeɪtɚ",
+    "operators": "ˈɑpəɹeɪtɚz",
+    "united": "juˈnaɪtɪd",
+    "alive": "əˈlaɪv",
+    "july": "dʒuˈlaɪ",
+    "engagement": "ɪŋˈɡeɪdʒmənt",
+    "engaged": "ɪŋˈɡeɪdʒd",
+    "engage": "ɪŋˈɡeɪdʒ",
+    "somehow": "ˈsʌmhaʊ",
+    "photograph": "ˈfoʊtəɡɹæf",
+    "photographs": "ˈfoʊtəɡɹæfs",
+    "hero": "ˈhɪɹoʊ",
+    "heroes": "ˈhɪɹoʊz",
+    "women": "ˈwɪmən",
+    "humour": "ˈhjumɚ",
+    "humor": "ˈhjumɚ",
+    "surely": "ˈʃʊɹli",
+    "gimme": "ˈɡɪmi",
+    "minute": "ˈmɪnət",
+    "minutes": "ˈmɪnəts"
   }
 }

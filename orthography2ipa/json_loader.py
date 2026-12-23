@@ -102,7 +102,7 @@ _STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": (
 _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
 #: List keys whose entries are non-empty strings.
 _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
-                              "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
+                              "second_stress_beginnings", "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
                               "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
 _STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
@@ -163,6 +163,8 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         penult_stress_endings=tuple(raw_stress.get("penult_stress_endings", ())),
         antepenult_stress_endings=tuple(
             raw_stress.get("antepenult_stress_endings", ())),
+        second_stress_beginnings=tuple(
+            raw_stress.get("second_stress_beginnings", ())),
         unstressed_prefixes=tuple(
             raw_stress.get("unstressed_prefixes", ())),
         schwa_rimes=tuple(raw_stress.get("schwa_rimes", ())),

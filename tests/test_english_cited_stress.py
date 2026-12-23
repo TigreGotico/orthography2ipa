@@ -52,7 +52,7 @@ def test_syllables_before_the_stress(word):
 
 @pytest.mark.parametrize("word,gb", [
     ("village", "ˈvɪlɪdʒ"), ("extremely", "ɪkˈstɹiːmli"), ("completely", "kəmˈpliːtli"),
-    ("sign", "ˈsaɪn"), ("signal", "ˈsɪɡnəl"), ("magnet", "ˈmæɡnət"), ("language", "ˈlæŋɡwɪdʒ"),
+    ("sign", "ˈsaɪn"), ("signal", "ˈsɪɡnəl"), ("magnet", "ˈmæɡnɪt"), ("language", "ˈlæŋɡwɪdʒ"),
     ("actual", "ˈæktʃuəl"), ("individual", "ˌɪndɪˈvɪdʒuəl"), ("four", "ˈfɔː"), ("bear", "ˈbɛə"),
     ("laugh", "ˈlɑːf"), ("tough", "ˈtʌf"), ("doubt", "ˈdaʊt"), ("honest", "ˈɒnəst"),
     ("movie", "ˈmuːvi"), ("coffee", "ˈkɒfi"), ("office", "ˈɒfɪs"), ("exact", "ɪɡˈzækt"),

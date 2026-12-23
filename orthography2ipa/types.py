@@ -376,6 +376,7 @@ class StressRules:
     final_stress_endings: Tuple[str, ...] = ()
     penult_stress_endings: Tuple[str, ...] = ()
     antepenult_stress_endings: Tuple[str, ...] = ()
+    second_stress_beginnings: Tuple[str, ...] = ()
     unstressed_prefixes: Tuple[str, ...] = ()
     schwa_rimes: Tuple[str, ...] = ()
     marked_vowels: Tuple[str, ...] = ()

@@ -47,7 +47,7 @@
     ]
   },
   "inherits": "en-GB",
-  "notes": "Canadian English. Rhotic; close to GA with: CANADIAN RAISING: /aɪ/ → [ʌɪ] before voiceless C (knife, ice); /aʊ/ → [ʌʊ] before voiceless C (out, about). CAUGHT-COT merger universal. Source: Wells (1982) vol. 3. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are, your and was are restated in this spec's rhotic notation, after the Canadian lines of Wiktionary: are /ɑɹ/ ('GA, Standard Canadian' strong form, revision 95563998), written ɑːɹ as in car; your /jʊəɹ/ ('CA', revision 94591594), written as in cure; was /wʌz/ ('Canada' strong form, revision 95477958).",
+  "notes": "Canadian English. Rhotic; close to GA with: CANADIAN RAISING: /aɪ/ → [ʌɪ] before voiceless C (knife, ice); /aʊ/ → [ʌʊ] before voiceless C (out, about). CAUGHT-COT merger universal. Source: Wells (1982) vol. 3. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are, your and was are restated in this spec's rhotic notation, after the Canadian lines of Wiktionary: are /ɑɹ/ ('GA, Standard Canadian' strong form, revision 95563998), written ɑːɹ as in car; your /jʊəɹ/ ('CA', revision 94591594), written as in cure; was /wʌz/ ('Canada' strong form, revision 95477958). ENDING \"ture\" is [tʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sure\" is [ʒəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssure\" is [ʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tures\" is [tʃəɹz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəɹd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəɹz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəɹd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəɹz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəɹd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\").",
   "quality": "skeleton",
   "script_type": "alphabet",
   "sources": [
@@ -89,6 +89,358 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_UR_UNSTRESSED_PRECONS",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_UNSTRESSED_PRECONS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UR_UNSTRESSED_FINAL",
+      "phonemes": [
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ur"
+      ],
+      "stress": "unstressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "citation_status": "cited",
+      "notes": "EN_GB_UR_UNSTRESSED_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_FULL",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "uniform",
+        "platform",
+        "airport",
+        "passport",
+        "popcorn",
+        "unicorn",
+        "seaport",
+        "heliport",
+        "waveform",
+        "microform",
+        "landlord",
+        "overlord"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ERED",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er",
+        "or",
+        "ur"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed, starter",
+      "citation_status": "cited",
+      "notes": "EN_GB_ERED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EARED",
+      "phonemes": [
+        "ɪəɹ"
+      ],
+      "surface": "ɪəɹ",
+      "grapheme": [
+        "ear",
+        "eer"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩, /ɪər/ clear",
+      "citation_status": "cited",
+      "notes": "EN_GB_EARED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ARED",
+      "phonemes": [
+        "ɛəɹ"
+      ],
+      "surface": "ɛəɹ",
+      "grapheme": [
+        "are",
+        "air"
+      ],
+      "followed_by_grapheme": [
+        "d",
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "ared",
+        "aired"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨are, air⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_ARED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WORK",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "word_contains_grapheme": [
+        "work"
+      ],
+      "followed_by": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩ after ⟨w⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_WORK with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_RECORD_OR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "record",
+        "transport",
+        "escort",
+        "airport",
+        "discord",
+        "import",
+        "export"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_RECORD_OR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_QUARTER",
+      "phonemes": [
+        "ɑːɹ",
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "word_contains_grapheme": [
+        "quarter"
+      ],
+      "followed_by": "consonant",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_QUARTER with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IER_R",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "word_final": true,
+      "word_contains_grapheme": [
+        "sier",
+        "lier",
+        "pier",
+        "tier",
+        "dier",
+        "vier",
+        "rier",
+        "nier",
+        "mier",
+        "gier",
+        "kier",
+        "fier",
+        "bier",
+        "zier"
+      ],
+      "word_contains_grapheme_not": [
+        "soldier",
+        "premier",
+        "cashier",
+        "brigadier",
+        "chandelier",
+        "cavalier",
+        "frontier"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed, starter",
+      "citation_status": "cited",
+      "notes": "EN_GB_IER_R with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUR_NORTH",
+      "phonemes": [
+        "aʊəɹ",
+        "ʊəɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "our"
+      ],
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "court",
+        "course",
+        "source",
+        "four",
+        "pour",
+        "mourn",
+        "bourbon"
+      ],
+      "word_contains_grapheme_not": [
+        "courtes"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨our⟩ stressed, /ɔːr/ four, courtesan, discourse",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUR_NORTH with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OUR_NORTH_FINAL",
+      "phonemes": [
+        "aʊəɹ",
+        "ʊəɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "our"
+      ],
+      "word_final": true,
+      "word_contains_grapheme": [
+        "pour"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨our⟩ stressed, /ɔːr/ four, courtesan, discourse",
+      "citation_status": "cited",
+      "notes": "EN_GB_OUR_NORTH_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_EAR_SQUARE",
+      "phonemes": [
+        "ɪəɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɛəɹ",
+      "grapheme": [
+        "ear"
+      ],
+      "word_contains_grapheme": [
+        "swear",
+        "wear",
+        "bear",
+        "pear"
+      ],
+      "word_contains_grapheme_not": [
+        "beard",
+        "weary",
+        "wearie",
+        "wearil",
+        "wearis",
+        "weariness",
+        "appear",
+        "spear",
+        "pearl",
+        "bearnaise",
+        "repear"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ear⟩ elsewhere, /ɛər/ pear, bearish, wearing",
+      "citation_status": "cited",
+      "notes": "EN_GB_EAR_SQUARE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AUGH_BATH",
+      "phonemes": [
+        "ɔː",
+        "ɑː",
+        "ɒ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "au"
+      ],
+      "word_contains_grapheme": [
+        "laugh",
+        "draught"
+      ],
+      "word_contains_grapheme_not": [
+        "slaugh",
+        "flaugh"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨au⟩, /ɑː/ (RP), /æ/ (GA) laughter, draught",
+      "citation_status": "cited",
+      "notes": "EN_GB_AUGH_BATH with the vowel of this accent."
+    },
+    {
       "id": "EN_GB_WAR",
       "phonemes": [
         "ɑːɹ"
@@ -98,7 +450,8 @@
         "ar"
       ],
       "preceded_by_phoneme": [
-        "w"
+        "w",
+        "kw"
       ],
       "stress": "stressed",
       "followed_by": "consonant",
@@ -120,7 +473,8 @@
         "ar"
       ],
       "preceded_by_phoneme": [
-        "w"
+        "w",
+        "kw"
       ],
       "stress": "stressed",
       "word_final": true,
@@ -494,7 +848,128 @@
     "sure": "ʃʊəɹ",
     "past": "pæst",
     "can't": "kænt",
-    "shan't": "ʃænt"
+    "shan't": "ʃænt",
+    "water": "ˈwɔːtəɹ",
+    "waters": "ˈwɔːtəɹz",
+    "colonel": "ˈkɜːɹnəl",
+    "sergeant": "ˈsɑːɹdʒənt",
+    "iron": "ˈaɪəɹn",
+    "soldier": "ˈsəʊldʒəɹ",
+    "soldiers": "ˈsəʊldʒəɹz",
+    "journey": "ˈdʒɜːɹni",
+    "foreigner": "ˈfɒɹənəɹ",
+    "foreigners": "ˈfɒɹənəɹz",
+    "honour": "ˈɒnəɹ",
+    "honor": "ˈɒnəɹ",
+    "liar": "ˈlaɪəɹ",
+    "liars": "ˈlaɪəɹz",
+    "lawyer": "ˈlɔːjəɹ",
+    "lawyers": "ˈlɔːjəɹz",
+    "leopard": "ˈlɛpəɹd",
+    "leopards": "ˈlɛpəɹdz",
+    "jeopardy": "ˈdʒɛpəɹdi",
+    "director": "daɪˈɹɛktəɹ",
+    "directors": "daɪˈɹɛktəɹz",
+    "creator": "kɹiˈeɪtəɹ",
+    "creature": "ˈkɹiːtʃəɹ",
+    "creatures": "ˈkɹiːtʃəɹz",
+    "theatre": "ˈθɪətəɹ",
+    "theater": "ˈθɪətəɹ",
+    "career": "kəˈɹɪəɹ",
+    "careers": "kəˈɹɪəɹz",
+    "modern": "ˈmɒdəɹn",
+    "weird": "wɪəɹd",
+    "warrior": "ˈwɒɹiəɹ",
+    "warriors": "ˈwɒɹiəɹz",
+    "circuit": "ˈsɜːɹkɪt",
+    "circuits": "ˈsɜːɹkɪts",
+    "choir": "ˈkwaɪəɹ",
+    "answer": "ˈɑːnsəɹ",
+    "answers": "ˈɑːnsəɹz",
+    "answered": "ˈɑːnsəɹd",
+    "sword": "sɔːɹd",
+    "swords": "sɔːɹdz",
+    "saturday": "ˈsætəɹdeɪ",
+    "forever": "fəɹˈɛvəɹ",
+    "attorney": "əˈtɜːɹni",
+    "attorneys": "əˈtɜːɹniz",
+    "california": "kælɪˈfɔːɹniə",
+    "neighborhood": "ˈneɪbəɹhʊd",
+    "neighbourhood": "ˈneɪbəɹhʊd",
+    "neighbor": "ˈneɪbəɹ",
+    "neighbour": "ˈneɪbəɹ",
+    "neighbors": "ˈneɪbəɹz",
+    "neighbours": "ˈneɪbəɹz",
+    "personal": "ˈpɜːɹsənəl",
+    "personally": "ˈpɜːɹsənəli",
+    "person": "ˈpɜːɹsən",
+    "persons": "ˈpɜːɹsənz",
+    "conversation": "kɒnvəɹˈseɪʃən",
+    "conversations": "kɒnvəɹˈseɪʃənz",
+    "disappear": "dɪsəˈpɪəɹ",
+    "disappeared": "dɪsəˈpɪəɹd",
+    "research": "ɹɪˈsɜːɹtʃ",
+    "jr": "ˈdʒuːnjəɹ",
+    "guitar": "ɡɪˈtɑːɹ",
+    "guitars": "ɡɪˈtɑːɹz",
+    "extraordinary": "ɪkˈstɹɔːɹdənəɹi",
+    "assure": "əˈʃɔːɹ",
+    "assured": "əˈʃɔːɹd",
+    "thursday": "ˈθɜːɹzdeɪ",
+    "nuclear": "ˈnjuːkliəɹ",
+    "margaret": "ˈmɑːɹɡəɹɪt",
+    "centre": "ˈsɛntəɹ",
+    "centres": "ˈsɛntəɹz",
+    "procedure": "pɹəˈsiːdʒəɹ",
+    "procedures": "pɹəˈsiːdʒəɹz",
+    "surgeon": "ˈsɜːɹdʒən",
+    "surgeons": "ˈsɜːɹdʒənz",
+    "liquor": "ˈlɪkəɹ",
+    "alexander": "ˌælɪɡˈzɑːndəɹ",
+    "ambassador": "æmˈbæsədəɹ",
+    "superior": "suːˈpɪəɹiəɹ",
+    "dessert": "dɪˈzɜːɹt",
+    "desserts": "dɪˈzɜːɹts",
+    "recorded": "ɹɪˈkɔːɹdɪd",
+    "recording": "ɹɪˈkɔːɹdɪŋ",
+    "farewell": "ˌfɛəɹˈwɛl",
+    "nearby": "ˌnɪəɹˈbaɪ",
+    "virginia": "vəɹˈdʒɪniə",
+    "homework": "ˈhəʊmwɜːɹk",
+    "drawer": "dɹɔːɹ",
+    "drawers": "dɹɔːɹz",
+    "commissioner": "kəˈmɪʃənəɹ",
+    "robert": "ˈɹɒbəɹt",
+    "universe": "ˈjuːnɪvɜːɹs",
+    "expert": "ˈɛkspɜːɹt",
+    "experts": "ˈɛkspɜːɹts",
+    "monsieur": "məˈsjɜːɹ",
+    "therefore": "ˈðɛəɹfɔːɹ",
+    "tyler": "ˈtaɪləɹ",
+    "anniversary": "ˌænɪˈvɜːɹsəɹi",
+    "personality": "ˌpɜːɹsəˈnælɪti",
+    "merely": "ˈmɪəɹli",
+    "mere": "mɪəɹ",
+    "organization": "ˌɔːɹɡənaɪˈzeɪʃən",
+    "organisation": "ˌɔːɹɡənaɪˈzeɪʃən",
+    "tour": "tʊəɹ",
+    "narrator": "nəˈɹeɪtəɹ",
+    "darknet": "ˈdɑːɹknɛt",
+    "cybercafé": "ˈsaɪbəɹkæfeɪ",
+    "severe": "sɪˈvɪəɹ",
+    "severely": "sɪˈvɪəɹli",
+    "sincere": "sɪnˈsɪəɹ",
+    "sincerely": "sɪnˈsɪəɹli",
+    "interfere": "ˌɪntəɹˈfɪəɹ",
+    "interfered": "ˌɪntəɹˈfɪəɹd",
+    "interference": "ˌɪntəɹˈfɪəɹəns",
+    "atmosphere": "ˈætməsfɪəɹ",
+    "elsewhere": "ˌɛlsˈwɛəɹ",
+    "operator": "ˈɒpəɹeɪtəɹ",
+    "operators": "ˈɒpəɹeɪtəɹz",
+    "humour": "ˈhjuːməɹ",
+    "humor": "ˈhjuːməɹ",
+    "surely": "ˈʃɔːɹli"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {

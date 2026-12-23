@@ -38,7 +38,7 @@ Two more extras serve the scripts of a clone and are never runtime dependencies.
 
 ```python
 import orthography2ipa
-orthography2ipa.transcribe("hello world", "en")    # 'ˈhɛləʊ ˈwɔːld'
+orthography2ipa.transcribe("hello world", "en")    # 'ˈhɛləʊ ˈwɜːld'
 orthography2ipa.transcribe("bona nuèit", "oc")     # 'ˈbunɔ ˈnɥɛit'
 ```
 

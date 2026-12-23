@@ -1488,6 +1488,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.second_stress_beginnings:
+            stress["second"] = sorted(st.second_stress_beginnings, key=lambda a: (-len(a), a))
         if st.stress_words:
             words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
             if len(words) != len(st.stress_words):

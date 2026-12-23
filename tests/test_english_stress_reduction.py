@@ -70,7 +70,7 @@ def test_weak_form_articles_carry_no_stress(en):
     ("common", "ˈkɒmən"),    # unstressed ⟨o⟩
     ("album", "ˈælbəm"),     # unstressed ⟨u⟩
     ("problem", "ˈpɹɒbləm"),  # unstressed ⟨e⟩ in a CLOSED syllable
-    ("open", "ˈɒpən"),
+    ("open", "ˈəʊpən"),
 ])
 def test_unstressed_vowels_reduce_to_schwa(en, word, expected):
     """In RP the vowel of an unstressed syllable is a weak vowel,

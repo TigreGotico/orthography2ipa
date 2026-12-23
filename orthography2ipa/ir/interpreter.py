@@ -1689,6 +1689,9 @@ class Interpreter:
         for ending in st["antepenult"]:
             if lowered.endswith(ending):
                 return max(0, n - 3)
+        for beginning in st.get("second", ()):
+            if lowered.startswith(beginning):
+                return 1
         pos = st["default"]
         index = min(pos - 1, n - 1) if pos >= 1 else max(0, n + pos)
         for prefix in st.get("prefixes", ()):
@@ -2175,6 +2178,25 @@ class Interpreter:
             offset += len(syllable)
         return folded if len(folded) < len(syllables) else None
 
+    def _merge_silent_syllables(self, word: str, ipa: str, path, sylls: List[str], idx: int) -> List[str]:
+        """*sylls* with each inner syllable after *idx* that has no vowel in *ipa* joined to the
+        syllable before it (com.plete.ly)."""
+        if idx < 0 or len(sylls) - idx < 3 or path is None or not path[2] or "".join(path[0]) != ipa:
+            return sylls
+        tokens = self.grapheme_tokens(word)
+        pairs = list(self._token_index(tokens, path[2], path[0]))
+        if len(pairs) != len(path[2]):
+            return sylls
+        owner = self._map_tokens_to_syllables(tokens, sylls)
+        voiced = {owner[t] for t, segment in pairs if self._vowel_offsets(segment)}
+        out: List[str] = []
+        for i, syll in enumerate(sylls):
+            if idx < i < len(sylls) - 1 and i not in voiced:
+                out[-1] += syll
+            else:
+                out.append(syll)
+        return out if len(out) == len(self.syllabify_for_mark(ipa)) else sylls
+
     def _cut_written_syllables(self, word: str, ipa: str, path, syllables: List[str],
                                division: Optional[List[str]]) -> Optional[List[str]]:
         if path is None or not path[2] or "".join(path[0]) != ipa:
@@ -2271,6 +2293,8 @@ class Interpreter:
             ipa_count = self.stress.get("ipa_count")
             sylls = self.syllabify_for_mark(ipa) if ipa_count else self.syllables(word)
             idx = self.detect_stress(word, sylls)
+            if not ipa_count:
+                sylls = self._merge_silent_syllables(word, ipa, path, sylls, idx)
             folded = None if ipa_count else self._fold_inserted_nuclei(word, ipa, path)
             division = self._cut_written_syllables(word, ipa, path, sylls, folded)
             accent2 = self.stress.get("accent2")

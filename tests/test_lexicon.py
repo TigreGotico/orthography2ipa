@@ -32,7 +32,7 @@ def _no_lexicons():
 @pytest.fixture
 def tsv(tmp_path):
     p = tmp_path / "en-GB.tsv"
-    p.write_text("nation\tˈneɪʃən\ncat\tkæt\n", encoding="utf-8")
+    p.write_text("nation\tˈneɪʃn̩\ncat\tkæt\n", encoding="utf-8")
     return p
 
 
@@ -60,7 +60,7 @@ class TestLocalFile:
 
     def test_lexicon_overrides_the_rules(self, tsv):
         register_lexicon("en-GB", str(tsv))
-        assert orthography2ipa.transcribe("nation", "en-GB") == "ˈneɪʃən"
+        assert orthography2ipa.transcribe("nation", "en-GB") == "ˈneɪʃn̩"
 
     def test_clear_restores_rules_only(self, tsv):
         register_lexicon("en-GB", str(tsv))
@@ -77,7 +77,7 @@ class TestLexiconDir:
     def test_dir_is_discovered_by_code(self, tsv):
         set_lexicon_dir(tsv.parent)
         assert available_lexicon_codes() == ["en-GB"]
-        assert orthography2ipa.transcribe("nation", "en-GB") == "ˈneɪʃən"
+        assert orthography2ipa.transcribe("nation", "en-GB") == "ˈneɪʃn̩"
 
     def test_registered_source_wins_over_the_dir(self, tsv, tmp_path):
         other = tmp_path / "other.tsv"

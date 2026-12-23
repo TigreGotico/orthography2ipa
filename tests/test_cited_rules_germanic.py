@@ -161,13 +161,6 @@ def test_en_gb_tion_family_sh():
     assert _t("en-GB", "mission").endswith("ʃən")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Cruttenden (2014): -sion → [ʒən]/[ʃən]; the engine produces "
-    "[vɪzɪɒn] for vision and [tɛnsɪɒn] for tension. The split is conditioned on "
-    "the segment BEFORE the ending, and `grammatical_endings` carries no "
-    "preceding-segment condition, so the ending is spelled out s-i-o-n", raises=AssertionError,
-)
 def test_en_gb_sion_voiced_after_vowel():
     """-sion → [ʒən] after a vowel, [ʃən] after a consonant.
 
@@ -212,12 +205,6 @@ def test_en_gb_gh_weight_favours_silent():
     assert "ɡ" not in though and "f" not in though
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Wells (1982) TRAP-BATH split claims BATH words = /ɑː/; engine "
-    "produces [kæsəl] for castle and [ɡɹæs] for grass — the BATH lexical set is "
-    "not distinguished from TRAP, both reading ⟨a⟩ as [æ]", raises=AssertionError,
-)
 def test_en_gb_trap_bath_split():
     """TRAP-BATH split: BATH words take /ɑː/, not the TRAP vowel /æ/.
 
