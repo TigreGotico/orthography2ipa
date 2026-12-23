@@ -20,7 +20,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0572 to 0.0581 | machine-generated | [fr-FR.md](fr-FR.md) |
 | `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0257 | 0.0255 to 0.0259 | lexicon-unverified | [it-IT.md](it-IT.md) |
 | `de-DE` | `de-DE` | research | `ipadict` | 777785 | 0.2066 | 0.2063 to 0.2069 | crowd-scraped | [de-DE.md](de-DE.md) |
-| `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1614 | 0.1601 to 0.1627 | crowd-scraped | [nl-NL.md](nl-NL.md) |
+| `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1586 | 0.1573 to 0.1598 | crowd-scraped | [nl-NL.md](nl-NL.md) |
 | `da-DK` | `da` (no `da-DK` spec) | research | `wikipron` | 4331 | 0.3455 | 0.3386 to 0.3524 | crowd-scraped | [da.md](da.md) |
 | `kab` | `kab` | research | `vox_communis` | 54545 | 0.2071 | 0.2059 to 0.2083 | epitran-derived (does not gate) | [kab.md](kab.md) |
 | `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1203 | 0.1192 to 0.1215 | crowd-scraped | [hi.md](hi.md) |

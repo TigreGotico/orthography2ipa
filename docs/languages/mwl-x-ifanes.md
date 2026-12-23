@@ -237,10 +237,11 @@ The spec applies 31 allophone rules after the letters are read. The change colum
 | `MWL_IFANES_FINAL_IE_UNSTRESSED` | /e/ → [ɪə], word-finally, unstressed, spelled ⟨ie⟩ | - | [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_IFANES_FINAL_IES_UNSTRESSED` | /e/ → [ɪə], unstressed, spelled ⟨ie⟩, before ⟨s⟩, with more context in the spec | - | [Convenção Ortográfica 1999](#src-convencao1999) |
 
-The spec applies 7 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 8 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
+| `MWL_PROCLITIC_NUN_CUMO` | `^ˈ(?=(?:nũ\|kumu)$)`, spelled `^(nun\|nũ\|cumo)$` | `^.` | left ∅ | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_FINAL_S_VOICING` | `s̺$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̺] | ⟨ls nius⟩ [ɫz̺ ˈnjus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_FINAL_C_VOICING` | `(?<!t)s̻$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̻] | ⟨diz de⟩ [ˈdiz̻ ðɨ] | [Vasconcelos 1900](#src-vasconcelos1900), [Convenção Ortográfica 1999](#src-convencao1999) |
 | `MWL_ARTICLE_L_VELAR` | `^l$` | `^ˈ?[pbtdkɡfsʃʒzmnɲlʎɾrβðɣ]` | left [ɫ] | ⟨l pai⟩ [ɫ ˈpaj] | [Vasconcelos 1900](#src-vasconcelos1900) |

@@ -485,6 +485,165 @@
       "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): congres kɔŋ.ˈɣrɛs, aangrijpen, steengroeve. The ⟨g⟩ before ⟨r⟩ opens the next syllable. After another vowel ⟨ng⟩ is usually the end of the first part and stays [ŋ]: belangrijk bə.ˈlɑŋ.rɛik, vindingrijk, kettingreactie."
     },
     {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: heengaan ˈheːŋ.ɣaːn, binnengaan ˈbɪ.nə.ɣaːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GE_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "h",
+        "k",
+        "m",
+        "s",
+        "v",
+        "w",
+        "z"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GI_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "d",
+        "f",
+        "s"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GING_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ng"
+      ],
+      "preceded_by_phoneme_2": [
+        "n",
+        "p",
+        "t",
+        "d"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_GELD_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "l"
+      ],
+      "followed_by_phoneme_3": [
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "engeld"
+      ],
+      "word_contains_grapheme_not": [
+        "ingeld",
+        "angeld",
+        "ungeld",
+        "mengeld",
+        "strengeld",
+        "hengeld",
+        "zwengeld",
+        "jengeld",
+        "bengeld"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
       "id": "NL_NG_BEFORE_R_INITIAL",
       "phonemes": [
         "ŋ"
@@ -692,6 +851,679 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem of nemen: opnemen, meenemen, deelnemer, onderneming. Belgian Dutch keeps the long monophthong."
     },
     {
+      "id": "NL_FULL_E_IN_STEM_ING",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "v",
+        "g",
+        "k"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ"
+      ],
+      "word_contains_grapheme_not": [
+        "levink",
+        "levinger"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before ⟨v g k⟩ + -ing: omgeving ɔm.ˈɣeː.vɪŋ, overweging, onderbreking. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_DELEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "d"
+      ],
+      "preceded_by_phoneme_2": [
+        "f",
+        "r",
+        "k",
+        "p"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "i",
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "ŋ",
+        "n"
+      ],
+      "word_contains_grapheme_not": [
+        "noordel",
+        "ordelint"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem deel after ⟨f r k p⟩: afdeling ˈɑv.deː.lɪŋ, beoordeling bə.ˈoːr.deː.lɪŋ. After ⟨n⟩ it is the ending of wandelen. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEDIG",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in ⟨-ledig -leding⟩: volledig vɔ.ˈleː.dəx. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_METING",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem meet before -ing: driehoeksmeting ˈdriː.huːks.meː.tɪŋ. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_ENIG",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "ɣ"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in ⟨-enig-⟩: vereniging və.ˈreː.nə.ɣɪŋ. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_WEZIG",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "followed_by_grapheme": [
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in ⟨-wezig⟩: afwezig ɑf.ˈʋeː.zəx. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_REGEL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem regel: maatregel ˈmaːt.reː.ɣəl. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_WERELD",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in wereld: onderwereld ˈɔn.dər.ʋeː.rəlt. Belgian Dutch has [eː] here, with no centring glide."
+    },
+    {
+      "id": "NL_FULL_E_BEFORE_FINAL_CE",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_grapheme": [
+        "d",
+        "g",
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "enschede"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel before one of ⟨d g s⟩ and a final ⟨e⟩: halverwege ˈhɑl.vər.ʋeː.ɣə, hypothese, grafrede. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_SPELEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "p"
+      ],
+      "preceded_by_phoneme_2": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme_not": [
+        "haspel",
+        "wispel",
+        "mispel",
+        "lispel",
+        "nispel",
+        "smiespel"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem speel: afspelen ˈɑf.speː.lə. The verbs in -spelen with a schwa (kwispelen ˈkʋɪs.pə.lə, haspelen, lispelen) are left out. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEREN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n",
+        "r"
+      ],
+      "word_contains_grapheme_not": [
+        "skeeler"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the stem leer: afleren ˈɑf.leː.rə. Belgian Dutch has [eː] here, with no centring glide."
+    },
+    {
+      "id": "NL_FULL_E_IN_LERAAR",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "aa"
+      ],
+      "word_contains_grapheme_not": [
+        "skeeler"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in leraar: hoogleraar hoːɣ.ˈleː.raːr. Belgian Dutch has [eː] here, with no centring glide."
+    },
+    {
+      "id": "NL_FULL_E_IN_LEPEL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme": [
+        "p"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in ⟨-lepel -slepen⟩: theelepel ˈteː.leː.pəl. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_SCHEMA",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "ch"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in schema: tijdschema ˈtɛit.sxeː.maː. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_PROBLEMEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "l"
+      ],
+      "preceded_by_phoneme_2": [
+        "b"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "problemen"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the plural of a compound of probleem: ordeproblemen ˈɔr.də.proː.bleː.mə. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_FULL_E_IN_VIDEO",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "d"
+      ],
+      "preceded_by_phoneme_2": [
+        "ɪ"
+      ],
+      "followed_by_grapheme": [
+        "o"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in video ˈviː.deː.joː and its compounds. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_ONEVEN",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "oneven"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in the stem even after on-: onevenredig ɔn.eː.vən.ˈreː.dəx. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_TELEFOON",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "f",
+        "v"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in telefoon and televisie also inside a compound: koptelefoon ˈkɔp.teː.lə.foːn. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REKEN",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "k"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in the stem reken: toerekeningsvatbaar tuː.reː.kə.nɪŋs.ˈfɑd.baːr. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REG",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme_not": [
+        "regeer"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨reg⟩ after a prefix: onregelmatig ɔn.reː.ɣəl.ˈmaː.təx, congregatie kɔŋ.ɣreː.ˈɣaː.tsiː, geregistreerd. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_REF_RES",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "f",
+        "p",
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "ee",
+        "i",
+        "o",
+        "oo",
+        "u",
+        "uu"
+      ],
+      "word_contains_grapheme_not": [
+        "raref",
+        "present"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨ref rep res⟩ + vowel after a prefix: gereserveerd xə.reː.zər.ˈveːrt. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GEDE",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "d"
+      ],
+      "preceded_by_phoneme_2": [
+        "ɛ"
+      ],
+      "followed_by_grapheme": [
+        "f",
+        "p",
+        "t"
+      ],
+      "followed_by_2": "vowel",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨de⟩ + ⟨f p t⟩ + vowel after ge-: gedetineerde xə.deː.tiː.ˈneːr.də. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_EXPERIMENT",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "p"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "m"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨perim⟩: experiment ɛks.peː.riː.ˈmɛnt. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_MEDIAL_E_IN_GENER",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "pretonic",
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "r"
+      ],
+      "word_contains_grapheme_not": [
+        "generf",
+        "ogeneren"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨gener⟩: generaal xeː.nə.ˈraːl. Belgian Dutch keeps the long monophthong."
+    },
+    {
       "id": "NL_MEDIAL_E_VC_TENSE_R_I_V",
       "phonemes": [
         "eː"
@@ -733,7 +1565,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "vowel",
@@ -785,7 +1618,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "consonant",
@@ -838,7 +1672,8 @@
         "ieu"
       ],
       "followed_by_phoneme_3": [
-        "s"
+        "s",
+        "z"
       ],
       "preceded_by": "consonant",
       "preceded_by_2": "consonant",
