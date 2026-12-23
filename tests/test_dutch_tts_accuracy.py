@@ -776,6 +776,9 @@ def test_terug_ends_its_own_syllable(nl, word, ipa):
     ("loshaken", "ˈlɔsɦaːkən"),  # guard
     ("ijshockey", "ˈɛisɦɔkəi"),  # guard
     ("grasshopper", "ˈχrɑsɦɔpəɹ"),  # guard
+    ("molshopen", "ˈmɔlsɦoupən"),  # guard
+    ("vuilnishopen", "ˈvœylnɪsɦoupən"),  # guard
+    ("damesshirt", "ˈdaːməsɦɪɹt"),  # guard: no sound is lost
 ])
 def test_english_sh_inside_a_word(nl, word, ipa):
     """The consonant [ʃ] is that of ipadict: dashboard /ˈdɛʃ.bɒːrt/, workshop /ˈʋʉrk.ʃɔp/, talkshow /ˈtɒːk.ʃoːʋ/. The English vowels of these words need a lexicon entry."""
@@ -786,12 +789,13 @@ def test_english_sh_inside_a_word(nl, word, ipa):
     ("verkoopprijs", "ˈvɛɹkouprɛis"),
     ("verkooppunt", "ˈvɛɹkoupʏnt"),
     ("verkoopcijfers", "ˈvɛɹkoupsɛifəɹs"),
+    ("verkooppunten", "ˈvɛɹkoupʏntən"),
     ("verkoopster", "vəɹˈkoupstəɹ"),  # guard
     ("verkopen", "vəɹˈkoupən"),  # guard
     ("uitverkoop", "ˈœytfəɹkoup"),  # guard
 ])
 def test_stress_of_compounds_with_the_noun_verkoop(nl, word, ipa):
-    """ipadict: verkoopprijs /ˈvɛr.koː.prɛis/, verkooppunt /ˈvɛr.koː.pʉnt/, verkoopster /vər.ˈkoːp.stər/, uitverkoop /ˈœyt.fər.koːp/. verkoopcijfers is an inference from the other compounds."""
+    """ipadict: verkoopprijs /ˈvɛr.koː.prɛis/, verkooppunt /ˈvɛr.koː.pʉnt/, verkoopster /vər.ˈkoːp.stər/, uitverkoop /ˈœyt.fər.koːp/. verkoopcijfers and verkooppunten are inferences from the other compounds."""
     assert nl.transcribe(word) == ipa
 
 

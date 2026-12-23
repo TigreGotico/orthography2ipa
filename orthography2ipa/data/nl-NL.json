@@ -2478,6 +2478,11 @@
       "verkooptechniek": 4,
       "verkooptruc": 3,
       "verkoopcijfers": 4,
+      "verkooppunten": 4,
+      "verkoopprijzen": 4,
+      "verkoopleiders": 4,
+      "verkooptrucs": 3,
+      "verkooptechnieken": 5,
       "bedelaars": 3,
       "vrijmetselaars": 3,
       "onnozelaars": 3,
@@ -8378,15 +8383,17 @@
         "sheriff"
       ],
       "word_contains_grapheme_not": [
-        "sshop",
+        "ssh",
         "shotel",
         "shaken",
-        "shockey"
+        "shockey",
+        "shopen",
+        "shorten"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "partial",
-      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey and grasshopper."
+      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey, molshopen (molshoop /ˈmɔls.hoːp/), boshortensia, and each word with ⟨ssh⟩, such as grasshopper."
     },
     {
       "id": "NL_SH_H_ENGLISH_PART",
@@ -8413,15 +8420,17 @@
         "sheriff"
       ],
       "word_contains_grapheme_not": [
-        "sshop",
+        "ssh",
         "shotel",
         "shaken",
-        "shockey"
+        "shockey",
+        "shopen",
+        "shorten"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "partial",
-      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey and grasshopper."
+      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey, molshopen (molshoop /ˈmɔls.hoːp/), boshortensia, and each word with ⟨ssh⟩, such as grasshopper."
     },
     {
       "id": "NL_LOAN_S_Z_BEFORE_I",
