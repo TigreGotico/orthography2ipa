@@ -220,7 +220,7 @@ NO_CHANGE_PINS = {
     "cosmesi": "kozˈmezi",
     "desiderio": "deziˈderjo",
     "fisica": "ˈfizika",
-    "museo": "muˈzeo",
+    "museo": "muˈzɛo",
     "poesia": "poeˈzia",
     "prosa": "ˈproza",
     "radioso": "raˈdjozo",
@@ -234,7 +234,7 @@ NO_CHANGE_PINS = {
     "rosolare": "rozoˈlare",
     "trasandato": "trazanˈdato",
     "trisavolo": "trizaˈvolo",
-    "visita": "viˈzita",
+    "visita": "ˈvizita",
 }
 
 

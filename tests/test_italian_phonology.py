@@ -111,7 +111,7 @@ class TestGeminatePalatalization:
         assert self._t("legge") == "leddʒe"
 
     def test_gg_before_i(self):
-        assert self._t("oggi") == "oddʒi"
+        assert self._t("oggi") == "ɔddʒi"
 
     def test_cci_before_vowel_i_is_mute(self):
         assert self._t("faccia") == "fattʃa"

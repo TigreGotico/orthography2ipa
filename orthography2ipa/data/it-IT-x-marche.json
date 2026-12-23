@@ -19,7 +19,8 @@
     "fantasie": "fantaˈsie",
     "poesie": "poeˈsie",
     "eresie": "ereˈsie",
-    "ipocrisie": "ipokriˈsie"
+    "ipocrisie": "ipokriˈsie",
+    "ebbi": "ˈebːi"
   },
   "allophone_rules": [
     {
@@ -75,6 +76,96 @@
         "chiesa"
       ],
       "notes": "DìPIn (Canepari 2026) gives chiesa as 'ˈkjɛza, -je- [tr ɛ, uml e]' (p. 390): the Marche reading is close [je], so the open-vowel word rule does not apply."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_IE_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_EI_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_IO_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_OI_REGIONAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Switched off: DìPIn gives the close vowel for this lect."
+    },
+    {
+      "id": "IT_E_OPEN_EBBE",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
+    },
+    {
+      "id": "IT_E_OPEN_EBBERO",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "r"
+      ],
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
     }
   ],
   "positional_graphemes": {

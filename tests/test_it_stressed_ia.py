@@ -95,7 +95,7 @@ WORDS = [
 # the glide is the DìPIn reading
 GLIDE = [
     ("colonia", 407, "koˈlonja"), ("arteria", 277, "arˈterja"),
-    ("miseria", 661, "miˈzerja"), ("materia", 641, "maˈterja"),
+    ("miseria", 661, "miˈzɛrja"), ("materia", 641, "maˈtɛrja"),
     ("storia", 889, "ˈstɔrja"), ("gloria", 534, "ˈɡlɔrja"),
     ("memoria", 648, "meˈmɔrja"), ("vittoria", 967, "viˈtːɔrja"),
 ]

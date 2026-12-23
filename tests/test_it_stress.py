@@ -75,8 +75,8 @@ PROBES = [
     ("vernici", "verˈnitʃi"),         # it.wiktionary vernice /verˈnit͡ʃe/
     ("affatica", "afːaˈtika"),        # follows fatica, p. 494
     ("affatico", "afːaˈtiko"),
-    ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
-    ("elettrica", "eˈletːrika"),
+    ("elettrico", "eˈlɛtːriko"),      # DìPIn p. 472
+    ("elettrica", "eˈlɛtːrika"),
     ("storica", "ˈstɔrika"),          # -orica class; follows storico, DìPIn p. 889
     ("storici", "ˈstɔritʃi"),
     ("storiche", "ˈstɔrike"),

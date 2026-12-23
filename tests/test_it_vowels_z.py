@@ -107,7 +107,7 @@ CLASS_WORDS = [
 # words that keep the value they had before
 CONTROLS = [
     ("quello", "ˈkwelːo"), ("capello", "kaˈpelːo"), ("stella", "ˈstelːa"),
-    ("corretto", "koˈrːetːo"), ("progetto", "proˈdʒetːo"), ("dialetto", "djaˈletːo"),
+    ("corretto", "koˈrːɛtːo"), ("progetto", "proˈdʒɛtːo"), ("dialetto", "djaˈletːo"),
     ("sotto", "ˈsotːo"), ("rotto", "ˈrotːo"), ("pesca", "ˈpeska"),
     ("razza", "ˈratːsa"), ("pizza", "ˈpitːsa"), ("azione", "atˈtsjone"),
     ("zio", "ˈdzio"), ("gli", "ˈʎi"), ("famiglia", "faˈmiʎʎa"),
@@ -148,10 +148,9 @@ def test_lect_override(lect, word, expected):
     assert G2P(lect).transcribe_word(word) == expected
 
 
-# DìPIn p. 707, p. 907 and p. 84 give these forms; the rule keys cannot reach them
+# DìPIn p. 907 gives this form; the rule keys cannot reach it
 @pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3015")
 @pytest.mark.parametrize("word,expected", [
-    ("organo", "ˈɔrɡano"),
     ("telegrafo", "teˈlɛɡrafo"),
 ])
 def test_unreachable_antepenult(word, expected):

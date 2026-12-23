@@ -1,8 +1,8 @@
 """The accented rising diphthongs and the long [ʃ] of ⟨sci⟩ in Italian.
 
 Stress and hiatus are the readings of the CLIPS lexicon; the geminates follow
-the notation of the spec. più and può are examples of Bertinetto & Loporcaro
-(2005, p. 139).
+the notation of the spec. The class is in Bertinetto & Loporcaro (2005, Table 2,
+p. 138); più /pju/ and può /ˈpwɔ/ are DìPIn headwords (Canepari 2026).
 """
 import pytest
 

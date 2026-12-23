@@ -42,12 +42,12 @@ The letters ⟨c⟩ and ⟨g⟩ are [tʃ] and [dʒ] before ⟨e⟩ and ⟨i⟩, 
 
 | Grapheme | Before ⟨e i⟩ | Elsewhere | Spec output |
 |:---:|:---:|:---:|:---|
-| c | tʃ | k | ⟨cena⟩ `ˈtʃena`, ⟨cosa⟩ `ˈkoza` |
-| g | dʒ | ɡ | ⟨gente⟩ `ˈdʒente`, ⟨gatto⟩ `ˈɡatːo` |
+| c | tʃ | k | ⟨cena⟩ `ˈtʃena`, ⟨cosa⟩ `ˈkɔza` |
+| g | dʒ | ɡ | ⟨gente⟩ `ˈdʒɛnte`, ⟨gatto⟩ `ˈɡatːo` |
 | ch | k | k | ⟨chiaro⟩ `ˈkjaro` |
 | sc | ʃ | sk | ⟨scena⟩ `ˈʃena`, ⟨scala⟩ `ˈskala` |
 
-The ⟨i⟩ of ⟨ci⟩, ⟨gi⟩ and ⟨sci⟩ before another vowel is a spelling marker and has no sound of its own. The spec declares these sequences as graphemes with a `before_vowel` entry, so ⟨cielo⟩ gives `ˈtʃelo` and not a form with [i]. The doubled ⟨cc⟩ and ⟨gg⟩ take the value that the next vowel selects, as in ⟨leggo⟩ `ˈleɡːo` and ⟨legge⟩ `ˈledːʒe`. Only the stop part of the geminate affricate is long (Krämer 2009, §2.2 and §7.1). The sequences ⟨cci⟩ and ⟨ggi⟩ mute the ⟨i⟩ in the same way: ⟨faccia⟩ gives `ˈfatːʃa` and ⟨maggio⟩ gives `ˈmadːʒo`.
+The ⟨i⟩ of ⟨ci⟩, ⟨gi⟩ and ⟨sci⟩ before another vowel is a spelling marker and has no sound of its own. The spec declares these sequences as graphemes with a `before_vowel` entry, so ⟨cielo⟩ gives `ˈtʃɛlo` and not a form with [i]. The doubled ⟨cc⟩ and ⟨gg⟩ take the value that the next vowel selects, as in ⟨leggo⟩ `ˈleɡːo` and ⟨legge⟩ `ˈledːʒe`. Only the stop part of the geminate affricate is long (Krämer 2009, §2.2 and §7.1). The sequences ⟨cci⟩ and ⟨ggi⟩ mute the ⟨i⟩ in the same way: ⟨faccia⟩ gives `ˈfatːʃa` and ⟨maggio⟩ gives `ˈmadːʒo`.
 
 The digraph ⟨gu⟩ before a vowel is /ɡw/, the voiced partner of ⟨qu⟩. So ⟨guerra⟩ gives `ˈɡwerːa`. Before a consonant the ⟨u⟩ is an ordinary vowel, as in ⟨gustare⟩.
 
@@ -59,7 +59,7 @@ The digraph ⟨gl⟩ is [ʎ] before ⟨i⟩ and [ɡl] elsewhere. The spec gives 
 
 A single ⟨s⟩ is [s] at the start of a word and [z] between vowels, as in ⟨casa⟩ `ˈkaza`. Intervocalic voicing is the northern and central norm, and southern varieties keep [s]. Before a consonant, Italian has no voicing contrast. The rule `IT_S_VOICING_BEFORE_VOICED_C` gives [z] before every voiced consonant, so ⟨svelto⟩ gives `ˈzvelto`. Before a voiceless consonant ⟨s⟩ stays [s], as in ⟨pasta⟩ (Bertinetto & Loporcaro 2005, Krämer 2009 §5.3).
 
-The letter ⟨z⟩ is [dz] at the start of a word, so ⟨zero⟩ gives `ˈdzero`. After a consonant the spec ranks [ts] first and [dz] second, so ⟨marzo⟩ gives `ˈmartso`. Between vowels the default [ts] becomes long through `IT_INHERENT_GEMINATE_TS`: ⟨nazione⟩ gives `natˈtsjone`. The doubled ⟨zz⟩ is [tːs] first and [dːz] second, so ⟨pizza⟩ gives `ˈpitːsa`.
+The letter ⟨z⟩ is [dz] at the start of a word, so ⟨zero⟩ gives `ˈdzɛro`. After a consonant the spec ranks [ts] first and [dz] second, so ⟨marzo⟩ gives `ˈmartso`. Between vowels the default [ts] becomes long through `IT_INHERENT_GEMINATE_TS`: ⟨nazione⟩ gives `natˈtsjone`. The doubled ⟨zz⟩ is [tːs] first and [dːz] second, so ⟨pizza⟩ gives `ˈpitːsa`.
 
 ## Geminate consonants
 
@@ -77,7 +77,7 @@ Raddoppiamento fonosintattico lengthens a consonant across a word boundary. It b
 
 Italian has seven stressed vowels, /a e ɛ i o ɔ u/. In unstressed syllables the open-mid /ɛ ɔ/ do not occur, which leaves five vowels. In the reference grammars, a stressed vowel is long in an open syllable and short in a closed one, as in [ˈpaːdre] and [ˈfɔrte].
 
-The spec writes only ⟨e⟩ /e/ and ⟨o⟩ /o/ for the mid vowels, and it does not write vowel length. The choice between the close-mid and the open-mid vowel depends on the word and its history, and the spelling does not mark it. So ⟨bello⟩ gives `ˈbelːo` and ⟨forte⟩ gives `ˈforte`.
+The spec does not write vowel length. The choice between the close-mid and the open-mid vowel depends on the word and its history, and the spelling does not mark it. The spec writes the open vowel where a spelling decides it, as in the diphthongs ⟨uo⟩ and ⟨ie⟩, and for a closed list of words: ⟨bello⟩ gives `ˈbɛlːo` and ⟨cosa⟩ gives `ˈkɔza`. Other words take the close vowel, so ⟨forte⟩ gives `ˈforte` where the reference grammars have [ˈfɔrte]. A lexicon supplies those words.
 
 The sequences ⟨ia ie io iu⟩ and ⟨ua ue uo⟩ are glide plus vowel. The spec gives ⟨pianta⟩ as `ˈpjanta`, ⟨buono⟩ as `ˈbwono` and ⟨quando⟩ as `ˈkwando`.
 
