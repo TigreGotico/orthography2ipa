@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.3.7a5](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a5) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a4...10.3.7a5)
+
+**Merged pull requests:**
+
+- test\(ir\): regenerate the conformance feature index [\#3376](https://github.com/TigreGotico/orthography2ipa/pull/3376) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.3.7a4](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a4) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a3...10.3.7a4)
@@ -373,10 +381,6 @@
 ## [9.1.10a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.10a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.9a2...9.1.10a1)
-
-**Merged pull requests:**
-
-- fix\(pt-BR\): the values of x, and the open vowel before ct, pt and x read \[ks\] [\#3228](https://github.com/TigreGotico/orthography2ipa/pull/3228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.9a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.9a2) (2026-12-10)
 
