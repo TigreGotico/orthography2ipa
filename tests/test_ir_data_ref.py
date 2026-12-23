@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from orthography2ipa import json_loader
+from orthography2ipa import json_loader, registry
 from orthography2ipa.ir import compiler, layout
 from orthography2ipa.ir.compiler import build_ir
 
@@ -65,4 +65,5 @@ def test_a_checkout_with_no_commit_compiles(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     monkeypatch.setattr(compiler, "_checkout", lambda: tmp_path)
     assert compiler._git_head() == ""
-    assert build_ir("kab")["source"]["compiler_commit"] == ""
+    # A caller spec is compiled each time, so an earlier test cannot supply the document.
+    assert build_ir("kab", spec=registry.get("kab"))["source"]["compiler_commit"] == ""

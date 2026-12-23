@@ -2122,8 +2122,17 @@
     ],
     "syllable_tables": {
       "prefix_boundaries": {
-        "source": "ANS 1.6.4.4, table 1: ont-bloten. INT pronunciation data (2023): ontslaan ɔnt.ˈslaːn. The prefix ont- ends its own syllable, so an ⟨s⟩ after it starts the stem: ontslaan, ontsnappen, ontspannen. be-, ge- and ver- are in the same table, and a stem on ⟨sm sn⟩ keeps both consonants: besmet, gesneden, versnellen.",
+        "source": "ANS 1.6.4.4, table 1: ont-bloten. INT pronunciation data (2023): ontslaan ɔnt.ˈslaːn. terugval tə.ˈrʉx.fɑl: terug- ends its own syllable before ⟨v⟩. The prefix ont- ends its own syllable, so an ⟨s⟩ after it starts the stem: ontslaan, ontsnappen, ontspannen. be-, ge- and ver- are in the same table, and a stem on ⟨sm sn⟩ keeps both consonants: besmet, gesneden, versnellen.",
         "entries": [
+          {
+            "prefix": "terug",
+            "onset": [
+              "v"
+            ],
+            "stems": [
+              "v"
+            ]
+          },
           {
             "prefix": "ont",
             "onset": [
@@ -2454,13 +2463,30 @@
       "cupfinale": 4,
       "tussenschakel": 4,
       "uitschakel": 3,
+      "verkoopapparaat": 5,
+      "verkoopchef": 3,
+      "verkoopdatum": 4,
+      "verkoopleider": 4,
+      "verkoopnet": 3,
+      "verkooppraatje": 4,
+      "verkoopprijs": 3,
+      "verkooppunt": 3,
+      "verkoopsdruk": 3,
+      "verkoopsgolf": 3,
+      "verkoopsprijs": 3,
+      "verkoopsvoorwaarden": 5,
+      "verkooptechniek": 4,
+      "verkooptruc": 3,
+      "verkoopcijfers": 4,
+      "verkooppunten": 4,
+      "verkoopprijzen": 4,
+      "verkoopleiders": 4,
+      "verkooptrucs": 3,
+      "verkooptechnieken": 5,
       "bedelaars": 3,
       "vrijmetselaars": 3,
       "onnozelaars": 3,
       "geselaars": 3,
-      "terugvinden": 3,
-      "terugvechten": 3,
-      "terugvallen": 3,
       "oudtante": 3,
       "oudtantes": 3,
       "onderhaar": 3,
@@ -8267,6 +8293,144 @@
       "locator": "p. 46",
       "citation_status": "partial",
       "notes": "Gussenhoven (1992, JIPA 22, p. 46) lists [ʃ] for Dutch (chef). ⟨sh⟩ at the start or the end of a word is the English digraph: shirt, crash (INT pronunciation data with [ʃ]). Inside a word ⟨s⟩ and ⟨h⟩ are two sounds: huishouden."
+    },
+    {
+      "id": "NL_SH_S_BEFORE_CONSONANT",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "h"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "r",
+        "t",
+        "v",
+        "w"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "partial",
+      "notes": "INT pronunciation data: all 15 words with ⟨sh⟩ before a consonant letter have [ʃ], as in dashboard /ˈdɛʃ.bɒːrt/ and marshmallow /ˈmɑrʃ.mɛ.loːʋ/. No Dutch syllable starts with ⟨h⟩ and a consonant."
+    },
+    {
+      "id": "NL_SH_H_BEFORE_CONSONANT",
+      "phonemes": [
+        "ɦ"
+      ],
+      "surface": "",
+      "grapheme": [
+        "h"
+      ],
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "r",
+        "t",
+        "v",
+        "w"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "partial",
+      "notes": "INT pronunciation data: all 15 words with ⟨sh⟩ before a consonant letter have [ʃ], as in dashboard /ˈdɛʃ.bɒːrt/ and marshmallow /ˈmɑrʃ.mɛ.loːʋ/. No Dutch syllable starts with ⟨h⟩ and a consonant."
+    },
+    {
+      "id": "NL_SH_S_ENGLISH_PART",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "h"
+      ],
+      "word_contains_grapheme": [
+        "show",
+        "shop",
+        "shirt",
+        "shot",
+        "shake",
+        "shock",
+        "shampoo",
+        "short",
+        "shoot",
+        "sheriff"
+      ],
+      "word_contains_grapheme_not": [
+        "ssh",
+        "shotel",
+        "shaken",
+        "shockey",
+        "shopen",
+        "shorten"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "partial",
+      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey, molshopen (molshoop /ˈmɔls.hoːp/), boshortensia, and each word with ⟨ssh⟩, such as grasshopper."
+    },
+    {
+      "id": "NL_SH_H_ENGLISH_PART",
+      "phonemes": [
+        "ɦ"
+      ],
+      "surface": "",
+      "grapheme": [
+        "h"
+      ],
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "show",
+        "shop",
+        "shirt",
+        "shot",
+        "shake",
+        "shock",
+        "shampoo",
+        "short",
+        "shoot",
+        "sheriff"
+      ],
+      "word_contains_grapheme_not": [
+        "ssh",
+        "shotel",
+        "shaken",
+        "shockey",
+        "shopen",
+        "shorten"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "partial",
+      "notes": "An English part inside a compound keeps [ʃ]. INT pronunciation data: talkshow /ˈtɒːk.ʃoːʋ/, workshop /ˈʋʉrk.ʃɔp/, sweatshirt, milkshake /ˈmɪlk.ʃeːk/. The exclusions keep two sounds: bondshotel, loshaken, ijshockey, molshopen (molshoop /ˈmɔls.hoːp/), boshortensia, and each word with ⟨ssh⟩, such as grasshopper."
     },
     {
       "id": "NL_LOAN_S_Z_BEFORE_I",
