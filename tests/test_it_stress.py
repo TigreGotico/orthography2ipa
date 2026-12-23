@@ -107,8 +107,8 @@ UNCHANGED = [
     ("montano", "monˈtano"),
     ("polmonite", "polmoˈnite"),
     ("chirurgo", "kiˈrurɡo"),
-    ("mandorla", "manˈdorla"),        # ENI §3.1 exception to the closed-penult rule
-    ("polizza", "poˈlitːsa"),         # ENI §3.1 exception
+    ("mandorla", "ˈmandorla"),        # DìPIn p. 630
+    ("polizza", "ˈpɔlitːsa"),         # DìPIn p. 760
     ("amici", "aˈmitʃi"),
     ("antichi", "anˈtiki"),
     ("fatiche", "faˈtike"),

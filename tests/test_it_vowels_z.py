@@ -68,7 +68,7 @@ NON_SUFFIX_Z = [
     ("pizzo", "ˈpitːso"), ("stizza", "ˈstitːsa"), ("schizzo", "ˈskitːso"),
     ("lizza", "ˈlitːsa"), ("tizzo", "ˈtitːso"), ("vizzo", "ˈvitːso"),
     ("scugnizzo", "skuɲˈɲitːso"),
-    ("polizza", "poˈlitːsa"),     # ENI exception, not on p. 92
+    ("polizza", "ˈpɔlitːsa"),     # DìPIn p. 760
 ]
 
 # DìPIn p. 92 '-zz-' gives '/tsts. dzdz/: (un) frizzo, sizza, (s)ghiribizzo' and
