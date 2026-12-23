@@ -735,6 +735,23 @@ def test_stress_of_compounds(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
+    ("autohandelaars", "ˈɑutouɦɑndəlaːɹs"),
+    ("wapenhandelaars", "ˈʋaːpənɦɑndəlaːɹs"),
+    ("lichtschakel", "ˈlɪχtsχaːkəl"),
+    ("tussenschakels", "ˈtʏsənsχaːkəls"),
+    ("terugvinden", "təˈryχfɪndən"),
+    ("terugvallen", "təˈryχfɑlən"),
+    ("bedelaars", "ˈbeidəlaːɹs"),  # guard
+    ("vrijmetselaars", "vrɛiˈmɛtsəlaːɹs"),  # guard
+    ("onnozelaars", "ɔˈnouzəlaːɹs"),  # guard
+    ("mirakel", "miːˈraːkəl"),  # guard
+])
+def test_stress_of_words_in_elaars_and_akel(nl, word, ipa):
+    """ipadict: autohandelaar /ˈɑu.toː.hɑn.də.laːr/, tussenschakel /ˈtʉ.sə.sxaː.kəl/, terugvinden /tə.ˈrʉx.fɪn.də/, terugvallen /tə.ˈrʉx.fɑ.lə/, bedelaar /ˈbeː.də.laːr/, vrijmetselaar /vrɛi.ˈmɛt.sə.laːr/, onnozelaar /ɔ.ˈnoː.zə.laːr/. The plural keeps the stress of the singular. wapenhandelaars and lichtschakel are inferences from these compounds."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
     ("aangezwengeld", "ˈaːŋχəzʋɛŋəlt"),
     ("gemangeld", "χəˈmɑŋəlt"),
     ("gerangeld", "χəˈrɑŋəlt"),
