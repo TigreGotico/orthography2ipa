@@ -44,7 +44,7 @@ def test_verb_forms_take_the_close_vowel(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("espelho", "iʃˈpeʎu"), ("telha", "ˈteʎɐ"), ("coelho", "kuˈeʎu"), ("abelha", "ɐˈbeʎɐ"),
+    ("espelho", "iʃˈpeʎu"), ("telha", "ˈteʎɐ"), ("coelho", "ˈkweʎu"), ("abelha", "ɐˈbeʎɐ"),
     ("igreja", "iˈɡɾeʒɐ"), ("flecha", "ˈfleʃɐ"),
 ])
 def test_nouns_take_the_close_vowel(word, ipa):
@@ -75,11 +75,11 @@ def test_the_diphthong_ei_stays_out(word, ipa):
 
 
 def test_sentence():
-    assert G2P("pt-PT").transcribe("o coelho fecha o espelho velho") == "u kuˈeʎu ˈfeʃɐ u iʃˈpeʎu ˈvɛʎu"
+    assert G2P("pt-PT").transcribe("o coelho fecha o espelho velho") == "u ˈkweʎu ˈfeʃɐ u iʃˈpeʎu ˈvɛʎu"
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("fecho", "ˈfɐʃu"), ("espelho", "iʃˈpɐʎu"), ("telha", "ˈtɐʎɐ"), ("tenho", "ˈtɐɲu"), ("coelho", "kuˈɐʎu"),
+    ("fecho", "ˈfɐʃu"), ("espelho", "iʃˈpɐʎu"), ("telha", "ˈtɐʎɐ"), ("tenho", "ˈtɐɲu"), ("coelho", "ˈkwɐʎu"),
 ])
 def test_lisbon_keeps_its_centralised_vowel(word, ipa):
     assert G2P("pt-PT-x-lisbon").transcribe(word) == ipa

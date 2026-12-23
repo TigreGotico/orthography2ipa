@@ -51,13 +51,20 @@ LANGS = ["pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-AO", "pt-UY"]
 #: Infopédia (Porto Editora), pt-PT: the pretonic ⟨i⟩ before the stressed ⟨u⟩
 #: is the glide [j] (PT_PRETONIC_I_GLIDE_U), so the mark precedes the onset.
 #: Infopédia writes ⟨r ə⟩ where the spec writes ⟨ɾ ɨ⟩.
-INFOPEDIA_PT_GLIDE = {"oriundo": "ɔˈɾjũdu", "demiurgo": "dɨˈmjuɾɡu"}
+#: The pretonic ⟨o u⟩ before a stressed vowel is [w] (PT_PRETONIC_U_GLIDE):
+#: Infopédia "'mwiɲu", "kõʃti'twĩtɨ", "'ʒwiʃ"; WikiPron "kwĩbɾɐ". Neither
+#: lists Aboim, which follows the rule.
+PT_GLIDE = {
+    "oriundo": "ɔˈɾjũdu", "demiurgo": "dɨˈmjuɾɡu", "moinho": "ˈmwiɲu",
+    "constituinte": "kõʃtiˈtwĩtɨ", "juiz": "ˈʒwiʃ", "Coimbra": "ˈkwĩbɾɐ",
+    "Aboim": "ɐˈbwĩ",
+}
 PT_PT_LECTS = {"pt-PT", "pt-PT-x-lisbon"}
 
 
 def _expect(lang, word, ipa):
-    if lang in PT_PT_LECTS and word in INFOPEDIA_PT_GLIDE:
-        assert ipa == INFOPEDIA_PT_GLIDE[word]
+    if lang in PT_PT_LECTS and word in PT_GLIDE:
+        assert ipa == PT_GLIDE[word]
     else:
         assert _hiatus_stressed(ipa), ipa
 

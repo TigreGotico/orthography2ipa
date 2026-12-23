@@ -18,19 +18,20 @@ from orthography2ipa import G2P
 
 VOWELS = "aeiouɐɛɔɨ"
 
-#: (lang, word, IPA, syllables).
+#: (lang, word, IPA, syllables). In pt-PT the pretonic ⟨o⟩ before a stressed
+#: vowel is the glide [w] (PT_PRETONIC_U_GLIDE).
 CASES = [
     ("pt-PT", "Müller", "muˈleɾ", 2),
     ("pt-PT", "Hübner", "ubˈneɾ", 2),
     ("pt-PT", "Zürich", "ˈzuɾiʃ", 2),
-    ("pt-PT", "Noël", "nuˈeɫ", 2),
+    ("pt-PT", "Noël", "ˈnweɫ", 1),
     ("pt-PT", "Saül", "sɐˈuɫ", 2),
     ("pt-PT", "Raphaël", "ʁɐfɐˈeɫ", 3),
-    ("pt-PT", "Moïse", "muˈizɨ", 3),
+    ("pt-PT", "Moïse", "ˈmwizɨ", 2),
     # Infopédia: mülleriano "muləˈrjɐnu" (PT_PRETONIC_I_GLIDE).
     ("pt-PT", "mülleriano", "mulɨˈɾjɐnu", 4),
     ("pt-PT-x-porto", "Zürich", "ˈzuɾiʃ", 2),
-    ("pt-PT-x-porto", "Moïse", "muˈizɨ", 3),
+    ("pt-PT-x-porto", "Moïse", "ˈmwizɨ", 2),
     ("pt-AO", "Müller", "muˈlɛɾ", 2),
     ("pt-BR", "Hübner", "ubiˈneɾ", 3),
     ("pt-BR", "Zürich", "ˈzuɾiʃ", 2),

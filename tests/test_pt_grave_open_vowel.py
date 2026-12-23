@@ -35,7 +35,7 @@ from orthography2ipa import G2P
 PT_PT = [
     ("ècsabáite", "ɛksɐˈbajtɨ"),
     ("pósstèr", "ˈpɔʃtɛɾ"),
-    ("suétèr", "suˈɛtɛɾ"),
+    ("suétèr", "ˈswɛtɛɾ"),
     ("cafèzinho", "kɐfɛˈziɲu"),
     ("sòzinho", "sɔˈziɲu"),
     ("sòmente", "ˌsɔˈmẽtɨ"),

@@ -628,7 +628,10 @@
       "word_contains_grapheme_not": [
         "oo",
         "oó",
-        "oô"
+        "oô",
+        "ruim",
+        "ruins",
+        "suor"
       ],
       "word_initial": false,
       "stress": "pretonic",
@@ -663,7 +666,7 @@
         "ĩ",
         "õ"
       ],
-      "notes": "A pretonic ⟨u⟩, or an ⟨o⟩ reduced to [u], after a consonant and directly before a stressed vowel or a nasal vowel is the glide [w]: pessoal [pɨˈswaɫ], voar [ˈvwaɾ], situação [sitwɐˈsɐ̃w̃]. Same source and same variation as PT_PRETONIC_I_GLIDE. Of the pt-PT Infopédia rows with one written ⟨o u⟩ + stressed vowel after a single consonant, 1,655 have [w] and 103 have [u]. After a consonant and ⟨r l⟩ the rows are divided (cruel, groenlandês, influência), and the vowel stays. A word with ⟨oo⟩ is out: stressed ⟨oó⟩ has 12 rows with [w] and 17 with [u] (zoólogo).",
+      "notes": "A pretonic ⟨u⟩, or an ⟨o⟩ reduced to [u], after a consonant and directly before a stressed vowel or a nasal vowel is the glide [w]: pessoal [pɨˈswaɫ], voar [ˈvwaɾ], situação [sitwɐˈsɐ̃w̃]. Mateus & d'Andrade 1998, §1.3, ex. (8) list the glide of voar, voador, roer, suíno and cuecas, and state it for /i/ and /u/ 'when unstressed and before a vowel'. Cunha & Cintra (p. 63) give luar as [luˈar] in a normal pronunciation and [wa] in a rapid one; the spec writes the form that Infopédia prints. The words check the rule: Of the pt-PT Infopédia rows with one written ⟨o u⟩ + stressed vowel after a single consonant, 1,655 have [w] and 103 have [u]. After a consonant and ⟨r l⟩ the rows are divided (cruel, groenlandês, influência), and the vowel stays. A word with ⟨oo⟩ is out: stressed ⟨oó⟩ has 12 rows with [w] and 17 with [u] (zoólogo). Infopédia prints [u] for ruim and suor. Mateus & d'Andrade list suor with the glide; the spec follows Infopédia there.",
       "source_id": "mateus_dandrade1998",
       "locator": "§1.3",
       "citation_status": "cited"
@@ -681,7 +684,10 @@
       "word_contains_grapheme_not": [
         "oo",
         "oó",
-        "oô"
+        "oô",
+        "ruim",
+        "ruins",
+        "suor"
       ],
       "word_initial": false,
       "stress": "pretonic",
@@ -882,7 +888,7 @@
       "source_id": "cunha_cintra1984",
       "locator": "p. 63, Hiatos, Observação",
       "citation_status": "partial",
-      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. WikiPron pt-PT has the glide in 316 of 320 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays. Infopédia writes the glide in área and vídeo as well."
+      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Mateus & d'Andrade 1998, §1.3, ex. (8) give the glide [j] for an ⟨e⟩ before a vowel (real, realeza). Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. WikiPron pt-PT has the glide in 316 of 320 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays. Infopédia writes the glide in área and vídeo as well."
     },
     {
       "id": "PT_FINAL_E_GLIDE_PLURAL",
