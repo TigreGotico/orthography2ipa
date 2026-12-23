@@ -145,8 +145,8 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82278 | 0.0336 | yes |
-| `clips_it` ([TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa)) | `it-IT` | gold | lexicon-unverified | CC BY-SA 4.0 | 349110 | 0.0207 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2228 | no |
+| `clips_it` ([TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa)) | `it-IT` | gold | lexicon-unverified | CC BY-SA 4.0 | 349110 | 0.0206 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2223 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0940 | no |
 <!-- atlas:datasets end -->
 
@@ -264,32 +264,34 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ù⟩ | [u] |  |
 | ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ciono⟩ ⟨-ziono⟩ ⟨-siono⟩.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (374): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], ⟨amiche⟩ [aˈmike], ⟨amico⟩ [aˈmiko], and 344 more in the spec file.
+Whole-word exceptions (399): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨africa⟩ [ˈafrika], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨albania⟩ [albaˈnia], ⟨alberi⟩ [ˈalberi], ⟨albero⟩ [ˈalbero], ⟨allegoria⟩ [alːeɡoˈria], ⟨allegorie⟩ [alːeɡoˈrie], ⟨amebiche⟩ [aˈmɛbike], ⟨amebici⟩ [aˈmɛbitʃi], ⟨amebico⟩ [aˈmɛbiko], ⟨america⟩ [aˈmɛrika], ⟨amica⟩ [aˈmika], and 369 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 65 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 67 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 6 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 19 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 494 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 465 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 465 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 44 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 44 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 44 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 396 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 381 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 381 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 20 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 20 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 20 listed words | - | - |
+| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 9 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 2 listed words | - | - |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 34 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 2 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 556 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 527 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 527 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 45 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 45 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 45 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 479 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 464 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 464 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 21 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 21 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 21 listed words | - | - |
 | `IT_E_OPEN_ENDERE` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_PLURAL` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_PLURAL` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |

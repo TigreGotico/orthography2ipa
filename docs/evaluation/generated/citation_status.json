@@ -601,25 +601,31 @@
    "unsourced": 0
   },
   "it-IT": {
-   "cited": 60,
+   "cited": 62,
    "inferred": 0,
    "partial": 5,
    "unsourced": 0
   },
   "it-IT-x-marche": {
-   "cited": 4,
+   "cited": 14,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "it-IT-x-roma": {
-   "cited": 3,
+   "cited": 13,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "it-IT-x-toscana": {
+   "cited": 10,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "it-IT-x-umbria": {
-   "cited": 3,
+   "cited": 13,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0

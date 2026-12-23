@@ -194,3 +194,20 @@ def test_regional_height_follows_the_printed_mark(word, toscana, umbria, marche,
     for lect, vowel in zip(("toscana", "umbria", "marche", "roma"), (toscana, umbria, marche, roma)):
         ipa = G2P(f"it-IT-x-{lect}").transcribe_word(word)
         assert re.search("[aeiouɛɔ]", ipa.split("ˈ")[1]).group() == vowel, (lect, ipa)
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn headwords with a stressed [i] before the last vowel: ferro'via p. 497, fol'lia p. 503,
+    # pulit'zia p. 782, in'vio, ron'dzio, amnis'tia p. 257
+    ("ferrovia", "ferːoˈvia"), ("follia", "foˈlːia"), ("pulizia", "pulitˈtsia"), ("pizzeria", "pitːseˈria"),
+    ("energia", "enerˈdʒia"), ("energie", "enerˈdʒie"), ("invio", "inˈvio"), ("ronzio", "ronˈdzio"),
+    ("amnistia", "amniˈstia"),
+    # [uo] in two syllables: indi'viduo p. 566, in'genuo p. 567, 'mutuo p. 679
+    ("individuo", "indiˈviduo"), ("ingenuo", "inˈdʒɛnuo"), ("mutuo", "ˈmutuo"),
+    # the ending keeps its glide
+    ("materia", "maˈtɛrja"), ("storia", "ˈstɔrja"), ("famiglia", "faˈmiʎʎa"), ("serie", "ˈsɛrje"),
+    # e'redito p. 480, ne'cessito p. 685
+    ("eredita", "eˈrɛdita"), ("necessita", "neˈtʃɛsːita"),
+])
+def test_stressed_hiatus_and_glide(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
