@@ -65,7 +65,5 @@ def test_gu_qu_i_matches_infopedia_row(word, ipa):
     assert G2P("pt-PT").transcribe_word(word) == ipa
 
 
-@pytest.mark.xfail(strict=True, reason="a postonic ⟨i⟩ before a vowel keeps the full vowel; "
-                   "Infopédia row 20256 writes the glide ˈaɡjɐ")
 def test_aguia_postonic_i_is_a_glide_in_infopedia_row20256():
     assert G2P("pt-PT").transcribe_word("águia") == "ˈaɡjɐ"

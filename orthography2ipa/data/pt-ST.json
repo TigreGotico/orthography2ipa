@@ -190,6 +190,18 @@
       "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
     },
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for São Tomé Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",

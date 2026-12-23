@@ -1164,7 +1164,7 @@ place(ipa, idx, written, division, secondary, mark):
       lost = lost_after_stress(ipa, written, ipa_s, idx)
       anchor = glide_anchored(written, ipa_s, idx)
       if lost or anchor is not none:
-        target = idx if lost else anchor
+        target = idx if anchor is none else anchor
         for s in secondary: if 0 <= s < len(ipa_s) and s != target: ipa_s[s] = prefix(ipa_s[s], sec)
         ipa_s[target] = prefix(ipa_s[target], mark); return concat(ipa_s)
     from_end = max(1, n_orth - idx)
@@ -1238,18 +1238,23 @@ align(written, ipa_s):
 **Lost and glide-anchored syllables.** A merge site is an index i ≥ 1 where `written[i-1]` and `written[i]` are not empty, the last char of `written[i-1]` has bit `basic_vowel`, and the first char of `written[i]` has bit `basic_vowel`.
 
 ```
-lost_after_stress(ipa, written, ipa_s, idx):
-  if the last char of ipa without bit combining is a vowel char: return false
+merged_sites(written, ipa_s):
   merged = []
   for site in merge sites of written:
     slot = site - len(merged)
     if slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site
+  return merged
+
+lost_after_stress(ipa, written, ipa_s, idx):
+  if the last char of ipa without bit combining is a vowel char: return false
+  merged = merged_sites(written, ipa_s)
   return len(written) - len(merged) != len(ipa_s) or some site in merged > idx
 
 glide_anchored(written, ipa_s, idx):
   if written is none or ipa_s empty or not 0 <= idx < len(written): return none
   if stress.marked empty or no char of written[idx] is in stress.marked: return none
   sites = merge sites of written
+  if len(written) - len(sites) != len(ipa_s): sites = merged_sites(written, ipa_s)
   if len(written) - len(sites) != len(ipa_s): return none
   shifted = idx - count of sites <= idx
   return shifted if 0 <= shifted < len(ipa_s) else none

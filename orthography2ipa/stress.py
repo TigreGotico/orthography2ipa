@@ -1548,8 +1548,9 @@ def _glide_anchored_index(
     Occitan ⟨Califòrnia⟩ is ca-li-fò-rni-a, and ka-li-fɔɾ-njɔ in the transcription, so
     end-anchoring moves the mark onto the /i/ and gives the wrong stressed vowel.
 
-    The merge sites are counted, and the function returns an index only when their
-    number exactly accounts for the missing syllables. Otherwise the loss has another
+    The merge sites are counted, all of them or the ones that the transcription shows
+    as merged (:func:`_merged_sites`), and the function returns an index only when
+    their number exactly accounts for the missing syllables. Otherwise the loss has another
     cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
     and not the accent: its site sci|én is before the stressed ⟨én⟩, so the index
     shifts down by one and the mark stays on [e].
@@ -1570,11 +1571,30 @@ def _glide_anchored_index(
         return None
     sites = _hiatus_merge_sites(syllables)
     if len(syllables) - len(sites) != len(ipa_sylls):
+        sites = _merged_sites(syllables, ipa_sylls)
+    if len(syllables) - len(sites) != len(ipa_sylls):
         return None
     shifted = stress_index - sum(1 for site in sites if site <= stress_index)
     if not 0 <= shifted < len(ipa_sylls):
         return None
     return shifted
+
+
+def _merged_sites(syllables: Sequence[str],
+                  ipa_sylls: Sequence[str]) -> List[int]:
+    """The sites of :func:`_hiatus_merge_sites` that the transcription merged.
+
+    A site whose second vowel still opens an IPA syllable did not merge:
+    ⟨violência⟩ is vi-o-lên-ci-a, and viu-lẽ-sjɐ divides vi-u-lẽ-sjɐ, so the
+    site i|o keeps its hiatus and the site i|a is a glide.
+    """
+    merged: List[int] = []
+    for site in _hiatus_merge_sites(syllables):
+        slot = site - len(merged)
+        if slot >= len(ipa_sylls) or not (_is_vowel_char(ipa_sylls[slot][0])
+                                          or ipa_sylls[slot][0] in _GLIDES):
+            merged.append(site)
+    return merged
 
 
 def _lost_after_stress(
@@ -1596,12 +1616,7 @@ def _lost_after_stress(
     """
     if _ends_in_vowel(ipa):
         return False
-    merged: List[int] = []
-    for site in _hiatus_merge_sites(syllables):
-        slot = site - len(merged)
-        if slot >= len(ipa_sylls) or not (_is_vowel_char(ipa_sylls[slot][0])
-                                          or ipa_sylls[slot][0] in _GLIDES):
-            merged.append(site)
+    merged = _merged_sites(syllables, ipa_sylls)
     return (len(syllables) - len(merged) != len(ipa_sylls)
             or any(site > stress_index for site in merged))
 
@@ -1780,8 +1795,8 @@ def apply_stress_mark(
             # vowel-final, which is what the apocope guard above refuses.
             glide_index = _glide_anchored_index(
                 syllables, ipa_sylls, stress_index, rules)
-            target_index = (stress_index if _lost_after_stress(
-                ipa, syllables, ipa_sylls, stress_index) else glide_index)
+            target_index = (stress_index if glide_index is None
+                            else glide_index)
             for sec in secondary_indices:
                 if 0 <= sec < len(ipa_sylls) and sec != target_index:
                     ipa_sylls[sec] = _prefix_mark(ipa_sylls[sec],

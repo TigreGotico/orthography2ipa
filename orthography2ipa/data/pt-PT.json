@@ -616,6 +616,98 @@
       "citation_status": "inferred"
     },
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "o",
+        "u"
+      ],
+      "word_contains_grapheme_not": [
+        "oo",
+        "oó",
+        "oô"
+      ],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ"
+      ],
+      "followed_by_phoneme": [
+        "a",
+        "ɛ",
+        "e",
+        "ɔ",
+        "o",
+        "i",
+        "ɐ̃",
+        "ẽ",
+        "ĩ",
+        "õ"
+      ],
+      "notes": "A pretonic ⟨u⟩, or an ⟨o⟩ reduced to [u], after a consonant and directly before a stressed vowel or a nasal vowel is the glide [w]: pessoal [pɨˈswaɫ], voar [ˈvwaɾ], situação [sitwɐˈsɐ̃w̃]. Same source and same variation as PT_PRETONIC_I_GLIDE. Of the pt-PT Infopédia rows with one written ⟨o u⟩ + stressed vowel after a single consonant, 1,655 have [w] and 103 have [u]. After a consonant and ⟨r l⟩ the rows are divided (cruel, groenlandês, influência), and the vowel stays. A word with ⟨oo⟩ is out: stressed ⟨oó⟩ has 12 rows with [w] and 17 with [u] (zoólogo).",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.3",
+      "citation_status": "cited"
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "o",
+        "u"
+      ],
+      "word_contains_grapheme_not": [
+        "oo",
+        "oó",
+        "oô"
+      ],
+      "word_initial": false,
+      "stress": "pretonic",
+      "preceded_by_phoneme": [
+        "ɾ",
+        "l"
+      ],
+      "preceded_by_2": "vowel",
+      "followed_by_phoneme": [
+        "a",
+        "ɛ",
+        "e",
+        "ɔ",
+        "o",
+        "i",
+        "ɐ̃",
+        "ẽ",
+        "ĩ",
+        "õ"
+      ],
+      "notes": "PT_PRETONIC_U_GLIDE after ⟨r l⟩ that follow a vowel: aroeira, aluado [ɐˈlwadu]. A ⟨r l⟩ after a consonant (cruel, groenlandês) keeps [u].",
+      "source_id": "mateus_dandrade1998",
+      "locator": "§1.3",
+      "citation_status": "cited"
+    },
+    {
       "id": "PT_FINAL_I_GLIDE",
       "phonemes": [
         "i"

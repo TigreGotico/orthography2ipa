@@ -205,6 +205,90 @@
  },
  "allophone_rules": [
   {
+   "id": "PT_FINAL_I_GLIDE",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_I_GLIDE_PLURAL",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_I_GLIDE_LIQUID",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_I_GLIDE_LIQUID_PLURAL",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_E_GLIDE",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_E_GLIDE_PLURAL",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_E_GLIDE_LIQUID",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_E_GLIDE_LIQUID_PLURAL",
+   "phonemes": [],
+   "surface": "j",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_U_GLIDE",
+   "phonemes": [],
+   "surface": "w",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_U_GLIDE_PLURAL",
+   "phonemes": [],
+   "surface": "w",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_U_GLIDE_LIQUID",
+   "phonemes": [],
+   "surface": "w",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_U_GLIDE_LIQUID_PLURAL",
+   "phonemes": [],
+   "surface": "w",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_IE_VOWEL",
+   "phonemes": [],
+   "surface": "i",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
+   "id": "PT_FINAL_IE_VOWEL_PLURAL",
+   "phonemes": [],
+   "surface": "i",
+   "notes": "DISABLED for Barranquenho. UNSOURCED: the rule follows Cunha & Cintra for Portuguese. No source for the unstressed final vowel pairs of this contact variety was read, so its output stays what it was."
+  },
+  {
    "id": "PT_EX_CONSONANT_GLIDE",
    "phonemes": [],
    "surface": "ɐj",

@@ -1931,6 +1931,15 @@ class Interpreter:
                 if syllables[i - 1] and syllables[i]
                 and self._c(syllables[i - 1][-1], "basic_vowel") and self._c(syllables[i][0], "basic_vowel")]
 
+    def _merged_sites(self, syllables: Sequence[str], ipa_sylls: Sequence[str]) -> List[int]:
+        merged: List[int] = []
+        for site in self._merge_sites(syllables):
+            slot = site - len(merged)
+            if slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
+                                              or self._c(ipa_sylls[slot][0], "glide")):
+                merged.append(site)
+        return merged
+
     def _contact_units(self, run: str) -> List[str]:
         units = self.stress["contact_units"]
         out: List[str] = []
@@ -2025,6 +2034,8 @@ class Interpreter:
             return None
         sites = self._merge_sites(syllables)
         if len(syllables) - len(sites) != len(ipa_sylls):
+            sites = self._merged_sites(syllables, ipa_sylls)
+        if len(syllables) - len(sites) != len(ipa_sylls):
             return None
         shifted = stress_index - sum(1 for site in sites if site <= stress_index)
         return shifted if 0 <= shifted < len(ipa_sylls) else None
@@ -2039,12 +2050,7 @@ class Interpreter:
     def _lost_after_stress(self, ipa: str, syllables, ipa_sylls, stress_index: int) -> bool:
         if self._ends_in_vowel(ipa):
             return False
-        merged: List[int] = []
-        for site in self._merge_sites(syllables):
-            slot = site - len(merged)
-            if slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
-                                              or self._c(ipa_sylls[slot][0], "glide")):
-                merged.append(site)
+        merged = self._merged_sites(syllables, ipa_sylls)
         return len(syllables) - len(merged) != len(ipa_sylls) or any(s > stress_index for s in merged)
 
     def _glide_to_diphthong(self, syllables, ipa_sylls: List[str], stress_index: int) -> List[str]:
@@ -2116,8 +2122,8 @@ class Interpreter:
             elif overflow < 0 and stress_index <= len(ipa_sylls) - 1 and (
                     self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
                     or self._glide_anchored(syllables, ipa_sylls, stress_index) is not None):
-                lost = self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                target = stress_index if lost else self._glide_anchored(syllables, ipa_sylls, stress_index)
+                anchor = self._glide_anchored(syllables, ipa_sylls, stress_index)
+                target = stress_index if anchor is None else anchor
                 for sec in secondary:
                     if 0 <= sec < len(ipa_sylls) and sec != target:
                         ipa_sylls[sec] = self._prefix_mark(ipa_sylls[sec], self.stress["secondary_mark"])

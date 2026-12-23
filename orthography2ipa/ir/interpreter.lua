@@ -2933,6 +2933,18 @@ function P:_merge_sites(syllables)
   return out
 end
 
+function P:_merged_sites(syllables, ipa_sylls)
+  local merged = {}
+  for _, site in ipairs(self:_merge_sites(syllables)) do
+    local slot = site - #merged
+    if slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
+                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
+      merged[#merged + 1] = site
+    end
+  end
+  return merged
+end
+
 function P:_contact_units(run) return self:_units_by(run, self.stress.contact_units, P.casefold) end
 
 function P:_vowel_contacts(syllables)
@@ -3022,6 +3034,7 @@ function P:_glide_anchored(syllables, ipa_sylls, stress_index)
   end
   if not T(self.stress.marked) or not self:_any_marked(syllables[stress_index + 1]) then return nil end
   local sites = self:_merge_sites(syllables)
+  if #syllables - #sites ~= #ipa_sylls then sites = self:_merged_sites(syllables, ipa_sylls) end
   if #syllables - #sites ~= #ipa_sylls then return nil end
   local shifted = stress_index
   for _, site in ipairs(sites) do if site <= stress_index then shifted = shifted - 1 end end
@@ -3039,14 +3052,7 @@ end
 
 function P:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
   if self:_ends_in_vowel(ipa) then return false end
-  local merged = {}
-  for _, site in ipairs(self:_merge_sites(syllables)) do
-    local slot = site - #merged
-    if slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
-                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
-      merged[#merged + 1] = site
-    end
-  end
+  local merged = self:_merged_sites(syllables, ipa_sylls)
   if #syllables - #merged ~= #ipa_sylls then return true end
   for _, s in ipairs(merged) do if s > stress_index then return true end end
   return false
@@ -3130,8 +3136,7 @@ function P:apply_stress_mark(ipa, stress_index, syllables, ipa_syllables, second
     elseif overflow < 0 and stress_index <= #ipa_sylls - 1 and (
         self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
         or self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil) then
-      local lost = self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-      local target = lost and stress_index or self:_glide_anchored(syllables, ipa_sylls, stress_index)
+      local target = self:_glide_anchored(syllables, ipa_sylls, stress_index) or stress_index
       for _, sec in ipairs(secondary) do
         if 0 <= sec and sec < #ipa_sylls and sec ~= target then
           ipa_sylls[sec + 1] = self:_prefix_mark(ipa_sylls[sec + 1], smark)

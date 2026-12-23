@@ -31,3 +31,19 @@ def engine():
 @pytest.mark.parametrize("word", [*GLIDE, *VOWEL])
 def test_final_vowel_group(engine, word):
     assert engine.transcribe_word(word) == {**GLIDE, **VOWEL}[word]
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("violência", "viuˈlẽsjɐ"),
+    ("influência", "ĩfluˈẽsjɐ"),
+    ("fluência", "fluˈẽsjɐ"),
+    ("coerência", "kuɨˈɾẽsjɐ"),
+    ("boémia", "ˈbwɛmjɐ"),
+    ("aéreo", "ɐˈɛɾju"),
+    ("ciências", "ˈsjẽsjɐʃ"),
+    ("experiências", "ejʃpɨˈɾjẽsjɐʃ"),
+    ("violências", "viuˈlẽsjɐʃ"),
+])
+def test_the_final_glide_leaves_the_stress_on_the_accented_vowel(word, ipa):
+    """The word also has a hiatus or a glide before the stress."""
+    assert G2P("pt-PT").transcribe_word(word) == ipa
