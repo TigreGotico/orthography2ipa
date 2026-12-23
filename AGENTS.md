@@ -44,7 +44,7 @@ Use uv, never pip. `which_tests.py` lists the test files that name a spec. With 
 8. The library does not normalise text. Normalisation and script conversion belong downstream ([getting_started.md](docs/guide/getting_started.md#preparing-text-before-the-lattice)).
 9. A referenced ancestor with no file gets a cited stub ([ancestry.md](docs/specs/ancestry.md)).
 10. A new spec field lands in `types.py`, `schema.py`, `json_loader.py` and `SCHEMA.md` together ([engine.md](docs/contributing/engine.md#add-a-capability)).
-11. Never carry the board backwards. Regenerate the five board files together and keep `dev`'s value for every row you did not rescore ([board.md](docs/contributing/board.md#never-carry-the-board-backwards)).
+11. Never carry the board backwards. Regenerate the board files together and keep `dev`'s value for every row you did not rescore ([board.md](docs/contributing/board.md#never-carry-the-board-backwards)).
 12. A burn-down list (`_WIKIPEDIA_ONLY_SOURCES_BURNDOWN`, `_DOCS_PROSE_RATCHET`) may only shrink ([board.md](docs/contributing/board.md#never-carry-the-board-backwards)).
 13. Never edit a generated file by hand: the board files, `docs/reference/api.md`, `docs/reference/cli.md`, the navigation footers, the atlas blocks, the agent hints of generated pages and the atlas indexes. Fix the generator and run it.
 14. `tests/test_grammatical_endings.py` caps the list-valued endings per spec ([spec_authoring.md](docs/contributing/spec_authoring.md#ambiguous-grammatical-endings)).

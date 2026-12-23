@@ -1,0 +1,37 @@
+{
+ "lang": "en-US",
+ "dataset": "cmudict",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:d81dd96bd0c17bc9b458030a702ecccc34feb21010d1c570dcbf3e06473e20ce",
+ "provenance": "lexicon-derived",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 2,
+ "hyp_sha256": "7241e82d441d76e8d9a96dbf308dff1958756abc22ab56aecf211dc14f138893",
+ "full": {
+  "n": 126050,
+  "per": 0.2498,
+  "per_ci_low": 0.2486,
+  "per_ci_high": 0.251,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2581,
+  "oracle_per_top3": 0.1765,
+  "oracle_exact_top3": 0.3825,
+  "oracle_per_top5": 0.151,
+  "oracle_exact_top5": 0.4306,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 126050
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.2413,
+  "per_ci_low": 0.2275,
+  "per_ci_high": 0.2555,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.271
+ }
+}

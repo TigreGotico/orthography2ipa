@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Yoruba is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Benin and Nigeria. The `yo` spec is at the research tier. It cites 5 sources and has 2 scored datasets.
+Yoruba is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Benin and Nigeria. The `yo` spec is at the research tier. It cites 5 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -126,6 +126,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `yo` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 4065 | 0.3828 | yes |
+| `wikipron_restored` | `yo` | gold | crowd-scraped | CC BY-SA 4.0 | 3249 | 0.0441 | yes |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `yo` | generated | epitran-derived | CC0 1.0 | 5263 | 0.6392 | no |
 <!-- atlas:datasets end -->
 

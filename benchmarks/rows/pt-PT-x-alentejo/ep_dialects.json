@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-alentejo",
+ "dataset": "ep_dialects",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:9639026ebf183b6e0ec235032a8d7dc1c41fbca376f8152bef83c84edd647a0f",
+ "provenance": "expert-human",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "8e62c4e2f3fa5f57562b93761f0c8609aecf6cf559cdd4a5f9e63c51bcf95dc8",
+ "full": {
+  "n": 30,
+  "per": 0.2151,
+  "per_ci_low": 0.1587,
+  "per_ci_high": 0.2757,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0333,
+  "oracle_per_top3": 0.2151,
+  "oracle_exact_top3": 0.0333,
+  "oracle_per_top5": 0.2151,
+  "oracle_exact_top5": 0.0333,
+  "oracle_fallback_words": 30,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 30,
+  "per": 0.2151,
+  "per_ci_low": 0.1587,
+  "per_ci_high": 0.2757,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0333
+ }
+}

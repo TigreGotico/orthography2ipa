@@ -91,9 +91,11 @@ The board reads its gold from two Hugging Face datasets, [o2i-words-benchmark](h
 
 Each dataset row holds one text with its readings: `ipa` and the `alternates`. A text that occurs in several rows of one source scores once, against every reading of every row. A run with a cap takes the words in the order of their lowest row id. The id is a hash, so the capped sample does not follow the alphabet.
 
-To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha.
+Six sources stay out of the two datasets, and the board reads them with their own loaders in `scripts/benchmark.py`: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book`, `coruss_ru` and `clips_it`. Four of them state no licence upstream: `mirandese_g2p`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. `clup_dialect` is under CC BY-NC-ND 2.5 PT, which permits no changed copy. The `upstream` part of `benchmarks/gold_pins.json` pins each source. The revision is a commit sha of its Hugging Face dataset. `coruss_ru` is a file on a web server with no revisions, so its pin is the SHA-256 of the file, and the loader refuses a file with another hash.
 
-Five sources have no upstream licence, so they are not in the datasets: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. The board reads them with their own loaders in `scripts/benchmark.py`. The other loaders read the upstream sources. They build the datasets and feed the fold and correction tools, and the board does not call them.
+To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha or a SHA-256.
+
+The other loaders in `scripts/benchmark.py` read the upstream sources. They build the datasets and feed the fold and correction tools, and the board does not call them.
 
 ## Corrections overlays
 
@@ -189,7 +191,9 @@ A `--scoreboard` run with `--lang` or `--dataset` rescores only those rows. It m
 rows in: 743 committed, 1 rescored; rows out: 743
 rows changed: 1
   ~ wikipron/pt-PT: per 0.2 -> 0.19
-``` [contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
+```
+
+[contributing/board.md](../contributing/board.md) gives the procedure for a change that writes board files, including such a scoped run.
 
 ### The CI regression sample
 
@@ -197,9 +201,50 @@ A pull-request job cannot rerun the full scoreboard. A sampled run compared agai
 
 `--ci-sample --lang L --dataset D` rescores only the sample rows of that language and dataset, and keeps every other row byte for byte. It prints the same summary as a `--scoreboard` run: rows in, rows out, and a diff of each changed row. A run without `--lang` and `--dataset` rescores the whole sample and prints the same summary.
 
-In a pull request, the baseline is the sample committed on the base branch, which the script reads with `--base-ref origin/dev`. A pull request that regenerates the board commits its own sample, and a comparison with that copy would compare the change with itself. When the change makes a row worse on purpose, name the row on a `Board-Rows:` line in the pull request body, for example `Board-Rows: pt-PT/wikipron`. The row then reports as `declared` and does not block. `Board-Rows: all` declares no row for this gate. When the base sample was scored with a different harness version or sample cap, no row can be compared with it. The gate then uses the sample in the checkout and prints why.
+In a pull request, CI tests the merge of the branch with one base commit. The baseline is the sample of that base commit, which the script reads with `--base-ref HEAD^1`. For a local run, use `--base-ref origin/dev`. A pull request that regenerates the board commits its own sample, and a comparison with that copy would compare the change with itself. When the change makes a row worse on purpose, name the row on a `Board-Rows:` line in the pull request body, for example `Board-Rows: pt-PT/wikipron`. The row then reports as `declared` and does not block. `Board-Rows: all` declares no row for this gate. When the base sample was scored with a different harness version or sample cap, no row can be compared with it. The gate then uses the sample in the checkout and prints why.
 
 A row fails the gate when its PER worsens by more than the epsilon, which defaults to 0.005 and which `--epsilon` changes. It also fails when its `stress_acc` drops by more than that epsilon. A row that cannot gate reports its worsening as `drifted`, not `regressed`, and does not block. The gate also fails closed when fewer than 20 rows score at all (`MIN_SCORED_ROWS`), so a failure to load the datasets cannot pass as green.
+
+### The row files
+
+`benchmarks/rows/<lang>/<dataset>.json` holds one board row. A `--scoreboard` run writes the file of each row that it scores, and scores the full gold and the CI sample of that row in the same run. The files hold the same numbers as `results.json` and `results_ci_sample.json`. Two changes to different languages write different files, so they merge without a conflict.
+
+| Field | Value |
+| :--- | :--- |
+| `lang`, `dataset` | The identity of the row. |
+| `dataset_repo`, `dataset_revision` | The gold source and its pin in `benchmarks/gold_pins.json`: a Hugging Face dataset id and a commit sha. For `coruss_ru` they are the URL of a file and `sha256:<hash>`. |
+| `o2i_version` | The package version of the tree that scored the row. |
+| `spec_revision` | The `orthography2ipa.spec_revision` of the language in that tree, as `sha256:<hash>`. |
+| `provenance`, `gating` | As in `results.json`. |
+| `harness_version` | The version of the scoring method, as a string. Scores with different versions are not comparable. |
+| `ci_reproducible` | `false` for a dataset in `NOT_CI_REPRODUCIBLE` of `scripts/benchmark.py`. Other rows do not have the field. |
+| `n_skipped` | The number of gold texts of the full run with no score: the engine raises an error, or its output is empty after normalization. `full.n + n_skipped` is the number of distinct texts that the loader gives. For the two pinned datasets, that is every distinct text of the source. The loaders of the `upstream` sources can leave texts out. |
+| `hyp_sha256` | The SHA-256 over one line `<gold id>`, tab, `<engine output>`, newline for each scored text of the full run. The text is UTF-8, and the lines are in the code-point order of the gold ids. |
+| `full`, `ci_sample` | The scores on the whole gold set and on the CI sample. Only `full` has the oracle fields. |
+
+Both score objects have these fields, except the `oracle_*` fields, which only `full` has:
+
+| Field | Value |
+| :--- | :--- |
+| `n` | The number of scored texts. The CI sample takes at most 1000 gold entries, before the engine skips any. |
+| `per`, `per_ci_low`, `per_ci_high` | The PER and its [confidence interval](#confidence-intervals). Both bounds are `null` when `n` is less than 20. |
+| `exact_match` | The share of texts with a PER of 0. |
+| `stress_acc`, `n_stress` | The [stress accuracy](#stress-accuracy) and its number of eligible words. `stress_acc` is `null` when `n_stress` is less than 20. |
+| `oracle_per_top3`, `oracle_exact_top3`, `oracle_per_top5`, `oracle_exact_top5` | The top-k oracle scores. When `oracle_scored_words` is 0, they repeat the 1-best scores up to rounding, so ignore them. |
+| `oracle_scored_words`, `oracle_fallback_words` | The number of texts with a candidate list, and the number that the oracle scores with the 1-best because they have none. |
+| `oracle_injected_alternatives` | A list of `"<spec code> <ending>"` strings, for example `"fr-FR ent"`. They name the endings whose [injected alternatives](#injected-alternatives-do-not-count-as-ranking-error) the oracle leaves out. A language that declares none does not have the field. |
+
+`hyp_sha256` changes when any 1-best output changes, also when the PER stays equal. It does not cover the lower candidates, so a change there can move the oracle scores and keep the hash. The gold id of a text is the lowest `id` of its rows in the pinned dataset. The board uses no row id for the six `upstream` sources, so the text is the id.
+
+The engine outputs are too large for git. `--rows-out DIR` writes them to `DIR/<lang>/<dataset>.jsonl`, one object for each scored text, in the order of the hash. `id` is the gold id, which the pinned dataset maps to its `text`. `hyp` is the raw engine output. `per` is rounded to four decimals, and `exact` is true when the PER is 0 after normalization, so `hyp` can still differ from the gold string. `--rows-out` works with a `--scoreboard` run, and with `--dataset` alone, which changes no board file:
+
+```bash
+PYTHONPATH=$PWD python scripts/benchmark.py --dataset wikipron --lang fi --rows-out word-rows
+```
+
+A run with `--limit` writes fewer lines than `full.n`, and they do not give the committed hash. To compare two trees that both have `--rows-out`, write one directory from each tree at the same `dataset_revision`, then join the lines on `id` and compare `hyp`.
+
+`tests/test_board_rows.py` fails when a row file does not match the two board files or the gold pin.
 
 ### The results summary
 
