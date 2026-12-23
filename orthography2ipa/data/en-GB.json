@@ -928,7 +928,70 @@
     "ture": "tʃə",
     "sure": "ʒə",
     "ssure": "ʃə",
-    "ous": "əs"
+    "ous": "əs",
+    "tures": "tʃəz",
+    "tured": "tʃəd",
+    "sures": "ʒəz",
+    "sured": "ʒəd",
+    "ssures": "ʃəz",
+    "ssured": "ʃəd",
+    "sion": "ʒən",
+    "sions": "ʒənz",
+    "sional": "ʒənəl",
+    "sionally": "ʒənəli",
+    "sioned": "ʒənd",
+    "sioning": "ʒənɪŋ",
+    "nsion": "nʃən",
+    "nsions": "nʃənz",
+    "nsional": "nʃənəl",
+    "nsionally": "nʃənəli",
+    "nsioned": "nʃənd",
+    "nsioning": "nʃənɪŋ",
+    "lsion": "lʃən",
+    "lsions": "lʃənz",
+    "lsional": "lʃənəl",
+    "lsionally": "lʃənəli",
+    "lsioned": "lʃənd",
+    "lsioning": "lʃənɪŋ",
+    "tions": "ʃənz",
+    "tional": "ʃənəl",
+    "tionally": "ʃənəli",
+    "tioned": "ʃənd",
+    "tioning": "ʃənɪŋ",
+    "stions": "stʃənz",
+    "stional": "stʃənəl",
+    "stionally": "stʃənəli",
+    "stioned": "stʃənd",
+    "stioning": "stʃənɪŋ",
+    "ssions": "ʃənz",
+    "ssional": "ʃənəl",
+    "ssionally": "ʃənəli",
+    "ssioned": "ʃənd",
+    "ssioning": "ʃənɪŋ",
+    "cions": "ʃənz",
+    "cians": "ʃənz",
+    "tially": "ʃəli",
+    "tials": "ʃəlz",
+    "cially": "ʃəli",
+    "cials": "ʃəlz",
+    "tiously": "ʃəsli",
+    "tiousness": "ʃəsnəs",
+    "ciously": "ʃəsli",
+    "ciousness": "ʃəsnəs",
+    "ously": "əsli",
+    "ousness": "əsnəs",
+    "cient": "ʃənt",
+    "tient": "ʃənt",
+    "cients": "ʃənts",
+    "tients": "ʃənts",
+    "ciently": "ʃəntli",
+    "tiently": "ʃəntli",
+    "cience": "ʃəns",
+    "tience": "ʃəns",
+    "gion": "dʒən",
+    "gions": "dʒənz",
+    "gious": "dʒəs",
+    "geous": "dʒəs"
   },
   "word_exceptions": {
     "the": "ðə",
@@ -1174,7 +1237,12 @@
     "little": "ˈlɪtəl",
     "old": "əʊld",
     "swam": "swæm",
-    "hi": "haɪ"
+    "hi": "haɪ",
+    "eyes": "aɪz",
+    "eyed": "aɪd",
+    "guys": "ɡaɪz",
+    "buys": "baɪz",
+    "sure": "ʃɔː"
   },
   "timespan": {
     "start_year": 1500,
@@ -1190,6 +1258,1193 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_WAR",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨ar⟩ after [w] and before a consonant or the word end is the vowel of north: war, warm, quarter."
+    },
+    {
+      "id": "EN_GB_WAR_FINAL",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_WAR at the end of a word: war."
+    },
+    {
+      "id": "EN_GB_ALM",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "calm",
+        "palm",
+        "psalm",
+        "balm"
+      ],
+      "word_contains_grapheme_not": [
+        "palma",
+        "palme",
+        "palmi",
+        "balmo"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "m"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨alm⟩ morpheme-final",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before a morpheme-final ⟨lm⟩ is the vowel of palm: calm, palm, psalm."
+    },
+    {
+      "id": "EN_GB_ALM_SILENT_L",
+      "phonemes": [
+        "l"
+      ],
+      "surface": "",
+      "grapheme": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "calm",
+        "palm",
+        "psalm",
+        "balm"
+      ],
+      "word_contains_grapheme_not": [
+        "palma",
+        "palme",
+        "palmi",
+        "balmo"
+      ],
+      "preceded_by_grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨alm⟩ morpheme-final",
+      "citation_status": "cited",
+      "notes": "The ⟨l⟩ of a morpheme-final ⟨alm⟩ is silent: calm, palm, psalm."
+    },
+    {
+      "id": "EN_GB_ALF_SILENT_L",
+      "phonemes": [
+        "l"
+      ],
+      "surface": "",
+      "grapheme": [
+        "l"
+      ],
+      "preceded_by_grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "half",
+        "halv",
+        "calf",
+        "calves"
+      ],
+      "word_contains_grapheme_not": [
+        "halfpenny"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨alf⟩ elsewhere, calf, half",
+      "citation_status": "cited",
+      "notes": "The ⟨l⟩ of half, calf and their forms is silent."
+    },
+    {
+      "id": "EN_GB_FATHER",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "father"
+      ],
+      "followed_by_grapheme": [
+        "th"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, /ɑː/ gala, lava",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ is the vowel of palm in father."
+    },
+    {
+      "id": "EN_GB_BATH",
+      "phonemes": [
+        "æ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "last",
+        "ask",
+        "past",
+        "pass",
+        "class",
+        "glass",
+        "grass",
+        "fast",
+        "master",
+        "castle",
+        "disaster",
+        "vast",
+        "cast",
+        "grasp",
+        "gasp",
+        "brass",
+        "mask",
+        "after",
+        "craft",
+        "draft",
+        "raft",
+        "shaft",
+        "half",
+        "halv",
+        "calf",
+        "calves",
+        "behalf",
+        "rather",
+        "path",
+        "bath",
+        "staff",
+        "chance",
+        "dance",
+        "command",
+        "france",
+        "plant",
+        "grant",
+        "glance",
+        "advance",
+        "demand",
+        "branch",
+        "ranch",
+        "lance",
+        "answer",
+        "example",
+        "sample"
+      ],
+      "word_contains_grapheme_not": [
+        "plasti",
+        "elasti",
+        "classic",
+        "classif",
+        "passeng",
+        "passion",
+        "passiv",
+        "passag",
+        "compass",
+        "alaska",
+        "aska",
+        "pasta",
+        "pastel",
+        "mustache",
+        "psychopath",
+        "sympath",
+        "empath",
+        "telepath",
+        "patho",
+        "pathet",
+        "ballast",
+        "elast",
+        "scholast",
+        "pathi",
+        "sarcast",
+        "drastic",
+        "fantast",
+        "monaster",
+        "astero",
+        "castr",
+        "flabberg",
+        "grantee",
+        "vagrant",
+        "fragrant",
+        "abundance",
+        "guidance",
+        "attendance",
+        "balance",
+        "ambulance",
+        "vigilance",
+        "surveillance",
+        "immigrant",
+        "migrant",
+        "franch",
+        "jackass",
+        "surpassi",
+        "trespass",
+        "brassi"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩, /ɑː/ (RP), /æ/ (GA) aft, ask, dance, past; row ⟨alf⟩ elsewhere",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ is [ɑː] in the BATH stems: ask, past, last, after, dance, half. Spelling does not separate them from gas, plastic and ambulance, so the rule names the stems."
+    },
+    {
+      "id": "EN_GB_U_FOOT",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ʊ",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "full",
+        "pull",
+        "bull",
+        "push",
+        "bush",
+        "pudding",
+        "pussy",
+        "butcher",
+        "cushion",
+        "ambush",
+        "sugar"
+      ],
+      "word_contains_grapheme_not": [
+        "ebull",
+        "pullul"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in closed syllables, /ʊ/ pudding, bullet, put, full, puss",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ is [ʊ] in a closed set of stems: full, pull, bull, push, bush, pudding, butcher."
+    },
+    {
+      "id": "EN_GB_E_UNSTRESSED_INITIAL",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "word_initial": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, elsewhere, express, believe",
+      "citation_status": "cited",
+      "notes": "An unstressed word-initial ⟨e⟩ is [ɪ]: express, efficient, especially."
+    },
+    {
+      "id": "EN_GB_E_UNSTRESSED_OPEN",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "followed_by_2": "vowel",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, elsewhere, express, believe",
+      "citation_status": "cited",
+      "notes": "An unstressed ⟨e⟩ before one consonant and a vowel is [ɪ]: delicious, electric, television."
+    },
+    {
+      "id": "EN_GB_NCT",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ŋ",
+      "grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme_2": [
+        "t",
+        "ti",
+        "tu"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨n, nn⟩ before /k, ɡ/",
+      "citation_status": "cited",
+      "notes": "⟨n⟩ before ⟨ct⟩ is [ŋ]: function, instinct, sanctuary."
+    },
+    {
+      "id": "EN_GB_NCLE",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ŋ",
+      "grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "uncle"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨n, nn⟩ before /k, ɡ/",
+      "citation_status": "cited",
+      "notes": "⟨n⟩ before ⟨-cle⟩ is [ŋ]: uncle, carbuncle."
+    },
+    {
+      "id": "EN_GB_UY_U",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u",
+        "w"
+      ],
+      "surface": "",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "y"
+      ],
+      "word_contains_grapheme": [
+        "buy",
+        "guy"
+      ],
+      "word_contains_grapheme_not": [
+        "guyot",
+        "guyan"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨uy⟩",
+      "citation_status": "cited",
+      "notes": "⟨uy⟩ is one vowel, [aɪ], in buy and guy: the ⟨u⟩ has no sound."
+    },
+    {
+      "id": "EN_GB_UY_Y",
+      "phonemes": [
+        "j",
+        "i",
+        "iː",
+        "ɪ",
+        "aɪ"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y"
+      ],
+      "preceded_by_grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "buy",
+        "guy"
+      ],
+      "word_contains_grapheme_not": [
+        "guyot",
+        "guyan"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨uy⟩",
+      "citation_status": "cited",
+      "notes": "⟨uy⟩ is [aɪ] in buy, buyer and guy."
+    },
+    {
+      "id": "EN_GB_NGED",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ndʒ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "changed",
+        "rranged",
+        "estranged",
+        "lenged",
+        "venged",
+        "lunged",
+        "hinged",
+        "lounged",
+        "fringed",
+        "cringed",
+        "sponged",
+        "tinged",
+        "singed",
+        "deranged"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+      "citation_status": "cited",
+      "notes": "⟨ng⟩ before ⟨-ed⟩ is [ndʒ] when the verb ends in ⟨-nge⟩: changed, arranged, challenged. A verb in ⟨-ng⟩ keeps [ŋ] (belonged, banged)."
+    },
+    {
+      "id": "EN_GB_NGE_BEFORE_ED",
+      "phonemes": [
+        "æ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "ng"
+      ],
+      "word_contains_grapheme": [
+        "changed",
+        "rranged",
+        "estranged",
+        "deranged"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ before final -⟨nge, ste⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_ANGE before ⟨-ed⟩: changed, arranged."
+    },
+    {
+      "id": "EN_GB_G_HARD_GET",
+      "phonemes": [
+        "dʒ"
+      ],
+      "surface": "ɡ",
+      "grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "gets",
+        "getting",
+        "forget",
+        "together",
+        "getaway",
+        "eager",
+        "gear",
+        "geese",
+        "geek",
+        "target",
+        "tiger",
+        "burger"
+      ],
+      "word_contains_grapheme_not": [
+        "dgets",
+        "widget"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "er",
+        "ear",
+        "ee"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨g⟩ before ⟨e, i, y⟩, /ɡ/ get, eager, gig, give, girl",
+      "citation_status": "cited",
+      "notes": "⟨g⟩ is [ɡ] before ⟨e⟩ in the forms of get and in a closed set of stems: gets, forget, together, eager, gear, geese, target, tiger."
+    },
+    {
+      "id": "EN_GB_NG_FINGER",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɡ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "er"
+      ],
+      "word_contains_grapheme": [
+        "finger",
+        "anger",
+        "hunger",
+        "linger",
+        "monger",
+        "younger",
+        "longer",
+        "stronger"
+      ],
+      "word_contains_grapheme_not": [
+        "danger",
+        "manger",
+        "ranger",
+        "stranger",
+        "banger",
+        "hanger",
+        "clanger"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ng⟩ otherwise, congress, finger; morpheme-final, longer",
+      "citation_status": "cited",
+      "notes": "⟨ng⟩ before ⟨er⟩ is [ŋɡ] in a closed set of stems and in the comparatives: finger, anger, hunger, longer, younger. singer and banger keep [ŋ]."
+    },
+    {
+      "id": "EN_GB_BUSY",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "busy",
+        "busi"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant, /ɪ/ busy",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ is [ɪ] in busy and business."
+    },
+    {
+      "id": "EN_GB_BUILD",
+      "phonemes": [
+        "uː",
+        "uːɪ",
+        "juːɪ",
+        "ɪ"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "build",
+        "built",
+        "circuit",
+        "biscuit"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ui⟩ elsewhere, /ɪ/ build, circuit, biscuit",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ is [ɪ] in build, built, circuit and biscuit."
+    },
+    {
+      "id": "EN_GB_FLOOD",
+      "phonemes": [
+        "uː",
+        "ʊ"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "oo"
+      ],
+      "word_contains_grapheme": [
+        "blood",
+        "flood"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨oo⟩ before ⟨k, d⟩, /ʌ/ flood, blood",
+      "citation_status": "cited",
+      "notes": "⟨oo⟩ is [ʌ] in blood and flood."
+    },
+    {
+      "id": "EN_GB_FRIEND",
+      "phonemes": [
+        "iː",
+        "aɪ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "ie"
+      ],
+      "word_contains_grapheme": [
+        "friend"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ie⟩ elsewhere, /ɛ/ friend",
+      "citation_status": "cited",
+      "notes": "⟨ie⟩ is [ɛ] in friend."
+    },
+    {
+      "id": "EN_GB_WOMAN",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ʊ",
+      "grapheme": [
+        "o"
+      ],
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "word_contains_grapheme": [
+        "woman"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /ʊ/ woman",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [ʊ] in woman."
+    },
+    {
+      "id": "EN_GB_WOMEN",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "o"
+      ],
+      "preceded_by_grapheme": [
+        "w"
+      ],
+      "word_contains_grapheme": [
+        "women"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /ɪ/ women",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [ɪ] in women."
+    },
+    {
+      "id": "EN_GB_SON",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "son",
+        "sons",
+        "son-in-law",
+        "grandson",
+        "grandsons",
+        "ton",
+        "tons",
+        "won"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩, /ʌ/; o_e, /ʌ/",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [ʌ] in son, ton and won, words that spelling does not separate from on and con."
+    },
+    {
+      "id": "EN_GB_OPEN_U_TION",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "ution",
+        "lusion",
+        "trusion"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ before ⟨-tion⟩ has its open-syllable value: solution, pollution."
+    },
+    {
+      "id": "EN_GB_OPEN_U_AFTER_R",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "th"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "ia",
+        "io",
+        "ie",
+        "ea",
+        "ei",
+        "er",
+        "or",
+        "ar",
+        "ue",
+        "ur",
+        "ure",
+        "y"
+      ],
+      "word_contains_grapheme_not": [
+        "study",
+        "studi",
+        "punish",
+        "bunion",
+        "bury",
+        "buri",
+        "busy",
+        "busi",
+        "sugar",
+        "pumice",
+        "publi",
+        "suburb",
+        "gluten",
+        "duchess"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U after [ɹ], [s] or a palatal has no [j]: truly, brutal, junior, super.",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ",
+        "j",
+        "s"
+      ]
+    },
+    {
+      "id": "EN_GB_OPEN_U",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "th"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "ia",
+        "io",
+        "ie",
+        "ea",
+        "ei",
+        "er",
+        "or",
+        "ar",
+        "ue",
+        "ur",
+        "ure",
+        "y"
+      ],
+      "word_contains_grapheme_not": [
+        "study",
+        "studi",
+        "punish",
+        "bunion",
+        "bury",
+        "buri",
+        "busy",
+        "busi",
+        "sugar",
+        "pumice",
+        "publi",
+        "suburb",
+        "gluten",
+        "duchess"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "A stressed ⟨u⟩ before one consonant letter and a vowel letter has its open-syllable value: music, human, student, future. The table gives study, punish and bunion as the exceptions."
+    },
+    {
+      "id": "EN_GB_SURE",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "s"
+      ],
+      "word_initial": true,
+      "word_contains_grapheme": [
+        "sugar"
+      ],
+      "followed_by_grapheme": [
+        "u",
+        "ure",
+        "ur"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨s⟩, /ʃ/ sugar, sure",
+      "citation_status": "cited",
+      "notes": "⟨s⟩ is [ʃ] in sugar."
+    },
+    {
+      "id": "EN_GB_TRUTH",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "truth",
+        "ruthless"
+      ],
+      "followed_by_grapheme": [
+        "th"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in closed syllables, /uː/ ruthless",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ is [uː] in truth and ruthless."
+    },
+    {
+      "id": "EN_GB_PS_INITIAL",
+      "phonemes": [
+        "p"
+      ],
+      "surface": "",
+      "grapheme": [
+        "p"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "n",
+        "s",
+        "t"
+      ],
+      "word_contains_grapheme_not": [
+        "psst"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨p⟩ word-initial before ⟨n, s, t⟩",
+      "citation_status": "cited",
+      "notes": "A word-initial ⟨p⟩ before ⟨n s t⟩ is silent: psalm, psychic, pneumonia. psst keeps it."
+    },
+    {
+      "id": "EN_GB_OPEN_A_TION",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "ation",
+        "asion",
+        "acial",
+        "acious",
+        "atient",
+        "atience",
+        "ageous",
+        "agious"
+      ],
+      "word_contains_grapheme_not": [
+        "national",
+        "rational",
+        "rationed",
+        "rationing"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before ⟨-tion⟩ has its open-syllable value: station, information. ration and national keep the short vowel."
+    },
+    {
+      "id": "EN_GB_OPEN_A_STEMS",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "nature",
+        "famous"
+      ],
+      "word_contains_grapheme_not": [
+        "signature"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ has its open-syllable value in nature and famous."
+    },
+    {
+      "id": "EN_GB_OPEN_O_TION",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "otion",
+        "osion",
+        "ocial",
+        "ocious"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ before ⟨-tion⟩ has its open-syllable value: motion, emotion."
+    },
+    {
+      "id": "EN_GB_OPEN_U_FUSION",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "fusion"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ before ⟨-sion⟩ keeps its [j] after [f]: fusion, confusion."
+    },
+    {
+      "id": "EN_GB_OPEN_E_TION",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ"
+      ],
+      "surface": "iː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "letion",
+        "hesion"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "⟨e⟩ has its open-syllable value in completion, deletion and adhesion."
+    },
+    {
+      "id": "EN_GB_NGER",
+      "phonemes": [
+        "ŋ",
+        "ŋɡ"
+      ],
+      "surface": "ndʒ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "er"
+      ],
+      "word_contains_grapheme": [
+        "danger",
+        "stranger",
+        "ranger",
+        "manger",
+        "ssenger",
+        "avenger",
+        "ginger",
+        "challenger",
+        "plunger"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+      "citation_status": "cited",
+      "notes": "⟨ng⟩ before ⟨er⟩ is [ndʒ] in a closed set of stems: danger, stranger, passenger, ginger. Spelling does not separate them from singer, anger and finger."
+    },
+    {
+      "id": "EN_GB_NGER_A",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "ng"
+      ],
+      "word_contains_grapheme": [
+        "danger",
+        "stranger",
+        "ranger",
+        "manger"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ before final -⟨nge, ste⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_ANGE before ⟨er⟩: danger, stranger, ranger."
+    },
     {
       "id": "EN_GB_ER_STRESSED_PRECONS",
       "phonemes": [
@@ -2767,12 +4022,13 @@
         "bled",
         "fled",
         "sled",
-        "pled"
+        "pled",
+        "lled"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
       "citation_status": "cited",
-      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled."
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled. ⟨-lled⟩ is a doubled consonant and the ending: called, killed."
     },
     {
       "id": "EN_GB_WORR",
@@ -2903,7 +4159,12 @@
         "loose",
         "goose",
         "moose",
-        "noose"
+        "noose",
+        "geese",
+        "release",
+        "promise",
+        "purpose",
+        "paradise"
       ],
       "word_contains_grapheme_not": [
         "blouse",
@@ -3236,7 +4497,7 @@
         "abindr"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨i⟩ before -⟨nd, ld⟩",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ before -⟨nd, l⟩",
       "citation_status": "cited",
       "notes": "⟨i⟩ before ⟨nd⟩ is [aɪ] in the stems kind, mind, find, blind, bind, hind, grind and rind. The table gives /aɪ/ for remind and /ɪ/ for rescind; wind (the noun) has [ɪ], so the rule names the stems."
     },
@@ -3274,7 +4535,7 @@
         "wilderness"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨i⟩ before -⟨nd, ld⟩",
+      "locator": "spelling-to-sound tables, row ⟨i⟩ before -⟨nd, l⟩",
       "citation_status": "cited",
       "notes": "⟨i⟩ before ⟨ld⟩ is [aɪ] in the stems child, wild and mild. The table gives /aɪ/ for wilder and /ɪ/ for bewilder; children has [ɪ]."
     },
@@ -4485,13 +5746,30 @@
       "logy",
       "ometer",
       "onomy",
-      "ocracy"
+      "ocracy",
+      "cially",
+      "tially",
+      "ciously",
+      "tiously",
+      "ciently",
+      "tional",
+      "sional"
     ],
     "penult_stress_endings": [
       "ic",
       "ics",
       "ion",
-      "ions"
+      "ions",
+      "cian",
+      "cians",
+      "cial",
+      "tial",
+      "cious",
+      "tious",
+      "cient",
+      "tient",
+      "geous",
+      "gious"
     ],
     "cliticless_words": [
       "the",

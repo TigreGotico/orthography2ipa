@@ -89,6 +89,53 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_WAR",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_WAR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WAR_FINAL",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_WAR_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_BATH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "No BATH vowel in this accent: ask and past keep [æ]."
+    },
+    {
       "id": "EN_GB_ER_STRESSED_PRECONS",
       "phonemes": [
         "əɹ"
@@ -424,7 +471,7 @@
     "others": "ˈʌðəɹz",
     "another": "əˈnʌðəɹ",
     "over": "ˈəʊvəɹ",
-    "after": "ˈɑːftəɹ",
+    "after": "ˈæftəɹ",
     "before": "bɪˈfɔːɹ",
     "per": "pɜːɹ",
     "toward": "təˈwɔːɹd",
@@ -443,6 +490,22 @@
     "here": "hɪəɹ",
     "there": "ðɛəɹ",
     "perhaps": "pəɹˈhæps",
-    "yesterday": "ˈjɛstəɹdi"
+    "yesterday": "ˈjɛstəɹdi",
+    "sure": "ʃʊəɹ",
+    "past": "pæst",
+    "can't": "kænt",
+    "shan't": "ʃænt"
+  },
+  "grammatical_endings_base": "en-GB",
+  "grammatical_endings": {
+    "ture": "tʃəɹ",
+    "sure": "ʒəɹ",
+    "ssure": "ʃəɹ",
+    "tures": "tʃəɹz",
+    "tured": "tʃəɹd",
+    "sures": "ʒəɹz",
+    "sured": "ʒəɹd",
+    "ssures": "ʃəɹz",
+    "ssured": "ʃəɹd"
   }
 }

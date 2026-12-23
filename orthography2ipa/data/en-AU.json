@@ -79,5 +79,6 @@
   "vowel_graphemes": [
     "y"
   ],
-  "word_exceptions_base": "en-GB"
+  "word_exceptions_base": "en-GB",
+  "grammatical_endings_base": "en-GB"
 }

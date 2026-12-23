@@ -208,6 +208,365 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_GB_WAR",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_WAR with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WAR_FINAL",
+      "phonemes": [
+        "ɑːɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "preceded_by_phoneme": [
+        "w"
+      ],
+      "stress": "stressed",
+      "word_final": true,
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ar⟩ after /w/, war, award, warning, quarter",
+      "citation_status": "cited",
+      "notes": "EN_GB_WAR_FINAL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ALM",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "calm",
+        "palm",
+        "psalm",
+        "balm"
+      ],
+      "word_contains_grapheme_not": [
+        "palma",
+        "palme",
+        "palmi",
+        "balmo"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "m"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨alm⟩ morpheme-final",
+      "citation_status": "cited",
+      "notes": "EN_GB_ALM with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_FATHER",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "father"
+      ],
+      "followed_by_grapheme": [
+        "th"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, /ɑː/ gala, lava",
+      "citation_status": "cited",
+      "notes": "EN_GB_FATHER with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_TION",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "ution",
+        "lusion",
+        "trusion"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_TION with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_AFTER_R",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "th"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "ia",
+        "io",
+        "ie",
+        "ea",
+        "ei",
+        "er",
+        "or",
+        "ar",
+        "ue",
+        "ur",
+        "ure",
+        "y"
+      ],
+      "word_contains_grapheme_not": [
+        "study",
+        "studi",
+        "punish",
+        "bunion",
+        "bury",
+        "buri",
+        "busy",
+        "busi",
+        "sugar",
+        "pumice",
+        "publi",
+        "suburb",
+        "gluten",
+        "duchess"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after /r, ʃ, ʒ, j/",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_AFTER_R with the vowel of this accent. General American also has no [j] after a coronal consonant: student, tuna, duty.",
+      "preceded_by_phoneme": [
+        "ɹ",
+        "dʒ",
+        "tʃ",
+        "ʃ",
+        "j",
+        "s",
+        "t",
+        "d",
+        "n",
+        "z",
+        "l",
+        "θ"
+      ]
+    },
+    {
+      "id": "EN_GB_TRUTH",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "word_contains_grapheme": [
+        "truth",
+        "ruthless"
+      ],
+      "followed_by_grapheme": [
+        "th"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in closed syllables, /uː/ ruthless",
+      "citation_status": "cited",
+      "notes": "EN_GB_TRUTH with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_O_TION",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "otion",
+        "osion",
+        "ocial",
+        "ocious"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_O_TION with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OPEN_U_FUSION",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "fusion"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U_FUSION with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_BATH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "No BATH vowel in this accent: ask and past keep [æ]."
+    },
+    {
+      "id": "EN_GB_OPEN_U",
+      "phonemes": [
+        "ʌ"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "th"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "ia",
+        "io",
+        "ie",
+        "ea",
+        "ei",
+        "er",
+        "or",
+        "ar",
+        "ue",
+        "ur",
+        "ure",
+        "y"
+      ],
+      "word_contains_grapheme_not": [
+        "study",
+        "studi",
+        "punish",
+        "bunion",
+        "bury",
+        "buri",
+        "busy",
+        "busi",
+        "sugar",
+        "pumice",
+        "publi",
+        "suburb",
+        "gluten",
+        "duchess"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+      "citation_status": "cited",
+      "notes": "EN_GB_OPEN_U with the vowel of this accent."
+    },
+    {
       "id": "EN_GB_ER_STRESSED_PRECONS",
       "phonemes": [
         "əɹ"
@@ -1765,7 +2124,13 @@
   "grammatical_endings": {
     "ture": "tʃɚ",
     "sure": "ʒɚ",
-    "ssure": "ʃɚ"
+    "ssure": "ʃɚ",
+    "tures": "tʃɚz",
+    "tured": "tʃɚd",
+    "sures": "ʒɚz",
+    "sured": "ʒɚd",
+    "ssures": "ʃɚz",
+    "ssured": "ʃɚd"
   },
   "word_exceptions_base": "en-GB",
   "word_exceptions": {
@@ -2005,6 +2370,7 @@
     "hi": "haɪ",
     "move": "muv",
     "prove": "pɹuv",
-    "lose": "luz"
+    "lose": "luz",
+    "sure": "ʃʊɹ"
   }
 }

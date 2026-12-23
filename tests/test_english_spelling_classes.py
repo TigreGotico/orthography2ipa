@@ -13,7 +13,7 @@ from orthography2ipa import G2P
 CLASSES = {
     # word: (en-GB, en-US)
     "think": ("ˈθɪŋk", "ˈθɪŋk"), "bank": ("ˈbæŋk", "ˈbæŋk"),
-    "single": ("ˈsɪŋɡl", "ˈsɪŋɡl"),
+    "single": ("ˈsɪŋɡəl", "ˈsɪŋɡəl"),
     "book": ("ˈbʊk", "ˈbʊk"), "good": ("ˈɡʊd", "ˈɡʊd"),
     "foot": ("ˈfʊt", "ˈfʊt"),
     "told": ("ˈtəʊld", "ˈtoʊld"), "call": ("ˈkɔːl", "ˈkɔl"),
@@ -31,7 +31,7 @@ KEEP = {
     "shallow": ("ˈʃæləʊ", "ˈʃæloʊ"), "swam": ("ˈswæm", "ˈswæm"),
     "wagon": ("ˈwæɡən", "ˈwæɡən"), "wind": ("ˈwɪnd", "ˈwɪnd"),
     "children": ("ˈtʃɪldɹən", "ˈtʃɪldɹən"), "bus": ("ˈbʌs", "ˈbʌs"),
-    "flower": ("ˈflaʊə", "ˈflaʊɝ"), "growl": ("ˈɡɹaʊl", "ˈɡɹaʊl"),
+    "flower": ("ˈflaʊə", "ˈflaʊɚ"), "growl": ("ˈɡɹaʊl", "ˈɡɹaʊl"),
     "nose": ("ˈnəʊz", "ˈnoʊz"),
 }
 # closed-class words of the word_exceptions, citation forms

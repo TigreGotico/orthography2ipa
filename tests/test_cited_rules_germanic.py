@@ -57,12 +57,6 @@ def test_en_gb_g_softening():
     assert _t("en-GB", "gem").startswith("dʒ")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Cruttenden (2014): get/give/girl retain [ɡ]; engine now produces "
-    "[dʒɛt], [dʒɪv], [dʒɜːɹl] — ⟨g⟩ softens to [dʒ] before every front vowel with "
-    "no exception carve-out (regression from dropping the enumerated n-grams)", raises=AssertionError,
-)
 def test_en_gb_g_softening_exceptions():
     """The get/give/girl exception class keeps hard [ɡ] before a front vowel.
 
@@ -355,11 +349,11 @@ def test_en_gb_y_is_a_vowel_letter():
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("nature", "nætʃə"),
+    ("nature", "neɪtʃə"),
     ("picture", "pɪktʃə"),
-    ("measure", "miːʒə"),
+    ("measure", "mɛʒə"),
     ("pressure", "pɹɛʃə"),
-    ("famous", "fæməs"),
+    ("famous", "feɪməs"),
 ])
 def test_en_gb_ture_sure_ous_endings(word, expected):
     """SUFFIX PALATALIZATION: ⟨-ture⟩ [tʃə], ⟨-sure⟩ [ʒə], ⟨-ssure⟩ [ʃə];

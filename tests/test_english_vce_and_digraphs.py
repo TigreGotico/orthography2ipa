@@ -137,8 +137,8 @@ def test_en_gb_oo_is_short_before_k():
 
 def test_en_gb_vce_needs_a_single_consonant():
     """Two consonant graphemes between the nucleus and the ⟨e⟩ is no longer
-    the split digraph: ⟨table⟩ and ⟨dense⟩ must not take the free value."""
-    assert _t("en-GB", "table").startswith("tæ")
+    the split digraph: ⟨tackle⟩ and ⟨dense⟩ must not take the free value."""
+    assert _t("en-GB", "tackle").startswith("tæ")
     assert _t("en-GB", "dense").startswith("dɛ")
 
 
@@ -243,15 +243,9 @@ def test_en_gb_es_allomorphs():
     assert _t("en-GB", "scales") == "skeɪlz"
 
 
-def test_en_gb_es_allomorph_known_wrong_where_the_stem_is_wrong():
-    """The ⟨-es⟩ ending is right on ⟨cases⟩ and the STEM is not.
-
-    RP is [ˈkeɪsɪz]; the engine says [ˈkeɪzɪz]. The [ɪz] ending is this
-    PR's rule doing its job — the [z] in the stem is the pre-existing
-    ⟨s⟩ intervocalic entry, which states [z] categorically. Pinned as
-    known-wrong so the day that entry is revisited, this moves with it
-    instead of quietly staying broken."""
-    assert _t("en-GB", "cases") == "keɪzɪz"
+def test_en_gb_es_allomorph_after_a_voiceless_stem():
+    """Britfone writes CASES as [ˈkeɪsɪz]: the stem keeps its [s]."""
+    assert _t("en-GB", "cases") == "keɪsɪz"
 
 
 def test_en_gb_softening_reaches_y():

@@ -64,9 +64,9 @@ English word stress is only partly predictable from the spelling. The `stress` b
 | `cliticless_words` | ⟨the a an⟩ | |
 | `secondary_stress` | `alternating`, binary feet built leftward from the main stress | Liberman & Prince 1977, Hayes 1995 ch. 3 |
 
-So ⟨ability⟩ gives `əˈbɪlɪti`, ⟨atomic⟩ gives `əˈtɒmɪk` and ⟨combination⟩ gives `ˌkɒmbɪˈnæʃən`. The feet are counted leftward from the main stress. In a five-syllable word with penultimate stress, the secondary stress therefore lands on the second syllable. So ⟨civilization⟩ gives `sɪˌvɪlɪˈzæʃən`, where Hayes's analysis puts it on the first.
+So ⟨ability⟩ gives `əˈbɪlɪti`, ⟨atomic⟩ gives `əˈtɒmɪk` and ⟨combination⟩ gives `ˌkɒmbɪˈneɪʃən`. The feet are counted leftward from the main stress. In a five-syllable word with penultimate stress, the secondary stress therefore lands on the second syllable. So ⟨civilization⟩ gives `sɪˌvɪlɪˈzeɪʃən`, where Hayes's analysis puts it on the first.
 
-The block does not declare the suffixes ⟨-ial -ious -ian -ient -ience⟩. They place stress like ⟨-ic⟩, but the engine gives the wrong vowel quality to the syllables that the shift makes full. So ⟨musician⟩ gives `ˈmʌzɪʃən`. Stress that only the word class decides, as in the noun and the verb ⟨record⟩, is lexical and outside the block.
+The endings with a palatal consonant (⟨-cian -cial -tial -cious -tious -cient -tient -geous -gious⟩) place stress like ⟨-ic⟩. So ⟨musician⟩ gives `məˈzɪʃən` and ⟨delicious⟩ gives `dɪˈlɪʃəs`. Stress that only the word class decides, as in the noun and the verb ⟨record⟩, is lexical and outside the block.
 
 ## Suffixes with a palatal consonant
 
@@ -74,15 +74,19 @@ The ⟨-ion⟩ suffix and its relatives palatalise the stem-final coronal (Choms
 
 | Ending | IPA | Spec output |
 |---|---|---|
-| ⟨-tion⟩, ⟨-ssion⟩, ⟨-cion⟩, ⟨-cian⟩ | ʃən | ⟨nation⟩ `ˈnæʃən`, ⟨mission⟩ `ˈmɪʃən`, ⟨suspicion⟩ `səˈspɪʃən` |
-| ⟨-stion⟩ | stʃən | ⟨question⟩ `ˈkwɛstʃən`, ⟨digestion⟩ `dɪˈdʒɛstʃən` |
-| ⟨-tial⟩, ⟨-cial⟩ | ʃəl | ⟨martial⟩ `ˈmɑːʃəl`, ⟨special⟩ `ˈspɛʃəl` |
+| ⟨-tion⟩, ⟨-ssion⟩, ⟨-cion⟩, ⟨-cian⟩ | ʃən | ⟨nation⟩ `ˈneɪʃən`, ⟨mission⟩ `ˈmɪʃən`, ⟨suspicion⟩ `səˈspɪʃən` |
+| ⟨-stion⟩ | stʃən | ⟨question⟩ `ˈkwɛstʃən` |
+| ⟨-sion⟩ | ʒən | ⟨vision⟩ `ˈvɪʒən`, ⟨confusion⟩ `kənˈfjuːʒən` |
+| ⟨-nsion⟩, ⟨-lsion⟩ | nʃən, lʃən | ⟨tension⟩ `ˈtɛnʃən` |
+| ⟨-gion⟩, ⟨-gious⟩, ⟨-geous⟩ | dʒən, dʒəs | ⟨religious⟩ `ɹɪˈlɪdʒəs` |
+| ⟨-tial⟩, ⟨-cial⟩ | ʃəl | ⟨special⟩ `ˈspɛʃəl` |
+| ⟨-tient⟩, ⟨-cient⟩ | ʃənt | ⟨patient⟩ `ˈpeɪʃənt` |
 | ⟨-stial⟩, ⟨-stious⟩ | stʃəl, stʃəs | |
-| ⟨-tious⟩, ⟨-cious⟩ | ʃəs | ⟨ambitious⟩ `ˈæmbɪʃəs`, ⟨delicious⟩ `ˈdɛlɪʃəs` |
-| ⟨-ture⟩, ⟨-sure⟩, ⟨-ssure⟩ | tʃə, ʒə, ʃə | ⟨nature⟩ `ˈnætʃə`, ⟨measure⟩ `ˈmiːʒə`, ⟨pressure⟩ `ˈpɹɛʃə` |
-| ⟨-ous⟩ | əs | ⟨famous⟩ `ˈfæməs` |
+| ⟨-tious⟩, ⟨-cious⟩ | ʃəs | ⟨ambitious⟩ `əmˈbɪʃəs`, ⟨delicious⟩ `dɪˈlɪʃəs` |
+| ⟨-ture⟩, ⟨-sure⟩, ⟨-ssure⟩ | tʃə, ʒə, ʃə | ⟨nature⟩ `ˈneɪtʃə`, ⟨measure⟩ `ˈmɛʒə`, ⟨pressure⟩ `ˈpɹɛʃə` |
+| ⟨-ous⟩ | əs | ⟨famous⟩ `ˈfeɪməs` |
 
-Longest match decides between overlapping endings, so ⟨-stion⟩ wins over ⟨-tion⟩. The spec has no entry for ⟨-sion⟩. That ending is [ʒən] after a vowel, as in ⟨vision⟩, and [ʃən] after a consonant, as in ⟨tension⟩. The endings table cannot state that context. So ⟨vision⟩ gives `ˈvɪziən` and ⟨tension⟩ gives `ˈtɛnsiən`.
+Longest match decides between overlapping endings, so ⟨-stion⟩ wins over ⟨-tion⟩ and ⟨-nsion⟩ wins over ⟨-sion⟩. The table also holds the forms with a further ending, such as ⟨-tions -tional -tionally -tures -cially⟩. The rhotic accents replace the ⟨-ture⟩ and ⟨-sure⟩ rows with a form that has their /ɹ/.
 
 ## C and G softening
 
@@ -95,23 +99,23 @@ The `positional_graphemes` entries for ⟨c⟩, ⟨sc⟩ and ⟨g⟩ give the va
 | g | dʒ, then ɡ | ɡ, then dʒ | dʒ | ɡ | ⟨gem⟩ `ˈdʒɛm`, ⟨gym⟩ `ˈdʒɪm`, ⟨give⟩ `ˈɡɪv` |
 | gg | ɡ | ɡ | ɡ | ɡ | ⟨bigger⟩ `ˈbɪɡə` |
 
-The softening of ⟨c⟩ before all three front-vowel letters has almost no exceptions. The vowel after it is a separate question. ⟨cycle⟩ gives `ˈsɪkl` and not [saɪkl], because ⟨y⟩ stands two consonant graphemes away from the mute ⟨e⟩ and falls outside the ⟨VCe⟩ pattern.
+The softening of ⟨c⟩ before all three front-vowel letters has almost no exceptions. The vowel after it is a separate question. ⟨cycle⟩ gives `ˈsɪkəl` and not [saɪkl], because ⟨y⟩ stands two consonant graphemes away from the mute ⟨e⟩ and falls outside the ⟨VCe⟩ pattern.
 
-The ranking for ⟨g⟩ is a trade, not a correction. Before ⟨i⟩, the Germanic core of the vocabulary keeps the stop (⟨give girl gift begin⟩), and the Romance layer softens (⟨giant magic⟩). Rank 1 can serve only one of them, and it serves the Germanic core. So the Romance words are wrong at rank 1 and right further down the lattice: ⟨giant⟩ gives `ˈɡiænt`. Before ⟨e⟩ the balance runs the other way, because every ⟨-ge⟩ ending is soft (⟨age page huge large change⟩). So ⟨get⟩ and ⟨geese⟩ are the words that the ranking gets wrong: ⟨get⟩ gives `ˈdʒɛt`.
+The ranking for ⟨g⟩ is a trade, not a correction. Before ⟨i⟩, the Germanic core of the vocabulary keeps the stop (⟨give girl gift begin⟩), and the Romance layer softens (⟨giant magic⟩). Rank 1 can serve only one of them, and it serves the Germanic core. So the Romance words are wrong at rank 1 and right further down the lattice: ⟨giant⟩ gives `ˈɡiænt`. Before ⟨e⟩ the balance runs the other way, because every ⟨-ge⟩ ending is soft (⟨age page huge large change⟩). The rule `EN_GB_G_HARD_GET` names the stems that keep the stop there, such as ⟨eager⟩ `ˈiːɡə` and ⟨geese⟩ `ˈɡiːs`.
 
 ## TH, S and X
 
 | Grapheme | Position | Value | Spec output |
 |:---|:---|:---|:---|
-| th | word-initial | θ, then ð | ⟨think⟩ `ˈθɪnk`, ⟨three⟩ `ˈθɹiː` |
-| th | between vowels | ð | ⟨father⟩ `ˈfæðə`, ⟨either⟩ `ˈiːðə` |
+| th | word-initial | θ, then ð | ⟨think⟩ `ˈθɪŋk`, ⟨three⟩ `ˈθɹiː` |
+| th | between vowels | ð | ⟨father⟩ `ˈfɑːðə`, ⟨either⟩ `ˈaɪðə` |
 | th | elsewhere | θ | ⟨mouth⟩ `ˈmaʊθ` |
 | s | word-initial | s | ⟨seat⟩ `ˈsiːt` |
 | s | between vowels | z | ⟨reason⟩ `ˈɹiːzən`, ⟨rose⟩ `ˈɹəʊz` |
 | x | word-initial | z | ⟨xylophone⟩ `ˈzɪləfən` |
 | x | elsewhere | ks, then ɡz | ⟨fox⟩ `ˈfɒks` |
 
-The function words with [ð] are not predictable from the position. The spec lists ⟨the⟩ and ⟨there⟩ in `word_exceptions`. Other function words take the word-initial [θ], so ⟨this⟩ gives `ˈθɪs` and ⟨they⟩ gives `ˈθiː`. The intervocalic rule also reaches ⟨house⟩ and ⟨mouse⟩, which give `ˈhaʊz` and `ˈmaʊz`. The second-ranked [ɡz] of ⟨x⟩ is the reading that ⟨exact⟩ needs, so ⟨exact⟩ gives `ˈɛksəkt`.
+The function words with [ð] are not predictable from the position. The spec lists them in `word_exceptions`, so ⟨this⟩ gives `ˈðɪs` and ⟨they⟩ gives `ˈðeɪ`. The rule `EN_GB_S_BEFORE_E_STEMS` keeps [s] in ⟨house⟩ `ˈhaʊs` and ⟨mouse⟩ `ˈmaʊs`. The second-ranked [ɡz] of ⟨x⟩ is the reading that ⟨exact⟩ needs, so ⟨exact⟩ gives `ˈɛksəkt`.
 
 ## Inflectional endings
 
@@ -128,7 +132,7 @@ A word-final ⟨e⟩ after a consonant is silent in Modern English. It marks the
 
 A single inflectional ⟨-s⟩ or ⟨-d⟩ is transparent. So ⟨hope⟩, ⟨hopes⟩ and ⟨hoped⟩ all state the same fact about the ⟨o⟩: the suffix attaches outside the stem and cannot reach its nucleus.
 
-Three limits keep the pattern exact. First, two consonant graphemes between the nucleus and the ⟨e⟩ break the split digraph, so ⟨table⟩ gives `ˈtæbl` and ⟨dense⟩ gives `ˈdɛns`. Second, a consonant digraph in that slot also breaks it. The exception is ⟨th⟩, which carries the pattern in ⟨bathe⟩ `ˈbeɪð` and ⟨breathe⟩ `ˈbɹiːð`. The digraph ⟨ck⟩ is the doubling spelling and marks a checked vowel, as in ⟨packed⟩ `ˈpækt`. The digraphs ⟨sh⟩ and ⟨ch⟩ take the ⟨-es⟩ ending, not a mute ⟨e⟩. Third, the free value belongs to a stressed nucleus. The position ranks below the reduction entries that depend on stress, so a weak final syllable still reduces: ⟨climate⟩ gives `ˈklɪmət` and ⟨private⟩ gives `ˈpɹɪvət`.
+Three limits keep the pattern exact. First, two consonant graphemes between the nucleus and the ⟨e⟩ break the split digraph, so ⟨tackle⟩ gives `ˈtækəl` and ⟨dense⟩ gives `ˈdɛns`. Second, a consonant digraph in that slot also breaks it. The exception is ⟨th⟩, which carries the pattern in ⟨bathe⟩ `ˈbeɪð` and ⟨breathe⟩ `ˈbɹiːð`. The digraph ⟨ck⟩ is the doubling spelling and marks a checked vowel, as in ⟨packed⟩ `ˈpækt`. The digraphs ⟨sh⟩ and ⟨ch⟩ take the ⟨-es⟩ ending, not a mute ⟨e⟩. Third, the free value belongs to a stressed nucleus. The position ranks below the reduction entries that depend on stress, so a weak final syllable still reduces: ⟨climate⟩ gives `ˈklɪmət` and ⟨private⟩ gives `ˈpɹɪvət`.
 
 The word-final ⟨-oing⟩ is the opposite case. It is the ⟨-ing⟩ suffix on a stem that ends in ⟨o⟩, so the two vowel letters belong to different morphemes and stay in hiatus. The rule `EN_GB_OING_HIATUS` restores the hiatus, so ⟨going⟩ gives `ˈɡəʊɪŋ` and ⟨echoing⟩ gives `ˈɛtʃəʊɪŋ`. The rule does not choose the stem vowel, which is lexical. The ⟨do⟩ family has the GOOSE vowel, not GOAT, so ⟨do⟩, ⟨does⟩ and ⟨doing⟩ are whole-word exceptions. The prefixed forms are outside that list and stay wrong: ⟨undoing⟩ gives `ˈʌndəʊɪŋ`.
 
@@ -161,11 +165,11 @@ The `word_exceptions` table holds frequent words that no spelling rule reads. Th
 
 RP is non-rhotic: /ɹ/ occurs only before a vowel. The `EN_GB_NONRHOTIC_*` rules delete the /ɹ/ of an r-coloured vowel before a consonant and at the end of a word. So ⟨car⟩ gives `ˈkɑː`, ⟨hard⟩ gives `ˈhɑːd` and ⟨girl⟩ gives `ˈɡɜːl`. Before a vowel, the `EN_GB_PREVOCALIC_R_*` rules keep the /ɹ/ and shorten the vowel, as in ⟨arrive⟩ `ˈæɹaɪv`. The LOT vowel is rounded [ɒ], as in ⟨hop⟩ `ˈhɒp`.
 
-The spec does not model the TRAP-BATH split. BATH words take the TRAP vowel, so ⟨dance⟩ gives `ˈdæns` and ⟨grass⟩ gives `ˈɡɹæs`. The PALM spelling ⟨alm⟩ is not handled either, so ⟨palm⟩ gives `ˈpælm`.
+BATH words take [ɑː]: ⟨dance⟩ gives `ˈdɑːns` and ⟨grass⟩ gives `ˈɡɹɑːs`. Spelling does not separate them from TRAP words such as ⟨gas⟩ and ⟨plastic⟩, so the rule `EN_GB_BATH` names the stems. The rhotic accents switch the rule off. The PALM spelling ⟨alm⟩ is [ɑːm], so ⟨palm⟩ gives `ˈpɑːm`.
 
 ## American English (en-US): differences from RP
 
-The `en-US` spec is rhotic. It overrides each `EN_GB_NONRHOTIC_*` rule with a rule that matches nothing, so /ɹ/ stays in every position. The rules `EN_US_NURSE_RCOLOURED` and `EN_US_LETTER_RCOLOURED` write the r-coloured vowels [ɝ] and [ɚ]. So ⟨bird⟩ gives `ˈbɝd` and ⟨butter⟩ gives `ˈbʌtɝ`. The `EN_US_*_NO_LENGTH` rules remove the length mark from the long vowels, so ⟨see⟩-type vowels are [i], as in ⟨feel⟩ `ˈfil`.
+The `en-US` spec is rhotic. It overrides each `EN_GB_NONRHOTIC_*` rule with a rule that matches nothing, so /ɹ/ stays in every position. The rules `EN_US_NURSE_RCOLOURED` and `EN_US_LETTER_RCOLOURED` write the r-coloured vowels [ɝ] and [ɚ]. So ⟨bird⟩ gives `ˈbɝd` and ⟨butter⟩ gives `ˈbʌtɚ`. The `EN_US_*_NO_LENGTH` rules remove the length mark from the long vowels, so ⟨see⟩-type vowels are [i], as in ⟨feel⟩ `ˈfil`.
 
 The rule `EN_US_LOT_PALM_MERGER` maps /ɒ/ to [ɑ], so ⟨lot⟩ gives `ˈlɑt`. GOAT is [oʊ] through the `en-US` entries for ⟨o⟩, ⟨oa⟩ and ⟨ow⟩, as in ⟨hope⟩ `ˈhoʊp`. General American has no TRAP-BATH split, so ⟨dance⟩ with [æ] is correct for `en-US`.
 
