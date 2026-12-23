@@ -16,8 +16,8 @@
   21
  ],
  "aperture": [
-  "nl-NL.jsonl",
-  13
+  "en-GB.jsonl",
+  9
  ],
  "apostrophe_elision": [
   "fr-FR.jsonl",
@@ -400,8 +400,8 @@
   1
  ],
  "syll.open": [
-  "nl-NL.jsonl",
-  8
+  "fr-FR.jsonl",
+  22
  ],
  "tone_dock": [
   "li.jsonl",
