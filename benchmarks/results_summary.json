@@ -1,6 +1,6 @@
 {
- "o2i_version": "10.3.6a1",
- "o2i_git_sha": "dbf50339d1db95438b3246fff96629241c2df24c",
+ "o2i_version": "10.4.0a1",
+ "o2i_git_sha": "de1ce23ee871eb0dd200e54df78aec4230fc2e50",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -4927,7 +4927,7 @@
    "gating": false,
    "headline": false,
    "n": 48570,
-   "strict_per": 0.094,
+   "strict_per": 0.0951,
    "folded_per": null,
    "folds": []
   },
@@ -4966,7 +4966,7 @@
    "gating": false,
    "headline": false,
    "n": 4583,
-   "strict_per": 0.2284,
+   "strict_per": 0.231,
    "folded_per": null,
    "folds": []
   },
