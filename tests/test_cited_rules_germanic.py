@@ -700,7 +700,7 @@ def test_de_no_glottal_stop_insertion():
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("bird", "bɝd"), ("nurse", "nɝz"), ("herd", "hɝd"),
+    ("bird", "bɝd"), ("nurse", "nɝs"), ("herd", "hɝd"),
 ])
 def test_en_us_nurse_is_r_coloured(word, expected):
     """Stressed NURSE is the r-coloured vowel ɝ, not vowel + rhotic.

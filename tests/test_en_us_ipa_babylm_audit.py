@@ -28,7 +28,7 @@ def test_ipa_babylm_is_an_audit_not_a_ceiling():
     ("cars", "ˈkɑɹz"),
     ("years", "ˈjɪəɹz"),
     ("hers", "ˈhɝz"),
-    ("this", "ˈθɪs"),      # a lax vowel keeps [s]
+    ("this", "ˈðɪs"),      # a lax vowel keeps [s]
     ("bus", "ˈbʌs"),
     ("gas", "ˈɡæs"),
 ])

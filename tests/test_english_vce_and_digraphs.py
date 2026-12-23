@@ -26,7 +26,7 @@ def _t(code, word):
 
 @pytest.mark.parametrize("word,expected,checked,checked_expected", [
     ("name", "neɪm", "nam", "næm"),
-    ("these", "θiːz", "thess", "θɛs"),   # RP is ðiːz: ⟨th⟩ ranking, not ⟨VCe⟩
+    ("these", "ðiːz", "thess", "θɛs"),   # ⟨th⟩ of these is a word_exceptions row
     ("time", "taɪm", "tim", "tɪm"),
     ("hope", "həʊp", "hop", "hɒp"),
     ("use", "juːz", "us", "ʌs"),
@@ -128,13 +128,11 @@ def test_en_gb_gu_words_keep_the_base_reading():
     assert _t("en-GB", "argue") == "ɑːɡjuː"
 
 
-def test_en_gb_oo_is_not_shortened_before_k():
-    """No ⟨ook⟩ grapheme is declared. ⟨book⟩/⟨shook⟩ are [ʊ] and ⟨spooky⟩
-    is [uː]; the spelling does not tell them apart, so the engine states
-    the majority ⟨oo⟩ value and gets ⟨book⟩ wrong rather than encoding a
-    word list as a grapheme."""
+def test_en_gb_oo_is_short_before_k():
+    """⟨oo⟩ before ⟨k⟩ is [ʊ] (book, shook); spooky is an exception of the
+    rule EN_GB_OO_BEFORE_K."""
     assert _t("en-GB", "spooky") == "spuːki"
-    assert _t("en-GB", "book") == "buːk"
+    assert _t("en-GB", "book") == "bʊk"
 
 
 def test_en_gb_vce_needs_a_single_consonant():
@@ -197,9 +195,9 @@ def test_en_gb_sc_is_a_stop_cluster_except_before_a_front_vowel():
 
 
 def test_en_gb_final_h_is_silent():
-    """A word-final ⟨h⟩ spells nothing (oh, hurrah); word-initially it is
+    """A word-final ⟨h⟩ spells nothing (hurrah, cheetah); word-initially it is
     the consonant."""
-    assert _t("en-GB", "oh") == "ɒ"
+    assert _t("en-GB", "oh") == "əʊ"
     assert _t("en-GB", "hurrah").endswith("ə")
     assert _t("en-GB", "hat").startswith("h")
 
