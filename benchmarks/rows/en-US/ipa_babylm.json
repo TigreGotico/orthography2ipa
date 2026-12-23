@@ -1,0 +1,37 @@
+{
+ "lang": "en-US",
+ "dataset": "ipa_babylm",
+ "dataset_repo": "phonemetransformers/IPA-BabyLM",
+ "dataset_revision": "0c1221836a00470fcebb3f9a6d2c8aaafaef41e8",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:d81dd96bd0c17bc9b458030a702ecccc34feb21010d1c570dcbf3e06473e20ce",
+ "provenance": "espeak-derived",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 237,
+ "hyp_sha256": "50dc2fe397f01f64a2ccb2bb1ee7219d8be562ecbbed7ad12d459ddb635fca79",
+ "full": {
+  "n": 20107,
+  "per": 0.3515,
+  "per_ci_low": 0.3445,
+  "per_ci_high": 0.3584,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2847,
+  "oracle_per_top3": 0.299,
+  "oracle_exact_top3": 0.346,
+  "oracle_per_top5": 0.2808,
+  "oracle_exact_top5": 0.3709,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 20107
+ },
+ "ci_sample": {
+  "n": 999,
+  "per": 0.2575,
+  "per_ci_low": 0.2408,
+  "per_ci_high": 0.2732,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.3534
+ }
+}

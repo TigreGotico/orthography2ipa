@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Hebrew is a Central Semitic language, written in the Hebrew script. Glottolog places it in 5 countries. The `he` spec is at the research tier. It cites 4 sources and has 2 scored datasets.
+Hebrew is a Central Semitic language, written in the Hebrew script. Glottolog places it in 5 countries. The `he` spec is at the research tier. It cites 4 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -68,6 +68,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `primary_sources` | `he` | gold | expert-human | Apache-2.0 (this repository). Each row quotes and cites a published example. | 33 | 0.1929 | yes |
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `he` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 2872 | 0.3554 | yes |
+| `wikipron_restored` | `he` | gold | crowd-scraped | CC BY-SA 4.0 | 1821 | 0.0741 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
