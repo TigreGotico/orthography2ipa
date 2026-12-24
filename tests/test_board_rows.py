@@ -95,7 +95,7 @@ def test_scoreboard_run_writes_the_row_file_and_the_word_rows(board, tmp_path):
 def test_word_rows_hold_the_raw_engine_output(board, tmp_path, monkeypatch):
     """The hash must see a stress mark, a narrow mark and a segment that a
     notation fold rewrites, which PER ignores."""
-    monkeypatch.setitem(benchmark.HYP_FOLDS, "mirandese_g2p",
+    monkeypatch.setitem(benchmark.HYP_FOLDS, ("mirandese_g2p", "mwl"),
                         lambda hyp: hyp.replace("k", "q"))
     board("--scoreboard", "--lang", "mwl", "--rows-out", str(tmp_path / "out"))
     line = (tmp_path / "out" / "mwl" / "mirandese_g2p.jsonl").read_text(
