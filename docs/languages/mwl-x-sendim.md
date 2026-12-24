@@ -235,10 +235,11 @@ The spec applies 29 allophone rules after the letters are read. The change colum
 | `MWL_SPIRANT_D_BEFORE_R` | /d/ → [ð], after a vowel, before [ɾ] | ⟨padre⟩ [ˈpaðɾɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_SPIRANT_G_BEFORE_R` | /ɡ/ → [ɣ], after a vowel, before [ɾ] | ⟨negro⟩ [ˈneɣɾu] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 
-The spec applies 8 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
+The spec applies 9 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
+| `MWL_PROCLITIC_NUN_CUMO` | `^ˈ(?=(?:nũ\|kumu)$)`, spelled `^(nun\|nũ\|cumo)$` | `^.` | left ∅ | - | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_FINAL_S_VOICING` | `s̺$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̺] | ⟨ls nius⟩ [ɫz̺ ˈnjus̺] | [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_FINAL_C_VOICING` | `(?<!t)s̻$` | `^ˈ?[bdɡβðɣmnɲlɫʎɾrʒz]` | left [z̻] | ⟨diz de⟩ [ˈdiz̻ ðɨ] | [Convenção Ortográfica 1999](#src-convencao1999), [Vasconcelos 1900](#src-vasconcelos1900) |
 | `MWL_ARTICLE_L_VELAR` | `^l$` | `^ˈ?[pbtdkɡfsʃʒzmnɲlʎɾrβðɣ]` | left [ɫ] | ⟨l pai⟩ [ɫ ˈpaj] | [Vasconcelos 1900](#src-vasconcelos1900) |

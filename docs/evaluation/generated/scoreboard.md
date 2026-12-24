@@ -513,7 +513,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | mt | vox_communis | 8399 | 0.3056‡ | - | - | 0.3056 | 0.3056 | 0.0387 | 0.0387 | [0.3025, 0.3084] | 0.0387 | research | epitran-derived |
 | mt | wikipron | 15836 | 0.2314 | - | - | 0.2314 | 0.2314 | 0.1570 | 0.1570 | [0.2289, 0.2340] | 0.1570 | research | crowd-scraped |
 | mtq | wikipron | 194 | 0.3412 | - | - | 0.3412 | 0.3412 | 0.0000 | 0.0000 | [0.3235, 0.3613] | 0.0000 | research | crowd-scraped |
-| mwl | mirandese_dict | 990 | 0.0852‡ | 0.9850 | - | 0.0554 | 0.0468 | 0.7566 | 0.7869 | [0.0751, 0.0952] | 0.6788 | research | llm-corrected |
+| mwl | mirandese_dict | 990 | 0.0852‡ | 0.9862 | - | 0.0554 | 0.0468 | 0.7566 | 0.7869 | [0.0751, 0.0952] | 0.6788 | research | llm-corrected |
 | mwl | mirandese_g2p | 205 | 0.1278 | 0.9649 | - | 0.1125 | 0.1088 | 0.5171 | 0.5366 | [0.1086, 0.1480] | 0.4585 | research | expert-human |
 | mwl | portuguese_tts | 20 | 0.0744‡ | - | - | - | - | - | - | [0.0520, 0.0980] | 0.1500 | research | llm-corrected |
 | mwl-x-ifanes | mirandese_dict | 4† | 0.2500‡ | - | - | 0.2500 | 0.2500 | 0.7500 | 0.7500 | n too small | 0.7500 | research | llm-corrected |
