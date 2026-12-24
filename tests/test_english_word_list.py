@@ -38,7 +38,7 @@ WORDS = [
     ("author", "ˈɔːθə", "ˈɔθɚ"), ("mother", "ˈmʌðə", "ˈmʌðɚ"),
     # irregular words
     ("cough", "ˈkɒf", "ˈkɔf"), ("thorough", "ˈθʌɹə", "ˈθɝoʊ"), ("drought", "ˈdɹaʊt", "ˈdɹaʊt"),
-    ("dough", "ˈdəʊ", "ˈdoʊ"), ("unknown", "ʌnˈnəʊn", "ʌnˈnoʊn"), ("severe", "sɪˈvɪə", "sɪˈvɪɹ"),
+    ("rhythm", "ˈɹɪðəm", "ˈɹɪðəm"), ("dough", "ˈdəʊ", "ˈdoʊ"), ("unknown", "ʌnˈnəʊn", "ʌnˈnoʊn"), ("severe", "sɪˈvɪə", "sɪˈvɪɹ"),
     ("café", "ˈkæfeɪ", "kæˈfeɪ"), ("darknet", "ˈdɑːknɛt", "ˈdɑɹknɛt"),
     ("people", "ˈpiːpəl", "ˈpipəl"), ("business", "ˈbɪznəs", "ˈbɪznəs"),
     ("water", "ˈwɔːtə", "ˈwɔtɚ"), ("director", "daɪˈɹɛktə", "dɚˈɛktɚ"),
