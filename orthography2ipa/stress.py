@@ -1548,10 +1548,12 @@ def _glide_anchored_index(
     Occitan ⟨Califòrnia⟩ is ca-li-fò-rni-a, and ka-li-fɔɾ-njɔ in the transcription, so
     end-anchoring moves the mark onto the /i/ and gives the wrong stressed vowel.
 
-    The merge sites are counted, all of them or the ones that the transcription shows
-    as merged (:func:`_merged_sites`), and the function returns an index only when
-    their number exactly accounts for the missing syllables. Otherwise the loss has another
-    cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
+    The sites that the transcription shows as merged (:func:`_merged_sites`) must account
+    for the missing syllables. The final syllable may be missing too. It is when the
+    transcription ends in a consonant, Alentejo ⟨caíque⟩ [kɐˈik] and ⟨genuíno⟩ [ʒɨˈnwin],
+    or when its last syllable opens with a vowel and the last written one does not:
+    ⟨saúde⟩ [sɐˈy]. If they do not, all the merge sites are counted. Otherwise the loss has
+    another cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
     and not the accent: its site sci|én is before the stressed ⟨én⟩, so the index
     shifts down by one and the mark stays on [e].
     """
@@ -1569,11 +1571,14 @@ def _glide_anchored_index(
         # and the site read off it is an artefact. ⟨segue⟩ carries no accent,
         # so it never reaches the count below.
         return None
-    sites = _hiatus_merge_sites(syllables)
-    if len(syllables) - len(sites) != len(ipa_sylls):
-        sites = _merged_sites(syllables, ipa_sylls)
-    if len(syllables) - len(sites) != len(ipa_sylls):
-        return None
+    sites = _merged_sites(syllables, ipa_sylls)
+    lost = len(syllables) - len(sites) - len(ipa_sylls)
+    if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
+            not _ends_in_vowel("".join(ipa_sylls))
+            or _is_vowel_char(ipa_sylls[-1][0]) and not is_basic_vowel_letter(syllables[-1][0]))):
+        sites = _hiatus_merge_sites(syllables)
+        if len(syllables) - len(sites) != len(ipa_sylls):
+            return None
     shifted = stress_index - sum(1 for site in sites if site <= stress_index)
     if not 0 <= shifted < len(ipa_sylls):
         return None
@@ -1586,15 +1591,28 @@ def _merged_sites(syllables: Sequence[str],
 
     A site whose second vowel still opens an IPA syllable did not merge:
     ⟨violência⟩ is vi-o-lên-ci-a, and viu-lẽ-sjɐ divides vi-u-lẽ-sjɐ, so the
-    site i|o keeps its hiatus and the site i|a is a glide.
+    site i|o keeps its hiatus and the site i|a is a glide. A glide inside the
+    syllable before it shows a merge too: ⟨possuía⟩ is pos-su-í-a, and pu-swi-ɐ
+    merged u|í and not í|a.
     """
     merged: List[int] = []
+    glided = -1
     for site in _hiatus_merge_sites(syllables):
         slot = site - len(merged)
-        if slot >= len(ipa_sylls) or not (_is_vowel_char(ipa_sylls[slot][0])
-                                          or ipa_sylls[slot][0] in _GLIDES):
+        inner = (0 < slot <= len(ipa_sylls) and slot - 1 != glided
+                 and sum(map(is_basic_vowel_letter, syllables[site - 1])) == 1
+                 and _inner_glide(ipa_sylls[slot - 1]))
+        if inner or slot >= len(ipa_sylls) or not (
+                _is_vowel_char(ipa_sylls[slot][0]) or ipa_sylls[slot][0] in _GLIDES):
             merged.append(site)
+            glided = slot - 1
     return merged
+
+
+def _inner_glide(syll: str) -> bool:
+    """Whether *syll* holds a glide between its onset and its vowel."""
+    return any(syll[i] in _GLIDES and _is_vowel_char(syll[i + 1])
+               for i in range(1, len(syll) - 1))
 
 
 def _lost_after_stress(

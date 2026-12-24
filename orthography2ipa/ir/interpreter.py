@@ -1933,12 +1933,20 @@ class Interpreter:
 
     def _merged_sites(self, syllables: Sequence[str], ipa_sylls: Sequence[str]) -> List[int]:
         merged: List[int] = []
+        glided = -1
         for site in self._merge_sites(syllables):
             slot = site - len(merged)
-            if slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
-                                              or self._c(ipa_sylls[slot][0], "glide")):
+            inner = (0 < slot <= len(ipa_sylls) and slot - 1 != glided
+                     and sum(self._c(ch, "basic_vowel") for ch in syllables[site - 1]) == 1
+                     and self._inner_glide(ipa_sylls[slot - 1]))
+            if inner or slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
+                                                       or self._c(ipa_sylls[slot][0], "glide")):
                 merged.append(site)
+                glided = slot - 1
         return merged
+
+    def _inner_glide(self, syll: str) -> bool:
+        return any(self._c(syll[i], "glide") and self._vowel_char(syll[i + 1]) for i in range(1, len(syll) - 1))
 
     def _contact_units(self, run: str) -> List[str]:
         units = self.stress["contact_units"]
@@ -2032,11 +2040,14 @@ class Interpreter:
         marked = set(self.stress["marked"])
         if not marked or not any(ch in marked for ch in syllables[stress_index]):
             return None
-        sites = self._merge_sites(syllables)
-        if len(syllables) - len(sites) != len(ipa_sylls):
-            sites = self._merged_sites(syllables, ipa_sylls)
-        if len(syllables) - len(sites) != len(ipa_sylls):
-            return None
+        sites = self._merged_sites(syllables, ipa_sylls)
+        lost = len(syllables) - len(sites) - len(ipa_sylls)
+        if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
+                not self._ends_in_vowel("".join(ipa_sylls))
+                or self._vowel_char(ipa_sylls[-1][0]) and not self._c(syllables[-1][0], "basic_vowel"))):
+            sites = self._merge_sites(syllables)
+            if len(syllables) - len(sites) != len(ipa_sylls):
+                return None
         shifted = stress_index - sum(1 for site in sites if site <= stress_index)
         return shifted if 0 <= shifted < len(ipa_sylls) else None
 

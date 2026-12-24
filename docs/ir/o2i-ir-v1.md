@@ -1239,10 +1239,11 @@ align(written, ipa_s):
 
 ```
 merged_sites(written, ipa_s):
-  merged = []
+  merged = []; glided = -1
   for site in merge sites of written:
     slot = site - len(merged)
-    if slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site
+    inner = 0 < slot <= len(ipa_s) and slot - 1 != glided and written[site-1] has one char with bit basic_vowel and some char i ≥ 1 of ipa_s[slot-1] has bit glide and char i+1 is a vowel char
+    if inner or slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site; glided = slot - 1
   return merged
 
 lost_after_stress(ipa, written, ipa_s, idx):
@@ -1253,9 +1254,12 @@ lost_after_stress(ipa, written, ipa_s, idx):
 glide_anchored(written, ipa_s, idx):
   if written is none or ipa_s empty or not 0 <= idx < len(written): return none
   if stress.marked empty or no char of written[idx] is in stress.marked: return none
-  sites = merge sites of written
-  if len(written) - len(sites) != len(ipa_s): sites = merged_sites(written, ipa_s)
-  if len(written) - len(sites) != len(ipa_s): return none
+  sites = merged_sites(written, ipa_s)
+  lost = len(written) - len(sites) - len(ipa_s)
+  dropped = lost == 1 and idx < len(written) - 1 and (the last char of concat(ipa_s) without bit combining is not a vowel char or ipa_s[last][0] is a vowel char and written[last][0] lacks bit basic_vowel)
+  if lost != 0 and not dropped:
+    sites = merge sites of written
+    if len(written) - len(sites) != len(ipa_s): return none
   shifted = idx - count of sites <= idx
   return shifted if 0 <= shifted < len(ipa_s) else none
 ```

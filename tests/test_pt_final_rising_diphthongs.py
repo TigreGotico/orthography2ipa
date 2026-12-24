@@ -47,6 +47,7 @@ def test_final_vowel_group(engine, word):
     ("violências", "viuˈlẽsjɐʃ"),
     # a glide on both sides of the stress: Infopédia [ʒɛɔˈsjẽnsjɐ], [tɛlɛawˈdjẽsjɐ]
     ("geociência", "ʒjuˈsjẽsjɐ"),
+    ("possuía", "puˈswiɐ"),
     ("teleaudiência", "tɨljawˈdjẽsjɐ"),
 ])
 def test_the_final_glide_leaves_the_stress_on_the_accented_vowel(word, ipa):
@@ -66,6 +67,16 @@ def test_the_glide_follows_a_trilled_r(code):
 ])
 def test_alentejo_keeps_the_last_nucleus(word, ipa):
     """The lect drops a final high vowel, so the vowel before it stays a vowel."""
+    assert G2P("pt-PT-x-alentejo").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("caíque", "kɐˈik"), ("saíste", "sɐˈiʃt"), ("proíbe", "pɾuˈib"), ("paraíso", "pɐɾɐˈiz"),
+    ("veículo", "vɨˈikul"), ("gaúcho", "ɡɐˈyʃ"), ("genuíno", "ʒɨˈnwin"), ("poético", "ˈpwɛtik"),
+    ("saúde", "sɐˈy"), ("destruído", "dɨʃtɾuˈi"),
+])
+def test_alentejo_keeps_the_stress_on_the_accented_vowel(word, ipa):
+    """The lect drops the final vowel of a word that also has a hiatus or a glide."""
     assert G2P("pt-PT-x-alentejo").transcribe_word(word) == ipa
 
 

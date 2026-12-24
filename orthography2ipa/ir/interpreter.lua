@@ -2934,15 +2934,29 @@ function P:_merge_sites(syllables)
 end
 
 function P:_merged_sites(syllables, ipa_sylls)
-  local merged = {}
+  local merged, glided = {}, -1
   for _, site in ipairs(self:_merge_sites(syllables)) do
     local slot = site - #merged
-    if slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
+    local inner = false
+    if 0 < slot and slot <= #ipa_sylls and slot - 1 ~= glided then
+      local vowels = 0
+      for _, ch in ipairs(chars(syllables[site])) do if self:_c(ch, "basic_vowel") then vowels = vowels + 1 end end
+      inner = vowels == 1 and self:_inner_glide(ipa_sylls[slot])
+    end
+    if inner or slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
                                   or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
       merged[#merged + 1] = site
+      glided = slot - 1
     end
   end
   return merged
+end
+
+function P:_inner_glide(syll)
+  for i = 1, slen(syll) - 2 do
+    if self:_c(at(syll, i), "glide") and self:_vowel_char(at(syll, i + 1)) then return true end
+  end
+  return false
 end
 
 function P:_contact_units(run) return self:_units_by(run, self.stress.contact_units, P.casefold) end
@@ -3033,9 +3047,14 @@ function P:_glide_anchored(syllables, ipa_sylls, stress_index)
     return nil
   end
   if not T(self.stress.marked) or not self:_any_marked(syllables[stress_index + 1]) then return nil end
-  local sites = self:_merge_sites(syllables)
-  if #syllables - #sites ~= #ipa_sylls then sites = self:_merged_sites(syllables, ipa_sylls) end
-  if #syllables - #sites ~= #ipa_sylls then return nil end
+  local sites = self:_merged_sites(syllables, ipa_sylls)
+  local lost = #syllables - #sites - #ipa_sylls
+  if lost ~= 0 and (lost ~= 1 or stress_index == #syllables - 1 or not (
+      not self:_ends_in_vowel(table.concat(ipa_sylls))
+      or self:_vowel_char(at(ipa_sylls[#ipa_sylls], 0)) and not self:_c(at(syllables[#syllables], 0), "basic_vowel"))) then
+    sites = self:_merge_sites(syllables)
+    if #syllables - #sites ~= #ipa_sylls then return nil end
+  end
   local shifted = stress_index
   for _, site in ipairs(sites) do if site <= stress_index then shifted = shifted - 1 end end
   if 0 <= shifted and shifted < #ipa_sylls then return shifted end
