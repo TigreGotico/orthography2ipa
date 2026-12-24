@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.4.4a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.4a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.3a1...10.4.4a1)
+
+**Merged pull requests:**
+
+- fix\(mwl\): nun and cumo keep their stress alone or before a pause [\#3341](https://github.com/TigreGotico/orthography2ipa/pull/3341) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.4.3a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.3a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.2a2...10.4.3a1)
@@ -367,10 +375,6 @@
 ## [9.1.14a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.14a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.13a1...9.1.14a1)
-
-**Merged pull requests:**
-
-- fix\(mwl\): stress and glides of vowel sequences, final ia/io, plurals in -ies/-ues [\#3246](https://github.com/TigreGotico/orthography2ipa/pull/3246) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.13a1](https://github.com/TigreGotico/orthography2ipa/tree/9.1.13a1) (2026-12-10)
 
