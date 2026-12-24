@@ -1160,8 +1160,8 @@ place(ipa, idx, written, division, secondary, mark):
         if over > 0 and epenthetic(s, i == len(ipa_s) - 1): merged[last] += s; over -= 1
         else: merged += s
       ipa_s = merged
-    elif over < 0 and idx <= len(ipa_s) - 1:
-      lost = lost_after_stress(ipa, written, ipa_s, idx)
+    elif over < 0:
+      lost = idx <= len(ipa_s) - 1 and lost_after_stress(ipa, written, ipa_s, idx)
       anchor = glide_anchored(written, ipa_s, idx)
       if lost or anchor is not none:
         target = idx if anchor is none else anchor

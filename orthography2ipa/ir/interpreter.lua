@@ -3133,9 +3133,10 @@ function P:apply_stress_mark(ipa, stress_index, syllables, ipa_syllables, second
         end
       end
       ipa_sylls = merged
-    elseif overflow < 0 and stress_index <= #ipa_sylls - 1 and (
-        self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-        or self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil) then
+    elseif overflow < 0 and (
+        self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil
+        or stress_index <= #ipa_sylls - 1
+        and self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)) then
       local target = self:_glide_anchored(syllables, ipa_sylls, stress_index) or stress_index
       for _, sec in ipairs(secondary) do
         if 0 <= sec and sec < #ipa_sylls and sec ~= target then

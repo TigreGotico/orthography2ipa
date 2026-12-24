@@ -1766,11 +1766,12 @@ def apply_stress_mark(
                 else:
                     merged.append(syll)
             ipa_sylls = merged
-        elif (overflow < 0 and stress_index <= len(ipa_sylls) - 1
-              and (_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                   or _glide_anchored_index(
-                       syllables, ipa_sylls, stress_index,
-                       rules) is not None)):
+        elif (overflow < 0
+              and (_glide_anchored_index(
+                       syllables, ipa_sylls, stress_index, rules) is not None
+                   or stress_index <= len(ipa_sylls) - 1
+                   and _lost_after_stress(
+                       ipa, syllables, ipa_sylls, stress_index))):
             # The IPA has FEWER syllables than the orthography, the
             # start-anchored stress index still points inside it, AND the
             # transcription ends in a consonant while the spelling ended in a
@@ -1789,7 +1790,9 @@ def apply_stress_mark(
             # writes with a glide (see `_lost_after_stress`).
             #
             # The second licensed cause is glide formation, which merges two
-            # written syllables into one and can do it AFTER the stress. There
+            # written syllables into one and can do it AFTER the stress, or on
+            # both sides of it (⟨geociência⟩ → [ʒjuˈsjẽsjɐ]), where the written
+            # index is past the end of the transcription. There
             # the index is not the start-anchored one but the one
             # `_glide_anchored_index` counts, and the transcription is
             # vowel-final, which is what the apocope guard above refuses.

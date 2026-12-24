@@ -138,6 +138,170 @@
   "iso639_3": "por",
   "allophone_rules": [
     {
+      "id": "PT_FINAL_I_GLIDE",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ",
+        "ɾ",
+        "r",
+        "l",
+        "s̺",
+        "z̺",
+        "β",
+        "tʃ"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "As in pt-PT, before ⟨-a⟩ only. ALE_FINAL_HIGH_VOWEL_DELETION drops a final [u] or [ɨ], so the vowel before ⟨-o -e⟩ is the last nucleus of the word and keeps its syllable (vário [ˈvaɾi], óleo [ˈɔlɨ])."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ",
+        "ɾ",
+        "r",
+        "l",
+        "s̺",
+        "z̺",
+        "β",
+        "tʃ"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows área, petróleo",
+      "citation_status": "cited",
+      "notes": "As in pt-PT, before ⟨-a⟩ only. ALE_FINAL_HIGH_VOWEL_DELETION drops a final [u] or [ɨ], so the vowel before ⟨-o -e⟩ is the last nucleus of the word and keeps its syllable (vário [ˈvaɾi], óleo [ˈɔlɨ])."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "u",
+        "o"
+      ],
+      "stress": "unstressed",
+      "preceded_by_phoneme": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "m",
+        "n",
+        "ɲ",
+        "ʎ",
+        "ʁ",
+        "ɾ",
+        "r",
+        "l",
+        "s̺",
+        "z̺",
+        "β",
+        "tʃ"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 63, Hiatos, Observação",
+      "citation_status": "cited",
+      "notes": "As in pt-PT, before ⟨-a⟩ only. ALE_FINAL_HIGH_VOWEL_DELETION drops a final [u] or [ɨ], so the vowel before ⟨-o -e⟩ is the last nucleus of the word and keeps its syllable (vário [ˈvaɾi], óleo [ˈɔlɨ])."
+    },
+    {
+      "id": "PT_FINAL_IE_VOWEL",
+      "phonemes": [],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "preceded_by_2": "consonant",
+      "word_final": true,
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows série, cárie, superfície",
+      "citation_status": "cited",
+      "notes": "Off: the final ⟨-e⟩ of ⟨-ie⟩ is dropped (série [ˈsɛɾi]). See ALE_FINAL_HIGH_VOWEL_DELETION.",
+      "word_contains_grapheme": [
+        "á",
+        "é",
+        "í",
+        "ó",
+        "ú",
+        "â",
+        "ê",
+        "ô"
+      ]
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",

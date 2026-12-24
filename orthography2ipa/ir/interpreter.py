@@ -2119,9 +2119,10 @@ class Interpreter:
                     else:
                         merged.append(syll)
                 ipa_sylls = merged
-            elif overflow < 0 and stress_index <= len(ipa_sylls) - 1 and (
-                    self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                    or self._glide_anchored(syllables, ipa_sylls, stress_index) is not None):
+            elif overflow < 0 and (
+                    self._glide_anchored(syllables, ipa_sylls, stress_index) is not None
+                    or stress_index <= len(ipa_sylls) - 1
+                    and self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)):
                 anchor = self._glide_anchored(syllables, ipa_sylls, stress_index)
                 target = stress_index if anchor is None else anchor
                 for sec in secondary:
