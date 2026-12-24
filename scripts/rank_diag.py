@@ -37,7 +37,7 @@ def diagnose(lang: str, limit: int, k: int = 5, dataset: str = "wikipron"):
     engine = G2P(lang)
     it = engine._interpreter
     extra = _prosody_marks(lang)
-    fold = HYP_FOLDS.get(dataset, str)
+    fold = HYP_FOLDS.get((dataset, lang), str)
     strip_stress, broad = True, True
 
     refs = {}

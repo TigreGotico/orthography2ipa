@@ -64,8 +64,19 @@ def test_falling_glides_fold_to_the_set_notation(engine, set_notation):
     assert benchmark.fold_falling_glides(engine) == set_notation
 
 
-def test_only_clips_it_folds_the_engine_output():
-    assert set(benchmark.HYP_FOLDS) == {"clips_it"}
+@pytest.mark.parametrize("engine,broad", [
+    ("ˈbaŋko", "ˈbanko"), ("aɱˈfora", "anˈfora"), ("ˈpanʲtʃa", "ˈpantʃa"),
+    ("ˈbaɲo", "ˈbaɲo"), ("ˈimput", "ˈimput"),
+])
+def test_nasal_place_folds_to_broad_n(engine, broad):
+    assert benchmark.fold_nasal_place(engine) == broad
+
+
+def test_italian_rows_that_fold_the_engine_output():
+    folds = benchmark.HYP_FOLDS
+    assert set(folds) == {("clips_it", "it-IT"), ("wikipron", "it")}
+    assert folds[("clips_it", "it-IT")]("rajˈbaŋka") == "raiˈbanka"
+    assert folds[("wikipron", "it")]("rajˈbaŋka") == "rajˈbanka"
 
 
 def test_row_count_is_the_card_count_minus_the_apostrophe_rows():
