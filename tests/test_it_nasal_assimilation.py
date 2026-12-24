@@ -35,7 +35,7 @@ VELAR = [
 ]
 LABIODENTAL = [
     ("anfora", "ˈaɱfora"), ("gonfio", "ˈɡoɱfjo"), ("inverno", "iɱˈvɛrno"),
-    ("invito", "iɱˈvito"), ("conforto", "koɱˈfɔrto"), ("conforti", "koɱˈforti"),
+    ("invito", "iɱˈvito"), ("conforto", "koɱˈfɔrto"), ("conforti", "koɱˈfɔrti"),
 ]
 BILABIAL = [("input", "ˈimput")]
 PALATAL = [

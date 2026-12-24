@@ -67,7 +67,7 @@ IFD_ANTEPENULT = [
 # Words that end like a listed suffix and keep another stress
 COUNTER = [
     ("gloria", "ˈɡlɔrja", 534), ("bestia", "ˈbɛstja", 312), ("furia", "ˈfurja", 511),
-    ("aria", "ˈarja", 273), ("materia", "maˈtɛrja", 641), ("premia", "ˈpremja", 771),
+    ("aria", "ˈarja", 273), ("materia", "maˈtɛrja", 641), ("premia", "ˈprɛmja", 771),
     ("ingiuria", "inʲˈdʒurja", 567), ("penuria", "peˈnurja", 736),
     ("antico", "anˈtiko", 264), ("ombelico", "ombeˈliko", 702),
     ("lombrico", "lomˈbriko", 612), ("pudico", "puˈdiko", 781),

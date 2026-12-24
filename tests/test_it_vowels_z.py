@@ -148,10 +148,9 @@ def test_lect_override(lect, word, expected):
     assert G2P(lect).transcribe_word(word) == expected
 
 
-# DìPIn p. 907 gives this form; the rule keys cannot reach it
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3015")
+# DìPIn p. 907
 @pytest.mark.parametrize("word,expected", [
     ("telegrafo", "teˈlɛɡrafo"),
 ])
-def test_unreachable_antepenult(word, expected):
+def test_open_antepenult(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected

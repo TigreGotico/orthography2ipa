@@ -4,7 +4,7 @@ Each page is that of the headword in DìPIn (Canepari 2026). An inflected form g
 """
 import pytest
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, get
 
 HEIGHT = [
     ("volta", 479, "ˈvɔlta"), ("donna", 461, "ˈdɔnːa"), ("guerra", 546, "ˈɡwɛrːa"), ("corpo", 420, "ˈkɔrpo"),
@@ -20,7 +20,21 @@ STRESS = [
 HIATUS = [
     ("periodo", 739, "peˈriodo"), ("borghesia", 326, "borɡeˈzia"), ("zodiaco", 988, "dzoˈdiako"),
     ("triade", 931, "ˈtriade"), ("pendio", 735, "penˈdio"), ("diluito", 452, "diluˈito"),
-    ("sceicco", 841, "ʃeˈikːo"),
+    ("sceicco", 841, "ʃeˈikːo"), ("ungheria", 942, "uŋɡeˈria"), ("diocesi", 453, "diˈɔtʃezi"),
+    ("pituita", 754, "piˈtujta"),
+    # DìPIn prints the frequent word first where a spelling has two readings
+    ("esercito", 484, "eˈzɛrtʃito"), ("compito", 410, "ˈkompito"), ("fascino", 493, "ˈfaʃʃino"),
+    ("ipotesi", 575, "iˈpɔtezi"), ("collo", 407, "ˈkɔlːo"),
+]
+# The third person plural keeps the stress and the vowel of the first person, whose page this is.
+PLURALS = [
+    ("significano", 863, "siɲˈɲifikano"), ("provocano", 779, "ˈprɔvokano"), ("ordinano", 707, "ˈordinano"),
+    ("celebrano", 379, "ˈtʃɛlebrano"), ("meritino", 651, "ˈmɛritino"), ("credano", 426, "ˈkredano"),
+    ("mettano", 654, "ˈmetːano"), ("tengano", 909, "ˈtɛŋɡano"), ("osservano", 711, "oˈsːɛrvano"),
+    ("diano", 450, "ˈdiano"),
+]
+DOUBLE_F = [
+    ("offerta", 699, "oˈfːɛrta"), ("effetto", 470, "eˈfːɛtːo"), ("offro", 700, "ˈɔfːro"), ("stoffa", 889, "ˈstɔfːa"),
 ]
 
 
@@ -29,6 +43,33 @@ def italian():
     return G2P("it-IT")
 
 
-@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS])
+@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS, *PLURALS, *DOUBLE_F])
 def test_word(italian, word, page, ipa):
     assert italian.transcribe_word(word) == ipa, f"DìPIn p. {page}"
+
+
+@pytest.mark.parametrize(("word", "ipa"), [("tavolino", "tavoˈlino"), ("regalino", "reɡaˈlino")])
+def test_a_diminutive_with_the_spelling_of_a_verb_plural(italian, word, ipa):
+    """Tavolino, not *tàvolino*: DìPIn has no page for these words."""
+    assert italian.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect", ["toscana", "umbria", "marche", "roma"])
+@pytest.mark.parametrize("letter", ["E", "O"])
+def test_a_lect_keeps_the_close_words_of_the_parent(lect, letter):
+    """The list of a lect replaces the list of it-IT, so a word is close there too, or DìPIn marks it open."""
+    def words(code, rule):
+        return {word for r in get(code).allophone_rules if r.id == rule for word in r.word or ()}
+
+    close = f"IT_{letter}_CLOSE_HEADWORD"
+    lost = words("it-IT", close) - words(f"it-IT-x-{lect}", close)
+    assert lost <= words(f"it-IT-x-{lect}", f"IT_{letter}_OPEN_HEADWORD_REGIONAL")
+
+
+@pytest.mark.parametrize(("lect", "word", "ipa"), [
+    ("roma", "credito", "ˈkredito"), ("marche", "stelle", "ˈstelːe"), ("umbria", "lavorano", "laˈvorano"),
+    ("marche", "svelto", "ˈzvelto"), ("toscana", "svelto", "ˈzvɛlto"), ("toscana", "coppia", "ˈkopːja"),
+    ("roma", "coppia", "ˈkɔpːja"),
+])
+def test_a_lect_follows_the_mark_of_the_headword(lect, word, ipa):
+    assert G2P(f"it-IT-x-{lect}").transcribe_word(word) == ipa
