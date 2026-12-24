@@ -48,3 +48,25 @@ def test_word(lang, word, ipa):
 def test_krio_holds_no_rule_of_english():
     """The phonemic spelling of Krio has one value for each letter, so no English spelling rule applies."""
     assert not [rule.id for rule in get("kri").allophone_rules if rule.id.startswith("EN_")]
+
+
+@pytest.mark.parametrize("word, gb, us", [
+    # Jones 1919, pp. 5, 21, 133, 208, 287
+    ("adolescent", "ˌædəˈlɛsənt", "ˌædəˈlɛsənt"),
+    ("arithmetic", "əˈɹɪθmətɪk", "əˈɹɪθmətɪk"),
+    ("eugenia", "juːˈdʒiːniə", "juˈdʒiniə"),
+    ("intrepid", "ɪnˈtɹɛpɪd", "ɪnˈtɹɛpɪd"),
+    ("peru", "pəˈɹuː", "pəˈɹu"),
+    ("pertaining", "pəˈteɪnɪŋ", "pɚˈteɪnɪŋ"),
+])
+def test_words_with_the_stress_after_the_first_syllable(word, gb, us):
+    assert G2P("en-GB").transcribe_word(word) == gb
+    assert G2P("en-US").transcribe_word(word) == us
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("octopus", "ˈɒktəpəs"), ("tablet", "ˈtæblɪt"), ("torches", "ˈtɔːtʃɪz"),
+    ("vitamin", "ˈvɪtəmɪn"), ("liverpool", "ˈlɪvəpuːl"), ("tolerance", "ˈtɒləɹəns"),
+])
+def test_a_rule_leaves_words_of_another_shape(word, ipa):
+    assert G2P("en-GB").transcribe_word(word) == ipa

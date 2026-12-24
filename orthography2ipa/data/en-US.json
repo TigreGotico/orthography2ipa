@@ -300,7 +300,8 @@
         "kilometer",
         "premet",
         "vegeta",
-        "lieuten"
+        "lieuten",
+        "neville"
       ],
       "stress": "stressed",
       "followed_by_grapheme": [
@@ -445,7 +446,10 @@
         "women",
         "phenomen",
         "abdomen",
-        "notori"
+        "notori",
+        "octop",
+        "robotic",
+        "rosity"
       ],
       "stress": "stressed",
       "followed_by_grapheme": [
@@ -897,7 +901,14 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
       "citation_status": "cited",
-      "notes": "EN_GB_UR_UNSTRESSED_PRECONS with the vowel of this accent."
+      "notes": "EN_GB_UR_UNSTRESSED_PRECONS with the vowel of this accent.",
+      "word_contains_grapheme_not": [
+        "burst",
+        "burn",
+        "urb",
+        "burg",
+        "nocturn"
+      ]
     },
     {
       "id": "EN_GB_UR_UNSTRESSED_FINAL",
@@ -1852,7 +1863,9 @@
         "rollick",
         "carroll",
         "apoll",
-        "tollan"
+        "tollan",
+        "pollock",
+        "rollins"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in closed syllables before ⟨ll⟩, /oʊ/ roll",
@@ -2099,7 +2112,8 @@
         "lovely",
         "somely",
         "comely",
-        "prively"
+        "prively",
+        "jocelyn"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
@@ -2160,7 +2174,10 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
       "citation_status": "cited",
-      "notes": "EN_GB_OPEN_E_ELY with the vowel of this accent."
+      "notes": "EN_GB_OPEN_E_ELY with the vowel of this accent.",
+      "word_contains_grapheme_not": [
+        "evelyn"
+      ]
     },
     {
       "id": "EN_GB_OPEN_U_ELY",
@@ -2546,7 +2563,8 @@
       "followed_by_2": "vowel",
       "word_contains_grapheme_not": [
         "marri",
-        "carri"
+        "carri",
+        "chariot"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨ar⟩ followed by a vowel, /ɛər/ area, vary",
@@ -2706,7 +2724,8 @@
         "precious",
         "discretion",
         "premier",
-        "epider"
+        "epider",
+        "eliot"
       ],
       "source_id": "chomsky_halle1968",
       "locator": "p. 53 and p. 182",
@@ -3008,7 +3027,11 @@
       "notes": "No BATH vowel in this accent: ask and past keep [æ].",
       "word_contains_grapheme_not": [
         "bathe",
-        "bathing"
+        "bathing",
+        "francesca",
+        "sabbath",
+        "haskell",
+        "stafford"
       ]
     },
     {
@@ -3071,7 +3094,9 @@
         "publi",
         "suburb",
         "gluten",
-        "duchess"
+        "duchess",
+        "culinar",
+        "uninvit"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
@@ -3548,7 +3573,10 @@
         "povert",
         "overeign",
         "olerat",
-        "oderat"
+        "oderat",
+        "robert",
+        "toler",
+        "proverb"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
@@ -5426,6 +5454,45 @@
     "sovereignty": "ˈsɑvɹənti",
     "conclave": "ˈkɑnkleɪv",
     "provost": "ˈpɹoʊvoʊst",
+    "git": "ˈɡɪt",
+    "cleans": "ˈklinz",
+    "chore": "ˈtʃɔɹ",
+    "chores": "ˈtʃɔɹz",
+    "inevitable": "ɪnˈɛvɪtəbəl",
+    "inevitably": "ɪnˈɛvɪtəbli",
+    "cartoon": "kɑɹˈtun",
+    "cartoons": "kɑɹˈtunz",
+    "harpoon": "hɑɹˈpun",
+    "reactor": "ɹiˈæktɚ",
+    "reactors": "ɹiˈæktɚz",
+    "godmother": "ˈɡɑdmʌðɚ",
+    "desolate": "ˈdɛsələt",
+    "etcetera": "ɪtˈsɛtəɹə",
+    "adolescent": "ˌædəˈlɛsənt",
+    "adolescents": "ˌædəˈlɛsənts",
+    "adolescence": "ˌædəˈlɛsəns",
+    "arithmetic": "əˈɹɪθmətɪk",
+    "eugenia": "juˈdʒiniə",
+    "experimental": "ɪkˌspɛɹɪˈmɛntəl",
+    "intrepid": "ɪnˈtɹɛpɪd",
+    "pertain": "pɚˈteɪn",
+    "pertains": "pɚˈteɪnz",
+    "pertained": "pɚˈteɪnd",
+    "pertaining": "pɚˈteɪnɪŋ",
+    "peru": "pəˈɹu",
+    "brie": "ˈbɹi",
+    "derive": "dɪˈɹaɪv",
+    "derives": "dɪˈɹaɪvz",
+    "derived": "dɪˈɹaɪvd",
+    "butterflies": "ˈbʌtɚflaɪz",
+    "fireflies": "ˈfaɪəɹflaɪz",
+    "necktie": "ˈnɛktaɪ",
+    "vitamin": "ˈvaɪtəmɪn",
+    "vitamins": "ˈvaɪtəmɪnz",
+    "poor": "ˈpuɹ",
+    "poorly": "ˈpuɹli",
+    "poorer": "ˈpuɹɚ",
+    "pittsburgh": "ˈpɪtsbɚɡ",
     "anthony": "ˈænθəni",
     "record": "ˈɹɛkɚd",
     "records": "ˈɹɛkɚdz"
