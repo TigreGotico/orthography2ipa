@@ -234,10 +234,8 @@ def test_class_has_three_words(ending, words):
     assert len(words) >= 3
 
 
-# Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico
-# (p. 739); no listed class covers them (issue 3013).
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
+# DìPIn gives antepenult stress to nobile (p. 691) and periodico (p. 739).
 @pytest.mark.parametrize("word", ["nobile", "periodico"])
-def test_unlisted_proparoxytone(word):
+def test_listed_proparoxytone(word):
     ipa = G2P("it-IT").transcribe_word(word)
     assert _nuclei_after_stressed_vowel(ipa) == 2, ipa

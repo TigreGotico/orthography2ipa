@@ -191,7 +191,7 @@ class TestGuBeforeVowel:
         return G2P("it").transcribe_word(w).replace("ˈ", "")
 
     def test_gu_before_e(self):
-        assert self._t("guerra") == "ɡwerːa"
+        assert self._t("guerra") == "ɡwɛrːa"
 
     def test_gu_before_i(self):
         assert self._t("guida") == "ɡwida"

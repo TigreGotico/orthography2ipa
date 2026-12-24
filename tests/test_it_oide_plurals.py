@@ -82,7 +82,7 @@ PLURAL_GLIDE = [
     ("storie", "ˈstɔrje"),  # by analogy with storia, DìPIn p. 889 ˈstɔrja
     ("ciliegie", "tʃiˈljɛdʒe"), ("valigie", "vaˈlidʒe"),
     ("camicie", "kaˈmitʃe"), ("province", "proˈvinʲtʃe"), ("spiagge", "ˈspjadːʒe"),
-    ("colonie", "koˈlonje"), ("miserie", "miˈzerje"), ("materie", "maˈterje"),
+    ("colonie", "koˈlonje"), ("miserie", "miˈzerje"), ("materie", "maˈtɛrje"),
 ]
 
 # eroe: DìPIn p. 87 and p. 482 e'rOe, De Mauro e | rò | e; eroi: Fornaciari «eròi», B&L p. 139 poi

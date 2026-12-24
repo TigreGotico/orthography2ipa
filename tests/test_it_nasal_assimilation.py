@@ -34,20 +34,20 @@ VELAR = [
     ("ancora", "aŋˈkora"), ("panchina", "paŋˈkina"),
 ]
 LABIODENTAL = [
-    ("anfora", "aɱˈfora"), ("gonfio", "ˈɡoɱfjo"), ("inverno", "iɱˈverno"),
-    ("invito", "iɱˈvito"), ("conforto", "koɱˈforto"), ("conforti", "koɱˈforti"),
+    ("anfora", "ˈaɱfora"), ("gonfio", "ˈɡoɱfjo"), ("inverno", "iɱˈvɛrno"),
+    ("invito", "iɱˈvito"), ("conforto", "koɱˈfɔrto"), ("conforti", "koɱˈforti"),
 ]
 BILABIAL = [("input", "ˈimput")]
 PALATAL = [
-    ("concerto", "konʲˈtʃerto"), ("concerti", "konʲˈtʃerti"),
-    ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"), ("angelo", "anʲˈdʒelo"),
-    ("conscio", "ˈkonʲʃo"), ("vincere", "vinʲˈtʃere"),
+    ("concerto", "konʲˈtʃɛrto"), ("concerti", "konʲˈtʃɛrti"),
+    ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"), ("angelo", "ˈanʲdʒelo"),
+    ("conscio", "ˈkonʲʃo"), ("vincere", "ˈvinʲtʃere"),
 ]
 KEPT = [
-    ("nonna", "ˈnonːa"), ("anno", "ˈanːo"),    # written geminates
+    ("nonna", "ˈnɔnːa"), ("anno", "ˈanːo"),    # written geminates
     ("canto", "ˈkanto"), ("mondo", "ˈmondo"),  # before /t d/: dental, not modelled
     ("antico", "anˈtiko"), ("campo", "ˈkampo"),
-    ("colonia", "koˈlonja"), ("arteria", "arˈterja"),      # glide excluded
+    ("colonia", "koˈlonja"), ("arteria", "arˈtɛrja"),      # glide excluded
     ("pesca", "ˈpeska"), ("bene", "ˈbɛne"),                # controls
     # /s/ before the /ɡ/ of ⟨gu⟩ stays voiced (B&L 2005 p. 134)
 ]

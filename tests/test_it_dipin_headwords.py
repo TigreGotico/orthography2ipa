@@ -173,7 +173,7 @@ def test_stress_and_height_are_those_of_the_printed_headword(word, printed, page
 
 @pytest.mark.parametrize("word,ipa", [
     ("vendono", "ˈvendono"), ("scendono", "ˈʃendono"), ("trascendono", "traʃˈʃendono"),
-    ("proteggono", "proˈtɛɡːono"), ("tengono", "ˈtɛnɡono"), ("offrono", "ˈɔfːrono"),
+    ("proteggono", "proˈtɛɡːono"), ("tengono", "ˈtɛŋɡono"), ("offrono", "ˈɔfːrono"),
     ("seguono", "ˈseɡwono"), ("piacciono", "ˈpjatːʃono"), ("risuono", "riˈzwɔno"),
     ("estranei", "eˈstranej"), ("aerea", "aˈɛrea"),
 ])
@@ -200,17 +200,17 @@ def test_regional_height_follows_the_printed_mark(word, toscana, umbria, marche,
     # DìPIn headwords with a stressed [i] before the last vowel: ferro'via p. 497, fol'lia p. 503,
     # pulit'zia p. 782, in'vio, ron'dzio, amnis'tia p. 257
     ("ferrovia", "ferːoˈvia"), ("follia", "foˈlːia"), ("pulizia", "pulitˈtsia"), ("pizzeria", "pitːseˈria"),
-    ("energia", "enerˈdʒia"), ("energie", "enerˈdʒie"), ("invio", "inˈvio"), ("ronzio", "ronˈdzio"),
+    ("energia", "enerˈdʒia"), ("energie", "enerˈdʒie"), ("invio", "iɱˈvio"), ("ronzio", "ronˈdzio"),
     ("amnistia", "amniˈstia"),
     # [uo] in two syllables: indi'viduo p. 566, in'genuo p. 567, 'mutuo p. 679
-    ("individuo", "indiˈviduo"), ("ingenuo", "inˈdʒɛnuo"), ("mutuo", "ˈmutuo"),
+    ("individuo", "indiˈviduo"), ("ingenuo", "inʲˈdʒɛnuo"), ("mutuo", "ˈmutuo"),
     # homographs: the common reading is the noun; the other entry is a rare word or a verb form
     ("panico", "ˈpaniko"), ("secondino", "sekonˈdino"), ("cinema", "ˈtʃinema"),
     ("code", "ˈkode"),
     # [dz] first, 'Qia p. 986, 'Qio p. 987
     ("zia", "ˈdzia"), ("zio", "ˈdzio"),
     # an ending of the stress lists inside a word with another stress
-    ("mongolia", "monˈɡɔlja"), ("immola", "iˈmːɔla"), ("chimere", "kiˈmɛre"), ("sottogola", "sotːoˈɡola"),
+    ("mongolia", "moŋˈɡɔlja"), ("immola", "iˈmːɔla"), ("chimere", "kiˈmɛre"), ("sottogola", "sotːoˈɡola"),
     # open and close vowels of an antepenult stress
     ("evito", "ˈɛvito"), ("lievito", "ˈljɛvito"), ("vertebra", "ˈvɛrtebra"), ("fosforo", "ˈfɔsforo"),
     ("discepolo", "diʃˈʃepolo"), ("arcivescovo", "artʃiˈveskovo"), ("seggono", "ˈsɛɡːono"),

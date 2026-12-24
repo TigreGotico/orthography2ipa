@@ -88,7 +88,7 @@ GOLD_TS_Z = [
 SUFFIX_Z = [
     ("analizzare", "analiˈdːzare"), ("analizzo", "anaˈlidːzo"),
     ("analizza", "anaˈlidːza"), ("realizzo", "reaˈlidːzo"),
-    ("organizzano", "orɡaniˈdːzano"),
+    ("organizzano", "orɡaˈnidːzano"),
     ("puzzle", "ˈpazel"),         # p. 783 first value
 ]
 
@@ -107,7 +107,7 @@ CLASS_WORDS = [
 # words that keep the value they had before
 CONTROLS = [
     ("quello", "ˈkwelːo"), ("capello", "kaˈpelːo"), ("stella", "ˈstelːa"),
-    ("corretto", "koˈrːɛtːo"), ("progetto", "proˈdʒɛtːo"), ("dialetto", "djaˈletːo"),
+    ("corretto", "koˈrːɛtːo"), ("progetto", "proˈdʒɛtːo"), ("dialetto", "djaˈlɛtːo"),
     ("sotto", "ˈsotːo"), ("rotto", "ˈrotːo"), ("pesca", "ˈpeska"),
     ("razza", "ˈratːsa"), ("pizza", "ˈpitːsa"), ("azione", "atˈtsjone"),
     ("zio", "ˈdzio"), ("gli", "ˈʎi"), ("famiglia", "faˈmiʎʎa"),
