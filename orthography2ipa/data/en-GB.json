@@ -504,7 +504,7 @@
     }
   ],
   "word_internal_apostrophe": true,
-  "notes": "Received Pronunciation (RP) — traditional prestige accent of England. NON-RHOTIC: /r/ deleted before consonants and word-finally. TRAP-BATH split: BATH words = /ɑː/ (castle, grass, dance). LOT = /ɒ/ (rounded); GOAT = /əʊ/. T-glottaling common in contemporary RP (glottal stop for /t/ word-finally). Source: Wells (1982) vol. 1–2, Cruttenden (2014). C/G SOFTENING: c→[s] and g→[dʒ] before e/i/y (city, gem); exceptions: get, give, girl retain [ɡ]. INTERVOCALIC s: [z] between vowels (rose, nose) but [s] word-initially. TH DISTINCTION: [θ] in content words, [ð] in function words and intervocalically. X WORD-INITIAL: [z] (xylophone) vs [ks] elsewhere. SILENT FINAL E: orthographic word-final <e> after a consonant is not pronounced (mate, hope, time, judge); it historically marked the preceding vowel as tense/long, but that vowel-quality shift is not encoded here because the engine's positional model has no lookback to the preceding nucleus (known engine-limit exception). A word-final <e> that is the word's only vowel is pronounced /iː/ (be, he, me, we, she, and the letter name e): the allophone rule EN_GB_FINAL_E_SOLE_VOWEL states it, after Wikipedia, English orthography, revision 1383244083, row <e> 'final, only vowel in word', /iː/, 'be, she'. WHOLE-WORD EXCEPTIONS: `word_exceptions` holds frequent function words whose reading no spelling rule gives, each with its strong form from Wiktionary (UK pronunciation, revision in brackets): the /ðə/ and a /ə/, an /ən/ (weak forms, the usual reading); I /aɪ/ (94540244), I'm /aɪm/ (92742410), I'll /aɪl/ (95493560), I'd /aɪd/ (93574985), where the lookup reads a typographic apostrophe as the ASCII one; is /ɪz/ (94583004); as /æz/ (95585818); was /wɒz/ (95477958, RP strong form); has /hæz/ (93872082); his /hɪz/ (95411505); you /juː/ (92960107, RP strong form); your /jɔː/ (94591594, RP stressed, pour-poor merged); are /ɑː/ (95563998, RP strong form); ye /jiː/ (93735623); eye /aɪ/ (95585237); the letter name u /juː/ (95573816). The detached clitics 're /ɹ/ and 've /v/ are the contracted forms of are and have that Wikipedia (2026), English auxiliary verbs, revision 1380541835, section 'Unstressed and contracted forms of individual verbs', gives after Palmer and the Cambridge Grammar: are → /əɹ/, /ɹ/ ('re); have → /həv/, /əv/, /v/ ('ve). A tokenizer that splits they're as they 're hands the clitic over as a word of its own, and without the entry the rule EN_GB_FINAL_E_SOLE_VOWEL reads its ⟨e⟩ as the only vowel of the word. The engine keeps a word-initial apostrophe on the word only when the word is listed with it, so a word in single quotes ('we') keeps its rule reading. ⟨ye⟩ is listed because the rule for ⟨y⟩ before a silent final ⟨e⟩ (bye, dye) reads its word-initial consonant ⟨y⟩ as the vowel. ⟨eye⟩ is a spelling of /aɪ/ that occurs in this word only (Wikipedia, English orthography, revision 1383244083, the /aɪ/ row of the sound-to-spelling table lists 'eye' with the single example 'eye'). FINAL Y BEFORE SILENT E: ⟨y⟩ before a silent word-final ⟨e⟩ is /aɪ/ (the `before_final_vowel` entry of ⟨y⟩): bye, dye, lye, rye, wye, stye, goodbye. The same /aɪ/ row lists 'y...e, ye' with the examples 'type, bye'. FINAL Y: a word-final ⟨y⟩ in a word with no other nucleus is /aɪ/ (by, my, sky): the allophone rule EN_GB_FINAL_Y_MONOSYLLABLE states it, after the same revision, row ⟨y⟩ 'word-final', /aɪ/, 'awry, by, deny, sky, supply'. After another syllable, word-final ⟨y⟩ is the unstressed /i/ of the row 'unstressed', 'word-final' (any, city, happy). FINAL U: word-final ⟨u⟩ after a consonant letter is /uː/ (the `word_final` entry of ⟨u⟩): flu, guru, tofu, haiku, Hindu, tutu. The same table, row ⟨u⟩ 'in open syllables', condition 'word-final', lists 'menu, emu, impromptu (RP)' under /juː/ and 'hindu, tutu, tofu' under /uː/, three words each, so the cell does not decide the default. WikiPron decides it: in eng_latn_uk_broad.tsv (sha256 f8ca476a…8b8d), 257 of the 283 words that end in a consonant letter and ⟨u⟩ have /uː/ only, 13 have /juː/ only and 7 have both; in eng_latn_us_broad.tsv (sha256 f304b8f0…7e75) the counts are 250, 6 and 11 of 273. The /juː/ words are a closed set (menu, emu, gnu, impromptu, aperçu). menu /ˈmɛnjuː/ (Wiktionary 95547329, RP /ˈmɛn.juː/) is in `word_exceptions`; the others belong to a lexicon. The letter name u /juː/ is in `word_exceptions`. TION/SION FAMILY: -tion/-cian -> [ʃən], -ssion -> [ʃən] (mission, passion; matched via the dedicated `ssion` grapheme so maximal-munch tokenization picks it over `sion`), -sion -> [ʒən] after a vowel (vision, division, decision) or [ʃən] after a consonant (tension, pension, mansion), modelled with the `sion` entry in `positional_graphemes` using AFTER_VOWEL/AFTER_CONSONANT context, -tial/-cial -> [ʃəl], -cious/-tious -> [ʃəs] (Cruttenden 2014 spelling-to-sound correspondence rules). WORD STRESS AND UNSTRESSED-VOWEL REDUCTION: the `stress` block states the orthography-predictable part of English stress — a stem-initial default plus Fudge's two-syllable pre-stressed suffix classes — and its `notes` records what is NOT predictable and why, including the noun/verb pairs (ˈrecord vs reˈcord) that remain a lexical, part-of-speech ceiling. Stress is encoded because it CONDITIONS reduction: in RP the vowel of an unstressed syllable is not the vowel its spelling would take under stress but a weak vowel, overwhelmingly /ə/ (Cruttenden 2014 §9.4; Carney 1994 §II). REDUCTION: unstressed ⟨a⟩ (ˈwoman, ˈsalad, ˈbreakfast), ⟨o⟩ (ˈcommon, ˈmethod, ˈsecond) and ⟨u⟩ (ˈalbum, ˈcircus, ˈminus) are /ə/ wherever they are not the stressed nucleus; the r-coloured ⟨or⟩ (ˈdoctor, ˈtractor) and ⟨ar⟩ (ˈdollar, ˈsugar) are /əɹ/, which the non-rhotic rule then reduces to [ə] (Cruttenden 2014 §9.4, §8.7; Carney 1994). Every example here is a word whose reducing vowel the stress rules actually place in an UNSTRESSED syllable — ⟨about⟩ and ⟨mayor⟩ are not among them, because the stem-initial default stresses their first syllable, and ⟨suburb⟩ is not either, because its second nucleus is the ⟨ur⟩ grapheme rather than a bare ⟨u⟩. Unstressed ⟨e⟩ is /ə/ only in a CLOSED syllable (problem, open, garden, silent): in an OPEN unstressed syllable ⟨e⟩ is the other weak vowel /ɪ/, which is what the unreduced default already gives (beˈgin, deˈfine, reˈturn) — Cruttenden 2014 §9.4 separates the /ə/ and /ɪ/ weak-vowel distributions, and declaring a flat unstressed ⟨e⟩ → /ə/ instead is measurably worse. Unstressed ⟨i⟩ is left alone: its unreduced value is already /ɪ/, one of the weak vowels. LIMIT: the engine's stress is binary, so a syllable carrying SECONDARY stress (ˌcombiˈnation) is treated as fully weak and its vowel reduces where English keeps it full (Cruttenden 2014 §10.3) — this is the ceiling on how much stress placement can be cashed in as reduction. CANDIDATE WEIGHTS: a few ambiguous graphemes carry per-candidate `weights` (candidate frequencies) so the beam favours the corpus-dominant phoneme rather than the declared-first one — `er` = [ɜːɹ 0.2, əɹ 0.8] (unstressed schwar dominates the lexicon), `gh` = [ɡ 0.03, f 0.12, silent 0.85] (⟨gh⟩ is silent in the vast majority of words: night, though, high, weigh), `ie` = [aɪ 0.4, iː 0.6] (the /iː~i/ realisation of -ie/-ies edges out /aɪ/). Values are approximate frequencies grounded in Gontijo et al. (2003) British-English and Berndt et al. (1987) grapheme-phoneme probability studies, not PER-tuned parameters; graphemes without weights keep uniform rank ordering. See docs/engine/lattice.md#how-cost-works. SUFFIX PALATALIZATION (grammatical_endings, NOT graphemes): the suffix spellings ⟨-tion⟩ ⟨-stion⟩ ⟨-ssion⟩ ⟨-cion⟩ ⟨-cian⟩ ⟨-tial⟩ ⟨-cial⟩ ⟨-stial⟩ ⟨-tious⟩ ⟨-cious⟩ ⟨-stious⟩ are morphology, not units of the writing system, so they are declared in grammatical_endings and never as grapheme keys — a morpheme chunk as a grapheme key re-cuts the word's interior. Each is a cited claim about a suffix's realisation, not a pattern fitted to the score. The palatalization itself is Chomsky & Halle (1968) §4 The Sound Pattern of English: the stem-final coronal palatalizes before the -ion suffix, the surface values are Wells (2008) Longman Pronunciation Dictionary, and Carney (1994) A Survey of English Spelling documents the same correspondences from the orthographic side. Each key, with the source that covers it: ENDING \"tion\" is [ʃən] (nation, station, motion) (Chomsky & Halle 1968 §4; Wells 2008 LPD; Carney 1994). ENDING \"ssion\" is [ʃən] (mission, passion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cion\" is [ʃən] (coercion, suspicion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cian\" is [ʃən] (musician, physician) (Chomsky & Halle 1968 §4; Wells 2008 LPD; Carney 1994). ENDING \"tial\" is [ʃəl] (partial, martial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cial\" is [ʃəl] (special, crucial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"tious\" is [ʃəs] (ambitious, cautious) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cious\" is [ʃəs] (gracious, delicious) (Chomsky & Halle 1968 §4; Wells 2008 LPD). The ⟨s⟩-initial variants are separate keys because after ⟨s⟩ the coronal surfaces as the affricate [tʃ] rather than plain [ʃ], a bare [sʃ] cluster being phonotactically impossible in English, and longest-match-wins is what lets the longer key override the shorter one it contains: ENDING \"stion\" is [stʃən] (question, congestion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"stial\" is [stʃəl] (celestial, bestial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"stious\" is [stʃəs] — the ⟨-stious⟩ spelling is vanishingly rare in English, and the key exists so the ⟨s⟩ + coronal generalisation is stated uniformly across the three ⟨-ious⟩/⟨-ion⟩/⟨-ial⟩ families rather than holding for two of them and being silently out-munched by ⟨-tious⟩ in the third (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"ture\" is [tʃə] (nature, picture, feature) — yod coalescence of the stem-final coronal with the suffix glide (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"sure\" is [ʒə] (measure, closure, leisure) — the same coalescence with a voiced coronal (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"ssure\" is [ʃə] (pressure, fissure) — the same coalescence after the voiceless ⟨ss⟩, and longest-match-wins is what lets it override ⟨-sure⟩ (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"ous\" is [əs] (famous, nervous, dangerous) — the unstressed adjectival suffix reduces to schwa plus [s]; this is suffix vowel reduction, NOT the palatalization the ⟨-ion⟩ family shares, and it is cited separately for that reason (Carney 1994 §II; Wells 2008 LPD). NOT covered on purpose: ⟨-sion⟩, which splits 96 gold [ʒ] against 107 gold [ʃ] on a left-context condition the ending matcher does not yet express, and the inflected ⟨-tions⟩/⟨-sions⟩, which English ⟨-s⟩ does not make transparent to effective_word_end. Both are open items, not silent gaps. WORD-INTERNAL APOSTROPHE: the English apostrophe spells a contraction or a possessive inside one written word (doesn't, that's, quilter's), so `word_internal_apostrophe` keeps the whole token as the unit for `word_exceptions` and lexicon lookup; this is a claim about the spelling, not about a sound. English orthography is deep, so the general lexical residue still belongs to a lexicon or a morphological analyser in a downstream consumer of the lattice, not to this spec. WEAK-FORM ARTICLES: the indefinite articles a/an take the reduced weak form /ə/, /ən/ in citation/unstressed use (Wells 1982 vol.1, ch. on weak forms), matching the existing reduced-vowel treatment of \"the\" -> [ðə]; added to word_exceptions alongside it. NON-RHOTIC CODA /r/: RP keeps /r/ only before a vowel, so every rhotic nucleus (ɑːɹ, ɜːɹ, ɔːɹ, əɹ, ɛəɹ, ɪəɹ, ʊəɹ, aɪəɹ, aʊəɹ, and bare ɹ) loses its [ɹ] before a consonant and word-finally; the prevocalic (linking-r) realisation of the same spelling is untouched (Wells 1982 vol. 1 §3.2.2; Cruttenden 2014 §8.7). Stated as `allophone_rules` on the phoneme side, so a rhotic descendant states its rhoticity by re-declaring those ids with no target phonemes. PREVOCALIC ⟨r⟩: where the ⟨r⟩ is the onset of the next syllable the nucleus is the CHECKED vowel, not the long r-coloured one — marry [ˈmæɹi], merry [ˈmɛɹi], mirror [ˈmɪɹə], hurry [ˈhʌɹi], sorry [ˈsɒɹi] (Wells 1982 vol. 1 §2.2.6; Carney 1994). The condition is ORTHOGRAPHIC, not phonological: the rule reads the next grapheme, and a silent word-final ⟨e⟩ is a vowel letter, so ⟨here⟩ and ⟨sphere⟩ take the checked vowel too — the engine has no 'followed by an AUDIBLE vowel' neighbour class. The ⟨or⟩ member states the ⟨orange⟩/⟨forest⟩/⟨sorry⟩ majority and is wrong for the ⟨ore⟩-derived ⟨story⟩/⟨glory⟩ minority, which the spelling does not separate. GOAT = /əʊ/ in RP. WORD-FINAL VOWEL LETTERS: unstressed word-final ⟨a⟩ is /ə/ (sofa, America, data) and word-final ⟨o⟩ is /əʊ/ (photo, piano, go) — Carney 1994. ⟨y⟩ is declared a vowel letter (`vowel_graphemes`): it is the nucleus of very, myth and happy, and the closed Latin-letter inventory would otherwise call it a consonant, which mis-classifies the neighbour context every rule around it reads. NOT EXPRESSIBLE HERE: magic-e / open-syllable tensing (mate, home, music) needs a nucleus-quality condition the positional model cannot state — the `open_syllable` position exists but its syllabification calls every V.CV nucleus open, so it tenses happy, little and sofa too; and word-final ⟨-s⟩ voicing is inflectional rather than phonological (bus, gas, yes keep [s] where dogs, cars take [z]), so it belongs to the same downstream analyser as the lexical residue. ⟨-ed⟩ ENDING vs STEM ⟨ed⟩: the past-tense/participle rules (EN_GB_ED_EPENTHESIS, EN_GB_ED_SYNCOPE_AFTER_V/_C, EN_GB_ED_DEVOICING) read ⟨-ed⟩ as the grammatical ending. Whether a given ⟨ed⟩ IS that ending is a lexical fact, not an orthographic one — Carney 1994, ch. 3 treats the ⟨ed⟩ spelling as ambiguous between the ending and a stem the letters simply spell — and this engine has no morphology to decide it. The rules therefore carry a stem condition (a grapheme must precede the stem-final one), which already protects the C-onset monosyllables, and the remaining closed class of monosyllables whose ⟨ed⟩ is the stem (bed, bled, bred, cred, fed, fled, led, ped, pled, red, sed, shed, shred, sled, sped, ted, wed, zed — all /Cɛd/) is carved out in `word_exceptions`, with the values from Wells 2008 LPD. Polysyllables of the same shape (biped, cirriped, bloodshed) are NOT carved out: they are an open class, and enumerating them would be lexicon-building rather than description — they stay a documented limit. UNSTRESSED FINAL ⟨ow⟩: an unstressed ⟨ow⟩ at the end of the word, or before the ending ⟨-s⟩, ⟨-ed⟩ or ⟨-ing⟩, is GOAT /əʊ/ (yellow, windows, followed, borrowing). The rules EN_GB_UNSTRESSED_* state it, after wp_english_orthography (revision 1383244083), row ⟨ow⟩: unstressed /oʊ/ (yellow, teabowl, landowner), stressed /aʊ/ (owl, allow) or /oʊ/ (own). The article cites no source for that row. Any other ⟨ow⟩ keeps /aʊ/, and so does ⟨ow⟩ before ⟨-er⟩: there an ⟨ow⟩ the default stress calls unstressed is often the stressed head of a compound or a final-stress word (breakdown, downtown, sunflower, horsepower, allowance), and the GOAT reading is wrong more often than right on the en-GB WikiPron, en-GB ipa-dict and en-US ipa-dict golds. The rules read the spec's stress, so a final ⟨ow⟩ that carries a stress the spec does not give reads /əʊ/: final-stress verbs (allow, avow, endow) and compounds whose second part is stressed (somehow, eyebrow, kowtow). The same article states that stress is not derivable from the spelling (hallow against allow), so these words are a stress limit, not an ⟨ow⟩ rule. The same table lists ⟨rh⟩ with ⟨r⟩ as a spelling of /r/ (rhyme, diarrhoea), so ⟨rh⟩ is one unit and ⟨rhyme⟩ gives ˈɹaɪm. A compound whose ⟨r⟩ and ⟨h⟩ belong to two stems, such as ⟨moorhen⟩, is outside the reach of the spelling. CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that Britfone 3.0.1 prints (what, does, their); the contractions that it lacks follow the WikiPron UK list. A weak form is connected speech and no row gives it. ENDING \"tures\" is [tʃəz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sion\" is [ʒən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sions\" is [ʒənz], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sional\" is [ʒənəl], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sionally\" is [ʒənəli], the ending ⟨-sional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sioned\" is [ʒənd], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sioning\" is [ʒənɪŋ], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsion\" is [nʃən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsions\" is [nʃənz], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsional\" is [nʃənəl], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsionally\" is [nʃənəli], the ending ⟨-nsional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsioned\" is [nʃənd], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsioning\" is [nʃənɪŋ], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsion\" is [lʃən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsions\" is [lʃənz], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsional\" is [lʃənəl], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsionally\" is [lʃənəli], the ending ⟨-lsional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsioned\" is [lʃənd], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsioning\" is [lʃənɪŋ], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tions\" is [ʃənz], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tional\" is [ʃənəl], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tionally\" is [ʃənəli], the ending ⟨-tional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tioned\" is [ʃənd], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tioning\" is [ʃənɪŋ], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stions\" is [stʃənz], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stional\" is [stʃənəl], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stionally\" is [stʃənəli], the ending ⟨-stional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stioned\" is [stʃənd], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stioning\" is [stʃənɪŋ], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssions\" is [ʃənz], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssional\" is [ʃənəl], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssionally\" is [ʃənəli], the ending ⟨-ssional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssioned\" is [ʃənd], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssioning\" is [ʃənɪŋ], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cions\" is [ʃənz], the ending ⟨-cion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cians\" is [ʃənz], the ending ⟨-cian⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tially\" is [ʃəli], the ending ⟨-tial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tials\" is [ʃəlz], the ending ⟨-tial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cially\" is [ʃəli], the ending ⟨-cial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cials\" is [ʃəlz], the ending ⟨-cial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiously\" is [ʃəsli], the ending ⟨-tious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiousness\" is [ʃəsnəs], the ending ⟨-tious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciously\" is [ʃəsli], the ending ⟨-cious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciousness\" is [ʃəsnəs], the ending ⟨-cious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ously\" is [əsli], the ending ⟨-ous⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ousness\" is [əsnəs], the ending ⟨-ous⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cient\" is [ʃənt], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tient\" is [ʃənt], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cients\" is [ʃənts], the ending ⟨-cient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tients\" is [ʃənts], the ending ⟨-tient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciently\" is [ʃəntli], the ending ⟨-cient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiently\" is [ʃəntli], the ending ⟨-tient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cience\" is [ʃəns], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tience\" is [ʃəns], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gion\" is [dʒən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gions\" is [dʒənz], the ending ⟨-gion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gious\" is [dʒəs], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"geous\" is [dʒəs], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). WORD_EXCEPTIONS of irregular spellings follow the headword of Jones 1919, An English Pronouncing Dictionary, written with the vowels of this spec, page after the word: alexander 10, alive 10, amen 13, anniversary 16, answer 16, answered 16, answers 16, appreciate 19, appreciated 19, april 18, aside 23, assure 25, assured 25, aunt 27, aunts 27, australia 27, awesome 28, awful 28, awfully 28, begun 35, biscuit 40, biscuits 40, bough 45, boughs 45, bravo 46, business 51, businesses 51, cafe 53, cafes 53, café 53, cafés 53, cannot 55, career 57, careers 57, casino 58, castle 58, champagne 62, chicago 64, chinese 65, christine 66, cigarette 67, cigarettes 67, circuit 67, circuits 67, cliché 69, clichés 69, coincidence 72, colonel 73, comrade 76, comrades 76, conversation 82, conversations 82, cooperate 83, cooperation 83, cough 71, create 88, created 88, creates 88, creating 88, creation 88, creative 88, creator 88, creature 88, creatures 88, daniel 94, debt 96, describe 102, diana 105, diane 105, diary 105, disagree 107, disappear 107, disappearance 107, disappeared 107, disappointed 107, doughnut 115, doughnuts 115, drama 116, dramatic 116, drawer 116, drawers 116, drawing 116, drawings 116, drought 117, droughts 117, education 122, engine 128, england 128, english 128, european 134, expert 137, experts 137, extraordinary 139, false 141, farewell 142, favorite 143, favourite 143, favourites 143, february 143, fiancé 145, fiancée 145, fluid 150, foreign 152, foreigner 152, foreigners 152, forest 152, forests 152, forever 152, fred 155, garage 160, gentleman 162, gentlemen 162, george 162, gives 164, headache 179, headaches 179, hero 182, heroes 182, honor 186, honour 186, hotel 188, hotels 188, humor 189, humour 189, husband 190, husbands 190, ian 192, insult 205, jesse 214, jesus 214, johnson 214, joseph 215, journey 215, july 216, karen 217, key 218, knowledge 220, lawyer 224, liar 228, liars 228, library 228, lieutenant 228, liquor 230, lisa 228, london 232, lou 233, louis 233, louise 233, machine 236, machinery 236, machines 236, makeup 238, maria 240, marie 240, marine 240, massage 242, mere 244, minute 248, mistake 250, monsieur 252, mrs 254, muscle 255, muscles 255, museum 255, narrator 257, nicole 260, noah 260, obey 264, obeyed 264, organization 270, owe 276, owed 276, owen 276, owes 276, parent 280, parents 280, patrol 282, piano 290, pistol 292, plough 294, ploughed 294, police 295, policeman 295, policemen 295, possess 297, possessed 297, possession 297, pretty 301, procedure 302, procedures 302, quay 310, react 314, reacted 314, reaction 314, reactions 314, real 314, realise 314, reality 314, realize 314, realized 314, really 314, recommend 315, recommended 315, research 321, rhino 323, rhythm 324, rhythms 324, robert 325, russia 328, salmon 330, scientific 333, series 337, severe 338, severely 338, shoe 340, shoes 340, sincere 342, situation 343, situations 343, soldier 347, soldiers 347, somehow 347, soul 347, suggest 360, suggested 360, suggesting 360, suggestion 360, suggestions 360, suggests 360, suicide 360, superior 361, sword 363, swords 363, theatre 370, thee 370, theory 370, therefore 371, thorough 372, thoroughly 372, thou 372, thus 373, thy 373, tongue 375, tour 375, tyler 384, unbelievable 386, uncomfortable 387, unknown 393, varieties 401, variety 401, video 404, videos 404, virginia 404, warrant 409, warren 409, warrior 409, warriors 409, water 409, waters 409, wednesday 410, weekend 410, weekends 410, weird 410, wisdom 414, wolf 415, women 415, yacht 417. The other rows carry no page: names, American spellings, recent loans, and headwords whose page is not checked.",
+  "notes": "Received Pronunciation (RP) — traditional prestige accent of England. NON-RHOTIC: /r/ deleted before consonants and word-finally. TRAP-BATH split: BATH words = /ɑː/ (castle, grass, dance). LOT = /ɒ/ (rounded); GOAT = /əʊ/. T-glottaling common in contemporary RP (glottal stop for /t/ word-finally). Source: Wells (1982) vol. 1–2, Cruttenden (2014). C/G SOFTENING: c→[s] and g→[dʒ] before e/i/y (city, gem); exceptions: get, give, girl retain [ɡ]. INTERVOCALIC s: [z] between vowels (rose, nose) but [s] word-initially. TH DISTINCTION: [θ] in content words, [ð] in function words and intervocalically. X WORD-INITIAL: [z] (xylophone) vs [ks] elsewhere. SILENT FINAL E: orthographic word-final <e> after a consonant is not pronounced (mate, hope, time, judge); it historically marked the preceding vowel as tense/long, but that vowel-quality shift is not encoded here because the engine's positional model has no lookback to the preceding nucleus (known engine-limit exception). A word-final <e> that is the word's only vowel is pronounced /iː/ (be, he, me, we, she, and the letter name e): the allophone rule EN_GB_FINAL_E_SOLE_VOWEL states it, after Wikipedia, English orthography, revision 1383244083, row <e> 'final, only vowel in word', /iː/, 'be, she'. WHOLE-WORD EXCEPTIONS: `word_exceptions` holds frequent function words whose reading no spelling rule gives, each with its strong form from Wiktionary (UK pronunciation, revision in brackets): the /ðə/ and a /ə/, an /ən/ (weak forms, the usual reading); I /aɪ/ (94540244), I'm /aɪm/ (92742410), I'll /aɪl/ (95493560), I'd /aɪd/ (93574985), where the lookup reads a typographic apostrophe as the ASCII one; is /ɪz/ (94583004); as /æz/ (95585818); was /wɒz/ (95477958, RP strong form); has /hæz/ (93872082); his /hɪz/ (95411505); you /juː/ (92960107, RP strong form); your /jɔː/ (94591594, RP stressed, pour-poor merged); are /ɑː/ (95563998, RP strong form); ye /jiː/ (93735623); eye /aɪ/ (95585237); the letter name u /juː/ (95573816). The detached clitics 're /ɹ/ and 've /v/ are the contracted forms of are and have that Wikipedia (2026), English auxiliary verbs, revision 1380541835, section 'Unstressed and contracted forms of individual verbs', gives after Palmer and the Cambridge Grammar: are → /əɹ/, /ɹ/ ('re); have → /həv/, /əv/, /v/ ('ve). A tokenizer that splits they're as they 're hands the clitic over as a word of its own, and without the entry the rule EN_GB_FINAL_E_SOLE_VOWEL reads its ⟨e⟩ as the only vowel of the word. The engine keeps a word-initial apostrophe on the word only when the word is listed with it, so a word in single quotes ('we') keeps its rule reading. ⟨ye⟩ is listed because the rule for ⟨y⟩ before a silent final ⟨e⟩ (bye, dye) reads its word-initial consonant ⟨y⟩ as the vowel. ⟨eye⟩ is a spelling of /aɪ/ that occurs in this word only (Wikipedia, English orthography, revision 1383244083, the /aɪ/ row of the sound-to-spelling table lists 'eye' with the single example 'eye'). FINAL Y BEFORE SILENT E: ⟨y⟩ before a silent word-final ⟨e⟩ is /aɪ/ (the `before_final_vowel` entry of ⟨y⟩): bye, dye, lye, rye, wye, stye, goodbye. The same /aɪ/ row lists 'y...e, ye' with the examples 'type, bye'. FINAL Y: a word-final ⟨y⟩ in a word with no other nucleus is /aɪ/ (by, my, sky): the allophone rule EN_GB_FINAL_Y_MONOSYLLABLE states it, after the same revision, row ⟨y⟩ 'word-final', /aɪ/, 'awry, by, deny, sky, supply'. After another syllable, word-final ⟨y⟩ is the unstressed /i/ of the row 'unstressed', 'word-final' (any, city, happy). FINAL U: word-final ⟨u⟩ after a consonant letter is /uː/ (the `word_final` entry of ⟨u⟩): flu, guru, tofu, haiku, Hindu, tutu. The same table, row ⟨u⟩ 'in open syllables', condition 'word-final', lists 'menu, emu, impromptu (RP)' under /juː/ and 'hindu, tutu, tofu' under /uː/, three words each, so the cell does not decide the default. WikiPron decides it: in eng_latn_uk_broad.tsv (sha256 f8ca476a…8b8d), 257 of the 283 words that end in a consonant letter and ⟨u⟩ have /uː/ only, 13 have /juː/ only and 7 have both; in eng_latn_us_broad.tsv (sha256 f304b8f0…7e75) the counts are 250, 6 and 11 of 273. The /juː/ words are a closed set (menu, emu, gnu, impromptu, aperçu). menu /ˈmɛnjuː/ (Wiktionary 95547329, RP /ˈmɛn.juː/) is in `word_exceptions`; the others belong to a lexicon. The letter name u /juː/ is in `word_exceptions`. TION/SION FAMILY: -tion/-cian -> [ʃən], -ssion -> [ʃən] (mission, passion; matched via the dedicated `ssion` grapheme so maximal-munch tokenization picks it over `sion`), -sion -> [ʒən] after a vowel (vision, division, decision) or [ʃən] after a consonant (tension, pension, mansion), modelled with the `sion` entry in `positional_graphemes` using AFTER_VOWEL/AFTER_CONSONANT context, -tial/-cial -> [ʃəl], -cious/-tious -> [ʃəs] (Cruttenden 2014 spelling-to-sound correspondence rules). WORD STRESS AND UNSTRESSED-VOWEL REDUCTION: the `stress` block states the orthography-predictable part of English stress — a stem-initial default plus Fudge's two-syllable pre-stressed suffix classes — and its `notes` records what is NOT predictable and why, including the noun/verb pairs (ˈrecord vs reˈcord) that remain a lexical, part-of-speech ceiling. Stress is encoded because it CONDITIONS reduction: in RP the vowel of an unstressed syllable is not the vowel its spelling would take under stress but a weak vowel, overwhelmingly /ə/ (Cruttenden 2014 §9.4; Carney 1994 §II). REDUCTION: unstressed ⟨a⟩ (ˈwoman, ˈsalad, ˈbreakfast), ⟨o⟩ (ˈcommon, ˈmethod, ˈsecond) and ⟨u⟩ (ˈalbum, ˈcircus, ˈminus) are /ə/ wherever they are not the stressed nucleus; the r-coloured ⟨or⟩ (ˈdoctor, ˈtractor) and ⟨ar⟩ (ˈdollar, ˈsugar) are /əɹ/, which the non-rhotic rule then reduces to [ə] (Cruttenden 2014 §9.4, §8.7; Carney 1994). Every example here is a word whose reducing vowel the stress rules actually place in an UNSTRESSED syllable — ⟨about⟩ and ⟨mayor⟩ are not among them, because the stem-initial default stresses their first syllable, and ⟨suburb⟩ is not either, because its second nucleus is the ⟨ur⟩ grapheme rather than a bare ⟨u⟩. Unstressed ⟨e⟩ is /ə/ only in a CLOSED syllable (problem, open, garden, silent): in an OPEN unstressed syllable ⟨e⟩ is the other weak vowel /ɪ/, which is what the unreduced default already gives (beˈgin, deˈfine, reˈturn) — Cruttenden 2014 §9.4 separates the /ə/ and /ɪ/ weak-vowel distributions, and declaring a flat unstressed ⟨e⟩ → /ə/ instead is measurably worse. Unstressed ⟨i⟩ is left alone: its unreduced value is already /ɪ/, one of the weak vowels. LIMIT: the engine's stress is binary, so a syllable carrying SECONDARY stress (ˌcombiˈnation) is treated as fully weak and its vowel reduces where English keeps it full (Cruttenden 2014 §10.3) — this is the ceiling on how much stress placement can be cashed in as reduction. CANDIDATE WEIGHTS: a few ambiguous graphemes carry per-candidate `weights` (candidate frequencies) so the beam favours the corpus-dominant phoneme rather than the declared-first one — `er` = [ɜːɹ 0.2, əɹ 0.8] (unstressed schwar dominates the lexicon), `gh` = [ɡ 0.03, f 0.12, silent 0.85] (⟨gh⟩ is silent in the vast majority of words: night, though, high, weigh), `ie` = [aɪ 0.4, iː 0.6] (the /iː~i/ realisation of -ie/-ies edges out /aɪ/). Values are approximate frequencies grounded in Gontijo et al. (2003) British-English and Berndt et al. (1987) grapheme-phoneme probability studies, not PER-tuned parameters; graphemes without weights keep uniform rank ordering. See docs/engine/lattice.md#how-cost-works. SUFFIX PALATALIZATION (grammatical_endings, NOT graphemes): the suffix spellings ⟨-tion⟩ ⟨-stion⟩ ⟨-ssion⟩ ⟨-cion⟩ ⟨-cian⟩ ⟨-tial⟩ ⟨-cial⟩ ⟨-stial⟩ ⟨-tious⟩ ⟨-cious⟩ ⟨-stious⟩ are morphology, not units of the writing system, so they are declared in grammatical_endings and never as grapheme keys — a morpheme chunk as a grapheme key re-cuts the word's interior. Each is a cited claim about a suffix's realisation, not a pattern fitted to the score. The palatalization itself is Chomsky & Halle (1968) §4 The Sound Pattern of English: the stem-final coronal palatalizes before the -ion suffix, the surface values are Wells (2008) Longman Pronunciation Dictionary, and Carney (1994) A Survey of English Spelling documents the same correspondences from the orthographic side. Each key, with the source that covers it: ENDING \"tion\" is [ʃən] (nation, station, motion) (Chomsky & Halle 1968 §4; Wells 2008 LPD; Carney 1994). ENDING \"ssion\" is [ʃən] (mission, passion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cion\" is [ʃən] (coercion, suspicion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cian\" is [ʃən] (musician, physician) (Chomsky & Halle 1968 §4; Wells 2008 LPD; Carney 1994). ENDING \"tial\" is [ʃəl] (partial, martial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cial\" is [ʃəl] (special, crucial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"tious\" is [ʃəs] (ambitious, cautious) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"cious\" is [ʃəs] (gracious, delicious) (Chomsky & Halle 1968 §4; Wells 2008 LPD). The ⟨s⟩-initial variants are separate keys because after ⟨s⟩ the coronal surfaces as the affricate [tʃ] rather than plain [ʃ], a bare [sʃ] cluster being phonotactically impossible in English, and longest-match-wins is what lets the longer key override the shorter one it contains: ENDING \"stion\" is [stʃən] (question, congestion) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"stial\" is [stʃəl] (celestial, bestial) (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"stious\" is [stʃəs] — the ⟨-stious⟩ spelling is vanishingly rare in English, and the key exists so the ⟨s⟩ + coronal generalisation is stated uniformly across the three ⟨-ious⟩/⟨-ion⟩/⟨-ial⟩ families rather than holding for two of them and being silently out-munched by ⟨-tious⟩ in the third (Chomsky & Halle 1968 §4; Wells 2008 LPD). ENDING \"ture\" is [tʃə] (nature, picture, feature) — yod coalescence of the stem-final coronal with the suffix glide (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"sure\" is [ʒə] (measure, closure, leisure) — the same coalescence with a voiced coronal (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"ssure\" is [ʃə] (pressure, fissure) — the same coalescence after the voiceless ⟨ss⟩, and longest-match-wins is what lets it override ⟨-sure⟩ (Wells 2008 LPD; Cruttenden 2014 §9.7). ENDING \"ous\" is [əs] (famous, nervous, dangerous) — the unstressed adjectival suffix reduces to schwa plus [s]; this is suffix vowel reduction, NOT the palatalization the ⟨-ion⟩ family shares, and it is cited separately for that reason (Carney 1994 §II; Wells 2008 LPD). NOT covered on purpose: ⟨-sion⟩, which splits 96 gold [ʒ] against 107 gold [ʃ] on a left-context condition the ending matcher does not yet express, and the inflected ⟨-tions⟩/⟨-sions⟩, which English ⟨-s⟩ does not make transparent to effective_word_end. Both are open items, not silent gaps. WORD-INTERNAL APOSTROPHE: the English apostrophe spells a contraction or a possessive inside one written word (doesn't, that's, quilter's), so `word_internal_apostrophe` keeps the whole token as the unit for `word_exceptions` and lexicon lookup; this is a claim about the spelling, not about a sound. English orthography is deep, so the general lexical residue still belongs to a lexicon or a morphological analyser in a downstream consumer of the lattice, not to this spec. WEAK-FORM ARTICLES: the indefinite articles a/an take the reduced weak form /ə/, /ən/ in citation/unstressed use (Wells 1982 vol.1, ch. on weak forms), matching the existing reduced-vowel treatment of \"the\" -> [ðə]; added to word_exceptions alongside it. NON-RHOTIC CODA /r/: RP keeps /r/ only before a vowel, so every rhotic nucleus (ɑːɹ, ɜːɹ, ɔːɹ, əɹ, ɛəɹ, ɪəɹ, ʊəɹ, aɪəɹ, aʊəɹ, and bare ɹ) loses its [ɹ] before a consonant and word-finally; the prevocalic (linking-r) realisation of the same spelling is untouched (Wells 1982 vol. 1 §3.2.2; Cruttenden 2014 §8.7). Stated as `allophone_rules` on the phoneme side, so a rhotic descendant states its rhoticity by re-declaring those ids with no target phonemes. PREVOCALIC ⟨r⟩: where the ⟨r⟩ is the onset of the next syllable the nucleus is the CHECKED vowel, not the long r-coloured one — marry [ˈmæɹi], merry [ˈmɛɹi], mirror [ˈmɪɹə], hurry [ˈhʌɹi], sorry [ˈsɒɹi] (Wells 1982 vol. 1 §2.2.6; Carney 1994). The condition is ORTHOGRAPHIC, not phonological: the rule reads the next grapheme, and a silent word-final ⟨e⟩ is a vowel letter, so ⟨here⟩ and ⟨sphere⟩ take the checked vowel too — the engine has no 'followed by an AUDIBLE vowel' neighbour class. The ⟨or⟩ member states the ⟨orange⟩/⟨forest⟩/⟨sorry⟩ majority and is wrong for the ⟨ore⟩-derived ⟨story⟩/⟨glory⟩ minority, which the spelling does not separate. GOAT = /əʊ/ in RP. WORD-FINAL VOWEL LETTERS: unstressed word-final ⟨a⟩ is /ə/ (sofa, America, data) and word-final ⟨o⟩ is /əʊ/ (photo, piano, go) — Carney 1994. ⟨y⟩ is declared a vowel letter (`vowel_graphemes`): it is the nucleus of very, myth and happy, and the closed Latin-letter inventory would otherwise call it a consonant, which mis-classifies the neighbour context every rule around it reads. NOT EXPRESSIBLE HERE: magic-e / open-syllable tensing (mate, home, music) needs a nucleus-quality condition the positional model cannot state — the `open_syllable` position exists but its syllabification calls every V.CV nucleus open, so it tenses happy, little and sofa too; and word-final ⟨-s⟩ voicing is inflectional rather than phonological (bus, gas, yes keep [s] where dogs, cars take [z]), so it belongs to the same downstream analyser as the lexical residue. ⟨-ed⟩ ENDING vs STEM ⟨ed⟩: the past-tense/participle rules (EN_GB_ED_EPENTHESIS, EN_GB_ED_SYNCOPE_AFTER_V/_C, EN_GB_ED_DEVOICING) read ⟨-ed⟩ as the grammatical ending. Whether a given ⟨ed⟩ IS that ending is a lexical fact, not an orthographic one — Carney 1994, ch. 3 treats the ⟨ed⟩ spelling as ambiguous between the ending and a stem the letters simply spell — and this engine has no morphology to decide it. The rules therefore carry a stem condition (a grapheme must precede the stem-final one), which already protects the C-onset monosyllables, and the remaining closed class of monosyllables whose ⟨ed⟩ is the stem (bed, bled, bred, cred, fed, fled, led, ped, pled, red, sed, shed, shred, sled, sped, ted, wed, zed — all /Cɛd/) is carved out in `word_exceptions`, with the values from Wells 2008 LPD. Polysyllables of the same shape (biped, cirriped, bloodshed) are NOT carved out: they are an open class, and enumerating them would be lexicon-building rather than description — they stay a documented limit. UNSTRESSED FINAL ⟨ow⟩: an unstressed ⟨ow⟩ at the end of the word, or before the ending ⟨-s⟩, ⟨-ed⟩ or ⟨-ing⟩, is GOAT /əʊ/ (yellow, windows, followed, borrowing). The rules EN_GB_UNSTRESSED_* state it, after wp_english_orthography (revision 1383244083), row ⟨ow⟩: unstressed /oʊ/ (yellow, teabowl, landowner), stressed /aʊ/ (owl, allow) or /oʊ/ (own). The article cites no source for that row. Any other ⟨ow⟩ keeps /aʊ/, and so does ⟨ow⟩ before ⟨-er⟩: there an ⟨ow⟩ the default stress calls unstressed is often the stressed head of a compound or a final-stress word (breakdown, downtown, sunflower, horsepower, allowance), and the GOAT reading is wrong more often than right on the en-GB WikiPron, en-GB ipa-dict and en-US ipa-dict golds. The rules read the spec's stress, so a final ⟨ow⟩ that carries a stress the spec does not give reads /əʊ/: final-stress verbs (allow, avow, endow) and compounds whose second part is stressed (somehow, eyebrow, kowtow). The same article states that stress is not derivable from the spelling (hallow against allow), so these words are a stress limit, not an ⟨ow⟩ rule. The same table lists ⟨rh⟩ with ⟨r⟩ as a spelling of /r/ (rhyme, diarrhoea), so ⟨rh⟩ is one unit and ⟨rhyme⟩ gives ˈɹaɪm. A compound whose ⟨r⟩ and ⟨h⟩ belong to two stems, such as ⟨moorhen⟩, is outside the reach of the spelling. CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that Britfone 3.0.1 prints (what, does, their); the contractions that it lacks follow the WikiPron UK list. A weak form is connected speech and no row gives it. ENDING \"tures\" is [tʃəz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sion\" is [ʒən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sions\" is [ʒənz], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sional\" is [ʒənəl], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sionally\" is [ʒənəli], the ending ⟨-sional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sioned\" is [ʒənd], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sioning\" is [ʒənɪŋ], the ending ⟨-sion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsion\" is [nʃən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsions\" is [nʃənz], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsional\" is [nʃənəl], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsionally\" is [nʃənəli], the ending ⟨-nsional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsioned\" is [nʃənd], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"nsioning\" is [nʃənɪŋ], the ending ⟨-nsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsion\" is [lʃən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsions\" is [lʃənz], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsional\" is [lʃənəl], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsionally\" is [lʃənəli], the ending ⟨-lsional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsioned\" is [lʃənd], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"lsioning\" is [lʃənɪŋ], the ending ⟨-lsion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tions\" is [ʃənz], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tional\" is [ʃənəl], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tionally\" is [ʃənəli], the ending ⟨-tional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tioned\" is [ʃənd], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tioning\" is [ʃənɪŋ], the ending ⟨-tion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stions\" is [stʃənz], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stional\" is [stʃənəl], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stionally\" is [stʃənəli], the ending ⟨-stional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stioned\" is [stʃənd], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"stioning\" is [stʃənɪŋ], the ending ⟨-stion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssions\" is [ʃənz], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssional\" is [ʃənəl], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssionally\" is [ʃənəli], the ending ⟨-ssional⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssioned\" is [ʃənd], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssioning\" is [ʃənɪŋ], the ending ⟨-ssion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cions\" is [ʃənz], the ending ⟨-cion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cians\" is [ʃənz], the ending ⟨-cian⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tially\" is [ʃəli], the ending ⟨-tial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tials\" is [ʃəlz], the ending ⟨-tial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cially\" is [ʃəli], the ending ⟨-cial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cials\" is [ʃəlz], the ending ⟨-cial⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiously\" is [ʃəsli], the ending ⟨-tious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiousness\" is [ʃəsnəs], the ending ⟨-tious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciously\" is [ʃəsli], the ending ⟨-cious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciousness\" is [ʃəsnəs], the ending ⟨-cious⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ously\" is [əsli], the ending ⟨-ous⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ousness\" is [əsnəs], the ending ⟨-ous⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cient\" is [ʃənt], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tient\" is [ʃənt], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cients\" is [ʃənts], the ending ⟨-cient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tients\" is [ʃənts], the ending ⟨-tient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ciently\" is [ʃəntli], the ending ⟨-cient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiently\" is [ʃəntli], the ending ⟨-tient⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"cience\" is [ʃəns], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tience\" is [ʃəns], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gion\" is [dʒən], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gions\" is [dʒənz], the ending ⟨-gion⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"gious\" is [dʒəs], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"geous\" is [dʒəs], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). WORD_EXCEPTIONS of irregular spellings follow the headword of Jones 1919, An English Pronouncing Dictionary, written with the vowels of this spec, page after the word: alexander 10, alive 10, amen 13, anniversary 16, answer 16, answered 16, answers 16, appreciate 19, appreciated 19, april 18, aside 23, assure 25, assured 25, aunt 27, aunts 27, australia 27, awesome 28, awful 28, awfully 28, begun 35, biscuit 40, biscuits 40, bough 45, boughs 45, bravo 46, business 51, businesses 51, cafe 53, cafes 53, café 53, cafés 53, cannot 55, career 57, careers 57, casino 58, castle 58, champagne 62, chicago 64, chinese 65, christine 66, cigarette 67, cigarettes 67, circuit 67, circuits 67, cliché 69, clichés 69, coincidence 72, colonel 73, comrade 76, comrades 76, conversation 82, conversations 82, cooperate 83, cooperation 83, cough 71, create 88, created 88, creates 88, creating 88, creation 88, creative 88, creator 88, creature 88, creatures 88, daniel 94, debt 96, describe 102, diana 105, diane 105, diary 105, disagree 107, disappear 107, disappearance 107, disappeared 107, disappointed 107, doughnut 115, doughnuts 115, drama 116, dramatic 116, drawer 116, drawers 116, drawing 116, drawings 116, drought 117, droughts 117, education 122, engine 128, england 128, english 128, european 134, expert 137, experts 137, extraordinary 139, false 141, farewell 142, favorite 143, favourite 143, favourites 143, february 143, fiancé 145, fiancée 145, fluid 150, foreign 152, foreigner 152, foreigners 152, forest 152, forests 152, forever 152, fred 155, garage 160, gentleman 162, gentlemen 162, george 162, gives 164, headache 179, headaches 179, hero 182, heroes 182, honor 186, honour 186, hotel 188, hotels 188, humor 189, humour 189, husband 190, husbands 190, ian 192, insult 205, jesse 214, jesus 214, johnson 214, joseph 215, journey 215, july 216, karen 217, key 218, knowledge 220, lawyer 224, liar 228, liars 228, library 228, lieutenant 228, liquor 230, lisa 228, london 232, lou 233, louis 233, louise 233, machine 236, machinery 236, machines 236, makeup 238, maria 240, marie 240, marine 240, massage 242, mere 244, minute 248, mistake 250, monsieur 252, mrs 254, muscle 255, muscles 255, museum 255, narrator 257, nicole 260, noah 260, obey 264, obeyed 264, organization 270, owe 276, owed 276, owen 276, owes 276, parent 280, parents 280, patrol 282, piano 290, pistol 292, plough 294, ploughed 294, police 295, policeman 295, policemen 295, possess 297, possessed 297, possession 297, pretty 301, procedure 302, procedures 302, quay 310, react 314, reacted 314, reaction 314, reactions 314, real 314, realise 314, reality 314, realize 314, realized 314, really 314, recommend 315, recommended 315, research 321, rhino 323, rhythm 324, rhythms 324, robert 325, russia 328, salmon 330, scientific 333, series 337, severe 338, severely 338, shoe 340, shoes 340, sincere 342, situation 343, situations 343, soldier 347, soldiers 347, somehow 347, soul 347, suggest 360, suggested 360, suggesting 360, suggestion 360, suggestions 360, suggests 360, suicide 360, superior 361, sword 363, swords 363, theatre 370, thee 370, theory 370, therefore 371, thorough 372, thoroughly 372, thou 372, thus 373, thy 373, tongue 375, tour 375, tyler 384, unbelievable 386, uncomfortable 387, unknown 393, varieties 401, variety 401, video 404, videos 404, virginia 404, warrant 409, warren 409, warrior 409, warriors 409, water 409, waters 409, wednesday 410, weekend 410, weekends 410, weird 410, wisdom 414, wolf 415, women 415, yacht 417. The other rows carry no page: names, American spellings, recent loans, and headwords whose page is not checked. More rows from Jones 1919: alien 10, aliens 10, bathing 33, compromise 76, compromised 76, compromises 76, compromising 76, convenience 82, convenient 82, conveniently 82, forgive 393, gig 163, inconvenient 198, ingredient 203, ingredients 203, provost 306, spiritual 350.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -1757,7 +1757,54 @@
     "surely": "ˈʃɔːli",
     "gimme": "ˈɡɪmi",
     "minute": "ˈmɪnɪt",
-    "minutes": "ˈmɪnɪts"
+    "minutes": "ˈmɪnɪts",
+    "spiritual": "ˈspɪɹɪtʃuəl",
+    "forgive": "fəˈɡɪv",
+    "forgiven": "fəˈɡɪvən",
+    "forgiveness": "fəˈɡɪvnəs",
+    "forgives": "fəˈɡɪvz",
+    "forgiving": "fəˈɡɪvɪŋ",
+    "consider": "kənˈsɪdə",
+    "considered": "kənˈsɪdəd",
+    "considering": "kənˈsɪdəɹɪŋ",
+    "considers": "kənˈsɪdəz",
+    "gig": "ˈɡɪɡ",
+    "gil": "ˈɡɪl",
+    "compromise": "ˈkɒmpɹəmaɪz",
+    "compromised": "ˈkɒmpɹəmaɪzd",
+    "compromises": "ˈkɒmpɹəmaɪzɪz",
+    "compromising": "ˈkɒmpɹəmaɪzɪŋ",
+    "homecoming": "ˈhəʊmkʌmɪŋ",
+    "overcoming": "ˌəʊvəˈkʌmɪŋ",
+    "welcoming": "ˈwɛlkəmɪŋ",
+    "companion": "kəmˈpænjən",
+    "companions": "kəmˈpænjənz",
+    "battalion": "bəˈtæljən",
+    "battalions": "bəˈtæljənz",
+    "alien": "ˈeɪliən",
+    "aliens": "ˈeɪliənz",
+    "ammonia": "əˈməʊniə",
+    "convenient": "kənˈviːniənt",
+    "conveniently": "kənˈviːniəntli",
+    "inconvenient": "ˌɪnkənˈviːniənt",
+    "convenience": "kənˈviːniəns",
+    "inconvenience": "ˌɪnkənˈviːniəns",
+    "obedient": "əˈbiːdiənt",
+    "obedience": "əˈbiːdiəns",
+    "ingredient": "ɪnˈɡɹiːdiənt",
+    "ingredients": "ɪnˈɡɹiːdiənts",
+    "experience": "ɪkˈspɪəɹiəns",
+    "experiences": "ɪkˈspɪəɹiənsɪz",
+    "experienced": "ɪkˈspɪəɹiənst",
+    "mafia": "ˈmæfiə",
+    "eyebrow": "ˈaɪˌbɹaʊ",
+    "eyebrows": "ˈaɪˌbɹaʊz",
+    "photography": "fəˈtɒɡɹəfi",
+    "bathing": "ˈbeɪðɪŋ",
+    "sovereign": "ˈsɒvɹɪn",
+    "sovereignty": "ˈsɒvɹənti",
+    "conclave": "ˈkɒŋkleɪv",
+    "provost": "ˈpɹɒvəst"
   },
   "timespan": {
     "start_year": 1500,
@@ -1773,6 +1820,74 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_E_SECONDARY_STRESS",
+      "phonemes": [
+        "ɛ",
+        "ɪ",
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "secondary",
+      "followed_by": "consonant",
+      "word_contains_grapheme_not": [
+        "equal",
+        "elong",
+        "emigr"
+      ],
+      "source_id": "jones1919",
+      "locator": "definition p. 98, demonstration p. 100, lemonade p. 226, preparation p. 300, recognition p. 315, reservation p. 321, separation p. 337",
+      "citation_status": "cited",
+      "notes": "An ⟨e⟩ before a consonant keeps [ɛ] in a syllable with secondary stress: definition [ˌdɛfɪˈnɪʃən], democratic, separation. Jones 1919 prints ˌdefiˈniʃn."
+    },
+    {
+      "id": "EN_GB_LOSER",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "o"
+      ],
+      "word": [
+        "loser",
+        "losers",
+        "losing",
+        "movement",
+        "movements",
+        "movie",
+        "movies",
+        "mover",
+        "movers",
+        "removal",
+        "approval",
+        "disapproval",
+        "improvement",
+        "improvements",
+        "proven",
+        "approve",
+        "removals",
+        "approvals",
+        "improving",
+        "removing",
+        "approving"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /uː/ proper to, who",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ is [uː] in lose, loser, move and movement."
+    },
     {
       "id": "EN_GB_OPEN_A_WORDS",
       "phonemes": [
@@ -2400,7 +2515,8 @@
         "posterior",
         "posterit",
         "mostar",
-        "composto"
+        "composto",
+        "postul"
       ],
       "followed_by_grapheme": [
         "s"
@@ -2656,7 +2772,6 @@
         "ageful",
         "ageless",
         "ageness",
-        "agement",
         "akeful",
         "akeless",
         "akeness",
@@ -2900,11 +3015,9 @@
         "olement",
         "omeful",
         "omeless",
-        "omeness",
         "omement",
         "oneful",
         "oneless",
-        "oneness",
         "onement",
         "opeful",
         "opeless",
@@ -3145,7 +3258,7 @@
         "r"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur",
       "citation_status": "cited",
       "notes": "An unstressed ⟨ur⟩ before a consonant or at the end of a word is a schwa: surprise, survive, Saturday, sulphur."
     },
@@ -3161,7 +3274,7 @@
       "stress": "unstressed",
       "word_final": true,
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur",
       "citation_status": "cited",
       "notes": "EN_GB_UR_UNSTRESSED_PRECONS at the end of a word: sulphur, murmur."
     },
@@ -3232,7 +3345,7 @@
       "stress": "unstressed",
       "followed_by": "vowel",
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur, murmur",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ unstressed, sulphur",
       "citation_status": "cited",
       "notes": "An unstressed ⟨ur⟩ before a vowel is a schwa and [ɹ]: natural, century, Saturn."
     },
@@ -3258,7 +3371,7 @@
         "surinam"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ mural, curious",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ curious",
       "citation_status": "cited",
       "notes": "⟨ur⟩ before a vowel is the vowel of cure and [ɹ]; it has no [j] after ⟨r⟩, ⟨j⟩, ⟨l⟩ and ⟨s⟩: rural, jury, plural."
     },
@@ -3278,7 +3391,7 @@
         "rr"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ mural, curious",
+      "locator": "spelling-to-sound tables, row ⟨ur⟩ before a spoken vowel, /jʊər/ curious",
       "citation_status": "cited",
       "notes": "⟨ur⟩ before a vowel is the vowel of cure with [j]: curious, fury, security, during."
     },
@@ -3320,7 +3433,6 @@
         "hilar",
         "canary",
         "dairy",
-        "librar",
         "rarity",
         "garish",
         "wariness",
@@ -3580,7 +3692,7 @@
         "poet"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet, target",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet",
       "citation_status": "cited",
       "notes": "An unstressed ⟨e⟩ before a final ⟨t⟩ is [ɪ] in British speech: market, ticket, secret, planet."
     },
@@ -3618,7 +3730,7 @@
         "subsets"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet, target",
+      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, /ɪ, ə/ hatchet",
       "citation_status": "cited",
       "notes": "EN_GB_LET_IT before ⟨-s⟩: tickets, secrets."
     },
@@ -4391,7 +4503,7 @@
         "routed"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ou⟩ elsewhere, soup, route",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩ elsewhere, soup",
       "citation_status": "cited",
       "notes": "⟨ou⟩ is [uː] in route."
     },
@@ -4956,27 +5068,6 @@
       "notes": "EN_GB_COMPOUND_O for ⟨i⟩: lifetime, sidewalk, timeline."
     },
     {
-      "id": "EN_GB_MEN_MAN_POLICE",
-      "phonemes": [
-        "ɛ",
-        "iː",
-        "ə",
-        "ɪ",
-        "i"
-      ],
-      "surface": "",
-      "grapheme": [
-        "e"
-      ],
-      "word": [
-        "policeman-x"
-      ],
-      "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
-      "citation_status": "cited",
-      "notes": "The ⟨e⟩ of policeman is silent."
-    },
-    {
       "id": "EN_GB_KNESS_N",
       "phonemes": [
         "n"
@@ -5136,45 +5227,6 @@
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
       "citation_status": "cited",
       "notes": "⟨o⟩ is the GOAT vowel in closing."
-    },
-    {
-      "id": "EN_GB_LOSER",
-      "phonemes": [
-        "ɒ",
-        "əʊ",
-        "ɔː",
-        "ʌ",
-        "uː",
-        "oʊ",
-        "ɑ",
-        "ɔ",
-        "ə"
-      ],
-      "surface": "uː",
-      "grapheme": [
-        "o"
-      ],
-      "word": [
-        "loser",
-        "losers",
-        "losing",
-        "movement",
-        "movements",
-        "movie",
-        "movies",
-        "mover",
-        "movers",
-        "removal",
-        "approval",
-        "disapproval",
-        "improvement",
-        "improvements",
-        "proven"
-      ],
-      "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /uː/ proper to, who",
-      "citation_status": "cited",
-      "notes": "⟨o⟩ is [uː] in lose, loser, move and movement."
     },
     {
       "id": "EN_GB_PUT",
@@ -5855,9 +5907,6 @@
         "dialect",
         "suspect"
       ],
-      "word_contains_grapheme_not": [
-        "momentx"
-      ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨e⟩ before multiple consonants",
       "citation_status": "cited",
@@ -5988,9 +6037,6 @@
         "aqueduct",
         "abrupt"
       ],
-      "word_contains_grapheme_not": [
-        "productx"
-      ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨u⟩ before multiple consonants",
       "citation_status": "cited",
@@ -6101,7 +6147,7 @@
         "ireland"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ir⟩ before a vowel, /aɪr/ virus, wiring",
+      "locator": "spelling-to-sound tables, row ⟨ir⟩ before a vowel, /aɪr/ virus",
       "citation_status": "cited",
       "notes": "⟨ir⟩ before a vowel is the vowel of fire in virus, siren, Irish, iris, environment and the forms of ⟨-ire⟩ verbs: firing, hiring."
     },
@@ -6387,7 +6433,7 @@
         "wound"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨ou⟩, /uː/ soup, wound",
+      "locator": "spelling-to-sound tables, row ⟨ou⟩, /uː/ soup",
       "citation_status": "cited",
       "notes": "⟨ou⟩ is [uː] in wounded and wounds."
     },
@@ -7808,7 +7854,6 @@
         "valua",
         "evalua"
       ],
-      "word_contains_grapheme_not": [],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before a vowel",
       "citation_status": "cited",
@@ -7857,7 +7902,6 @@
         "geisha",
         "hagi",
         "tiger",
-        "magi-x",
         "bogie",
         "boogie",
         "hoagie",
@@ -7867,7 +7911,12 @@
         "muggy",
         "sluggi",
         "gynec",
-        "gyno"
+        "gyno",
+        "gigab",
+        "gilbert",
+        "gilmo",
+        "gidd",
+        "gillian"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨g⟩ before ⟨e, i, y, ae⟩, /dʒ/ gin, gigantic, regimen; /ɡ/ gig, give, girl",
@@ -8193,14 +8242,8 @@
         "fatigue",
         "intrigue",
         "suite",
-        "valentine-x",
         "tangerine",
         "nectarine"
-      ],
-      "word_contains_grapheme_not": [
-        "routinel-x",
-        "machinery-x",
-        "elites-x"
       ],
       "followed_by_grapheme": [
         "n",
@@ -8253,7 +8296,6 @@
       "word_contains_grapheme_not": [
         "chick",
         "chicory",
-        "chico-x",
         "achef",
         "chicken",
         "mischief",
@@ -8311,13 +8353,13 @@
         "gaseous",
         "fashion",
         "spaniard",
-        "maniac-x",
         "caviar",
-        "aviat-x",
         "daniel",
         "natio",
         "ratio",
-        "pacia"
+        "pacia",
+        "battal",
+        "mafia"
       ],
       "source_id": "chomsky_halle1968",
       "locator": "p. 53 and p. 182",
@@ -8364,7 +8406,6 @@
       ],
       "followed_by_3": "vowel",
       "word_contains_grapheme_not": [
-        "foliage-x",
         "onion"
       ],
       "source_id": "chomsky_halle1968",
@@ -8688,7 +8729,9 @@
         "jackass",
         "surpassi",
         "trespass",
-        "brassi"
+        "brassi",
+        "bathe",
+        "bathing"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨a⟩, /ɑː/ (RP), /æ/ (GA) aft, ask, dance, past; row ⟨alf⟩ elsewhere",
@@ -10240,7 +10283,7 @@
         "honeycombs"
       ],
       "source_id": "wp_english_orthography",
-      "locator": "spelling-to-sound tables, row ⟨omb⟩, comb",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ before mb",
       "citation_status": "cited",
       "notes": "⟨o⟩ is the GOAT vowel in comb."
     },
@@ -10301,6 +10344,41 @@
       "notes": "⟨i⟩ before ⟨ver⟩ is [ɪ] in river, giver, liver, shiver, sliver and quiver, where the table gives /ɪ/ for give and risen; driver and diver follow EN_GB_OPEN_I_ER."
     },
     {
+      "id": "EN_GB_O_STRUT_STRESSED",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "o"
+      ],
+      "word_contains_grapheme": [
+        "compan",
+        "color",
+        "front",
+        "coming"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩, /ʌ/; o_e, /ʌ/",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_STRUT for stems that also stand in words with another ⟨o⟩: company, colour, front, coming.",
+      "stress": "stressed",
+      "word_contains_grapheme_not": [
+        "homecom",
+        "welcom",
+        "overcom",
+        "companion"
+      ]
+    },
+    {
       "id": "EN_GB_O_STRUT",
       "phonemes": [
         "ɒ",
@@ -10325,7 +10403,6 @@
         "monk",
         "month",
         "monday",
-        "coming",
         "love",
         "loving",
         "cover",
@@ -10333,7 +10410,6 @@
         "shove",
         "wonder",
         "govern",
-        "compan",
         "comfort",
         "stomach",
         "london",
@@ -10342,14 +10418,17 @@
         "sponge",
         "tongue",
         "among",
-        "color",
         "other",
         "income",
         "nothing",
-        "front",
         "comes",
         "become",
-        "shovel"
+        "shovel",
+        "incoming",
+        "upcoming",
+        "oncoming",
+        "forthcoming",
+        "shortcoming"
       ],
       "word_contains_grapheme_not": [
         "bother",
@@ -10498,7 +10577,12 @@
         "average",
         "lager",
         "aager",
-        "swager"
+        "swager",
+        "avern",
+        "caterp",
+        "averick",
+        "lateral",
+        "aterial"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
@@ -10584,7 +10668,11 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, before single consonant",
       "citation_status": "cited",
-      "notes": "A stressed ⟨i⟩ before one consonant letter and ⟨er⟩ has its open-syllable value: writer, driver."
+      "notes": "A stressed ⟨i⟩ before one consonant letter and ⟨er⟩ has its open-syllable value: writer, driver.",
+      "word_contains_grapheme_not": [
+        "ineral",
+        "consider"
+      ]
     },
     {
       "id": "EN_GB_OPEN_O_ING",
@@ -10731,7 +10819,11 @@
         "roger",
         "goner",
         "choler",
-        "doner"
+        "doner",
+        "povert",
+        "overeign",
+        "olerat",
+        "oderat"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
@@ -11013,7 +11105,9 @@
         "iple"
       ],
       "word_contains_grapheme_not": [
-        "triple"
+        "triple",
+        "hitler",
+        "whitl"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨i⟩ before consonant and -⟨le⟩, idle, trifle",
@@ -11037,7 +11131,48 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
       "citation_status": "cited",
-      "notes": "A word-final ⟨le⟩ after a consonant is a syllable of its own, [əl]: people, table, simple."
+      "notes": "A word-final ⟨le⟩ after a consonant is a syllable of its own, [əl]: people, table, simple.",
+      "preceded_by_grapheme": [
+        "b",
+        "c",
+        "ch",
+        "ck",
+        "d",
+        "dg",
+        "f",
+        "g",
+        "gg",
+        "gh",
+        "gn",
+        "h",
+        "j",
+        "k",
+        "kh",
+        "kn",
+        "m",
+        "n",
+        "ng",
+        "p",
+        "ph",
+        "q",
+        "r",
+        "rh",
+        "s",
+        "sc",
+        "sch",
+        "sh",
+        "ss",
+        "t",
+        "tch",
+        "th",
+        "v",
+        "w",
+        "wh",
+        "wr",
+        "x",
+        "y",
+        "z"
+      ]
     },
     {
       "id": "EN_GB_SYLLABIC_LES",
@@ -11059,7 +11194,48 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
       "citation_status": "cited",
-      "notes": "EN_GB_SYLLABIC_LE before a final ⟨s⟩: tables, couples."
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨s⟩: tables, couples.",
+      "preceded_by_grapheme": [
+        "b",
+        "c",
+        "ch",
+        "ck",
+        "d",
+        "dg",
+        "f",
+        "g",
+        "gg",
+        "gh",
+        "gn",
+        "h",
+        "j",
+        "k",
+        "kh",
+        "kn",
+        "m",
+        "n",
+        "ng",
+        "p",
+        "ph",
+        "q",
+        "r",
+        "rh",
+        "s",
+        "sc",
+        "sch",
+        "sh",
+        "ss",
+        "t",
+        "tch",
+        "th",
+        "v",
+        "w",
+        "wh",
+        "wr",
+        "x",
+        "y",
+        "z"
+      ]
     },
     {
       "id": "EN_GB_IE_FINAL_MONOSYLLABLE",
@@ -11190,7 +11366,48 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
       "citation_status": "cited",
-      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled. ⟨-lled⟩ is a doubled consonant and the ending: called, killed."
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled. ⟨-lled⟩ is a doubled consonant and the ending: called, killed.",
+      "preceded_by_grapheme": [
+        "b",
+        "c",
+        "ch",
+        "ck",
+        "d",
+        "dg",
+        "f",
+        "g",
+        "gg",
+        "gh",
+        "gn",
+        "h",
+        "j",
+        "k",
+        "kh",
+        "kn",
+        "m",
+        "n",
+        "ng",
+        "p",
+        "ph",
+        "q",
+        "r",
+        "rh",
+        "s",
+        "sc",
+        "sch",
+        "sh",
+        "ss",
+        "t",
+        "tch",
+        "th",
+        "v",
+        "w",
+        "wh",
+        "wr",
+        "x",
+        "y",
+        "z"
+      ]
     },
     {
       "id": "EN_GB_WORR",
@@ -11338,7 +11555,8 @@
         "clease",
         "toulouse",
         "mulhouse",
-        "jalouse"
+        "jalouse",
+        "compromis"
       ],
       "source_id": "britfone301",
       "locator": "entries HOUSE, CASE, BASE, CHASE, LEASE, LOOSE",
@@ -12957,7 +13175,7 @@
       "an"
     ],
     "secondary_stress": "alternating",
-    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED, and why: (a) the remaining one-syllable pre-stressed suffixes -ial, -ious, -ian, -ient, -ience are Fudge's same class and place the accent correctly, but MEASURED on the en-GB wikipron gold each is PER-NEGATIVE even with secondary stress (-ian 0.2979→0.3387 over 1,421 words, -ial 0.2591→0.2745 over 437, -ious 0.2498→0.2614 over 300; -ians/-ient/-ience move inside the noise of 23/70/39 words). The stress they place is right; what the engine gets wrong is the vowel quality it then gives the newly full syllables, so the class stays out until that is fixed rather than being bought with a loss; (b) the AUTO-STRESSED suffixes -ee/-eer/-ese/-ette/-oon/-esque/-ade/-ique carry the stress themselves (Fudge 1984, ch. 3), but the orthographic syllabifier counts the mute ⟨e⟩ of -ese/-ette/-esque/-ade/-ique as a nucleus, so the end-anchored offset they need is not the one the spelling yields; (c) -ary/-ory/-acy need stress FOUR syllables from the end, a position no ending field expresses; (d) the WEAK-INITIAL IAMBS — an unaccented first syllable followed by the accented one: the Latinate and Greek prefixes aˈlarm, supˈport, aˈgain, aˈround, beˈcause (Fudge 1984, ch. 5, on the prefix classes) and the unprefixed loanwords that share the shape, guiˈtar, maˈchine, poˈlice. The stem-initial default gets these backwards, stressing the prefix and reducing the stem vowel that English keeps full: ⟨guitar⟩ comes out ˈɡuːtə. Measured on the en-GB wikipron gold, 3,948 of the 72,495 polysyllabic entries (5.4%) are schwa-initial iambs of this shape. Skipping a listed prefix would need a new engine mechanism, and by (a) above the accuracy it buys is not cashable as reduction until secondary stress exists, so the class is stated here as a known cost of the default rather than worked around; (e) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1). UNSTRESSED_PREFIXES = word beginnings whose first syllable is an unstressed prefix or, in a loan, a weak syllable, so that the stress falls on the next syllable (about, believe, control, discover, enjoy, remember). English spelling does not mark the boundary, so each entry is long enough to decide: among the 25,000 most frequent words, CMUdict stresses the second syllable or a later one in 1,964 of the 1,967 words that begin with an entry.\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS.",
+    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable.",
     "second_stress_beginnings": [
       "aban",
       "abdu",
@@ -13584,7 +13802,64 @@
       "virginia": 2,
       "volcano": 2,
       "without": 1,
-      "yankee": 2
+      "yankee": 2,
+      "designated": 4,
+      "retail": 2,
+      "decimated": 4,
+      "sustenance": 4,
+      "remo": 2,
+      "alaric": 3,
+      "reston": 2,
+      "surrey": 2,
+      "advent": 2,
+      "apathy": 3,
+      "decimal": 3,
+      "interpreting": 4,
+      "succulent": 3,
+      "degas": 2,
+      "perforated": 4,
+      "dividends": 3,
+      "requiem": 2,
+      "retailers": 3,
+      "ano": 2,
+      "designate": 4,
+      "reactivate": 4,
+      "rebus": 2,
+      "dissipate": 4,
+      "dissidents": 3,
+      "escapades": 4,
+      "dissident": 3,
+      "dissing": 2,
+      "dissipated": 4,
+      "provolone": 4,
+      "dividend": 3,
+      "retailer": 3,
+      "oberon": 3,
+      "inference": 4,
+      "requisite": 4,
+      "discus": 2,
+      "alar": 2,
+      "alloway": 3,
+      "amersham": 3,
+      "annotate": 4,
+      "anode": 3,
+      "austral": 2,
+      "confrere": 3,
+      "distillate": 4,
+      "extirpate": 4,
+      "oberlin": 3,
+      "perforate": 4,
+      "decibel": 3,
+      "decibels": 3,
+      "decimate": 4,
+      "condiment": 3,
+      "condiments": 3,
+      "impetus": 3,
+      "demagogue": 4,
+      "accolade": 4,
+      "accolades": 4,
+      "honeymoon": 3,
+      "predicate": 4
     }
   }
 }

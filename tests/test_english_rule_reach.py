@@ -1,0 +1,50 @@
+"""English rules stop at the words of their class. Pages are Jones 1919, *An English Pronouncing Dictionary*."""
+import pytest
+
+from orthography2ipa import G2P
+from orthography2ipa.registry import get
+
+BRITISH = [
+    # ⟨-lle⟩ holds no syllabic l
+    ("belle", "ˈbɛl"),  # p. 36
+    # an ⟨e⟩ with secondary stress keeps [ɛ]
+    ("definition", "ˌdɛfɪˈnɪʃən"),  # p. 98
+    ("separation", "ˌsɛpəˈɹeɪʃən"),  # p. 337
+    ("reservation", "ˌɹɛzəˈveɪʃən"),  # p. 321
+    ("democratic", "ˌdɛməˈkɹætɪk"),
+    # a checked vowel before ⟨-er- -y⟩
+    ("poverty", "ˈpɒvəti"),  # p. 298
+    ("tavern", "ˈtævən"),  # p. 367
+    ("mineral", "ˈmɪnəɹəl"),  # p. 248
+    ("caterpillar", "ˈkætəpɪlə"),  # p. 59
+    ("photography", "fəˈtɒɡɹəfi"),
+    # [ʌ] belongs to the stressed ⟨o⟩ of the stem
+    ("confront", "kənˈfɹʌnt"),  # p. 78
+    ("company", "ˈkʌmpəni"),
+    # the stress on the first syllable
+    ("spiritual", "ˈspɪɹɪtʃuəl"),  # p. 350
+    ("provost", "ˈpɹɒvəst"),  # p. 306
+    ("decimal", "ˈdɛsɪməl"),
+    # a hard ⟨g⟩ before ⟨i⟩
+    ("gig", "ˈɡɪɡ"),
+]
+AMERICAN = [
+    ("poverty", "ˈpɑvɚti"), ("tolerate", "ˈtɑləɹeɪt"), ("postulate", "ˈpɑstəleɪt"),
+    # Kenyon 1940 §20, p. 27: [ɹ] is a consonant before a vowel in the same syllable
+    ("separation", "ˌsɛpəˈɹeɪʃən"), ("corporation", "ˌkɔɹpəˈɹeɪʃən"),
+    ("society", "səˈsaɪəti"), ("anthony", "ˈænθəni"),
+]
+KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin", "biɡĩ"), ("bɔmb", "bɔ̃mb")]
+
+
+@pytest.mark.parametrize(("lang", "word", "ipa"), [
+    *(("en-GB", *row) for row in BRITISH), *(("en-US", *row) for row in AMERICAN), *(("kri", *row) for row in KRIO),
+    *((lang, "castle", "ˈkæsəl") for lang in ("en-CA", "en-GB-x-scotland")),
+])
+def test_word(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa
+
+
+def test_krio_holds_no_rule_of_english():
+    """The phonemic spelling of Krio has one value for each letter, so no English spelling rule applies."""
+    assert not [rule.id for rule in get("kri").allophone_rules if rule.id.startswith("EN_")]

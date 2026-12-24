@@ -197,6 +197,9 @@ class Interpreter:
         self._composition = ir.get("composition")
         self._bounds_cache: Dict[str, FrozenSet[int]] = {}
         self._allo = ir.get("allophony")
+        self._mutators = [r for r in self._allo["rules"] if "mutate_at" in r] if self._allo else []
+        self._segment_rules = [r for r in self._allo["rules"] if "seg" in r] if self._allo else []
+        self._rule_index: Dict[Tuple[str, int], List[dict]] = {}
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
         self._mark_atoms = tuple(ir["atoms"]["mark"])
         self._affricates = tuple(ir["atoms"]["affricates"])
@@ -1000,8 +1003,8 @@ class Interpreter:
                 continue
             ipa = ctx.cands[j][0][0]
             marker = None
-            for rule in self._allo["rules"]:
-                if rule.get("mutate_at") != step or ipa not in rule["phonemes"]:
+            for rule in self._mutators:
+                if rule["mutate_at"] != step or ipa not in rule["phonemes"]:
                     continue
                 if marker is None:
                     marker = ctx
@@ -1041,10 +1044,21 @@ class Interpreter:
         return bool(0 <= before < n and self._slot_bits(ctx, before) & vowel
                     and 0 <= after < n and self._slot_bits(ctx, after) & vowel)
 
+    def _rules_for(self, ipa: str, entry: int) -> List[dict]:
+        """The allophone rules that name *ipa* and do not exclude the grapheme of *entry*, in order."""
+        found = self._rule_index.get((ipa, entry))
+        if found is None:
+            key = self.entries[entry]["key"]
+            found = self._rule_index[ipa, entry] = [
+                rule for rule in self._allo["rules"] if ipa in rule["phonemes"] and not any(
+                    q[0] == "entry_in" and q[1] == 0 and key not in q[2]
+                    for q in (rule["when"][1:] if rule["when"][0] == "and" else [rule["when"]]))]
+        return found
+
     def _realize(self, ipa: str, ctx: _Ctx, i: int) -> Optional[str]:
         twin = self._twin_side(ipa, ctx, i)
-        for rule in self._allo["rules"]:
-            if ipa in rule["phonemes"] and self._eval(rule["when"], ctx, i):
+        for rule in self._rules_for(ipa, ctx.entries[i]):
+            if self._eval(rule["when"], ctx, i):
                 k = rule["phonemes"].index(ipa)
                 if twin is not None and not rule["aware"][k] and not (
                         rule["trig_next" if twin > 0 else "trig_prev"]
@@ -1113,9 +1127,9 @@ class Interpreter:
             nxt = None
         initial = i == 0 and k == 0
         final = self._eval(["word_final"], ctx, i) and k == len(segments) - 1
-        for rule in self._allo["rules"]:
-            seg_rule = rule.get("seg")
-            if seg_rule is None or seg not in rule["phonemes"]:
+        for rule in self._segment_rules:
+            seg_rule = rule["seg"]
+            if seg not in rule["phonemes"]:
                 continue
             if seg_rule["initial"] >= 0 and bool(seg_rule["initial"]) != initial:
                 continue

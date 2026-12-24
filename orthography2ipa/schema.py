@@ -286,7 +286,7 @@ class AllophoneRuleModel(_Strict):
     append: str = ""
     word_initial: Optional[bool] = None
     word_final: Optional[bool] = None
-    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic"]] = None
+    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic", "secondary"]] = None
     syllable_position: Optional[Literal["onset", "coda", "nucleus"]] = None
     preceded_by: Optional[Literal[
         "vowel", "consonant", "consonant_cluster", "coda", "coda_nasal", "front_vowel",

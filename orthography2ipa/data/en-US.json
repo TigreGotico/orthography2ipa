@@ -603,7 +603,8 @@
         "posterior",
         "posterit",
         "mostar",
-        "composto"
+        "composto",
+        "postul"
       ],
       "followed_by_grapheme": [
         "s"
@@ -720,11 +721,9 @@
         "olement",
         "omeful",
         "omeless",
-        "omeness",
         "omement",
         "oneful",
         "oneless",
-        "oneness",
         "onement",
         "opeful",
         "opeless",
@@ -1000,7 +999,6 @@
         "hilar",
         "canary",
         "dairy",
-        "librar",
         "rarity",
         "garish",
         "wariness",
@@ -1535,7 +1533,13 @@
         "disapproval",
         "improvement",
         "improvements",
-        "proven"
+        "proven",
+        "approve",
+        "removals",
+        "approvals",
+        "improving",
+        "removing",
+        "approving"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, /uː/ proper to, who",
@@ -2600,14 +2604,8 @@
         "fatigue",
         "intrigue",
         "suite",
-        "valentine-x",
         "tangerine",
         "nectarine"
-      ],
-      "word_contains_grapheme_not": [
-        "routinel-x",
-        "machinery-x",
-        "elites-x"
       ],
       "followed_by_grapheme": [
         "n",
@@ -2662,7 +2660,6 @@
       ],
       "followed_by_3": "vowel",
       "word_contains_grapheme_not": [
-        "foliage-x",
         "onion"
       ],
       "source_id": "chomsky_halle1968",
@@ -3008,7 +3005,11 @@
       "id": "EN_GB_BATH",
       "phonemes": [],
       "surface": "",
-      "notes": "No BATH vowel in this accent: ask and past keep [æ]."
+      "notes": "No BATH vowel in this accent: ask and past keep [æ].",
+      "word_contains_grapheme_not": [
+        "bathe",
+        "bathing"
+      ]
     },
     {
       "id": "EN_GB_OPEN_U",
@@ -3543,7 +3544,11 @@
         "roger",
         "goner",
         "choler",
-        "doner"
+        "doner",
+        "povert",
+        "overeign",
+        "olerat",
+        "oderat"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
@@ -4422,6 +4427,18 @@
       "notes": "R-COLOURED VOWELS (see notes): stressed NURSE is the single r-coloured vowel ɝ in GA, not a vowel plus a separate rhotic — bird, nurse, herd, word (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). KNOWN LIMIT: the rewrite is per-emission, so a word that reaches the r-coloured vowel from one slot and a separate ⟨r⟩ grapheme from the next still surfaces as ɝɹ (and, less often, ɚɹ) — a vowel plus a separate rhotic, which is exactly what the r-coloured symbol is supposed to replace. Measured on the ipadict en-US gold this affects a small minority of words. Collapsing it needs a cross-slot condition the rule vocabulary does not express, so it is recorded here rather than papered over."
     },
     {
+      "id": "EN_US_LETTER_PREVOCALIC",
+      "phonemes": [
+        "əɹ"
+      ],
+      "surface": "əɹ",
+      "followed_by": "vowel",
+      "source_id": "kenyon1940",
+      "locator": "§20, p. 27",
+      "citation_status": "cited",
+      "notes": "Before a vowel the r is a consonant that starts the next syllable, and the vowel is a plain schwa: separation, corporation, decoration. Kenyon: \"The symbol r ... represents a consonant, occurring only before a vowel in the same syllable\"."
+    },
+    {
       "id": "EN_US_LETTER_RCOLOURED",
       "phonemes": [
         "əɹ"
@@ -5064,8 +5081,8 @@
     "awful": "ˈɔfəl",
     "awfully": "ˈɔfəli",
     "jesus": "ˈdʒizəs",
-    "ryan": "ˈɹaiən",
-    "brian": "ˈbɹaiən",
+    "ryan": "ˈɹaɪən",
+    "brian": "ˈbɹaɪən",
     "karen": "ˈkɛɹən",
     "louise": "luˈiz",
     "maria": "məˈɹiə",
@@ -5136,7 +5153,7 @@
     "centres": "ˈsɛntɚz",
     "deputy": "ˈdɛpjuti",
     "ian": "ˈiən",
-    "scientific": "ˌsaiənˈtɪfɪk",
+    "scientific": "ˌsaɪənˈtɪfɪk",
     "chaos": "ˈkeɪɑs",
     "procedure": "pɹəˈsidʒɚ",
     "procedures": "pɹəˈsidʒɚz",
@@ -5322,12 +5339,12 @@
     "interference": "ˌɪntɚˈfɪɹəns",
     "atmosphere": "ˈætməsfɪɹ",
     "elsewhere": "ˌɛlsˈwɛɹ",
-    "variety": "vəˈɹaiəti",
-    "varieties": "vəˈɹaiətiz",
-    "society": "səˈsaiəti",
-    "societies": "səˈsaiətiz",
-    "anxiety": "æŋˈzaiəti",
-    "sobriety": "səˈbɹaiəti",
+    "variety": "vəˈɹaɪəti",
+    "varieties": "vəˈɹaɪətiz",
+    "society": "səˈsaɪəti",
+    "societies": "səˈsaɪətiz",
+    "anxiety": "æŋˈzaɪəti",
+    "sobriety": "səˈbɹaɪəti",
     "association": "əˌsoʊsiˈeɪʃən",
     "associations": "əˌsoʊsiˈeɪʃənz",
     "react": "ɹiˈækt",
@@ -5361,6 +5378,56 @@
     "surely": "ˈʃʊɹli",
     "gimme": "ˈɡɪmi",
     "minute": "ˈmɪnət",
-    "minutes": "ˈmɪnəts"
+    "minutes": "ˈmɪnəts",
+    "spiritual": "ˈspɪɹɪtʃuəl",
+    "forgive": "fɚˈɡɪv",
+    "forgiven": "fɚˈɡɪvən",
+    "forgiveness": "fɚˈɡɪvnəs",
+    "forgives": "fɚˈɡɪvz",
+    "forgiving": "fɚˈɡɪvɪŋ",
+    "consider": "kənˈsɪdɚ",
+    "considered": "kənˈsɪdɚd",
+    "considering": "kənˈsɪdəɹɪŋ",
+    "considers": "kənˈsɪdɚz",
+    "gig": "ˈɡɪɡ",
+    "gil": "ˈɡɪl",
+    "compromise": "ˈkɑmpɹəmaɪz",
+    "compromised": "ˈkɑmpɹəmaɪzd",
+    "compromises": "ˈkɑmpɹəmaɪzɪz",
+    "compromising": "ˈkɑmpɹəmaɪzɪŋ",
+    "homecoming": "ˈhoʊmkʌmɪŋ",
+    "overcoming": "ˌoʊvɚˈkʌmɪŋ",
+    "welcoming": "ˈwɛlkəmɪŋ",
+    "companion": "kəmˈpænjən",
+    "companions": "kəmˈpænjənz",
+    "battalion": "bəˈtæljən",
+    "battalions": "bəˈtæljənz",
+    "alien": "ˈeɪliən",
+    "aliens": "ˈeɪliənz",
+    "ammonia": "əˈmoʊnjə",
+    "convenient": "kənˈviniənt",
+    "conveniently": "kənˈviniəntli",
+    "inconvenient": "ˌɪnkənˈviniənt",
+    "convenience": "kənˈviniəns",
+    "inconvenience": "ˌɪnkənˈviniəns",
+    "obedient": "əˈbidiənt",
+    "obedience": "əˈbidiəns",
+    "ingredient": "ɪnˈɡɹidiənt",
+    "ingredients": "ɪnˈɡɹidiənts",
+    "experience": "ɪkˈspɪɹiəns",
+    "experiences": "ɪkˈspɪɹiənsɪz",
+    "experienced": "ɪkˈspɪɹiənst",
+    "mafia": "ˈmɑfiə",
+    "eyebrow": "ˈaɪˌbɹaʊ",
+    "eyebrows": "ˈaɪˌbɹaʊz",
+    "photography": "fəˈtɑɡɹəfi",
+    "bathing": "ˈbeɪðɪŋ",
+    "sovereign": "ˈsɑvɹən",
+    "sovereignty": "ˈsɑvɹənti",
+    "conclave": "ˈkɑnkleɪv",
+    "provost": "ˈpɹoʊvoʊst",
+    "anthony": "ˈænθəni",
+    "record": "ˈɹɛkɚd",
+    "records": "ˈɹɛkɚdz"
   }
 }

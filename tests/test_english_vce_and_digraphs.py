@@ -300,12 +300,6 @@ def test_en_unstressed_ow_is_goat_before_an_inflection(word, rp, ga):
 # a compound. Readings from Wiktionary (revision in brackets); en-GB and en-US
 # agree on the vowel. The test compares the ⟨ow⟩ vowels only, so a wrong
 # reading elsewhere in the word does not hide this rule.
-_STRESS_LIMIT = pytest.mark.xfail(
-    strict=True,
-    reason="stress limit: the spec stresses the first syllable, so the final "
-           "⟨ow⟩ of a final-stress word or a compound is called unstressed", raises=AssertionError)
-
-
 @pytest.mark.parametrize("code", ["en-GB", "en-US"])
 @pytest.mark.parametrize("word,reading", [
     ("downtown", "ˈdaʊnˌtaʊn"),   # 94553473
@@ -313,7 +307,7 @@ _STRESS_LIMIT = pytest.mark.xfail(
     ("sunflower", "ˈsʌn.flaʊ.ə"),  # 93739281
     ("allow", "əˈlaʊ"),       # 95604228
     ("somehow", "ˈsʌmhaʊ"),
-    pytest.param("eyebrow", "ˈaɪˌbɹaʊ", marks=_STRESS_LIMIT),  # 93693268
+    ("eyebrow", "ˈaɪˌbɹaʊ"),  # 93693268
 ])
 def test_en_stressed_ow_keeps_mouth(code, word, reading):
     assert _ow_vowels(_t(code, word)) == _ow_vowels(reading)

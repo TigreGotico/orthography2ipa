@@ -482,6 +482,8 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
             slot.append(_and(["syll", "has_stress"], _not(["syll", "idx_eq_stressed"])))
         elif rule.stress == "pretonic":
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_lt_stressed"]))
+        elif rule.stress == "secondary":
+            slot.append(_and(["syll", "has_stress"], ["syll", "idx_in_secondary"]))
         else:
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_gt_stressed"]))
     if rule.syllable_position is not None:

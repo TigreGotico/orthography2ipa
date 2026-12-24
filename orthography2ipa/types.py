@@ -954,10 +954,10 @@ class AllophoneRule:
                 f"mutually exclusive — a rule either rewrites the phoneme "
                 f"or inserts material next to it")
         if self.stress is not None and self.stress not in (
-                "stressed", "unstressed", "pretonic", "posttonic"):
+                "stressed", "unstressed", "pretonic", "posttonic", "secondary"):
             raise ValueError(
                 f"AllophoneRule {self.id!r}: stress must be 'stressed', "
-                f"'unstressed', 'pretonic', 'posttonic' or None, "
+                f"'unstressed', 'pretonic', 'posttonic', 'secondary' or None, "
                 f"got {self.stress!r}")
         if self.syllable_position is not None and self.syllable_position not in (
                 "onset", "coda", "nucleus"):
