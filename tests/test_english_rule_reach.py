@@ -27,12 +27,34 @@ BRITISH = [
     ("decimal", "ˈdɛsɪməl"),
     # a hard ⟨g⟩ before ⟨i⟩
     ("gig", "ˈɡɪɡ"),
+    ("unforgivable", "ˌʌnfəˈɡɪvəbəl"),  # p. 391
+    # ⟨gh⟩ is [ɡ] outside the English words with a silent ⟨gh⟩
+    ("afghan", "ˈæfɡæn"),  # p. 7
+    ("spaghetti", "spəˈɡɛti"),
+    # [juː] is no reading of the prefix ⟨un-⟩
+    ("unimportant", "ˌʌnɪmˈpɔːtənt"),
+    ("unpunished", "ʌnˈpʌnɪʃt"),  # p. 395
+    ("uninvited", "ˈʌnɪnvaɪtɪd"),
+    ("unit", "ˈjuːnɪt"),
+    # ⟨ie⟩ of a stressed final syllable, and [ʌ] of ⟨-front⟩
+    ("appetite", "ˈæpɪtaɪt"),  # p. 19
+    ("waterfront", "ˈwɒtəfɹʌnt"),
+    # the stress on the second syllable of the verb and its forms
+    ("denied", "dɪˈnaɪd"), ("replied", "ɹɪˈplaɪd"), ("suppressed", "səˈpɹɛst"), ("maternal", "məˈtɜːnəl"),
+    ("reactivate", "ɹiˈæktɪveɪt"),
+    ("antichrist", "ˈæntikɹaɪst"),  # p. 17
+    # a syllabic final ⟨m⟩ after [z]
+    ("americanism", "əˈmɛɹɪkənɪzəm"),  # p. 13
+    ("mechanism", "ˈmɛkənɪzəm"), ("organisms", "ˈɔːɡənɪzəmz"), ("prism", "ˈpɹɪzəm"),
+    ("dismiss", "dɪsˈmɪs"),
 ]
 AMERICAN = [
     ("poverty", "ˈpɑvɚti"), ("tolerate", "ˈtɑləɹeɪt"), ("postulate", "ˈpɑstəleɪt"),
     # Kenyon 1940 §20, p. 27: [ɹ] is a consonant before a vowel in the same syllable
     ("separation", "ˌsɛpəˈɹeɪʃən"), ("corporation", "ˌkɔɹpəˈɹeɪʃən"),
     ("society", "səˈsaɪəti"), ("anthony", "ˈænθəni"),
+    ("spaghetti", "spəˈɡɛti"), ("afghanistan", "æfˈɡænɪstæn"), ("untie", "ʌnˈtaɪ"), ("poorest", "ˈpuɹəst"),
+    ("criticism", "ˈkɹɪtɪsɪzəm"), ("tourist", "ˈtʊɹɪst"),
 ]
 KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin", "biɡĩ"), ("bɔmb", "bɔ̃mb")]
 
@@ -40,6 +62,7 @@ KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin
 @pytest.mark.parametrize(("lang", "word", "ipa"), [
     *(("en-GB", *row) for row in BRITISH), *(("en-US", *row) for row in AMERICAN), *(("kri", *row) for row in KRIO),
     *((lang, "castle", "ˈkæsəl") for lang in ("en-CA", "en-GB-x-scotland")),
+    *((lang, "grandma", "ˈɡɹænmɑː") for lang in ("en-CA", "en-GB-x-scotland")),
 ])
 def test_word(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
