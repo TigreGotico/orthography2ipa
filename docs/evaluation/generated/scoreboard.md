@@ -124,8 +124,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ar-LY | arabic_tts | 20 | 0.1776‡ | - | - | - | - | - | - | [0.1526, 0.2038] | 0.0000 | research | llm-corrected |
 | ar-LY | gold20_arabic | 20 | 0.1776‡ | - | - | - | - | - | - | [0.1527, 0.2026] | 0.0000 | research | llm-corrected |
 | ar-LY | primary_sources | 6† | 0.2042‡ | - | - | 0.1833 | 0.1833 | 0.3333 | 0.3333 | n too small | 0.1667 | research | expert-human |
-| ar-SA-x-rijal-alma | arabic_tts | 20 | 0.1117‡ | - | - | - | - | - | - | [0.0835, 0.1394] | 0.1000 | research | llm-corrected |
-| ar-SA-x-rijal-alma | gold20_arabic | 20 | 0.1091‡ | - | - | - | - | - | - | [0.0810, 0.1362] | 0.1000 | research | llm-corrected |
+| ar-SA-x-rijal-alma | arabic_tts | 20 | 0.1104‡ | - | - | - | - | - | - | [0.0821, 0.1394] | 0.1000 | research | llm-corrected |
+| ar-SA-x-rijal-alma | gold20_arabic | 20 | 0.1077‡ | - | - | - | - | - | - | [0.0787, 0.1357] | 0.1000 | research | llm-corrected |
 | ar-SA-x-rijal-alma | primary_sources | 8† | 0.2454‡ | - | - | 0.2454 | 0.2454 | 0.1250 | 0.1250 | n too small | 0.1250 | research | expert-human |
 | ar-SA-x-tihama-qahtan | primary_sources | 16† | 0.1084‡ | - | - | 0.1084 | 0.1084 | 0.5000 | 0.5000 | n too small | 0.5000 | research | expert-human |
 | ar-x-maghrebi | arabic_tts | 20 | 0.1832‡ | - | - | - | - | - | - | [0.1574, 0.2108] | 0.0000 | research | llm-corrected |
