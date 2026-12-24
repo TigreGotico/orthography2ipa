@@ -4,18 +4,18 @@
  "records": {
   "ir": 155,
   "donor": 1,
-  "case": 6381,
+  "case": 6397,
   "syllables": 83,
   "syllable_text": 21
  },
  "ir_bytes": {
-  "pt-PT": 233457,
+  "pt-PT": 242792,
   "pt-BR": 176329,
   "es-CO": 108737,
   "fr-FR": 180316,
   "it-IT": 244689
  },
- "interpreter_lua_bytes": 150664,
+ "interpreter_lua_bytes": 150794,
  "loom_parity": {
   "orthography2ipa": "7.138.0a1",
   "loom_commit": "4ef50a3f47cc2d7908c1e608cb628dd85d186a81",

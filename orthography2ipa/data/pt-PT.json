@@ -887,10 +887,10 @@
         "o"
       ],
       "followed_by_2": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "partial",
-      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Mateus & d'Andrade 1998, §1.3, ex. (8) give the glide [j] for an ⟨e⟩ before a vowel (real, realeza). Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. WikiPron pt-PT has the glide in 316 of 320 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays. Infopédia writes the glide in área and vídeo as well."
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows área, petróleo",
+      "citation_status": "cited",
+      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Infopédia prints it: ˈarjɐ (área), pəˈtrɔlju (petróleo). Of its pt-PT words with a written accent and a consonant before the ending, 735 of 736 in ⟨-eo⟩ and 199 of 200 in ⟨-ea⟩ have the glide. Mateus & d'Andrade 1998, §1.3, ex. (8) give the glide [j] for an ⟨e⟩ before a vowel (real, realeza). Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. After ⟨r l⟩ that follow a consonant the vowel stays, as in PT_FINAL_I_GLIDE."
     },
     {
       "id": "PT_FINAL_E_GLIDE_PLURAL",
@@ -929,9 +929,9 @@
         "s"
       ],
       "followed_by_3": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "partial",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows área, petróleo",
+      "citation_status": "cited",
       "notes": "PT_FINAL_E_GLIDE in the plural."
     },
     {
@@ -954,9 +954,9 @@
         "o"
       ],
       "followed_by_2": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "partial",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows área, petróleo",
+      "citation_status": "cited",
       "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel."
     },
     {
@@ -982,9 +982,9 @@
         "s"
       ],
       "followed_by_3": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "partial",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows área, petróleo",
+      "citation_status": "cited",
       "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
     },
     {
@@ -1144,10 +1144,10 @@
       ],
       "preceded_by_2": "consonant",
       "word_final": true,
-      "source_id": "infopedia_dlp",
-      "locator": "entry série",
-      "citation_status": "partial",
-      "notes": "The final ⟨e⟩ of the unstressed ending ⟨-ie⟩ is [i] after the glide: série [ˈsɛɾji], superfície [supɨɾˈfisji]. Infopédia writes ˈsɛrji (série). The glide is PT_FINAL_I_GLIDE."
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows série, cárie, superfície",
+      "citation_status": "cited",
+      "notes": "The final ⟨e⟩ of the unstressed ending ⟨-ie⟩ is [i] after the glide: série [ˈsɛɾji], superfície [supɨɾˈfisji]. Infopédia prints ˈsɛrji (série), ˈkarji (cárie), supərˈfisji (superfície), and has [ji] in 25 of its 27 pt-PT words of this shape; the other two are the Greek loans kírie and quírie. The glide is PT_FINAL_I_GLIDE."
     },
     {
       "id": "PT_FINAL_IE_VOWEL_PLURAL",
@@ -1167,9 +1167,9 @@
         "s"
       ],
       "followed_by_2": "word_boundary",
-      "source_id": "infopedia_dlp",
-      "locator": "entry série",
-      "citation_status": "partial",
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "Infopédia rows série, cárie, superfície",
+      "citation_status": "cited",
       "notes": "PT_FINAL_IE_VOWEL in the plural."
     },
     {

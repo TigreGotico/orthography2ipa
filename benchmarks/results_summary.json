@@ -1,6 +1,6 @@
 {
- "o2i_version": "10.4.0a1",
- "o2i_git_sha": "8a533c11ed760c74b97d5f79a5ddec390514a154",
+ "o2i_version": "10.4.3a1",
+ "o2i_git_sha": "64f4df58ed7875c4fef1d14db34b778cda048573",
  "harness_version": "1.2",
  "min_n": 1000,
  "rows": [
@@ -7007,7 +7007,7 @@
    "gating": false,
    "headline": true,
    "n": 53144,
-   "strict_per": 0.229,
+   "strict_per": 0.2244,
    "folded_per": null,
    "folds": []
   },
@@ -7020,7 +7020,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.18,
+   "strict_per": 0.1784,
    "folded_per": null,
    "folds": []
   },
@@ -7353,7 +7353,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.257,
+   "strict_per": 0.2587,
    "folded_per": null,
    "folds": []
   },
@@ -7366,7 +7366,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.3198,
+   "strict_per": 0.3184,
    "folded_per": null,
    "folds": []
   },
@@ -7379,7 +7379,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.1146,
+   "strict_per": 0.1163,
    "folded_per": null,
    "folds": []
   },
@@ -7392,7 +7392,7 @@
    "gating": false,
    "headline": true,
    "n": 53143,
-   "strict_per": 0.165,
+   "strict_per": 0.1604,
    "folded_per": null,
    "folds": []
   },
@@ -7405,7 +7405,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.2095,
+   "strict_per": 0.2079,
    "folded_per": null,
    "folds": []
   },
@@ -7418,7 +7418,7 @@
    "gating": true,
    "headline": false,
    "n": 30,
-   "strict_per": 0.0621,
+   "strict_per": 0.0642,
    "folded_per": null,
    "folds": []
   },
@@ -7431,7 +7431,7 @@
    "gating": false,
    "headline": false,
    "n": 3846,
-   "strict_per": 0.2258,
+   "strict_per": 0.2294,
    "folded_per": null,
    "folds": []
   },
@@ -7444,7 +7444,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.023,
+   "strict_per": 0.0245,
    "folded_per": null,
    "folds": []
   },
@@ -7457,7 +7457,7 @@
    "gating": true,
    "headline": true,
    "n": 105553,
-   "strict_per": 0.1763,
+   "strict_per": 0.1685,
    "folded_per": null,
    "folds": []
   },
@@ -7470,7 +7470,7 @@
    "gating": false,
    "headline": false,
    "n": 105534,
-   "strict_per": 0.1762,
+   "strict_per": 0.1684,
    "folded_per": null,
    "folds": []
   },
@@ -7483,7 +7483,7 @@
    "gating": true,
    "headline": false,
    "n": 56979,
-   "strict_per": 0.047,
+   "strict_per": 0.0396,
    "folded_per": null,
    "folds": []
   },
@@ -7496,7 +7496,7 @@
    "gating": false,
    "headline": false,
    "n": 2,
-   "strict_per": 0.2989,
+   "strict_per": 0.297,
    "folded_per": null,
    "folds": []
   },
@@ -7509,7 +7509,7 @@
    "gating": true,
    "headline": true,
    "n": 29,
-   "strict_per": 0.1032,
+   "strict_per": 0.1067,
    "folded_per": null,
    "folds": []
   },
@@ -7522,7 +7522,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.108,
+   "strict_per": 0.1114,
    "folded_per": null,
    "folds": []
   },
@@ -7535,7 +7535,7 @@
    "gating": false,
    "headline": false,
    "n": 1,
-   "strict_per": 0.2294,
+   "strict_per": 0.2195,
    "folded_per": null,
    "folds": []
   },
@@ -7548,7 +7548,7 @@
    "gating": true,
    "headline": true,
    "n": 30,
-   "strict_per": 0.2151,
+   "strict_per": 0.2173,
    "folded_per": null,
    "folds": []
   },
@@ -7561,7 +7561,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.1162,
+   "strict_per": 0.1147,
    "folded_per": null,
    "folds": []
   },
@@ -7600,7 +7600,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0486,
+   "strict_per": 0.0501,
    "folded_per": null,
    "folds": []
   },
@@ -7613,7 +7613,7 @@
    "gating": false,
    "headline": false,
    "n": 3,
-   "strict_per": 0.3114,
+   "strict_per": 0.3096,
    "folded_per": null,
    "folds": []
   },
@@ -7626,7 +7626,7 @@
    "gating": true,
    "headline": true,
    "n": 30,
-   "strict_per": 0.0903,
+   "strict_per": 0.0915,
    "folded_per": null,
    "folds": []
   },
@@ -7639,7 +7639,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0749,
+   "strict_per": 0.0765,
    "folded_per": null,
    "folds": []
   },
@@ -7652,7 +7652,7 @@
    "gating": false,
    "headline": true,
    "n": 6,
-   "strict_per": 0.2691,
+   "strict_per": 0.2679,
    "folded_per": null,
    "folds": []
   },
@@ -7665,7 +7665,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0411,
+   "strict_per": 0.0413,
    "folded_per": null,
    "folds": []
   },
@@ -7678,7 +7678,7 @@
    "gating": false,
    "headline": true,
    "n": 8,
-   "strict_per": 0.292,
+   "strict_per": 0.2905,
    "folded_per": null,
    "folds": []
   },
@@ -7691,7 +7691,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0618,
+   "strict_per": 0.0633,
    "folded_per": null,
    "folds": []
   },
@@ -7717,7 +7717,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.0549,
+   "strict_per": 0.0577,
    "folded_per": null,
    "folds": []
   },
@@ -7730,7 +7730,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.0488,
+   "strict_per": 0.0507,
    "folded_per": null,
    "folds": []
   },
@@ -7743,7 +7743,7 @@
    "gating": false,
    "headline": false,
    "n": 5,
-   "strict_per": 0.2625,
+   "strict_per": 0.2607,
    "folded_per": null,
    "folds": []
   },
@@ -7756,7 +7756,7 @@
    "gating": true,
    "headline": true,
    "n": 45,
-   "strict_per": 0.0563,
+   "strict_per": 0.0577,
    "folded_per": null,
    "folds": []
   },
@@ -7769,7 +7769,7 @@
    "gating": false,
    "headline": false,
    "n": 53145,
-   "strict_per": 0.0612,
+   "strict_per": 0.0544,
    "folded_per": null,
    "folds": []
   },
@@ -7782,7 +7782,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0257,
+   "strict_per": 0.0294,
    "folded_per": null,
    "folds": []
   },
@@ -7808,7 +7808,7 @@
    "gating": false,
    "headline": false,
    "n": 4,
-   "strict_per": 0.2943,
+   "strict_per": 0.2925,
    "folded_per": null,
    "folds": []
   },
@@ -7834,7 +7834,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0643,
+   "strict_per": 0.0624,
    "folded_per": null,
    "folds": []
   },
@@ -7860,7 +7860,7 @@
    "gating": false,
    "headline": true,
    "n": 9,
-   "strict_per": 0.2782,
+   "strict_per": 0.2774,
    "folded_per": null,
    "folds": []
   },
@@ -7873,7 +7873,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0542,
+   "strict_per": 0.0558,
    "folded_per": null,
    "folds": []
   },
@@ -7886,7 +7886,7 @@
    "gating": false,
    "headline": false,
    "n": 17,
-   "strict_per": 0.3923,
+   "strict_per": 0.3896,
    "folded_per": null,
    "folds": []
   },
@@ -7912,7 +7912,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0465,
+   "strict_per": 0.0481,
    "folded_per": null,
    "folds": []
   },
@@ -7938,7 +7938,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0372,
+   "strict_per": 0.0369,
    "folded_per": null,
    "folds": []
   },
@@ -7964,7 +7964,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0689,
+   "strict_per": 0.0687,
    "folded_per": null,
    "folds": []
   },
@@ -7990,7 +7990,7 @@
    "gating": false,
    "headline": true,
    "n": 6,
-   "strict_per": 0.2913,
+   "strict_per": 0.2893,
    "folded_per": null,
    "folds": []
   },
@@ -8003,7 +8003,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0733,
+   "strict_per": 0.0748,
    "folded_per": null,
    "folds": []
   },
@@ -8016,7 +8016,7 @@
    "gating": false,
    "headline": true,
    "n": 4,
-   "strict_per": 0.3226,
+   "strict_per": 0.3229,
    "folded_per": null,
    "folds": []
   },
@@ -8029,7 +8029,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.0664,
+   "strict_per": 0.068,
    "folded_per": null,
    "folds": []
   },
@@ -8042,7 +8042,7 @@
    "gating": false,
    "headline": true,
    "n": 20,
-   "strict_per": 0.2796,
+   "strict_per": 0.2779,
    "folded_per": null,
    "folds": []
   },
@@ -8055,7 +8055,7 @@
    "gating": false,
    "headline": true,
    "n": 53142,
-   "strict_per": 0.3609,
+   "strict_per": 0.3564,
    "folded_per": null,
    "folds": []
   },
@@ -8068,7 +8068,7 @@
    "gating": false,
    "headline": false,
    "n": 20,
-   "strict_per": 0.1651,
+   "strict_per": 0.1634,
    "folded_per": null,
    "folds": []
   },
