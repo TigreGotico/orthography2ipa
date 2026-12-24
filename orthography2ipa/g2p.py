@@ -451,7 +451,7 @@ class G2P:
     def _ir_word(self, it, wr, width: int, lexicon) -> WordTranscription:
         """The :class:`WordTranscription` of the interpreter's word result *wr*."""
         override = wr.forced or wr.override
-        read = "" if wr.forced else self._rules_part(wr.word) if wr.override else wr.word
+        read = "" if wr.forced else self._rules_part(wr.key or wr.word) if wr.override else wr.word
         unmapped, coverage = self._unmapped_chars(wr.word, read)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
