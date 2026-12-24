@@ -13,13 +13,15 @@ GLIDE = {
     "série": "ˈsɛɾji", "superfícies": "supɨɾˈfisjiʃ",
     "mágoa": "ˈmaɡwɐ", "mágoas": "ˈmaɡwɐʃ", "tábua": "ˈtabwɐ",
     "assíduo": "ɐˈsidwu", "ténue": "ˈtɛnwɨ",
+    "próprio": "ˈpɾɔpɾju", "demétrio": "dɨˈmɛtɾju", "bíblia": "ˈbibljɐ",
+    "núcleo": "ˈnuklju", "cítreo": "ˈsitɾju", "indústrias": "ĩˈduʃtɾjɐʃ",
     "área": "ˈaɾjɐ", "vídeo": "ˈvidju", "óleos": "ˈɔljuʃ",
 }
-# a stressed high vowel, and a cluster with ⟨r l⟩, keep the vowel
+# a stressed high vowel keeps its vowel, and so does the ⟨e⟩ after it
 VOWEL = {
     "tia": "ˈtiɐ", "rio": "ˈʁiu", "lua": "ˈluɐ", "magia": "mɐˈʒiɐ",
-    "policia": "puliˈsiɐ", "pessoa": "pɨˈsoɐ", "demétrio": "dɨˈmɛtɾiu",
-    "bíblia": "ˈbibliɐ",
+    "policia": "puliˈsiɐ", "pessoa": "pɨˈsoɐ", "copie": "kuˈpiɨ",
+    "copies": "kuˈpiɨʃ", "pie": "ˈpiɨ", "incendie": "ĩsẽˈdiɨ",
 }
 
 
@@ -47,3 +49,9 @@ def test_final_vowel_group(engine, word):
 def test_the_final_glide_leaves_the_stress_on_the_accented_vowel(word, ipa):
     """The word also has a hiatus or a glide before the stress."""
     assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("code", ["pt-CV", "pt-GW", "pt-ST"])
+def test_the_glide_follows_a_trilled_r(code):
+    """These specs write ⟨r⟩ as /r/."""
+    assert G2P(code).transcribe_word("sério") == "ˈsɛrju"

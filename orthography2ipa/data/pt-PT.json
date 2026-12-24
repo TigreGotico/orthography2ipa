@@ -536,7 +536,7 @@
         "õ",
         "ũ"
       ],
-      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. A post-tonic ⟨e⟩ before a vowel (cítreo [ˈsitɾɨu], área [ˈaɾɨɐ]) has no source for the glide and keeps [ɨ]; the stress gate excludes it. Source check: Cruz-Ferreira (1999: 128): «In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity». Mateus and d'Andrade (1998, §1.3) state the glide for unstressed /i/ and /u/ before a vowel (real, realeza). Both sources state it for the high vowels, as an optional or casual-speech loss of syllabicity. Neither states it for ⟨e⟩.",
+      "notes": "A pretonic ⟨e⟩ directly before a vowel is the glide [j], not the reduced [ɨ]: geométrico [ʒjuˈmɛtɾiku], neologia [njuluˈʒiɐ], teosófico [tjuˈzɔfiku], reencaixar [ʁjẽkajˈʃaɾ], real [ˈʁjaɫ]. Mateus & d'Andrade 1998, §1.3 ex. (8): high vowels 'when unstressed and before a vowel, have a reduced duration and intensity, and they can be perceived by the speakers as belonging to the same syllable as the following vowel. [...] in casual speech glides may be followed by any vowel'; ex. (8) lists real and realeza with [j]. After ex. (8) and (9) the same passage adds that 'when these phonetic glides occur before either a nasal vowel or a nasal diphthong, they are not nasalised (cf. [j] - criança and [j] - leão)': leão [ˈljɐ̃w̃], leões. The glide does not form before the reduced [ɨ] (reestruturar [ʁɨɨʃtɾutuˈɾaɾ], reeleger): no source gives it there. Cruz-Ferreira 1999: 128: 'In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity, e.g. /ʁi'al/ real 'real' can be pronounced as a monosyllable, [ʁi̯al]'. Mateus & d'Andrade 1998, §1.5 ex. (17): passear /pase+ar/ pas[i]ar/pas[j]ar, areal /are+al/ ar[i]al/ar[j]al, so careful speech has [i] and casual speech [j], never [ɨ]. The sources describe the glide as casual or optional; this spec writes the glide. The final ⟨-ea -eo⟩ after the stress (área, cítreo) are PT_FINAL_E_GLIDE. Source check: Cruz-Ferreira (1999: 128): «In a vowel sequence in which the first vowel is an unstressed /i/ or /u/ and the second a stressed vowel, the first vowel may lose it syllabicity». Mateus and d'Andrade (1998, §1.3) state the glide for unstressed /i/ and /u/ before a vowel (real, realeza). Both sources state it for the high vowels, as an optional or casual-speech loss of syllabicity. Neither states it for ⟨e⟩.",
       "source_id": "cruzferreira1999",
       "locator": "p. 128; Mateus & d'Andrade 1998, §1.3, after ex. (9)",
       "citation_status": "partial"
@@ -668,7 +668,7 @@
         "ĩ",
         "õ"
       ],
-      "notes": "A pretonic ⟨u⟩, or an ⟨o⟩ reduced to [u], after a consonant and directly before a stressed vowel or a nasal vowel is the glide [w]: pessoal [pɨˈswaɫ], voar [ˈvwaɾ], situação [sitwɐˈsɐ̃w̃]. Mateus & d'Andrade 1998, §1.3, ex. (8) list the glide of voar, voador, roer, suíno and cuecas, and state it for /i/ and /u/ 'when unstressed and before a vowel'. Cunha & Cintra (p. 63) give luar as [luˈar] in a normal pronunciation and [wa] in a rapid one; the spec writes the form that Infopédia prints. The words check the rule: Of the pt-PT Infopédia rows with one written ⟨o u⟩ + stressed vowel after a single consonant, 1,655 have [w] and 103 have [u]. After a consonant and ⟨r l⟩ the rows are divided (cruel, groenlandês, influência), and the vowel stays. A word with ⟨oo⟩ is out: stressed ⟨oó⟩ has 12 rows with [w] and 17 with [u] (zoólogo). Infopédia prints [u] for ruim and suor. Mateus & d'Andrade list suor with the glide; the spec follows Infopédia there.",
+      "notes": "A pretonic ⟨u⟩, or an ⟨o⟩ reduced to [u], after a consonant and directly before a stressed vowel or a nasal vowel is the glide [w]: pessoal [pɨˈswaɫ], voar [ˈvwaɾ], suíno [ˈswinu]. Mateus & d'Andrade 1998, §1.3, ex. (8) list the glide of voar, voador, roer, suíno and cuecas, and state it for /i/ and /u/ 'when unstressed and before a vowel'. They describe the glide as colloquial, and say that speakers perceive a vowel and not a glide. Cunha & Cintra (p. 63) agree: luar is [luˈar] in a normal pronunciation and has [wa] in a rapid one. The spec writes the form that Infopédia prints. The words check the rule: Of the pt-PT Infopédia rows with one written ⟨o u⟩ + stressed vowel after a single consonant, 1,655 have [w] and 103 have [u]. After a consonant and ⟨r l⟩ the rows are divided (cruel, groenlandês, influência), and the vowel stays. A word with ⟨oo⟩ is out: stressed ⟨oó⟩ has 12 rows with [w] and 17 with [u] (zoólogo). Infopédia prints [u] for ruim and suor. Mateus & d'Andrade list suor with the glide; the spec follows Infopédia there.",
       "source_id": "mateus_dandrade1998",
       "locator": "§1.3",
       "citation_status": "cited"
@@ -710,7 +710,7 @@
         "ĩ",
         "õ"
       ],
-      "notes": "PT_PRETONIC_U_GLIDE after ⟨r l⟩ that follow a vowel: aroeira, aluado [ɐˈlwadu]. A ⟨r l⟩ after a consonant (cruel, groenlandês) keeps [u].",
+      "notes": "PT_PRETONIC_U_GLIDE after ⟨r l⟩ that follow a vowel: aroeira, aluado [ɐˈlwadu]. A ⟨r l⟩ after a consonant (cruel, groenlandês) keeps [u], and so does a word-initial ⟨l⟩: luar is the word for which Cunha & Cintra (p. 63) give [luˈar] as the normal form. Infopédia prints ˈlwar.",
       "source_id": "mateus_dandrade1998",
       "locator": "§1.3",
       "citation_status": "cited"
@@ -742,7 +742,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -753,7 +756,7 @@
       "source_id": "cunha_cintra1984",
       "locator": "p. 63, Hiatos, Observação",
       "citation_status": "cited",
-      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. família [fɐˈmiljɐ], sério [ˈsɛɾju], história [iʃˈtɔɾjɐ]. WikiPron pt-PT has the glide in 2,838 of 2,891 (⟨-ia -io⟩) of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays."
+      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. família [fɐˈmiljɐ], sério [ˈsɛɾju], história [iʃˈtɔɾjɐ]. WikiPron pt-PT has the glide in 2,838 of 2,891 (⟨-ia -io⟩) of the forms with one consonant before the ending. The passage makes no exception for a consonant before ⟨r l⟩, and Infopédia prints the glide there: próprio ˈprɔprju, Bíblia ˈbibljɐ, indústria ĩˈduʃtrjɐ. WikiPron is divided on these words."
     },
     {
       "id": "PT_FINAL_I_GLIDE_PLURAL",
@@ -782,7 +785,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -797,61 +803,6 @@
       "locator": "p. 63, Hiatos, Observação",
       "citation_status": "cited",
       "notes": "PT_FINAL_I_GLIDE in the plural."
-    },
-    {
-      "id": "PT_FINAL_I_GLIDE_LIQUID",
-      "phonemes": [
-        "i"
-      ],
-      "surface": "j",
-      "grapheme": [
-        "i"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o",
-        "e"
-      ],
-      "followed_by_2": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_I_GLIDE after ⟨r l⟩ that follow a vowel."
-    },
-    {
-      "id": "PT_FINAL_I_GLIDE_LIQUID_PLURAL",
-      "phonemes": [
-        "i"
-      ],
-      "surface": "j",
-      "grapheme": [
-        "i"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o",
-        "e"
-      ],
-      "followed_by_grapheme_2": [
-        "s"
-      ],
-      "followed_by_3": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_I_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
     },
     {
       "id": "PT_FINAL_E_GLIDE",
@@ -880,7 +831,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -890,7 +844,7 @@
       "source_id": "unified_lexicon_infopedia",
       "locator": "Infopédia rows área, petróleo",
       "citation_status": "cited",
-      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Infopédia prints it: ˈarjɐ (área), pəˈtrɔlju (petróleo). Of its pt-PT words with a written accent and a consonant before the ending, 735 of 736 in ⟨-eo⟩ and 199 of 200 in ⟨-ea⟩ have the glide. Mateus & d'Andrade 1998, §1.3, ex. (8) give the glide [j] for an ⟨e⟩ before a vowel (real, realeza). Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. After ⟨r l⟩ that follow a consonant the vowel stays, as in PT_FINAL_I_GLIDE."
+      "notes": "The unstressed final ⟨-ea -eo⟩ have the glide of ⟨-ia -io⟩: área [ˈaɾjɐ], vídeo [ˈvidju], petróleo [pɨˈtɾɔlju]. Infopédia prints it: ˈarjɐ (área), pəˈtrɔlju (petróleo). Of its pt-PT words with a written accent and a consonant before the ending, 735 of 736 rows in ⟨-eo⟩ and 199 of 200 rows in ⟨-ea⟩ have the glide. Mateus & d'Andrade 1998, §1.3, ex. (8) give the glide [j] for an ⟨e⟩ before a vowel (real, realeza). Cunha & Cintra (p. 63) state the glide for ⟨-ia -io⟩ and do not list ⟨-ea -eo⟩. The words after a consonant and ⟨r l⟩ are in the count: núcleo ˈnuklju, cítreo ˈsitrju. The rows are European, so a spec that does not reduce the ⟨e⟩ to [ɨ] keeps its vowel."
     },
     {
       "id": "PT_FINAL_E_GLIDE_PLURAL",
@@ -919,7 +873,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -933,59 +890,6 @@
       "locator": "Infopédia rows área, petróleo",
       "citation_status": "cited",
       "notes": "PT_FINAL_E_GLIDE in the plural."
-    },
-    {
-      "id": "PT_FINAL_E_GLIDE_LIQUID",
-      "phonemes": [
-        "ɨ"
-      ],
-      "surface": "j",
-      "grapheme": [
-        "e"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o"
-      ],
-      "followed_by_2": "word_boundary",
-      "source_id": "unified_lexicon_infopedia",
-      "locator": "Infopédia rows área, petróleo",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel."
-    },
-    {
-      "id": "PT_FINAL_E_GLIDE_LIQUID_PLURAL",
-      "phonemes": [
-        "ɨ"
-      ],
-      "surface": "j",
-      "grapheme": [
-        "e"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o"
-      ],
-      "followed_by_grapheme_2": [
-        "s"
-      ],
-      "followed_by_3": "word_boundary",
-      "source_id": "unified_lexicon_infopedia",
-      "locator": "Infopédia rows área, petróleo",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_E_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
     },
     {
       "id": "PT_FINAL_U_GLIDE",
@@ -1015,7 +919,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -1026,7 +933,7 @@
       "source_id": "cunha_cintra1984",
       "locator": "p. 63, Hiatos, Observação",
       "citation_status": "cited",
-      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. mágoa [ˈmaɡwɐ], assíduo [ɐˈsidwu], ténue [ˈtɛnwɨ]. WikiPron pt-PT has the glide in 58 of 62 of the forms with one consonant before the ending. After ⟨r l⟩ that follow a consonant (demétrio, bíblia) it has both forms equally often, and the vowel stays."
+      "notes": "Cunha & Cintra (p. 63): «Quando átonos finais, os encontros escritos -ia, -ie, -io, -oa, -ua, -ue e -uo são normalmente ditongos crescentes: gló-ria, cá-rie, vá-rio, má-goa, á-gua, tê-nue, ár-duo. Podem, no entanto, ser emitidos com separação dos dois elementos, formando assim um hiato». The spec writes the normal form. mágoa [ˈmaɡwɐ], assíduo [ɐˈsidwu], ténue [ˈtɛnwɨ]. WikiPron pt-PT has the glide in 58 of 62 of the forms with one consonant before the ending."
     },
     {
       "id": "PT_FINAL_U_GLIDE_PLURAL",
@@ -1056,7 +963,10 @@
         "n",
         "ɲ",
         "ʎ",
-        "ʁ"
+        "ʁ",
+        "ɾ",
+        "r",
+        "l"
       ],
       "followed_by_grapheme": [
         "a",
@@ -1071,63 +981,6 @@
       "locator": "p. 63, Hiatos, Observação",
       "citation_status": "cited",
       "notes": "PT_FINAL_U_GLIDE in the plural."
-    },
-    {
-      "id": "PT_FINAL_U_GLIDE_LIQUID",
-      "phonemes": [
-        "u"
-      ],
-      "surface": "w",
-      "grapheme": [
-        "u",
-        "o"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o",
-        "e"
-      ],
-      "followed_by_2": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_U_GLIDE after ⟨r l⟩ that follow a vowel."
-    },
-    {
-      "id": "PT_FINAL_U_GLIDE_LIQUID_PLURAL",
-      "phonemes": [
-        "u"
-      ],
-      "surface": "w",
-      "grapheme": [
-        "u",
-        "o"
-      ],
-      "stress": "unstressed",
-      "preceded_by_phoneme": [
-        "ɾ",
-        "l"
-      ],
-      "preceded_by_2": "vowel",
-      "followed_by_grapheme": [
-        "a",
-        "o",
-        "e"
-      ],
-      "followed_by_grapheme_2": [
-        "s"
-      ],
-      "followed_by_3": "word_boundary",
-      "source_id": "cunha_cintra1984",
-      "locator": "p. 63, Hiatos, Observação",
-      "citation_status": "cited",
-      "notes": "PT_FINAL_U_GLIDE after ⟨r l⟩ that follow a vowel in the plural."
     },
     {
       "id": "PT_FINAL_IE_VOWEL",
@@ -1147,7 +1000,17 @@
       "source_id": "unified_lexicon_infopedia",
       "locator": "Infopédia rows série, cárie, superfície",
       "citation_status": "cited",
-      "notes": "The final ⟨e⟩ of the unstressed ending ⟨-ie⟩ is [i] after the glide: série [ˈsɛɾji], superfície [supɨɾˈfisji]. Infopédia prints ˈsɛrji (série), ˈkarji (cárie), supərˈfisji (superfície), and has [ji] in 25 of its 27 pt-PT words of this shape; the other two are the Greek loans kírie and quírie. The glide is PT_FINAL_I_GLIDE."
+      "notes": "The final ⟨e⟩ of the unstressed ending ⟨-ie⟩ is [i] after the glide: série [ˈsɛɾji], superfície [supɨɾˈfisji]. Infopédia prints ˈsɛrji (série), ˈkarji (cárie), supərˈfisji (superfície), and has [ji] in 25 of its 27 pt-PT words of this shape; the other two are the Greek loans kírie and quírie. The glide is PT_FINAL_I_GLIDE. The stress is before the ending only in a word with a written accent, so the rule asks for one. After a stressed ⟨i⟩ (copie, incendie, pie) there is no glide, and the ⟨e⟩ stays [ɨ].",
+      "word_contains_grapheme": [
+        "á",
+        "é",
+        "í",
+        "ó",
+        "ú",
+        "â",
+        "ê",
+        "ô"
+      ]
     },
     {
       "id": "PT_FINAL_IE_VOWEL_PLURAL",
@@ -1170,7 +1033,17 @@
       "source_id": "unified_lexicon_infopedia",
       "locator": "Infopédia rows série, cárie, superfície",
       "citation_status": "cited",
-      "notes": "PT_FINAL_IE_VOWEL in the plural."
+      "notes": "PT_FINAL_IE_VOWEL in the plural.",
+      "word_contains_grapheme": [
+        "á",
+        "é",
+        "í",
+        "ó",
+        "ú",
+        "â",
+        "ê",
+        "ô"
+      ]
     },
     {
       "id": "PT_INITIAL_ES_RAISE",
@@ -4421,7 +4294,7 @@
         "xox",
         "intoxic"
       ],
-      "notes": "⟨x⟩ between ⟨o⟩ and ⟨i e o⟩ is [ks]: oxigénio [ɔksiˈʒɛniu], tóxico, ortodoxo, paradoxo, boxe. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio). Count, Infopédia words with one ⟨x⟩: 192 of the 236 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (coxo, roxo, afoxé and rarer words) and the stem intoxic, because Infopédia prints [ʃ] first and [ks] second for intoxicar; outside it and outside the [s] stems of PT_X_S, 157 of 158 have [ks]. Before ⟨a u⟩ the dictionary has [ʃ] more often (coxa, roxa, moxama), so the rule leaves that context to the default.",
+      "notes": "⟨x⟩ between ⟨o⟩ and ⟨i e o⟩ is [ks]: oxigénio [ɔksiˈʒɛnju], tóxico, ortodoxo, paradoxo, boxe. Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio). Count, Infopédia words with one ⟨x⟩: 192 of the 236 words in this context have [ks]. The exclusion list holds the stems with [ʃ] (coxo, roxo, afoxé and rarer words) and the stem intoxic, because Infopédia prints [ʃ] first and [ks] second for intoxicar; outside it and outside the [s] stems of PT_X_S, 157 of 158 have [ks]. Before ⟨a u⟩ the dictionary has [ʃ] more often (coxa, roxa, moxama), so the rule leaves that context to the default.",
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial"
@@ -4654,7 +4527,7 @@
         "hipoxant",
         "boxea"
       ],
-      "notes": "An unstressed ⟨o⟩ before an ⟨x⟩ read [ks] or [s] is open [ɔ] and does not reduce to [u]: oxigénio [ɔksiˈʒɛniu], toxina, aproximar [ɐpɾɔsiˈmaɾ]. intoxicar [ĩtɔʃiˈkaɾ] keeps [ʃ] and has the open vowel also (Infopédia ĩtɔʃiˈkar). Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio) and ɐ.pɾɔ.si.mˈaɾ (aproximar). Count: of the 107 Infopédia words with an unstressed ⟨o⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 105 have [ɔ]. The rule uses the spelling for the same reason as PT_OPEN_E_BEFORE_X_KS; its exclusion list holds the stems whose ⟨x⟩ is [ʃ] and the stems that reduce (boxear).",
+      "notes": "An unstressed ⟨o⟩ before an ⟨x⟩ read [ks] or [s] is open [ɔ] and does not reduce to [u]: oxigénio [ɔksiˈʒɛnju], toxina, aproximar [ɐpɾɔsiˈmaɾ]. intoxicar [ĩtɔʃiˈkaɾ] keeps [ʃ] and has the open vowel also (Infopédia ĩtɔʃiˈkar). Portal da Língua Portuguesa prints ɔk.si.ʒˈɛ.nju (oxigénio) and ɐ.pɾɔ.si.mˈaɾ (aproximar). Count: of the 107 Infopédia words with an unstressed ⟨o⟩ before an ⟨x⟩ read [ks] and outside the exclusion list, 105 have [ɔ]. The rule uses the spelling for the same reason as PT_OPEN_E_BEFORE_X_KS; its exclusion list holds the stems whose ⟨x⟩ is [ʃ] and the stems that reduce (boxear).",
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial"
@@ -4793,7 +4666,7 @@
       "publisher": "Sá da Costa",
       "url": null,
       "pages": null,
-      "notes": "Page numbers in the notes of PT_STRESSED_A_BEFORE_NASAL, PT_LEX_CLOSE_O and the PT_INITIAL_O rules follow the 7th edition (Lexikon, 2017), read as the page image."
+      "notes": "Page numbers in the notes of PT_STRESSED_A_BEFORE_NASAL, PT_LEX_CLOSE_O, PT_PRETONIC_U_GLIDE, the PT_FINAL glide rules and the PT_INITIAL_O rules follow the 7th edition (Lexikon, 2017), read as the page image."
     },
     {
       "id": "start_cross2002",
