@@ -21,7 +21,7 @@ def dump(lang: str, path: str, dataset: str = "wikipron") -> None:
     pairs = DATASETS[dataset][0](lang, sys.maxsize)
     engine = G2P(lang)
     extra = _prosody_marks(lang)
-    fold = HYP_FOLDS.get(dataset, str)
+    fold = HYP_FOLDS.get((dataset, lang), str)
     refs = {}
     for word, gold in pairs:
         refs.setdefault(word, []).append(gold)

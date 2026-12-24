@@ -7,7 +7,9 @@ quality follow the source; the geminates follow the notation of the spec. The
 unmarked ⟨-ia⟩ of ⟨magia, polizia, teoria⟩ is a stressed hiatus there, and the
 glide of ⟨colonia, miseria⟩ stays. DìPIn does not tell a hiatus of ⟨oi⟩ from a
 diphthong; the ⟨oi⟩ of -oide is a diphthong by the division of De Mauro
-(ti | ròi | de), and tests/test_it_oide_plurals.py pins it.
+(ti | ròi | de), and tests/test_it_oide_plurals.py pins it. DìPIn headwords print
+a broad n before a consonant; the place of the nasal follows Bertinetto &
+Loporcaro (2005) p. 134.
 """
 import pytest
 
@@ -70,8 +72,8 @@ WORDS = [
     ("pandemia", 721, "pandeˈmia"), ("endemia", 476, "endeˈmia"),
     ("uremia", 943, "ureˈmia"), ("bulimia", 337, "buliˈmia"),
     ("polizia", 760, "politˈtsia"), ("compagnia", 410, "kompaɲˈɲia"),
-    ("malinconia", 628, "malinkoˈnia"), ("armonia", 275, "armoˈnia"),
-    ("sinfonia", 866, "sinfoˈnia"), ("ironia", 576, "iroˈnia"),
+    ("malinconia", 628, "maliŋkoˈnia"), ("armonia", 275, "armoˈnia"),
+    ("sinfonia", 866, "siɱfoˈnia"), ("ironia", 576, "iroˈnia"),
     ("agonia", 243, "aɡoˈnia"), ("fantasia", 493, "fantaˈzia"),
     ("poesia", 758, "poeˈzia"), ("eresia", 480, "ereˈzia"),
     ("ipocrisia", 574, "ipokriˈzia"), ("democrazia", 445, "demokratˈtsia"),
