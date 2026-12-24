@@ -1,0 +1,37 @@
+{
+ "lang": "gwd",
+ "dataset": "wold",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:8ba782c7c4f4ad142a99c18ed7fc932c63a38ea9b732af6a944c2587baabb24b",
+ "provenance": "lexicon-derived",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "234cf9695c312fbb421731cf3770ad8f324d6aafd2f75586addaf27dcf3b1640",
+ "full": {
+  "n": 976,
+  "per": 0.0385,
+  "per_ci_low": 0.0327,
+  "per_ci_high": 0.0445,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.8053,
+  "oracle_per_top3": 0.0385,
+  "oracle_exact_top3": 0.8053,
+  "oracle_per_top5": 0.0385,
+  "oracle_exact_top5": 0.8053,
+  "oracle_fallback_words": 73,
+  "oracle_scored_words": 903
+ },
+ "ci_sample": {
+  "n": 976,
+  "per": 0.0385,
+  "per_ci_low": 0.0327,
+  "per_ci_high": 0.0445,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.8053
+ }
+}

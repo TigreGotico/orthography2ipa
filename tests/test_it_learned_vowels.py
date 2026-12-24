@@ -14,7 +14,7 @@ from orthography2ipa import G2P
 ROWS = [
     # unstressed -eo after a consonant
     ("corporeo", "DìPIn p. 420 kor'pOreo; De Mauro cor | pò | re | o", "korˈpɔreo"),
-    ("incorporeo", "DìPIn p. 565 &inkor'pOreo", "inkorˈpɔreo"),
+    ("incorporeo", "DìPIn p. 565 &inkor'pOreo, broad n; [ŋ] by B&L 2005 p. 134", "iŋkorˈpɔreo"),
     ("etereo", "DìPIn p. 486 e'tEreo", "eˈtɛreo"),
     ("osseo", "DìPIn p. 711 'Osseo", "ˈɔsːeo"),
     ("endosseo", "DìPIn p. 476 en'dOsseo", "enˈdɔsːeo"),
@@ -58,13 +58,13 @@ ROWS = [
     # proparoxytones
     ("epiglottide", "DìPIn p. 478 &epi'glOttide; De Mauro e | pi | glòt | ti | de", "epiˈɡlɔtːide"),
     ("carotide", "DìPIn p. 366 ka'rOtide", "kaˈrɔtide"),
-    ("foruncolo", "DìPIn p. 505 fo'runkolo; De Mauro fo | rùn | co | lo", "foˈrunkolo"),
+    ("foruncolo", "DìPIn p. 505 fo'runkolo prints a broad n; IT_N_ASSIMIL_VELAR (B&L 2005 p. 134) gives [ŋ]; De Mauro fo | rùn | co | lo", "foˈruŋkolo"),
     ("ventricolo", "DìPIn p. 956 ven'trikolo", "venˈtrikolo"),
     ("ridicolo", "DìPIn p. 807 ri'dikolo", "riˈdikolo"),
     # gli
     ("glia", "DìPIn p. 533 'glia", "ˈɡlia"),
     ("glittica", "DìPIn p. 534 'glittika", "ˈɡlitːika"),
-    ("ganglio", "DìPIn p. 517 'gangljo", "ˈɡanɡljo"),
+    ("ganglio", "DìPIn p. 517 'gangljo, broad n; [ŋ] by B&L 2005 p. 134", "ˈɡaŋɡljo"),
     ("gliommero", "DìPIn p. 534 *'LOmmero, p. 44", "ˈʎɔmːero"),
 ]
 

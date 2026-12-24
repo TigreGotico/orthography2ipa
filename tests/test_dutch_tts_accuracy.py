@@ -466,3 +466,376 @@ def test_a_quoted_word_reads_like_the_bare_word(lang, quoted):
 ])
 def test_stems_and_plurals(nl, word, ipa):
     assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("opmerking", "ˈɔpmɛɹkɪŋ"),
+    ("samenwerking", "ˈsaːmənʋɛɹkɪŋ"),
+    ("samenleving", "ˈsaːmənleivɪŋ"),
+    ("afdeling", "ˈɑvdeilɪŋ"),
+    ("beoordeling", "bəˈoᵊɹdeilɪŋ"),
+    ("uitzending", "ˈœytsɛndɪŋ"),
+    ("afspelen", "ˈɑfspeilən"),
+    ("ingesteld", "ˈɪŋχəstɛlt"),
+    ("voorstel", "ˈvoᵊɹstɛl"),
+    ("toestel", "ˈtustɛl"),
+    ("omzet", "ˈɔmzɛt"),
+    ("vrijwel", "ˈvrɛiʋɛl"),
+    ("keldervenster", "ˈkɛldəɹvɛnstəɹ"),
+    ("winkelcentrum", "ˈʋɪŋkəlsɛntrʏm"),
+    ("topsnelheid", "ˈtɔpsnɛlɦɛit"),
+    ("eenentwintig", "ˈeinɛntʋɪntəχ"),
+    ("maatregel", "ˈmaːtreiχəl"),
+    ("onderwereld", "ˈɔndəɹʋeᵊrəlt"),
+    ("losgeld", "ˈlɔsχɛlt"),
+])
+def test_full_e_in_the_second_part_of_a_word(nl, word, ipa):
+    """ipadict: the ⟨e⟩ of a stem keeps its full vowel after the stress."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("tekening", "ˈteikənɪŋ"),
+    ("wandeling", "ˈʋɑndəlɪŋ"),
+    ("handeling", "ˈɦɑndəlɪŋ"),
+    ("borstel", "ˈbɔɹstəl"),
+    ("duizend", "ˈdœyzənt"),
+    ("duizenden", "ˈdœyzəndən"),
+    ("appel", "ˈɑpəl"),
+])
+def test_schwa_of_an_ending_stays(nl, word, ipa):  # guard
+    """ipadict: these words have a suffix or a simple stem with a schwa."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("beveiliging", "bəˈvɛiləχɪŋ"),
+    ("bevestiging", "bəˈvɛstəχɪŋ"),
+    ("uitnodiging", "ˈœytnoudəχɪŋ"),
+    ("verdediging", "vəɹˈdeidəχɪŋ"),
+])
+def test_ig_before_ing_has_a_schwa(nl, word, ipa):
+    """ipadict: beveiliging /bə.ˈvɛi.lə.ɣɪŋ/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onderneming", "ɔndəɹˈneimɪŋ"),
+    ("onderzoeken", "ɔndəɹˈzukən"),
+    ("overtuigd", "ouvəɹˈtœyχt"),
+    ("overlijden", "ouvəɹˈlɛidən"),
+    ("herhalen", "ɦɛɹˈɦaːlən"),
+    ("terugkomen", "təˈrʏχkoumən"),
+    ("onderzoek", "ˈɔndəɹzuk"),  # guard
+    ("onderwerp", "ˈɔndəɹʋɛɹp"),  # guard
+    ("overval", "ˈouvəɹvɑl"),  # guard
+])
+def test_stress_after_a_native_prefix(nl, word, ipa):
+    """ANS §1.6.4.4, tables 2 and 3: the stem has the main stress in a prefixed verb. ipadict has each word."""
+    assert nl.transcribe(word) == ipa
+
+
+# The base of each form has its stress in ipadict; -e, -en and the bare stem of -eren do not move it.
+@pytest.mark.parametrize("word, ipa", [
+    ("controleer", "kɔntrouˈleᵊɹ"),
+    ("probeer", "prouˈbeᵊɹ"),
+    ("digitale", "diχiˈtaːlə"),
+    ("unieke", "yˈnikə"),
+    ("studenten", "styˈdɛntən"),
+    ("problemen", "prouˈbleimən"),
+    ("fantastische", "fɑnˈtɑstisə"),
+])
+def test_stress_of_inflected_loans(nl, word, ipa):
+    """ANS §1.6.4.2 names -eer and -iek as stressed suffixes; ipadict has digitaal, student, probleem and fantastisch /fɑn.ˈtɑs.tiːs/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onregelmatig", "ɔnreiχəlˈmaːtəχ"),
+    ("congregatie", "kɔŋχreiˈχaːtsi"),
+    ("tegengif", "ˈteiχəŋχɪf"),
+    ("inmenging", "ˈɪnmɛŋɪŋ"),  # guard
+    ("brengen", "ˈbrɛŋən"),  # guard
+])
+def test_reg_and_ng_across_a_boundary(nl, word, ipa):
+    """ipadict: onregelmatig /ɔn.reː.ɣəl.ˈmaː.təx/, tegengif /ˈteː.ɣə.ɣɪf/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word", ["geregistreerd", "gereguleerd", "geregisseerd", "gereserveerd"])
+def test_tense_e_of_the_stem_after_ge(nl, word):
+    """ipadict: registreren /reː.ɣiː.ˈstreː.rə/, gereserveerd /xə.reː.zər.ˈveːrt/."""
+    assert nl.transcribe(word).startswith("χərei")
+
+
+# WikiPron (nld, broad) has these rows, with no stress mark: betekent [b ə t eː k ə n t], kruldistels [k r ʏ l d ɪ s t ə l s].
+@pytest.mark.parametrize("word, segments", [
+    ("betekent", "bəteikənt"),
+    ("oefent", "ufənt"),
+    ("omes", "ouməs"),
+    ("nevenstelling", "neivənstɛlɪŋ"),
+    ("slavenstaat", "slaːvənstaːt"),
+    ("Ravenstein", "raːvənstɛin"),
+    ("glanzende", "χlɑnzəndə"),
+    ("kruldistels", "krʏldɪstəls"),
+    ("levendige", "leivəndəχə"),
+    ("afrekenbaar", "aːfreikənbaːɹ"),
+    ("zakmes", "zɑkmɛs"),  # guard
+    ("scheermes", "sχeᵊɹmɛs"),  # guard
+    ("proces", "prousɛs"),  # guard: ipadict proces /proː.ˈsɛs/
+    ("serpent", "sɛɹpɛnt"),  # guard: ipadict serpent /sɛr.ˈpɛnt/
+])
+def test_schwa_of_an_inflected_form(nl, word, segments):
+    assert nl.transcribe(word).replace("ˈ", "") == segments
+
+
+# An inference: ipadict has the base (tekenen /ˈteː.kə.nə/, procedure /proː.sə.ˈdyː.rə/, ticket /ˈtɪ.kət/, investeerder /ɪn.vɛs.ˈteːr.dər/, openbaar /oː.pə.ˈbaːr/),
+# and the endings -t, -d, -s and -e add no full vowel and do not move the stress (ANS §1.6.4.2).
+@pytest.mark.parametrize("word, ipa", [
+    ("tekent", "ˈteikənt"),
+    ("rekent", "ˈreikənt"),
+    ("opent", "ˈoupənt"),
+    ("zegent", "ˈzeiχənt"),
+    ("dames", "ˈdaːməs"),
+    ("opnames", "ˈɔpnaːməs"),
+    ("procedures", "prousəˈdyːrəs"),
+    ("ambulances", "ɑmbyˈlɑnsəs"),
+    ("tickets", "ˈtɪkəts"),
+    ("bovenste", "ˈbouvənstə"),
+    ("omsingeld", "ɔmˈsɪŋəlt"),
+    ("openbare", "oupənˈbaːrə"),
+    ("herkent", "ɦɛɹˈkɛnt"),
+    ("gewelddadige", "χəʋɛlˈdaːdəχə"),
+    ("onbeantwoorde", "ɔmbəˈɑntʋoᵊɹdə"),
+    ("depressieve", "deiprɛˈsivə"),
+    ("investeer", "ɪnvɛˈsteᵊɹ"),
+    ("protesteer", "proutɛˈsteᵊɹ"),
+])
+def test_ending_keeps_the_reading_of_the_base(nl, word, ipa):
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("snijmes", "ˈsnɛimɛs"),  # guard
+    ("losgeld", "ˈlɔsχɛlt"),  # guard
+    ("ordeproblemen", "ˈɔɹdəproubleimən"),
+    ("depressief", "deiprɛˈsif"),
+])
+def test_full_e_of_the_base_stays(nl, word, ipa):
+    """ipadict: snijmes /ˈsnɛi.mɛs/, losgeld /ˈlɔs.xɛlt/, ordeproblemen /ˈɔr.də.proː.bleː.mə/, depressief /deː.prɛ.ˈsiːf/."""
+    assert nl.transcribe(word) == ipa
+
+
+def test_tolerering(nl):
+    """WikiPron: tolerering [t oː l ə r eː r ɪ ŋ]. ipadict: tolereren /toː.lə.ˈreː.rə/."""
+    assert nl.transcribe("tolerering") == "touləˈreᵊrɪŋ"
+
+
+@pytest.mark.parametrize("word, ending", [
+    ("raket", "raːˈkɛt"),
+    ("loket", "louˈkɛt"),
+    ("tourniquet", "niˈkɛt"),
+    ("raketten", "raːˈkɛtən"),
+    ("ticket", "ˈtɪkət"),  # guard
+    ("basket", "ˈbɑskət"),
+    ("activiteitenpakket", "ənpɑkɛt"),  # guard: the stress is not in pakket
+    ("kerstpakket", "ˈkɛɹstpɑkɛt"),  # guard
+])
+def test_stress_of_words_in_ket(nl, word, ending):
+    """ipadict: raket /raː.ˈkɛt/, tourniquet /tuːr.niː.ˈkɛt/, raketten /raː.ˈkɛ.tə/, basket /ˈbɑs.kət/, kerstpakket /ˈkɛrst.pɑ.kɛt/."""
+    assert nl.transcribe(word).endswith(ending)
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onafgedaan", "ɔˈnɑfχədaːn"),
+    ("onafgelost", "ɔˈnɑfχəlɔst"),
+    ("onafgerond", "ɔˈnɑfχərɔnt"),
+    ("onafgesloten", "ɔˈnɑfχəsloutən"),
+    ("onafgehandeld", "ɔˈnɑfχəɦɑndəlt"),
+    ("onafgebroken", "ɔˈnɑfχəbroukən"),  # guard
+    ("onafhankelijk", "ɔnɑfˈɦɑŋkələk"),  # guard
+])
+def test_stress_after_onaf(nl, word, ipa):
+    """ipadict: onafgedaan /ɔn.ˈɑf.xə.daːn/, onafgelost /ɔn.ˈɑf.xə.lɔst/, onafhankelijk /ɔn.ɑf.ˈhɑŋ.kə.lək/. onafgerond, onafgesloten and onafgehandeld are inferences from the same prefix."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onevenredig", "ɔneivənˈreidəχ"),
+    ("onevenredige", "ɔneivənˈreidəχə"),
+    ("onevenwicht", "ˈɔneivənʋɪχt"),
+    ("onenigheden", "ɔˈneinəχɦeidən"),
+    ("oneven", "ˈɔneivən"),  # guard
+    ("oneerlijk", "ɔˈneᵊɹlək"),  # guard
+])
+def test_on_before_even_and_enig(nl, word, ipa):
+    """ipadict: onevenredig /ɔn.eː.vən.ˈreː.dəx/, onenig /ɔn.ˈeː.nəx/, oneven /ˈɔn.eː.və/. onevenredige and onenigheden have the ending of the same words (ANS §1.6.4.2). The stress of onevenwicht is an inference from onbegrip /ˈɔm.bə.ɣrɪp/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("kwispelen", "ˈkʋɪspələn"),
+    ("haspelen", "ˈɦɑspələn"),
+    ("lispelen", "ˈlɪspələn"),
+    ("smiespelen", "ˈsmispələn"),
+    ("verhaspelen", "vəɹˈɦɑspələn"),
+    ("gelispel", "χəˈlɪspəl"),
+    ("gospel", "ˈχɔspəl"),
+    ("mispelboom", "ˈmɪspəlboum"),
+    ("voorspel", "ˈvoᵊɹspɛl"),  # guard
+])
+def test_schwa_of_nouns_and_verbs_in_spel(nl, word, ipa):
+    """ipadict: kwispelen /ˈkʋɪs.pə.lə/, haspelen /ˈhɑs.pə.lə/, lispelen /ˈlɪs.pə.lə/, smiespelen /ˈsmiːs.pə.lə/, verhaspelen /vər.ˈhɑs.pə.lə/, gelispel /xə.ˈlɪs.pəl/, gospel /ˈɡɔs.pəl/, mispelboom /ˈmɪs.pəl.boːm/, voorspel /ˈvoːr.spɛl/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("nestel", "ˈnɛstəl"),
+    ("genesteld", "χəˈnɛstəlt"),
+    ("pustel", "ˈpʏstəl"),
+    ("bostel", "ˈbɔstəl"),
+    ("voorstel", "ˈvoᵊɹstɛl"),  # guard
+    ("ingesteld", "ˈɪŋχəstɛlt"),  # guard
+])
+def test_schwa_of_nouns_in_stel(nl, word, ipa):
+    """ipadict: nestel /ˈnɛs.təl/, pustel /ˈpʉs.təl/, bostel /ˈbɔs.təl/, voorstel /ˈvoːr.stɛl/, ingesteld /ˈɪŋ.ɣə.stɛlt/. genesteld has the schwa of nestelen /ˈnɛs.tə.lə/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("luistervink", "ˈlœystəɹvɪŋk"),
+    ("monsterverbond", "ˈmɔnstəɹvəɹbɔnt"),
+    ("luisterverhaal", "ˈlœystəɹvəɹɦaːl"),
+    ("schipperse", "ˈsχɪpəɹsə"),
+    ("uitsterven", "ˈœytstɛɹvən"),  # guard
+])
+def test_er_before_a_second_part(nl, word, ipa):
+    """ipadict: luistervink /ˈlœys.tər.vɪŋk/, monsterverbond /ˈmɔn.stər.vər.bɔnt/, schipperse /ˈsxɪ.pər.sə/, uitsterven /ˈœyt.stɛr.və/. luisterverhaal has the same first part."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("geldboete", "ˈχɛldbutə"),
+    ("halfzoete", "ˈɦɑlfsutə"),
+    ("oudtante", "ˈɑutɑntə"),
+    ("aanverwante", "ˈaːnvəɹʋɑntə"),
+    ("kwartfinale", "ˈkʋɑɹtfinaːlə"),
+    ("geesteszieke", "ˈχeistəsikə"),
+    ("schoolkranten", "ˈsχoulkrɑntən"),
+    ("tussenschakel", "ˈtʏsənsχaːkəl"),
+    ("opgeviste", "ˈɔpχəvɪstə"),
+    ("uitgewiste", "ˈœytχəʋɪstə"),
+    ("tandraderen", "ˈtɑndraːdərən"),
+    ("politieke", "pouliˈtikə"),  # guard
+    ("interessante", "ɪntərɛˈsɑntə"),  # guard
+])
+def test_stress_of_compounds(nl, word, ipa):
+    """ipadict: geldboete /ˈxɛld.buː.tə/, oudtante /ˈɑu.tɑn.tə/, aanverwante /ˈaːn.vər.ʋɑn.tə/, kwartfinale /ˈkʋɑrt.fiː.naː.lə/, geesteszieke /ˈxeːs.tə.siː.kə/, tussenschakel /ˈtʉ.sə.sxaː.kəl/, schoolkrant /ˈsxoːl.krɑnt/, tandrad /ˈtɑnd.rɑt/. The stress of the first part in the other compounds and participles is an inference from these words."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("autohandelaars", "ˈɑutouɦɑndəlaːɹs"),
+    ("wapenhandelaars", "ˈʋaːpənɦɑndəlaːɹs"),
+    ("lichtschakel", "ˈlɪχtsχaːkəl"),
+    ("tussenschakels", "ˈtʏsənsχaːkəls"),
+    ("terugvinden", "təˈrʏχfɪndən"),
+    ("terugvallen", "təˈrʏχfɑlən"),
+    ("bedelaars", "ˈbeidəlaːɹs"),  # guard
+    ("vrijmetselaars", "vrɛiˈmɛtsəlaːɹs"),  # guard
+    ("onnozelaars", "ɔˈnouzəlaːɹs"),  # guard
+    ("mirakel", "miːˈraːkəl"),  # guard
+])
+def test_stress_of_words_in_elaars_and_akel(nl, word, ipa):
+    """ipadict: autohandelaar /ˈɑu.toː.hɑn.də.laːr/, tussenschakel /ˈtʉ.sə.sxaː.kəl/, terugvinden /tə.ˈrʉx.fɪn.də/, terugvallen /tə.ˈrʉx.fɑ.lə/, bedelaar /ˈbeː.də.laːr/, vrijmetselaar /vrɛi.ˈmɛt.sə.laːr/, onnozelaar /ɔ.ˈnoː.zə.laːr/. The plural keeps the stress of the singular. wapenhandelaars and lichtschakel are inferences from these compounds."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("terugval", "təˈrʏχfɑl"),
+    ("terugvinden", "təˈrʏχfɪndən"),
+    ("terugvoeren", "təˈrʏχfurən"),
+    ("terugverdienen", "təˈrʏχfəɹdinən"),
+    ("terugkomen", "təˈrʏχkoumən"),  # guard
+    ("vliegveld", "ˈvliχfɛlt"),  # guard
+])
+def test_terug_ends_its_own_syllable(nl, word, ipa):
+    """ipadict: terugval /tə.ˈrʉx.fɑl/, terugvinden /tə.ˈrʉx.fɪn.də/, terugvoeren /tə.ˈrʉx.fuː.rə/, terugverdienen /tə.ˈrʉx.fər.diː.nə/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("dashboard", "ˈdɑʃbouɑɹt"),
+    ("gecrasht", "χəˈkrɑʃt"),
+    ("workshop", "ˈʋɔɹkʃɔp"),
+    ("talkshow", "ˈtɑlkʃɔʋ"),
+    ("slaapshirt", "ˈslaːpʃɪɹt"),
+    ("huishouden", "ˈɦœysɦɑudən"),  # guard
+    ("bedrijfshygiene", "bəˈdrɛifsɦiχinə"),  # guard
+    ("bondshotel", "ˈbɔntsɦoutəl"),  # guard
+    ("loshaken", "ˈlɔsɦaːkən"),  # guard
+    ("ijshockey", "ˈɛisɦɔkəi"),  # guard
+    ("grasshopper", "ˈχrɑsɦɔpəɹ"),  # guard
+    ("molshopen", "ˈmɔlsɦoupən"),  # guard
+    ("vuilnishopen", "ˈvœylnɪsɦoupən"),  # guard
+    ("damesshirt", "ˈdaːməsɦɪɹt"),  # guard: no sound is lost
+])
+def test_english_sh_inside_a_word(nl, word, ipa):
+    """The consonant [ʃ] is that of ipadict: dashboard /ˈdɛʃ.bɒːrt/, workshop /ˈʋʉrk.ʃɔp/, talkshow /ˈtɒːk.ʃoːʋ/. The English vowels of these words need a lexicon entry."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("verkoopprijs", "ˈvɛɹkouprɛis"),
+    ("verkooppunt", "ˈvɛɹkoupʏnt"),
+    ("verkoopcijfers", "ˈvɛɹkoupsɛifəɹs"),
+    ("verkooppunten", "ˈvɛɹkoupʏntən"),
+    ("verkoopster", "vəɹˈkoupstəɹ"),  # guard
+    ("verkopen", "vəɹˈkoupən"),  # guard
+    ("uitverkoop", "ˈœytfəɹkoup"),  # guard
+])
+def test_stress_of_compounds_with_the_noun_verkoop(nl, word, ipa):
+    """ipadict: verkoopprijs /ˈvɛr.koː.prɛis/, verkooppunt /ˈvɛr.koː.pʉnt/, verkoopster /vər.ˈkoːp.stər/, uitverkoop /ˈœyt.fər.koːp/. verkoopcijfers and verkooppunten are inferences from the other compounds."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("aangezwengeld", "ˈaːŋχəzʋɛŋəlt"),
+    ("gemangeld", "χəˈmɑŋəlt"),
+    ("gerangeld", "χəˈrɑŋəlt"),
+    ("gejengeld", "χəˈjɛŋəlt"),
+    ("gebengeld", "χəˈbɛŋəlt"),
+    ("gegorgeld", "χəˈχɔɹχəlt"),
+    ("prijzengeld", "ˈprɛizəŋχɛlt"),
+])
+def test_geld_and_verbs_in_gelen(nl, word, ipa):
+    """ipadict: jengelen /ˈjɛ.ŋə.lə/, gorgelen /ˈxɔr.ɣə.lə/, prijzengeld /ˈprɛi.zə.ɣɛlt/. The participles have the schwa of the infinitive."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("onbegrip", "ˈɔmbəχrɪp"),
+    ("onbehagen", "ˈɔmbəɦaːχən"),
+    ("onverstand", "ˈɔnvəɹstɑnt"),
+    ("onverlaat", "ˈɔnvəɹlaːt"),
+    ("onderdruk", "ˈɔndəɹdrʏk"),
+    ("mijnentwil", "ˈmɛinəntʋɪl"),
+    ("onzentwil", "ˈɔnzəntʋɪl"),
+    ("gejodel", "χəˈjoudəl"),
+    ("onbekend", "ɔmbəˈkɛnt"),  # guard
+    ("eenentwintig", "ˈeinɛntʋɪntəχ"),  # guard
+])
+def test_nouns_with_an_initial_stress(nl, word, ipa):
+    """ipadict: onbegrip /ˈɔm.bə.ɣrɪp/, onbehagen /ˈɔm.bə.haː.ɣə/, onverstand /ˈɔn.vər.stɑnt/, onverlaat /ˈɔn.vər.laːt/, onderdruk /ˈɔn.dər.drʉk/, mijnentwil /ˈmɛi.nənt.ʋɪl/, onzentwil /ˈɔn.zənt.ʋɪl/, gejodel /xə.ˈjoː.dəl/."""
+    assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("lemmet", "ˈlɛmət"),
+    ("target", "ˈtɑɹχət"),
+    ("starlet", "ˈstɑɹlət"),
+    ("omzet", "ˈɔmzɛt"),  # guard
+])
+def test_schwa_before_a_final_t(nl, word, ipa):
+    """ipadict: lemmet /ˈlɛ.mət/, target /ˈtɑr.ɣət/, starlet /ˈstɑr.lət/, omzet /ˈɔm.zɛt/."""
+    assert nl.transcribe(word) == ipa

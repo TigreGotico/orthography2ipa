@@ -1,0 +1,41 @@
+{
+ "lang": "mwl-x-ifanes",
+ "dataset": "mirandese_g2p",
+ "dataset_repo": "TigreGotico/mirandese_g2p",
+ "dataset_revision": "9a0039482f96236a23a3f569513abf358a6b4ba0",
+ "o2i_version": "10.4.0a1",
+ "spec_revision": "sha256:af7b39d89eb2a3d6133c4ed0b30c11e365ff2a0df965a1a3b6b4ac3ec280eb32",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "d5b7753f5bcfcee372d07481a7dd5f9aa90c076d53c160b2abe4ea3f4543309e",
+ "full": {
+  "n": 2,
+  "per": 0.5,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0,
+  "oracle_per_top3": 0.5,
+  "oracle_exact_top3": 0.0,
+  "oracle_per_top5": 0.5,
+  "oracle_exact_top5": 0.0,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 2,
+  "oracle_injected_alternatives": [
+   "mwl-x-ifanes ies",
+   "mwl-x-ifanes on"
+  ]
+ },
+ "ci_sample": {
+  "n": 2,
+  "per": 0.5,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0
+ }
+}

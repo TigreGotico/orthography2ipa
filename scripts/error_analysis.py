@@ -87,7 +87,7 @@ def analyze(lang: str, dataset: str, limit: int) -> dict:
         refs.setdefault(word, []).append(gold)
 
     engine = G2P(lang)
-    fold = HYP_FOLDS.get(dataset, str)
+    fold = HYP_FOLDS.get((dataset, lang), str)
 
     confusion: Dict[Tuple[Optional[str], Optional[str]], int] = defaultdict(int)
     worst_words: List[Tuple[float, str, str, str]] = []  # per, word, gold, hyp
