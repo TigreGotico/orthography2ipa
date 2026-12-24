@@ -1,4 +1,6 @@
 """English rules stop at the words of their class. Pages are Jones 1919, *An English Pronouncing Dictionary*."""
+import re
+
 import pytest
 
 from orthography2ipa import G2P
@@ -47,6 +49,10 @@ BRITISH = [
     ("americanism", "əˈmɛɹɪkənɪzəm"),  # p. 13
     ("mechanism", "ˈmɛkənɪzəm"), ("organisms", "ˈɔːɡənɪzəmz"), ("prism", "ˈpɹɪzəm"),
     ("dismiss", "dɪsˈmɪs"),
+    ("fraternize", "ˈfɹætənaɪz"),
+    ("repossess", "ˌɹiːpəˈzɛs"),
+    ("unidirectional", "ˌjuːnɪdɪˈɹɛkʃənəl"),
+    ("occurred", "əˈkɜːd"), ("barred", "ˈbɑːd"),
 ]
 AMERICAN = [
     ("poverty", "ˈpɑvɚti"), ("tolerate", "ˈtɑləɹeɪt"), ("postulate", "ˈpɑstəleɪt"),
@@ -62,6 +68,10 @@ KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin
 @pytest.mark.parametrize(("lang", "word", "ipa"), [
     *(("en-GB", *row) for row in BRITISH), *(("en-US", *row) for row in AMERICAN), *(("kri", *row) for row in KRIO),
     *((lang, "castle", "ˈkæsəl") for lang in ("en-CA", "en-GB-x-scotland")),
+    *((lang, word, ipa) for lang in ("en-CA", "en-IE", "en-GB-x-scotland") for word, ipa in [
+        ("sarcasm", "ˈsɑːɹkæzəm"), ("george", "ˈdʒɔːɹdʒ"), ("yourself", "jɔːɹˈsɛlf"), ("past", "ˈpæst"),
+        ("answer", "ˈænsəɹ"), ("suburb", "ˈsʌbɜːɹb"),
+    ]),
     *((lang, "grandma", "ˈɡɹænmɑː") for lang in ("en-CA", "en-GB-x-scotland")),
 ])
 def test_word(lang, word, ipa):
@@ -93,3 +103,13 @@ def test_words_with_the_stress_after_the_first_syllable(word, gb, us):
 ])
 def test_a_rule_leaves_words_of_another_shape(word, ipa):
     assert G2P("en-GB").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang", ["en-US", "en-CA", "en-IE", "en-GB-x-scotland"])
+def test_a_word_row_of_a_rhotic_accent_keeps_each_r(lang):
+    silent = {"dossier", "mrs", "february"}
+    lost = {
+        word for word, ipa in get(lang).word_exceptions.items()
+        if len(re.findall("r+", word.lower())) > len(re.findall("[ɹɚɝ]", str(ipa)))
+    }
+    assert lost <= silent
