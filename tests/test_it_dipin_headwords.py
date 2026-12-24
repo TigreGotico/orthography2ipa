@@ -113,7 +113,7 @@ PRINTED = [
     ("albergo", "al'bErgo", 246),
     ("temo", "'tEmo", 908),
     ("decimo", "'dEcimo", 442),
-    ("cinema", "ci'nEma", 396),
+    ("cinema", "'cinema", 396),
     ("euro", "'Euro", 488),
     ("alloggio", "al'lOGGo", 252),
     ("morbido", "'mOrbido", 672),
@@ -204,6 +204,16 @@ def test_regional_height_follows_the_printed_mark(word, toscana, umbria, marche,
     ("amnistia", "amniˈstia"),
     # [uo] in two syllables: indi'viduo p. 566, in'genuo p. 567, 'mutuo p. 679
     ("individuo", "indiˈviduo"), ("ingenuo", "inˈdʒɛnuo"), ("mutuo", "ˈmutuo"),
+    # homographs: the common reading is the noun; the other entry is a rare word or a verb form
+    ("panico", "ˈpaniko"), ("secondino", "sekonˈdino"), ("cinema", "ˈtʃinema"),
+    ("code", "ˈkode"),
+    # [dz] first, 'Qia p. 986, 'Qio p. 987
+    ("zia", "ˈdzia"), ("zio", "ˈdzio"),
+    # an ending of the stress lists inside a word with another stress
+    ("mongolia", "monˈɡɔlja"), ("immola", "iˈmːɔla"), ("chimere", "kiˈmɛre"), ("sottogola", "sotːoˈɡola"),
+    # open and close vowels of an antepenult stress
+    ("evito", "ˈɛvito"), ("lievito", "ˈljɛvito"), ("vertebra", "ˈvɛrtebra"), ("fosforo", "ˈfɔsforo"),
+    ("discepolo", "diʃˈʃepolo"), ("arcivescovo", "artʃiˈveskovo"), ("seggono", "ˈsɛɡːono"),
     # the ending keeps its glide
     ("materia", "maˈtɛrja"), ("storia", "ˈstɔrja"), ("famiglia", "faˈmiʎʎa"), ("serie", "ˈsɛrje"),
     # e'redito p. 480, ne'cessito p. 685
