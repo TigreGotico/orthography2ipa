@@ -162,6 +162,16 @@
       "url": "https://en.wikipedia.org/w/index.php?title=General_American_English&oldid=1390231782",
       "pages": null,
       "notes": null
+    },
+    {
+      "id": "kenyon1940",
+      "author": "Kenyon, J. S.",
+      "year": 1940,
+      "title": "American Pronunciation, 8th edition",
+      "publisher": "George Wahr, Ann Arbor",
+      "url": "https://archive.org/details/americanpronunci00keny",
+      "pages": null,
+      "notes": "§§352-357: the r diphthongs of General American."
     }
   ],
   "wikipedia": [
@@ -3773,10 +3783,10 @@
         "ɪəɹ"
       ],
       "surface": "ɪɹ",
-      "source_id": "wp_general_american",
-      "locator": "section 'R-colored vowels'",
-      "citation_status": "partial",
-      "notes": "[ɪɹ] for hear, year. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+      "source_id": "kenyon1940",
+      "locator": "§306 p. 191 and §352 p. 217",
+      "citation_status": "cited",
+      "notes": "[ɪɹ] for hear, year. In General American the vowel of here, there and poor is one separate vowel and then the retroflex position (§306), and the r diphthongs end in the r-coloured vowel where the British ones end in [ə] (§352). The spec writes the r-coloured element [ɹ]."
     },
     {
       "id": "EN_US_SQUARE_ONE_VOWEL",
@@ -3784,10 +3794,10 @@
         "ɛəɹ"
       ],
       "surface": "ɛɹ",
-      "source_id": "wp_general_american",
-      "locator": "section 'R-colored vowels'",
-      "citation_status": "partial",
-      "notes": "[ɛɹ] for care, hair. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+      "source_id": "kenyon1940",
+      "locator": "§306 p. 191 and §352 p. 217",
+      "citation_status": "cited",
+      "notes": "[ɛɹ] for care, hair. In General American the vowel of here, there and poor is one separate vowel and then the retroflex position (§306), and the r diphthongs end in the r-coloured vowel where the British ones end in [ə] (§352). The spec writes the r-coloured element [ɹ]."
     },
     {
       "id": "EN_US_CURE_ONE_VOWEL",
@@ -3795,10 +3805,10 @@
         "ʊəɹ"
       ],
       "surface": "ʊɹ",
-      "source_id": "wp_general_american",
-      "locator": "section 'R-colored vowels'",
-      "citation_status": "partial",
-      "notes": "[ʊɹ] for tour. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+      "source_id": "kenyon1940",
+      "locator": "§306 p. 191 and §352 p. 217",
+      "citation_status": "cited",
+      "notes": "[ʊɹ] for tour. In General American the vowel of here, there and poor is one separate vowel and then the retroflex position (§306), and the r diphthongs end in the r-coloured vowel where the British ones end in [ə] (§352). The spec writes the r-coloured element [ɹ]."
     },
     {
       "id": "EN_US_CURE_YOD_ONE_VOWEL",
@@ -3806,10 +3816,10 @@
         "jʊəɹ"
       ],
       "surface": "jʊɹ",
-      "source_id": "wp_general_american",
-      "locator": "section 'R-colored vowels'",
-      "citation_status": "partial",
-      "notes": "[jʊɹ] for pure. The article gives [ɛəɹ] and [ɪəɹ] and says that they are 'sometimes monophthongized towards [ɛɹ] and [ɪɹ]'. CMUdict writes one vowel and R in these words, and the closed-class rows (here, there) follow it, so hear and here agree."
+      "source_id": "kenyon1940",
+      "locator": "§306 p. 191 and §352 p. 217",
+      "citation_status": "cited",
+      "notes": "[jʊɹ] for pure. In General American the vowel of here, there and poor is one separate vowel and then the retroflex position (§306), and the r diphthongs end in the r-coloured vowel where the British ones end in [ə] (§352). The spec writes the r-coloured element [ɹ]."
     },
     {
       "id": "EN_GB_PREVOCALIC_R_OR",

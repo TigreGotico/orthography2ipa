@@ -31,6 +31,10 @@
   "lo.jsonl",
   0
  ],
+ "candidates": [
+  "en-GB.jsonl",
+  200
+ ],
  "clitic_marks": [
   "pt-PT+words.jsonl",
   200

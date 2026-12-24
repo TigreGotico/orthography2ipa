@@ -430,21 +430,22 @@ Third, the confidence signal shows where learned capacity pays off. Every featur
 ### A feature record
 
 ```python
-for wf in en.features("cough"):
+for wf in en.features("slough"):
     print(wf.word, "confidence", round(wf.confidence, 4))
     for gr in wf.graphemes:
         print(gr.as_dict())
 ```
 
 ```text
-cough confidence 0.6321
-{'grapheme': 'c', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'k', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
-{'grapheme': 'ough', 'index': 1, 'position': 'final', 'span_start': 1, 'span_end': 5, 'prev': 'c', 'next': None, 'prev2': None, 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+slough confidence 0.6321
+{'grapheme': 's', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'l', 'prev2': None, 'next2': 'ough', 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 's', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+{'grapheme': 'l', 'index': 1, 'position': 'medial', 'span_start': 1, 'span_end': 2, 'prev': 's', 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'l', 'top1_cost': 0.0, 'margin': None, 'n_candidates': 1, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+{'grapheme': 'ough', 'index': 2, 'position': 'final', 'span_start': 2, 'span_end': 6, 'prev': 'l', 'next': None, 'prev2': 's', 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
 ```
 
-⟨cough⟩ is one word with two grapheme slots. Its confidence of 0.6321 marks it as ambiguous, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
+⟨slough⟩ is one word with three grapheme slots. Its confidence of 0.6321 marks it as ambiguous, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
 
-The `candidates` field of the dataclass holds the full ranked lattice of the slot, the same six options as in [A worked example](#a-worked-example). The dict from `as_dict` leaves it out, so that every value stays a scalar for CRF libraries. A rescorer re-costs exactly these six options. For *cough* /kɒf/ the model must lift `ɒf` to the front, and for *tough* /tʌf/ it must lift `ʌf`.
+The `candidates` field of the dataclass holds the full ranked lattice of the slot, the same six options as in [A worked example](#a-worked-example). The dict from `as_dict` leaves it out, so that every value stays a scalar for CRF libraries. A rescorer re-costs exactly these six options. For *slough* /slaʊ/, the wet ground, the model must lift `aʊ` to the front, and for the verb *slough* /slʌf/ it must lift `ʌf`.
 
 ### Record shape
 
