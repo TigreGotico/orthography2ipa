@@ -5,6 +5,144 @@
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
   "word_exceptions": {
+    "rispettuoso": "rispetːuˈoso",
+    "rispettuosa": "rispetːuˈosa",
+    "rispettuosi": "rispetːuˈosi",
+    "rispettuose": "rispetːuˈose",
+    "irrispettuoso": "irːispetːuˈoso",
+    "irrispettuosa": "irːispetːuˈosa",
+    "irrispettuosi": "irːispetːuˈosi",
+    "irrispettuose": "irːispetːuˈose",
+    "difettuoso": "difetːuˈoso",
+    "difettuosa": "difetːuˈosa",
+    "difettuosi": "difetːuˈosi",
+    "difettuose": "difetːuˈose",
+    "talentuoso": "talentuˈoso",
+    "talentuosa": "talentuˈosa",
+    "talentuosi": "talentuˈosi",
+    "talentuose": "talentuˈose",
+    "affettuosa": "afːetːuˈosa",
+    "affettuose": "afːetːuˈose",
+    "affettuosi": "afːetːuˈosi",
+    "affettuoso": "afːetːuˈoso",
+    "anfrattuosa": "aɱfratːuˈosa",
+    "anfrattuose": "aɱfratːuˈose",
+    "anfrattuosi": "aɱfratːuˈosi",
+    "anfrattuoso": "aɱfratːuˈoso",
+    "delittuosa": "delitːuˈosa",
+    "delittuose": "delitːuˈose",
+    "delittuosi": "delitːuˈosi",
+    "delittuoso": "delitːuˈoso",
+    "estuosa": "estuˈosa",
+    "estuose": "estuˈose",
+    "estuosi": "estuˈosi",
+    "estuoso": "estuˈoso",
+    "flessuosa": "flesːuˈosa",
+    "flessuose": "flesːuˈose",
+    "flessuosi": "flesːuˈosi",
+    "flessuoso": "flesːuˈoso",
+    "fruttuosa": "frutːuˈosa",
+    "fruttuose": "frutːuˈose",
+    "fruttuosi": "frutːuˈosi",
+    "fruttuoso": "frutːuˈoso",
+    "impetuosa": "impetuˈosa",
+    "impetuose": "impetuˈose",
+    "impetuosi": "impetuˈosi",
+    "impetuoso": "impetuˈoso",
+    "incestuosa": "inʲtʃestuˈosa",
+    "incestuose": "inʲtʃestuˈose",
+    "incestuosi": "inʲtʃestuˈosi",
+    "incestuoso": "inʲtʃestuˈoso",
+    "infruttuosa": "iɱfrutːuˈosa",
+    "infruttuose": "iɱfrutːuˈose",
+    "infruttuosi": "iɱfrutːuˈosi",
+    "infruttuoso": "iɱfrutːuˈoso",
+    "lussuosa": "lusːuˈosa",
+    "lussuose": "lusːuˈose",
+    "lussuosi": "lusːuˈosi",
+    "lussuoso": "lusːuˈoso",
+    "luttuosa": "lutːuˈosa",
+    "luttuose": "lutːuˈose",
+    "luttuosi": "lutːuˈosi",
+    "luttuoso": "lutːuˈoso",
+    "montuosa": "montuˈosa",
+    "montuose": "montuˈose",
+    "montuosi": "montuˈosi",
+    "montuoso": "montuˈoso",
+    "mostruosa": "mostruˈosa",
+    "mostruose": "mostruˈose",
+    "mostruosi": "mostruˈosi",
+    "mostruoso": "mostruˈoso",
+    "portuosa": "portuˈosa",
+    "portuose": "portuˈose",
+    "portuosi": "portuˈosi",
+    "portuoso": "portuˈoso",
+    "presuntuosa": "presuntuˈosa",
+    "presuntuose": "presuntuˈose",
+    "presuntuosi": "presuntuˈosi",
+    "pretestuosa": "pretestuˈosa",
+    "pretestuose": "pretestuˈose",
+    "pretestuosi": "pretestuˈosi",
+    "pretestuoso": "pretestuˈoso",
+    "sinuosa": "sinuˈosa",
+    "sinuose": "sinuˈose",
+    "sinuosi": "sinuˈosi",
+    "sinuoso": "sinuˈoso",
+    "sontuosa": "sontuˈosa",
+    "sontuose": "sontuˈose",
+    "sontuosi": "sontuˈosi",
+    "sontuoso": "sontuˈoso",
+    "tortuosa": "tortuˈosa",
+    "tortuose": "tortuˈose",
+    "tortuosi": "tortuˈosi",
+    "tortuoso": "tortuˈoso",
+    "tumultuosa": "tumultuˈosa",
+    "tumultuose": "tumultuˈose",
+    "tumultuosi": "tumultuˈosi",
+    "tumultuoso": "tumultuˈoso",
+    "untuosa": "untuˈosa",
+    "untuose": "untuˈose",
+    "untuosi": "untuˈosi",
+    "untuoso": "untuˈoso",
+    "virtuosa": "virtuˈosa",
+    "virtuose": "virtuˈose",
+    "virtuosi": "virtuˈosi",
+    "virtuoso": "virtuˈoso",
+    "voluttuosa": "volutːuˈosa",
+    "voluttuose": "volutːuˈose",
+    "voluttuosi": "volutːuˈosi",
+    "voluttuoso": "volutːuˈoso",
+    "paradisiaco": "paradiˈsiako",
+    "paradisiaca": "paradiˈsiaka",
+    "paradisiache": "paradiˈsiake",
+    "paradisiaci": "paradiˈsiatʃi",
+    "afrodisiaco": "afrodiˈsiako",
+    "afrodisiaca": "afrodiˈsiaka",
+    "afrodisiache": "afrodiˈsiake",
+    "afrodisiaci": "afrodiˈsiatʃi",
+    "borghesia": "borɡeˈsia",
+    "afasia": "afaˈsia",
+    "visuale": "visuˈale",
+    "presuntuoso": "presuntuˈoso",
+    "desiò": "desiˈɔ",
+    "posacenere": "posaˈtʃenere",
+    "incisoria": "inʲtʃisoˈria",
+    "isocoria": "isokoˈria",
+    "incisorie": "inʲtʃisoˈrie",
+    "isocorie": "isokoˈrie",
+    "esattoria": "esatːoˈria",
+    "esattorie": "esatːoˈrie",
+    "abiogenesi": "abioˈdʒɛnesi",
+    "aerobiosi": "aerobiˈɔsi",
+    "antibiosi": "antibiˈɔsi",
+    "biogenesi": "bioˈdʒɛnesi",
+    "biosintesi": "bioˈsintesi",
+    "esobiologia": "esobioloˈdʒia",
+    "ubbioso": "ubːiˈoso",
+    "diocesi": "diˈɔtʃesi",
+    "tunisia": "tuniˈsia",
+    "isaia": "isaˈia",
+    "luisa": "luˈisa",
     "anestesia": "anesteˈsia",
     "diagnosi": "diˈaɲɲosi",
     "dialisi": "diˈalisi",
@@ -19,7 +157,8 @@
     "fantasie": "fantaˈsie",
     "poesie": "poeˈsie",
     "eresie": "ereˈsie",
-    "ipocrisie": "ipokriˈsie"
+    "ipocrisie": "ipokriˈsie",
+    "ebbi": "ˈebːi"
   },
   "allophone_rules": [
     {
@@ -52,6 +191,383 @@
         "chiesa"
       ],
       "notes": "DìPIn (Canepari 2026) gives chiesa as 'ˈkjɛza, -je- [tr ɛ, uml e]' (p. 390): the Umbrian reading is close [je], so the open-vowel word rule does not apply."
+    },
+    {
+      "id": "IT_E_CLOSE_HEADWORD",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "word": [
+        "accrescere", "addebiti", "addebito", "allieva", "allievi", "allievo", "ammettere",
+        "antenna", "appartiene", "artefice", "assegnano", "assieme", "attenta", "attento",
+        "avverano", "balena", "banchiere", "bandiera", "barriera", "battesimo", "beccano",
+        "begli", "bel", "bettola", "bicchiere", "bistecca", "cancelliere", "cantiere",
+        "capezzoli", "capezzolo", "carnefice", "cattolicesimo", "cavaliere", "cenere", "ceneri",
+        "centra", "centri", "centro", "ceto", "chiese", "chiesi", "chiesta", "chieste",
+        "chiesti", "chiesto", "collier", "commettere", "compromettere", "concentra",
+        "concentrano", "concentri", "concentro", "connesso", "connettere", "consegnano",
+        "conviene", "corriere", "costiera", "credano", "credere", "crediti", "credito",
+        "crescano", "crescere", "cresta", "danneggiano", "debba", "debbo", "debita", "debiti",
+        "debito", "debole", "deboli", "deve", "devi", "devo", "devono", "didietro", "dieci",
+        "dieta", "dietro", "dimettere", "discendono", "divieto", "dossier", "emettere",
+        "epicentro", "esempi", "esempio", "femmina", "femmine", "festeggiano", "fregano",
+        "freno", "frontiera", "fruttivendolo", "galleggiano", "giardiniere", "grembo", "ieri",
+        "impegnano", "impiego", "inchiesta", "inchieste", "indebita", "indietro", "infermiere",
+        "insegnano", "insieme", "intromettere", "legano", "leggera", "leggeri", "leggero",
+        "lesse", "lessi", "lieto", "lieve", "lievi", "lievito", "maestra", "maestri", "maestro",
+        "maniera", "manomettere", "mantieni", "marciapiede", "membro", "mentore", "messaggeri",
+        "messaggero", "mestiere", "mettano", "mettere", "miniera", "nebbia", "negano", "niente",
+        "omettere", "passeggera", "passeggeri", "passeggero", "pensiero", "permettano",
+        "permettere", "perseguitano", "pesano", "pettegola", "piega", "piena", "pieno",
+        "pompelmo", "pompieri", "portacenere", "portiera", "posseggo", "posseggono", "possiedo",
+        "preghiera", "prelievi", "prelievo", "prezzemolo", "prigioniero", "promettere",
+        "quaresima", "quartiere", "quiete", "ragioniere", "retrovendono", "richiedere",
+        "richiesta", "richieste", "richiesti", "richiesto", "rilievi", "rilievo", "rimettere",
+        "ritenta", "rivelano", "rivendere", "rivendono", "scarseggiano", "scatenano",
+        "scegliere", "scendere", "scendono", "scettro", "scheletri", "scheletro", "schermo",
+        "scherzo", "schiena", "schietto", "scogliera", "scommettere", "scoscendono", "sede",
+        "segale", "segga", "seggi", "seggono", "segnano", "seguano", "seguo", "semina",
+        "seppero", "siede", "siete", "sirena", "smettano", "smettere", "sollievo",
+        "soprasseggono", "sorvegliano", "sottomettere", "spegnere", "spento", "stelle",
+        "sterco", "straniero", "svegliano", "svelta", "svelte", "svelti", "svelto", "svendere",
+        "svendono", "teiera", "tempio", "tenta", "tentano", "tento", "teschio", "trascendono",
+        "trasmettere", "trenta", "vedano", "vedova", "vedove", "vedovo", "vendere", "vendita",
+        "vendono", "venne", "verde", "verdi", "vescovi", "vescovo", "viene"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: allievo 252, antenna 264, appartiene 268, assieme 280, balena 295, banchiere 296, bandiera 296, barriera 300, bicchiere 314, bistecca 318, cancelliere 355, cantiere 358, cavaliere 376, centro 381, chiesto 390, connesso 413, conviene 416, corriere 421, costiera 424, cresta 428, debbo 441, debito 441, devo 449, didietro 451, dieci 451, dieta 451, dietro 452, divieto 458, esempio 483, freno 508, frontiera 509, giardiniere 528, grembo 541, ieri 560, impiego 563, inchiesta 564, indietro 565, infermiere 566, insieme 569, lieto 606, lieve 606, lievito 606, maestro 623, maniera 631, mantieni 632, marciapiede 634, membro 648, mentore 650, messaggero 652, mestiere 653, miniera 659, nebbia 684, niente 690, pensiero 736, piega 747, piena 748, pieno 748, pompieri 762, portiera 766, possiedo 767, preghiera 771, prelievo 771, prigioniero 774, quartiere 786, quiete 788, ragioniere 793, richiedere 806, richiesto 806, rilievo 808, scendere 841, scheletro 841, schermo 841, scherzo 842, schiena 842, scogliera 845, sede 850, seggo 850, seguo 851, siede 863, siete 863, sirena 867, sollievo 872, spento 879, straniero 890, tempio 908, tento 909, teschio 913, trenta 930, vendere 955, vendita 955, venne 956, verde 957, verdi 957, viene 962. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, allievo 252, artefice 277, assegno 280, attento 283, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, centro 381, ceto 385, chiese 390, chiesi 390, chiesto 390, collier 406, concentro 411, connettere 413, credito 426, credo 426, cresco 427, debito 441, dimettere 453, emettere 474, epicentro 478, esempio 483, frego 508, fruttivendolo 510, galleggio 515, impegno 563, inchiesta 564, indebito 565, insegno 569, intromettere 571, leggero 600, lego 600, lesse 603, lessi 603, lieve 606, maestro 623, manomettere 631, messaggero 652, mettere 654, nego 685, omettere 703, passeggero 728, permettere 739, perseguito 740, pesano 741, pettegolo 744, pompelmo 762, portacenere 765, posseggo 767, prelievo 771, prezzemolo 774, quaresima 786, richiesto 806, rilievo 808, rimettere 808, ritento 812, rivelo 812, scateno 841, scettro 841, scheletro 841, schietto 842, segale 850, seggo 850, segno 850, seguo 851, semina 852, seppero 854, smettere 869, smetto 869, sorveglio 876, sottomettere 876, spegnere 879, stella 886, sterco 887, sveglio 897, svelto 897, teiera 907, tento 909, vedano 953, vedova 954, vescovo 960."
+    },
+    {
+      "id": "IT_E_CLOSE_HEADWORD_IE",
+      "phonemes": [
+        "je"
+      ],
+      "surface": "je",
+      "stress": "stressed",
+      "word": [
+        "allieva", "allievi", "allievo", "appartiene", "assieme", "banchiere", "bandiera",
+        "barriera", "bicchiere", "cancelliere", "cantiere", "cavaliere", "chiese", "chiesi",
+        "chiesta", "chieste", "chiesti", "chiesto", "collier", "conviene", "corriere",
+        "costiera", "didietro", "dieci", "dieta", "dietro", "divieto", "dossier", "frontiera",
+        "giardiniere", "ieri", "impiego", "inchiesta", "inchieste", "indietro", "infermiere",
+        "insieme", "lieto", "lieve", "lievi", "lievito", "maniera", "mantieni", "marciapiede",
+        "mestiere", "miniera", "niente", "pensiero", "piega", "piena", "pieno", "pompieri",
+        "portiera", "possiedo", "preghiera", "prelievi", "prelievo", "prigioniero", "quartiere",
+        "quiete", "ragioniere", "richiedere", "richiesta", "richieste", "richiesti",
+        "richiesto", "rilievi", "rilievo", "scegliere", "schiena", "schietto", "scogliera",
+        "siede", "siete", "sollievo", "straniero", "teiera", "viene"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_E_CLOSE_HEADWORD where the vowel letter is in the diphthong ⟨ie⟩. dossier 462, scegliere 841."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_IE_REGIONAL",
+      "phonemes": [
+        "je"
+      ],
+      "surface": "jɛ",
+      "stress": "stressed",
+      "word": [
+        "allegro", "allenano", "bestia", "bestie", "canestro", "cieca", "clemente", "cometa",
+        "cristianesimo", "crudele", "dettagli", "divenne", "diventa", "divento", "eccentrico",
+        "elenco", "erta", "febbre", "feccia", "fedele", "genere", "gesso", "getta", "getto",
+        "gregge", "incantesimi", "incantesimo", "infedele", "intera", "intero", "lena", "leva",
+        "levi", "levo", "medesimo", "mescola", "mescolano", "mescoli", "pergamena", "primavera",
+        "proiettile", "proiettili", "remo", "rilevo", "sedia", "sedie", "senna", "senza",
+        "sincera", "sinceri", "sincero", "teme", "temi", "temo", "tenero", "tregua", "treni",
+        "treno", "zenzero"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_E_OPEN_HEADWORD_REGIONAL where the vowel letter is in the diphthong ⟨ie⟩."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_EI_REGIONAL",
+      "phonemes": [
+        "ej"
+      ],
+      "surface": "ɛj",
+      "stress": "stressed",
+      "word": [
+        "allegro", "allenano", "bestia", "bestie", "canestro", "cieca", "clemente", "cometa",
+        "cristianesimo", "crudele", "dettagli", "divenne", "diventa", "divento", "eccentrico",
+        "elenco", "erta", "febbre", "feccia", "fedele", "genere", "gesso", "getta", "getto",
+        "gregge", "incantesimi", "incantesimo", "infedele", "intera", "intero", "lena", "leva",
+        "levi", "levo", "medesimo", "mescola", "mescolano", "mescoli", "pergamena", "primavera",
+        "proiettile", "proiettili", "remo", "rilevo", "sedia", "sedie", "senna", "senza",
+        "sincera", "sinceri", "sincero", "teme", "temi", "temo", "tenero", "tregua", "treni",
+        "treno", "zenzero"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_E_OPEN_HEADWORD_REGIONAL where the vowel letter is in the diphthong ⟨ei⟩."
+    },
+    {
+      "id": "IT_E_OPEN_HEADWORD_REGIONAL",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "word": [
+        "allegro", "allenano", "bestia", "bestie", "canestro", "cieca", "clemente", "cometa",
+        "cristianesimo", "crudele", "dettagli", "divenne", "diventa", "divento", "eccentrico",
+        "elenco", "erta", "febbre", "feccia", "fedele", "genere", "gesso", "getta", "getto",
+        "gregge", "incantesimi", "incantesimo", "infedele", "intera", "intero", "lena", "leva",
+        "levi", "levo", "medesimo", "mescola", "mescolano", "mescoli", "pergamena", "primavera",
+        "proiettile", "proiettili", "remo", "rilevo", "sedia", "sedie", "senna", "senza",
+        "sincera", "sinceri", "sincero", "teme", "temi", "temo", "tenero", "tregua", "treni",
+        "treno", "zenzero"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks the open vowel for this lect: allegro 251, bestia 312, canestro 356, cieca 394, clemente 400, cometa 409, crudele 430, dettagli 448, divenne 457, divento 457, eccentrico 468, elenco 471, erta 482, febbre 494, feccia 495, fedele 495, genere 522, gesso 524, getto 524, gregge 541, incantesimo 564, infedele 566, intero 570, lena 601, levo 604, pergamena 738, primavera 774, proiettile 776, remo 801, rilevo 808, sedia 850, senna 853, senza 854, sinceri 865, sincero 865, temi 908, temo 908, tenero 909, tregua 929, treno 930, zenzero 985. More: alleno 251, cristianesimo 429, incantesimo 564, medesimo 645, mescola 652, mescolo 652."
+    },
+    {
+      "id": "IT_O_CLOSE_HEADWORD",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "o",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "word": [
+        "abbandonano", "accorrere", "adorano", "apollo", "apposto", "bisogna", "bisogno",
+        "bosco", "carogna", "ciondolo", "cocomero", "complica", "complicano", "composta",
+        "composto", "concorrere", "conoscano", "conoscere", "correre", "corridoio", "crosta",
+        "croste", "disposizione", "divorano", "doccia", "donano", "dopo", "esposizione",
+        "folla", "folle", "folli", "forbice", "forbici", "fottano", "fottere", "giovane",
+        "giovani", "gocciola", "golfo", "gomiti", "gomito", "gonna", "incrociano", "innamorano",
+        "lavorano", "liquore", "logora", "midollo", "migliorano", "minigonna", "nascosto",
+        "nome", "odorano", "ogni", "orco", "orgoglio", "peggiorano", "percorrere", "perdonano",
+        "porga", "porge", "porgere", "porgi", "porgo", "portino", "posta", "proposito",
+        "proposto", "quattordici", "ragionano", "riconoscere", "ricorrere", "ricovero",
+        "rincorrere", "riposi", "rovere", "scopano", "scorciatoia", "scorgere", "scorrere",
+        "scorse", "serbatoio", "sfogo", "sfottere", "soccorrere", "sognano", "sonno",
+        "soprannome", "sorge", "sorgere", "sottoposto", "sporgere", "toccano", "torta",
+        "trascorrere", "vergogna", "vergognano", "vergogno", "volgono", "votano"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: apposto 268, bisogna 317, bisogno 317, bosco 327, carogna 366, ciondolo 397, composta 411, composto 411, corridoio 421, crosta 430, disposizione 456, doccia 458, dopo 461, esposizione 485, folla 503, folle 503, forbici 504, golfo 536, gonna 537, liquore 609, midollo 656, nascosto 682, nome 692, ogni 700, orco 707, orgoglio 707, porgere 764, posta 767, proposito 777, proposto 777, quattordici 787, ricovero 806, scorciatoia 846, serbatoio 855, sfogo 859, sonno 874, soprannome 874, sorge 875, sorgere 875, sottoposto 876, sporgere 882, torta 923, vergogna 958, vergogno 958. The stressed ⟨o⟩ is close in the DìPIn headword (Canepari 2026), against IT_O_OPEN_ANTEPENULT. conoscere 413, correre 421, giovane 530, gomito 537, percorrere 737, ricorrere 806, scorrere 847, trascorrere 928. More words with the close vowel in this lect: adoro 238, apollo 267, cocomero 403, complico 410, concorrere 412, conosco 413, crosta 430, divoro 458, dono 461, forbici 504, fottere 506, gocciola 535, gomito 537, incrocio 565, innamoro 568, lavoro 598, logoro 612, miglioro 657, minigonna 659, odoro 699, peggioro 733, perdono 738, porgi 765, porto 766, riconoscere 806, rincorrere 809, riposi 810, rovere 820, scopo 846, scorgere 846, scorse 847, sfottere 859, soccorrere 870, sogno 871, vergogno 958, volgo 969, voto 970."
+    },
+    {
+      "id": "IT_O_CLOSE_HEADWORD_IO",
+      "phonemes": [
+        "jo"
+      ],
+      "surface": "jo",
+      "stress": "stressed",
+      "word": [
+        "ciondolo", "corridoio", "disposizione", "esposizione", "giovane", "giovani",
+        "gocciola", "migliorano", "orgoglio", "peggiorano", "ragionano", "serbatoio"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_O_CLOSE_HEADWORD where the vowel letter is in the diphthong ⟨io⟩. giovane 530."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_IO_REGIONAL",
+      "phonemes": [
+        "jo"
+      ],
+      "surface": "jɔ",
+      "stress": "stressed",
+      "word": [
+        "arrosto",
+        "atroce",
+        "colonna",
+        "complice",
+        "controlla",
+        "controlli",
+        "controllo",
+        "coppa",
+        "corsi",
+        "costi",
+        "crollo",
+        "enorme",
+        "enormi",
+        "esplodere",
+        "feroce",
+        "formula",
+        "grotta",
+        "insonnia",
+        "intoppo",
+        "motto",
+        "nodo",
+        "norma",
+        "piove",
+        "piovere",
+        "piovono",
+        "veloce",
+        "vodka"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_O_OPEN_HEADWORD_REGIONAL where the vowel letter is in the diphthong ⟨io⟩."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_OI_REGIONAL",
+      "phonemes": [
+        "oj"
+      ],
+      "surface": "ɔj",
+      "stress": "stressed",
+      "word": [
+        "arrosto",
+        "atroce",
+        "colonna",
+        "complice",
+        "controlla",
+        "controlli",
+        "controllo",
+        "coppa",
+        "corsi",
+        "costi",
+        "crollo",
+        "enorme",
+        "enormi",
+        "esplodere",
+        "feroce",
+        "formula",
+        "grotta",
+        "insonnia",
+        "intoppo",
+        "motto",
+        "nodo",
+        "norma",
+        "piove",
+        "piovere",
+        "piovono",
+        "veloce",
+        "vodka"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "IT_O_OPEN_HEADWORD_REGIONAL where the vowel letter is in the diphthong ⟨oi⟩."
+    },
+    {
+      "id": "IT_O_OPEN_HEADWORD_REGIONAL",
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "word": [
+        "arrosto",
+        "atroce",
+        "colonna",
+        "complice",
+        "controlla",
+        "controlli",
+        "controllo",
+        "coppa",
+        "corsi",
+        "costi",
+        "crollo",
+        "enorme",
+        "enormi",
+        "esplodere",
+        "feroce",
+        "formula",
+        "grotta",
+        "insonnia",
+        "intoppo",
+        "motto",
+        "nodo",
+        "norma",
+        "piove",
+        "piovere",
+        "piovono",
+        "veloce",
+        "vodka"
+      ],
+      "source_id": "canepari2026",
+      "locator": "dictionary headwords, page after each word in the notes",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks the open vowel for this lect: arrosto 276, atroce 282, colonna 407, complice 410, controllo 416, coppa 417, corsi 421, costi 424, crollo 430, enorme 477, esplodere 484, feroce 496, formulo 505, grotta 543, insonnia 569, intoppo 571, motto 675, nodo 692, norma 693, piove 751, piovere 751, veloce 955, vodka 968."
+    },
+    {
+      "id": "IT_E_OPEN_EBBE",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
+    },
+    {
+      "id": "IT_E_OPEN_EBBERO",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "r"
+      ],
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
     }
   ],
   "positional_graphemes": {
@@ -227,6 +743,16 @@
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
+    {
+      "id": "canepari2026",
+      "author": "Canepari, L.",
+      "year": 2026,
+      "title": "Dizionario di pronuncia italiana neutra (DìPIn)",
+      "publisher": "Canipa",
+      "url": null,
+      "pages": "94-103",
+      "notes": "READ (saved extract and rendered pages). §3.10.1 p. 94 defines /-'-/ as stress on the syllable before the suffix. The suffix lists of pp. 96-103 give -abile, -evole, -ibile, -ico, -logo, -grafo, -metro, -fero, -fono and -issimo as proparoxytone, and p. 99 lists the stressed -ìa endings. The headwords of the word_exceptions rows are cited by page in the stress notes."
+    },
     {
       "id": "maiden_parry1997",
       "author": "Maiden, M. & Parry, M. (eds.)",

@@ -75,8 +75,8 @@ PROBES = [
     ("vernici", "verˈnitʃi"),         # it.wiktionary vernice /verˈnit͡ʃe/
     ("affatica", "afːaˈtika"),        # follows fatica, p. 494
     ("affatico", "afːaˈtiko"),
-    ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
-    ("elettrica", "eˈletːrika"),
+    ("elettrico", "eˈlɛtːriko"),      # DìPIn p. 472
+    ("elettrica", "eˈlɛtːrika"),
     ("storica", "ˈstɔrika"),          # -orica class; follows storico, DìPIn p. 889
     ("storici", "ˈstɔritʃi"),
     ("storiche", "ˈstɔrike"),
@@ -107,8 +107,8 @@ UNCHANGED = [
     ("montano", "monˈtano"),
     ("polmonite", "polmoˈnite"),
     ("chirurgo", "kiˈrurɡo"),
-    ("mandorla", "manˈdorla"),        # ENI §3.1 exception to the closed-penult rule
-    ("polizza", "poˈlitːsa"),         # ENI §3.1 exception
+    ("mandorla", "ˈmandorla"),        # DìPIn p. 630
+    ("polizza", "ˈpɔlitːsa"),         # DìPIn p. 760
     ("amici", "aˈmitʃi"),
     ("antichi", "anˈtiki"),
     ("fatiche", "faˈtike"),
@@ -234,10 +234,8 @@ def test_class_has_three_words(ending, words):
     assert len(words) >= 3
 
 
-# Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico
-# (p. 739); no listed class covers them (issue 3013).
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
+# DìPIn gives antepenult stress to nobile (p. 691) and periodico (p. 739).
 @pytest.mark.parametrize("word", ["nobile", "periodico"])
-def test_unlisted_proparoxytone(word):
+def test_listed_proparoxytone(word):
     ipa = G2P("it-IT").transcribe_word(word)
     assert _nuclei_after_stressed_vowel(ipa) == 2, ipa

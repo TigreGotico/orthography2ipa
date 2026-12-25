@@ -70,9 +70,9 @@ ROWS = [
 
 # word, source, expected: forms that the changes must not reach
 KEPT = [
-    ("liceo", "stressed -èo: DìPIn p. 98 -eo entry", "liˈtʃeo"),
-    ("museo", "stressed -èo", "muˈzeo"),
-    ("europeo", "stressed -èo", "ewroˈpeo"),
+    ("liceo", "stressed -èo: DìPIn p. 606", "liˈtʃɛo"),
+    ("museo", "stressed -èo: DìPIn p. 678", "muˈzɛo"),
+    ("europeo", "stressed -èo", "ewroˈpɛo"),
     ("famosi", "plural of -oso, DìPIn p. 101 /-'ozi/", "faˈmozi"),
     # DìPIn prints both: the adjective plural with /o/ and the noun la pollinosi, la gommosi with /ɔ/; the spec keeps /o/
     ("pollinosi", "DìPIn p. 761 (-o) &polli'nozi; (la) &polli'nOzi", "polːiˈnozi"),
