@@ -147,6 +147,14 @@ def test_shards_cover_every_registered_row_once(monkeypatch, capsys):
         for lang in langs)
 
 
+def test_langs_selects_a_language_and_its_variants():
+    rows = [("it", "a"), ("it-IT", "b"), ("ita", "c"), ("pt-BR", "d"), ("pt-PT-x-porto", "e")]
+    assert board_rows.of_langs(rows, []) == rows
+    assert board_rows.of_langs(rows, ["it", "pt-PT"]) == [("it", "a"), ("it-IT", "b"), ("pt-PT-x-porto", "e")]
+    with pytest.raises(ValueError, match="no board row for xx"):
+        board_rows.of_langs(rows, ["it", "xx"])
+
+
 def test_missing_names_a_row_without_a_file(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(board_rows, "ROWS_DIR", str(tmp_path))
     board_rows.write({"lang": "fi", "dataset": "wikipron"})

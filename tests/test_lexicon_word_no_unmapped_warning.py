@@ -39,3 +39,14 @@ def test_a_lexicon_word_has_the_same_confidence_in_both_views():
     word = g2p.transcribe_detailed("Jørgen").words[0]
     assert g2p.word_confidence("Jørgen") == word.confidence == 1.0
     assert g2p.confidence_breakdown("Jørgen").unmapped == ()
+
+
+@pytest.mark.parametrize("mode", ["ignore", "raise"])
+def test_marked_word_uses_the_original_lexicon_key_for_coverage(mode):
+    pipeline = Pipeline(lexicon={"jørgen": "jœrən"}, mark=lambda word: word.replace("e", "é"))
+    g2p = G2P("nl-NL", pipeline=pipeline, on_unmapped=mode)
+    word = g2p.transcribe_detailed("Jørgen").words[0]
+    assert word.word == "jørgén"
+    assert word.ipa.replace("ˈ", "") == "jœrən"
+    assert word.unmapped == ()
+    assert word.coverage == word.confidence == 1.0
