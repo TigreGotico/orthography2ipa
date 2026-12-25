@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.4.6a2](https://github.com/TigreGotico/orthography2ipa/tree/10.4.6a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.6a1...10.4.6a2)
+
+**Merged pull requests:**
+
+- ci: let the Board Rows workflow score only some languages [\#3410](https://github.com/TigreGotico/orthography2ipa/pull/3410) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.4.6a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.6a1) (2026-12-24)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.5a2...10.4.6a1)
@@ -367,10 +375,6 @@
 ## [9.1.14a5](https://github.com/TigreGotico/orthography2ipa/tree/9.1.14a5) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.14a4...9.1.14a5)
-
-**Merged pull requests:**
-
-- perf\(registry\): fil names the Tagalog spec through the alias table [\#3256](https://github.com/TigreGotico/orthography2ipa/pull/3256) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.14a4](https://github.com/TigreGotico/orthography2ipa/tree/9.1.14a4) (2026-12-11)
 
