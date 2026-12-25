@@ -180,29 +180,43 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (740): ⟨abiogenesi⟩ [abioˈdʒɛnesi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔsi], ⟨afasia⟩ [afaˈsia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈosa], ⟨affettuose⟩ [afːetːuˈose], ⟨affettuosi⟩ [afːetːuˈosi], ⟨affettuoso⟩ [afːetːuˈoso], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈsiaka], ⟨afrodisiache⟩ [afrodiˈsiake], and 710 more in the spec file.
+Whole-word exceptions (881): ⟨abiogenesi⟩ [abioˈdʒɛnesi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔsi], ⟨afasia⟩ [afaˈsia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈosa], ⟨affettuose⟩ [afːetːuˈose], ⟨affettuosi⟩ [afːetːuˈosi], ⟨affettuoso⟩ [afːetːuˈoso], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈsiaka], and 851 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 70 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 84 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `IT_S_VOICED_AFTER_CI` | /s/ → [z], before a vowel, spelled ⟨s⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩, with more context in the spec | - | - |
+| `IT_GEMINATE_GN_AFTER_CI` | /ɲ/ → [ɲɲ], before a vowel, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_GEMINATE_GLI_AFTER_CI` | /ʎ/ → [ʎʎ], before a vowel, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_GEMINATE_GLI_SLOT_AFTER_CI` | /ʎ/ → [ʎʎ], before [i], after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_GEMINATE_SC_AFTER_CI` | /ʃ/ → [ʃʃ], before a vowel, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_GEMINATE_SC_SLOT_AFTER_CI` | /ʃi/ → [ʃʃi], after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_GEMINATE_TS_AFTER_CI` | /ts/ → [tts], before a vowel, spelled ⟨z⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
+| `IT_ZZ_VOICED_STEM` | /tːs/ → [dːz], spelled ⟨zz⟩, with more context in the spec | - | - |
+| `IT_ZZ_VOICED_FORMS` | /tːs/ → [dːz], spelled ⟨zz⟩, in 16 listed words | - | - |
+| `IT_Z_VOICED_STEM` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, with more context in the spec | - | - |
+| `IT_Z_VOICED_FORMS` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, in 20 listed words | - | - |
+| `IT_Z_VOICED_LONG_STEM` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, with more context in the spec | - | - |
+| `IT_Z_VOICED_LONG_FORMS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, in 4 listed words | - | - |
+| `IT_S_VOICELESS_STEM` | /z/ → [s], after a vowel, before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
 | `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 100 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 12 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 249 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 78 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1626 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1597 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1597 listed words | - | - |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 252 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 81 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1675 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1646 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1646 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 59 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 59 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 59 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1331 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1316 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1316 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1429 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1414 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1414 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 27 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 27 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 27 listed words | - | - |
