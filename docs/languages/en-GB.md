@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-British English (RP) is a West Germanic language, written in the Latin script. Its code names United Kingdom. The `en-GB` spec is at the research tier. It cites 20 sources and has 4 scored datasets.
+British English (RP) is a West Germanic language, written in the Latin script. Its code names United Kingdom. The `en-GB` spec is at the research tier. It cites 21 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -214,7 +214,7 @@ These specs name `en-GB` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 20 works. 9 of them have a DOI or a URL. The spec file holds a note on what 16 of them support.
+The spec cites 21 works. 10 of them have a DOI or a URL. The spec file holds a note on what 17 of them support.
 
 1. <a id="src-wells1982_vol1"></a>Wells, J.C. (1982). *Accents of English, Vol. 1: An Introduction*. Cambridge University Press.
 2. <a id="src-wells1982_vol2"></a>Wells, J.C. (1982). *Accents of English, Vol. 2: The British Isles*. Cambridge University Press.
@@ -236,6 +236,7 @@ The spec cites 20 works. 9 of them have a DOI or a URL. The spec file holds a no
 18. <a id="src-gimson1989"></a>Gimson, A. C., Ramsaran, S. (rev.) (1989). *An Introduction to the Pronunciation of English*. Edward Arnold, 4th edition.
 19. <a id="src-jones1922"></a>Jones, D. (1922). *An Outline of English Phonetics*. G. E. Stechert & Co., New York. [archive.org](https://archive.org/details/cu31924027389505)
 20. <a id="src-jones1919"></a>Jones, D. (1919). *An English Pronouncing Dictionary*. J. M. Dent & Sons, London and Toronto. [archive.org](https://archive.org/details/englishpronounci00jone_0)
+21. <a id="src-cmudict"></a>Carnegie Mellon University (2015). *The CMU Pronouncing Dictionary*. [github.com](https://github.com/cmusphinx/cmudict)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -249,10 +250,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2197 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1725 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2167 | no |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1276 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2147 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1666 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2128 | no |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1178 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -381,16 +382,93 @@ Stress falls on the first syllable by default. These endings take final stress: 
 
 Whole-word exceptions (1350): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑːɡ], ⟨aaron⟩ [ˈɛəɹən], ⟨abhor⟩ [əbˈhɔː], ⟨abhorred⟩ [əbˈhɔːd], ⟨abhorrent⟩ [əbˈhɒɹənt], ⟨abhorring⟩ [əbˈhɔːɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔːd], ⟨absolute⟩ [ˈæbsəluːt], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɒs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɜːn], ⟨adjourned⟩ [əˈdʒɜːnd], ⟨adjourns⟩ [əˈdʒɜːnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪəɹə], ⟨admirers⟩ [ədˈmaɪəɹəz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvɑːntɪdʒ], and 1320 more in the spec file.
 
-Grammatical endings: ⟨-cial⟩ [ʃəl], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃə], ⟨-ssured⟩ [ʃəd], ⟨-ssures⟩ [ʃəz], ⟨-stial⟩ [stʃəl], ⟨-stion⟩ [stʃən], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒə], ⟨-sured⟩ [ʒəd], ⟨-sures⟩ [ʒəz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tioned⟩ [ʃənd], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-ture⟩ [tʃə], ⟨-tured⟩ [tʃəd], ⟨-tures⟩ [tʃəz].
+Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism⟩ [ʃəlɪzəm], ⟨-cialist⟩ [ʃəlɪst], ⟨-cialists⟩ [ʃəlɪsts], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-ciation⟩ [ʃieɪʃən], ⟨-ciations⟩ [ʃieɪʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-dgeable⟩ [dʒəbəl], ⟨-dger⟩ [dʒə], ⟨-dgers⟩ [dʒəz], ⟨-geable⟩ [dʒəbəl], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-ifiable⟩ [ɪfaɪəbəl], ⟨-ifier⟩ [ɪfaɪə], ⟨-ifiers⟩ [ɪfaɪəz], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nciation⟩ [nsieɪʃən], ⟨-nciations⟩ [nsieɪʃənz], ⟨-ngled⟩ [ŋɡəld], ⟨-ngles⟩ [ŋɡəlz], ⟨-ngling⟩ [ŋɡlɪŋ], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-ptian⟩ [pʃən], ⟨-ptians⟩ [pʃənz], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssionable⟩ [ʃənəbəl], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssionals⟩ [ʃənəlz], ⟨-ssionate⟩ [ʃənət], ⟨-ssionately⟩ [ʃənətli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioner⟩ [ʃənə], ⟨-ssioners⟩ [ʃənəz], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃə], ⟨-ssured⟩ [ʃəd], ⟨-ssures⟩ [ʃəz], ⟨-stial⟩ [stʃəl], ⟨-stian⟩ [stʃən], ⟨-stians⟩ [stʃənz], ⟨-stion⟩ [stʃən], ⟨-stionable⟩ [stʃənəbəl], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒə], ⟨-sured⟩ [ʒəd], ⟨-sures⟩ [ʒəz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tiate⟩ [ʃieɪt], ⟨-tiated⟩ [ʃieɪtɪd], ⟨-tiates⟩ [ʃieɪts], ⟨-tiating⟩ [ʃieɪtɪŋ], ⟨-tiation⟩ [ʃieɪʃən], ⟨-tiations⟩ [ʃieɪʃənz], ⟨-tiator⟩ [ʃieɪtə], ⟨-tiators⟩ [ʃieɪtəz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tionable⟩ [ʃənəbəl], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tionals⟩ [ʃənəlz], ⟨-tionaries⟩ [ʃənəɹiz], ⟨-tionary⟩ [ʃənəɹi], ⟨-tionate⟩ [ʃənət], ⟨-tionately⟩ [ʃənətli], ⟨-tioned⟩ [ʃənd], ⟨-tioner⟩ [ʃənə], ⟨-tioners⟩ [ʃənəz], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tionist⟩ [ʃənɪst], ⟨-tionists⟩ [ʃənɪsts], ⟨-tionless⟩ [ʃənləs], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-tives⟩ [tɪvz], ⟨-ture⟩ [tʃə], ⟨-tured⟩ [tʃəd], ⟨-tures⟩ [tʃəz].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 348 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 425 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `EN_GB_S_PLURAL_A` | /s z/ → [z], word-finally, spelled ⟨s⟩, in 59 listed words | - | - |
+| `EN_GB_S_PLURAL_O` | /s z/ → [z], word-finally, spelled ⟨s⟩, in 61 listed words | - | - |
+| `EN_GB_O_PLURAL` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨s⟩, in 61 listed words, with more context in the spec | - | - |
+| `EN_GB_LVES` | /ɪ ɛ ə iː i e/ → ∅, spelled ⟨e⟩, after ⟨v⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_QUES` | /kw/ → [k], spelled ⟨qu⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `EN_GB_GUES` | /juː uː ju u/ → ∅, spelled ⟨ue⟩, after ⟨g⟩, before ⟨s⟩ ⟨d⟩, with more context in the spec | - | - |
+| `EN_GB_GUING` | /uː ɪ juː/ → [ɪ], spelled ⟨ui⟩, after ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_OGUE_LOT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ɒ], spelled ⟨o⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_ORED` | /ɔːɹ ɔːr əɹ/ → [ə], spelled ⟨ore⟩, before ⟨d⟩, with more context in the spec | - | - |
+| `EN_GB_S_US_ES` | /s z/ → [s], spelled ⟨s⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `EN_GB_BUSES_U` | /ʌ juː uː ʊ ə ju u/ → [ʌ], spelled ⟨u⟩, before ⟨s⟩, in 3 listed words | - | - |
+| `EN_GB_MEASUR_S` | /s z/ → [ʒ], spelled ⟨s⟩, before ⟨u⟩ ⟨ur⟩ ⟨ure⟩, with more context in the spec | - | - |
+| `EN_GB_MEASUREMENT` | /jʊəɹ ʊəɹ jʊɹ ʊɹ/ → [ə], spelled ⟨ure⟩, with more context in the spec | - | - |
+| `EN_GB_IER_RS` | /ɹ/ → [ə], spelled ⟨r⟩, after ⟨ie⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_SMOOTHLY` | /ð θ/ → [ð], spelled ⟨th⟩, with more context in the spec | - | - |
+| `EN_GB_EI_FACE` | /iː eɪ i/ → [eɪ], spelled ⟨ei⟩, with more context in the spec | - | - |
+| `EN_GB_Y_PRICE_STEMS` | /ɪ aɪ i iː j/ → [aɪ], spelled ⟨y⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 11 more, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_C` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_D` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨d⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_S` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_Z` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨z⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_N` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨n⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_G` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨g⟩ ⟨gn⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_B` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨b⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_V` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨v⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_L` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_K` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨k⟩, with more context in the spec | - | - |
+| `EN_GB_I_PRICE_T` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `EN_GB_I_HIATUS_STEMS` | /ɪ iː aɪ i ə j/ → [aɪ], before a vowel, spelled ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_A_FULL_PRETONIC` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [æ], unstressed, spelled ⟨a⟩, before ⟨n⟩ ⟨m⟩ ⟨g⟩ ⟨gn⟩ ⟨l⟩ ⟨c⟩ ⟨th⟩ ⟨p⟩, with more context in the spec | - | - |
+| `EN_GB_AR_FULL_PRETONIC` | /ɑːɹ əɹ/ → [ɑː], unstressed, before a consonant, spelled ⟨ar⟩, with more context in the spec | - | - |
+| `EN_GB_AR_FULL` | /ɑːɹ əɹ/ → [ɑː], unstressed, spelled ⟨ar⟩, with more context in the spec | - | - |
+| `EN_GB_OR_FULL_PRETONIC` | /ɔːɹ əɹ/ → [ɔː], unstressed, before a consonant, spelled ⟨or⟩, with more context in the spec | - | - |
+| `EN_GB_WORD_NURSE` | /ɔːɹ əɹ/ → [ɜː], unstressed, spelled ⟨or⟩, with more context in the spec | - | - |
+| `EN_GB_BATH_COMPOUND` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [ɑː], unstressed, spelled ⟨a⟩, before ⟨f⟩ ⟨s⟩ ⟨n⟩ ⟨ph⟩ ⟨ss⟩, with more context in the spec | - | - |
+| `EN_GB_A_FULL_COMPOUND` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [æ], unstressed, spelled ⟨a⟩, before ⟨c⟩ ⟨ck⟩ ⟨g⟩ ⟨m⟩ ⟨n⟩ ⟨p⟩ ⟨d⟩ ⟨ss⟩, with more context in the spec | - | - |
+| `EN_GB_A_FACE_COMPOUND` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], spelled ⟨a⟩, before ⟨s⟩ ⟨g⟩ ⟨v⟩ ⟨d⟩ ⟨t⟩ ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_O_LOT_COMPOUND` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ɒ], unstressed, spelled ⟨o⟩, before ⟨p⟩ ⟨ck⟩ ⟨k⟩ ⟨ng⟩ ⟨n⟩ ⟨l⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_COMPOUND` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], unstressed, spelled ⟨o⟩, before ⟨p⟩ ⟨t⟩ ⟨m⟩ ⟨b⟩ ⟨n⟩ ⟨l⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_STEMS` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨l⟩ ⟨th⟩ ⟨s⟩ ⟨n⟩ ⟨c⟩ ⟨v⟩ ⟨t⟩, with more context in the spec | - | - |
+| `EN_GB_U_STRUT_COMPOUND` | /ʌ juː uː ʊ ə ju u/ → [ʌ], unstressed, spelled ⟨u⟩, with more context in the spec | - | - |
+| `EN_GB_U_TUTE` | /ʌ juː uː ʊ ə ju u/ → [juː], spelled ⟨u⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `EN_GB_U_JU_LONG` | /ʌ juː uː ʊ ə ju u/ → [juː], spelled ⟨u⟩, before ⟨t⟩ ⟨s⟩ ⟨g⟩ ⟨n⟩, with more context in the spec | - | - |
+| `EN_GB_U_JU_SHORT` | /ʌ juː uː ʊ ə ju u/ → [jʊ], unstressed, spelled ⟨u⟩, with more context in the spec | - | - |
+| `EN_GB_U_BEFORE_A` | /ʌ juː uː ʊ ə ju u/ → [ju], unstressed, spelled ⟨u⟩, before ⟨a⟩, with more context in the spec | - | - |
+| `EN_GB_NG_EST` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, with more context in the spec | - | - |
+| `EN_GB_NG_STEM` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, before ⟨a⟩ ⟨o⟩ ⟨u⟩ ⟨l⟩ ⟨oo⟩, with more context in the spec | - | - |
+| `EN_GB_OW_GOAT` | /aʊ/ → [əʊ], spelled ⟨ow⟩, with more context in the spec | - | - |
+| `EN_GB_S_SON` | /z/ → [s], before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_S_AFTER_R` | /z/ → [s], before a vowel, spelled ⟨s⟩, after ⟨er⟩ ⟨ar⟩ ⟨or⟩ ⟨ur⟩ ⟨ear⟩ ⟨our⟩ ⟨ir⟩ ⟨oar⟩ and 1 more, with more context in the spec | - | - |
+| `EN_GB_S_VOICELESS_STEMS` | /z/ → [s], spelled ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_EI_PRICE` | /iː eɪ i/ → [aɪ], spelled ⟨ei⟩, with more context in the spec | - | - |
+| `EN_GB_N_BEFORE_K` | /n/ → [ŋ], spelled ⟨n⟩, before ⟨c⟩ ⟨ck⟩ ⟨qu⟩, with more context in the spec | - | - |
+| `EN_GB_NG_UI` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, before ⟨ui⟩, with more context in the spec | ⟨ngui⟩ [ŋɡwɪ] | - |
+| `EN_GB_NGUI_W` | /uː ɪ juː/ → [wɪ], spelled ⟨ui⟩, after ⟨ng⟩, with more context in the spec | ⟨ngui⟩ [ŋɡwɪ] | - |
+| `EN_GB_UI_HIATUS` | /uː ɪ juː/ → [uːɪ], spelled ⟨ui⟩, with more context in the spec | - | - |
+| `EN_GB_UI_HIATUS_JU` | /uː ɪ juː/ → [juːɪ], spelled ⟨ui⟩, with more context in the spec | - | - |
+| `EN_GB_UI_HIATUS_YOD` | /uː ɪ juː/ → [juːɪ], spelled ⟨ui⟩, with more context in the spec | - | - |
+| `EN_GB_OA_BROAD` | /əʊ oʊ/ → [ɔː], spelled ⟨oa⟩, with more context in the spec | - | - |
+| `EN_GB_AGUE` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], spelled ⟨a⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_OGUE` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_IGUE` | /ɪ iː aɪ i ə j/ → [iː], spelled ⟨i⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_AL_THOUGHT` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [ɔː], spelled ⟨a⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `EN_GB_IZING` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨z⟩ ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_IZATION` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨z⟩ ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_Y_FINAL_PRICE` | /ɪ aɪ i iː j/ → [aɪ], word-finally, spelled ⟨y⟩, with more context in the spec | - | - |
+| `EN_GB_ITE_KIT` | /ɪ iː aɪ i ə j/ → [ɪ], spelled ⟨i⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `EN_GB_A_FACE_ST` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], spelled ⟨a⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_A_FACE_STOP_R` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨d⟩ ⟨b⟩ ⟨t⟩ ⟨c⟩ ⟨p⟩ ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_A_FACE_STEMS` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨v⟩ ⟨p⟩ ⟨l⟩ ⟨b⟩ ⟨d⟩ ⟨c⟩ ⟨n⟩ ⟨f⟩ and 2 more, with more context in the spec | - | - |
+| `EN_GB_IA_WEAK` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [ə], spelled ⟨a⟩, after ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_NAMES` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨m⟩ ⟨s⟩ ⟨l⟩ ⟨n⟩ ⟨v⟩ ⟨g⟩ ⟨t⟩ ⟨b⟩ and 1 more, with more context in the spec | - | - |
+| `EN_GB_EW_IS_W` | /juː uː/ → [w], spelled ⟨ew⟩, with more context in the spec | - | - |
+| `EN_GB_EWR_MUTE` | /juː uː/ → ∅, spelled ⟨ew⟩, with more context in the spec | - | - |
+| `EN_GB_H_SOMEWHAT` | /h / → ∅, spelled ⟨h⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_COCONUT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_PROTOCOL` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `EN_GB_SM_Z` | /s z/ → [z], after a vowel, spelled ⟨s⟩, before ⟨m⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
 | `EN_GB_SMS_Z` | /s z/ → [z], after a vowel, spelled ⟨s⟩, before ⟨m⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
 | `EN_GB_SYLLABIC_SM` | /m/ → [əm], before a word boundary, spelled ⟨m⟩, after ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
@@ -634,7 +712,7 @@ The spec applies 348 allophone rules after the letters are read. The change colu
 | `EN_GB_MB_FINAL` | /b/ → ∅, word-finally, spelled ⟨b⟩, after ⟨m⟩ | - | - |
 | `EN_GB_OMB_GOOSE` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [uː], spelled ⟨o⟩, before ⟨m⟩, with more context in the spec | - | - |
 | `EN_GB_OMB_GOAT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, in 6 listed words | - | - |
-| `EN_GB_IMB_PRICE` | /ɪ iː aɪ i/ → [aɪ], spelled ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_IMB_PRICE` | /ɪ iː aɪ i/ → [aɪ], spelled ⟨i⟩, before ⟨m⟩ ⟨mb⟩, with more context in the spec | - | - |
 | `EN_GB_CLOSED_RIVER` | /ɪ iː aɪ i/ → [ɪ], stressed, spelled ⟨i⟩, in 16 listed words | - | - |
 | `EN_GB_O_STRUT_STRESSED` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ʌ], stressed, spelled ⟨o⟩, with more context in the spec | - | - |
 | `EN_GB_O_STRUT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ʌ], spelled ⟨o⟩, with more context in the spec | - | - |
@@ -690,7 +768,7 @@ The spec applies 348 allophone rules after the letters are read. The change colu
 | `EN_GB_OLD` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨l⟩, with more context in the spec | - | - |
 | `EN_GB_WA` | /æ/ → [ɒ], spelled ⟨a⟩, after ⟨w⟩ ⟨wh⟩ ⟨qu⟩, with more context in the spec | - | - |
 | `EN_GB_OW_STEMS` | /aʊ/ → [əʊ], spelled ⟨ow⟩, with more context in the spec | - | - |
-| `EN_GB_OW_WORDS` | /aʊ/ → [əʊ], spelled ⟨ow⟩, in 24 listed words | - | - |
+| `EN_GB_OW_WORDS` | /aʊ/ → [əʊ], spelled ⟨ow⟩, in 31 listed words | - | - |
 | `EN_GB_PREVOCALIC_R_AR_GEMINATE` | /ɑːɹ/ → [æ], spelled ⟨ar⟩, before ⟨r⟩, with more context in the spec | ⟨marry⟩ [ˈmæɹi] | [Wells 1982](#src-wells1982_vol1), [Wells 1982](#src-wells1982_vol2), [Carney 1994](#src-carney1994) |
 | `EN_GB_PREVOCALIC_R_AR` | /ɑːɹ/ → [æɹ], before a vowel, spelled ⟨ar⟩ | ⟨marry⟩ [ˈmæɹi] | [Wells 1982](#src-wells1982_vol1), [Wells 1982](#src-wells1982_vol2), [Carney 1994](#src-carney1994) |
 | `EN_GB_PREVOCALIC_R_ER_GEMINATE` | /əɹ ɜːɹ/ → [ɛ], spelled ⟨er⟩, before ⟨r⟩, with more context in the spec | ⟨merry⟩ [ˈmɛɹi] | [Wells 1982](#src-wells1982_vol1), [Wells 1982](#src-wells1982_vol2), [Carney 1994](#src-carney1994) |
@@ -754,7 +832,7 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 | butter | [ˈbʌtə] |
 | leaf | [ˈliːf] |
 | feel | [ˈfiːl] |
-| ambitious | [əmˈbɪʃəs] |
+| ambitious | [æmˈbɪʃəs] |
 | arrive | [əˈɹaɪv] |
 | bathe | [ˈbeɪð] |
 | bird | [ˈbɜːd] |
