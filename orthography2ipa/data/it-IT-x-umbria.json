@@ -162,6 +162,12 @@
   },
   "allophone_rules": [
     {
+      "id": "IT_S_VOICED_AFTER_CI",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for this lect. The single ⟨s⟩ between vowels is voiceless here, after ⟨ci gi sci gli⟩ also (deciso)."
+    },
+    {
       "id": "IT_Z_VOICED_WORD",
       "phonemes": [
         "tːs"

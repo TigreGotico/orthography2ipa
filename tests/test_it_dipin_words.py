@@ -102,3 +102,26 @@ def test_stress_of_an_ending(word, page, position):
 ])
 def test_a_word_outside_the_class_keeps_its_glide(word):
     assert not re.search("ˈ[^aeiouɛɔ]*i[ae]$", G2P("it-IT").transcribe_word(word))
+
+
+# names and inflected forms that end like a listed ending and have another stress or consonant
+@pytest.mark.parametrize("word,page,ipa", [
+    ("olimpiade", 701, "olimˈpjade"), ("vezzano", 961, "veˈtːsano"), ("talarico", 901, "talaˈriko"),
+    ("polinesia", 760, "poliˈnɛzja"), ("tripolitania", 932, "tripoliˈtanja"), ("temperie", 908, "temˈpɛrje"),
+    ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfora"), ("litania", 609, "litaˈnia"),
+    ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ˈɡartsja"),
+    ("cereseto", 383, "tʃereˈzeto"),
+])
+def test_ending_or_stem_does_not_reach_another_word(word, page, ipa):
+    assert re.sub("[eɛ]", "e", G2P("it-IT").transcribe_word(word)) == re.sub("[eɛ]", "e", ipa)
+
+
+@pytest.mark.parametrize("lect", ["marche", "roma", "toscana", "umbria"])
+def test_central_lects_keep_a_voiceless_s_after_ci(lect):
+    g = G2P(f"it-IT-x-{lect}")
+    assert [g.transcribe_word(w) for w in ("deciso", "precisione")] == ["deˈtʃiso", "pretʃiˈsjone"]
+
+
+def test_tuscan_lettera_is_open():
+    """DìPIn p. 603 gives the open vowel for Tuscany."""
+    assert G2P("it-IT-x-toscana").transcribe_word("lettera") == "ˈlɛtːera"
