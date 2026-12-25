@@ -33,6 +33,23 @@ PLURALS = [
     ("mettano", 654, "ˈmetːano"), ("tengano", 909, "ˈtɛŋɡano"), ("osservano", 711, "oˈsːɛrvano"),
     ("diano", 450, "ˈdiano"),
 ]
+INFLECTED = [
+    ("prende", 771, "ˈprɛnde"), ("perdi", 738, "ˈpɛrdi"), ("succede", 893, "suˈtːʃɛde"), ("dipende", 454, "diˈpɛnde"),
+    ("occhi", 698, "ˈɔkːi"), ("orologi", 709, "oroˈlɔdʒi"), ("toglie", 919, "ˈtɔʎʎe"), ("begli", 306, "ˈbɛʎʎi"),
+]
+# An exception or a stress row for a word that no rule reads correctly
+WORDS = [
+    ("regia", 800, "reˈdʒia"), ("psicologi", 780, "psiˈkɔlodʒi"), ("poliestere", 759, "poliˈɛstere"),
+    ("lettone", 603, "ˈlɛtːone"), ("hacienda", 549, "aˈsjɛnda"), ("neutro", 688, "ˈnɛwtro"),
+    ("terapeutico", 910, "teraˈpɛwtiko"), ("consueto", 414, "konsuˈɛto"), ("affluenza", 240, "afːluˈɛntsa"),
+    ("influenzano", 567, "iɱfluˈɛntsano"), ("eureka", 488, "ˈɛwreka"), ("introiti", 571, "inˈtrɔjti"),
+    ("curriculum", 433, "kurˈːikulum"),
+]
+# DìPIn has no headword for these; the CLIPS lexicon gives the vowel or the stress.
+CLIPS = [
+    ("accordo", "aˈkːɔrdo"), ("purtroppo", "purˈtrɔpːo"), ("dorme", "ˈdɔrme"), ("coinvolto", "kojɱˈvɔlto"),
+    ("accento", "aˈtːʃɛnto"), ("inguine", "ˈiŋɡwine"),
+]
 DOUBLE_F = [
     ("offerta", 699, "oˈfːɛrta"), ("effetto", 470, "eˈfːɛtːo"), ("offro", 700, "ˈɔfːro"), ("stoffa", 889, "ˈstɔfːa"),
 ]
@@ -43,9 +60,14 @@ def italian():
     return G2P("it-IT")
 
 
-@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS, *PLURALS, *DOUBLE_F])
+@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS, *PLURALS, *INFLECTED, *WORDS, *DOUBLE_F])
 def test_word(italian, word, page, ipa):
     assert italian.transcribe_word(word) == ipa, f"DìPIn p. {page}"
+
+
+@pytest.mark.parametrize(("word", "ipa"), CLIPS)
+def test_word_with_no_headword(italian, word, ipa):
+    assert italian.transcribe_word(word) == ipa
 
 
 @pytest.mark.parametrize(("word", "ipa"), [("tavolino", "tavoˈlino"), ("regalino", "reɡaˈlino")])

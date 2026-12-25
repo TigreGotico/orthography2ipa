@@ -103,7 +103,7 @@ def test_counter_example(word, expected, page):
 
 
 def test_accademia_keeps_glide():
-    assert G2P("it-IT").transcribe_word("accademia").endswith("ˈdemja")
+    assert G2P("it-IT").transcribe_word("accademia").endswith("ˈdɛmja")
 
 
 @pytest.mark.parametrize("lect", ["it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria"])

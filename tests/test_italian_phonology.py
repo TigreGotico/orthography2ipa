@@ -126,7 +126,7 @@ class TestGeminatePalatalization:
         assert self._t("leggo") == "leɡɡo"
 
     def test_cch_stays_velar(self):
-        assert self._t("occhi") == "okki"
+        assert self._t("occhi") == "ɔkki"
 
     def test_ggh_stays_velar(self):
         assert self._t("agghindare") == "aɡɡindare"
