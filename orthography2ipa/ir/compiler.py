@@ -1372,7 +1372,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             combos = itertools.islice(itertools.product(*pieces), _MAX_DECOMPOSED_COMBOS)
             fallback[c] = tuple("".join(x) for x in combos)
     readings.update(r for rs in fallback.values() for r in rs)
-    # A word row is a whole word, so it never joins another reading.
+    # A word row stands for a whole word, so it is not a part of a joined spelling unit.
     slot_readings = frozenset(readings)
     readings.update((spec.word_exceptions or {}).values())
 

@@ -125,11 +125,12 @@ def test_engines_with_different_lexicons_run_side_by_side():
         assert plain.transcribe_word("gato") == GATO_RULES
 
 
-# ─── precedence: spec.word_exceptions > pipeline lexicon > rules ────────────
+# ─── precedence: pipeline lexicon > spec.word_exceptions > rules ────────────
 
-def test_word_exceptions_beat_the_pipeline_lexicon():
+def test_the_row_of_a_cliticless_word_beats_the_pipeline_lexicon():
     spec_json = json.loads((PACKAGE / "data" / "pt-PT.json").read_text(encoding="utf-8"))
-    word, inline = next(iter(spec_json["word_exceptions"].items()))
+    word, inline = next((w, ipa) for w, ipa in spec_json["word_exceptions"].items()
+                        if w in spec_json["stress"]["cliticless_words"])
 
     engine = G2P("pt-PT", pipeline=Pipeline(lexicon={word: CLICK}))
 

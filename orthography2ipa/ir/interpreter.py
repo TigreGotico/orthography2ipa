@@ -208,8 +208,8 @@ class Interpreter:
         self._hiatus_cache: Dict[str, FrozenSet[int]] = {}
         self._syll_cache: Dict[str, List[str]] = {}
         self.hooks = Hooks()
+        self._cliticless = frozenset(self.stress["cliticless"]) if self.stress else frozenset()
         if self.stress:
-            self._cliticless = frozenset(self.stress["cliticless"])
             self._stress_words = dict(self.stress.get("words", ()))
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
@@ -712,16 +712,17 @@ class Interpreter:
         if self.word["internal_apostrophe"]:
             keys += [k.replace("’", "'") for k in keys if "’" in k]
         for k in keys:
-            hit = self._exceptions.get(k)
-            if hit is not None:
-                return hit
-            if lexicon:
-                hit = lexicon.get(self.nfc(k))
+            listed = self.nfc(k)
+            row = self._exceptions.get(k)
+            # A lexicon holds the citation form of a clitic, and the row holds the form in running speech.
+            if row is not None and listed in self._cliticless:
+                return row
+            for table in (lexicon or {}, self._fragment_words):
+                hit = table.get(listed)
                 if hit is not None:
                     return hit
-            hit = self._fragment_words.get(self.nfc(k))
-            if hit is not None:
-                return hit
+            if row is not None:
+                return row
         return None
 
     def _elided_hosts(self, word: str) -> List[Tuple[int, str]]:

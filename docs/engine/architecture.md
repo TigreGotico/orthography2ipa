@@ -22,7 +22,7 @@ The compiler in `orthography2ipa/ir/compiler.py` lowers the stages below into th
 | :--- | :--- | :--- |
 | 1 | Markup | `markup.parse_markup` splits out each `<phoneme ph="…">` element. A forced word keeps its IPA through the word stages and gets no stress mark ([lexicon.md](../guide/lexicon.md)). |
 | 2 | Prepare the text | `Pipeline.expand` runs on each plain run, and then `Pipeline.mark` runs once on the sentence. With neither field set, the normalize plugin that the spec or the deprecated `plugins=` argument names runs, and then the deprecated `normalizer` callable. With none of them, the text passes through unchanged, because the library does not normalise text. |
-| 3 | Word override | Each word looks up the spec's `word_exceptions`, and then the lexicon of the engine. A hit replaces the rules for that word. |
+| 3 | Word override | Each word looks up the lexicon of the engine, and then the spec's `word_exceptions`. For a word of `cliticless_words` the spec comes first. A hit replaces the rules for that word. |
 | 4 | Tokenize | The interpreter cuts the word into grapheme tokens by maximal munch over a trie of the grapheme keys, as `PhonetokTokenizer` does. |
 | 5 | Select | Each grapheme slot gets its candidates and their costs from the positional overrides and the weights. |
 | 6 | Rescore | The rescorers re-cost each slot in the context of its neighbours. The rescorers of `Pipeline.rescore` run first, then the rescorers of declared plugins, then the allophone rules of the spec. |
@@ -39,7 +39,7 @@ The diagram shows the main stages in the order in which one call runs them, with
 ```mermaid
 flowchart TD
     A["markup.parse_markup"] --> B["G2P._prepared: Pipeline.expand, Pipeline.mark"]
-    B --> C{"Interpreter._override_for: word_exceptions, lexicon"}
+    B --> C{"Interpreter._override_for: lexicon, word_exceptions"}
     C -->|miss| D["Interpreter.tokenize"]
     D --> E["Interpreter._branches: positional overrides, weights"]
     E --> F["rescore: hooks.rescore, then _rescore_pass"]
