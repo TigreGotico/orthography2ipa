@@ -266,7 +266,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (615): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affluenza⟩ [afːluˈɛntsa], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈziaka], ⟨afrodisiache⟩ [afrodiˈziake], ⟨afrodisiaci⟩ [afrodiˈziatʃi], ⟨afrodisiaco⟩ [afrodiˈziako], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨aida⟩ [aˈida], ⟨albania⟩ [albaˈnia], and 585 more in the spec file.
+Whole-word exceptions (740): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈoza], ⟨affettuose⟩ [afːetːuˈoze], ⟨affettuosi⟩ [afːetːuˈozi], ⟨affettuoso⟩ [afːetːuˈozo], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈziaka], ⟨afrodisiache⟩ [afrodiˈziake], and 710 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -276,19 +276,19 @@ The spec applies 71 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 40 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 41 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 33 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 106 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 107 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 75 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1619 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1590 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1590 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1626 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1597 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1597 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 46 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 46 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 46 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1326 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1311 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1311 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1331 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1316 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1316 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 20 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 20 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 20 listed words | - | - |

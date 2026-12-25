@@ -9,7 +9,7 @@ see: `docs/languages/it-IT.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-Marchigiano is an Italo-Romance variety, written in the Latin script. Its code names Italy. The `it-IT-x-marche` spec is at the research tier. It cites 4 sources and has 0 scored datasets.
+Marchigiano is an Italo-Romance variety, written in the Latin script. Its code names Italy. The `it-IT-x-marche` spec is at the research tier. It cites 5 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > Marchigiano. Central Italian of the Marche region. Transitional zone: northern Marche is closer to Romagnol (Gallo-Italic), central Marche is Central Italian, southern Marche is closer to the Neapolitan continuum. Reference: central Marche (Macerata). Key features: (1) 7-vowel system.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 4 works, from 1988 to 2009. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 80 from [Italian](it-IT.md) `it-IT`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. No board row scores it yet, so the measured gold of that tier is still missing. It cites 5 works, from 1988 to 2026. [Sources](#sources) lists them. The spec file writes no spelling of its own. It takes all 80 from [Italian](it-IT.md) `it-IT`.
 
 The [spec file](../../orthography2ipa/data/it-IT-x-marche.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,12 +50,13 @@ No spec names `it-IT-x-marche` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 4 works. 0 of them have a DOI or a URL. The spec file holds a note on what 1 of them support.
+The spec cites 5 works. 0 of them have a DOI or a URL. The spec file holds a note on what 2 of them support.
 
-1. <a id="src-maiden_parry1997"></a>Maiden, M. & Parry, M. (eds.) (1997). *The Dialects of Italy*. Routledge.
-2. <a id="src-loporcaro2009"></a>Loporcaro, M. (2009). *Profilo linguistico dei dialetti italiani*. Laterza.
-3. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
-4. <a id="src-bertinetto_loporcaro2005"></a>Bertinetto, P.M. & Loporcaro, M. (2005). *The sound pattern of Standard Italian, as compared with the varieties spoken in Florence, Milan and Rome*. Journal of the International Phonetic Association. Cited: 131-151.
+1. <a id="src-canepari2026"></a>Canepari, L. (2026). *Dizionario di pronuncia italiana neutra (DìPIn)*. Canipa. Cited: 94-103.
+2. <a id="src-maiden_parry1997"></a>Maiden, M. & Parry, M. (eds.) (1997). *The Dialects of Italy*. Routledge.
+3. <a id="src-loporcaro2009"></a>Loporcaro, M. (2009). *Profilo linguistico dei dialetti italiani*. Laterza.
+4. <a id="src-lepschy_lepschy1988"></a>Lepschy, A.L. & Lepschy, G. (1988). *The Italian Language Today*. Hutchinson.
+5. <a id="src-bertinetto_loporcaro2005"></a>Bertinetto, P.M. & Loporcaro, M. (2005). *The sound pattern of Standard Italian, as compared with the varieties spoken in Florence, Milan and Rome*. Journal of the International Phonetic Association. Cited: 131-151.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -180,7 +181,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (615): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affluenza⟩ [afːluˈɛntsa], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈziaka], ⟨afrodisiache⟩ [afrodiˈziake], ⟨afrodisiaci⟩ [afrodiˈziatʃi], ⟨afrodisiaco⟩ [afrodiˈziako], ⟨agonia⟩ [aɡoˈnia], ⟨agonie⟩ [aɡoˈnie], ⟨aida⟩ [aˈida], ⟨albania⟩ [albaˈnia], and 585 more in the spec file.
+Whole-word exceptions (740): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈoza], ⟨affettuose⟩ [afːetːuˈoze], ⟨affettuosi⟩ [afːetːuˈozi], ⟨affettuoso⟩ [afːetːuˈozo], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈziaka], ⟨afrodisiache⟩ [afrodiˈziake], and 710 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -190,40 +191,40 @@ The spec applies 70 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 76 listed words | - | Canepari 2026 |
+| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 77 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 10 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 262 listed words | - | Canepari 2026 |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 263 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 79 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1619 listed words | - | Canepari 2026 |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1590 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1590 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 40 listed words | - | Canepari 2026 |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1626 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1597 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1597 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 40 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 40 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 40 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1326 listed words | - | Canepari 2026 |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1311 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1311 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 40 listed words | - | Canepari 2026 |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1331 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1316 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1316 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 40 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 40 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 40 listed words | - | - |
-| `IT_E_OPEN_ENDERE` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_CLOSE_PLURAL` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_O_CLOSE_PLURAL` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_STRONG_PAST` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 57 listed words | - | Canepari 2026 |
+| `IT_E_OPEN_ENDERE` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_PLURAL` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_CLOSE_PLURAL` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_STRONG_PAST` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 57 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_HIATUS_MONOSYLLABLE_IA` | /ja/ → [ia], before a word boundary, spelled ⟨ia⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_IE` | /je/ → [ie], before a word boundary, spelled ⟨ie⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_IO` | /jo/ → [io], before a word boundary, spelled ⟨io⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UA` | /wa/ → [ua], before a word boundary, spelled ⟨ua⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UE` | /we/ → [ue], before a word boundary, spelled ⟨ue⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_HIATUS_MONOSYLLABLE_UO` | /wo/ → [uo], before a word boundary, spelled ⟨uo⟩, with more context in the spec | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
-| `IT_Z_STEMS_TS` | /tːs/ → [tːs], spelled ⟨zz⟩, in 204 listed words | - | Canepari 2026 |
-| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 7 listed words | - | Canepari 2026 |
-| `IT_Z_VOICED_WORD_SINGLE` | /ts/ → [ddz], spelled ⟨z⟩, in 3 listed words | - | Canepari 2026 |
-| `IT_Z_VOICED_ZANZARA` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩, in 1 listed words | - | Canepari 2026 |
-| `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_Z_VOICED_IZZO` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩ ⟨o⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_Z_VOICED_ZOO` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, before ⟨o⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_BIO_HIATUS` | /jo/ → [io], unstressed, spelled ⟨io⟩, after ⟨b⟩, before ⟨l⟩ ⟨g⟩ ⟨c⟩ ⟨ch⟩ ⟨f⟩ ⟨m⟩ ⟨s⟩ ⟨t⟩ and 6 more, with more context in the spec | ⟨bio-⟩ [ˌbio-, ↓ˌbjo-, biˈɔ-] | Canepari 2026 |
+| `IT_Z_STEMS_TS` | /tːs/ → [tːs], spelled ⟨zz⟩, in 204 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_WORD` | /tːs/ → [dːz], spelled ⟨zz⟩, in 7 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_WORD_SINGLE` | /ts/ → [ddz], spelled ⟨z⟩, in 3 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_ZANZARA` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩, in 1 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_IZZARE` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_IZZO` | /tːs/ → [dːz], spelled ⟨zz⟩, after ⟨i⟩, before ⟨a⟩ ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_Z_VOICED_ZOO` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, before ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_BIO_HIATUS` | /jo/ → [io], unstressed, spelled ⟨io⟩, after ⟨b⟩, before ⟨l⟩ ⟨g⟩ ⟨c⟩ ⟨ch⟩ ⟨f⟩ ⟨m⟩ ⟨s⟩ ⟨t⟩ and 6 more, with more context in the spec | ⟨bio-⟩ [ˌbio-, ↓ˌbjo-, biˈɔ-] | [Canepari 2026](#src-canepari2026) |
 | `IT_INHERENT_GEMINATE_GN` | /ɲ/ → [ɲɲ], after a vowel, before a vowel | ⟨bagno⟩ [baɲɲo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_GLI` | /ʎ/ → [ʎʎ], after a vowel, before a vowel | ⟨aglio⟩ [aʎʎo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_SC_BEFORE_I` | /ʃi/ → [ʃʃi], after a vowel | ⟨pesci⟩ [ˈpeʃʃi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
@@ -232,33 +233,33 @@ The spec applies 70 allophone rules after the letters are read. The change colum
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | Krämer 2009 |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | Krämer 2009 |
 | `IT_S_VOICING_BEFORE_VOICED_C` | /s/ → [z], before [b] [d] [ɡ] [v] [m] [n] [ɲ] [l] and 4 more | ⟨sbagliare⟩ [zbaʎʎare] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Krämer 2009 |
-| `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
-| `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
-| `IT_N_ASSIMIL_BILABIAL` | /n/ → [m], before [p] [b] | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
-| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkɔnʲʃo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
-| `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 19 listed words | - | Canepari 2026 |
-| `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 9 listed words | - | Canepari 2026 |
-| `IT_O_OPEN_WORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 7 listed words | - | Canepari 2026 |
-| `IT_E_OPEN_EBBE` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, before ⟨bb⟩, with more context in the spec | ⟨erebbe⟩ [-eˈrɛbbe] | Canepari 2026 |
-| `IT_E_OPEN_EBBERO` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, before ⟨bb⟩, with more context in the spec | ⟨erebbe⟩ [-eˈrɛbbe] | Canepari 2026 |
+| `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_N_ASSIMIL_BILABIAL` | /n/ → [m], before [p] [b] | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkɔnʲʃo] | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 19 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 9 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_WORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 7 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_EBBE` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, before ⟨bb⟩, with more context in the spec | ⟨erebbe⟩ [-eˈrɛbbe] | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_EBBERO` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, before ⟨bb⟩, with more context in the spec | ⟨erebbe⟩ [-eˈrɛbbe] | [Canepari 2026](#src-canepari2026) |
 | `IT_EI_OPEN_REI` | /ej/ → [ɛj], word-finally, stressed, spelled ⟨ei⟩, after ⟨r⟩ ⟨rr⟩ | - | - |
-| `IT_E_OPEN_ELL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨ll⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_ENZ` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_ENT` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_END` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_JE_OPEN` | /je/ → [jɛ], stressed, spelled ⟨ie⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_WO_OPEN` | /wo/ → [wɔ], stressed, spelled ⟨uo⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_KEEP_FINAL_C` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_O_KEEP_FINAL_C` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_E_OPEN_ANTEPENULT` | /e ɛ/ → [ɛ], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_O_OPEN_ANTEPENULT` | /o ɔ/ → [ɔ], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | Canepari 2026 |
-| `IT_OI_OPEN_OIDE` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroide⟩ [tiˈrɔjde] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), Canepari 2026 |
+| `IT_E_OPEN_ELL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨ll⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_ENZ` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_ENT` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_END` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_JE_OPEN` | /je/ → [jɛ], stressed, spelled ⟨ie⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_WO_OPEN` | /wo/ → [wɔ], stressed, spelled ⟨uo⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_KEEP_FINAL_C` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_KEEP_FINAL_C` | /o ɔ/ → [o], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_ANTEPENULT` | /e ɛ/ → [ɛ], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_ANTEPENULT` | /o ɔ/ → [ɔ], stressed, before a consonant, spelled ⟨o⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_OI_OPEN_OIDE` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroide⟩ [tiˈrɔjde] | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_OI_OPEN_OIDI` | /oj/ → [ɔj], stressed, spelled ⟨oi⟩, before ⟨d⟩, with more context in the spec | ⟨tiroidi⟩ [tiˈrɔjdi] | - |
-| `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | Canepari 2026 |
-| `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | Canepari 2026 |
+| `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | Malagoli 1912 |
-| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 108 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | Canepari 2026 |
+| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 108 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 
 The spec switches off 1 inherited rules: `IT_JE_OPEN_WORD`.
