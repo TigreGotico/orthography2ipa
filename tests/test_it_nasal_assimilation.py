@@ -41,13 +41,13 @@ BILABIAL = [("input", "ˈimput")]
 PALATAL = [
     ("concerto", "konʲˈtʃɛrto"), ("concerti", "konʲˈtʃɛrti"),
     ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"), ("angelo", "ˈanʲdʒelo"),
-    ("conscio", "ˈkonʲʃo"), ("vincere", "ˈvinʲtʃere"),
+    ("conscio", "ˈkɔnʲʃo"), ("vincere", "ˈvinʲtʃere"),
 ]
 KEPT = [
     ("nonna", "ˈnɔnːa"), ("anno", "ˈanːo"),    # written geminates
     ("canto", "ˈkanto"), ("mondo", "ˈmondo"),  # before /t d/: dental, not modelled
     ("antico", "anˈtiko"), ("campo", "ˈkampo"),
-    ("colonia", "koˈlonja"), ("arteria", "arˈtɛrja"),      # glide excluded
+    ("colonia", "koˈlɔnja"), ("arteria", "arˈtɛrja"),      # glide excluded
     ("pesca", "ˈpeska"), ("bene", "ˈbɛne"),                # controls
     # /s/ before the /ɡ/ of ⟨gu⟩ stays voiced (B&L 2005 p. 134)
 ]
