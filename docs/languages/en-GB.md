@@ -249,10 +249,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2200 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1728 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2168 | no |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1280 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2197 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1725 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2167 | no |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1276 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -379,7 +379,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. These endings take final stress: ⟨-ee⟩ ⟨-eer⟩ ⟨-oon⟩ ⟨-self⟩. These endings take the penult: ⟨-ic⟩ ⟨-ics⟩ ⟨-ion⟩ ⟨-ions⟩ ⟨-cian⟩ ⟨-cians⟩ ⟨-cial⟩ ⟨-tial⟩ ⟨-cious⟩ ⟨-tious⟩ ⟨-cient⟩ ⟨-tient⟩ ⟨-geous⟩ ⟨-gious⟩ ⟨-ade⟩ ⟨-ese⟩ ⟨-ette⟩ ⟨-esque⟩ ⟨-ique⟩ ⟨-selves⟩ ⟨-ever⟩ ⟨-ial⟩ ⟨-ian⟩ ⟨-iant⟩ ⟨-ient⟩ ⟨-ious⟩ ⟨-ium⟩ ⟨-eous⟩ ⟨-ual⟩ ⟨-iac⟩.
 
-Whole-word exceptions (1335): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑːɡ], ⟨aaron⟩ [ˈɛəɹən], ⟨abhor⟩ [əbˈhɔː], ⟨abhorred⟩ [əbˈhɔːd], ⟨abhorrent⟩ [əbˈhɒɹənt], ⟨abhorring⟩ [əbˈhɔːɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔːd], ⟨absolute⟩ [ˈæbsəluːt], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɒs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɜːn], ⟨adjourned⟩ [əˈdʒɜːnd], ⟨adjourns⟩ [əˈdʒɜːnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪəɹə], ⟨admirers⟩ [ədˈmaɪəɹəz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvɑːntɪdʒ], and 1305 more in the spec file.
+Whole-word exceptions (1347): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑːɡ], ⟨aaron⟩ [ˈɛəɹən], ⟨abhor⟩ [əbˈhɔː], ⟨abhorred⟩ [əbˈhɔːd], ⟨abhorrent⟩ [əbˈhɒɹənt], ⟨abhorring⟩ [əbˈhɔːɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔːd], ⟨absolute⟩ [ˈæbsəluːt], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɒs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɜːn], ⟨adjourned⟩ [əˈdʒɜːnd], ⟨adjourns⟩ [əˈdʒɜːnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪəɹə], ⟨admirers⟩ [ədˈmaɪəɹəz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvɑːntɪdʒ], and 1317 more in the spec file.
 
 Grammatical endings: ⟨-cial⟩ [ʃəl], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃə], ⟨-ssured⟩ [ʃəd], ⟨-ssures⟩ [ʃəz], ⟨-stial⟩ [stʃəl], ⟨-stion⟩ [stʃən], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒə], ⟨-sured⟩ [ʒəd], ⟨-sures⟩ [ʒəz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tioned⟩ [ʃənd], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-ture⟩ [tʃə], ⟨-tured⟩ [tʃəd], ⟨-tures⟩ [tʃəz].
 <!-- atlas:spelling end -->
@@ -387,7 +387,7 @@ Grammatical endings: ⟨-cial⟩ [ʃəl], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 341 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 348 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -492,6 +492,13 @@ The spec applies 341 allophone rules after the letters are read. The change colu
 | `EN_GB_U_FULL` | /ʌ juː uː ʊ ə ju u/ → [juː], unstressed, spelled ⟨u⟩, before ⟨d⟩ ⟨m⟩ ⟨n⟩ ⟨t⟩ ⟨c⟩, with more context in the spec | - | - |
 | `EN_GB_U_FULL_CORONAL` | /ʌ juː uː ʊ ə ju u/ → [juː], unstressed, spelled ⟨u⟩, before ⟨d⟩ ⟨m⟩ ⟨n⟩ ⟨t⟩ ⟨c⟩, with more context in the spec | - | - |
 | `EN_GB_U_FULL_L` | /ʌ juː uː ʊ ə ju u/ → [uː], unstressed, spelled ⟨u⟩, before ⟨t⟩, with more context in the spec | - | - |
+| `EN_GB_A_BEFORE_SIVE` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
+| `EN_GB_E_BEFORE_SIVE` | /ɛ iː ə ɪ i/ → [iː], stressed, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
+| `EN_GB_I_BEFORE_SIVE` | /ɪ iː aɪ i ə/ → [aɪ], stressed, spelled ⟨i⟩, before ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
+| `EN_GB_O_BEFORE_SIVE` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
+| `EN_GB_U_BEFORE_SIVE` | /ʌ juː uː ʊ ə ju u/ → [juː], stressed, spelled ⟨u⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_LU_CLUSTER` | /ʌ juː uː ʊ ə ju u/ → [uː], stressed, after [l], spelled ⟨u⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | - |
+| `EN_GB_SIVE_S` | /z/ → [s], after a vowel, spelled ⟨s⟩, before ⟨i⟩, with more context in the spec | - | - |
 | `EN_GB_LU_INITIAL` | /juː/ → [uː], stressed, after [l], with more context in the spec | - | [Gimson 1989](#src-gimson1989) |
 | `EN_GB_WORK` | /ɔːɹ əɹ/ → [ɜː], before a consonant, spelled ⟨or⟩, after ⟨w⟩, with more context in the spec | - | - |
 | `EN_GB_E_FULL` | /ɛ iː ə ɪ i/ → [ɛ], unstressed, spelled ⟨e⟩, with more context in the spec | - | - |
