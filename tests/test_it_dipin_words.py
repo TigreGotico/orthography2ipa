@@ -109,7 +109,9 @@ def test_a_word_outside_the_class_keeps_its_glide(word):
     ("olimpiade", 701, "olimˈpjade"), ("vezzano", 961, "veˈtːsano"), ("talarico", 901, "talaˈriko"),
     ("polinesia", 760, "poliˈnɛzja"), ("tripolitania", 932, "tripoliˈtanja"), ("temperie", 908, "temˈpɛrje"),
     ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfora"), ("litania", 609, "litaˈnia"),
-    ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ˈɡartsja"),
+    ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ɡarˈtsia"), ("garzía", 518, "ɡarˈtsia"),
+    ("vestfalia", 960, "vestˈfalja"), ("westfalia", 974, "vestˈfalja"), ("microcefalia", 656, "mikrotʃefaˈlia"),
+    ("liberaci", 605, "ˈliberatʃi"), ("prozia", 780, "prodˈdzia"), ("tesprozia", 913, "teˈsprottsja"),
     ("cereseto", 383, "tʃereˈzeto"),
 ])
 def test_ending_or_stem_does_not_reach_another_word(word, page, ipa):
@@ -125,3 +127,16 @@ def test_central_lects_keep_a_voiceless_s_after_ci(lect):
 def test_tuscan_lettera_is_open():
     """DìPIn p. 603 gives the open vowel for Tuscany."""
     assert G2P("it-IT-x-toscana").transcribe_word("lettera") == "ˈlɛtːera"
+
+
+@pytest.mark.parametrize("lect, word, page, ipa", [
+    ("marche", "pranzo", 769, "ˈprantso"), ("roma", "pranzo", 769, "ˈprantso"), ("umbria", "pranzo", 769, "ˈprantso"),
+    ("toscana", "pranzo", 769, "ˈprandzo"), ("toscana", "menzogna", 650, "menˈtsoɲɲa"),
+    ("toscana", "sbronzo", 838, "ˈzbrontso"), ("toscana", "prozio", 780, "protˈtsio"), ("umbria", "razzi", 797, "ˈratːsi"), ("marche", "ruzzo", 823, "ˈrutːso"),
+    ("toscana", "azzecco", 289, "aˈtːsekːo"), ("toscana", "ginepro", 529, "dʒiˈnepro"), ("marche", "ginepro", 529, "dʒiˈnepro"),
+    ("toscana", "lebbra", 599, "ˈlebːra"), ("marche", "gotta", 538, "ˈɡotːa"), ("toscana", "verdognolo", 957, "verˈdoɲɲolo"),
+    ("umbria", "tagliere", 900, "taʎˈʎere"), ("roma", "seggio", 850, "ˈsedːʒo"), ("umbria", "cordoglio", 418, "korˈdoʎʎo"),
+])
+def test_region_has_its_first_mark(lect, word, page, ipa):
+    """DìPIn prints regional marks after the headword: t (Toscana), u (Umbria), m (Marche), r (Roma)."""
+    assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
