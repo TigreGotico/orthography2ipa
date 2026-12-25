@@ -394,7 +394,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "preceded_by_grapheme": [
         "t"
       ],
@@ -418,7 +418,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "preceded_by_grapheme": [
         "i"
@@ -444,7 +444,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "preceded_by_grapheme": [
         "e"
@@ -453,7 +453,7 @@
         "m"
       ],
       "word": [
-        "veementemente", "veementementes"
+        "veementemente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -470,7 +470,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "preceded_by_grapheme": [
         "r"
@@ -495,7 +495,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "preceded_by_grapheme": [
         "l"
@@ -504,7 +504,7 @@
         "r"
       ],
       "word": [
-        "particularmente", "particularmentes"
+        "particularmente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -520,7 +520,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "preceded_by_grapheme": [
         "qu"
@@ -529,7 +529,7 @@
         "d"
       ],
       "word": [
-        "adequadamente", "adequadamentes"
+        "adequadamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -545,7 +545,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c", "d", "g", "gu", "l", "o", "p", "qu", "r", "ss", "t", "v", "x", "z"
@@ -568,7 +568,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
@@ -592,7 +592,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c"
@@ -614,14 +614,14 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "d"
       ],
       "word_contains_grapheme": [
-        "adiog", "adiote", "aradame", "cadamente", "egadam", "eradam", "itadame", "madamen",
-        "nadame", "padame"
+        "adiog", "adiote", "aradamente", "cadamente", "egadam", "eradam", "itadamente", "madamente",
+        "nadamente", "padamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -637,7 +637,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "g"
@@ -659,7 +659,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "gu"
@@ -681,7 +681,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "l"
@@ -703,7 +703,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
@@ -726,7 +726,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "p"
@@ -748,7 +748,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "qu"
@@ -770,13 +770,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
       ],
       "word_contains_grapheme": [
-        "gularm", "iariame", "paraq", "sariame"
+        "gularm", "iariame", "paraq", "sariamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -792,7 +792,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
@@ -814,7 +814,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ss"
@@ -836,7 +836,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
@@ -858,7 +858,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "v"
@@ -880,7 +880,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "x"
@@ -902,7 +902,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "í"
@@ -924,7 +924,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m", "n"
@@ -947,7 +947,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
@@ -970,7 +970,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "í"
@@ -992,17 +992,17 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c", "d", "f", "j", "l", "r", "t", "v", "ç"
       ],
       "word_contains_grapheme": [
-        "aeli", "aerod", "aeron", "aerop", "aerotr", "checad", "ecima", "efad", "ejorn", "elesp",
-        "elodr", "ernamente", "ernatu", "erox", "etosc", "fetic", "hemog", "ielit", "ietá", "lelu",
-        "necol", "njet", "oeti", "oteto", "petac", "petador", "petor", "pied", "prie", "retamente",
-        "roje", "specul", "speçã", "speçõ", "terli", "tetic", "tlet", "ueteb", "verea", "vetor",
-        "xpet"
+        "aeli", "aerod", "aeron", "aerop", "aerotr", "checad", "ecima", "ejorn", "elesp", "elodr",
+        "ernamente", "ernatu", "erox", "etosc", "fetic", "hemog", "ielit", "ierar", "ietá",
+        "infeta", "inje", "lelu", "necol", "oteto", "petac", "petor", "pied", "poet", "prie",
+        "recion", "retamente", "roje", "specul", "speçã", "speçõ", "taref", "terli", "tetic",
+        "tlet", "ueteb", "verea", "vetor", "xcec", "xpet"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1018,18 +1018,18 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
       ],
       "followed_by_2": "vowel",
       "word_contains_grapheme": [
-        "aeli", "aerod", "aeron", "aerop", "aerotr", "checad", "ecima", "efad", "ejorn", "elesp",
-        "elodr", "ernamente", "ernatu", "erox", "etosc", "fetic", "hemog", "ielit", "ietá", "lelu",
-        "necol", "njet", "oeti", "oteto", "petac", "petador", "petor", "pied", "prie", "retamente",
-        "roje", "specul", "speçã", "speçõ", "terli", "tetic", "tlet", "ueteb", "verea", "vetor",
-        "xpet"
+        "aeli", "aerod", "aeron", "aerop", "aerotr", "checad", "ecima", "ejorn", "elesp", "elodr",
+        "ernamente", "ernatu", "erox", "etosc", "fetic", "hemog", "ielit", "ierar", "ietá",
+        "infeta", "inje", "lelu", "necol", "oteto", "petac", "petor", "pied", "poet", "prie",
+        "recion", "retamente", "roje", "specul", "speçã", "speçõ", "taref", "terli", "tetic",
+        "tlet", "ueteb", "verea", "vetor", "xcec", "xpet"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1045,13 +1045,13 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c"
       ],
       "word_contains_grapheme": [
-        "ecionais", "ecional", "lecio", "nspe", "rrefe", "sque"
+        "decib", "ecional", "lecio", "nspe", "rrefe", "sque"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1067,7 +1067,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "d"
@@ -1089,7 +1089,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "l"
@@ -1111,7 +1111,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
@@ -1134,13 +1134,13 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
       ],
       "word_contains_grapheme": [
-        "aeroe", "aeró", "eresp", "iera", "ipert"
+        "aeroe", "aeró", "eresp", "ipert"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1156,13 +1156,13 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word_contains_grapheme": [
-        "estamentes", "pestic"
+        "pestic"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1178,14 +1178,14 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
       ],
       "word_contains_grapheme": [
-        "efeti", "efleti", "erne", "eteros", "etua", "etácu", "ieta", "infe", "iret", "jetiv",
-        "letiv", "letor", "letric", "speti", "uite"
+        "dire", "efeti", "efleti", "eteros", "etua", "etácu", "ieta", "jetiv", "letiv", "letor",
+        "letric", "petiv", "uite"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1201,7 +1201,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "v"
@@ -1223,7 +1223,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ç"
@@ -1245,7 +1245,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b", "r"
@@ -1267,7 +1267,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b"
@@ -1289,18 +1289,17 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
-        "b", "c", "d", "f", "g", "gu", "l", "p", "qu", "r", "ss", "t", "v", "ç"
+        "b", "c", "d", "f", "g", "l", "p", "qu", "r", "ss", "t", "v", "ç"
       ],
       "word_contains_grapheme": [
-        "adotad", "anossa", "apocal", "bobin", "coquet", "diov", "dossi", "doçã", "doçõ", "drogé",
-        "eocu", "foma", "fomea", "idroma", "iogu", "irop", "jeov", "loli", "mioc", "mogéne", "nord",
-        "norma", "notu", "obed", "ocaí", "ocondr", "ocênt", "odep", "odramá", "ofísi", "ogami",
-        "oláb", "omiel", "onaut", "onicame", "onóx", "opata", "opau", "oquím", "ossex", "ossistem",
-        "oteis", "otoss", "ovig", "oviári", "pnoti", "raor", "rinoc", "rogénio", "soft", "sorie",
-        "ubof", "utoca", "utocl"
+        "adotad", "anossa", "apocal", "coquet", "diov", "dopam", "doçã", "doçõ", "eocu", "foma",
+        "fomea", "idroma", "jeov", "moté", "nord", "norma", "notu", "obed", "ocaí", "ocondr",
+        "ocênt", "odep", "odramá", "ofísi", "ogami", "oláb", "omiel", "onaut", "onicamente", "onóx",
+        "opata", "opau", "oquím", "orienta", "ossex", "ossistem", "otoss", "ovig", "oviári",
+        "pnoti", "raor", "rinoc", "rogénio", "soft", "ubof", "utoca", "utocl"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1316,19 +1315,18 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m", "n"
       ],
       "followed_by_2": "vowel",
       "word_contains_grapheme": [
-        "adotad", "anossa", "apocal", "bobin", "coquet", "diov", "dossi", "doçã", "doçõ", "drogé",
-        "eocu", "foma", "fomea", "idroma", "iogu", "irop", "jeov", "loli", "mioc", "mogéne", "nord",
-        "norma", "notu", "obed", "ocaí", "ocondr", "ocênt", "odep", "odramá", "ofísi", "ogami",
-        "oláb", "omiel", "onaut", "onicame", "onóx", "opata", "opau", "oquím", "ossex", "ossistem",
-        "oteis", "otoss", "ovig", "oviári", "pnoti", "raor", "rinoc", "rogénio", "soft", "sorie",
-        "ubof", "utoca", "utocl"
+        "adotad", "anossa", "apocal", "coquet", "diov", "dopam", "doçã", "doçõ", "eocu", "foma",
+        "fomea", "idroma", "jeov", "moté", "nord", "norma", "notu", "obed", "ocaí", "ocondr",
+        "ocênt", "odep", "odramá", "ofísi", "ogami", "oláb", "omiel", "onaut", "onicamente", "onóx",
+        "opata", "opau", "oquím", "orienta", "ossex", "ossistem", "otoss", "ovig", "oviári",
+        "pnoti", "raor", "rinoc", "rogénio", "soft", "ubof", "utoca", "utocl"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1344,13 +1342,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b"
       ],
       "word_contains_grapheme": [
-        "utob"
+        "bobina", "utob"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1366,13 +1364,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c"
       ],
       "word_contains_grapheme": [
-        "eocl", "esoc", "euro", "fotoc", "ocau", "otoci", "pocr", "rocu", "roto", "utoco"
+        "eocl", "esoc", "euro", "fotoc", "mioc", "ocau", "otoci", "pocr", "rocu", "roto", "utoco"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1388,7 +1386,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "d"
@@ -1410,7 +1408,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "f"
@@ -1432,13 +1430,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "g"
       ],
       "word_contains_grapheme": [
-        "estro", "hemog", "logic", "ologr"
+        "hemog", "logic", "ogéneo", "ologr"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1454,7 +1452,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
@@ -1477,7 +1475,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
@@ -1500,7 +1498,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "p"
@@ -1522,7 +1520,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
@@ -1544,13 +1542,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word_contains_grapheme": [
-        "dosame", "etosc", "nhosa", "nosco", "riosame"
+        "dosam", "etosc", "nhosa", "nosco", "riosamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1566,7 +1564,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ss"
@@ -1588,13 +1586,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
       ],
       "word_contains_grapheme": [
-        "aerot", "eroto", "fotoc", "minot", "motoc", "otecn", "oterap", "otermi", "oteí", "protoc"
+        "aerot", "eroto", "fotoc", "minot", "motoc", "otecn", "oterap", "oterm", "oteí", "protoc"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1610,7 +1608,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "v"
@@ -1632,57 +1630,43 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b", "c", "ch", "d", "e", "g", "gu", "j", "k", "l", "p", "qu", "r", "rr", "ss", "t", "v",
         "x", "z", "ç", "ú"
       ],
       "word": [
-        "acerca", "agridoce", "agridoces", "aguardo", "aguardos", "alerta", "além", "alô", "alôs",
+        "acerca", "agridoce", "agridoces", "aguardo", "aguardos", "alerta", "além", "alô",
         "amaldiçoada", "amaldiçoadas", "amaldiçoado", "amaldiçoados", "amaldiçoar", "amaldiçoou",
-        "amanhã", "amanhãs", "ami", "amira", "amish", "américa", "américas", "aparte", "aquém",
-        "aquéns", "associar", "ativa", "ativada", "ativadas", "ativado", "ativados", "ativar",
-        "ativas", "ative", "atividade", "atividades", "ativista", "ativistas", "ativo", "ativos",
-        "ativou", "ator", "atorada", "atoradas", "atorado", "atorados", "atores", "açãa", "açãas",
-        "ação", "açãos", "ações", "balé", "balés", "barbecue", "barbecues", "bartolomeu",
-        "bartolomeus", "batisma", "batismas", "batismo", "batismos", "batista", "batistas", "batom",
-        "batons", "baú", "bracelete", "braceletes", "bypass", "cabina", "cabinas", "cabine",
-        "cabines", "cachecois", "cachecol", "cadê", "cadês", "caminhãa", "caminhãas", "caminhão",
-        "caminhãos", "caminhões", "camiãa", "camiãas", "camião", "camiãos", "camiões", "caniche",
-        "caniches", "canábis", "captora", "captoras", "captores", "capô", "caqui", "caquis",
-        "carboidrata", "carboidratas", "carboidratos", "carjacking", "carpete", "chalé", "chalés",
-        "chardonnay", "charmosa", "charmosas", "charmoso", "charmosos", "charrete", "charretes",
-        "charter", "chartida", "chartidas", "chartido", "chartidos", "clímax", "coaçãa", "coaçãas",
-        "coação", "coaçãos", "coações", "contraçãa", "contraçãas", "contraçãos", "contrações",
-        "crachá", "crachás", "desabar", "desabou", "distraçãa", "distraçãas", "distração",
-        "distraçãos", "distrações", "espaguete", "espaguetes", "esparguete", "esparguetes",
-        "estratosfera", "estratosferas", "extraçãa", "extraçãas", "extração", "extraçãos",
-        "extrações", "facilmente", "facilmentes", "faroeste", "faroestes", "fator", "fatora",
-        "fatoras", "fatores", "fatura", "faturas", "fraçãa", "fraçãas", "fração", "fraçãos",
-        "frações", "gaeta", "gaetas", "garçom", "garçons", "glamour", "glamoures", "gulag",
-        "habilmente", "habilmentes", "hadji", "hadjis", "hamster", "hamstida", "hamstidas",
-        "hamstido", "hamstidos", "hardcore", "hardcores", "hardware", "hardwares", "harém",
-        "haréns", "hashtag", "haxixe", "haxixes", "homossexualidade", "homossexualidades",
-        "inflaçãa", "inflaçãas", "inflação", "inflaçãos", "inflações", "infraçãa", "infraçãas",
-        "infração", "infraçãos", "infrações", "interaçãa", "interaçãas", "interação", "interaçãos",
-        "interações", "invadi", "invadimos", "invadindo", "invadir", "invadiram", "invadirem",
-        "invadiste", "invadiu", "jacuzzi", "jacuzzis", "jamais", "kamikaze", "kamikazes", "kebab",
-        "maquis", "mari", "maris", "marketing", "marrom", "marrons", "ménage", "ménages", "nadia",
-        "nadida", "nadidas", "nadido", "nadidos", "narcotráfica", "narcotráficas", "narcotráfico",
-        "narcotráficos", "nazi", "paletes", "paletó", "paletós", "pateta", "patetada", "patetadas",
-        "patetado", "patetados", "patetas", "patetice", "patetices", "patê", "patês",
-        "provavelmente", "provavelmentes", "quatrocentos", "racista", "racistas", "radada",
-        "radadas", "radado", "radados", "radar", "radares", "radioativa", "radioativas",
-        "radioativos", "raptor", "raptora", "raptoras", "raptores", "raquete", "raquetes", "reaçãa",
-        "reaçãas", "reação", "reaçãos", "reações", "redaçãa", "redaçãas", "redação", "redaçãos",
-        "redações", "sadomasoquisma", "sadomasoquismas", "sadomasoquismo", "sadomasoquismos",
-        "saguãa", "saguãas", "saguão", "saguãos", "saguões", "sami", "samis", "samurai", "samurais",
-        "sari", "saris", "slogan", "status", "tabu", "tabus", "trapper", "trappida", "trappidas",
-        "trappido", "trappidos", "trator", "tratora", "tratoras", "tratores", "traçãa", "traçãas",
-        "tração", "traçãos", "trações", "vadiada", "vadiadas", "vadiado", "vadiados", "vadiagem",
-        "vadiagens", "vadiar", "vadio", "vadios", "vagãa", "vagãas", "vagão", "vagãos", "vagões",
-        "yakuza", "yakuzas", "yuan"
+        "amanhã", "amanhãs", "amish", "américa", "américas", "aparte", "aquém", "associar", "ativa",
+        "ativada", "ativadas", "ativado", "ativados", "ativar", "ativas", "ative", "atividade",
+        "atividades", "ativista", "ativistas", "ativo", "ativos", "ativou", "ator", "atorada",
+        "atoradas", "atorado", "atorados", "atores", "ação", "ações", "balé", "balés", "barbecue",
+        "barbecues", "bartolomeu", "batismo", "batismos", "batista", "batistas", "batom", "batons",
+        "baú", "bracelete", "braceletes", "bypass", "cabina", "cabinas", "cabine", "cabines",
+        "cachecol", "cachecóis", "cadê", "caminhão", "caminhões", "camião", "camiões", "caniche",
+        "caniches", "canábis", "captores", "capô", "caqui", "caquis", "carboidratos", "carjacking",
+        "carpete", "chalé", "chalés", "chardonnay", "charmosa", "charmosas", "charmoso",
+        "charmosos", "charrete", "charretes", "charter", "clímax", "coação", "coações",
+        "contrações", "crachá", "crachás", "desabada", "desabadas", "desabar", "desabou",
+        "distração", "distrações", "espaguete", "espaguetes", "esparguete", "esparguetes",
+        "estratosfera", "estratosferas", "extração", "extrações", "facilmente", "faroeste",
+        "faroestes", "fator", "fatores", "fatura", "faturas", "fração", "frações", "gaeta",
+        "garçom", "garçons", "glamour", "glamoures", "gulag", "habilmente", "hadji", "hadjis",
+        "hamster", "hardcore", "hardcores", "hardware", "hardwares", "harém", "haréns", "hashtag",
+        "haxixe", "haxixes", "homossexualidade", "homossexualidades", "inflação", "inflações",
+        "infração", "infrações", "interação", "interações", "invadi", "invadimos", "invadindo",
+        "invadir", "invadiram", "invadirem", "invadiste", "invadiu", "jacuzzi", "jacuzzis",
+        "jamais", "kamikaze", "kamikazes", "kebab", "maquis", "mari", "maris", "marketing",
+        "marrom", "marrons", "ménage", "ménages", "narcotráfico", "narcotráficos", "nazi",
+        "paletes", "paletó", "paletós", "patetice", "patetices", "patê", "patês", "provavelmente",
+        "quatrocentos", "racista", "racistas", "radar", "radares", "radioativa", "radioativas",
+        "radioativos", "raptor", "raptores", "raquete", "raquetes", "reação", "reações", "redação",
+        "redações", "sadomasoquismo", "sadomasoquismos", "saguão", "saguões", "sami", "samis",
+        "samurai", "samurais", "sari", "saris", "slogan", "status", "tabu", "tabus", "trapper",
+        "trator", "tratores", "tração", "trações", "vadiagem", "vadiagens", "vadiar", "vadio",
+        "vadios", "vagão", "vagões", "yakuza", "yakuzas", "yuan"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1698,57 +1682,43 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m", "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "acerca", "agridoce", "agridoces", "aguardo", "aguardos", "alerta", "além", "alô", "alôs",
+        "acerca", "agridoce", "agridoces", "aguardo", "aguardos", "alerta", "além", "alô",
         "amaldiçoada", "amaldiçoadas", "amaldiçoado", "amaldiçoados", "amaldiçoar", "amaldiçoou",
-        "amanhã", "amanhãs", "ami", "amira", "amish", "américa", "américas", "aparte", "aquém",
-        "aquéns", "associar", "ativa", "ativada", "ativadas", "ativado", "ativados", "ativar",
-        "ativas", "ative", "atividade", "atividades", "ativista", "ativistas", "ativo", "ativos",
-        "ativou", "ator", "atorada", "atoradas", "atorado", "atorados", "atores", "açãa", "açãas",
-        "ação", "açãos", "ações", "balé", "balés", "barbecue", "barbecues", "bartolomeu",
-        "bartolomeus", "batisma", "batismas", "batismo", "batismos", "batista", "batistas", "batom",
-        "batons", "baú", "bracelete", "braceletes", "bypass", "cabina", "cabinas", "cabine",
-        "cabines", "cachecois", "cachecol", "cadê", "cadês", "caminhãa", "caminhãas", "caminhão",
-        "caminhãos", "caminhões", "camiãa", "camiãas", "camião", "camiãos", "camiões", "caniche",
-        "caniches", "canábis", "captora", "captoras", "captores", "capô", "caqui", "caquis",
-        "carboidrata", "carboidratas", "carboidratos", "carjacking", "carpete", "chalé", "chalés",
-        "chardonnay", "charmosa", "charmosas", "charmoso", "charmosos", "charrete", "charretes",
-        "charter", "chartida", "chartidas", "chartido", "chartidos", "clímax", "coaçãa", "coaçãas",
-        "coação", "coaçãos", "coações", "contraçãa", "contraçãas", "contraçãos", "contrações",
-        "crachá", "crachás", "desabar", "desabou", "distraçãa", "distraçãas", "distração",
-        "distraçãos", "distrações", "espaguete", "espaguetes", "esparguete", "esparguetes",
-        "estratosfera", "estratosferas", "extraçãa", "extraçãas", "extração", "extraçãos",
-        "extrações", "facilmente", "facilmentes", "faroeste", "faroestes", "fator", "fatora",
-        "fatoras", "fatores", "fatura", "faturas", "fraçãa", "fraçãas", "fração", "fraçãos",
-        "frações", "gaeta", "gaetas", "garçom", "garçons", "glamour", "glamoures", "gulag",
-        "habilmente", "habilmentes", "hadji", "hadjis", "hamster", "hamstida", "hamstidas",
-        "hamstido", "hamstidos", "hardcore", "hardcores", "hardware", "hardwares", "harém",
-        "haréns", "hashtag", "haxixe", "haxixes", "homossexualidade", "homossexualidades",
-        "inflaçãa", "inflaçãas", "inflação", "inflaçãos", "inflações", "infraçãa", "infraçãas",
-        "infração", "infraçãos", "infrações", "interaçãa", "interaçãas", "interação", "interaçãos",
-        "interações", "invadi", "invadimos", "invadindo", "invadir", "invadiram", "invadirem",
-        "invadiste", "invadiu", "jacuzzi", "jacuzzis", "jamais", "kamikaze", "kamikazes", "kebab",
-        "maquis", "mari", "maris", "marketing", "marrom", "marrons", "ménage", "ménages", "nadia",
-        "nadida", "nadidas", "nadido", "nadidos", "narcotráfica", "narcotráficas", "narcotráfico",
-        "narcotráficos", "nazi", "paletes", "paletó", "paletós", "pateta", "patetada", "patetadas",
-        "patetado", "patetados", "patetas", "patetice", "patetices", "patê", "patês",
-        "provavelmente", "provavelmentes", "quatrocentos", "racista", "racistas", "radada",
-        "radadas", "radado", "radados", "radar", "radares", "radioativa", "radioativas",
-        "radioativos", "raptor", "raptora", "raptoras", "raptores", "raquete", "raquetes", "reaçãa",
-        "reaçãas", "reação", "reaçãos", "reações", "redaçãa", "redaçãas", "redação", "redaçãos",
-        "redações", "sadomasoquisma", "sadomasoquismas", "sadomasoquismo", "sadomasoquismos",
-        "saguãa", "saguãas", "saguão", "saguãos", "saguões", "sami", "samis", "samurai", "samurais",
-        "sari", "saris", "slogan", "status", "tabu", "tabus", "trapper", "trappida", "trappidas",
-        "trappido", "trappidos", "trator", "tratora", "tratoras", "tratores", "traçãa", "traçãas",
-        "tração", "traçãos", "trações", "vadiada", "vadiadas", "vadiado", "vadiados", "vadiagem",
-        "vadiagens", "vadiar", "vadio", "vadios", "vagãa", "vagãas", "vagão", "vagãos", "vagões",
-        "yakuza", "yakuzas", "yuan"
+        "amanhã", "amanhãs", "amish", "américa", "américas", "aparte", "aquém", "associar", "ativa",
+        "ativada", "ativadas", "ativado", "ativados", "ativar", "ativas", "ative", "atividade",
+        "atividades", "ativista", "ativistas", "ativo", "ativos", "ativou", "ator", "atorada",
+        "atoradas", "atorado", "atorados", "atores", "ação", "ações", "balé", "balés", "barbecue",
+        "barbecues", "bartolomeu", "batismo", "batismos", "batista", "batistas", "batom", "batons",
+        "baú", "bracelete", "braceletes", "bypass", "cabina", "cabinas", "cabine", "cabines",
+        "cachecol", "cachecóis", "cadê", "caminhão", "caminhões", "camião", "camiões", "caniche",
+        "caniches", "canábis", "captores", "capô", "caqui", "caquis", "carboidratos", "carjacking",
+        "carpete", "chalé", "chalés", "chardonnay", "charmosa", "charmosas", "charmoso",
+        "charmosos", "charrete", "charretes", "charter", "clímax", "coação", "coações",
+        "contrações", "crachá", "crachás", "desabada", "desabadas", "desabar", "desabou",
+        "distração", "distrações", "espaguete", "espaguetes", "esparguete", "esparguetes",
+        "estratosfera", "estratosferas", "extração", "extrações", "facilmente", "faroeste",
+        "faroestes", "fator", "fatores", "fatura", "faturas", "fração", "frações", "gaeta",
+        "garçom", "garçons", "glamour", "glamoures", "gulag", "habilmente", "hadji", "hadjis",
+        "hamster", "hardcore", "hardcores", "hardware", "hardwares", "harém", "haréns", "hashtag",
+        "haxixe", "haxixes", "homossexualidade", "homossexualidades", "inflação", "inflações",
+        "infração", "infrações", "interação", "interações", "invadi", "invadimos", "invadindo",
+        "invadir", "invadiram", "invadirem", "invadiste", "invadiu", "jacuzzi", "jacuzzis",
+        "jamais", "kamikaze", "kamikazes", "kebab", "maquis", "mari", "maris", "marketing",
+        "marrom", "marrons", "ménage", "ménages", "narcotráfico", "narcotráficos", "nazi",
+        "paletes", "paletó", "paletós", "patetice", "patetices", "patê", "patês", "provavelmente",
+        "quatrocentos", "racista", "racistas", "radar", "radares", "radioativa", "radioativas",
+        "radioativos", "raptor", "raptores", "raquete", "raquetes", "reação", "reações", "redação",
+        "redações", "sadomasoquismo", "sadomasoquismos", "saguão", "saguões", "sami", "samis",
+        "samurai", "samurais", "sari", "saris", "slogan", "status", "tabu", "tabus", "trapper",
+        "trator", "tratores", "tração", "trações", "vadiagem", "vadiagens", "vadiar", "vadio",
+        "vadios", "vagão", "vagões", "yakuza", "yakuzas", "yuan"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1764,7 +1734,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b"
@@ -1786,7 +1756,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ch"
@@ -1808,14 +1778,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "d"
       ],
       "word": [
-        "apropriadamente", "apropriadamentes", "nomeadamente", "nomeadamentes", "padaria",
-        "padarias"
+        "apropriadamente", "nomeadamente", "padaria", "padarias"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1831,13 +1800,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "g"
       ],
       "word": [
-        "magicamente", "magicamentes", "tragicamente", "tragicamentes"
+        "magicamente", "tragicamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1853,7 +1822,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "j"
@@ -1875,7 +1844,7 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "l"
@@ -1897,14 +1866,14 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "alabama", "alabamas", "guacamole", "guacamoles"
+        "alabama", "guacamole", "guacamoles"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1920,13 +1889,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "p"
       ],
       "word": [
-        "apitadela", "apitadelas", "handicap", "rapidamente", "rapidamentes"
+        "apitadela", "apitadelas", "handicap", "rapidamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1942,15 +1911,14 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
       ],
       "word": [
-        "cardiomiopatia", "cardiomiopatias", "claramente", "claramentes", "contrariamente",
-        "contrariamentes", "faraday", "gabardina", "gabardinas", "largamente", "largamentes",
-        "maioritariamente", "maioritariamentes", "temporariamente", "temporariamentes"
+        "cardiomiopatia", "cardiomiopatias", "claramente", "contrariamente", "faraday", "gabardina",
+        "gabardinas", "largamente", "maioritariamente", "temporariamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1966,14 +1934,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word": [
-        "astrofísica", "casamata", "evasãa", "evasãas", "evasão", "evasãos", "evasões", "gasólea",
-        "gasóleas", "gasóleo", "gasóleos"
+        "astrofísica", "casamata", "evasão", "evasões", "gasóleo", "gasóleos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -1989,13 +1956,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ss"
       ],
       "word": [
-        "passatempa", "passatempas", "passatempo", "passatempos"
+        "passatempo", "passatempos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2011,14 +1978,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
       ],
       "word": [
-        "ativaçãa", "ativaçãas", "ativação", "ativaçãos", "ativações", "automaticamente",
-        "automaticamentes", "dramaticamente", "dramaticamentes"
+        "ativação", "ativações", "automaticamente", "dramaticamente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2034,13 +2000,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "v"
       ],
       "word": [
-        "doravante", "doravantes", "incansavelmente", "incansavelmentes"
+        "doravante", "incansavelmente"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2056,13 +2022,13 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "ç"
       ],
       "word": [
-        "atraçãa", "atraçãas", "atração", "atraçãos", "atrações"
+        "atração", "atrações"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2078,16 +2044,15 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "l", "r"
       ],
       "word": [
-        "alienaçãa", "alienaçãas", "alienação", "alienaçãos", "alienações", "coerente", "coerentes",
-        "coerçãa", "coerçãas", "coerção", "coerçãos", "coerções", "flertada", "flertadas",
-        "flertado", "flertados", "flertar", "herdeira", "herdeiras", "herdeiro", "herdeiros",
-        "neném", "nenéns", "proeminente", "proeminentes"
+        "alienação", "alienações", "coerente", "coerentes", "coerção", "coerções", "flertada",
+        "flertadas", "flertado", "flertados", "flertar", "herdeira", "herdeiras", "herdeiro",
+        "herdeiros", "neném", "nenéns", "proeminente", "proeminentes"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2103,17 +2068,16 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m", "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "alienaçãa", "alienaçãas", "alienação", "alienaçãos", "alienações", "coerente", "coerentes",
-        "coerçãa", "coerçãas", "coerção", "coerçãos", "coerções", "flertada", "flertadas",
-        "flertado", "flertados", "flertar", "herdeira", "herdeiras", "herdeiro", "herdeiros",
-        "neném", "nenéns", "proeminente", "proeminentes"
+        "alienação", "alienações", "coerente", "coerentes", "coerção", "coerções", "flertada",
+        "flertadas", "flertado", "flertados", "flertar", "herdeira", "herdeiras", "herdeiro",
+        "herdeiros", "neném", "nenéns", "proeminente", "proeminentes"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2129,7 +2093,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "l"
@@ -2151,14 +2115,13 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word": [
-        "coesãa", "coesãas", "coesão", "coesãos", "coesões", "desmoronamenta", "desmoronamentas",
-        "desmoronamento", "desmoronamentos"
+        "coesão", "coesões", "desmoronamento", "desmoronamentos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2174,39 +2137,30 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b", "c", "ch", "d", "f", "g", "l", "lh", "p", "qu", "r", "rr", "ss", "t", "v", "z", "ç"
       ],
       "word": [
-        "abertamente", "abertamentes", "afetada", "afetadas", "afetado", "afetados", "afetando",
-        "afetar", "afetou", "alegremente", "alegrementes", "ansiedade", "ansiedades", "aquecendo",
-        "aquecer", "aqueceram", "aquecerem", "aqueceu", "aquecida", "aquecidas", "aquecido",
-        "aquecidos", "aquecimenta", "aquecimentas", "aquecimento", "aquecimentos", "beladona",
-        "beladonas", "betinha", "betinhas", "betinho", "betinhos", "brevemente", "brevementes",
-        "cafezinha", "cafezinhas", "cafezinho", "cafezinhos", "cegamente", "cegamentes",
-        "certamente", "certamentes", "checando", "checar", "chechena", "chechenas", "checheno",
-        "chechenos", "chefãa", "chefãas", "chefão", "chefãos", "chefões", "chequei",
-        "completamente", "completamentes", "credora", "credoras", "credores", "críquete",
-        "críquetes", "direçãa", "direçãas", "direção", "direçãos", "direções", "especada",
-        "especadas", "especado", "especados", "esqueçamos", "estereótipa", "estereótipas",
-        "estereótipo", "estereótipos", "estrategicamente", "estrategicamentes", "ferrovia",
-        "ferrovias", "ferroviária", "ferroviárias", "ferroviário", "ferroviários", "heliporta",
-        "heliportas", "heliporto", "heliportos", "heparina", "heparinas", "hepática", "hepáticas",
-        "herbívora", "herbívoras", "herbívoros", "histerectomia", "histerectomias", "interagida",
-        "interagidas", "interagido", "interagidos", "interagir", "interaçãa", "interaçãas",
-        "interação", "interaçãos", "interações", "intercâmbia", "intercâmbias", "intercâmbio",
-        "intercâmbios", "intergaláctica", "intergalácticas", "intergaláctico", "intergalácticos",
-        "levemente", "levementes", "megatron", "menopausa", "menopausas", "meramente", "meramentes",
-        "metrô", "metrôs", "moleculada", "moleculadas", "moleculado", "moleculados", "molecular",
-        "moleculares", "mulherzinha", "mulherzinhas", "obstetrícia", "obstetrícias", "pedigree",
-        "pedigrees", "peri", "peris", "peróxida", "peróxidas", "peróxido", "peróxidos",
-        "pessimista", "pessimistas", "pezinha", "pezinhas", "pezinhos", "recorde", "retaguarda",
-        "retaguardas", "retórica", "retóricas", "sinceramente", "sinceramentes", "solenemente",
-        "solenementes", "target", "teletransporte", "teletransportes", "topless", "velhinha",
-        "velhinhas", "vetada", "vetadas", "vetado", "vetados", "vetar", "weber", "webida",
-        "webidas", "webido", "webidos", "yeti", "yetis"
+        "abertamente", "afetada", "afetadas", "afetado", "afetados", "afetando", "afetar", "afetou",
+        "alegremente", "ansiedade", "ansiedades", "aquecendo", "aquecer", "aqueceram", "aquecerem",
+        "aqueceu", "aquecida", "aquecidas", "aquecido", "aquecidos", "aquecimento", "aquecimentos",
+        "beladona", "beladonas", "betinho", "betinhos", "brevemente", "cafezinho", "cafezinhos",
+        "cegamente", "certamente", "checando", "checar", "checheno", "chechenos", "chefão",
+        "chefões", "chequei", "completamente", "credores", "críquete", "críquetes", "direção",
+        "direções", "especada", "especadas", "especado", "especados", "espetadores", "esqueçamos",
+        "estereótipo", "estereótipos", "estrategicamente", "ferrovia", "ferrovias", "ferroviária",
+        "ferroviárias", "ferroviário", "ferroviários", "heliporto", "heliportos", "heparina",
+        "heparinas", "hepática", "hepáticas", "herbívoros", "histerectomia", "histerectomias",
+        "interagir", "interação", "interações", "intercâmbio", "intercâmbios", "intergaláctica",
+        "intergalácticas", "intergaláctico", "intergalácticos", "internet", "levemente", "megatron",
+        "menopausa", "menopausas", "meramente", "metrô", "metrôs", "molecular", "moleculares",
+        "mulherzinha", "mulherzinhas", "obstetrícia", "obstetrícias", "pedigree", "pedigrees",
+        "peri", "peris", "peróxido", "peróxidos", "pessimista", "pessimistas", "pezinhos",
+        "recorde", "retaguarda", "retaguardas", "retórica", "retóricas", "sinceramente",
+        "solenemente", "target", "teletransporte", "teletransportes", "topless", "velhinha",
+        "velhinhas", "vetar", "weber", "yeti", "yetis"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2222,40 +2176,31 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "abertamente", "abertamentes", "afetada", "afetadas", "afetado", "afetados", "afetando",
-        "afetar", "afetou", "alegremente", "alegrementes", "ansiedade", "ansiedades", "aquecendo",
-        "aquecer", "aqueceram", "aquecerem", "aqueceu", "aquecida", "aquecidas", "aquecido",
-        "aquecidos", "aquecimenta", "aquecimentas", "aquecimento", "aquecimentos", "beladona",
-        "beladonas", "betinha", "betinhas", "betinho", "betinhos", "brevemente", "brevementes",
-        "cafezinha", "cafezinhas", "cafezinho", "cafezinhos", "cegamente", "cegamentes",
-        "certamente", "certamentes", "checando", "checar", "chechena", "chechenas", "checheno",
-        "chechenos", "chefãa", "chefãas", "chefão", "chefãos", "chefões", "chequei",
-        "completamente", "completamentes", "credora", "credoras", "credores", "críquete",
-        "críquetes", "direçãa", "direçãas", "direção", "direçãos", "direções", "especada",
-        "especadas", "especado", "especados", "esqueçamos", "estereótipa", "estereótipas",
-        "estereótipo", "estereótipos", "estrategicamente", "estrategicamentes", "ferrovia",
-        "ferrovias", "ferroviária", "ferroviárias", "ferroviário", "ferroviários", "heliporta",
-        "heliportas", "heliporto", "heliportos", "heparina", "heparinas", "hepática", "hepáticas",
-        "herbívora", "herbívoras", "herbívoros", "histerectomia", "histerectomias", "interagida",
-        "interagidas", "interagido", "interagidos", "interagir", "interaçãa", "interaçãas",
-        "interação", "interaçãos", "interações", "intercâmbia", "intercâmbias", "intercâmbio",
-        "intercâmbios", "intergaláctica", "intergalácticas", "intergaláctico", "intergalácticos",
-        "levemente", "levementes", "megatron", "menopausa", "menopausas", "meramente", "meramentes",
-        "metrô", "metrôs", "moleculada", "moleculadas", "moleculado", "moleculados", "molecular",
-        "moleculares", "mulherzinha", "mulherzinhas", "obstetrícia", "obstetrícias", "pedigree",
-        "pedigrees", "peri", "peris", "peróxida", "peróxidas", "peróxido", "peróxidos",
-        "pessimista", "pessimistas", "pezinha", "pezinhas", "pezinhos", "recorde", "retaguarda",
-        "retaguardas", "retórica", "retóricas", "sinceramente", "sinceramentes", "solenemente",
-        "solenementes", "target", "teletransporte", "teletransportes", "topless", "velhinha",
-        "velhinhas", "vetada", "vetadas", "vetado", "vetados", "vetar", "weber", "webida",
-        "webidas", "webido", "webidos", "yeti", "yetis"
+        "abertamente", "afetada", "afetadas", "afetado", "afetados", "afetando", "afetar", "afetou",
+        "alegremente", "ansiedade", "ansiedades", "aquecendo", "aquecer", "aqueceram", "aquecerem",
+        "aqueceu", "aquecida", "aquecidas", "aquecido", "aquecidos", "aquecimento", "aquecimentos",
+        "beladona", "beladonas", "betinho", "betinhos", "brevemente", "cafezinho", "cafezinhos",
+        "cegamente", "certamente", "checando", "checar", "checheno", "chechenos", "chefão",
+        "chefões", "chequei", "completamente", "credores", "críquete", "críquetes", "direção",
+        "direções", "especada", "especadas", "especado", "especados", "espetadores", "esqueçamos",
+        "estereótipo", "estereótipos", "estrategicamente", "ferrovia", "ferrovias", "ferroviária",
+        "ferroviárias", "ferroviário", "ferroviários", "heliporto", "heliportos", "heparina",
+        "heparinas", "hepática", "hepáticas", "herbívoros", "histerectomia", "histerectomias",
+        "interagir", "interação", "interações", "intercâmbio", "intercâmbios", "intergaláctica",
+        "intergalácticas", "intergaláctico", "intergalácticos", "internet", "levemente", "megatron",
+        "menopausa", "menopausas", "meramente", "metrô", "metrôs", "molecular", "moleculares",
+        "mulherzinha", "mulherzinhas", "obstetrícia", "obstetrícias", "pedigree", "pedigrees",
+        "peri", "peris", "peróxido", "peróxidos", "pessimista", "pessimistas", "pezinhos",
+        "recorde", "retaguarda", "retaguardas", "retórica", "retóricas", "sinceramente",
+        "solenemente", "target", "teletransporte", "teletransportes", "topless", "velhinha",
+        "velhinhas", "vetar", "weber", "yeti", "yetis"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2271,13 +2216,13 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c"
       ],
       "word": [
-        "aquecedor", "aquecedora", "aquecedoras", "aquecedores"
+        "aquecedor", "aquecedores"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2293,7 +2238,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "d"
@@ -2315,15 +2260,14 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word": [
-        "chester", "chestida", "chestidas", "chestido", "chestidos", "gestuais", "gestual",
-        "honestamente", "nestor", "nestora", "nestoras", "nestores", "telespectadora",
-        "telespectadoras", "telespectadores", "testosterona", "testosteronas"
+        "chester", "gestuais", "gestual", "honestamente", "nestor", "telespectadores",
+        "testosterona", "testosteronas"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2339,7 +2283,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
@@ -2361,19 +2305,17 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "a", "b", "c", "d", "e", "f", "j", "l", "r", "w"
       ],
       "word": [
-        "assustadoramente", "assustadoramentes", "boazinha", "boazinhas", "boazona", "boazonas",
-        "bonitãa", "bonitãas", "bonitão", "bonitãos", "bonitões", "bungalow", "chofer", "chofida",
-        "chofidas", "chofido", "chofidos", "coexistida", "coexistidas", "coexistido", "coexistidos",
-        "coexistir", "docemente", "docementes", "gigolô", "gigolôs", "mojita", "mojitas", "mojito",
-        "mojitos", "snowboard", "sobrecarga", "sobrecargas", "sobrecarregada", "sobrecarregadas",
+        "assustadoramente", "boazinha", "boazinhas", "boazona", "boazonas", "bonitão", "bonitões",
+        "bungalow", "chofer", "coexistir", "docemente", "gigolô", "gigolôs", "mojito", "mojitos",
+        "snowboard", "sobrecarga", "sobrecargas", "sobrecarregada", "sobrecarregadas",
         "sobrecarregado", "sobrecarregados", "sobrecarregar", "sobremesa", "sobremesas",
-        "sobrenaturais", "sobrenatural", "todavia", "todavias"
+        "sobrenaturais", "sobrenatural", "todavia"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2389,20 +2331,18 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "assustadoramente", "assustadoramentes", "boazinha", "boazinhas", "boazona", "boazonas",
-        "bonitãa", "bonitãas", "bonitão", "bonitãos", "bonitões", "bungalow", "chofer", "chofida",
-        "chofidas", "chofido", "chofidos", "coexistida", "coexistidas", "coexistido", "coexistidos",
-        "coexistir", "docemente", "docementes", "gigolô", "gigolôs", "mojita", "mojitas", "mojito",
-        "mojitos", "snowboard", "sobrecarga", "sobrecargas", "sobrecarregada", "sobrecarregadas",
+        "assustadoramente", "boazinha", "boazinhas", "boazona", "boazonas", "bonitão", "bonitões",
+        "bungalow", "chofer", "coexistir", "docemente", "gigolô", "gigolôs", "mojito", "mojitos",
+        "snowboard", "sobrecarga", "sobrecargas", "sobrecarregada", "sobrecarregadas",
         "sobrecarregado", "sobrecarregados", "sobrecarregar", "sobremesa", "sobremesas",
-        "sobrenaturais", "sobrenatural", "todavia", "todavias"
+        "sobrenaturais", "sobrenatural", "todavia"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2418,13 +2358,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word": [
-        "ansiosamente", "ansiosamentes", "corajosamente", "corajosamentes", "rosbife", "rosbifes"
+        "ansiosamente", "corajosamente", "rosbife", "rosbifes"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2440,35 +2380,28 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
-        "b", "c", "ch", "d", "f", "g", "j", "k", "l", "p", "qu", "r", "ss", "t", "v", "z"
+        "b", "c", "ch", "d", "f", "g", "gu", "j", "k", "l", "p", "qu", "r", "ss", "t", "v", "z"
       ],
       "word": [
-        "absorçãa", "absorçãas", "absorção", "absorçãos", "absorções", "acordeãa", "acordeãas",
-        "acordeão", "acordeãos", "acordeões", "adotar", "adotiva", "adotivas", "adotivo",
-        "adotivos", "adotou", "aleatoriamente", "aleatoriamentes", "anonimamente", "anonimamentes",
-        "autotrófica", "autotróficas", "autotróficos", "boliche", "boliches", "bolinha", "bolinhas",
-        "boné", "bonés", "bordeaux", "boris", "botox", "carrosseis", "carrossel", "clorofórmia",
-        "clorofórmias", "clorofórmio", "clorofórmios", "codeína", "codeínas", "coninhas", "corada",
-        "coradas", "corado", "corados", "corante", "corantes", "corar", "corner", "corpus",
-        "coveira", "coveiras", "coveiro", "coveiros", "crocante", "crocantes", "cromossoma",
-        "cromossomas", "dominó", "dominós", "doninha", "doninhas", "dopamina", "dopaminas",
-        "doravante", "doravantes", "ecografia", "ecografias", "endorfinas", "erroneamente",
-        "erroneamentes", "feromonas", "ferrovia", "ferrovias", "fotãa", "fotãas", "fotãos",
-        "fotões", "foxtrot", "indochina", "indochinas", "jackpot", "joker", "jokida", "jokidas",
-        "jokido", "jokidos", "laptop", "lobista", "lobistas", "logótipa", "logótipas", "logótipo",
-        "logótipos", "maionese", "maioneses", "mobile", "mocado", "mocados", "molina", "motel",
-        "motocross", "motoqueira", "motoqueiras", "motoqueiro", "motoqueiros", "narcotráfica",
-        "narcotráficas", "narcotráfico", "narcotráficos", "noroeste", "noroestes", "novamente",
-        "novamentes", "novecentos", "pobrezinha", "pobrezinhas", "pobrezinho", "pobrezinhos",
-        "poliomielite", "poliomielites", "poliéster", "poliéstida", "poliéstidas", "poliéstido",
-        "poliéstidos", "pornô", "pornôs", "portfólia", "portfólias", "portfólio", "portfólios",
-        "protãa", "protãas", "protãos", "protões", "record", "rodapé", "rodapés", "somente",
-        "somentes", "sonada", "sonadas", "sonado", "sonados", "sonar", "sozinha", "sozinhas",
-        "sozinho", "sozinhos", "tomara", "tomaras", "videojoga", "videojogas", "videojogo",
-        "videojogos"
+        "absorção", "absorções", "acordeão", "acordeões", "adotar", "adotiva", "adotivas",
+        "adotivo", "adotivos", "adotou", "aleatoriamente", "anonimamente", "autotróficos",
+        "boliche", "boliches", "bolinha", "bolinhas", "boné", "bonés", "bordeaux", "boris", "botox",
+        "carrossel", "carrosséis", "clorofórmio", "clorofórmios", "codeína", "codeínas", "coninhas",
+        "corada", "coradas", "corado", "corados", "corante", "corantes", "corar", "corner",
+        "corpus", "coveiro", "coveiros", "crocante", "crocantes", "cromossoma", "cromossomas",
+        "dominó", "dominós", "doninha", "doninhas", "doravante", "dossier", "dossiê", "dossiês",
+        "ecografia", "ecografias", "endorfinas", "erroneamente", "feromonas", "ferrovia",
+        "ferrovias", "fotões", "foxtrot", "indochina", "iogurte", "iogurtes", "jackpot", "joker",
+        "laptop", "lobista", "lobistas", "logótipo", "logótipos", "lolita", "lolitas", "maionese",
+        "maioneses", "mobile", "mocado", "mocados", "molina", "motel", "motocross", "motoqueiro",
+        "motoqueiros", "narcotráfico", "narcotráficos", "noroeste", "noroestes", "novamente",
+        "novecentos", "pobrezinha", "pobrezinhas", "pobrezinho", "pobrezinhos", "poliomielite",
+        "poliomielites", "poliéster", "pornô", "pornôs", "portfólio", "portfólios", "protões",
+        "quiroprático", "quiropráticos", "record", "rodapé", "rodapés", "somente", "sonar",
+        "sozinha", "sozinhas", "sozinho", "sozinhos", "tomara", "videojogo", "videojogos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2484,36 +2417,29 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m", "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "absorçãa", "absorçãas", "absorção", "absorçãos", "absorções", "acordeãa", "acordeãas",
-        "acordeão", "acordeãos", "acordeões", "adotar", "adotiva", "adotivas", "adotivo",
-        "adotivos", "adotou", "aleatoriamente", "aleatoriamentes", "anonimamente", "anonimamentes",
-        "autotrófica", "autotróficas", "autotróficos", "boliche", "boliches", "bolinha", "bolinhas",
-        "boné", "bonés", "bordeaux", "boris", "botox", "carrosseis", "carrossel", "clorofórmia",
-        "clorofórmias", "clorofórmio", "clorofórmios", "codeína", "codeínas", "coninhas", "corada",
-        "coradas", "corado", "corados", "corante", "corantes", "corar", "corner", "corpus",
-        "coveira", "coveiras", "coveiro", "coveiros", "crocante", "crocantes", "cromossoma",
-        "cromossomas", "dominó", "dominós", "doninha", "doninhas", "dopamina", "dopaminas",
-        "doravante", "doravantes", "ecografia", "ecografias", "endorfinas", "erroneamente",
-        "erroneamentes", "feromonas", "ferrovia", "ferrovias", "fotãa", "fotãas", "fotãos",
-        "fotões", "foxtrot", "indochina", "indochinas", "jackpot", "joker", "jokida", "jokidas",
-        "jokido", "jokidos", "laptop", "lobista", "lobistas", "logótipa", "logótipas", "logótipo",
-        "logótipos", "maionese", "maioneses", "mobile", "mocado", "mocados", "molina", "motel",
-        "motocross", "motoqueira", "motoqueiras", "motoqueiro", "motoqueiros", "narcotráfica",
-        "narcotráficas", "narcotráfico", "narcotráficos", "noroeste", "noroestes", "novamente",
-        "novamentes", "novecentos", "pobrezinha", "pobrezinhas", "pobrezinho", "pobrezinhos",
-        "poliomielite", "poliomielites", "poliéster", "poliéstida", "poliéstidas", "poliéstido",
-        "poliéstidos", "pornô", "pornôs", "portfólia", "portfólias", "portfólio", "portfólios",
-        "protãa", "protãas", "protãos", "protões", "record", "rodapé", "rodapés", "somente",
-        "somentes", "sonada", "sonadas", "sonado", "sonados", "sonar", "sozinha", "sozinhas",
-        "sozinho", "sozinhos", "tomara", "tomaras", "videojoga", "videojogas", "videojogo",
-        "videojogos"
+        "absorção", "absorções", "acordeão", "acordeões", "adotar", "adotiva", "adotivas",
+        "adotivo", "adotivos", "adotou", "aleatoriamente", "anonimamente", "autotróficos",
+        "boliche", "boliches", "bolinha", "bolinhas", "boné", "bonés", "bordeaux", "boris", "botox",
+        "carrossel", "carrosséis", "clorofórmio", "clorofórmios", "codeína", "codeínas", "coninhas",
+        "corada", "coradas", "corado", "corados", "corante", "corantes", "corar", "corner",
+        "corpus", "coveiro", "coveiros", "crocante", "crocantes", "cromossoma", "cromossomas",
+        "dominó", "dominós", "doninha", "doninhas", "doravante", "dossier", "dossiê", "dossiês",
+        "ecografia", "ecografias", "endorfinas", "erroneamente", "feromonas", "ferrovia",
+        "ferrovias", "fotões", "foxtrot", "indochina", "iogurte", "iogurtes", "jackpot", "joker",
+        "laptop", "lobista", "lobistas", "logótipo", "logótipos", "lolita", "lolitas", "maionese",
+        "maioneses", "mobile", "mocado", "mocados", "molina", "motel", "motocross", "motoqueiro",
+        "motoqueiros", "narcotráfico", "narcotráficos", "noroeste", "noroestes", "novamente",
+        "novecentos", "pobrezinha", "pobrezinhas", "pobrezinho", "pobrezinhos", "poliomielite",
+        "poliomielites", "poliéster", "pornô", "pornôs", "portfólio", "portfólios", "protões",
+        "quiroprático", "quiropráticos", "record", "rodapé", "rodapés", "somente", "sonar",
+        "sozinha", "sozinhas", "sozinho", "sozinhos", "tomara", "videojogo", "videojogos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2529,7 +2455,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b"
@@ -2551,7 +2477,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "f"
@@ -2573,14 +2499,14 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "sadomasoquisma", "sadomasoquismas", "sadomasoquismo", "sadomasoquismos"
+        "sadomasoquismo", "sadomasoquismos"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2596,7 +2522,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
@@ -2620,13 +2546,13 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
       ],
       "word": [
-        "portfolia", "portfolias", "portfolio", "portfolios"
+        "portfolio", "portfolios"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2642,19 +2568,16 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
       ],
       "word": [
-        "atenciosamente", "atenciosamentes", "estratosfera", "estratosferas", "forçosamente",
-        "forçosamentes", "kosher", "kosovada", "kosovadas", "kosovado", "kosovados", "kosovo",
-        "maravilhosamente", "maravilhosamentes", "meticulosamente", "meticulosamentes",
-        "milagrosamente", "milagrosamentes", "minuciosamente", "minuciosamentes", "miraculosamente",
-        "miraculosamentes", "moscou", "moscous", "orgulhosamente", "orgulhosamentes",
-        "perigosamente", "perigosamentes", "rigorosamente", "rigorosamentes", "rosé", "rosés",
-        "testosterona", "testosteronas"
+        "atenciosamente", "estratosfera", "estratosferas", "forçosamente", "kosher",
+        "maravilhosamente", "meticulosamente", "milagrosamente", "minuciosamente",
+        "miraculosamente", "moscou", "orgulhosamente", "perigosamente", "rigorosamente", "rosé",
+        "rosés", "testosterona", "testosteronas"
       ],
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
@@ -2670,19 +2593,17 @@
       "grapheme": [
         "a"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b", "c", "d", "g", "qu", "r", "ss", "t", "v", "x", "ç"
       ],
       "word": [
-        "acionar", "cabaré", "cabarés", "cardiovasculada", "cardiovasculadas", "cardiovasculado",
-        "cardiovasculados", "cardiovascular", "claquete", "claquetes", "habitat", "karaté",
-        "karatés", "passaporte", "passaportes", "patética", "patéticas", "patético", "patéticos",
-        "racisma", "racismas", "racismo", "racismos", "sacristia", "sacristias", "sadisma",
-        "sadismas", "sadismo", "sadismos", "simpatizante", "simpatizantes", "spaghetti",
-        "spaghettis", "taxista", "taxistas", "transaçãa", "transaçãas", "transação", "transaçãos",
-        "transações", "travesti", "travestis", "voluntariamente", "voluntariamentes"
+        "acionar", "cabaré", "cabarés", "cardiovascular", "claquete", "claquetes", "habitat",
+        "karaté", "karatés", "passaporte", "passaportes", "patética", "patéticas", "patético",
+        "patéticos", "racismo", "racismos", "sacristia", "sacristias", "sadismo", "sadismos",
+        "simpatizante", "simpatizantes", "spaghetti", "spaghettis", "taxista", "taxistas",
+        "transação", "transações", "travesti", "travestis", "voluntariamente"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
@@ -2698,14 +2619,14 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "r"
       ],
       "word": [
-        "extremamente", "extremamentes", "herança", "heranças", "herdada", "herdadas", "herdade",
-        "herdades", "herdado", "herdados", "herdar", "herdaste", "herdei", "herdou", "hereditária",
+        "extremamente", "herança", "heranças", "herdada", "herdadas", "herdade", "herdades",
+        "herdado", "herdados", "herdar", "herdaste", "herdei", "herdou", "hereditária",
         "hereditárias", "hereditário", "hereditários", "herege", "hereges", "heresia", "heresias"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
@@ -2722,15 +2643,15 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "m"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "extremamente", "extremamentes", "herança", "heranças", "herdada", "herdadas", "herdade",
-        "herdades", "herdado", "herdados", "herdar", "herdaste", "herdei", "herdou", "hereditária",
+        "extremamente", "herança", "heranças", "herdada", "herdadas", "herdade", "herdades",
+        "herdado", "herdados", "herdar", "herdaste", "herdei", "herdou", "hereditária",
         "hereditárias", "hereditário", "hereditários", "herege", "hereges", "heresia", "heresias"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
@@ -2747,18 +2668,17 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "c", "g", "l", "lh", "p", "r", "ss", "t", "ç"
       ],
       "word": [
-        "dermatologista", "dermatologistas", "ereçãa", "ereçãas", "ereção", "ereçãos", "ereções",
-        "esferográfica", "esferográficas", "expressamente", "expressamentes", "hepatite",
-        "hepatites", "hieróglifa", "hieróglifas", "hieróglifos", "incoerente", "incoerentes",
-        "megafone", "megafones", "neandertais", "neandertal", "teclada", "tecladas", "teclado",
-        "teclados", "telejornais", "telejornal", "telemóveis", "telemóvel", "telenovela",
-        "telenovelas", "trajetória", "trajetórias", "velharias", "velhinho", "velhinhos", "versus"
+        "dermatologista", "dermatologistas", "ereção", "ereções", "esferográfica", "esferográficas",
+        "expressamente", "hepatite", "hepatites", "hieróglifos", "incoerente", "incoerentes",
+        "megafone", "megafones", "neandertais", "neandertal", "teclado", "teclados", "telejornais",
+        "telejornal", "telemóveis", "telemóvel", "telenovela", "telenovelas", "trajetória",
+        "trajetórias", "velharias", "velhinho", "velhinhos", "versus"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
@@ -2774,19 +2694,18 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "dermatologista", "dermatologistas", "ereçãa", "ereçãas", "ereção", "ereçãos", "ereções",
-        "esferográfica", "esferográficas", "expressamente", "expressamentes", "hepatite",
-        "hepatites", "hieróglifa", "hieróglifas", "hieróglifos", "incoerente", "incoerentes",
-        "megafone", "megafones", "neandertais", "neandertal", "teclada", "tecladas", "teclado",
-        "teclados", "telejornais", "telejornal", "telemóveis", "telemóvel", "telenovela",
-        "telenovelas", "trajetória", "trajetórias", "velharias", "velhinho", "velhinhos", "versus"
+        "dermatologista", "dermatologistas", "ereção", "ereções", "esferográfica", "esferográficas",
+        "expressamente", "hepatite", "hepatites", "hieróglifos", "incoerente", "incoerentes",
+        "megafone", "megafones", "neandertais", "neandertal", "teclado", "teclados", "telejornais",
+        "telejornal", "telemóveis", "telemóvel", "telenovela", "telenovelas", "trajetória",
+        "trajetórias", "velharias", "velhinho", "velhinhos", "versus"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
@@ -2802,7 +2721,7 @@
       "grapheme": [
         "e"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "s"
@@ -2824,7 +2743,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b"
@@ -2846,18 +2765,17 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "b", "d", "f", "g", "l", "nh", "p", "t", "v"
       ],
       "word": [
-        "colesterois", "colesterol", "conhaque", "conhaques", "cotonete", "cotonetes", "covinhas",
-        "desodorizante", "desodorizantes", "esferográfica", "esferográficas", "inoportuna",
-        "inoportunas", "inoportuno", "inoportunos", "monogamia", "monogamias", "nitrogénia",
-        "nitrogénias", "pedofilia", "pedofilias", "poligamia", "poligamias", "propriamente",
-        "propriamentes", "protótipa", "protótipas", "protótipo", "protótipos", "robô", "robôs",
-        "voleibois", "voleibol", "workshop"
+        "colesterol", "colesteróis", "conhaque", "conhaques", "cotonete", "cotonetes", "covinhas",
+        "desodorizante", "desodorizantes", "esferográfica", "esferográficas", "inoportuno",
+        "inoportunos", "monogamia", "monogamias", "pedofilia", "pedofilias", "poligamia",
+        "poligamias", "propriamente", "protótipo", "protótipos", "robô", "robôs", "voleibol",
+        "voleibóis", "workshop"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
@@ -2873,19 +2791,18 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "n"
       ],
       "followed_by_2": "vowel",
       "word": [
-        "colesterois", "colesterol", "conhaque", "conhaques", "cotonete", "cotonetes", "covinhas",
-        "desodorizante", "desodorizantes", "esferográfica", "esferográficas", "inoportuna",
-        "inoportunas", "inoportuno", "inoportunos", "monogamia", "monogamias", "nitrogénia",
-        "nitrogénias", "pedofilia", "pedofilias", "poligamia", "poligamias", "propriamente",
-        "propriamentes", "protótipa", "protótipas", "protótipo", "protótipos", "robô", "robôs",
-        "voleibois", "voleibol", "workshop"
+        "colesterol", "colesteróis", "conhaque", "conhaques", "cotonete", "cotonetes", "covinhas",
+        "desodorizante", "desodorizantes", "esferográfica", "esferográficas", "inoportuno",
+        "inoportunos", "monogamia", "monogamias", "pedofilia", "pedofilias", "poligamia",
+        "poligamias", "propriamente", "protótipo", "protótipos", "robô", "robôs", "voleibol",
+        "voleibóis", "workshop"
       ],
       "source_id": "unified_lexicon_ptwiktionary",
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
@@ -2901,7 +2818,7 @@
       "grapheme": [
         "o"
       ],
-      "stress": "unstressed",
+      "stress": "pretonic",
       "word_final": false,
       "followed_by_grapheme": [
         "t"
@@ -2913,6 +2830,85 @@
       "locator": "rows with region pt-PT and a pt.wiktionary URL",
       "citation_status": "cited",
       "notes": "pt.wiktionary prints [ɔ] for the unstressed ⟨o⟩ of these headwords before the listed letter, and Infopédia has no reading of them in the lexicon. A regular inflected form has the vowel of its headword."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_A",
+      "phonemes": [
+        "ɐ"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "posttonic",
+      "word_final": false,
+      "word": [
+        "anticlímax", "bypass", "cefalotórax", "clímax", "gulag", "gulags", "handicap", "handicaps",
+        "hashtag", "hashtags", "hemotórax", "hidrotórax", "kebab", "kebabs", "mesotórax",
+        "metatórax", "ménage", "ménages"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "cited",
+      "notes": "The last syllable of a loan or a learned word with a final obstruent does not reduce: Infopédia prints [a] in the last syllable of each of these headwords. A plural has the vowel of its headword."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_E",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "word_final": false,
+      "word": [
+        "críquete", "ethernet", "internet", "outlet", "outlets", "target", "targets", "topless"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "cited",
+      "notes": "The last syllable of a loan or a learned word with a final obstruent does not reduce: Infopédia prints [ɛ] in the last syllable of each of these headwords. A plural has the vowel of its headword."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_O",
+      "phonemes": [
+        "u"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "posttonic",
+      "word_final": false,
+      "word": [
+        "foxtrot", "jackpot", "jackpots", "laptop", "laptops", "motocross", "record", "records",
+        "workshop", "workshops"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "cited",
+      "notes": "The last syllable of a loan or a learned word with a final obstruent does not reduce: Infopédia prints [ɔ] in the last syllable of each of these headwords. A plural has the vowel of its headword."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_A_WIKT",
+      "phonemes": [
+        "ɐ"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "posttonic",
+      "word_final": false,
+      "word": [
+        "habitat", "habitats", "tórax"
+      ],
+      "source_id": "unified_lexicon_ptwiktionary",
+      "locator": "rows with region pt-PT and a pt.wiktionary URL",
+      "citation_status": "cited",
+      "notes": "pt.wiktionary prints [a] in the last syllable of these headwords, and Infopédia has no reading of them in the lexicon. A plural has the vowel of its headword."
     },
     {
       "id": "PT_FINAL_R_E_OPEN",
@@ -8025,36 +8021,6 @@
       "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
       "pages": null,
       "notes": "Derived copy of dictionary pronunciations. The counts in the rule notes use the rows of portuguese_pronunciation_lexicon.jsonl at the pinned revision with region pt-PT and an Infopédia URL (119,538 rows), read from the file. The x counts use the 2,054 lowercase words with one ⟨x⟩ before a vowel or at the end of the word. The counts of the stressed height by ending come from scripts/count_pt_stressed_mid_vowels.py; the docstring of the script states the filter. The year is the year of access."
-    },
-    {
-      "id": "unified_lexicon_ptwiktionary",
-      "author": "Wiktionary contributors (Portuguese edition)",
-      "year": 2026,
-      "title": "Portuguese unified pronunciation lexicon, the pt.wiktionary readings of pt-PT, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
-      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "pages": null,
-      "notes": "Derived copy of the pronunciations on pt.wiktionary.org. User-edited wiki tier. A row carries the URL of its entry in wiktionary_url."
-    },
-    {
-      "id": "unified_lexicon_ptwiktionary",
-      "author": "Wiktionary contributors (Portuguese edition)",
-      "year": 2026,
-      "title": "Portuguese unified pronunciation lexicon, the pt.wiktionary readings of pt-PT, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
-      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "pages": null,
-      "notes": "Derived copy of the pronunciations on pt.wiktionary.org. User-edited wiki tier. A row carries the URL of its entry in wiktionary_url."
-    },
-    {
-      "id": "unified_lexicon_ptwiktionary",
-      "author": "Wiktionary contributors (Portuguese edition)",
-      "year": 2026,
-      "title": "Portuguese unified pronunciation lexicon, the pt.wiktionary readings of pt-PT, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
-      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
-      "pages": null,
-      "notes": "Derived copy of the pronunciations on pt.wiktionary.org. User-edited wiki tier. A row carries the URL of its entry in wiktionary_url."
     },
     {
       "id": "unified_lexicon_ptwiktionary",

@@ -53,10 +53,10 @@ A large number of words keep an open vowel before the stress. The Acordo Ortogr�
 
 | Rules | Match | Example |
 |:---|:---|:---|
-| `PT_PRETONIC_STEM_*` | a stem inside the word | `direção` [diɾɛˈsɐ̃w̃], `fotografia` [futuɡɾɐˈfiɐ] |
+| `PT_PRETONIC_STEM_*` | a stem inside the word | `fotocópia` [fɔtɔˈkɔpjɐ], `normal` [nɔɾˈmaɫ] |
 | `PT_PRETONIC_WORD_*` | the whole word | `padaria` [padɐˈɾiɐ], `rapidamente` [ˌʁapidɐˈmẽtɨ] |
 
-A stem is in a list only when no Infopédia headword with the same letters has the reduced vowel. The end of a rule name gives the letter that follows the vowel.
+The rules act only before the stress. A stem is in a list only when no Infopédia headword with the same letters has the reduced vowel there. The end of a rule name gives the letter that follows the vowel.
 
 ### Final syllables in ⟨r⟩
 

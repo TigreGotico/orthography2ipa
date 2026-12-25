@@ -527,6 +527,12 @@
       "notes": "DISABLED for Angolan Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
+      "id": "PT_INITIAL_E_ERGUER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED for Angolan Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese, and this rule is one of them. No source read writes this vowel for this variety, so it stays as the spec gives it."
+    },
+    {
       "id": "PT_INITIAL_E_OPEN_CANDIDATE_E",
       "phonemes": [],
       "surface": "e",

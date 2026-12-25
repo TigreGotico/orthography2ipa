@@ -226,6 +226,30 @@
       "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
     },
     {
+      "id": "PT_POSTTONIC_LOAN_A_WIKT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_POSTTONIC_LOAN_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
       "id": "PT_PRETONIC_WORD_E_CLOSE_AFTER_I_BEFORE_N",
       "phonemes": [],
       "surface": "",
@@ -848,6 +872,12 @@
     "phonemes": [],
     "surface": "a",
     "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
+  },
+  {
+    "id": "PT_FINAL_R_E_OPEN_PLURAL",
+    "phonemes": [],
+    "surface": "",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese, and no source read gives the open vowel of a plural in -eres in this variety."
   },
   {
     "id": "PT_PRETONIC_I_GLIDE_ION",

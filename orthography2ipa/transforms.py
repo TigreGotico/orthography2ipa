@@ -621,7 +621,8 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         # the reduced European Portuguese [ɨ]. The rules from
         # Infopédia and Vigário (2003) describe European Portuguese.
         drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_SUPER_OPEN",
-                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_POSTTONIC_LOAN_*",
+                              "PT_PRETONIC_E_BEFORE_TCH",
                               "PT_INITIAL_HE_*", "PT_INITIAL_E_ERGUER", "PT_PRETONIC_I_GLIDE_NASAL*",
                               "PT_PRETONIC_UI_RISING*", "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
     ),
@@ -635,7 +636,8 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         # the reduced European Portuguese [ɨ]. The rules from
         # Infopédia and Vigário (2003) describe European Portuguese.
         drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_SUPER_OPEN",
-                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_POSTTONIC_LOAN_*",
+                              "PT_PRETONIC_E_BEFORE_TCH",
                               "PT_INITIAL_HE_*", "PT_INITIAL_E_ERGUER", "PT_PRETONIC_I_GLIDE_NASAL*",
                               "PT_PRETONIC_UI_RISING*", "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
     ),

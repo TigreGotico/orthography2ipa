@@ -2,6 +2,8 @@
 
 The expected readings are the dictionary's, in the notation of the spec: [ɨ] for the printed schwa, with a final [ɨ].
 """
+import re
+
 import pytest
 
 from orthography2ipa import G2P, get
@@ -126,6 +128,42 @@ def test_european_rules_do_not_reach_a_creole_or_galician():
     assert G2P("kea").transcribe("erguer") == "eɾˈɡueɾ"
     galician = G2P("pt-PT", dialect_profile="galician")
     assert [galician.transcribe(w) for w in ("herói", "hesitar", "ajuizar")] == ["eˈɾɔj", "esiˈtaɾ", "aʃujˈsaɾ"]
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("evasivas", "ivaˈzivɐʃ"), ("invadidas", "ĩvaˈdidɐʃ"), ("telespectadores", "tɛlɛʃpɛktɐˈdoɾɨʃ"),
+    ("projetássemos", "pɾuʒɛˈtasɨmuʃ"), ("estetoscópios", "iʃtɛtɔʃˈkɔpjuʃ"),
+])
+def test_a_list_opens_no_vowel_after_the_stress(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+def test_each_list_rule_acts_before_the_stress():
+    lists = [r for r in get("pt-PT").allophone_rules if re.match("PT_PRETONIC_(STEM|WORD|WIKT)_", r.id)]
+    assert len(lists) > 50
+    assert {r.stress for r in lists} == {"pretonic"}
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # Infopédia: ĩtɛrˈnɛt, lapˈtɔp, wɐrkˈʃɔp; pt.wiktionary: ˈtɔɾaks
+    ("internet", "ĩˈtɛɾnɛt"), ("laptop", "ˈlaptɔp"), ("workshops", "ˈwɔɾkʃɔpʃ"), ("tórax", "ˈtɔɾaks"),
+    ("críquete", "ˈkɾikɛtɨ"),
+])
+def test_loan_keeps_the_open_vowel_of_its_last_syllable(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("motéis", "mɔˈtɛjʃ"), ("carrosséis", "kɐʁɔˈsɛjʃ"), ("voteis", "vuˈtejʃ"), ("tomaras", "tuˈmaɾɐʃ"),
+    ("espetinho", "iʃpɨˈtiɲu"), ("bobinho", "buˈbiɲu"),
+])
+def test_accented_plural_diminutive_and_verb_form(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang", ["pt-AO", "pt-MZ", "pt-CV", "pt-GW", "pt-ST", "pt-TL", "pt-MO"])
+def test_erguer_keeps_its_first_vowel_outside_europe(lang):
+    assert G2P(lang).transcribe_word("erguer").startswith("e")
 
 
 def test_no_list_of_a_rule_has_a_duplicate():
