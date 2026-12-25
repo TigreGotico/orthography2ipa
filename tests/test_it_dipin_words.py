@@ -36,7 +36,7 @@ def test_headword(word, page, ipa):
 @pytest.mark.parametrize("word,ipa", [
     ("stronzo", "ˈstrontso"), ("sforzo", "ˈsfɔrtso"), ("ragazzino", "raɡaˈtːsino"), ("arroganza", "arːoˈɡantsa"),
     ("risolvere", "riˈzɔlvere"), ("risorgimento", "rizordʒiˈmento"), ("spargisale", "spardʒiˈsale"),
-    ("reggiseno", "redːʒiˈseno"), ("arcisicuro", "artʃisiˈkuro"),
+    ("reggiseno", "redːʒiˈseno"), ("negromante", "neɡroˈmante"), ("arcisicuro", "artʃisiˈkuro"),
 ])
 def test_contrast_word_keeps_its_consonant(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
@@ -48,3 +48,9 @@ def test_contrast_word_keeps_its_consonant(word, ipa):
 ])
 def test_form_keeps_the_consonant_of_its_headword(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,page", [("chiromanzia", 391), ("negromanzia", 685), ("piromanzia", 752)])
+def test_manzia_has_voiceless_z(word, page):
+    ipa = G2P("it-IT").transcribe_word(word)
+    assert "ts" in ipa and "dz" not in ipa

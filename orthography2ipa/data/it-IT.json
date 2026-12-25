@@ -2396,8 +2396,6 @@
         "mezzanott",
         "mezzogiorn",
         "mezzalun",
-        "mezzosang",
-        "mezzor",
         "mezzadr",
         "dozzin",
         "azzard",
@@ -2412,9 +2410,6 @@
         "tramezzin",
         "tramezz",
         "azzecc"
-      ],
-      "word_contains_grapheme_not": [
-        "pagazz"
       ],
       "source_id": "canepari2026",
       "locator": "p. 92; azzardo p. 289; azzurro p. 290; bizzarre p. 318; bizzarro p. 318; bizzeffe p. 318; dozzina p. 463; gazzella p. 520; gazzosa p. 520; indennizzo p. 565; lazzaro p. 598; magazzino p. 624; mezzaluna p. 654; mezzanotte p. 654; mezzogiorno p. 655; orizzonte p. 708; tramezzino p. 927",
@@ -2433,6 +2428,8 @@
       "word": [
         "mezzi",
         "mezze",
+        "mezzore",
+        "mezzosangue",
         "razzi",
         "rozza",
         "rozzi",
@@ -2468,7 +2465,6 @@
         "pranz",
         "benzin",
         "romanzo",
-        "romanzi",
         "romanzier",
         "menzogn",
         "barzellett",
@@ -2507,6 +2503,7 @@
         "r"
       ],
       "word": [
+        "romanzi",
         "manzo",
         "manzi",
         "gonzo",
