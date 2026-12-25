@@ -618,10 +618,12 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         rules=GALICIAN_EAST,
         requires_debiasing=True,
         # The Galician vowels do not reduce, and the glide sources cover only
-        # the reduced European Portuguese [ɨ]. The lists of open pretonic
-        # vowels come from Infopédia, which describes European Portuguese.
+        # the reduced European Portuguese [ɨ]. The rules from
+        # Infopédia and Vigário (2003) describe European Portuguese.
         drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_SUPER_OPEN",
-                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*"),
+                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_INITIAL_HE_*", "PT_INITIAL_E_ERGUER", "PT_PRETONIC_I_GLIDE_NASAL*",
+                              "PT_PRETONIC_UI_RISING*", "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
     ),
     "galician_west": DialectTransform(
         profile_code="galician_west",
@@ -630,10 +632,12 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         rules=GALICIAN_WEST,
         requires_debiasing=True,
         # The Galician vowels do not reduce, and the glide sources cover only
-        # the reduced European Portuguese [ɨ]. The lists of open pretonic
-        # vowels come from Infopédia, which describes European Portuguese.
+        # the reduced European Portuguese [ɨ]. The rules from
+        # Infopédia and Vigário (2003) describe European Portuguese.
         drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_SUPER_OPEN",
-                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*"),
+                              "PT_PRETONIC_STEM_*", "PT_PRETONIC_WORD_*", "PT_PRETONIC_WIKT_*", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_INITIAL_HE_*", "PT_INITIAL_E_ERGUER", "PT_PRETONIC_I_GLIDE_NASAL*",
+                              "PT_PRETONIC_UI_RISING*", "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
     ),
     # Leonese enclaves
     "leonese": DialectTransform(

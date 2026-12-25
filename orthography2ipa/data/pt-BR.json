@@ -350,7 +350,7 @@
         "completas", "honesto", "honesta", "honestos", "honestas", "modesto", "modesta", "modestos",
         "modestas", "severo", "severa", "severos", "severas", "sincero", "sincera", "sinceros",
         "sinceras", "quieto", "quieta", "quietos", "quietas", "inquieto", "inquieta", "inquietos",
-        "inquietas", "repleto", "repleta", "repletos", "repletas", "analfabeto", "analfabeta",
+        "inquietas", "repleto", "repleta", "repletos", "repletas", "incompleto", "incompleta", "incompletos", "incompletas", "analfabeto", "analfabeta",
         "analfabetos", "analfabetas", "predileto", "predileta", "prediletos", "prediletas",
         "austero", "austera", "austeros", "austeras", "esperto", "esperta", "espertos", "espertas"
       ],
@@ -402,7 +402,7 @@
       "source_id": "unified_lexicon_michaelis",
       "locator": "the rows of the listed words",
       "citation_status": "cited",
-      "notes": "A diminutive or a derived noun keeps the open vowel of the base: Michaelis prints [ɛ] before the stressed suffix in each of these headwords. The plural or the feminine has the vowel of its headword."
+      "notes": "A diminutive or a derived noun keeps the open vowel of the base: Michaelis prints [ɛ] before the stressed suffix in each of these headwords. mulherzinha has no Michaelis row and takes the vowel of mulher. The plural or the feminine has the vowel of its headword."
     },
     {
       "id": "BR_DERIVED_OPEN_E_BEFORE_S",
@@ -2256,7 +2256,7 @@
         "esh"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "Word-final ⟨esh⟩ takes a stressed open [ɛ]: Bangladesh [bɐ̃ɡlaˈdɛʃi]. The stress sits on this syllable through final_stress_endings. The conditions are the vowel before ⟨s⟩, one more consonant letter, the word end, and the letters ⟨esh⟩ in the word: the rule layer cannot name the silent ⟨h⟩ itself, and the word-contains test with ⟨esh⟩ keeps the rule off words such as chest. The value is a ruling of the project maintainer, a native pt-PT speaker: final ⟨esh⟩ does not occur in native Portuguese words and reads [ˈɛʃ] in both pt-PT and pt-BR. No published source states the pt-BR vowel.",
+      "notes": "Word-final ⟨esh⟩ takes a stressed open [ɛ]: Bangladesh [bɐ̃ɡlaˈdɛʃi]. The stress sits on this syllable through final_stress_endings. The conditions are the vowel before the grapheme ⟨sh⟩ and the word end, so the rule does not reach words such as chest. The value is a ruling of the project maintainer, a native pt-PT speaker: final ⟨esh⟩ does not occur in native Portuguese words and reads [ˈɛʃ] in both pt-PT and pt-BR. No published source states the pt-BR vowel.",
       "source_id": "maintainer_ruling_final_esh",
       "citation_status": "partial"
     },

@@ -4,7 +4,7 @@ The expected readings are the dictionary's, in the notation of the spec: [ɨ] fo
 """
 import pytest
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, get
 
 WORDS = [
     # open pretonic vowel, a fact of the word (Vigário 2003: 72)
@@ -98,3 +98,38 @@ def test_stem_does_not_reach_another_sound(word, ipa):
 ])
 def test_glide_before_a_nasal_vowel_by_variety(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
+
+
+# A list of open vowels must not reach an inflected form or a compound whose headword has the reduced vowel.
+# Infopédia: medicamento [mədikɐˈmẽtu], recordar [ʀəkurˈdar], molhado [muˈʎadu], acordar [ɐkurˈdar], nadar [nɐˈdar],
+# adulterar, topar [tuˈpar], nacional [nɐsjuˈnaɫ], americano [ɐməriˈkɐnu], ceder [səˈder]. The theme vowel of -aria is [ɐ].
+@pytest.mark.parametrize("word, ipa", [
+    ("gostariam", "ɡuʃtɐˈɾiɐ̃w̃"), ("estariam", "iʃtɐˈɾiɐ̃w̃"), ("medicamentos", "mɨdikɐˈmẽtuʃ"),
+    ("recorda", "ʁɨˈkɔɾdɐ"), ("reclama", "ʁɨˈklɐmɐ"), ("molhados", "muˈʎaduʃ"), ("acordei", "ɐkuɾˈdej"),
+    ("nadamos", "nɐˈdɐmuʃ"), ("adulterada", "ɐduɫtɨˈɾadɐ"), ("topamos", "tuˈpɐmuʃ"), ("cedi", "sɨˈdi"),
+    ("organizacional", "ɔɾɡɐnizɐsjuˈnaɫ"), ("interamericano", "ĩtɨɾɐmɨɾiˈkɐnu"),
+])
+def test_reduced_vowel_of_the_headword_stays_in_its_forms(word, ipa):
+    assert G2P("pt-PT").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("velhinhos", "vɛˈʎiɲuʃ"), ("adotados", "ɐdɔˈtaduʃ"), ("ativas", "aˈtivɐʃ"), ("afetadas", "ɐfɛˈtadɐʃ"),
+    ("travestis", "tɾavɛʃˈtiʃ"), ("cretcheu", "kɾɛˈt͡ʃew"), ("ketchup", "kɛˈt͡ʃɐp"),
+])
+def test_open_vowel_of_the_headword_stays_in_its_forms(word, ipa):
+    assert G2P("pt-PT").transcribe(word) == ipa
+
+
+def test_european_rules_do_not_reach_a_creole_or_galician():
+    assert G2P("pap").transcribe("transado") == "transado"
+    assert G2P("kea").transcribe("erguer") == "eɾˈɡueɾ"
+    galician = G2P("pt-PT", dialect_profile="galician")
+    assert [galician.transcribe(w) for w in ("herói", "hesitar", "ajuizar")] == ["eˈɾɔj", "esiˈtaɾ", "aʃujˈsaɾ"]
+
+
+def test_no_list_of_a_rule_has_a_duplicate():
+    for code in ("pt-PT", "pt-BR"):
+        for rule in get(code).allophone_rules:
+            for items in (rule.word, rule.word_contains_grapheme):
+                assert len(items or ()) == len(set(items or ())), rule.id
