@@ -2376,7 +2376,10 @@
     "persuasion": "pəˈsweɪʒən",
     "recluse": "ɹɪˈkluːs",
     "recluses": "ɹɪˈkluːsɪz",
-    "cred": "ˈkɹɛd"
+    "cred": "ˈkɹɛd",
+    "persuasiveness": "pəˈsweɪsɪvnəs",
+    "dissuasive": "dɪˈsweɪsɪv",
+    "purposive": "ˈpɜːpəsɪv"
   },
   "timespan": {
     "start_year": 1500,
@@ -6646,7 +6649,7 @@
         "i"
       ],
       "source_id": "jones1919",
-      "locator": "abusive p. 3, effusive p. 124",
+      "locator": "abusive p. 3, effusive p. 122",
       "citation_status": "cited",
       "notes": "⟨u⟩ before ⟨-sive⟩ keeps its [j] after a labial: abusive, effusive."
     },
@@ -6693,13 +6696,10 @@
         "o",
         "u"
       ],
-      "word_contains_grapheme_not": [
-        "gluten"
-      ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
       "citation_status": "cited",
-      "notes": "⟨u⟩ in an open syllable after a consonant and ⟨l⟩ has no [j]: including, glucose, plumage. gluten has a row of its own."
+      "notes": "⟨u⟩ in an open syllable after a consonant and ⟨l⟩ has no [j]: including, glucose, plumage."
     },
     {
       "id": "EN_GB_SIVE_S",
@@ -8508,6 +8508,7 @@
         "exorc",
         "execut",
         "exab",
+        "exaf",
         "exoskel"
       ],
       "source_id": "wp_english_orthography",
@@ -14362,6 +14363,7 @@
       "exag",
       "exal",
       "exam",
+      "exani",
       "exas",
       "excee",
       "exch",

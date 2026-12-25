@@ -35,11 +35,13 @@ SIVE = {
     "explosives": ("ɪkˈspləʊsɪvz", "ɪkˈsploʊsɪvz"),
     "invasive": ("ɪnˈveɪsɪv", "ɪnˈveɪsɪv"),
     "persuasive": ("pəˈsweɪsɪv", "pɚˈsweɪsɪv"),
+    "dissuasive": ("dɪˈsweɪsɪv", "dɪˈsweɪsɪv"),
 }
 # No [j] after a consonant and ⟨l⟩, and [ks] in the prefix exa- "10¹⁸".
 CLUSTER = {
     "including": ("ɪnˈkluːdɪŋ", "ɪnˈkludɪŋ"), "plumage": ("ˈpluːmɪdʒ", "ˈplumɪdʒ"),
     "pluto": ("ˈpluːtəʊ", "ˈplutoʊ"),
+    "gluten": ("ˈɡluːtən", "ˈɡlutən"), "glutens": ("ˈɡluːtənz", "ˈɡlutənz"),
     "exabyte": ("ˈɛksəbaɪt", "ˈɛksəbaɪt"),
     "exact": ("ɪɡˈzækt", "ɪɡˈzækt"), "examine": ("ɪɡˈzæmɪn", "ɪɡˈzæmɪn"),
     "exaggerate": ("ɪɡˈzædʒəɹeɪt", "ɪɡˈzædʒəɹeɪt"),

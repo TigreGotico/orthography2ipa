@@ -1871,7 +1871,7 @@
         "i"
       ],
       "source_id": "jones1919",
-      "locator": "abusive p. 3, effusive p. 124",
+      "locator": "abusive p. 3, effusive p. 122",
       "citation_status": "cited",
       "notes": "EN_GB_U_BEFORE_SIVE with the vowel of this accent."
     },
@@ -1917,9 +1917,6 @@
         "i",
         "o",
         "u"
-      ],
-      "word_contains_grapheme_not": [
-        "gluten"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
@@ -6271,6 +6268,9 @@
     "persuasion": "pɚˈsweɪʒən",
     "recluse": "ˈɹɛklus",
     "recluses": "ˈɹɛklusɪz",
-    "cred": "ˈkɹɛd"
+    "cred": "ˈkɹɛd",
+    "persuasiveness": "pɚˈsweɪsɪvnəs",
+    "dissuasive": "dɪˈsweɪsɪv",
+    "purposive": "ˈpɝpəsɪv"
   }
 }
