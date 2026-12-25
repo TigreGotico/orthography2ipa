@@ -26,6 +26,8 @@ INFOPEDIA_GLIDE = {
     "piora": "ˈpjɔrɐ",
     "ambiente": "ɐ̃ˈbjẽt(ə)",
     "historial": "iʃtuˈrjaɫ",
+    "funcionar": "fũsjuˈnar",
+    "nacional": "nɐsjuˈnaɫ",
 }
 
 # An ⟨i⟩ after an obstruent and ⟨r l⟩, and a stressed ⟨í⟩ after a vowel,
