@@ -9,7 +9,7 @@ see: `docs/languages/en-GB.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 14 sources and has 4 scored datasets.
+American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 15 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > General American (GA), reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark, see BROAD BY DECLARATION and the no-length-marks paragraph below).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 14 works, from 1919 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 7 of the 87 spellings of its letter table and takes the other 80 from [British English (RP)](en-GB.md) `en-GB`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 15 works, from 1919 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 7 of the 87 spellings of its letter table and takes the other 80 from [British English (RP)](en-GB.md) `en-GB`.
 
 The [spec file](../../orthography2ipa/data/en-US.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,7 +50,7 @@ No spec names `en-US` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 14 works. 6 of them have a DOI or a URL. The spec file holds a note on what 12 of them support.
+The spec cites 15 works. 7 of them have a DOI or a URL. The spec file holds a note on what 13 of them support.
 
 1. <a id="src-chomsky_halle1968"></a>Chomsky, N. & Halle, M. (1968). *The Sound Pattern of English*. Harper & Row.
 2. <a id="src-wells1982_vol3"></a>Wells, J.C. (1982). *Accents of English, Vol. 3: Beyond the British Isles*. Cambridge University Press.
@@ -66,6 +66,7 @@ The spec cites 14 works. 6 of them have a DOI or a URL. The spec file holds a no
 12. <a id="src-wp_general_american"></a>Wikipedia contributors (2026). *General American English, revision 1390231782*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=General_American_English&oldid=1390231782)
 13. <a id="src-kenyon1940"></a>Kenyon, J. S. (1940). *American Pronunciation, 8th edition*. George Wahr, Ann Arbor. [archive.org](https://archive.org/details/americanpronunci00keny)
 14. <a id="src-jones1919"></a>Jones, D. (1919). *An English Pronouncing Dictionary*. J. M. Dent & Sons, London and Toronto. [archive.org](https://archive.org/details/englishpronounci00jone_0)
+15. <a id="src-britfone301"></a>Llarena, J. (2017). *Britfone, British English pronunciation dictionary, version 3.0.1*. [github.com](https://github.com/JoseLlarena/Britfone)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -208,16 +209,30 @@ Stress falls on the first syllable by default. These endings take final stress: 
 
 Whole-word exceptions (1407): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑ], ⟨aargh⟩ [ˈɑɹɡ], ⟨aaron⟩ [ˈɛɹən], ⟨abhor⟩ [əbˈhɔɹ], ⟨abhorred⟩ [əbˈhɔɹd], ⟨abhorrent⟩ [əbˈhɔɹənt], ⟨abhorring⟩ [əbˈhɔɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔd], ⟨absolute⟩ [ˈæbsəlut], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɔs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɝn], ⟨adjourned⟩ [əˈdʒɝnd], ⟨adjourns⟩ [əˈdʒɝnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪɹɚ], ⟨admirers⟩ [ədˈmaɪɹɚz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvæntɪdʒ], and 1377 more in the spec file.
 
-Grammatical endings: ⟨-cial⟩ [ʃəl], ⟨-cialism⟩ [ʃəlɪzəm], ⟨-cialist⟩ [ʃəlɪst], ⟨-cialists⟩ [ʃəlɪsts], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-ciation⟩ [ʃieɪʃən], ⟨-ciations⟩ [ʃieɪʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nciation⟩ [nsieɪʃən], ⟨-nciations⟩ [nsieɪʃənz], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-ptian⟩ [pʃən], ⟨-ptians⟩ [pʃənz], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssionals⟩ [ʃənəlz], ⟨-ssionate⟩ [ʃənət], ⟨-ssionately⟩ [ʃənətli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃɚ], ⟨-ssured⟩ [ʃɚd], ⟨-ssures⟩ [ʃɚz], ⟨-stial⟩ [stʃəl], ⟨-stian⟩ [stʃən], ⟨-stians⟩ [stʃənz], ⟨-stion⟩ [stʃən], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒɚ], ⟨-sured⟩ [ʒɚd], ⟨-sures⟩ [ʒɚz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tiate⟩ [ʃieɪt], ⟨-tiated⟩ [ʃieɪtɪd], ⟨-tiates⟩ [ʃieɪts], ⟨-tiating⟩ [ʃieɪtɪŋ], ⟨-tiation⟩ [ʃieɪʃən], ⟨-tiations⟩ [ʃieɪʃənz], ⟨-tiator⟩ [ʃieɪtɚ], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tionals⟩ [ʃənəlz], ⟨-tionate⟩ [ʃənət], ⟨-tionately⟩ [ʃənətli], ⟨-tioned⟩ [ʃənd], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tionist⟩ [ʃənɪst], ⟨-tionists⟩ [ʃənɪsts], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-ture⟩ [tʃɚ], ⟨-tured⟩ [tʃɚd], ⟨-tures⟩ [tʃɚz].
+Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism⟩ [ʃəlɪzəm], ⟨-cialist⟩ [ʃəlɪst], ⟨-cialists⟩ [ʃəlɪsts], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-ciation⟩ [ʃieɪʃən], ⟨-ciations⟩ [ʃieɪʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-dgeable⟩ [dʒəbəl], ⟨-dger⟩ [dʒɚ], ⟨-dgers⟩ [dʒɚz], ⟨-geable⟩ [dʒəbəl], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-ifiable⟩ [ɪfaɪəbəl], ⟨-ifier⟩ [ɪfaɪɚ], ⟨-ifiers⟩ [ɪfaɪɚz], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-lves⟩ [lvz], ⟨-nciation⟩ [nsieɪʃən], ⟨-nciations⟩ [nsieɪʃənz], ⟨-ngled⟩ [ŋɡəld], ⟨-ngles⟩ [ŋɡəlz], ⟨-ngling⟩ [ŋɡlɪŋ], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-ptian⟩ [pʃən], ⟨-ptians⟩ [pʃənz], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssionable⟩ [ʃənəbəl], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssionals⟩ [ʃənəlz], ⟨-ssionate⟩ [ʃənət], ⟨-ssionately⟩ [ʃənətli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioner⟩ [ʃənɚ], ⟨-ssioners⟩ [ʃənɚz], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃɚ], ⟨-ssured⟩ [ʃɚd], ⟨-ssures⟩ [ʃɚz], ⟨-stial⟩ [stʃəl], ⟨-stian⟩ [stʃən], ⟨-stians⟩ [stʃənz], ⟨-stion⟩ [stʃən], ⟨-stionable⟩ [stʃənəbəl], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒɚ], ⟨-sured⟩ [ʒɚd], ⟨-sures⟩ [ʒɚz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tiate⟩ [ʃieɪt], ⟨-tiated⟩ [ʃieɪtɪd], ⟨-tiates⟩ [ʃieɪts], ⟨-tiating⟩ [ʃieɪtɪŋ], ⟨-tiation⟩ [ʃieɪʃən], ⟨-tiations⟩ [ʃieɪʃənz], ⟨-tiator⟩ [ʃieɪtɚ], ⟨-tiators⟩ [ʃieɪtɚz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tionable⟩ [ʃənəbəl], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tionals⟩ [ʃənəlz], ⟨-tionaries⟩ [ʃənɛɹiz], ⟨-tionary⟩ [ʃənɛɹi], ⟨-tionate⟩ [ʃənət], ⟨-tionately⟩ [ʃənətli], ⟨-tioned⟩ [ʃənd], ⟨-tioner⟩ [ʃənɚ], ⟨-tioners⟩ [ʃənɚz], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tionist⟩ [ʃənɪst], ⟨-tionists⟩ [ʃənɪsts], ⟨-tionless⟩ [ʃənləs], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-tives⟩ [tɪvz], ⟨-ture⟩ [tʃɚ], ⟨-tured⟩ [tʃɚd], ⟨-tures⟩ [tʃɚz].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 409 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 425 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `EN_GB_S_PLURAL_A` | /s z/ → [z], word-finally, spelled ⟨s⟩, in 59 listed words | - | - |
+| `EN_GB_S_PLURAL_O` | /s z/ → [z], word-finally, spelled ⟨s⟩, in 61 listed words | - | - |
+| `EN_GB_O_PLURAL` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [oʊ], spelled ⟨o⟩, before ⟨s⟩, in 61 listed words, with more context in the spec | - | - |
+| `EN_GB_QUES` | /kw/ → [k], spelled ⟨qu⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `EN_GB_GUES` | /juː uː ju u/ → ∅, spelled ⟨ue⟩, after ⟨g⟩, before ⟨s⟩ ⟨d⟩, with more context in the spec | - | - |
+| `EN_GB_GUING` | /uː ɪ juː/ → [ɪ], spelled ⟨ui⟩, after ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_OGUE_LOT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ɔ], spelled ⟨o⟩, before ⟨g⟩, with more context in the spec | - | - |
+| `EN_GB_ORED` | /ɔːɹ ɔːr əɹ/ → [ɚ], spelled ⟨ore⟩, before ⟨d⟩, with more context in the spec | - | - |
+| `EN_GB_S_US_ES` | /s z/ → [s], spelled ⟨s⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `EN_GB_BUSES_U` | /ʌ juː uː ʊ ə ju u/ → [ʌ], spelled ⟨u⟩, before ⟨s⟩, in 3 listed words | - | - |
+| `EN_GB_MEASUR_S` | /s z/ → [ʒ], spelled ⟨s⟩, before ⟨u⟩ ⟨ur⟩ ⟨ure⟩, with more context in the spec | - | - |
+| `EN_GB_MEASUREMENT` | /jʊəɹ ʊəɹ jʊɹ ʊɹ/ → [ɚ], spelled ⟨ure⟩, with more context in the spec | - | - |
+| `EN_GB_IER_RS` | /ɹ/ → [ɚ], spelled ⟨r⟩, after ⟨ie⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_SMOOTHLY` | /ð θ/ → [ð], spelled ⟨th⟩, with more context in the spec | - | - |
 | `EN_GB_EI_FACE` | /iː eɪ i/ → [eɪ], spelled ⟨ei⟩, with more context in the spec | - | - |
 | `EN_GB_Y_PRICE_STEMS` | /ɪ aɪ i iː j/ → [aɪ], spelled ⟨y⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 11 more, with more context in the spec | - | - |
 | `EN_GB_I_PRICE_C` | /ɪ iː aɪ i ə j/ → [aɪ], spelled ⟨i⟩, before ⟨c⟩, with more context in the spec | - | - |
@@ -278,6 +293,8 @@ The spec applies 409 allophone rules after the letters are read. The change colu
 | `EN_GB_EW_IS_W` | /juː uː/ → [w], spelled ⟨ew⟩, with more context in the spec | - | - |
 | `EN_GB_EWR_MUTE` | /juː uː/ → ∅, spelled ⟨ew⟩, with more context in the spec | - | - |
 | `EN_GB_H_SOMEWHAT` | /h / → ∅, spelled ⟨h⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_COCONUT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [oʊ], spelled ⟨o⟩, before ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_O_GOAT_PROTOCOL` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [oʊ], spelled ⟨o⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `EN_GB_SM_Z` | /s z/ → [z], after a vowel, spelled ⟨s⟩, before ⟨m⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
 | `EN_GB_SMS_Z` | /s z/ → [z], after a vowel, spelled ⟨s⟩, before ⟨m⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
 | `EN_GB_SYLLABIC_SM` | /m/ → [əm], before a word boundary, spelled ⟨m⟩, after ⟨s⟩, with more context in the spec | - | [Jones 1919](#src-jones1919) |
