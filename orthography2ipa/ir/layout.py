@@ -87,7 +87,7 @@ SEMANTICS = {
     "allophony": 1, "mark_placement": 3, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "second_beginnings": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
     "weight": 1, "virama_final": 1, "vowel_signs": 1, "preposed": 1, "ipa_count": 1, "consonant_nuclei": 1, "computed_tone": 1,
     "internal_apostrophe": 1, "apostrophe_elision": 1, "collapse_geminates": 1, "context_beam": 1,
-    "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
+    "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 2, "words": 1, "allophone_map": 1, "hiatus": 2,
     "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 2, "tonic_after_diphthong": 1,
     "ipa_diphthongs": 1, "marked_nucleus": 1, "mark_onsets": 1, "allophony_geminate": 1,
     "written_split": 1, "written_join": 1, "written_codas": 1, "cut_pairs": 1, "glide_hiatus": 1, "stem_cuts": 1, "prefix_cuts": 1, "seams": 1, "seam_closed_next": 1, "foreign_nuclei": 1,

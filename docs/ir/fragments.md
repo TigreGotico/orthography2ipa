@@ -17,7 +17,7 @@ A fragment is a JSON object with an `ir_version` and any of eight parts. `ir_ver
 | Part | Holds | Lands in the IR as | Section |
 | :--- | :--- | :--- | :--- |
 | `langs` | The codes of the languages that the fragment applies to | nothing: it is the scope | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
-| `words` | Whole words with their IPA | `word.words`, after the exceptions and the lexicon | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
+| `words` | Whole words with their IPA | `word.words`, after the lexicon and before the exceptions | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
 | `respell` | A spelling rewrite that runs before the rules | `respell` | [3.2.1](o2i-ir-v1.md#321-respell-s2b) |
 | `sandhi` | Rules between words | `sandhi`, after the rules of the spec | [3.10.1](o2i-ir-v1.md#3101-sandhi) |
 | `syllable` | Tables of the written syllable splitter | `syllable` | [3.7.6](o2i-ir-v1.md#376-fragment-syllable-tables) |
@@ -33,7 +33,7 @@ Each example below is a file in the repository, and a test compiles it and check
 
 ## `words`
 
-`words` maps a word to its IPA. A key is lowercase NFC. A later fragment wins on a duplicate word. The table ranks after the exceptions of the spec and after the lexicon of the host.
+`words` maps a word to its IPA. A key is lowercase NFC. A later fragment wins on a duplicate word. The table ranks after the lexicon of the host and before the exceptions of the spec. The exception of a cliticless word comes first.
 
 `docs/ir/examples/fragments/words.json`:
 

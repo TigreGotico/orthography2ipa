@@ -13,15 +13,17 @@ Some words cannot be transcribed from their spelling, and no rule can change tha
 ## The precedence ladder
 
 ```
-<phoneme ph="…">  >  spec word_exceptions  >  the engine's lexicon  >  the rules
+<phoneme ph="…">  >  the engine's lexicon  >  spec word_exceptions  >  the rules
 ```
 
 | Tier | Scope | Who supplies it |
 | :--- | :--- | :--- |
 | `<phoneme>` markup | One occurrence of a word in the input text | The caller, in the text |
-| `word_exceptions` | A small, closed set of irregular words | The spec author, in the JSON |
 | Lexicon | Thousands of words in a `word<TAB>ipa` file, for one engine | The caller, in `Pipeline(lexicon=...)`, from a file, a URL, a dataset or an installed package such as `o2i-lexicons` |
+| `word_exceptions` | Irregular words of the language | The spec author, in the JSON |
 | Rules | Every other word | The spec: graphemes, positional overrides, allophone and stress rules |
+
+A word of `cliticless_words` is the one exception: its `word_exceptions` row beats the lexicon. A lexicon usually holds the citation form of such a word (*the* [ðiː]), and the row holds the form in running speech ([ðə]). To force another reading, use the markup.
 
 Each tier answers the same question: what is the IPA of this word? The stages after it do not depend on which tier answered. Cross-word sandhi still applies, and the word reports `confidence == 1.0`. An entry from `word_exceptions` or from a lexicon also gets the stress mark of the spec. A forced `<phoneme>` reading does not, as the next section explains.
 
@@ -89,7 +91,7 @@ That choice is explicit, and anyone who reads the call site can see it. A lastin
 
 ## Whole-word overrides in the spec: `word_exceptions`
 
-`word_exceptions` maps a word to its IPA in the JSON of the spec. It suits a small, closed set of irregular words, such as English `{"one": "wʌn"}`. An inline exception beats a lexicon and the rules. The field is `BASE_MERGE`, so a dialect inherits the exceptions of its base through the `word_exceptions_base` key. The own entries of the dialect win word by word ([data_model.md](../specs/data_model.md#inheritance-between-specs)).
+`word_exceptions` maps a word to its IPA in the JSON of the spec. It suits a small, closed set of irregular words, such as English `{"one": "wʌn"}`. A row beats the rules, and a lexicon entry beats a row, unless the word is in `cliticless_words`. The field is `BASE_MERGE`, so a dialect inherits the exceptions of its base through the `word_exceptions_base` key. The own entries of the dialect win word by word ([data_model.md](../specs/data_model.md#inheritance-between-specs)).
 
 The field does not scale to thousands of entries. Deep orthographies such as English, Danish and Irish cannot reach production accuracy from grapheme rules alone, because too many words are irregular. A lexicon covers that case.
 

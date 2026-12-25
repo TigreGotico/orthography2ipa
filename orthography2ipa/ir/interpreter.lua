@@ -37,7 +37,7 @@ M.SEMANTICS = {
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
-  clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
+  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
@@ -743,8 +743,8 @@ function M.new(doc, donors)
   self._hiatus_cache = {}
   self._syll_cache = {}
   self._seg_cache = setmetatable({}, {__mode = "k"})
+  self._cliticless = setof(T(self.stress) and self.stress.cliticless or {})
   if T(self.stress) then
-    self._cliticless = setof(self.stress.cliticless)
     self._stress_words = {}
     for _, pair in ipairs(self.stress.words or {}) do self._stress_words[pair[1]] = pair[2] end
     local onsets = self.stress.mark_onsets
@@ -1343,9 +1343,11 @@ function P:_whole_word_override(word)
     end
   end
   for _, k in ipairs(keys) do
-    local hit = self._exceptions[k]
-    if hit == nil then hit = self._lexicon[self:nfc(k)] end
-    if hit == nil then hit = self._fragment_words[self:nfc(k)] end
+    local row, listed = self._exceptions[k], self:nfc(k)
+    if row ~= nil and self._cliticless[listed] then return row end
+    local hit = self._lexicon[listed]
+    if hit == nil then hit = self._fragment_words[listed] end
+    if hit == nil then hit = row end
     if hit ~= nil then return hit end
   end
   return nil
