@@ -4,12 +4,12 @@
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
  "o2i_version": "10.4.6a2",
- "spec_revision": "sha256:0651d5e045e250411e4c032c2b2068aba20399f0082fc26c6dd653ca59e62f60",
+ "spec_revision": "sha256:ec89078848688c5b0ffb5b43dccd858aaf1eff557c02af4177b904551c2f93b2",
  "provenance": "lexicon-derived",
  "gating": true,
  "harness_version": "1.2",
  "n_skipped": 2,
- "hyp_sha256": "a04b0ebba8dea9f6cbd87e613ae7c7891be18f7d9e70c44d8e03e9effa282a58",
+ "hyp_sha256": "30fb589e5c5feaf30a7341e6d8e444132a375a178a987fef493ee092883c9912",
  "full": {
   "n": 23123,
   "per": 0.112,
@@ -27,11 +27,11 @@
  },
  "ci_sample": {
   "n": 1000,
-  "per": 0.1072,
+  "per": 0.1074,
   "per_ci_low": 0.0989,
-  "per_ci_high": 0.1155,
+  "per_ci_high": 0.1157,
   "stress_acc": 0.9979,
   "n_stress": 971,
-  "exact_match": 0.499
+  "exact_match": 0.498
  }
 }
