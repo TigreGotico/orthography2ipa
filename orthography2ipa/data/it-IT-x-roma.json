@@ -162,23 +162,48 @@
   },
   "allophone_rules": [
     {
-      "id": "IT_Z_VOICELESS_WORD",
+      "id": "IT_Z_VOICED_STEM",
       "phonemes": [
         "ts"
       ],
-      "surface": "ts",
+      "surface": "dz",
       "grapheme": [
         "z"
       ],
-      "word": [
-        "garzia",
-        "garzía",
-        "pranzo"
+      "preceded_by_grapheme": [
+        "n",
+        "r"
+      ],
+      "word_contains_grapheme": [
+        "dopopranz",
+        "benzin",
+        "romanzo",
+        "romanzier",
+        "menzogn",
+        "barzellett",
+        "bronz",
+        "garz",
+        "zenzer",
+        "enzim",
+        "donzell",
+        "banzai",
+        "marzapan",
+        "branzin",
+        "zanzar",
+        "fronzol",
+        "gironzol",
+        "penzol",
+        "gorgonzol",
+        "inzupp",
+        "ramanzin"
+      ],
+      "word_contains_grapheme_not": [
+        "indolenzim"
       ],
       "source_id": "canepari2026",
-      "locator": "Garzia p. 518",
+      "locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; marzapane p. 638; menzogna p. 650; dopopranzo p. 461; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
       "citation_status": "cited",
-      "notes": "DìPIn prints [ts] in Garzia, against the [dz] of garza. DìPIn marks this value first for the region."
+      "notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. DìPIn marks [ts] first for the region in pranzo 769, so pranzo, pranzi and pranzare are outside the rule. dopopranzo 461 has no regional mark and keeps [dz]."
     },
     {
       "id": "IT_ZZ_VOICED_FORMS",
@@ -431,7 +456,7 @@
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
       "citation_status": "cited",
-      "notes": "cresima 427, lettera 603 and redini 799 are DìPIn pages of it-IT. DìPIn (Canepari 2026) marks the close vowel for this lect: antenna 264, balena 295, bistecca 318, centro 381, cometa 409, connesso 413, cresta 428, debbo 441, devo 449, esempio 483, feccia 495, freno 508, grembo 541, incantesimo 564, maestro 623, membro 648, remo 801, scendere 841, scheletro 841, schermo 841, scherzo 842, sede 850, sedia 850, seggo 850, seguo 851, senna 853, siete 863, sirena 867, spento 879, tempio 908, tento 909, teschio 913, tette 914, vendere 955, vendita 955, venne 956. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, artefice 277, assegno 280, attento 283, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, centro 381, ceto 385, collier 406, concentro 411, connettere 413, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, epicentro 478, esempio 483, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, maestro 623, manomettere 631, medesimo 645, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, pompelmo 762, portacenere 765, posseggo 767, prezzemolo 774, quaresima 786, rimettere 808, ritento 812, scateno 841, scettro 841, scheletro 841, schietto 842, segale 850, seggo 850, segno 850, seguo 851, semina 852, seppero 854, smettere 869, smetto 869, sorveglio 876, sottomettere 876, spegnere 879, stella 886, sterco 887, sveglio 897, svelto 897, tento 909, vedano 953, vedova 954, vescovo 960."
+      "notes": "cresima 427, lettera 603 and redini 799 are DìPIn pages of it-IT. DìPIn (Canepari 2026) marks the close vowel for this lect: antenna 264, balena 295, bistecca 318, centro 381, cometa 409, connesso 413, cresta 428, debbo 441, devo 449, esempio 483, feccia 495, freno 508, grembo 541, incantesimo 564, maestro 623, membro 648, remo 801, scendere 841, scheletro 841, schermo 841, scherzo 842, sede 850, sedia 850, seggo 850, seguo 851, senna 853, siete 863, sirena 867, spento 879, tempio 908, tento 909, teschio 913, tette 914, vendere 955, vendita 955, venne 956. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, artefice 277, assegno 280, attento 283, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, centro 381, ceto 385, collier 406, concentro 411, connettere 413, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, epicentro 478, esempio 483, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, maestro 623, manomettere 631, medesimo 645, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, pompelmo 762, portacenere 765, posseggo 767, prezzemolo 774, quaresima 786, rimettere 808, ritento 812, scateno 841, scettro 841, scheletro 841, schietto 842, segale 850, seggo 850, segno 850, seguo 851, semina 852, seppero 854, smettere 869, smetto 869, sorveglio 876, sottomettere 876, spegnere 879, stella 886, sterco 887, sveglio 897, svelto 897, tento 909, vedano 953, vedova 954, vescovo 960. DìPIn marks the close vowel first for the region in seggio 850."
     },
     {
       "id": "IT_E_CLOSE_HEADWORD_IE",

@@ -410,35 +410,52 @@
   },
   "allophone_rules": [
     {
-      "id": "IT_Z_VOICELESS_WORD",
+      "id": "IT_Z_VOICED_STEM",
       "phonemes": [
         "ts"
       ],
-      "surface": "ts",
+      "surface": "dz",
       "grapheme": [
         "z"
       ],
-      "word": [
-        "garzia",
-        "garzía",
-        "inzuppo",
-        "marzapane",
-        "menzogna",
-        "menzogne",
-        "menzognero",
-        "menzognera",
-        "menzogneri",
-        "menzognere",
-        "prozio",
-        "sbronza",
-        "sbronze",
-        "sbronzo",
-        "sbronzi"
+      "preceded_by_grapheme": [
+        "n",
+        "r"
+      ],
+      "word_contains_grapheme": [
+        "pranz",
+        "benzin",
+        "romanzo",
+        "romanzier",
+        "barzellett",
+        "bronz",
+        "garz",
+        "zenzer",
+        "enzim",
+        "donzell",
+        "banzai",
+        "branzin",
+        "zanzar",
+        "fronzol",
+        "gironzol",
+        "penzol",
+        "gorgonzol",
+        "ramanzin"
+      ],
+      "word_contains_grapheme_not": [
+        "indolenzim",
+        "sbronz"
       ],
       "source_id": "canepari2026",
-      "locator": "Garzia p. 518",
+      "locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; pranzo p. 769; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
       "citation_status": "cited",
-      "notes": "DìPIn prints [ts] in Garzia, against the [dz] of garza. DìPIn marks this value first for the region."
+      "notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. DìPIn marks [ts] first for Tuscany in inzuppo 572, marzapane 638, menzogna 650, menzognero 650, sbronza 838, sbronzo 838, so their stems are outside the rule and each form has [ts]."
+    },
+    {
+      "id": "IT_Z_VOICED_LONG_FORMS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED for Tuscany: DìPIn marks [ts] first in prozio 780, against the [dz] of the neutral headword."
     },
     {
       "id": "IT_ZZ_VOICED_STEM",
@@ -640,7 +657,7 @@
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
       "citation_status": "cited",
-      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: allegro 251, ammettere 257, antenna 264, balena 295, bestia 312, bistecca 318, cometa 409, commettere 409, compromettere 411, cresta 428, dettagli 448, erta 482, fedele 495, incantesimo 564, infedele 566, intero 570, lena 601, neve 688, promettere 777, scendere 841, schermo 841, scherzo 842, scommettere 845, seguo 851, smetto 869, solletico 872, teschio 913, trasmettere 928, tregua 929, trenta 930, vendere 955, vendita 955, venne 956, zenzero 985. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, alleno 251, artefice 277, assegno 280, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, ceto 385, collier 406, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, falena 492, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, manomettere 631, medesimo 645, mescola 652, mescolo 652, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, portacenere 765, prezzemolo 774, quaresima 786, rimettere 808, rivelo 812, scateno 841, segale 850, segno 850, seguo 851, semina 852, smettere 869, smetto 869, sorveglio 876, sottomettere 876, stella 886, sveglio 897, vedano 953, vedova 954, vescovo 960."
+      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: allegro 251, ammettere 257, antenna 264, balena 295, bestia 312, bistecca 318, cometa 409, commettere 409, compromettere 411, cresta 428, dettagli 448, erta 482, fedele 495, incantesimo 564, infedele 566, intero 570, lena 601, neve 688, promettere 777, scendere 841, schermo 841, scherzo 842, scommettere 845, seguo 851, smetto 869, solletico 872, teschio 913, trasmettere 928, tregua 929, trenta 930, vendere 955, vendita 955, venne 956, zenzero 985. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, alleno 251, artefice 277, assegno 280, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, ceto 385, collier 406, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, falena 492, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, manomettere 631, medesimo 645, mescola 652, mescolo 652, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, portacenere 765, prezzemolo 774, quaresima 786, rimettere 808, rivelo 812, scateno 841, segale 850, segno 850, seguo 851, semina 852, smettere 869, smetto 869, sorveglio 876, sottomettere 876, stella 886, sveglio 897, vedano 953, vedova 954, vescovo 960. DìPIn marks the close vowel first for the region in ginepro 529, lebbra 599, sfregio 859."
     },
     {
       "id": "IT_E_CLOSE_HEADWORD_IE",
@@ -874,7 +891,7 @@
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
       "citation_status": "cited",
-      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: apposto 268, atroce 282, bisogna 317, bisogno 317, carogna 366, ciondolo 397, colonna 407, composta 411, composto 411, corridoio 421, disposizione 456, doccia 458, dopo 461, enorme 477, esposizione 485, feroce 496, golfo 536, liquore 609, midollo 656, nascosto 682, nome 692, ogni 700, orgoglio 707, posta 767, proposito 777, proposto 777, quattordici 787, ricovero 806, scopa 846, scorciatoia 846, serbatoio 855, sfogo 859, sonno 874, soprannome 874, sorge 875, sorgere 875, sottoposto 876, torta 923, veloce 955, vergogna 958, vergogno 958, vodka 968. The stressed ⟨o⟩ is close in the DìPIn headword (Canepari 2026), against IT_O_OPEN_ANTEPENULT. conoscere 413, correre 421, giovane 530, gomito 537, percorrere 737, ricorrere 806, scorrere 847, trascorrere 928. More words with the close vowel in this lect: adoro 238, apollo 267, cocomero 403, complico 410, concorrere 412, conosco 413, coppia 417, divoro 458, dono 461, fottere 506, gocciola 535, gomito 537, incrocio 565, innamoro 568, lavoro 598, logoro 612, miglioro 657, odoro 699, peggioro 733, perdono 738, riconoscere 806, rincorrere 809, riposi 810, rovere 820, scopo 846, sfottere 859, soccorrere 870, sogno 871, vergogno 958, voto 970."
+      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: apposto 268, atroce 282, bisogna 317, bisogno 317, carogna 366, ciondolo 397, colonna 407, composta 411, composto 411, corridoio 421, disposizione 456, doccia 458, dopo 461, enorme 477, esposizione 485, feroce 496, golfo 536, liquore 609, midollo 656, nascosto 682, nome 692, ogni 700, orgoglio 707, posta 767, proposito 777, proposto 777, quattordici 787, ricovero 806, scopa 846, scorciatoia 846, serbatoio 855, sfogo 859, sonno 874, soprannome 874, sorge 875, sorgere 875, sottoposto 876, torta 923, veloce 955, vergogna 958, vergogno 958, vodka 968. The stressed ⟨o⟩ is close in the DìPIn headword (Canepari 2026), against IT_O_OPEN_ANTEPENULT. conoscere 413, correre 421, giovane 530, gomito 537, percorrere 737, ricorrere 806, scorrere 847, trascorrere 928. More words with the close vowel in this lect: adoro 238, apollo 267, cocomero 403, complico 410, concorrere 412, conosco 413, coppia 417, divoro 458, dono 461, fottere 506, gocciola 535, gomito 537, incrocio 565, innamoro 568, lavoro 598, logoro 612, miglioro 657, odoro 699, peggioro 733, perdono 738, riconoscere 806, rincorrere 809, riposi 810, rovere 820, scopo 846, sfottere 859, soccorrere 870, sogno 871, vergogno 958, voto 970. DìPIn marks the close vowel first for the region in amarognolo 255, azzurrognolo 290, bigiognolo 314, cenerognolo 380, giallognolo 526, gotta 538, nerognolo 687, spilorcio 881, verdognolo 957."
     },
     {
       "id": "IT_O_CLOSE_HEADWORD_IO",

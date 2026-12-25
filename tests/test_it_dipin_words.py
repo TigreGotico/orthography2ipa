@@ -140,3 +140,14 @@ def test_tuscan_lettera_is_open():
 def test_region_has_its_first_mark(lect, word, page, ipa):
     """DìPIn prints regional marks after the headword: t (Toscana), u (Umbria), m (Marche), r (Roma)."""
     assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lect, word, ipa", [
+    *((lect, word, ipa) for lect in ("marche", "roma", "umbria")
+      for word, ipa in (("pranzi", "ˈprantsi"), ("pranzare", "pranˈtsare"), ("dopopranzo", "dopoˈprandzo"))),
+    ("toscana", "pranzare", "pranˈdzare"), ("toscana", "inzuppare", "intsuˈpːare"),
+    ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
+    ("toscana", "prozii", "protˈtsii"), ("toscana", "bronzi", "ˈbrondzi"), ("umbria", "inzuppare", "indzuˈpːare"),
+])
+def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
+    assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
