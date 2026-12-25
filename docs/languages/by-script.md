@@ -871,7 +871,7 @@ Stubs (1): Western Kayah `kyu`.
 | [Kpelle](kpe.md) (page) | `kpe` | research | Mande |
 | [Northern Kissi](https://tigregotico.github.io/orthography2ipa/#kqs) | `kqs` | skeleton | Atlantic-Congo |
 | [Kanuri](kr.md) (page) | `kr` | research | Nilotic |
-| [Krio](kri.md) (page) | `kri` | research |  |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [Karelian](krl.md) (page) | `krl` | research | Uralic > Finnic |
 | [Kashmiri](ks.md) (page) | `ks` | research | Indo-European > Indo-Iranian > Indo-Aryan |
 | [Shambala](https://tigregotico.github.io/orthography2ipa/#ksb) | `ksb` | skeleton | Atlantic-Congo |

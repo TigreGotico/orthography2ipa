@@ -87,7 +87,7 @@ def test_an_elision_or_boundary_apostrophe_still_separates(lang, text, expected)
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹɒl"),
+    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹəʊl"),
     ("'tis", "ˈtɪs"),
     ("goin'", "ˈɡɔɪn"),
     ("''quoted''", "ˈkwəʊtɪd"),

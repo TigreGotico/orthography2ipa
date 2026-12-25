@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Krio is an unclassified language, written in the Latin script. Glottolog places it in 5 countries. The `kri` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
+Krio is an English Creole language, written in the Latin script. Glottolog places it in 5 countries. The `kri` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -20,7 +20,7 @@ Krio is an unclassified language, written in the Latin script. Glottolog places 
 | Glottolog | [krio1253](https://glottolog.org/resource/languoid/id/krio1253), Krio |
 | Wikidata | [Q35744](https://www.wikidata.org/wiki/Q35744) |
 | Wikipedia | [Krio language](https://en.wikipedia.org/wiki/Krio_language) |
-| Family | unclassified |
+| Family | [English Creole](by-family.md#english-creole) |
 | Region | [Africa](by-region.md#africa) > [Gambia](by-region.md#gambia), [Guinea](by-region.md#guinea), [Senegal](by-region.md#senegal), [Sierra Leone](by-region.md#sierra-leone), [United States](by-region.md#united-states) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |

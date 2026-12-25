@@ -581,7 +581,7 @@ class TestVowelLetters:
 
 class TestSecondaryStress:
     # Alternating feet leftward from the main stress (Hayes 1995 ch. 3).
-    @pytest.mark.parametrize("word,ipa", [("information", "ˌɪnfəˈmæʃən"), ("examination", "ɛkˌsæmɪˈnæʃən")])
+    @pytest.mark.parametrize("word,ipa", [("information", "ˌɪnfəˈmeɪʃən"), ("examination", "ɪɡˌzæmɪˈneɪʃən")])
     def test_english_feet(self, word, ipa):
         assert Interpreter(build_ir("en-GB")).transcribe(word) == ipa
 

@@ -79,7 +79,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Eastern Jebel](#eastern-jebel) | 4 |
 | [Eastern Trans-Fly](#eastern-trans-fly) | 4 |
 | [Eleman](#eleman) | 5 |
-| [English Creole](#english-creole) | 5 |
+| [English Creole](#english-creole) | 6 |
 | [Eskimo-Aleut](#eskimo-aleut) | 12 |
 | [French Creole](#french-creole) | 1 |
 | [Furan](#furan) | 2 |
@@ -236,7 +236,6 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Tyrsenian](#tyrsenian) | 3 |
 | [Unattested](#unattested) | 19 |
 | [Unclassifiable](#unclassifiable) | 10 |
-| [Unclassified](#unclassified) | 1 |
 | [Uralic](#uralic) | 38 |
 | [Uru-Chipaya](#uru-chipaya) | 2 |
 | [Uto-Aztecan](#uto-aztecan) | 56 |
@@ -1095,6 +1094,7 @@ Stubs (5): Opao `opo`, Orokolo `oro`, Toaripi `tqo`, Tairuma `uar`, Keoru-Ahia `
 |:--|:--|:--|:--|
 | [Bislama](bi.md) (page) | `bi` | research | Latin |
 | [Jamaican Patois](jam.md) (page) | `jam` | research | Latin |
+| [Krio](kri.md) (page) | `kri` | research | Latin |
 | [Pijin](pis.md) (page) | `pis` | research | Latin |
 | [Sranan Tongo](srn.md) (page) | `srn` | research | Latin |
 | [Tok Pisin](tpi.md) (page) | `tpi` | research | Latin |
@@ -2616,12 +2616,6 @@ Stubs (19): Agariya `agi`, Sorsogon Ayta `ays`, Badeshi `bdz`, Dungu `dbv`, Giyu
 | [Meroitic](https://tigregotico.github.io/orthography2ipa/#xmr) | `xmr` | skeleton | Meroitic |
 
 Stubs (8): Bazigar `bfr`, Carabayo `cby`, Gail `gic`, Haitian Vodoun Culture Language `hvc`, Polari `pld`, Quinqui `quq`, Traveller Scottish `trl`, Uru-Pa-In `urp`.
-
-## Unclassified
-
-| Spec | Code | Tier | Script |
-|:--|:--|:--|:--|
-| [Krio](kri.md) (page) | `kri` | research | Latin |
 
 ## Uralic
 
