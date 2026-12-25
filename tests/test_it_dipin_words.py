@@ -1,0 +1,156 @@
+"""it-IT words against the entries of DìPIn (Canepari 2026). The page is the page of the headword."""
+import re
+
+import pytest
+
+from orthography2ipa import G2P
+
+WORDS = [
+    # the vowel of ⟨ci gi sci gli⟩ counts for the consonant after it
+    ("deciso", 442, "deˈtʃizo"), ("preciso", 770, "preˈtʃizo"), ("ucciso", 939, "uˈtːʃizo"),
+    ("cigno", 395, "ˈtʃiɲɲo"), ("ciglio", 395, "ˈtʃiʎʎo"), ("giglio", 528, "ˈdʒiʎʎo"),
+    ("amicizia", 256, "amiˈtʃittsja"), ("esercizio", 484, "ezerˈtʃittsjo"),
+    # voiced ⟨z⟩
+    ("pranzo", 769, "ˈprandzo"), ("azienda", 289, "adˈdzjɛnda"), ("magazzino", 624, "maɡaˈdːzino"),
+    ("mezzanotte", 654, "medːzaˈnɔtːe"), ("benzina", 309, "benˈdzina"), ("romanzo", 816, "roˈmandzo"),
+    ("azzurro", 290, "aˈdːzurːo"), ("orizzonte", 708, "oriˈdːzonte"), ("orzo", 710, "ˈɔrdzo"),
+    ("gazebo", 520, "ɡadˈdzɛbo"), ("zenzero", 985, "ˈdzɛndzero"), ("prozio", 780, "prodˈdzio"),
+    # voiceless ⟨s⟩ between vowels
+    ("stasera", 885, "staˈsera"), ("dinosauro", 453, "dinoˈsawro"), ("musulmano", 678, "musulˈmano"),
+    ("risiede", 811, "riˈsjɛde"), ("ventisei", 956, "ventiˈsɛj"), ("verosimile", 958, "veroˈsimile"),
+    # stress
+    ("resistere", 803, "reˈzistere"), ("assistere", 280, "aˈsːistere"), ("evolvere", 489, "eˈvɔlvere"),
+    ("presiedere", 772, "preˈsjɛdere"), ("console", 414, "ˈkɔnsole"),
+    # vowel height
+    ("poi", 758, "ˈpɔj"), ("lettera", 603, "ˈletːera"), ("colonia", 407, "koˈlɔnja"),
+    ("scoglio", 845, "ˈskɔʎʎo"), ("ginepro", 529, "dʒiˈnɛpro"),
+    # loans
+    ("hotel", 554, "oˈtɛl"), ("weekend", 974, "wiˈkɛnd"), ("computer", 411, "komˈpjuter"),
+    ("show", 861, "ˈʃo"), ("stress", 891, "ˈstrɛs"), ("jeans", 582, "ˈdʒins"),
+]
+
+
+@pytest.mark.parametrize("word,page,ipa", WORDS)
+def test_headword(word, page, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("stronzo", "ˈstrontso"), ("sforzo", "ˈsfɔrtso"), ("ragazzino", "raɡaˈtːsino"), ("arroganza", "arːoˈɡantsa"),
+    ("risolvere", "riˈzɔlvere"), ("risorgimento", "rizordʒiˈmento"), ("spargisale", "spardʒiˈsale"),
+    ("reggiseno", "redːʒiˈseno"), ("negromante", "neɡroˈmante"), ("arcisicuro", "artʃisiˈkuro"),
+])
+def test_contrast_word_keeps_its_consonant(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("mezzi", "ˈmɛdːzi"), ("mezzore", "meˈdːzore"), ("aziendale", "addzjenˈdale"), ("pranzare", "pranˈdzare"),
+    ("orizzontale", "oridːzonˈtale"), ("uccisione", "utːʃiˈzjone"), ("cigni", "ˈtʃiɲɲi"), ("farcisci", "farˈtʃiʃʃi"),
+])
+def test_form_keeps_the_consonant_of_its_headword(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,page", [("chiromanzia", 391), ("negromanzia", 685), ("piromanzia", 752)])
+def test_manzia_has_voiceless_z(word, page):
+    ipa = G2P("it-IT").transcribe_word(word)
+    assert "ts" in ipa and "dz" not in ipa
+
+
+# the page and the position of the stressed nucleus from the end, as the headword prints them
+ENDINGS = [
+    ("glottide", 534, 3),
+    ("quadrupede", 785, 3),
+    ("acerrimo", 233, 3),
+    ("acefalo", 233, 3),
+    ("accadico", 231, 3),
+    ("quadrilatero", 785, 3),
+    ("cinofilo", 396, 3),
+    ("fulgido", 510, 3),
+    ("abbrustolo", 229, 3),
+    ("apofisi", 267, 3),
+    ("buzzico", 340, 3),
+    ("cottimo", 425, 3),
+    ("encefalo", 475, 3),
+    ("galbulo", 515, 3),
+    ("isonomo", 577, 3),
+    ("molteplice", 664, 3),
+    ("periptero", 739, 3),
+    ("quadricipite", 785, 3),
+    ("settemplice", 857, 3),
+    ("tepido", 910, 3),
+    ("sinonimia", 866, 2),
+    ("cartomanzia", 368, 2),
+    ("emofilia", 475, 2),
+    ("leggiadria", 600, 2),
+    ("peripezia", 739, 2),
+    ("telefonia", 907, 2),
+    ("misoginia", 661, 2),
+    ("funivia", 511, 2),
+]
+
+
+@pytest.mark.parametrize("word,page,position", ENDINGS)
+def test_stress_of_an_ending(word, page, position):
+    after = G2P("it-IT").transcribe_word(word).split("ˈ")[1]
+    assert sum(c in "aeiouɛɔ" for c in after) == position
+
+
+@pytest.mark.parametrize("word", [
+    "risparmia", "imbroglia", "etiopia", "anastasia", "eugenia", "conia", "cardia", "progenie", "ingaggia",
+])
+def test_a_word_outside_the_class_keeps_its_glide(word):
+    assert not re.search("ˈ[^aeiouɛɔ]*i[ae]$", G2P("it-IT").transcribe_word(word))
+
+
+# names and inflected forms that end like a listed ending and have another stress or consonant
+@pytest.mark.parametrize("word,page,ipa", [
+    ("olimpiade", 701, "olimˈpjade"), ("vezzano", 961, "veˈtːsano"), ("talarico", 901, "talaˈriko"),
+    ("polinesia", 760, "poliˈnɛzja"), ("tripolitania", 932, "tripoliˈtanja"), ("temperie", 908, "temˈpɛrje"),
+    ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfora"), ("litania", 609, "litaˈnia"),
+    ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ɡarˈtsia"), ("garzía", 518, "ɡarˈtsia"),
+    ("vestfalia", 960, "vestˈfalja"), ("westfalia", 974, "vestˈfalja"), ("microcefalia", 656, "mikrotʃefaˈlia"),
+    ("liberaci", 605, "ˈliberatʃi"), ("prozia", 780, "prodˈdzia"), ("tesprozia", 913, "teˈsprottsja"),
+    ("cereseto", 383, "tʃereˈzeto"),
+])
+def test_ending_or_stem_does_not_reach_another_word(word, page, ipa):
+    assert re.sub("[eɛ]", "e", G2P("it-IT").transcribe_word(word)) == re.sub("[eɛ]", "e", ipa)
+
+
+@pytest.mark.parametrize("lect", ["marche", "roma", "toscana", "umbria"])
+def test_central_lects_keep_a_voiceless_s_after_ci(lect):
+    g = G2P(f"it-IT-x-{lect}")
+    assert [g.transcribe_word(w) for w in ("deciso", "precisione")] == ["deˈtʃiso", "pretʃiˈsjone"]
+
+
+def test_tuscan_lettera_is_open():
+    """DìPIn p. 603 gives the open vowel for Tuscany."""
+    assert G2P("it-IT-x-toscana").transcribe_word("lettera") == "ˈlɛtːera"
+
+
+@pytest.mark.parametrize("lect, word, page, ipa", [
+    ("marche", "pranzo", 769, "ˈprantso"), ("roma", "pranzo", 769, "ˈprantso"), ("umbria", "pranzo", 769, "ˈprantso"),
+    ("toscana", "pranzo", 769, "ˈprandzo"), ("toscana", "menzogna", 650, "menˈtsoɲɲa"),
+    ("toscana", "sbronzo", 838, "ˈzbrontso"), ("toscana", "prozio", 780, "protˈtsio"), ("umbria", "razzi", 797, "ˈratːsi"), ("marche", "ruzzo", 823, "ˈrutːso"),
+    ("toscana", "azzecco", 289, "aˈtːsekːo"), ("toscana", "ginepro", 529, "dʒiˈnepro"), ("marche", "ginepro", 529, "dʒiˈnepro"),
+    ("toscana", "lebbra", 599, "ˈlebːra"), ("marche", "gotta", 538, "ˈɡotːa"), ("toscana", "verdognolo", 957, "verˈdoɲɲolo"),
+    ("umbria", "tagliere", 900, "taʎˈʎere"), ("roma", "seggio", 850, "ˈsedːʒo"), ("umbria", "cordoglio", 418, "korˈdoʎʎo"),
+])
+def test_region_has_its_first_mark(lect, word, page, ipa):
+    """DìPIn prints regional marks after the headword: t (Toscana), u (Umbria), m (Marche), r (Roma)."""
+    assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("lect, word, ipa", [
+    *((lect, word, ipa) for lect in ("marche", "roma", "umbria")
+      for word, ipa in (("pranzi", "ˈprantsi"), ("pranzare", "pranˈtsare"), ("dopopranzo", "dopoˈprandzo"))),
+    ("toscana", "pranzare", "pranˈdzare"), ("toscana", "inzuppare", "intsuˈpːare"),
+    ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
+    ("toscana", "prozii", "protˈtsii"), ("toscana", "bronzi", "ˈbrondzi"), ("umbria", "inzuppare", "indzuˈpːare"),
+    ("umbria", "penzolo", "penˈtsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "spenˈdzolo"),
+    *((lect, word, ipa) for lect in ("marche", "roma")
+      for word, ipa in (("bazza", "ˈbatːsa"), ("bazze", "ˈbatːse"), ("gazze", "ˈɡadːze"))),
+])
+def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
+    assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa

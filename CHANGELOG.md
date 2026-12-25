@@ -1,5 +1,9 @@
 # Changelog
 
+## [11.1.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.1.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.1.0a1...11.1.0a2)
+
 ## [11.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.1.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.0.0a2...11.1.0a1)
@@ -375,10 +379,6 @@
 ## [9.1.18a4](https://github.com/TigreGotico/orthography2ipa/tree/9.1.18a4) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.18a3...9.1.18a4)
-
-**Merged pull requests:**
-
-- feat: citation status for stub specs [\#3281](https://github.com/TigreGotico/orthography2ipa/pull/3281) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.18a3](https://github.com/TigreGotico/orthography2ipa/tree/9.1.18a3) (2026-12-11)
 
