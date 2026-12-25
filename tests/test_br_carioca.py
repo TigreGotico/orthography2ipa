@@ -68,8 +68,8 @@ class TestCariocaChiado:
         assert "RJ_CHIADO_CODA_Z" in ids
 
     def test_coda_s_hushes_preconsonantal(self):
-        # festa → [ˈfeʃtɐ]: coda /S/ before a voiceless consonant is [ʃ].
-        assert bare(_t("pt-BR-x-rj", "festa")) == "feʃtɐ"
+        # festa → [ˈfɛʃtɐ]: coda /S/ before a voiceless consonant is [ʃ].
+        assert bare(_t("pt-BR-x-rj", "festa")) == "fɛʃtɐ"
 
     def test_coda_s_hushes_and_voices_before_voiced(self):
         # mesmo → [ˈmeʒmu]: before a voiced consonant the palatal is [ʒ]

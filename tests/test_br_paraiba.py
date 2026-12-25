@@ -48,7 +48,7 @@ def test_t_d_stay_stops_before_i(word, expected):
     ("tia", "ˈtiɐ"),
     ("dia", "ˈdiɐ"),
     ("verdade", "vehˈdadi"),
-    ("mestre", "ˈmeʃtɾi"),
+    ("mestre", "ˈmɛʃtɾi"),
 ])
 def test_t_d_before_i_are_affricates_only_after_a_palatal_coda(word, expected):
     assert transcribe(word, PARAIBA) == expected

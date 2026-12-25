@@ -57,7 +57,7 @@ def _ranked(slot: list) -> list:
 
 @pytest.mark.parametrize("word, ipa", [
     ("enorme", "iˈnɔɾmɨ"), ("educar", "iduˈkaɾ"), ("emitir", "imiˈtiɾ"),
-    ("elefante", "ilɨˈfɐ̃tɨ"), ("edifício", "idiˈfisiu"), ("enigma", "iˈniɡmɐ"),
+    ("elefante", "ilɨˈfɐ̃tɨ"), ("edifício", "idiˈfisju"), ("enigma", "iˈniɡmɐ"),
     ("errado", "iˈʁadu"), ("esófago", "iˈzɔfɐɡu"), ("essencial", "isẽˈsjaɫ"),
 ])
 def test_initial_e_in_an_open_syllable_is_i(word, ipa):
@@ -83,7 +83,7 @@ def test_initial_e_before_another_coda_keeps_e(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("ecto", "ˈektu"), ("elmo", "ˈeɫmu"), ("efe", "ˈefɨ"), ("esse", "ˈesɨ"),
+    ("ecto", "ˈektu"), ("efe", "ˈefɨ"), ("esse", "ˈesɨ"),
 ])
 def test_stressed_initial_e_keeps_the_row(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa

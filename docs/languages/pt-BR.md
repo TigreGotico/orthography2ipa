@@ -61,11 +61,13 @@ The *chiado* (coda /s/ to [ʃ]) belongs to Rio de Janeiro and some other regions
 | `BR_RAISE_FINAL_E`, `BR_RAISE_FINAL_O` | final [ɪ ʊ] give [i u] | `leite` [ˈlejt͡ʃi], `gato` [ˈɡatu] |
 | `BR_RAISE_FINAL_ES`, `BR_RAISE_FINAL_OS` | unstressed ⟨e o⟩ give [i u] before a final ⟨-s⟩ | `leites` [ˈlejt͡ʃis], `gatos` [ˈɡatus] |
 | `BR_POSTTONIC_HIATUS_E`, `BR_POSTTONIC_HIATUS_O` | a post-stressed ⟨e⟩ before the last vowel gives [i], and ⟨o⟩ before a final ⟨a⟩ gives [u] | `vídeo` [ˈvid͡ʒiu], `mágoa` [ˈmaɡuɐ] |
-| `BR_REDUCE_FINAL_AS` | post-stressed ⟨a⟩ gives [ɐ] before a final ⟨-s⟩ (Barbosa & Albano 2004: 229-230); the clitics `as` and `às` keep [a] | `casas` [ˈkazɐs], `festas` [ˈfestɐs] |
+| `BR_REDUCE_FINAL_AS` | post-stressed ⟨a⟩ gives [ɐ] before a final ⟨-s⟩ (Barbosa & Albano 2004: 229-230); the clitics `as` and `às` keep [a] | `casas` [ˈkazɐs], `festas` [ˈfɛstɐs] |
 | `BR_AFFRIC_T_RAISED`, `BR_AFFRIC_D_RAISED` | /t d/ give [t͡ʃ d͡ʒ] before a raised [i ɪ] | `dente` [ˈdẽt͡ʃi], `tarde` [ˈtaɾd͡ʒi] |
 | `BR_FINAL_EM_GLIDE`, `BR_FINAL_ENS_GLIDE` | final ⟨-em -en -ens⟩ give the diphthong [ẽj̃] | `bem` [ˈbẽj̃], `hífen` [ˈifẽj̃], `homens` [ˈõmẽj̃s] |
 | `BR_FINAL_AM_GLIDE` | final ⟨-am⟩ gives [ɐ̃w̃] | `falam` [ˈfalɐ̃w̃] |
 | `PT_LEX_CLOSE_O`, `PT_LEX_CLOSE_E`, `PT_LEX_OPEN_O`, `PT_LEX_OPEN_E` | stressed mid-vowel height for listed words | `como` [ˈkõmu], `forte` [ˈfɔɾt͡ʃi], `terra` [ˈtɛʁɐ] |
+| `BR_WORD_OPEN_E`, `BR_WORD_OPEN_O`, `BR_WORD_CLOSE_O` | stressed mid-vowel height for listed frequent words | `agora` [aˈɡɔɾɐ], `quer` [ˈkɛɾ], `jogos` [ˈʒɔɡus] |
+| `BR_WORD_OPEN_EI`, `BR_WORD_OPEN_OI` | an open diphthong in listed words | `ideia` [iˈdɛjɐ], `heroico` [eˈɾɔjku] |
 | `BR_FINAL_EL_OPEN`, `BR_FINAL_OL_OPEN` | a stressed word-final ⟨el ol⟩ has the open [ɛ ɔ]; `gol` is listed close | `papel` [paˈpɛw], `futebol` [futeˈbɔw], `gol` [ˈɡow] |
 | `PT_LEX_X_S` | ⟨x⟩ is [s] in the stem ⟨troux-⟩ | `trouxe` [ˈtɾowsi] |
 | `PT_INITIAL_EX_VOICED` | word-initial ⟨ex-⟩ before a vowel gives [ez] | `exame` [eˈzɐ̃mi] |
@@ -97,11 +99,23 @@ A guard in the beam expansion of the IR interpreter (`orthography2ipa/ir/interpr
 
 Word-final unstressed /e o/ raise to a high vowel. Barbosa & Albano (2004: 229-230) write the near-close [ɪ ʊ]; the spec writes the broad [i u]. The positional map selects the near-close [ɪ ʊ] at the end of the word, and `BR_RAISE_FINAL_E` and `BR_RAISE_FINAL_O` raise them. The rules target the reduced [ɪ ʊ] only, never the underlying /e o/. So a regional spec that keeps a final [e] or [o] inherits the rules, and they do not fire there.
 
-A post-stressed ⟨e⟩ before the last vowel of the word is [i], and a post-stressed ⟨o⟩ before a final ⟨a⟩ is [u]: `área` [ˈaɾiɐ], `óleo` [ˈɔliu], `mágoa` [ˈmaɡuɐ]. Cunha & Cintra (pp. 63, 84) call these endings rising diphthongs, and p. 45 makes the first element of a rising diphthong /i/ or /u/. The rules `BR_POSTTONIC_HIATUS_E` and `BR_POSTTONIC_HIATUS_O` write the full vowel, as the spec writes `glória` [ˈɡlɔɾiɐ]. The rules have the status `partial`, because the sources name the diphthong and do not transcribe these words. A stressed or pretonic ⟨e⟩ does not change: `ideia` [iˈdejɐ], `teatro` [teˈatɾu].
+A post-stressed ⟨e⟩ before the last vowel of the word is [i], and a post-stressed ⟨o⟩ before a final ⟨a⟩ is [u]: `área` [ˈaɾiɐ], `óleo` [ˈɔliu], `mágoa` [ˈmaɡuɐ]. Cunha & Cintra (pp. 63, 84) call these endings rising diphthongs, and p. 45 makes the first element of a rising diphthong /i/ or /u/. The rules `BR_POSTTONIC_HIATUS_E` and `BR_POSTTONIC_HIATUS_O` write the full vowel, as the spec writes `glória` [ˈɡlɔɾiɐ]. The rules have the status `partial`, because the sources name the diphthong and do not transcribe these words. A stressed or pretonic ⟨e⟩ does not change: `meia` [ˈmejɐ], `teatro` [teˈatɾu].
 
 The positional map affricates /t d/ only before a written ⟨i⟩. A final ⟨e⟩ becomes [i] only after the post-lexical raising, so the positional map cannot see it. The rules `BR_AFFRIC_T_RAISED` and `BR_AFFRIC_D_RAISED` affricate /t d/ before the raised vowel (Barbosa & Albano 2004: 228). The regional specs with dental /t d/ switch these two rules off by id.
 
 Word-final ⟨-em⟩, ⟨-en⟩ and the plural ⟨-ens⟩ are the nasal diphthong [ẽj̃], with the close-mid nucleus kept.
+
+### Stressed ⟨e o⟩ in listed words
+
+The spelling does not show the height of a stressed ⟨e o⟩ without an accent, and the default of the spec is close. The `BR_WORD_*` rules list frequent words with the other height. A dictionary word is in a list only when Michaelis gives the height and WikiPron, if it has the word, gives it too. A form that only WikiPron has is in a list only when WikiPron gives one height. The verb forms follow the conjugation of Cunha & Cintra (pp. 429-433): `espero` [isˈpɛɾu], `deve` [ˈdɛvi], but `devo` [ˈdevu]. Cunha & Cintra (pp. 197-198) list the nouns whose plural opens the vowel, such as `jogo` [ˈʒoɡu] and `jogos` [ˈʒɔɡus].
+
+A homograph gets one reading. `acordo` [aˈkoɾdu] is the noun, and `esse` [ˈesi] is the demonstrative.
+
+The Acordo Ortográfico of 1990 (Base IX, 3.º) writes no accent on a stressed ⟨ei oi⟩ before the last syllable, because its height varies. `BR_WORD_OPEN_EI` and `BR_WORD_OPEN_OI` list the words with the open diphthong: `ideia` [iˈdɛjɐ], `joia` [ˈʒɔjɐ].
+
+### Adverbs in -mente
+
+An adverb in -mente is two stress domains, so the base keeps the open vowel of its adjective: `completamente` [kõˌplɛtaˈmẽt͡ʃi], `novamente` [ˌnɔvaˈmẽt͡ʃi]. Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82), gives this for all speakers of Brazilian Portuguese. The adverb drops the written accent of its adjective (Acordo Ortográfico of 1990, Base XIII, 1). The map `noncohering_bases` gives it back, so `rapidamente` [ˌʁapidaˈmẽt͡ʃi] has the side stress of `rápida`, and `somente` [ˌsɔˈmẽt͡ʃi] the vowel of `só`. The ⟨a⟩ before the suffix is not at the end of the word, so it is [a]. A base that ends in a consonant stays in one domain: `felizmente` [felizˈmẽt͡ʃi].
 
 ### Stressed final ⟨el ol⟩
 

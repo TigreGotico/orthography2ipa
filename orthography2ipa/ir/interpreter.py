@@ -212,6 +212,7 @@ class Interpreter:
             self._cliticless = frozenset(self.stress["cliticless"])
             self._stress_words = dict(self.stress.get("words", ()))
             self._noncohering = self.stress.get("noncohering")
+            self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
         self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
@@ -769,7 +770,8 @@ class Interpreter:
 
     def noncohering_split(self, word: str) -> Optional[Tuple[str, str]]:
         """*word* as (base, suffix) when it ends in a suffix that starts a
-        stress domain of its own, or ``None``."""
+        stress domain of its own, or ``None``. A base of ``bases`` has the
+        spelling that it has as a word."""
         if not self.stress or self._noncohering is None:
             return None
         key = self.nfc(self.casefold(word))
@@ -780,7 +782,7 @@ class Interpreter:
             # assimilation to the suffix onset (feliz-mente [ʒm]).
             if key.endswith(suffix) and len(key) > len(suffix) and self._c(key[-len(suffix) - 1], "orth_vowel"):
                 cut = len(word) - len(suffix)
-                return word[:cut], word[cut:]
+                return self._noncohering_bases.get(key[:-len(suffix)], word[:cut]), word[cut:]
         return None
 
     def _is_cliticless(self, word: str, elided: bool = True) -> bool:
@@ -1949,6 +1951,23 @@ class Interpreter:
                 if syllables[i - 1] and syllables[i]
                 and self._c(syllables[i - 1][-1], "basic_vowel") and self._c(syllables[i][0], "basic_vowel")]
 
+    def _merged_sites(self, syllables: Sequence[str], ipa_sylls: Sequence[str]) -> List[int]:
+        merged: List[int] = []
+        glided = -1
+        for site in self._merge_sites(syllables):
+            slot = site - len(merged)
+            inner = (0 < slot <= len(ipa_sylls) and slot - 1 != glided
+                     and sum(self._c(ch, "basic_vowel") for ch in syllables[site - 1]) == 1
+                     and self._inner_glide(ipa_sylls[slot - 1]))
+            if inner or slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
+                                                       or self._c(ipa_sylls[slot][0], "glide")):
+                merged.append(site)
+                glided = slot - 1
+        return merged
+
+    def _inner_glide(self, syll: str) -> bool:
+        return any(self._c(syll[i], "glide") and self._vowel_char(syll[i + 1]) for i in range(1, len(syll) - 1))
+
     def _contact_units(self, run: str) -> List[str]:
         units = self.stress["contact_units"]
         out: List[str] = []
@@ -2039,11 +2058,21 @@ class Interpreter:
         if syllables is None or not ipa_sylls or not 0 <= stress_index < len(syllables):
             return None
         marked = set(self.stress["marked"])
-        if not marked or not any(ch in marked for ch in syllables[stress_index]):
+        if not marked:
             return None
-        sites = self._merge_sites(syllables)
-        if len(syllables) - len(sites) != len(ipa_sylls):
+        sites = self._merged_sites(syllables, ipa_sylls)
+        lost = len(syllables) - len(sites) - len(ipa_sylls)
+        # A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+        end_lost = (sites and lost == 1 and self._c(syllables[-1][-1], "basic_vowel")
+                    and not self._ends_in_vowel("".join(ipa_sylls)))
+        if not end_lost and not any(ch in marked for ch in syllables[stress_index]):
             return None
+        if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
+                not self._ends_in_vowel("".join(ipa_sylls))
+                or self._vowel_char(ipa_sylls[-1][0]) and not self._c(syllables[-1][0], "basic_vowel"))):
+            sites = self._merge_sites(syllables)
+            if len(syllables) - len(sites) != len(ipa_sylls):
+                return None
         shifted = stress_index - sum(1 for site in sites if site <= stress_index)
         return shifted if 0 <= shifted < len(ipa_sylls) else None
 
@@ -2057,12 +2086,7 @@ class Interpreter:
     def _lost_after_stress(self, ipa: str, syllables, ipa_sylls, stress_index: int) -> bool:
         if self._ends_in_vowel(ipa):
             return False
-        merged: List[int] = []
-        for site in self._merge_sites(syllables):
-            slot = site - len(merged)
-            if slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
-                                              or self._c(ipa_sylls[slot][0], "glide")):
-                merged.append(site)
+        merged = self._merged_sites(syllables, ipa_sylls)
         return len(syllables) - len(merged) != len(ipa_sylls) or any(s > stress_index for s in merged)
 
     def _glide_to_diphthong(self, syllables, ipa_sylls: List[str], stress_index: int) -> List[str]:
@@ -2131,11 +2155,12 @@ class Interpreter:
                     else:
                         merged.append(syll)
                 ipa_sylls = merged
-            elif overflow < 0 and stress_index <= len(ipa_sylls) - 1 and (
-                    self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                    or self._glide_anchored(syllables, ipa_sylls, stress_index) is not None):
-                lost = self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                target = stress_index if lost else self._glide_anchored(syllables, ipa_sylls, stress_index)
+            elif overflow < 0 and (
+                    self._glide_anchored(syllables, ipa_sylls, stress_index) is not None
+                    or stress_index <= len(ipa_sylls) - 1
+                    and self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)):
+                anchor = self._glide_anchored(syllables, ipa_sylls, stress_index)
+                target = stress_index if anchor is None else anchor
                 for sec in secondary:
                     if 0 <= sec < len(ipa_sylls) and sec != target:
                         ipa_sylls[sec] = self._prefix_mark(ipa_sylls[sec], self.stress["secondary_mark"])
@@ -2666,6 +2691,10 @@ class Interpreter:
         split = None if override is not None or key is not None else self.noncohering_split(word)
         if split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
+            for final, joined in self._noncohering.get("final", ()):
+                if base.endswith(final):
+                    base = base[:-len(final)] + joined
+                    break
             ipa = (base.replace(self.stress["mark"], self.stress["secondary_mark"])
                    + self.transcribe_word(split[1], width, lexicon).ipa)
         elif override is not None:

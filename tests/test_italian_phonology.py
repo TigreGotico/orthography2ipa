@@ -111,7 +111,7 @@ class TestGeminatePalatalization:
         assert self._t("legge") == "leddʒe"
 
     def test_gg_before_i(self):
-        assert self._t("oggi") == "oddʒi"
+        assert self._t("oggi") == "ɔddʒi"
 
     def test_cci_before_vowel_i_is_mute(self):
         assert self._t("faccia") == "fattʃa"
@@ -126,7 +126,7 @@ class TestGeminatePalatalization:
         assert self._t("leggo") == "leɡɡo"
 
     def test_cch_stays_velar(self):
-        assert self._t("occhi") == "okki"
+        assert self._t("occhi") == "ɔkki"
 
     def test_ggh_stays_velar(self):
         assert self._t("agghindare") == "aɡɡindare"
@@ -191,7 +191,7 @@ class TestGuBeforeVowel:
         return G2P("it").transcribe_word(w).replace("ˈ", "")
 
     def test_gu_before_e(self):
-        assert self._t("guerra") == "ɡwerːa"
+        assert self._t("guerra") == "ɡwɛrːa"
 
     def test_gu_before_i(self):
         assert self._t("guida") == "ɡwida"

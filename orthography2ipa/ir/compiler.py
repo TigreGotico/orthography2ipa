@@ -1528,6 +1528,13 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                 "suffixes": list(st.noncohering_suffixes),
                 "exceptions": sorted({unicodedata.normalize("NFC", w.casefold())
                                       for w in st.noncohering_exceptions})}
+            if st.noncohering_bases:
+                stress["noncohering"]["bases"] = sorted(
+                    [unicodedata.normalize("NFC", b.casefold()), unicodedata.normalize("NFC", s)]
+                    for b, s in st.noncohering_bases)
+            if st.noncohering_base_final:
+                stress["noncohering"]["final"] = sorted(map(list, st.noncohering_base_final))
+                all_chars.update(s for _, s in st.noncohering_base_final)
         if spec.script_type == ScriptType.ABUGIDA:
             stress["ipa_count"] = 1
         ir["stress"] = stress

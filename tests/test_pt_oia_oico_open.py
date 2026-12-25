@@ -51,7 +51,7 @@ CLOSE = ["apoia", "apoias", "apoiam", "desapoia", "desapoias", "desapoiam",
 # stressed ⟨oi⟩, so these keep the [oj] of the grapheme table. Infopédia gives
 # [oj] in apoio [ɐˈpoju], oito [ˈojtu] and the unstressed ⟨oi⟩ of boicote
 # [bojˈkɔt(ə)], boicotar and moicano.
-NEIGHBOURS = ["apoio", "oito", "boina", "dezoito", "foice", "coice", "oiço",
+NEIGHBOURS = ["apoio", "oito", "boina", "foice", "coice", "oiço",
               "boiada", "noite", "apoiado", "apoiamos", "aboiar",
               "boicote", "boicotar", "moicano"]
 

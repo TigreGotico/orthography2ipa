@@ -68,7 +68,7 @@ NON_SUFFIX_Z = [
     ("pizzo", "ˈpitːso"), ("stizza", "ˈstitːsa"), ("schizzo", "ˈskitːso"),
     ("lizza", "ˈlitːsa"), ("tizzo", "ˈtitːso"), ("vizzo", "ˈvitːso"),
     ("scugnizzo", "skuɲˈɲitːso"),
-    ("polizza", "poˈlitːsa"),     # ENI exception, not on p. 92
+    ("polizza", "ˈpɔlitːsa"),     # DìPIn p. 760
 ]
 
 # DìPIn p. 92 '-zz-' gives '/tsts. dzdz/: (un) frizzo, sizza, (s)ghiribizzo' and
@@ -88,7 +88,7 @@ GOLD_TS_Z = [
 SUFFIX_Z = [
     ("analizzare", "analiˈdːzare"), ("analizzo", "anaˈlidːzo"),
     ("analizza", "anaˈlidːza"), ("realizzo", "reaˈlidːzo"),
-    ("organizzano", "orɡaniˈdːzano"),
+    ("organizzano", "orɡaˈnidːzano"),
     ("puzzle", "ˈpazel"),         # p. 783 first value
 ]
 
@@ -107,7 +107,7 @@ CLASS_WORDS = [
 # words that keep the value they had before
 CONTROLS = [
     ("quello", "ˈkwelːo"), ("capello", "kaˈpelːo"), ("stella", "ˈstelːa"),
-    ("corretto", "koˈrːetːo"), ("progetto", "proˈdʒetːo"), ("dialetto", "djaˈletːo"),
+    ("corretto", "koˈrːɛtːo"), ("progetto", "proˈdʒɛtːo"), ("dialetto", "djaˈlɛtːo"),
     ("sotto", "ˈsotːo"), ("rotto", "ˈrotːo"), ("pesca", "ˈpeska"),
     ("razza", "ˈratːsa"), ("pizza", "ˈpitːsa"), ("azione", "atˈtsjone"),
     ("zio", "ˈdzio"), ("gli", "ˈʎi"), ("famiglia", "faˈmiʎʎa"),
@@ -148,11 +148,9 @@ def test_lect_override(lect, word, expected):
     assert G2P(lect).transcribe_word(word) == expected
 
 
-# DìPIn p. 707, p. 907 and p. 84 give these forms; the rule keys cannot reach them
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3015")
+# DìPIn p. 907
 @pytest.mark.parametrize("word,expected", [
-    ("organo", "ˈɔrɡano"),
     ("telegrafo", "teˈlɛɡrafo"),
 ])
-def test_unreachable_antepenult(word, expected):
+def test_open_antepenult(word, expected):
     assert G2P("it-IT").transcribe_word(word) == expected

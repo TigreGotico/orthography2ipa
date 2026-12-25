@@ -220,6 +220,8 @@ stress.weight.superheavy_final: i
 stress.noncohering: object
 stress.noncohering.suffixes: list of s
 stress.noncohering.exceptions: sset
+stress.noncohering.bases: list of list of s
+stress.noncohering.final: list of list of s
 atoms: object
 atoms.mark: list of s
 atoms.affricates: list of s
@@ -1137,7 +1139,7 @@ S9f(word, ipa, path):
 
 `secondary` is the secondary set of 3.8.1. With `stress.ipa_count`, the decision, the secondary set and the placement all read the IPA syllables, because an abugida writes no letter for the inherent vowel.
 
-`merge_silent` (semantics version 2 of `mark_placement`) gives `sylls` back when `path` is none or its segments do not join to `ipa`. Otherwise each written syllable `i` with `idx < i < len(sylls) - 1` whose graphemes have no vowel in their segments joins the syllable before it. The result counts only when it has as many syllables as `ipa_split(ipa)`; otherwise `merge_silent` gives `sylls` back. English *completely* is com.ple.te.ly in the spelling and has three syllables in the sound, and the merge gives com.plete.ly, so the mark stays on the second syllable.
+`merge_silent` (semantics version 3 of `mark_placement`) gives `sylls` back when `path` is none or its segments do not join to `ipa`. Otherwise each written syllable `i` with `idx < i < len(sylls) - 1` whose graphemes have no vowel in their segments joins the syllable before it. The result counts only when it has as many syllables as `ipa_split(ipa)`; otherwise `merge_silent` gives `sylls` back. English *completely* is com.ple.te.ly in the spelling and has three syllables in the sound, and the merge gives com.plete.ly, so the mark stays on the second syllable.
 
 **Placement.** `place` takes the IPA, the stressed index (negative counts from the end), the written syllables or none, an IPA division or none, the sorted secondary indices and the mark. A slot that already holds a mark gets no second one.
 
@@ -1165,11 +1167,11 @@ place(ipa, idx, written, division, secondary, mark):
         if over > 0 and epenthetic(s, i == len(ipa_s) - 1): merged[last] += s; over -= 1
         else: merged += s
       ipa_s = merged
-    elif over < 0 and idx <= len(ipa_s) - 1:
-      lost = lost_after_stress(ipa, written, ipa_s, idx)
+    elif over < 0:
+      lost = idx <= len(ipa_s) - 1 and lost_after_stress(ipa, written, ipa_s, idx)
       anchor = glide_anchored(written, ipa_s, idx)
       if lost or anchor is not none:
-        target = idx if lost else anchor
+        target = idx if anchor is none else anchor
         for s in secondary: if 0 <= s < len(ipa_s) and s != target: ipa_s[s] = prefix(ipa_s[s], sec)
         ipa_s[target] = prefix(ipa_s[target], mark); return concat(ipa_s)
     from_end = max(1, n_orth - idx)
@@ -1243,19 +1245,30 @@ align(written, ipa_s):
 **Lost and glide-anchored syllables.** A merge site is an index i ≥ 1 where `written[i-1]` and `written[i]` are not empty, the last char of `written[i-1]` has bit `basic_vowel`, and the first char of `written[i]` has bit `basic_vowel`.
 
 ```
-lost_after_stress(ipa, written, ipa_s, idx):
-  if the last char of ipa without bit combining is a vowel char: return false
-  merged = []
+merged_sites(written, ipa_s):
+  merged = []; glided = -1
   for site in merge sites of written:
     slot = site - len(merged)
-    if slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site
+    inner = 0 < slot <= len(ipa_s) and slot - 1 != glided and written[site-1] has one char with bit basic_vowel and some char i ≥ 1 of ipa_s[slot-1] has bit glide and char i+1 is a vowel char
+    if inner or slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site; glided = slot - 1
+  return merged
+
+lost_after_stress(ipa, written, ipa_s, idx):
+  if the last char of ipa without bit combining is a vowel char: return false
+  merged = merged_sites(written, ipa_s)
   return len(written) - len(merged) != len(ipa_s) or some site in merged > idx
 
 glide_anchored(written, ipa_s, idx):
   if written is none or ipa_s empty or not 0 <= idx < len(written): return none
-  if stress.marked empty or no char of written[idx] is in stress.marked: return none
-  sites = merge sites of written
-  if len(written) - len(sites) != len(ipa_s): return none
+  if stress.marked empty: return none
+  sites = merged_sites(written, ipa_s)
+  lost = len(written) - len(sites) - len(ipa_s)
+  end_lost = sites not empty and lost == 1 and the last char of written[last] has bit basic_vowel and the last char of concat(ipa_s) without bit combining is not a vowel char
+  if no char of written[idx] is in stress.marked and not end_lost: return none
+  dropped = lost == 1 and idx < len(written) - 1 and (the last char of concat(ipa_s) without bit combining is not a vowel char or ipa_s[last][0] is a vowel char and written[last][0] lacks bit basic_vowel)
+  if lost != 0 and not dropped:
+    sites = merge sites of written
+    if len(written) - len(sites) != len(ipa_s): return none
   shifted = idx - count of sites <= idx
   return shifted if 0 <= shifted < len(ipa_s) else none
 ```
@@ -1521,7 +1534,7 @@ Word grouping follows `Interpreter._group_words`. Whitespace ends a word. Punctu
 
 Compound stress (S10, `compound_stress == "last"`): in each hyphen-joined run, every primary mark but the last becomes the secondary mark.
 
-Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. The base's primary mark becomes the secondary mark, and the two readings join with no space.
+Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. When the reading of the base ends in the first item of a row of `final`, the second item replaces that end; the first matching row wins. The base's primary mark becomes the secondary mark, and the two readings join with no space.
 
 ### 3.12 Output (S9b, S12, S14)
 
@@ -1809,7 +1822,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
-| `noncohering_suffixes`, `noncohering_exceptions` | `stress.noncohering` suffix list and string set |
+| `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases`, `noncohering_base_final` | `stress.noncohering` suffix list, string set, rows of base and spelling, and rows of final sounds |
 | `written_split` | `syllable.written_split` string set |
 | `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |

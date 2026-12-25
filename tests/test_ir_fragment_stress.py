@@ -41,7 +41,7 @@ def python_reading(word, *fragments, code="pt-PT"):
 # (word, spec reading, reading with FRAGMENT); the fragment drops "mente" from the
 # noncohering suffixes (no secondary stress) and the final stress of -z.
 CASES = [
-    ("rapidamente", "ʁɐˌpidɐˈmẽtɨ", "ʁɐpidɐˈmẽtɨ"),
+    ("rapidamente", "ˌʁapidɐˈmẽtɨ", "ʁɐpidɐˈmẽtɨ"),
     ("feliz", "fɨˈliʃ", "ˈfɛliʃ"),
     ("falar", "fɐˈlaɾ", "fɐˈlaɾ"),
     ("casa", "ˈkazɐ", "ˈkazɐ"),
@@ -78,7 +78,7 @@ def test_a_key_the_fragment_does_not_name_keeps_the_spec_value():
 def test_a_later_fragment_wins_per_key():
     first = fragment(noncohering_suffixes=[], final_stress_endings=["r", "l", "x", "i"])
     later = fragment(noncohering_suffixes=["mente"])
-    assert python_reading("rapidamente", first, later) == "ʁɐˌpidɐˈmẽtɨ"
+    assert python_reading("rapidamente", first, later) == "ˌʁapidɐˈmẽtɨ"
     assert python_reading("feliz", first, later) == "ˈfɛliʃ"
 
 

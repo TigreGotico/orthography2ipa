@@ -404,6 +404,8 @@ class StressRules:
     compound_stress: str = ""
     noncohering_suffixes: Tuple[str, ...] = ()
     noncohering_exceptions: Tuple[str, ...] = ()
+    noncohering_bases: Tuple[Tuple[str, str], ...] = ()
+    noncohering_base_final: Tuple[Tuple[str, str], ...] = ()
     iambic_length: bool = False
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()

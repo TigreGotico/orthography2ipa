@@ -32,13 +32,13 @@ M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 2, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 3, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
-  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
+  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
@@ -331,7 +331,7 @@ local LAYOUT = Ob{
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
-              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
+              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))}},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
@@ -2934,6 +2934,32 @@ function P:_merge_sites(syllables)
   return out
 end
 
+function P:_merged_sites(syllables, ipa_sylls)
+  local merged, glided = {}, -1
+  for _, site in ipairs(self:_merge_sites(syllables)) do
+    local slot = site - #merged
+    local inner = false
+    if 0 < slot and slot <= #ipa_sylls and slot - 1 ~= glided then
+      local vowels = 0
+      for _, ch in ipairs(chars(syllables[site])) do if self:_c(ch, "basic_vowel") then vowels = vowels + 1 end end
+      inner = vowels == 1 and self:_inner_glide(ipa_sylls[slot])
+    end
+    if inner or slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
+                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
+      merged[#merged + 1] = site
+      glided = slot - 1
+    end
+  end
+  return merged
+end
+
+function P:_inner_glide(syll)
+  for i = 1, slen(syll) - 2 do
+    if self:_c(at(syll, i), "glide") and self:_vowel_char(at(syll, i + 1)) then return true end
+  end
+  return false
+end
+
 function P:_contact_units(run) return self:_units_by(run, self.stress.contact_units, P.casefold) end
 
 function P:_vowel_contacts(syllables)
@@ -3021,9 +3047,20 @@ function P:_glide_anchored(syllables, ipa_sylls, stress_index)
   if syllables == nil or #ipa_sylls == 0 or not (0 <= stress_index and stress_index < #syllables) then
     return nil
   end
-  if not T(self.stress.marked) or not self:_any_marked(syllables[stress_index + 1]) then return nil end
-  local sites = self:_merge_sites(syllables)
-  if #syllables - #sites ~= #ipa_sylls then return nil end
+  if not T(self.stress.marked) then return nil end
+  local sites = self:_merged_sites(syllables, ipa_sylls)
+  local lost = #syllables - #sites - #ipa_sylls
+  -- A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+  local end_lost = #sites > 0 and lost == 1
+    and self:_c(at(syllables[#syllables], slen(syllables[#syllables]) - 1), "basic_vowel")
+    and not self:_ends_in_vowel(table.concat(ipa_sylls))
+  if not end_lost and not self:_any_marked(syllables[stress_index + 1]) then return nil end
+  if lost ~= 0 and (lost ~= 1 or stress_index == #syllables - 1 or not (
+      not self:_ends_in_vowel(table.concat(ipa_sylls))
+      or self:_vowel_char(at(ipa_sylls[#ipa_sylls], 0)) and not self:_c(at(syllables[#syllables], 0), "basic_vowel"))) then
+    sites = self:_merge_sites(syllables)
+    if #syllables - #sites ~= #ipa_sylls then return nil end
+  end
   local shifted = stress_index
   for _, site in ipairs(sites) do if site <= stress_index then shifted = shifted - 1 end end
   if 0 <= shifted and shifted < #ipa_sylls then return shifted end
@@ -3040,14 +3077,7 @@ end
 
 function P:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
   if self:_ends_in_vowel(ipa) then return false end
-  local merged = {}
-  for _, site in ipairs(self:_merge_sites(syllables)) do
-    local slot = site - #merged
-    if slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
-                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
-      merged[#merged + 1] = site
-    end
-  end
+  local merged = self:_merged_sites(syllables, ipa_sylls)
   if #syllables - #merged ~= #ipa_sylls then return true end
   for _, s in ipairs(merged) do if s > stress_index then return true end end
   return false
@@ -3128,11 +3158,11 @@ function P:apply_stress_mark(ipa, stress_index, syllables, ipa_syllables, second
         end
       end
       ipa_sylls = merged
-    elseif overflow < 0 and stress_index <= #ipa_sylls - 1 and (
-        self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-        or self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil) then
-      local lost = self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-      local target = lost and stress_index or self:_glide_anchored(syllables, ipa_sylls, stress_index)
+    elseif overflow < 0 and (
+        self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil
+        or stress_index <= #ipa_sylls - 1
+        and self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)) then
+      local target = self:_glide_anchored(syllables, ipa_sylls, stress_index) or stress_index
       for _, sec in ipairs(secondary) do
         if 0 <= sec and sec < #ipa_sylls and sec ~= target then
           ipa_sylls[sec + 1] = self:_prefix_mark(ipa_sylls[sec + 1], smark)
@@ -3648,7 +3678,12 @@ function P:noncohering_split(word)
     local n = slen(suffix)
     if slen(key) > n and endswith(key, suffix) and self:_c(at(key, -n - 1), "orth_vowel") then
       local cut = slen(word) - n
-      return sl(word, 0, cut), sl(word, cut)
+      local base = sl(word, 0, cut)
+      local plain = sl(key, 0, slen(key) - n)
+      for _, row in ipairs(nc.bases or {}) do
+        if row[1] == plain then base = row[2]; break end
+      end
+      return base, sl(word, cut)
     end
   end
   return nil
@@ -3701,7 +3736,11 @@ function P:transcribe_word(word, width)
   if override ~= nil then return self:_finalize(word, override, nil, false) end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
-    return sreplace(self:transcribe_word(base, width), self.stress.mark, self.stress.secondary_mark)
+    local ipa = self:transcribe_word(base, width)
+    for _, row in ipairs(self.stress.noncohering.final or {}) do
+      if endswith(ipa, row[1]) then ipa = sl(ipa, 0, slen(ipa) - slen(row[1])) .. row[2]; break end
+    end
+    return sreplace(ipa, self.stress.mark, self.stress.secondary_mark)
       .. self:transcribe_word(suffix, width)
   end
   local contact = self:_contact_ipa(word)

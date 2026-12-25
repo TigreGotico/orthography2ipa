@@ -20,9 +20,11 @@ stress, length, the open/close mid vowels, and the tie bar.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, get
 
 CENTRAL = ["it-IT-x-marche", "it-IT-x-roma", "it-IT-x-toscana",
            "it-IT-x-umbria"]
@@ -107,3 +109,16 @@ def test_abruzzese_c_elsewhere_stays_velar(word, index):
     # §29: "Iniziale, ha suono rotondo […] Così anche mediano": Cajòle, Lattuche.
     ipa = G2P("it-IT-x-abruzzo").transcribe_word(word)
     assert ipa[index] == "k", ipa
+
+
+@pytest.mark.parametrize("lang", CENTRAL)
+def test_a_word_row_keeps_the_intervocalic_s_of_the_variety(lang):
+    """These varieties read ⟨s⟩ between vowels as [s] (casa [ˈkasa]), so no word
+    row that they inherit from it-IT may write [z] there."""
+    voiced = {word: ipa for word, ipa in get(lang).word_exceptions.items()
+              if re.search("[aeiouàèéìòù]s[aeiouàèéìòù]", word)
+              and re.search("[aeiouɛɔ][ˈˌ]?z[ˈˌ]?[aeiouɛɔjw]", str(ipa))}
+    assert not voiced
+    g2p = G2P(lang)
+    assert g2p.transcribe_word("virtuoso") == "virtuˈoso"
+    assert g2p.transcribe_word("luisa") == "luˈisa"

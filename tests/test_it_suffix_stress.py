@@ -66,8 +66,8 @@ IFD_ANTEPENULT = [
 
 # Words that end like a listed suffix and keep another stress
 COUNTER = [
-    ("gloria", "ˈɡlɔrja", 534), ("bestia", "ˈbestja", 312), ("furia", "ˈfurja", 511),
-    ("aria", "ˈarja", 273), ("materia", "maˈterja", 641), ("premia", "ˈpremja", 771),
+    ("gloria", "ˈɡlɔrja", 534), ("bestia", "ˈbɛstja", 312), ("furia", "ˈfurja", 511),
+    ("aria", "ˈarja", 273), ("materia", "maˈtɛrja", 641), ("premia", "ˈprɛmja", 771),
     ("ingiuria", "inʲˈdʒurja", 567), ("penuria", "peˈnurja", 736),
     ("antico", "anˈtiko", 264), ("ombelico", "ombeˈliko", 702),
     ("lombrico", "lomˈbriko", 612), ("pudico", "puˈdiko", 781),
@@ -103,7 +103,7 @@ def test_counter_example(word, expected, page):
 
 
 def test_accademia_keeps_glide():
-    assert G2P("it-IT").transcribe_word("accademia").endswith("ˈdemja")
+    assert G2P("it-IT").transcribe_word("accademia").endswith("ˈdɛmja")
 
 
 @pytest.mark.parametrize("lect", ["it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria"])

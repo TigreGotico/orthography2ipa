@@ -34,7 +34,7 @@ MONOPHTHONG = {
     "atueira": "ɐˈtweɾɐ",
     "continuei": "kõtiˈnwe",
     "sei": "ˈse",
-    "amêijoa": "ɐˈmeʒuɐ",
+    "amêijoa": "ɐˈmeʒwɐ",
     "gêiser": "ˈʒezɨɾ",
 }
 

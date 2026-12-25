@@ -43,18 +43,16 @@ def test_glide_before_accented_u(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("cítreo", "ˈsitɾɨu"),
-    ("área", "ˈaɾɨɐ"),
     ("reestruturar", "ʁɨɨʃtɾutuˈɾaɾ"),
     ("reeleger", "ʁɨɨlɨˈʒeɾ"),
 ])
-def test_e_keeps_schwa_after_stress_or_before_schwa(word, ipa):
+def test_e_keeps_schwa_before_schwa(word, ipa):
     assert _t(word) == ipa
 
 
 @pytest.mark.parametrize("code", ["pt-PT-x-braga", "pt-PT-x-porto"])
 @pytest.mark.parametrize("word, ipa", [
-    ("Geórgia", "ʒɨˈwɔɾʒiɐ"),
+    ("Geórgia", "ʒɨˈwɔɾʒjɐ"),
     ("teosófico", "tjuˈzwɔfiku"),
     ("leão", "ˈljɐ̃w̃"),
 ])

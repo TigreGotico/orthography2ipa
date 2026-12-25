@@ -350,6 +350,60 @@
   },
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Guinea-Bissau Creole. The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",
@@ -399,6 +453,48 @@
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of this ending in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_OI",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Guinea-Bissau Creole, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Guinea-Bissau Creole was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
       "id": "PT_SUFFIX_EZ_CLOSE",

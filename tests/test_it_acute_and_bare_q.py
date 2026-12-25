@@ -25,7 +25,7 @@ def transcribe(g2p, word):
     "acute,grave,expected",
     [
         ("cosí", "così", "koˈzi"),
-        ("piú", "più", "ˈpiu"),
+        ("piú", "più", "ˈpju"),
         ("lunedí", "lunedì", "luneˈdi"),
         ("virtú", "virtù", "virˈtu"),
     ],

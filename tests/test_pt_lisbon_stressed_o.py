@@ -52,7 +52,7 @@ def test_word_without_a_lisbon_feature_matches_the_standard(word: str) -> None:
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("coelho", "kuˈɐʎu"),
+    ("coelho", "ˈkwɐʎu"),
     ("fecho", "ˈfɐʃu"),
     ("leite", "ˈlɐjtɨ"),
     ("ouro", "ˈoɾu"),
