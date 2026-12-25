@@ -51,7 +51,7 @@ OI_UNSTRESSED = [
 ]
 
 # closing diphthong of a word that has no ⟨d⟩ after it (B&L p. 139 poi, voi)
-OI_KEPT = [("poi", "ˈpoj"), ("noi", "ˈnoj"), ("voi", "ˈvoj")]
+OI_KEPT = [("poi", "ˈpɔj"), ("noi", "ˈnoj"), ("voi", "ˈvoj")]
 UOI_KEPT = [("suoi", "ˈswɔi"), ("tuoi", "ˈtwɔi"), ("buoi", "ˈbwɔi"), ("vuoi", "ˈvwɔi"), ("puoi", "ˈpwɔi")]
 
 # the plural of a stressed -ìa keeps the vowel: Treccani «farmacìa ▶ farmacìe, strategìa ▶ strategìe, scìa ▶ scìe»

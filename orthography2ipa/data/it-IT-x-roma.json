@@ -194,6 +194,7 @@
       ],
       "stress": "stressed",
       "word": [
+        "cresima", "lettera", "redini",
         "accrescere", "addebiti", "addebito", "ammettere", "antenna", "artefice", "assegnano",
         "attenta", "attento", "avverano", "balena", "battesimo", "beccano", "begli", "bel",
         "bettola", "bistecca", "capezzoli", "capezzolo", "carnefice", "cattolicesimo", "cenere",
@@ -223,7 +224,7 @@
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
       "citation_status": "cited",
-      "notes": "DìPIn (Canepari 2026) marks the close vowel for this lect: antenna 264, balena 295, bistecca 318, centro 381, cometa 409, connesso 413, cresta 428, debbo 441, devo 449, esempio 483, feccia 495, freno 508, grembo 541, incantesimo 564, maestro 623, membro 648, remo 801, scendere 841, scheletro 841, schermo 841, scherzo 842, sede 850, sedia 850, seggo 850, seguo 851, senna 853, siete 863, sirena 867, spento 879, tempio 908, tento 909, teschio 913, tette 914, vendere 955, vendita 955, venne 956. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, artefice 277, assegno 280, attento 283, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, centro 381, ceto 385, collier 406, concentro 411, connettere 413, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, epicentro 478, esempio 483, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, maestro 623, manomettere 631, medesimo 645, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, pompelmo 762, portacenere 765, posseggo 767, prezzemolo 774, quaresima 786, rimettere 808, ritento 812, scateno 841, scettro 841, scheletro 841, schietto 842, segale 850, seggo 850, segno 850, seguo 851, semina 852, seppero 854, smettere 869, smetto 869, sorveglio 876, sottomettere 876, spegnere 879, stella 886, sterco 887, sveglio 897, svelto 897, tento 909, vedano 953, vedova 954, vescovo 960."
+      "notes": "cresima 427, lettera 603 and redini 799 are DìPIn pages of it-IT. DìPIn (Canepari 2026) marks the close vowel for this lect: antenna 264, balena 295, bistecca 318, centro 381, cometa 409, connesso 413, cresta 428, debbo 441, devo 449, esempio 483, feccia 495, freno 508, grembo 541, incantesimo 564, maestro 623, membro 648, remo 801, scendere 841, scheletro 841, schermo 841, scherzo 842, sede 850, sedia 850, seggo 850, seguo 851, senna 853, siete 863, sirena 867, spento 879, tempio 908, tento 909, teschio 913, tette 914, vendere 955, vendita 955, venne 956. The stressed ⟨e⟩ is close in the DìPIn headword (Canepari 2026), against IT_E_OPEN_ANTEPENULT. ammettere 257, battesimo 302, cenere 380, ceneri 380, commettere 409, compromettere 411, credere 426, crescere 427, debito 441, debole 441, dossier 462, femmina 495, incantesimo 564, promettere 777, scegliere 841, scendere 841, scommettere 845, trasmettere 928, vedova 954, vendere 955, vescovo 960. More words with the close vowel in this lect: addebito 236, artefice 277, assegno 280, attento 283, avvero 288, becco 304, bello 306, bettola 312, capezzolo 359, carnefice 365, cattolicesimo 375, centro 381, ceto 385, collier 406, concentro 411, connettere 413, credito 426, credo 426, cresco 427, cristianesimo 429, debito 441, dimettere 453, emettere 474, epicentro 478, esempio 483, frego 508, fruttivendolo 510, galleggio 515, impegno 563, incantesimo 564, indebito 565, insegno 569, intromettere 571, lego 600, lesse 603, lessi 603, maestro 623, manomettere 631, medesimo 645, mettere 654, nego 685, omettere 703, permettere 739, perseguito 740, pesano 741, pettegolo 744, pompelmo 762, portacenere 765, posseggo 767, prezzemolo 774, quaresima 786, rimettere 808, ritento 812, scateno 841, scettro 841, scheletro 841, schietto 842, segale 850, seggo 850, segno 850, seguo 851, semina 852, seppero 854, smettere 869, smetto 869, sorveglio 876, sottomettere 876, spegnere 879, stella 886, sterco 887, sveglio 897, svelto 897, tento 909, vedano 953, vedova 954, vescovo 960."
     },
     {
       "id": "IT_E_CLOSE_HEADWORD_IE",
@@ -233,6 +234,7 @@
       "surface": "je",
       "stress": "stressed",
       "word": [
+        "cresima", "lettera", "redini",
         "collier", "dossier", "scegliere", "schietto", "sedie", "siete"
       ],
       "source_id": "canepari2026",

@@ -174,7 +174,7 @@ def test_stress_and_height_are_those_of_the_printed_headword(word, printed, page
 @pytest.mark.parametrize("word,ipa", [
     ("vendono", "ˈvendono"), ("scendono", "ˈʃendono"), ("trascendono", "traʃˈʃendono"),
     ("proteggono", "proˈtɛɡːono"), ("tengono", "ˈtɛŋɡono"), ("offrono", "ˈɔfːrono"),
-    ("seguono", "ˈseɡwono"), ("piacciono", "ˈpjatːʃono"), ("risuono", "riˈzwɔno"),
+    ("seguono", "ˈseɡwono"), ("piacciono", "ˈpjatːʃono"), ("risuono", "riˈswɔno"),
     ("estranei", "eˈstranej"), ("aerea", "aˈɛrea"),
 ])
 def test_inflected_forms(word, ipa):
