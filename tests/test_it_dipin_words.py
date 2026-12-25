@@ -1,4 +1,6 @@
 """it-IT words against the entries of DìPIn (Canepari 2026). The page is the page of the headword."""
+import re
+
 import pytest
 
 from orthography2ipa import G2P
@@ -54,3 +56,49 @@ def test_form_keeps_the_consonant_of_its_headword(word, ipa):
 def test_manzia_has_voiceless_z(word, page):
     ipa = G2P("it-IT").transcribe_word(word)
     assert "ts" in ipa and "dz" not in ipa
+
+
+# the page and the position of the stressed nucleus from the end, as the headword prints them
+ENDINGS = [
+    ("glottide", 534, 3),
+    ("quadrupede", 785, 3),
+    ("acerrimo", 233, 3),
+    ("acefalo", 233, 3),
+    ("accadico", 231, 3),
+    ("quadrilatero", 785, 3),
+    ("cinofilo", 396, 3),
+    ("fulgido", 510, 3),
+    ("abbrustolo", 229, 3),
+    ("apofisi", 267, 3),
+    ("buzzico", 340, 3),
+    ("cottimo", 425, 3),
+    ("encefalo", 475, 3),
+    ("galbulo", 515, 3),
+    ("isonomo", 577, 3),
+    ("molteplice", 664, 3),
+    ("periptero", 739, 3),
+    ("quadricipite", 785, 3),
+    ("settemplice", 857, 3),
+    ("tepido", 910, 3),
+    ("sinonimia", 866, 2),
+    ("cartomanzia", 368, 2),
+    ("emofilia", 475, 2),
+    ("leggiadria", 600, 2),
+    ("peripezia", 739, 2),
+    ("telefonia", 907, 2),
+    ("misoginia", 661, 2),
+    ("funivia", 511, 2),
+]
+
+
+@pytest.mark.parametrize("word,page,position", ENDINGS)
+def test_stress_of_an_ending(word, page, position):
+    after = G2P("it-IT").transcribe_word(word).split("ˈ")[1]
+    assert sum(c in "aeiouɛɔ" for c in after) == position
+
+
+@pytest.mark.parametrize("word", [
+    "risparmia", "imbroglia", "etiopia", "anastasia", "eugenia", "conia", "cardia", "progenie", "ingaggia",
+])
+def test_a_word_outside_the_class_keeps_its_glide(word):
+    assert not re.search("ˈ[^aeiouɛɔ]*i[ae]$", G2P("it-IT").transcribe_word(word))
