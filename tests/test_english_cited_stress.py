@@ -86,3 +86,11 @@ def test_an_ending_and_a_listed_word_win_over_the_beginning():
 def test_a_one_syllable_word_keeps_its_stress():
     g = with_stress(second_stress_beginnings=("ste",), stress_words=())
     assert g.transcribe_word("step") == "ˈstɛp"
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("obrigado", "ɔbɾiˈɡa"), ("verdade", "vɨɾˈda"), ("cidade", "siˈa"), ("estado", "iʃˈta"),
+])
+def test_mark_stays_when_the_final_syllable_is_lost(word, ipa):
+    """The stressed vowel is the penultimate of the spelling and the last of the sound."""
+    assert G2P("pt-PT-x-alentejo").transcribe_word(word) == ipa
