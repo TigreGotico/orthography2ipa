@@ -32,7 +32,7 @@ M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 2, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -3046,9 +3046,14 @@ function P:_glide_anchored(syllables, ipa_sylls, stress_index)
   if syllables == nil or #ipa_sylls == 0 or not (0 <= stress_index and stress_index < #syllables) then
     return nil
   end
-  if not T(self.stress.marked) or not self:_any_marked(syllables[stress_index + 1]) then return nil end
+  if not T(self.stress.marked) then return nil end
   local sites = self:_merged_sites(syllables, ipa_sylls)
   local lost = #syllables - #sites - #ipa_sylls
+  -- A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+  local end_lost = #sites > 0 and lost == 1
+    and self:_c(at(syllables[#syllables], slen(syllables[#syllables]) - 1), "basic_vowel")
+    and not self:_ends_in_vowel(table.concat(ipa_sylls))
+  if not end_lost and not self:_any_marked(syllables[stress_index + 1]) then return nil end
   if lost ~= 0 and (lost ~= 1 or stress_index == #syllables - 1 or not (
       not self:_ends_in_vowel(table.concat(ipa_sylls))
       or self:_vowel_char(at(ipa_sylls[#ipa_sylls], 0)) and not self:_c(at(syllables[#syllables], 0), "basic_vowel"))) then

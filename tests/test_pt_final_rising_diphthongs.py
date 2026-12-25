@@ -80,6 +80,22 @@ def test_alentejo_keeps_the_stress_on_the_accented_vowel(word, ipa):
     assert G2P("pt-PT-x-alentejo").transcribe_word(word) == ipa
 
 
+@pytest.mark.parametrize("word, ipa", [
+    ("contribuinte", "kõtɾiˈbwĩt"), ("baluarte", "bɐˈlwaɾt"), ("peruano", "pɨˈɾwɐ̃n"),
+    ("capoeiro", "kɐˈpweɾ"), ("leopardo", "ljuˈpaɾd"),
+])
+def test_alentejo_keeps_the_stress_of_a_word_with_no_accent(word, ipa):
+    """Infopédia: kõtriˈbwĩt(ə), bɐˈlwart(ə), pəˈrwɐnu, kɐˈpwɐjru."""
+    assert G2P("pt-PT-x-alentejo").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("code, word, ipa", [
+    ("kea", "familia", "famiˈlia"), ("mcm", "familia", "faˈmilia"), ("kea", "kuandu", "kuˈãdu"),
+])
+def test_a_creole_does_not_take_the_european_glides(code, word, ipa):
+    assert G2P(code).transcribe_word(word) == ipa
+
+
 @pytest.mark.parametrize("lect", ["beira", "minho", "aveiro", "alfena"])
 @pytest.mark.parametrize("word, ending", [
     ("espécie", "ˈpɛs̺ji"), ("superfície", "ˈfis̺ji"), ("influência", "ˈẽs̺jɐ"), ("dilúvio", "βju"),

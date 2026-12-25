@@ -55,12 +55,12 @@ PT_BR = [
     ("suétèr", "suˈɛtɛɾ"),
     ("cafèzinho", "kafɛˈzĩɲu"),
     ("sòzinho", "sɔˈzĩɲu"),
-    ("sòmente", "sɔˈmẽt͡ʃi"),
+    ("sòmente", "ˌsɔˈmẽt͡ʃi"),
     ("bècâp", "bɛˈkɐp"),
     ("cúquì", "ˈkuki"),
     ("zômbì", "ˈzõbi"),
     ("càrtúne", "kaɾˈtũni"),
-    ("benèficamente", "benɛfikaˈmẽt͡ʃi"),
+    ("benèficamente", "beˌnɛfikaˈmẽt͡ʃi"),
     ("à", "a"),
 ]
 
@@ -84,6 +84,5 @@ def test_pt_pt_grave_vowel_is_open() -> None:
     assert "bɨnɛ" in G2P("pt-PT").transcribe_word("benèficamente")
 
 
-@pytest.mark.xfail(strict=True, reason="-mente secondary stress follows the default penult of the base, not the subtonic syllable that the grave marks (benéfico)")
 def test_pt_pt_grave_marks_the_subtonic_syllable() -> None:
     assert G2P("pt-PT").transcribe_word("benèficamente") == "bɨˌnɛfikɐˈmẽtɨ"

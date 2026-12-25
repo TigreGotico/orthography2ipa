@@ -205,6 +205,12 @@
  },
  "allophone_rules": [
   {
+    "id": "PT_PRETONIC_I_GLIDE_ION",
+    "phonemes": [],
+    "surface": "j",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. No source for this context in this variety was read, so its output stays what it was."
+  },
+  {
     "id": "PT_PRETONIC_U_GLIDE",
     "phonemes": [],
     "surface": "i",

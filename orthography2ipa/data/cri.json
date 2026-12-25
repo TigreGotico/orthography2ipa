@@ -260,6 +260,60 @@
   },
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Sãotomense (Forro). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",

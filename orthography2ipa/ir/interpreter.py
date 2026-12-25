@@ -2041,10 +2041,15 @@ class Interpreter:
         if syllables is None or not ipa_sylls or not 0 <= stress_index < len(syllables):
             return None
         marked = set(self.stress["marked"])
-        if not marked or not any(ch in marked for ch in syllables[stress_index]):
+        if not marked:
             return None
         sites = self._merged_sites(syllables, ipa_sylls)
         lost = len(syllables) - len(sites) - len(ipa_sylls)
+        # A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+        end_lost = (sites and lost == 1 and self._c(syllables[-1][-1], "basic_vowel")
+                    and not self._ends_in_vowel("".join(ipa_sylls)))
+        if not end_lost and not any(ch in marked for ch in syllables[stress_index]):
+            return None
         if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
                 not self._ends_in_vowel("".join(ipa_sylls))
                 or self._vowel_char(ipa_sylls[-1][0]) and not self._c(syllables[-1][0], "basic_vowel"))):

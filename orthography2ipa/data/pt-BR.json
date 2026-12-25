@@ -2493,6 +2493,7 @@
     "noncohering_base_final": {"ɐ": "a"},
     "noncohering_exceptions": ["ajuramente", "alimente", "amamente", "amente", "aparamente", "apimente", "argumente", "arregimente", "atormente", "aumente", "cabimente", "casamente", "cimente", "clemente", "comente", "compartimente", "complemente", "comprimente", "condimente", "cumprimente", "demente", "deprimente", "desamamente", "descimente", "descomente", "desmente", "desornamente", "desparamente", "despavimente", "desregulamente", "dirimente", "documente", "dormente", "emente", "excremente", "experimente", "fermente", "fomente", "fragmente", "fremente", "fundamente", "gemente", "implemente", "inclemente", "incremente", "instrumente", "juramente", "lamente", "medicamente", "mente", "movimente", "oprimente", "ornamente", "orçamente", "paramente", "parlamente", "pavimente", "premente", "reaumente", "recomente", "reexperimente", "regimente", "regulamente", "repavimente", "rudimente", "sacramente", "sedimente", "segmente", "semente", "sobrealimente", "subalimente", "suplemente", "temente", "testamente", "tremente", "veemente", "vestimente"],
     "noncohering_bases": {
+      "benefica": "benéfica", "benèfica": "benéfica",
       "abdicatoria": "abdicatória", "abiotica": "abiótica", "abnoxia": "abnóxia", "abscondita": "abscôndita",
       "abstraida": "abstraída", "abulica": "abúlica", "academica": "acadêmica", "acerrima": "acérrima",
       "acessoria": "acessória", "aciclica": "acíclica", "acida": "ácida", "acidula": "acídula",

@@ -20,6 +20,12 @@
   "inherits": "pt-PT",
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
       "id": "PT_PRETONIC_I_GLIDE",
       "phonemes": [],
       "surface": "j",

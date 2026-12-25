@@ -1255,9 +1255,11 @@ lost_after_stress(ipa, written, ipa_s, idx):
 
 glide_anchored(written, ipa_s, idx):
   if written is none or ipa_s empty or not 0 <= idx < len(written): return none
-  if stress.marked empty or no char of written[idx] is in stress.marked: return none
+  if stress.marked empty: return none
   sites = merged_sites(written, ipa_s)
   lost = len(written) - len(sites) - len(ipa_s)
+  end_lost = sites not empty and lost == 1 and the last char of written[last] has bit basic_vowel and the last char of concat(ipa_s) without bit combining is not a vowel char
+  if no char of written[idx] is in stress.marked and not end_lost: return none
   dropped = lost == 1 and idx < len(written) - 1 and (the last char of concat(ipa_s) without bit combining is not a vowel char or ipa_s[last][0] is a vowel char and written[last][0] lacks bit basic_vowel)
   if lost != 0 and not dropped:
     sites = merge sites of written

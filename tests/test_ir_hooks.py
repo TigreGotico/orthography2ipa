@@ -92,7 +92,7 @@ class _CaMelo:
 
 def test_syllabifier_runs_on_the_ir_route():
     out = both("pt-PT", "o camelo", pipeline=Pipeline(syllabifier=_CaMelo()))
-    assert G2P("pt-PT").transcribe("o camelo").split()[1] == "kɐˈmɛlu"
+    assert G2P("pt-PT").transcribe("o camelo").split()[1] == "kɐˈmelu"
     assert out.split()[1] == "kɐˈmɨlu"
 
 
