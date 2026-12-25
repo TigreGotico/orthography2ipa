@@ -118,6 +118,11 @@ rm -rf benchmarks/rows   # gh does not overwrite a file
 gh run download <run-id> -n board-rows -D benchmarks/rows
 ```
 
+A change to a few languages needs only their rows: add `-f langs="it pt-PT"` to the
+first command. Each code also selects its variants (`it` selects `it-IT`). The
+artifact then holds only these rows, so download it to an empty folder and copy its files
+over `benchmarks/rows`. A change to the engine needs the whole board.
+
 `tests/test_board_rows.py` names each row whose scores
 moved. Rescore those rows with the scoped commands above, the `eu-wikipron`
 and pt-BR commands included, then commit all the row files of the run. The `word-rows-*`

@@ -6,7 +6,11 @@ name: Board Rows
 # docs/contributing/board.md describes how to commit the result.
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to score, with their variants (it pt-PT). Empty: the whole board."
+        default: ""
 
 permissions:
   contents: read
@@ -46,8 +50,10 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
           PYTHONWARNINGS: ignore
+          LANGS: ${{ inputs.langs }}
         run: |
-          .venv/bin/python scripts/board_rows.py --shard ${{ matrix.shard }} --of 16 > shard.txt
+          # shellcheck disable=SC2086
+          .venv/bin/python scripts/board_rows.py --shard ${{ matrix.shard }} --of 16 --langs $LANGS > shard.txt
           wc -l shard.txt
           # Only the rows that this run scores reach the artifact.
           rm -rf benchmarks/rows
@@ -60,14 +66,16 @@ jobs:
         with:
           name: rows-${{ matrix.shard }}
           path: benchmarks/rows
-          if-no-files-found: error
+          # A run of few languages leaves shards empty. The collect job finds a lost row.
+          if-no-files-found: ${{ inputs.langs && 'ignore' || 'error' }}
 
       - uses: actions/upload-artifact@v7
         with:
           name: word-rows-${{ matrix.shard }}
           path: word-rows
           retention-days: 30
-          if-no-files-found: error
+          # A run of few languages leaves shards empty. The collect job finds a lost row.
+          if-no-files-found: ${{ inputs.langs && 'ignore' || 'error' }}
 
   collect:
     needs: score
@@ -94,7 +102,10 @@ jobs:
           merge-multiple: true
 
       - name: Fail on a row that no shard scored
-        run: PYTHONPATH=$PWD .venv/bin/python scripts/board_rows.py --missing
+        env:
+          LANGS: ${{ inputs.langs }}
+        # shellcheck disable=SC2086
+        run: PYTHONPATH=$PWD .venv/bin/python scripts/board_rows.py --missing --langs $LANGS
 
       - uses: actions/upload-artifact@v7
         if: always()
