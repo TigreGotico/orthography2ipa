@@ -48,7 +48,7 @@
       "notes": "Scottish Gaelic substrate"
     }
   ],
-  "notes": "Scottish English. Rhotic (unlike RP). Scottish Vowel Length Rule (SVLR): vowels long only before /r, v, ð, z/ and morpheme-final position. /x/ phonemic (loch [lɔx]). No TRAP-BATH split. FOOT-STRUT often merged. Scots (a related language) has additional distinct features. Source: Wells (1982) vol. 2. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are and your are restated in this spec's rhotic notation. Wiktionary 'are' (revision 95563998) gives the Scotland strong form /aɾ/; this spec writes that vowel ɑː (its allophones list [a]) and the rhotic ɹ (its allophones list [r]), as in car, so are is ɑːɹ. Wiktionary 'your' (revision 94591594) has no Scottish line; its rhotic forms are /jo(ː)ɹ/ and the RP /jɔː(ɹ)/ with the r, and this spec writes that vowel ɔː, as in for and yore, so your is jɔːɹ. ENDING \"ture\" is [tʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sure\" is [ʒəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssure\" is [ʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tures\" is [tʃəɹz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəɹd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəɹz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəɹd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəɹz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəɹd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\").",
+  "notes": "Scottish English. Rhotic (unlike RP). Scottish Vowel Length Rule (SVLR): vowels long only before /r, v, ð, z/ and morpheme-final position. /x/ phonemic (loch [lɔx]). No TRAP-BATH split. FOOT-STRUT often merged. Scots (a related language) has additional distinct features. Source: Wells (1982) vol. 2. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are and your are restated in this spec's rhotic notation. Wiktionary 'are' (revision 95563998) gives the Scotland strong form /aɾ/; this spec writes that vowel ɑː (its allophones list [a]) and the rhotic ɹ (its allophones list [r]), as in car, so are is ɑːɹ. Wiktionary 'your' (revision 94591594) has no Scottish line; its rhotic forms are /jo(ː)ɹ/ and the RP /jɔː(ɹ)/ with the r, and this spec writes that vowel ɔː, as in for and yore, so your is jɔːɹ. ENDING \"ture\" is [tʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sure\" is [ʒəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssure\" is [ʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tures\" is [tʃəɹz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəɹd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəɹz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəɹd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəɹz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəɹd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"dger\" is [dʒəɹ], with the /ɹ/ of a rhotic accent (badger) (Carnegie Mellon University 2015, CMUdict, entry BADGER). ENDING \"dgers\" is [dʒəɹz], with the /ɹ/ of a rhotic accent (dodgers) (Carnegie Mellon University 2015, CMUdict, entry DODGERS). ENDING \"tioner\" is [ʃənəɹ], with the /ɹ/ of a rhotic accent (executioner) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONER). ENDING \"tioners\" is [ʃənəɹz], with the /ɹ/ of a rhotic accent (executioners) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONERS). ENDING \"ssioner\" is [ʃənəɹ], with the /ɹ/ of a rhotic accent (commissioner) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONER). ENDING \"ssioners\" is [ʃənəɹz], with the /ɹ/ of a rhotic accent (commissioners) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONERS). ENDING \"ifier\" is [ɪfaɪəɹ], with the /ɹ/ of a rhotic accent (amplifier) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIER). ENDING \"ifiers\" is [ɪfaɪəɹz], with the /ɹ/ of a rhotic accent (amplifiers) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIERS). ENDING \"tiators\" is [ʃieɪtəɹz], with the /ɹ/ of a rhotic accent (negotiators) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATORS). ENDING \"tiator\" is [ʃieɪtəɹ], with the /ɹ/ of a rhotic accent (negotiator) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATOR).",
   "quality": "skeleton",
   "script_type": "alphabet",
   "sources": [
@@ -120,6 +120,72 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_ORED",
+      "phonemes": [
+        "ɔːɹ",
+        "ɔːr",
+        "əɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ore"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "onored",
+        "colored",
+        "armored",
+        "sponsored",
+        "monitored",
+        "rumored",
+        "anchored",
+        "doctored",
+        "tailored",
+        "majored",
+        "censored",
+        "mirrored",
+        "tutored",
+        "mentored",
+        "favored",
+        "flavored",
+        "humored",
+        "labored",
+        "harbored",
+        "savored",
+        "authored",
+        "pastored",
+        "factored",
+        "tenored"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries SPONSORED, MONITORED, ANCHORED",
+      "citation_status": "cited",
+      "notes": "EN_GB_ORED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_MEASUREMENT",
+      "phonemes": [
+        "jʊəɹ",
+        "ʊəɹ",
+        "jʊɹ",
+        "ʊɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ure"
+      ],
+      "word_contains_grapheme": [
+        "asurement"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries MEASUREMENT",
+      "citation_status": "cited",
+      "notes": "EN_GB_MEASUREMENT with the vowel of this accent."
+    },
+    {
       "id": "EN_GB_AR_FULL_PRETONIC",
       "phonemes": [
         "ɑːɹ",
@@ -132,6 +198,8 @@
       "stress": "unstressed",
       "followed_by": "consonant",
       "word_contains_grapheme": [
+        "artiller",
+        "armeni",
         "artistic",
         "articul",
         "arthrit",
@@ -150,7 +218,7 @@
       "source_id": "britfone301",
       "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
       "citation_status": "cited",
-      "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent."
+      "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent. Britfone has no entry with ⟨artiller⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨marsup⟩, ⟨narcot⟩, ⟨sardin⟩."
     },
     {
       "id": "EN_GB_AR_FULL",
@@ -196,13 +264,15 @@
         "crowbar"
       ],
       "word_contains_grapheme_not": [
+        "guitarist",
+        "seminara",
         "seminary",
         "seminari"
       ],
       "source_id": "britfone301",
       "locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
       "citation_status": "cited",
-      "notes": "EN_GB_AR_FULL with the vowel of this accent."
+      "notes": "EN_GB_AR_FULL with the vowel of this accent. Britfone has no entry with ⟨backyard⟩, ⟨barnyard⟩, ⟨birthmark⟩, ⟨bodyguard⟩, ⟨caviar⟩, ⟨crowbar⟩, ⟨farmyard⟩, ⟨graveyard⟩, ⟨handlebar⟩, ⟨junkyard⟩, ⟨landmark⟩, ⟨lifeguard⟩, ⟨rockstar⟩, ⟨schoolyard⟩, ⟨scorecard⟩, ⟨shipyard⟩, ⟨superstar⟩."
     },
     {
       "id": "EN_GB_OR_FULL_PRETONIC",
@@ -217,6 +287,10 @@
       "stress": "unstressed",
       "followed_by": "consonant",
       "word_contains_grapheme": [
+        "portray",
+        "cornel",
+        "cordel",
+        "portug",
         "formation",
         "organic",
         "orchestral",
@@ -246,7 +320,7 @@
       "source_id": "britfone301",
       "locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
       "citation_status": "cited",
-      "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent."
+      "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent. Britfone has no entry with ⟨cordel⟩, ⟨cornel⟩, ⟨orchestral⟩."
     },
     {
       "id": "EN_GB_WORD_NURSE",
@@ -271,7 +345,7 @@
       "source_id": "britfone301",
       "locator": "entries PASSWORD, CROSSWORD, KEYWORD",
       "citation_status": "cited",
-      "notes": "EN_GB_WORD_NURSE with the vowel of this accent."
+      "notes": "EN_GB_WORD_NURSE with the vowel of this accent. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨netherworld⟩, ⟨underworld⟩."
     },
     {
       "id": "EN_GB_BATH_COMPOUND",
@@ -332,7 +406,7 @@
       "source_id": "cmudict",
       "locator": "entries AIRCRAFT, WITCHCRAFT, SPACECRAFT, HOVERCRAFT, BROADCAST, FORECAST, PODCAST, NEWSCASTER",
       "citation_status": "cited",
-      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent."
+      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent. CMUdict has no entry with ⟨watercraft⟩."
     },
     {
       "id": "EN_GB_UR_UNSTRESSED_PRECONS",
@@ -1508,6 +1582,16 @@
     "sures": "ʒəɹz",
     "sured": "ʒəɹd",
     "ssures": "ʃəɹz",
-    "ssured": "ʃəɹd"
+    "ssured": "ʃəɹd",
+    "dger": "dʒəɹ",
+    "dgers": "dʒəɹz",
+    "tioner": "ʃənəɹ",
+    "tioners": "ʃənəɹz",
+    "ssioner": "ʃənəɹ",
+    "ssioners": "ʃənəɹz",
+    "ifier": "ɪfaɪəɹ",
+    "ifiers": "ɪfaɪəɹz",
+    "tiators": "ʃieɪtəɹz",
+    "tiator": "ʃieɪtəɹ"
   }
 }

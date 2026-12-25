@@ -49,7 +49,7 @@
       "notes": "Middle English descent via colonial English"
     }
   ],
-  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow). CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that CMUdict prints (what, does, their). A weak form is connected speech and no row gives it. ENDING \"tures\" is [tʃɚz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃɚd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒɚz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒɚd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃɚz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃɚd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiator\" is [ʃieɪtɚ] (negotiator) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATOR).",
+  "notes": "General American (GA) — reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark — see BROAD BY DECLARATION and the no-length-marks paragraph below). T-FLAPPING: /t/ → [ɾ] between vowels (butter, water, city) — an ALLOPHONIC process, declared in `allophones` and deliberately not in the default broad output; see BROAD BY DECLARATION below. Source: Wells (1982) vol. 3, Ladefoged & Johnson (2011). FLAPPING: /t/ and /d/ → [ɾ] intervocalically in unstressed syllables (butter, ladder, city). RHOTIC: fully rhotic — /r/ preserved in all positions. GA GOAT is /oʊ/, not the RP /əʊ/ this spec's parent declares (Wells 1982 vol.3 §6.1.4). The RP coda-/r/ deletion this spec inherits is re-declared with no target phonemes (Wells 1982 vol.3 §6.1; Ladefoged & Johnson 2011) — the id-keyed way a dialect states it lacks a parent's process. SUFFIX PALATALIZATION, RHOTIC COLUMN: the three yod-coalescing suffixes this spec inherits end in a coda /r/ that GA keeps, so each is re-declared with the r-coloured schwa [ɚ] in place of the RP [ə]. ENDING \"ture\" is [tʃɚ] (nature, picture, feature) — the coalesced coronal plus GA r-coloured schwa (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"sure\" is [ʒɚ] (measure, closure, leisure) — the same, with the voiced coronal (Wells 2008 LPD; Wells 1982 vol 3 §6.1). ENDING \"ssure\" is [ʃɚ] (pressure, fissure) — the same after the voiceless ⟨ss⟩, which longest-match-wins picks over ⟨-sure⟩ (Wells 2008 LPD; Wells 1982 vol 3 §6.1). BROAD BY DECLARATION: the default transcription is PHONEMIC. T/D-FLAPPING and word-initial aspiration are sub-phonemic realisations of /t/ and /d/ (Wells 1982 vol.3 §6.1.5 on the GA tapped /t/; Kretzschmar 2004 §2, which describes flapping as an allophonic rule of the reference accent; Ladefoged & Johnson 2011 ch. 3 on English aspiration as an allophone of the voiceless stop series), so they are declared in `allophones` — the field that states a phoneme's surface variants — and NOT forced into the default output by `positional_graphemes`. The narrow-vs-broad choice is the data's to make (see orthography2ipa.inventory.phoneme_inventory), and GA reference sources transcribe /t/ and /d/ phonemically (Kenyon & Knott 1953; Labov, Ash & Boberg 2006). General American is conventionally transcribed WITHOUT length marks: the RP length contrast this spec's parent declares is not part of the GA system, where the tense/lax opposition carries the contrast and duration is its allophonic correlate (Wells 1982 vol.3 §6.1.1; Kenyon & Knott 1953, the reference American pronouncing dictionary, which uses no length mark at all; Labov, Ash & Boberg 2006 §2.1, whose North-American vowel system is stated the same way; Kretzschmar 2004 §2). General American has TRUE r-coloured vowels, written with the rhotacised symbols ɝ (stressed NURSE) and ɚ (unstressed lettER) rather than as a vowel plus a separate rhotic consonant (Wells 1982 vol.3 §6.1.2; Kenyon & Knott 1953; Ladefoged & Johnson 2011 ch. 4; Kretzschmar 2004 §2). NO-LENGTH COVERAGE: the length marks are dropped by per-phoneme rules, so every length-bearing emission needs one. Besides the plain vowels that means the yod-plus-GOOSE compound ⟨u⟩/⟨eau⟩ reads as (juː → ju), the parent rule whose surface carries a length mark (EN_GB_FINAL_E_SOLE_VOWEL, re-declared here without it), and the parent's whole-word exceptions with a long vowel — a frozen exception bypasses the rule layer by design, so those are restated here in American notation rather than rewritten (Kenyon & Knott 1953; Wells 2008 LPD). The restated exceptions take the GA strong forms from Wiktionary: you /ju/ (revision 92960107), your /jɔɹ/ (revision 94591594, enPR 'yôr', GA), are /ɑɹ/ (revision 95563998, GA strong form), ye /ji/ (revision 93735623, enPR 'yē', UK and US), the letter name u /ju/ (revision 95573816), menu /ˈmɛnju/ (revision 95547329, GA and CA /ˈmɛn.ju/). was /wʌz/ is the GA strong form (revision 95477958, US /wʌz/, /wɑz/), where the parent has the RP /wɒz/. The variant sets in `allophones` still list ʉː and ɝː, which is correct: those are declared VARIANTS of the parent's vowels and never the default reading. GRAPHEME ⟨aa⟩: the digraph occurs in English only in loans and proper names (aardvark, bazaar, salaam, Aachen), where GA reads it as the single low back vowel ɑ, never as a vowel sequence (Wells 2008 LPD). Without the entry the two ⟨a⟩s are read separately and the word gains a spurious syllable. UNSTRESSED FINAL ⟨ow⟩: the parent's EN_GB_UNSTRESSED_* rules are re-declared with the GA GOAT vowel [oʊ], so ⟨yellow⟩ gives ˈjɛloʊ (wp_english_orthography, revision 1383244083, row ⟨ow⟩: unstressed /oʊ/, yellow). CLOSED-CLASS WORDS: the pronouns, auxiliaries, prepositions, conjunctions, determiners and contractions that spelling does not decide are word_exceptions, in the strong form that CMUdict prints (what, does, their). A weak form is connected speech and no row gives it. ENDING \"tures\" is [tʃɚz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃɚd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒɚz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒɚd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃɚz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃɚd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tiator\" is [ʃieɪtɚ] (negotiator) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATOR). ENDING \"tiators\" is [ʃieɪtɚz] (negotiators) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATORS). ENDING \"dger\" is [dʒɚ] (badger) (Carnegie Mellon University 2015, CMUdict, entry BADGER). ENDING \"dgers\" is [dʒɚz] (dodgers) (Carnegie Mellon University 2015, CMUdict, entry DODGERS). ENDING \"tioner\" is [ʃənɚ] (executioner) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONER). ENDING \"tioners\" is [ʃənɚz] (executioners) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONERS). ENDING \"ssioner\" is [ʃənɚ] (commissioner) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONER). ENDING \"ssioners\" is [ʃənɚz] (commissioners) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONERS). ENDING \"tionary\" is [ʃənɛɹi] (revolutionary) (Carnegie Mellon University 2015, CMUdict, entry REVOLUTIONARY). ENDING \"tionaries\" is [ʃənɛɹiz] (revolutionaries) (Carnegie Mellon University 2015, CMUdict, entry REVOLUTIONARIES). ENDING \"ifier\" is [ɪfaɪɚ] (amplifier) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIER). ENDING \"ifiers\" is [ɪfaɪɚz] (amplifiers) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIERS).",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -192,6 +192,16 @@
       "pages": null,
       "notes": "Dictionary entries, cited by page.",
       "url": "https://archive.org/details/englishpronounci00jone_0"
+    },
+    {
+      "id": "britfone301",
+      "author": "Llarena, J.",
+      "year": 2017,
+      "title": "Britfone, British English pronunciation dictionary, version 3.0.1",
+      "publisher": null,
+      "url": "https://github.com/JoseLlarena/Britfone",
+      "pages": null,
+      "notes": "MIT licence. Backs the closed-class rows of word_exceptions, in the strong form."
     }
   ],
   "wikipedia": [
@@ -237,6 +247,192 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "EN_GB_O_PLURAL",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "source_id": "cmudict",
+      "locator": "entries PHOTOS, ZEROS, CASINOS",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_PLURAL with the vowel of this accent.",
+      "word": [
+        "photos",
+        "euros",
+        "kilos",
+        "pros",
+        "tacos",
+        "casinos",
+        "nachos",
+        "amigos",
+        "zeros",
+        "ufos",
+        "weirdos",
+        "twos",
+        "commandos",
+        "embryos",
+        "condos",
+        "milos",
+        "egos",
+        "memos",
+        "gringos",
+        "solos",
+        "eskimos",
+        "hippos",
+        "bozos",
+        "demos",
+        "pianos",
+        "rhinos",
+        "flamingos",
+        "limos",
+        "neutrinos",
+        "campos",
+        "mementos",
+        "avocados",
+        "dildos",
+        "petros",
+        "todos",
+        "logos",
+        "sopranos",
+        "tuxedos",
+        "markos",
+        "kimonos",
+        "bongos",
+        "alamos",
+        "stilettos",
+        "burgos",
+        "discos",
+        "mosquitos",
+        "silos",
+        "manos",
+        "filipinos",
+        "escudos",
+        "ghettos",
+        "unos",
+        "gizmos",
+        "broncos",
+        "promos",
+        "dominos",
+        "negros",
+        "spiros",
+        "tangos",
+        "palos",
+        "wackos"
+      ]
+    },
+    {
+      "id": "EN_GB_OGUE_LOT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "alogue",
+        "ilogue",
+        "ologue",
+        "agogue"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries DIALOGUE, CATALOGUE, MONOLOGUE",
+      "citation_status": "cited",
+      "notes": "EN_GB_OGUE_LOT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_ORED",
+      "phonemes": [
+        "ɔːɹ",
+        "ɔːr",
+        "əɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "ore"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "onored",
+        "colored",
+        "armored",
+        "sponsored",
+        "monitored",
+        "rumored",
+        "anchored",
+        "doctored",
+        "tailored",
+        "majored",
+        "censored",
+        "mirrored",
+        "tutored",
+        "mentored",
+        "favored",
+        "flavored",
+        "humored",
+        "labored",
+        "harbored",
+        "savored",
+        "authored",
+        "pastored",
+        "factored",
+        "tenored"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries SPONSORED, MONITORED, ANCHORED",
+      "citation_status": "cited",
+      "notes": "EN_GB_ORED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_MEASUREMENT",
+      "phonemes": [
+        "jʊəɹ",
+        "ʊəɹ",
+        "jʊɹ",
+        "ʊɹ"
+      ],
+      "surface": "ɚ",
+      "grapheme": [
+        "ure"
+      ],
+      "word_contains_grapheme": [
+        "asurement"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries MEASUREMENT",
+      "citation_status": "cited",
+      "notes": "EN_GB_MEASUREMENT with the vowel of this accent."
+    },
     {
       "id": "EN_US_CLOTH_NG",
       "phonemes": [
@@ -364,6 +560,7 @@
         "croft"
       ],
       "word_contains_grapheme_not": [
+        "offence",
         "coffee",
         "coffey",
         "toffee",
@@ -472,6 +669,8 @@
       "stress": "unstressed",
       "followed_by": "consonant",
       "word_contains_grapheme": [
+        "artiller",
+        "armeni",
         "artistic",
         "articul",
         "arthrit",
@@ -488,7 +687,7 @@
         "particul"
       ],
       "source_id": "cmudict",
-      "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, NARCOTICS, CARTOON, BARTENDER, CARBOXYLIC",
+      "locator": "entries ARTILLERY, ARMENIAN, ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, NARCOTICS, CARTOON",
       "citation_status": "cited",
       "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent."
     },
@@ -536,6 +735,8 @@
         "crowbar"
       ],
       "word_contains_grapheme_not": [
+        "guitarist",
+        "seminara",
         "seminary",
         "seminari"
       ],
@@ -557,6 +758,10 @@
       "stress": "unstressed",
       "followed_by": "consonant",
       "word_contains_grapheme": [
+        "portray",
+        "cornel",
+        "cordel",
+        "portug",
         "formation",
         "organic",
         "orchestral",
@@ -584,7 +789,7 @@
         "incorpor"
       ],
       "source_id": "cmudict",
-      "locator": "entries FORMATION, ORGANIC, ORCHESTRAL, MORTAL, NORMAL, FORMAL, TORPEDO, TORNADO",
+      "locator": "entries PORTRAYED, CORNELL, CORDELIA, PORTUGUESE, FORMATION, ORGANIC, ORCHESTRAL, MORTAL",
       "citation_status": "cited",
       "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent."
     },
@@ -609,7 +814,7 @@
         "netherworld"
       ],
       "source_id": "cmudict",
-      "locator": "entries PASSWORD, CROSSWORD, KEYWORD, BUZZWORDS, CATCHWORD, UNDERWORLD, NETHERWORLD",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD, BUZZWORD, CATCHWORD, UNDERWORLD, NETHERWORLD",
       "citation_status": "cited",
       "notes": "EN_GB_WORD_NURSE with the vowel of this accent."
     },
@@ -672,7 +877,7 @@
       "source_id": "cmudict",
       "locator": "entries AIRCRAFT, WITCHCRAFT, SPACECRAFT, HOVERCRAFT, BROADCAST, FORECAST, PODCAST, NEWSCASTER",
       "citation_status": "cited",
-      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent."
+      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent. CMUdict has no entry with ⟨watercraft⟩."
     },
     {
       "id": "EN_GB_O_LOT_COMPOUND",
@@ -807,13 +1012,11 @@
         "exposure",
         "disposal",
         "oppon",
-        "coconut",
         "cocoa",
         "dosage",
         "moreover",
         "devot",
         "protot",
-        "protocol",
         "notif",
         "notori",
         "located",
@@ -832,7 +1035,7 @@
         "dislocat"
       ],
       "source_id": "cmudict",
-      "locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCONUT",
+      "locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCOA",
       "citation_status": "cited",
       "notes": "EN_GB_O_GOAT_STEMS with the vowel of this accent."
     },
@@ -957,7 +1160,7 @@
         "ammunit"
       ],
       "source_id": "cmudict",
-      "locator": "entries OCCUPIED, ACCURATE, FORMULA, MONUMENT, COMMUNIST, MERCURY, MANUSCRIPT, AMMUNITION",
+      "locator": "entries OCCUPIED, FORMULA, MONUMENT, COMMUNIST, MERCURIAL, MANUSCRIPT, AMMUNITION",
       "citation_status": "cited",
       "notes": "EN_GB_U_JU_SHORT with the vowel of this accent."
     },
@@ -1033,7 +1236,7 @@
         "gluing"
       ],
       "source_id": "cmudict",
-      "locator": "entries GENUINE, CONTINUING, ARGUING, RESCUING, DEVALUING, AMBIGUITY, CONTINUITY, PROMISCUITY",
+      "locator": "entries CONTINUING, ARGUING, RESCUING, VALUING",
       "citation_status": "cited",
       "notes": "EN_GB_UI_HIATUS_JU with the vowel of this accent."
     },
@@ -1104,7 +1307,7 @@
       "source_id": "cmudict",
       "locator": "entries ROGUE, VOGUE",
       "citation_status": "cited",
-      "notes": "EN_GB_OGUE with the vowel of this accent."
+      "notes": "EN_GB_OGUE with the vowel of this accent. CMUdict has no entry with ⟨brogue⟩."
     },
     {
       "id": "EN_GB_IGUE",
@@ -1162,7 +1365,7 @@
         "walter"
       ],
       "source_id": "cmudict",
-      "locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, FALTER, BURKHALTER",
+      "locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, FALTER, HALTER",
       "citation_status": "cited",
       "notes": "EN_GB_AL_THOUGHT with the vowel of this accent."
     },
@@ -1195,7 +1398,7 @@
         "improvisation"
       ],
       "source_id": "cmudict",
-      "locator": "entries ORGANIZATION, ORGANISATION",
+      "locator": "entries CIVILIZATION, ORGANISATION",
       "citation_status": "cited",
       "notes": "EN_GB_IZATION with the vowel of this accent."
     },
@@ -1234,7 +1437,6 @@
         "rosie",
         "lola",
         "mona",
-        "fiona",
         "jonah",
         "nova",
         "nolan",
@@ -1267,9 +1469,65 @@
         "logos"
       ],
       "source_id": "cmudict",
-      "locator": "entries COMA, ROSA, ROSIE, LOLA, MONA, FIONA, JONAH, NOVA",
+      "locator": "entries COMA, ROSA, ROSIE, LOLA, MONA, JONAH, NOVA, NOLAN",
       "citation_status": "cited",
       "notes": "EN_GB_O_GOAT_NAMES with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_GOAT_COCONUT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "coconut"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries COCONUT",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_GOAT_COCONUT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_GOAT_PROTOCOL",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme": [
+        "protocol"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries PROTOCOL",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_GOAT_PROTOCOL with the vowel of this accent."
     },
     {
       "id": "EN_GB_OPEN_E_WORDS",
@@ -5940,7 +6198,18 @@
     "sured": "ʒɚd",
     "ssures": "ʃɚz",
     "ssured": "ʃɚd",
-    "tiator": "ʃieɪtɚ"
+    "tiator": "ʃieɪtɚ",
+    "tiators": "ʃieɪtɚz",
+    "dger": "dʒɚ",
+    "dgers": "dʒɚz",
+    "tioner": "ʃənɚ",
+    "tioners": "ʃənɚz",
+    "ssioner": "ʃənɚ",
+    "ssioners": "ʃənɚz",
+    "tionary": "ʃənɛɹi",
+    "tionaries": "ʃənɛɹiz",
+    "ifier": "ɪfaɪɚ",
+    "ifiers": "ɪfaɪɚz"
   },
   "word_exceptions_base": "en-GB",
   "word_exceptions": {
