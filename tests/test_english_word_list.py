@@ -30,7 +30,7 @@ WORDS = [
     # unstressed vowels
     ("captain", "ˈkæptən", "ˈkæptən"), ("popular", "ˈpɒpjʊlə", "ˈpɑpjəlɚ"),
     ("respond", "ɹɪˈspɒnd", "ɹɪˈspɑnd"), ("surprise", "səˈpɹaɪz", "sɚˈpɹaɪz"),
-    ("celebrate", "ˈsɛlɛbɹeɪt", "ˈsɛlɛbɹeɪt"), ("identify", "ɪˈdɛntɪfaɪ", "ɪˈdɛntɪfaɪ"),
+    ("celebrate", "ˈsɛlɛbɹeɪt", "ˈsɛlɛbɹeɪt"), ("identify", "aɪˈdɛntɪfaɪ", "aɪˈdɛntɪfaɪ"),
     ("simply", "ˈsɪmpli", "ˈsɪmpli"), ("finally", "ˈfaɪnəli", "ˈfaɪnəli"),
     # consonant letters
     ("ghost", "ˈɡəʊst", "ˈɡoʊst"), ("folks", "ˈfəʊks", "ˈfoʊks"), ("islands", "ˈaɪləndz", "ˈaɪləndz"),

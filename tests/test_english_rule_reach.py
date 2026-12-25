@@ -55,6 +55,17 @@ BRITISH = [
     ("occurred", "əˈkɜːd"), ("barred", "ˈbɑːd"),
     ("referring", "ɹɪˈfɜːɹɪŋ"), ("starry", "ˈstɑːɹi"), ("explorer", "ɪkˈsplɔːɹə"), ("undeniable", "ˌʌndɪˈnaɪəbəl"),
     ("unilateral", "ˌjuːnɪˈlætəɹəl"),
+    ("debarred", "dɪˈbɑːd"),  # p. 96
+    # frequent words that the spelling rules read wrong
+    ("gross", "ˈɡɹəʊs"),  # p. 171
+    ("safety", "ˈseɪfti"), ("sacred", "ˈseɪkɹɪd"),  # p. 329
+    ("naked", "ˈneɪkɪd"),  # p. 256
+    ("colour", "ˈkʌlə"),  # p. 73
+    ("rumour", "ˈɹuːmə"),  # p. 328
+    ("odour", "ˈəʊdə"),  # p. 266
+    ("photos", "ˈfəʊtəʊz"),  # p. 289
+    ("control", "kənˈtɹəʊl"), ("lived", "ˈlɪvd"), ("identity", "aɪˈdɛntɪti"), ("original", "əˈɹɪdʒɪnəl"),
+    ("labour", "ˈleɪbə"), ("favour", "ˈfeɪvə"), ("forbidden", "fəˈbɪdən"), ("secure", "sɪˈkjʊə"),
 ]
 AMERICAN = [
     ("poverty", "ˈpɑvɚti"), ("tolerate", "ˈtɑləɹeɪt"), ("postulate", "ˈpɑstəleɪt"),
@@ -63,6 +74,9 @@ AMERICAN = [
     ("society", "səˈsaɪəti"), ("anthony", "ˈænθəni"),
     ("spaghetti", "spəˈɡɛti"), ("afghanistan", "æfˈɡænɪstæn"), ("untie", "ʌnˈtaɪ"), ("poorest", "ˈpuɹəst"),
     ("criticism", "ˈkɹɪtɪsɪzəm"), ("tourist", "ˈtʊɹɪst"),
+    ("control", "kənˈtɹoʊl"), ("colour", "ˈkʌlɚ"), ("figure", "ˈfɪɡjɚ"), ("schedule", "ˈskɛdʒul"), ("purr", "ˈpɝ"),
+    # ⟨-ary -ory⟩ keep a full vowel
+    ("military", "ˈmɪlətɛɹi"), ("secretary", "ˈsɛkɹətɛɹi"), ("dictionary", "ˈdɪkʃənɛɹi"), ("category", "ˈkætəɡɔɹi"),
 ]
 KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin", "biɡĩ"), ("bɔmb", "bɔ̃mb")]
 
@@ -72,7 +86,7 @@ KRIO = [("gi", "ɡi"), ("dis", "dis"), ("una", "una"), ("ples", "ples"), ("bigin
     *((lang, "castle", "ˈkæsəl") for lang in ("en-CA", "en-GB-x-scotland")),
     *((lang, word, ipa) for lang in ("en-CA", "en-IE", "en-GB-x-scotland") for word, ipa in [
         ("sarcasm", "ˈsɑːɹkæzəm"), ("george", "ˈdʒɔːɹdʒ"), ("yourself", "jɔːɹˈsɛlf"), ("past", "ˈpæst"),
-        ("answer", "ˈænsəɹ"), ("suburb", "ˈsʌbɜːɹb"),
+        ("answer", "ˈænsəɹ"), ("suburb", "ˈsʌbɜːɹb"), ("labour", "ˈleɪbəɹ"), ("secure", "sɪˈkjʊəɹ"),
     ]),
     *((lang, "grandma", "ˈɡɹænmɑː") for lang in ("en-CA", "en-GB-x-scotland")),
 ])

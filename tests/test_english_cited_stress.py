@@ -57,7 +57,7 @@ def test_syllables_before_the_stress(word):
     ("laugh", "ˈlɑːf"), ("tough", "ˈtʌf"), ("doubt", "ˈdaʊt"), ("honest", "ˈɒnəst"),
     ("movie", "ˈmuːvi"), ("coffee", "ˈkɒfi"), ("office", "ˈɒfɪs"), ("exact", "ɪɡˈzækt"),
     ("exhaust", "ɪɡˈzɔːst"), ("serious", "ˈsɪəɹiəs"), ("marriage", "ˈmæɹɪdʒ"),
-    ("unusual", "ʌˈnjuːʒuəl"), ("school", "ˈskuːl"),
+    ("unusual", "ʌnˈjuːʒuəl"), ("school", "ˈskuːl"),
 ])
 def test_spelling(word, gb):
     assert G2P("en-GB").transcribe_word(word) == gb
