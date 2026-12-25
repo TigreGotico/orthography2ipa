@@ -23,6 +23,7 @@ BRAZIL = [
     ("respostas", "ʁesˈpɔstɐs"), ("chefes", "ˈʃɛfis"), ("lojas", "ˈlɔʒɐs"), ("joias", "ˈʒɔjɐs"), ("raposas", "ʁaˈpozɐs"),
     # close in both sources, or a noun whose verb has the open vowel
     ("cor", "ˈkoɾ"), ("cores", "ˈkoɾis"), ("leia", "ˈlejɐ"), ("termo", "ˈteɾmu"), ("pastores", "pasˈtoɾis"),
+    ("tetas", "ˈtetɐs"), ("teta", "ˈtetɐ"), ("piores", "piˈɔɾis"),
     ("medo", "ˈmedu"), ("esse", "ˈesi"), ("acordo", "aˈkoɾdu"), ("cabeça", "kaˈbesɐ"),
 ]
 PORTUGAL = [
