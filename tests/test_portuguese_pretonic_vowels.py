@@ -80,3 +80,12 @@ def test_brazilian_word(word, ipa):
 ])
 def test_loan_letters_and_clusters(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # Infopédia prints a close nasal vowel, a reduced final vowel or a sounded ⟨p⟩ in these words
+    ("pentatleta", "pẽtɐˈtlɛtɐ"), ("hipocondria", "ipɔkõˈdɾiɐ"), ("madagáscar", "mɐdɐˈɡaʃkɐɾ"),
+    ("concepto", "kõˈsɛptu"), ("envergue", "ẽˈvɛɾɡɨ"),
+])
+def test_stem_does_not_reach_another_sound(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
