@@ -230,6 +230,10 @@ A suffix class is different, because its stressed vowel has one value. Seven pos
 
 Cunha and Cintra name each ending as a suffix. The rule notes quote the grammar and give the Infopédia counts behind each rule. The words that Infopédia writes with the open vowel are in two lists that come before the rules, `PT_LEX_OPEN_E_SUFFIX` and `PT_LEX_OPEN_O_SUFFIX`. They hold the comparatives `melhor` [mɨˈʎɔɾ], `pior` [piˈɔɾ], `maior` [maˈjɔɾ] and `menor` [mɨˈnɔɾ], and also `suor`, `reza` and `pesca`. The ⟨e⟩ list also holds the verb forms `pesa`, `preza`, `despreza`, `pesco`, `rema` and `crema`, because the verb form of a homograph has the open vowel.
 
+### In listed words
+
+The rules `PT_WORD_CLOSE_E` and `PT_WORD_CLOSE_O` list frequent words with a close vowel that no ending shows: `teve` [ˈtevɨ], `devo` [ˈdevu], `conheço` [kuˈɲesu], `cabeça` [kɐˈbesɐ], `senhora` [sɨˈɲoɾɐ], `foste` [ˈfoʃtɨ]. `PT_WORD_OPEN_E` and `PT_WORD_OPEN_O` list words that another rule closes: `ordem` [ˈɔɾdɐ̃j̃], `major` [mɐˈʒɔɾ]. A dictionary word is in a list only when Infopédia gives the height and WikiPron, if it has the word, gives it too. A form that only WikiPron has is in a list only when WikiPron gives one height. The verb forms follow the conjugation of Cunha and Cintra (pp. 429-433).
+
 ### Before ⟨m⟩ and ⟨n⟩
 
 A stressed ⟨e⟩ or ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close, with or without a final ⟨s⟩: `pena` [ˈpenɐ], `pequeno` [pɨˈkenu], `zona` [ˈzonɐ], `sono` [ˈsonu], `aromas` [ɐˈɾomɐʃ]. Cunha and Cintra (p. 85) say that these vowels are close or open in Portugal, and they give no rule for the choice. The rules follow the Infopédia headwords. `scripts/count_pt_stressed_mid_vowels.py` makes the counts from the unified pronunciation lexicon:

@@ -1206,6 +1206,153 @@
       "notes": "An ⟨r⟩ at the start of a syllable after a coda consonant or a nasal vowel is the strong rhotic, not the tap: honra [ˈõʁɐ], genro [ˈʒẽʁu], Israel [iʒʁɐˈɛɫ], melro [ˈmɛɫʁu], desrespeito. Pereira (2020: 11): 'Os contextos fonotáticos de ocorrência da vibrante múltipla [ʀ] (R-forte) são os seguintes [...] Ataque simples precedida de consoante em coda: melro [ˈmɛɫʀu], Israel [iʒʀɐˈɛɫ]; Ataque simples em início de sílaba precedida de autossegmento nasal (assumindo a sua existência, ou vogal nasal a um nível fonético): genro [ˈʒẽʀu].' Pereira attributes the list to Mateus e Andrade (2000: 15) and Mateus, Falé & Freitas (2016: 135-136); those two works are cited through Pereira and were not read. The same page gives the tap in a branching onset after an obstruent (prato [ˈpɾatu]). Infopédia agrees: its pt-PT readings write the strong [ʀ] after ⟨n⟩ in 180 of 182, after ⟨l⟩ in 126 of 126 and after ⟨s⟩ in 77 of 77 (honra ˈõʀɐ, guelra ˈɡɛɫʀɐ, bilro ˈbiɫʀu, desrespeito dəʒʀəʃˈpɐjtu, enredo ẽˈʀedu, palrar paɫˈʀar); the two exceptions are enresinar and nrima. The rule writes the spec's strong rhotic [ʁ], the value of ⟨rr⟩ in carro. It reads the previous letter: the ⟨n⟩ or ⟨m⟩ of a nasal vowel, a coda ⟨s⟩ or a coda ⟨l⟩. The condition is a letter and not a phoneme, because ⟨ch⟩ also spells [ʃ] and never closes a syllable: Christo and Cochran keep the tap. PT_CODA_S_VOICING_INTERNAL reads the tap and the strong rhotic alike, so the coda sibilant stays [ʒ] before it, as Infopédia writes it. The tap of an onset cluster (prato, abraço) and the tap after a diphthong (feira, Europa) are untouched. A child with another strong rhotic overrides this rule by id."
     },
     {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": ["o", "ɔ", "u"],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "word": [
+        "abrolhos", "almoços", "bolsos", "caroços", "contornos", "corcovos", "cornos", "coros", "corpos",
+        "corvos", "despojos", "destroços", "escolhos", "esforços", "estorvos", "fogos", "fornos", "foros",
+        "fossos", "impostos", "jogos", "miolos", "olhos", "ossos", "ovos", "porcos", "portos", "postos",
+        "povos", "poços", "reforços", "renovos", "rogos", "sobrolhos", "socorros", "sogros", "tijolos",
+        "tocos", "tojos", "tomos", "tordos", "trocos", "troços"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "cited",
+      "locator": "pp. 197-198",
+      "notes": "A noun with a close stressed [o] in the singular has the open [ɔ] in the plural. Cunha & Cintra list these nouns. They write that almoço, bolso and sogro have the open vowel in the plural in Portugal and the close vowel in Brazil."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": ["o", "ɔ", "u"],
+      "surface": "o",
+      "stress": "stressed",
+      "word": [
+        "acordos", "adornos", "bojos", "bolos", "cachorros", "cocos", "colmos", "consolos", "dorsos",
+        "encostos", "engodos", "estojos", "ferrolhos", "globos", "golfos", "gostos", "lobos", "logros",
+        "morros", "mostos", "moços", "namoros", "pilotos", "piolhos", "poldros", "polvos", "potros",
+        "rebocos", "repolhos", "restolhos", "rolos", "rostos", "sopros", "subornos", "topos"
+      ],
+      "source_id": "cunha_cintra1984",
+      "citation_status": "cited",
+      "locator": "pp. 197-198",
+      "notes": "These nouns keep the close [o] of the singular in the plural. Cunha & Cintra list them. They write that almoço, bolso and sogro have the open vowel in the plural in Portugal and the close vowel in Brazil."
+    },
+    {
+      "id": "PT_WORD_OPEN_OI",
+      "phonemes": ["oj"],
+      "surface": "ɔj",
+      "stress": "stressed",
+      "word": [
+        "comboio", "dezoito"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "cited",
+      "locator": "the rows of the listed words",
+      "notes": "The stressed diphthong ⟨oi⟩ is [ɔj] in these words. The Acordo Ortográfico of 1990, Base IX, 3.º, writes no accent on ⟨ei oi⟩ in the stressed syllable of a paroxytone, because its height varies (assembleia, ideia, comboio, dezoito, heroico, paranoico). The vowel is that of Infopédia or, where it has no row, of WikiPron."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": ["e", "ɛ", "ɨ"],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "word": [
+        "after", "alzheimer", "blazer", "brecha", "bueno", "bunker", "charter", "creche", "designer", "eca",
+        "edna", "edo", "ego", "eh", "el", "elba", "elfo", "elmo", "elo", "elos", "ergo", "eros", "erva",
+        "ester", "eva", "flecha", "hamster", "inveja", "kremlin", "lamechas", "laser", "mecha", "penny",
+        "poker", "super", "wagner", "walter", "weber"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "cited",
+      "locator": "the rows of the listed words",
+      "notes": "Stressed ⟨e⟩ is [ɛ] in these words. The spelling does not show the height of a stressed mid vowel. 20 words have this vowel in Infopédia, and 18 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+    },
+    {
+      "id": "PT_WORD_OPEN_O",
+      "phonemes": ["o", "ɔ", "u"],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "word": [
+        "bolor", "comboio", "dezoito", "igor", "juniores", "major", "obra", "obras", "odin", "ogre", "ogro",
+        "oh", "ola", "olga", "olham", "olhe", "olhem", "orbe", "orca", "ordem", "ordens", "orla", "oslo",
+        "ova", "seniores", "sony", "thor", "tor"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "cited",
+      "locator": "the rows of the listed words",
+      "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. 14 words have this vowel in Infopédia, and 14 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": ["e", "ɛ", "ɨ"],
+      "surface": "e",
+      "stress": "stressed",
+      "word": [
+        "acerca", "acerto", "aceso", "acontecera", "aconteceram", "acontecesse", "aconteça", "adereço",
+        "afazeres", "alameda", "alfinete", "alfredo", "alheta", "ampulheta", "amuleto", "antonieta", "apelo",
+        "aperto", "apreço", "arremesso", "aterro", "atreva", "avesso", "azeda", "azedo", "baioneta",
+        "banquete", "barrete", "beba", "bebas", "bebo", "beco", "berço", "bestas", "bezerro", "bilhete",
+        "bilhetes", "borboleta", "borrego", "break", "bremen", "brinquedo", "cabelo", "cabelos", "cabeça",
+        "cabeças", "cacete", "caderneta", "cadete", "camelo", "camiseta", "cancelo", "capacete", "careta",
+        "ceda", "cepo", "cera", "cerca", "cesta", "cesto", "chega", "chegam", "chego", "cheta", "chupeta",
+        "cloreto", "coleta", "colete", "comeres", "cometa", "cometo", "começo", "começos", "condessa",
+        "conhecera", "conhecesse", "conheceste", "conheça", "conheço", "conserto", "corneta", "corpete",
+        "costeleta", "costeletas", "cotovelo", "cotovelos", "creem", "dedo", "dedos", "deem", "degelo",
+        "desemprego", "desespero", "desprezo", "deveres", "devo", "diabrete", "dizerem", "dizeres",
+        "dizermos", "dueto", "emprego", "enredo", "enterro", "enxerto", "escrevo", "espesso", "espeto",
+        "esqueleto", "estafeta", "estatueta", "esterco", "esteve", "estrela", "estrelas", "etiqueta",
+        "exagero", "excerto", "faceta", "fazerem", "fazeres", "fazermos", "flagelo", "foguete", "folheto",
+        "forneça", "forreta", "gabinete", "gaeta", "gaveta", "gazeta", "gelo", "gesso", "gorjeta", "gorjetas",
+        "grega", "grego", "greta", "gueto", "ileso", "incesto", "indefeso", "interesse", "jaqueta", "julieta",
+        "labrego", "leem", "lembrete", "lesma", "lesse", "letra", "letras", "livrete", "machete", "maleta",
+        "maneta", "marreta", "maçaneta", "medo", "mercedes", "mereça", "meto", "mexo", "modelo", "montenegro",
+        "morcego", "morrera", "morreram", "mosquete", "muleta", "negra", "negro", "nervo", "novelo", "obeso",
+        "obsoleto", "pacheco", "paixoneta", "paleta", "palheta", "panfleto", "paquete", "parede", "paredes",
+        "pareço", "pedro", "perceba", "perco", "perda", "perneta", "pero", "pesadelo", "peso", "peta", "peva",
+        "picareta", "piquete", "pirueta", "pivete", "placebo", "poderem", "poderes", "podermos", "prazeres",
+        "preso", "preta", "preto", "preço", "preços", "proxeneta", "quarteto", "rabanete", "raspanete",
+        "recebo", "recomeço", "rego", "relevo", "ricochete", "rochedo", "roleta", "saberem", "saberes",
+        "sabermos", "sabonete", "sarjeta", "sebo", "seco", "seda", "selo", "selos", "serdes", "serem",
+        "seres", "sermos", "silhueta", "soberba", "soberbo", "soneto", "sorvete", "sossego", "supermodelo",
+        "tabuleta", "terdes", "terem", "teres", "termas", "terça", "terço", "teso", "tetas", "teve", "toledo",
+        "torniquete", "tornozelo", "torpedo", "travesso", "treta", "trevo", "treze", "trombeta", "trombetas",
+        "valeta", "vareta", "vedeta", "veem", "verde", "verdes", "verem", "veres", "verga", "vermos", "vesgo",
+        "vespa", "vinhedo", "viveres", "vivesse", "zebra", "zelo"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "cited",
+      "locator": "the rows of the listed words",
+      "notes": "Stressed ⟨e⟩ is [e] in these words. The spelling does not show the height of a stressed mid vowel. 188 words have this vowel in Infopédia, and 90 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": ["o", "ɔ", "u"],
+      "surface": "o",
+      "stress": "stressed",
+      "word": [
+        "abortos", "adolfo", "agridoce", "alvoroço", "amore", "ampola", "arroto", "arroz", "autocontrolo",
+        "azoto", "balofo", "bob", "boba", "bobo", "boda", "bodas", "bolha", "bolsa", "bozo", "canhoto",
+        "cebola", "choco", "cholo", "choro", "chova", "close", "colcha", "coldre", "colosso", "comam",
+        "confortos", "conosco", "corra", "corro", "corso", "cosa", "coto", "coxa", "coxo", "crosta", "decoro",
+        "deposto", "desacordo", "desgosto", "dobro", "dojo", "dorminhoco", "doze", "entrecosto", "envolto",
+        "enxofre", "esboço", "esboços", "escolha", "escroto", "esgoto", "esposa", "estocolmo", "estofo",
+        "exposto", "filantropo", "fodam", "fodo", "folha", "folhas", "forca", "forro", "força", "foste",
+        "fostes", "gafanhoto", "garota", "garoto", "gogo", "gol", "golo", "gomes", "gorda", "gordo", "gorro",
+        "gosto", "gozo", "indisposto", "iodo", "kosovo", "lagosta", "leopoldo", "maldisposto", "maroto",
+        "masmorra", "mocho", "mofo", "mordo", "morno", "morra", "morro", "mosca", "moscovo", "motocross",
+        "mova", "mozart", "moça", "nicolas", "nojo", "novo", "oposto", "parolo", "pescoço", "podre", "polpa",
+        "ponham", "porem", "pormos", "porra", "poça", "pressuposto", "proposto", "quatorze", "raposa",
+        "recobro", "recolha", "recolho", "reforço", "renome", "repolho", "rodolfo", "rogo", "rola", "rolha",
+        "rosca", "rosto", "roto", "roxo", "senhora", "senhoras", "soldo", "solta", "solto", "soltos", "soro",
+        "soto", "suposto", "togo", "tolo", "tomo", "torno", "torre", "torso", "torço", "tosco", "transtorno",
+        "troço", "videojogo", "volvo", "zarolho", "zorro"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "citation_status": "cited",
+      "locator": "the rows of the listed words",
+      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. 116 words have this vowel in Infopédia, and 40 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+    },
+    {
       "id": "PT_STRONG_STEM_ER_OPEN",
       "phonemes": [
         "e",
@@ -4599,6 +4746,7 @@
   "script_type": "alphabet",
   "notes": "Modern European Portuguese (PT-PT). Base mapping uses a neutral orthographic standard. Digraphs per Acordo Ortográfico. Portuguese preserves the /v/~/b/ distinction (unique in Ibero-Romance — Castilian merged them). Nasal vowels and extreme vowel reduction are diagnostic features. Post-lexical allophony: the diagnostic EP unstressed vowel reduction (unstressed /a/->[ɐ], /e/->[ɨ] (word-final often deletable), /o/->[u]) is realised in the PRE-lexical positional_graphemes map (the nucleus_stressed/nucleus_unstressed/pretonic/posttonic/word_final rows), so no redundant allophone rule restates it. The allophone_rules layer adds the post-lexical CONSONANT realisations that the grapheme map cannot reach cleanly at word edges: dark coda /l/->[ɫ], and the Lisbon-standard coda sibilants /s/->[ʃ], /z/->[ʒ] (the 'chiado'). Intervocalic voiced-stop spirantisation (/b d ɡ/->[β ð ɣ]; Mateus & d'Andrade 2000) is a genuine EP process but is DELIBERATELY NOT encoded here: every available pt gold (infopedia_pt, ep_dialects, wikipron) is broad/phonemic and transcribes the stops, so a spirantisation rule is correct yet regresses all measurable golds with none rewarding it; it is left for a future narrow-transcription task. Dialect-specific sibilant/vocalism deltas (northern apico-alveolar coda [s̺], insular vocalism) are handled by the pt-PT-x-* dialect specs, not the base. Benchmark honesty: the coda sibilant rules improve every pt gold; the dark-l rule improves the narrow human golds (infopedia_pt, ep_dialects) but regresses the broader WikiPron pt row (which transcribes coda /l/ as plain [l]) — it is kept per the honesty gate because the higher-quality golds reward it, with the divergence documented. Coda vowel nasalisation: a vowel before a tautosyllabic (coda) ⟨m/n⟩ nasalises (campo [ˈkɐ̃pu], sim [ˈsĩ], bom [ˈbõ]); this is modelled by the positional m/n before_consonant/word_final → U+0303 tilde plus the PT_NASAL_*_RAISE / PT_NASAL_O_UNRED vowel-quality rules (Mateus & d'Andrade 2000: ch.2, 'Nasality'). Word-final ⟨-am⟩, ⟨-em/-ém⟩ and ⟨-ens/-éns⟩ are the nasal DIPHTHONGS [ɐ̃w̃], [ɐ̃j̃] and [ɐ̃j̃ʃ] (cantam [ˈkɐ̃tɐ̃w̃], homem [ˈɔmɐ̃j̃], homens [ˈɔmɐ̃j̃ʃ]), built by the PT_FINAL_* allophone rules. Northern lects and the Algarve override the -em/-ens nucleus in their own specs. A nasal vowel does not reduce: the unstressed nasal ⟨e⟩ is [ẽ], never [ɨ̃] (PT_NASAL_E_UNRED; the Minho lects keep a pretonic [ɨ̃]). Related pre-existing gap (NOT introduced by nasalisation): the ⟨gu⟩ digraph maps to [ɡ] dropping a NUCLEAR ⟨u⟩ before a consonant (algum, segundo, água), which is wrong for gu+a/o/u; the coda-nasalisation engine guard only ensures no invalid tilde is emitted onto the stranded [ɡ], it does not fix the ⟨gu⟩ vowel-drop itself. SIBILANTS: the standard has plain alveolar /s z/. Cruz-Ferreira's IPA illustration of the Lisbon standard (Handbook of the IPA 1999, pp. 126-127) puts plain s and z in the Alveolar column of the consonant chart, with caço [ˈkasu] against caso [ˈkazu]. ⟨ss⟩ is therefore declared here as [s]. Without the key, the ⟨ss⟩ of roa-x-galaico-pt and pt-PT-x-medieval fell through as the apico-alveolar [s̺], and isso came out [ˈis̺u]. Positional ⟨c⟩ before ⟨e i⟩, ⟨ç⟩ and ⟨s⟩ were already plain. Mateus & d'Andrade 2000 was sought for this entry and not read. The northern apico-alveolar is a dialect delta: a pt-PT-x-* spec that has it declares its own ⟨ss⟩. APOSTROPHE: the 1990 orthographic agreement (Base XVIII 1º a), p. 18, and 1º b)-c), p. 19, of the APEL text) writes the contractions d'Ele, n'Ela, pel'A, lh'O and the elisions Sant'Ana and Nun'Álvares with an apostrophe, and states that the graphic split 'nunca impede na leitura a combinação fonética'. The two parts are read as one word, so word_internal_apostrophe is true. apostrophe_elision is true, so the word takes the host's clitic status and whole-word entry, and d'Os reads as the contraction dos. The agreement does not list ⟨d'água⟩, and it is not claimed here. DOUBLED LETTERS: collapse_geminates is true, so a doubled consonant letter in a loan reads as one consonant. Priberam gives lobby |lóbi| and hobby |óbi|. The flag is not inherited, so every pt-PT child spec sets it. The ⟨zz⟩ of an Italian loan (pizza, Priberam |pitsa|) is [ts], which no spelling rule gives; it reads one [z]. FOREIGN LETTERS ⟨ü ë ï⟩ AND ⟨ä ö⟩. AO1990 Base I, 3.º: \"Em congruência com o número anterior, mantém-se nos vocábulos derivados eruditamente de nomes próprios estrangeiros quaisquer combinações gráficas ou sinais diacríticos não peculiares à nossa escrita que figurem nesses nomes: comtista, de Comte; garrettiano, de Garrett; jeffersónia/ jeffersônia, de Jefferson; mülleriano, de Müller; shakesperiano, de Shakespeare.\" The Obs. to Base XIV: \"Conserva-se, no entanto, o trema, de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros: hübneriano, de Hübner, mülleriano, de Müller, etc.\" The norm keeps the letters and gives no reading. Priberam divides mülleriano as mül·le·ri·a·no, five syllables, and gives no IPA. (1) German ⟨ü⟩ in names (Müller, Hübner, Zürich): read [u]. Source: Miro (TigreGotico, native speaker): \"other than ü→u i suppose\"; citation pending. The Portuguese exonyms Zurique (Zürich) and Munique (München) adapt ⟨ü⟩ as ⟨u⟩; they are remembered, and neither the VOP nor Priberam holds an entry, so no source for them was opened. (2) German and Nordic ⟨ö ä⟩ (Köln, Göteborg, Bärbel): no rows. The Portuguese reading is not cited. The tests hold expected values of o and ɛ as strict xfails until a citation exists. (3) French diaeresis ⟨ë ï⟩ and ⟨ü⟩ after a vowel (Noël, Israël, maïs, capharnaüm). The OQLF Banque de dépannage linguistique, \"Tréma sur les voyelles i, u et e\", gives the function: \"pour signifier que deux voyelles qui se suivent se prononcent séparément, l'une après l'autre\". On ⟨ë⟩ it says \"Le tréma sur le e est rare, lui aussi\", \"surtout lorsque cette voyelle est précédée d'un a ou d'un o\", with Israël and Noël as examples. On ⟨ï⟩ it says \"On prononcera donc maïs [mais], (ma-is) en séparant les deux voyelles\". On ⟨ü⟩ it says \"Le tréma sur le u est très rare, mais il permet de séparer les lettres a et u de façon qu'elles se prononcent séparément, et non comme la lettre o\", with capharnaüm as the example. So the base vowel is a nucleus of its own. (4) Portuguese ⟨gü qü⟩ are a separate case: the trema marks a pronounced ⟨u⟩ (AO1990 Base XX, 5.º) and the rows read [ɡw kw]. The Acordo of 1945, item 27, says the trema as diérese separated two vowels in poetry before its suppression: \"Nem sequer se emprega na poesia, mesmo que haja separação de duas vogais que normalmente formam ditongo: saudade, e não saüdade\". The Formulário of 1911 (Portal da Língua Portuguesa text) holds no clause on the trema. The vowel-height and reduction rules name the graphemes ⟨e o u i⟩, so ⟨ü ë ï⟩ take their listed value and none of those rules. GRAVE ⟨è ò ì⟩: an unreduced unstressed vowel. AO1990 keeps the grave only on ⟨à⟩ and its contractions, so ⟨è ò ì⟩ are not valid spelling. o2i reads them because the orthoepy respellings of the Priberam dictionary use the grave for an open vowel that takes no stress: exabyte |ècsabáite|, póster |pósstèr|, sweater |suétèr|, backup |bècâp|, kilobit |quilòbíte|. They write a final unstressed ⟨ì⟩ for a full [i]: buggy |bâguì|, cookie |cúquì|, husky |âskì|, zombie |zômbì|. They write ⟨à⟩ inside a word for an unreduced [a]: cartoon |càrtúne|, marshmallow |màrchemélau|, apartheid |àpàrtáide|. ⟨è⟩ reads [ɛ], ⟨ò⟩ reads [ɔ] and ⟨ì⟩ reads [i]; the inherited ⟨à⟩ row already reads [a]. They are not marked_vowels, so they do not move the stress; a written acute elsewhere in the word keeps it. The older orthographic grave gets the same reading. The 1945 Acordo (Decreto 35 228), Base XXIII, writes it on the subtonic syllable of adverbs in -mente: \"Escrevem-se com acento grave, na parte anterior ao sufixo, os advérbios em mente que provêm de formas marcadas com acento agudo\" (sòmente, benèficamente). For derivatives in z-suffixes it says: \"Do mesmo modo, escrevem-se com acento grave, na parte anterior à terminação, os derivados em que entram sufixos precedidos do infixo z\" (\"pèzudo, santa-fèzal, sòzinho\"). Decreto-Lei 32/73 removed it: \"São eliminados da ortografia oficial portuguesa os acentos circunflexos e os acentos graves com que se assinalam as sílabas subtónicas dos vocábulos derivados com o sufixo mente e com os sufixos iniciados por z.\" Brazil removed it by Lei 5.765/1971, Art. 1.º: \"o acento circunflexo e o grave com que se assinala a sílaba subtônica dos vocábulos derivados em que figura o sufixo mente ou sufixos iniciados por z\". The 1945 Acordo summary, point 26, calls the grave \"deste acento, normalmente indicativo de abertura vocálica\". ⟨è⟩ is [ɛ] and ⟨ò⟩ is [ɔ], not the reduced value.",
   "sources": [
+    {"id": "wikipron_por", "author": "Lee, J. L.; Ashby, L. F. E.; Garza, M. E.; Lee-Sikka, Y.; Miller, S.; Wong, A.; McCarthy, A. D.; Gorman, K.", "year": 2020, "title": "WikiPron, Portuguese (Portugal), from the English Wiktionary", "url": "https://github.com/CUNY-CL/wikipron"},
     {
       "id": "goncalves_viana1903",
       "author": "Gonçalves Viana, A.R.",

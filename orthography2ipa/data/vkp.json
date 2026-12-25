@@ -349,6 +349,48 @@
       "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of this ending in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
     },
     {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_OI",
+      "phonemes": [],
+      "surface": "ɔj",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Korlai Creole Portuguese, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Korlai Creole Portuguese was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
       "id": "PT_SUFFIX_EZ_CLOSE",
       "phonemes": [],
       "surface": "e",
