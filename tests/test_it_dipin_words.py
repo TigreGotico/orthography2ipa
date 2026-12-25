@@ -148,6 +148,9 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
     ("toscana", "pranzare", "pranˈdzare"), ("toscana", "inzuppare", "intsuˈpːare"),
     ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
     ("toscana", "prozii", "protˈtsii"), ("toscana", "bronzi", "ˈbrondzi"), ("umbria", "inzuppare", "indzuˈpːare"),
+    ("umbria", "penzolo", "penˈtsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "spenˈdzolo"),
+    *((lect, word, ipa) for lect in ("marche", "roma")
+      for word, ipa in (("bazza", "ˈbatːsa"), ("bazze", "ˈbatːse"), ("gazze", "ˈɡadːze"))),
 ])
 def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
     assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
