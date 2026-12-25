@@ -210,7 +210,7 @@ phone_features: Dict[str, List[Optional[bool]]] = {
           False, False, False, None, False, False, False],
     "l": [False, True, True, True, False, True, False, False, True, False, False, True, True, False, False, False,
           False, False, False, None, False, False, False],
-    "ɦ": [False, True, True, True, False, False, False, None, False, False, False, False, False, None, False, False,
+    "ɦ": [False, True, True, True, False, False, False, None, True, False, False, False, False, None, False, False,
           False, False, False, None, False, False, False],
     # Vowels (oral)
     "ɑ": [True, True, False, True, None, False, False, None, True, False, False, False, False, False, False, False,
@@ -353,7 +353,9 @@ consonant_features = {
 modifiers = {
     "ː": {20: True},  # length mark: [+long]
 
-    " ̻": {13: True},  # laminal articulation: [+distributed]
+    "̻": {13: True},  # laminal articulation: [+distributed]
+
+    "̺": {13: False},  # apical articulation: [-distributed]
 
     "ˤ": {  # pharyngealization: typically [+back, +low]
         16: True,
@@ -471,6 +473,28 @@ _bad_phones = {
     "ɝ": "ɜ˞",
 }
 
+# The apical mark costs this much on top of the features, because plain ⟨s z⟩
+# are [-distributed] already and the mark would otherwise cost nothing.
+_APICAL_MARK = "\u033a"
+_APICAL_COST = 1.0 / 16.0
+
+_NOT_A_RELEASE = "hɦħʕ"
+
+
+def _is_affricate(stop: str, fricative: str) -> bool:
+    """True if the two letters are a stop and a fricative of the same voicing
+    and major place (labial, coronal or dorsal)."""
+    if stop not in phone_features or fricative not in phone_features:
+        return False
+    s, f = phone_features[stop], phone_features[fricative]
+    # sonorant, consonantal, continuant, delayed release, click
+    return (
+        (s[1], s[2], s[3], s[4], s[21]) == (False, True, False, False, False)
+        and (f[1], f[2], f[3]) == (False, True, True)
+        and fricative not in _NOT_A_RELEASE
+        and (s[8], s[12], s[14]) == (f[8], f[12], f[14])
+    )
+
 
 def vectorize_phones(phones: str) -> List[Union[bool, None]]:
     """
@@ -487,13 +511,16 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
     if not phones:
         raise ValueError("Phone is empty or None.")
 
-    # --- Step 1: normalize irregular phones ---
+    # --- Step 1: normalize irregular phones; a tie bar only joins symbols ---
+    phones = phones.replace("\u0361", "").replace("\u035c", "")
     if phones in _bad_phones:
         phones = _bad_phones[phones]
 
     # Fast path: a single symbol needs no merging.
     if len(phones) == 1 and phones in phone_features:
         return phone_features[phones]
+    if phones in phone_features:
+        return tuple(phone_features[phones])
 
     # A precomposed letter that has no table entry (á, ä, ṳ) splits into its
     # base and its combining marks. Table entries (ã, ç) stay whole.
@@ -510,6 +537,18 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
 
     if phones in _phone_memory:
         return tuple(_phone_memory[phones])
+
+    bases = [p for p in phones if p not in modifiers]
+    if len(bases) == 2 and _is_affricate(*bases):
+        # A stop with a fricative release: [-continuant, +delayed_release]
+        # with the place and voicing of the fricative.
+        vec = list(phone_features[bases[1]])
+        vec[3], vec[4] = False, True
+        for p in phones:
+            for feature_idx, mod_val in modifiers.get(p, {}).items():
+                vec[feature_idx] = mod_val
+        _phone_memory[phones] = tuple(vec)
+        return tuple(vec)
 
     try:
         vec = [None] * NUM_FEATURES
@@ -630,4 +669,5 @@ def phonetic_distance(phone_a: str, phone_b: str) -> float:
     if differ & 1:
         # A syllabic consonant differs from its plain base by one binary feature.
         diff_sum += standard_weights[0]
-    return (diff_sum / total_consonant_weight) * 2.0
+    apical = (_APICAL_MARK in phone_a) != (_APICAL_MARK in phone_b)
+    return (diff_sum / total_consonant_weight) * 2.0 + _APICAL_COST * apical

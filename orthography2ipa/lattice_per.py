@@ -53,9 +53,9 @@ def _sub_cost_featural(a: str, b: str) -> float:
     d = phonetic_distance(a, b)
     if d > 1.0:
         # phonetic_distance exceeds 1 when a segment is outside its feature
-        # table (e.g. the laminal/apical sibilant diacritics). Fall back to
+        # table (e.g. the dental diacritic). Fall back to
         # the base characters and charge the diacritic difference as one
-        # binary feature flip — s̻/s is then a near-match, not a full
+        # binary feature flip — s̪/s is then a near-match, not a full
         # substitution. A substitution must never cost more than a deletion
         # plus an insertion, so the result is clamped to unit either way.
         base_a = _strip_marks(a)

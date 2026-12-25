@@ -88,6 +88,10 @@ A vowel against a consonant always returns 1.0, because the two classes are comp
 
 A segment with a combining mark takes the features of its base and the feature that the mark carries. A tone mark (acute, grave, circumflex, macron, caron and the other tone marks) carries no feature, so `segment_distance("á", "a")` is 0.0. A vowel-quality, tongue-root or phonation mark such as ⟨ ̞ ̝ ̟ ̈ ̆ ̤ ̰⟩ costs one feature at the uniform weight: `round(segment_distance("o̞", "o"), 4)` is 0.072. The syllabic mark U+0329 sets the syllabic feature. A syllabic consonant stays in the consonant class and costs one feature flip against its plain base: `round(segment_distance("m̩", "m"), 4)` is 0.1073. A mark on an unknown base still gives 1.0.
 
+The laminal mark ⟨ ̻⟩ sets the distributed feature and the apical mark ⟨ ̺⟩ clears it. Plain ⟨s z⟩ are not distributed, so the apical mark also adds a cost of 1/16: `segment_distance("s̺", "s")` is 0.0625 and `round(segment_distance("s̻", "s"), 4)` is 0.0426.
+
+An affricate is a stop letter and a fricative letter with the same voicing and the same major place (labial, coronal or dorsal), as in ⟨tʃ t͡ɕ p͡f k͡x⟩. It is a non-continuant segment with a delayed release, with the place of the fricative. A tie bar adds nothing to it, and a mark applies to the whole affricate. Two letters that differ in place, such as ⟨ks⟩, take the merged features of both letters.
+
 The `strict` flag controls unknown segments:
 
 ```python
@@ -104,7 +108,7 @@ import orthography2ipa
 from orthography2ipa.distance import inventory_distance
 
 inventory_distance(orthography2ipa.get("es"), orthography2ipa.get("pt-BR"))
-# InventoryDistance(jaccard=0.719, feature=0.069, shared=18/59)
+# InventoryDistance(jaccard=0.719, feature=0.052, shared=18/59)
 ```
 
 | Field | Type | Meaning |
@@ -126,7 +130,7 @@ Jaccard measures set overlap. It is 0.0 for identical inventories and 1.0 for no
 from orthography2ipa.distance import grapheme_divergence
 
 grapheme_divergence(orthography2ipa.get("es"), orthography2ipa.get("it"))
-# GraphemeDivergence(shared=45/87, ipa_dist=0.240, overlap=0.517)
+# GraphemeDivergence(shared=48/87, ipa_dist=0.230, overlap=0.552)
 
 grapheme_divergence(orthography2ipa.get("es"), orthography2ipa.get("ja"))
 # GraphemeDivergence(shared=0/366, ipa_dist=1.000, overlap=0.000)
@@ -193,7 +197,7 @@ combined = w_inventory × inventory.feature_mean + w_allophone × (1 - allophone
 from orthography2ipa.distance import phonological_distance
 
 phonological_distance(orthography2ipa.get("la"), orthography2ipa.get("it-IT"))
-# PhonologicalDistance(combined=0.266, inv=0.053, allo=0.414, [graph=0.108 not scored])
+# PhonologicalDistance(combined=0.272, inv=0.063, allo=0.414, [graph=0.110 not scored])
 ```
 
 | Field | Type | Meaning |
@@ -388,10 +392,10 @@ from orthography2ipa.distance import pairwise_distances
 
 langs = [orthography2ipa.get(c) for c in ("es", "pt", "it", "fr", "en")]
 matrix = pairwise_distances(langs, metric="combined")
-[round(d, 3) for d in matrix[0]]   # [0.0, 0.217, 0.265, 0.256, 0.376]
+[round(d, 3) for d in matrix[0]]   # [0.0, 0.22, 0.267, 0.259, 0.377]
 ```
 
-The `combined` metric has a narrow range. It gives 0.051 for `pt-BR` against `pt-PT` and 0.407 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
+The `combined` metric has a narrow range. It gives 0.044 for `pt-BR` against `pt-PT` and 0.404 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
 
 ---
 [← Revisions and pinning](revisions.md) · [Home](../index.md) · [Known limitations →](known_limitations.md)
