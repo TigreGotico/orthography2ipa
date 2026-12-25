@@ -420,10 +420,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | ipa_childes | 4106 | 0.3397‡ | - | - | 0.2966 | 0.2907 | 0.1320 | 0.1386 | [0.3328, 0.3459] | 0.1120 | research | espeak-derived |
 | is | ipadict | 60642 | 0.2354 | - | - | 0.2032 | 0.2003 | 0.1551 | 0.1580 | [0.2341, 0.2366] | 0.1117 | research | lexicon-derived |
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2018, 0.2075] | 0.2023 | research | crowd-scraped |
-| it | vox_communis | 48570 | 0.0951‡ | - | - | 0.0746 | 0.0693 | 0.8240 | 0.8606 | [0.0921, 0.0980] | 0.7075 | research | epitran-derived |
-| it | wikipron | 82278 | 0.0336 | - | - | 0.0174 | 0.0113 | 0.8671 | 0.9186 | [0.0330, 0.0341] | 0.7695 | research | crowd-scraped |
-| it-IT | clips_it | 349110 | 0.0257 | 0.8382 | - | 0.0108 | 0.0073 | 0.8949 | 0.9302 | [0.0255, 0.0259] | 0.7999 | research | lexicon-unverified |
-| it-IT | ipa_childes | 4583 | 0.2310‡ | - | - | 0.2057 | 0.2019 | 0.2688 | 0.2817 | [0.2256, 0.2361] | 0.2103 | research | espeak-derived |
+| it | vox_communis | 48570 | 0.0857‡ | - | - | 0.0709 | 0.0677 | 0.8500 | 0.8726 | [0.0827, 0.0886] | 0.7662 | research | epitran-derived |
+| it | wikipron | 82278 | 0.0286 | - | - | 0.0153 | 0.0103 | 0.8823 | 0.9257 | [0.0281, 0.0291] | 0.8013 | research | crowd-scraped |
+| it-IT | clips_it | 349110 | 0.0196 | 0.9450 | - | 0.0067 | 0.0049 | 0.9397 | 0.9546 | [0.0195, 0.0198] | 0.8591 | research | lexicon-unverified |
+| it-IT | ipa_childes | 4583 | 0.2220‡ | - | - | 0.2056 | 0.2041 | 0.2717 | 0.2769 | [0.2165, 0.2273] | 0.2352 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0441, 0.0635] | 0.7894 | research | lexicon-derived |
 | izh | wikipron | 7886 | 0.0092 | - | - | 0.0092 | 0.0092 | 0.9369 | 0.9369 | [0.0083, 0.0103] | 0.9369 | research | crowd-scraped |
 | ja | ipadict | 115500 | 0.3276 | - | - | 0.3276 | 0.3276 | 0.2845 | 0.2845 | [0.3259, 0.3294] | 0.2845 | research | lexicon-derived |
