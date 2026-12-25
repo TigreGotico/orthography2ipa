@@ -2220,23 +2220,38 @@ class Interpreter:
         return folded if len(folded) < len(syllables) else None
 
     def _merge_silent_syllables(self, word: str, ipa: str, path, sylls: List[str], idx: int) -> List[str]:
-        """*sylls* with each inner syllable after *idx* that has no vowel in *ipa* joined to the
-        syllable before it (com.plete.ly)."""
-        if idx < 0 or len(sylls) - idx < 3 or path is None or not path[2] or "".join(path[0]) != ipa:
+        """*sylls* with each syllable after *idx* that has no vowel in *ipa* joined to the
+        syllable before it (com.plete.ly, re.quire)."""
+        if idx < 0 or len(sylls) - idx < 2 or path is None or not path[2]:
+            return sylls
+        sounds = len(self.syllabify_for_mark(ipa))
+        joined = "".join(path[0])
+        if len(sylls) <= sounds or joined != ipa and len(self.syllabify_for_mark(joined)) != sounds:
             return sylls
         tokens = self.grapheme_tokens(word)
         pairs = list(self._token_index(tokens, path[2], path[0]))
-        if len(pairs) != len(path[2]):
+        ending = len(pairs) == len(path[2]) - 1
+        if len(pairs) != len(path[2]) and not ending:
             return sylls
         owner = self._map_tokens_to_syllables(tokens, sylls)
         voiced = {owner[t] for t, segment in pairs if self._vowel_offsets(segment)}
+        ends = list(accumulate(map(len, sylls)))
+        if not voiced.issuperset(range(idx + 1)) or any(
+                (self._vowel_offsets(segment) or [0])[0] > 0 and tokens[t].position + tokens[t].length > ends[owner[t]]
+                and self._c(word[tokens[t].position], "orth_vowel") and self._c(word[ends[owner[t]]], "orth_vowel")
+                for t, segment in pairs):
+            return sylls
+        if ending:
+            if idx + 1 >= sounds:
+                return sylls
+            return sylls[:sounds - 1] + ["".join(sylls[sounds - 1:])]
         out: List[str] = []
         for i, syll in enumerate(sylls):
-            if idx < i < len(sylls) - 1 and i not in voiced:
+            if i > idx and i not in voiced:
                 out[-1] += syll
             else:
                 out.append(syll)
-        return out if len(out) == len(self.syllabify_for_mark(ipa)) else sylls
+        return out if len(out) == sounds else sylls
 
     def _cut_written_syllables(self, word: str, ipa: str, path, syllables: List[str],
                                division: Optional[List[str]]) -> Optional[List[str]]:

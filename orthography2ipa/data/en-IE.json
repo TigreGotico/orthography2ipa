@@ -49,7 +49,7 @@
       "notes": "Irish Gaelic substrate: dental stops for θ/ð; clear l; intonation patterns; some syntax"
     }
   ],
-  "notes": "Hiberno-English / Irish English. Rhotic. /θ/ → [t̪] and /ð/ → [d̪] (dental stops — Gaelic substrate). Clear [l] everywhere (no dark l). GOAT/FACE often monophthongs [oː/eː]. Irish Gaelic substrate: significant lexical influence. Source: Wells (1982) vol. 2. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are and your are restated in this spec's rhotic notation. Wiktionary 'are' (revision 95563998) gives the Ireland strong form /aɹ/ or /ɑɹ/, written ɑːɹ as in car. Wiktionary 'your' (revision 94591594) has no Irish line; its rhotic forms are /jo(ː)ɹ/ and the RP /jɔː(ɹ)/ with the r, and this spec writes that vowel ɔː, as in for and yore, so your is jɔːɹ. ENDING \"ture\" is [tʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sure\" is [ʒəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssure\" is [ʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tures\" is [tʃəɹz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəɹd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəɹz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəɹd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəɹz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəɹd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\").",
+  "notes": "Hiberno-English / Irish English. Rhotic. /θ/ → [t̪] and /ð/ → [d̪] (dental stops — Gaelic substrate). Clear [l] everywhere (no dark l). GOAT/FACE often monophthongs [oː/eː]. Irish Gaelic substrate: significant lexical influence. Source: Wells (1982) vol. 2. WHOLE-WORD EXCEPTIONS: the parent's RP entries for are and your are restated in this spec's rhotic notation. Wiktionary 'are' (revision 95563998) gives the Ireland strong form /aɹ/ or /ɑɹ/, written ɑːɹ as in car. Wiktionary 'your' (revision 94591594) has no Irish line; its rhotic forms are /jo(ː)ɹ/ and the RP /jɔː(ɹ)/ with the r, and this spec writes that vowel ɔː, as in for and yore, so your is jɔːɹ. ENDING \"ture\" is [tʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sure\" is [ʒəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssure\" is [ʃəɹ], the reading of the spelling-to-sound tables (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tures\" is [tʃəɹz], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"tured\" is [tʃəɹd], the ending ⟨-ture⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sures\" is [ʒəɹz], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"sured\" is [ʒəɹd], the ending ⟨-sure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssures\" is [ʃəɹz], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"ssured\" is [ʃəɹd], the ending ⟨-ssure⟩ and an inflection (Wikipedia contributors 2026, \"English orthography\"). ENDING \"dger\" is [dʒəɹ], with the /ɹ/ of a rhotic accent (badger) (Carnegie Mellon University 2015, CMUdict, entry BADGER). ENDING \"dgers\" is [dʒəɹz], with the /ɹ/ of a rhotic accent (dodgers) (Carnegie Mellon University 2015, CMUdict, entry DODGERS). ENDING \"tioner\" is [ʃənəɹ], with the /ɹ/ of a rhotic accent (executioner) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONER). ENDING \"tioners\" is [ʃənəɹz], with the /ɹ/ of a rhotic accent (executioners) (Carnegie Mellon University 2015, CMUdict, entry EXECUTIONERS). ENDING \"ssioner\" is [ʃənəɹ], with the /ɹ/ of a rhotic accent (commissioner) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONER). ENDING \"ssioners\" is [ʃənəɹz], with the /ɹ/ of a rhotic accent (commissioners) (Carnegie Mellon University 2015, CMUdict, entry COMMISSIONERS). ENDING \"ifier\" is [ɪfaɪəɹ], with the /ɹ/ of a rhotic accent (amplifier) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIER). ENDING \"ifiers\" is [ɪfaɪəɹz], with the /ɹ/ of a rhotic accent (amplifiers) (Carnegie Mellon University 2015, CMUdict, entry AMPLIFIERS). ENDING \"tiators\" is [ʃieɪtəɹz], with the /ɹ/ of a rhotic accent (negotiators) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATORS). ENDING \"tiator\" is [ʃieɪtəɹ], with the /ɹ/ of a rhotic accent (negotiator) (Carnegie Mellon University 2015, CMUdict, entry NEGOTIATOR).",
   "quality": "skeleton",
   "script_type": "alphabet",
   "sources": [
@@ -72,6 +72,26 @@
       "url": "https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083",
       "pages": "Spelling-to-sound correspondences",
       "notes": "Revision 1383244083. The vowel table gives ⟨e⟩ 'final, only vowel in word' /iː/ (be, she) and the word-final ⟨u⟩ cell; row ⟨y⟩ 'word-final' gives /aɪ/ (by, sky) and the unstressed word-final ⟨y⟩ /i/ (any, city, happy); the sound-to-spelling table lists 'y...e, ye' and 'eye' among the spellings of /aɪ/. Row ⟨ow⟩ gives 'unstressed' /oʊ/ (yellow, teabowl, landowner) and 'stressed' /aʊ/ (owl, allow) or /oʊ/ (own, alow); the consonant row ⟨r, rr, rh, rrh⟩ gives /r/ 'elsewhere' (ray, parrot, rhyme, diarrhoea)."
+    },
+    {
+      "id": "cmudict",
+      "author": "Carnegie Mellon University",
+      "year": 2015,
+      "title": "The CMU Pronouncing Dictionary",
+      "publisher": null,
+      "url": "https://github.com/cmusphinx/cmudict",
+      "pages": null,
+      "notes": "BSD-style licence, copyright 1993-2015. Backs the closed-class rows of word_exceptions, in the strong form."
+    },
+    {
+      "id": "britfone301",
+      "author": "Llarena, J.",
+      "year": 2017,
+      "title": "Britfone, British English pronunciation dictionary, version 3.0.1",
+      "publisher": null,
+      "url": "https://github.com/JoseLlarena/Britfone",
+      "pages": null,
+      "notes": "MIT licence. Backs the closed-class rows of word_exceptions, in the strong form."
     }
   ],
   "wikipedia": [
@@ -90,6 +110,329 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_ORED",
+      "phonemes": [
+        "ɔːɹ",
+        "ɔːr",
+        "əɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ore"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "onored",
+        "colored",
+        "armored",
+        "sponsored",
+        "monitored",
+        "rumored",
+        "anchored",
+        "doctored",
+        "tailored",
+        "majored",
+        "censored",
+        "mirrored",
+        "tutored",
+        "mentored",
+        "favored",
+        "flavored",
+        "humored",
+        "labored",
+        "harbored",
+        "savored",
+        "authored",
+        "pastored",
+        "factored",
+        "tenored"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries SPONSORED, MONITORED, ANCHORED",
+      "citation_status": "cited",
+      "notes": "EN_GB_ORED with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_MEASUREMENT",
+      "phonemes": [
+        "jʊəɹ",
+        "ʊəɹ",
+        "jʊɹ",
+        "ʊɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "ure"
+      ],
+      "word_contains_grapheme": [
+        "asurement"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries MEASUREMENT",
+      "citation_status": "cited",
+      "notes": "EN_GB_MEASUREMENT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IER_RS",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "word_contains_grapheme": [
+        "barriers",
+        "carriers",
+        "couriers",
+        "glaciers",
+        "courtiers",
+        "terriers",
+        "warriers",
+        "clothiers",
+        "copiers",
+        "occupiers",
+        "suppliers"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries BARRIERS, CARRIERS",
+      "citation_status": "cited",
+      "notes": "EN_GB_IER_RS with the vowel of this accent.",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary"
+    },
+    {
+      "id": "EN_GB_AR_FULL_PRETONIC",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "artiller",
+        "armeni",
+        "artistic",
+        "articul",
+        "arthrit",
+        "particip",
+        "narcot",
+        "cartoon",
+        "bartend",
+        "carbox",
+        "harmoni",
+        "sardin",
+        "marsup"
+      ],
+      "word_contains_grapheme_not": [
+        "particul"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent. Britfone has no entry with ⟨artiller⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨marsup⟩, ⟨narcot⟩, ⟨sardin⟩."
+    },
+    {
+      "id": "EN_GB_AR_FULL",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "backyard",
+        "courtyard",
+        "graveyard",
+        "junkyard",
+        "shipyard",
+        "schoolyard",
+        "barnyard",
+        "farmyard",
+        "bodyguard",
+        "lifeguard",
+        "postcard",
+        "scorecard",
+        "discard",
+        "supermarket",
+        "kindergarten",
+        "superstar",
+        "rockstar",
+        "denmark",
+        "landmark",
+        "benchmark",
+        "bookmark",
+        "birthmark",
+        "discharg",
+        "seminar",
+        "guitar",
+        "boulevard",
+        "avatar",
+        "caviar",
+        "handlebar",
+        "crowbar"
+      ],
+      "word_contains_grapheme_not": [
+        "guitarist",
+        "seminara",
+        "seminary",
+        "seminari"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL with the vowel of this accent. Britfone has no entry with ⟨backyard⟩, ⟨barnyard⟩, ⟨birthmark⟩, ⟨bodyguard⟩, ⟨caviar⟩, ⟨crowbar⟩, ⟨farmyard⟩, ⟨graveyard⟩, ⟨handlebar⟩, ⟨junkyard⟩, ⟨landmark⟩, ⟨lifeguard⟩, ⟨rockstar⟩, ⟨schoolyard⟩, ⟨scorecard⟩, ⟨shipyard⟩, ⟨superstar⟩."
+    },
+    {
+      "id": "EN_GB_OR_FULL_PRETONIC",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "portray",
+        "cornel",
+        "cordel",
+        "portug",
+        "formation",
+        "organic",
+        "orchestral",
+        "mortal",
+        "normal",
+        "formal",
+        "torped",
+        "tornad",
+        "portfol",
+        "northeast",
+        "northwest",
+        "orlando",
+        "orthod",
+        "corpor"
+      ],
+      "word_contains_grapheme_not": [
+        "information",
+        "transformation",
+        "reformation",
+        "deformation",
+        "conformation",
+        "corporal",
+        "corporat",
+        "abnormal",
+        "incorpor"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent. Britfone has no entry with ⟨cordel⟩, ⟨cornel⟩, ⟨orchestral⟩."
+    },
+    {
+      "id": "EN_GB_WORD_NURSE",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "password",
+        "crossword",
+        "keyword",
+        "buzzword",
+        "catchword",
+        "underworld",
+        "netherworld"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+      "citation_status": "cited",
+      "notes": "EN_GB_WORD_NURSE with the vowel of this accent. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨netherworld⟩, ⟨underworld⟩."
+    },
+    {
+      "id": "EN_GB_BATH_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "f",
+        "s",
+        "n",
+        "ph",
+        "ss"
+      ],
+      "word_contains_grapheme": [
+        "aircraft",
+        "witchcraft",
+        "spacecraft",
+        "hovercraft",
+        "watercraft",
+        "broadcast",
+        "forecast",
+        "podcast",
+        "newscast",
+        "outcast",
+        "overcast",
+        "typecast",
+        "headmaster",
+        "webmaster",
+        "quartermaster",
+        "postmaster",
+        "transplant",
+        "autograph",
+        "paragraph",
+        "telegraph",
+        "sunglass",
+        "bypass",
+        "underpass",
+        "overpass"
+      ],
+      "word_contains_grapheme_not": [
+        "telegraphi",
+        "autographi",
+        "telegraphy",
+        "telegrapher",
+        "transplantat"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries AIRCRAFT, WITCHCRAFT, SPACECRAFT, HOVERCRAFT, BROADCAST, FORECAST, PODCAST, NEWSCASTER",
+      "citation_status": "cited",
+      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent. CMUdict has no entry with ⟨watercraft⟩."
+    },
     {
       "id": "EN_GB_UR_UNSTRESSED_PRECONS",
       "phonemes": [
@@ -156,12 +499,16 @@
         "waveform",
         "microform",
         "landlord",
-        "overlord"
+        "overlord",
+        "transform"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
       "citation_status": "cited",
-      "notes": "EN_GB_OR_FULL with the vowel of this accent."
+      "notes": "EN_GB_OR_FULL with the vowel of this accent.",
+      "word_contains_grapheme_not": [
+        "transformation"
+      ]
     },
     {
       "id": "EN_GB_ERED",
@@ -1260,6 +1607,16 @@
     "sures": "ʒəɹz",
     "sured": "ʒəɹd",
     "ssures": "ʃəɹz",
-    "ssured": "ʃəɹd"
+    "ssured": "ʃəɹd",
+    "dger": "dʒəɹ",
+    "dgers": "dʒəɹz",
+    "tioner": "ʃənəɹ",
+    "tioners": "ʃənəɹz",
+    "ssioner": "ʃənəɹ",
+    "ssioners": "ʃənəɹz",
+    "ifier": "ɪfaɪəɹ",
+    "ifiers": "ɪfaɪəɹz",
+    "tiators": "ʃieɪtəɹz",
+    "tiator": "ʃieɪtəɹ"
   }
 }
