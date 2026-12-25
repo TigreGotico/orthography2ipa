@@ -162,7 +162,7 @@ def test_clear_disables_the_packaged_lexicon(installed_en):
         rules_only(WORDS)
 
 
-# ─── precedence: word_exceptions > register / dir > packaged > rules ────────
+# ─── precedence: register / dir > packaged > word_exceptions > rules ────────
 
 def test_registered_lexicon_beats_packaged(installed_en, tmp_path):
     orthography2ipa.use_packaged_lexicons()
@@ -181,14 +181,16 @@ def test_lexicon_dir_beats_packaged(installed_en, tmp_path):
     assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == "ˈboʊsən"
 
 
-def test_spec_word_exceptions_beat_packaged(providers, tmp_path):
+def test_packaged_beats_the_word_rows_except_for_a_cliticless_word(providers, tmp_path):
     installed, _ = providers
     assert orthography2ipa.get("en-GB").word_exceptions["the"] == "ðə"
-    packaged = tsv(tmp_path, "packaged.tsv", f"boatswain\t{BOATSWAIN}\nthe\tθiː\n")
+    assert "garage" in orthography2ipa.get("en-GB").word_exceptions
+    packaged = tsv(tmp_path, "packaged.tsv", f"boatswain\t{BOATSWAIN}\ngarage\tˈtɛst\nthe\tθiː\n")
     installed.append(_EntryPoint("en-GB", lambda code: packaged))
     orthography2ipa.use_packaged_lexicons()
     engine = orthography2ipa.G2P("en-GB")
     assert engine.transcribe_word("boatswain") == BOATSWAIN
+    assert engine.transcribe_word("garage") == "ˈtɛst"
     assert engine.transcribe_word("the") == "ðə"
 
 
