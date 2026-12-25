@@ -67,8 +67,8 @@ def test_ig_has_schwa(nl, word, ipa):
     ("directie", "diːˈrɛksi"),
     ("suggestie", "sʏˈχɛsti"),
     ("kwestie", "ˈkʋɛsti"),
-    ("nationaal", "naːtʃouˈnaːl"),
-    ("station", "staːˈtʃɔn"),
+    ("nationaal", "nɑtʃouˈnaːl"),
+    ("station", "stɑˈtʃɔn"),
 ])
 def test_tie_and_tion(nl, word, ipa):
     """ipadict: -tie is [tsi], and [si] after n; -ctie [ksi], -stie [sti]."""
@@ -573,7 +573,7 @@ def test_tense_e_of_the_stem_after_ge(nl, word):
     ("glanzende", "χlɑnzəndə"),
     ("kruldistels", "krʏldɪstəls"),
     ("levendige", "leivəndəχə"),
-    ("afrekenbaar", "aːfreikəmbaːɹ"),
+    ("afrekenbaar", "ɑfreikəmbaːɹ"),
     ("zakmes", "zɑkmɛs"),  # guard
     ("scheermes", "sχeᵊɹmɛs"),  # guard
     ("proces", "prousɛs"),  # guard: ipadict proces /proː.ˈsɛs/

@@ -13,6 +13,9 @@ def nl():
     # stress_words
     ("kantoor", "kɑnˈtoᵊɹ"), ("alarmnummer", "aːˈlɑɹmnʏməɹ"), ("lawaai", "laːˈʋaːi"),
     ("toernooi", "tuɹˈnoːi"), ("banier", "baːˈniːɹ"), ("verkoop", "ˈvɛɹkoup"),
+    # the suffixes -aan and -ees (ANS §1.6.4.2), and native words with the same letters
+    ("italiaans", "itaːliˈaːns"), ("italiaanse", "itaːliˈaːnsə"), ("albanees", "ɑlbaːˈneis"), ("bestaan", "bəˈstaːn"),
+    ("opstaan", "ˈɔpstaːn"), ("parijs", "paːˈrɛis"),
     # a cluster takes voice as a whole
     ("kostbaar", "ˈkɔzdbaːɹ"), ("kwetsbaar", "ˈkʋɛdzbaːɹ"), ("doodsbang", "ˈdoudzbɑŋ"),
     # linking -en before a labial, and openbaar without the change
@@ -23,6 +26,13 @@ def nl():
     ("bijdrage", "ˈbɛidraːχə"), ("dagen", "ˈdaːχən"), ("zondagen", "ˈzɔndaːχən"),
     # the linking ⟨o⟩ before -scoop
     ("microscoop", "mikrouˈskoup"), ("bioscoop", "biɔˈskoup"),
+    # a tense vowel before ⟨st sp⟩ in a closed set of stems, and the lax default
+    ("assistent", "ɑsiˈstɛnt"), ("registreren", "reiχiˈstreᵊrən"), ("illustratie", "ɪlyˈstraːtsi"),
+    ("infrastructuur", "ˈɪnfraːstrʏktyːɹ"), ("kristal", "krɪsˈtɑl"), ("industrie", "ɪndʏsˈtri"),
+    # the prefix af- and a first part such as dak close their own syllable
+    ("afrekenen", "ˈɑfreikənən"), ("afrikaans", "aːfriˈkaːns"), ("dakloos", "ˈdɑklous"), ("daglicht", "ˈdɑχlɪχt"),
+    # reduced vowels that the spelling does not show
+    ("relatie", "rəˈlaːtsi"), ("kapitein", "kɑpiˈtɛin"), ("persoon", "pəɹˈsoun"),
     # loans with a foreign spelling
     ("computer", "kɔmˈpjutəɹ"), ("chauffeur", "ʃouˈføᵊɹ"), ("toilet", "tʋɑˈlɛt"),
     ("sociaal", "souˈʃaːl"), ("cheque", "ˈʃɛk"), ("baby", "ˈbeibi"), ("crisis", "ˈkrisɪs"),
