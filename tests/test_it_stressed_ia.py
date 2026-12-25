@@ -96,7 +96,7 @@ WORDS = [
 
 # the glide is the DìPIn reading
 GLIDE = [
-    ("colonia", 407, "koˈlonja"), ("arteria", 277, "arˈtɛrja"),
+    ("colonia", 407, "koˈlɔnja"), ("arteria", 277, "arˈtɛrja"),
     ("miseria", 661, "miˈzɛrja"), ("materia", 641, "maˈtɛrja"),
     ("storia", 889, "ˈstɔrja"), ("gloria", 534, "ˈɡlɔrja"),
     ("memoria", 648, "meˈmɔrja"), ("vittoria", 967, "viˈtːɔrja"),
@@ -123,7 +123,7 @@ OID_IFD = [
 ]
 
 # the closing diphthong before no ⟨d⟩ stays a glide
-OI_KEPT = [("poi", "ˈpoj"), ("noi", "ˈnoj"), ("voi", "ˈvoj")]
+OI_KEPT = [("poi", "ˈpɔj"), ("noi", "ˈnoj"), ("voi", "ˈvoj")]
 
 
 @pytest.mark.parametrize("suffix,word,page,expected", ENDINGS)

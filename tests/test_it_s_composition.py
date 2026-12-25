@@ -225,7 +225,7 @@ NO_CHANGE_PINS = {
     "prosa": "ˈprɔza",
     "radioso": "raˈdjozo",
     "residuo": "reˈzidwo",
-    "resistere": "reziˈstere",
+    "resistere": "reˈzistere",
     "risanamento": "rizanaˈmento",
     "risanato": "rizaˈnato",
     "risata": "riˈzata",
