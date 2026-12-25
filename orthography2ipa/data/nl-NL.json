@@ -1170,6 +1170,14 @@
     "rechercheur": "reiʃɛɹˈʃøᵊɹ",
     "komaan": "kɔˈmaːn",
     "computer": "kɔmˈpjutəɹ",
+    "inconsistentie": "ɪŋkɔnsɪˈstɛnsi",
+    "polyhistor": "pouliˈɦɪstɔɹ",
+    "versjteren": "vəɹˈʃteᵊrən",
+    "cederen": "ˈseidərən",
+    "tenderen": "ˈtɛndərən",
+    "computeren": "kɔmˈpjutərən",
+    "computert": "kɔmˈpjutəɹt",
+    "computerde": "kɔmˈpjutəɹdə",
     "sheriff": "ˈʃɛrəf",
     "sergeant": "sɛɹˈʒɑnt",
     "ah": "ˈaː",
@@ -6365,6 +6373,7 @@
         "entage",
         "epage",
         "etageb",
+        "etagew",
         "ettage",
         "ffage",
         "finage",
@@ -6439,12 +6448,32 @@
       "word_contains_grapheme_not": [
         "camera",
         "agend",
-        "agent"
+        "agent",
+        "agebied",
+        "agebruik",
+        "ageluid",
+        "ageval",
+        "ageweld",
+        "agezel",
+        "coronage",
+        "malariage",
+        "guerrillage",
+        "gorillage",
+        "dramage",
+        "panoramage",
+        "pyjamage",
+        "vanillage",
+        "pastage",
+        "notage",
+        "cafetariage",
+        "operage",
+        "deltage",
+        "villagebo"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage).",
+      "notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage). A noun in ⟨a⟩ before a second part in ge- keeps [ɣ] (cameragebruik, deltagebied, operagebouw).",
       "followed_by_grapheme_2": [
         "a",
         "aa",
@@ -6585,6 +6614,7 @@
         "entage",
         "epage",
         "etageb",
+        "etagew",
         "ettage",
         "ffage",
         "finage",
@@ -6659,7 +6689,27 @@
       "word_contains_grapheme_not": [
         "camera",
         "agend",
-        "agent"
+        "agent",
+        "agebied",
+        "agebruik",
+        "ageluid",
+        "ageval",
+        "ageweld",
+        "agezel",
+        "coronage",
+        "malariage",
+        "guerrillage",
+        "gorillage",
+        "dramage",
+        "panoramage",
+        "pyjamage",
+        "vanillage",
+        "pastage",
+        "notage",
+        "cafetariage",
+        "operage",
+        "deltage",
+        "villagebo"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -6784,7 +6834,27 @@
       "word_contains_grapheme_not": [
         "camera",
         "agend",
-        "agent"
+        "agent",
+        "agebied",
+        "agebruik",
+        "ageluid",
+        "ageval",
+        "ageweld",
+        "agezel",
+        "coronage",
+        "malariage",
+        "guerrillage",
+        "gorillage",
+        "dramage",
+        "panoramage",
+        "pyjamage",
+        "vanillage",
+        "pastage",
+        "notage",
+        "cafetariage",
+        "operage",
+        "deltage",
+        "villagebo"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
@@ -11550,13 +11620,61 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): a stressed single vowel letter in the first syllable is lax before ⟨ch⟩ in 134 words and tense in 5 (lachen, lichaam), and lax before ⟨x⟩ in 112 words and tense in 12 (taxi). The spelling never doubles ⟨ch x⟩."
     },
     {
+      "id": "NL_MAIS_A",
+      "phonemes": [
+        "aː"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "ï"
+      ],
+      "word_contains_grapheme": [
+        "maïs"
+      ],
+      "word_contains_grapheme_not": [
+        "lamaïs"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "maïs and its compounds have one syllable with a short vowel and a glide: INT mais ˈmɑjs, maiskolf ˈmɑjs.kɔlf. lamaïsme has another stem."
+    },
+    {
+      "id": "NL_MAIS_GLIDE",
+      "phonemes": [
+        "i",
+        "ɪ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ï"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "maïs"
+      ],
+      "word_contains_grapheme_not": [
+        "lamaïs"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "NL_MAIS_A for the glide. The spec writes the glide of a diphthong as [i], as in lawaai."
+    },
+    {
       "id": "NL_LAX_I_BEFORE_S_CLUSTER",
       "phonemes": [
         "i"
       ],
       "surface": "ɪ",
       "grapheme": [
-        "i"
+        "i",
+        "ï"
       ],
       "followed_by_grapheme": [
         "s"
@@ -11565,7 +11683,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): a stressed single vowel letter in the first syllable is lax before ⟨s⟩ + consonant in 1455 words and tense in 53 (kosten, gisteren). ANS §1.2.1.3 divides such a cluster after the ⟨s⟩ (\"as.ter, as.pect, vis.cose\") and requires a consonant after a lax vowel in the rhyme. The vowel stays tense in the stems of word_contains_grapheme_not, and the cluster opens the next syllable: INT prints assistent ɑ.siː.ˈstɛnt, registreren, administratie, historisch.",
+      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): a stressed single vowel letter in the first syllable is lax before ⟨s⟩ + consonant in 1455 words and tense in 53 (kosten, gisteren). ANS §1.2.1.3 divides such a cluster after the ⟨s⟩ (\"as.ter, as.pect, vis.cose\") and requires a consonant after a lax vowel in the rhyme. The vowel stays tense in the stems of word_contains_grapheme_not, and the cluster opens the next syllable: INT prints assistent ɑ.siː.ˈstɛnt, registreren, administratie, historisch. The rule also reads ⟨ï⟩: INT prints egoisme eː.ɣoː.ˈʋɪs.mə.",
       "word_contains_grapheme_not": [
         "assistent",
         "assister",
@@ -13464,7 +13582,20 @@
         "elastiek",
         "plastiek",
         "logistiek",
-        "gotiek"
+        "gotiek",
+        "didactiek",
+        "dialectiek",
+        "boetiek",
+        "thematiek",
+        "blematiek",
+        "gymnastiek",
+        "reumatiek",
+        "artistiek",
+        "fanatiek",
+        "politiekadv",
+        "politiekact",
+        "digestieko",
+        "hostiek"
       ]
     },
     {
@@ -13761,7 +13892,20 @@
         "elastiek",
         "plastiek",
         "logistiek",
-        "gotiek"
+        "gotiek",
+        "didactiek",
+        "dialectiek",
+        "boetiek",
+        "thematiek",
+        "blematiek",
+        "gymnastiek",
+        "reumatiek",
+        "artistiek",
+        "fanatiek",
+        "politiekadv",
+        "politiekact",
+        "digestieko",
+        "hostiek"
       ]
     },
     {
@@ -13857,6 +14001,7 @@
         "rthou",
         "rthu",
         "stha",
+        "stheem",
         "stheer",
         "stho",
         "sthu",
@@ -13986,7 +14131,14 @@
         "atherton",
         "etherton",
         "methamf",
-        "nightho"
+        "nightho",
+        "brython",
+        "amethyst",
+        "anthelm",
+        "ophthalm",
+        "xanthel",
+        "zarath",
+        "lathum"
       ]
     },
     {

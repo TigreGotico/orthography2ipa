@@ -43,7 +43,16 @@ def nl():
     ("energiegebruik", "ˈeinɛɹʒiχəbrœyk"), ("bagagewagen", "ˈbaːχaːʒəʋaːχən"), ("bagagerek", "ˈbaːχaːʒərɛk"),
     ("genezingspercentage", "χənəzɪŋspəɹsɛnˈtaːʒə"), ("sportagenda", "ˈspɔɹtaːχəndaː"),
     ("cameragebruik", "ˈkaːməraːχəbrœyk"), ("gecorrigeerd", "χəkɔriˈʒeᵊɹt"),
+    ("montagebouw", "ˈmɔntaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "ˈmaːlaːriaːχəbit"),
+    # ⟨ï⟩ before ⟨sm⟩ is lax: INT egoisme eː.ɣoː.ˈʋɪs.mə
+    ("egoïsme", "eiχouˈɪsmə"), ("atheïsme", "aːteiˈɪsmə"),
+    ("maïs", "ˈmɑis"), ("maïskolf", "ˈmɑiskɔlf"), ("lamaïsme", "laːmaːˈɪsmə"),
+    # a word that a rule for its neighbours misreads
+    ("inconsistentie", "ɪŋkɔnsɪˈstɛnsi"), ("consistentie", "kɔnsiˈstɛnsi"), ("polyhistor", "pouliˈɦɪstɔɹ"),
+    ("cederen", "ˈseidərən"), ("computeren", "kɔmˈpjutərən"),
+    ("amethyst", "ˈaːmətist"), ("ernstheem", "ˈɛɹnstɦeim"), ("gruisthee", "ˈχrœystei"),
     # -tie and -tiek before a vowel
+    ("boetiekunie", "butiˈkyni"), ("politiekadviseur", "poulitikɑtfiˈsøᵊɹ"), ("politiekaart", "pouˈlitsikaːɹt"),
     ("atletiekunie", "ɑtlətiˈkyni"), ("politiekunde", "pouˈlitikʏndə"), ("politiekantoor", "pouˈlitsikɑntoᵊɹ"),
     # afro- is not the prefix af-
     ("afro", "ˈaːfrou"), ("afro-look", "ˈaːfrou ˈlouk"), ("afronden", "ˈɑfrɔndən"),
