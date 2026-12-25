@@ -24,6 +24,26 @@ CLASSES = {
     "horse": ("ˈhɔːs", "ˈhɔɹs"), "nurse": ("ˈnɜːs", "ˈnɝs"),
     "change": ("ˈtʃeɪndʒ", "ˈtʃeɪndʒ"), "taste": ("ˈteɪst", "ˈteɪst"),
 }
+# Jones 1919 prints [s], the open-syllable vowel and the stress before ⟨-sive⟩:
+# abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, exclusive p. 135,
+# explosive p. 138, invasive p. 208, persuasive p. 287. exaggerate is on p. 135.
+SIVE = {
+    "abusive": ("əˈbjuːsɪv", "əˈbjusɪv"), "adhesive": ("ədˈhiːsɪv", "ədˈhisɪv"),
+    "decisive": ("dɪˈsaɪsɪv", "dɪˈsaɪsɪv"), "evasive": ("ɪˈveɪsɪv", "ɪˈveɪsɪv"),
+    "exclusive": ("ɪkˈskluːsɪv", "ɪkˈsklusɪv"),
+    "exclusively": ("ɪkˈskluːsɪvli", "ɪkˈsklusɪvli"),
+    "explosives": ("ɪkˈspləʊsɪvz", "ɪkˈsploʊsɪvz"),
+    "invasive": ("ɪnˈveɪsɪv", "ɪnˈveɪsɪv"),
+    "persuasive": ("pəˈsweɪsɪv", "pɚˈsweɪsɪv"),
+}
+# No [j] after a consonant and ⟨l⟩, and [ks] in the prefix exa- "10¹⁸".
+CLUSTER = {
+    "including": ("ɪnˈkluːdɪŋ", "ɪnˈkludɪŋ"), "plumage": ("ˈpluːmɪdʒ", "ˈplumɪdʒ"),
+    "pluto": ("ˈpluːtəʊ", "ˈplutoʊ"),
+    "exabyte": ("ˈɛksəbaɪt", "ˈɛksəbaɪt"),
+    "exact": ("ɪɡˈzækt", "ɪɡˈzækt"), "examine": ("ɪɡˈzæmɪn", "ɪɡˈzæmɪn"),
+    "exaggerate": ("ɪɡˈzædʒəɹeɪt", "ɪɡˈzædʒəɹeɪt"),
+}
 KEEP = {
     "mankind": ("ˈmænkaɪnd", "ˈmænkaɪnd"),
     "meaningless": ("ˈmiːnɪŋləs", "ˈminɪŋləs"),
@@ -54,7 +74,7 @@ CLOSED = {
     "through": ("θɹuː", "θɹu"),
     "enough": ("ɪˈnʌf", "ɪˈnʌf"),
 }
-ROWS = {**CLASSES, **KEEP}
+ROWS = {**CLASSES, **SIVE, **CLUSTER, **KEEP}
 
 
 @pytest.fixture(scope="module")

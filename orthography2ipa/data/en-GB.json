@@ -2364,7 +2364,19 @@
     "ironed": "ˈaɪənd",
     "dictionaries": "ˈdɪkʃənəɹiz",
     "secretaries": "ˈsɛkɹɪtəɹiz",
-    "categories": "ˈkætɪɡəɹiz"
+    "categories": "ˈkætɪɡəɹiz",
+    "exaggerate": "ɪɡˈzædʒəɹeɪt",
+    "exaggerates": "ɪɡˈzædʒəɹeɪts",
+    "exaggerated": "ɪɡˈzædʒəɹeɪtɪd",
+    "exaggerating": "ɪɡˈzædʒəɹeɪtɪŋ",
+    "exaggeration": "ɪɡˌzædʒəˈɹeɪʃən",
+    "exaggerations": "ɪɡˌzædʒəˈɹeɪʃənz",
+    "persuasive": "pəˈsweɪsɪv",
+    "persuasively": "pəˈsweɪsɪvli",
+    "persuasion": "pəˈsweɪʒən",
+    "recluse": "ɹɪˈkluːs",
+    "recluses": "ɹɪˈkluːsɪz",
+    "cred": "ˈkɹɛd"
   },
   "timespan": {
     "start_year": 1500,
@@ -6053,7 +6065,8 @@
         "executives",
         "motives",
         "captives",
-        "olives"
+        "olives",
+        "sives"
       ],
       "followed_by_grapheme": [
         "c",
@@ -6487,6 +6500,235 @@
       "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
       "citation_status": "cited",
       "notes": "⟨u⟩ keeps its full value without [j] after ⟨l⟩ in absolute."
+    },
+    {
+      "id": "EN_GB_A_BEFORE_SIVE",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "asiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "A stressed vowel letter before ⟨-sive⟩ has its open-syllable value: Jones 1919 prints i'veisiv, ad'hiːsiv, di'saisiv, iks'plousiv."
+    },
+    {
+      "id": "EN_GB_E_BEFORE_SIVE",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "i"
+      ],
+      "surface": "iː",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "esiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "A stressed vowel letter before ⟨-sive⟩ has its open-syllable value: Jones 1919 prints i'veisiv, ad'hiːsiv, di'saisiv, iks'plousiv."
+    },
+    {
+      "id": "EN_GB_I_BEFORE_SIVE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "isiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "A stressed vowel letter before ⟨-sive⟩ has its open-syllable value: Jones 1919 prints i'veisiv, ad'hiːsiv, di'saisiv, iks'plousiv."
+    },
+    {
+      "id": "EN_GB_O_BEFORE_SIVE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "osiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "A stressed vowel letter before ⟨-sive⟩ has its open-syllable value: Jones 1919 prints i'veisiv, ad'hiːsiv, di'saisiv, iks'plousiv."
+    },
+    {
+      "id": "EN_GB_U_BEFORE_SIVE",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "abusiv",
+        "fusiv"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, effusive p. 124",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ before ⟨-sive⟩ keeps its [j] after a labial: abusive, effusive."
+    },
+    {
+      "id": "EN_GB_LU_CLUSTER",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "uː",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "word_contains_grapheme_not": [
+        "gluten"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ in an open syllable after a consonant and ⟨l⟩ has no [j]: including, glucose, plumage. gluten has a row of its own."
+    },
+    {
+      "id": "EN_GB_SIVE_S",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "v",
+        "ve"
+      ],
+      "word_contains_grapheme": [
+        "asiv",
+        "esiv",
+        "isiv",
+        "osiv",
+        "usiv"
+      ],
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "The ⟨s⟩ of ⟨-sive⟩ is [s] after a vowel: abusive, decisive, exclusive."
     },
     {
       "id": "EN_GB_LU_INITIAL",
@@ -8264,7 +8506,9 @@
         "exercis",
         "exodus",
         "exorc",
-        "execut"
+        "execut",
+        "exab",
+        "exoskel"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨x⟩, /ɡz/",
@@ -13868,7 +14112,17 @@
       "tional",
       "sional",
       "iance",
-      "ience"
+      "ience",
+      "asive",
+      "esive",
+      "isive",
+      "osive",
+      "usive",
+      "asives",
+      "esives",
+      "isives",
+      "osives",
+      "usives"
     ],
     "penult_stress_endings": [
       "ic",
@@ -14104,7 +14358,11 @@
       "evac",
       "event",
       "evolv",
-      "exa",
+      "exac",
+      "exag",
+      "exal",
+      "exam",
+      "exas",
       "excee",
       "exch",
       "exci",
@@ -14295,7 +14553,25 @@
       "repossess",
       "affront",
       "suburbia",
-      "suburban"
+      "suburban",
+      "evas",
+      "invas",
+      "pervas",
+      "corros",
+      "divis",
+      "elus",
+      "adhes",
+      "cohes",
+      "abras",
+      "deris",
+      "reclus",
+      "explos",
+      "effus",
+      "obtrus",
+      "allus",
+      "delus",
+      "diffus",
+      "incis"
     ],
     "final_stress_endings": [
       "ee",

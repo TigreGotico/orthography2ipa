@@ -182,6 +182,16 @@
       "url": "https://archive.org/details/americanpronunci00keny",
       "pages": null,
       "notes": "§§352-357: the r diphthongs of General American."
+    },
+    {
+      "id": "jones1919",
+      "author": "Jones, D.",
+      "year": 1919,
+      "title": "An English Pronouncing Dictionary",
+      "publisher": "J. M. Dent & Sons, London and Toronto",
+      "pages": null,
+      "notes": "Dictionary entries, cited by page.",
+      "url": "https://archive.org/details/englishpronounci00jone_0"
     }
   ],
   "wikipedia": [
@@ -1715,6 +1725,206 @@
       "locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
       "citation_status": "cited",
       "notes": "EN_GB_U_FULL_L with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_A_BEFORE_SIVE",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "asiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "EN_GB_A_BEFORE_SIVE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_E_BEFORE_SIVE",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "i"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "esiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "EN_GB_E_BEFORE_SIVE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_I_BEFORE_SIVE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "isiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "EN_GB_I_BEFORE_SIVE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_BEFORE_SIVE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "osiv"
+      ],
+      "stress": "stressed",
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, adhesive p. 5, decisive p. 96, evasive p. 134, explosive p. 138, invasive p. 208",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_BEFORE_SIVE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_BEFORE_SIVE",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "abusiv",
+        "fusiv"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "source_id": "jones1919",
+      "locator": "abusive p. 3, effusive p. 124",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_BEFORE_SIVE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_LU_CLUSTER",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "stressed",
+      "preceded_by_phoneme": [
+        "l"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "word_contains_grapheme_not": [
+        "gluten"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, rows ⟨u⟩ and ⟨ue⟩ after a consonant and ⟨l⟩",
+      "citation_status": "cited",
+      "notes": "EN_GB_LU_CLUSTER with the vowel of this accent."
     },
     {
       "id": "EN_GB_LU_INITIAL",
@@ -6049,6 +6259,18 @@
     "ironed": "ˈaɪɚnd",
     "dictionaries": "ˈdɪkʃənɛɹiz",
     "secretaries": "ˈsɛkɹətɛɹiz",
-    "categories": "ˈkætəɡɔɹiz"
+    "categories": "ˈkætəɡɔɹiz",
+    "exaggerate": "ɪɡˈzædʒəɹeɪt",
+    "exaggerates": "ɪɡˈzædʒəɹeɪts",
+    "exaggerated": "ɪɡˈzædʒəɹeɪtɪd",
+    "exaggerating": "ɪɡˈzædʒəɹeɪtɪŋ",
+    "exaggeration": "ɪɡˌzædʒəˈɹeɪʃən",
+    "exaggerations": "ɪɡˌzædʒəˈɹeɪʃənz",
+    "persuasive": "pɚˈsweɪsɪv",
+    "persuasively": "pɚˈsweɪsɪvli",
+    "persuasion": "pɚˈsweɪʒən",
+    "recluse": "ˈɹɛklus",
+    "recluses": "ˈɹɛklusɪz",
+    "cred": "ˈkɹɛd"
   }
 }

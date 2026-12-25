@@ -457,29 +457,15 @@ def test_en_gb_stem_ed_monosyllables_are_not_past_tense(word, expected):
     assert _t("en-GB", word) == expected
 
 
-@pytest.mark.xfail(
-    reason=(
-        "Known residual, PR #856 fix round: obstruent+liquid cluster-onset "
-        "monosyllables whose /Cɛd/ IS the stem (bled, bred, cred, fled, "
-        "pled, shred, sled, sped) still mis-syncope, because the stem "
-        "grapheme immediately before the mute <e> (a consonant) is "
-        "indistinguishable, at the grapheme-class level, from a genuine "
-        "polysyllabic stem's final consonant before the same ending — both "
-        "read as 'consonant' two graphemes back. Unlike the plain /Cɛd/ "
-        "monosyllables above, this class has no citable phonological "
-        "condition to close it (deliberately not enumerated in "
-        "word_exceptions — see PR body residual list)."
-    ),
-    strict=True, raises=AssertionError,
-)
 @pytest.mark.parametrize("word,expected", [
     ("bled", "blɛd"), ("bred", "bɹɛd"), ("cred", "kɹɛd"),
     ("fled", "flɛd"), ("pled", "plɛd"), ("shred", "ʃɹɛd"),
     ("sled", "slɛd"), ("sped", "spɛd"),
 ])
-def test_en_gb_cluster_onset_ed_monosyllables_are_a_known_residual(
+def test_en_gb_cluster_onset_ed_monosyllables_have_word_rows(
         word, expected):
-    """Documented hole, not a regression to chase: see docstring above."""
+    """The spelling does not tell the stem <-ed> of these words from the past
+    ending, so each one is a row of ``word_exceptions``."""
     assert _t("en-GB", word) == expected
 
 
