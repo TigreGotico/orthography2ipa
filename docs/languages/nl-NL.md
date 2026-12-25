@@ -250,12 +250,17 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 265 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 271 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `NL_LOAN_G_ZH` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, before ⟨e⟩ ⟨é⟩ ⟨ee⟩ ⟨i⟩ ⟨ie⟩, with more context in the spec | - | - |
-| `NL_LOAN_G_ZH_WORD` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, before ⟨e⟩ ⟨i⟩ ⟨ie⟩, in 19 listed words | - | - |
+| `NL_LOAN_G_AGE` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨a⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_AGE_FINAL` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨a⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_AGE_STRESSED` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨a⟩, before ⟨é⟩ ⟨ee⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_AGE_BEFORE_NR` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨a⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_BEFORE_I` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨r⟩ ⟨i⟩ ⟨a⟩ ⟨ou⟩ ⟨o⟩, before ⟨i⟩ ⟨ie⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_GEREN` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, after ⟨r⟩ ⟨i⟩ ⟨e⟩, before ⟨e⟩ ⟨ee⟩, with more context in the spec | - | - |
+| `NL_LOAN_G_ZH_WORD` | /ɣ x χ/ → [ʒ], spelled ⟨g⟩, before ⟨e⟩ ⟨i⟩ ⟨ie⟩, in 25 listed words | - | - |
 | `NL_TENSE_E_BEFORE_R_Y` | /eː/ → [eᵊ], spelled ⟨e⟩, before ⟨r⟩, with more context in the spec | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_TE_ME_DE_SCHWA` | /eː ɛ/ → [ə], unstressed, after a consonant, spelled ⟨e⟩, in 30 listed words, with more context in the spec | - | - |
 | `NL_PRECIES_SCHWA` | /eː/ → [ə], unstressed, spelled ⟨e⟩, in 6 listed words | - | - |
@@ -482,6 +487,7 @@ The spec applies 265 allophone rules after the letters are read. The change colu
 | `NL_TIE_COMPOUND_AFTER_OBSTRUENT` | /t/ → [s], spelled ⟨t⟩, after ⟨c⟩ ⟨p⟩ ⟨n⟩, before ⟨ie⟩, with more context in the spec | - | - |
 | `NL_TIE_COMPOUND` | /t/ → [ts], spelled ⟨t⟩, before ⟨ie⟩, with more context in the spec | - | - |
 | `NL_T_H_BOUNDARY` | insert [ɦ] after /t/, spelled ⟨th⟩, after ⟨ch⟩ ⟨s⟩ ⟨f⟩ ⟨p⟩ ⟨k⟩, with more context in the spec | - | - |
+| `NL_THEEK` | /t/ → [t], spelled ⟨th⟩, before ⟨ee⟩, with more context in the spec | - | - |
 | `NL_T_H_STEM` | insert [ɦ] after /t/, not word-initially, spelled ⟨th⟩, with more context in the spec | - | - |
 | `NL_T_H_UIT` | insert [ɦ] after /t/, spelled ⟨th⟩, after ⟨ui⟩ | - | - |
 | `NL_T_H_ONT` | insert [ɦ] after /t/, spelled ⟨th⟩, after ⟨n⟩, with more context in the spec | - | - |
