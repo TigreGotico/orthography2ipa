@@ -54,6 +54,16 @@
   "script_type": "alphabet",
   "sources": [
     {
+      "id": "chomsky_halle1968",
+      "author": "Chomsky, N. & Halle, M.",
+      "year": 1968,
+      "title": "The Sound Pattern of English",
+      "publisher": "Harper & Row",
+      "url": null,
+      "pages": null,
+      "notes": "§4 on palatalization of a stem-final coronal before the -ion suffix: the citation for the ⟨-tion⟩/⟨-cion⟩/⟨-cian⟩/⟨-tial⟩/⟨-cious⟩ grammatical_endings family, and for the affricate outcome after ⟨s⟩."
+    },
+    {
       "id": "wells1982_vol3",
       "author": "Wells, J.C.",
       "year": 1982,
@@ -687,13 +697,6 @@
       "followed_by_grapheme_2": [
         "e"
       ],
-      "followed_by_grapheme_3": [
-        "f",
-        "l",
-        "m",
-        "n",
-        "s"
-      ],
       "word_contains_grapheme": [
         "obeful",
         "obeless",
@@ -801,13 +804,6 @@
       ],
       "followed_by_grapheme_2": [
         "e"
-      ],
-      "followed_by_grapheme_3": [
-        "f",
-        "l",
-        "m",
-        "n",
-        "s"
       ],
       "word_contains_grapheme": [
         "ubeful",
@@ -2089,9 +2085,6 @@
       "followed_by_grapheme_2": [
         "e"
       ],
-      "followed_by_grapheme_3": [
-        "l"
-      ],
       "word_contains_grapheme": [
         "bely",
         "cely",
@@ -2152,9 +2145,6 @@
       "followed_by_grapheme_2": [
         "e"
       ],
-      "followed_by_grapheme_3": [
-        "l"
-      ],
       "word_contains_grapheme": [
         "bely",
         "cely",
@@ -2213,9 +2203,6 @@
       ],
       "followed_by_grapheme_2": [
         "e"
-      ],
-      "followed_by_grapheme_3": [
-        "l"
       ],
       "word_contains_grapheme": [
         "bely",
@@ -5798,9 +5785,9 @@
     "humanity": "hjuˈmænɪti",
     "areas": "ˈɛɹiəz",
     "arguing": "ˈɑɹɡjuɪŋ",
-    "blah": "ˈblɑː",
-    "nah": "ˈnɑː",
-    "aah": "ˈɑː",
+    "blah": "ˈblɑ",
+    "nah": "ˈnɑ",
+    "aah": "ˈɑ",
     "location": "loʊˈkeɪʃən",
     "locations": "loʊˈkeɪʃənz",
     "issue": "ˈɪʃu",
@@ -5963,6 +5950,105 @@
     "imaginary": "ɪˈmædʒənɛɹi",
     "category": "ˈkætəɡɔɹi",
     "secondary": "ˈsɛkəndɛɹi",
-    "literary": "ˈlɪtəɹɛɹi"
+    "literary": "ˈlɪtəɹɛɹi",
+    "harbours": "ˈhɑɹbɚz",
+    "harboured": "ˈhɑɹbɚd",
+    "harbouring": "ˈhɑɹbəɹɪŋ",
+    "colourful": "ˈkʌlɚfəl",
+    "colourless": "ˈkʌlɚləs",
+    "colouring": "ˈkʌləɹɪŋ",
+    "odours": "ˈoʊdɚz",
+    "tumours": "ˈtumɚz",
+    "parlours": "ˈpɑɹlɚz",
+    "saviours": "ˈseɪvjɚz",
+    "endeavours": "ɪnˈdɛvɚz",
+    "behaviours": "bɪˈheɪvjɚz",
+    "behavioural": "bɪˈheɪvjəɹəl",
+    "clamour": "ˈklæmɚ",
+    "vigour": "ˈvɪɡɚ",
+    "rigour": "ˈɹɪɡɚ",
+    "savour": "ˈseɪvɚ",
+    "ardour": "ˈɑɹdɚ",
+    "fervour": "ˈfɝvɚ",
+    "candour": "ˈkændɚ",
+    "contour": "ˈkɑntʊɹ",
+    "contours": "ˈkɑntʊɹz",
+    "honourable": "ˈɑnəɹəbəl",
+    "honouring": "ˈɑnəɹɪŋ",
+    "favourable": "ˈfeɪvəɹəbəl",
+    "favouring": "ˈfeɪvəɹɪŋ",
+    "encourage": "ɪnˈkɝɪdʒ",
+    "encourages": "ɪnˈkɝɪdʒɪz",
+    "encouraged": "ɪnˈkɝɪdʒd",
+    "encouraging": "ɪnˈkɝɪdʒɪŋ",
+    "encouragement": "ɪnˈkɝɪdʒmənt",
+    "discourage": "dɪsˈkɝɪdʒ",
+    "discourages": "dɪsˈkɝɪdʒɪz",
+    "discouraged": "dɪsˈkɝɪdʒd",
+    "discouraging": "dɪsˈkɝɪdʒɪŋ",
+    "flourish": "ˈflɝɪʃ",
+    "flourishes": "ˈflɝɪʃɪz",
+    "flourished": "ˈflɝɪʃt",
+    "flourishing": "ˈflɝɪʃɪŋ",
+    "nourish": "ˈnɝɪʃ",
+    "nourished": "ˈnɝɪʃt",
+    "nourishing": "ˈnɝɪʃɪŋ",
+    "nourishment": "ˈnɝɪʃmənt",
+    "journeys": "ˈdʒɝniz",
+    "journeyed": "ˈdʒɝnid",
+    "courtesy": "ˈkɝtəsi",
+    "courteous": "ˈkɝtiəs",
+    "adjourn": "əˈdʒɝn",
+    "adjourns": "əˈdʒɝnz",
+    "adjourned": "əˈdʒɝnd",
+    "resource": "ˈɹisɔɹs",
+    "resources": "ˈɹisɔɹsɪz",
+    "resourceful": "ɹɪˈsɔɹsfəl",
+    "fled": "ˈflɛd",
+    "bled": "ˈblɛd",
+    "bred": "ˈbɹɛd",
+    "inbred": "ˈɪnbɹɛd",
+    "shred": "ˈʃɹɛd",
+    "sled": "ˈslɛd",
+    "bobsled": "ˈbɑbslɛd",
+    "sped": "ˈspɛd",
+    "pled": "ˈplɛd",
+    "identifies": "aɪˈdɛntɪfaɪz",
+    "scheduled": "ˈskɛdʒuld",
+    "programmed": "ˈpɹoʊɡɹæmd",
+    "programmes": "ˈpɹoʊɡɹæmz",
+    "chant": "ˈtʃænt",
+    "chants": "ˈtʃænts",
+    "chanted": "ˈtʃæntɪd",
+    "insure": "ɪnˈʃʊɹ",
+    "insures": "ɪnˈʃʊɹz",
+    "insured": "ɪnˈʃʊɹd",
+    "insuring": "ɪnˈʃʊɹɪŋ",
+    "insurer": "ɪnˈʃʊɹɚ",
+    "purer": "ˈpjʊɹɚ",
+    "motivate": "ˈmoʊtɪveɪt",
+    "motivates": "ˈmoʊtɪveɪts",
+    "motivated": "ˈmoʊtɪveɪtɪd",
+    "motivation": "ˌmoʊtɪˈveɪʃən",
+    "motivational": "ˌmoʊtɪˈveɪʃənəl",
+    "denials": "dɪˈnaɪəlz",
+    "manufactures": "ˌmænjəˈfæktʃɚz",
+    "manufacturing": "ˌmænjəˈfæktʃəɹɪŋ",
+    "subtitled": "ˈsʌbtaɪtəld",
+    "focuses": "ˈfoʊkəsɪz",
+    "focusing": "ˈfoʊkəsɪŋ",
+    "progressed": "pɹəˈɡɹɛst",
+    "progressing": "pɹəˈɡɹɛsɪŋ",
+    "progressive": "pɹəˈɡɹɛsɪv",
+    "revival": "ɹɪˈvaɪvəl",
+    "prosecute": "ˈpɹɑsɪkjut",
+    "prosecuted": "ˈpɹɑsɪkjutɪd",
+    "prosecuting": "ˈpɹɑsɪkjutɪŋ",
+    "prosecution": "ˌpɹɑsɪˈkjuʃən",
+    "irons": "ˈaɪɚnz",
+    "ironed": "ˈaɪɚnd",
+    "dictionaries": "ˈdɪkʃənɛɹiz",
+    "secretaries": "ˈsɛkɹətɛɹiz",
+    "categories": "ˈkætəɡɔɹiz"
   }
 }

@@ -43,6 +43,17 @@ WORDS = [
     ("people", "ˈpiːpəl", "ˈpipəl"), ("business", "ˈbɪznəs", "ˈbɪznəs"),
     ("water", "ˈwɔːtə", "ˈwɔtɚ"), ("director", "daɪˈɹɛktə", "dɚˈɛktɚ"),
     ("conversation", "kɒnvəˈseɪʃən", "kɑnvɚˈseɪʃən"), ("colonel", "ˈkɜːnəl", "ˈkɝnəl"),
+    # the stem vowels stay before a suffix
+    ("honourable", "ˈɒnəɹəbəl", "ˈɑnəɹəbəl"), ("colourful", "ˈkʌləfəl", "ˈkʌlɚfəl"),
+    ("odours", "ˈəʊdəz", "ˈoʊdɚz"), ("resourceful", "ɹɪˈzɔːsfəl", "ɹɪˈsɔɹsfəl"),
+    ("motivated", "ˈməʊtɪveɪtɪd", "ˈmoʊtɪveɪtɪd"), ("scheduled", "ˈʃɛdjuːld", "ˈskɛdʒuld"),
+    # ⟨our⟩ with the vowel of nurse or strut
+    ("encourage", "ɪnˈkʌɹɪdʒ", "ɪnˈkɝɪdʒ"), ("journeys", "ˈdʒɜːniz", "ˈdʒɝniz"),
+    ("adjourn", "əˈdʒɜːn", "əˈdʒɝn"),
+    # ⟨ed⟩ is the only vowel
+    ("fled", "ˈflɛd", "ˈflɛd"), ("sped", "ˈspɛd", "ˈspɛd"),
+    # American English writes no length mark
+    ("blah", "ˈblɑː", "ˈblɑ"), ("nah", "ˈnɑː", "ˈnɑ"),
 ]
 
 
