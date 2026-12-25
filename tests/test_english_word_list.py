@@ -52,6 +52,31 @@ WORDS = [
     ("adjourn", "əˈdʒɜːn", "əˈdʒɝn"),
     # ⟨ed⟩ is the only vowel
     ("fled", "ˈflɛd", "ˈflɛd"), ("sped", "ˈspɛd", "ˈspɛd"),
+    # the stress on the second syllable, and the weak first vowel
+    ("november", "nəˈvɛmbə", "nəˈvɛmbɚ"), ("december", "dɪˈsɛmbə", "dɪˈsɛmbɚ"), ("alike", "əˈlaɪk", "əˈlaɪk"),
+    # the open-syllable value in stems
+    ("weigh", "ˈweɪ", "ˈweɪ"), ("reign", "ˈɹeɪn", "ˈɹeɪn"), ("cycle", "ˈsaɪkəl", "ˈsaɪkəl"),
+    ("dynamic", "daɪˈnæmɪk", "daɪˈnæmɪk"), ("tidy", "ˈtaɪdi", "ˈtaɪdi"), ("ninth", "ˈnaɪnθ", "ˈnaɪnθ"),
+    ("signing", "ˈsaɪnɪŋ", "ˈsaɪnɪŋ"), ("clothing", "ˈkləʊðɪŋ", "ˈkloʊðɪŋ"), ("tasty", "ˈteɪsti", "ˈteɪsti"),
+    ("vague", "ˈveɪɡ", "ˈveɪɡ"), ("rogue", "ˈɹəʊɡ", "ˈɹoʊɡ"),
+    ("reliable", "ɹɪˈlaɪəbəl", "ɹɪˈlaɪəbəl"),
+    # the full vowel of the second element of a compound
+    ("aircraft", "ˈɛəkɹɑːft", "ˈɛɹkɹæft"), ("password", "ˈpɑːswɜːd", "ˈpæswɝd"), ("workshop", "ˈwɜːkʃɒp", "ˈwɝkʃɑp"),
+    ("feedback", "ˈfiːdbæk", "ˈfidbæk"), ("haircut", "ˈhɛəkʌt", "ˈhɛɹkʌt"), ("telescope", "ˈtɛlɪskəʊp", "ˈtɛlɪskoʊp"),
+    ("likewise", "ˈlaɪkwaɪz", "ˈlaɪkwaɪz"), ("broad", "ˈbɹɔːd", "ˈbɹɔd"),
+    # [j] in an unstressed syllable
+    ("formula", "ˈfɔːmjʊlə", "ˈfɔɹmjələ"), ("annual", "ˈænjuəl", "ˈænjuəl"),
+    # ⟨ng⟩ and ⟨n⟩ before a velar
+    ("bingo", "ˈbɪŋɡəʊ", "ˈbɪŋɡoʊ"), ("strongest", "ˈstɹɒŋɡəst", "ˈstɹɔŋɡəst"),
+    ("distinguished", "dɪˈstɪŋɡwɪʃt", "dɪˈstɪŋɡwɪʃt"), ("sync", "ˈsɪŋk", "ˈsɪŋk"),
+    # [s] between ⟨r⟩ and a vowel, and in stems
+    ("university", "ˌjuːnɪˈvɜːsɪti", "ˌjunɪˈvɝsɪti"), ("philosophy", "fɪˈlɒsəfi", "fɪˈlɑsəfi"),
+    ("jersey", "ˈdʒɜːzi", "ˈdʒɝzi"),
+    # ⟨ci ti⟩ before a vowel
+    ("specialist", "ˈspɛʃəlɪst", "ˈspɛʃəlɪst"), ("negotiate", "nɪˈɡəʊʃieɪt", "nɪˈɡoʊʃieɪt"),
+    # the CLOTH words have the vowel of thought in American English
+    ("wrong", "ˈɹɒŋ", "ˈɹɔŋ"), ("lost", "ˈlɒst", "ˈlɔst"), ("office", "ˈɒfɪs", "ˈɔfɪs"), ("dog", "ˈdɒɡ", "ˈdɔɡ"),
+    ("congress", "ˈkɒŋɡɹəs", "ˈkɑŋɡɹəs"), ("possible", "ˈpɒsɪbəl", "ˈpɑsɪbəl"),
     # American English writes no length mark
     ("blah", "ˈblɑː", "ˈblɑ"), ("nah", "ˈnɑː", "ˈnɑ"),
 ]

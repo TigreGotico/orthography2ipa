@@ -238,6 +238,1040 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_US_CLOTH_NG",
+      "phonemes": [
+        "ɑ",
+        "oʊ",
+        "ɔ",
+        "ʌ",
+        "u",
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "uː",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "ng"
+      ],
+      "word_contains_grapheme": [
+        "long",
+        "song",
+        "wrong",
+        "strong",
+        "along",
+        "throng",
+        "gong",
+        "hong",
+        "kong",
+        "dong",
+        "wong",
+        "pingpong",
+        "pong"
+      ],
+      "word_contains_grapheme_not": [
+        "longitud",
+        "mongol",
+        "congr",
+        "sponge",
+        "spong",
+        "young",
+        "tongu",
+        "among",
+        "pongee"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨ong⟩, morpheme-final, /ɔːŋ/ (GA) song, along, strong, wronger",
+      "citation_status": "cited",
+      "notes": "American English has the vowel of thought before ⟨ng⟩ in long, song, wrong, strong."
+    },
+    {
+      "id": "EN_US_CLOTH_TH",
+      "phonemes": [
+        "ɑ",
+        "oʊ",
+        "ɔ",
+        "ʌ",
+        "u",
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "uː",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "th"
+      ],
+      "word_contains_grapheme": [
+        "cloth",
+        "broth",
+        "froth",
+        "moth"
+      ],
+      "word_contains_grapheme_not": [
+        "clothe",
+        "clothi",
+        "brothel",
+        "timoth",
+        "brother",
+        "mother",
+        "smother",
+        "behemoth",
+        "mammoth"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨o⟩ before multiple consonants, /ɔː/ (GA) long, broth",
+      "citation_status": "cited",
+      "notes": "American English has the vowel of thought in cloth, broth, froth and moth."
+    },
+    {
+      "id": "EN_US_CLOTH_F",
+      "phonemes": [
+        "ɑ",
+        "oʊ",
+        "ɔ",
+        "ʌ",
+        "u",
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "uː",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "ff",
+        "f"
+      ],
+      "word_contains_grapheme": [
+        "off",
+        "soft",
+        "loft",
+        "often",
+        "lofty",
+        "aloft",
+        "croft"
+      ],
+      "word_contains_grapheme_not": [
+        "coffee",
+        "coffey",
+        "toffee",
+        "coffer",
+        "rooftop",
+        "hooft",
+        "offici",
+        "offend",
+        "offens",
+        "moffat",
+        "proffer"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries OFF, OFFICE, OFFER, COFFIN, OFTEN, SOFTLY, LOFT, CROFT",
+      "citation_status": "cited",
+      "notes": "American English has the vowel of thought before [f] in off, office, offer, often, soft."
+    },
+    {
+      "id": "EN_US_CLOTH_S",
+      "phonemes": [
+        "ɑ",
+        "oʊ",
+        "ɔ",
+        "ʌ",
+        "u",
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "uː",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "ss",
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "cross",
+        "loss",
+        "toss",
+        "gloss",
+        "moss",
+        "lost",
+        "frost",
+        "costing"
+      ],
+      "word_contains_grapheme_not": [
+        "floss",
+        "colossal",
+        "coloss",
+        "blossom",
+        "glossar"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries CROSS, LOSS, TOSS, GLOSSY, MOSS, LOST, FROST, COSTING",
+      "citation_status": "cited",
+      "notes": "American English has the vowel of thought before [s] in cross, loss, toss, lost, frost."
+    },
+    {
+      "id": "EN_US_CLOTH_DOG",
+      "phonemes": [
+        "ɑ",
+        "oʊ",
+        "ɔ",
+        "ʌ",
+        "u",
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "uː",
+        "ə"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "dog"
+      ],
+      "word_contains_grapheme_not": [
+        "dogma",
+        "doge",
+        "dogue"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries DOG, DOGGY, BULLDOG, UNDERDOG, WATCHDOG",
+      "citation_status": "cited",
+      "notes": "American English has the vowel of thought in dog and its compounds."
+    },
+    {
+      "id": "EN_GB_AR_FULL_PRETONIC",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "artistic",
+        "articul",
+        "arthrit",
+        "particip",
+        "narcot",
+        "cartoon",
+        "bartend",
+        "carbox",
+        "harmoni",
+        "sardin",
+        "marsup"
+      ],
+      "word_contains_grapheme_not": [
+        "particul"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, NARCOTICS, CARTOON, BARTENDER, CARBOXYLIC",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AR_FULL",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "backyard",
+        "courtyard",
+        "graveyard",
+        "junkyard",
+        "shipyard",
+        "schoolyard",
+        "barnyard",
+        "farmyard",
+        "bodyguard",
+        "lifeguard",
+        "postcard",
+        "scorecard",
+        "discard",
+        "supermarket",
+        "kindergarten",
+        "superstar",
+        "rockstar",
+        "denmark",
+        "landmark",
+        "benchmark",
+        "bookmark",
+        "birthmark",
+        "discharg",
+        "seminar",
+        "guitar",
+        "boulevard",
+        "avatar",
+        "caviar",
+        "handlebar",
+        "crowbar"
+      ],
+      "word_contains_grapheme_not": [
+        "seminary",
+        "seminari"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries BACKYARD, COURTYARD, GRAVEYARD, JUNKYARD, SHIPYARD, SCHOOLYARD, BARNYARD, FARMYARD",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_FULL_PRETONIC",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "formation",
+        "organic",
+        "orchestral",
+        "mortal",
+        "normal",
+        "formal",
+        "torped",
+        "tornad",
+        "portfol",
+        "northeast",
+        "northwest",
+        "orlando",
+        "orthod",
+        "corpor"
+      ],
+      "word_contains_grapheme_not": [
+        "information",
+        "transformation",
+        "reformation",
+        "deformation",
+        "conformation",
+        "corporal",
+        "corporat",
+        "abnormal",
+        "incorpor"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries FORMATION, ORGANIC, ORCHESTRAL, MORTAL, NORMAL, FORMAL, TORPEDO, TORNADO",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WORD_NURSE",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "password",
+        "crossword",
+        "keyword",
+        "buzzword",
+        "catchword",
+        "underworld",
+        "netherworld"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD, BUZZWORDS, CATCHWORD, UNDERWORLD, NETHERWORLD",
+      "citation_status": "cited",
+      "notes": "EN_GB_WORD_NURSE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_BATH_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "f",
+        "s",
+        "n",
+        "ph",
+        "ss"
+      ],
+      "word_contains_grapheme": [
+        "aircraft",
+        "witchcraft",
+        "spacecraft",
+        "hovercraft",
+        "watercraft",
+        "broadcast",
+        "forecast",
+        "podcast",
+        "newscast",
+        "outcast",
+        "overcast",
+        "typecast",
+        "headmaster",
+        "webmaster",
+        "quartermaster",
+        "postmaster",
+        "transplant",
+        "autograph",
+        "paragraph",
+        "telegraph",
+        "sunglass",
+        "bypass",
+        "underpass",
+        "overpass"
+      ],
+      "word_contains_grapheme_not": [
+        "telegraphi",
+        "autographi",
+        "telegraphy",
+        "telegrapher",
+        "transplantat"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries AIRCRAFT, WITCHCRAFT, SPACECRAFT, HOVERCRAFT, BROADCAST, FORECAST, PODCAST, NEWSCASTER",
+      "citation_status": "cited",
+      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_LOT_COMPOUND",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "p",
+        "ck",
+        "k",
+        "ng",
+        "n",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "workshop",
+        "barbershop",
+        "pawnshop",
+        "sweatshop",
+        "roadblock",
+        "livestock",
+        "padlock",
+        "deadlock",
+        "gridlock",
+        "hemlock",
+        "warlock",
+        "woodstock",
+        "armstrong",
+        "protocol",
+        "cholesterol"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries WORKSHOP, BARBERSHOP, PAWNSHOP, SWEATSHOP, ROADBLOCK, LIVESTOCK, PADLOCK, DEADLOCK",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_LOT_COMPOUND with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_GOAT_COMPOUND",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "p",
+        "t",
+        "m",
+        "b",
+        "n",
+        "l"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "telescope",
+        "microscope",
+        "stethoscope",
+        "horoscope",
+        "kaleidoscope",
+        "periscope",
+        "envelope",
+        "antelope",
+        "antidote",
+        "anecdote",
+        "syndrome",
+        "aerodrome",
+        "wardrobe",
+        "postpone",
+        "household",
+        "stronghold",
+        "blindfold"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries TELESCOPE, MICROSCOPE, STETHOSCOPE, HOROSCOPE, KALEIDOSCOPE, PERISCOPE, ENVELOPE, ANTELOPE",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_GOAT_COMPOUND with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_GOAT_STEMS",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "l",
+        "th",
+        "s",
+        "n",
+        "c",
+        "v",
+        "t"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "solo",
+        "clothing",
+        "closest",
+        "closure",
+        "exposure",
+        "disposal",
+        "oppon",
+        "coconut",
+        "cocoa",
+        "dosage",
+        "moreover",
+        "devot",
+        "protot",
+        "protocol",
+        "notif",
+        "notori",
+        "located",
+        "locate",
+        "locati",
+        "donat"
+      ],
+      "word_contains_grapheme_not": [
+        "devotee",
+        "isolog",
+        "solomon",
+        "disloc",
+        "relocat",
+        "allocat",
+        "colloc",
+        "dislocat"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCONUT",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_GOAT_STEMS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_STRUT_COMPOUND",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "haircut",
+        "shortcut",
+        "coconut",
+        "doughnut",
+        "walnut"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries HAIRCUT, SHORTCUT, COCONUT, DOUGHNUTS, WALNUT",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_STRUT_COMPOUND with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_TUTE",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme": [
+        "stitut"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries INSTITUTE",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_TUTE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_JU_LONG",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "s",
+        "g",
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "tribution",
+        "ecution",
+        "execut",
+        "prosecut",
+        "persecut",
+        "accusat",
+        "refuge",
+        "municip"
+      ],
+      "word_contains_grapheme_not": [
+        "executive",
+        "executor"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries DISTRIBUTION, EXECUTION, EXECUTED, PROSECUTOR, PERSECUTION, ACCUSATIONS, REFUGE, MUNICIPAL",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_JU_LONG with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_U_JU_SHORT",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "jə",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "occup",
+        "accura",
+        "formul",
+        "monument",
+        "communis",
+        "mercur",
+        "manuscr",
+        "ammunit"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries OCCUPIED, ACCURATE, FORMULA, MONUMENT, COMMUNIST, MERCURY, MANUSCRIPT, AMMUNITION",
+      "citation_status": "cited",
+      "notes": "EN_GB_U_JU_SHORT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OW_GOAT",
+      "phonemes": [
+        "aʊ"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "ow"
+      ],
+      "word_contains_grapheme": [
+        "follower",
+        "borrower",
+        "widower",
+        "yellower",
+        "narrower",
+        "shallower"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries FOLLOWERS, BORROWER, WIDOWER, YELLOWER, NARROWER, SHALLOWER",
+      "citation_status": "cited",
+      "notes": "EN_GB_OW_GOAT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "uɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "fluid",
+        "ruin",
+        "suicid",
+        "druid",
+        "jesuit"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries FLUID, RUINED, SUICIDE, DRUID, JESUIT",
+      "citation_status": "cited",
+      "notes": "EN_GB_UI_HIATUS with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS_JU",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "juɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "genuin",
+        "nuing",
+        "guing",
+        "cuing",
+        "luing",
+        "ambiguit",
+        "continuit",
+        "promiscuit"
+      ],
+      "word_contains_grapheme_not": [
+        "bluing",
+        "cluing",
+        "gluing"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries GENUINE, CONTINUING, ARGUING, RESCUING, DEVALUING, AMBIGUITY, CONTINUITY, PROMISCUITY",
+      "citation_status": "cited",
+      "notes": "EN_GB_UI_HIATUS_JU with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS_YOD",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "uɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "tuit",
+        "pursuing",
+        "ensuing"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries INTUITION, PURSUING, ENSUING",
+      "citation_status": "cited",
+      "notes": "EN_GB_UI_HIATUS_YOD with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OA_BROAD",
+      "phonemes": [
+        "əʊ",
+        "oʊ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "oa"
+      ],
+      "word_contains_grapheme": [
+        "broad"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ABROAD",
+      "citation_status": "cited",
+      "notes": "EN_GB_OA_BROAD with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OGUE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "rogue",
+        "vogue",
+        "brogue"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ROGUE, VOGUE",
+      "citation_status": "cited",
+      "notes": "EN_GB_OGUE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IGUE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "intrigu",
+        "fatigu"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries INTRIGUING, FATIGUE",
+      "citation_status": "cited",
+      "notes": "EN_GB_IGUE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AL_THOUGHT",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "almight",
+        "altogeth",
+        "altern",
+        "baltim",
+        "altar",
+        "baltic",
+        "falter",
+        "halter",
+        "walter"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, FALTER, BURKHALTER",
+      "citation_status": "cited",
+      "notes": "EN_GB_AL_THOUGHT with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_IZATION",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "z",
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "ization",
+        "isation"
+      ],
+      "word_contains_grapheme_not": [
+        "improvisation"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ORGANIZATION, ORGANISATION",
+      "citation_status": "cited",
+      "notes": "EN_GB_IZATION with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_O_GOAT_NAMES",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "s",
+        "l",
+        "n",
+        "v",
+        "g",
+        "t",
+        "b",
+        "p"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "coma",
+        "rosa",
+        "rosie",
+        "lola",
+        "mona",
+        "fiona",
+        "jonah",
+        "nova",
+        "nolan",
+        "hogan",
+        "polo",
+        "logo",
+        "noticing",
+        "omega",
+        "obama",
+        "lopez"
+      ],
+      "word_contains_grapheme_not": [
+        "comat",
+        "monarch",
+        "monast",
+        "innovat",
+        "renovat",
+        "prosaic",
+        "apolog",
+        "logog",
+        "amonab",
+        "comatos",
+        "polon",
+        "opolo",
+        "donovan",
+        "monaco",
+        "monahan",
+        "rosalin",
+        "cosmona",
+        "logos"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries COMA, ROSA, ROSIE, LOLA, MONA, FIONA, JONAH, NOVA",
+      "citation_status": "cited",
+      "notes": "EN_GB_O_GOAT_NAMES with the vowel of this accent."
+    },
+    {
       "id": "EN_GB_OPEN_E_WORDS",
       "phonemes": [
         "ɛ",
@@ -289,7 +1323,8 @@
         "senior",
         "deity",
         "email",
-        "veto"
+        "veto",
+        "cathedr"
       ],
       "word_contains_grapheme_not": [
         "devil",
@@ -1267,12 +2302,16 @@
         "waveform",
         "microform",
         "landlord",
-        "overlord"
+        "overlord",
+        "transform"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
       "citation_status": "cited",
-      "notes": "EN_GB_OR_FULL with the vowel of this accent."
+      "notes": "EN_GB_OR_FULL with the vowel of this accent.",
+      "word_contains_grapheme_not": [
+        "transformation"
+      ]
     },
     {
       "id": "EN_GB_PHONE_O",
@@ -1486,7 +2525,10 @@
         "hometown",
         "homemade",
         "notebook",
-        "spokesman"
+        "spokesman",
+        "lonesome",
+        "coleman",
+        "wormhole"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
@@ -4461,7 +5503,14 @@
         "stow",
         "stowed",
         "bestow",
-        "bestowed"
+        "bestowed",
+        "glow",
+        "glows",
+        "glowed",
+        "glowing",
+        "glower",
+        "crow",
+        "crows"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨ow⟩ stressed",
@@ -4890,7 +5939,8 @@
     "sures": "ʒɚz",
     "sured": "ʒɚd",
     "ssures": "ʃɚz",
-    "ssured": "ʃɚd"
+    "ssured": "ʃɚd",
+    "tiator": "ʃieɪtɚ"
   },
   "word_exceptions_base": "en-GB",
   "word_exceptions": {

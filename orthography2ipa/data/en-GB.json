@@ -1027,7 +1027,31 @@
     "gion": "dʒən",
     "gions": "dʒənz",
     "gious": "dʒəs",
-    "geous": "dʒəs"
+    "geous": "dʒəs",
+    "tiate": "ʃieɪt",
+    "tiates": "ʃieɪts",
+    "tiated": "ʃieɪtɪd",
+    "tiating": "ʃieɪtɪŋ",
+    "tiator": "ʃieɪtə",
+    "tiation": "ʃieɪʃən",
+    "tiations": "ʃieɪʃənz",
+    "ciation": "ʃieɪʃən",
+    "ciations": "ʃieɪʃənz",
+    "cialist": "ʃəlɪst",
+    "cialists": "ʃəlɪsts",
+    "cialism": "ʃəlɪzəm",
+    "stian": "stʃən",
+    "stians": "stʃənz",
+    "ssionate": "ʃənət",
+    "ssionately": "ʃənətli",
+    "tionate": "ʃənət",
+    "tionately": "ʃənətli",
+    "tionist": "ʃənɪst",
+    "tionists": "ʃənɪsts",
+    "ssionals": "ʃənəlz",
+    "tionals": "ʃənəlz",
+    "ptian": "pʃən",
+    "ptians": "pʃənz"
   },
   "word_exceptions": {
     "the": "ðə",
@@ -2396,6 +2420,2188 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_EI_FACE",
+      "phonemes": [
+        "iː",
+        "eɪ",
+        "i"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "ei"
+      ],
+      "word_contains_grapheme": [
+        "weigh",
+        "neigh",
+        "sleigh",
+        "freigh",
+        "reign",
+        "feign",
+        "deign",
+        "veil",
+        "vein",
+        "rein",
+        "skein",
+        "beige",
+        "heinous"
+      ],
+      "word_contains_grapheme_not": [
+        "reveille",
+        "reinf",
+        "reinst",
+        "reinc",
+        "reinv",
+        "reint",
+        "reins",
+        "erein",
+        "foreign",
+        "sovereign",
+        "protein",
+        "reinh",
+        "reind",
+        "reine"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries WEIGHT, NEIGHBORHOOD, SLEIGH, FREIGHT, REIGN, FEIGN, SURVEILLANCE, VEINS",
+      "citation_status": "cited",
+      "notes": "⟨ei⟩ is [eɪ] before ⟨gh gn l n⟩ in a closed set of stems: weigh, reign, veil, vein. Britfone has no entry with ⟨deign⟩, ⟨skein⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_Y_PRICE_STEMS",
+      "phonemes": [
+        "ɪ",
+        "aɪ",
+        "i",
+        "iː",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z",
+        "ch",
+        "th",
+        "ph",
+        "r",
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "psych",
+        "cycle",
+        "cycli",
+        "cyclo",
+        "hydr",
+        "hyper",
+        "hypothe",
+        "hypoth",
+        "dynam",
+        "typing",
+        "typo",
+        "typis",
+        "cyber",
+        "nylon",
+        "pylon",
+        "tyrant",
+        "asylum",
+        "thyroid",
+        "gyro",
+        "tycoon",
+        "python",
+        "hygien",
+        "cyan",
+        "bypass",
+        "byron",
+        "wyatt",
+        "bryan",
+        "syphon",
+        "xylo"
+      ],
+      "word_contains_grapheme_not": [
+        "bicycl",
+        "tricycl",
+        "typogr"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PSYCHO, MOTORCYCLE, RECYCLING, ENCYCLOPEDIA, HYDROGEN, HYPERBOLE, HYPOTHESIS, DYNAMITE",
+      "citation_status": "cited",
+      "notes": "⟨y⟩ is [aɪ] in stems of Greek origin and in the ⟨y⟩ + consonant + vowel spelling: psychology, cycle, hydrogen, dynamic, typing. Britfone has no entry with ⟨typis⟩, ⟨tyrant⟩, ⟨gyro⟩, ⟨tycoon⟩, ⟨cyan⟩, ⟨byron⟩ and 2 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_PRICE_C",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "micro",
+        "spicy",
+        "nicest"
+      ],
+      "word_contains_grapheme_not": [
+        "omicron"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries MICROPHONE, SPICY",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨c⟩ has its open-syllable value in these stems, with the stress or without it: micro-. Britfone has no entry with ⟨nicest⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_PRICE_D",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "ideal",
+        "ideolog",
+        "tidy"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries IDEAL, IDEOLOGY, TIDY",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨d⟩ has its open-syllable value in these stems, with the stress or without it: ideal-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_S",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "isolat",
+        "supervis",
+        "advis",
+        "advertis",
+        "likewis",
+        "bisex"
+      ],
+      "word_contains_grapheme_not": [
+        "supervision"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ISOLATED, SUPERVISOR, ADVISE, ADVERTISING, LIKEWISE, BISEXUAL",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨s⟩ has its open-syllable value in these stems, with the stress or without it: isolat-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_Z",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "z"
+      ],
+      "word_contains_grapheme": [
+        "horizon"
+      ],
+      "word_contains_grapheme_not": [
+        "horizont"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries HORIZON",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨z⟩ has its open-syllable value in these stems, with the stress or without it: horizon-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_N",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "financ",
+        "ninth",
+        "shiny"
+      ],
+      "word_contains_grapheme_not": [
+        "financier"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FINANCIAL, NINTH, SHINY",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨n⟩ has its open-syllable value in these stems, with the stress or without it: financ-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_G",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "g",
+        "gn"
+      ],
+      "word_contains_grapheme": [
+        "nigel",
+        "gigant",
+        "signing"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries NIGEL, SIGNING",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨g⟩ has its open-syllable value in these stems, with the stress or without it: nigel-. Britfone has no entry with ⟨gigant⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_PRICE_B",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "b"
+      ],
+      "word_contains_grapheme": [
+        "tribal",
+        "vibrat",
+        "hibern"
+      ],
+      "word_contains_grapheme_not": [
+        "vibrato"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TRIBAL",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨b⟩ has its open-syllable value in these stems, with the stress or without it: tribal-. Britfone has no entry with ⟨hibern⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_PRICE_V",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "word_contains_grapheme": [
+        "survivor",
+        "surviving",
+        "knives",
+        "wives"
+      ],
+      "word_contains_grapheme_not": [
+        "midwives"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SURVIVORS, SURVIVING, KNIVES, WIVES",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨v⟩ has its open-syllable value in these stems, with the stress or without it: survivor-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_L",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "bilingu",
+        "twilight"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries BILINGUAL",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨l⟩ has its open-syllable value in these stems, with the stress or without it: bilingu-. Britfone has no entry with ⟨twilight⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_PRICE_K",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "likewis"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries LIKEWISE",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨k⟩ has its open-syllable value in these stems, with the stress or without it: likewis-."
+    },
+    {
+      "id": "EN_GB_I_PRICE_T",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme": [
+        "handwriting"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries WRITING",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨t⟩ has its open-syllable value in these stems, with the stress or without it: handwriting-. Britfone has no entry with ⟨handwriting⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_I_HIATUS_STEMS",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "biolog",
+        "biograph",
+        "biops",
+        "antibio",
+        "diagn",
+        "diabet",
+        "diamet",
+        "diabol",
+        "dialys",
+        "dioxid",
+        "diaper",
+        "violat",
+        "viagra",
+        "niagara",
+        "psychiat",
+        "reliab",
+        "reliant",
+        "liable",
+        "liabil",
+        "allianc",
+        "applianc",
+        "complian",
+        "defian",
+        "triang",
+        "lionel"
+      ],
+      "word_contains_grapheme_not": [
+        "dallianc"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries BIOLOGICAL, BIOGRAPHY, BIOPSY, ANTIBIOTICS, DIAGNOSIS, DIABETES, DIAMETER, DIOXIDE",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before a vowel is [aɪ] in these stems, with the stress or without it: biological, diagnosis, violation, reliable. Britfone has no entry with ⟨diabol⟩, ⟨dialys⟩, ⟨diaper⟩, ⟨reliant⟩, ⟨defian⟩, ⟨lionel⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FULL_PRETONIC",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_2": "consonant",
+      "followed_by_grapheme": [
+        "n",
+        "m",
+        "g",
+        "gn",
+        "l",
+        "c",
+        "th",
+        "p"
+      ],
+      "word_contains_grapheme": [
+        "trans",
+        "ambit",
+        "ambass",
+        "antar",
+        "antenn",
+        "antiq",
+        "antag",
+        "magnet",
+        "salvat",
+        "shampo",
+        "cantee",
+        "athlet",
+        "francis",
+        "vancouv",
+        "campaign",
+        "cambod",
+        "algeri",
+        "andrea",
+        "fantast"
+      ],
+      "word_contains_grapheme_not": [
+        "vantag"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TRANSFER, AMBITION, AMBASSADOR, ANTARCTICA, ANTENNA, ANTIQUE, MAGNETIC, SHAMPOO",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before two consonant letters keeps its full vowel before the stress: translate, ambition, antique, magnetic. Britfone has no entry with ⟨franciz⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_AR_FULL_PRETONIC",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "artistic",
+        "articul",
+        "arthrit",
+        "particip",
+        "narcot",
+        "cartoon",
+        "bartend",
+        "carbox",
+        "harmoni",
+        "sardin",
+        "marsup"
+      ],
+      "word_contains_grapheme_not": [
+        "particul"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+      "citation_status": "cited",
+      "notes": "⟨ar⟩ before a consonant keeps its full vowel before the stress: artistic, participate, cartoon. Britfone has no entry with ⟨narcot⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨sardin⟩, ⟨marsup⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_AR_FULL",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "backyard",
+        "courtyard",
+        "graveyard",
+        "junkyard",
+        "shipyard",
+        "schoolyard",
+        "barnyard",
+        "farmyard",
+        "bodyguard",
+        "lifeguard",
+        "postcard",
+        "scorecard",
+        "discard",
+        "supermarket",
+        "kindergarten",
+        "superstar",
+        "rockstar",
+        "denmark",
+        "landmark",
+        "benchmark",
+        "bookmark",
+        "birthmark",
+        "discharg",
+        "seminar",
+        "guitar",
+        "boulevard",
+        "avatar",
+        "caviar",
+        "handlebar",
+        "crowbar"
+      ],
+      "word_contains_grapheme_not": [
+        "seminary",
+        "seminari"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+      "citation_status": "cited",
+      "notes": "⟨ar⟩ keeps its full vowel without the main stress in the second element of a compound and in some endings: supermarket, bodyguard, postcard, seminar. Britfone has no entry with ⟨backyard⟩, ⟨graveyard⟩, ⟨junkyard⟩, ⟨shipyard⟩, ⟨schoolyard⟩, ⟨barnyard⟩ and 14 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_OR_FULL_PRETONIC",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "formation",
+        "organic",
+        "orchestral",
+        "mortal",
+        "normal",
+        "formal",
+        "torped",
+        "tornad",
+        "portfol",
+        "northeast",
+        "northwest",
+        "orlando",
+        "orthod",
+        "corpor"
+      ],
+      "word_contains_grapheme_not": [
+        "information",
+        "transformation",
+        "reformation",
+        "deformation",
+        "conformation",
+        "corporal",
+        "corporat",
+        "abnormal",
+        "incorpor"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+      "citation_status": "cited",
+      "notes": "⟨or⟩ before a consonant keeps its full vowel before the stress: formation, organic, tornado. Britfone has no entry with ⟨orchestral⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_WORD_NURSE",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜː",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "password",
+        "crossword",
+        "keyword",
+        "buzzword",
+        "catchword",
+        "underworld",
+        "netherworld"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+      "citation_status": "cited",
+      "notes": "⟨wor⟩ keeps the vowel of word and world in a compound: password, underworld. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨underworld⟩, ⟨netherworld⟩, ⟨wonderwork⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_BATH_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɑː",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "f",
+        "s",
+        "n",
+        "ph",
+        "ss"
+      ],
+      "word_contains_grapheme": [
+        "aircraft",
+        "witchcraft",
+        "spacecraft",
+        "hovercraft",
+        "watercraft",
+        "broadcast",
+        "forecast",
+        "podcast",
+        "newscast",
+        "outcast",
+        "overcast",
+        "typecast",
+        "headmaster",
+        "webmaster",
+        "quartermaster",
+        "postmaster",
+        "transplant",
+        "autograph",
+        "paragraph",
+        "telegraph",
+        "sunglass",
+        "bypass",
+        "underpass",
+        "overpass"
+      ],
+      "word_contains_grapheme_not": [
+        "telegraphi",
+        "autographi",
+        "telegraphy",
+        "telegrapher",
+        "transplantat"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries AIRCRAFT, SPACECRAFT, HOVERCRAFT, WATERCRAFT, BROADCAST, FORECAST, PODCAST, HEADMASTER",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ of the BATH words keeps its vowel in the second element of a compound: aircraft, broadcast, headmaster. Britfone has no entry with ⟨witchcraft⟩, ⟨newscast⟩, ⟨outcast⟩, ⟨overcast⟩, ⟨typecast⟩, ⟨quartermaster⟩ and 5 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FULL_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "c",
+        "ck",
+        "g",
+        "m",
+        "n",
+        "p",
+        "d",
+        "ss"
+      ],
+      "word_contains_grapheme": [
+        "backpack",
+        "feedback",
+        "payback",
+        "setback",
+        "comeback",
+        "flashback",
+        "drawback",
+        "hunchback",
+        "throwback",
+        "playback",
+        "cutback",
+        "paperback",
+        "hatchback",
+        "kickback",
+        "scumbag",
+        "handbag",
+        "sandbag",
+        "airbag",
+        "granddad",
+        "maniac",
+        "cardiac",
+        "zodiac",
+        "insomniac",
+        "program",
+        "telegram",
+        "diagram",
+        "kilogram",
+        "hologram",
+        "instagram",
+        "monogram",
+        "handicap",
+        "caravan",
+        "amsterdam",
+        "catamaran",
+        "jackass",
+        "dumbass",
+        "badass"
+      ],
+      "word_contains_grapheme_not": [
+        "iacal"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FEEDBACK, PLAYBACK, PAPERBACK, HANDBAG, GRANDDAD, CARDIAC, ZODIAC, PROGRAM",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ keeps its full vowel in the last syllable of a compound and in ⟨-gram -iac⟩: feedback, telegram, cardiac. Britfone has no entry with ⟨backpack⟩, ⟨payback⟩, ⟨setback⟩, ⟨comeback⟩, ⟨flashback⟩, ⟨drawback⟩ and 23 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FACE_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "s",
+        "g",
+        "v",
+        "d",
+        "t",
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "briefcase",
+        "suitcase",
+        "bookcase",
+        "staircase",
+        "showcase",
+        "database",
+        "backstage",
+        "teenage",
+        "teenager",
+        "microwav",
+        "shockwave",
+        "decade",
+        "blockade",
+        "upgrade",
+        "translat",
+        "operational",
+        "interfac"
+      ],
+      "word_contains_grapheme_not": [
+        "decaden"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SUITCASE, STAIRCASE, SHOWCASE, DATABASE, TEENAGE, TEENAGER, MICROWAVE, DECADES",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ keeps its open-syllable value in the second element of a compound: database, teenager, microwave. Britfone has no entry with ⟨briefcase⟩, ⟨bookcase⟩, ⟨pillowcase⟩, ⟨backstage⟩, ⟨shockwave⟩, ⟨heatwave⟩ and 1 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_O_LOT_COMPOUND",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "ɒ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "p",
+        "ck",
+        "k",
+        "ng",
+        "n",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "workshop",
+        "barbershop",
+        "pawnshop",
+        "sweatshop",
+        "roadblock",
+        "livestock",
+        "padlock",
+        "deadlock",
+        "gridlock",
+        "hemlock",
+        "warlock",
+        "woodstock",
+        "armstrong",
+        "protocol",
+        "cholesterol"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries WORKSHOP, LIVESTOCK, ARMSTRONG, PROTOCOL, CHOLESTEROL",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ keeps its full vowel in the second element of a compound: workshop, livestock, padlock. Britfone has no entry with ⟨barbershop⟩, ⟨pawnshop⟩, ⟨sweatshop⟩, ⟨coffeeshop⟩, ⟨roadblock⟩, ⟨padlock⟩ and 7 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_O_GOAT_COMPOUND",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "p",
+        "t",
+        "m",
+        "b",
+        "n",
+        "l"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "telescope",
+        "microscope",
+        "stethoscope",
+        "horoscope",
+        "kaleidoscope",
+        "periscope",
+        "envelope",
+        "antelope",
+        "antidote",
+        "anecdote",
+        "syndrome",
+        "aerodrome",
+        "wardrobe",
+        "postpone",
+        "household",
+        "stronghold",
+        "blindfold"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TELESCOPE, ENVELOPE, ANTIDOTE, ANECDOTE, SYNDROME, WARDROBE, POSTPONE, HOUSEHOLD",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ keeps its long vowel without the main stress in ⟨-scope -lope -dote -drome -hold⟩: telescope, envelope, household. Britfone has no entry with ⟨microscope⟩, ⟨stethoscope⟩, ⟨horoscope⟩, ⟨kaleidoscope⟩, ⟨periscope⟩, ⟨antelope⟩ and 5 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_O_GOAT_STEMS",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "l",
+        "th",
+        "s",
+        "n",
+        "c",
+        "v",
+        "t"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "solo",
+        "clothing",
+        "closest",
+        "closure",
+        "exposure",
+        "disposal",
+        "oppon",
+        "coconut",
+        "cocoa",
+        "dosage",
+        "moreover",
+        "devot",
+        "protot",
+        "protocol",
+        "notif",
+        "notori",
+        "located",
+        "locate",
+        "locati",
+        "donat"
+      ],
+      "word_contains_grapheme_not": [
+        "devotee",
+        "isolog",
+        "solomon",
+        "disloc",
+        "relocat",
+        "allocat",
+        "colloc",
+        "dislocat"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCONUT",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ has its open-syllable value in these stems: clothing, closure, opponent, notify."
+    },
+    {
+      "id": "EN_GB_U_STRUT_COMPOUND",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ʌ",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "haircut",
+        "shortcut",
+        "peanut",
+        "coconut",
+        "doughnut",
+        "walnut",
+        "chestnut",
+        "impulse"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries HAIRCUT, PEANUT, COCONUT, IMPULSE",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ keeps its full vowel in the second element of a compound: haircut, peanut. Britfone has no entry with ⟨chestnut⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_U_TUTE",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme": [
+        "stitut"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries INSTITUTE",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ of ⟨-stitute⟩ keeps its long vowel, with the stress or without it: institute, constitution."
+    },
+    {
+      "id": "EN_GB_U_JU_LONG",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "juː",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "s",
+        "g",
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "tribution",
+        "ecution",
+        "execut",
+        "prosecut",
+        "persecut",
+        "accusat",
+        "refuge",
+        "municip"
+      ],
+      "word_contains_grapheme_not": [
+        "executive",
+        "executor"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries DISTRIBUTION, EXECUTION, EXECUTED, PROSECUTION, REFUGE, MUNICIPAL",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ after a consonant other than ⟨t d s l r⟩ is [juː] in ⟨-cute -cution -bution⟩: execute, distribution, accusation. Britfone has no entry with ⟨persecut⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_U_JU_SHORT",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "jʊ",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "occup",
+        "accura",
+        "formul",
+        "monument",
+        "communis",
+        "mercur",
+        "manuscr",
+        "ammunit",
+        "educat"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries OCCUPIED, ACCURATE, FORMULA, MONUMENT, COMMUNIST, MERCURY, MANUSCRIPT, EDUCATION",
+      "citation_status": "cited",
+      "notes": "An unstressed ⟨u⟩ before one consonant letter and a vowel letter keeps its [j] in these stems: occupation, accurate, formula, monument. Britfone has no entry with ⟨ammunit⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_U_BEFORE_A",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "ju",
+      "grapheme": [
+        "u"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "aluat",
+        "acuat",
+        "annual",
+        "manual"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries EVALUATION, ANNUAL, MANUAL",
+      "citation_status": "cited",
+      "notes": "⟨u⟩ before ⟨a⟩ is [ju] in ⟨-uate⟩ and in annual, manual: evaluate, evacuate. Britfone has no entry with ⟨acuat⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_NG_EST",
+      "phonemes": [
+        "ŋ",
+        "ŋɡ"
+      ],
+      "surface": "ŋɡ",
+      "grapheme": [
+        "ng"
+      ],
+      "word_contains_grapheme": [
+        "longest",
+        "strongest",
+        "youngest"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries LONGEST, STRONGEST, YOUNGEST",
+      "citation_status": "cited",
+      "notes": "⟨ng⟩ is [ŋɡ] in the superlatives of long, strong and young."
+    },
+    {
+      "id": "EN_GB_NG_STEM",
+      "phonemes": [
+        "ŋ",
+        "ŋɡ"
+      ],
+      "surface": "ŋɡ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "u",
+        "l",
+        "oo"
+      ],
+      "word_contains_grapheme": [
+        "bingo",
+        "tango",
+        "mango",
+        "flamingo",
+        "dingo",
+        "congo",
+        "angola",
+        "bengal",
+        "hungar",
+        "kangaroo",
+        "bungalow",
+        "fungus",
+        "singular",
+        "triangul",
+        "angular",
+        "strangl",
+        "mangl",
+        "tangl",
+        "dangl",
+        "angler",
+        "jungl",
+        "wrangl"
+      ],
+      "word_contains_grapheme_not": [
+        "fungi"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries BINGO, TANGO, CONGO, ANGOLA, HUNGARIAN, BUNGALOW, FUNGUS, SINGULAR",
+      "citation_status": "cited",
+      "notes": "⟨ng⟩ inside a stem is [ŋɡ] before ⟨a o u l⟩: bingo, tango, Hungarian, strangled. Britfone has no entry with ⟨mango⟩, ⟨flamingo⟩, ⟨dingo⟩, ⟨bengal⟩, ⟨kangaroo⟩, ⟨triangul⟩ and 7 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_OW_GOAT",
+      "phonemes": [
+        "aʊ"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "ow"
+      ],
+      "word_contains_grapheme": [
+        "follower",
+        "borrower",
+        "widower",
+        "yellower",
+        "narrower",
+        "shallower"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FOLLOWERS",
+      "citation_status": "cited",
+      "notes": "⟨-ow⟩ keeps its vowel before ⟨-er⟩: follower, borrower. Britfone has no entry with ⟨borrower⟩, ⟨widower⟩, ⟨yellower⟩, ⟨narrower⟩, ⟨shallower⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_S_SON",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme": [
+        "erson",
+        "rrison",
+        "llison",
+        "dison",
+        "alison",
+        "grayson",
+        "dawson",
+        "carson",
+        "morrison",
+        "tyson",
+        "nursing",
+        "nurser",
+        "versus",
+        "premis",
+        "countryside",
+        "babysit",
+        "lawsuit",
+        "jumpsuit",
+        "dosage",
+        "closest"
+      ],
+      "word_contains_grapheme_not": [
+        "comparison"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PERSON, HARRISON, MADISON, ALISON, MORRISON, NURSING, NURSERY, VERSUS",
+      "citation_status": "cited",
+      "notes": "⟨s⟩ is [s] in the names in ⟨-son⟩, after ⟨r⟩ in nursing and versus, and at the start of the second element of a compound: Jefferson, countryside, lawsuit. Britfone has no entry with ⟨llison⟩, ⟨grayson⟩, ⟨dawson⟩, ⟨carson⟩, ⟨tyson⟩, ⟨jumpsuit⟩ and 1 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_S_AFTER_R",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "er",
+        "ar",
+        "or",
+        "ur",
+        "ear",
+        "our",
+        "ir",
+        "oar",
+        "r"
+      ],
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "jersey",
+        "mersey",
+        "kersey"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries UNIVERSITY, UNIVERSAL, REHEARSAL, ARSON, NURSING",
+      "citation_status": "cited",
+      "notes": "A single ⟨s⟩ between ⟨r⟩ and a vowel is [s]: university, universal, rehearsal."
+    },
+    {
+      "id": "EN_GB_S_VOICELESS_STEMS",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "osity",
+        "philosoph",
+        "fantas",
+        "ecstas",
+        "dinosaur",
+        "isolat",
+        "asylum",
+        "parasit",
+        "gasolin",
+        "disorder",
+        "crusad",
+        "persua",
+        "pursu",
+        "releasing",
+        "courtesy",
+        "hypocrisy",
+        "precise",
+        "concise",
+        "nuisance",
+        "overseas",
+        "misunderst"
+      ],
+      "word_contains_grapheme_not": [
+        "fantasia"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CURIOSITY, PHILOSOPHY, FANTASTIC, ECSTASY, ISOLATED, ASYLUM, GASOLINE, DISORDER",
+      "citation_status": "cited",
+      "notes": "⟨s⟩ between vowels is [s] in these stems: philosophy, fantasy, generosity, isolated, dinosaur, asylum. Britfone has no entry with ⟨dinosaur⟩, ⟨parasit⟩, ⟨crusad⟩, ⟨releasing⟩, ⟨hypocrisy⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_EI_PRICE",
+      "phonemes": [
+        "iː",
+        "eɪ",
+        "i"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "ei"
+      ],
+      "word_contains_grapheme": [
+        "stein",
+        "heist",
+        "heidi",
+        "reich",
+        "heil",
+        "heinz",
+        "poltergeist",
+        "zeitgeist"
+      ],
+      "word_contains_grapheme_not": [
+        "sheila",
+        "theirs"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries LICHTENSTEIN, HEIST, HEIDI",
+      "citation_status": "cited",
+      "notes": "⟨ei⟩ is [aɪ] in words from German: heist, Einstein. Britfone has no entry with ⟨reich⟩, ⟨heinz⟩, ⟨poltergeist⟩, ⟨zeitgeist⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_N_BEFORE_K",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "ŋ",
+      "grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "c",
+        "ck",
+        "qu"
+      ],
+      "word_contains_grapheme": [
+        "sync",
+        "franc",
+        "zinc",
+        "duncan",
+        "conquer",
+        "banquet",
+        "sinclair",
+        "lincoln",
+        "tranquil",
+        "relinquish",
+        "bronco"
+      ],
+      "word_contains_grapheme_not": [
+        "franci",
+        "france",
+        "franco",
+        "franca",
+        "conqueror"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SYNC, FRANCS, ZINC, DUNCAN, CONQUER, BANQUET, LINCOLN",
+      "citation_status": "cited",
+      "notes": "⟨n⟩ before a [k] of the same stem is [ŋ]: sync, conquer, banquet, zinc. Britfone has no entry with ⟨sinclair⟩, ⟨tranquil⟩, ⟨relinquish⟩, ⟨bronco⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_NG_UI",
+      "phonemes": [
+        "ŋ",
+        "ŋɡ"
+      ],
+      "surface": "ŋɡ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "nguin",
+        "nguish"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PENGUIN, DISTINGUISHED",
+      "citation_status": "cited",
+      "notes": "⟨ngui⟩ is [ŋɡwɪ]: distinguished, penguin."
+    },
+    {
+      "id": "EN_GB_NGUI_W",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "wɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "preceded_by_grapheme": [
+        "ng"
+      ],
+      "word_contains_grapheme": [
+        "nguin",
+        "nguish"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PENGUIN, DISTINGUISHED",
+      "citation_status": "cited",
+      "notes": "⟨ngui⟩ is [ŋɡwɪ]: distinguished, penguin."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "uːɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "fluid",
+        "ruin",
+        "suicid",
+        "druid",
+        "jesuit"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FLUID, RUINED, SUICIDE",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ is two vowels, [uːɪ], in fluid, ruin and suicide. Britfone has no entry with ⟨druid⟩, ⟨jesuit⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS_JU",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "juːɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "genuin",
+        "nuing",
+        "guing",
+        "cuing",
+        "luing",
+        "ambiguit",
+        "continuit",
+        "promiscuit"
+      ],
+      "word_contains_grapheme_not": [
+        "bluing",
+        "cluing",
+        "gluing"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CONTINUING, ARGUING, AMBIGUITY, CONTINUITY",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ is [juːɪ] where the ⟨u⟩ of the stem is [juː]: genuine, continuing. Britfone has no entry with ⟨cuing⟩, ⟨luing⟩, ⟨promiscuit⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_UI_HIATUS_YOD",
+      "phonemes": [
+        "uː",
+        "ɪ",
+        "juː"
+      ],
+      "surface": "juːɪ",
+      "grapheme": [
+        "ui"
+      ],
+      "word_contains_grapheme": [
+        "tuit",
+        "pursuing",
+        "ensuing"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TUITION, PURSUING",
+      "citation_status": "cited",
+      "notes": "⟨ui⟩ is [juːɪ] after ⟨t s⟩ in tuition, intuition and pursuing. Britfone has no entry with ⟨ensuing⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_OA_BROAD",
+      "phonemes": [
+        "əʊ",
+        "oʊ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "oa"
+      ],
+      "word_contains_grapheme": [
+        "broad"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ABROAD",
+      "citation_status": "cited",
+      "notes": "⟨oa⟩ is the vowel of thought in broad and its compounds."
+    },
+    {
+      "id": "EN_GB_AGUE",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "plague",
+        "vague",
+        "hague"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PLAGUE, VAGUE",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before a final ⟨gue⟩ has its long value: plague, vague. Britfone has no entry with ⟨hague⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_OGUE",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "rogue",
+        "vogue",
+        "brogue"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ROGUE, VOGUE",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ before the final ⟨gue⟩ of a one-syllable word has its long value: rogue, vogue. Britfone has no entry with ⟨brogue⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_IGUE",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "iː",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "intrigu",
+        "fatigu"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries INTRIGUE, FATIGUE",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ before ⟨gue⟩ is [iː]: intrigue, fatigue."
+    },
+    {
+      "id": "EN_GB_AL_THOUGHT",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ɔː",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "almight",
+        "altogeth",
+        "altern",
+        "baltim",
+        "altar",
+        "baltic",
+        "falter",
+        "halter",
+        "walter"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, WALTER",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before ⟨l⟩ and a consonant is the vowel of thought in almighty, altogether, alternative, altar. Britfone has no entry with ⟨falter⟩, ⟨halter⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_IZING",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "z",
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "izing",
+        "alising",
+        "nising",
+        "gising"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ORGANIZING",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ keeps its long value in ⟨-izing⟩: realizing, organizing. Britfone has no entry with ⟨alising⟩, ⟨nising⟩, ⟨gising⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_IZATION",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "z",
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "word_contains_grapheme": [
+        "ization",
+        "isation"
+      ],
+      "word_contains_grapheme_not": [
+        "improvisation"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ORGANIZATION, ORGANISATION",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ of ⟨-ization⟩ keeps the vowel of ⟨-ize⟩ in British English: civilization, organization."
+    },
+    {
+      "id": "EN_GB_Y_FINAL_PRICE",
+      "phonemes": [
+        "ɪ",
+        "aɪ",
+        "i",
+        "iː",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y"
+      ],
+      "word_final": true,
+      "word_contains_grapheme": [
+        "satisfy",
+        "butterfly",
+        "standby",
+        "dragonfly",
+        "firefly",
+        "occupy",
+        "multiply",
+        "hereby",
+        "whereby",
+        "thereby",
+        "lullaby",
+        "liquefy",
+        "stupefy"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SATISFY, BUTTERFLY, STANDBY, OCCUPY, MULTIPLY, HEREBY, WHEREBY, THEREBY",
+      "citation_status": "cited",
+      "notes": "Final ⟨y⟩ is [aɪ] in ⟨-fy⟩, in occupy and multiply, and in compounds of fly and by. Britfone has no entry with ⟨dragonfly⟩, ⟨firefly⟩, ⟨lullaby⟩, ⟨stupefy⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_ITE_KIT",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə",
+        "j"
+      ],
+      "surface": "ɪ",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "definit",
+        "infinit",
+        "exquisit",
+        "hypocrit",
+        "granit",
+        "composit",
+        "requisit",
+        "favorit",
+        "favourit",
+        "opposit"
+      ],
+      "word_contains_grapheme_not": [
+        "composition",
+        "opposition",
+        "requisition",
+        "infinitive",
+        "definition",
+        "definitive"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries DEFINITELY, INFINITE, GRANITE, COMPOSITE, PREREQUISITE, FAVORITE, FAVOURITE, OPPOSITE",
+      "citation_status": "cited",
+      "notes": "⟨i⟩ is short in the unstressed ⟨-ite⟩ of definite, infinite, exquisite, hypocrite and opposite. Britfone has no entry with ⟨exquisit⟩, ⟨hypocrit⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FACE_ST",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "tasty",
+        "tasti",
+        "hasty",
+        "hasti",
+        "paste",
+        "pastry",
+        "pastri",
+        "pasting",
+        "tasting",
+        "wasting"
+      ],
+      "word_contains_grapheme_not": [
+        "pastel",
+        "tastic",
+        "chast",
+        "bombast"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TASTY, HASTY, HASTINGS, PASTE, PASTRY, WASTING",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ before ⟨st⟩ has its long value in taste, haste, paste and pastry. Britfone has no entry with ⟨pastri⟩, ⟨pasting⟩, ⟨tasting⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FACE_STOP_R",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "d",
+        "b",
+        "t",
+        "c",
+        "p",
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "adrian",
+        "gabriel",
+        "abraham",
+        "hatred",
+        "sacred",
+        "acres",
+        "apron",
+        "patron",
+        "fragran",
+        "flagran"
+      ],
+      "word_contains_grapheme_not": [
+        "massacre",
+        "patronag",
+        "patroni",
+        "patronym",
+        "gabriell",
+        "adriano"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ADRIAN, GABRIEL, ABRAHAM, HATRED, SACRED, ACRES, APRON, PATRON",
+      "citation_status": "cited",
+      "notes": "Stressed ⟨a⟩ before one consonant and ⟨r⟩ has its long value in hatred, sacred, apron, patron. Britfone has no entry with ⟨flagran⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_A_FACE_STEMS",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "followed_by_grapheme": [
+        "v",
+        "p",
+        "l",
+        "b",
+        "d",
+        "c",
+        "n",
+        "f",
+        "t",
+        "qu"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "behaving",
+        "shaving",
+        "rapist",
+        "raping",
+        "salem",
+        "abel",
+        "laden",
+        "volcan",
+        "tornad",
+        "safest",
+        "babysit",
+        "incapab",
+        "equation",
+        "ungrateful",
+        "spontane",
+        "sadie",
+        "davey",
+        "stacey",
+        "gracie"
+      ],
+      "word_contains_grapheme_not": [
+        "cabel",
+        "babel",
+        "annabel",
+        "schnabel",
+        "volcanic"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries LABEL, LADEN, VOLCANO, TORNADO, BABYSITTING, INCAPABLE, EQUATION, SPONTANEOUS",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ has its open-syllable value in these stems: volcano, behaving, babysit, safest. Britfone has no entry with ⟨behaving⟩, ⟨shaving⟩, ⟨raping⟩, ⟨safest⟩, ⟨ungrateful⟩, ⟨sadie⟩ and 2 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_IA_WEAK",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "a"
+      ],
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "liabl",
+        "viabl",
+        "friabl",
+        "diabet",
+        "diaper",
+        "diagnos"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries RELIABLE, VIABLE, DIABETES, DIAGNOSIS",
+      "citation_status": "cited",
+      "notes": "⟨a⟩ after a stressed ⟨i⟩ in hiatus is weak: reliable, viable, diabetes. Britfone has no entry with ⟨friabl⟩, ⟨diaper⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_O_GOAT_NAMES",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "m",
+        "s",
+        "l",
+        "n",
+        "v",
+        "g",
+        "t",
+        "b",
+        "p"
+      ],
+      "stress": "stressed",
+      "word_contains_grapheme": [
+        "coma",
+        "rosa",
+        "rosie",
+        "lola",
+        "mona",
+        "fiona",
+        "jonah",
+        "nova",
+        "nolan",
+        "hogan",
+        "polo",
+        "logo",
+        "noticing",
+        "omega",
+        "obama",
+        "lopez"
+      ],
+      "word_contains_grapheme_not": [
+        "comat",
+        "monarch",
+        "monast",
+        "innovat",
+        "renovat",
+        "prosaic",
+        "apolog",
+        "logog",
+        "amonab",
+        "comatos",
+        "polon",
+        "opolo",
+        "donovan",
+        "monaco",
+        "monahan",
+        "rosalin",
+        "cosmona",
+        "logos"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries COMA, ROSIE, FIONA, NOVA, POLO, LOGO, OMEGA, LOPEZ",
+      "citation_status": "cited",
+      "notes": "⟨o⟩ has its open-syllable value in these words: coma, logo, polo, Rosa. Britfone has no entry with ⟨rosa⟩, ⟨lola⟩, ⟨jonah⟩, ⟨nolan⟩, ⟨hogan⟩, ⟨noticing⟩ and 1 more strings of the list; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_EW_IS_W",
+      "phonemes": [
+        "juː",
+        "uː"
+      ],
+      "surface": "w",
+      "grapheme": [
+        "ew"
+      ],
+      "word_contains_grapheme": [
+        "sidewalk",
+        "sideway",
+        "driveway",
+        "likewis",
+        "housewif",
+        "somewhat"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SIDEWAYS, LIKEWISE, HOUSEWIFE, SOMEWHAT",
+      "citation_status": "cited",
+      "notes": "The mute ⟨e⟩ of the first element and the ⟨w⟩ of the second do not join in a compound: sidewalk, driveway, likewise. Britfone has no entry with ⟨sidewalk⟩, ⟨driveway⟩; they belong here by their spelling."
+    },
+    {
+      "id": "EN_GB_EWR_MUTE",
+      "phonemes": [
+        "juː",
+        "uː"
+      ],
+      "surface": "",
+      "grapheme": [
+        "ew"
+      ],
+      "word_contains_grapheme": [
+        "typewrit"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries TYPEWRITER",
+      "citation_status": "cited",
+      "notes": "⟨ewr⟩ in typewriter is a mute ⟨e⟩ and a mute ⟨w⟩."
+    },
+    {
+      "id": "EN_GB_H_SOMEWHAT",
+      "phonemes": [
+        "h",
+        ""
+      ],
+      "surface": "",
+      "grapheme": [
+        "h"
+      ],
+      "word_contains_grapheme": [
+        "somewhat"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SOMEWHAT",
+      "citation_status": "cited",
+      "notes": "⟨wh⟩ after a mute ⟨e⟩ is [w] in somewhat."
+    },
+    {
       "id": "EN_GB_SM_Z",
       "phonemes": [
         "s",
@@ -2636,7 +4842,26 @@
         "nadia",
         "naomi",
         "mabel",
-        "cable"
+        "cable",
+        "bracelet",
+        "hasting",
+        "gabriel",
+        "adrian",
+        "label",
+        "razor",
+        "abraham",
+        "danish",
+        "sacred",
+        "hatred",
+        "pastry",
+        "acres",
+        "apron",
+        "shaken",
+        "caleb",
+        "damon",
+        "radiat",
+        "operational",
+        "tasty"
       ],
       "word_contains_grapheme_not": [
         "cadav",
@@ -2650,7 +4875,8 @@
         "vacat",
         "majorit",
         "majorca",
-        "satanic"
+        "satanic",
+        "radiator"
       ],
       "stress": "stressed",
       "followed_by_grapheme": [
@@ -2730,7 +4956,8 @@
         "senior",
         "deity",
         "email",
-        "veto"
+        "veto",
+        "cathedr"
       ],
       "word_contains_grapheme_not": [
         "devil",
@@ -4616,12 +6843,16 @@
         "waveform",
         "microform",
         "landlord",
-        "overlord"
+        "overlord",
+        "transform"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
       "citation_status": "cited",
-      "notes": "⟨or⟩ keeps its full vowel without the main stress in the final elements ⟨-form⟩, ⟨-port⟩ and ⟨-corn⟩: uniform, platform, airport, passport."
+      "notes": "⟨or⟩ keeps its full vowel without the main stress in the final elements ⟨-form⟩, ⟨-port⟩ and ⟨-corn⟩: uniform, platform, airport, passport.",
+      "word_contains_grapheme_not": [
+        "transformation"
+      ]
     },
     {
       "id": "EN_GB_PHONE_O",
@@ -5576,7 +7807,24 @@
         "rideshare",
         "hideout",
         "takeout",
-        "timeout"
+        "timeout",
+        "comeback",
+        "household",
+        "housekeep",
+        "battlefield",
+        "lovejoy",
+        "lonesome",
+        "shameful",
+        "spacecraft",
+        "caveman",
+        "coleman",
+        "iceland",
+        "wormhole",
+        "hopeful",
+        "tasteful",
+        "graceful",
+        "peaceful",
+        "careful"
       ],
       "preceded_by": "consonant",
       "word_contains_grapheme_not": [
@@ -5668,7 +7916,10 @@
         "hometown",
         "homemade",
         "notebook",
-        "spokesman"
+        "spokesman",
+        "lonesome",
+        "coleman",
+        "wormhole"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
@@ -5704,7 +7955,10 @@
         "makeup",
         "grapefruit",
         "takeout",
-        "gravestone"
+        "gravestone",
+        "spacecraft",
+        "caveman",
+        "shameful"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨a_e⟩, /eɪ/",
@@ -5736,7 +7990,10 @@
         "pipeline",
         "hideout",
         "timeout",
-        "limestone"
+        "limestone",
+        "driveway",
+        "likewis",
+        "iceland"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨i_e⟩, /aɪ/",
@@ -7373,7 +9630,9 @@
         "garage",
         "barrage",
         "massage",
-        "sabotage"
+        "sabotage",
+        "backstage",
+        "teenage"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨a⟩ unstressed, in -⟨ace, age, ase, ate⟩",
@@ -9592,7 +11851,9 @@
         "lance",
         "answer",
         "example",
-        "sample"
+        "sample",
+        "commandant",
+        "banana"
       ],
       "word_contains_grapheme_not": [
         "plasti",
@@ -11251,7 +13512,11 @@
       "source_id": "britfone301",
       "locator": "entry CLIMB",
       "citation_status": "cited",
-      "notes": "⟨i⟩ is [aɪ] in climb."
+      "notes": "⟨i⟩ is [aɪ] in climb.",
+      "followed_by_grapheme": [
+        "m",
+        "mb"
+      ]
     },
     {
       "id": "EN_GB_CLOSED_RIVER",
@@ -13419,7 +15684,14 @@
         "stow",
         "stowed",
         "bestow",
-        "bestowed"
+        "bestowed",
+        "glow",
+        "glows",
+        "glowed",
+        "glowing",
+        "glower",
+        "crow",
+        "crows"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨ow⟩ stressed",
@@ -14166,19 +16438,31 @@
     "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable.",
     "second_stress_beginnings": [
       "aban",
+      "abdomi",
       "abdu",
+      "abid",
+      "abno",
       "abo",
+      "abras",
+      "abru",
       "absor",
       "absurd",
+      "abun",
       "abus",
+      "abys",
       "accel",
       "accep",
+      "accessib",
       "acco",
       "accus",
       "achie",
+      "ackn",
       "acq",
+      "acqu",
+      "acut",
       "adap",
       "address",
+      "adhes",
       "adjacent",
       "adjus",
       "admini",
@@ -14188,127 +16472,262 @@
       "ador",
       "adva",
       "adven",
+      "adventu",
       "advi",
+      "afar",
       "affe",
+      "affo",
+      "affront",
+      "agend",
       "agre",
+      "ahol",
       "alar",
+      "alert",
+      "algeri",
       "alig",
+      "alik",
       "alleg",
       "allow",
+      "allus",
+      "almi",
       "alon",
       "alou",
+      "alternativ",
+      "alumi",
+      "alumn",
+      "amaze",
       "amen",
       "amer",
+      "amid",
       "amou",
       "amus",
+      "anatom",
+      "andreas",
+      "anew",
       "anno",
       "ano",
+      "anta",
+      "anten",
       "antic",
+      "antique",
+      "antoni",
       "apa",
       "apo",
-      "apparel",
+      "appa",
       "appea",
       "appendage",
+      "appendix",
       "appla",
+      "applia",
+      "applie",
+      "apply",
       "appo",
       "apprec",
       "apprentice",
       "appro",
+      "approv",
+      "approximat",
+      "arabia",
+      "arena",
+      "arise",
+      "arom",
+      "aros",
       "aroun",
       "arous",
       "arra",
       "arre",
       "arri",
+      "arthr",
+      "articu",
+      "ashor",
       "assa",
       "assem",
+      "assert",
+      "assess",
       "assi",
       "asso",
       "assu",
+      "astoni",
       "attac",
+      "attai",
       "attem",
       "attend",
       "attra",
+      "auro",
       "austra",
+      "auxi",
+      "avai",
       "aveng",
+      "avert",
       "avoi",
       "awa",
+      "awar",
+      "awok",
+      "bact",
+      "baha",
+      "balloo",
+      "bana",
       "beco",
+      "befo",
       "begi",
       "beh",
+      "beij",
       "beli",
       "belo",
+      "benig",
+      "bermu",
       "betr",
+      "bewa",
+      "bikini",
+      "biza",
+      "bolivi",
+      "bouq",
+      "brazi",
+      "bulga",
+      "bureaucrac",
+      "cadet",
+      "cambo",
+      "canal",
+      "canar",
+      "canoe",
+      "cantee",
+      "casino",
+      "catas",
+      "cathed",
+      "cemen",
+      "certific",
+      "chame",
+      "choles",
+      "civilia",
       "coerce",
+      "cohes",
       "collab",
       "collap",
       "collec",
-      "commande",
+      "colog",
+      "colom",
+      "columbia",
+      "columbu",
+      "comman",
+      "commenc",
       "commit",
       "communic",
       "compare",
+      "compari",
+      "compat",
       "compel",
       "competi",
       "compla",
       "complet",
+      "comply",
+      "compon",
       "compose",
+      "compresse",
+      "compressi",
+      "compresso",
       "compu",
       "concea",
+      "conced",
       "concei",
       "concern",
       "concl",
+      "condemn",
+      "condens",
       "condi",
+      "conducte",
+      "conducti",
       "confes",
+      "confined",
       "confir",
       "confr",
       "confu",
       "congra",
       "connec",
+      "consecu",
       "consen",
+      "conserva",
       "consi",
       "consp",
+      "constructe",
+      "constructi",
       "consult",
       "consume",
       "contai",
+      "contempo",
+      "contempt",
       "continu",
       "contri",
       "control",
       "conveni",
+      "converted",
+      "converti",
+      "convey",
       "convin",
+      "coor",
       "correc",
+      "corros",
+      "crite",
+      "cuis",
+      "curri",
+      "dako",
       "deba",
+      "decay",
+      "decea",
       "decei",
+      "decem",
       "deci",
       "decl",
       "defea",
+      "defecti",
       "defen",
       "define",
+      "definin",
+      "defy",
       "deg",
       "delay",
+      "delet",
+      "delib",
       "delig",
       "deliv",
+      "delus",
       "dema",
+      "demis",
+      "demol",
+      "denie",
+      "denyi",
       "depa",
       "depe",
       "depl",
       "depos",
       "depr",
+      "deris",
       "desc",
       "deserv",
       "desig",
       "desir",
+      "despa",
       "despi",
       "destr",
+      "detache",
       "detai",
       "detect",
       "deter",
       "devel",
+      "devic",
+      "devoted",
       "devou",
       "dian",
+      "diffus",
       "diffuse",
+      "dile",
       "dimi",
       "direc",
+      "disabl",
       "disas",
+      "disca",
+      "disciple",
       "discl",
+      "discom",
       "discov",
       "discr",
       "discu",
@@ -14317,11 +16736,14 @@
       "disg",
       "dishearten",
       "disli",
+      "disman",
       "dismi",
       "disor",
+      "dispatched",
       "dispe",
       "displ",
       "dispo",
+      "dispu",
       "disru",
       "diss",
       "disti",
@@ -14331,32 +16753,59 @@
       "distu",
       "diverge",
       "divergence",
+      "diverted",
+      "diverting",
       "divid",
+      "divis",
       "divo",
+      "doma",
+      "doree",
+      "dramat",
+      "duba",
+      "duet",
+      "ecli",
       "effect",
+      "effus",
+      "eile",
       "elec",
       "elim",
       "elis",
+      "elus",
       "embar",
       "embra",
       "emerge",
       "empl",
       "enab",
       "enamour",
+      "encl",
       "encou",
       "enda",
+      "endor",
       "endure",
       "enfo",
       "enga",
+      "enha",
       "enj",
       "enl",
+      "enor",
       "enoug",
       "enqu",
+      "ense",
+      "ensur",
       "enti",
+      "entir",
+      "envir",
+      "equip",
+      "equiv",
       "eras",
+      "erec",
       "escap",
       "estab",
+      "estat",
+      "eure",
       "evac",
+      "evalua",
+      "evas",
       "event",
       "evolv",
       "exac",
@@ -14366,6 +16815,7 @@
       "exani",
       "exas",
       "excee",
+      "excessi",
       "exch",
       "exci",
       "excl",
@@ -14378,33 +16828,86 @@
       "experie",
       "expi",
       "expla",
+      "expli",
       "explod",
       "explor",
+      "explos",
       "expos",
       "expr",
       "exte",
       "exti",
       "extre",
+      "fatig",
+      "ferra",
+      "fion",
       "forego",
+      "forga",
       "forget",
       "forgiv",
+      "forsa",
+      "francisc",
+      "fraterna",
+      "fraternit",
+      "fulf",
+      "genet",
+      "geneva",
+      "gira",
+      "goodb",
+      "goril",
+      "graff",
+      "guerri",
+      "hawa",
+      "hereb",
+      "heroic",
+      "historia",
+      "historic",
+      "hoor",
+      "hyen",
+      "hypot",
+      "idea",
+      "illi",
       "imagina",
       "imme",
       "immo",
+      "immu",
+      "impai",
       "impe",
+      "implie",
+      "imply",
       "importa",
+      "importe",
       "impos",
+      "impresse",
+      "impressi",
       "impris",
       "improve",
+      "improvin",
+      "impulsi",
+      "inadequa",
+      "incapable",
+      "incent",
+      "incis",
       "incl",
+      "incorpor",
+      "increasi",
+      "indef",
       "indict",
+      "indif",
+      "indigeno",
       "indignant",
+      "induc",
+      "indul",
       "infe",
       "infla",
+      "infli",
       "infor",
       "inh",
       "ini",
       "inje",
+      "inquire",
+      "inserted",
+      "inserting",
+      "insider",
       "insipid",
       "insis",
       "insp",
@@ -14412,61 +16915,184 @@
       "instruc",
       "insur",
       "inten",
+      "interned",
       "interpr",
       "interro",
       "intimi",
       "intru",
       "invad",
+      "invalu",
+      "invas",
+      "inverted",
+      "inverting",
       "inves",
       "invi",
+      "invok",
       "invol",
+      "iran",
+      "iraq",
+      "iren",
+      "ironic",
+      "irregul",
+      "irrele",
+      "jama",
+      "jeru",
+      "joann",
+      "karate",
+      "katr",
+      "keba",
+      "kentu",
+      "latino",
+      "leuk",
+      "lorra",
+      "mache",
+      "madon",
+      "mainta",
+      "malar",
+      "malays",
+      "malp",
+      "manhat",
+      "manip",
+      "matern",
+      "matu",
+      "meli",
+      "midwe",
+      "millen",
+      "misca",
+      "misso",
+      "misto",
+      "monop",
+      "monr",
+      "montan",
+      "morale",
+      "moreo",
+      "moroc",
+      "mosquito",
+      "mumba",
+      "munici",
+      "naiv",
+      "napole",
+      "nebr",
+      "negle",
+      "neva",
+      "nirv",
+      "nobe",
+      "northea",
+      "northwe",
+      "novem",
+      "oasi",
       "obe",
+      "oblige",
+      "obscure",
       "observ",
       "obsess",
       "obtain",
+      "obtrus",
       "occur",
       "offen",
+      "offici",
+      "olym",
       "omit",
+      "oppon",
+      "oppose",
       "oppress",
+      "orlan",
+      "paralysis",
+      "parame",
+      "parenta",
+      "partici",
+      "paterna",
+      "paterni",
+      "pecu",
+      "penin",
       "perce",
       "perfo",
       "persis",
       "persu",
+      "pervas",
+      "perverted",
+      "petite",
+      "petrole",
+      "phen",
+      "philos",
+      "photographer",
+      "pica",
+      "polite",
+      "portf",
+      "possess",
+      "postp",
       "precentor",
       "precise",
       "predi",
+      "prefers",
       "prepa",
+      "prepare",
+      "prescr",
+      "presenti",
       "preser",
+      "presti",
       "presu",
       "preten",
+      "prevai",
       "preve",
+      "priori",
       "procee",
+      "procl",
+      "produces",
+      "produci",
+      "producti",
       "profe",
+      "profo",
       "prohibit",
+      "projecte",
+      "projecto",
+      "prolon",
       "promot",
       "pronounce",
       "propo",
+      "prospective",
       "protec",
+      "provider",
+      "provides",
       "provo",
+      "psychol",
+      "pursu",
+      "quartet",
+      "queb",
       "react",
+      "realit",
       "rebu",
+      "recalle",
       "recei",
       "recit",
+      "recl",
+      "recorde",
+      "recordi",
       "recov",
       "recru",
       "recy",
+      "redeem",
       "redu",
+      "refers",
+      "refin",
       "reflec",
       "refo",
       "refr",
+      "refusa",
+      "refusi",
       "regar",
       "regr",
       "rehe",
+      "rejecte",
       "relate",
+      "relatin",
       "relax",
       "relea",
+      "relia",
       "relie",
       "relo",
+      "relu",
+      "rely",
       "remai",
       "remar",
       "remem",
@@ -14476,104 +17102,133 @@
       "repa",
       "repea",
       "repla",
+      "replie",
+      "reply",
       "report",
+      "repossess",
+      "repress",
+      "repub",
       "req",
+      "requir",
       "resem",
       "resen",
       "reserve",
       "resig",
       "resis",
+      "resolv",
+      "resor",
       "respe",
       "respo",
       "resto",
       "restra",
+      "restri",
       "resul",
       "retai",
       "retir",
       "retre",
+      "retri",
       "retu",
+      "reun",
       "revea",
       "revers",
       "revi",
+      "revok",
+      "revolt",
       "revolv",
       "rewa",
+      "robu",
+      "romani",
+      "routine",
+      "safa",
+      "salon",
+      "saman",
+      "savannah",
+      "scena",
+      "seatt",
       "secur",
       "seduc",
       "select",
+      "shamp",
+      "sier",
+      "signific",
+      "solic",
+      "sophis",
+      "southea",
+      "southw",
+      "specific",
+      "statis",
+      "subjecte",
       "sublime",
       "submi",
+      "suburban",
+      "suburbia",
       "succ",
+      "suda",
       "sugg",
       "suppli",
       "supply",
       "suppo",
+      "suppress",
       "surpr",
       "surre",
       "surrou",
       "survi",
       "susann",
+      "susc",
       "suspen",
       "sust",
+      "suzu",
+      "technol",
+      "terrai",
+      "tibet",
+      "toba",
+      "torn",
+      "toron",
+      "torp",
+      "tradit",
       "traduce",
+      "traj",
       "translate",
+      "translato",
       "transm",
+      "treme",
+      "tribuna",
+      "tuit",
+      "ukra",
+      "unau",
+      "unce",
+      "unclea",
+      "uncov",
+      "undo",
+      "unea",
+      "unfi",
+      "unfold",
+      "unla",
+      "unli",
+      "unlo",
+      "unlu",
+      "unple",
+      "unprecedent",
+      "unreas",
+      "unrest",
+      "unst",
+      "unsure",
+      "untou",
+      "untr",
+      "unwa",
+      "unwi",
       "uphold",
+      "vagi",
+      "vancouv",
+      "vanil",
+      "vermo",
+      "vocab",
+      "wisc",
       "withd",
       "withh",
       "within",
-      "denie",
-      "denyi",
-      "replie",
-      "reply",
-      "matern",
-      "paterna",
-      "paterni",
-      "fraterna",
-      "fraternit",
-      "alert",
-      "avert",
-      "inverted",
-      "inverting",
-      "diverted",
-      "diverting",
-      "converted",
-      "converting",
-      "perverted",
-      "inserted",
-      "inserting",
-      "interned",
-      "assert",
-      "suppress",
-      "repress",
-      "compresse",
-      "compressi",
-      "compresso",
-      "possess",
-      "assess",
-      "impresse",
-      "impressi",
-      "repossess",
-      "affront",
-      "suburbia",
-      "suburban",
-      "evas",
-      "invas",
-      "pervas",
-      "corros",
-      "divis",
-      "elus",
-      "adhes",
-      "cohes",
-      "abras",
-      "deris",
-      "reclus",
-      "explos",
-      "effus",
-      "obtrus",
-      "allus",
-      "delus",
-      "diffus",
-      "incis"
+      "withs",
+      "yvon"
     ],
     "final_stress_endings": [
       "ee",
@@ -14586,6 +17241,7 @@
       "academy": 3,
       "acknowledge": 3,
       "across": 1,
+      "advent": 2,
       "affair": 1,
       "affairs": 1,
       "afford": 1,
@@ -14595,20 +17251,27 @@
       "aggressive": 3,
       "ago": 1,
       "ahead": 1,
+      "alar": 2,
+      "alaric": 3,
       "alas": 1,
       "alaska": 2,
       "alert": 1,
       "alexis": 2,
       "alive": 2,
       "alliance": 2,
+      "alloway": 3,
       "already": 2,
       "alternative": 4,
       "although": 1,
       "altogether": 2,
       "amazing": 2,
       "amelia": 2,
+      "amersham": 3,
       "among": 1,
       "amongst": 1,
+      "annotate": 4,
+      "ano": 2,
+      "apathy": 3,
       "apogee": 3,
       "apparently": 3,
       "appliance": 2,
@@ -14622,8 +17285,10 @@
       "asylum": 2,
       "atlanta": 2,
       "attorney": 2,
+      "austral": 2,
       "available": 3,
       "banana": 2,
+      "banshee": 2,
       "became": 2,
       "because": 2,
       "before": 2,
@@ -14634,6 +17299,12 @@
       "besides": 2,
       "between": 1,
       "beyond": 1,
+      "biographer": 3,
+      "biographers": 3,
+      "biographies": 3,
+      "biography": 3,
+      "biologist": 3,
+      "biologists": 3,
       "carolina": 2,
       "casino": 2,
       "catholic": 3,
@@ -14655,20 +17326,38 @@
       "compliant": 2,
       "comrade": 3,
       "condemned": 2,
+      "condiment": 3,
+      "condiments": 3,
+      "confrere": 3,
       "convicted": 2,
       "coordinates": 3,
+      "crabtree": 2,
       "create": 1,
       "created": 1,
       "creates": 1,
       "creating": 1,
       "decade": 3,
+      "decibel": 3,
+      "decibels": 3,
+      "decimal": 3,
+      "decimate": 4,
+      "decimated": 4,
       "defiance": 2,
       "defiant": 2,
+      "degas": 2,
       "deliberately": 5,
+      "demagogue": 4,
       "denise": 2,
       "deny": 1,
       "deserted": 2,
+      "designate": 4,
+      "designated": 4,
       "device": 2,
+      "devote": 1,
+      "diameter": 3,
+      "diameters": 3,
+      "dioxide": 2,
+      "diploma": 2,
       "disabled": 2,
       "disappear": 1,
       "disappearance": 3,
@@ -14676,7 +17365,16 @@
       "disappears": 1,
       "disappoint": 1,
       "disappointed": 2,
+      "discus": 2,
       "dispatch": 1,
+      "dissident": 3,
+      "dissidents": 3,
+      "dissing": 2,
+      "dissipate": 4,
+      "dissipated": 4,
+      "distillate": 4,
+      "dividend": 3,
+      "dividends": 3,
       "divine": 2,
       "elaborate": 4,
       "elaine": 2,
@@ -14685,6 +17383,7 @@
       "enormous": 2,
       "environment": 3,
       "equipment": 2,
+      "escapades": 4,
       "estate": 2,
       "eternal": 2,
       "european": 1,
@@ -14694,14 +17393,21 @@
       "experiments": 3,
       "explosive": 3,
       "explosives": 3,
+      "extirpate": 4,
       "familiar": 2,
       "forbid": 1,
       "forever": 2,
       "forgot": 1,
       "forgotten": 2,
+      "geography": 3,
+      "geologist": 3,
+      "geologists": 3,
+      "geology": 3,
+      "geometry": 3,
       "guaranteed": 1,
       "hallelujah": 2,
       "heretic": 3,
+      "honeymoon": 3,
       "horizon": 2,
       "hotel": 1,
       "hotels": 1,
@@ -14712,6 +17418,7 @@
       "imagine": 3,
       "imagined": 3,
       "imagining": 3,
+      "impetus": 3,
       "impressed": 2,
       "impressive": 3,
       "inaudible": 3,
@@ -14720,6 +17427,7 @@
       "incredibly": 3,
       "indeed": 1,
       "inevitable": 4,
+      "inference": 4,
       "ingredients": 2,
       "injustice": 3,
       "inquiry": 2,
@@ -14730,6 +17438,7 @@
       "intelligent": 3,
       "interior": 2,
       "internal": 2,
+      "interpreting": 3,
       "introduce": 2,
       "introduced": 2,
       "invent": 1,
@@ -14746,13 +17455,17 @@
       "madrid": 1,
       "maintain": 1,
       "marcel": 1,
+      "marina": 2,
       "marmalade": 4,
       "materials": 2,
       "mercedes": 2,
+      "metabolism": 3,
       "misfortune": 3,
       "monsieur": 1,
       "negotiate": 3,
       "nevertheless": 1,
+      "oberlin": 3,
+      "oberon": 3,
       "obliged": 2,
       "occasionally": 4,
       "ohio": 1,
@@ -14764,9 +17477,14 @@
       "particularly": 4,
       "patricia": 2,
       "pedigree": 3,
+      "perfected": 2,
+      "perforate": 4,
+      "perforated": 4,
       "perhaps": 1,
       "perigee": 3,
       "perimeter": 3,
+      "permitted": 2,
+      "permitting": 2,
       "perspective": 3,
       "phenomenon": 3,
       "philadelphia": 2,
@@ -14777,6 +17495,7 @@
       "possess": 1,
       "possessed": 2,
       "potato": 2,
+      "predicate": 4,
       "prefer": 1,
       "presented": 2,
       "procedure": 3,
@@ -14787,13 +17506,27 @@
       "provide": 2,
       "provided": 2,
       "providing": 2,
+      "provolone": 4,
+      "psychiatrist": 3,
+      "psychiatrists": 3,
+      "psychiatry": 3,
       "pursuit": 1,
+      "rebus": 2,
       "refer": 1,
       "refused": 2,
+      "regime": 1,
       "reliance": 2,
       "reliant": 2,
       "rely": 1,
+      "remo": 2,
       "renegade": 4,
+      "requiem": 2,
+      "requisite": 4,
+      "reside": 1,
+      "reston": 2,
+      "retail": 2,
+      "retailer": 3,
+      "retailers": 3,
       "retrieve": 2,
       "revenge": 2,
       "rhetoric": 3,
@@ -14804,10 +17537,13 @@
       "september": 2,
       "society": 2,
       "spondee": 2,
+      "succulent": 3,
       "superb": 1,
       "superior": 2,
       "supreme": 2,
+      "surrey": 2,
       "suspected": 2,
+      "sustenance": 4,
       "techniques": 2,
       "teresa": 2,
       "theresa": 2,
@@ -14835,66 +17571,7 @@
       "virginia": 2,
       "volcano": 2,
       "without": 1,
-      "yankee": 2,
-      "permitted": 2,
-      "permitting": 2,
-      "perfected": 2,
-      "crabtree": 2,
-      "banshee": 2,
-      "designated": 4,
-      "retail": 2,
-      "decimated": 4,
-      "sustenance": 4,
-      "remo": 2,
-      "alaric": 3,
-      "reston": 2,
-      "surrey": 2,
-      "advent": 2,
-      "apathy": 3,
-      "decimal": 3,
-      "interpreting": 3,
-      "succulent": 3,
-      "degas": 2,
-      "perforated": 4,
-      "dividends": 3,
-      "requiem": 2,
-      "retailers": 3,
-      "ano": 2,
-      "designate": 4,
-      "rebus": 2,
-      "dissipate": 4,
-      "dissidents": 3,
-      "escapades": 4,
-      "dissident": 3,
-      "dissing": 2,
-      "dissipated": 4,
-      "provolone": 4,
-      "dividend": 3,
-      "retailer": 3,
-      "oberon": 3,
-      "inference": 4,
-      "requisite": 4,
-      "discus": 2,
-      "alar": 2,
-      "alloway": 3,
-      "amersham": 3,
-      "annotate": 4,
-      "austral": 2,
-      "confrere": 3,
-      "distillate": 4,
-      "extirpate": 4,
-      "oberlin": 3,
-      "perforate": 4,
-      "decibel": 3,
-      "decibels": 3,
-      "decimate": 4,
-      "condiment": 3,
-      "condiments": 3,
-      "impetus": 3,
-      "demagogue": 4,
-      "honeymoon": 3,
-      "predicate": 4,
-      "metabolism": 3
+      "yankee": 2
     }
   }
 }

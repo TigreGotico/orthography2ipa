@@ -81,6 +81,26 @@
       "url": "https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083",
       "pages": "Spelling-to-sound correspondences",
       "notes": "Revision 1383244083. The vowel table gives ⟨e⟩ 'final, only vowel in word' /iː/ (be, she) and the word-final ⟨u⟩ cell; row ⟨y⟩ 'word-final' gives /aɪ/ (by, sky) and the unstressed word-final ⟨y⟩ /i/ (any, city, happy); the sound-to-spelling table lists 'y...e, ye' and 'eye' among the spellings of /aɪ/. Row ⟨ow⟩ gives 'unstressed' /oʊ/ (yellow, teabowl, landowner) and 'stressed' /aʊ/ (owl, allow) or /oʊ/ (own, alow); the consonant row ⟨r, rr, rh, rrh⟩ gives /r/ 'elsewhere' (ray, parrot, rhyme, diarrhoea)."
+    },
+    {
+      "id": "cmudict",
+      "author": "Carnegie Mellon University",
+      "year": 2015,
+      "title": "The CMU Pronouncing Dictionary",
+      "publisher": null,
+      "url": "https://github.com/cmusphinx/cmudict",
+      "pages": null,
+      "notes": "BSD-style licence, copyright 1993-2015. Backs the closed-class rows of word_exceptions, in the strong form."
+    },
+    {
+      "id": "britfone301",
+      "author": "Llarena, J.",
+      "year": 2017,
+      "title": "Britfone, British English pronunciation dictionary, version 3.0.1",
+      "publisher": null,
+      "url": "https://github.com/JoseLlarena/Britfone",
+      "pages": null,
+      "notes": "MIT licence. Backs the closed-class rows of word_exceptions, in the strong form."
     }
   ],
   "wikipedia": [
@@ -99,6 +119,221 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_AR_FULL_PRETONIC",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "artistic",
+        "articul",
+        "arthrit",
+        "particip",
+        "narcot",
+        "cartoon",
+        "bartend",
+        "carbox",
+        "harmoni",
+        "sardin",
+        "marsup"
+      ],
+      "word_contains_grapheme_not": [
+        "particul"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL_PRETONIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_AR_FULL",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "backyard",
+        "courtyard",
+        "graveyard",
+        "junkyard",
+        "shipyard",
+        "schoolyard",
+        "barnyard",
+        "farmyard",
+        "bodyguard",
+        "lifeguard",
+        "postcard",
+        "scorecard",
+        "discard",
+        "supermarket",
+        "kindergarten",
+        "superstar",
+        "rockstar",
+        "denmark",
+        "landmark",
+        "benchmark",
+        "bookmark",
+        "birthmark",
+        "discharg",
+        "seminar",
+        "guitar",
+        "boulevard",
+        "avatar",
+        "caviar",
+        "handlebar",
+        "crowbar"
+      ],
+      "word_contains_grapheme_not": [
+        "seminary",
+        "seminari"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+      "citation_status": "cited",
+      "notes": "EN_GB_AR_FULL with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_OR_FULL_PRETONIC",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "followed_by": "consonant",
+      "word_contains_grapheme": [
+        "formation",
+        "organic",
+        "orchestral",
+        "mortal",
+        "normal",
+        "formal",
+        "torped",
+        "tornad",
+        "portfol",
+        "northeast",
+        "northwest",
+        "orlando",
+        "orthod",
+        "corpor"
+      ],
+      "word_contains_grapheme_not": [
+        "information",
+        "transformation",
+        "reformation",
+        "deformation",
+        "conformation",
+        "corporal",
+        "corporat",
+        "abnormal",
+        "incorpor"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+      "citation_status": "cited",
+      "notes": "EN_GB_OR_FULL_PRETONIC with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_WORD_NURSE",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "password",
+        "crossword",
+        "keyword",
+        "buzzword",
+        "catchword",
+        "underworld",
+        "netherworld"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+      "citation_status": "cited",
+      "notes": "EN_GB_WORD_NURSE with the vowel of this accent."
+    },
+    {
+      "id": "EN_GB_BATH_COMPOUND",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "æ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "f",
+        "s",
+        "n",
+        "ph",
+        "ss"
+      ],
+      "word_contains_grapheme": [
+        "aircraft",
+        "witchcraft",
+        "spacecraft",
+        "hovercraft",
+        "watercraft",
+        "broadcast",
+        "forecast",
+        "podcast",
+        "newscast",
+        "outcast",
+        "overcast",
+        "typecast",
+        "headmaster",
+        "webmaster",
+        "quartermaster",
+        "postmaster",
+        "transplant",
+        "autograph",
+        "paragraph",
+        "telegraph",
+        "sunglass",
+        "bypass",
+        "underpass",
+        "overpass"
+      ],
+      "word_contains_grapheme_not": [
+        "telegraphi",
+        "autographi",
+        "telegraphy",
+        "telegrapher",
+        "transplantat"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries AIRCRAFT, WITCHCRAFT, SPACECRAFT, HOVERCRAFT, BROADCAST, FORECAST, PODCAST, NEWSCASTER",
+      "citation_status": "cited",
+      "notes": "EN_GB_BATH_COMPOUND with the vowel of this accent."
+    },
     {
       "id": "EN_GB_UR_UNSTRESSED_PRECONS",
       "phonemes": [
@@ -165,12 +400,16 @@
         "waveform",
         "microform",
         "landlord",
-        "overlord"
+        "overlord",
+        "transform"
       ],
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
       "citation_status": "cited",
-      "notes": "EN_GB_OR_FULL with the vowel of this accent."
+      "notes": "EN_GB_OR_FULL with the vowel of this accent.",
+      "word_contains_grapheme_not": [
+        "transformation"
+      ]
     },
     {
       "id": "EN_GB_ERED",
