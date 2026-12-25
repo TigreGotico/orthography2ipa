@@ -175,6 +175,40 @@
       "notes": "EN_GB_MEASUREMENT with the vowel of this accent."
     },
     {
+      "id": "EN_GB_IER_RS",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "word_contains_grapheme": [
+        "barriers",
+        "carriers",
+        "couriers",
+        "glaciers",
+        "courtiers",
+        "terriers",
+        "warriers",
+        "clothiers",
+        "copiers",
+        "occupiers",
+        "suppliers"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries BARRIERS, CARRIERS",
+      "citation_status": "cited",
+      "notes": "EN_GB_IER_RS with the vowel of this accent.",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary"
+    },
+    {
       "id": "EN_GB_AR_FULL_PRETONIC",
       "phonemes": [
         "ɑːɹ",

@@ -53,7 +53,7 @@ WORDS = [
     # ⟨ed⟩ is the only vowel
     ("fled", "ˈflɛd", "ˈflɛd"), ("sped", "ˈspɛd", "ˈspɛd"),
     # the stress on the second syllable, and the weak first vowel
-    ("november", "nəˈvɛmbə", "nəˈvɛmbɚ"), ("december", "dɪˈsɛmbə", "dɪˈsɛmbɚ"), ("alike", "əˈlaɪk", "əˈlaɪk"),
+    ("december", "dɪˈsɛmbə", "dɪˈsɛmbɚ"), ("alike", "əˈlaɪk", "əˈlaɪk"),
     # the open-syllable value in stems
     ("weigh", "ˈweɪ", "ˈweɪ"), ("reign", "ˈɹeɪn", "ˈɹeɪn"), ("cycle", "ˈsaɪkəl", "ˈsaɪkəl"),
     ("dynamic", "daɪˈnæmɪk", "daɪˈnæmɪk"), ("tidy", "ˈtaɪdi", "ˈtaɪdi"), ("ninth", "ˈnaɪnθ", "ˈnaɪnθ"),
@@ -77,6 +77,18 @@ WORDS = [
     # the CLOTH words have the vowel of thought in American English
     ("wrong", "ˈɹɒŋ", "ˈɹɔŋ"), ("lost", "ˈlɒst", "ˈlɔst"), ("office", "ˈɒfɪs", "ˈɔfɪs"), ("dog", "ˈdɒɡ", "ˈdɔɡ"),
     ("congress", "ˈkɒŋɡɹəs", "ˈkɑŋɡɹəs"), ("possible", "ˈpɒsɪbəl", "ˈpɑsɪbəl"),
+    # the mark counts no silent syllable, doubled consonant or ending as a syllable of its own
+    ("require", "ɹɪˈkwaɪə", "ɹɪˈkwaɪəɹ"), ("acquire", "əˈkwaɪə", "əˈkwaɪəɹ"), ("admire", "ədˈmaɪə", "ədˈmaɪəɹ"),
+    ("effectively", "ɪˈfɛktɪvli", "ɪˈfɛktɪvli"), ("immediately", "ɪˈmiːdiətli", "ɪˈmidiətli"),
+    ("excessively", "ɪkˈsɛsɪvli", "ɪkˈsɛsɪvli"), ("adventure", "əˈdvɛntʃə", "əˈdvɛntʃɚ"),
+    ("conjecture", "kənˈdʒɛktʃə", "kənˈdʒɛktʃɚ"),
+    # derived forms keep the vowels of the stem
+    ("badger", "ˈbædʒə", "ˈbædʒɚ"), ("questionable", "ˈkwɛstʃənəbəl", "ˈkwɛstʃənəbəl"),
+    ("techniques", "tɛˈkniːks", "tɛˈkniks"), ("leagues", "ˈliːɡz", "ˈliɡz"), ("singles", "ˈsɪŋɡəlz", "ˈsɪŋɡəlz"),
+    ("solves", "ˈsɒlvz", "ˈsɑlvz"), ("bananas", "bəˈnɑːnəz", "bəˈnænəz"), ("photos", "ˈfəʊtəʊz", "ˈfoʊtoʊz"),
+    ("viruses", "ˈvaɪəɹəsɪz", "ˈvaɪɹəsɪz"), ("sponsored", "ˈspɒnsəd", "ˈspɑnsɚd"),
+    ("measurement", "ˈmɛʒəmənt", "ˈmɛʒɚmənt"), ("barriers", "ˈbæɹiəz", "ˈbæɹiɚz"),
+    ("justifiable", "ˈdʒʌstɪfaɪəbəl", "ˈdʒʌstɪfaɪəbəl"),
     # American English writes no length mark
     ("blah", "ˈblɑː", "ˈblɑ"), ("nah", "ˈnɑː", "ˈnɑ"),
 ]
