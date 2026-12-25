@@ -104,7 +104,6 @@ jobs:
       - name: Fail on a row that no shard scored
         env:
           LANGS: ${{ inputs.langs }}
-        # shellcheck disable=SC2086
         run: PYTHONPATH=$PWD .venv/bin/python scripts/board_rows.py --missing --langs $LANGS
 
       - uses: actions/upload-artifact@v7
