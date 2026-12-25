@@ -637,6 +637,16 @@
       "notes": null
     },
     {
+      "id": "ans_aanzet",
+      "author": "Algemene Nederlandse Spraakkunst",
+      "year": 2020,
+      "title": "De aanzet van een lettergreep (§1.2.1.1)",
+      "publisher": "Instituut voor de Nederlandse Taal",
+      "url": "https://e-ans.ivdnt.org/topics/pid/topic-15923925578631224",
+      "pages": null,
+      "notes": null
+    },
+    {
       "id": "ans_stem",
       "author": "Algemene Nederlandse Spraakkunst",
       "year": 2020,
@@ -1909,7 +1919,7 @@
       "ig",
       "ige"
     ],
-    "notes": "WRITTEN STRESS MARK (marked_vowels): Taalunie (2016, Technische Handleiding, §12.2, p. 119): \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\". The mark is optional and changes no sound, so ⟨á í ó ú⟩ keep the reading of ⟨a i o u⟩. The same page: \"Wordt de klinker of tweeklank met meer dan één letterteken geschreven, dan komen er klemtoontekens op de eerste twee letters, al is dat bij de ij technisch zelden mogelijk. écht, één, góéd, sáái, wíjk\"; so ⟨áá éé íé óó óé úú éú éí áú óú úí áí óí⟩ and ⟨íj⟩ keep the reading of the unmarked spelling. ⟨é⟩ alone keeps its loanword reading [eː] (café) and is not a stress mark here: écht reads [eː]. The marked syllable takes the stress: voorkómen [voᵊɹˈkoumən], vóórkomen [ˈvoᵊɹkoumən]. Other foreign accents (⟨ø î⟩) stay unmapped and warn. Germanic initial stress default (Booij 1995, ch. 5); the -e(n) verbal/plural ending is unstressed, which is what the open/closed-syllable vowel-length rule and the e -> schwa reduction below need. UNSTRESSED PREFIXES (unstressed_prefixes): Schultink (1976, Spektator 6, p. 475): \"Van een tweede categorie maken prefixen deel uit die altijd accentloos zijn en de accentuering van de afleiding niet beïnvloeden: be-, er-, ge-, ont- en ver-, bijv. in be'zien, er'kennen, ge'sar, ont'kennen en ver'vuilen\". So a default stress that falls on ⟨be ge ver ont⟩ at the start of the word moves to the first syllable after it, and the unstressed ⟨e⟩ of the prefix reads [ə]: betalen [bəˈtaːlən], geloven [χəˈlouvən], verkopen [vəɹˈkoupən]; ⟨ont⟩ keeps [ɔ] (ontkennen [ɔntˈkɛnən]). The stress does not move onto a final open syllable (geve, beste). er- is left out, although Schultink lists it: the spelling is ambiguous, because ⟨er⟩ also starts unprefixed words (the ere- compounds such as ereburger, and eren), and the prefix keeps a full vowel, so the reduction would give [ə] where the gold writes [ɛr] (erkennen). SCHWA RIMES (schwa_rimes): a schwa takes no stress. Trommelen & Zonneveld (1989, Klemtoon en metrische fonologie, p. 132): \"de schwa nooit, in welke positie dan ook, klemtoon kan hebben in het Nederlands\". Their table of final schwa syllables (p. 138) writes the schwa for the spellings ⟨-er -el -em -en -e⟩: keln-∂r, morm-∂l, bliks-∂m, vark-∂n, hetz-∂. Paardekooper (1987, p. XV) names the \"woorden op een ə (gespeld als en)\". So when the rest of the word after ⟨be ge ver ont⟩ is one final syllable with the rime ⟨en er el em⟩, that syllable cannot take the stress, and the word has no prefix: geven [ˈχeivən], beter [ˈbeitəɹ], bezem [ˈbeizəm], verder [ˈvɛɹdəɹ]. The final open syllable test above covers ⟨-e⟩. KNOWN GAP: the test reads the spelling only. A prefixed word whose stem is one syllable with a full vowel spelt like a schwa rime takes the stress on the prefix. ipadict nl has seven such headwords, all with ⟨el⟩ or ⟨er⟩. Paardekooper writes four of them with the stress after the prefix, and they are word exceptions: bevel bə'vɛl (p. 23), gestel gə'stɛl (p. 73), gezel gə'zɛl (p. 74), gezwel gə'zwɛl (p. 75). bestel, gebel and gebler are not in the guide and stay a gap. A schwa rime with a further consonant (gevels, bezems) is not in the list. The nominal ver- that takes the main stress (verkoop) is not modelled. STRESS ENDINGS. ANS (2020, §1.6.4.2) names the suffixes that take the stress, such as -ist, -eer, -iek, -ief, -teit, -erij and -ie, and §1.6.4.3, table 1 names the suffixes that move it to the syllable before them: -baar, -elijk, -ig, -isch, -lijk, -zaam. §1.6.4.1 has verdédigbaar, so ⟨-igbaar⟩ keeps the stress of the stem. The lists hold spellings, because a rule cannot see a suffix: the consonant before -ig, -lijk, -baar, -eren and -ie, and the learned endings that no page names (such as -loog, -grafie, -theek, -foon, -ator, -age), were chosen by count in the INT pronunciation data (2023). Weighted by the word frequency of a subtitle corpus, an ending gains more than it loses against the default stress. Compounds are the losses: voordeel, lijnolie. The inflected forms of these suffixes keep the stress of the base, because the endings -e, -en and -s are schwas or consonants (§1.2.5.1): digitale, unieke, studenten, controleer. -isch keeps it too: fantastische. STRESS PREFIXES. ANS (2020, §1.6.4.4) says that the main stress \"vrijwel nooit\" falls on a native prefix: table 1 has er-váren and ont-blóten, and table 2 has the main stress on the stem after door-, her-, mis-, onder-, over-, vol- and voor-. The same words take the stress as the first part of a separable verb or a compound (table 3, ónder-gààn beside ònder-gáán), and on- takes it in ón-mèns (table 5). The spelling does not show which one a word has, so these entries hold the first letters of the stem too, chosen by count in the INT pronunciation data: onderneming ɔn.dər.ˈneː.mɪŋ, overtuigen, herhalen, onbekend. The entry with daar- is for the compound adverbs (§1.6.5.4): daarbinnen, daarboven. terug- and terecht- have the prefix te- (§1.2.5.1), and begeleiden has be- and ge-. STRESS WORDS. ANS (2020, §1.6.5.4) puts the stress of compound adverbs such as achterin, bovenaan, vooruit and tussendoor on the last part. The list gives the pronominal adverbs with waar- the same stress. The other words of the list have the stress of the INT pronunciation data, or are forms and compounds of a word that has it there (herinnerd, onbekende). tekeer, teloor and teleurgesteld are not in that data: they have the prefix te-, which is unstressed.",
+    "notes": "PLACE OF THE STRESS MARK (onset_clusters, mark_closed_vowels, mark_closed_onsets, mark_at_prefix_boundary): ans_aanzet, tables 1 to 6, lists the complex onsets of Dutch. A glide follows an obstruent and not a velar fricative, a nasal or a liquid, so verwachten is vər.ʋɑx.tən. ⟨fn gn⟩ open few words (fnuiken, gnuiven, gnoe), and the list leaves them out, so magneet and hofnar keep a closed first syllable. ⟨tj dj⟩ are out for the same reason: netjes is nɛt.jəs. ans_lettergreep, §1.2.1.3: \"ongespannen klinkers in een gesloten lettergreep moeten staan\" (as.ter, as.pect), and an obstruent with a liquid stays together (a.bri.koos). The list writes each onset with every symbol that a Dutch variety has for ⟨r⟩ and ⟨w⟩. WRITTEN STRESS MARK (marked_vowels): Taalunie (2016, Technische Handleiding, §12.2, p. 119): \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\". The mark is optional and changes no sound, so ⟨á í ó ú⟩ keep the reading of ⟨a i o u⟩. The same page: \"Wordt de klinker of tweeklank met meer dan één letterteken geschreven, dan komen er klemtoontekens op de eerste twee letters, al is dat bij de ij technisch zelden mogelijk. écht, één, góéd, sáái, wíjk\"; so ⟨áá éé íé óó óé úú éú éí áú óú úí áí óí⟩ and ⟨íj⟩ keep the reading of the unmarked spelling. ⟨é⟩ alone keeps its loanword reading [eː] (café) and is not a stress mark here: écht reads [eː]. The marked syllable takes the stress: voorkómen [voᵊɹˈkoumən], vóórkomen [ˈvoᵊɹkoumən]. Other foreign accents (⟨ø î⟩) stay unmapped and warn. Germanic initial stress default (Booij 1995, ch. 5); the -e(n) verbal/plural ending is unstressed, which is what the open/closed-syllable vowel-length rule and the e -> schwa reduction below need. UNSTRESSED PREFIXES (unstressed_prefixes): Schultink (1976, Spektator 6, p. 475): \"Van een tweede categorie maken prefixen deel uit die altijd accentloos zijn en de accentuering van de afleiding niet beïnvloeden: be-, er-, ge-, ont- en ver-, bijv. in be'zien, er'kennen, ge'sar, ont'kennen en ver'vuilen\". So a default stress that falls on ⟨be ge ver ont⟩ at the start of the word moves to the first syllable after it, and the unstressed ⟨e⟩ of the prefix reads [ə]: betalen [bəˈtaːlən], geloven [χəˈlouvən], verkopen [vəɹˈkoupən]; ⟨ont⟩ keeps [ɔ] (ontkennen [ɔntˈkɛnən]). The stress does not move onto a final open syllable (geve, beste). er- is left out, although Schultink lists it: the spelling is ambiguous, because ⟨er⟩ also starts unprefixed words (the ere- compounds such as ereburger, and eren), and the prefix keeps a full vowel, so the reduction would give [ə] where the gold writes [ɛr] (erkennen). SCHWA RIMES (schwa_rimes): a schwa takes no stress. Trommelen & Zonneveld (1989, Klemtoon en metrische fonologie, p. 132): \"de schwa nooit, in welke positie dan ook, klemtoon kan hebben in het Nederlands\". Their table of final schwa syllables (p. 138) writes the schwa for the spellings ⟨-er -el -em -en -e⟩: keln-∂r, morm-∂l, bliks-∂m, vark-∂n, hetz-∂. Paardekooper (1987, p. XV) names the \"woorden op een ə (gespeld als en)\". So when the rest of the word after ⟨be ge ver ont⟩ is one final syllable with the rime ⟨en er el em⟩, that syllable cannot take the stress, and the word has no prefix: geven [ˈχeivən], beter [ˈbeitəɹ], bezem [ˈbeizəm], verder [ˈvɛɹdəɹ]. The final open syllable test above covers ⟨-e⟩. KNOWN GAP: the test reads the spelling only. A prefixed word whose stem is one syllable with a full vowel spelt like a schwa rime takes the stress on the prefix. ipadict nl has seven such headwords, all with ⟨el⟩ or ⟨er⟩. Paardekooper writes four of them with the stress after the prefix, and they are word exceptions: bevel bə'vɛl (p. 23), gestel gə'stɛl (p. 73), gezel gə'zɛl (p. 74), gezwel gə'zwɛl (p. 75). bestel, gebel and gebler are not in the guide and stay a gap. A schwa rime with a further consonant (gevels, bezems) is not in the list. The nominal ver- that takes the main stress (verkoop) is not modelled. STRESS ENDINGS. ANS (2020, §1.6.4.2) names the suffixes that take the stress, such as -ist, -eer, -iek, -ief, -teit, -erij and -ie, and §1.6.4.3, table 1 names the suffixes that move it to the syllable before them: -baar, -elijk, -ig, -isch, -lijk, -zaam. §1.6.4.1 has verdédigbaar, so ⟨-igbaar⟩ keeps the stress of the stem. The lists hold spellings, because a rule cannot see a suffix: the consonant before -ig, -lijk, -baar, -eren and -ie, and the learned endings that no page names (such as -loog, -grafie, -theek, -foon, -ator, -age), were chosen by count in the INT pronunciation data (2023). Weighted by the word frequency of a subtitle corpus, an ending gains more than it loses against the default stress. Compounds are the losses: voordeel, lijnolie. The inflected forms of these suffixes keep the stress of the base, because the endings -e, -en and -s are schwas or consonants (§1.2.5.1): digitale, unieke, studenten, controleer. -isch keeps it too: fantastische. STRESS PREFIXES. ANS (2020, §1.6.4.4) says that the main stress \"vrijwel nooit\" falls on a native prefix: table 1 has er-váren and ont-blóten, and table 2 has the main stress on the stem after door-, her-, mis-, onder-, over-, vol- and voor-. The same words take the stress as the first part of a separable verb or a compound (table 3, ónder-gààn beside ònder-gáán), and on- takes it in ón-mèns (table 5). The spelling does not show which one a word has, so these entries hold the first letters of the stem too, chosen by count in the INT pronunciation data: onderneming ɔn.dər.ˈneː.mɪŋ, overtuigen, herhalen, onbekend. The entry with daar- is for the compound adverbs (§1.6.5.4): daarbinnen, daarboven. terug- and terecht- have the prefix te- (§1.2.5.1), and begeleiden has be- and ge-. STRESS WORDS. ANS (2020, §1.6.5.4) puts the stress of compound adverbs such as achterin, bovenaan, vooruit and tussendoor on the last part. The list gives the pronominal adverbs with waar- the same stress. The other words of the list have the stress of the INT pronunciation data, or are forms and compounds of a word that has it there (herinnerd, onbekende). tekeer, teloor and teleurgesteld are not in that data: they have the prefix te-, which is unstressed.",
     "cliticless_words": [
       "'k",
       "'m",
@@ -2120,26 +2130,107 @@
       "evige",
       "ovige"
     ],
+    "onset_clusters": ["pl", "pr", "pɾ", "pʀ", "pʁ", "pɹ", "bl", "br", "bɾ", "bʀ", "bʁ", "bɹ", "tr", "tɾ", "tʀ", "tʁ", "tɹ", "dr", "dɾ", "dʀ", "dʁ", "dɹ", "kl", "kr", "kɾ", "kʀ", "kʁ", "kɹ", "fl", "fr", "fɾ", "fʀ", "fʁ", "fɹ", "vl", "vr", "vɾ", "vʀ", "vʁ", "vɹ", "sl", "sr", "sɾ", "sʀ", "sʁ", "sɹ", "ɡl", "ɡr", "ɡɾ", "ɡʀ", "ɡʁ", "ɡɹ", "xl", "xr", "xɾ", "xʀ", "xʁ", "xɹ", "χl", "χr", "χɾ", "χʀ", "χʁ", "χɹ", "ɣl", "ɣr", "ɣɾ", "ɣʀ", "ɣʁ", "ɣɹ", "sm", "sn", "kn", "sp", "sf", "st", "sx", "sχ", "sk", "sj", "zj", "tʋ", "tw", "dʋ", "dw", "sʋ", "sw", "zʋ", "zw", "kʋ", "kw", "spr", "spɾ", "spʀ", "spʁ", "spɹ", "str", "stɾ", "stʀ", "stʁ", "stɹ", "spl", "ʋr", "ʋɾ", "ʋʀ", "ʋʁ", "ʋɹ", "wr", "sxr", "sxɾ", "sxʀ", "sxʁ", "sxɹ", "sχr", "sχɾ", "sχʀ", "sχʁ", "sχɹ", "skr", "skɾ", "skʀ", "skʁ", "skɹ", "skl"],
+    "mark_closed_vowels": ["ɑ", "ɛ", "ɪ", "ɔ", "ʏ"],
+    "mark_closed_onsets": ["pl", "pr", "pɾ", "pʀ", "pʁ", "pɹ", "bl", "br", "bɾ", "bʀ", "bʁ", "bɹ", "tr", "tɾ", "tʀ", "tʁ", "tɹ", "dr", "dɾ", "dʀ", "dʁ", "dɹ", "kl", "kr", "kɾ", "kʀ", "kʁ", "kɹ", "fl", "fr", "fɾ", "fʀ", "fʁ", "fɹ", "vl", "vr", "vɾ", "vʀ", "vʁ", "vɹ", "ɡl", "ɡr", "ɡɾ", "ɡʀ", "ɡʁ", "ɡɹ", "xl", "xr", "xɾ", "xʀ", "xʁ", "xɹ", "χl", "χr", "χɾ", "χʀ", "χʁ", "χɹ", "ɣl", "ɣr", "ɣɾ", "ɣʀ", "ɣʁ", "ɣɹ"],
+    "mark_at_prefix_boundary": true,
     "syllable_tables": {
       "prefix_boundaries": {
-        "source": "ANS 1.6.4.4, table 1: ont-bloten. INT pronunciation data (2023): ontslaan ɔnt.ˈslaːn. terugval tə.ˈrʉx.fɑl: terug- ends its own syllable before ⟨v⟩. The prefix ont- ends its own syllable, so an ⟨s⟩ after it starts the stem: ontslaan, ontsnappen, ontspannen. be-, ge- and ver- are in the same table, and a stem on ⟨sm sn⟩ keeps both consonants: besmet, gesneden, versnellen.",
+        "source": "The INT pronunciation data (2023) prints each division of this table, with a full stop between the syllables: ontsnappen ɔnt.ˈsnɑ.pə, opvallend ɔp.ˈfɑ.lənt, misschien mɪ.ˈsxiːn, merkwaardig mɛrk.ˈʋaːr.dəx. ANS 1.6.4.4, table 1: ont-bloten. INT pronunciation data (2023): ontslaan ɔnt.ˈslaːn. terugval tə.ˈrʉx.fɑl: terug- ends its own syllable before ⟨v⟩. The prefix ont- ends its own syllable, so an ⟨s⟩ after it starts the stem: ontslaan, ontsnappen, ontspannen. be-, ge- and ver- are in the same table, and a stem on ⟨sm sn⟩ keeps both consonants: besmet, gesneden, versnellen.",
         "entries": [
           {
             "prefix": "terug",
             "onset": [
-              "v"
+              "v",
+              "l",
+              "r",
+              "w",
+              "n"
             ],
             "stems": [
-              "v"
+              "v",
+              "l",
+              "r",
+              "w",
+              "n"
             ]
           },
           {
             "prefix": "ont",
             "onset": [
+              "s",
+              "w",
+              "h",
+              "r",
+              "z",
+              "c"
+            ],
+            "stems": [
+              "s",
+              "w",
+              "h",
+              "z",
+              "ra",
+              "re",
+              "ri",
+              "roe",
+              "rol",
+              "ru",
+              "cijf"
+            ]
+          },
+          {
+            "prefix": "op",
+            "onset": [
+              "v",
+              "z",
+              "l",
+              "r",
               "s"
             ],
             "stems": [
+              "v",
+              "z",
+              "l",
+              "r",
               "s"
+            ]
+          },
+          {
+            "prefix": "uit",
+            "onset": [
+              "r",
+              "w",
+              "v",
+              "z"
+            ],
+            "stems": [
+              "r",
+              "w",
+              "v",
+              "z"
+            ]
+          },
+          {
+            "prefix": "weg",
+            "onset": [
+              "l",
+              "r",
+              "w"
+            ],
+            "stems": [
+              "l",
+              "r",
+              "w"
+            ]
+          },
+          {
+            "prefix": "af",
+            "onset": [
+              "l"
+            ],
+            "stems": [
+              "l"
             ]
           },
           {
@@ -2170,6 +2261,332 @@
             "stems": [
               "sm",
               "sn"
+            ]
+          },
+          {
+            "prefix": "verant",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "woord"
+            ]
+          },
+          {
+            "prefix": "onverant",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "woord"
+            ]
+          },
+          {
+            "prefix": "merk",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "gelijk",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "gedenk",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "bewonderens",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "betreurens",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "prijzens",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "lovens",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "waardig"
+            ]
+          },
+          {
+            "prefix": "daad",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "werkelijk"
+            ]
+          },
+          {
+            "prefix": "moed",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "willig"
+            ]
+          },
+          {
+            "prefix": "grond",
+            "onset": [
+              "w"
+            ],
+            "stems": [
+              "wettelijk"
+            ]
+          },
+          {
+            "prefix": "het",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zelfde"
+            ]
+          },
+          {
+            "prefix": "kort",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zichtig"
+            ]
+          },
+          {
+            "prefix": "nood",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zakelijk"
+            ]
+          },
+          {
+            "prefix": "hoofd",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zakelijk"
+            ]
+          },
+          {
+            "prefix": "licht",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zinnig"
+            ]
+          },
+          {
+            "prefix": "kunst",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zinnig"
+            ]
+          },
+          {
+            "prefix": "onbaat",
+            "onset": [
+              "z"
+            ],
+            "stems": [
+              "zuchtig"
+            ]
+          },
+          {
+            "prefix": "hulp",
+            "onset": [
+              "v"
+            ],
+            "stems": [
+              "vaardig"
+            ]
+          },
+          {
+            "prefix": "levens",
+            "onset": [
+              "v"
+            ],
+            "stems": [
+              "vatbaar"
+            ]
+          },
+          {
+            "prefix": "onop",
+            "onset": [
+              "v"
+            ],
+            "stems": [
+              "vallend"
+            ]
+          },
+          {
+            "prefix": "luid",
+            "onset": [
+              "r"
+            ],
+            "stems": [
+              "ruchtig"
+            ]
+          },
+          {
+            "prefix": "veront",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "schuldig"
+            ]
+          },
+          {
+            "prefix": "onuit",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "staanbaar"
+            ]
+          },
+          {
+            "prefix": "maat",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "schappelijk"
+            ]
+          },
+          {
+            "prefix": "vriend",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "schappelijk"
+            ]
+          },
+          {
+            "prefix": "bio",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "scoop"
+            ]
+          },
+          {
+            "prefix": "horo",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "scoop"
+            ]
+          },
+          {
+            "prefix": "stetho",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "scoop"
+            ]
+          },
+          {
+            "prefix": "trans",
+            "onset": [
+              "m",
+              "f"
+            ],
+            "stems": [
+              "m",
+              "f"
+            ]
+          },
+          {
+            "prefix": "beroeps",
+            "onset": [
+              "m"
+            ],
+            "stems": [
+              "matig"
+            ]
+          },
+          {
+            "prefix": "kies",
+            "onset": [
+              "k"
+            ],
+            "stems": [
+              "keurig"
+            ]
+          },
+          {
+            "prefix": "genees",
+            "onset": [
+              "k"
+            ],
+            "stems": [
+              "kundig"
+            ]
+          },
+          {
+            "prefix": "nieuws",
+            "onset": [
+              "g"
+            ],
+            "stems": [
+              "gierig"
+            ]
+          },
+          {
+            "prefix": "mi",
+            "onset": [
+              "s"
+            ],
+            "stems": [
+              "sschien"
             ]
           }
         ]

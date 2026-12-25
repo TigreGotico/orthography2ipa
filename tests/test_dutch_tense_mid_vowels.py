@@ -54,7 +54,7 @@ def test_nl_nl_open_syllable_e_eu_o_is_a_closing_diphthong(nl, word, ipa):
     ("door", "ˈdoᵊɹ"),
     ("leren", "ˈleᵊrən"),
     ("veertig", "ˈveᵊɹtəχ"),
-    ("ingenieur", "ɪnʒəˈnjøᵊɹ"),
+    ("ingenieur", "ɪnʒənˈjøᵊɹ"),
 ])
 def test_nl_nl_long_mid_vowel_before_r_has_a_centring_glide(nl, word, ipa):
     assert nl.transcribe(word) == ipa

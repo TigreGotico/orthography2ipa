@@ -1474,6 +1474,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "alternating": int(st.secondary_stress == "alternating"),
             "prefixes": sorted(st.unstressed_prefixes, key=lambda a: (-len(a), a)),
             "coda_liquid": int(st.coda_liquid_capture),
+            **({"mark_prefix": 1} if st.mark_at_prefix_boundary else {}),
             **({"iambic": {"max_onset": st.max_onset}} if st.iambic_length else {}),
             **({"accent2": {"mark": st.accent2_mark, "finals": sorted(st.accent2_final_letters)}}
                if st.accent2_mark else {}),
@@ -1523,6 +1524,10 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                 "velar": "ŋ",
                 "table": _onset_table(ijudge, units, st.onset_clusters),
             }
+            if st.mark_closed_vowels:
+                stress["mark_closed"] = {
+                    "vowels": sorted(st.mark_closed_vowels),
+                    "table": sorted(segment_ipa(o, _MARK_ATOMS) for o in st.mark_closed_onsets)}
         if st.noncohering_suffixes:
             stress["noncohering"] = {
                 "suffixes": list(st.noncohering_suffixes),

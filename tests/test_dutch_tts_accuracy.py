@@ -17,10 +17,6 @@ import pytest
 
 from orthography2ipa import G2P
 
-#: The segments and the stressed vowel are right. The engine puts the stress mark inside the cluster (#3359).
-MARK_PLACE = pytest.mark.xfail(strict=True, reason="#3359: the stress mark splits a consonant cluster that no Dutch syllable starts with")
-
-
 @pytest.fixture(scope="module")
 def nl():
     return G2P("nl-NL")
@@ -111,7 +107,7 @@ def test_g_after_on_aan_in_stays_a_fricative(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    pytest.param("opvallend", "ɔpˈfɑlənt", marks=MARK_PLACE),
+    ("opvallend", "ɔpˈfɑlənt"),
     ("opgave", "ˈɔpχaːvə"),  # guard
     ("advies", "ɑtˈfis"),
     ("opzij", "ɔpˈsɛi"),
@@ -256,9 +252,9 @@ def test_stress_of_loans_and_adverbs(nl, word, ipa):
     ("voorzichtig", "voᵊɹˈzɪχtəχ"),
     ("onmogelijk", "ɔnˈmouχələk"),
     ("uiteindelijk", "œyˈtɛindələk"),
-    pytest.param("verantwoordelijk", "vərɑntˈʋoᵊɹdələk", marks=MARK_PLACE),
+    ("verantwoordelijk", "vərɑntˈʋoᵊɹdələk"),
     ("aantrekkelijk", "aːnˈtrɛkələk"),
-    pytest.param("aanwezigheid", "aːnˈʋeizəχɦɛit", marks=MARK_PLACE),
+    ("aanwezigheid", "aːnˈʋeizəχɦɛit"),
     ("mogelijk", "ˈmouχələk"),  # guard
     ("vriendelijk", "ˈvrindələk"),  # guard
     ("eindelijk", "ˈɛindələk"),  # guard
@@ -441,7 +437,6 @@ def test_each_variety_keeps_its_own_values(lang, word, ipa):
     assert G2P(lang).transcribe(word) == ipa
 
 
-@MARK_PLACE
 @pytest.mark.parametrize("word, ipa", [("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("ontslaan", "ɔntˈslaːn")])
 def test_mark_before_the_stressed_onset(nl, word, ipa):
     assert nl.transcribe(word) == ipa
@@ -608,8 +603,8 @@ def test_schwa_of_an_inflected_form(nl, word, segments):
     ("gewelddadige", "χəʋɛlˈdaːdəχə"),
     ("onbeantwoorde", "ɔmbəˈɑntʋoᵊɹdə"),
     ("depressieve", "deiprɛˈsivə"),
-    ("investeer", "ɪnvɛˈsteᵊɹ"),
-    ("protesteer", "proutɛˈsteᵊɹ"),
+    ("investeer", "ɪnvɛsˈteᵊɹ"),
+    ("protesteer", "proutɛsˈteᵊɹ"),
 ])
 def test_ending_keeps_the_reading_of_the_base(nl, word, ipa):
     assert nl.transcribe(word) == ipa

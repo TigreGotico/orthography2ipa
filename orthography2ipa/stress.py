@@ -200,6 +200,9 @@ def _capture_coda_liquids(
     :attr:`~orthography2ipa.types.StressRules.coda_liquid_capture`.
 
     *nucleus* is the :func:`_nucleus_mask` of the word the syllables divide.
+
+    After a vowel of *closed_vowels*, a whole run of two or more units stays
+    together only when it is in *closed_onsets* (Dutch as·pect, but a·pril).
     """
     if len(syllables) < 2:
         return syllables
@@ -326,6 +329,11 @@ def _capture_coda_liquids(
 _VELAR_NASAL = "ŋ"
 
 
+def _lists_glide_onsets(onsets: Collection[str]) -> bool:
+    """Whether a declared inventory lists its onsets on a glide, so that the list decides them also."""
+    return any(sonority_class(o[-1]) == SONORITY_GLIDE for o in onsets)
+
+
 class _OnsetJudge:
     """Decides whether an orthographic consonant run is a licit onset.
 
@@ -361,6 +369,7 @@ class _OnsetJudge:
         #: Declared, they decide every complex onset in place of the shapes.
         self._onsets = frozenset(
             spec.stress.onset_clusters if spec.stress else ())
+        self._glide_onsets = _lists_glide_onsets(self._onsets)
         #: Verdicts, keyed by the consonant run asked about. The runs come
         #: from words the caller supplies, so the key space is unbounded and
         #: the cache is bounded to match.
@@ -504,7 +513,7 @@ class _OnsetJudge:
         onset before it, as in :class:`_IpaOnsetJudge`.
         """
         last = self._segment(units[-1])
-        if last is not None and sonority_class(last) == SONORITY_GLIDE:
+        if last is not None and sonority_class(last) == SONORITY_GLIDE and not self._glide_onsets:
             return len(units) == 2 or self.licit("".join(units[:-1]))
         segments = [self._segment(u) for u in units]
         return None not in segments and "".join(segments) in self._onsets
@@ -617,6 +626,7 @@ class _IpaOnsetJudge(_OnsetJudge):
         self.max_onset = max_onset
         self._atoms = tuple(atoms) + _MARK_ATOMS
         self._onsets = frozenset(onset_clusters)
+        self._glide_onsets = _lists_glide_onsets(self._onsets)
         self._cache = {}
 
     def graphemes_of(self, run: str) -> List[str]:
@@ -659,9 +669,10 @@ class _IpaOnsetJudge(_OnsetJudge):
         stop, which the sibilant appendix licenses for everyone. Neither is
         derivable from a transcription, so a spec that knows its own onset
         inventory declares it in ``stress.onset_clusters``, and that list
-        then decides every complex onset. A simple onset, and a rise onto a
-        glide, stay licit under any inventory: no language forbids them, and
-        no declaration has to repeat them.
+        then decides every complex onset. A simple onset stays licit under
+        any inventory. A rise onto a glide stays licit also, unless the
+        inventory lists an onset on a glide: Dutch opens a syllable with /tʋ/
+        (twee) and not with /rʋ/ (ver-wachten).
         """
         if not self._onsets:
             return super()._licit(run)
@@ -673,7 +684,7 @@ class _IpaOnsetJudge(_OnsetJudge):
         if self._opens_with_velar_nasal(units[0]):
             return False
         last = self._segment(units[-1])
-        if last is not None and sonority_class(last) == SONORITY_GLIDE:
+        if last is not None and sonority_class(last) == SONORITY_GLIDE and not self._glide_onsets:
             # A glide rides on whatever onset precedes it — Spanish ⟨Adrián⟩
             # is a-drián, not ad-rián — so it is stripped and the rest of the
             # cluster judged on its own. One member left is a simple onset.
@@ -713,6 +724,8 @@ def _rebalance_onsets(
     syllables: List[str],
     nucleus: Sequence[bool],
     judge: "_OnsetJudge",
+    closed_vowels: Collection[str] = (),
+    closed_onsets: Collection[str] = (),
 ) -> List[str]:
     """Move whatever the language cannot license as an onset into the coda.
 
@@ -726,6 +739,9 @@ def _rebalance_onsets(
     word of the language IS a licit onset of that language.
 
     *nucleus* is the :func:`_nucleus_mask` of the word the syllables divide.
+
+    After a vowel of *closed_vowels*, a whole run of two or more units stays
+    together only when it is in *closed_onsets* (Dutch as·pect, but a·pril).
     """
     if len(syllables) < 2:
         return syllables
@@ -745,6 +761,8 @@ def _rebalance_onsets(
         keep = 0
         for k in range(len(units), 0, -1):
             tail = "".join(units[len(units) - k:])
+            if k == len(units) > 1 and out[-1][-1] in closed_vowels and tail not in closed_onsets:
+                continue
             if judge.licit(tail):
                 keep = len(tail)
                 break
@@ -796,7 +814,7 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
         return sylls
     judge = _ipa_judge(rules.max_onset if rules.max_onset_declared else None,
                        rules.onset_clusters)
-    sylls = _rebalance_onsets(sylls, nucleus, judge)
+    sylls = _rebalance_onsets(sylls, nucleus, judge, rules.mark_closed_vowels, rules.mark_closed_onsets)
     if rules.coda_liquid_capture:
         sylls = _capture_coda_liquids(sylls, nucleus)
     return sylls
