@@ -608,16 +608,16 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR-x-sul | portuguese_tts | 20 | 0.1206‡ | - | - | - | - | - | - | [0.0881, 0.1578] | 0.0000 | research | llm-corrected |
 | pt-CV | portuguese_tts | 20 | 0.2587‡ | - | - | - | - | - | - | [0.2125, 0.3098] | 0.0500 | skeleton | llm-corrected |
 | pt-GW | portuguese_tts | 20 | 0.3184‡ | - | - | - | - | - | - | [0.2913, 0.3461] | 0.0000 | research | llm-corrected |
-| pt-MO | portuguese_tts | 20 | 0.1179‡ | - | - | - | - | - | - | [0.0928, 0.1422] | 0.0500 | skeleton | llm-corrected |
-| pt-MZ | portal_lupo | 53143 | 0.1600‡ | 0.9981 | - | 0.1372 | 0.1219 | 0.3510 | 0.4071 | [0.1587, 0.1613] | 0.2832 | research | lupo-derived |
+| pt-MO | portuguese_tts | 20 | 0.1163‡ | - | - | - | - | - | - | [0.0908, 0.1413] | 0.0500 | skeleton | llm-corrected |
+| pt-MZ | portal_lupo | 53143 | 0.1600‡ | 0.9981 | - | 0.1372 | 0.1219 | 0.3509 | 0.4070 | [0.1587, 0.1613] | 0.2831 | research | lupo-derived |
 | pt-MZ | portuguese_tts | 20 | 0.2079‡ | - | - | - | - | - | - | [0.1874, 0.2297] | 0.0000 | research | llm-corrected |
 | pt-PT | ep_dialects | 30 | 0.0636 | - | - | - | - | - | - | [0.0447, 0.0836] | 0.3333 | research | expert-human |
-| pt-PT | ipa_childes | 3846 | 0.2275‡ | - | - | 0.1808 | 0.1708 | 0.3645 | 0.3866 | [0.2202, 0.2347] | 0.2785 | research | espeak-derived |
+| pt-PT | ipa_childes | 3846 | 0.2276‡ | - | - | 0.1808 | 0.1708 | 0.3643 | 0.3864 | [0.2204, 0.2347] | 0.2782 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0188‡ | - | - | - | - | - | - | [0.0083, 0.0304] | 0.6000 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1632 | 0.9907 | - | 0.1567 | 0.1551 | 0.2606 | 0.2634 | [0.1623, 0.1642] | 0.2478 | research | lexicon-derived |
-| pt-PT | portuguese_unified_corrected | 105534 | 0.1631‡ | 0.9914 | - | 0.1566 | 0.1550 | 0.2607 | 0.2635 | [0.1623, 0.1640] | 0.2479 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0350 | - | - | 0.0298 | 0.0284 | 0.8104 | 0.8168 | [0.0343, 0.0357] | 0.7889 | research | crowd-scraped |
-| pt-PT-x-acores | clup_dialect | 2† | 0.2937‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT | portuguese_unified | 105553 | 0.1632 | 0.9907 | - | 0.1567 | 0.1551 | 0.2607 | 0.2635 | [0.1623, 0.1642] | 0.2479 | research | lexicon-derived |
+| pt-PT | portuguese_unified_corrected | 105534 | 0.1631‡ | 0.9914 | - | 0.1566 | 0.1550 | 0.2608 | 0.2636 | [0.1623, 0.1640] | 0.2480 | research | lexicon-derived |
+| pt-PT | wikipron | 56979 | 0.0349 | - | - | 0.0298 | 0.0284 | 0.8109 | 0.8173 | [0.0342, 0.0357] | 0.7895 | research | crowd-scraped |
+| pt-PT-x-acores | clup_dialect | 2† | 0.2928‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-acores | ep_dialects | 29 | 0.1100 | - | - | - | - | - | - | [0.0810, 0.1392] | 0.1379 | research | expert-human |
 | pt-PT-x-acores | portuguese_tts | 20 | 0.1138‡ | - | - | - | - | - | - | [0.0904, 0.1406] | 0.0000 | research | llm-corrected |
 | pt-PT-x-alentejo | clup_dialect | 1† | 0.2170‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
@@ -632,22 +632,22 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT-x-aveiro | clup_dialect | 6† | 0.2652‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-aveiro | portuguese_tts | 20 | 0.0436‡ | - | - | - | - | - | - | [0.0282, 0.0601] | 0.3000 | research | llm-corrected |
 | pt-PT-x-beira | clup_dialect | 8† | 0.2842‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
-| pt-PT-x-beira | portuguese_tts | 20 | 0.0684‡ | - | - | - | - | - | - | [0.0482, 0.0889] | 0.1500 | research | llm-corrected |
+| pt-PT-x-beira | portuguese_tts | 20 | 0.0713‡ | - | - | - | - | - | - | [0.0486, 0.0918] | 0.1500 | research | llm-corrected |
 | pt-PT-x-beira | primary_sources | 8† | 0.4149‡ | - | - | 0.4149 | 0.4149 | 0.1250 | 0.1250 | n too small | 0.1250 | research | expert-human |
 | pt-PT-x-braga | portuguese_tts | 20 | 0.0577‡ | - | - | - | - | - | - | [0.0423, 0.0733] | 0.1000 | research | llm-corrected |
 | pt-PT-x-coimbra | portuguese_tts | 20 | 0.0472‡ | - | - | - | - | - | - | [0.0288, 0.0647] | 0.3500 | research | llm-corrected |
 | pt-PT-x-lisbon | clup_dialect | 5† | 0.2561‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-lisbon | ep_dialects | 45 | 0.0622 | - | - | - | - | - | - | [0.0456, 0.0793] | 0.2889 | research | expert-human |
-| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0503‡ | 0.9985 | - | 0.0440 | 0.0424 | 0.6817 | 0.6886 | [0.0496, 0.0510] | 0.6446 | research | lupo-derived |
+| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0503‡ | 0.9985 | - | 0.0440 | 0.0424 | 0.6815 | 0.6885 | [0.0496, 0.0510] | 0.6444 | research | lupo-derived |
 | pt-PT-x-lisbon | portuguese_tts | 20 | 0.0331‡ | - | - | - | - | - | - | [0.0139, 0.0558] | 0.5500 | research | llm-corrected |
 | pt-PT-x-lisbon | primary_sources | 33 | 0.0288 | 1.0000 | - | 0.0288 | 0.0288 | 0.8788 | 0.8788 | [0.0061, 0.0591] | 0.8788 | research | expert-human |
 | pt-PT-x-madeira | clup_dialect | 4† | 0.2899‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-madeira | ep_dialects | 30 | 0.0702 | - | - | - | - | - | - | [0.0472, 0.0987] | 0.3667 | research | expert-human |
 | pt-PT-x-madeira | portuguese_tts | 20 | 0.0639‡ | - | - | - | - | - | - | [0.0413, 0.0857] | 0.2500 | research | llm-corrected |
 | pt-PT-x-medieval | portuguese_tts | 20 | 0.2720‡ | - | - | - | - | - | - | [0.2411, 0.3018] | 0.0000 | research | llm-corrected |
-| pt-PT-x-minho | clup_dialect | 9† | 0.2741‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-minho | clup_dialect | 9† | 0.2740‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-minho | portuguese_tts | 20 | 0.0619‡ | - | - | - | - | - | - | [0.0408, 0.0864] | 0.2500 | research | llm-corrected |
-| pt-PT-x-porto | clup_dialect | 17† | 0.3886‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
+| pt-PT-x-porto | clup_dialect | 17† | 0.3883‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-porto | ep_dialects | 40 | 0.1500 | - | - | - | - | - | - | [0.1236, 0.1764] | 0.0750 | research | expert-human |
 | pt-PT-x-porto | portuguese_tts | 20 | 0.0497‡ | - | - | - | - | - | - | [0.0319, 0.0678] | 0.3000 | research | llm-corrected |
 | pt-PT-x-porto | primary_sources | 5† | 0.1000‡ | - | - | 0.0667 | 0.0667 | 0.8000 | 0.8000 | n too small | 0.6000 | research | expert-human |
@@ -795,8 +795,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 
 Each fold applies only to a gold reading from a source whose own rows show no contrast for it (`scripts/source_notation_per.py`). The Michaelis folds rest on counts of its rows, not on its transcription key, so the folded numbers never gate. The section is a list, not a table, because the board checks read every table row of this page as a board row.
 
-- pt-BR portuguese_unified (23125 words): PER 0.1120, folded 0.0589. Segment PER 0.0976, folded 0.0600. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
-- pt-BR portuguese_unified_corrected (23109 words): PER 0.1111, folded 0.0579. Segment PER 0.0965, folded 0.0588. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified (23125 words): PER 0.1117, folded 0.0586. Segment PER 0.0973, folded 0.0597. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified_corrected (23109 words): PER 0.1108, folded 0.0576. Segment PER 0.0962, folded 0.0585. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
 
 ---
 [← Gold defects](../gold_defects.md) · [Home](../../index.md) · [Comparison to other G2P systems →](comparison.md)
