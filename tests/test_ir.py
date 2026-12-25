@@ -2,6 +2,7 @@
 reference interpreter (docs/ir/o2i-ir-v1.md)."""
 import ast
 import csv
+import dataclasses
 import hashlib
 import json
 import os
@@ -818,3 +819,12 @@ class TestDialectDropAllophoneRules:
         monkeypatch.setitem(transforms.DIALECT_PROFILES, "galician", bad)
         with pytest.raises(ValueError, match="NO_SUCH_RULE"):
             build_ir("pt-PT", dialect_profile="galician")
+
+
+def test_word_rows_add_no_unit_with_a_stress_mark_to_the_onset_table():
+    # A unit like [bˌ] multiplies the table and the compile time.
+    spec = get("nl-NL")
+    rows = dataclasses.replace(spec, word_exceptions={**(spec.word_exceptions or {}),
+                                                      "qqb": "ˈab", "qqs": "ˌasˈa"})
+    table = [build_ir("nl-NL", spec=s)["stress"]["mark_onsets"]["table"] for s in (spec, rows)]
+    assert table[0] == table[1]
