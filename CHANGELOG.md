@@ -1,5 +1,9 @@
 # Changelog
 
+## [10.4.7a2](https://github.com/TigreGotico/orthography2ipa/tree/10.4.7a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.7a1...10.4.7a2)
+
 ## [10.4.7a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.7a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.6a2...10.4.7a1)
