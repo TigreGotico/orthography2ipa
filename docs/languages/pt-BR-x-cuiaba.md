@@ -32,7 +32,7 @@ Each feature below alternates with the `pt-BR` form, sometimes in one speaker an
 
 The stops /t d/ stay stops before /i/. Almeida (2004: 151-152) finds an *"articulação predominantemente oclusiva alveolodental"*, with [ˈsɛti] *sete* and [ˈdia] *dia*. The positional map gives the plain stop before ⟨i⟩, and the spec switches off `BR_AFFRIC_T_RAISED` and `BR_AFFRIC_D_RAISED`: `sete` [ˈseti], `rede` [ˈredi].
 
-The palatal fricatives are often affricates. The fricatives *"comumente são pronunciadas, respectivamente, como africadas surda /tS/ e sonora /dZ/"* (pp. 154-155), as in *chegar*, *peixe*, *gente* and *hoje* (p. 155). The rules `CUIABA_AFFRIC_SH` and `CUIABA_AFFRIC_ZH` apply in the onset: `chegar` [t͡ʃeˈɡa], `puxa` [ˈput͡ʃɐ], `gente` [ˈd͡ʒẽti], `hoje` [ˈod͡ʒi]. The ⟨ch⟩ of ⟨tch⟩ stays [ʃ] by `CUIABA_TCH_SH`, so the ⟨t⟩ and the ⟨ch⟩ give one affricate: `tchau` [ˈtʃaw], as pt.wiktionary gives it (/tʃaʊ/).
+The palatal fricatives are often affricates. The fricatives *"comumente são pronunciadas, respectivamente, como africadas surda /tS/ e sonora /dZ/"* (pp. 154-155), as in *chegar*, *peixe*, *gente* and *hoje* (p. 155). The rules `CUIABA_AFFRIC_SH` and `CUIABA_AFFRIC_ZH` apply in the onset: `chegar` [t͡ʃeˈɡa], `puxa` [ˈput͡ʃɐ], `gente` [ˈd͡ʒẽti], `hoje` [ˈod͡ʒi]. ⟨tch⟩ is one grapheme of `pt-BR`, so `tchau` is [ˈt͡ʃaw].wiktionary gives it (/tʃaʊ/).
 
 The spec switches off `BR_CODA_X` and `BR_XC_ONE_S`, so ⟨x⟩ keeps the [ʃ] of the coda (`texto` [ˈteʃtu]).
 

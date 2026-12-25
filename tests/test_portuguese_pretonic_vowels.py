@@ -58,3 +58,21 @@ def test_plural_keeps_the_low_vowel(word):
 ])
 def test_brazilian_word(word, ipa):
     assert G2P("pt-BR").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang,word,ipa", [
+    # Acordo Ortográfico 1990, Base XX, 1.º: a-tlético; Infopédia ɐˈtlɛtɐ, Michaelis aˈtlɛtɐ
+    ("pt-PT", "atleta", "ɐˈtlɛtɐ"), ("pt-BR", "atleta", "aˈtlɛtɐ"), ("pt-BR", "atlântico", "aˈtlɐ̃t͡ʃiku"),
+    # ⟨tch⟩ is one affricate
+    ("pt-PT", "tchau", "ˈt͡ʃaw"), ("pt-BR", "tchau", "ˈt͡ʃaw"), ("pt-BR", "match", "ˈmat͡ʃ"),
+    ("pt-BR-x-cuiaba", "tchau", "ˈt͡ʃaw"),
+    # Michaelis ˈʃɔɾt, ˈflɛʃ; en.wiktionary smartphone with [f]
+    ("pt-BR", "short", "ˈʃɔɾt"), ("pt-BR", "flash", "ˈflaʃ"), ("pt-BR", "iphone", "iˈfõni"),
+    ("pt-BR", "bangladesh", "bɐ̃ɡlaˈdɛʃi"),
+    # Michaelis ũˈɡwẽtu; Infopédia ʀəʒmũˈɡẽtu
+    ("pt-PT", "unguento", "ũˈɡwẽtu"), ("pt-BR", "unguento", "ũˈɡwẽtu"), ("pt-PT", "resmunguento", "ʁɨʒmũˈɡẽtu"),
+    # Vigário 2003, p. 93, ex. 135 and 136
+    ("pt-PT", "erguer", "iɾˈɡeɾ"), ("pt-PT", "ecoar", "eˈkwaɾ"),
+])
+def test_loan_letters_and_clusters(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa

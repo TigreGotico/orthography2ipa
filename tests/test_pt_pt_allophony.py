@@ -45,6 +45,7 @@ def test_pt_pt_declares_the_coda_rules():
     assert ids == [
         "PT_GU_GLIDE", "PT_QU_GLIDE", "PT_QU_GLIDE_EQUI",
         "PT_QU_GLIDE_EQUINO",
+        "PT_INITIAL_E_ERGUER", "PT_INITIAL_E_ECOAR",
         "PT_PRETONIC_SUPER_OPEN", "PT_PRETONIC_STEM_E_AFTER_T", "PT_PRETONIC_STEM_O",
         "PT_PRETONIC_STEM_O_BEFORE_R", "PT_PRETONIC_STEM_O_BEFORE_C",
         "PT_PRETONIC_STEM_O_BEFORE_T", "PT_PRETONIC_STEM_O_BEFORE_SS",
