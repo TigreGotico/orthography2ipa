@@ -146,7 +146,7 @@ def test_each_list_rule_acts_before_the_stress():
 
 @pytest.mark.parametrize("word, ipa", [
     # Infopédia: ĩtɛrˈnɛt, lapˈtɔp, wɐrkˈʃɔp; pt.wiktionary: ˈtɔɾaks
-    ("internet", "ĩˈtɛɾnɛt"), ("laptop", "ˈlaptɔp"), ("workshops", "ˈwɔɾkʃɔpʃ"), ("tórax", "ˈtɔɾaks"),
+    ("record", "ˈʁɛkɔɾd"), ("tórax", "ˈtɔɾaks"),
     ("críquete", "ˈkɾikɛtɨ"),
 ])
 def test_loan_keeps_the_open_vowel_of_its_last_syllable(word, ipa):
@@ -178,3 +178,13 @@ def test_european_lists_do_not_reach_barranquenho():
     barranquenho = G2P("ext-PT-x-barranco")
     assert [barranquenho.transcribe(w) for w in ("aleluia", "batizu", "doninha", "inquietadu")] == [
         "ɐlɛˈlujɐ", "bɐˈtizu", "duˈniɲɐ", "ĩkiɨˈtadu"]
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("internet", "ĩtɛɾˈnɛt"), ("habitat", "abiˈtat"), ("laptop", "lɐpˈtɔp"), ("campus", "ˈkɐ̃puʃ"),
+    ("status", "ˈstatuʃ"), ("laser", "ˈlazɛɾ"), ("lasers", "ˈlazɨɾʃ"), ("scanner", "ˈskɐ̃nɛɾ"),
+    ("jacuzzi", "ʒaˈkuzi"), ("taliban", "taliˈbɐ̃"), ("portfolio", "pɔɾtˈfɔlju"),
+])
+def test_a_loan_has_the_stress_of_infopedia(word, ipa):
+    """`stress_words` of pt-PT. Infopédia: internet ĩtɛrˈnɛt, habitat abiˈtat, campus ˈkɐ̃puʃ, laser ˈlɐjzɐr."""
+    assert G2P("pt-PT").transcribe_word(word) == ipa

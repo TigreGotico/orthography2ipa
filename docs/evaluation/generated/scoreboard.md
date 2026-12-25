@@ -580,7 +580,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ppl | wikipron | 185 | 0.1322 | - | - | 0.1322 | 0.1322 | 0.4486 | 0.4486 | [0.1107, 0.1533] | 0.4486 | research | crowd-scraped |
 | pqm | wikipron | 151 | 0.1759 | - | - | 0.1759 | 0.1759 | 0.1589 | 0.1589 | [0.1590, 0.1925] | 0.1589 | research | crowd-scraped |
 | ps | wikipron | 1075 | 0.2453 | - | - | 0.1938 | 0.1840 | 0.3265 | 0.3433 | [0.2345, 0.2571] | 0.2558 | research | crowd-scraped |
-| pt-AO | portal_lupo | 53144 | 0.2241‡ | 0.9957 | - | 0.1626 | 0.1471 | 0.2277 | 0.2798 | [0.2230, 0.2252] | 0.1125 | research | lupo-derived |
+| pt-AO | portal_lupo | 53144 | 0.2241‡ | 0.9957 | - | 0.1626 | 0.1471 | 0.2276 | 0.2798 | [0.2230, 0.2252] | 0.1125 | research | lupo-derived |
 | pt-AO | portuguese_tts | 20 | 0.1784‡ | - | - | - | - | - | - | [0.1467, 0.2114] | 0.0000 | research | llm-corrected |
 | pt-BR | ipa_childes | 2116 | 0.1896‡ | - | - | 0.1671 | 0.1628 | 0.3303 | 0.3431 | [0.1826, 0.1962] | 0.2954 | production | espeak-derived |
 | pt-BR | ipadict | 95933 | 0.2292 | 0.9901 | - | 0.2262 | 0.2213 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
@@ -609,14 +609,14 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-CV | portuguese_tts | 20 | 0.2587‡ | - | - | - | - | - | - | [0.2125, 0.3098] | 0.0500 | skeleton | llm-corrected |
 | pt-GW | portuguese_tts | 20 | 0.3184‡ | - | - | - | - | - | - | [0.2913, 0.3461] | 0.0000 | research | llm-corrected |
 | pt-MO | portuguese_tts | 20 | 0.1163‡ | - | - | - | - | - | - | [0.0908, 0.1413] | 0.0500 | skeleton | llm-corrected |
-| pt-MZ | portal_lupo | 53143 | 0.1600‡ | 0.9981 | - | 0.1372 | 0.1219 | 0.3509 | 0.4070 | [0.1587, 0.1613] | 0.2831 | research | lupo-derived |
+| pt-MZ | portal_lupo | 53143 | 0.1600‡ | 0.9981 | - | 0.1372 | 0.1219 | 0.3510 | 0.4071 | [0.1587, 0.1613] | 0.2832 | research | lupo-derived |
 | pt-MZ | portuguese_tts | 20 | 0.2079‡ | - | - | - | - | - | - | [0.1874, 0.2297] | 0.0000 | research | llm-corrected |
 | pt-PT | ep_dialects | 30 | 0.0636 | - | - | - | - | - | - | [0.0447, 0.0836] | 0.3333 | research | expert-human |
-| pt-PT | ipa_childes | 3846 | 0.2276‡ | - | - | 0.1808 | 0.1708 | 0.3643 | 0.3864 | [0.2204, 0.2347] | 0.2782 | research | espeak-derived |
+| pt-PT | ipa_childes | 3846 | 0.2275‡ | - | - | 0.1808 | 0.1708 | 0.3645 | 0.3866 | [0.2204, 0.2347] | 0.2785 | research | espeak-derived |
 | pt-PT | portuguese_tts | 20 | 0.0188‡ | - | - | - | - | - | - | [0.0083, 0.0304] | 0.6000 | research | llm-corrected |
-| pt-PT | portuguese_unified | 105553 | 0.1632 | 0.9907 | - | 0.1567 | 0.1551 | 0.2607 | 0.2635 | [0.1623, 0.1642] | 0.2479 | research | lexicon-derived |
-| pt-PT | portuguese_unified_corrected | 105534 | 0.1631‡ | 0.9914 | - | 0.1566 | 0.1550 | 0.2608 | 0.2636 | [0.1623, 0.1640] | 0.2480 | research | lexicon-derived |
-| pt-PT | wikipron | 56979 | 0.0349 | - | - | 0.0298 | 0.0284 | 0.8109 | 0.8173 | [0.0342, 0.0357] | 0.7895 | research | crowd-scraped |
+| pt-PT | portuguese_unified | 105553 | 0.1632 | 0.9907 | - | 0.1567 | 0.1551 | 0.2608 | 0.2636 | [0.1623, 0.1642] | 0.2480 | research | lexicon-derived |
+| pt-PT | portuguese_unified_corrected | 105534 | 0.1631‡ | 0.9914 | - | 0.1566 | 0.1550 | 0.2609 | 0.2637 | [0.1623, 0.1640] | 0.2481 | research | lexicon-derived |
+| pt-PT | wikipron | 56979 | 0.0350 | - | - | 0.0298 | 0.0284 | 0.8108 | 0.8171 | [0.0342, 0.0357] | 0.7894 | research | crowd-scraped |
 | pt-PT-x-acores | clup_dialect | 2† | 0.2928‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-acores | ep_dialects | 29 | 0.1100 | - | - | - | - | - | - | [0.0810, 0.1392] | 0.1379 | research | expert-human |
 | pt-PT-x-acores | portuguese_tts | 20 | 0.1138‡ | - | - | - | - | - | - | [0.0904, 0.1406] | 0.0000 | research | llm-corrected |
@@ -638,7 +638,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT-x-coimbra | portuguese_tts | 20 | 0.0472‡ | - | - | - | - | - | - | [0.0288, 0.0647] | 0.3500 | research | llm-corrected |
 | pt-PT-x-lisbon | clup_dialect | 5† | 0.2561‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-lisbon | ep_dialects | 45 | 0.0622 | - | - | - | - | - | - | [0.0456, 0.0793] | 0.2889 | research | expert-human |
-| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0503‡ | 0.9985 | - | 0.0440 | 0.0424 | 0.6815 | 0.6885 | [0.0496, 0.0510] | 0.6444 | research | lupo-derived |
+| pt-PT-x-lisbon | portal_lupo | 53145 | 0.0503‡ | 0.9985 | - | 0.0440 | 0.0424 | 0.6816 | 0.6886 | [0.0496, 0.0510] | 0.6445 | research | lupo-derived |
 | pt-PT-x-lisbon | portuguese_tts | 20 | 0.0331‡ | - | - | - | - | - | - | [0.0139, 0.0558] | 0.5500 | research | llm-corrected |
 | pt-PT-x-lisbon | primary_sources | 33 | 0.0288 | 1.0000 | - | 0.0288 | 0.0288 | 0.8788 | 0.8788 | [0.0061, 0.0591] | 0.8788 | research | expert-human |
 | pt-PT-x-madeira | clup_dialect | 4† | 0.2899‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
@@ -660,7 +660,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-PT-x-viana | clup_dialect | 4† | 0.3202‡ | - | - | - | - | - | - | n too small | 0.0000 | research | expert-human |
 | pt-PT-x-viana | portuguese_tts | 20 | 0.0741‡ | - | - | - | - | - | - | [0.0471, 0.1051] | 0.2000 | research | llm-corrected |
 | pt-ST | portuguese_tts | 20 | 0.2779‡ | - | - | - | - | - | - | [0.2449, 0.3093] | 0.0000 | research | llm-corrected |
-| pt-TL | portal_lupo | 53142 | 0.3557‡ | 0.9947 | - | 0.3314 | 0.3137 | 0.0193 | 0.0241 | [0.3545, 0.3568] | 0.0155 | research | lupo-derived |
+| pt-TL | portal_lupo | 53142 | 0.3557‡ | 0.9947 | - | 0.3314 | 0.3137 | 0.0192 | 0.0241 | [0.3545, 0.3568] | 0.0155 | research | lupo-derived |
 | pt-TL | portuguese_tts | 20 | 0.1634‡ | - | - | - | - | - | - | [0.1356, 0.1937] | 0.0000 | research | llm-corrected |
 | pt-UY | portuguese_tts | 20 | 0.0785‡ | - | - | - | - | - | - | [0.0561, 0.1004] | 0.1000 | research | llm-corrected |
 | quz | ipa_childes | 1853 | 0.3549‡ | - | - | 0.3549 | 0.3549 | 0.0621 | 0.0621 | [0.3468, 0.3635] | 0.0621 | research | espeak-derived |
