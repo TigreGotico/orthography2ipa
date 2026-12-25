@@ -848,7 +848,7 @@
         "netherworld"
       ],
       "source_id": "cmudict",
-      "locator": "entries PASSWORD, CROSSWORD, KEYWORD, BUZZWORDS, CATCHWORD, UNDERWORLD, NETHERWORLD",
+      "locator": "entries PASSWORD, CROSSWORD, KEYWORD, BUZZWORD, CATCHWORD, UNDERWORLD, NETHERWORLD",
       "citation_status": "cited",
       "notes": "EN_GB_WORD_NURSE with the vowel of this accent."
     },
@@ -1270,7 +1270,7 @@
         "gluing"
       ],
       "source_id": "cmudict",
-      "locator": "entries CONTINUING, ARGUING, RESCUING, REVALUING",
+      "locator": "entries CONTINUING, ARGUING, RESCUING, VALUING",
       "citation_status": "cited",
       "notes": "EN_GB_UI_HIATUS_JU with the vowel of this accent."
     },

@@ -79,6 +79,7 @@ WORDS = [
     ("congress", "ˈkɒŋɡɹəs", "ˈkɑŋɡɹəs"), ("possible", "ˈpɒsɪbəl", "ˈpɑsɪbəl"),
     # the mark counts no silent syllable, doubled consonant or ending as a syllable of its own
     ("require", "ɹɪˈkwaɪə", "ɹɪˈkwaɪəɹ"), ("acquire", "əˈkwaɪə", "əˈkwaɪəɹ"), ("admire", "ədˈmaɪə", "ədˈmaɪəɹ"),
+    ("endure", "ɪnˈdjʊə", "ɪnˈdjʊɹ"), ("obscure", "əbˈskjʊə", "əbˈskjʊɹ"),
     ("effectively", "ɪˈfɛktɪvli", "ɪˈfɛktɪvli"), ("immediately", "ɪˈmiːdiətli", "ɪˈmidiətli"),
     ("excessively", "ɪkˈsɛsɪvli", "ɪkˈsɛsɪvli"), ("adventure", "əˈdvɛntʃə", "əˈdvɛntʃɚ"),
     ("conjecture", "kənˈdʒɛktʃə", "kənˈdʒɛktʃɚ"),
@@ -86,6 +87,7 @@ WORDS = [
     ("badger", "ˈbædʒə", "ˈbædʒɚ"), ("questionable", "ˈkwɛstʃənəbəl", "ˈkwɛstʃənəbəl"),
     ("techniques", "tɛˈkniːks", "tɛˈkniks"), ("leagues", "ˈliːɡz", "ˈliɡz"), ("singles", "ˈsɪŋɡəlz", "ˈsɪŋɡəlz"),
     ("solves", "ˈsɒlvz", "ˈsɑlvz"), ("bananas", "bəˈnɑːnəz", "bəˈnænəz"), ("photos", "ˈfəʊtəʊz", "ˈfoʊtoʊz"),
+    ("halves", "ˈhɑːvz", "ˈhævz"), ("calves", "ˈkɑːvz", "ˈkævz"), ("wolves", "ˈwʊlvz", "ˈwʊlvz"),
     ("viruses", "ˈvaɪəɹəsɪz", "ˈvaɪɹəsɪz"), ("sponsored", "ˈspɒnsəd", "ˈspɑnsɚd"),
     ("measurement", "ˈmɛʒəmənt", "ˈmɛʒɚmənt"), ("barriers", "ˈbæɹiəz", "ˈbæɹiɚz"),
     ("justifiable", "ˈdʒʌstɪfaɪəbəl", "ˈdʒʌstɪfaɪəbəl"),

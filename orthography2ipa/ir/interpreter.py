@@ -2235,8 +2235,14 @@ class Interpreter:
             return sylls
         owner = self._map_tokens_to_syllables(tokens, sylls)
         voiced = {owner[t] for t, segment in pairs if self._vowel_offsets(segment)}
+        ends = list(accumulate(map(len, sylls)))
+        if not voiced.issuperset(range(idx + 1)) or any(
+                (self._vowel_offsets(segment) or [0])[0] > 0 and tokens[t].position + tokens[t].length > ends[owner[t]]
+                and self._c(word[tokens[t].position], "orth_vowel") and self._c(word[ends[owner[t]]], "orth_vowel")
+                for t, segment in pairs):
+            return sylls
         if ending:
-            if idx + 1 >= sounds or not voiced.issuperset(range(idx + 1)):
+            if idx + 1 >= sounds:
                 return sylls
             return sylls[:sounds - 1] + ["".join(sylls[sounds - 1:])]
         out: List[str] = []

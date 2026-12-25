@@ -3220,16 +3220,21 @@ function P:_merge_silent_syllables(word, ipa, path, sylls, idx)
   local ending = #pairs_ == #path[3] - 1
   if #pairs_ ~= #path[3] and not ending then return sylls end
   local owner = self:_map_tokens_to_syllables(tokens, sylls)
-  local voiced = {}
+  local voiced, ends, acc = {}, {}, 0
+  for k = 1, #sylls do acc = acc + slen(sylls[k]); ends[k - 1] = acc end
   for _, pr in ipairs(pairs_) do
-    if #self:_vowel_offsets(pr[2]) > 0 then voiced[owner[pr[1] + 1]] = true end
+    local offsets, token, k = self:_vowel_offsets(pr[2]), tokens[pr[1] + 1], owner[pr[1] + 1]
+    if #offsets > 0 then voiced[k] = true end
+    if #offsets > 0 and offsets[1] > 0 and token.position + token.length > ends[k]
+        and self:_c(sl(word, token.position, token.position + 1), "orth_vowel")
+        and self:_c(sl(word, ends[k], ends[k] + 1), "orth_vowel") then return sylls end
+  end
+  for i = 0, idx do
+    if not voiced[i] then return sylls end
   end
   local out = {}
   if ending then
     if idx + 1 >= sounds then return sylls end
-    for i = 0, idx do
-      if not voiced[i] then return sylls end
-    end
     for i = 1, sounds do out[i] = sylls[i] end
     for i = sounds + 1, #sylls do out[sounds] = out[sounds] .. sylls[i] end
     return out
