@@ -37,7 +37,11 @@ def nl():
     ("persoon", "pɛɹˈsoun"), ("monnik", "ˈmɔnɪk"), ("kennis", "ˈkɛnɪs"),
     # words that a list of stems or a voicing rule reads at the wrong seam
     ("ontwijfelbaar", "ɔnˈtʋɛifəlbaːɹ"), ("gevoelsmatig", "χəvulsˈmaːtəχ"), ("afstuderen", "ˈɑfstydeᵊrən"),
+    # /øː/ is [øy] in ⟨ieu⟩ too, and [øᵊ] before r; INT has [i] before the glide in serieus
+    ("milieu", "milˈjøy"), ("religieus", "reiliχˈjøys"), ("ingenieur", "ɪnʒənˈjøᵊɹ"), ("serieus", "seᵊriˈjøys"),
+    ("interieur", "ɪntəriˈjøᵊɹ"),
     # loans with a foreign spelling
+    ("management", "ˈmɛnədʒmənt"), ("live", "ˈlɑjf"), ("frequentie", "frəˈkʋɛnsi"),
     ("computer", "kɔmˈpjutəɹ"), ("chauffeur", "ʃouˈføᵊɹ"), ("toilet", "tʋɑˈlɛt"),
     ("sociaal", "souˈʃaːl"), ("cheque", "ˈʃɛk"), ("baby", "ˈbeibi"), ("crisis", "ˈkrisɪs"),
     ("scène", "ˈsɛːnə"), ("crêpe", "ˈkrɛp"), ("enquête", "ɑŋˈkɛːtə"), ("carrière", "kɑriˈɛːrə"), ("milkshake", "ˈmɪlkʃeik"),

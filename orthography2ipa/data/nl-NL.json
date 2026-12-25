@@ -1577,7 +1577,29 @@
     "naaktbloeier": "ˈnaːkdblujəɹ",
     "ontwijfelbaar": "ɔnˈtʋɛifəlbaːɹ",
     "prospectie": "prɔˈspɛksi",
-    "afstuderen": "ˈɑfstydeᵊrən"
+    "afstuderen": "ˈɑfstydeᵊrən",
+    "serieus": "seᵊriˈjøys",
+    "mysterieuze": "mɪsteᵊriˈjøyzə",
+    "serieuze": "seᵊriˈjøyzə",
+    "mysterieus": "mɪsteᵊriˈjøys",
+    "superieur": "sypəriˈjøᵊɹ",
+    "glorieuze": "χloᵊriˈjøyzə",
+    "superieure": "sypəriˈjøᵊrə",
+    "interieur": "ɪntəriˈjøᵊɹ",
+    "management": "ˈmɛnədʒmənt",
+    "managementteam": "ˈmɛnədʒməntim",
+    "enthousiasme": "ɛntuˈʒɑsmə",
+    "frequentie": "frəˈkʋɛnsi",
+    "live": "ˈlɑjf",
+    "business": "ˈbɪsnɪs",
+    "league": "ˈlik",
+    "newton": "ˈnjutən",
+    "chester": "ˈtʃɛstəɹ",
+    "manchester": "mɛnˈʃɛstəɹ",
+    "surveillance": "sʏɹvɛiˈjɑnsə",
+    "surveillant": "sʏɹvɛiˈjɑnt",
+    "gym": "ˈχɪm",
+    "napoleon": "naːˈpouleijɔn"
   },
   "timespan": {
     "start_year": 1500,
@@ -13881,6 +13903,17 @@
       ],
       "surface": "øy",
       "notes": "Gussenhoven (1992, JIPA 22, p. 46): \"/eː, øː, oː/ are narrow closing diphthongs ([ei, øy, ou]), except before /ɾ/ in the same word, when they are pronounced [eᵊ, øᵊ, oᵊ]\". Elsewhere the vowel is the narrow closing diphthong: neus [nøys]. The rule applies to every slot that is the long vowel alone: ⟨ee eu oo é eau⟩ and the open-syllable ⟨e o⟩. The keys ⟨eeuw⟩ and ⟨ieu⟩ keep the values that Paardekooper (1987) states (leeuw [leːu], milieu [miljøː]). Before /r/ the centring rule reaches the vowel of ⟨ieu⟩ too: ingenieur [ɪŋənjøᵊɹ]."
+    },
+    {
+      "id": "NL_MID_TENSE_CLOSING_DIPHTHONG_IEU",
+      "phonemes": [
+        "øː"
+      ],
+      "surface": "øy",
+      "notes": "The closing diphthong of NL_MID_TENSE_CLOSING_DIPHTHONG_OE in the slot of ⟨ieu⟩, which holds the glide and the vowel: milieu, religieus. Gussenhoven (1992, JIPA 22, p. 46) gives [øy] for /øː/ except before /ɾ/.",
+      "grapheme": [
+        "ieu"
+      ]
     },
     {
       "id": "NL_MID_TENSE_CLOSING_DIPHTHONG_O",

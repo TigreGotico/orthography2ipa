@@ -343,6 +343,12 @@
       "notes": "Verhoeven (2005, JIPA 35(2), pp. 245-246): \"The main difference between Belgian Dutch and Netherlandic Dutch has to do with the pronunciation of the half-close long vowels [eː], [øː] and [oː]. In the Netherlands, these are frequently diphthongized. In Belgian Dutch, however, they are always monophthongs.\" So nl-BE disables the inherited nl-NL rule and keeps the monophthong."
     },
     {
+      "id": "NL_MID_TENSE_CLOSING_DIPHTHONG_IEU",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Verhoeven (2005, JIPA 35(2), pp. 245-246): \"The main difference between Belgian Dutch and Netherlandic Dutch has to do with the pronunciation of the half-close long vowels [eː], [øː] and [oː]. In the Netherlands, these are frequently diphthongized. In Belgian Dutch, however, they are always monophthongs.\" So nl-BE disables the inherited nl-NL rule and keeps the monophthong."
+    },
+    {
       "id": "NL_MID_TENSE_CLOSING_DIPHTHONG_O",
       "phonemes": [],
       "surface": "",
