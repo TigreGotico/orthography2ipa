@@ -360,7 +360,7 @@
     {
       "id": "PT_WORD_OPEN_OI",
       "phonemes": [],
-      "surface": "ɔj",
+      "surface": "ɔ",
       "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {

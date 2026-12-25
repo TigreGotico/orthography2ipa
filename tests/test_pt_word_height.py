@@ -17,7 +17,7 @@ BRAZIL = [
     # verbs: an open vowel in the first conjugation, and in the third person of the second
     ("espero", "isˈpɛɾu"), ("deve", "ˈdɛvi"), ("devo", "ˈdevu"), ("conhece", "kõˈɲɛsi"), ("conheço", "kõˈɲesu"),
     # the plural opens the vowel of the singular
-    ("jogo", "ˈʒoɡu"), ("jogos", "ˈʒɔɡus"), ("olhos", "ˈɔʎus"),
+    ("jogo", "ˈʒoɡu"), ("jogos", "ˈʒɔɡus"), ("esforços", "isˈfɔɾsus"), ("almoços", "awˈmosus"), ("olhos", "ˈɔʎus"),
     ("ideia", "iˈdɛjɐ"), ("heroico", "eˈɾɔjku"), ("meia", "ˈmejɐ"),
     # close in both sources, or a noun whose verb has the open vowel
     ("medo", "ˈmedu"), ("esse", "ˈesi"), ("acordo", "aˈkoɾdu"), ("cabeça", "kaˈbesɐ"),
@@ -26,7 +26,12 @@ PORTUGAL = [
     ("teve", "ˈtevɨ"), ("esteve", "iʃˈtevɨ"), ("foste", "ˈfoʃtɨ"), ("devo", "ˈdevu"), ("conheço", "kuˈɲesu"),
     ("seres", "ˈseɾɨʃ"), ("terem", "ˈteɾɐ̃j̃"), ("cabeça", "kɐˈbesɐ"), ("senhora", "sɨˈɲoɾɐ"), ("novo", "ˈnovu"),
     ("bolsa", "ˈboɫsɐ"), ("suposto", "suˈpoʃtu"), ("olhe", "ˈɔʎɨ"), ("ordem", "ˈɔɾdɐ̃j̃"), ("major", "mɐˈʒɔɾ"),
-    ("comboio", "kõˈbɔju"),
+    ("comboio", "kõˈbɔju"), ("dezoito", "dɨˈzɔjtu"), ("boia", "ˈbɔjɐ"), ("asteroide", "ɐʃtɨˈɾɔjdɨ"),
+    ("rosto", "ˈʁoʃtu"), ("repolho", "ʁɨˈpoʎu"), ("elmo", "ˈɛɫmu"), ("flecha", "ˈflɛʃɐ"), ("mexo", "ˈmeʃu"),
+    # Cunha & Cintra p. 198: open in the plural, and close
+    ("esforços", "iʃˈfɔɾsuʃ"), ("almoços", "aɫˈmɔsuʃ"), ("lobos", "ˈlobuʃ"),
+    # the verb form is as common as the noun
+    ("gosto", "ˈɡɔʃtu"),
     ("deve", "ˈdɛvɨ"), ("prefere", "pɾɨˈfɛɾɨ"), ("dela", "ˈdɛlɐ"), ("nova", "ˈnɔvɐ"),
 ]
 

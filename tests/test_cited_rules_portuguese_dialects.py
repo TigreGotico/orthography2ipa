@@ -479,9 +479,9 @@ def test_rj_coda_r_velar():
 
     Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
     """
-    assert _bare("pt-BR-x-rj", "porta") == "poxtɐ"
+    assert _bare("pt-BR-x-rj", "porta") == "pɔxtɐ"
     assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
+    assert _bare("pt-BR", "porta") == "pɔɾtɐ"
 
 
 def test_rj_coda_r_final_aspiration():
@@ -511,8 +511,8 @@ def test_fluminense_coda_r_glottal():
 
     Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
     """
-    assert _bare("pt-BR-x-fluminen", "porta") == "pohtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
+    assert _bare("pt-BR-x-fluminen", "porta") == "pɔhtɐ"
+    assert _bare("pt-BR", "porta") == "pɔɾtɐ"
 
 
 def test_fluminense_coda_r_final_aspiration():
