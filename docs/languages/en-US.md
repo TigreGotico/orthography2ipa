@@ -9,7 +9,7 @@ see: `docs/languages/en-GB.md`, `docs/languages/a-z.md`, `docs/specs/quality_tie
 -->
 
 <!-- atlas:summary begin -->
-American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 12 sources and has 4 scored datasets.
+American English (General American) is a West Germanic language, written in the Latin script. Its code names United States. The `en-US` spec is at the research tier. It cites 13 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -36,7 +36,7 @@ The notes of the spec file open with these words:
 
 > General American (GA), reference accent for US media/education. RHOTIC: /r/ preserved in all positions. No TRAP-BATH split (bath words = /æ/). LOT-PALM merger: /ɑ/ for both (written without the length mark, see BROAD BY DECLARATION and the no-length-marks paragraph below).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 12 works, from 1940 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 7 of the 87 spellings of its letter table and takes the other 80 from [British English (RP)](en-GB.md) `en-GB`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 13 works, from 1940 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 7 of the 87 spellings of its letter table and takes the other 80 from [British English (RP)](en-GB.md) `en-GB`.
 
 The [spec file](../../orthography2ipa/data/en-US.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -50,20 +50,21 @@ No spec names `en-US` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 12 works. 5 of them have a DOI or a URL. The spec file holds a note on what 10 of them support.
+The spec cites 13 works. 5 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
 
-1. <a id="src-wells1982_vol3"></a>Wells, J.C. (1982). *Accents of English, Vol. 3: Beyond the British Isles*. Cambridge University Press.
-2. <a id="src-ladefoged1999_ame"></a>Ladefoged, P. (1999). *American English*. Cambridge University Press.
-3. <a id="src-ladefoged2011"></a>Ladefoged, P. & Johnson, K. (2011). *A Course in Phonetics (6th ed.)*. Wadsworth.
-4. <a id="src-wells2008"></a>Wells, J.C. (2008). *Longman Pronunciation Dictionary (3rd ed.)*. Pearson Longman.
-5. <a id="src-kenyon1953"></a>Kenyon, J.S. & Knott, T.A. (1953). *A Pronouncing Dictionary of American English*. G. & C. Merriam.
-6. <a id="src-labov2006_anae"></a>Labov, W., Ash, S. & Boberg, C. (2006). *The Atlas of North American English: Phonetics, Phonology and Sound Change*. Mouton de Gruyter.
-7. <a id="src-kretzschmar2004"></a>Kretzschmar, W.A. (2004). *Standard American English pronunciation*. Mouton de Gruyter.
-8. <a id="src-wp_english_orthography"></a>Wikipedia contributors (2026). *English orthography*. Wikipedia. Cited: Spelling-to-sound correspondences. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083)
-9. <a id="src-oald_online"></a>Oxford University Press (2026). *Oxford Advanced Learner's Dictionary (online), pronunciation entries*. Oxford University Press. Cited: entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow. [oxfordlearnersdictionaries.com](https://www.oxfordlearnersdictionaries.com/)
-10. <a id="src-cmudict"></a>Carnegie Mellon University (2015). *The CMU Pronouncing Dictionary*. [github.com](https://github.com/cmusphinx/cmudict)
-11. <a id="src-wp_general_american"></a>Wikipedia contributors (2026). *General American English, revision 1390231782*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=General_American_English&oldid=1390231782)
-12. <a id="src-kenyon1940"></a>Kenyon, J. S. (1940). *American Pronunciation, 8th edition*. George Wahr, Ann Arbor. [archive.org](https://archive.org/details/americanpronunci00keny)
+1. <a id="src-chomsky_halle1968"></a>Chomsky, N. & Halle, M. (1968). *The Sound Pattern of English*. Harper & Row.
+2. <a id="src-wells1982_vol3"></a>Wells, J.C. (1982). *Accents of English, Vol. 3: Beyond the British Isles*. Cambridge University Press.
+3. <a id="src-ladefoged1999_ame"></a>Ladefoged, P. (1999). *American English*. Cambridge University Press.
+4. <a id="src-ladefoged2011"></a>Ladefoged, P. & Johnson, K. (2011). *A Course in Phonetics (6th ed.)*. Wadsworth.
+5. <a id="src-wells2008"></a>Wells, J.C. (2008). *Longman Pronunciation Dictionary (3rd ed.)*. Pearson Longman.
+6. <a id="src-kenyon1953"></a>Kenyon, J.S. & Knott, T.A. (1953). *A Pronouncing Dictionary of American English*. G. & C. Merriam.
+7. <a id="src-labov2006_anae"></a>Labov, W., Ash, S. & Boberg, C. (2006). *The Atlas of North American English: Phonetics, Phonology and Sound Change*. Mouton de Gruyter.
+8. <a id="src-kretzschmar2004"></a>Kretzschmar, W.A. (2004). *Standard American English pronunciation*. Mouton de Gruyter.
+9. <a id="src-wp_english_orthography"></a>Wikipedia contributors (2026). *English orthography*. Wikipedia. Cited: Spelling-to-sound correspondences. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=English_orthography&oldid=1383244083)
+10. <a id="src-oald_online"></a>Oxford University Press (2026). *Oxford Advanced Learner's Dictionary (online), pronunciation entries*. Oxford University Press. Cited: entries be, borrow, by, do, echo, father, follow, go, he, hot, lot, me, my, shadow, she, sky, the, try, we, why, window, yellow. [oxfordlearnersdictionaries.com](https://www.oxfordlearnersdictionaries.com/)
+11. <a id="src-cmudict"></a>Carnegie Mellon University (2015). *The CMU Pronouncing Dictionary*. [github.com](https://github.com/cmusphinx/cmudict)
+12. <a id="src-wp_general_american"></a>Wikipedia contributors (2026). *General American English, revision 1390231782*. Wikipedia. [en.wikipedia.org](https://en.wikipedia.org/w/index.php?title=General_American_English&oldid=1390231782)
+13. <a id="src-kenyon1940"></a>Kenyon, J. S. (1940). *American Pronunciation, 8th edition*. George Wahr, Ann Arbor. [archive.org](https://archive.org/details/americanpronunci00keny)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -73,10 +74,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `cmudict` ([cmusphinx/cmudict](https://github.com/cmusphinx/cmudict)) | `en-US` | gold | lexicon-derived | BSD-style (CMU) | 126050 | 0.1767 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-US` | gold | lexicon-derived | MIT, each file its own | 125925 | 0.2555 | yes |
-| `ipa_babylm` ([phonemetransformers/IPA-BabyLM](https://huggingface.co/datasets/phonemetransformers/IPA-BabyLM)) | `en-US` | generated | espeak-derived | Not stated upstream | 20107 | 0.2611 | no |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-US` | generated | espeak-derived | CC BY 4.0 | 18054 | 0.1931 | no |
+| `cmudict` ([cmusphinx/cmudict](https://github.com/cmusphinx/cmudict)) | `en-US` | gold | lexicon-derived | BSD-style (CMU) | 126050 | 0.1765 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-US` | gold | lexicon-derived | MIT, each file its own | 125925 | 0.2553 | yes |
+| `ipa_babylm` ([phonemetransformers/IPA-BabyLM](https://huggingface.co/datasets/phonemetransformers/IPA-BabyLM)) | `en-US` | generated | espeak-derived | Not stated upstream | 20107 | 0.2609 | no |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-US` | generated | espeak-derived | CC BY 4.0 | 18054 | 0.1929 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -204,7 +205,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. These endings take final stress: ⟨-ee⟩ ⟨-eer⟩ ⟨-oon⟩ ⟨-self⟩. These endings take the penult: ⟨-ic⟩ ⟨-ics⟩ ⟨-ion⟩ ⟨-ions⟩ ⟨-cian⟩ ⟨-cians⟩ ⟨-cial⟩ ⟨-tial⟩ ⟨-cious⟩ ⟨-tious⟩ ⟨-cient⟩ ⟨-tient⟩ ⟨-geous⟩ ⟨-gious⟩ ⟨-ade⟩ ⟨-ese⟩ ⟨-ette⟩ ⟨-esque⟩ ⟨-ique⟩ ⟨-selves⟩ ⟨-ever⟩ ⟨-ial⟩ ⟨-ian⟩ ⟨-iant⟩ ⟨-ient⟩ ⟨-ious⟩ ⟨-ium⟩ ⟨-eous⟩ ⟨-ual⟩ ⟨-iac⟩.
 
-Whole-word exceptions (1293): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑɹɡ], ⟨aaron⟩ [ˈɛɹən], ⟨abhor⟩ [əbˈhɔɹ], ⟨abhorred⟩ [əbˈhɔɹd], ⟨abhorrent⟩ [əbˈhɔɹənt], ⟨abhorring⟩ [əbˈhɔɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔd], ⟨absolute⟩ [ˈæbsəlut], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɔs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪɹɚ], ⟨admirers⟩ [ədˈmaɪɹɚz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvæntɪdʒ], ⟨advantages⟩ [ədˈvæntɪdʒɪz], ⟨adventurer⟩ [ədˈvɛntʃəɹɚ], ⟨adventurers⟩ [ədˈvɛntʃəɹɚz], and 1263 more in the spec file.
+Whole-word exceptions (1392): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑ], ⟨aargh⟩ [ˈɑɹɡ], ⟨aaron⟩ [ˈɛɹən], ⟨abhor⟩ [əbˈhɔɹ], ⟨abhorred⟩ [əbˈhɔɹd], ⟨abhorrent⟩ [əbˈhɔɹənt], ⟨abhorring⟩ [əbˈhɔɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔd], ⟨absolute⟩ [ˈæbsəlut], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɔs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɝn], ⟨adjourned⟩ [əˈdʒɝnd], ⟨adjourns⟩ [əˈdʒɝnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪɹɚ], ⟨admirers⟩ [ədˈmaɪɹɚz], ⟨adolescence⟩ [ˌædəˈlɛsəns], ⟨adolescent⟩ [ˌædəˈlɛsənt], ⟨adolescents⟩ [ˌædəˈlɛsənts], ⟨advantage⟩ [ədˈvæntɪdʒ], and 1362 more in the spec file.
 
 Grammatical endings: ⟨-cial⟩ [ʃəl], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃɚ], ⟨-ssured⟩ [ʃɚd], ⟨-ssures⟩ [ʃɚz], ⟨-stial⟩ [stʃəl], ⟨-stion⟩ [stʃən], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒɚ], ⟨-sured⟩ [ʒɚd], ⟨-sures⟩ [ʒɚz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tioned⟩ [ʃənd], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-ture⟩ [tʃɚ], ⟨-tured⟩ [tʃɚd], ⟨-tures⟩ [tʃɚz].
 <!-- atlas:spelling end -->
@@ -387,7 +388,7 @@ The spec applies 337 allophone rules after the letters are read. The change colu
 | `EN_GB_O_AFTER_I_HIATUS` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ə], spelled ⟨o⟩, after ⟨i⟩, with more context in the spec | - | - |
 | `EN_GB_I_E_FLEECE` | /ɪ aɪ iː/ → [i], spelled ⟨i⟩, before ⟨n⟩ ⟨c⟩ ⟨t⟩ ⟨m⟩ ⟨g⟩ ⟨gu⟩, with more context in the spec | - | - |
 | `EN_GB_CH_SH` | /tʃ k/ → [ʃ], spelled ⟨ch⟩, with more context in the spec | - | - |
-| `EN_GB_A_BEFORE_CIV` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | Chomsky & Halle 1968 |
+| `EN_GB_A_BEFORE_CIV` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | [Chomsky 1968](#src-chomsky_halle1968) |
 | `EN_GB_O_BEFORE_CIV` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [oʊ], stressed, spelled ⟨o⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | - |
 | `EN_GB_E_BEFORE_CIV` | /ɛ iː ə ɪ/ → [i], stressed, spelled ⟨e⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | - |
 | `EN_GB_WAR` | /ɑːɹ/ → [ɔɹ], stressed, before a consonant, after [w] [kw], spelled ⟨ar⟩, with more context in the spec | - | - |
