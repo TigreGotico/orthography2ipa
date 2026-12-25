@@ -32,7 +32,9 @@ def nl():
     # the prefix af- and a first part such as dak close their own syllable
     ("afrekenen", "ˈɑfreikənən"), ("afrikaans", "aːfriˈkaːns"), ("dakloos", "ˈdɑklous"), ("daglicht", "ˈdɑχlɪχt"),
     # reduced vowels that the spelling does not show
-    ("relatie", "rəˈlaːtsi"), ("kapitein", "kɑpiˈtɛin"), ("persoon", "pəɹˈsoun"),
+    ("relatie", "rəˈlaːtsi"), ("kapitein", "kɑpiˈtɛin"), ("recept", "rəˈsɛpt"),
+    # ANS §1.5.1.2: the canonical form has the full vowel, the schwa is a reduction
+    ("persoon", "pɛɹˈsoun"), ("monnik", "ˈmɔnɪk"), ("kennis", "ˈkɛnɪs"),
     # loans with a foreign spelling
     ("computer", "kɔmˈpjutəɹ"), ("chauffeur", "ʃouˈføᵊɹ"), ("toilet", "tʋɑˈlɛt"),
     ("sociaal", "souˈʃaːl"), ("cheque", "ˈʃɛk"), ("baby", "ˈbeibi"), ("crisis", "ˈkrisɪs"),
