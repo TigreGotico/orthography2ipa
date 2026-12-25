@@ -198,7 +198,7 @@ The spec applies 84 allophone rules after the letters are read. The change colum
 | `IT_GEMINATE_TS_AFTER_CI` | /ts/ → [tts], before a vowel, spelled ⟨z⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
 | `IT_ZZ_VOICED_STEM` | /tːs/ → [dːz], spelled ⟨zz⟩, with more context in the spec | - | - |
 | `IT_ZZ_VOICED_FORMS` | /tːs/ → [dːz], spelled ⟨zz⟩, in 15 listed words | - | - |
-| `IT_Z_VOICELESS_WORD` | /ts/ → [ts], spelled ⟨z⟩, in 3 listed words | - | - |
+| `IT_Z_VOICELESS_WORD` | /ts/ → [ts], spelled ⟨z⟩, in 2 listed words | - | - |
 | `IT_Z_VOICED_STEM` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, with more context in the spec | - | - |
 | `IT_Z_VOICED_FORMS` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, in 20 listed words | - | - |
 | `IT_Z_VOICED_LONG_STEM` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, with more context in the spec | - | - |

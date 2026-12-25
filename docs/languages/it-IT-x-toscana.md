@@ -187,7 +187,7 @@ Whole-word exceptions (883): ⟨abiogenesi⟩ [abioˈdʒɛnesi], ⟨abiotica⟩ 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 85 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 84 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -199,11 +199,10 @@ The spec applies 85 allophone rules after the letters are read. The change colum
 | `IT_GEMINATE_TS_AFTER_CI` | /ts/ → [tts], before a vowel, spelled ⟨z⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
 | `IT_ZZ_VOICED_STEM` | /tːs/ → [dːz], spelled ⟨zz⟩, with more context in the spec | - | - |
 | `IT_ZZ_VOICED_FORMS` | /tːs/ → [dːz], spelled ⟨zz⟩, in 16 listed words | - | - |
-| `IT_Z_VOICELESS_WORD` | /ts/ → [ts], spelled ⟨z⟩, in 15 listed words | - | - |
+| `IT_Z_VOICELESS_WORD` | /ts/ → [ts], spelled ⟨z⟩, in 2 listed words | - | - |
 | `IT_Z_VOICED_STEM` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, with more context in the spec | - | - |
 | `IT_Z_VOICED_FORMS` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, in 20 listed words | - | - |
 | `IT_Z_VOICED_LONG_STEM` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, with more context in the spec | - | - |
-| `IT_Z_VOICED_LONG_FORMS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, in 4 listed words | - | - |
 | `IT_S_VOICELESS_STEM` | /z/ → [s], after a vowel, before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
 | `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 97 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 21 listed words | - | - |
@@ -277,7 +276,7 @@ The spec applies 85 allophone rules after the letters are read. The change colum
 | `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 108 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 
-The spec switches off 1 inherited rules: `IT_S_VOICED_AFTER_CI`.
+The spec switches off 2 inherited rules: `IT_S_VOICED_AFTER_CI`, `IT_Z_VOICED_LONG_FORMS`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->
