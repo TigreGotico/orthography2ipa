@@ -268,8 +268,8 @@
   0
  ],
  "noncohering": [
-  "pt-PT-x-terceira.jsonl",
-  15
+  "pt-BR.jsonl",
+  80
  ],
  "overrides": [
   "ru.jsonl",
@@ -408,8 +408,8 @@
   200
  ],
  "tonic_after_diphthong": [
-  "pt-PT-x-terceira.jsonl",
-  16
+  "pt-PT-stress.jsonl",
+  10
  ],
  "trie": [
   "cop.jsonl",
