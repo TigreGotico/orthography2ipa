@@ -213,6 +213,630 @@
     "surface": "ɛ",
     "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
   },
+    {
+      "id": "PT_PRETONIC_SUPER_OPEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_AFTER_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE_AFTER_I_BEFORE_N",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE_AFTER_E_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_AFTER_R_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_AFTER_L_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_AFTER_QU_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_G",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_GU",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_L",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_QU",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_SS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_A_BEFORE_X",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_CLOSE_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_CLOSE_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_CLOSE_BEFORE_Í",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_L",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_E_BEFORE_Ç",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_CLOSE_BEFORE_B",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_B",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_G",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_N",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_SS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_STEM_O_BEFORE_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_B",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_CH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_G",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_J",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_L",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_SS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_A_BEFORE_Ç",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE_BEFORE_L",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_CLOSE_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_BEFORE_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_BEFORE_D",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_E_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_CLOSE_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_CLOSE_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_B",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_M",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_N",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WORD_O_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_E_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_E_CLOSE_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_E_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_E_BEFORE_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_O_CLOSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_O_BEFORE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_WIKT_O_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary prints the reduced vowel before the stress in aleluia, batizu and doninha."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary keeps the vowel [i] in dehpacienciadu."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the rule rests on a dictionary of European Portuguese, and the Barranquenho dictionary keeps the vowel [i] in dehpacienciadu."
+    },
   {
     "id": "PT_FINAL_R_O_OPEN",
     "phonemes": [],

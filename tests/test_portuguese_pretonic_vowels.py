@@ -133,3 +133,10 @@ def test_no_list_of_a_rule_has_a_duplicate():
         for rule in get(code).allophone_rules:
             for items in (rule.word, rule.word_contains_grapheme):
                 assert len(items or ()) == len(set(items or ())), rule.id
+
+
+def test_european_lists_do_not_reach_barranquenho():
+    # The Barranquenho dictionary (benchmark set barranquenho_dict) prints these reduced vowels.
+    barranquenho = G2P("ext-PT-x-barranco")
+    assert [barranquenho.transcribe(w) for w in ("aleluia", "batizu", "doninha", "inquietadu")] == [
+        "ɐlɛˈlujɐ", "bɐˈtizu", "duˈniɲɐ", "ĩkiɨˈtadu"]
