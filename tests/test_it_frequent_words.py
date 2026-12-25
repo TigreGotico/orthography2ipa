@@ -43,12 +43,28 @@ WORDS = [
     ("lettone", 603, "ˈlɛtːone"), ("hacienda", 549, "aˈsjɛnda"), ("neutro", 688, "ˈnɛwtro"),
     ("terapeutico", 910, "teraˈpɛwtiko"), ("consueto", 414, "konsuˈɛto"), ("affluenza", 240, "afːluˈɛntsa"),
     ("influenzano", 567, "iɱfluˈɛntsano"), ("eureka", 488, "ˈɛwreka"), ("introiti", 571, "inˈtrɔjti"),
-    ("curriculum", 433, "kurˈːikulum"),
+    ("curriculum", 433, "kuˈrːikulum"),
+    ("consueti", 414, "konsuˈɛti"), ("cruente", 431, "kruˈɛnte"), ("terapeutiche", 910, "teraˈpɛwtike"),
+    ("reuma", 804, "ˈrɛwma"), ("acciaieria", 231, "atːʃajeˈria"),
+]
+# The first pages of the dictionary
+LETTER_A = [
+    ("abbattere", 228, "aˈbːatːere"), ("aborto", 230, "aˈbɔrto"), ("accento", 231, "aˈtːʃɛnto"),
+    ("accordo", 232, "aˈkːɔrdo"), ("accolgo", 232, "aˈkːɔlɡo"), ("accorrere", 232, "aˈkːorːere"),
+    ("accrescere", 233, "aˈkːreʃʃere"), ("accumulo", 233, "aˈkːumulo"),
+]
+# DìPIn prints the other reading first (I slice, hatchet); this is the frequent word (I accept, affection, accepts).
+SECOND_HEADWORD = [
+    ("accetto", 231, "aˈtːʃɛtːo"), ("accetta", 231, "aˈtːʃɛtːa"), ("affetto", 239, "aˈfːɛtːo"),
+]
+UOSO = [
+    ("affettuoso", 239, "afːetːuˈozo"), ("lussuosa", 618, "lusːuˈoza"), ("mostruosi", 675, "mostruˈozi"),
+    ("virtuose", 966, "virtuˈoze"),
 ]
 # DìPIn has no headword for these; the CLIPS lexicon gives the vowel or the stress.
 CLIPS = [
-    ("accordo", "aˈkːɔrdo"), ("purtroppo", "purˈtrɔpːo"), ("dorme", "ˈdɔrme"), ("coinvolto", "kojɱˈvɔlto"),
-    ("accento", "aˈtːʃɛnto"), ("inguine", "ˈiŋɡwine"),
+    ("purtroppo", "purˈtrɔpːo"), ("dorme", "ˈdɔrme"), ("coinvolto", "kojɱˈvɔlto"),
+    ("inguine", "ˈiŋɡwine"), ("inguini", "ˈiŋɡwini"), ("rispettuoso", "rispetːuˈozo"),
 ]
 DOUBLE_F = [
     ("offerta", 699, "oˈfːɛrta"), ("effetto", 470, "eˈfːɛtːo"), ("offro", 700, "ˈɔfːro"), ("stoffa", 889, "ˈstɔfːa"),
@@ -60,7 +76,7 @@ def italian():
     return G2P("it-IT")
 
 
-@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS, *PLURALS, *INFLECTED, *WORDS, *DOUBLE_F])
+@pytest.mark.parametrize(("word", "page", "ipa"), [*HEIGHT, *STRESS, *HIATUS, *PLURALS, *INFLECTED, *WORDS, *LETTER_A, *SECOND_HEADWORD, *UOSO, *DOUBLE_F])
 def test_word(italian, word, page, ipa):
     assert italian.transcribe_word(word) == ipa, f"DìPIn p. {page}"
 
