@@ -85,7 +85,7 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 | IR of pt-BR, in bytes | 176,329 |
 | IR of es-CO, in bytes | 108,737 |
 | IR of fr-FR, in bytes | 180,316 |
-| IR of it-IT, in bytes | 558,191 |
+| IR of it-IT, in bytes | 565,274 |
 <!-- figures:end -->
 
 The loom parity result is on [why.md](why.md#advantages-of-the-bundle).
