@@ -235,4 +235,4 @@ An installed package that is not a git checkout exports its own spec data only. 
 The file holds no Python extension. The lexicon of an engine goes in as a `words` table ([host-hooks.md](../ir/host-hooks.md)), and a rescorer does not. A voice trained with a rescorer gets other phonemes in loom ([plugins.md](../engine/plugins.md)).
 
 ---
-[← Lexicons and forced pronunciations](lexicon.md) · [Home](../index.md) · [Revisions and pinning →](revisions.md)
+[← Word confidence](confidence.md) · [Home](../index.md) · [Revisions and pinning →](revisions.md)

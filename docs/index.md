@@ -121,6 +121,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [run_ir_in_lua.md](guide/run_ir_in_lua.md) | Compile a spec to the IR, run it in Python and in Lua, and compare both |
 | [command_line.md](guide/command_line.md) | One example for each subcommand of the `orthography2ipa` command, `syllables` included |
 | [lexicon.md](guide/lexicon.md) | Lexicon sidecars and caller overrides for words the rules cannot predict |
+| [confidence.md](guide/confidence.md) | What `word_confidence` measures, how to read its levels and where it is weak |
 | [loom_export.md](guide/loom_export.md) | Export the phonemizer of a voice to one loom GGUF, pinned to a release of the spec data |
 | [revisions.md](guide/revisions.md) | Which revision names a phonemizer, what moves it, and how to compare it later |
 | [distance.md](guide/distance.md) | Every relational axis between languages and its API |

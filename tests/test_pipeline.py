@@ -21,6 +21,7 @@ from typing import List, Optional
 import pytest
 
 import orthography2ipa
+from orthography2ipa.reliability import pooled
 from orthography2ipa import (
     G2P,
     Pipeline,
@@ -204,9 +205,9 @@ def test_a_hit_is_found_through_case_and_edge_punctuation():
     assert engine.transcribe("Gato,") == GATO_ENTRY
 
 
-def test_a_hit_reports_full_confidence():
+def test_a_hit_reports_the_measured_override_rate():
     engine = G2P("pt-PT", pipeline=Pipeline(lexicon={"gato": GATO_ENTRY}))
-    assert engine.transcribe_detailed("gato").words[0].confidence == 1.0
+    assert engine.transcribe_detailed("gato").words[0].confidence == pooled()["override"]
 
 
 # ─── load_lexicon and packaged_lexicon return a mapping and set no state ────

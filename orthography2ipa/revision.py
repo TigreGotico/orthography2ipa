@@ -57,6 +57,7 @@ ENGINE_MODULES: Tuple[str, ...] = (
     "plugins",
     "positional",
     "registry",
+    "reliability",
     "rescorer",
     "rescorer_plugin",
     "sandhi",

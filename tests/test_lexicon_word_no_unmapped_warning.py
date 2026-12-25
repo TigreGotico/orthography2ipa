@@ -37,7 +37,8 @@ def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter
 def test_a_lexicon_word_has_the_same_confidence_in_both_views():
     g2p = G2P("nl-NL", pipeline=Pipeline(lexicon={"jørgen": "jœrən"}))
     word = g2p.transcribe_detailed("Jørgen").words[0]
-    assert g2p.word_confidence("Jørgen") == word.confidence == 1.0
+    # A lexicon hit scores the pooled override rate: 10 of 16 words right.
+    assert g2p.word_confidence("Jørgen") == word.confidence == 10 / 16
     assert g2p.confidence_breakdown("Jørgen").unmapped == ()
 
 

@@ -2,6 +2,7 @@
 import pytest
 
 from orthography2ipa import G2P, Pipeline
+from orthography2ipa.reliability import pooled
 
 LEX = {"equitativo": "ekwitɐˈtivu", "müller": "ˈmylɛɾ"}
 
@@ -24,7 +25,7 @@ def test_a_capitalised_marked_word_gets_its_entry():
 
 def test_the_marked_word_counts_as_a_lexicon_hit():
     word, = g2p().transcribe_detailed("equitativo").words
-    assert word.confidence == word.coverage
+    assert word.confidence == pooled()["override"] * word.coverage
 
 
 def test_a_marked_word_with_no_entry_goes_to_the_rules_as_marked():
