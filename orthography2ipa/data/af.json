@@ -1909,7 +1909,43 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_LOAN_G_ZH",
+      "id": "NL_LOAN_G_AGE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_AGE_FINAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_AGE_STRESSED",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_AGE_BEFORE_NR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_BEFORE_I",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_GEREN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_THEEK",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."

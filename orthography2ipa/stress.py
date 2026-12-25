@@ -200,9 +200,6 @@ def _capture_coda_liquids(
     :attr:`~orthography2ipa.types.StressRules.coda_liquid_capture`.
 
     *nucleus* is the :func:`_nucleus_mask` of the word the syllables divide.
-
-    After a vowel of *closed_vowels*, a whole run of two or more units stays
-    together only when it is in *closed_onsets* (Dutch as·pect, but a·pril).
     """
     if len(syllables) < 2:
         return syllables

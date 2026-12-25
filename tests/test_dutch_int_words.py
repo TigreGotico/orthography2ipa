@@ -35,6 +35,20 @@ def nl():
     ("relatie", "rəˈlaːtsi"), ("kapitein", "kɑpiˈtɛin"), ("recept", "rəˈsɛpt"),
     # ANS §1.5.1.2: the canonical form has the full vowel, the schwa is a reduction
     ("persoon", "pɛɹˈsoun"), ("monnik", "ˈmɔnɪk"), ("kennis", "ˈkɛnɪs"),
+    # one ⟨th⟩ in a name, a loan or a Greek stem, and two morphemes in a compound
+    ("arthur", "ˈɑɹtʏɹ"), ("nathalie", "naːˈtaːli"), ("smoothie", "smouˈti"), ("lotharingen", "ˈloutaːrɪŋən"),
+    ("krediethypotheek", "kreiditɦipouˈteik"), ("gastheren", "ˈχɑstɦərən"), ("boothuis", "ˈboutɦœys"),
+    ("nathals", "ˈnaːtɦɑls"), ("esthetiek", "ɛstəˈtik"),
+    # only the French ⟨g⟩ of a compound is [ʒ]
+    ("energiegebruik", "ˈeinɛɹʒiχəbrœyk"), ("bagagewagen", "ˈbaːχaːʒəʋaːχən"), ("bagagerek", "ˈbaːχaːʒərɛk"),
+    ("genezingspercentage", "χənəzɪŋspəɹsɛnˈtaːʒə"), ("sportagenda", "ˈspɔɹtaːχəndaː"),
+    ("cameragebruik", "ˈkaːməraːχəbrœyk"), ("gecorrigeerd", "χəkɔriˈʒeᵊɹt"),
+    # -tie and -tiek before a vowel
+    ("atletiekunie", "ɑtlətiˈkyni"), ("politiekunde", "pouˈlitikʏndə"), ("politiekantoor", "pouˈlitsikɑntoᵊɹ"),
+    # afro- is not the prefix af-
+    ("afro", "ˈaːfrou"), ("afro-look", "ˈaːfrou ˈlouk"), ("afronden", "ˈɑfrɔndən"),
+    ("afroshop", "ˈaːfrɔʃɔp"), ("afrossen", "ˈɑfrɔsən"),
+    ("toeristenplaats", "ˈturɪstənplaːts"), ("operistisch", "oupəˈrɪstis"),
     # words that a list of stems or a voicing rule reads at the wrong seam
     ("ontwijfelbaar", "ɔnˈtʋɛifəlbaːɹ"), ("gevoelsmatig", "χəvulsˈmaːtəχ"), ("afstuderen", "ˈɑfstydeᵊrən"),
     # INT has [i] before the glide in serieus; the vowel of ⟨ieu⟩ is that of milieu
