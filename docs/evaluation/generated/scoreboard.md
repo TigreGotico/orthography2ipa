@@ -586,8 +586,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR | ipadict | 95933 | 0.2292 | 0.9901 | - | 0.2262 | 0.2212 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
 | pt-BR | ipadict_corrected | 95933 | 0.2292‡ | 0.9969 | - | 0.2262 | 0.2212 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
 | pt-BR | portuguese_tts | 20 | 0.0413‡ | - | - | - | - | - | - | [0.0235, 0.0633] | 0.4000 | production | llm-corrected |
-| pt-BR | portuguese_unified | 23123 | 0.1120 | 0.9910 | - | 0.1091 | 0.1068 | 0.5203 | 0.5294 | [0.1102, 0.1140] | 0.5123 | production | lexicon-derived |
-| pt-BR | portuguese_unified_corrected | 23107 | 0.1111‡ | 0.9912 | - | 0.1086 | 0.1064 | 0.5210 | 0.5301 | [0.1090, 0.1130] | 0.5149 | production | lexicon-derived |
+| pt-BR | portuguese_unified | 23123 | 0.1120 | 0.9910 | - | 0.1091 | 0.1068 | 0.5203 | 0.5294 | [0.1102, 0.1141] | 0.5122 | production | lexicon-derived |
+| pt-BR | portuguese_unified_corrected | 23107 | 0.1111‡ | 0.9912 | - | 0.1086 | 0.1064 | 0.5210 | 0.5301 | [0.1091, 0.1130] | 0.5149 | production | lexicon-derived |
 | pt-BR | primary_sources | 21 | 0.0690 | - | - | 0.0690 | 0.0690 | 0.7619 | 0.7619 | [0.0214, 0.1286] | 0.7619 | production | expert-human |
 | pt-BR | vox_communis | 33958 | 0.3884‡ | - | - | 0.2986 | 0.2732 | 0.0890 | 0.1192 | [0.3865, 0.3901] | 0.0360 | production | epitran-derived |
 | pt-BR | wikipron | 57897 | 0.0182 | - | - | 0.0152 | 0.0120 | 0.9178 | 0.9360 | [0.0175, 0.0188] | 0.9073 | production | crowd-scraped |
@@ -601,7 +601,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-BR-x-norte | portuguese_tts | 20 | 0.1342‡ | - | - | - | - | - | - | [0.1017, 0.1728] | 0.0500 | research | llm-corrected |
 | pt-BR-x-pr | portuguese_tts | 20 | 0.0793‡ | - | - | - | - | - | - | [0.0536, 0.1082] | 0.2000 | research | llm-corrected |
 | pt-BR-x-recife | portuguese_tts | 20 | 0.1499‡ | - | - | - | - | - | - | [0.1255, 0.1781] | 0.0000 | research | llm-corrected |
-| pt-BR-x-rj | portal_lupo | 53143 | 0.1651‡ | 0.9983 | - | 0.1454 | 0.1388 | 0.2191 | 0.2439 | [0.1641, 0.1661] | 0.1447 | research | lupo-derived |
+| pt-BR-x-rj | portal_lupo | 53143 | 0.1651‡ | 0.9983 | - | 0.1454 | 0.1388 | 0.2192 | 0.2439 | [0.1641, 0.1661] | 0.1447 | research | lupo-derived |
 | pt-BR-x-rj | portuguese_tts | 20 | 0.0237‡ | - | - | - | - | - | - | [0.0148, 0.0330] | 0.3500 | research | llm-corrected |
 | pt-BR-x-sp | portal_lupo | 53143 | 0.1728‡ | 0.9978 | - | 0.1559 | 0.1489 | 0.1858 | 0.2117 | [0.1718, 0.1738] | 0.1210 | research | lupo-derived |
 | pt-BR-x-sp | portuguese_tts | 20 | 0.1184‡ | - | - | - | - | - | - | [0.0884, 0.1477] | 0.0500 | research | llm-corrected |
