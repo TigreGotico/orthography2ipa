@@ -56,6 +56,16 @@
   "script_type": "alphabet",
   "sources": [
     {
+      "id": "unified_lexicon_infopedia",
+      "author": "Porto Editora (Infopédia)",
+      "year": 2026,
+      "title": "Portuguese unified pronunciation lexicon, the Infopédia readings of pt-PT, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
+      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "pages": null,
+      "notes": "Derived copy of dictionary pronunciations. The rule for the final glide uses its pt-PT rows."
+    },
+    {
       "id": "cintra1971",
       "author": "Cintra, L. F. Lindley",
       "year": 1971,

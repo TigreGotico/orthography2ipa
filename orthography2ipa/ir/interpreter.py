@@ -67,6 +67,7 @@ class WordResult:
     paths: Tuple[Tuple[Tuple[str, ...], int], ...] = ()
     forced: bool = False
     override: bool = False
+    key: Optional[str] = None  # Lexicon spelling before the mark stage.
 
 
 @dataclass
@@ -2662,7 +2663,7 @@ class Interpreter:
             best = paths[0] if paths else None
             ipa = self._finalize(word, word if best is None else "".join(best[0]), best, collapse=True)
         return WordResult(word, ipa, self._dropped(word), tuple((p[0], p[1]) for p in paths),
-                          forced is not None, override is not None)
+                          forced is not None, override is not None, key)
 
     def _contact_ipa(self, word: str) -> Optional[str]:
         """3.5.1: the reading of a loanword whose letters are all in the chars of
@@ -2852,7 +2853,7 @@ class Interpreter:
         if ipa:
             ipa = self.nfc(ipa)
         return Result(ipa, tuple(WordResult(w.surface, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
-                                            r.override)
+                                            r.override, r.key)
                                  for w, r, iw in zip(words, results, ipa_words)))
 
     def transcribe(self, text: str, *, width: int = 1, lexicon=None) -> str:
