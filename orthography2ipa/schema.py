@@ -563,6 +563,8 @@ class StressRulesModel(_Strict):
     compound_stress: Literal["", "last"] = ""
     noncohering_suffixes: Optional[List[str]] = None
     noncohering_exceptions: Optional[List[str]] = None
+    noncohering_bases: Optional[Dict[str, str]] = None
+    noncohering_base_final: Optional[Dict[str, str]] = None
     iambic_length: bool = False
     written_split: Optional[List[str]] = None
     written_join: Optional[List[str]] = None
@@ -586,6 +588,13 @@ class StressRulesModel(_Strict):
     def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
         if v is not None and any(not w or n < 1 for w, n in v.items()):
             raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+        return v
+
+    @field_validator("noncohering_bases", "noncohering_base_final")
+    @classmethod
+    def _non_empty_pairs(cls, v: Optional[Dict[str, str]]) -> Optional[Dict[str, str]]:
+        if v is not None and any(not key or not value for key, value in v.items()):
+            raise ValueError("a noncohering map must hold non-empty strings")
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",

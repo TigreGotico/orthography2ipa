@@ -20,6 +20,12 @@
   "inherits": "pt-PT",
   "allophone_rules": [
     {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
       "id": "PT_PRETONIC_I_GLIDE",
       "phonemes": [],
       "surface": "j",
@@ -42,6 +48,18 @@
       "phonemes": [],
       "surface": "j",
       "notes": "DISABLED for Madeira. The ep_dialects gold, the only Madeira source here, writes a full [i] where the PT_PRETONIC_I_GLIDE rules write [j]: fiéis [fiˈɛjʃ], deliciosa [dɨlisiˈozɐ], Cristiano [kɾiʃtiˈɐnu]."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Madeira. No source on the glide of a pretonic ⟨o u⟩ in this dialect was read, so the vowel stays, as the ⟨i⟩ does."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Madeira. No source on the glide of a pretonic ⟨o u⟩ in this dialect was read, so the vowel stays, as the ⟨i⟩ does."
     },
     {
       "id": "PT_EX_CONSONANT_GLIDE",

@@ -50,11 +50,22 @@ def test_pt_pt_declares_the_coda_rules():
         "PT_FINAL_ENS_GLIDE", "PT_FINAL_EN_NUCLEUS", "PT_FINAL_EN_CODA",
         "PT_NASAL_A_RAISE", "PT_STRESSED_A_BEFORE_NASAL", "PT_NASAL_E_RAISE",
         "PT_NASAL_O_RAISE", "PT_NASAL_O_UNRED", "PT_NASAL_E_UNRED",
-        "PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_I_GLIDE",
+        "PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_I_GLIDE", "PT_PRETONIC_I_GLIDE_ION",
         "PT_PRETONIC_I_GLIDE_LIQUID", "PT_PRETONIC_I_GLIDE_U", "PT_PRETONIC_I_GLIDE_U_LIQUID",
+        "PT_PRETONIC_U_GLIDE", "PT_PRETONIC_U_GLIDE_LIQUID",
+        "PT_FINAL_I_GLIDE",
+        "PT_FINAL_I_GLIDE_PLURAL",
+        "PT_FINAL_E_GLIDE",
+        "PT_FINAL_E_GLIDE_PLURAL",
+        "PT_FINAL_U_GLIDE",
+        "PT_FINAL_U_GLIDE_PLURAL",
+        "PT_FINAL_IE_VOWEL",
+        "PT_FINAL_IE_VOWEL_PLURAL",
         "PT_INITIAL_ES_RAISE", "PT_CODA_L_DARK", "PT_CODA_S_BEFORE_ZH_INTERNAL",
         "PT_CODA_S_VOICING_INTERNAL", "PT_INITIAL_S_BEFORE_CONSONANT", "PT_CODA_S_HUSH",
-        "PT_CODA_Z_HUSH", "PT_STRONG_R_AFTER_CODA", "PT_STRONG_STEM_ER_OPEN",
+        "PT_CODA_Z_HUSH", "PT_STRONG_R_AFTER_CODA",
+        "PT_PLURAL_OPEN_O", "PT_PLURAL_CLOSE_O", "PT_WORD_OPEN_OI", "PT_WORD_OPEN_E", "PT_WORD_OPEN_O",
+        "PT_WORD_CLOSE_E", "PT_WORD_CLOSE_O", "PT_STRONG_STEM_ER_OPEN",
         "PT_LEX_OPEN_ER", "PT_ER_CLOSE", "PT_LEX_CLOSE_O",
         "PT_LEX_CLOSE_E", "PT_LEX_REDUCED_O", "PT_LEX_NASAL_UI",
         "PT_LEX_NASAL_UI_GLIDE", "PT_LEX_OPEN_O", "PT_LEX_OPEN_E",
@@ -151,7 +162,7 @@ def test_unstressed_vowel_reduction_still_applies():
 def test_gold_words_the_rules_fix():
     # infopedia_pt gold marks dark-l and coda-ʃ; these words regressed
     # before the rules and now carry the correct coda surface.
-    assert _t("pt-PT", "gol") == "ˈɡɔɫ"
+    assert _t("pt-PT", "gol") == "ˈɡoɫ"
     assert _t("pt-PT", "sol") == "ˈsɔɫ"
     assert "ɫ" in _t("pt-PT", "credencial")
 

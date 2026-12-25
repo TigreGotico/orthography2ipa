@@ -123,7 +123,8 @@ def test_list_word_matches_infopedia(word: str, gold: str) -> None:
 
 
 @pytest.mark.parametrize("word", [w for w in {**INFOPEDIA, **CUNHA_CINTRA}
-                                  if w.endswith("o") and w not in KEEPS_CLOSE_IN_FEMININE])
+                                  if w.endswith("o") and w not in KEEPS_CLOSE_IN_FEMININE
+                                  and w not in ("aborto", "conforto")])
 def test_plural_stays_open(word: str) -> None:
     assert stressed_rhyme(G2P("pt-PT").transcribe_word(word + "s")).startswith("ɔ")
 

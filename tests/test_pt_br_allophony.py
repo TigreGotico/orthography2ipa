@@ -199,7 +199,7 @@ def test_br_final_raising_is_gated():
     assert g.transcribe_word("três") == "ˈtɾes"
     assert g.transcribe_word("mês") == "ˈmes"
     # medial ⟨s⟩ before a consonant is not the ending
-    assert g.transcribe_word("festa") == "ˈfestɐ"
+    assert g.transcribe_word("festa") == "ˈfɛstɐ"
     assert g.transcribe_word("vespa") == "ˈvespɐ"
     assert g.transcribe_word("gosto") == "ˈɡostu"
 
@@ -294,7 +294,7 @@ def test_w_is_not_deleted(word):
     # Barbosa & Albano (2004: 229): coda /S/ "tends to assimilate the voicing
     # of the following sound".
     ("mesmo", "ˈmezmu"), ("desde", "ˈdezd͡ʒi"), ("rasgar", "ʁazˈɡaɾ"),
-    ("festa", "ˈfestɐ"),
+    ("festa", "ˈfɛstɐ"),
 ])
 def test_br_coda_s_voices_before_voiced_consonant(word, expected):
     assert G2P("pt-BR").transcribe_word(word) == expected
@@ -386,8 +386,8 @@ def _assert_epenthesis_words(g2p):
         assert out.count("f") == 1, (word, out)
     # The final /R/ of a noun is the lect's own, so buffer ends as mulher does.
     mulher = g2p.transcribe_word("mulher")
-    assert re.fullmatch(r"muˈ[ʎj]e.?", mulher), mulher
-    assert g2p.transcribe_word("buffer") == "buˈfe" + mulher[mulher.rindex("e") + 1:]
+    assert re.fullmatch(r"muˈ[ʎj]ɛ.?", mulher), mulher
+    assert g2p.transcribe_word("buffer") == "buˈfe" + mulher[mulher.rindex("ɛ") + 1:]
 
 
 @pytest.mark.parametrize("lang", BR_CHILDREN)

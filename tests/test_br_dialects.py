@@ -140,7 +140,7 @@ class TestSP:
 
 class TestRJ:
     def test_coda_s_palatal_festa(self):
-        assert bare(_g("pt-BR-x-rj").transcribe_word("festa")) == "feʃtɐ"
+        assert bare(_g("pt-BR-x-rj").transcribe_word("festa")) == "fɛʃtɐ"
 
     @pytest.mark.parametrize("word, expected", [
         ("mesmo", "meʒmu"), ("desde", "deʒd͡ʒi"), ("Lisboa", "liʒboɐ"), ("asma", "aʒmɐ"),
@@ -176,7 +176,7 @@ class TestFluminense:
 
     def test_coda_r_glottal(self):
         """Silva 2023: 68: Rio de Janeiro state coda /R/ is 80 % glottal."""
-        assert bare(_g("pt-BR-x-fluminen").transcribe_word("porta")) == "pohtɐ"
+        assert bare(_g("pt-BR-x-fluminen").transcribe_word("porta")) == "pɔhtɐ"
 
     def test_palatalisation_present(self):
         assert "t͡ʃ" in bare(_g("pt-BR-x-fluminen").transcribe_word("tia"))
@@ -240,7 +240,7 @@ class TestMG:
 
     def test_coda_r_glottal(self):
         """Silva 2023: 68: Minas Gerais coda /R/ is 77 % glottal."""
-        assert bare(_g("pt-BR-x-mg").transcribe_word("porta")) == "pohtɐ"
+        assert bare(_g("pt-BR-x-mg").transcribe_word("porta")) == "pɔhtɐ"
 
     def test_coda_s_alveolar(self):
         r = bare(_g("pt-BR-x-mg").transcribe_word("mesmo"))
@@ -335,7 +335,7 @@ class TestRecife:
         assert bare(_g("pt-BR-x-recife").transcribe_word("falar")) == "fala"
 
     def test_coda_s_palatal(self):
-        assert bare(_g("pt-BR-x-recife").transcribe_word("festa")) == "feʃtɐ"
+        assert bare(_g("pt-BR-x-recife").transcribe_word("festa")) == "fɛʃtɐ"
 
     @pytest.mark.parametrize("word, expected", [("mesmo", "meʒmu"), ("desde", "deʒdi")])
     def test_coda_s_palatal_voices(self, word, expected):
@@ -362,7 +362,7 @@ class TestNorte:
         assert "t͡ʃ" in bare(_g("pt-BR-x-norte").transcribe_word("tia"))
 
     def test_coda_s_palatal(self):
-        assert bare(_g("pt-BR-x-norte").transcribe_word("festa")) == "feʃtɐ"
+        assert bare(_g("pt-BR-x-norte").transcribe_word("festa")) == "fɛʃtɐ"
 
     @pytest.mark.parametrize("word, expected", [("mesmo", "meʒmu"), ("desde", "deʒd͡ʒi")])
     def test_coda_s_palatal_voices(self, word, expected):
@@ -437,7 +437,7 @@ class TestCE:
 
     def test_coda_s_alveolar_before_voiceless(self):
         """Marins & Margotti 2012: 257: Fortaleza keeps the alveolar."""
-        assert bare(_g("pt-BR-x-ce").transcribe_word("costas")).startswith("kost")
+        assert bare(_g("pt-BR-x-ce").transcribe_word("costas")).startswith("kɔst")
 
     def test_coda_s_aspirated_before_d(self):
         """Toledo & Cantoni 2021: 27: 52 % aspiration before /d/ (DSC)."""

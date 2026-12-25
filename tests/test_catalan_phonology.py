@@ -685,6 +685,12 @@ def test_majorcan_reduces_unstressed_o_to_o_not_u():
     assert "ə" in transcribe("casa", "ca-x-balear")
 
 
+def test_the_mark_stays_on_an_accented_diphthong():
+    """⟨à⟩ of centàurea and malàisia has the stress, and the last two vowels share a syllable."""
+    assert transcribe("centàurea", "ca") == "sənˈtawɾəə"
+    assert transcribe("malàisia", "ca") == "məˈlajziə"
+
+
 def test_stress_mark_placement_is_onset_maximising():
     """The mark sits at the onset the language licenses, not before the coda.
 

@@ -428,6 +428,48 @@
       "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the vowel of this word class."
     },
     {
+      "id": "BR_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_WORD_OPEN_EI",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_WORD_OPEN_OI",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_WORD_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
+      "id": "BR_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for this spec. The dictionary readings that support the pt-BR lists describe Brazil, and none of the sources of this spec gives the vowel of these words."
+    },
+    {
       "id": "BR_SUFFIX_ELA_OPEN",
       "phonemes": [],
       "surface": "ɛ",

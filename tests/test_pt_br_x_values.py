@@ -183,7 +183,7 @@ def test_x_stays_palatal(g2p, word, expected):
     ("explicar", "espliˈkaɾ"),
     ("experiência", "espeɾiˈẽsiɐ"),
     ("excelente", "eseˈlẽt͡ʃi"),
-    ("exceto", "eˈsetu"),
+    ("exceto", "eˈsɛtu"),
 ])
 def test_x_before_a_consonant_does_not_change(g2p, word, expected):
     """Texto, excelente."""
@@ -192,7 +192,7 @@ def test_x_before_a_consonant_does_not_change(g2p, word, expected):
 
 def test_sentence():
     assert transcribe("O próximo táxi leva o anexo ao complexo.", "pt-BR") == (
-        "u ˈpɾɔsimu ˈtaksi ˈlevɐ u aˈnɛksu au kõˈplɛksu"
+        "u ˈpɾɔsimu ˈtaksi ˈlɛvɐ u aˈnɛksu au kõˈplɛksu"
     )
 
 

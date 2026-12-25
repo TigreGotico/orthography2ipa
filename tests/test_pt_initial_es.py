@@ -70,7 +70,7 @@ def test_stressed_e_keeps_the_stress_mark(word, start):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("essência", "iˈsẽsiɐ"), ("essoutro", "iˈsotɾu"), ("essonite", "isuˈnitɨ"),
+    ("essência", "iˈsẽsjɐ"), ("essoutro", "iˈsotɾu"), ("essonite", "isuˈnitɨ"),
 ])
 def test_double_s_takes_the_open_syllable_rule(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
@@ -101,7 +101,7 @@ def test_medial_es_stays_out(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("elefante", "ilɨˈfɐ̃tɨ"), ("edifício", "idiˈfisiu"), ("ermida", "ɛɾˈmidɐ"),
+    ("elefante", "ilɨˈfɐ̃tɨ"), ("edifício", "idiˈfisju"), ("ermida", "ɛɾˈmidɐ"),
 ])
 def test_other_initial_e_takes_the_initial_e_rules(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa

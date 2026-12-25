@@ -93,7 +93,7 @@ def _syllable_tables(raw_tables: dict) -> dict:
 STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
 _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
                               if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
-                              and f.name != "stress_words")
+                              and f.name not in ("stress_words", "noncohering_bases", "noncohering_base_final"))
 #: Scalar keys by type, from the field types.
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
@@ -105,7 +105,7 @@ _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "
                               "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
                               "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
-_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "noncohering_bases", "noncohering_base_final", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
                   "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
 
@@ -127,6 +127,11 @@ def _check_stress_block(raw_stress: dict) -> None:
         if not isinstance(words, dict) or not all(
                 isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
             raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
+    for key in ("noncohering_bases", "noncohering_base_final"):
+        pairs = raw_stress.get(key)
+        if pairs is not None and not (isinstance(pairs, dict) and all(
+                isinstance(item, str) and item for item in [*pairs, *pairs.values()])):
+            raise ValueError(f"key {key!r}: an object of non-empty strings is required")
     for key, kind in _STRESS_SCALARS.items():
         if key in raw_stress and type(raw_stress[key]) is not kind:
             raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
@@ -205,6 +210,8 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         compound_stress=str(raw_stress.get("compound_stress", "") or ""),
         noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
         noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
+        noncohering_bases=tuple((raw_stress.get("noncohering_bases") or {}).items()),
+        noncohering_base_final=tuple((raw_stress.get("noncohering_base_final") or {}).items()),
         iambic_length=bool(raw_stress.get("iambic_length", False)),
         written_split=tuple(raw_stress.get("written_split", ())),
         written_join=tuple(raw_stress.get("written_join", ())),

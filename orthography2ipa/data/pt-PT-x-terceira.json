@@ -143,6 +143,48 @@
       "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT rule rests on Infopédia readings of standard European Portuguese."
     },
     {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_OI",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
       "id": "PT_SUFFIX_EZ_CLOSE",
       "phonemes": [],
       "surface": "e",

@@ -766,7 +766,7 @@ class TestPortuguesePT:
         # A compound holds more than one prosodic word inside a prosodic word
         # group (Vigário 2010, reported by Paulino 2016: 9), so its first
         # element loses the vowel although it carries only a secondary mark.
-        ("verde-escuro", "ˌvɛɾd iʃˈkuɾu"),
+        ("verde-escuro", "ˌveɾd iʃˈkuɾu"),
         ("mestre-escola", "ˌmɛʃtɾ iʃˈkɔlɐ"),
     ])
     def test_sandhi_schwa_elision_reach(self, text, ipa):

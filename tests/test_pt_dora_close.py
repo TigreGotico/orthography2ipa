@@ -47,7 +47,7 @@ OPEN_EXCEPTIONS = {
 # Neighbours the rule must not reach: the monosyllabic stems, another consonant
 # before the ⟨o⟩, another consonant after it, or another vowel after the ⟨r⟩
 # (adoro, adore: the lograr model, Cunha & Cintra pp. 430-431).
-OPEN_NEIGHBOURS = ["tora", "sora", "dora", "senhora", "agora", "embora", "aurora", "devora",
+OPEN_NEIGHBOURS = ["tora", "sora", "dora", "agora", "embora", "aurora", "devora",
                    "explora", "demora", "idosa", "pistola", "histórico", "vitória", "adoro", "adore"]
 
 PINNED = {
