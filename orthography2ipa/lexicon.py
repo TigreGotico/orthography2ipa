@@ -8,7 +8,7 @@ The transcription is a function of the spec, the input and the caller's
 explicit configuration, never of the environment. Installing a provider
 package only makes its lexicons discoverable, and entry points are read lazily:
 never at import and never during transcription. Precedence is
-``spec.word_exceptions``, then the engine's lexicon, then the rules.
+the engine's lexicon, then ``spec.word_exceptions``, then the rules.
 
 The process-wide API (``register_lexicon``, ``set_lexicon_dir``,
 ``use_packaged_lexicons``, ``clear_lexicons``, ``get_lexicon``) is deprecated.

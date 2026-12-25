@@ -4,7 +4,7 @@ Covers the four contract gates:
 
 - **Lazy load** — importing the package (and loading a spec) reads no lexicon
   file; the first transcription for a language triggers exactly one read.
-- **Precedence** — inline ``word_exceptions`` > sidecar lexicon > rules.
+- **Precedence** — sidecar lexicon > inline ``word_exceptions`` > rules.
 - **Stress** — a lexicon hit still routes through the ``word_exceptions``
   pathway, so stress marks are applied (for a spec that declares stress).
 - **Data quality** — the validator callers run over a lexicon before registering it (format,
@@ -101,7 +101,7 @@ def test_a_registered_lexicon_is_used(en_lexicon):
     assert orthography2ipa.G2P("en").transcribe_word("nature") == lex["nature"]
 
 
-# ─── precedence: inline > lexicon > rules ───────────────────────────────────
+# ─── precedence: lexicon > inline > rules ───────────────────────────────────
 
 def test_lexicon_beats_rules(en_lexicon):
     """A word only in the lexicon (not inline word_exceptions) uses the lexicon
@@ -118,14 +118,21 @@ def test_lexicon_beats_rules(en_lexicon):
     assert rules_only != with_lex
 
 
-def test_inline_word_exceptions_beat_lexicon():
-    """When a word is in BOTH inline word_exceptions and the lexicon, the
-    inline value wins."""
+def test_the_row_of_a_cliticless_word_beats_the_lexicon():
+    """A lexicon holds the citation form of a clitic, so the row wins."""
     eng = orthography2ipa.G2P("en-GB")
     assert eng.spec.word_exceptions.get("the") == "ðə"
     # force a conflicting lexicon entry for the same word
     pipeline = orthography2ipa.Pipeline(lexicon={"the": "ZZZ"})
     assert orthography2ipa.G2P("en-GB", pipeline=pipeline).transcribe_word("the") == "ðə"
+
+
+@pytest.mark.parametrize("word, text", [("garage", "garage"), ("garage", "Garage,")])
+def test_a_lexicon_entry_beats_the_row_of_an_ordinary_word(word, text):
+    pipeline = orthography2ipa.Pipeline(lexicon={word: "ˈtɛst"})
+    engine = orthography2ipa.G2P("en-GB", pipeline=pipeline)
+    assert word in engine.spec.word_exceptions
+    assert engine.transcribe_word(text) == "ˈtɛst"
 
 
 def test_no_override_falls_to_rules():

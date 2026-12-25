@@ -11,8 +11,7 @@ import pytest
 import orthography2ipa as o2i
 from orthography2ipa.json_loader import load_json_spec
 
-#: Contractions with no row in the word_exceptions of en-GB: a spec row wins
-#: over a registered lexicon.
+#: Contractions with no row in the word_exceptions of en-GB.
 ENTRIES = {"oughtn't": "ˈɔːtənt", "who'll": "hˈuːl", "what'll": "wˈɒtəl"}
 ENGLISH = {"en-AU", "en-CA", "en-GB", "en-GB-x-scotland", "en-IE", "en-US", "en-ZA"}
 #: The other families that declare it, each from a source its spec cites:
