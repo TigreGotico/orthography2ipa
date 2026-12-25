@@ -145,7 +145,7 @@ def test_form_outside_the_list_keeps_the_default(word: str, ipa: str) -> None:
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("aeroporto", "ɐɨɾuˈpoɾtu"),
+    ("aeroporto", "ɐɛɾɔˈpoɾtu"),
     ("autoaborto", "awtuɐˈboɾtu"),
     ("conforto", "kõˈfoɾtu"),
 ])

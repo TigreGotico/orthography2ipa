@@ -131,8 +131,9 @@ def test_pt_pt_neighbours_do_not_move(engines, word, expected):
 
 
 @pytest.mark.parametrize("word", ["caráter", "carácter", "revólver", "líder"])
-def test_unstressed_final_er_is_untouched(engines, word):
-    assert ipa(engines, "pt-PT", word).endswith("ɨɾ")
+def test_unstressed_final_er_is_low(engines, word):
+    # Vigário 2003: 86, ex. (116) líder, carácter, revólver [ɛ]
+    assert ipa(engines, "pt-PT", word).endswith("ɛɾ")
 
 
 # ─── European Portuguese ⟨-en⟩ ──────────────────────────────────────────

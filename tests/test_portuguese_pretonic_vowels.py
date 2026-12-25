@@ -1,0 +1,44 @@
+"""pt-PT words against their Infopédia headwords (TigreGotico/portuguese-unified-pronunciation-lexicon, region pt-PT).
+
+The expected readings are the dictionary's, in the notation of the spec: [ɨ] for the printed schwa, with a final [ɨ].
+"""
+import pytest
+
+from orthography2ipa import G2P
+
+WORDS = [
+    # open pretonic vowel, a fact of the word (Vigário 2003: 72)
+    ("direção", "diɾɛˈsɐ̃w̃"), ("diretor", "diɾɛˈtoɾ"), ("proteção", "pɾutɛˈsɐ̃w̃"), ("detetive", "dɨtɛˈtivɨ"),
+    ("esquecer", "ɨʃkɛˈseɾ"), ("aquecer", "ɐkɛˈseɾ"), ("procurar", "pɾɔkuˈɾaɾ"), ("normal", "nɔɾˈmaɫ"),
+    ("sozinho", "sɔˈziɲu"), ("motel", "mɔˈtɛɫ"), ("padaria", "padɐˈɾiɐ"), ("invadir", "ĩvaˈdiɾ"),
+    ("amanhã", "amɐˈɲɐ̃"), ("ação", "aˈsɐ̃w̃"), ("ator", "aˈtoɾ"), ("sobreviver", "sobɾɨviˈveɾ"),
+    # the final vowel of a first compound element (Vigário 2003: 71, ex. 83)
+    ("autocarro", "awtɔˈkaʁu"), ("microfone", "mikɾɔˈfɔnɨ"), ("supermercado", "supɛɾmɨɾˈkadu"),
+    # a final syllable that a sonorant closes (Vigário 2003: 71, 86-87)
+    ("líder", "ˈlidɛɾ"), ("cadáver", "kɐˈdavɛɾ"), ("revólver", "ʁɨˈvɔɫvɛɾ"), ("dólar", "ˈdɔlaɾ"),
+    ("açúcar", "ɐˈsukɐɾ"),
+    # consonants and glides
+    ("trânsito", "ˈtɾɐ̃zitu"), ("transação", "tɾɐ̃zaˈsɐ̃w̃"), ("decepção", "dɨsɛˈsɐ̃w̃"), ("óptico", "ˈɔtiku"),
+    ("instituição", "ĩʃtitwiˈsɐ̃w̃"), ("suicídio", "swiˈsidju"),
+    ("cientista", "sjẽˈtiʃtɐ"), ("ambiental", "ɐ̃bjẽˈtaɫ"), ("orientar", "ɔɾjẽˈtaɾ"),
+]
+
+
+@pytest.mark.parametrize("word,ipa", WORDS)
+def test_headword(word, ipa):
+    # Infopédia prints [i] and [ɨ] for the vowel of an initial ⟨es⟩ + consonant
+    assert G2P("pt-PT").transcribe_word(word).replace("iʃk", "ɨʃk", 1) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("levar", "lɨˈvaɾ"), ("segundo", "sɨˈɡũdu"), ("computador", "kõputɐˈdoɾ"), ("morar", "muˈɾaɾ"),
+    ("falar", "fɐˈlaɾ"), ("cuidado", "kujˈdadu"), ("muito", "ˈmũj̃tu"), ("cliente", "kliˈẽtɨ"),
+    ("conselho", "kõˈseʎu"),
+])
+def test_word_outside_the_lists_is_reduced(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word", ["líderes", "repórteres", "revólveres", "cadáveres"])
+def test_plural_keeps_the_low_vowel(word):
+    assert G2P("pt-PT").transcribe_word(word).endswith("ɛɾɨʃ")

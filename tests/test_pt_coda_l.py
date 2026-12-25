@@ -60,7 +60,7 @@ def test_a_before_a_coda_l_is_open(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("delgado", "dɛɫˈɡadu"), ("amável", "ɐˈmavɛɫ"), ("móvel", "ˈmɔvɛɫ"),
-    ("desprazível", "dɨʃpɾɐˈzivɛɫ"), ("incomparavelmente", "ĩkõpɐɾɐvɛɫˈmẽtɨ"),
+    ("desprazível", "dɨʃpɾɐˈzivɛɫ"), ("incomparavelmente", "ĩkõpɐɾavɛɫˈmẽtɨ"),
 ])
 def test_e_before_a_coda_l_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa

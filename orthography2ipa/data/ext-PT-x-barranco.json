@@ -205,6 +205,24 @@
  },
  "allophone_rules": [
   {
+    "id": "PT_FINAL_R_E_OPEN",
+    "phonemes": [],
+    "surface": "ɛ",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
+  },
+  {
+    "id": "PT_FINAL_R_O_OPEN",
+    "phonemes": [],
+    "surface": "ɔ",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
+  },
+  {
+    "id": "PT_FINAL_R_A_OPEN",
+    "phonemes": [],
+    "surface": "a",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
+  },
+  {
     "id": "PT_PRETONIC_I_GLIDE_ION",
     "phonemes": [],
     "surface": "j",
