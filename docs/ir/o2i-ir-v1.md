@@ -219,8 +219,8 @@ stress.weight.superheavy_final: i
 stress.noncohering: object
 stress.noncohering.suffixes: list of s
 stress.noncohering.exceptions: sset
-stress.noncohering.bases: list of list of s      # optional: rows [base, spelling]
-stress.noncohering.final: list of list of s      # optional: rows [end of the base, end before the suffix]
+stress.noncohering.bases: list of list of s
+stress.noncohering.final: list of list of s
 atoms: object
 atoms.mark: list of s
 atoms.affricates: list of s
