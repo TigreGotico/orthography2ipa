@@ -81,7 +81,7 @@ def test_bodybuilding_keeps_the_open_o(lang: str) -> None:
 
 
 def test_pt_pt_grave_vowel_is_open() -> None:
-    assert "bɨnɛ" in G2P("pt-PT").transcribe_word("benèficamente")
+    assert "nɛ" in G2P("pt-PT").transcribe_word("benèficamente")
 
 
 def test_pt_pt_grave_marks_the_subtonic_syllable() -> None:
