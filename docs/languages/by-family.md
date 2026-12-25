@@ -14,7 +14,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 
 `scripts/gen_language_atlas.py` writes this page. Do not edit it by hand.
 
-![Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 747.](../img/atlas_family.png)
+![Specs per top-level family, 7,405 in all. The largest: Atlantic-Congo 1,364, Austronesian 1,240, Indo-European 746.](../img/atlas_family.png)
 
 `docs/img/plot_atlas_family.py` draws this figure from the table under it.
 
@@ -79,7 +79,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Eastern Jebel](#eastern-jebel) | 4 |
 | [Eastern Trans-Fly](#eastern-trans-fly) | 4 |
 | [Eleman](#eleman) | 5 |
-| [English Creole](#english-creole) | 5 |
+| [English Creole](#english-creole) | 6 |
 | [Eskimo-Aleut](#eskimo-aleut) | 12 |
 | [French Creole](#french-creole) | 1 |
 | [Furan](#furan) | 2 |
@@ -100,7 +100,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Huavean](#huavean) | 4 |
 | [Huitotoan](#huitotoan) | 5 |
 | [Ijoid](#ijoid) | 10 |
-| [Indo-European](#indo-european) | 747 |
+| [Indo-European](#indo-european) | 746 |
 | [Iroquoian](#iroquoian) | 9 |
 | [Isolate](#isolate) | 113 |
 | [Iwaidjan Proper](#iwaidjan-proper) | 3 |
@@ -1094,6 +1094,7 @@ Stubs (5): Opao `opo`, Orokolo `oro`, Toaripi `tqo`, Tairuma `uar`, Keoru-Ahia `
 |:--|:--|:--|:--|
 | [Bislama](bi.md) (page) | `bi` | research | Latin |
 | [Jamaican Patois](jam.md) (page) | `jam` | research | Latin |
+| [Krio](kri.md) (page) | `kri` | research | Latin |
 | [Pijin](pis.md) (page) | `pis` | research | Latin |
 | [Sranan Tongo](srn.md) (page) | `srn` | research | Latin |
 | [Tok Pisin](tpi.md) (page) | `tpi` | research | Latin |
@@ -1415,7 +1416,6 @@ Stubs (3): Colognian (Kölsch) `ksh`, Palatine German `pfl`, Zeelandic `zea`.
 | [Proto-Ingvaeonic (North Sea Germanic)](https://tigregotico.github.io/orthography2ipa/#gem-x-ingvaeon) | `gem-x-ingvaeon` | research | Latin |
 | [Middle Low German](gml.md) (page) | `gml` | research | Latin |
 | [Sea Island Creole English](gul.md) (page) | `gul` | research | Latin |
-| [Krio](kri.md) (page) | `kri` | research | Latin |
 | [Luxembourgish](lb.md) (page) | `lb` | research | Latin |
 | [Low German (Plattdeutsch)](nds.md) (page) | `nds` | research | Latin |
 | [Belgian Dutch (Flemish)](https://tigregotico.github.io/orthography2ipa/#nl-BE) | `nl-BE` | skeleton | Latin |

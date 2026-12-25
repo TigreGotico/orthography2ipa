@@ -32,7 +32,7 @@ M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 2, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 3, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -2653,6 +2653,7 @@ function P:detect_stress(word, sylls)
   for _, ending in ipairs(st.final) do if endswith(lowered, ending) then return n - 1 end end
   for _, ending in ipairs(st.penult) do if endswith(lowered, ending) then return n - 2 end end
   for _, ending in ipairs(st.antepenult) do if endswith(lowered, ending) then return max(0, n - 3) end end
+  for _, beginning in ipairs(st.second or {}) do if startswith(lowered, beginning) then return 1 end end
   local pos = st.default
   local index = pos >= 1 and min(pos - 1, n - 1) or max(0, n + pos)
   for _, prefix in ipairs(st.prefixes or {}) do
@@ -3207,6 +3208,28 @@ function P:_vowel_offsets(ipa)
   return out
 end
 
+function P:_merge_silent_syllables(word, ipa, path, sylls, idx)
+  if idx < 0 or #sylls - idx < 3 or path == nil or #path[3] == 0 or concat(path[1]) ~= ipa then return sylls end
+  local tokens = self:grapheme_tokens(word)
+  local pairs_ = self:_token_index(tokens, path[3], path[1])
+  if #pairs_ ~= #path[3] then return sylls end
+  local owner = self:_map_tokens_to_syllables(tokens, sylls)
+  local voiced = {}
+  for _, pr in ipairs(pairs_) do
+    if #self:_vowel_offsets(pr[2]) > 0 then voiced[owner[pr[1] + 1]] = true end
+  end
+  local out = {}
+  for i = 0, #sylls - 1 do
+    if idx < i and i < #sylls - 1 and not voiced[i] then
+      out[#out] = out[#out] .. sylls[i + 1]
+    else
+      out[#out + 1] = sylls[i + 1]
+    end
+  end
+  if #out ~= #self:syllabify_for_mark(ipa) then return sylls end
+  return out
+end
+
 function P:_fold_inserted_nuclei(word, ipa, path)
   if path == nil or #path[3] == 0 or concat(path[1]) ~= ipa then return nil end
   local tokens = self:grapheme_tokens(word)
@@ -3404,6 +3427,7 @@ function P:_finalize(word, ipa, path, collapse)
     local sylls = ipa_count and self:syllabify_for_mark(ipa) or self:syllables(word)
     local idx = self:detect_stress(word, sylls)
     local folded = nil
+    if not ipa_count then sylls = self:_merge_silent_syllables(word, ipa, path, sylls, idx) end
     if not ipa_count then folded = self:_fold_inserted_nuclei(word, ipa, path) end
     local division = self:_cut_written_syllables(word, ipa, path, sylls, folded)
     local sec = {}

@@ -409,10 +409,13 @@ G2P("pt-PT", spec=undeclared).transcribe("baiuca")   # 'baˈjukɐ'
 2. A word that ends in a `final_stress_endings` entry is oxytone.
 3. A word that ends in a `penult_stress_endings` entry is paroxytone.
 4. A word that ends in an `antepenult_stress_endings` entry is proparoxytone.
-5. Otherwise `default_position` applies.
-6. Where the default falls on a syllable that lies wholly inside an `unstressed_prefixes` entry at the start of the word, the stress moves to the first syllable after the prefix. It does not move onto a final open syllable, or onto a final syllable whose rime is a `schwa_rimes` entry.
+5. A word that starts with a `second_stress_beginnings` entry has the stress on its second syllable.
+6. Otherwise `default_position` applies.
+7. Where the default falls on a syllable that lies wholly inside an `unstressed_prefixes` entry at the start of the word, the stress moves to the first syllable after the prefix. It does not move onto a final open syllable, or onto a final syllable whose rime is a `schwa_rimes` entry.
 
 An `antepenult_stress_endings` entry counts the third syllable from the end of the word. A word that is too short for that count takes its first syllable. English `-ity` (aˈbility), `-ify`, `-ography` and `-ology` are suffixes of this kind (Fudge 1984, *English Word-Stress*, ch. 3-4).
+
+A `second_stress_beginnings` entry is as long as the spelling needs to decide (English `contr` in *control*, `remem` in *remember*), and the stress is on the second syllable whatever its length. An `unstressed_prefixes` entry is a whole prefix, and the stress is on the syllable after it.
 
 When `quantity_sensitive` is set, the four ending rules do not apply. `detect_stress_by_weight` reads the transcription and picks the first match of this list:
 

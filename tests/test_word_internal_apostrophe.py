@@ -11,7 +11,9 @@ import pytest
 import orthography2ipa as o2i
 from orthography2ipa.json_loader import load_json_spec
 
-ENTRIES = {"doesn't": "dˈʌzənt", "we'll": "ˈwiːl", "that's": "ðˈæts"}
+#: Contractions with no row in the word_exceptions of en-GB: a spec row wins
+#: over a registered lexicon.
+ENTRIES = {"oughtn't": "ˈɔːtənt", "who'll": "hˈuːl", "what'll": "wˈɒtəl"}
 ENGLISH = {"en-AU", "en-CA", "en-GB", "en-GB-x-scotland", "en-IE", "en-US", "en-ZA"}
 #: The other families that declare it, each from a source its spec cites:
 #: French and Italian write an elided clitic with its host
@@ -34,21 +36,21 @@ def lexicon(tmp_path):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("doesn't", "dˈʌzənt"),
-    ("doesn’t", "dˈʌzənt"),
-    ("Doesn't", "dˈʌzənt"),
-    ("We'll", "ˈwiːl"),
-    ("that's", "ðˈæts"),
+    ("oughtn't", "ˈɔːtənt"),
+    ("oughtn’t", "ˈɔːtənt"),
+    ("Oughtn't", "ˈɔːtənt"),
+    ("Who'll", "hˈuːl"),
+    ("what'll", "wˈɒtəl"),
 ])
 def test_a_registered_contraction_is_looked_up_whole(lexicon, text, expected):
     assert o2i.transcribe(text, "en-GB") == expected
 
 
 def test_a_lexicon_entry_inside_a_sentence(lexicon):
-    assert o2i.transcribe("that's we'll", "en-GB") == "ðˈæts ˈwiːl"
+    assert o2i.transcribe("what'll who'll", "en-GB") == "wˈɒtəl hˈuːl"
 
 
-@pytest.mark.parametrize("word", ["doesn't", "quilter's", "they'd", "that's"])
+@pytest.mark.parametrize("word", ["oughtn't", "quilter's", "that'd", "dog's"])
 def test_an_unlisted_contraction_is_one_word_spoken_like_its_letters(word):
     # The apostrophe is silent, so the word reads like its letters without it.
     spoken = o2i.transcribe(word, "en-GB")
@@ -85,7 +87,7 @@ def test_an_elision_or_boundary_apostrophe_still_separates(lang, text, expected)
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹɒl"),
+    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹəʊl"),
     ("'tis", "ˈtɪs"),
     ("goin'", "ˈɡɔɪn"),
     ("''quoted''", "ˈkwəʊtɪd"),
@@ -108,17 +110,17 @@ def test_the_reported_script_verbatim():
     try:
         lex = os.path.join(tempfile.mkdtemp(), "en.tsv")
         with open(lex, "w", encoding="utf-8") as f:
-            f.write("doesn't\tdˈʌzənt\ni'm\tˈaɪm\nthat's\tðˈæts\nhello\thɛlˈəʊ\n")
+            f.write("oughtn't\tˈɔːtənt\ni'm\tˈaɪm\nwhat'll\twˈɒtəl\nhello\thɛlˈəʊ\n")
         o2i.register_lexicon("en", lex)
         got = {w: o2i.transcribe(w, "en")
-               for w in ["doesn't", "doesn’t", "I'm", "that's", "hello",
+               for w in ["oughtn't", "oughtn’t", "I'm", "what'll", "hello",
                          "Hello", "quilter's"]}
     finally:
         o2i.clear_lexicons()
-    assert got["doesn't"] == "dˈʌzənt"
-    assert got["doesn’t"] == "dˈʌzənt"
+    assert got["oughtn't"] == "ˈɔːtənt"
+    assert got["oughtn’t"] == "ˈɔːtənt"
     assert got["I'm"] == "ˈaɪm"
-    assert got["that's"] == "ðˈæts"
+    assert got["what'll"] == "wˈɒtəl"
     assert got["hello"] == got["Hello"] == "hɛlˈəʊ"
     assert " " not in got["quilter's"]
 

@@ -336,14 +336,32 @@
    "partial": 0,
    "unsourced": 1
   },
+  "en-CA": {
+   "cited": 24,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
   "en-GB": {
-   "cited": 48,
+   "cited": 348,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "en-GB-x-scotland": {
+   "cited": 24,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "en-IE": {
+   "cited": 24,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "en-US": {
-   "cited": 16,
+   "cited": 134,
    "inferred": 0,
    "partial": 2,
    "unsourced": 0

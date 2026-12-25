@@ -198,6 +198,9 @@ class Interpreter:
         self._composition = ir.get("composition")
         self._bounds_cache: Dict[str, FrozenSet[int]] = {}
         self._allo = ir.get("allophony")
+        self._mutators = [r for r in self._allo["rules"] if "mutate_at" in r] if self._allo else []
+        self._segment_rules = [r for r in self._allo["rules"] if "seg" in r] if self._allo else []
+        self._rule_index: Dict[Tuple[str, int], List[dict]] = {}
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
         self._mark_atoms = tuple(ir["atoms"]["mark"])
         self._affricates = tuple(ir["atoms"]["affricates"])
@@ -1003,8 +1006,8 @@ class Interpreter:
                 continue
             ipa = ctx.cands[j][0][0]
             marker = None
-            for rule in self._allo["rules"]:
-                if rule.get("mutate_at") != step or ipa not in rule["phonemes"]:
+            for rule in self._mutators:
+                if rule["mutate_at"] != step or ipa not in rule["phonemes"]:
                     continue
                 if marker is None:
                     marker = ctx
@@ -1044,10 +1047,21 @@ class Interpreter:
         return bool(0 <= before < n and self._slot_bits(ctx, before) & vowel
                     and 0 <= after < n and self._slot_bits(ctx, after) & vowel)
 
+    def _rules_for(self, ipa: str, entry: int) -> List[dict]:
+        """The allophone rules that name *ipa* and do not exclude the grapheme of *entry*, in order."""
+        found = self._rule_index.get((ipa, entry))
+        if found is None:
+            key = self.entries[entry]["key"]
+            found = self._rule_index[ipa, entry] = [
+                rule for rule in self._allo["rules"] if ipa in rule["phonemes"] and not any(
+                    q[0] == "entry_in" and q[1] == 0 and key not in q[2]
+                    for q in (rule["when"][1:] if rule["when"][0] == "and" else [rule["when"]]))]
+        return found
+
     def _realize(self, ipa: str, ctx: _Ctx, i: int) -> Optional[str]:
         twin = self._twin_side(ipa, ctx, i)
-        for rule in self._allo["rules"]:
-            if ipa in rule["phonemes"] and self._eval(rule["when"], ctx, i):
+        for rule in self._rules_for(ipa, ctx.entries[i]):
+            if self._eval(rule["when"], ctx, i):
                 k = rule["phonemes"].index(ipa)
                 if twin is not None and not rule["aware"][k] and not (
                         rule["trig_next" if twin > 0 else "trig_prev"]
@@ -1116,9 +1130,9 @@ class Interpreter:
             nxt = None
         initial = i == 0 and k == 0
         final = self._eval(["word_final"], ctx, i) and k == len(segments) - 1
-        for rule in self._allo["rules"]:
-            seg_rule = rule.get("seg")
-            if seg_rule is None or seg not in rule["phonemes"]:
+        for rule in self._segment_rules:
+            seg_rule = rule["seg"]
+            if seg not in rule["phonemes"]:
                 continue
             if seg_rule["initial"] >= 0 and bool(seg_rule["initial"]) != initial:
                 continue
@@ -1692,6 +1706,9 @@ class Interpreter:
         for ending in st["antepenult"]:
             if lowered.endswith(ending):
                 return max(0, n - 3)
+        for beginning in st.get("second", ()):
+            if lowered.startswith(beginning):
+                return 1
         pos = st["default"]
         index = min(pos - 1, n - 1) if pos >= 1 else max(0, n + pos)
         for prefix in st.get("prefixes", ()):
@@ -2201,6 +2218,25 @@ class Interpreter:
             offset += len(syllable)
         return folded if len(folded) < len(syllables) else None
 
+    def _merge_silent_syllables(self, word: str, ipa: str, path, sylls: List[str], idx: int) -> List[str]:
+        """*sylls* with each inner syllable after *idx* that has no vowel in *ipa* joined to the
+        syllable before it (com.plete.ly)."""
+        if idx < 0 or len(sylls) - idx < 3 or path is None or not path[2] or "".join(path[0]) != ipa:
+            return sylls
+        tokens = self.grapheme_tokens(word)
+        pairs = list(self._token_index(tokens, path[2], path[0]))
+        if len(pairs) != len(path[2]):
+            return sylls
+        owner = self._map_tokens_to_syllables(tokens, sylls)
+        voiced = {owner[t] for t, segment in pairs if self._vowel_offsets(segment)}
+        out: List[str] = []
+        for i, syll in enumerate(sylls):
+            if idx < i < len(sylls) - 1 and i not in voiced:
+                out[-1] += syll
+            else:
+                out.append(syll)
+        return out if len(out) == len(self.syllabify_for_mark(ipa)) else sylls
+
     def _cut_written_syllables(self, word: str, ipa: str, path, syllables: List[str],
                                division: Optional[List[str]]) -> Optional[List[str]]:
         if path is None or not path[2] or "".join(path[0]) != ipa:
@@ -2297,6 +2333,8 @@ class Interpreter:
             ipa_count = self.stress.get("ipa_count")
             sylls = self.syllabify_for_mark(ipa) if ipa_count else self.syllables(word)
             idx = self.detect_stress(word, sylls)
+            if not ipa_count:
+                sylls = self._merge_silent_syllables(word, ipa, path, sylls, idx)
             folded = None if ipa_count else self._fold_inserted_nuclei(word, ipa, path)
             division = self._cut_written_syllables(word, ipa, path, sylls, folded)
             accent2 = self.stress.get("accent2")

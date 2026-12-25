@@ -568,6 +568,8 @@ class AllophoneRescorer(LatticeRescorer):
             stressed = ctx.is_stressed
             if stressed is None:  # no stress context (tokenizer path)
                 return False
+            if rule.stress == "secondary":  # RescoreContext holds no secondary stress
+                return False
             if rule.stress in ("pretonic", "posttonic"):
                 # Position relative to the stressed syllable, for the many
                 # languages whose reduction differs before vs after the

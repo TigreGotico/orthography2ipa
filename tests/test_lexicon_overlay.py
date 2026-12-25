@@ -33,7 +33,7 @@ def _clean_lexicons():
 def en_lexicon(tmp_path):
     """Register a small en-GB lexicon, the way a caller would."""
     p = tmp_path / "en-GB.tsv"
-    p.write_text("nature\tˈneɪtʃə\n", encoding="utf-8")
+    p.write_text("nature\tˈneɪtjʊə\n", encoding="utf-8")
     lexmod.register_lexicon("en-GB", str(p))
     return p
 
@@ -49,7 +49,7 @@ def test_import_spec_load_and_register_read_no_lexicon(tmp_path):
     tests in this session will have populated it otherwise).
     """
     lex = tmp_path / "en-GB.tsv"
-    lex.write_text("nature\tˈneɪtʃə\n", encoding="utf-8")
+    lex.write_text("nature\tˈneɪtjʊə\n", encoding="utf-8")
     script = "\n".join([
         "import orthography2ipa as o",
         "from orthography2ipa import lexicon as L",
@@ -94,7 +94,7 @@ def test_absent_lexicon_returns_empty_map():
 def test_a_registered_lexicon_is_used(en_lexicon):
     """No lexicon ships; a registered one is used for its code."""
     lex = lexmod.get_lexicon("en-GB")
-    assert lex["nature"] == "ˈneɪtʃə"
+    assert lex["nature"] == "ˈneɪtjʊə"
     eng = orthography2ipa.G2P("en-GB")
     assert eng.transcribe_word("nature") == lex["nature"]
     # bare "en" resolves to the en-GB spec and shares the lexicon
@@ -184,7 +184,7 @@ def test_nothing_ships_a_lexicon():
 
 def test_validator_accepts_a_clean_lexicon_and_rejects_a_dirty_one():
     """The data-quality guard callers should run before registering a lexicon."""
-    assert lexmod.validate_lexicon_text("cat\tkæt\nnature\tˈneɪtʃə\n") == []
+    assert lexmod.validate_lexicon_text("cat\tkæt\nnature\tˈneɪtjʊə\n") == []
     problems = lexmod.validate_lexicon_text("Cat\tkæt\nnoipa\n")
     assert problems and any("lowercase" in why for _, why in problems)
 

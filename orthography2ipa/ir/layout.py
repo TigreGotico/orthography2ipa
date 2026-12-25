@@ -48,7 +48,7 @@ LAYOUT = O(
                stem_cuts=L(("pair", S, L(I))), prefix_cuts=L(O(prefix=S, onset=SSET, stems=L(S))),
                seams=O(suffixes=L(O(pattern=PAT, cut=I)), stems=L(S), next=SSET, closed_next=O(letters=SSET, vowels=SSET)),
                foreign=O(pattern=PAT, nuclei=L(S), finals=L(("pair", S, L(S)))), hiatus_endings=L(S)),
-    stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S),
+    stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S), second=L(S),
              default=I, cliticless=SSET, words=L(("pair", S, I)), compound_last=I, mark_diphthongs=L(S),
              tonic_after_diphthong=L(S), stand_in=S, apply=I, contact_units=L(S),
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
@@ -84,7 +84,7 @@ SEMANTICS = {
     "codepoint_map": 1, "contact": 1, "respell": 1, "pattern": 1, "trie": 1, "bits": 1, "predicate": 1, "candidates": 1,
     "beam": 1, "splitter": 1, "decision": 1, "sequencer": 1, "segment": 1, "word_has": 1,
     "spell_gate": 1, "positional_rewrite": 1, "gated_map": 1, "aligned_rewrite": 1,
-    "allophony": 1, "mark_placement": 2, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
+    "allophony": 1, "mark_placement": 3, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "second_beginnings": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
     "weight": 1, "virama_final": 1, "vowel_signs": 1, "preposed": 1, "ipa_count": 1, "consonant_nuclei": 1, "computed_tone": 1,
     "internal_apostrophe": 1, "apostrophe_elision": 1, "collapse_geminates": 1, "context_beam": 1,
     "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
@@ -333,6 +333,8 @@ def manifest(ir: dict) -> str:
             used.add("coda_liquid")
         if ir["stress"].get("prefixes"):
             used.add("prefixes")
+        if ir["stress"].get("second"):
+            used.add("second_beginnings")
         if ir["stress"].get("weight"):
             used.add("weight")
         if ir["stress"].get("ipa_count"):

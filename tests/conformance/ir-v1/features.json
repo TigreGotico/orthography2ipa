@@ -16,8 +16,8 @@
   21
  ],
  "aperture": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "apostrophe_elision": [
   "fr-FR.jsonl",
@@ -33,7 +33,7 @@
  ],
  "candidates": [
   "en-GB.jsonl",
-  49
+  200
  ],
  "clitic_marks": [
   "pt-PT+words.jsonl",
@@ -80,7 +80,7 @@
   0
  ],
  "decision": [
-  "el.jsonl",
+  "ru.jsonl",
   1
  ],
  "dnode.ahead_match": [
@@ -176,8 +176,8 @@
   0
  ],
  "internal_apostrophe": [
-  "en-GB.jsonl",
-  28
+  "fr-FR.jsonl",
+  60
  ],
  "ipa_count": [
   "km.jsonl",
@@ -192,7 +192,7 @@
   10
  ],
  "mark_placement": [
-  "el.jsonl",
+  "ru.jsonl",
   0
  ],
  "marked_nucleus": [
@@ -339,6 +339,10 @@
   "pt-PT.jsonl",
   209
  ],
+ "second_beginnings": [
+  "en-GB.jsonl",
+  119
+ ],
  "secondary": [
   "en-GB.jsonl",
   89
@@ -352,7 +356,7 @@
   18
  ],
  "sequencer": [
-  "el.jsonl",
+  "ru.jsonl",
   0
  ],
  "silent_stress_marks": [
@@ -372,8 +376,8 @@
   209
  ],
  "syll.closed": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "syll.has_stress": [
   "ru.jsonl",
@@ -388,8 +392,8 @@
   0
  ],
  "syll.idx_gt_stressed": [
-  "pt-PT-x-braga.jsonl",
-  0
+  "nl-NL.jsonl",
+  34
  ],
  "syll.idx_in_secondary": [
   "fy.jsonl",

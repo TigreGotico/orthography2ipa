@@ -135,18 +135,18 @@ c_slot = next(s for s in es_tok.ipa_lattice("casa") if s.grapheme == "c")
 assert c_slot.top.ipa == "k"
 ```
 
-`G2P.ipa_lattice(word)` returns the same structure with more context. The engine supplies syllables and stress, so the stress-conditioned positions also fire. It also runs its rescorers over the slots, and these include the spec's `allophone_rules`. The en-GB non-rhotic rule, for example, removes the /ɹ/ of ⟨er⟩ at the end of a word:
+`G2P.ipa_lattice(word)` returns the same structure with more context. The engine supplies syllables and stress, so the stress-conditioned positions also fire. It also runs its rescorers over the slots, and these include the spec's `allophone_rules`. The en-GB rule for an unstressed ⟨er⟩, for example, gives every candidate the schwa of butter:
 
 ```python
 from orthography2ipa import G2P
 
-print([c.ipa for c in tok.ipa_lattice("her")[1].candidates])
-print([c.ipa for c in G2P("en-GB").ipa_lattice("her")[1].candidates])
+print([c.ipa for c in tok.ipa_lattice("butter")[-1].candidates])
+print([c.ipa for c in G2P("en-GB").ipa_lattice("butter")[-1].candidates])
 ```
 
 ```text
 ['əɹ', 'ɜːɹ']
-['ə', 'ɜː']
+['ə', 'ə']
 ```
 
 `G2P.ipa_lattice(word, stress_context=False)` gives each slot only its neighbours, with no stress or syllable context, so no vowel reduction applies. A `G2P` built with `apply_allophony=False` then returns the lattice of `PhonetokTokenizer.ipa_lattice(word)`. The `rescorer=` argument of `G2P.ipa_lattice` takes one `LatticeRescorer` or a list. The rescorers run in order, before the slots are cut to `beam_width`, and they see neighbour contexts without syllable members. `G2P.unmapped(text)` lists the characters that no grapheme rule consumes, in order. A digit is never in that list.
@@ -326,16 +326,16 @@ A spec with weights gives a graded answer instead of the flat 0.6321 of rank cos
 
 ```python
 en = G2P("en-GB")
-print(en.word_confidence("bar"), round(en.word_confidence("her"), 4))
-print([(c.ipa, round(c.cost, 3)) for c in en.ipa_lattice("her")[1].candidates])
+print(en.word_confidence("bar"), round(en.word_confidence("field"), 4))
+print([(c.ipa, round(c.cost, 3)) for c in en.ipa_lattice("field")[1].candidates])
 ```
 
 ```text
-1.0 0.6
-[('ə', 0.223), ('ɜː', 1.609)]
+1.0 0.2
+[('iː', 0.511), ('aɪ', 0.916)]
 ```
 
-In ⟨bar⟩, ⟨b⟩ and ⟨ar⟩ each have one candidate. In ⟨her⟩, the weighted ⟨er⟩ slot has a margin of 1.609 - 0.223 = 1.386, so its ambiguity is 1 - exp(-1.386) = 0.75. The winner does not cost 0, so its rarity is exp(-0.223) = 0.80. The slot, and the word, score 0.75 × 0.80 = 0.60. The probabilistic ambiguity of ⟨er⟩ gives a number between the certain 1.0 and a tie.
+In ⟨bar⟩, ⟨b⟩ and ⟨ar⟩ each have one candidate. In ⟨field⟩, the weighted ⟨ie⟩ slot has a margin of 0.916 - 0.511 = 0.405, so its ambiguity is 1 - exp(-0.405) = 0.33. The winner does not cost 0, so its rarity is exp(-0.511) = 0.60. The slot, and the word, score 0.33 × 0.60 = 0.20. The probabilistic ambiguity of ⟨ie⟩ gives a number between the certain 1.0 and a tie.
 
 An unmapped character lowers confidence through coverage:
 
@@ -430,21 +430,22 @@ Third, the confidence signal shows where learned capacity pays off. Every featur
 ### A feature record
 
 ```python
-for wf in en.features("cough"):
+for wf in en.features("slough"):
     print(wf.word, "confidence", round(wf.confidence, 4))
     for gr in wf.graphemes:
         print(gr.as_dict())
 ```
 
 ```text
-cough confidence 0.6321
-{'grapheme': 'c', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'k', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
-{'grapheme': 'ough', 'index': 1, 'position': 'final', 'span_start': 1, 'span_end': 5, 'prev': 'c', 'next': None, 'prev2': None, 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+slough confidence 0.6321
+{'grapheme': 's', 'index': 0, 'position': 'initial', 'span_start': 0, 'span_end': 1, 'prev': None, 'next': 'l', 'prev2': None, 'next2': 'ough', 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 's', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 2, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+{'grapheme': 'l', 'index': 1, 'position': 'medial', 'span_start': 1, 'span_end': 2, 'prev': 's', 'next': 'ough', 'prev2': None, 'next2': None, 'is_vowel': False, 'is_consonant': True, 'is_front': False, 'is_back': False, 'top1_ipa': 'l', 'top1_cost': 0.0, 'margin': None, 'n_candidates': 1, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
+{'grapheme': 'ough', 'index': 2, 'position': 'final', 'span_start': 2, 'span_end': 6, 'prev': 'l', 'next': None, 'prev2': 's', 'next2': None, 'is_vowel': True, 'is_consonant': False, 'is_front': False, 'is_back': True, 'top1_ipa': 'ɔː', 'top1_cost': 0.0, 'margin': 1.0, 'n_candidates': 6, 'confidence': 0.6321205588285577, 'script': 'Latin', 'code': 'en-GB'}
 ```
 
-⟨cough⟩ is one word with two grapheme slots. Its confidence of 0.6321 marks it as ambiguous, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
+⟨slough⟩ is one word with three grapheme slots. Its confidence of 0.6321 marks it as ambiguous, so it is a place where a learned model should focus. The ⟨ough⟩ slot is a vowel grapheme with six ranked candidates.
 
-The `candidates` field of the dataclass holds the full ranked lattice of the slot, the same six options as in [A worked example](#a-worked-example). The dict from `as_dict` leaves it out, so that every value stays a scalar for CRF libraries. A rescorer re-costs exactly these six options. For *cough* /kɒf/ the model must lift `ɒf` to the front, and for *tough* /tʌf/ it must lift `ʌf`.
+The `candidates` field of the dataclass holds the full ranked lattice of the slot, the same six options as in [A worked example](#a-worked-example). The dict from `as_dict` leaves it out, so that every value stays a scalar for CRF libraries. A rescorer re-costs exactly these six options. For *slough* /slaʊ/, the wet ground, the model must lift `aʊ` to the front, and for the verb *slough* /slʌf/ it must lift `ʌf`.
 
 ### Record shape
 

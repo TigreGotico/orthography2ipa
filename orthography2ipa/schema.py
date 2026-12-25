@@ -286,7 +286,7 @@ class AllophoneRuleModel(_Strict):
     append: str = ""
     word_initial: Optional[bool] = None
     word_final: Optional[bool] = None
-    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic"]] = None
+    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic", "secondary"]] = None
     syllable_position: Optional[Literal["onset", "coda", "nucleus"]] = None
     preceded_by: Optional[Literal[
         "vowel", "consonant", "consonant_cluster", "coda", "coda_nasal", "front_vowel",
@@ -537,6 +537,7 @@ class StressRulesModel(_Strict):
     final_stress_endings: Optional[List[str]] = None
     penult_stress_endings: Optional[List[str]] = None
     antepenult_stress_endings: Optional[List[str]] = None
+    second_stress_beginnings: Optional[List[str]] = None
     unstressed_prefixes: Optional[List[str]] = None
     schwa_rimes: Optional[List[str]] = None
     marked_vowels: Optional[List[str]] = None
@@ -598,7 +599,7 @@ class StressRulesModel(_Strict):
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",
-                     "antepenult_stress_endings", "unstressed_prefixes", "schwa_rimes",
+                     "antepenult_stress_endings", "second_stress_beginnings", "unstressed_prefixes", "schwa_rimes",
                      "marked_vowels", "cliticless_words", "noncohering_suffixes",
                      "noncohering_exceptions", "hiatus_endings")
     @classmethod

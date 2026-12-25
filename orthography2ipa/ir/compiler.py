@@ -482,6 +482,8 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
             slot.append(_and(["syll", "has_stress"], _not(["syll", "idx_eq_stressed"])))
         elif rule.stress == "pretonic":
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_lt_stressed"]))
+        elif rule.stress == "secondary":
+            slot.append(_and(["syll", "has_stress"], ["syll", "idx_in_secondary"]))
         else:
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_gt_stressed"]))
     if rule.syllable_position is not None:
@@ -775,7 +777,6 @@ def _readings_of(spec: LanguageSpec, entries: Dict[str, Tuple[str, ...]]) -> Set
         out.update(_applied(rule, p) for p in rule.phonemes)
     for values in (spec.allophones or {}).values():
         out.update(values)
-    out.update((spec.word_exceptions or {}).values())
     return out
 
 
@@ -1371,6 +1372,9 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             combos = itertools.islice(itertools.product(*pieces), _MAX_DECOMPOSED_COMBOS)
             fallback[c] = tuple("".join(x) for x in combos)
     readings.update(r for rs in fallback.values() for r in rs)
+    # A word row is a whole word, so it never joins another reading.
+    slot_readings = frozenset(readings)
+    readings.update((spec.word_exceptions or {}).values())
 
     entries: List[dict] = []
     for key in sorted(set(table) | set(fallback), key=lambda s: [ord(c) for c in s]):
@@ -1488,6 +1492,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.second_stress_beginnings:
+            stress["second"] = sorted(st.second_stress_beginnings, key=lambda a: (-len(a), a))
         if st.stress_words:
             words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
             if len(words) != len(st.stress_words):
@@ -1506,9 +1512,10 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             pieces: Set[str] = set()
             for a in readings:
                 pieces.update(segment_ipa(a, _MARK_ATOMS))
-            for a, b in itertools.product(readings, repeat=2):
+            for a, b in itertools.product(slot_readings, repeat=2):
                 pieces.update(segment_ipa(a + b, _MARK_ATOMS))
-            units = sorted(u for u in pieces if u and all(
+            # A mark in a word row or in a joined reading is not part of a consonant.
+            units = sorted(u for u in pieces if u and not {st.stress_mark, SECONDARY_MARK, "ˈ"}.intersection(u) and all(
                 unidata.category(ch)[0] == "L" or unicodedata.combining(ch) for ch in u)
                 and not any(is_ipa_vowel(ch) for ch in u))
             stress["mark_onsets"] = {

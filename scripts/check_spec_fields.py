@@ -68,7 +68,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     # A script name adds behaviour only where it adds rewrites; elsewhere it
     # only grows the alphabet.
     "LanguageSpec.script": {"values": ("Gurmukhi", "Arabic")},
-    "AllophoneRule.stress": {"values": ("stressed", "unstressed", "pretonic", "posttonic")},
+    "AllophoneRule.stress": {"values": ("stressed", "unstressed", "pretonic", "posttonic", "secondary")},
     "AllophoneRule.syllable_position": {"values": ("onset", "coda")},
     "AllophoneRule.preceded_by": {"values": ("vowel", "consonant", "word_boundary")},
     "AllophoneRule.followed_by": {"values": ("vowel", "consonant", "word_boundary")},

@@ -3932,7 +3932,7 @@ class TestO2iLexOverlayIsActuallyConsulted:
 
     def test_o2i_lex_differs_from_o2i_when_the_overlay_covers_gold(
             self, monkeypatch, tmp_path):
-        pairs = [("colonel", "ˈkɜːnəl")]
+        pairs = [("boatswain", "ˈbəʊsən")]
         monkeypatch.setattr(
             cs.benchmark, "DATASETS",
             {"fake_en": (lambda lang, limit: pairs, ["en"])})
@@ -3941,7 +3941,7 @@ class TestO2iLexOverlayIsActuallyConsulted:
             {"dataset": ("fake_en", "en"), "espeak": None, "epitran": None,
              "gruut": None})
         tsv = tmp_path / "en.tsv"
-        tsv.write_text("colonel\tˈkɜːnəl\n", encoding="utf-8")
+        tsv.write_text("boatswain\tˈbəʊsən\n", encoding="utf-8")
         monkeypatch.setattr(cs, "build_espeak_lexicon_tsv",
                              lambda lang: str(tsv))
 
@@ -3952,14 +3952,14 @@ class TestO2iLexOverlayIsActuallyConsulted:
 
     def test_the_lexicon_stays_in_its_own_engine(self, tmp_path):
         tsv = tmp_path / "en.tsv"
-        tsv.write_text("colonel\tˈkɜːnəl\n", encoding="utf-8")
-        gold = ["ˈkɜːnəl"]
+        tsv.write_text("boatswain\tˈbəʊsən\n", encoding="utf-8")
+        gold = ["ˈbəʊsən"]
 
-        pairs = cs._o2i_lex_pass("en", str(tsv), ["colonel"], {"colonel": gold})
+        pairs = cs._o2i_lex_pass("en", str(tsv), ["boatswain"], {"boatswain": gold})
 
-        assert pairs == [("ˈkɜːnəl", gold)]
+        assert pairs == [("ˈbəʊsən", gold)]
         assert available_lexicon_codes() == []
-        assert G2P("en").transcribe_word("colonel") != "ˈkɜːnəl"
+        assert G2P("en").transcribe_word("boatswain") != "ˈbəʊsən"
 
 
 class TestEspeakWordlistLeadingConditionals:
