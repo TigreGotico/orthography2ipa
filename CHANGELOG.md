@@ -1,5 +1,9 @@
 # Changelog
 
+## [10.4.5a2](https://github.com/TigreGotico/orthography2ipa/tree/10.4.5a2) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.5a1...10.4.5a2)
+
 ## [10.4.5a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.5a1) (2026-12-24)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.4a1...10.4.5a1)
@@ -371,10 +375,6 @@
 ## [9.1.14a3](https://github.com/TigreGotico/orthography2ipa/tree/9.1.14a3) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.1.14a2...9.1.14a3)
-
-**Merged pull requests:**
-
-- perf: read the class, the vector and the mark counts of a phone one time [\#3249](https://github.com/TigreGotico/orthography2ipa/pull/3249) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.1.14a2](https://github.com/TigreGotico/orthography2ipa/tree/9.1.14a2) (2026-12-11)
 
