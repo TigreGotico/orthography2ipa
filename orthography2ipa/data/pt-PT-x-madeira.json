@@ -19,6 +19,8 @@
   "positional_graphemes_base": "pt-PT",
   "inherits": "pt-PT",
   "allophone_rules": [
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for Madeira. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for Madeira. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
     {
       "id": "PT_PRETONIC_I_GLIDE_ION",
       "phonemes": [],

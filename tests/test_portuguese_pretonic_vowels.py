@@ -89,3 +89,12 @@ def test_loan_letters_and_clusters(lang, word, ipa):
 ])
 def test_stem_does_not_reach_another_sound(word, ipa):
     assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    # The Portal da Língua Portuguesa keeps the vowel for Luanda and Maputo and prints a glide for Lisbon.
+    ("pt-PT", "ambiental", "ɐ̃bjẽˈtaɫ"), ("pt-AO", "ambiental", "ɐ̃biẽˈtaɫ"), ("pt-AO", "ajuizar", "aʒujˈzaɾ"),
+    ("pt-MZ", "ambiental", "ɐ̃biẽˈtaɫ"),
+])
+def test_glide_before_a_nasal_vowel_by_variety(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa

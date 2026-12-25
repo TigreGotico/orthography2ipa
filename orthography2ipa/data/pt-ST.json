@@ -165,6 +165,8 @@
     }
   },
   "allophone_rules": [
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for São Tomé Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for São Tomé Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
     {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for São Tomé and Príncipe Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},

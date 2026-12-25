@@ -199,6 +199,10 @@
     }
   },
   "allophone_rules": [
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for Angolan Portuguese. The Portal da Língua Portuguesa prints the full vowel [i] before the nasal vowel for Luanda (ambiental ɐ̃mbiẽntˈaw, oriental ɔɾiẽntˈaw)."},
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for Angolan Portuguese. The Portal da Língua Portuguesa prints the full vowel [i] before the nasal vowel for Luanda (ambiental ɐ̃mbiẽntˈaw, oriental ɔɾiẽntˈaw)."},
+    {"id": "PT_PRETONIC_UI_RISING", "phonemes": [], "surface": "w", "notes": "DISABLED for Angolan Portuguese. The Portal da Língua Portuguesa prints a falling diphthong for Luanda: ajuizar aʒujzˈaɾ."},
+    {"id": "PT_PRETONIC_UI_RISING_NUCLEUS", "phonemes": [], "surface": "i", "notes": "DISABLED for Angolan Portuguese. The Portal da Língua Portuguesa prints a falling diphthong for Luanda: ajuizar aʒujzˈaɾ."},
     {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Angolan Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Angolan Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Angolan Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
