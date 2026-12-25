@@ -64,7 +64,7 @@ pt-PT-x-lisbon transcribe wifi: wiˈfi -> wiˈfi
 ```
 
 ```text
-pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> ɐˈsɐ̃w̃
+pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> aˈsɐ̃w̃
 pt-PT transcribe phylo: ˈfilu -> ˈfilu
 pt-PT transcribe phyton: ˈfitõ -> ˈbitõ
 pt-PT transcribe casa: ˈkazɐ -> ˈkazɐ
@@ -150,7 +150,7 @@ The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. 
 
 ```text
 pt-PT transcribe campus: kɐ̃ˈpuʃ -> ˈkɐ̃puʃ
-pt-PT transcribe internet: ĩˈtɛɾnɨt -> ĩtɨɾˈnɛt
+pt-PT transcribe internet: ĩˈtɛɾnɛt -> ĩtɨɾˈnɛt
 pt-PT transcribe abut: ˈabut -> ˈabut
 ```
 

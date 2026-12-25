@@ -148,11 +148,11 @@
   3
  ],
  "gate.spell_search": [
-  "pt-PT@baixo_minhoto.jsonl",
-  3
+  "pt-PT@galician.jsonl",
+  2
  ],
  "gate.true": [
-  "pt-PT@baixo_minhoto.jsonl",
+  "pt-PT@galician.jsonl",
   0
  ],
  "gated_map": [
@@ -164,8 +164,8 @@
   8
  ],
  "hiatus": [
-  "pt-PT.jsonl",
-  32
+  "pt-BR.jsonl",
+  113
  ],
  "iambic": [
   "car.jsonl",
@@ -260,8 +260,8 @@
   1
  ],
  "node.word_has": [
-  "pt-PT-x-terceira.jsonl",
-  9
+  "pt-PT-stress.jsonl",
+  5
  ],
  "node.word_in": [
   "da.jsonl",
@@ -280,8 +280,8 @@
   3
  ],
  "positional_rewrite": [
-  "pt-PT@baixo_minhoto.jsonl",
-  3
+  "pt-PT@galician.jsonl",
+  0
  ],
  "predicate": [
   "lo.jsonl",
@@ -364,7 +364,7 @@
   10
  ],
  "spell_gate": [
-  "pt-PT@baixo_minhoto.jsonl",
+  "pt-PT@galician.jsonl",
   0
  ],
  "splitter": [
@@ -436,8 +436,8 @@
   0
  ],
  "word_has": [
-  "pt-PT-x-terceira.jsonl",
-  9
+  "pt-PT-stress.jsonl",
+  5
  ],
  "words": [
   "pt-PT+words.jsonl",
@@ -446,10 +446,6 @@
  "written_codas": [
   "pt-PT.jsonl",
   210
- ],
- "written_join": [
-  "pt-PT.jsonl",
-  208
  ],
  "written_onsets": [
   "li.jsonl",

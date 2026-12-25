@@ -217,7 +217,7 @@ from orthography2ipa.distance import phoneme_coverage
 es = orthography2ipa.get("es-ES")
 pt = orthography2ipa.get("pt-PT")
 
-round(phoneme_coverage(es, pt), 4)   # 0.3103
+round(phoneme_coverage(es, pt), 4)   # 0.3051
 round(phoneme_coverage(pt, es), 4)   # 0.7826
 phoneme_coverage(es, es)   # 1.0
 ```

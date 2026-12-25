@@ -42,9 +42,9 @@ def lua_reading(word, tmp_path, *fragments):
 # accent; "campus-internet" is a compound whose members are looked up one by one.
 CASES = [
     ("campus", "kɐ̃ˈpuʃ", "ˈkɐ̃puʃ"),
-    ("internet", "ĩˈtɛɾnɨt", "ĩtɨɾˈnɛt"),
+    ("internet", "ĩˈtɛɾnɛt", "ĩtɨɾˈnɛt"),
     ("cônjuge", "ˈkõʒuʒɨ", "kõˈʒuʒɨ"),
-    ("campus-internet", "kɐ̃ˌpuz ĩˈtɛɾnɨt", "ˌkɐ̃puz ĩtɨɾˈnɛt"),
+    ("campus-internet", "kɐ̃ˌpuz ĩˈtɛɾnɛt", "ˌkɐ̃puz ĩtɨɾˈnɛt"),
     ("falar", "fɐˈlaɾ", "fɐˈlaɾ"),
 ]
 
