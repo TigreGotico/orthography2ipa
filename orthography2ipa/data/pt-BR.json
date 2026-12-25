@@ -297,6 +297,183 @@
   },
   "allophone_rules": [
     {
+      "id": "BR_PEDIR_MEDIR_OPEN_E",
+      "phonemes": [
+        "e", "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "word": [
+        "peço", "peça", "peças", "peçam", "pede", "pedes", "pedem", "meço", "meça", "meças",
+        "meçam", "mede", "medes", "medem", "despeço", "despeça", "despeças", "despeçam", "despede",
+        "despedes", "despedem", "impeço", "impeça", "impeças", "impeçam", "impede", "impedes",
+        "impedem"
+      ],
+      "source_id": "cunha_cintra1984",
+      "locator": "p. 434, observação 1, a",
+      "citation_status": "cited",
+      "notes": "«os verbos medir, pedir, despedir e impedir, que apresentam e semiaberto [ɛ] em todas as formas rizotônicas do presente do indicativo e, por conseguinte, nas do presente do subjuntivo e dos imperativos» (Cunha & Cintra, 7th ed., p. 434): meço, medes, mede, medem, meça, peço, pede, peça."
+    },
+    {
+      "id": "BR_POSTO_OPEN_O",
+      "phonemes": [
+        "o", "ɔ"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "word": [
+        "exposta", "expostas", "expostos", "disposta", "dispostas", "dispostos", "oposta",
+        "opostas", "opostos", "deposta", "depostas", "depostos", "indisposta", "indispostas",
+        "indispostos", "predisposta", "predispostas", "predispostos", "pressuposta", "pressupostas",
+        "pressupostos", "decomposta", "decompostas", "decompostos"
+      ],
+      "source_id": "cunha_cintra1984",
+      "locator": "pp. 197-198, 265, 267",
+      "citation_status": "partial",
+      "notes": "Cunha & Cintra (7th ed., p. 267) give disposto/disposta as a pair with a close [o] in the masculine and an open [ɔ] in the feminine. Page 265 says that the plural of an adjective follows the noun, and pp. 197-198 list posto and imposto with an open plural. The source prints disposto only; the other compounds of posto follow it. Michaelis prints posta and proposta with [ɔ], and the masculine singular of each compound with [o]."
+    },
+    {
+      "id": "BR_ADJECTIVE_OPEN_E",
+      "phonemes": [
+        "e", "ɛ"
+      ],
+      "surface": "ɛ",
+      "stress": "stressed",
+      "word": [
+        "correto", "correta", "corretos", "corretas", "incorreto", "incorreta", "incorretos",
+        "incorretas", "secreto", "secreta", "secretos", "secretas", "discreto", "discreta",
+        "discretos", "discretas", "indiscreto", "indiscreta", "indiscretos", "indiscretas",
+        "concreto", "concreta", "concretos", "concretas", "direto", "direta", "diretos", "diretas",
+        "indireto", "indireta", "indiretos", "indiretas", "completo", "completa", "completos",
+        "completas", "honesto", "honesta", "honestos", "honestas", "modesto", "modesta", "modestos",
+        "modestas", "severo", "severa", "severos", "severas", "sincero", "sincera", "sinceros",
+        "sinceras", "quieto", "quieta", "quietos", "quietas", "inquieto", "inquieta", "inquietos",
+        "inquietas", "repleto", "repleta", "repletos", "repletas", "analfabeto", "analfabeta",
+        "analfabetos", "analfabetas", "predileto", "predileta", "prediletos", "prediletas",
+        "austero", "austera", "austeros", "austeras", "esperto", "esperta", "espertos", "espertas"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "Michaelis prints the masculine singular with [ɛ] (correto, sincero, honesto). An open vowel in the masculine stays open in the feminine and the plural: the change of height that Cunha & Cintra describe (7th ed., p. 267) goes from the close to the open vowel only. The adverbs in ⟨-mente⟩ read the feminine as their base."
+    },
+    {
+      "id": "BR_TRANS_VOICED_S",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "transa", "transá", "transe", "transi", "transí", "trânsi", "transo", "transu"
+      ],
+      "word_contains_grapheme_not": [
+        "transex", "transubs"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "The ⟨s⟩ of trans- before a vowel is [z]: Michaelis prints [z] in all 18 headwords of this form (trânsito, transação, transar, transeunte) but transexual."
+    },
+    {
+      "id": "BR_DERIVED_OPEN_E",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "lh", "t", "r", "qu", "l"
+      ],
+      "word": [
+        "velhinho", "velhinha", "velhinhos", "velhinhas", "basquetebol", "mulherzinha",
+        "mulherzinhas", "bonequinha", "bonequinhas", "cadelinha", "quietinho", "quietinha",
+        "corretagem"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "A diminutive or a derived noun keeps the open vowel of the base: Michaelis prints [ɛ] before the stressed suffix in each of these headwords. The plural or the feminine has the vowel of its headword."
+    },
+    {
+      "id": "BR_DERIVED_OPEN_E_BEFORE_S",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "p"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word": [
+        "pestinha", "pestinhas"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "Michaelis prints pestinha with the open vowel of peste. See BR_DERIVED_OPEN_E."
+    },
+    {
+      "id": "BR_DERIVED_OPEN_E_SETE",
+      "phonemes": [
+        "e"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word": [
+        "setecentos", "setecentas"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "Michaelis prints setecentos with the open vowel of sete. See BR_DERIVED_OPEN_E."
+    },
+    {
+      "id": "BR_DERIVED_OPEN_O",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "z", "l", "br", "b", "p", "c", "d", "v"
+      ],
+      "word": [
+        "sozinho", "sozinha", "sozinhos", "sozinhas", "bolinha", "bolinhas", "abobrinha",
+        "abobrinhas", "copinho", "copinhos", "carrocinha", "voltinha", "voltinhas", "rodapé",
+        "novecentos", "novecentas"
+      ],
+      "source_id": "unified_lexicon_michaelis",
+      "locator": "the rows of the listed words",
+      "citation_status": "cited",
+      "notes": "A diminutive and a compound keep the open vowel of the base: Michaelis prints [ɔ] in each of these headwords. The plural or the feminine has the vowel of its headword."
+    },
+    {
       "id": "BR_FINAL_EM_GLIDE",
       "phonemes": [
         "̃"

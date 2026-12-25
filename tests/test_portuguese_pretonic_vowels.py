@@ -42,3 +42,19 @@ def test_word_outside_the_lists_is_reduced(word, ipa):
 @pytest.mark.parametrize("word", ["líderes", "repórteres", "revólveres", "cadáveres"])
 def test_plural_keeps_the_low_vowel(word):
     assert G2P("pt-PT").transcribe_word(word).endswith("ɛɾɨʃ")
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # Cunha & Cintra, p. 434: open [ɛ] in the stem-stressed forms of medir, pedir, despedir, impedir
+    ("pede", "ˈpɛd͡ʒi"), ("meça", "ˈmɛsɐ"), ("impeçam", "ĩˈpɛsɐ̃w̃"), ("despeço", "desˈpɛsu"),
+    # Cunha & Cintra, p. 267: disposto, disposta
+    ("disposto", "d͡ʒisˈpostu"), ("disposta", "d͡ʒisˈpɔstɐ"), ("expostos", "esˈpɔstus"),
+    # Michaelis
+    ("trânsito", "ˈtɾɐ̃zitu"), ("transar", "tɾɐ̃ˈzaɾ"), ("transexual", "tɾɐ̃seksuˈaw"),
+    ("novecentos", "nɔveˈsẽtus"), ("rodapé", "ʁɔdaˈpɛ"),
+    ("sinceramente", "sĩˌsɛɾaˈmẽt͡ʃi"), ("corretamente", "koˌʁɛtaˈmẽt͡ʃi"), ("secreta", "seˈkɾɛtɐ"),
+    # the verb decides, not the letters
+    ("cabeça", "kaˈbesɐ"), ("preço", "ˈpɾesu"),
+])
+def test_brazilian_word(word, ipa):
+    assert G2P("pt-BR").transcribe_word(word) == ipa
