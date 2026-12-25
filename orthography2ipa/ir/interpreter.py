@@ -2647,6 +2647,10 @@ class Interpreter:
         split = None if override is not None or key is not None else self.noncohering_split(word)
         if split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
+            for final, joined in self._noncohering.get("final", ()):
+                if base.endswith(final):
+                    base = base[:-len(final)] + joined
+                    break
             ipa = (base.replace(self.stress["mark"], self.stress["secondary_mark"])
                    + self.transcribe_word(split[1], width, lexicon).ipa)
         elif override is not None:

@@ -47,15 +47,15 @@ JOINED = [
 DROPPED_ACCENT = [
     ("pt-PT", "rapidamente", "ˌʁapidɐˈmẽtɨ"), ("pt-PT", "somente", "ˌsɔˈmẽtɨ"),
     ("pt-PT", "historicamente", "iʃˌtɔɾikɐˈmẽtɨ"), ("pt-PT", "Unicamente", "ˌunikɐˈmẽtɨ"),
-    ("pt-BR", "rapidamente", "ˌʁapidɐˈmẽt͡ʃi"), ("pt-BR", "somente", "ˌsɔˈmẽt͡ʃi"),
-    ("pt-BR", "historicamente", "isˌtɔɾikɐˈmẽt͡ʃi"),
+    ("pt-BR", "rapidamente", "ˌʁapidaˈmẽt͡ʃi"), ("pt-BR", "somente", "ˌsɔˈmẽt͡ʃi"),
+    ("pt-BR", "historicamente", "isˌtɔɾikaˈmẽt͡ʃi"),
 ]
 
 # Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82): speakers of
 # Brazilian Portuguese keep the open vowel of the base before -mente.
 BRAZIL = [
-    ("completamente", "kõˌplɛtɐˈmẽt͡ʃi"), ("certamente", "ˌsɛɾtɐˈmẽt͡ʃi"),
-    ("novamente", "ˌnɔvɐˈmẽt͡ʃi"), ("semente", "seˈmẽt͡ʃi"), ("felizmente", "felizˈmẽt͡ʃi"),
+    ("completamente", "kõˌplɛtaˈmẽt͡ʃi"), ("certamente", "ˌsɛɾtaˈmẽt͡ʃi"),
+    ("novamente", "ˌnɔvaˈmẽt͡ʃi"), ("semente", "seˈmẽt͡ʃi"), ("felizmente", "felizˈmẽt͡ʃi"),
 ]
 
 # The subjunctive of -mentar verbs with a vowel before ⟨ment⟩: one stress
@@ -117,14 +117,15 @@ def test_the_first_candidate_is_the_transcription(g2p):
     assert g2p.word_candidates("belamente") == [g2p.transcribe_word("belamente")]
 
 
-def test_lua_reads_the_two_domains(tmp_path):
-    ir = tmp_path / "pt-PT.json"
-    ir.write_text(json.dumps(layout.encode(build_ir("pt-PT"))), encoding="utf-8")
+@pytest.mark.parametrize("lang,first", [("pt-PT", "ˌklaɾɐˈmẽtɨ"), ("pt-BR", "ˌklaɾaˈmẽt͡ʃi")])
+def test_lua_reads_the_two_domains(tmp_path, lang, first):
+    ir = tmp_path / f"{lang}.json"
+    ir.write_text(json.dumps(layout.encode(build_ir(lang))), encoding="utf-8")
     words = [w for w, _ in ADVERBS + JOINED] + ["rapidamente", "Unicamente"]
     stdin = "".join(" ".join(str(ord(c)) for c in w) + "\n" for w in words)
     proc = subprocess.run(["luajit", str(LUA), str(ir), "1"], input=stdin,
                           capture_output=True, text=True, check=True)
     lua = ["".join(chr(int(x)) for x in line.split()) for line in proc.stdout.splitlines()]
-    g2p = G2P("pt-PT")
+    g2p = G2P(lang)
     assert lua == [g2p.transcribe_word(w) for w in words]
-    assert lua[0] == "ˌklaɾɐˈmẽtɨ"
+    assert lua[0] == first

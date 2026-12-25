@@ -54,7 +54,7 @@ LAYOUT = O(
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
              mark_onsets=O(max=I, velar=S, table=L(L(S))),
              weight=O(max_onset=I, superheavy_final=I),
-             noncohering=O(suffixes=L(S), exceptions=SSET, bases=L(L(S)))),
+             noncohering=O(suffixes=L(S), exceptions=SSET, bases=L(L(S)), final=L(L(S)))),
     atoms=O(mark=L(S), affricates=L(S)),
     allophony=O(passes=I, atoms=L(S), geminate=I, rules=L(_RULE)),
     sandhi=L(O(left=PAT, right=PAT, obligatory=I, left_out=TPL, right_out=TPL,

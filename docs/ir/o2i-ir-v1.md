@@ -220,6 +220,7 @@ stress.noncohering: object
 stress.noncohering.suffixes: list of s
 stress.noncohering.exceptions: sset
 stress.noncohering.bases: list of list of s      # optional: rows [base, spelling]
+stress.noncohering.final: list of list of s      # optional: rows [end of the base, end before the suffix]
 atoms: object
 atoms.mark: list of s
 atoms.affricates: list of s
@@ -1526,7 +1527,7 @@ Word grouping follows `Interpreter._group_words`. Whitespace ends a word. Punctu
 
 Compound stress (S10, `compound_stress == "last"`): in each hyphen-joined run, every primary mark but the last becomes the secondary mark.
 
-Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. The base's primary mark becomes the secondary mark, and the two readings join with no space.
+Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. When the reading of the base ends in the first item of a row of `final`, the second item replaces that end; the first matching row wins. The base's primary mark becomes the secondary mark, and the two readings join with no space.
 
 ### 3.12 Output (S9b, S12, S14)
 
@@ -1813,7 +1814,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
-| `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases` | `stress.noncohering` suffix list, string set, and rows of base and spelling |
+| `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases`, `noncohering_base_final` | `stress.noncohering` suffix list, string set, rows of base and spelling, and rows of final sounds |
 | `written_split` | `syllable.written_split` string set |
 | `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |

@@ -331,7 +331,7 @@ local LAYOUT = Ob{
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
-              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_))}},
+              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))}},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
@@ -3707,7 +3707,11 @@ function P:transcribe_word(word, width)
   if override ~= nil then return self:_finalize(word, override, nil, false) end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
-    return sreplace(self:transcribe_word(base, width), self.stress.mark, self.stress.secondary_mark)
+    local ipa = self:transcribe_word(base, width)
+    for _, row in ipairs(self.stress.noncohering.final or {}) do
+      if endswith(ipa, row[1]) then ipa = sl(ipa, 0, slen(ipa) - slen(row[1])) .. row[2]; break end
+    end
+    return sreplace(ipa, self.stress.mark, self.stress.secondary_mark)
       .. self:transcribe_word(suffix, width)
   end
   local contact = self:_contact_ipa(word)

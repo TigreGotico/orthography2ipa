@@ -115,7 +115,7 @@ The Acordo Ortográfico of 1990 (Base IX, 3.º) writes no accent on a stressed �
 
 ### Adverbs in -mente
 
-An adverb in -mente is two stress domains, so the base keeps the open vowel of its adjective: `completamente` [kõˌplɛtɐˈmẽt͡ʃi], `novamente` [ˌnɔvɐˈmẽt͡ʃi]. Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82), gives this for all speakers of Brazilian Portuguese. The adverb drops the written accent of its adjective (Acordo Ortográfico of 1990, Base XIII, 1). The map `noncohering_bases` gives it back, so `rapidamente` [ˌʁapidɐˈmẽt͡ʃi] has the side stress of `rápida`, and `somente` [ˌsɔˈmẽt͡ʃi] the vowel of `só`. A base that ends in a consonant stays in one domain: `felizmente` [felizˈmẽt͡ʃi].
+An adverb in -mente is two stress domains, so the base keeps the open vowel of its adjective: `completamente` [kõˌplɛtaˈmẽt͡ʃi], `novamente` [ˌnɔvaˈmẽt͡ʃi]. Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82), gives this for all speakers of Brazilian Portuguese. The adverb drops the written accent of its adjective (Acordo Ortográfico of 1990, Base XIII, 1). The map `noncohering_bases` gives it back, so `rapidamente` [ˌʁapidaˈmẽt͡ʃi] has the side stress of `rápida`, and `somente` [ˌsɔˈmẽt͡ʃi] the vowel of `só`. The ⟨a⟩ before the suffix is not at the end of the word, so it is [a]. A base that ends in a consonant stays in one domain: `felizmente` [felizˈmẽt͡ʃi].
 
 ### Stressed final ⟨el ol⟩
 
