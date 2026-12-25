@@ -4,7 +4,7 @@
  "dataset_repo": "phonemetransformers/IPA-BabyLM",
  "dataset_revision": "0c1221836a00470fcebb3f9a6d2c8aaafaef41e8",
  "o2i_version": "10.4.6a2",
- "spec_revision": "sha256:c1432a93e59c47435e3fad0cdab39970b47a9d2f996f0f80f3cf885144f00b68",
+ "spec_revision": "sha256:c0c6d64730230ad4440a09acd9f774f9b69e2d177cac8bcef10c26d77f31ef03",
  "provenance": "espeak-derived",
  "gating": false,
  "harness_version": "1.2",
