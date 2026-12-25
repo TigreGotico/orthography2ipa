@@ -19,7 +19,10 @@ BRAZIL = [
     # the plural opens the vowel of the singular
     ("jogo", "ˈʒoɡu"), ("jogos", "ˈʒɔɡus"), ("esforços", "isˈfɔɾsus"), ("almoços", "awˈmosus"), ("olhos", "ˈɔʎus"),
     ("ideia", "iˈdɛjɐ"), ("heroico", "eˈɾɔjku"), ("meia", "ˈmejɐ"),
+    # the plural keeps the vowel of the singular
+    ("respostas", "ʁesˈpɔstɐs"), ("chefes", "ˈʃɛfis"), ("lojas", "ˈlɔʒɐs"), ("joias", "ˈʒɔjɐs"), ("raposas", "ʁaˈpozɐs"),
     # close in both sources, or a noun whose verb has the open vowel
+    ("cor", "ˈkoɾ"), ("cores", "ˈkoɾis"), ("leia", "ˈlejɐ"), ("termo", "ˈteɾmu"), ("pastores", "pasˈtoɾis"),
     ("medo", "ˈmedu"), ("esse", "ˈesi"), ("acordo", "aˈkoɾdu"), ("cabeça", "kaˈbesɐ"),
 ]
 PORTUGAL = [
@@ -30,6 +33,10 @@ PORTUGAL = [
     ("rosto", "ˈʁoʃtu"), ("repolho", "ʁɨˈpoʎu"), ("elmo", "ˈɛɫmu"), ("flecha", "ˈflɛʃɐ"), ("mexo", "ˈmeʃu"),
     # Cunha & Cintra p. 198: open in the plural, and close
     ("esforços", "iʃˈfɔɾsuʃ"), ("almoços", "aɫˈmɔsuʃ"), ("lobos", "ˈlobuʃ"),
+    # the plural keeps the vowel of the singular
+    ("lobo", "ˈlobu"), ("modelos", "muˈdeluʃ"), ("forças", "ˈfoɾsɐʃ"), ("pescas", "ˈpɛʃkɐʃ"), ("demos", "ˈdɛmuʃ"),
+    # Priberam prints the vowel of these plurals
+    ("garotos", "ɡɐˈɾotuʃ"), ("golos", "ˈɡoluʃ"), ("mortos", "ˈmɔɾtuʃ"), ("opostos", "ɔˈpɔʃtuʃ"),
     # the verb form is as common as the noun
     ("gosto", "ˈɡɔʃtu"),
     ("deve", "ˈdɛvɨ"), ("prefere", "pɾɨˈfɛɾɨ"), ("dela", "ˈdɛlɐ"), ("nova", "ˈnɔvɐ"),
