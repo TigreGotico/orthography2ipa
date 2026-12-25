@@ -303,6 +303,9 @@
     "notes": "Glottolog's representative point for Macanese."
   },
   "allophone_rules": [
+    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Macanese Creole (Patuá). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Macanese Creole (Patuá). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Macanese Creole (Patuá). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_PRETONIC_U_GLIDE",
       "phonemes": [],

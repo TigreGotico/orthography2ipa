@@ -40,8 +40,8 @@ OPEN_NOUNS = ["heroicidade", "estoicidade", "monozoicidade", "heroicidades"]
 CLOSE = ["estoicismo", "boicote", "moicano"]
 
 PINNED = {
-    "pt-PT-x-terceira": {"estoicidade": "iʃtojsiˈdadɨ", "heroicidade": "ɨɾojsiˈdadɨ"},
-    "pt-PT-x-sao-miguel": {"estoicidade": "iʃtøsiˈdadɨ", "heroicidade": "ɨɾøsiˈdadɨ"},
+    "pt-PT-x-terceira": {"estoicidade": "iʃtojsiˈdadɨ", "heroicidade": "iɾojsiˈdadɨ"},
+    "pt-PT-x-sao-miguel": {"estoicidade": "iʃtøsiˈdadɨ", "heroicidade": "iɾøsiˈdadɨ"},
     "pt-AO": {"estoicidade": "eʃtojsiˈdadɨ", "heroicidade": "eɾojsiˈdadɨ"},
     "pt-CV": {"estoicidade": "estojsiˈdade", "heroicidade": "erojsiˈdade"},
     "pt-GW": {"estoicidade": "estojsiˈdade", "heroicidade": "erojsiˈdade"},

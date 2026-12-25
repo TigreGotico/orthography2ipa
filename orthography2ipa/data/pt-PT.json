@@ -232,6 +232,75 @@
   "inherits": "pt-PT-x-medieval",
   "allophone_rules": [
     {
+      "id": "PT_INITIAL_HE_RAISED",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "h"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "hero", "heró", "hebr", "hesit", "hesp", "heresio", "heresió", "hemisf", "hedion", "hermin",
+        "hermín", "hemó"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "cited",
+      "notes": "Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], and the ⟨h⟩ has no sound, so the ⟨e⟩ begins the spoken word. Infopédia prints [i] first in the words with these stems: herói, hebreu, hesitar, hemisfério, hediondo."
+    },
+    {
+      "id": "PT_INITIAL_HE_CLOSE",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "h"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "hemat", "hemát", "hemer", "hege", "hebe", "hermet", "hermét", "heleni", "helén", "hedo",
+        "hedó", "herd", "heresia", "helo", "hered", "hemal", "herbe", "herét", "heret", "herál",
+        "herege", "heran", "hemác"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "cited",
+      "notes": "Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], and the ⟨h⟩ has no sound, so the ⟨e⟩ begins the spoken word. Infopédia prints [e] first in the words with these stems: hematoma, hegemonia, hermético, hedonismo, hereditário."
+    },
+    {
+      "id": "PT_INITIAL_HE_OPEN",
+      "phonemes": [
+        "ɨ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "preceded_by_grapheme": [
+        "h"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme_not": [
+        "hend", "hent", "henr", "hemb", "hemp"
+      ],
+      "source_id": "unified_lexicon_infopedia",
+      "locator": "rows with region pt-PT and an Infopédia URL",
+      "citation_status": "partial",
+      "notes": "Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], and the ⟨h⟩ has no sound, so the ⟨e⟩ begins the spoken word. The value is [ɛ] by default: heterogéneo, helicóptero, heliocentrismo. Of the 475 single Infopédia words with an unstressed ⟨he⟩ before an oral consonant, 340 have [ɛ] first, 89 [e] and 46 [i]; PT_INITIAL_HE_RAISED and PT_INITIAL_HE_CLOSE list the stems of the other two."
+    },
+    {
       "id": "PT_INITIAL_E_ERGUER",
       "phonemes": [
         "e", "ɛ"

@@ -224,6 +224,9 @@
     }
   },
   "allophone_rules": [
+    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Mozambican Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_PRETONIC_I_GLIDE_ION",
       "phonemes": [],

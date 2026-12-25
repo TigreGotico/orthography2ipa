@@ -73,6 +73,10 @@ def test_brazilian_word(word, ipa):
     ("pt-PT", "unguento", "ũˈɡwẽtu"), ("pt-BR", "unguento", "ũˈɡwẽtu"), ("pt-PT", "resmunguento", "ʁɨʒmũˈɡẽtu"),
     # Vigário 2003, p. 93, ex. 135 and 136
     ("pt-PT", "erguer", "iɾˈɡeɾ"), ("pt-PT", "ecoar", "eˈkwaɾ"),
+    # Vigário 2003, p. 93: an initial front vowel is never [ɨ]; the values are those of Infopédia
+    ("pt-PT", "herói", "iˈɾɔj"), ("pt-PT", "hesitar", "iziˈtaɾ"), ("pt-PT", "hebreu", "iˈbɾew"),
+    ("pt-PT", "herança", "eˈɾɐ̃sɐ"), ("pt-PT", "helicóptero", "ɛliˈkɔptɨɾu"),
+    ("pt-PT", "henrique", "ẽˈʁikɨ"), ("pt-AO", "herói", "eˈɾɔj"),
 ])
 def test_loan_letters_and_clusters(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
