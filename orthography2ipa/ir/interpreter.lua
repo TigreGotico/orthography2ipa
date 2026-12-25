@@ -32,7 +32,7 @@ M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 3, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -3211,24 +3211,42 @@ function P:_vowel_offsets(ipa)
 end
 
 function P:_merge_silent_syllables(word, ipa, path, sylls, idx)
-  if idx < 0 or #sylls - idx < 3 or path == nil or #path[3] == 0 or concat(path[1]) ~= ipa then return sylls end
+  if idx < 0 or #sylls - idx < 2 or path == nil or #path[3] == 0 then return sylls end
+  local sounds = #self:syllabify_for_mark(ipa)
+  local joined = concat(path[1])
+  if #sylls <= sounds or joined ~= ipa and #self:syllabify_for_mark(joined) ~= sounds then return sylls end
   local tokens = self:grapheme_tokens(word)
   local pairs_ = self:_token_index(tokens, path[3], path[1])
-  if #pairs_ ~= #path[3] then return sylls end
+  local ending = #pairs_ == #path[3] - 1
+  if #pairs_ ~= #path[3] and not ending then return sylls end
   local owner = self:_map_tokens_to_syllables(tokens, sylls)
-  local voiced = {}
+  local voiced, ends, acc = {}, {}, 0
+  for k = 1, #sylls do acc = acc + slen(sylls[k]); ends[k - 1] = acc end
   for _, pr in ipairs(pairs_) do
-    if #self:_vowel_offsets(pr[2]) > 0 then voiced[owner[pr[1] + 1]] = true end
+    local offsets, token, k = self:_vowel_offsets(pr[2]), tokens[pr[1] + 1], owner[pr[1] + 1]
+    if #offsets > 0 then voiced[k] = true end
+    if #offsets > 0 and offsets[1] > 0 and token.position + token.length > ends[k]
+        and self:_c(sl(word, token.position, token.position + 1), "orth_vowel")
+        and self:_c(sl(word, ends[k], ends[k] + 1), "orth_vowel") then return sylls end
+  end
+  for i = 0, idx do
+    if not voiced[i] then return sylls end
   end
   local out = {}
+  if ending then
+    if idx + 1 >= sounds then return sylls end
+    for i = 1, sounds do out[i] = sylls[i] end
+    for i = sounds + 1, #sylls do out[sounds] = out[sounds] .. sylls[i] end
+    return out
+  end
   for i = 0, #sylls - 1 do
-    if idx < i and i < #sylls - 1 and not voiced[i] then
+    if i > idx and not voiced[i] then
       out[#out] = out[#out] .. sylls[i + 1]
     else
       out[#out + 1] = sylls[i + 1]
     end
   end
-  if #out ~= #self:syllabify_for_mark(ipa) then return sylls end
+  if #out ~= sounds then return sylls end
   return out
 end
 
