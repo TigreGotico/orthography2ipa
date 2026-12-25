@@ -1913,6 +1913,126 @@
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_ZH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LOAN_G_ZH_WORD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LAX_O_SCOOP",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_AF_LAX_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_LAX_A_FIRST_PART",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_N_LABIAL_EN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_K",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_K",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_F_AF",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_TIE_COMPOUND_AFTER_OBSTRUENT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_TIE_COMPOUND",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_T_H_STEM",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     }
   ],
   "collapse_geminates": true,

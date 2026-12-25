@@ -27,6 +27,7 @@ def test_each_dutch_rule_is_shared_or_stated_by_afrikaans():
     ("beperking", "ˈbɛpərkəŋ"),
     ("duikweg", "ˈdœykvəx"),
     ("misdaadtoneel", "ˈməsdɑːtɔniəl"),
+    ("energie", "ˈɛnərxi"),
 ])
 def test_dutch_rules_do_not_reach_afrikaans(word, ipa):
     assert G2P("af").transcribe(word) == ipa
