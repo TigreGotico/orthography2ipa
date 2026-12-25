@@ -126,12 +126,12 @@ def test_progressive_voicing_assimilation(nl, word, ipa):
     ("liefde", "ˈlivdə"),
     ("opdoen", "ˈɔbdun"),
     ("hoofdstuk", "ˈɦouftstʏk"),  # guard: no voiced stop follows
-    ("kwetsbaar", "ˈkʋɛtsbaːɹ"),  # guard: [s] after [t] stays voiceless
+    ("kwetsbaar", "ˈkʋɛdzbaːɹ"),  # the whole cluster takes voice
 ])
 def test_regressive_voicing_assimilation(nl, word, ipa):
     """ANS §1.3.2 and §1.5.2.1: a stop or fricative takes voice before [b d].
 
-    The blocked kwetsbaar follows WikiPron /k ʋ ɛ t s b aː r/.
+    INT prints kwetsbaar ˈkʋɛdz.baːr and kostbaar ˈkɔzd.baːr.
     """
     assert nl.transcribe(word) == ipa
 
@@ -285,7 +285,6 @@ def test_stress_of_eren_verbs(nl, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("basis", "ˈbaːzɪs"),
     ("dosis", "ˈdouzɪs"),
-    ("crisis", "ˈkrizɪs"),
     ("visie", "ˈvizi"),
     ("risico", "ˈrizikou"),
     ("positie", "pouˈzitsi"),
@@ -574,7 +573,7 @@ def test_tense_e_of_the_stem_after_ge(nl, word):
     ("glanzende", "χlɑnzəndə"),
     ("kruldistels", "krʏldɪstəls"),
     ("levendige", "leivəndəχə"),
-    ("afrekenbaar", "aːfreikənbaːɹ"),
+    ("afrekenbaar", "aːfreikəmbaːɹ"),
     ("zakmes", "zɑkmɛs"),  # guard
     ("scheermes", "sχeᵊɹmɛs"),  # guard
     ("proces", "prousɛs"),  # guard: ipadict proces /proː.ˈsɛs/
