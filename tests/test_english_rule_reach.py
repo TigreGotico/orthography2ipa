@@ -53,6 +53,8 @@ BRITISH = [
     ("repossess", "ˌɹiːpəˈzɛs"),
     ("unidirectional", "ˌjuːnɪdɪˈɹɛkʃənəl"),
     ("occurred", "əˈkɜːd"), ("barred", "ˈbɑːd"),
+    ("referring", "ɹɪˈfɜːɹɪŋ"), ("starry", "ˈstɑːɹi"), ("explorer", "ɪkˈsplɔːɹə"), ("undeniable", "ˌʌndɪˈnaɪəbəl"),
+    ("unilateral", "ˌjuːnɪˈlætəɹəl"),
 ]
 AMERICAN = [
     ("poverty", "ˈpɑvɚti"), ("tolerate", "ˈtɑləɹeɪt"), ("postulate", "ˈpɑstəleɪt"),
