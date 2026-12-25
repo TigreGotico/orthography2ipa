@@ -42,6 +42,22 @@ JOINED = [
     ("felizmente", "fɨliʒmẽtɨ"),
 ]
 
+# The Acordo Ortográfico of 1990, Base XIII, 1: the adverb drops the written
+# accent of its adjective (rapidamente from rápido, somente from só).
+DROPPED_ACCENT = [
+    ("pt-PT", "rapidamente", "ˌʁapidɐˈmẽtɨ"), ("pt-PT", "somente", "ˌsɔˈmẽtɨ"),
+    ("pt-PT", "historicamente", "iʃˌtɔɾikɐˈmẽtɨ"), ("pt-PT", "Unicamente", "ˌunikɐˈmẽtɨ"),
+    ("pt-BR", "rapidamente", "ˌʁapidɐˈmẽt͡ʃi"), ("pt-BR", "somente", "ˌsɔˈmẽt͡ʃi"),
+    ("pt-BR", "historicamente", "isˌtɔɾikɐˈmẽt͡ʃi"),
+]
+
+# Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82): speakers of
+# Brazilian Portuguese keep the open vowel of the base before -mente.
+BRAZIL = [
+    ("completamente", "kõˌplɛtɐˈmẽt͡ʃi"), ("certamente", "ˌsɛɾtɐˈmẽt͡ʃi"),
+    ("novamente", "ˌnɔvɐˈmẽt͡ʃi"), ("semente", "seˈmẽt͡ʃi"), ("felizmente", "felizˈmẽt͡ʃi"),
+]
+
 # The subjunctive of -mentar verbs with a vowel before ⟨ment⟩: one stress
 # domain, so the pretonic vowels reduce.
 VERB_FORMS = [
@@ -77,6 +93,21 @@ def test_a_mentar_verb_form_stays_one_domain(g2p, word, gold):
     assert g2p.transcribe_word(word) == gold
 
 
+@pytest.mark.parametrize("lang,word,ipa", DROPPED_ACCENT)
+def test_the_base_has_the_accent_of_its_adjective(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", BRAZIL)
+def test_brazil_keeps_the_open_vowel_of_the_base(word, ipa):
+    assert G2P("pt-BR").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word", ["pratica", "seria", "publica"])
+def test_a_word_that_is_spelled_like_a_base_keeps_its_own_stress(g2p, word):
+    assert g2p.transcribe_word(word) != g2p.transcribe_word({"pratica": "prática", "seria": "séria", "publica": "pública"}[word])
+
+
 def test_the_base_takes_the_secondary_mark_and_the_suffix_the_main_mark(g2p):
     assert g2p.transcribe_word("claramente") == "ˌklaɾɐˈmẽtɨ"
     assert g2p.transcribe("fala claramente") == "ˈfalɐ ˌklaɾɐˈmẽtɨ"
@@ -89,7 +120,7 @@ def test_the_first_candidate_is_the_transcription(g2p):
 def test_lua_reads_the_two_domains(tmp_path):
     ir = tmp_path / "pt-PT.json"
     ir.write_text(json.dumps(layout.encode(build_ir("pt-PT"))), encoding="utf-8")
-    words = [w for w, _ in ADVERBS + JOINED]
+    words = [w for w, _ in ADVERBS + JOINED] + ["rapidamente", "Unicamente"]
     stdin = "".join(" ".join(str(ord(c)) for c in w) + "\n" for w in words)
     proc = subprocess.run(["luajit", str(LUA), str(ir), "1"], input=stdin,
                           capture_output=True, text=True, check=True)

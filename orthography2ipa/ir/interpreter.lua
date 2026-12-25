@@ -38,7 +38,7 @@ M.SEMANTICS = {
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
-  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
+  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
@@ -331,7 +331,7 @@ local LAYOUT = Ob{
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               weight = Ob{max_onset = I_, superheavy_final = I_},
-              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
+              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_))}},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
@@ -3649,7 +3649,12 @@ function P:noncohering_split(word)
     local n = slen(suffix)
     if slen(key) > n and endswith(key, suffix) and self:_c(at(key, -n - 1), "orth_vowel") then
       local cut = slen(word) - n
-      return sl(word, 0, cut), sl(word, cut)
+      local base = sl(word, 0, cut)
+      local plain = sl(key, 0, slen(key) - n)
+      for _, row in ipairs(nc.bases or {}) do
+        if row[1] == plain then base = row[2]; break end
+      end
+      return base, sl(word, cut)
     end
   end
   return nil

@@ -208,6 +208,7 @@ class Interpreter:
             self._cliticless = frozenset(self.stress["cliticless"])
             self._stress_words = dict(self.stress.get("words", ()))
             self._noncohering = self.stress.get("noncohering")
+            self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
         self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
@@ -765,7 +766,8 @@ class Interpreter:
 
     def noncohering_split(self, word: str) -> Optional[Tuple[str, str]]:
         """*word* as (base, suffix) when it ends in a suffix that starts a
-        stress domain of its own, or ``None``."""
+        stress domain of its own, or ``None``. A base of ``bases`` has the
+        spelling that it has as a word."""
         if not self.stress or self._noncohering is None:
             return None
         key = self.nfc(self.casefold(word))
@@ -776,7 +778,7 @@ class Interpreter:
             # assimilation to the suffix onset (feliz-mente [ʒm]).
             if key.endswith(suffix) and len(key) > len(suffix) and self._c(key[-len(suffix) - 1], "orth_vowel"):
                 cut = len(word) - len(suffix)
-                return word[:cut], word[cut:]
+                return self._noncohering_bases.get(key[:-len(suffix)], word[:cut]), word[cut:]
         return None
 
     def _is_cliticless(self, word: str, elided: bool = True) -> bool:
