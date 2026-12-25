@@ -10,6 +10,8 @@ with this script::
 
     python scripts/board_rows.py --shard 0 --of 16   # the rows of one shard
     python scripts/board_rows.py --missing           # fail on a row with no file
+
+``--langs it pt-PT`` limits both commands to these languages and their variants.
 """
 from __future__ import annotations
 
@@ -117,6 +119,16 @@ def write_word_rows(out_dir: str, lang: str, dataset: str,
             fh.write(json.dumps(word, ensure_ascii=False) + "\n")
 
 
+def of_langs(rows: Sequence[Tuple[str, str]], langs: Sequence[str]) -> List[Tuple[str, str]]:
+    """The *rows* of the languages *langs* and of their variants, or all rows
+    if *langs* is empty. ``it`` also selects ``it-IT``."""
+    unknown = [x for x in langs if not any(f"{lang}-".startswith(f"{x}-") for lang, _ in rows)]
+    if unknown:
+        raise ValueError(f"no board row for {', '.join(unknown)}")
+    return [(lang, dataset) for lang, dataset in rows
+            if not langs or any(f"{lang}-".startswith(f"{x}-") for x in langs)]
+
+
 def main() -> None:
     from benchmark import DATASETS, read_scoreboard_rows
     from check_board_freshness import assign_shards
@@ -128,12 +140,14 @@ def main() -> None:
     ap.add_argument("--missing", action="store_true",
                     help="Print each registered row that has no row file, and "
                          "exit 1 if there is one")
+    ap.add_argument("--langs", nargs="*", default=[], metavar="LANG",
+                    help="Only the rows of these languages and their variants")
     args = ap.parse_args()
     if args.missing == (args.shard is not None) or (args.shard is None) != (args.of is None):
         ap.error("give --shard K --of N, or --missing")
 
-    registered = sorted((lang, dataset) for dataset, (_, langs) in DATASETS.items()
-                        for lang in langs)
+    registered = of_langs(sorted((lang, dataset) for dataset, (_, langs) in DATASETS.items()
+                                 for lang in langs), args.langs)
     if args.missing:
         lost = sorted(set(registered) - set(keys()))
         print(f"{len(registered)} registered rows, {len(lost)} without a row file")
