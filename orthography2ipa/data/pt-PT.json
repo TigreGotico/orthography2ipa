@@ -1221,7 +1221,7 @@
     },
     {
       "id": "PT_PLURAL_OPEN_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "PT_PLURAL_CLOSE_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "o",
       "stress": "stressed",
       "word": [
@@ -1254,8 +1254,10 @@
     },
     {
       "id": "PT_WORD_OPEN_OI",
-      "phonemes": ["oj"],
-      "surface": "ɔj",
+      "phonemes": ["o"],
+      "surface": "ɔ",
+      "grapheme": ["oi"],
+      "followed_by_phoneme": ["j"],
       "stress": "stressed",
       "word": [
         "comboio", "dezoito"
@@ -1267,7 +1269,7 @@
     },
     {
       "id": "PT_WORD_OPEN_E",
-      "phonemes": ["e", "ɛ", "ɨ"],
+      "phonemes": ["e", "ɛ"],
       "surface": "ɛ",
       "stress": "stressed",
       "word": [
@@ -1279,41 +1281,40 @@
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨e⟩ is [ɛ] in these words. The spelling does not show the height of a stressed mid vowel. 20 words have this vowel in Infopédia, and 18 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨e⟩ is [ɛ] in these words. The spelling does not show the height of a stressed mid vowel. 20 words have this vowel in Infopédia, and 18 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "PT_WORD_OPEN_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
-        "bolor", "comboio", "dezoito", "igor", "juniores", "major", "obra", "obras", "odin", "ogre", "ogro",
-        "oh", "ola", "olga", "olham", "olhe", "olhem", "orbe", "orca", "ordem", "ordens", "orla", "oslo",
-        "ova", "seniores", "sony", "thor", "tor"
+        "bolor", "igor", "juniores", "major", "obra", "obras", "odin", "ogre", "ogro", "oh", "ola", "olga",
+        "olham", "olhe", "olhem", "orbe", "orca", "ordem", "ordens", "orla", "oslo", "ova", "seniores",
+        "sony", "thor", "tor"
       ],
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. 14 words have this vowel in Infopédia, and 14 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. 12 words have this vowel in Infopédia, and 14 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "PT_WORD_CLOSE_E",
-      "phonemes": ["e", "ɛ", "ɨ"],
+      "phonemes": ["e", "ɛ"],
       "surface": "e",
       "stress": "stressed",
       "word": [
-        "acerca", "acerto", "aceso", "acontecera", "aconteceram", "acontecesse", "aconteça", "adereço",
-        "afazeres", "alameda", "alfinete", "alfredo", "alheta", "ampulheta", "amuleto", "antonieta", "apelo",
-        "aperto", "apreço", "arremesso", "aterro", "atreva", "avesso", "azeda", "azedo", "baioneta",
-        "banquete", "barrete", "beba", "bebas", "bebo", "beco", "berço", "bestas", "bezerro", "bilhete",
-        "bilhetes", "borboleta", "borrego", "break", "bremen", "brinquedo", "cabelo", "cabelos", "cabeça",
-        "cabeças", "cacete", "caderneta", "cadete", "camelo", "camiseta", "cancelo", "capacete", "careta",
-        "ceda", "cepo", "cera", "cerca", "cesta", "cesto", "chega", "chegam", "chego", "cheta", "chupeta",
-        "cloreto", "coleta", "colete", "comeres", "cometa", "cometo", "começo", "começos", "condessa",
-        "conhecera", "conhecesse", "conheceste", "conheça", "conheço", "conserto", "corneta", "corpete",
-        "costeleta", "costeletas", "cotovelo", "cotovelos", "creem", "dedo", "dedos", "deem", "degelo",
-        "desemprego", "desespero", "desprezo", "deveres", "devo", "diabrete", "dizerem", "dizeres",
-        "dizermos", "dueto", "emprego", "enredo", "enterro", "enxerto", "escrevo", "espesso", "espeto",
+        "acerca", "aceso", "acontecera", "aconteceram", "acontecesse", "aconteça", "adereço", "afazeres",
+        "alameda", "alfinete", "alfredo", "alheta", "ampulheta", "amuleto", "antonieta", "apelo", "apreço",
+        "arremesso", "atreva", "avesso", "azeda", "azedo", "baioneta", "banquete", "barrete", "beba", "bebas",
+        "bebo", "beco", "berço", "bestas", "bezerro", "bilhete", "bilhetes", "borboleta", "borrego", "break",
+        "bremen", "brinquedo", "cabelo", "cabelos", "cabeça", "cabeças", "cacete", "caderneta", "cadete",
+        "camelo", "camiseta", "cancelo", "capacete", "careta", "ceda", "cepo", "cera", "cerca", "cesta",
+        "cesto", "chega", "chegam", "chego", "cheta", "chupeta", "cloreto", "coleta", "colete", "comeres",
+        "cometa", "cometo", "começos", "condessa", "conhecera", "conhecesse", "conheceste", "conheça",
+        "conheço", "corneta", "corpete", "costeleta", "costeletas", "cotovelo", "cotovelos", "creem", "dedo",
+        "dedos", "deem", "degelo", "desemprego", "desespero", "desprezo", "deveres", "devo", "diabrete",
+        "dizerem", "dizeres", "dizermos", "dueto", "emprego", "enredo", "enxerto", "escrevo", "espesso",
         "esqueleto", "estafeta", "estatueta", "esterco", "esteve", "estrela", "estrelas", "etiqueta",
         "exagero", "excerto", "faceta", "fazerem", "fazeres", "fazermos", "flagelo", "foguete", "folheto",
         "forneça", "forreta", "gabinete", "gaeta", "gaveta", "gazeta", "gelo", "gesso", "gorjeta", "gorjetas",
@@ -1325,46 +1326,45 @@
         "pareço", "pedro", "perceba", "perco", "perda", "perneta", "pero", "pesadelo", "peso", "peta", "peva",
         "picareta", "piquete", "pirueta", "pivete", "placebo", "poderem", "poderes", "podermos", "prazeres",
         "preso", "preta", "preto", "preço", "preços", "proxeneta", "quarteto", "rabanete", "raspanete",
-        "recebo", "recomeço", "rego", "relevo", "ricochete", "rochedo", "roleta", "saberem", "saberes",
-        "sabermos", "sabonete", "sarjeta", "sebo", "seco", "seda", "selo", "selos", "serdes", "serem",
-        "seres", "sermos", "silhueta", "soberba", "soberbo", "soneto", "sorvete", "sossego", "supermodelo",
-        "tabuleta", "terdes", "terem", "teres", "termas", "terça", "terço", "teso", "tetas", "teve", "toledo",
-        "torniquete", "tornozelo", "torpedo", "travesso", "treta", "trevo", "treze", "trombeta", "trombetas",
-        "valeta", "vareta", "vedeta", "veem", "verde", "verdes", "verem", "veres", "verga", "vermos", "vesgo",
-        "vespa", "vinhedo", "viveres", "vivesse", "zebra", "zelo"
+        "recebo", "rego", "relevo", "ricochete", "rochedo", "roleta", "saberem", "saberes", "sabermos",
+        "sabonete", "sarjeta", "sebo", "seda", "selo", "selos", "serdes", "serem", "seres", "sermos",
+        "silhueta", "soberba", "soberbo", "soneto", "sorvete", "sossego", "supermodelo", "tabuleta", "terdes",
+        "terem", "teres", "termas", "terça", "terço", "teso", "tetas", "teve", "toledo", "torniquete",
+        "tornozelo", "torpedo", "travesso", "treta", "trevo", "treze", "trombeta", "trombetas", "valeta",
+        "vareta", "vedeta", "veem", "verde", "verdes", "verem", "veres", "verga", "vermos", "vesgo", "vespa",
+        "vinhedo", "viveres", "vivesse", "zebra", "zelo"
       ],
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨e⟩ is [e] in these words. The spelling does not show the height of a stressed mid vowel. 188 words have this vowel in Infopédia, and 90 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨e⟩ is [e] in these words. The spelling does not show the height of a stressed mid vowel. 179 words have this vowel in Infopédia, and 90 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "PT_WORD_CLOSE_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "o",
       "stress": "stressed",
       "word": [
         "abortos", "adolfo", "agridoce", "alvoroço", "amore", "ampola", "arroto", "arroz", "autocontrolo",
         "azoto", "balofo", "bob", "boba", "bobo", "boda", "bodas", "bolha", "bolsa", "bozo", "canhoto",
-        "cebola", "choco", "cholo", "choro", "chova", "close", "colcha", "coldre", "colosso", "comam",
-        "confortos", "conosco", "corra", "corro", "corso", "cosa", "coto", "coxa", "coxo", "crosta", "decoro",
-        "deposto", "desacordo", "desgosto", "dobro", "dojo", "dorminhoco", "doze", "entrecosto", "envolto",
-        "enxofre", "esboço", "esboços", "escolha", "escroto", "esgoto", "esposa", "estocolmo", "estofo",
-        "exposto", "filantropo", "fodam", "fodo", "folha", "folhas", "forca", "forro", "força", "foste",
-        "fostes", "gafanhoto", "garota", "garoto", "gogo", "gol", "golo", "gomes", "gorda", "gordo", "gorro",
-        "gosto", "gozo", "indisposto", "iodo", "kosovo", "lagosta", "leopoldo", "maldisposto", "maroto",
-        "masmorra", "mocho", "mofo", "mordo", "morno", "morra", "morro", "mosca", "moscovo", "motocross",
-        "mova", "mozart", "moça", "nicolas", "nojo", "novo", "oposto", "parolo", "pescoço", "podre", "polpa",
-        "ponham", "porem", "pormos", "porra", "poça", "pressuposto", "proposto", "quatorze", "raposa",
-        "recobro", "recolha", "recolho", "reforço", "renome", "repolho", "rodolfo", "rogo", "rola", "rolha",
-        "rosca", "rosto", "roto", "roxo", "senhora", "senhoras", "soldo", "solta", "solto", "soltos", "soro",
-        "soto", "suposto", "togo", "tolo", "tomo", "torno", "torre", "torso", "torço", "tosco", "transtorno",
-        "troço", "videojogo", "volvo", "zarolho", "zorro"
+        "cebola", "choco", "cholo", "chova", "close", "colcha", "coldre", "colosso", "comam", "confortos",
+        "conosco", "corra", "corro", "corso", "cosa", "coto", "coxa", "coxo", "crosta", "decoro", "deposto",
+        "desacordo", "desgosto", "dobro", "dojo", "dorminhoco", "doze", "entrecosto", "envolto", "enxofre",
+        "esboço", "esboços", "escolha", "escroto", "esgoto", "esposa", "estocolmo", "estofo", "exposto",
+        "filantropo", "fodam", "fodo", "folha", "folhas", "forca", "força", "foste", "fostes", "gafanhoto",
+        "garota", "garoto", "gogo", "gol", "golo", "gomes", "gorda", "gordo", "gorro", "gozo", "indisposto",
+        "iodo", "kosovo", "lagosta", "leopoldo", "maldisposto", "maroto", "masmorra", "mocho", "mofo",
+        "mordo", "morno", "morra", "morro", "mosca", "moscovo", "motocross", "mova", "mozart", "moça",
+        "nicolas", "nojo", "novo", "oposto", "parolo", "pescoço", "podre", "polpa", "ponham", "porem",
+        "pormos", "porra", "poça", "pressuposto", "proposto", "quatorze", "raposa", "recobro", "recolha",
+        "recolho", "renome", "repolho", "rodolfo", "rolha", "rosca", "rosto", "roto", "roxo", "senhora",
+        "senhoras", "soldo", "soltos", "soro", "soto", "suposto", "togo", "tolo", "torre", "torso", "torço",
+        "tosco", "transtorno", "videojogo", "volvo", "zarolho", "zorro"
       ],
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. 116 words have this vowel in Infopédia, and 40 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. 105 words have this vowel in Infopédia, and 40 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "PT_STRONG_STEM_ER_OPEN",

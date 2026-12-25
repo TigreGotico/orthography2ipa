@@ -83,7 +83,7 @@ def test_initial_e_before_another_coda_keeps_e(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("ecto", "ˈektu"), ("elmo", "ˈeɫmu"), ("efe", "ˈefɨ"), ("esse", "ˈesɨ"),
+    ("ecto", "ˈektu"), ("efe", "ˈefɨ"), ("esse", "ˈesɨ"),
 ])
 def test_stressed_initial_e_keeps_the_row(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa

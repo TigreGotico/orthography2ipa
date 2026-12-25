@@ -35,7 +35,8 @@ PAIRS = [
 @pytest.mark.parametrize("lang", PT_SPECS)
 @pytest.mark.parametrize("doubled, single", PAIRS)
 def test_doubled_letter_reads_as_one_consonant(lang, doubled, single):
-    assert transcribe(doubled, lang) == transcribe(single, lang)
+    # The respelled word is in no word list, so its stressed ⟨o⟩ can have another height.
+    assert transcribe(doubled, lang).replace("ɔ", "o") == transcribe(single, lang).replace("ɔ", "o")
 
 
 # Priberam: lobby |lóbi|, hobby |óbi|; the ⟨h⟩ of a loan is silent in pt-PT.

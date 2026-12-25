@@ -1155,7 +1155,7 @@
     },
     {
       "id": "BR_PLURAL_OPEN_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
@@ -1172,7 +1172,7 @@
     },
     {
       "id": "BR_PLURAL_CLOSE_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "o",
       "stress": "stressed",
       "word": [
@@ -1189,8 +1189,10 @@
     },
     {
       "id": "BR_WORD_OPEN_EI",
-      "phonemes": ["ej"],
-      "surface": "ɛj",
+      "phonemes": ["e"],
+      "surface": "ɛ",
+      "grapheme": ["ei"],
+      "followed_by_phoneme": ["j"],
       "stress": "stressed",
       "word": [
         "assembleia", "colmeia", "diarreia", "estreia", "europeia", "europeias", "galileia", "geleia",
@@ -1203,8 +1205,10 @@
     },
     {
       "id": "BR_WORD_OPEN_OI",
-      "phonemes": ["oj"],
-      "surface": "ɔj",
+      "phonemes": ["o"],
+      "surface": "ɔ",
+      "grapheme": ["oi"],
+      "followed_by_phoneme": ["j"],
       "stress": "stressed",
       "word": [
         "androide", "asteroide", "boia", "hemorroidas", "heroica", "heroico", "joia", "paranoia", "paranoico",
@@ -1217,7 +1221,7 @@
     },
     {
       "id": "BR_WORD_OPEN_E",
-      "phonemes": ["e", "ɛ", "ɨ"],
+      "phonemes": ["e", "ɛ"],
       "surface": "ɛ",
       "stress": "stressed",
       "word": [
@@ -1252,8 +1256,8 @@
         "estiveram", "estivesse", "estiveste", "estratosfera", "estresse", "eterno", "eva", "evangelho",
         "excesso", "exceto", "expert", "expresso", "extra", "extraterrestre", "farelo", "faroeste", "febre",
         "fera", "fere", "ferro", "ferros", "ferve", "festa", "festas", "feto", "fezes", "fizer", "fizera",
-        "fizeram", "fizesse", "fizeste", "fizestes", "flagelo", "flecha", "flerte", "floresta", "fresta",
-        "frete", "galera", "garçonete", "genebra", "germe", "gesto", "gilberto", "gilete", "greve", "guerra",
+        "fizeram", "fizesse", "fizeste", "fizestes", "flagelo", "flecha", "floresta", "fresta", "frete",
+        "galera", "garçonete", "genebra", "germe", "gesto", "gilberto", "gilete", "greve", "guerra",
         "guilherme", "helga", "hera", "herege", "hermes", "herpes", "hertz", "homero", "honesta", "honesto",
         "houver", "houveram", "houvesse", "houvessem", "humberto", "imerso", "impeça", "impressa", "impresso",
         "incerto", "incesto", "incompleto", "incorreto", "indireta", "indiscreta", "indiscreto", "inerte",
@@ -1279,15 +1283,15 @@
         "querem", "queres", "quero", "quieto", "quimera", "quiser", "quisera", "quiseram", "quisesse",
         "quiseste", "raquete", "rebelde", "recebe", "recesso", "recomeça", "record", "regra", "regressa",
         "regresso", "reles", "relva", "remessa", "remete", "repete", "repleto", "reserva", "resta", "resto",
-        "reta", "reto", "retrocesso", "reverso", "reza", "roberta", "roberto", "seca", "secreto", "seleto",
-        "selma", "selva", "semestre", "seque", "sequer", "sequestro", "serva", "servo", "sesta", "set",
-        "seta", "severas", "severo", "sexy", "silvestre", "sincero", "souber", "souberam", "soubesse",
-        "soubessem", "soubeste", "subalterno", "submerso", "submete", "sucesso", "sudeste", "sudoeste",
-        "sueco", "supera", "taberna", "talheres", "tarefa", "taverna", "tcheco", "tebas", "techno", "tecla",
-        "tele", "telmo", "tera", "termas", "termo", "terno", "terras", "terrestre", "tesla", "testa", "teste",
-        "teta", "teto", "tibete", "tiver", "tivera", "tiveram", "tiverem", "tiveres", "tivermos", "tivesse",
-        "tivessem", "tivesses", "tiveste", "toalete", "topete", "trajeto", "travessa", "treco", "trepa",
-        "treva", "trevas", "trieste", "trimestre", "trompete", "tropeça", "trouxer", "trouxeram", "trouxesse",
+        "reta", "reto", "retrocesso", "reverso", "reza", "roberta", "roberto", "secreto", "seleto", "selma",
+        "selva", "semestre", "seque", "sequer", "sequestro", "serva", "servo", "sesta", "set", "seta",
+        "severas", "severo", "sexy", "silvestre", "sincero", "souber", "souberam", "soubesse", "soubessem",
+        "soubeste", "subalterno", "submerso", "submete", "sucesso", "sudeste", "sudoeste", "sueco", "supera",
+        "taberna", "talheres", "tarefa", "taverna", "tcheco", "tebas", "techno", "tecla", "tele", "telmo",
+        "tera", "termas", "termo", "terno", "terras", "terrestre", "tesla", "testa", "teste", "teta", "teto",
+        "tibete", "tiver", "tivera", "tiveram", "tiverem", "tiveres", "tivermos", "tivesse", "tivessem",
+        "tivesses", "tiveste", "toalete", "topete", "trajeto", "travessa", "treco", "trepa", "treva",
+        "trevas", "trieste", "trimestre", "trompete", "tropeça", "trouxer", "trouxeram", "trouxesse",
         "trouxeste", "universo", "uretra", "valete", "veda", "velcro", "velha", "velhas", "velho", "velhos",
         "venera", "vera", "verba", "verbo", "verme", "verso", "versos", "vesta", "veste", "vete", "veto",
         "videocassete", "vier", "vieram", "vierem", "viesse", "viessem", "vieste", "violoncelo", "xavier",
@@ -1296,11 +1300,11 @@
       "source_id": "unified_lexicon_michaelis",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨e⟩ is [ɛ] in these words. The spelling does not show the height of a stressed mid vowel. 347 words have this vowel in Michaelis, and 312 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨e⟩ is [ɛ] in these words. The spelling does not show the height of a stressed mid vowel. 345 words have this vowel in Michaelis, and 312 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "BR_WORD_OPEN_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
@@ -1346,24 +1350,24 @@
         "recorde", "recorte", "redor", "reforma", "remorso", "remoto", "resposta", "retoque", "reviravolta",
         "revolta", "ricota", "robe", "robson", "roca", "rocha", "roda", "rodas", "roque", "rosa", "rosas",
         "rota", "roça", "sacerdote", "sacola", "senhora", "serrote", "shopping", "short", "shot", "shotgun",
-        "simbiose", "sinagoga", "sobe", "sobra", "soco", "soda", "sofre", "sogra", "soja", "sola", "solo",
-        "sonoro", "sorte", "sova", "subsolo", "suor", "supernova", "suporte", "suporto", "suposta",
-        "supostos", "tapioca", "teleporte", "teletransporte", "terremoto", "thor", "toca", "tocam", "tocha",
-        "toque", "tor", "tora", "torce", "torcicolo", "torna", "tornam", "torne", "tornem", "toro", "torque",
-        "torta", "tortas", "tortos", "tosa", "tosse", "totem", "transmorfo", "transporte", "transportes",
-        "troca", "trombose", "tropa", "trote", "troço", "tuberculose", "uniforme", "vambora", "velhota",
-        "velhote", "veloz", "viola", "vitrola", "vodca", "vodka", "volga", "volta", "voltas", "volte",
-        "volto", "vossa", "vossas", "vosso", "vossos", "vota", "vote", "votem", "voto", "voz", "vozes", "wok",
-        "xarope", "xota", "xoxota"
+        "simbiose", "sinagoga", "sobe", "sobra", "soda", "sofre", "sogra", "soja", "sola", "solo", "sonoro",
+        "sorte", "sova", "subsolo", "suor", "supernova", "suporte", "suporto", "suposta", "supostos",
+        "tapioca", "teleporte", "teletransporte", "terremoto", "thor", "toca", "tocam", "tocha", "toque",
+        "tor", "tora", "torce", "torcicolo", "torna", "tornam", "torne", "tornem", "toro", "torque", "torta",
+        "tortas", "tortos", "tosa", "tosse", "totem", "transmorfo", "transporte", "transportes", "troca",
+        "trombose", "tropa", "trote", "troço", "tuberculose", "uniforme", "vambora", "velhota", "velhote",
+        "veloz", "viola", "vitrola", "vodca", "vodka", "volga", "volta", "voltas", "volte", "volto", "vossa",
+        "vossas", "vosso", "vossos", "vota", "vote", "votem", "voto", "voz", "vozes", "wok", "xarope", "xota",
+        "xoxota"
       ],
       "source_id": "unified_lexicon_michaelis",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. 300 words have this vowel in Michaelis, and 200 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. 299 words have this vowel in Michaelis, and 200 forms, most of them of verbs, in WikiPron. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "BR_WORD_CLOSE_O",
-      "phonemes": ["o", "ɔ", "u"],
+      "phonemes": ["o", "ɔ"],
       "surface": "o",
       "stress": "stressed",
       "word": [
@@ -1372,7 +1376,7 @@
       "source_id": "unified_lexicon_michaelis",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. 3 words have this vowel in Michaelis. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height."
+      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. 3 words have this vowel in Michaelis. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list."
     },
     {
       "id": "PT_LEX_CLOSE_O",

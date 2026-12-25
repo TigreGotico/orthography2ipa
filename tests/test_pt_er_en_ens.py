@@ -164,7 +164,7 @@ def test_pt_pt_en_plural_is_not_a_final_n(engines, word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("hífen", "ˈifẽj̃"), ("pólen", "ˈpɔlẽj̃"), ("líquen", "ˈlikẽj̃"),
-    ("bens", "ˈbẽj̃s"), ("homens", "ˈõmẽj̃s"), ("jovens", "ˈʒovẽj̃s"),
+    ("bens", "ˈbẽj̃s"), ("homens", "ˈõmẽj̃s"), ("jovens", "ˈʒɔvẽj̃s"),
     ("parabéns", "paɾaˈbẽj̃s"), ("viagens", "viˈaʒẽj̃s"),
 ])
 def test_pt_br_final_en_and_ens_end_in_the_nasal_diphthong(

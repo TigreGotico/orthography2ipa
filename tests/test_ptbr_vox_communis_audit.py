@@ -33,7 +33,7 @@ def test_initial_ex_before_a_vowel_is_voiced(word, expected):
 
 
 @pytest.mark.parametrize("word, expected", [
-    ("extra", "ˈestɾɐ"),       # ⟨ex⟩ before a consonant: a coda, not voiced
+    ("extra", "ˈɛstɾɐ"),       # ⟨ex⟩ before a consonant: a coda, not voiced
     ("sexo", "ˈsɛksu"),        # medial ⟨-ex-⟩: [ks] (VOLP «sexo (cs)»), not voiced
     ("mexer", "meˈʃeɾ"),       # medial ⟨-ex-⟩ with no VOLP mark: ʃ
     ("deixar", "dejˈʃaɾ"),    # ⟨x⟩ after a diphthong: ʃ
