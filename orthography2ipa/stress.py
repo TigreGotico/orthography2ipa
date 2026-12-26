@@ -1224,6 +1224,58 @@ def _plugin_stress(word, syllables, lang):
     return plugin.stressed_index(word, list(syllables), lang)
 
 
+def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables,
+                  neutral: bool = True) -> Optional[int]:
+    """The stress that a table of *rules* gives, or None where only the default applies.
+    ``syllables(word)`` divides a base of ``neutral_endings``."""
+    n = len(sylls)
+    lowered = word.lower()
+    # a listed word has its stress counted from the end
+    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", lowered), 0)
+    if 0 < n_from_end <= n:
+        return n - n_from_end
+    if n <= 1:
+        return None
+
+    # 1. written accent overrides everything
+    if rules.marked_vowels:
+        marked = set(rules.marked_vowels)
+        for idx, syllable in enumerate(sylls):
+            if any(ch in marked for ch in syllable):
+                return idx
+
+    # 2. oxytone endings — longest first so '-im' wins over '-m'
+    for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return n - 1
+
+    # 3. forced paroxytone endings
+    for ending in sorted(rules.penult_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return n - 2
+
+    # 4. forced proparoxytone endings — the end-anchored twin of rule 3,
+    #    for the two-syllable pre-stressed suffixes (English -ity, -ography).
+    for ending in sorted(rules.antepenult_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return max(0, n - 3)
+
+    # the start-anchored twin of the ending rules (English about, control, remember)
+    if lowered.startswith(rules.second_stress_beginnings):
+        return 1
+
+    # an inflected word has the stress of its base (Dutch minuut, minuten)
+    for ending, bases in sorted(rules.neutral_endings if neutral else (), key=lambda p: len(p[0]), reverse=True):
+        if len(ending) < len(lowered) and lowered.endswith(ending):
+            for base in bases:
+                stem = lowered[:-len(ending)] + base
+                index = _known_stress(stem, rules, syllables(stem), syllables, len(base) < len(ending))
+                if index is not None and index < n:
+                    return index
+            return None
+    return None
+
+
 def detect_stress(
     word: str,
     rules: StressRules,
@@ -1235,7 +1287,7 @@ def detect_stress(
 
     Precedence: written accents (``rules.marked_vowels``), ``final_stress_endings``,
     ``penult_stress_endings``, ``antepenult_stress_endings``,
-    ``second_stress_beginnings``, then
+    ``second_stress_beginnings``, ``neutral_endings``, then
     ``rules.default_position``. A default that falls wholly inside an
     ``unstressed_prefixes`` entry moves to the first syllable after the prefix, unless
     that syllable is final and open or has a ``schwa_rimes`` rime. A monosyllable is
@@ -1262,39 +1314,11 @@ def detect_stress(
         if index is not None:
             return max(0, min(index, n - 1))
 
-    # a listed word has its stress counted from the end
-    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", word.lower()), 0)
-    if 0 < n_from_end <= n:
-        return n - n_from_end
-
-    # 1. written accent overrides everything
-    if rules.marked_vowels:
-        marked = set(rules.marked_vowels)
-        for idx, syllable in enumerate(sylls):
-            if any(ch in marked for ch in syllable):
-                return idx
-
+    known = _known_stress(word, rules, sylls, lambda stem: _syllables_for(stem, lang, rules.diphthongs,
+                                                                          syllabifier=syllabifier))
+    if known is not None:
+        return known
     lowered = word.lower()
-
-    # 2. oxytone endings — longest first so '-im' wins over '-m'
-    for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return n - 1
-
-    # 3. forced paroxytone endings
-    for ending in sorted(rules.penult_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return n - 2
-
-    # 4. forced proparoxytone endings — the end-anchored twin of rule 3,
-    #    for the two-syllable pre-stressed suffixes (English -ity, -ography).
-    for ending in sorted(rules.antepenult_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return max(0, n - 3)
-
-    # the start-anchored twin of the ending rules (English about, control, remember)
-    if lowered.startswith(rules.second_stress_beginnings):
-        return 1
 
     # 5. default position, clamped into the word.
     #    Positive values anchor from the start (1 = first syllable).

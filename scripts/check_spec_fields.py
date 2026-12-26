@@ -90,6 +90,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.noncohering_base_final": {"values": ((("ɐ", "a"),),),
                                            "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},
+    "StressRules.neutral_endings": {"values": ((("a", ("",)),),), "context": {"final_stress_endings": ("k",)}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),

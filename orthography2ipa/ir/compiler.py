@@ -1502,6 +1502,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             if len(words) != len(st.stress_words):
                 raise ValueError("stress_words: two keys are the same word in lowercase NFC")
             stress["words"] = [[w, n] for w, n in sorted(words.items())]
+        if st.neutral_endings:
+            stress["neutral"] = [[e, list(bases)] for e, bases in sorted(st.neutral_endings, key=lambda p: (-len(p[0]), p[0]))]
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
