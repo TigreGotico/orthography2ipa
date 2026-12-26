@@ -8100,7 +8100,7 @@
       "taliban": 1, "taser": 2, "thriller": 2, "tiktoker": 2, "toner": 2, "topless": 1,
       "trailer": 2, "trapper": 2, "tsunami": 2, "tsunamis": 2, "versus": 2, "videoclip": 1,
       "vodcast": 1, "webcam": 1, "wiki": 2, "wikis": 2, "windsurf": 1, "workshop": 1,
-      "yeti": 2, "yetis": 2, "écran": 1
+      "yeti": 2, "yetis": 2, "écran": 1, "écrans": 1
     },
     "neutral_endings": {"s": [""], "ls": [], "rs": [], "ss": [], "xs": [], "zs": []},
     "onset_clusters": ["bl", "br", "bɫ", "bɾ", "bʀ", "bʁ", "bʎ", "bχ", "dr", "dɾ", "dʀ", "dʁ", "dʎ", "dχ", "fl", "fr", "fɫ", "fɾ", "fʀ", "fʁ", "fʎ", "fχ", "kl", "kr", "kɫ", "kɾ", "kʀ", "kʁ", "kʎ", "kχ", "pl", "pr", "pɫ", "pɾ", "pʀ", "pʁ", "pʎ", "pχ", "tl", "tr", "tɫ", "tɾ", "tʀ", "tʁ", "tʎ", "tχ", "vl", "vr", "vɫ", "vɾ", "vʀ", "vʁ", "vʎ", "vχ", "ðr", "ðɾ", "ðʀ", "ðʁ", "ðʎ", "ðχ", "ɡl", "ɡr", "ɡɫ", "ɡɾ", "ɡʀ", "ɡʁ", "ɡʎ", "ɡχ", "ɣl", "ɣr", "ɣɫ", "ɣɾ", "ɣʀ", "ɣʁ", "ɣʎ", "ɣχ", "βl", "βr", "βɫ", "βɾ", "βʀ", "βʁ", "βʎ", "βχ"],
