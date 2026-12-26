@@ -35,7 +35,7 @@ MONOPHTHONG = {
     "continuei": "kõtiˈnwe",
     "sei": "ˈse",
     "amêijoa": "ɐˈmeʒwɐ",
-    "gêiser": "ˈʒezɨɾ",
+    "gêiser": "ˈʒezɛɾ",
 }
 
 #: ⟨ei⟩ before a vowel keeps the glide, as in pt-PT.

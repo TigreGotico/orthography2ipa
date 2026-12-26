@@ -76,7 +76,7 @@ class TestCanonicalForm:
         vocabulary |= {"has_stress", "idx_eq_stressed", "idx_lt_stressed", "idx_gt_stressed",
                        "idx_eq_stressed_minus_1", "idx_in_secondary", "coda", "onset", "nucleus",
                        "lit", "group", "any", "set", "bol", "eol", "seq", "alt", "opt", "star",
-                       "plus", "ahead", "behind"}
+                       "plus", "ahead", "behind", "other", "later"}
         found = set()
 
         def walk(v):

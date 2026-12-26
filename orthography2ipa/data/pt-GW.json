@@ -152,6 +152,11 @@
     }
   },
   "allophone_rules": [
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for Guinea-Bissau Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
+    {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for Guinea-Bissau Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
+    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Guinea-Bissau Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Guinea-Bissau Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Guinea-Bissau Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_PRETONIC_I_GLIDE_ION",
       "phonemes": [],
@@ -489,6 +494,12 @@
       "phonemes": [],
       "surface": "i",
       "notes": "DISABLED for Guinea-Bissau Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
+    },
+    {
+      "id": "PT_INITIAL_E_ERGUER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED for Guinea-Bissau Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese, and this rule is one of them. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
       "id": "PT_INITIAL_E_OPEN_CANDIDATE_E",

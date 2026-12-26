@@ -80,9 +80,10 @@ def test_pt_written_mode_keeps_tl_as_one_onset():
         assert [it.syllabify_text(w)[0] for w, _ in TL_GOLD] == [g for _, g in TL_GOLD], lang
 
 
-def test_pt_phonological_mode_still_splits_tl():
+def test_pt_phonological_mode_keeps_tl_as_one_onset():
+    # Infopédia and Michaelis print the stress mark before ⟨tl⟩: ɐˈtlɛtɐ, aˈtlãtiku.
     text, _ = interpreter("pt-PT").syllabify_text("atlas atleta Atlântico", "phonological")
-    assert text == "at.las at.le.ta At.lân.ti.co"
+    assert text == "a.tlas a.tle.ta A.tlân.ti.co"
 
 
 def test_pt_written_mode_keeps_the_dl_of_prefix_ad_apart():

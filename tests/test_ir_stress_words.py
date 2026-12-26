@@ -18,7 +18,7 @@ from orthography2ipa.schema import StressRulesModel
 from orthography2ipa.stress import detect_stress
 
 LUA = Path(__file__).resolve().parent.parent / "scripts" / "ir_lua_cli.lua"
-TABLE = {"campus": 2, "internet": 1, "cônjuge": 2, "campus3": 3}
+TABLE = {"cactus": 2, "abut": 1, "cônjuge": 2, "cactus3": 3}
 
 
 def fragment(table=TABLE):
@@ -39,12 +39,12 @@ def lua_reading(word, tmp_path, *fragments):
 
 # (input, reading on dev, reading with TABLE). The readings come from the ending rules
 # of pt-PT: -s and -t end a word with final or penult stress; "cônjuge" has a written
-# accent; "campus-internet" is a compound whose members are looked up one by one.
+# accent; "cactus-abut" is a compound whose members are looked up one by one.
 CASES = [
-    ("campus", "kɐ̃ˈpuʃ", "ˈkɐ̃puʃ"),
-    ("internet", "ĩˈtɛɾnɨt", "ĩtɨɾˈnɛt"),
+    ("cactus", "kɐkˈtuʃ", "ˈkaktuʃ"),
+    ("abut", "ˈabut", "ɐˈbut"),
     ("cônjuge", "ˈkõʒuʒɨ", "kõˈʒuʒɨ"),
-    ("campus-internet", "kɐ̃ˌpuz ĩˈtɛɾnɨt", "ˌkɐ̃puz ĩtɨɾˈnɛt"),
+    ("cactus-abut", "kɐkˌtuz ˈabut", "ˌkaktuz ɐˈbut"),
     ("falar", "fɐˈlaɾ", "fɐˈlaɾ"),
 ]
 
@@ -63,47 +63,47 @@ def test_the_lua_interpreter_gives_the_same_reading(word, default, listed, tmp_p
 
 
 def test_a_position_beyond_the_syllable_count_runs_the_normal_decision():
-    # "campus" has 2 syllables: 3 does not apply.
-    assert python_reading("campus", fragment({"campus": 3})) == "kɐ̃ˈpuʃ"
+    # "cactus" has 2 syllables: 3 does not apply.
+    assert python_reading("cactus", fragment({"cactus": 3})) == "kɐkˈtuʃ"
 
 
 def test_a_key_in_any_case_or_normal_form_is_lowercase_nfc_in_the_ir():
-    ir = build_ir("pt-PT", fragments=[fragment({"Campus": 2, unicodedata.normalize("NFD", "cônjuge"): 2})])
-    assert ir["stress"]["words"] == [["campus", 2], ["cônjuge", 2]]
-    assert python_reading("campus", fragment({"Campus": 2})) == "ˈkɐ̃puʃ"
+    ir = build_ir("pt-PT", fragments=[fragment({"Cactus": 2, unicodedata.normalize("NFD", "cônjuge"): 2})])
+    assert ir["stress"]["words"] == [["cactus", 2], ["cônjuge", 2]]
+    assert python_reading("cactus", fragment({"Cactus": 2})) == "ˈkaktuʃ"
 
 
 def test_the_ir_has_no_words_field_without_a_table():
-    assert "words" not in build_ir("pt-PT")["stress"]
+    assert "words" not in build_ir("es-ES")["stress"]
     assert "words" not in build_ir("pt-PT", fragments=[fragment({})])["stress"]
 
 
 def test_a_spec_stress_block_takes_the_table():
     spec = registry.get("pt-PT")
-    spec = dataclasses.replace(spec, stress=dataclasses.replace(spec.stress, stress_words=(("campus", 2),)))
+    spec = dataclasses.replace(spec, stress=dataclasses.replace(spec.stress, stress_words=(("cactus", 2),)))
     ir = build_ir("pt-PT", spec=spec)
-    assert ir["stress"]["words"] == [["campus", 2]]
-    assert Interpreter(layout.encode(ir)).transcribe("campus") == "ˈkɐ̃puʃ"
+    assert ir["stress"]["words"] == [["cactus", 2]]
+    assert Interpreter(layout.encode(ir)).transcribe("cactus") == "ˈkaktuʃ"
 
 
 def test_the_rules_engine_decision_reads_the_table():
     ending = {"final_stress_endings": ["s"]}
-    listed = build_stress_rules({**ending, "stress_words": {"campus": 2}})
-    assert detect_stress("campus", listed, ["cam", "pus"]) == 0
-    assert detect_stress("campus", build_stress_rules(ending), ["cam", "pus"]) == 1
+    listed = build_stress_rules({**ending, "stress_words": {"cactus": 2}})
+    assert detect_stress("cactus", listed, ["cac", "tus"]) == 0
+    assert detect_stress("cactus", build_stress_rules(ending), ["cac", "tus"]) == 1
 
 
 @pytest.mark.parametrize("bad", [0, -1, "2", 1.5, True, None])
 def test_a_wrong_position_is_refused(bad):
     with pytest.raises(ValueError, match="stress_words"):
-        build_stress_rules({"stress_words": {"campus": bad}})
+        build_stress_rules({"stress_words": {"cactus": bad}})
     with pytest.raises(ValueError, match="stress_words"):
-        build_ir("pt-PT", fragments=[fragment({"campus": bad})])
+        build_ir("pt-PT", fragments=[fragment({"cactus": bad})])
     with pytest.raises(pydantic.ValidationError):
-        StressRulesModel(stress_words={"campus": bad})
+        StressRulesModel(stress_words={"cactus": bad})
 
 
-@pytest.mark.parametrize("bad", [["campus"], {"": 1}, "campus"])
+@pytest.mark.parametrize("bad", [["cactus"], {"": 1}, "cactus"])
 def test_a_wrong_table_is_refused(bad):
     with pytest.raises(ValueError, match="stress_words"):
         build_stress_rules({"stress_words": bad})
@@ -111,9 +111,9 @@ def test_a_wrong_table_is_refused(bad):
 
 def test_two_keys_of_one_word_are_refused():
     with pytest.raises(ValueError, match="same word"):
-        build_ir("pt-PT", fragments=[fragment({"campus": 2, "Campus": 1})])
+        build_ir("pt-PT", fragments=[fragment({"cactus": 2, "Cactus": 1})])
 
 
 def test_an_ipa_word_entry_wins_over_the_table():
-    both = {**fragment({"campus": 2}), "words": {"campus": "kɐ̃ˈpuʃ"}}
-    assert python_reading("campus", both) == "kɐ̃ˈpuʃ"
+    both = {**fragment({"cactus": 2}), "words": {"cactus": "kɐkˈtuʃ"}}
+    assert python_reading("cactus", both) == "kɐkˈtuʃ"

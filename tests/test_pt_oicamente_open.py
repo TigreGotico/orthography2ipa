@@ -43,8 +43,8 @@ OPEN_ADVERBS = ["heroicamente", "estoicamente", "paranoicamente"]
 CLOSE = ["estoicismo", "boicote", "boicotar", "moicano", "boicotamente"]
 
 PINNED = {
-    "pt-PT-x-terceira": {"heroicamente": "ɨˌɾojkɐˈmẽtɨ", "estoicamente": "iʃˌtojkɐˈmẽtɨ"},
-    "pt-PT-x-sao-miguel": {"heroicamente": "ɨˌɾøkɐˈmẽtɨ", "estoicamente": "iʃˌtøkɐˈmẽtɨ"},
+    "pt-PT-x-terceira": {"heroicamente": "iˌɾojkɐˈmẽtɨ", "estoicamente": "iʃˌtojkɐˈmẽtɨ"},
+    "pt-PT-x-sao-miguel": {"heroicamente": "iˌɾøkɐˈmẽtɨ", "estoicamente": "iʃˌtøkɐˈmẽtɨ"},
     "pt-AO": {"heroicamente": "eˌɾojkaˈmẽtɨ", "estoicamente": "eʃˌtojkaˈmẽtɨ"},
     "pt-CV": {"heroicamente": "eˌrojkɐˈmẽte", "estoicamente": "esˌtojkɐˈmẽte"},
     "pt-GW": {"heroicamente": "eˌrojkɐˈmẽte", "estoicamente": "esˌtojkɐˈmẽte"},
