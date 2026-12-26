@@ -1,5 +1,9 @@
 # Changelog
 
+## [11.2.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.2.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.2.0a1...11.2.0a2)
+
 ## [11.2.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.2.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.1.0a2...11.2.0a1)
@@ -374,10 +378,6 @@
 ## [9.2.0a2](https://github.com/TigreGotico/orthography2ipa/tree/9.2.0a2) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/9.2.0a1...9.2.0a2)
-
-**Merged pull requests:**
-
-- refactor: move tests, examples and docs off ipa\_beam and ipa\_best [\#3283](https://github.com/TigreGotico/orthography2ipa/pull/3283) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [9.2.0a1](https://github.com/TigreGotico/orthography2ipa/tree/9.2.0a1) (2026-12-11)
 
