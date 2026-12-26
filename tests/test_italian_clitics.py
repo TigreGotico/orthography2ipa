@@ -62,6 +62,8 @@ def test_one_z_between_vowels(it, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("neutro", "ˈnɛwtro"), ("feudo", "ˈfɛwdo"), ("duetto", "duˈetːo"),
+    ("contemporanei", "kontempoˈranej"), ("idonei", "iˈdɔnej"),
+    ("ebrei", "eˈbrɛj"), ("triumviro", "triˈumviro"), ("elixir", "eliɡˈzir"),
     ("fluente", "fluˈɛnte"), ("altresì", "altreˈsi"), ("asincrono", "aˈsiŋkrono"),
 ])
 def test_dipin_headwords(it, word, ipa):
