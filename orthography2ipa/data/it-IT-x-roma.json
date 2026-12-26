@@ -5,6 +5,8 @@
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
   "word_exceptions": {
+    "miosi": "miˈɔsi",
+    "meiosi": "mejˈɔsi",
     "rispettuoso": "rispetːuˈoso",
     "rispettuosa": "rispetːuˈosa",
     "rispettuosi": "rispetːuˈosi",

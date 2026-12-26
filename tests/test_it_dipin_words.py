@@ -154,3 +154,17 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
 ])
 def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
     assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word,page,ipa", [
+    ("adenoma", 237, "adeˈnɔma"), ("sarcoma", 834, "sarˈkɔma"), ("roma", 816, "ˈroma"),
+    ("tiroideo", 917, "tirojˈdɛo"), ("eroico", 482, "eˈrɔjko"), ("giambico", 527, "ˈdʒambiko"),
+    ("testuggine", 913, "teˈstudːʒine"), ("pernici", 739, "perˈnitʃi"), ("panacea", 720, "panaˈtʃɛa"),
+    ("pleurico", 756, "ˈplɛwriko"), ("miosi", 660, "miˈɔzi"), ("glioma", 534, "ɡliˈɔma"),
+    ("rebus", 798, "ˈrɛbus"), ("deficit", 443, "ˈdɛfitʃit"), ("ameba", 256, "aˈmɛba"),
+    ("napoli", 682, "ˈnapoli"), ("genova", 522, "ˈdʒɛnova"), ("stefano", 886, "ˈstɛfano"), ("davide", 439, "ˈdavide"),
+    ("giuseppe", 532, "dʒuˈzɛpːe"), ("antonio", 266, "anˈtɔnjo"), ("europa", 488, "ewˈrɔpa"),
+    ("venezia", 956, "veˈnɛttsja"), ("canada", 354, "ˈkanada"), ("everest", 489, "ˈɛverest"),
+])
+def test_name_learned_noun_or_loan(word, page, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
