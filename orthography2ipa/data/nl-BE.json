@@ -125,6 +125,8 @@
     ]
   },
   "word_exceptions": {
+    "mispel": "ˈmɪspəl",
+    "haspel": "ˈɦɑspəl",
     "choco": "ˈʃoːkoː", "kabinetschef": "kaːbiˈnɛtʃɛf", "kabinetschefs": "kaːbiˈnɛtʃɛfs", "stationschef": "staːˈtʃɔnʃɛf", "korpschef": "ˈkɔr̥pʃɛf", "perschef": "ˈpɛrʃɛf", "souschef": "ˈsuʃɛf", "regeringschef": "rəˈɣeːrɪŋʃɛf", "afdelingschef": "ˈɑvdeːlɪŋʃɛf", "personeelschef": "pɛrsoːˈneːlʃɛf", "stationschefs": "staːˈtʃɔnʃɛfs", "korpschefs": "ˈkɔr̥pʃɛfs", "perschefs": "ˈpɛrʃɛfs", "souschefs": "ˈsuʃɛfs", "regeringschefs": "rəˈɣeːrɪŋʃɛfs", "afdelingschefs": "ˈɑvdeːlɪŋʃɛfs", "personeelschefs": "pɛrsoːˈneːlʃɛfs", "buschauffeur": "ˈbʏʃouføːr̥", "buschauffeurs": "ˈbʏʃouføːrs", "reischeque": "ˈrɛiʃɛk", "kascheque": "ˈkɑʃɛk", "verrekeningscheque": "vəˈreːkənɪŋʃɛk", "reischarter": "ˈrɛiʃɑrtər̥", "buschauffeuse": "ˈbʏʃouføːzə", "bevel": "bəˈvɛl",
     "gestel": "ɣəˈstɛl",
     "gezel": "ɣəˈzɛl",
