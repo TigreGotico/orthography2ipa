@@ -709,7 +709,7 @@ positional(slot i):
   return build(flat cands, entry costs)
 ```
 
-Lowering of the 41 emitted positions, in emission order:
+Lowering of the 43 emitted positions, in emission order:
 
 | Position | Predicate |
 |---|---|
@@ -721,6 +721,7 @@ Lowering of the 41 emitted positions, in emission order:
 | `word_final` (first rule) | `["not",["exists",1]]`, and for a spec with `preposed_vowels` `["and",["not",["exists",1]],["not",["and",["ebit",-1,preposed],["not",["reading_vowel",-1]]]]]`. A slot after a silent preposed vowel token is an onset, so a coda reading does not reach it. |
 | `stem_initial` | `["boundary",0]` |
 | `intervocalic` | `["and",["ebit",-1,vowel],["ebit",1,vowel]]` |
+| `nucleus_stem_open` / `nucleus_stem_closed` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],B0]`, where Bk is `["or",["boundary",-k],["and",["not",["ebit",-k-1,vowel]],Bk+1]]` and B3 is `["boundary",-3]` |
 | `nucleus_stressed_open` etc. (4) | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],["syll","idx_eq_stressed"\|...]]` |
 | `open_syllable` / `closed_syllable` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"]]` |
 | `nucleus_stressed`, `nucleus_secondary`, `nucleus_unstressed`, `first_pretonic`, `pretonic`, `posttonic` | `["syll",...]` relations, gated on `["syll","has_stress"]` |
@@ -749,7 +750,7 @@ The `composition` table lets a rule see the start of the second part of a compou
 
 A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads. A grapheme that covers the boundary, such as a digraph, is neither.
 
-Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
+Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. `nucleus_stem_open` and `nucleus_stem_closed` rank after `intervocalic` and before the positions that read stress. They hold on the first vowel of the second part, with at most three consonant slots between the boundary and the vowel. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
 Two limits apply. The search starts at the first letter of the word as the IR groups it, so a first element after an elided article is not found: with the table of it-IT, `dell'aerosol` keeps /z/ and `aerosol` has /s/. The table matches the letters as written, so a first element or a stem with a written accent needs its own row.
 

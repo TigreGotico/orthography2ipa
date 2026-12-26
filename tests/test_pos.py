@@ -89,6 +89,7 @@ class TestGraphemePosition(unittest.TestCase):
     def test_all_positions_exist(self):
         expected = {
             "word_initial", "word_final", "stem_initial",
+            "nucleus_stem_open", "nucleus_stem_closed",
             "intervocalic", "intervocalic_cross_word",
             "onset", "nucleus_stressed", "nucleus_unstressed",
             "nucleus_secondary", "coda",

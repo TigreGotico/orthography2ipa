@@ -452,6 +452,16 @@ class GraphemePosition(str, Enum):
     ranks before ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
     E.g., Italian ⟨s⟩ → [s] in *girasole*, against [z] in *casa*."""
 
+    NUCLEUS_STEM_OPEN = "nucleus_stem_open"
+    """The first vowel of the second part of a compound or prefixed word, in an
+    open syllable, as the spec's ``composition`` table finds the part. It ranks
+    after ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
+    E.g., Dutch ⟨e⟩ → [eː] in *uitkering*, against [ə] in *moeder*."""
+
+    NUCLEUS_STEM_CLOSED = "nucleus_stem_closed"
+    """``NUCLEUS_STEM_OPEN`` for a closed syllable.
+    E.g., Dutch ⟨e⟩ → [ɛ] in *slotvers*."""
+
     INTERVOCALIC_CROSS_WORD = "intervocalic_cross_word"
     """Between vowels across a word boundary (V#_V or V_#V).
     E.g., French liaison ⟨s⟩ → [z] before vowel-initial word;
