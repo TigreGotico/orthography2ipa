@@ -5,6 +5,7 @@
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
   "word_exceptions": {
+    "cesare": "ˈtʃesare",
     "miosi": "miˈɔsi",
     "meiosi": "mejˈɔsi",
     "rispettuoso": "rispetːuˈoso",

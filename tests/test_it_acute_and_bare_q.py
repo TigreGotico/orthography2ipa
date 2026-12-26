@@ -38,7 +38,7 @@ def test_acute_equals_grave(g2p, acute, grave, expected):
 @pytest.mark.parametrize(
     "word,expected",
     [
-        ("Qatar", "ˈkatar"),  # DìPIn p. 785: ka'tar, 'katar
+        ("Qatar", "kaˈtar"),  # DìPIn p. 785: ka'tar, 'katar
         ("Iraq", "iˈrak"),  # DìPIn p. 575: i'rak, 'irak
     ],
 )
