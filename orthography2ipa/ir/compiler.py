@@ -9,6 +9,7 @@ with plain Python strings.
 from __future__ import annotations
 
 import dataclasses
+import fnmatch
 import hashlib
 import io
 import itertools
@@ -794,12 +795,13 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     if drops:
         if spec is None:
             spec = _registry_spec(code, data_ref)
-        unknown = set(drops) - {rule.id for rule in spec.allophone_rules}
+        ids = {rule.id for rule in spec.allophone_rules}
+        unknown = {d for d in drops if not fnmatch.filter(ids, d)}
         if unknown:
             raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
                              f"allophone rule of '{code}': {sorted(unknown)}")
         spec = dataclasses.replace(spec, allophone_rules=tuple(
-            r for r in spec.allophone_rules if r.id not in drops))
+            r for r in spec.allophone_rules if not any(fnmatch.fnmatchcase(r.id, d) for d in drops)))
     stress_part = merge_stress_fragments(fragments, registry.resolve(code))
     if stress_part:
         if spec is None:

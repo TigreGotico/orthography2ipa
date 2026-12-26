@@ -31,14 +31,14 @@ def test_pt_br_final_esh(word, ipa):
 
 
 @pytest.mark.parametrize("word,pt,br", [
-    ("flash", "ˈflaʃ", "ˈflas"),
-    ("show", "ˈʃɔw", "ˈsow"),
+    ("flash", "ˈflaʃ", "ˈflaʃ"),
+    ("show", "ˈʃɔw", "ˈʃow"),
     ("deves", "ˈdɛvɨʃ", "ˈdɛvis"),
     ("mês", "ˈmeʃ", "ˈmes"),
     ("chest", "ˈʃɛʃt", "ˈʃest"),
     ("Bangla", "ˈbɐ̃ɡlɐ", "ˈbɐ̃ɡlɐ"),
-    ("Bangladeshi", "bɐ̃ɡlɐdɨˈʃi", "bɐ̃ɡladeˈsi"),
+    ("Bangladeshi", "bɐ̃ɡlɐdɨˈʃi", "bɐ̃ɡladeˈʃi"),
 ])
-def test_other_words_unchanged(word, pt, br):
+def test_words_outside_the_final_esh_rule(word, pt, br):
     assert PT.transcribe_word(word) == pt
     assert BR.transcribe_word(word) == br

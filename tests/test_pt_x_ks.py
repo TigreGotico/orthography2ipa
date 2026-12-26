@@ -7,7 +7,7 @@ KS = {
     "táxi": "ˈtaksi", "sexo": "ˈsɛksu", "fixo": "ˈfiksu", "tóxico": "ˈtɔksiku",
     "anexo": "ɐˈnɛksu", "fluxo": "ˈfluksu", "paradoxo": "pɐɾɐˈdɔksu",
     "léxico": "ˈlɛksiku", "convexo": "kõˈvɛksu", "fénix": "ˈfɛniks",
-    "xerox": "ʃɨˈɾɔks",
+    "xerox": "ʃɛˈɾɔks",
 }
 S = {"sintaxe": "sĩˈtasɨ", "máximo": "ˈmasimu", "próximo": "ˈpɾɔsimu"}
 SH = ["intoxicar", "luxação", "taxa", "taxar", "peixe", "fixe", "fixolas"]

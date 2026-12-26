@@ -1,21 +1,21 @@
 {
  "vector_files": 155,
- "features": 117,
+ "features": 114,
  "records": {
   "ir": 155,
   "donor": 1,
-  "case": 6398,
+  "case": 6400,
   "syllables": 83,
   "syllable_text": 21
  },
  "ir_bytes": {
-  "pt-PT": 319457,
-  "pt-BR": 295514,
+  "pt-PT": 425960,
+  "pt-BR": 305366,
   "es-CO": 108737,
   "fr-FR": 180316,
   "it-IT": 571669
  },
- "interpreter_lua_bytes": 156775,
+ "interpreter_lua_bytes": 154367,
  "loom_parity": {
   "orthography2ipa": "7.138.0a1",
   "loom_commit": "4ef50a3f47cc2d7908c1e608cb628dd85d186a81",
