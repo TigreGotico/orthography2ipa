@@ -36,7 +36,7 @@ BRITISH = [
     # [juː] is no reading of the prefix ⟨un-⟩
     ("unimportant", "ˌʌnɪmˈpɔːtənt"),
     ("unpunished", "ʌnˈpʌnɪʃt"),  # p. 395
-    ("uninvited", "ˈʌnɪnvaɪtɪd"),
+    ("uninvited", "ˌʌnɪnˈvaɪtɪd"),
     ("unit", "ˈjuːnɪt"),
     # ⟨ie⟩ of a stressed final syllable, and [ʌ] of ⟨-front⟩
     ("appetite", "ˈæpɪtaɪt"),  # p. 19
