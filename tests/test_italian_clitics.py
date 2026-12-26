@@ -26,6 +26,7 @@ def it():
     ("andiamocene", "anˈdjamotʃene"),
     # gerund
     ("facendolo", "faˈtʃɛndolo"), ("trovandola", "troˈvandola"),
+    ("dicendoglielo", "diˈtʃɛndoʎʎelo"), ("guardandosela", "ɡwarˈdandosela"),
     # infinitive
     ("prenderlo", "ˈprɛnderlo"), ("smetterla", "ˈzmetːerla"),
     ("esserci", "ˈɛsːertʃi"), ("andarmene", "anˈdarmene"),
