@@ -6517,7 +6517,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage). A noun in ⟨a⟩ before a second part in ge- keeps [ɣ] (cameragebruik, deltagebied, operagebouw). Each string has enough letters of the French noun that no Dutch noun in ⟨a⟩ of the INT data ends in it (ravage, not avage: lavagesteente; hommage, not ommage: kommagetal), or the noun is an exclusion (villagemeente).",
+      "notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage). A noun in ⟨a⟩ before a second part in ge- keeps [ɣ] (cameragebruik, deltagebied, operagebouw). The strings are long enough to leave out the common Dutch nouns in ⟨a⟩ (ravage, not avage: lavagesteente; hommage, not ommage: kommagetal). villa and beta are exclusions (villagemeente).",
       "followed_by_grapheme_2": [
         "a",
         "aa",
