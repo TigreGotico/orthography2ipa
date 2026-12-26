@@ -211,6 +211,8 @@ class Interpreter:
         self._cliticless = frozenset(self.stress["cliticless"]) if self.stress else frozenset()
         if self.stress:
             self._stress_words = dict(self.stress.get("words", ()))
+            self._neutral = dict(self.stress.get("neutral", ()))
+            self._neutral_lengths = sorted({len(ending) for ending in self._neutral}, reverse=True)
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
@@ -1695,20 +1697,21 @@ class Interpreter:
             return frozenset()
         return frozenset(range(stressed % 2, stressed - 1, 2))
 
-    def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
+    def _known_stress(self, word: str, sylls: Sequence[str], neutral: bool = True) -> Optional[int]:
+        """The stress that a table of the spec gives, or None where only the default applies."""
         n = len(sylls)
-        if n <= 1:
-            return 0
         st = self.stress
-        n_from_end = self._stress_words.get(self.nfc(self.lower(word)), 0)
+        lowered = self.lower(word)
+        n_from_end = self._stress_words.get(self.nfc(lowered), 0)
         if 0 < n_from_end <= n:
             return n - n_from_end
+        if n <= 1:
+            return None
         if st["marked"]:
             marked = set(st["marked"])
             for idx, syllable in enumerate(sylls):
                 if any(ch in marked for ch in syllable):
                     return idx
-        lowered = self.lower(word)
         for ending in st["final"]:
             if lowered.endswith(ending):
                 return n - 1
@@ -1721,6 +1724,26 @@ class Interpreter:
         for beginning in st.get("second", ()):
             if lowered.startswith(beginning):
                 return 1
+        for length in self._neutral_lengths if neutral else ():
+            bases = self._neutral.get(lowered[-length:]) if length < len(lowered) else None
+            if bases is not None:
+                for base in bases:
+                    stem = lowered[:-length] + base
+                    index = self._known_stress(stem, self.syllables(stem), len(base) < length)
+                    if index is not None and index < n:
+                        return index
+                return None
+        return None
+
+    def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
+        n = len(sylls)
+        if n <= 1:
+            return 0
+        known = self._known_stress(word, sylls)
+        if known is not None:
+            return known
+        st = self.stress
+        lowered = self.lower(word)
         pos = st["default"]
         index = min(pos - 1, n - 1) if pos >= 1 else max(0, n + pos)
         for prefix in st.get("prefixes", ()):

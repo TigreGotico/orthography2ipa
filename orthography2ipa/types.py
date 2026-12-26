@@ -397,6 +397,7 @@ class StressRules:
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
     stress_words: Tuple[Tuple[str, int], ...] = ()
+    neutral_endings: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()
     coda_liquid_capture: bool = False
     mark_closed_vowels: Tuple[str, ...] = ()
     mark_closed_onsets: Tuple[str, ...] = ()

@@ -27,12 +27,12 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 2}
+M.SPEC_VERSION = {1, 3}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 4, second_beginnings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -748,6 +748,14 @@ function M.new(doc, donors)
   if T(self.stress) then
     self._stress_words = {}
     for _, pair in ipairs(self.stress.words or {}) do self._stress_words[pair[1]] = pair[2] end
+    self._neutral, self._neutral_lengths = {}, {}
+    for _, pair in ipairs(self.stress.neutral or {}) do
+      local length = slen(pair[1])
+      self._neutral[pair[1]] = pair[2]
+      if self._neutral_lengths[#self._neutral_lengths] ~= length then
+        self._neutral_lengths[#self._neutral_lengths + 1] = length
+      end
+    end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
@@ -2650,12 +2658,14 @@ function P:hiatus_positions(word)
   return out
 end
 
-function P:detect_stress(word, sylls)
+-- The stress that a table of the spec gives, or nil where only the default applies.
+function P:_known_stress(word, sylls, neutral)
   local n = #sylls
-  if n <= 1 then return 0 end
   local st = self.stress
-  local n_from_end = self._stress_words[self:nfc(self:lower(word))]
+  local lowered = self:lower(word)
+  local n_from_end = self._stress_words[self:nfc(lowered)]
   if n_from_end ~= nil and n_from_end >= 1 and n_from_end <= n then return n - n_from_end end
+  if n <= 1 then return nil end
   if T(st.marked) then
     local marked = setof(st.marked)
     for idx, syllable in ipairs(sylls) do
@@ -2664,11 +2674,32 @@ function P:detect_stress(word, sylls)
       end
     end
   end
-  local lowered = self:lower(word)
   for _, ending in ipairs(st.final) do if endswith(lowered, ending) then return n - 1 end end
   for _, ending in ipairs(st.penult) do if endswith(lowered, ending) then return n - 2 end end
   for _, ending in ipairs(st.antepenult) do if endswith(lowered, ending) then return max(0, n - 3) end end
   for _, beginning in ipairs(st.second or {}) do if startswith(lowered, beginning) then return 1 end end
+  local size = slen(lowered)
+  for _, length in ipairs(neutral and self._neutral_lengths or {}) do
+    local bases = length < size and self._neutral[sl(lowered, size - length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do
+        local stem = sl(lowered, 0, size - length) .. base
+        local index = self:_known_stress(stem, self:syllables(stem), slen(base) < length)
+        if index ~= nil and index < n then return index end
+      end
+      return nil
+    end
+  end
+  return nil
+end
+
+function P:detect_stress(word, sylls)
+  local n = #sylls
+  if n <= 1 then return 0 end
+  local known = self:_known_stress(word, sylls, true)
+  if known ~= nil then return known end
+  local st = self.stress
+  local lowered = self:lower(word)
   local pos = st.default
   local index = pos >= 1 and min(pos - 1, n - 1) or max(0, n + pos)
   for _, prefix in ipairs(st.prefixes or {}) do

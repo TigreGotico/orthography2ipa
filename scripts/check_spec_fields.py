@@ -13,11 +13,14 @@ import dataclasses
 import enum
 import sys
 import typing
+from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from orthography2ipa import registry
-from orthography2ipa.ir.compiler import IRUnsupportedFeature, build_ir
-from orthography2ipa.types import GraphemePosition, LanguageSpec
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # python -I ignores PYTHONPATH
+
+from orthography2ipa import registry  # noqa: E402
+from orthography2ipa.ir.compiler import IRUnsupportedFeature, build_ir  # noqa: E402
+from orthography2ipa.types import GraphemePosition, LanguageSpec  # noqa: E402
 
 # Specs to probe, cheapest first. Together they set stress, closed hiatus,
 # final diphthongs, allophony, sandhi, tone, an inherent vowel and endings.
@@ -90,6 +93,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.noncohering_base_final": {"values": ((("ɐ", "a"),),),
                                            "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},
+    "StressRules.neutral_endings": {"values": ((("a", ("",)),),), "context": {"final_stress_endings": ("k",)}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),
