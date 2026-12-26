@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.6.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.6.0a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.5.1a1...11.6.0a1)
+
+**Merged pull requests:**
+
+- feat\(en\): mute e in compounds and suffixes, and the stress of derived words [\#3451](https://github.com/TigreGotico/orthography2ipa/pull/3451) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [11.5.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.5.1a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.5.0a2...11.5.1a1)
