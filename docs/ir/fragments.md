@@ -64,7 +64,7 @@ pt-PT-x-lisbon transcribe wifi: wiˈfi -> wiˈfi
 ```
 
 ```text
-pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> ɐˈsɐ̃w̃
+pt-PT transcribe acção: ɐkˈsɐ̃w̃ -> aˈsɐ̃w̃
 pt-PT transcribe phylo: ˈfilu -> ˈfilu
 pt-PT transcribe phyton: ˈfitõ -> ˈbitõ
 pt-PT transcribe casa: ˈkazɐ -> ˈkazɐ
@@ -145,13 +145,13 @@ The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. 
 `tests/data/ir_fragment_stress_words.json`:
 
 ```json
-{"ir_version": 1, "langs": ["pt-PT"], "stress": {"stress_words": {"campus": 2, "internet": 1, "cônjuge": 2, "abut": 3}}}
+{"ir_version": 1, "langs": ["pt-PT"], "stress": {"stress_words": {"cactus": 2, "abut": 1, "cônjuge": 2, "tofu": 3}}}
 ```
 
 ```text
-pt-PT transcribe campus: kɐ̃ˈpuʃ -> ˈkɐ̃puʃ
-pt-PT transcribe internet: ĩˈtɛɾnɨt -> ĩtɨɾˈnɛt
-pt-PT transcribe abut: ˈabut -> ˈabut
+pt-PT transcribe cactus: kɐkˈtuʃ -> ˈkaktuʃ
+pt-PT transcribe abut: ˈabut -> ɐˈbut
+pt-PT transcribe tofu: tɔˈfu -> tɔˈfu
 ```
 
 ## `contact`

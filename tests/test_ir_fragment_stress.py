@@ -41,7 +41,7 @@ def python_reading(word, *fragments, code="pt-PT"):
 # (word, spec reading, reading with FRAGMENT); the fragment drops "mente" from the
 # noncohering suffixes (no secondary stress) and the final stress of -z.
 CASES = [
-    ("rapidamente", "ˌʁapidɐˈmẽtɨ", "ʁɐpidɐˈmẽtɨ"),
+    ("rapidamente", "ˌʁapidɐˈmẽtɨ", "ʁapidɐˈmẽtɨ"),
     ("feliz", "fɨˈliʃ", "ˈfɛliʃ"),
     ("falar", "fɐˈlaɾ", "fɐˈlaɾ"),
     ("casa", "ˈkazɐ", "ˈkazɐ"),
@@ -71,7 +71,7 @@ def test_a_key_the_fragment_names_replaces_the_spec_value_as_a_whole():
 
 def test_a_key_the_fragment_does_not_name_keeps_the_spec_value():
     only = fragment(noncohering_suffixes=[])
-    assert python_reading("rapidamente", only) == "ʁɐpidɐˈmẽtɨ"
+    assert python_reading("rapidamente", only) == "ʁapidɐˈmẽtɨ"
     assert python_reading("feliz", only) == "fɨˈliʃ"
 
 
@@ -232,4 +232,4 @@ def test_the_loom_export_carries_the_stress_part(tmp_path):
     reader = GGUFReader(str(out))
     assert field(reader, "loom.phonemizer.data.pt-PT") == json.dumps(
         layout.encode(build_ir("pt-PT", fragments=[FRAGMENT])), ensure_ascii=False, separators=(",", ":"))
-    assert phonemize(reader, "rapidamente", 0, tmp_path)[0] == "ʁɐpidɐˈmẽtɨ"
+    assert phonemize(reader, "rapidamente", 0, tmp_path)[0] == "ʁapidɐˈmẽtɨ"

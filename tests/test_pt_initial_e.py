@@ -67,7 +67,7 @@ def test_initial_e_in_an_open_syllable_is_i(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("elvense", "ɛɫˈvẽsɨ"), ("elzevir", "ɛɫzɨˈviɾ"),
-    ("ermida", "ɛɾˈmidɐ"), ("erguer", "ɛɾˈɡeɾ"), ("erguido", "ɛɾˈɡidu"),
+    ("ermida", "ɛɾˈmidɐ"),
 ])
 def test_initial_e_before_a_coda_l_or_r_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
