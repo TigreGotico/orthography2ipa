@@ -38,7 +38,7 @@ def test_word_rows(word, british, american):
 def test_over_and_super_keep_their_long_vowel(word):
     first = {"o": ("əʊvə", "oʊvɚ"), "s": ("suːpə", "supɚ")}[word[0]]
     for lang, prefix in zip(("en-GB", "en-US"), first):
-        assert G2P(lang).transcribe_word(word).replace("ˌ", "").startswith(prefix)
+        assert G2P(lang).transcribe_word(word).replace("ˌ", "").replace("ˈ", "").startswith(prefix)
 
 
 @pytest.mark.parametrize("word, british, american", [
@@ -59,3 +59,16 @@ def test_no_word_of_the_table_has_a_stressed_schwa(lang):
     table = dict(get("en-GB").stress.stress_words)
     wrong = {w: ipa for w in table if re.search("ˈ[^aeiouæɑɒɔɚɝɛɜɪʊʌ]*ə(?!ʊ)", ipa := g2p.transcribe_word(w))}
     assert wrong == {}
+
+
+@pytest.mark.parametrize("word, british, american", [
+    ("vaccines", "ˈvæksiːnz", "vækˈsinz"),
+    ("aristocrat", "ˈæɹɪstəkɹæt", "əˈɹɪstəkɹæt"),
+    ("chimpanzees", "ˌtʃɪmpænˈziːz", "tʃɪmˈpænziz"),
+    ("fillet", "ˈfɪlɪt", "fəˈleɪ"),
+    ("barrage", "ˈbæɹɑːʒ", "bɚˈɑʒ"),
+    ("cyclone", "ˈsaɪkləʊn", "ˈsaɪkloʊn"),
+])
+def test_british_stress_comes_from_a_british_dictionary(word, british, american):
+    assert G2P("en-GB").transcribe_word(word) == british
+    assert G2P("en-US").transcribe_word(word) == american

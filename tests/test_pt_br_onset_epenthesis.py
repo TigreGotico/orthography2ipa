@@ -52,13 +52,13 @@ def test_the_regional_specs_inherit_the_rule(code):
 @pytest.mark.parametrize("word", ["tchau", "tchauzinho", "tchê"])
 def test_tch_writes_one_affricate(word):
     """pt.wiktionary gives tchau as /tʃaʊ/: no vowel between [t] and [ʃ]."""
-    assert transcribe(word, "pt-BR").lstrip("ˈ").startswith("tʃ")
+    assert transcribe(word, "pt-BR").lstrip("ˈ").startswith("t͡ʃ")
 
 
 @pytest.mark.parametrize("word", ["tchau", "tchauzinho"])
 def test_tch_takes_no_vowel_where_ch_is_an_affricate(word):
     """pt-BR-x-cuiaba reads ⟨ch⟩ as [t͡ʃ]; the [t] of ⟨tch⟩ still takes no vowel."""
-    assert transcribe(word, "pt-BR-x-cuiaba").lstrip("ˈ")[1] != "i"
+    assert transcribe(word, "pt-BR-x-cuiaba").lstrip("ˈ").startswith("t͡ʃa")
 
 
 def test_dj_is_broken():

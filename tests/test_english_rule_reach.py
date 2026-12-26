@@ -123,7 +123,7 @@ def test_a_rule_leaves_words_of_another_shape(word, ipa):
 
 @pytest.mark.parametrize("lang", ["en-US", "en-CA", "en-IE", "en-GB-x-scotland"])
 def test_a_word_row_of_a_rhotic_accent_keeps_each_r(lang):
-    silent = {"dossier", "mrs", "february", "croissant"}
+    silent = {"dossier", "mrs", "february", "croissant", "croissants"}
     lost = {
         word for word, ipa in get(lang).word_exceptions.items()
         if len(re.findall("r+", word.lower())) > len(re.findall("[ɹɚɝ]", str(ipa)))

@@ -747,7 +747,7 @@ class TestPortuguesePT:
 
     @pytest.mark.parametrize("text, ipa", [
         ("norte e", "ˈnɔɾt i"),
-        ("de amanhã", "dɨ ɐmɐˈɲɐ̃"),
+        ("de amanhã", "dɨ amɐˈɲɐ̃"),  # Infopédia: amanhã [amɐˈɲɐ̃]
         ("de ouro", "dɨ ˈoɾu"),
         # Cruz-Ferreira (1999: 130) deletes the [ɨ] of a stressed host:
         # imediatamente o [-ˈmẽt u], conseguisse obrigar [kõsˈgis ɔbɾiˈgaɾ].

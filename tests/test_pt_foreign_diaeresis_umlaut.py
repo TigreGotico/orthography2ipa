@@ -37,7 +37,7 @@ CASES = [
     ("pt-BR", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-BR", "Noël", "noˈɛw", 2),
     ("pt-BR", "Saül", "saˈuw", 2),
-    ("pt-BR", "Raphaël", "ʁapaˈɛw", 3),
+    ("pt-BR", "Raphaël", "ʁafaˈɛw", 3),
     ("pt-BR", "Moïse", "moˈizi", 3),
     ("pt-BR-x-sp", "Zürich", "ˈzuɾiʃ", 2),
     ("pt-BR-x-sp", "Noël", "noˈɛw", 2),

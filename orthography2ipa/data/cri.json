@@ -259,6 +259,21 @@
     ]
   },
   "allophone_rules": [
+    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Sãotomense (Forro / Santome). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {
+      "id": "PT_INITIAL_E_ERGUER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: this spec switches the PT_INITIAL_E rules off, because they describe European Portuguese and no source for this language was read. This rule is one of them."
+    },
+    {
+      "id": "PT_TRANS_VOICED_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the [z] of trans- is a European Portuguese reading (Infopédia), and no source for this language was read."
+    },
+    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Sãotomense (Forro / Santome). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Sãotomense (Forro / Santome). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_PRETONIC_U_GLIDE",
       "phonemes": [],

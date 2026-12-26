@@ -79,6 +79,7 @@ FEATURE_TARGETS = {
 }
 #: Features that no case can show, with the reason (#2722).
 UNREACHABLE = {
+    "written_join": "each spec that lists a cluster here has it in onset_clusters, so the onset split already keeps it",
     "cut_pairs": "no pair of the syllable fragment is an onset, so the onset split already cuts each one",
     "node.count": "the compiler emits no such node",
     "node.false": "the compiler emits no such node",

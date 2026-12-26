@@ -14,8 +14,8 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
-| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1663 | 0.1654 to 0.1673 | lexicon-derived | [pt-PT.md](pt-PT.md) |
-| `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1120 | 0.1102 to 0.1141 | lexicon-derived | [pt-BR.md](pt-BR.md) |
+| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1632 | 0.1623 to 0.1642 | lexicon-derived | [pt-PT.md](pt-PT.md) |
+| `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1117 | 0.1099 to 0.1137 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0572 to 0.0581 | machine-generated | [fr-FR.md](fr-FR.md) |
 | `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0186 | 0.0184 to 0.0188 | lexicon-unverified | [it-IT.md](it-IT.md) |

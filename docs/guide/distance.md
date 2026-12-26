@@ -217,7 +217,7 @@ from orthography2ipa.distance import phoneme_coverage
 es = orthography2ipa.get("es-ES")
 pt = orthography2ipa.get("pt-PT")
 
-round(phoneme_coverage(es, pt), 4)   # 0.3103
+round(phoneme_coverage(es, pt), 4)   # 0.3051
 round(phoneme_coverage(pt, es), 4)   # 0.7826
 phoneme_coverage(es, es)   # 1.0
 ```
@@ -388,10 +388,10 @@ from orthography2ipa.distance import pairwise_distances
 
 langs = [orthography2ipa.get(c) for c in ("es", "pt", "it", "fr", "en")]
 matrix = pairwise_distances(langs, metric="combined")
-[round(d, 3) for d in matrix[0]]   # [0.0, 0.217, 0.265, 0.256, 0.376]
+[round(d, 3) for d in matrix[0]]   # [0.0, 0.221, 0.265, 0.256, 0.376]
 ```
 
-The `combined` metric has a narrow range. It gives 0.051 for `pt-BR` against `pt-PT` and 0.407 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
+The `combined` metric has a narrow range. It gives 0.046 for `pt-BR` against `pt-PT` and 0.404 for `es` against `zh`, rounded. Use the `"ancestry"` metric or `weighted_full_distance` when relatedness matters.
 
 ---
 [← Revisions and pinning](revisions.md) · [Home](../index.md) · [Known limitations →](known_limitations.md)
