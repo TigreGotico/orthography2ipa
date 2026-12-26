@@ -27,6 +27,16 @@ def test_the_stress_of_a_compound_is_the_stress_of_its_first_part(dutch, word, e
 
 
 @pytest.mark.parametrize("word, expected", [
+    ("inruilpremie", "ˈɪnrœylpreimi"),     # /ˈɪn.rœyl.preː.miː/
+    ("handelsagent", "ˈɦɑndəlsaːχɛnt"),    # /ˈhɑn.dəls.aː.ɣɛnt/
+    ("levenskwestie", "ˈleivənskʋɛsti"),   # /ˈleː.vəs.kʋɛs.tiː/
+    ("bondsrepubliek", "ˈbɔntsreipyblik"),  # /ˈbɔnts.reː.py.bliːk/
+])
+def test_the_second_part_keeps_the_vowels_that_it_has_as_a_word(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
     ("minachtend", "ˈmɪnɑχtənt"),   # /ˈmɪn.ɑx.tənt/
     ("vetoog", "ˈvɛtouχ"),          # /ˈvɛt.oːx/
     ("toplicht", "ˈtɔplɪχt"),       # /ˈtɔp.lɪxt/
