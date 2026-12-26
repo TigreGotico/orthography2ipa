@@ -540,10 +540,10 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | nio | northeuralex | 1024 | 0.0972 | - | - | 0.0887 | 0.0886 | 0.4834 | 0.4834 | [0.0901, 0.1038] | 0.4678 | research | lexicon-derived |
 | niv | northeuralex | 833 | 0.0695 | - | - | 0.0695 | 0.0695 | 0.7215 | 0.7215 | [0.0606, 0.0783] | 0.7215 | research | lexicon-derived |
 | niv | wikipron | 624 | 0.2246 | - | - | 0.2246 | 0.2246 | 0.3413 | 0.3413 | [0.2079, 0.2420] | 0.3413 | research | crowd-scraped |
-| nl-NL | ipa_childes | 8108 | 0.2486‡ | - | - | 0.2180 | 0.2112 | 0.2844 | 0.2884 | [0.2445, 0.2530] | 0.2468 | research | espeak-derived |
-| nl-NL | ipadict | 117869 | 0.2192 | 0.7939 | - | 0.2046 | 0.1974 | 0.1023 | 0.1119 | [0.2185, 0.2199] | 0.0872 | research | machine-generated |
-| nl-NL | vox_communis | 25904 | 0.3799‡ | - | - | 0.3316 | 0.3168 | 0.0545 | 0.0588 | [0.3781, 0.3817] | 0.0334 | research | epitran-derived |
-| nl-NL | wikipron | 45872 | 0.1549 | - | - | 0.1358 | 0.1306 | 0.3007 | 0.3125 | [0.1537, 0.1561] | 0.2563 | research | crowd-scraped |
+| nl-NL | ipa_childes | 8108 | 0.2486‡ | - | - | 0.2179 | 0.2112 | 0.2844 | 0.2884 | [0.2444, 0.2530] | 0.2468 | research | espeak-derived |
+| nl-NL | ipadict | 117869 | 0.2192 | 0.7993 | - | 0.2045 | 0.1974 | 0.1024 | 0.1120 | [0.2184, 0.2199] | 0.0873 | research | machine-generated |
+| nl-NL | vox_communis | 25904 | 0.3796‡ | - | - | 0.3313 | 0.3165 | 0.0546 | 0.0588 | [0.3777, 0.3814] | 0.0334 | research | epitran-derived |
+| nl-NL | wikipron | 45872 | 0.1548 | - | - | 0.1357 | 0.1305 | 0.3008 | 0.3126 | [0.1536, 0.1560] | 0.2563 | research | crowd-scraped |
 | nmy | wikipron | 354 | 0.1091 | - | - | 0.1088 | 0.1088 | 0.5989 | 0.5989 | [0.0919, 0.1277] | 0.5989 | research | crowd-scraped |
 | nn | wikipron | 3829 | 0.2596 | - | - | 0.2058 | 0.1983 | 0.3949 | 0.4074 | [0.2511, 0.2680] | 0.3249 | research | crowd-scraped |
 | nn | wikipron_nor | 1093 | 0.1705 | - | - | 0.1398 | 0.1344 | 0.5517 | 0.5645 | [0.1580, 0.1829] | 0.4904 | research | crowd-scraped |
