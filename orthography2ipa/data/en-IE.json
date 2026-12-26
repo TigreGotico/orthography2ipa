@@ -111,6 +111,192 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_SECOND_OR",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɔːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "racehorse",
+        "henceforth"
+      ],
+      "followed_by": "consonant",
+      "source_id": "britfone301",
+      "locator": "entry HORSE",
+      "citation_status": "cited",
+      "notes": "The second element of a compound keeps its full vowel: racehorse, henceforth."
+    },
+    {
+      "id": "EN_GB_SECOND_WORK",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "framework",
+        "housework",
+        "spadework",
+        "homeworld"
+      ],
+      "followed_by": "consonant",
+      "source_id": "britfone301",
+      "locator": "entry FRAMEWORK",
+      "citation_status": "cited",
+      "notes": "The second element of a compound keeps its full vowel: framework, housework, spadework, homeworld."
+    },
+    {
+      "id": "EN_GB_SECOND_AR",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ",
+        "ɔːɹ"
+      ],
+      "surface": "ɑːɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "trademark"
+      ],
+      "source_id": "britfone301",
+      "locator": "entry TRADEMARK",
+      "citation_status": "cited",
+      "notes": "The second element of a compound keeps its full vowel: trademark."
+    },
+    {
+      "id": "EN_GB_RE_FINAL",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "b",
+        "c",
+        "g",
+        "t",
+        "th",
+        "v",
+        "ch"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_2": "word_boundary",
+      "requires_other_nucleus": true,
+      "word_contains_grapheme_not": [
+        "genre",
+        "cadre",
+        "padre",
+        "oeuvre",
+        "louvre",
+        "fiacre",
+        "emigre",
+        "entre",
+        "maitre",
+        "celebre",
+        "macabre",
+        "hombre",
+        "notre",
+        "alegre",
+        "sartre",
+        "chartres",
+        "oeuvres"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨re⟩ word final after non ⟨r⟩ cons., timbre, acre, ogre, centre",
+      "citation_status": "cited",
+      "notes": "A word-final ⟨re⟩ after a consonant is the schwa of starter: metre, acre, fibre."
+    },
+    {
+      "id": "EN_GB_RES_FINAL",
+      "phonemes": [
+        "ɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "r"
+      ],
+      "preceded_by_grapheme": [
+        "b",
+        "c",
+        "g",
+        "t",
+        "th",
+        "v",
+        "ch"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme_not": [
+        "genre",
+        "cadre",
+        "padre",
+        "oeuvre",
+        "louvre",
+        "fiacre",
+        "emigre",
+        "entre",
+        "maitre",
+        "celebre",
+        "macabre",
+        "hombre",
+        "notre",
+        "alegre",
+        "sartre",
+        "chartres",
+        "oeuvres"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨re⟩ word final after non ⟨r⟩ cons., timbre, acre, ogre, centre",
+      "citation_status": "cited",
+      "notes": "EN_GB_RE_FINAL before the plural ⟨s⟩: metres, acres."
+    },
+    {
+      "id": "EN_GB_YER_ER",
+      "phonemes": [
+        "ɜːɹ",
+        "əɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er"
+      ],
+      "preceded_by_grapheme": [
+        "y"
+      ],
+      "word_contains_grapheme": [
+        "dryer",
+        "flyer",
+        "fryer",
+        "cryer",
+        "pryer",
+        "plyer"
+      ],
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed, starter",
+      "citation_status": "cited",
+      "notes": "⟨-er⟩ after EN_GB_YER_Y is the schwa of starter: dryer, flyer."
+    },
+    {
       "id": "EN_GB_ORED",
       "phonemes": [
         "ɔːɹ",
@@ -1670,7 +1856,12 @@
     "superpowers": "ˈsuːpəɹpaʊəɹz",
     "superhero": "ˈsuːpəɹhɪəɹəʊ",
     "superheroes": "ˈsuːpəɹhɪəɹəʊz",
-    "incinerator": "ɪnˈsɪnəɹeɪtəɹ"
+    "incinerator": "ɪnˈsɪnəɹeɪtəɹ",
+    "beware": "bɪˈwɛəɹ",
+    "foreseeable": "fɔːɹˈsiːəbəl",
+    "foresee": "fɔːɹˈsiː",
+    "foreseen": "fɔːɹˈsiːn",
+    "scientifically": "ˌsaɪənˈtɪfɪkəli"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {
