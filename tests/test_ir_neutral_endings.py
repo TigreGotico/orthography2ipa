@@ -93,3 +93,12 @@ def test_the_field_needs_spec_version_1_3():
 ])
 def test_dutch_inflection_keeps_the_stress(word, ipa):
     assert G2P("nl-NL", pipeline=Pipeline(lexicon={})).transcribe_word(word) == ipa
+
+
+# INT: a compound keeps the stress of its first part, also when its last part ends in -heid or -er.
+@pytest.mark.parametrize("word, start", [
+    ("ontwikkelingsmogelijkheid", "ɔntˈ"), ("schaapscheerder", "ˈ"), ("homecomputer", "ˈ"), ("volksvertegenwoordiger", "ˈ"),
+    ("indiener", "ˈ"),
+])
+def test_a_dutch_compound_keeps_the_stress_of_its_first_part(word, start):
+    assert G2P("nl-NL", pipeline=Pipeline(lexicon={})).transcribe_word(word).startswith(start)
