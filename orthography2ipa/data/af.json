@@ -1270,6 +1270,126 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
+      "id": "NL_CH_TSH_LOAN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CH_TSH_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CH_SH_LOAN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CH_SH_AFTER_N_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_OU_FRENCH_BEFORE_CH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_AU_FRENCH_AFTER_CH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_AU_FRENCH_BEFORE_CH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_EE_SPEECH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_OA_COACH",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHAMPAGNE_G",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHAMPAGNE_N",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHEQUE_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHEQUE_U",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHEQUE_FINAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CLICHE_I",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_PARACHUTE_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHE_SILENT_FINAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHE_SILENT_COMPOUND",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_CHECK_CHEF_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_REM_FULL_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
       "id": "NL_SH_S_ENGLISH_PART",
       "phonemes": [],
       "surface": "",
