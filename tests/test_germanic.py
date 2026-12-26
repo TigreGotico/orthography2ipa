@@ -677,6 +677,10 @@ class TestDutchBeatEspeakWave:
         closed-syllable laxing a following consonant would trigger."""
         assert self._t("Ariër") == "ˈaːriəɹ"
         assert self._t("Adriaan") == "ˈaːdriaːn"
+        assert self._t("Adriaans") == "ˈaːdriaːns"
+        assert self._t("Mondriaan") == "ˈmɔndriaːn"
+        assert self._t("Bastiaans") == "ˈbɑstiaːns"
+        assert self._t("Adriaanse") == "ˈaːdriaːnsə"
 
     def test_stressed_closed_syllable_i_stays_lax(self):
         """Guard: the new unstressed-tensing rules must not touch a
