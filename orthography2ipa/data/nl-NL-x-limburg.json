@@ -95,7 +95,7 @@
     }
   },
   "word_exceptions": {
-    "stationschef": "stɑˈtʃɔnʃɛf",
+    "personeelschef": "pɛrsouˈneilʃɛf", "personeelschefs": "pɛrsouˈneilʃɛfs", "reischarter": "ˈrɛiʃɑrtər", "reischarters": "ˈrɛiʃɑrtərs", "stationschef": "stɑˈtʃɔnʃɛf",
     "korpschef": "ˈkɔrpʃɛf",
     "perschef": "ˈpɛrʃɛf",
     "souschef": "ˈsuʃɛf",
@@ -484,12 +484,12 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_NG_COMPOUND_GE",
@@ -550,12 +550,12 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_NG_COMPOUND",
@@ -599,12 +599,12 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_ON_G_BOUNDARY",
