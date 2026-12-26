@@ -249,7 +249,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | en | wikipron | 78437 | 0.2135 | - | - | 0.1846 | 0.1729 | 0.3425 | 0.3615 | [0.2121, 0.2149] | 0.3019 | research | crowd-scraped |
 | en-GB | ipa_childes | 11446 | 0.2120‡ | - | - | 0.1921 | 0.1847 | 0.2750 | 0.2833 | [0.2087, 0.2156] | 0.2562 | research | espeak-derived |
 | en-GB | ipadict | 65118 | 0.1164‡ | 0.8100 | - | 0.0921 | 0.0847 | 0.5759 | 0.5949 | [0.1152, 0.1176] | 0.5102 | research | espeak-derived |
-| en-GB | wikipron | 78379 | 0.1651 | - | - | 0.1299 | 0.1170 | 0.5077 | 0.5366 | [0.1637, 0.1665] | 0.4391 | research | crowd-scraped |
+| en-GB | wikipron | 78379 | 0.1651 | - | - | 0.1299 | 0.1170 | 0.5078 | 0.5367 | [0.1637, 0.1664] | 0.4391 | research | crowd-scraped |
 | en-US | cmudict | 126050 | 0.1665 | - | - | 0.1246 | 0.1113 | 0.5351 | 0.5623 | [0.1654, 0.1676] | 0.4513 | research | lexicon-derived |
 | en-US | ipa_babylm | 20107 | 0.2550‡ | - | - | 0.2373 | 0.2323 | 0.4891 | 0.4961 | [0.2479, 0.2624] | 0.4691 | research | espeak-derived |
 | en-US | ipa_childes | 18054 | 0.1862‡ | - | - | 0.1585 | 0.1490 | 0.4653 | 0.4819 | [0.1831, 0.1893] | 0.4272 | research | espeak-derived |
