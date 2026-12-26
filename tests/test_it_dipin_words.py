@@ -154,3 +154,37 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
 ])
 def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
     assert G2P(f"it-IT-x-{lect}").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word,page,ipa", [
+    ("adenoma", 237, "adeˈnɔma"), ("sarcoma", 834, "sarˈkɔma"), ("roma", 816, "ˈroma"),
+    ("tiroideo", 917, "tirojˈdɛo"), ("eroico", 482, "eˈrɔjko"), ("giambico", 527, "ˈdʒambiko"),
+    ("testuggine", 913, "teˈstudːʒine"), ("pernici", 739, "perˈnitʃi"), ("panacea", 720, "panaˈtʃɛa"),
+    ("pleurico", 756, "ˈplɛwriko"), ("miosi", 660, "miˈɔzi"), ("glioma", 534, "ɡliˈɔma"),
+    ("rebus", 798, "ˈrɛbus"), ("deficit", 443, "ˈdɛfitʃit"), ("ameba", 256, "aˈmɛba"),
+    ("napoli", 682, "ˈnapoli"), ("genova", 522, "ˈdʒɛnova"), ("stefano", 886, "ˈstɛfano"), ("davide", 439, "ˈdavide"),
+    ("giuseppe", 532, "dʒuˈzɛpːe"), ("antonio", 266, "anˈtɔnjo"), ("europa", 488, "ewˈrɔpa"),
+    ("venezia", 956, "veˈnɛttsja"), ("canada", 354, "ˈkanada"), ("everest", 489, "ˈɛverest"),
+    ("padova", 716, "ˈpadova"), ("udine", 939, "ˈudine"), ("rimini", 808, "ˈrimini"), ("modena", 663, "ˈmɔdena"),
+    ("teramo", 910, "ˈtɛramo"), ("cagliari", 345, "ˈkaʎʎari"), ("aosta", 267, "aˈɔsta"), ("bergamo", 309, "ˈbɛrɡamo"),
+    ("cesare", 385, "ˈtʃezare"), ("kenya", 587, "ˈkɛnja"), ("zeus", 986, "ˈdzɛws"),
+])
+def test_name_learned_noun_or_loan(word, page, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"),
+])
+def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
+    """DìPIn has the surname Sicari and the verb forms sciamano and legnano with another stress."""
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("ascorbico", "aˈskɔrbiko"), ("ascorbica", "aˈskɔrbika"), ("ascorbici", "aˈskɔrbitʃi"), ("ascorbiche", "aˈskɔrbike"),
+    ("aerobico", "aeˈrɔbiko"), ("aerobici", "aeˈrɔbitʃi"), ("aerobiche", "aeˈrɔbike"),
+    ("cubiche", "ˈkubike"), ("giambiche", "ˈdʒambike"), ("rubriche", "ruˈbrike"),
+])
+def test_forms_of_an_adjective_in_bico(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
