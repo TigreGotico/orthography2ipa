@@ -43,6 +43,38 @@
         "bɛrɣ"
       ]
     },
+    "schl": {
+      "word_initial": [
+        "ʃl"
+      ],
+      "default": [
+        "sxl"
+      ]
+    },
+    "schm": {
+      "word_initial": [
+        "ʃm"
+      ],
+      "default": [
+        "sxm"
+      ]
+    },
+    "schn": {
+      "word_initial": [
+        "ʃn"
+      ],
+      "default": [
+        "sxn"
+      ]
+    },
+    "schw": {
+      "word_initial": [
+        "ʃw"
+      ],
+      "default": [
+        "sxw"
+      ]
+    },
     "sch": {
       "word_final": [
         "s"
