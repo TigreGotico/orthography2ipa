@@ -198,7 +198,7 @@ def test_en_gb_final_h_is_silent():
     """A word-final ⟨h⟩ spells nothing (hurrah, cheetah); word-initially it is
     the consonant."""
     assert _t("en-GB", "oh") == "əʊ"
-    assert _t("en-GB", "hurrah").endswith("ə")
+    assert _t("en-GB", "hurrah") == "hʊˈɹɑː"
     assert _t("en-GB", "hat").startswith("h")
 
 

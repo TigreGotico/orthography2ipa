@@ -47,7 +47,7 @@ CLUSTER = {
     "exaggerate": ("ɪɡˈzædʒəɹeɪt", "ɪɡˈzædʒəɹeɪt"),
 }
 KEEP = {
-    "mankind": ("ˈmænkaɪnd", "ˈmænkaɪnd"),
+    "mankind": ("mænˈkaɪnd", "mænˈkaɪnd"),
     "meaningless": ("ˈmiːnɪŋləs", "ˈminɪŋləs"),
     "food": ("ˈfuːd", "ˈfud"), "spooky": ("ˈspuːki", "ˈspuki"),
     "shallow": ("ˈʃæləʊ", "ˈʃæloʊ"), "swam": ("ˈswæm", "ˈswæm"),
