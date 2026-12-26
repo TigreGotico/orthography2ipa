@@ -110,7 +110,7 @@ def test_do_family_is_goose_not_goat_and_prefixed_forms_are_not():
     assert _t("en-GB", "doing") == "duːɪŋ"
     assert _t("en-US", "doing") == "duɪŋ"
     assert _t("en-GB", "undoing") == "ʌnˈdəʊɪŋ"   # RP ˌʌnˈduːɪŋ
-    assert _t("en-GB", "redoing") == "ɹɛdəʊɪŋ"   # RP ˌriːˈduːɪŋ
+    assert _t("en-GB", "redoing") == "ɹɪˈdəʊɪŋ"   # RP ˌriːˈduːɪŋ
 
 
 def test_es_voicing_does_not_leak_into_krio():

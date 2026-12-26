@@ -2760,7 +2760,39 @@
     "croissant": "ˈkwæsɒ̃",
     "pioneer": "ˌpaɪəˈnɪə",
     "chimpanzee": "ˌtʃɪmpænˈziː",
-    "massaged": "ˈmæsɑːʒd"
+    "massaged": "ˈmæsɑːʒd",
+    "beware": "bɪˈwɛə",
+    "regime": "ɹeɪˈʒiːm",
+    "regimes": "ɹeɪˈʒiːmz",
+    "ideologies": "aɪdiˈɒlədʒiz",
+    "periodically": "ˌpiəɹiˈɒdɪkəli",
+    "collage": "kɒˈlɑːʒ",
+    "collages": "kɒˈlɑːʒɪz",
+    "caprice": "kəˈpɹiːs",
+    "caprices": "kəˈpɹiːsɪz",
+    "clarice": "ˈklæɹɪs",
+    "atheism": "ˈeɪθiɪzəm",
+    "atheist": "ˈeɪθiɪst",
+    "atheists": "ˈeɪθiɪsts",
+    "awhile": "əˈwaɪl",
+    "baptize": "bæpˈtaɪz",
+    "baptizes": "bæpˈtaɪzɪz",
+    "baptized": "bæpˈtaɪzd",
+    "baptizing": "bæpˈtaɪzɪŋ",
+    "outlive": "aʊtˈlɪv",
+    "outlives": "aʊtˈlɪvz",
+    "outlived": "aʊtˈlɪvd",
+    "outliving": "aʊtˈlɪvɪŋ",
+    "relive": "ɹiːˈlɪv",
+    "relives": "ɹiːˈlɪvz",
+    "relived": "ɹiːˈlɪvd",
+    "reliving": "ɹiːˈlɪvɪŋ",
+    "righteous": "ˈɹaɪtʃəs",
+    "righteously": "ˈɹaɪtʃəsli",
+    "righteousness": "ˈɹaɪtʃəsnəs",
+    "foreseeable": "fɔːˈsiːəbəl",
+    "foresee": "fɔːˈsiː",
+    "foreseen": "fɔːˈsiːn"
   },
   "timespan": {
     "start_year": 1500,
@@ -3779,6 +3811,84 @@
       "locator": "spelling-to-sound tables, row ⟨re⟩ word final after non ⟨r⟩ cons., timbre, acre, ogre, centre",
       "citation_status": "cited",
       "notes": "EN_GB_RE_FINAL before the plural ⟨s⟩: metres, acres."
+    },
+    {
+      "id": "EN_GB_ETTES",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "iː"
+      ],
+      "surface": "",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "ettes"
+      ],
+      "source_id": "jones1919",
+      "locator": "entry cassette",
+      "citation_status": "cited",
+      "notes": "⟨-ettes⟩ is the plural of ⟨-ette⟩, whose final ⟨e⟩ is mute: cigarettes, cassettes, brunettes. EN_GB_ES_SYNCOPE reads one consonant letter before the ⟨e⟩ only."
+    },
+    {
+      "id": "EN_GB_GEOUS_E",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "iː"
+      ],
+      "surface": "",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "followed_by_grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "geous"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries GORGEOUS, OUTRAGEOUS, ADVANTAGEOUS",
+      "citation_status": "cited",
+      "notes": "The ⟨e⟩ of ⟨-geous⟩ marks the soft ⟨g⟩ and has no sound: gorgeous, outrageously."
+    },
+    {
+      "id": "EN_GB_EOUS_E",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "iː"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "ou"
+      ],
+      "word_contains_grapheme": [
+        "neous",
+        "deous",
+        "teous",
+        "seous"
+      ],
+      "word_contains_grapheme_not": [
+        "righteous"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SPONTANEOUS, SIMULTANEOUSLY, MISCELLANEOUS, HIDEOUS, COURTEOUS, NAUSEOUS",
+      "citation_status": "cited",
+      "notes": "The ⟨e⟩ of ⟨-eous⟩ after another consonant is a vowel. Britfone writes [ɪə]; the spec writes the same vowels [iə], as in ⟨-ious⟩."
     },
     {
       "id": "EN_GB_RES_MUTE_E",
@@ -19118,7 +19228,581 @@
       "an"
     ],
     "secondary_stress": "alternating",
-    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable. A word of STRESS_WORDS that Jones 1919 is not named for has the stress of its headword in Britfone, or the stress of its CMUdict entry when Britfone lacks the word. Each word that Britfone lacks was compared with Jones 1919; a word that British English stresses on another syllable is not in the table and has a word row in en-GB and in en-US. The words with both entries have one stress in both: entertainment, independent, umbrella, arizona; wikipedia has the stress of Britfone only. The number of a word is the one that gives the full reading nearest to its entries, because the engine counts a mute ⟨e⟩ as a syllable (delete 2). A word that no number reads right has a word row.",
+    "neutral_endings": {
+      "'s": [
+        ""
+      ],
+      "able": [
+        "e",
+        ""
+      ],
+      "adish": [
+        "ad"
+      ],
+      "bbable": [
+        "bb",
+        "b"
+      ],
+      "bbed": [
+        "bb",
+        "b"
+      ],
+      "bber": [
+        "bb",
+        "b"
+      ],
+      "bbers": [
+        "bb",
+        "b"
+      ],
+      "bbing": [
+        "bb",
+        "b"
+      ],
+      "bbings": [
+        "bb",
+        "b"
+      ],
+      "bbish": [
+        "bb",
+        "b"
+      ],
+      "ddable": [
+        "dd",
+        "d"
+      ],
+      "dded": [
+        "dd",
+        "d"
+      ],
+      "dder": [
+        "dd",
+        "d"
+      ],
+      "dders": [
+        "dd",
+        "d"
+      ],
+      "dding": [
+        "dd",
+        "d"
+      ],
+      "ddings": [
+        "dd",
+        "d"
+      ],
+      "ddish": [
+        "dd",
+        "d"
+      ],
+      "eable": [
+        "e"
+      ],
+      "eadable": [
+        "ead"
+      ],
+      "eaded": [
+        "ead"
+      ],
+      "eader": [
+        "ead"
+      ],
+      "eaders": [
+        "ead"
+      ],
+      "eading": [
+        "ead"
+      ],
+      "eadings": [
+        "ead"
+      ],
+      "ed": [
+        "e",
+        ""
+      ],
+      "eed": [],
+      "eers": [
+        "eer"
+      ],
+      "eest": [],
+      "eing": [
+        "e"
+      ],
+      "eish": [
+        "e"
+      ],
+      "er": [
+        "e",
+        ""
+      ],
+      "ereed": [
+        "eree"
+      ],
+      "ers": [
+        "e",
+        ""
+      ],
+      "es": [
+        "e",
+        ""
+      ],
+      "eses": [],
+      "est": [],
+      "ffable": [
+        "ff",
+        "f"
+      ],
+      "ffed": [
+        "ff",
+        "f"
+      ],
+      "ffer": [
+        "ff",
+        "f"
+      ],
+      "ffers": [
+        "ff",
+        "f"
+      ],
+      "ffing": [
+        "ff",
+        "f"
+      ],
+      "ffings": [
+        "ff",
+        "f"
+      ],
+      "ffish": [
+        "ff",
+        "f"
+      ],
+      "ggable": [
+        "gg",
+        "g"
+      ],
+      "gged": [
+        "gg",
+        "g"
+      ],
+      "gger": [
+        "gg",
+        "g"
+      ],
+      "ggers": [
+        "gg",
+        "g"
+      ],
+      "gging": [
+        "gg",
+        "g"
+      ],
+      "ggings": [
+        "gg",
+        "g"
+      ],
+      "ggish": [
+        "gg",
+        "g"
+      ],
+      "greed": [
+        "gree"
+      ],
+      "hood": [
+        ""
+      ],
+      "iable": [
+        "y"
+      ],
+      "ied": [
+        "y"
+      ],
+      "ier": [
+        "y"
+      ],
+      "iers": [
+        "y"
+      ],
+      "ies": [
+        "y",
+        "ie"
+      ],
+      "iest": [
+        "y"
+      ],
+      "iing": [
+        "i"
+      ],
+      "iings": [
+        "i"
+      ],
+      "iish": [
+        "y"
+      ],
+      "iless": [
+        "y"
+      ],
+      "ily": [
+        "y"
+      ],
+      "iness": [
+        "y"
+      ],
+      "ing": [
+        "e",
+        ""
+      ],
+      "ings": [
+        "e",
+        ""
+      ],
+      "ish": [
+        "e",
+        ""
+      ],
+      "ism": [
+        "",
+        "e"
+      ],
+      "isms": [
+        "",
+        "e"
+      ],
+      "kkable": [
+        "kk",
+        "k"
+      ],
+      "kked": [
+        "kk",
+        "k"
+      ],
+      "kker": [
+        "kk",
+        "k"
+      ],
+      "kkers": [
+        "kk",
+        "k"
+      ],
+      "kking": [
+        "kk",
+        "k"
+      ],
+      "kkings": [
+        "kk",
+        "k"
+      ],
+      "kkish": [
+        "kk",
+        "k"
+      ],
+      "less": [
+        ""
+      ],
+      "like": [
+        ""
+      ],
+      "llable": [
+        "ll",
+        "l"
+      ],
+      "lled": [
+        "ll",
+        "l"
+      ],
+      "ller": [
+        "ll",
+        "l"
+      ],
+      "llers": [
+        "ll",
+        "l"
+      ],
+      "lling": [
+        "ll",
+        "l"
+      ],
+      "llings": [
+        "ll",
+        "l"
+      ],
+      "llish": [
+        "ll",
+        "l"
+      ],
+      "ly": [
+        "",
+        "le"
+      ],
+      "mmable": [
+        "mm",
+        "m"
+      ],
+      "mmed": [
+        "mm",
+        "m"
+      ],
+      "mmer": [
+        "mm",
+        "m"
+      ],
+      "mmers": [
+        "mm",
+        "m"
+      ],
+      "mming": [
+        "mm",
+        "m"
+      ],
+      "mmings": [
+        "mm",
+        "m"
+      ],
+      "mmish": [
+        "mm",
+        "m"
+      ],
+      "ness": [
+        ""
+      ],
+      "nnable": [
+        "nn",
+        "n"
+      ],
+      "nned": [
+        "nn",
+        "n"
+      ],
+      "nner": [
+        "nn",
+        "n"
+      ],
+      "nners": [
+        "nn",
+        "n"
+      ],
+      "nning": [
+        "nn",
+        "n"
+      ],
+      "nnings": [
+        "nn",
+        "n"
+      ],
+      "nnish": [
+        "nn",
+        "n"
+      ],
+      "nteed": [
+        "ntee"
+      ],
+      "oadable": [
+        "oad"
+      ],
+      "oaded": [
+        "oad"
+      ],
+      "oader": [
+        "oad"
+      ],
+      "oaders": [
+        "oad"
+      ],
+      "oading": [
+        "oad"
+      ],
+      "oadings": [
+        "oad"
+      ],
+      "ppable": [
+        "pp",
+        "p"
+      ],
+      "pped": [
+        "pp",
+        "p"
+      ],
+      "pper": [
+        "pp",
+        "p"
+      ],
+      "ppers": [
+        "pp",
+        "p"
+      ],
+      "pping": [
+        "pp",
+        "p"
+      ],
+      "ppings": [
+        "pp",
+        "p"
+      ],
+      "ppish": [
+        "pp",
+        "p"
+      ],
+      "rrable": [
+        "rr",
+        "r"
+      ],
+      "rred": [
+        "rr",
+        "r"
+      ],
+      "rrer": [
+        "rr",
+        "r"
+      ],
+      "rrers": [
+        "rr",
+        "r"
+      ],
+      "rring": [
+        "rr",
+        "r"
+      ],
+      "rrings": [
+        "rr",
+        "r"
+      ],
+      "rrish": [
+        "rr",
+        "r"
+      ],
+      "s": [
+        ""
+      ],
+      "s'": [
+        "s",
+        ""
+      ],
+      "ss": [],
+      "ssable": [
+        "ss",
+        "s"
+      ],
+      "ssed": [
+        "ss",
+        "s"
+      ],
+      "sser": [
+        "ss",
+        "s"
+      ],
+      "ssers": [
+        "ss",
+        "s"
+      ],
+      "ssing": [
+        "ss",
+        "s"
+      ],
+      "ssings": [
+        "ss",
+        "s"
+      ],
+      "ssish": [
+        "ss",
+        "s"
+      ],
+      "theism": [],
+      "tseeing": [],
+      "ttable": [
+        "tt",
+        "t"
+      ],
+      "tted": [
+        "tt",
+        "t"
+      ],
+      "tter": [
+        "tt",
+        "t"
+      ],
+      "tters": [
+        "tt",
+        "t"
+      ],
+      "tting": [
+        "tt",
+        "t"
+      ],
+      "ttings": [
+        "tt",
+        "t"
+      ],
+      "ttish": [
+        "tt",
+        "t"
+      ],
+      "vvable": [
+        "vv",
+        "v"
+      ],
+      "vved": [
+        "vv",
+        "v"
+      ],
+      "vver": [
+        "vv",
+        "v"
+      ],
+      "vvers": [
+        "vv",
+        "v"
+      ],
+      "vving": [
+        "vv",
+        "v"
+      ],
+      "vvings": [
+        "vv",
+        "v"
+      ],
+      "vvish": [
+        "vv",
+        "v"
+      ],
+      "wise": [
+        ""
+      ],
+      "ying": [
+        "y",
+        "ie"
+      ],
+      "yings": [
+        "y"
+      ],
+      "zzable": [
+        "zz",
+        "z"
+      ],
+      "zzed": [
+        "zz",
+        "z"
+      ],
+      "zzer": [
+        "zz",
+        "z"
+      ],
+      "zzers": [
+        "zz",
+        "z"
+      ],
+      "zzing": [
+        "zz",
+        "z"
+      ],
+      "zzings": [
+        "zz",
+        "z"
+      ],
+      "zzish": [
+        "zz",
+        "z"
+      ]
+    },
+    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable. A word of STRESS_WORDS that Jones 1919 is not named for has the stress of its headword in Britfone, or the stress of its CMUdict entry when Britfone lacks the word. Each word that Britfone lacks was compared with Jones 1919; a word that British English stresses on another syllable is not in the table and has a word row in en-GB and in en-US. The words with both entries have one stress in both: entertainment, independent, umbrella, arizona; wikipedia has the stress of Britfone only. The engine counts a mute ⟨e⟩ as a syllable, so a word with a mute final ⟨e⟩ has the number 2 for the stress on its last spoken syllable (delete 2, dictate 2). A word that no number reads right has a word row. INFLECTION AND NEUTRAL SUFFIXES (neutral_endings): a derived word has the stress of its base. Gimson (1989, §9.7, pp. 256-257): inflectional endings \"do not normally affect stress\". Gimson (1989, §9.3, pp. 230-231): with the stress-neutral suffixes, which include -ness and -ism, \"the root retains its original primary accent\". Chomsky and Halle (1968, p. 85) list the affixes with a word boundary, which do not take part in the stress rules: -y, -like, -able, -ish, -ing, the past tense, -hood, -ness, -ly and -wise. Each row undoes a spelling change: the mute ⟨e⟩ (dictating, dictate), the double consonant (excelled, excel) and ⟨y⟩ to ⟨i⟩ (academies, academy). An empty list stops the search where the letters are not the suffix (seaweed, interest, syntheses). The ⟨e⟩ base is first, because the ending lists would read sacrific- as a word in -ic. interest, sacrifice, prejudice, valentine, spiritual, pharisee and christopher are in STRESS_WORDS with the stress that they have alone, for their derived forms. admirable, preferable, lamentable and comparable keep the stress of the first syllable (Jones 1919, same entries; Britfone, COMPARABLE).",
     "second_stress_beginnings": [
       "aback",
       "aban",
@@ -20456,6 +21140,7 @@
       "across": 1,
       "adios": 1,
       "adjoining": 2,
+      "admirable": 4,
       "adonis": 2,
       "adulthood": 2,
       "advent": 2,
@@ -20548,7 +21233,7 @@
       "anselmo": 2,
       "anthropologist": 3,
       "antidepressants": 2,
-      "antoine": 1,
+      "antoine": 2,
       "antonio": 2,
       "anxieties": 2,
       "aoyama": 2,
@@ -20605,7 +21290,6 @@
       "available": 3,
       "aviv": 1,
       "avocado": 2,
-      "awhile": 1,
       "awry": 1,
       "aziz": 1,
       "baboons": 1,
@@ -20618,7 +21302,6 @@
       "banana": 2,
       "banshee": 2,
       "baptiste": 2,
-      "baptize": 1,
       "barbarians": 2,
       "barcelona": 2,
       "barista": 2,
@@ -20644,7 +21327,6 @@
       "besides": 2,
       "besieged": 2,
       "between": 1,
-      "beware": 1,
       "beyond": 1,
       "bibi": 1,
       "binoculars": 3,
@@ -20689,7 +21371,6 @@
       "canals": 1,
       "capone": 2,
       "cappuccino": 2,
-      "caprice": 1,
       "cardassians": 2,
       "carmela": 2,
       "carolina": 2,
@@ -20701,7 +21382,7 @@
       "casanova": 2,
       "casino": 2,
       "cassandra": 2,
-      "castile": 1,
+      "castile": 2,
       "castillo": 2,
       "catalina": 2,
       "categorically": 4,
@@ -20710,7 +21391,7 @@
       "cecile": 2,
       "cecilia": 2,
       "celeste": 2,
-      "celine": 1,
+      "celine": 2,
       "centauri": 2,
       "certificate": 4,
       "cesare": 2,
@@ -20720,7 +21401,7 @@
       "chappelle": 2,
       "charissa": 2,
       "charlene": 2,
-      "charmaine": 1,
+      "charmaine": 2,
       "chemotherapy": 3,
       "chernobyl": 2,
       "chevalier": 1,
@@ -20731,6 +21412,7 @@
       "choreographer": 3,
       "christina": 2,
       "christophe": 2,
+      "christopher": 3,
       "cicadas": 2,
       "cigar": 1,
       "cigarettes": 2,
@@ -20740,10 +21422,9 @@
       "cinematographer": 3,
       "clairvoyant": 2,
       "clandestine": 3,
-      "clarice": 1,
       "clarinet": 1,
       "clarissa": 2,
-      "claudine": 1,
+      "claudine": 2,
       "clemente": 2,
       "cleopatra": 2,
       "cocaine": 2,
@@ -20752,7 +21433,6 @@
       "coincidental": 2,
       "coincidentally": 3,
       "coliseum": 1,
-      "collage": 1,
       "colorado": 2,
       "colossus": 2,
       "combined": 2,
@@ -20761,6 +21441,7 @@
       "commend": 1,
       "commissioner": 3,
       "committee": 2,
+      "comparable": 4,
       "compartment": 2,
       "compatriots": 2,
       "compete": 2,
@@ -20811,7 +21492,7 @@
       "cosmopolitan": 3,
       "costello": 2,
       "crabtree": 2,
-      "create": 1,
+      "create": 2,
       "created": 1,
       "creates": 1,
       "creating": 1,
@@ -20826,9 +21507,9 @@
       "dandelion": 3,
       "daniela": 2,
       "daniella": 2,
-      "danielle": 1,
+      "danielle": 2,
       "darnell": 1,
-      "davide": 1,
+      "davide": 2,
       "davina": 2,
       "daytona": 2,
       "decade": 3,
@@ -20876,7 +21557,7 @@
       "diagnosed": 2,
       "diagnosis": 2,
       "dianne": 2,
-      "dictate": 1,
+      "dictate": 2,
       "digestive": 3,
       "dilated": 2,
       "diploma": 2,
@@ -20979,7 +21660,7 @@
       "engineered": 2,
       "enigma": 2,
       "enormous": 2,
-      "ensure": 1,
+      "ensure": 2,
       "ensured": 1,
       "ensures": 1,
       "entertain": 1,
@@ -21048,8 +21729,8 @@
       "familiar": 2,
       "fantastically": 4,
       "federico": 2,
-      "felice": 1,
-      "felipe": 1,
+      "felice": 2,
+      "felipe": 2,
       "fellini": 2,
       "fernand": 1,
       "fernanda": 2,
@@ -21066,7 +21747,7 @@
       "flamboyant": 2,
       "flamenco": 2,
       "flamingo": 2,
-      "fontaine": 1,
+      "fontaine": 2,
       "forbid": 1,
       "forbidding": 2,
       "forbids": 1,
@@ -21080,9 +21761,9 @@
       "formaldehyde": 4,
       "francesca": 2,
       "francesco": 2,
-      "francine": 1,
+      "francine": 2,
       "francois": 1,
-      "francoise": 1,
+      "francoise": 2,
       "frederic": 3,
       "frisbee": 2,
       "fundamental": 2,
@@ -21124,7 +21805,7 @@
       "guatemala": 2,
       "guerrero": 2,
       "guevara": 2,
-      "guillaume": 1,
+      "guillaume": 2,
       "guillermo": 2,
       "guitarist": 2,
       "gustavo": 2,
@@ -21184,7 +21865,7 @@
       "hysterically": 4,
       "ibiza": 2,
       "ignacio": 2,
-      "ignite": 1,
+      "ignite": 2,
       "ignited": 2,
       "ignore": 2,
       "ignored": 2,
@@ -21206,7 +21887,7 @@
       "imagined": 3,
       "imagines": 3,
       "imagining": 3,
-      "immature": 1,
+      "immature": 2,
       "immune": 2,
       "impala": 2,
       "impaled": 2,
@@ -21227,7 +21908,7 @@
       "inaugural": 3,
       "incapacitated": 4,
       "incendiary": 3,
-      "incite": 1,
+      "incite": 2,
       "inciting": 2,
       "incoherent": 2,
       "incompatible": 3,
@@ -21286,6 +21967,7 @@
       "interactive": 3,
       "intercept": 1,
       "intercepted": 2,
+      "interest": 3,
       "interferes": 2,
       "interfering": 2,
       "interior": 2,
@@ -21326,7 +22008,7 @@
       "janelle": 2,
       "janine": 2,
       "japan": 1,
-      "jeanine": 1,
+      "jeanine": 2,
       "jeremiah": 1,
       "jerome": 2,
       "jimenez": 2,
@@ -21348,7 +22030,7 @@
       "kangaroo": 1,
       "kangaroos": 1,
       "kapoor": 1,
-      "karaoke": 1,
+      "karaoke": 2,
       "kardashian": 3,
       "kareem": 1,
       "karim": 1,
@@ -21374,9 +22056,10 @@
       "laboratories": 4,
       "lacroix": 1,
       "lacrosse": 2,
-      "lahore": 1,
+      "lahore": 2,
       "lamar": 1,
       "lament": 1,
+      "lamentable": 4,
       "lamont": 1,
       "larissa": 2,
       "larrabee": 3,
@@ -21391,12 +22074,12 @@
       "lebeau": 1,
       "leblanc": 1,
       "legitimate": 4,
-      "lenore": 1,
+      "lenore": 2,
       "leonardo": 2,
       "leonora": 2,
       "levee": 2,
       "leviathan": 2,
-      "levine": 1,
+      "levine": 2,
       "liberace": 3,
       "libido": 2,
       "liqueur": 1,
@@ -21404,9 +22087,9 @@
       "locomotive": 3,
       "lolita": 2,
       "lombardo": 2,
-      "louise": 1,
+      "louise": 2,
       "louisiana": 2,
-      "lucille": 1,
+      "lucille": 2,
       "lucinda": 2,
       "lucrecia": 2,
       "lucrezia": 2,
@@ -21467,8 +22150,8 @@
       "marissa": 2,
       "marmalade": 4,
       "marquez": 1,
-      "marseille": 1,
-      "martine": 1,
+      "marseille": 2,
+      "martine": 2,
       "masaki": 2,
       "masako": 2,
       "masao": 1,
@@ -21483,11 +22166,11 @@
       "matsumoto": 2,
       "matteo": 1,
       "matthias": 1,
-      "mature": 1,
+      "mature": 2,
       "matured": 2,
       "maurizio": 2,
       "mausoleum": 1,
-      "maxime": 1,
+      "maxime": 2,
       "medea": 1,
       "medicinal": 3,
       "medina": 2,
@@ -21642,7 +22325,6 @@
       "osaka": 2,
       "osama": 2,
       "othello": 2,
-      "outlive": 1,
       "outnumber": 2,
       "outnumbered": 3,
       "outrun": 1,
@@ -21690,7 +22372,7 @@
       "pastrami": 2,
       "patel": 1,
       "pathologist": 3,
-      "patrice": 1,
+      "patrice": 2,
       "patricia": 2,
       "patrolling": 2,
       "patrolman": 2,
@@ -21721,11 +22403,12 @@
       "personnel": 1,
       "perspective": 3,
       "pesetas": 2,
+      "pharisee": 3,
       "pharmaceuticals": 3,
       "phenomenon": 3,
       "philadelphia": 2,
       "philanthropist": 3,
-      "philippe": 1,
+      "philippe": 2,
       "picard": 1,
       "pinocchio": 2,
       "pistachio": 2,
@@ -21750,6 +22433,8 @@
       "precedes": 2,
       "predicate": 4,
       "prefer": 1,
+      "preferable": 4,
+      "prejudice": 4,
       "prematurely": 3,
       "prenatal": 2,
       "prerogative": 4,
@@ -21820,7 +22505,6 @@
       "refugee": 3,
       "refused": 2,
       "refute": 2,
-      "regime": 1,
       "regimental": 2,
       "regina": 2,
       "rehabilitated": 4,
@@ -21833,7 +22517,6 @@
       "reinvent": 1,
       "reliance": 2,
       "reliant": 2,
-      "relive": 1,
       "reliving": 2,
       "rely": 1,
       "reminisce": 2,
@@ -21846,14 +22529,14 @@
       "representatives": 4,
       "represented": 2,
       "representing": 2,
-      "reprieve": 1,
+      "reprieve": 2,
       "reproductive": 3,
       "reprogram": 2,
       "repugnant": 2,
       "reputed": 2,
       "requiem": 2,
       "requisite": 4,
-      "reroute": 1,
+      "reroute": 2,
       "reside": 2,
       "residing": 2,
       "reston": 2,
@@ -21891,7 +22574,7 @@
       "romances": 2,
       "romero": 2,
       "ronaldo": 2,
-      "roseanne": 1,
+      "roseanne": 2,
       "rosetta": 2,
       "rosita": 2,
       "routine": 2,
@@ -21903,6 +22586,7 @@
       "saboteur": 1,
       "sabrina": 2,
       "sacramento": 2,
+      "sacrifice": 4,
       "sadako": 2,
       "saddam": 1,
       "safari": 2,
@@ -21925,7 +22609,7 @@
       "santino": 2,
       "sarcastically": 4,
       "sarcophagus": 3,
-      "sardine": 1,
+      "sardine": 2,
       "sardines": 1,
       "sasaki": 2,
       "satoshi": 2,
@@ -21948,7 +22632,7 @@
       "shimizu": 2,
       "shinichi": 2,
       "siberia": 2,
-      "signore": 1,
+      "signore": 2,
       "simone": 2,
       "simultaneously": 3,
       "sinatra": 2,
@@ -21961,6 +22645,7 @@
       "soprano": 2,
       "sorbonne": 2,
       "souvenirs": 1,
+      "spiritual": 3,
       "spondee": 2,
       "spontaneously": 3,
       "stampede": 2,
@@ -21991,7 +22676,7 @@
       "svetlana": 2,
       "swahili": 2,
       "sylvester": 2,
-      "syringe": 1,
+      "syringe": 2,
       "syringes": 2,
       "systematically": 4,
       "tahiti": 2,
@@ -22069,7 +22754,7 @@
       "unattractive": 3,
       "unavailable": 3,
       "unavoidable": 3,
-      "unaware": 1,
+      "unaware": 2,
       "unbecoming": 2,
       "unbelievably": 3,
       "unbroken": 2,
@@ -22148,7 +22833,7 @@
       "unscheduled": 3,
       "unscrupulous": 3,
       "unsuccessful": 2,
-      "unsure": 1,
+      "unsure": 2,
       "unsuspecting": 2,
       "until": 1,
       "untrained": 1,
@@ -22168,6 +22853,7 @@
       "valencia": 2,
       "valentin": 2,
       "valentina": 2,
+      "valentine": 4,
       "valentino": 2,
       "valera": 2,
       "valeria": 2,
@@ -22199,8 +22885,10 @@
       "voluntarily": 3,
       "volunteering": 2,
       "volunteers": 1,
+      "voorhees": 2,
       "watanabe": 2,
       "whatsoever": 3,
+      "wikipedia": 2,
       "wilhelmina": 2,
       "without": 1,
       "wynonna": 2,
@@ -22215,8 +22903,7 @@
       "yoshida": 2,
       "yoshio": 1,
       "zapata": 2,
-      "zucchini": 2,
-      "wikipedia": 2
+      "zucchini": 2
     }
   }
 }
