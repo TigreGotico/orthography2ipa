@@ -99,6 +99,17 @@ def test_dutch_inflection_keeps_the_stress(word, ipa):
 @pytest.mark.parametrize("word, start", [
     ("ontwikkelingsmogelijkheid", "ɔntˈ"), ("schaapscheerder", "ˈ"), ("homecomputer", "ˈ"), ("volksvertegenwoordiger", "ˈ"),
     ("indiener", "ˈ"),
+    ("medestudenten", "ˈ"), ("huursoldaten", "ˈ"), ("bouwmaterialen", "ˈ"), ("risicofactoren", "ˈ"), ("dieselmotoren", "ˈ"),
+    ("teddybeertje", "ˈ"), ("startkabels", "ˈ"), ("waterskiën", "ˈ"), ("beoorlogen", "bəˈ"),
 ])
 def test_a_dutch_compound_keeps_the_stress_of_its_first_part(word, start):
     assert G2P("nl-NL", pipeline=Pipeline(lexicon={})).transcribe_word(word).startswith(start)
+
+
+# INT: the second part alone has the stress of its base (student, soldaat, factor: factoren by ANS 1.6.2).
+@pytest.mark.parametrize("word, ipa", [
+    ("studenten", "styˈdɛntən"), ("soldaten", "sɔlˈdaːtən"), ("materialen", "maːteᵊriˈaːlən"),
+    ("factoren", "fɑkˈtoᵊrən"), ("ultieme", "ʏlˈtimə"), ("terminale", "tɛɹmiˈnaːlə"),
+])
+def test_the_second_part_alone_keeps_the_stress_of_its_base(word, ipa):
+    assert G2P("nl-NL", pipeline=Pipeline(lexicon={})).transcribe_word(word) == ipa
