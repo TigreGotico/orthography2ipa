@@ -7058,6 +7058,319 @@
   },
   "allophone_rules": [
     {
+      "id": "NL_C_BEFORE_Y",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "y"
+      ],
+      "word_contains_grapheme_not": [
+        "cyst",
+        "scyth"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ is [s] before ⟨y⟩, as before ⟨e i⟩: cynisch /ˈsiː.niːs/, encyclopedie, cyclus, efficiency. cyste and cystoscoop have [k] there."
+    },
+    {
+      "id": "NL_GN_G",
+      "phonemes": [
+        "χ",
+        "x",
+        "ɣ",
+        "ɡ"
+      ],
+      "surface": "",
+      "grapheme": [
+        "g"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "champagn",
+        "champign",
+        "campagn",
+        "compagn",
+        "signa",
+        "signe",
+        "resign",
+        "cognac",
+        "cognoss",
+        "bourgogn",
+        "colognef",
+        "lorgnet",
+        "vignet",
+        "beignet",
+        "castagnet",
+        "magnon",
+        "magnif",
+        "seigneu",
+        "soigne",
+        "bolognez",
+        "clignot",
+        "besogn",
+        "lasagn",
+        "bagno",
+        "espagnol"
+      ],
+      "word_contains_grapheme_not": [
+        "designer",
+        "resignat",
+        "doorcogn",
+        "magnificat"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: French ⟨gn⟩ is [nj]: signaal /sɪn.ˈjaːl/, campagne /kɑm.ˈpɑn.jə/, compagnon, vignet, cognac. diagnose, magneet and agnost keep the two sounds."
+    },
+    {
+      "id": "NL_GN_N",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "nj",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "g"
+      ],
+      "word_contains_grapheme": [
+        "champagn",
+        "champign",
+        "campagn",
+        "compagn",
+        "signa",
+        "signe",
+        "resign",
+        "cognac",
+        "cognoss",
+        "bourgogn",
+        "colognef",
+        "lorgnet",
+        "vignet",
+        "beignet",
+        "castagnet",
+        "magnon",
+        "magnif",
+        "seigneu",
+        "soigne",
+        "bolognez",
+        "clignot",
+        "besogn",
+        "lasagn",
+        "bagno",
+        "espagnol"
+      ],
+      "word_contains_grapheme_not": [
+        "designer",
+        "resignat",
+        "doorcogn",
+        "magnificat"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: French ⟨gn⟩ is [nj]: signaal /sɪn.ˈjaːl/, campagne /kɑm.ˈpɑn.jə/, compagnon, vignet, cognac. diagnose, magneet and agnost keep the two sounds."
+    },
+    {
+      "id": "NL_EU_GREEK",
+      "phonemes": [
+        "øː"
+      ],
+      "surface": "œy",
+      "grapheme": [
+        "eu"
+      ],
+      "word_contains_grapheme": [
+        "therapeut",
+        "farmaceu",
+        "deuter",
+        "euchar",
+        "euclid",
+        "eudio",
+        "eufemis",
+        "eufo",
+        "eugenes",
+        "eugeneti",
+        "eunu",
+        "euthan",
+        "eutrof",
+        "eutroof",
+        "hermeneu",
+        "neutron",
+        "neutrum",
+        "morpheus",
+        "zeugma"
+      ],
+      "word_contains_grapheme_not": [
+        "neutronen",
+        "milieu"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨eu⟩ is [œy] in these words of Greek origin: therapeut /teː.raː.ˈpœyt/, farmaceutisch, euforie, euthanasie, neutron. neutraal and neurose have [øː]. The data has [øː] for some compounds of therapeut (fysiotherapeut); the rule gives them the vowel of the simple word."
+    },
+    {
+      "id": "NL_NG_COMPOUND_AAN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋχ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "aa"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "aangele",
+        "aangeb",
+        "aangif",
+        "aanges",
+        "aangen"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_NG_COMPOUND_GE",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋχ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "t",
+        "z",
+        "h",
+        "w",
+        "s",
+        "sch",
+        "v",
+        "m",
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "ngebied",
+        "ngetal",
+        "ngezin",
+        "ngedacht",
+        "ngehalte",
+        "ngewelf",
+        "ngesteen",
+        "ngeheim",
+        "ngevecht",
+        "ngebruik",
+        "ngeweer",
+        "ngebouw",
+        "ngemeent",
+        "ngestern",
+        "ngemengd",
+        "ngevuld",
+        "ngewijd",
+        "ngeschikt",
+        "ngeschal",
+        "ngestalte",
+        "ngeest",
+        "ngesprek",
+        "ngetuig",
+        "ngezon",
+        "ngekond",
+        "ngedrag"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_NG_COMPOUND",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋχ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "r",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "ngroen",
+        "ngroep",
+        "ngranaat",
+        "ngrens",
+        "ngras",
+        "ngodd",
+        "ngordel",
+        "ngordijn",
+        "ncongres",
+        "ngoed",
+        "ngaren",
+        "ngarnaal",
+        "nglas",
+        "ngaas",
+        "ngroeve",
+        "ngravure",
+        "ngaard"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
       "id": "NL_CH_TSH_LOAN",
       "phonemes": [
         "χ",
@@ -7518,49 +7831,6 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data: coachen /ˈkoː.tʃə/, bondscoach, approach: English ⟨oa⟩ is one vowel."
-    },
-    {
-      "id": "NL_CHAMPAGNE_G",
-      "phonemes": [
-        "χ",
-        "x",
-        "ɣ",
-        "ɡ"
-      ],
-      "surface": "",
-      "grapheme": [
-        "g"
-      ],
-      "followed_by_grapheme": [
-        "n"
-      ],
-      "word_contains_grapheme": [
-        "champagn"
-      ],
-      "source_id": "int2023",
-      "locator": "data/nl.txt",
-      "citation_status": "cited",
-      "notes": "INT pronunciation data: champagnewijn /ʃɑm.ˈpɑ.njə.ʋɛin/: French ⟨gn⟩ is [nj]."
-    },
-    {
-      "id": "NL_CHAMPAGNE_N",
-      "phonemes": [
-        "n"
-      ],
-      "surface": "nj",
-      "grapheme": [
-        "n"
-      ],
-      "preceded_by_grapheme": [
-        "g"
-      ],
-      "word_contains_grapheme": [
-        "champagn"
-      ],
-      "source_id": "int2023",
-      "locator": "data/nl.txt",
-      "citation_status": "cited",
-      "notes": "INT pronunciation data: champagnewijn /ʃɑm.ˈpɑ.njə.ʋɛin/: French ⟨gn⟩ is [nj]."
     },
     {
       "id": "NL_CHEQUE_E",

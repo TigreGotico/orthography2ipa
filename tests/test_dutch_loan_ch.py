@@ -72,3 +72,41 @@ def test_the_stress_of_ine_words_stays(nl):
 @pytest.mark.parametrize("word", ["machine", "brochure", "chauffeur", "wasmachine"])
 def test_belgian_dutch_reads_the_loan_too(word):
     assert "ʃ" in G2P("nl-BE", pipeline=Pipeline(lexicon={})).transcribe_word(word)
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("cynisch", "ˈsinis"), ("encyclopedie", "ɛnsikloupəˈdi"), ("cyste", "ˈkistə"),
+])
+def test_c_before_y(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("signaal", "sɪnˈjaːl"), ("campagne", "kɑmˈpɑnjə"), ("compagnon", "kɔmpɑnˈjɔn"), ("diagnose", "diaːˈχnouzə"),
+])
+def test_french_gn(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("therapeut", "teᵊraːˈpœyt"), ("euforie", "œyfoᵊˈri"), ("neutraal", "nøyˈtraːl"),
+])
+def test_greek_eu(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
+
+
+def test_belgian_dutch_keeps_the_front_vowel_in_greek_eu():
+    assert G2P("nl-BE", pipeline=Pipeline(lexicon={})).transcribe_word("euforie") == "øːfoːˈri"
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("telefoongesprek", "teiləˈfouŋχəsprɛk"), ("regengebied", "ˈreiχəŋχəbit"), ("taalcongres", "ˈtaːlkɔŋχrɛs"),
+    ("jongedrager", "ˈjɔŋədraːχəɹ"), ("koningen", "ˈkounɪŋən"),
+])
+def test_n_and_g_of_two_parts(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("code, sound", [("nl-BE", "ŋɣ"), ("nl-NL-x-limburg", "ŋx")])
+def test_n_and_g_of_two_parts_with_the_regional_fricative(code, sound):
+    assert sound in G2P(code, pipeline=Pipeline(lexicon={})).transcribe_word("telefoongesprek")

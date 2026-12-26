@@ -451,6 +451,162 @@
       "notes": "Verhoeven (2005, JIPA 35(2), p. 245): \"The alveolar trill is most frequent and geographically most widely distributed.\" and \"The alveolar/uvular trill is voiced in all positions, except word-finally as in [doːʀ̥] 'through' and when followed by a voiceless stop in consonant clusters as in [vaːʀ̥t] 'sails'.\" So /r/ before /p t k/ is the voiceless trill: vaart [vaːr̥t], dorp [dɔr̥p]."
     },
     {
+      "id": "NL_NG_COMPOUND_AAN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "aa"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "aangele",
+        "aangeb",
+        "aangif",
+        "aanges",
+        "aangen"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_NG_COMPOUND_GE",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "t",
+        "z",
+        "h",
+        "w",
+        "s",
+        "sch",
+        "v",
+        "m",
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "ngebied",
+        "ngetal",
+        "ngezin",
+        "ngedacht",
+        "ngehalte",
+        "ngewelf",
+        "ngesteen",
+        "ngeheim",
+        "ngevecht",
+        "ngebruik",
+        "ngeweer",
+        "ngebouw",
+        "ngemeent",
+        "ngestern",
+        "ngemengd",
+        "ngevuld",
+        "ngewijd",
+        "ngeschikt",
+        "ngeschal",
+        "ngestalte",
+        "ngeest",
+        "ngesprek",
+        "ngetuig",
+        "ngezon",
+        "ngekond",
+        "ngedrag"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_NG_COMPOUND",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "r",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "ngroen",
+        "ngroep",
+        "ngranaat",
+        "ngrens",
+        "ngras",
+        "ngodd",
+        "ngordel",
+        "ngordijn",
+        "ncongres",
+        "ngoed",
+        "ngaren",
+        "ngarnaal",
+        "nglas",
+        "ngaas",
+        "ngroeve",
+        "ngravure",
+        "ngaard"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "longoed"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_EU_GREEK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Belgian Dutch keeps [øː] in the Greek words: the Dutch Wiktionary gives [ø] for Belgium and [œy] for the Netherlands in euforie and fysiotherapeut."
+    },
+    {
       "id": "NL_ON_G_BOUNDARY",
       "phonemes": [
         "ŋ"
