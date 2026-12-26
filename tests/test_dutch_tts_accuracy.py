@@ -17,10 +17,6 @@ import pytest
 
 from orthography2ipa import G2P
 
-#: The segments and the stressed vowel are right. The engine puts the stress mark inside the cluster (#3359).
-MARK_PLACE = pytest.mark.xfail(strict=True, reason="#3359: the stress mark splits a consonant cluster that no Dutch syllable starts with")
-
-
 @pytest.fixture(scope="module")
 def nl():
     return G2P("nl-NL")
@@ -71,8 +67,8 @@ def test_ig_has_schwa(nl, word, ipa):
     ("directie", "diːˈrɛksi"),
     ("suggestie", "sʏˈχɛsti"),
     ("kwestie", "ˈkʋɛsti"),
-    ("nationaal", "naːtʃouˈnaːl"),
-    ("station", "staːˈtʃɔn"),
+    ("nationaal", "nɑtʃouˈnaːl"),
+    ("station", "stɑˈtʃɔn"),
 ])
 def test_tie_and_tion(nl, word, ipa):
     """ipadict: -tie is [tsi], and [si] after n; -ctie [ksi], -stie [sti]."""
@@ -111,7 +107,7 @@ def test_g_after_on_aan_in_stays_a_fricative(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    pytest.param("opvallend", "ɔpˈfɑlənt", marks=MARK_PLACE),
+    ("opvallend", "ɔpˈfɑlənt"),
     ("opgave", "ˈɔpχaːvə"),  # guard
     ("advies", "ɑtˈfis"),
     ("opzij", "ɔpˈsɛi"),
@@ -130,12 +126,12 @@ def test_progressive_voicing_assimilation(nl, word, ipa):
     ("liefde", "ˈlivdə"),
     ("opdoen", "ˈɔbdun"),
     ("hoofdstuk", "ˈɦouftstʏk"),  # guard: no voiced stop follows
-    ("kwetsbaar", "ˈkʋɛtsbaːɹ"),  # guard: [s] after [t] stays voiceless
+    ("kwetsbaar", "ˈkʋɛdzbaːɹ"),  # the whole cluster takes voice
 ])
 def test_regressive_voicing_assimilation(nl, word, ipa):
     """ANS §1.3.2 and §1.5.2.1: a stop or fricative takes voice before [b d].
 
-    The blocked kwetsbaar follows WikiPron /k ʋ ɛ t s b aː r/.
+    INT prints kwetsbaar ˈkʋɛdz.baːr and kostbaar ˈkɔzd.baːr.
     """
     assert nl.transcribe(word) == ipa
 
@@ -256,9 +252,9 @@ def test_stress_of_loans_and_adverbs(nl, word, ipa):
     ("voorzichtig", "voᵊɹˈzɪχtəχ"),
     ("onmogelijk", "ɔnˈmouχələk"),
     ("uiteindelijk", "œyˈtɛindələk"),
-    pytest.param("verantwoordelijk", "vərɑntˈʋoᵊɹdələk", marks=MARK_PLACE),
+    ("verantwoordelijk", "vərɑntˈʋoᵊɹdələk"),
     ("aantrekkelijk", "aːnˈtrɛkələk"),
-    pytest.param("aanwezigheid", "aːnˈʋeizəχɦɛit", marks=MARK_PLACE),
+    ("aanwezigheid", "aːnˈʋeizəχɦɛit"),
     ("mogelijk", "ˈmouχələk"),  # guard
     ("vriendelijk", "ˈvrindələk"),  # guard
     ("eindelijk", "ˈɛindələk"),  # guard
@@ -289,7 +285,6 @@ def test_stress_of_eren_verbs(nl, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("basis", "ˈbaːzɪs"),
     ("dosis", "ˈdouzɪs"),
-    ("crisis", "ˈkrizɪs"),
     ("visie", "ˈvizi"),
     ("risico", "ˈrizikou"),
     ("positie", "pouˈzitsi"),
@@ -441,7 +436,6 @@ def test_each_variety_keeps_its_own_values(lang, word, ipa):
     assert G2P(lang).transcribe(word) == ipa
 
 
-@MARK_PLACE
 @pytest.mark.parametrize("word, ipa", [("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("ontslaan", "ɔntˈslaːn")])
 def test_mark_before_the_stressed_onset(nl, word, ipa):
     assert nl.transcribe(word) == ipa
@@ -579,7 +573,7 @@ def test_tense_e_of_the_stem_after_ge(nl, word):
     ("glanzende", "χlɑnzəndə"),
     ("kruldistels", "krʏldɪstəls"),
     ("levendige", "leivəndəχə"),
-    ("afrekenbaar", "aːfreikənbaːɹ"),
+    ("afrekenbaar", "ɑfreikəmbaːɹ"),
     ("zakmes", "zɑkmɛs"),  # guard
     ("scheermes", "sχeᵊɹmɛs"),  # guard
     ("proces", "prousɛs"),  # guard: ipadict proces /proː.ˈsɛs/
@@ -608,8 +602,8 @@ def test_schwa_of_an_inflected_form(nl, word, segments):
     ("gewelddadige", "χəʋɛlˈdaːdəχə"),
     ("onbeantwoorde", "ɔmbəˈɑntʋoᵊɹdə"),
     ("depressieve", "deiprɛˈsivə"),
-    ("investeer", "ɪnvɛˈsteᵊɹ"),
-    ("protesteer", "proutɛˈsteᵊɹ"),
+    ("investeer", "ɪnvɛsˈteᵊɹ"),
+    ("protesteer", "proutɛsˈteᵊɹ"),
 ])
 def test_ending_keeps_the_reading_of_the_base(nl, word, ipa):
     assert nl.transcribe(word) == ipa

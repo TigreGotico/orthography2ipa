@@ -215,6 +215,9 @@ class Interpreter:
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
+            closed = self.stress.get("mark_closed")
+            self._closed_vowels = frozenset(closed["vowels"]) if closed else frozenset()
+            self._closed_table = {tuple(t) for t in closed["table"]} if closed else None
         self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
         self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs")
                                or self._hiatus_endings)
@@ -1512,10 +1515,21 @@ class Interpreter:
         else:
             sylls = self._vowel_groups(word, nucleus, self._marked_cuts(word, nucleus))
         if self._onsets:
-            return self._rebalance(sylls, nucleus, self._written_units, self._licit_written_onset, cuts)
+            return self._rebalance(sylls, nucleus, self._written_units,
+                                   lambda run, before: self._licit_written_onset(run), cuts)
         if cuts:
-            return self._rebalance(sylls, nucleus, list, lambda run: True, cuts)
+            return self._rebalance(sylls, nucleus, list, lambda run, before: True, cuts)
         return sylls
+
+    def _prefix_cut(self, low: str) -> int:
+        """The length of the prefix that ends its own syllable in *low*, or 0."""
+        for rule in self.syll.get("prefix_cuts", ()):
+            if low.startswith(rule["prefix"]):
+                stem = low[len(rule["prefix"]):]
+                if stem[:1] in rule["onset"] and any(stem.startswith(t) for t in rule["stems"]):
+                    return len(rule["prefix"])
+                break
+        return 0
 
     def _fragment_cuts(self, word: str) -> Tuple[FrozenSet[int], Dict[int, int]]:
         """3.7.6: the offsets where the fragment tables start a syllable, and the
@@ -1564,12 +1578,9 @@ class Interpreter:
             k = low.find(stem)
             if k >= 0:
                 cuts.update(k + o for o in offsets)
-        for rule in self.syll.get("prefix_cuts", ()):
-            if low.startswith(rule["prefix"]):
-                stem = low[len(rule["prefix"]):]
-                if stem[:1] in rule["onset"] and any(stem.startswith(t) for t in rule["stems"]):
-                    cuts.add(len(rule["prefix"]))
-                break
+        prefix = self._prefix_cut(low)
+        if prefix:
+            cuts.add(prefix)
         seams = self.syll.get("seams")
         if seams:
             cps = [ord(c) for c in low]
@@ -1855,7 +1866,7 @@ class Interpreter:
         return (default if n >= -default else -n) if default < 0 else -n
 
     # ─── S9f: mark placement ─────────────────────────────────────────
-    def _licit_onset(self, run: str) -> bool:
+    def _licit_onset(self, run: str, before: str) -> bool:
         if not run:
             return True
         if not all(self._c(ch, "alpha") or self._comb(ch) for ch in run):
@@ -1868,6 +1879,8 @@ class Interpreter:
             return False
         if len(units) == 1:
             return True
+        if before[-1:] in self._closed_vowels:
+            return tuple(units) in self._closed_table
         return tuple(units) in self._mark_table
 
     def _rebalance(self, syllables: List[str], nucleus: Sequence[bool], split, licit,
@@ -1893,7 +1906,7 @@ class Interpreter:
                 units = split(onset)
                 for k in range(len(units), 0, -1):
                     tail = "".join(units[len(units) - k:])
-                    if licit(tail):
+                    if licit(tail, out[-1] if k == len(units) else ""):
                         keep = len(tail)
                         break
             if keep >= len(onset):
@@ -2317,6 +2330,38 @@ class Interpreter:
         cut = [ipa[a:b] for a, b in zip(edges, edges[1:])]
         return cut if len(cut) > len(sylls) else division
 
+    def _cut_prefix(self, word: str, ipa: str, path, division: Optional[List[str]]) -> Optional[List[str]]:
+        """*division* with the consonants at the prefix boundary of *word* split there."""
+        prefix = self._prefix_cut(self.lower(word))
+        if not prefix or path is None or not path[2]:
+            return division
+        whole = "".join(path[0])
+        if whole != ipa and self._collapse_geminates(whole) != ipa:
+            return division
+        tokens = self.grapheme_tokens(word)
+        pairs = list(self._token_index(tokens, path[2], path[0]))
+        if len(pairs) != len(path[2]):
+            return division
+        at = offset = 0
+        for t, segment in pairs:
+            if tokens[t].position < prefix < tokens[t].position + tokens[t].length:
+                return division
+            if tokens[t].position >= prefix:
+                at = offset
+                break
+            offset += len(segment)
+        if whole != ipa:
+            at = len(self._collapse_geminates(whole[:at]))
+        nuclei = self._vowel_offsets(ipa)
+        left = max((v for v in nuclei if v < at), default=None)
+        right = min((v for v in nuclei if v >= at), default=None)
+        if left is None or right is None:
+            return division
+        sylls = division or self.syllabify_for_mark(ipa)
+        bounds = {b for b in accumulate(map(len, sylls)) if not left < b <= right} | {at}
+        edges = [0, *sorted(bounds)]
+        return [ipa[a:b] for a, b in zip(edges, edges[1:])]
+
     # ─── S9: word finalisation ───────────────────────────────────────
     def _collapse_geminates(self, ipa: str) -> str:
         out: List[str] = []
@@ -2353,6 +2398,8 @@ class Interpreter:
                 sylls = self._merge_silent_syllables(word, ipa, path, sylls, idx)
             folded = None if ipa_count else self._fold_inserted_nuclei(word, ipa, path)
             division = self._cut_written_syllables(word, ipa, path, sylls, folded)
+            if self.stress.get("mark_prefix"):
+                division = self._cut_prefix(word, ipa, path, division)
             accent2 = self.stress.get("accent2")
             mark = (accent2["mark"] if accent2 and len(sylls) >= 2 and idx == len(sylls) - 2
                     and word and self.lower(word[-1]) in accent2["finals"] else None)
