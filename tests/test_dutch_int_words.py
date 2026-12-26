@@ -72,3 +72,32 @@ def nl():
 ])
 def test_word_has_the_int_reading(nl, word, ipa):
     assert nl.transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("noun", ["villa", "komma", "lava", "pasta", "java", "panama", "omega", "arena", "beta", "tequila"])
+@pytest.mark.parametrize("second", ["gemeente", "getal", "gesteente", "gebergte", "gevoel"])
+def test_a_noun_in_a_before_ge_has_no_french_g(noun, second):
+    """⟨a⟩ + ge- is not the French ending -age."""
+    ipa = G2P("nl-NL").transcribe_word(noun + second)
+    assert "ʒ" not in ipa and "χə" in ipa, ipa
+
+
+@pytest.mark.parametrize("word", ["hommage", "ravage", "promillage", "maquillage", "bagagedrager", "montagebouw", "etagewoning"])
+def test_the_french_ending_keeps_its_consonant(word):
+    """INT prints [ʒ] in each of these headwords."""
+    assert "aːʒə" in G2P("nl-NL").transcribe_word(word)
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # INT: vər.ˈʃteː.rə, kɔm.ˈpjuː.tər, poː.liː.ˈhɪs.tɔr, staː.ˈʒeː.rə, ˈtiːn.eː.d͡ʒər
+    ("versjteren", "vəɹˈʃteᵊrən"), ("versjteerd", "vəɹˈʃteᵊɹt"), ("versjteerde", "vəɹˈʃteᵊɹdə"),
+    ("computers", "kɔmˈpjutəɹs"), ("polyhistors", "pouliˈɦɪstɔɹs"), ("stageren", "staːˈʒeᵊrən"),
+    ("teenager", "ˈtineidʒəɹ"),
+])
+def test_loan_and_its_forms(word, ipa):
+    assert G2P("nl-NL").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word", ["versjteren", "versjteerd"])
+def test_flemish_ver_ends_before_sjt(word):
+    assert G2P("nl-BE").transcribe_word(word).startswith("vərˈʃteːr")
