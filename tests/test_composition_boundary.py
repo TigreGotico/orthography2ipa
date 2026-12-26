@@ -162,7 +162,7 @@ def test_the_manifest_lists_the_names_only_when_the_ir_uses_them():
 def test_the_minimum_spec_version_of_three_shipped_languages():
     assert layout.min_spec_version(build_ir("fr-FR")) == "1.0"
     assert layout.min_spec_version(build_ir("pt-PT")) == "1.3"
-    assert layout.min_spec_version(build_ir("it-IT")) == "1.1"
+    assert layout.min_spec_version(build_ir("it-IT")) == "1.3"
 
 
 def test_the_spec_version_is_the_same_in_python_and_lua():
