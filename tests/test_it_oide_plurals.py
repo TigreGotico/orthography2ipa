@@ -43,7 +43,7 @@ OIDE_TAIL = [("pazzoide", "ɔjde"), ("pazzoidi", "ɔjdi")]
 OI_UNSTRESSED = [
     ("tiroidite", "IFD ti-ro-i-ˈdi-te splits it; no printed entry", "tirojˈdite"),
     ("mastoidite", "IFD ma-sto-i-ˈdi-te splits it; no printed entry", "mastojˈdite"),
-    ("tiroideo", "DìPIn p. 917 &tiroi'dEo (stress on dE)", "tirojˈdeo"),
+    ("tiroideo", "DìPIn p. 917 &tiroi'dEo (stress on dE)", "tirojˈdɛo"),
     ("adenoidectomia", "IFD; stress on -ìa", "adenojdektoˈmia"),
     ("tiroidectomia", "IFD; stress on -ìa", "tirojdektoˈmia"),
     ("oroidrografia", "IFD; stress on -ìa", "orojdroɡraˈfia"),
