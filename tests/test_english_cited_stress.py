@@ -129,6 +129,7 @@ def test_a_rhotic_accent_keeps_the_r_of_these_words(lang):
     ("receipt", "ɹɪˈsiːt", "ɹɪˈsit"), ("clerk", "ˈklɑːk", "ˈklɝk"), ("oven", "ˈʌvən", "ˈʌvən"),
     ("bicycle", "ˈbaɪsɪkəl", "ˈbaɪsɪkəl"), ("mosquito", "məˈskiːtəʊ", "məˈskitoʊ"), ("ache", "ˈeɪk", "ˈeɪk"),
     ("sphere", "ˈsfɪə", "ˈsfɪɹ"), ("ohio", "əʊˈhaɪəʊ", "oʊˈhaɪoʊ"), ("queue", "ˈkjuː", "ˈkju"),
+    ("convey", "kənˈveɪ", "kənˈveɪ"), ("process", "ˈpɹəʊsɛs", "ˈpɹɑsɛs"), ("surround", "səˈɹaʊnd", "sɚˈaʊnd"),
 ])
 def test_frequent_words_with_an_irregular_spelling(word, british, american):
     assert G2P("en-GB").transcribe_word(word) == british
