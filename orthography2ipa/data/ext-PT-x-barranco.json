@@ -874,6 +874,12 @@
     "notes": "DISABLED for Barranquenho. The rule describes European Portuguese. The variety drops a final ⟨r⟩, so the rule has no context in it."
   },
   {
+    "id": "PT_FINAL_R_E_OPEN_S",
+    "phonemes": [],
+    "surface": "",
+    "notes": "DISABLED for Barranquenho. The rule describes European Portuguese, and no source read gives the open vowel of a plural in -eres in this variety."
+  },
+    {
     "id": "PT_FINAL_R_E_OPEN_PLURAL",
     "phonemes": [],
     "surface": "",
