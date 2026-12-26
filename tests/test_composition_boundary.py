@@ -159,8 +159,9 @@ def test_the_manifest_lists_the_names_only_when_the_ir_uses_them():
     assert layout.min_spec_version(_ir_doc()) == "1.1"
 
 
-def test_the_minimum_spec_version_of_two_shipped_languages():
-    assert layout.min_spec_version(build_ir("pt-PT")) == "1.0"
+def test_the_minimum_spec_version_of_three_shipped_languages():
+    assert layout.min_spec_version(build_ir("fr-FR")) == "1.0"
+    assert layout.min_spec_version(build_ir("pt-PT")) == "1.3"
     assert layout.min_spec_version(build_ir("it-IT")) == "1.1"
 
 
