@@ -181,7 +181,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (883): ⟨abiogenesi⟩ [abioˈdʒɛnesi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔsi], ⟨afasia⟩ [afaˈsia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈosa], ⟨affettuose⟩ [afːetːuˈose], ⟨affettuosi⟩ [afːetːuˈosi], ⟨affettuoso⟩ [afːetːuˈoso], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈsiaka], and 853 more in the spec file.
+Whole-word exceptions (917): ⟨abiogenesi⟩ [abioˈdʒɛnesi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔsi], ⟨afasia⟩ [afaˈsia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈosa], ⟨affettuose⟩ [afːetːuˈose], ⟨affettuosi⟩ [afːetːuˈosi], ⟨affettuoso⟩ [afːetːuˈoso], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈsiaka], and 887 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
@@ -209,15 +209,15 @@ The spec applies 85 allophone rules after the letters are read. The change colum
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 9 listed words | - | - |
 | `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 177 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 10 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1675 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1646 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1646 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1994 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1648 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1665 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 107 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 107 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 107 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1429 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1414 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1414 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1800 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1452 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1456 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 44 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 44 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 44 listed words | - | - |
