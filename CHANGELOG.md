@@ -1,5 +1,9 @@
 # Changelog
 
+## [11.4.1a2](https://github.com/TigreGotico/orthography2ipa/tree/11.4.1a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.4.1a1...11.4.1a2)
+
 ## [11.4.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.4.1a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.4.0a2...11.4.1a1)
@@ -371,17 +375,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.3a1...10.1.4a1)
 
-**Merged pull requests:**
-
-- fix\(ar\): read kasra + yāʾ before an article key as a consonant glide [\#3297](https://github.com/TigreGotico/orthography2ipa/pull/3297) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [10.1.3a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.3a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.2a1...10.1.3a1)
-
-**Merged pull requests:**
-
-- fix\(ar\): keep the stop of k and g before kasra + yāʾ + vowel in 15 lects [\#3295](https://github.com/TigreGotico/orthography2ipa/pull/3295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.1.2a1](https://github.com/TigreGotico/orthography2ipa/tree/10.1.2a1) (2026-12-12)
 
