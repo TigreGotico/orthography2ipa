@@ -55,7 +55,7 @@ def test_en_gb_vce_admits_th_but_no_other_digraph():
     assert _t("en-GB", "bathe") == "beɪð"
     assert _t("en-GB", "breathe") == "bɹiːð"
     assert _t("en-GB", "scythe") == "saɪð"
-    assert _t("en-GB", "wicked") == "wɪkt"
+    assert _t("en-GB", "licked") == "lɪkt"
     assert _t("en-GB", "packed") == "pækt"
     assert _t("en-GB", "wishes") == "wɪʃɪz"
     assert _t("en-GB", "wished") == "wɪʃt"
