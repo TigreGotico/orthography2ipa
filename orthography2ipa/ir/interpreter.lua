@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 1}
+M.SPEC_VERSION = {1, 2}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -39,7 +39,7 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
+  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -330,6 +330,7 @@ local LAYOUT = Ob{
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
+              mark_closed = Ob{vowels = SSET, table = Lt(Lt(S_))}, mark_prefix = I_,
               weight = Ob{max_onset = I_, superheavy_final = I_},
               noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))}},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
@@ -751,6 +752,11 @@ function M.new(doc, donors)
     if T(onsets) then
       self._mark_table = {}
       for _, t in ipairs(onsets.table) do self._mark_table[concat(t, "\1")] = true end
+    end
+    local closed = self.stress.mark_closed
+    if T(closed) then
+      self._closed_table = {}
+      for _, t in ipairs(closed.table) do self._closed_table[concat(t, "\1")] = true end
     end
   end
   self._hiatus_endings = self.syll.hiatus_endings or {}
@@ -2389,6 +2395,22 @@ function P:_bundled(word, hiatus)
   return sylls
 end
 
+-- the length of the prefix that ends its own syllable in low, or 0
+function P:_prefix_cut(low)
+  for _, r in ipairs(self.syll.prefix_cuts or {}) do
+    if startswith(low, r.prefix) then
+      local stem = sl(low, slen(r.prefix))
+      if stem ~= "" and inset(r.onset, at(stem, 0)) then
+        for _, t in ipairs(r.stems) do
+          if startswith(stem, t) then return slen(r.prefix) end
+        end
+      end
+      break
+    end
+  end
+  return 0
+end
+
 -- 3.7.6: the offsets where the fragment tables start a syllable, and the
 -- spans they join into one nucleus, as {start = length}.
 function P:_fragment_cuts(word)
@@ -2461,17 +2483,8 @@ function P:_fragment_cuts(word)
       for _, o in ipairs(sc[2]) do cuts[k + o] = true end
     end
   end
-  for _, r in ipairs(sy.prefix_cuts or {}) do
-    if startswith(low, r.prefix) then
-      local stem = sl(low, slen(r.prefix))
-      if inset(r.onset, sl(stem, 0, 1)) then
-        for _, t in ipairs(r.stems) do
-          if startswith(stem, t) then cuts[slen(r.prefix)] = true; break end
-        end
-      end
-      break
-    end
-  end
+  local prefix = self:_prefix_cut(low)
+  if prefix > 0 then cuts[prefix] = true end
   local seams = sy.seams
   if T(seams) then
     local cps = to_cps(low)
@@ -2824,7 +2837,7 @@ end
 
 -- ─── S9f: mark placement ───────────────────────────────────────────────────
 
-function P:_licit_onset(run)
+function P:_licit_onset(run, before)
   if run == "" then return true end
   if not self:_letters_or_marks(run) then return false end
   local units = self:segment(run, self._mark_atoms)
@@ -2832,6 +2845,10 @@ function P:_licit_onset(run)
   if onsets.max >= 0 and #units > onsets.max then return false end
   if startswith(units[1], onsets.velar) then return false end
   if #units == 1 then return true end
+  local closed = self.stress.mark_closed
+  if T(closed) and before ~= "" and inset(closed.vowels, at(before, -1)) then
+    return self._closed_table[concat(units, "\1")] == true
+  end
   return self._mark_table[concat(units, "\1")] == true
 end
 
@@ -2860,7 +2877,7 @@ function P:_rebalance(syllables, nucleus, split, licit, cuts)
         local units = split(onset)
         for kk = #units, 1, -1 do
           local tail = concat(units, "", #units - kk + 1, #units)
-          if licit(tail) then keep = slen(tail); break end
+          if licit(tail, kk == #units and out[#out] or "") then keep = slen(tail); break end
         end
       end
       local on = slen(onset)
@@ -2891,7 +2908,7 @@ function P:syllabify_for_mark(ipa)
   if st.mark_onsets ~= nil then
     sylls = self:_rebalance(sylls, nucleus,
       function(run) return self:segment(run, self._mark_atoms) end,
-      function(run) return self:_licit_onset(run) end)
+      function(run, before) return self:_licit_onset(run, before) end)
   end
   if T(st.coda_liquid) then sylls = self:_capture_coda_liquids(sylls, nucleus) end
   return sylls
@@ -3409,6 +3426,40 @@ function P:_cut_written_syllables(word, ipa, path, syllables, division)
   return division
 end
 
+-- division with the consonants at the prefix boundary of word split there
+function P:_cut_prefix(word, ipa, path, division)
+  local prefix = self:_prefix_cut(self:lower(word))
+  if prefix == 0 or path == nil or #path[3] == 0 then return division end
+  local whole = concat(path[1])
+  if whole ~= ipa and self:_collapse_geminates(whole) ~= ipa then return division end
+  local tokens = self:grapheme_tokens(word)
+  local pairs_ = self:_token_index(tokens, path[3], path[1])
+  if #pairs_ ~= #path[3] then return division end
+  local cut, offset = 0, 0
+  for _, pr in ipairs(pairs_) do
+    local token = tokens[pr[1] + 1]
+    if token.position < prefix and prefix < token.position + token.length then return division end
+    if token.position >= prefix then cut = offset; break end
+    offset = offset + slen(pr[2])
+  end
+  if whole ~= ipa then cut = slen(self:_collapse_geminates(sl(whole, 0, cut))) end
+  local left, right
+  for _, v in ipairs(self:_vowel_offsets(ipa)) do
+    if v < cut then left = v elseif right == nil then right = v end
+  end
+  if left == nil or right == nil then return division end
+  local sylls = (division and #division > 0) and division or self:syllabify_for_mark(ipa)
+  local edges, acc, done = {0}, 0, false
+  for _, s in ipairs(sylls) do
+    acc = acc + slen(s)
+    if not done and acc > left then edges[#edges + 1] = cut; done = true end
+    if not (left < acc and acc <= right) then edges[#edges + 1] = acc end
+  end
+  local out = {}
+  for k = 1, #edges - 1 do out[k] = sl(ipa, edges[k], edges[k + 1]) end
+  return out
+end
+
 -- ─── S9: word finalisation ─────────────────────────────────────────────────
 
 function P:_collapse_geminates(ipa)
@@ -3453,6 +3504,7 @@ function P:_finalize(word, ipa, path, collapse)
     local sec = {}
     for k in pairs(self:secondary_positions(#sylls, idx)) do sec[#sec + 1] = k end
     sort(sec)
+    if T(self.stress.mark_prefix) then division = self:_cut_prefix(word, ipa, path, division) end
     local accent2 = self.stress.accent2
     local mark
     if T(accent2) and #sylls >= 2 and idx == #sylls - 2 and word ~= ""

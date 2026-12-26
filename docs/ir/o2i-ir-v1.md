@@ -214,6 +214,10 @@ stress.mark_onsets: object
 stress.mark_onsets.max: i
 stress.mark_onsets.velar: s
 stress.mark_onsets.table: list of list of s
+stress.mark_closed: object
+stress.mark_closed.vowels: sset
+stress.mark_closed.table: list of list of s
+stress.mark_prefix: i
 stress.weight: object
 stress.weight.max_onset: i
 stress.weight.superheavy_final: i
@@ -839,7 +843,7 @@ The result has no stress mark. A word with a char outside every `chars` takes th
 
 The `stress` part of a fragment is an object whose keys are keys of the `stress` block of a spec. A fragment with a `stress` part must have `langs`: the compiler refuses the part in a fragment without `langs`, because no key is meant for every language. For a fragment in scope, each key of the part replaces the value of that key in the spec as a whole. The compiler merges no row and gives no warning. A key that the part does not name keeps the value of the spec, and a later fragment wins over an earlier one for each key. A spec with no `stress` block takes its rules from the keys of the fragments. The compiler builds the IR `stress` fields from the merged block as it builds them from a spec, so a fragment with the whole `stress` block of the spec gives the IR of the spec without the fragment.
 
-The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `second_stress_beginnings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `cliticless_words`, `stress_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
+The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `second_stress_beginnings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary`, `cliticless_words`, `stress_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
 
 The keys of the part must be keys of the `stress` block. Each value must have the type of its key (a list of strings for a list key, a boolean for a flag, a string, an integer). An entry of a list of endings, prefixes, rimes, vowels or words must not be an empty string. `default_position` must be -4 to -1 or 1 to 2, `max_onset` 1 to 3, `secondary_stress`, `compound_stress` and `source` must be one of their values, and `closed_hiatus` and `final_diphthongs` must be objects with a non-empty `pairs` or `diphthongs` list and lists of strings. A wrong key or value raises `ValueError` that names the index of the fragment in the list and the key. A null value in the part is refused, because the part replaces whole keys: give the empty value to clear a key. The check is stricter than a coercion: a float or a string for an integer, and a string or a number for a boolean, are refused. In the `stress` block of a spec, a null value of an optional key is an absent key. The key `syllable_tables` is refused: the `syllable` part holds the written syllable tables. The part adds no IR field, so it has no semantics version (8.1), and the revision covers it through the compiled IR.
 
@@ -984,13 +988,15 @@ This search finds every licit sequence of up to 5 units, because of the shape of
 - **Written table.** The compiler writes it when `constrain_onsets` holds, as the object `syllable.onsets` with the semantics version `written_onsets`: `units`, the lowercased grapheme keys, longest first; `velar`, the units whose first IPA segment opens with ŋ; `max`, the declared `max_onset` or -1; and `table`. The interpreter splits a run into units as `_OnsetJudge.graphemes_of` does: at each position the first unit equal to the lowercased slice, else one char, and then the chars with bit `combining` that follow. It splits each candidate suffix again before the lookup, as the rules-engine judge does, and looks up the lowercased units. The judge is `_OnsetJudge._licit` with `_declared`, `_two_member`, `_appendix_on` and the velar-nasal, glottal, geminate and three-member rules.
 - **IPA table.** Units are the segments that primitive 11 can produce on joined candidates: the compiler segments every concatenation of two adjacent readings it can see, adds the atoms and `_AFFRICATES`, and uses that set. A run whose unit is outside the set is not licit unless it is a single unit, as for the written table. The judge is `_IpaOnsetJudge._licit`, with the extra rise onto a glide.
 
-When the spec declares `onset_clusters`, the compiler uses that list as the judge, as the rules-engine code does. The table is a trie of licit unit sequences. The runtime test follows `_OnsetJudge._licit` in this order: the empty run is licit; a run that holds a char without bit `letter` or `mark` is not licit; a run of more units than `max_onset` is not licit; a run whose first unit opens with `ŋ` is not licit; a run of one unit is licit; a longer run is licit only when the table holds it. When `onset_clusters` makes `_declared` recurse on a glide-final run, the compiler builds the table up to the longest run the spec can produce, not only up to 3 units.
+When the spec declares `onset_clusters`, the compiler uses that list as the judge, as the rules-engine code does. The table is a trie of licit unit sequences. The runtime test follows `_OnsetJudge._licit` in this order: the empty run is licit; a run that holds a char without bit `letter` or `mark` is not licit; a run of more units than `max_onset` is not licit; a run whose first unit opens with `ŋ` is not licit; a run of one unit is licit; a longer run is licit only when the table holds it. When `onset_clusters` makes `_declared` recurse on a glide-final run, the compiler builds the table up to the longest run the spec can produce, not only up to 3 units. An `onset_clusters` list that holds an onset on a glide decides the glide-final runs also, so the judge does not recurse on them (Dutch /tʋ/ is an onset and /rʋ/ is not).
 
 At runtime the splitter segments the consonant run into units by trie match, and a run is licit when its unit sequence is in the table. A run of two or more units that is not in the table is not licit. The interpreter has no sonority, place or voicing test.
 
 #### 3.7.3 The IPA splitters
 
 `syllabify_for_mark` splits the word's IPA for mark placement: nucleus bits from `ipa_vowel`, `ipa_diphthongs` when declared, else `diphthongs`, then rebalance with the IPA table when `constrain_mark_onsets` holds, then coda-liquid capture when `stress.coda_liquid` is 1 (`coda_liquid_capture`, semantics version `coda_liquid`). Capture (`_capture_coda_liquids`) walks the syllables after the first. For each, it takes the onset (the leading chars that are combining or not a nucleus) and its chars without bit `combining`. When there are two or more, the first has bit `liquid` (in `_LIQUIDS`), the second lacks bit `glide`, and the previous syllable is not empty, the first char and the combining chars after it move to the end of the previous syllable.
+
+With `stress.mark_closed`, the rebalance has one more test. A run is the consonant units between two nuclei. When the syllable before the run ends in a char of `mark_closed.vowels` and the run has two or more units, the whole run is an onset only when its unit sequence is in `mark_closed.table`. If it is not, the rebalance tries the run without its first unit, as after a run that is not licit. Dutch /ɑ ɛ ɪ ɔ ʏ/ stand only in a closed syllable, so *arresteren* is ɑ.rɛs.teᵊ.rən.
 
 `syllabify_ipa` serves quantity-sensitive stress. It splits on IPA segments with `max_onset`, length marks and offglides (`_OFFGLIDES`). It segments the word's full IPA with primitive 11 and `atoms.affricates`. The first onset takes every leading consonant, the last coda every trailing one, and a medial cluster gives at most `stress.weight.max_onset` segments to the following onset.
 
@@ -1131,12 +1137,15 @@ S9f(word, ipa, path):
   if not stress.ipa_count: sylls = merge_silent(word, ipa, path, sylls, idx)
   folded = none if stress.ipa_count else fold_inserted(word, ipa, path)
   division = cut_written(word, ipa, path, sylls, folded)
+  if stress.mark_prefix: division = cut_prefix(word, ipa, path, division)
   mark = none
   if stress.accent2 and len(sylls) >= 2 and idx == len(sylls) - 2
      and word not empty and lower(last char of word) in stress.accent2.finals:
     mark = stress.accent2.mark
   return place(ipa, idx, sylls, division, sorted(secondary(len(sylls), idx)), mark)
 ```
+
+`cut_prefix` moves the boundary of the division to the end of a written prefix. The first rule of `syllable.prefix_cuts` that applies to `lower(word)` (3.7.6) gives the length of the prefix. The division does not change when no rule applies, when the word has no path, when the joined path segments are not the IPA (with `collapse_geminates` applied to them or not), when the segments do not map to the written tokens one to one, or when a token holds letters on the two sides of the boundary. Otherwise the offset `at` is the length of the IPA of the tokens before the boundary, with `collapse_geminates` applied when the IPA has it. When the IPA has a vowel before `at` and a vowel at or after it, the boundaries between these two vowels go away and `at` replaces them. A division of none starts from `ipa_split(ipa)`. Dutch *ontslaan* is ɔnt.slaːn and *ontwikkelen* is ɔnt.ʋɪ.kə.lən.
 
 `secondary` is the secondary set of 3.8.1. With `stress.ipa_count`, the decision, the secondary set and the placement all read the IPA syllables, because an abugida writes no letter for the inherent vowel.
 
@@ -1822,6 +1831,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `vowel_letters` | `syllable.vowel_letters` |
 | `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
+| `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary` | `stress.mark_closed`, `stress.mark_prefix` |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
 | `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases`, `noncohering_base_final` | `stress.noncohering` suffix list, string set, rows of base and spelling, and rows of final sounds |
 | `written_split` | `syllable.written_split` string set |
@@ -1898,6 +1908,8 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
 | `stress.marked_nucleus` | `marked_nucleus` |
 | `stress.mark_onsets` | `mark_onsets` |
+| `stress.mark_closed` | `mark_closed` |
+| `stress.mark_prefix` | `mark_prefix` |
 | `allophony.geminate` | `allophony_geminate` |
 
 The other fields belong to a primitive that the manifest always lists when their table is present, such as `decision` for the stress endings and `mark_placement` for `mark_diphthongs`.
@@ -2007,6 +2019,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 |---|---|---|
 | 1.0 | The IR of 8.1 to 8.5 | all names of `layout.SEMANTICS` before 1.1 |
 | 1.1 | The table `composition`, the predicate node `boundary`, the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` (3.4.1) | `composition`, `node.boundary` |
+| 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
 
 ## 9. Semantic changes from the rules engine
 

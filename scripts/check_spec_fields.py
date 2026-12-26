@@ -85,6 +85,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
                                                         "mutates_neighbor_side": "following"}},
     "StressRules.superheavy_final_attracts": {"context": {"quantity_sensitive": True}},
     "StressRules.max_onset": {"context": {"quantity_sensitive": True}},
+    "StressRules.mark_closed_onsets": {"context": {"mark_closed_vowels": ("a",)}},
     "StressRules.accent2_final_letters": {"context": {"accent2_mark": "ˋ"}},
     "StressRules.noncohering_base_final": {"values": ((("ɐ", "a"),),),
                                            "context": {"noncohering_suffixes": ("ka",)}},

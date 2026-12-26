@@ -560,6 +560,9 @@ class StressRulesModel(_Strict):
     cliticless_words: Optional[List[str]] = None
     stress_words: Optional[Dict[str, StrictInt]] = None
     coda_liquid_capture: bool = False
+    mark_closed_vowels: Optional[List[str]] = None
+    mark_closed_onsets: Optional[List[str]] = None
+    mark_at_prefix_boundary: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
     noncohering_suffixes: Optional[List[str]] = None

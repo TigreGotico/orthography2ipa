@@ -53,6 +53,7 @@ LAYOUT = O(
              tonic_after_diphthong=L(S), stand_in=S, apply=I, contact_units=L(S),
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
              mark_onsets=O(max=I, velar=S, table=L(L(S))),
+             mark_closed=O(vowels=SSET, table=L(L(S))), mark_prefix=I,
              weight=O(max_onset=I, superheavy_final=I),
              noncohering=O(suffixes=L(S), exceptions=SSET, bases=L(L(S)), final=L(L(S)))),
     atoms=O(mark=L(S), affricates=L(S)),
@@ -89,7 +90,7 @@ SEMANTICS = {
     "internal_apostrophe": 1, "apostrophe_elision": 1, "collapse_geminates": 1, "context_beam": 1,
     "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 2, "words": 1, "allophone_map": 1, "hiatus": 2,
     "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 2, "tonic_after_diphthong": 1,
-    "ipa_diphthongs": 1, "marked_nucleus": 1, "mark_onsets": 1, "allophony_geminate": 1,
+    "ipa_diphthongs": 1, "marked_nucleus": 1, "mark_onsets": 1, "mark_closed": 1, "mark_prefix": 1, "allophony_geminate": 1,
     "written_split": 1, "written_join": 1, "written_codas": 1, "cut_pairs": 1, "glide_hiatus": 1, "stem_cuts": 1, "prefix_cuts": 1, "seams": 1, "seam_closed_next": 1, "foreign_nuclei": 1,
     "node.and": 1, "node.or": 1, "node.not": 1, "node.true": 1, "node.false": 1,
     "node.exists": 1, "node.ebit": 1, "node.entry_in": 1, "node.top_in": 1,
@@ -300,15 +301,17 @@ FIELD_SEMANTICS = {
     ("stress", "ipa_diphthongs"): "ipa_diphthongs",
     ("stress", "marked_nucleus"): "marked_nucleus",
     ("stress", "mark_onsets"): "mark_onsets",
+    ("stress", "mark_closed"): "mark_closed",
+    ("stress", "mark_prefix"): "mark_prefix",
     ("allophony", "geminate"): "allophony_geminate",
 }
 
 
 #: The spec version (docs/ir/o2i-ir-v1.md, 8.6): ``1.<minor>``.
-SPEC_VERSION = (1, 1)
+SPEC_VERSION = (1, 2)
 
 #: The minor of the spec that introduced a manifest name. A name that is not here is minor 0.
-INTRODUCED = {"composition": 1, "node.boundary": 1}
+INTRODUCED = {"composition": 1, "node.boundary": 1, "mark_closed": 2, "mark_prefix": 2}
 
 
 def min_spec_version(ir: dict) -> str:

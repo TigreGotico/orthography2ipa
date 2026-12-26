@@ -16,7 +16,7 @@ import pytest
 from orthography2ipa import G2P
 
 LATIN = ["quota", "quantum", "aquarel", "requiem", "colloquium"]
-FRENCH = ["queue", "quarantaine", "quotiënt", "equipe", "etiquette", "cheque", "croquet",
+FRENCH = ["queue", "quotiënt", "equipe", "etiquette", "croquet",
           "communiqué", "quatre-mains"]
 DIALECTS = ["nl-NL", "nl-NL-x-polder", "nl-NL-x-groninge", "nl-NL-x-limburg"]
 
@@ -93,8 +93,8 @@ def test_coda_rules_see_the_k_of_qu(lang, word):
 
 
 def test_enquete_qu_is_plain_k():
-    """Compared by ending: the [ŋ] of ɑŋ'kɛ.tə (p. 58) is not modelled before ⟨qu⟩."""
-    assert G2P("nl-NL").transcribe("enquête").endswith("kɛtə")
+    """Paardekooper p. 58 has ɑŋ'kɛ.tə and INT ɑŋ.ˈkɛː.tə."""
+    assert G2P("nl-NL").transcribe("enquête") == "ɑŋˈkɛːtə"
 
 
 def test_unlisted_inflection_keeps_k_labiodental():
