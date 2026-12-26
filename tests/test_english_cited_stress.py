@@ -103,3 +103,22 @@ def test_mark_stays_when_the_final_syllable_is_lost(word, ipa):
 def test_mark_stays_when_a_vowel_letter_is_read_as_a_glide(lang, word, before):
     """⟨io⟩ [jo] and ⟨ua⟩ [wa] are two written syllables and one syllable of the sound."""
     assert G2P(lang).transcribe_word(word).split("ˈ")[0] == before
+
+
+@pytest.mark.parametrize("word, british, american", [
+    # Britfone 3.0.1 or Jones 1919, and CMUdict
+    ("hereby", "hɪəˈbaɪ", "hɪɹˈbaɪ"), ("whereby", "wɛəˈbaɪ", "wɛɹˈbaɪ"), ("therein", "ðɛəˈɹɪn", "ðɛˈɹɪn"),
+    ("thereafter", "ðɛəˈɹɑːftə", "ðɛˈɹæftɚ"), ("guava", "ˈɡwɑːvə", "ˈɡwɑvə"), ("guano", "ˈɡwɑːnəʊ", "ˈɡwɑnoʊ"),
+    ("bodyguard", "ˈbɒdɪɡɑːd", "ˈbɑdɪɡɑɹd"), ("changeable", "ˈtʃeɪndʒəbəl", "ˈtʃeɪndʒəbəl"),
+    ("likeable", "ˈlaɪkəbəl", "ˈlaɪkəbəl"), ("dyed", "ˈdaɪd", "ˈdaɪd"), ("impress", "ɪmˈpɹɛs", "ɪmˈpɹɛs"),
+    ("purveyor", "pɜːˈveɪə", "pɚˈveɪɚ"), ("outpatient", "ˈaʊtpeɪʃənt", "ˈaʊtpeɪʃənt"),
+    ("rarest", "ˈɹɛəɹəst", "ˈɹɛɹəst"),
+])
+def test_closed_sets_and_silent_e_before_a_suffix(word, british, american):
+    assert G2P("en-GB").transcribe_word(word) == british
+    assert G2P("en-US").transcribe_word(word) == american
+
+
+@pytest.mark.parametrize("lang", ["en-CA", "en-IE", "en-GB-x-scotland"])
+def test_a_rhotic_accent_keeps_the_r_of_these_words(lang):
+    assert G2P(lang).transcribe_word("hereby") == "hɪəɹˈbaɪ"
