@@ -201,6 +201,9 @@ stress.default: i
 stress.cliticless: sset
 stress.words: list of pair of s and i
 stress.neutral: list of pair of s and list of s
+stress.compounds: object, optional
+stress.compounds.parts: sset
+stress.compounds.links: list of s
 stress.compound_last: i
 stress.mark_diphthongs: list of s
 stress.tonic_after_diphthong: list of s
@@ -1069,6 +1072,13 @@ known(word, sylls, neutral):
   if n <= 1: return none
   if marked_vowels: return first syllable index holding a marked char
   lw = plain_lower(word)                                   # str.lower()
+  for p in stress.compounds.parts, longest first:           # semantics version compound_parts
+    first = lw without p at its end; next p if lw does not end with p or first has no char with bit orth_vowel
+    if first is in stress.prefixes: break
+    for link in "" and then stress.compounds.links, in order:
+      stem = first without link at its end; next link if first does not end with link or stem is empty
+      k = known(stem, syllables(stem), true); if k is not none: return min(k, n-1)
+    return min(decide(first, syllables(first)), n-1)
   for e in final endings, longest first:    if lw ends with e: return n-1
   for e in penult endings, longest first:   if lw ends with e: return n-2
   for e in antepenult endings, longest first: if lw ends with e: return max(0, n-3)
@@ -1098,6 +1108,8 @@ decide(word, sylls):
 ```
 
 `stress.words` is the whole-word table. The spec key `stress_words` is an object `{"<word>": n}`, where `n` is an integer of 1 or more: the stressed syllable counted from the end (1 is the last syllable, 2 the penult, 3 the antepenult). The compiler lowercases each key with `str.lower()` and puts it in NFC, and refuses two keys that give the same word. It writes the field `words`, a list of `[key, n]` pairs sorted by key, only when the table is not empty, so an IR without a table has no `words` field and keeps its bytes and its `spec_revision`. The field has no semantics version of its own: the `decision` primitive covers it. The test is the first of the decision, before `marked_vowels` and every ending test. It compares the key with the word as the decision gets it; each hyphen-separated member of a compound is a word for this test (*campus-internet*). When `n` is larger than the number of syllables that the interpreter has for the word, the entry does not apply and the decision continues. A `words` or `overrides` entry of IPA keeps its precedence, because it replaces the whole reading before the decision runs.
+
+`stress.compounds` gives a compound the stress of its first part (Dutch *telefoondraad* has the stress of *telefoon*). The spec key `compound_parts` lists the second parts, and `compound_links` lists the letters that can join the parts (Dutch ⟨s⟩ in *fabrieksmuur*). The longest part that ends the word and leaves a vowel letter before it applies. When the rest is a whole entry of `unstressed_prefixes`, the word is a derivation and the test ends. The first part takes its stress from the tables, with and then without a link, and else from the default, so a first part that is a compound is divided again. The test comes after `stress.words` and `marked_vowels` and before the ending lists.
 
 `stress.neutral` gives an inflected word the stress of its base (Dutch *minuten* has the stress of *minuut*). The spec key `neutral_endings` is an object `{"<ending>": ["<base ending>", ...]}`, and the compiler writes a list of pairs, longest ending first. Only the longest ending that matches applies. An ending with an empty list stops the test, so the word takes the default. The index counts syllables from the start of the base, and it stands for the word also. A base ending is not longer than its ending. A base as long as the word does not use the table again, so the test ends for every table. The default of the base is not used: when no table knows the base, the word takes its own default.
 
@@ -1843,6 +1855,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `second_stress_beginnings` | decision list entry: a prefix test on the lowercased word. The compiler writes `stress.second` only when the list is not empty |
 | `stress_words` | `stress.words`, the first test of the decision |
 | `neutral_endings` | `stress.neutral`, the last table test of the decision, before the default. The compiler writes it only when the object is not empty |
+| `compound_parts`, `compound_links` | `stress.compounds`, the table test before the ending lists. The compiler writes it only when `compound_parts` is not empty |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
@@ -1922,6 +1935,7 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.cliticless` | `cliticless` |
 | `stress.words` | none: the `decision` primitive covers it |
 | `stress.neutral` | `neutral_endings` |
+| `stress.compounds` | `compound_parts` |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
@@ -2041,6 +2055,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.1 | The table `composition`, the predicate node `boundary`, the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` (3.4.1) | `composition`, `node.boundary` |
 | 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
 | 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
+| 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
 
 ## 9. Semantic changes from the rules engine
 

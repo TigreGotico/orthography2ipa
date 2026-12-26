@@ -1237,12 +1237,26 @@ def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables
     if n <= 1:
         return None
 
-    # 1. written accent overrides everything
+    # 1. written accent overrides every list below
     if rules.marked_vowels:
         marked = set(rules.marked_vowels)
         for idx, syllable in enumerate(sylls):
             if any(ch in marked for ch in syllable):
                 return idx
+
+    # the stress of a compound is that of its first part (Dutch telefoondraad)
+    for part in sorted(rules.compound_parts, key=len, reverse=True):
+        if lowered.endswith(part) and any(map(is_orthographic_vowel, lowered[:-len(part)])):
+            first = lowered[:-len(part)]
+            if first in rules.unstressed_prefixes:
+                break
+            for link in ("", *rules.compound_links):
+                stem = first[:len(first) - len(link)]
+                if stem and first.endswith(link):
+                    index = _known_stress(stem, rules, syllables(stem), syllables)
+                    if index is not None:
+                        return min(index, n - 1)
+            return min(_default_stress(first, rules, syllables(first)), n - 1)
 
     # 2. oxytone endings — longest first so '-im' wins over '-m'
     for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
@@ -1316,8 +1330,12 @@ def detect_stress(
 
     known = _known_stress(word, rules, sylls, lambda stem: _syllables_for(stem, lang, rules.diphthongs,
                                                                           syllabifier=syllabifier))
-    if known is not None:
-        return known
+    return _default_stress(word, rules, sylls) if known is None else known
+
+
+def _default_stress(word: str, rules: StressRules, sylls: Sequence[str]) -> int:
+    """The stress of a word that no table of *rules* knows."""
+    n = len(sylls)
     lowered = word.lower()
 
     # 5. default position, clamped into the word.

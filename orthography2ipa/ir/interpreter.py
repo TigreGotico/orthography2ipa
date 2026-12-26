@@ -213,6 +213,10 @@ class Interpreter:
             self._stress_words = dict(self.stress.get("words", ()))
             self._neutral = dict(self.stress.get("neutral", ()))
             self._neutral_lengths = sorted({len(ending) for ending in self._neutral}, reverse=True)
+            compounds = self.stress.get("compounds") or {"parts": (), "links": ()}
+            self._compound_parts = frozenset(compounds["parts"])
+            self._compound_lengths = sorted({len(part) for part in self._compound_parts}, reverse=True)
+            self._compound_links = ("", *compounds["links"])
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
@@ -1712,6 +1716,9 @@ class Interpreter:
             for idx, syllable in enumerate(sylls):
                 if any(ch in marked for ch in syllable):
                     return idx
+        index = self._compound_stress(lowered)
+        if index is not None:
+            return min(index, n - 1)
         for ending in st["final"]:
             if lowered.endswith(ending):
                 return n - 1
@@ -1733,6 +1740,23 @@ class Interpreter:
                     if index is not None and index < n:
                         return index
                 return None
+        return None
+
+    def _compound_stress(self, lowered: str) -> Optional[int]:
+        """The stress of the first part of a compound, or None for another word."""
+        for length in self._compound_lengths:
+            first = lowered[:-length]
+            if lowered[-length:] not in self._compound_parts or not any(self._c(ch, "orth_vowel") for ch in first):
+                continue
+            if first in self.stress.get("prefixes", ()):
+                return None
+            for link in self._compound_links:
+                stem = first[:len(first) - len(link)]
+                if stem and first.endswith(link):
+                    index = self._known_stress(stem, self.syllables(stem))
+                    if index is not None:
+                        return index
+            return self.detect_stress(first, self.syllables(first))
         return None
 
     def detect_stress(self, word: str, sylls: Sequence[str]) -> int:

@@ -27,12 +27,12 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 3}
+M.SPEC_VERSION = {1, 4}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, compound_parts = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compounds = Ob{parts = SSET, links = Lt(S_)}, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -756,6 +756,18 @@ function M.new(doc, donors)
         self._neutral_lengths[#self._neutral_lengths + 1] = length
       end
     end
+    local compounds = self.stress.compounds or {parts = {}, links = {}}
+    self._compound_parts, self._compound_lengths, self._compound_links = {}, {}, {""}
+    local seen = {}
+    for part in pairs(setof(compounds.parts)) do
+      self._compound_parts[part] = true
+      if not seen[slen(part)] then
+        seen[slen(part)] = true
+        self._compound_lengths[#self._compound_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._compound_lengths, function(a, b) return a > b end)
+    for _, link in ipairs(compounds.links) do self._compound_links[#self._compound_links + 1] = link end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
@@ -2674,6 +2686,8 @@ function P:_known_stress(word, sylls, neutral)
       end
     end
   end
+  local index = self:_compound_stress(lowered)
+  if index ~= nil then return min(index, n - 1) end
   for _, ending in ipairs(st.final) do if endswith(lowered, ending) then return n - 1 end end
   for _, ending in ipairs(st.penult) do if endswith(lowered, ending) then return n - 2 end end
   for _, ending in ipairs(st.antepenult) do if endswith(lowered, ending) then return max(0, n - 3) end end
@@ -2688,6 +2702,30 @@ function P:_known_stress(word, sylls, neutral)
         if index ~= nil and index < n then return index end
       end
       return nil
+    end
+  end
+  return nil
+end
+
+-- The stress of the first part of a compound, or nil for another word.
+function P:_compound_stress(lowered)
+  local size = slen(lowered)
+  for _, length in ipairs(self._compound_lengths) do
+    if length < size and self._compound_parts[sl(lowered, size - length)] then
+      local first = sl(lowered, 0, size - length)
+      local vowel = false
+      for _, ch in ipairs(chars(first)) do if self:_c(ch, "orth_vowel") then vowel = true; break end end
+      if vowel then
+        for _, prefix in ipairs(self.stress.prefixes or {}) do if first == prefix then return nil end end
+        for _, link in ipairs(self._compound_links) do
+          if slen(link) < slen(first) and endswith(first, link) then
+            local stem = sl(first, 0, slen(first) - slen(link))
+            local index = self:_known_stress(stem, self:syllables(stem), true)
+            if index ~= nil then return index end
+          end
+        end
+        return self:detect_stress(first, self:syllables(first))
+      end
     end
   end
   return nil
