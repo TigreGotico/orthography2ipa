@@ -4,7 +4,7 @@
  "dataset_repo": "TigreGotico/ArquivoDialetalCLUP_ipa",
  "dataset_revision": "51982378e0ca38a1687e0af689311b13ffea969d",
  "o2i_version": "11.2.0a1",
- "spec_revision": "sha256:2aac29972cdb8853667f5f49e2abea8a7f3f84fcdb2734976655cabdf78dc6f2",
+ "spec_revision": "sha256:c9c7f8be6c7d59ff1c990b028963e25bef32c65c25a570b4e99339f57041d271",
  "provenance": "expert-human",
  "gating": false,
  "harness_version": "1.2",
