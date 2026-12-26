@@ -14,7 +14,7 @@ def engines():
 # prejudice, sacrifice, romantic, individual, volunteer, referee, email, seaweed.
 @pytest.mark.parametrize("word, ipa", [
     ("dictated", "dɪkˈteɪtɪd"), ("tutorials", "təˈtɔːɹiəlz"), ("conforms", "kənˈfɔːmz"),
-    ("surveyors", "səˈviːəz"), ("emotionally", "ɪˈməʊʃənəli"), ("romanticism", "ɹəˈmæntɪsɪzəm"),
+    ("surveyors", "səˈveɪəz"), ("emotionally", "ɪˈməʊʃənəli"), ("romanticism", "ɹəˈmæntɪsɪzəm"),
     ("volunteered", "ˌvɒlənˈtɪəd"), ("insanely", "ɪnˈseɪnli"), ("academies", "əˈkædɪmiz"),
     ("interested", "ˈɪntəɹɛstɪd"), ("sacrificed", "ˈsækɹɪfaɪst"),
 ])
@@ -47,7 +47,7 @@ def test_word_rows(engines, code, word, ipa):
     assert engines[code].transcribe_word(word) == ipa
 
 
-# Compounds, and bases that are another word (Jones 1919: orifice, precipice, moralism, tablespoon, bumble-bee, overseer, dissuade).
+# Compounds, and bases that are another word (Jones 1919: orifice, precipice, tablespoon, bumble-bee, overseer, dissuade).
 @pytest.mark.parametrize("word, ipa", [
     ("overpriced", "ˈəʊvəpɹaɪst"), ("orifices", "ˈɒɹɪfaɪsɪz"), ("precipices", "ˈpɹɛsɪpaɪsɪz"),
     ("appendices", "əˈpɛndaɪsɪz"), ("policed", "pəˈliːst"), ("moralism", "ˈmɒɹəlɪzəm"),

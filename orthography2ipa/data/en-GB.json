@@ -2792,7 +2792,8 @@
     "righteousness": "ˈɹaɪtʃəsnəs",
     "foreseeable": "fɔːˈsiːəbəl",
     "foresee": "fɔːˈsiː",
-    "foreseen": "fɔːˈsiːn"
+    "foreseen": "fɔːˈsiːn",
+    "scientifically": "ˌsaɪənˈtɪfɪkəli"
   },
   "timespan": {
     "start_year": 1500,
@@ -5140,6 +5141,25 @@
       "notes": "The [ð] of smooth stays before ⟨-ly⟩: smoothly."
     },
     {
+      "id": "EN_GB_VEYOR",
+      "phonemes": [
+        "iː",
+        "eɪ",
+        "i"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "ey"
+      ],
+      "word_contains_grapheme": [
+        "veyor"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries SURVEYOR, CONVEYOR",
+      "citation_status": "cited",
+      "notes": "⟨ey⟩ has the vowel of the verb before ⟨-or⟩: surveyor, conveyor."
+    },
+    {
       "id": "EN_GB_EI_FACE",
       "phonemes": [
         "iː",
@@ -6030,7 +6050,7 @@
         "interfac",
         "blade",
         "shade",
-        "glade",
+        "everglade",
         "spade"
       ],
       "word_contains_grapheme_not": [
