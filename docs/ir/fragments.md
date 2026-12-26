@@ -140,7 +140,7 @@ pt-PT syllables facebookiano: fa.ce.bo.o.ki.a.no -> fa.ce.boo.ki.a.no
 
 ## `stress`
 
-The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. Each key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate.
+The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. Each key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate. The key `neutral_endings` maps an ending to the base endings that give the word its stress ([o2i-ir-v1.md, 3.8.1](o2i-ir-v1.md)).
 
 `tests/data/ir_fragment_stress_words.json`:
 

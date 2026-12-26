@@ -53,6 +53,38 @@
         "v"
       ]
     },
+    "schl": {
+      "word_initial": [
+        "ʃl"
+      ],
+      "default": [
+        "sxl"
+      ]
+    },
+    "schm": {
+      "word_initial": [
+        "ʃm"
+      ],
+      "default": [
+        "sxm"
+      ]
+    },
+    "schn": {
+      "word_initial": [
+        "ʃn"
+      ],
+      "default": [
+        "sxn"
+      ]
+    },
+    "schw": {
+      "word_initial": [
+        "ʃʋ"
+      ],
+      "default": [
+        "sxʋ"
+      ]
+    },
     "sch": {
       "word_final": [
         "s"
@@ -63,6 +95,20 @@
     }
   },
   "word_exceptions": {
+    "personeelschef": "pɛrsouˈneilʃɛf", "personeelschefs": "pɛrsouˈneilʃɛfs", "reischarter": "ˈrɛiʃɑrtər", "reischarters": "ˈrɛiʃɑrtərs", "stationschef": "stɑˈtʃɔnʃɛf",
+    "korpschef": "ˈkɔrpʃɛf",
+    "perschef": "ˈpɛrʃɛf",
+    "souschef": "ˈsuʃɛf",
+    "buschauffeur": "ˈbʏʃouføᵊr",
+    "regeringschef": "rəˈxeᵊrɪŋʃɛf",
+    "afdelingschef": "ˈɑvdeilɪŋʃɛf",
+    "stationschefs": "stɑˈtʃɔnʃɛfs",
+    "korpschefs": "ˈkɔrpʃɛfs",
+    "perschefs": "ˈpɛrʃɛfs",
+    "souschefs": "ˈsuʃɛfs",
+    "buschauffeurs": "ˈbʏʃouføᵊrs",
+    "regeringschefs": "rəˈxeᵊrɪŋʃɛfs",
+    "afdelingschefs": "ˈɑvdeilɪŋʃɛfs",
     "tjerkgaast": "ˈtʃɛrkxaːst",
     "tietjerk": "ˈtitʃɛrk",
     "tjerkwerd": "ˈtʃɛrkʋərt",
@@ -409,6 +455,156 @@
       "phonemes": [],
       "surface": "",
       "notes": "Disabled: the coda /r/ of Dutch Limburg is not the approximant of nl-NL. Van Bezooijen & van den Berg (2004, Taal en Tongval themanr. 17, p. 94) describe the region of one listener group: 'Het zuiden van Limburg, met een concentratie in Geleen. Dit is een gebied met vrijwel uitsluitend huig-r. De Gooise r komt hier nauwelijks of niet voor, evenmin als de tongpunt-r.' The Gooise r is the coda approximant: 'the approximant realisation of postvocalic r, the so-called Gooise r' (p. 86, abstract), and 'Het is, zoals gezegd, een approximant' (p. 91). So a coda /r/ keeps the consonantal [r] of the onset: door [ˈdoᵊr], vaart [ˈvaːrt]. nl-NL quotes Gussenhoven (1992, p. 46), '(the majority of speakers have a uvular, rather than alveolar, realization of /r/)', and declares its symbol: 'the [r] of the onset stands for the uvular of most speakers as well'. This is a background statement with no measurement, and it names South Limburg (Geleen); the spec's teacher towns are Geleen, Sittard and Roermond. Sebregts (2014) measures no city in Dutch Limburg; his ten cities are Amsterdam, Rotterdam, The Hague, Utrecht, Leiden, Nijmegen, Antwerp, Bruges, Ghent and Hasselt (pp. 49-50)."
+    },
+    {
+      "id": "NL_NG_COMPOUND_AAN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "aa"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "aangele",
+        "aangeb",
+        "aangif",
+        "aanges",
+        "aangen"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
+    },
+    {
+      "id": "NL_NG_COMPOUND_GE",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "t",
+        "z",
+        "h",
+        "w",
+        "s",
+        "sch",
+        "v",
+        "m",
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "ngebied",
+        "ngetal",
+        "ngezin",
+        "ngedacht",
+        "ngehalte",
+        "ngewelf",
+        "ngesteen",
+        "ngeheim",
+        "ngevecht",
+        "ngebruik",
+        "ngeweer",
+        "ngebouw",
+        "ngemeent",
+        "ngestern",
+        "ngemengd",
+        "ngevuld",
+        "ngewijd",
+        "ngeschikt",
+        "ngeschal",
+        "ngestalte",
+        "ngeest",
+        "ngesprek",
+        "ngetuig",
+        "ngezon",
+        "ngekond",
+        "ngedrag"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
+    },
+    {
+      "id": "NL_NG_COMPOUND",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "r",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "ngroen",
+        "ngroep",
+        "ngranaat",
+        "ngrens",
+        "ngras",
+        "ngodd",
+        "ngordel",
+        "ngordijn",
+        "ncongres",
+        "ngoed",
+        "ngaren",
+        "ngarnaal",
+        "nglas",
+        "ngaas",
+        "ngroeve",
+        "ngravure",
+        "ngaard"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_ON_G_BOUNDARY",

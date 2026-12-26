@@ -559,6 +559,7 @@ class StressRulesModel(_Strict):
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
     stress_words: Optional[Dict[str, StrictInt]] = None
+    neutral_endings: Optional[Dict[str, List[str]]] = None
     coda_liquid_capture: bool = False
     mark_closed_vowels: Optional[List[str]] = None
     mark_closed_onsets: Optional[List[str]] = None
@@ -592,6 +593,13 @@ class StressRulesModel(_Strict):
     def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
         if v is not None and any(not w or n < 1 for w, n in v.items()):
             raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+        return v
+
+    @field_validator("neutral_endings")
+    @classmethod
+    def _neutral_bases(cls, v: Optional[Dict[str, List[str]]]) -> Optional[Dict[str, List[str]]]:
+        if v is not None and any(not e or any(len(b) > len(e) for b in bases) for e, bases in v.items()):
+            raise ValueError("neutral_endings: an ending must be non-empty and no base longer than its ending")
         return v
 
     @field_validator("noncohering_bases", "noncohering_base_final")

@@ -211,6 +211,10 @@
   "gv.jsonl",
   0
  ],
+ "neutral_endings": [
+  "pt-PT-neutral-endings.jsonl",
+  10
+ ],
  "node.and": [
   "lo.jsonl",
   0
