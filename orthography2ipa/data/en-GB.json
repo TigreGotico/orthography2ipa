@@ -3299,7 +3299,8 @@
         "stonewall",
         "whitewash",
         "spadework",
-        "housewiv"
+        "housewiv",
+        "eyewit"
       ],
       "source_id": "britfone301",
       "locator": "entries FRAMEWORK, GATEWAY",
@@ -4258,7 +4259,8 @@
         "u"
       ],
       "preceded_by_grapheme": [
-        "s"
+        "s",
+        "ss"
       ],
       "followed_by_grapheme": [
         "a"
@@ -19239,6 +19241,12 @@
       "adish": [
         "ad"
       ],
+      "alism": [
+        "al"
+      ],
+      "alisms": [
+        "al"
+      ],
       "bbable": [
         "bb",
         "b"
@@ -19267,6 +19275,8 @@
         "bb",
         "b"
       ],
+      "bees": [],
+      "blades": [],
       "ddable": [
         "dd",
         "d"
@@ -19404,6 +19414,7 @@
         "gg",
         "g"
       ],
+      "glades": [],
       "greed": [
         "gree"
       ],
@@ -19412,6 +19423,24 @@
       ],
       "iable": [
         "y"
+      ],
+      "iced": [
+        "ice"
+      ],
+      "icer": [
+        "ice"
+      ],
+      "icers": [
+        "ice"
+      ],
+      "ices": [
+        "ice"
+      ],
+      "icing": [
+        "ice"
+      ],
+      "icings": [
+        "ice"
       ],
       "ied": [
         "y"
@@ -19613,6 +19642,7 @@
       "oadings": [
         "oad"
       ],
+      "patients": [],
       "ppable": [
         "pp",
         "p"
@@ -19676,6 +19706,9 @@
         "s",
         ""
       ],
+      "seers": [],
+      "shades": [],
+      "spoons": [],
       "ss": [],
       "ssable": [
         "ss",
@@ -19802,7 +19835,7 @@
         "z"
       ]
     },
-    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable. A word of STRESS_WORDS that Jones 1919 is not named for has the stress of its headword in Britfone, or the stress of its CMUdict entry when Britfone lacks the word. Each word that Britfone lacks was compared with Jones 1919; a word that British English stresses on another syllable is not in the table and has a word row in en-GB and in en-US. The words with both entries have one stress in both: entertainment, independent, umbrella, arizona; wikipedia has the stress of Britfone only. The engine counts a mute ⟨e⟩ as a syllable, so a word with a mute final ⟨e⟩ has the number 2 for the stress on its last spoken syllable (delete 2, dictate 2). A word that no number reads right has a word row. INFLECTION AND NEUTRAL SUFFIXES (neutral_endings): a derived word has the stress of its base. Gimson (1989, §9.7, pp. 256-257): inflectional endings \"do not normally affect stress\". Gimson (1989, §9.3, pp. 230-231): with the stress-neutral suffixes, which include -ness and -ism, \"the root retains its original primary accent\". Chomsky and Halle (1968, p. 85) list the affixes with a word boundary, which do not take part in the stress rules: -y, -like, -able, -ish, -ing, the past tense, -hood, -ness, -ly and -wise. Each row undoes a spelling change: the mute ⟨e⟩ (dictating, dictate), the double consonant (excelled, excel) and ⟨y⟩ to ⟨i⟩ (academies, academy). An empty list stops the search where the letters are not the suffix (seaweed, interest, syntheses). The ⟨e⟩ base is first, because the ending lists would read sacrific- as a word in -ic. interest, sacrifice, prejudice, valentine, spiritual, pharisee and christopher are in STRESS_WORDS with the stress that they have alone, for their derived forms. admirable, preferable, lamentable and comparable keep the stress of the first syllable (Jones 1919, same entries; Britfone, COMPARABLE).",
+    "notes": "English word stress is only PARTLY predictable from spelling, and this block states the predictable part, nothing more. DEFAULT = FIRST SYLLABLE (default_position 1): the Germanic stem-initial stress pattern that English inherited and that still governs the unsuffixed native vocabulary (Fudge 1984, English Word-Stress, ch. 1-2; Cruttenden 2014, Gimson's Pronunciation of English 8th ed. §10.4, on the early placement of English word accent). ANTEPENULT_STRESS_ENDINGS = Fudge's PRE-STRESSED suffix classes whose suffix is TWO orthographic syllables long, so 'the syllable before the suffix' is the antepenult of the whole word (Fudge 1984, ch. 3-4): -ical (ˈcritical), -ity/-ities (aˈbility), -ify/-ifies (ˈclassify), -iency (efˈficiency), -ular (ˈregular), -graphy/-logy/-ometer/-onomy/-ocracy (phoˈtography, biˈology, therˈmometer, aˈstronomy, deˈmocracy). PENULT_STRESS_ENDINGS = the ONE-syllable pre-stressed suffixes, which place the accent on the PENULT (Fudge 1984, ch. 3): -ic/-ics (aˈtomic, phoˈnetics) and -ion/-ions (ˌcombiˈnation, ˌeduˈcation). They are declarable only now that the block declares SECONDARY_STRESS: moving the accent rightwards in a long word used to leave the initial syllable fully weak, reducing a vowel English keeps full under secondary stress (ˌcombiˈnation) — measured on the en-GB wikipron gold, the class alone COST 0.0059 PER over its own 6,845 words and gains 0.0031 with the level in place. SECONDARY_STRESS = alternating: binary feet built leftward from the main stress (Liberman & Prince 1977; Hayes 1995 ch. 3), the rhythmic alternation English states as ˌcombiˈnation, reˌsponsiˈbility, ˌnatioˈnality (Cruttenden 2014 §10.3). A secondary foot head is not weak, so the reduction entries below no longer reach it. KNOWN MIS-SEATING: the feet are counted leftward from the main stress, so in a five-syllable word stressed on the penult the head lands on the SECOND syllable — ciˌviliˈzation and orˌganiˈzation, where Hayes' left-to-right construction gives the INITIAL syllable the secondary stress (ˌorganiˈzation). The level is seated one syllable late in that parity, which is a smaller error than having no level at all (measured net-positive on every en row) but is not the right analysis.\n\nNOT DECLARED: (a) -ary -ory -acy need the stress four syllables from the end, a position no ending field expresses; (b) NOUN/VERB stress pairs (ˈrecord vs reˈcord) are lexical and part-of-speech conditioned, not orthographic, and are a documented ceiling of any spelling rule (Cruttenden 2014 §10.7; Wells 2008 LPD). CLITICLESS_WORDS: the weak-form articles the/a/an, which word_exceptions already gives their reduced /ðə ə ən/ shapes — a weak form is by definition unstressed, so the stress placer must not then mark it (Cruttenden 2014 §9.2 on weak forms; Wells 1982 vol. 1).\n\nJONES. SECOND_STRESS_BEGINNINGS: a word with a prefix that has no distinct meaning of its own has the stress on its second syllable (Jones 1922, An Outline of English Phonetics, §580 Rule I p. 112 for two syllables: away, become, confuse, receive, within; §584 Rule III p. 114 for three: consider, imprison). The prefixes are those of p. 112 note 1 (a- ab- ad- al- ap- ar- as- be- con- co- col- com- cor- de- dis- di- dif- e- ex- ef- for- fore- in- il- im- ir- em- en- ob- oc- of- op- per- pre- pro- re- se- sub- suc- sup- sus- sur- tra- trans- up- with-), with their variants ac- af- at- sug-, which the note does not print. The same letters begin nouns, adjectives and three-syllable words with the first syllable stressed (contact, instance, perfect, product; §581 pp. 112-113, §585 p. 114), so each entry holds as much of the root as tells the two apart. FINAL and PENULT endings -ee -eer -oon -ade -ette -esque: §607 Rule XV p. 119 (referee, career, balloon, cascade, gazette, burlesque), with the exceptions of §608 in STRESS_WORDS; an ending with a mute ⟨e⟩ is counted as two written syllables. -ese: Chomsky & Halle 1968 p. 157; Japanese in Jones 1919, An English Pronouncing Dictionary, p. 212. -ique: unique, Jones 1919 p. 392. -self -selves -ever: Jones 1922 §636 note 2 p. 125 (himself, themselves, whenever). PENULT -ial -ian -iance -iant -ience -ient -ious -ium -eous -ual -iac: §611 Rule XVII p. 120 (memorial, librarian, convenient, mysterious, habitual), with the exceptions of §612 in STRESS_WORDS. STRESS_WORDS: the exceptions, and words that Jones 1919 marks on a later syllable, page after the word: academy 3, affair 7, affairs 7, afford 7, again 7, aggressive 8, ago 8, alas 9, alaska 9, alert 10, alexis 10, alternative 12, altogether 12, amelia 13, asleep 24, banana 30, between 38, carolina 57, casino 58, certificate 61, champagne 62, christina 66, cigar 67, cigarettes 67, coincidence 72, colorado 73, compete 75, condemned 77, create 88, created 88, creates 88, creating 88, deliberately 99, denise 100, deserted 102, disappear 107, disappearance 107, disappeared 107, disappears 107, disappoint 107, disappointed 107, divine 112, elaborate 123, elaine 123, elite 124, elizabeth 124, enthusiasm 129, eternal 133, european 134, explosive 138, explosives 138, guaranteed 172, hallelujah 175, horizon 187, hotel 188, hotels 188, ignore 193, ignored 193, ignoring 193, imagine 194, imagined 194, imagining 194, impressed 196, impressive 196, inappropriate 197, inaudible 197, incredible 199, inevitable 201, ingredients 203, inquiry 204, insane 204, internal 207, introduce 208, introduced 208, japan 212, july 216, legitimate 226, louise 233, machine 236, mademoiselle 237, madrid 237, maintain 238, marcel 240, materials 242, mercedes 245, misfortune 249, monsieur 252, negotiate 258, nevertheless 259, objective 264, obliged 264, ohio 267, opponent 269, opposed 269, outstanding 273, particularly 281, patricia 282, perhaps 286, perimeter 286, phenomenon 289, philadelphia 289, police 295, polite 295, possess 297, possessed 297, potato 297, procedure 302, profound 303, pursuit 308, refer 317, rely 319, retrieve 322, ridiculous 324, routine 327, salute 330, semester 336, september 337, society 346, superior 361, suspected 362, techniques 367, teresa 369, theresa 371, today 375, together 375, tomato 375, tomatoes 375, tomorrow 375, tonight 375, toward 377, underneath 388, understand 389, understanding 389, understood 389, unfortunate 391, unfortunately 391, unless 393, unlikely 393, until 397, upon 398, variety 401, victoria 404, virginia 404, volcano 406. abroad, acknowledge, across, afghanistan, afraid, against, ahead, alive, already, alright, although, amazing, among, amongst, anymore, apparently, applied, apply, ashamed, aside, asylum, atlanta, attorney, available, became, because, before, began, beneath, berlin, beside, besides, beyond, cocaine, combined, command, commissioner, convicted, coordinates, deny, device, diego, disabled, dispatch, enormous, environment, equipment, estate, except, executive, experiment, experiments, familiar, forbid, forgot, forgotten, illegal, increasing, incredibly, indeed, injustice, instead, intact, intelligence, intelligent, interior, invent, invented, occasionally, october, perspective, prefer, preferred, presented, produced, producer, producers, provide, provided, providing, refused, revenge, superb, supreme, surveillance, transformed, upstairs, without are words of Rule I or Rule III whose first letters are too few for an entry of SECOND_STRESS_BEGINNINGS. The words in STRESS_WORDS that begin with an entry of SECOND_STRESS_BEGINNINGS and keep the stress on the first syllable: advent 6, alar 9, alaric 9, alloway 11, amersham 13, annotate 16, anode 16, austral 27, confrere 78, designate 102, discus 108, distillate 111, dividend 112, extirpate 139, inference 202, oberlin 264, oberon 264, perforate 286, requiem 321, requisite 321, retail 322, surrey 362, sustenance 362. The other words of this kind are names and derived forms, for which CMUdict marks the first syllable. A word of STRESS_WORDS that Jones 1919 is not named for has the stress of its headword in Britfone, or the stress of its CMUdict entry when Britfone lacks the word. Each word that Britfone lacks was compared with Jones 1919; a word that British English stresses on another syllable is not in the table and has a word row in en-GB and in en-US. The words with both entries have one stress in both: entertainment, independent, umbrella, arizona; wikipedia has the stress of Britfone only. The engine counts a mute ⟨e⟩ as a syllable, so a word with a mute final ⟨e⟩ has the number 2 for the stress on its last spoken syllable (delete 2, dictate 2). A word that no number reads right has a word row. INFLECTION AND NEUTRAL SUFFIXES (neutral_endings): a derived word has the stress of its base. Gimson (1989, §9.10, pp. 256-257): inflectional endings \"do not normally affect stress\". Gimson (1989, §9.3, pp. 230-231): with the stress-neutral suffixes, which include -ness and -ism, \"the root retains its original primary accent\". Chomsky and Halle (1968, p. 85) list the affixes with a word boundary, which do not take part in the stress rules: -y, -like, -able, -ish, -ing, the past tense, -hood, -ness, -ly and -wise. Each row undoes a spelling change: the mute ⟨e⟩ (dictating, dictate), the double consonant (excelled, excel) and ⟨y⟩ to ⟨i⟩ (academies, academy). An empty list stops the search where the letters are not the suffix (seaweed, interest, syntheses). The ⟨e⟩ base is first, because the ending lists would read sacrific- as a word in -ic. interest, sacrifice, prejudice, valentine, spiritual, pharisee and christopher are in STRESS_WORDS with the stress that they have alone, for their derived forms. admirable, preferable, lamentable and comparable keep the stress of the first syllable (Jones 1919, same entries; Britfone, COMPARABLE). Jones (1919) and CMUdict stress the first element of the compounds whose second part has the letters of a stressed ending (tablespoon, bumblebee, overseer, lampshade): they are rows of stress_words, and an empty list in neutral_endings stops their plurals. The bases of ⟨ices iced icing⟩ and ⟨-alism⟩ are named, because a shorter base is another word (overpric-, morale). For -less and the agentive -er no quoted source names the suffix; they follow -ness and the inflectional endings.",
     "second_stress_beginnings": [
       "aback",
       "aban",
@@ -21242,6 +21275,7 @@
       "apogee": 3,
       "apparatus": 2,
       "apparently": 3,
+      "appendices": 3,
       "appendicitis": 2,
       "appliance": 2,
       "applied": 1,
@@ -21348,6 +21382,7 @@
       "buchanan": 2,
       "budapest": 1,
       "bukowski": 2,
+      "bumblebee": 3,
       "bungee": 2,
       "burnett": 1,
       "burrito": 2,
@@ -21546,6 +21581,7 @@
       "designate": 4,
       "designated": 4,
       "desiree": 3,
+      "dessertspoon": 3,
       "detail": 2,
       "details": 2,
       "detainees": 1,
@@ -21650,6 +21686,9 @@
       "eliza": 2,
       "elizabeth": 3,
       "elroy": 1,
+      "email": 2,
+      "emailed": 3,
+      "emailing": 3,
       "embalming": 2,
       "emerging": 2,
       "emil": 1,
@@ -21726,6 +21765,7 @@
       "extraordinarily": 3,
       "fabrizio": 2,
       "falcone": 2,
+      "falconer": 3,
       "familiar": 2,
       "fantastically": 4,
       "federico": 2,
@@ -21841,6 +21881,7 @@
       "homicidal": 2,
       "homosexuality": 4,
       "homosexuals": 2,
+      "honeybee": 3,
       "honeymoon": 3,
       "honolulu": 2,
       "horatio": 2,
@@ -21892,6 +21933,7 @@
       "impala": 2,
       "impaled": 2,
       "impetus": 3,
+      "impish": 2,
       "impolite": 2,
       "importing": 2,
       "impregnable": 3,
@@ -21950,6 +21992,7 @@
       "injustice": 3,
       "inoperable": 4,
       "inoue": 1,
+      "inpatient": 3,
       "inquiry": 2,
       "inquisitor": 3,
       "insane": 2,
@@ -22061,6 +22104,7 @@
       "lament": 1,
       "lamentable": 4,
       "lamont": 1,
+      "lampshade": 3,
       "larissa": 2,
       "larrabee": 3,
       "larue": 1,
@@ -22290,6 +22334,7 @@
       "neurologist": 3,
       "nevertheless": 1,
       "nicaragua": 2,
+      "nightshade": 3,
       "nikita": 2,
       "nikola": 2,
       "nocturnal": 2,
@@ -22327,6 +22372,7 @@
       "othello": 2,
       "outnumber": 2,
       "outnumbered": 3,
+      "outpatient": 3,
       "outrun": 1,
       "outstanding": 2,
       "overcooked": 1,
@@ -22338,6 +22384,7 @@
       "overprotective": 3,
       "overrated": 2,
       "overruled": 2,
+      "overseer": 3,
       "overslept": 1,
       "overweight": 1,
       "overwhelm": 1,
@@ -22571,6 +22618,7 @@
       "rodrigo": 2,
       "rodriguez": 2,
       "rogelio": 2,
+      "rollerblade": 4,
       "romances": 2,
       "romero": 2,
       "ronaldo": 2,
@@ -22632,6 +22680,7 @@
       "shimizu": 2,
       "shinichi": 2,
       "siberia": 2,
+      "sightseer": 2,
       "signore": 2,
       "simone": 2,
       "simultaneously": 3,
@@ -22644,6 +22693,7 @@
       "sonata": 2,
       "soprano": 2,
       "sorbonne": 2,
+      "soupspoon": 2,
       "souvenirs": 1,
       "spiritual": 3,
       "spondee": 2,
@@ -22658,6 +22708,7 @@
       "suffice": 2,
       "suicidal": 2,
       "sunil": 1,
+      "sunshade": 3,
       "superb": 1,
       "superhuman": 2,
       "superintendent": 2,
@@ -22675,10 +22726,12 @@
       "suzanne": 2,
       "svetlana": 2,
       "swahili": 2,
+      "switchblade": 3,
       "sylvester": 2,
       "syringe": 2,
       "syringes": 2,
       "systematically": 4,
+      "tablespoon": 3,
       "tahiti": 2,
       "taiwan": 1,
       "takahashi": 2,

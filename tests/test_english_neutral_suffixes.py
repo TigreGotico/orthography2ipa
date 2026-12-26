@@ -1,4 +1,4 @@
-"""English: inflection and the stress-neutral suffixes keep the stress of the base (Gimson 1989, §9.3 and §9.7)."""
+"""English: inflection and the stress-neutral suffixes keep the stress of the base (Gimson 1989, §9.3 and §9.10)."""
 import pytest
 
 from orthography2ipa import G2P, Pipeline
@@ -45,3 +45,15 @@ def test_mute_and_spoken_e(engines, word, end):
 ])
 def test_word_rows(engines, code, word, ipa):
     assert engines[code].transcribe_word(word) == ipa
+
+
+# Compounds, and bases that are another word (Jones 1919: orifice, precipice, moralism, tablespoon, bumble-bee, overseer, dissuade).
+@pytest.mark.parametrize("word, ipa", [
+    ("overpriced", "ˈəʊvəpɹaɪst"), ("orifices", "ˈɒɹɪfaɪsɪz"), ("precipices", "ˈpɹɛsɪpaɪsɪz"),
+    ("appendices", "əˈpɛndaɪsɪz"), ("policed", "pəˈliːst"), ("moralism", "ˈmɒɹəlɪzəm"),
+    ("localism", "ˈləʊkəlɪzəm"), ("tablespoons", "ˈteɪblɛspuːnz"), ("bumblebees", "ˈbʌmblɪbiːz"),
+    ("overseers", "ˈəʊvəsɪəz"), ("falconer", "ˈfælkənə"), ("impish", "ˈɪmpɪʃ"),
+    ("emailing", "ˈiːmeɪlɪŋ"), ("emailed", "ˈiːmeɪld"), ("dissuade", "dɪˈsweɪd"), ("eyewitness", "ˈaɪwɪtnəs"),
+])
+def test_a_letter_run_is_not_the_base(engines, word, ipa):
+    assert engines["en-GB"].transcribe_word(word) == ipa
