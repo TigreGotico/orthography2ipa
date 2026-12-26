@@ -125,7 +125,7 @@
     ]
   },
   "word_exceptions": {
-    "bevel": "bəˈvɛl",
+    "choco": "ˈʃoːkoː", "kabinetschef": "kaːbiˈnɛtʃɛf", "kabinetschefs": "kaːbiˈnɛtʃɛfs", "stationschef": "staːˈtʃɔnʃɛf", "korpschef": "ˈkɔr̥pʃɛf", "perschef": "ˈpɛrʃɛf", "souschef": "ˈsuʃɛf", "regeringschef": "rəˈɣeːrɪŋʃɛf", "afdelingschef": "ˈɑvdeːlɪŋʃɛf", "personeelschef": "pɛrsoːˈneːlʃɛf", "stationschefs": "staːˈtʃɔnʃɛfs", "korpschefs": "ˈkɔr̥pʃɛfs", "perschefs": "ˈpɛrʃɛfs", "souschefs": "ˈsuʃɛfs", "regeringschefs": "rəˈɣeːrɪŋʃɛfs", "afdelingschefs": "ˈɑvdeːlɪŋʃɛfs", "personeelschefs": "pɛrsoːˈneːlʃɛfs", "buschauffeur": "ˈbʏʃouføːr̥", "buschauffeurs": "ˈbʏʃouføːrs", "reischeque": "ˈrɛiʃɛk", "kascheque": "ˈkɑʃɛk", "verrekeningscheque": "vəˈreːkənɪŋʃɛk", "reischarter": "ˈrɛiʃɑrtər̥", "buschauffeuse": "ˈbʏʃouføːzə", "bevel": "bəˈvɛl",
     "gestel": "ɣəˈstɛl",
     "gezel": "ɣəˈzɛl",
     "gezwel": "ɣəˈzwɛl",
@@ -478,12 +478,12 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_NG_COMPOUND_GE",
@@ -544,12 +544,12 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_NG_COMPOUND",
@@ -593,18 +593,18 @@
         "jongedrag",
         "ingeweer",
         "krangeweer",
-        "longoed"
+        "ngoedeem"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, taalcongres /ˈtaːl.kɔŋ.ɣrɛs/. The rule lists the letters of the second part. ANS §1.5.2.2, table 3 gives the assimilated nasal."
+      "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
     {
       "id": "NL_EU_GREEK",
       "phonemes": [],
       "surface": "",
-      "notes": "Belgian Dutch keeps [øː] in the Greek words: the Dutch Wiktionary gives [ø] for Belgium and [œy] for the Netherlands in euforie and fysiotherapeut."
+      "notes": "Belgian Dutch keeps [øː] in the Greek words: the Dutch Wiktionary gives only [ø] for Belgium in euforie and fysiotherapeut. For the Netherlands it gives [œy] in fysiotherapeut, and both vowels in euforie."
     },
     {
       "id": "NL_ON_G_BOUNDARY",
