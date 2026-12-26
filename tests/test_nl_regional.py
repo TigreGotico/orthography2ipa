@@ -211,8 +211,8 @@ def test_limburg_keeps_its_values_when_nl_nl_moves(tmp_path, monkeypatch):
     assert child.transcribe("bergen") == "ˈbɛrxən"
     assert child.transcribe("door") == "ˈdoᵊr"
     assert child.transcribe("vier").startswith("ˈv")
-    assert moved.transcribe("lachen") == "ˈlaːhən"
-    assert child.transcribe("lachen") == "ˈlaːxən"
+    assert moved.transcribe("lachen") == "ˈlɑhən"
+    assert child.transcribe("lachen") == "ˈlɑxən"
     assert child.transcribe("school") == "ˈsxoul"
     assert child.transcribe("Albrecht") == "ˈɑlbrɛxt"
     assert child.transcribe("tjerkgaast") == "ˈtʃɛrkxaːst"
@@ -323,7 +323,7 @@ def test_groningen_resolves_to_its_own_spec():
 def test_groningen_is_regional_standard_dutch_not_gronings(groningen):
     # Gronings has an ISO 639-3 code of its own, so it is keyed `gos`; this
     # spec descends from the standard and inherits its ISO code.
-    assert groningen.spec.parent == "nl-NL"
+    assert groningen.spec.inherits == "nl-NL"
     assert groningen.spec.iso639_3 == "nld"
 
 

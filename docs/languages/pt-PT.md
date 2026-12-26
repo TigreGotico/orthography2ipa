@@ -1,5 +1,13 @@
 # European Portuguese (pt-PT)
 
+<!-- agent-hint
+covers: what the European Portuguese spec models, which field holds each process and the transcription of each example
+source: `orthography2ipa/data/pt-PT.json`, `orthography2ipa/data/pt-PT-x-medieval.json`, `tests/test_pt_pt_allophony.py`, `tests/test_pt_coda_l.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -c 'import re,sys;from orthography2ipa import transcribe as t;c,p=sys.argv[1:];r=[(w,f) for l in open(p,encoding="utf-8") if l[:1]=="|" for w,f in re.findall(r"\x60([^\x60]+)\x60 \[([^]]+)\]",l) if " " not in w];b=[x for x in r if t(x[0],c)!=x[1]];print(len(r),b);sys.exit(bool(b) or not r)' pt-PT docs/languages/pt-PT.md`
+see: `docs/languages/pt-PT-dialects.md`, `docs/engine/allophony.md`, `docs/languages/pt-BR.md`
+-->
+
 | Field | Value |
 |:---|:---|
 | Code | `pt-PT` |
@@ -37,7 +45,22 @@ Reduction is the most diagnostic EP feature. Unstressed vowels raise or move to 
 
 The positional rows of ⟨a⟩, ⟨e⟩ and ⟨o⟩ carry the reduction. They are `nucleus_stressed`, `nucleus_unstressed`, `pretonic` and `word_final`, plus `posttonic` for ⟨a⟩. Each row sets the vowel by stress and position. The `allophone_rules` layer does not repeat the reduction, because a second rule for the same change would never fire.
 
-Speakers often delete a word-final [ɨ]. The spec writes the vowel in most contexts. The sandhi rule `PT_ELISION` deletes it when the next word starts with [a e i o u ɛ ɔ]: `norte e` gives [ˈnɔɾt i]. The engine applies this rule by default. A next word that starts with [ɐ] or a stress mark keeps the vowel: `de amor` gives [dɨ ɐˈmoɾ], and `de ouro` gives [dɨ ˈoɾu]. A word exception maps the conjunction `e` to [i].
+Speakers often delete a word-final [ɨ]. The spec writes the vowel in most contexts. The sandhi rule `PT_ELISION` deletes it when the next word starts with [a e i o u ɛ ɔ]: `norte e` gives [ˈnɔɾt i]. The engine applies this rule by default. The word that loses the vowel must carry a primary or secondary stress mark. Final-vowel fall applies only at the edge of a prosodic word inside a prosodic word group (Paulino 2016: 9, reporting Vigário 2003 and 2010). The first element of a compound is a prosodic word, so `verde-escuro` gives [ˌvɛɾd iʃˈkuɾu]. A proclitic has no lexical stress, so it keeps the vowel: `que o` gives [kɨ u]. The same page says that an enclitic joins the prosodic word of its host (`come-o`). The engine writes a hyphenated enclitic as a separate word with no stress mark, so `sinto-me estranho` keeps the [ɨ] of `me`. This is a known gap. A next word that starts with [ɐ] or a stress mark also keeps the vowel: `de amor` gives [dɨ ɐˈmoɾ], and `de ouro` gives [dɨ ˈoɾu]. A word exception maps the conjunction `e` to [i].
+
+### Open vowels before the stress
+
+A large number of words keep an open vowel before the stress. The Acordo Ortográfico of 1990 (Nota Explicativa, 4.2) names *corar*, *padeiro*, *oblação* and *pregar*, and Vigário (2003: 72) writes of "a large number of (unpredictable) exceptions". The spelling does not show them, so the spec holds them as lists from Infopédia:
+
+| Rules | Match | Example |
+|:---|:---|:---|
+| `PT_PRETONIC_STEM_*` | a stem inside the word | `fotocópia` [fɔtɔˈkɔpjɐ], `normal` [nɔɾˈmaɫ] |
+| `PT_PRETONIC_WORD_*` | the whole word | `padaria` [padɐˈɾiɐ], `rapidamente` [ˌʁapidɐˈmẽtɨ] |
+
+The rules act only before the stress. A stem is in a list only when no Infopédia headword with the same letters has the reduced vowel there. The end of a rule name gives the letter that follows the vowel.
+
+### Final syllables in ⟨r⟩
+
+An unstressed vowel in a final syllable that a sonorant closes is open (Vigário 2003: 71, ex. 82; pp. 85-87). `PT_FINAL_R_E_OPEN`, `PT_FINAL_R_O_OPEN` and `PT_FINAL_R_A_OPEN` write it: `líder` [ˈlidɛɾ], `repórter` [ʁɨˈpɔɾtɛɾ]. The rules leave the exceptions reduced, such as `açúcar` [ɐˈsukɐɾ].
 
 ### Unstressed vowels before a coda ⟨l⟩
 
@@ -77,7 +100,54 @@ A word-initial unstressed ⟨e⟩ before a coda sibilant is [i]. `PT_INITIAL_ES_
 
 The vowel can drop. Vázquez writes "pode desaparecer, p. ex. [iʃˈtaɾ / ʃˈtaɾ]" (p. 265), and Teyssier (1989: 28, quoted on Vázquez's p. 244) writes "o [i] quase não se ouve". Mateus & d'Andrade (1998: 26) state that the vowel is deleted before a coda /S/. Cruz-Ferreira (1999: 130) writes `todo o esplendor` as ['todu ʃplẽ'dor], a narrow transcription of connected speech. The spec writes the vowel and does not model the drop.
 
-The rule stays off for double ⟨ss⟩, for a stressed ⟨e⟩, and for ⟨es⟩ before a vowel. A stressed ⟨e⟩ keeps its reading: `este` [ˈeʃtɨ]. Before ⟨ss⟩ or ⟨s⟩ and a vowel the first syllable is open, so the rules of the next section apply: `essência` [iˈsẽsiɐ], `esotérico` [izuˈtɛɾiku]. Initial ⟨ex⟩ has a separate reading.
+The rule stays off for double ⟨ss⟩, for a stressed ⟨e⟩, and for ⟨es⟩ before a vowel. A stressed ⟨e⟩ keeps its reading: `este` [ˈeʃtɨ]. Before ⟨ss⟩ or ⟨s⟩ and a vowel the first syllable is open, so the rules of the next section apply: `essência` [iˈsẽsjɐ], `esotérico` [izuˈtɛɾiku]. Initial ⟨ex⟩ has a separate reading.
+
+## Word-initial ⟨s⟩ before a consonant
+
+A word-initial ⟨s⟩ before a consonant is [s]. `PT_INITIAL_S_BEFORE_CONSONANT` gives `stop` [ˈstɔp], `smog` [ˈsmɔɡ], `snobe` [ˈsnɔbɨ] and `smartphone` [smɐɾtˈfɔnɨ]. The words are loans. A native word writes the vowel (`estar`, `esperar`), and its ⟨s⟩ is a coda with the palatal value: `estar` [iʃˈtaɾ].
+
+Freitas & Rodrigues (2003: 64) separate the two groups. They write that the words of the group of *stop*, *stress* and *snob* "have a specified /s/ (not an /S/) in initial position and, therefore, the fricative belongs to the onset of the first syllable", and that "the fricative in EP is always produced as a [s]". The Infopédia rows of the unified pronunciation lexicon agree: each of the 76 readings of a headword that starts with ⟨s⟩ and a consonant letter has [s].
+
+The rule names the consonant letters, so ⟨sh⟩ keeps [ʃ]: `show` [ˈʃɔw]. An ⟨s⟩ before a consonant inside a word, or at the end of a word, keeps the coda rules: `pasta` [ˈpaʃtɐ], `mesmo` [ˈmeʒmu].
+
+## The digraph ⟨ph⟩
+
+⟨ph⟩ is [f]: `smartphone` [smɐɾtˈfɔnɨ], `phishing` [ˈfiʃĩɡ]. The Formulário Ortográfico of 1911 replaced the digraph in native words: "O grupo ph será expresso por f". A loan or a foreign name keeps the spelling and the value. Priberam respells `smartphone` as |smartfóne|, and the six Infopédia headwords with ⟨ph⟩ have [f].
+
+## The trigraph ⟨tch⟩
+
+⟨tch⟩ is the one affricate [t͡ʃ]: `tchau` [ˈt͡ʃaw], `atchim` [ɐˈt͡ʃĩ], `match` [ˈmat͡ʃ]. The spelling is in loans and in *atchim*. Infopédia writes [tʃ] in each of its headwords with these letters.
+
+## Word-initial ⟨ex⟩ before a vowel
+
+A word-initial ⟨ex⟩ before a vowel writes [z] for the ⟨x⟩ and [i] for an unstressed ⟨e⟩. `PT_INITIAL_EX_VOICED` gives the consonant, and `PT_INITIAL_E_BEFORE_X_VOICED` gives the vowel: `exame` [iˈzɐmɨ], `existir` [iziʃˈtiɾ], `exato` [iˈzatu], `exótico` [iˈzɔtiku]. A stressed ⟨e⟩ keeps its reading: `êxito` [ˈezitu]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC, Lisbon variety) writes `exame` [i.zˈɐ.mɨ], `exato` [i.zˈa.tu], `existir` [i.ziʃ.tˈiɾ] and `exótico` [i.zˈɔ.ti.ku]. Infopédia prints [i] as the only vowel in 150 of its 160 headwords of this context that do not start with ⟨exo⟩. The vowel slot keeps [ɨ] and [ɛ] as lower candidates. ⟨ex⟩ before a consonant is [ejʃ] and is not matched (`texto` [ˈtejʃtu]).
+
+The learned element ⟨exo⟩ keeps [e]: `exógeno` [eˈzɔʒɨnu]. Infopédia prints [e] as the only vowel in 31 of its 36 headwords. The stems of `exonerar`, `exorar`, `exorbitar`, `exórdio`, `exornar`, `exortar` and `exótico` do not hold that element. `PT_INITIAL_E_BEFORE_X_VOICED_EXO` gives them [i], which is the only vowel in 18 of their 21 Infopédia headwords.
+
+The prefix ⟨ex⟩ after another prefix has the same [z]. `PT_X_PREFIX_EX_VOICED` lists the stems ⟨inex⟩, ⟨coex⟩, ⟨preex⟩, ⟨reex⟩ and ⟨autoex⟩: `inexorável` [inɨzuˈɾavɛɫ], `coexistir` [koiziʃˈtiɾ]. Each of the 22 Infopédia headwords with one of these stems has [z]. The Portal gives `inexato` [i.ni.zˈa.tu] and `coexistir` [kwi.ziʃ.tˈiɾ]. The hyphenated prefix keeps [ʃ]: `ex-marido` [ˌeʃmɐˈɾidu]. Infopédia writes that word [ɐjʃmɐˈridu].
+
+pt-AO, pt-MZ and pt-TL apply the [z] rules and keep [e] in the first syllable. The Portal pages for Luanda and Maputo write `exame` with [e], and the page for Díli writes no vowel.
+
+## The values of ⟨x⟩
+
+The default value of ⟨x⟩ is [ʃ]: `lixo` [ˈliʃu], `caixa` [ˈkajʃɐ], `mexer` [mɨˈʃeɾ]. The spelling does not mark the other values, so the rules follow the dictionary. Each count in the table is a number of Infopédia headwords of the unified pronunciation lexicon with the value that Infopédia prints for the ⟨x⟩. A rule with a stem list has two counts: all the words of the context, and the words that remain when the listed stems are left out.
+
+| Context | Value | Rule | Infopédia | Examples |
+| :--- | :--- | :--- | :--- | :--- |
+| ⟨e⟩ + ⟨x⟩ + vowel, not word-initial | [ks] | `PT_X_KS_AFTER_E` | 220 of 288; 213 of 221 outside the list | `conexão` [kunɛkˈsɐ̃w̃], `flexível` [flɛkˈsivɛɫ] |
+| ⟨o⟩ + ⟨x⟩ + ⟨i e o⟩ | [ks] | `PT_X_KS_AFTER_O` | 192 of 236; 163 of 164 outside the list | `oxigenar` [ɔksiʒɨˈnaɾ], `ortodoxia` [ɔɾtɔdɔkˈsiɐ] |
+| ⟨a⟩ + ⟨x⟩ + ⟨i⟩ | [ks] | `PT_X_KS_A_I` | 117 of 153; 116 of 117 outside the list | `taxímetro` [tɐkˈsimɨtɾu], `axioma` [ɐkˈsjomɐ] |
+| word-final ⟨x⟩ | [ks] | `PT_X_FINAL_KS` | 54 of 56 | `fax` [ˈfaks], `látex` [ˈlatɛks] |
+| listed learned stems | [ks] | `PT_X_KS`, `PT_X_KS_STEMS` | 102 of 102 for `PT_X_KS_STEMS` | `fixar` [fikˈsaɾ], `hidróxido` [iˈdɾɔksidu] |
+| ⟨hex⟩ + vowel | [ɡz] | `PT_X_HEX_GZ` | 19 of 19 | `hexágono` [ɛɡˈzaɡunu] |
+| listed stems | [s] | `PT_X_S`, `PT_LEX_X_S` | 12 of 12 for the stem ⟨proxim⟩ | `próximo` [ˈpɾɔsimu], `aproximar` [ɐpɾɔsiˈmaɾ], `trouxe` [ˈtɾosɨ] |
+| listed words | [ʃ] | `PT_X_PALATAL_WORDS` | `cálix` and `cóccix` end in [ʃ] | `cálix` [ˈkaliʃ] |
+
+The lists of stems that keep [ʃ] hold the words that the dictionary gives with [ʃ] in a context where most words have [ks]: `mexer`, `bexiga`, `vexame`, `roxo`, `coxa`, `abacaxi`, `faxina`. `intoxicar` is on the list because Infopédia prints [ʃ] first and [ks] second: `intoxicar` [ĩtɔʃiˈkaɾ].
+
+An unstressed ⟨e⟩ or ⟨o⟩ before an ⟨x⟩ with the value [ks] is open. `PT_OPEN_E_BEFORE_X_KS` and `PT_OPEN_O_BEFORE_X_KS` give `anexar` [ɐnɛkˈsaɾ], `complexidade` [kõplɛksiˈdadɨ] and `oxidar` [ɔksiˈdaɾ]. Infopédia prints [ɛ] in 93 of 93 such ⟨e⟩ slots, and [ɔ] in 105 of 107 such ⟨o⟩ slots. The Portal writes `conexão` [ku.nɛk.sˈɐ̃w], `flexível` [flɛk.sˈi.vɛɫ] and `oxigénio` [ɔk.si.ʒˈɛ.nju]. The stem ⟨proxim⟩ has the same open vowel, and the Portal writes `aproximar` [ɐ.pɾɔ.si.mˈaɾ]. One pass of the rules cannot read the value that another rule gives to the ⟨x⟩. For that reason the vowel rules repeat the stem lists of the ⟨x⟩ rules.
+
+pt-AO, pt-MZ and pt-TL take these rules, because the Portal pages for Luanda, Maputo and Díli write the same [ks] and the same open vowel (`conexão` [konɛksˈɐ̃w], `anexar` [anɛksˈaɾ] for Luanda). The Portal is the output of a rule-based generator, so those specs have no speaker data for the context. The creoles, pt-CV, pt-GW, pt-ST, pt-MO and Barranquenho have no source for these contexts and switch the rules off.
 
 ## Word-initial ⟨e⟩
 
@@ -91,17 +161,19 @@ The value of an unstressed word-initial ⟨e⟩ depends on its first syllable. M
 | closed by another consonant | `PT_INITIAL_E_CODA_CANDIDATE_*` | [e], [ɛ], [i], [ɨ] | `eclipse` [eˈklipsɨ], `ecler` [eˈklɛɾ] |
 | ⟨es⟩, ⟨ex⟩, ⟨e⟩ + vowel, ⟨e⟩ + coda nasal | other rules | unchanged | `estar` [iʃˈtaɾ], `eólico` [eˈɔliku], `entrar` [ẽˈtɾaɾ] |
 
-The source gives [i] in an open syllable and [ɛ] before a coda /L/. Before a coda /R/ it gives variation between [i], [e] and [ɛ], so Infopédia decides the order. Infopédia writes [ɛ] first in 50 of the 73 single words with a coda ⟨r⟩. Before a stop and another consonant the `PT_CODA_STOP` rules give [ɛ] (see the section on unstressed vowels before a stop). No source read names the other codas or an obstruent before a liquid. There the default stays [e], and the [ɛ] candidate rests on Infopédia only. In an open syllable Infopédia writes [i] first in 747 of 1,553 single words, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. A stressed word-initial ⟨e⟩ keeps the `word_initial` row and the word lists: `elmo` [ˈeɫmu]. The conjunction `e` stays [i].
+The source gives [i] in an open syllable and [ɛ] before a coda /L/. Before a coda /R/ it gives variation between [i], [e] and [ɛ], so Infopédia decides the order. Infopédia writes [ɛ] first in 50 of the 73 single words with a coda ⟨r⟩. Before a stop and another consonant the `PT_CODA_STOP` rules give [ɛ] (see the section on unstressed vowels before a stop). No source read names the other codas or an obstruent before a liquid. There the default stays [e], and the [ɛ] candidate rests on Infopédia only. In an open syllable Infopédia writes [i] first in 747 of 1,553 single words, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. A silent ⟨h⟩ does not change the position: the ⟨e⟩ of ⟨he⟩ begins the spoken word, and Vigário (2003: 93) writes that an initial front vowel is never [ɨ]. `PT_INITIAL_HE_OPEN` gives [ɛ] by default (`helicóptero` [ɛliˈkɔptɨɾu]). `PT_INITIAL_HE_RAISED` lists the Infopédia stems with [i] (`herói` [iˈɾɔj], `hesitar` [iziˈtaɾ]), and `PT_INITIAL_HE_CLOSE` those with [e] (`herança` [eˈɾɐ̃sɐ]).
+
+Two verbs have their own rule. `PT_INITIAL_E_ERGUER` gives [i] in `erguer` [iɾˈɡeɾ], the value of Vigário (2003: 93, ex. 135) and of the passage of Cunha & Cintra. `PT_INITIAL_E_ECOAR` gives [e] in `ecoar` [eˈkwaɾ], as Infopédia does. A stressed word-initial ⟨e⟩ keeps the `word_initial` row and the word lists: `elmo` [ˈɛɫmu]. The conjunction `e` stays [i].
 
 ## Word-initial ⟨o⟩
 
-An unstressed word-initial ⟨o⟩ is [ɔ]. `PT_INITIAL_O_OPEN` gives `obter` [ɔbˈteɾ], `ovelha` [ɔˈvɛʎɐ] and `opinião` [ɔpiniˈɐ̃w̃]. Cruz-Ferreira (1999: 130) writes `obrigar` as [ɔbɾiˈgaɾ] in her Lisbon transcription. Infopédia writes [ɔ] in 1,126 of the 1,195 single words that the rule changes. Infopédia carries the Lisbon assumption.
+An unstressed word-initial ⟨o⟩ is [ɔ]. `PT_INITIAL_O_OPEN` gives `obter` [ɔbˈteɾ], `ovelha` [ɔˈveʎɐ] and `opinião` [ɔpiˈnjɐ̃w̃]. Cruz-Ferreira (1999: 130) writes `obrigar` as [ɔbɾiˈgaɾ] in her Lisbon transcription. Infopédia writes [ɔ] in 1,126 of the 1,195 single words that the rule changes. Infopédia carries the Lisbon assumption.
 
 The grammar gives two other values. Cunha & Cintra (7th ed., p. 51) reduce an unstressed back vowel to [u]. On p. 53 they name the exception "o [o] inicial absoluto de *ovelha*, *obter*, *opinião*", which is the careful-speech value. The lattice keeps both values. The slot ranks [ɔ], then [u], then [o]. The rules `PT_INITIAL_O_CANDIDATE_U` and `PT_INITIAL_O_CANDIDATE_O` set that order and do not change the transcription.
 
 Before a coda nasal the vowel stays nasal: `ondular` [õduˈlaɾ]. The guard `PT_INITIAL_O_KEEP_BEFORE_CODA_NASAL` keeps the rule off there. The article `o` stays [u]. A stressed word-initial ⟨o⟩ keeps the `word_initial` row and the word lists: `olho` [ˈoʎu], `olhos` [ˈɔʎuʃ]. Infopédia writes [o] in some stem families, such as `orelha` and `ostra`. These are facts about single words, and the rule does not cover them.
 
-A word-initial ⟨h⟩ has no sound, so the ⟨o⟩ after it begins the spoken word. The `PT_INITIAL_HO` rules give that ⟨o⟩ the same ranking: `hospital` [ɔʃpiˈtaɫ], `hotel` [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that these rules change. In 43 it gives [u] first, and 28 of these words list [ɔ] as the second reading (`horrível`, `homenagem`). A stressed ⟨ho⟩ keeps its reading: `homem` [ˈɔmɐ̃j̃], `hora` [ˈɔɾɐ]. `hoje` [ˈoʒɨ] takes its close vowel from a word list (see [Function words](#function-words)). Before a coda nasal the vowel stays nasal: `honrar` [õˈɾaɾ].
+A word-initial ⟨h⟩ has no sound, so the ⟨o⟩ after it begins the spoken word. The `PT_INITIAL_HO` rules give that ⟨o⟩ the same ranking: `hospital` [ɔʃpiˈtaɫ], `hotel` [ɔˈtɛɫ]. Infopédia gives [ɔ] as the first reading in 221 of the 274 single words that these rules change. In 43 it gives [u] first, and 28 of these words list [ɔ] as the second reading (`horrível`, `homenagem`). A stressed ⟨ho⟩ keeps its reading: `homem` [ˈɔmɐ̃j̃], `hora` [ˈɔɾɐ]. `hoje` [ˈoʒɨ] takes its close vowel from a word list (see [Function words](#function-words)). Before a coda nasal the vowel stays nasal: `honrar` [õˈʁaɾ].
 
 ## Coda vowel nasalisation
 
@@ -117,7 +189,7 @@ A vowel before a nasal ⟨m⟩ or ⟨n⟩ in the same syllable becomes nasal. Th
 
 The process uses both maps, as in the [Barranquenho](ext-PT-x-barranco.md) spec.
 
-The pre-lexical map makes the vowel nasal. The `positional_graphemes` entries for ⟨m⟩ and ⟨n⟩ map the coda positions (`before_consonant`, `word_final`) to one combining tilde, U+0303. The tilde replaces the nasal consonant and attaches to the vowel before it. An ⟨m⟩ or ⟨n⟩ between vowels matches no coda key, so it stays a consonant and the vowel stays oral: `cama` [ˈkɐmɐ], `ano` [ˈɐnu], `nome` [ˈnɔmɨ].
+The pre-lexical map makes the vowel nasal. The `positional_graphemes` entries for ⟨m⟩ and ⟨n⟩ map the coda positions (`before_consonant`, `word_final`) to one combining tilde, U+0303. The tilde replaces the nasal consonant and attaches to the vowel before it. An ⟨m⟩ or ⟨n⟩ between vowels matches no coda key, so it stays a consonant and the vowel stays oral: `cama` [ˈkɐmɐ], `ano` [ˈɐnu], `nome` [ˈnomɨ].
 
 The post-lexical map sets the vowel quality. Five rules move the vowel to the oral base of its nasal vowel when the next segment is the tilde. The rule `PT_NASAL_A_RAISE` changes a to ɐ, `PT_NASAL_E_RAISE` changes ɛ to e and `PT_NASAL_O_RAISE` changes ɔ to o.
 
@@ -131,9 +203,9 @@ The value varies by region. Lao, Rodrigues & Brissos (2020, p. 308) give [a] and
 
 ### Reduced ⟨o⟩ and ⟨e⟩ before a nasal
 
-Unstressed vowel reduction changes ⟨o⟩ to [u], which would give `contar` as [kũˈtaɾ]. Before a coda nasal the reduction does not apply. An unstressed ⟨o⟩ there is the nasal mid vowel [õ], never [ũ] (Mateus & d'Andrade 2000, ch. 2, *Nasality*). The pre-lexical map has already reduced the vowel to [u] when the allophone layer runs. So `PT_NASAL_O_UNRED` changes that [u] back to [o] before the tilde: `contar` [kõˈtaɾ], `comprar` [kõˈpɾaɾ], `bondade` [bõˈdadɨ], `pombal` [põˈbaɫ], `montanha` [mõˈtaɲɐ], `bombom` [bõˈbõ].
+Unstressed vowel reduction changes ⟨o⟩ to [u], which would give `contar` as [kũˈtaɾ]. Before a coda nasal the reduction does not apply. An unstressed ⟨o⟩ there is the nasal mid vowel [õ], never [ũ] (Mateus & d'Andrade 2000, ch. 2, *Nasality*). The pre-lexical map has already reduced the vowel to [u] when the allophone layer runs. So `PT_NASAL_O_UNRED` changes that [u] back to [o] before the tilde: `contar` [kõˈtaɾ], `comprar` [kõˈpɾaɾ], `bondade` [bõˈdadɨ], `pombal` [põˈbaɫ], `montanha` [mõˈtɐɲɐ], `bombom` [bõˈbõ].
 
-The rule has a grapheme condition (`AllophoneRule.grapheme`). It fires only on a reduced ⟨o⟩. A lexical ⟨u⟩ before a nasal keeps its high [ũ]: `um` [ˈũ], `mundo` [ˈmũdu], `algum` [ɐɫˈɡũ], `segundo` [sɨˈɡũdu]. Both vowels are the phoneme [u] at that point, and only the spelling tells them apart. The pt-BR spec and the non-reducing varieties (pt-AO, pt-MZ, pt-TL) do not reduce ⟨o⟩ to [u]. Their ⟨o⟩ before a nasal is already [o], so the rule has no effect there.
+The rule has a grapheme condition (`AllophoneRule.grapheme`). It fires only on a reduced ⟨o⟩. A lexical ⟨u⟩ before a nasal keeps its high [ũ]: `um` [ˈũ], `mundo` [ˈmũdu], `algum` [aɫˈɡũ], `segundo` [sɨˈɡũdu]. Both vowels are the phoneme [u] at that point, and only the spelling tells them apart. The pt-BR spec and the non-reducing varieties (pt-AO, pt-MZ, pt-TL) do not reduce ⟨o⟩ to [u]. Their ⟨o⟩ before a nasal is already [o], so the rule has no effect there.
 
 The rule `PT_NASAL_E_UNRED` does the same for ⟨e⟩. An unstressed ⟨e⟩ before a coda nasal is [ẽ], not a reduced vowel: `entender` [ẽtẽˈdeɾ], `pensar` [pẽˈsaɾ]. Cruz-Ferreira (1999) lists no nasal counterpart of the unstressed [ɨ]. The rule note gives the quote.
 
@@ -143,13 +215,13 @@ A word-final ⟨-em⟩ is the nasal diphthong [ɐ̃j̃] (Mateus & d'Andrade 2000
 
 A learned noun in ⟨-en⟩ keeps a final consonant. Infopédia gives `hífen` [ˈifɛn], `pólen` [ˈpɔlɛn] and `abdómen` [ɐˈbdɔmɛn]. The ⟨-em⟩ diphthong rules match ⟨m⟩ only, so these words never get [ɐ̃j̃]. `PT_FINAL_EN_NUCLEUS` sets the open vowel [ɛ] and `PT_FINAL_EN_CODA` sets the consonant [n]. The spec gives `hífen` [ˈifɛn], `pólen` [ˈpɔlɛn] and `abdómen` [ɐbˈdɔmɛn]. The plural `hífenes` has no word-final ⟨n⟩ and gives [ˈifɨnɨʃ].
 
-The stressed ⟨e⟩ of an infinitive in ⟨-er⟩ is close-mid [e]: `comer` [kuˈmeɾ], `ter` [ˈteɾ], `entender` [ẽtẽˈdeɾ]. Spelling does not show open or close quality. So the pre-lexical map writes [ɛ] for every stressed ⟨e⟩, and `PT_ER_CLOSE` closes it before a word-final ⟨r⟩. A word list, `PT_LEX_OPEN_ER`, keeps the open vowel of the nouns and loan words that Infopédia writes with [ɛ]: `mulher` [muˈʎɛɾ], `talher` [tɐˈʎɛɾ], `qualquer` [kwɐɫˈkɛɾ], `quer` [ˈkɛɾ], `mister` [miʃˈtɛɾ].
+The stressed ⟨e⟩ of an infinitive in ⟨-er⟩ is close-mid [e]: `comer` [kuˈmeɾ], `ter` [ˈteɾ], `entender` [ẽtẽˈdeɾ]. Spelling does not show open or close quality. So the pre-lexical map writes [ɛ] for every stressed ⟨e⟩, and `PT_ER_CLOSE` closes it before a word-final ⟨r⟩. A word list, `PT_LEX_OPEN_ER`, keeps the open vowel of the nouns and loan words that Infopédia writes with [ɛ]: `mulher` [muˈʎɛɾ], `talher` [tɐˈʎɛɾ], `qualquer` [kwaɫˈkɛɾ], `quer` [ˈkɛɾ], `mister` [miʃˈtɛɾ].
 
 The Baixo-Minho specs `pt-PT-x-porto` and `pt-PT-x-braga` diphthongise both: `comer` [kuˈmjeɾ] and `mulher` [muˈʎjɛɾ]. The African and Asian varieties and Barranquenho switch off `PT_ER_CLOSE`, `PT_LEX_OPEN_ER`, `PT_FINAL_EN_NUCLEUS` and `PT_FINAL_EN_CODA`, and keep their own output. The rule notes carry the sources.
 
 ### Engine guard: the nasal tilde attaches only to a vowel
 
-The coda ⟨m n⟩ slot carries an oral consonant fallback, [m] or [n], below the tilde in the beam. An engine guard in `PhonetokTokenizer._expand_beam` drops the tilde branch when the phoneme before it is not an oral vowel or a nasal-diphthong glide. The fallback consonant then wins. The guard keeps the output valid IPA in two cases:
+The coda ⟨m n⟩ slot carries an oral consonant fallback, [m] or [n], below the tilde in the beam. An engine guard in the beam expansion of the IR interpreter (`orthography2ipa/ir/interpreter.py`) drops the tilde branch when the phoneme before it is not an oral vowel or a nasal-diphthong glide. The fallback consonant then wins. The guard keeps the output valid IPA in two cases:
 
 1. The ⟨gu⟩ to [ɡ] vowel drop (`algum`, `segundo`) leaves a consonant before the coda slot. The tilde does not attach to the [ɡ].
 2. In ⟨nn⟩ loans (`inn` [ˈĩn], `Finn` [ˈfĩn]), a second nasal slot does not put a second tilde on a vowel that is already nasal.
@@ -158,7 +230,7 @@ A tilde that lands on a vowel is never touched, so the nasal diphthongs ⟨ão �
 
 The design avoids two other collisions:
 
-- The digraphs ⟨nh⟩ and ⟨lh⟩ stay whole. Longest-match tokenisation reads ⟨nh⟩ as one grapheme, [ɲ], before the rule for a single ⟨n⟩ can see it. So the ⟨n⟩ of ⟨nh⟩ never makes the vowel before it nasal: `banho` [ˈbaɲu].
+- The digraphs ⟨nh⟩ and ⟨lh⟩ stay whole. Longest-match tokenisation reads ⟨nh⟩ as one grapheme, [ɲ], before the rule for a single ⟨n⟩ can see it. So the ⟨n⟩ of ⟨nh⟩ never makes the vowel before it nasal: `banho` [ˈbɐɲu].
 - The nasal diphthongs ⟨ão ãe õe⟩ are whole graphemes, [ɐ̃w̃], [ɐ̃j̃] and [õj̃], with no separate ⟨m n⟩. The coda-nasal rules do not touch them: `pão` [ˈpɐ̃w̃], `mãe` [ˈmɐ̃j̃], `põe` [ˈpõj̃].
 
 ## Stressed ⟨e⟩ and ⟨o⟩ in suffix endings
@@ -177,9 +249,48 @@ A suffix class is different, because its stressed vowel has one value. Seven pos
 | `PT_SUFFIX_OSO_CLOSE` | ⟨-oso⟩ | `famoso` [fɐˈmozu] |
 | `PT_SUFFIX_ONHO_CLOSE` | ⟨-onho -onha⟩ | `risonho` [ʁiˈzoɲu] |
 
-Cunha and Cintra name each ending as a suffix. The rule notes quote the grammar and give the Infopédia counts behind each rule. The words that Infopédia writes with the open vowel are in two lists that come before the rules, `PT_LEX_OPEN_E_SUFFIX` and `PT_LEX_OPEN_O_SUFFIX`. They hold the comparatives `melhor` [mɨˈʎɔɾ], `pior` [piˈɔɾ], `maior` [maˈjɔɾ] and `menor` [mɨˈnɔɾ], and also `suor`, `reza` and `pesca`. The ⟨e⟩ list also holds the verb forms `pesa`, `preza`, `despreza`, `pesco`, `rema` and `crema`, because the verb form of a homograph has the open vowel.
+Cunha and Cintra name each ending as a suffix. The rule notes quote the grammar and give the Infopédia counts behind each rule. The words that Infopédia writes with the open vowel are in two lists that come before the rules, `PT_LEX_OPEN_E_SUFFIX` and `PT_LEX_OPEN_O_SUFFIX`. They hold the comparatives `melhor` [mɨˈʎɔɾ], `pior` [ˈpjɔɾ], `maior` [maˈjɔɾ] and `menor` [mɨˈnɔɾ], and also `suor`, `reza` and `pesca`. The ⟨e⟩ list also holds the verb forms `pesa`, `preza`, `despreza`, `pesco`, `rema` and `crema`, because the verb form of a homograph has the open vowel.
 
-The endings ⟨-eno -ena⟩ and ⟨-ona⟩ have no rule. Infopédia gives their nouns and adjectives a close vowel (`chileno` [ʃiˈlenu], `zona` [ˈzonɐ]). It gives the forms of the verbs in ⟨-enar⟩ and ⟨-onar⟩ an open vowel (`ordena` [ɔɾˈdɛnɐ], `funciona` [fũˈsjɔnɐ]). The spelling cannot tell the two groups apart. The Wiktionary readings in WikiPron include verb forms, and a close rule is wrong for many of them. So the spec keeps the open default for all of these words: `chileno` gives [ʃiˈlɛnu] and `zona` gives [ˈzɔnɐ].
+### In listed words
+
+The rules `PT_WORD_CLOSE_E` and `PT_WORD_CLOSE_O` list frequent words with a close vowel that no ending shows: `teve` [ˈtevɨ], `devo` [ˈdevu], `conheço` [kuˈɲesu], `cabeça` [kɐˈbesɐ], `senhora` [sɨˈɲoɾɐ], `foste` [ˈfoʃtɨ]. `PT_WORD_OPEN_E` and `PT_WORD_OPEN_O` list words that another rule closes: `ordem` [ˈɔɾdɐ̃j̃], `major` [mɐˈʒɔɾ]. A dictionary word is in a list only when Infopédia gives the height and WikiPron, if it has the word, gives it too. A form that only WikiPron has is in a list only when WikiPron gives one height. The verb forms follow the conjugation of Cunha and Cintra (pp. 429-433).
+
+### Before ⟨m⟩ and ⟨n⟩
+
+A stressed ⟨e⟩ or ⟨o⟩ before ⟨m⟩ or ⟨n⟩ and a final ⟨a⟩ or ⟨o⟩ is close, with or without a final ⟨s⟩: `pena` [ˈpenɐ], `pequeno` [pɨˈkenu], `zona` [ˈzonɐ], `sono` [ˈsonu], `aromas` [ɐˈɾomɐʃ]. Cunha and Cintra (p. 85) say that these vowels are close or open in Portugal, and they give no rule for the choice. The rules follow the Infopédia headwords. `scripts/count_pt_stressed_mid_vowels.py` makes the counts from the unified pronunciation lexicon:
+
+| Ending | Headwords with the close vowel |
+|:---|:---|
+| ⟨-eno⟩ | 139 of 142 |
+| ⟨-ona⟩ | 115 of 116 |
+| ⟨-oma⟩ | 112 of 113 |
+| ⟨-ema⟩ | 99 of 99 |
+| ⟨-ena⟩ | 75 of 77 |
+| ⟨-ono⟩ | 25 of 29 |
+| ⟨-omo⟩ | 23 of 29 |
+| ⟨-emo⟩ | 11 of 13 |
+
+The lists `PT_LEX_OPEN_E_BEFORE_NASAL` and `PT_LEX_OPEN_O_BEFORE_NASAL` hold the words that Infopédia writes with the open vowel: `remo` [ˈʁɛmu], `carbono` [kɐɾˈbɔnu], `cromo` [ˈkɾɔmu]. Before a final ⟨e⟩ the dictionary has the open vowel, so the rules do not apply there: `telefone` [tɨlɨˈfɔnɨ], `fome` [ˈfɔmɨ]. The word `nome` and its compounds have their own list, with the close vowel: `nome` [ˈnomɨ].
+
+The first person plural in ⟨-emos⟩ and ⟨-omos⟩ is in the same context, and it is close: `temos` [ˈtemuʃ], `podemos` [puˈdemuʃ], `somos` [ˈsomuʃ]. Ciberdúvidas (consultório 37720) says that the vowel is "sempre fechada" in the regular verbs of the second conjugation, and that only the irregular verbs have an open vowel in the preterite. The list `PT_STRONG_PRETERITE_EMOS_OPEN` holds those preterites: `pudemos` [puˈdɛmuʃ], `fizemos` [fiˈzɛmuʃ], `tivemos` [tiˈvɛmuʃ]. The word `demos` gets the reading of the preterite.
+
+The stem-stressed forms of a first-conjugation verb keep the open default: `toma` [ˈtɔmɐ], `funciona` [fũˈsjɔnɐ], `ordena` [ɔɾˈdɛnɐ], `telefona` [tɨlɨˈfɔnɐ]. The sources differ on these forms. Cunha and Cintra (p. 431) print the close vowel for Portugal. Infopédia has the open vowel in `toma` and in `remo`, which are two of the examples of that page, and the Portugal readings of the English Wiktionary have it in every form of the class. So three rules keep these forms out of the close rules. `PT_VERB_IONAR_OPEN` matches the spelling ⟨-iona -iono⟩ of the verbs in -ionar. The lists `PT_LEX_VERB_OPEN_E_BEFORE_NASAL` and `PT_LEX_VERB_OPEN_O_BEFORE_NASAL` hold the forms of frequent verbs. A noun with the same stem is close: `abandono` [ɐbɐ̃ˈdonu] against `abandona` [ɐbɐ̃ˈdɔnɐ]. A form in ⟨-am⟩ is outside the rules and keeps the default: `tomam` [ˈtɔmɐ̃w̃]. A verb form that no list holds gets the close vowel of the context.
+
+### In hiatus
+
+A stressed ⟨o⟩ before a final ⟨a⟩, ⟨o⟩ or ⟨e⟩ is close: `pessoa` [pɨˈsoɐ], `boas` [ˈboɐʃ], `voo` [ˈvou], `perdoe` [pɨɾˈdoɨ]. Cunha and Cintra give the close vowel for the words in ⟨-oo⟩ (p. 85) and for the verbs in -oar (p. 431), and the 83 Infopédia headwords in ⟨-oa⟩ and ⟨-oo⟩ that the script counts have it. The count leaves out a word with a vowel letter before the ending; one such word, the rare `eoo`, has the open vowel. The rules need the end of the word after the second vowel, or a final ⟨s⟩ or ⟨m⟩, so a loanword such as `snowboard` is outside them.
+
+### Regular plurals
+
+A regular plural keeps the vowel of its singular. Four rules close the plural of the suffix endings: `valores` [vɐˈloɾɨʃ], `vezes` [ˈvezɨʃ], `meses` [ˈmezɨʃ], `empresas` [ẽˈpɾezɐʃ], `risonhos` [ʁiˈzoɲuʃ]. Cunha and Cintra (pp. 197-198) list the nouns that open the vowel in the plural, and each of them is a noun in ⟨-o⟩. The lists `PT_LEX_OPEN_ORES` and `PT_LEX_OPEN_E_SIBILANT_PLURAL` hold the forms with the open vowel: `maiores` [maˈjɔɾɨʃ], `teses` [ˈtɛzɨʃ], `pesas` [ˈpɛzɐʃ], and the second person of a verb such as `chores` [ˈʃɔɾɨʃ]. These endings are also verb forms of rare verbs (`valores` of *valorar*), and the rules give the reading of the noun.
+
+### Nouns that are also verb forms
+
+Some nouns with a close vowel have the spelling of a first person verb form with the open vowel: `controlo`, `governo`, `concerto`. The lists `PT_LEX_NOUN_CLOSE_O` and `PT_LEX_NOUN_CLOSE_E` give the reading of the noun, which is the dictionary entry: `controlo` [kõˈtɾolu], `governo` [ɡuˈveɾnu], `segredo` [sɨˈɡɾedu], `boca` [ˈbokɐ], `rede` [ˈʁedɨ]. The spec cannot read the word class, so the verb form gets the same vowel.
+
+### Forms of the strong perfect stems
+
+A verb with a strong perfect stem has an open [ɛ] in the endings of that stem. `PT_STRONG_STEM_ER_OPEN` lists the future subjunctive, before the rule that closes the ⟨-er⟩ of an infinitive: `tiver` [tiˈvɛɾ], `quiser` [kiˈzɛɾ], against `ter` [ˈteɾ]. The spelling shows the open vowel in the accented forms of the same stems (`pusésseis`, `fizéramos`), and the unaccented forms are an inference from them. For the same reason `eram` [ˈɛɾɐ̃w̃] follows `éramos`, and `fosse` [ˈfosɨ] and `foram` [ˈfoɾɐ̃w̃] follow `fôsseis`.
 
 The feminine and the plural of ⟨-oso⟩ keep the open vowel, because only the masculine singular closes it. The gate of `PT_SUFFIX_OSO_CLOSE` is the word-final ⟨o⟩, so these forms do not match: `famosa` [fɐˈmɔzɐ], `famosos` [fɐˈmɔzuʃ].
 
@@ -193,9 +304,9 @@ A stressed ⟨e⟩ before ⟨lh nh j ch⟩ is the close [e]: `fecho` [ˈfeʃu], 
 
 The rules `PT_STRESSED_E_PREPALATAL_CLOSE`, `PT_STRESSED_E_PREPALATAL_CANDIDATE_LISBON` and `PT_STRESSED_E_PREPALATAL_CANDIDATE_OPEN` rank the slot [e], [ɐ], [ɛ]. They leave out ⟨x⟩, which is often [ks] (`complexo`), and ⟨g⟩ before ⟨e i⟩. An unstressed ⟨e⟩ keeps its reduction: `fechar` [fɨˈʃaɾ].
 
-In the 378 single Infopédia words of this class that no word list holds, Infopédia gives an [e] reading in 325, mostly second after the Lisbon [ɐ]: `fecho` [ˈfɐ(j)ʃu, ˈfeʃu]. It gives [ɛ] first in 27, such as `velho`, `flecha` and `brejo`. Those words are lexical, and the rules give them [e]. Infopédia carries the Lisbon assumption.
+In the 378 single Infopédia words of this class that no word list holds, Infopédia gives an [e] reading in 325, mostly second after the Lisbon [ɐ]: `fecho` [ˈfɐ(j)ʃu, ˈfeʃu]. It gives [ɛ] first in 27, such as `velho`, `flecha` and `brejo`. Those words are lexical. `PT_LEX_OPEN_E_PREPALATAL` lists `velho` [ˈvɛʎu] and `evangelho`, and the rules give the others [e]. Infopédia carries the Lisbon assumption.
 
-`pt-PT-x-lisbon` switches the rules off and keeps `LX_STRESSED_E_PREPALATAL`, which gives [ɐ]. Porto and Braga switch them off, because their diphthongisation of the tonic mid vowels must reach the vowel first.
+`pt-PT-x-lisbon` switches the rules off and keeps `LX_STRESSED_E_PREPALATAL`, which gives [ɐ]. An ⟨x⟩ with the value [ks] is not a palatal consonant: `LX_STRESSED_E_BEFORE_X_KS` and `LX_STRESSED_E_BEFORE_FINAL_X` keep the [ɛ] of `sexo` [ˈsɛksu] and `telex` in that spec, and the Portal rows of the unified pronunciation lexicon write `sexo` [sˈɛksu] and `fecho` [fˈɐʃu] for Lisbon. Porto and Braga switch them off, because their diphthongisation of the tonic mid vowels must reach the vowel first.
 
 ## Function words
 
@@ -248,13 +359,13 @@ A word-final coda /s/ is [ʃ] alone and before a voiceless consonant. Across a w
 
 | Rule id | Context | Value | Example |
 |:---|:---|:---|:---|
-| `PT_FINAL_S_PREVOCALIC_VOICE` | `…s#` + `#V…` | [z] | `estás a ver` [iʃˈtaz ɐ ˈveɾ], `os amigos` [oz ɐˈmiɡuʃ] |
-| `PT_CODA_S_VOICING` | `…s#` + `#[voiced C]…` | [ʒ] | `estás bem` [iʃˈtaʒ ˈbɐ̃j̃], `as bocas` [ɐʒ ˈbɔkɐʃ], `os dois` [oʒ ˈdojʃ] |
+| `PT_FINAL_S_PREVOCALIC_VOICE` | `…s#` + `#V…` | [z] | `estás a ver` [iʃˈtaz ɐ ˈveɾ], `os amigos` [uz ɐˈmiɡuʃ] |
+| `PT_CODA_S_VOICING` | `…s#` + `#[voiced C]…` | [ʒ] | `estás bem` [iʃˈtaʒ ˈbɐ̃j̃], `as bocas` [ɐʒ ˈbɔkɐʃ], `os dois` [uʒ ˈdojʃ] |
 | `PT_CODA_S_BEFORE_ZH` | `…Vs#` + `#ʒ…` | deleted | `mais giro` [ˈmaj ˈʒiɾu], `as janelas` [ɐ ʒɐˈnɛlɐʃ] |
 
 Before a vowel, the final sibilant joins the next syllable and is voiced to the alveolar [z]. Before a voiced consonant, it takes the voicing of that consonant and is the post-alveolar [ʒ] (Mateus & d'Andrade 2000, ch. 2). Before a voiceless consonant it stays [ʃ]: `estás feliz` [iʃˈtaʃ fɨˈliʃ]. A single word does not change: `estás` [iʃˈtaʃ].
 
-The `right_context` of `PT_CODA_S_VOICING` is `^[ˈˌ]?[bdɡvzmnɲɾʁlʎ]`. The optional stress mark lets it fire on a next word that starts with a stressed syllable, such as `bocas` [ˈbɔkɐʃ]. The velar in the class is IPA ɡ (U+0261), the code point the engine emits, so `os gatos` gives [oʒ ˈɡatuʃ]. An ASCII g (U+0067) in its place never matches.
+The `right_context` of `PT_CODA_S_VOICING` is `^[ˈˌ]?[bdɡvzmnɲɾʁlʎ]`. The optional stress mark lets it fire on a next word that starts with a stressed syllable, such as `bocas` [ˈbokɐʃ]. The velar in the class is IPA ɡ (U+0261), the code point the engine emits, so `os gatos` gives [oʒ ˈɡatuʃ]. An ASCII g (U+0067) in its place never matches.
 
 Before /ʒ/ the sibilant is deleted: "Syllable-final /ʃ/ occurs as [ʒ] before a voiced consonant (except before /ʒ/ itself, where it is deleted)" (Cruz-Ferreira 1999: 128). The voiced class of `PT_CODA_S_VOICING` leaves /ʒ/ out, so the two rules never compete. The source speaks of a syllable-final /ʃ/, so the `left_context` of `PT_CODA_S_BEFORE_ZH` needs a vowel before the [ʃ] in the same word. A word that is only [ʃ], such as the letter s, has no syllable and keeps its sibilant: `s jogos` [ˈʃ ˈʒɔɡuʃ], `S João` [ˈʃ ʒuˈɐ̃w̃].
 
@@ -275,6 +386,8 @@ WikiPron writes the EP coda /l/ as a plain [l]. So `PT_CODA_L_DARK` disagrees wi
 ## Other notes
 
 Portuguese keeps the /v/ and /b/ distinction, which Castilian lost: `vinho` [ˈviɲu], `bebe` [ˈbɛbɨ]. The nasal vowels and nasal diphthongs (⟨ão ãe õe⟩) are diagnostic, and they drive the placement of final stress.
+
+A doubled consonant letter in a loan reads as one consonant, because the spec sets `collapse_geminates`. So `lobby` is [ˈlɔbi] and `hobby` is [ˈɔbi], as Priberam gives them (|lóbi|, |óbi|). The pass merges only two identical consonants. In ⟨sc⟩ the coda [ʃ] differs from the [s] after it, so `nascer` [nɐʃˈseɾ] keeps both.
 
 ---
 [← Pyrenean-valley Aragonese subdialects](an-valleys.md) · [Home](../index.md) · [European Portuguese dialects →](pt-PT-dialects.md)

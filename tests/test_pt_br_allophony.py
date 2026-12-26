@@ -101,9 +101,13 @@ TILDE = "̃"
 def test_br_declares_the_nasal_raise_rules():
     from orthography2ipa import get
     ids = [r.id for r in get("pt-BR").allophone_rules]
-    # the word-final nasal-diphthong glide rules and the raised-final-e
-    # affrication rules now lead the list; the nasal-raise trio follows.
-    assert ids[:6] == [
+    # the gu/qu glide rules inherited from pt-PT-x-medieval come first, then
+    # the word and stem lists of Michaelis, the word-final nasal-diphthong glide rules and the raised-final-e
+    # affrication rules; the nasal-raise trio follows.
+    assert ids[:4] == [
+        "PT_GU_GLIDE", "PT_QU_GLIDE", "PT_QU_GLIDE_EQUI", "PT_QU_GLIDE_EQUINO"]
+    start = ids.index("BR_FINAL_EM_GLIDE")
+    assert ids[start:start + 6] == [
         "BR_FINAL_EM_GLIDE", "BR_FINAL_ENS_GLIDE", "BR_FINAL_AM_GLIDE",
         "BR_AFFRIC_T_RAISED", "BR_AFFRIC_D_RAISED", "PT_NASAL_A_RAISE"]
     assert [i for i in ids if i.startswith("PT_NASAL")][:3] == [
@@ -117,7 +121,7 @@ def test_br_declares_the_nasal_raise_rules():
     ("sim", "ˈsĩ"),
     ("bom", "ˈbõ"),
     ("mundo", "ˈmũdu"),
-    ("cantar", "kɐ̃ˈta"),
+    ("cantar", "kɐ̃ˈtaɾ"),
     ("fim", "ˈfĩ"),
     ("tempo", "ˈtẽpu"),
 ])
@@ -196,7 +200,7 @@ def test_br_final_raising_is_gated():
     assert g.transcribe_word("três") == "ˈtɾes"
     assert g.transcribe_word("mês") == "ˈmes"
     # medial ⟨s⟩ before a consonant is not the ending
-    assert g.transcribe_word("festa") == "ˈfestɐ"
+    assert g.transcribe_word("festa") == "ˈfɛstɐ"
     assert g.transcribe_word("vespa") == "ˈvespɐ"
     assert g.transcribe_word("gosto") == "ˈɡostu"
 
@@ -290,8 +294,8 @@ def test_w_is_not_deleted(word):
 @pytest.mark.parametrize("word,expected", [
     # Barbosa & Albano (2004: 229): coda /S/ "tends to assimilate the voicing
     # of the following sound".
-    ("mesmo", "ˈmezmu"), ("desde", "ˈdezd͡ʒi"), ("rasgar", "ʁazˈɡa"),
-    ("festa", "ˈfestɐ"),
+    ("mesmo", "ˈmezmu"), ("desde", "ˈdezd͡ʒi"), ("rasgar", "ʁazˈɡaɾ"),
+    ("festa", "ˈfɛstɐ"),
 ])
 def test_br_coda_s_voices_before_voiced_consonant(word, expected):
     assert G2P("pt-BR").transcribe_word(word) == expected
@@ -313,7 +317,7 @@ def test_br_onset_cluster_keeps_tap():
 @pytest.mark.parametrize("word,expected", [
     # Barbosa & Albano (2004: 227): epenthesis breaks two-obstruent sequences
     # with [i]; Collischonn (2004: 67-68): pretonic 69 %, advogado type 89 %.
-    ("advogado", "ad͡ʒivoˈɡadu"), ("obter", "obiˈte"), ("absurdo", "abiˈsuɾdu"),
+    ("advogado", "ad͡ʒivoˈɡadu"), ("obter", "obiˈteɾ"), ("absurdo", "abiˈsuɾdu"),
 ])
 def test_br_pretonic_epenthesis(word, expected):
     assert G2P("pt-BR").transcribe_word(word) == expected
@@ -347,7 +351,7 @@ BR_CHILDREN = _br_children()
 
 
 def test_br_children_are_found():
-    assert len(BR_CHILDREN) == 13
+    assert len(BR_CHILDREN) == 14
 
 
 @pytest.mark.parametrize("lang", BR_CHILDREN)
@@ -376,13 +380,15 @@ def _assert_epenthesis_words(g2p):
     assert re.fullmatch(r"[oɔu]piˈsɐ̃w̃", g2p.transcribe_word("opção"))
     assert re.match(r"ad(͡ʒ)?iˈv", g2p.transcribe_word("adverso"))
     # Epenthesis does not apply to geminates (Curioletti & Sandri 2019,
-    # citing Monaretto 1997: 188), so a doubled letter stays unbroken.
+    # citing Monaretto 1997: 188), and Brazilian Portuguese has no geminate
+    # consonant (Carvalho 2015: 44), so a doubled letter reads one [f].
     for word in FF_LOANS:
-        assert re.search(r"f[ˈˌ]?f", g2p.transcribe_word(word)), word
+        out = g2p.transcribe_word(word)
+        assert out.count("f") == 1, (word, out)
     # The final /R/ of a noun is the lect's own, so buffer ends as mulher does.
     mulher = g2p.transcribe_word("mulher")
-    assert re.fullmatch(r"muˈ[ʎj]e.?", mulher), mulher
-    assert g2p.transcribe_word("buffer") == "bufˈfe" + mulher[mulher.rindex("e") + 1:]
+    assert re.fullmatch(r"muˈ[ʎj]ɛ.?", mulher), mulher
+    assert g2p.transcribe_word("buffer") == "buˈfe" + mulher[mulher.rindex("ɛ") + 1:]
 
 
 @pytest.mark.parametrize("lang", BR_CHILDREN)

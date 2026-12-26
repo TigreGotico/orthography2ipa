@@ -71,9 +71,9 @@ def test_the_rule_reaches_the_function_words(word, gb, us):
 
 def test_a_rule_on_a_silent_reading_is_live_where_the_tables_emit_it():
     """en-GB reads word-final ⟨e⟩ as "", so the rule on "" can fire there.
-    Krio inherits the rule but its tables have no silent reading."""
+    Krio has no silent reading, and it does not take the rule."""
     assert "EN_GB_FINAL_E_SOLE_VOWEL" not in dead_allophone_rules(get("en-GB"))
-    assert "EN_GB_FINAL_E_SOLE_VOWEL" in dead_allophone_rules(get("kri"))
+    assert "EN_GB_FINAL_E_SOLE_VOWEL" not in {r.id for r in get("kri").allophone_rules}
 
 
 @pytest.mark.parametrize("word, expected", [

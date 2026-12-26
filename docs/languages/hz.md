@@ -1,5 +1,13 @@
 # Herero (`hz`)
 
+<!-- agent-hint
+covers: what the `hz` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/hz.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Herero is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Angola, Botswana and Namibia. The `hz` spec is at the research tier. It cites 4 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -17,7 +25,7 @@ Herero is an Atlantic-Congo language, written in the Latin script. Glottolog pla
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1880, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`hz` in the data explorer](https://tigregotico.github.io/orthography2ipa/#hz) |
 | Spec file | [`hz.json`](../../orthography2ipa/data/hz.json) |
 <!-- atlas:header end -->

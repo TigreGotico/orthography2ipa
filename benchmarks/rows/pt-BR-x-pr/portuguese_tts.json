@@ -1,0 +1,37 @@
+{
+ "lang": "pt-BR-x-pr",
+ "dataset": "portuguese_tts",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "11.1.0a2",
+ "spec_revision": "sha256:1b2f483c7abdfd5ceb53051438f7f7d4cb52a643b564bba79d16b2d0f53e532f",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "70c98ba06cd7ffeedede5c8ddf86a6b6218f2cb8b15a74fec3d324fe97bef4ab",
+ "full": {
+  "n": 20,
+  "per": 0.0793,
+  "per_ci_low": 0.0536,
+  "per_ci_high": 0.1082,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2,
+  "oracle_per_top3": 0.0793,
+  "oracle_exact_top3": 0.2,
+  "oracle_per_top5": 0.0793,
+  "oracle_exact_top5": 0.2,
+  "oracle_fallback_words": 20,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 20,
+  "per": 0.0793,
+  "per_ci_low": 0.0536,
+  "per_ci_high": 0.1082,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2
+ }
+}

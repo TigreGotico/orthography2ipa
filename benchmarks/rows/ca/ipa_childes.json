@@ -1,0 +1,37 @@
+{
+ "lang": "ca",
+ "dataset": "ipa_childes",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.4.6a2",
+ "spec_revision": "sha256:0310c657c4e6ad2249e1c2adbb2d79b89f4fcb2b117cd7b9b4d574e78bfa654d",
+ "provenance": "espeak-derived",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 1,
+ "hyp_sha256": "2c4866214fc014336601aeb0d1f73adb46d27d7a6d0c398a38208f45dae76a79",
+ "full": {
+  "n": 3813,
+  "per": 0.2557,
+  "per_ci_low": 0.2492,
+  "per_ci_high": 0.2621,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2219,
+  "oracle_per_top3": 0.1669,
+  "oracle_exact_top3": 0.3685,
+  "oracle_per_top5": 0.1451,
+  "oracle_exact_top5": 0.433,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 3813
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.253,
+  "per_ci_low": 0.2418,
+  "per_ci_high": 0.2653,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.24
+ }
+}

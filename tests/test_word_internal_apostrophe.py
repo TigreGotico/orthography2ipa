@@ -11,13 +11,16 @@ import pytest
 import orthography2ipa as o2i
 from orthography2ipa.json_loader import load_json_spec
 
-ENTRIES = {"doesn't": "dˈʌzənt", "we'll": "ˈwiːl", "that's": "ðˈæts"}
+#: Contractions with no row in the word_exceptions of en-GB.
+ENTRIES = {"oughtn't": "ˈɔːtənt", "who'll": "hˈuːl", "what'll": "wˈɒtəl"}
 ENGLISH = {"en-AU", "en-CA", "en-GB", "en-GB-x-scotland", "en-IE", "en-US", "en-ZA"}
 #: The other families that declare it, each from a source its spec cites:
 #: French and Italian write an elided clitic with its host
 #: (tests/test_french_elision.py, tests/test_elision_romance.py), and the
 #: Portuguese orthographic agreement writes contractions and elisions that way.
-DECLARING_PREFIXES = ("en-", "fr-", "it-IT", "pt-", "ext-PT-x-barranco")
+#: Dutch writes the mark inside the plural (foto's) and inside zo'n
+#: (tests/test_dutch_tts_accuracy.py).
+DECLARING_PREFIXES = ("en-", "fr-", "it-IT", "pt-", "ext-PT-x-barranco", "nl-")
 
 
 @pytest.fixture
@@ -32,21 +35,21 @@ def lexicon(tmp_path):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("doesn't", "dˈʌzənt"),
-    ("doesn’t", "dˈʌzənt"),
-    ("Doesn't", "dˈʌzənt"),
-    ("We'll", "ˈwiːl"),
-    ("that's", "ðˈæts"),
+    ("oughtn't", "ˈɔːtənt"),
+    ("oughtn’t", "ˈɔːtənt"),
+    ("Oughtn't", "ˈɔːtənt"),
+    ("Who'll", "hˈuːl"),
+    ("what'll", "wˈɒtəl"),
 ])
 def test_a_registered_contraction_is_looked_up_whole(lexicon, text, expected):
     assert o2i.transcribe(text, "en-GB") == expected
 
 
 def test_a_lexicon_entry_inside_a_sentence(lexicon):
-    assert o2i.transcribe("that's we'll", "en-GB") == "ðˈæts ˈwiːl"
+    assert o2i.transcribe("what'll who'll", "en-GB") == "wˈɒtəl hˈuːl"
 
 
-@pytest.mark.parametrize("word", ["doesn't", "quilter's", "they'd", "that's"])
+@pytest.mark.parametrize("word", ["oughtn't", "quilter's", "that'd", "dog's"])
 def test_an_unlisted_contraction_is_one_word_spoken_like_its_letters(word):
     # The apostrophe is silent, so the word reads like its letters without it.
     spoken = o2i.transcribe(word, "en-GB")
@@ -64,7 +67,7 @@ def test_every_english_spec_declares_or_inherits_it(code):
 
 
 def test_no_other_spec_opts_in():
-    declared = {code for code in o2i.available_codes()
+    declared = {code for code in o2i.available_codes(include_stubs=True)
                 if load_json_spec(code).word_internal_apostrophe}
     assert ENGLISH <= declared
     assert {c for c in declared if not c.startswith(DECLARING_PREFIXES)} == set()
@@ -76,7 +79,6 @@ def test_no_other_spec_opts_in():
     ("es-ES", "l'a", "ˈl a"),
     ("af", "'n man", "ˈə ˈman"),
     ("de-DE", "geht's", "ˈɡeːt ˈz"),
-    ("nl-NL", "zo'n", "ˈzou ˈn"),
 ])
 def test_an_elision_or_boundary_apostrophe_still_separates(lang, text, expected):
     # Values measured on the tree before the field existed.
@@ -84,7 +86,7 @@ def test_an_elision_or_boundary_apostrophe_still_separates(lang, text, expected)
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹɒl"),
+    ("rock 'n' roll", "ˈɹɒk ˈn ˈɹəʊl"),
     ("'tis", "ˈtɪs"),
     ("goin'", "ˈɡɔɪn"),
     ("''quoted''", "ˈkwəʊtɪd"),
@@ -107,17 +109,17 @@ def test_the_reported_script_verbatim():
     try:
         lex = os.path.join(tempfile.mkdtemp(), "en.tsv")
         with open(lex, "w", encoding="utf-8") as f:
-            f.write("doesn't\tdˈʌzənt\ni'm\tˈaɪm\nthat's\tðˈæts\nhello\thɛlˈəʊ\n")
+            f.write("oughtn't\tˈɔːtənt\ni'm\tˈaɪm\nwhat'll\twˈɒtəl\nhello\thɛlˈəʊ\n")
         o2i.register_lexicon("en", lex)
         got = {w: o2i.transcribe(w, "en")
-               for w in ["doesn't", "doesn’t", "I'm", "that's", "hello",
+               for w in ["oughtn't", "oughtn’t", "I'm", "what'll", "hello",
                          "Hello", "quilter's"]}
     finally:
         o2i.clear_lexicons()
-    assert got["doesn't"] == "dˈʌzənt"
-    assert got["doesn’t"] == "dˈʌzənt"
+    assert got["oughtn't"] == "ˈɔːtənt"
+    assert got["oughtn’t"] == "ˈɔːtənt"
     assert got["I'm"] == "ˈaɪm"
-    assert got["that's"] == "ðˈæts"
+    assert got["what'll"] == "wˈɒtəl"
     assert got["hello"] == got["Hello"] == "hɛlˈəʊ"
     assert " " not in got["quilter's"]
 
@@ -214,20 +216,20 @@ def test_the_field_docs_name_no_boundary_example_that_is_one_word(name):
     window = text
     assert "l'amico" not in window and "``l'home``" not in window
     assert "`l'home`" not in window
-    for word, lang in (("geht's", "de-DE"), ("zo'n", "nl-NL")):
-        assert word in window
-        assert " " in o2i.transcribe(word, lang)
+    assert "zo'n" not in window
+    assert "geht's" in window
+    assert " " in o2i.transcribe("geht's", "de-DE")
 
 
-def test_the_french_sandhi_paragraph_says_the_enchainement_rule_fires():
+def test_the_french_sandhi_paragraph_matches_the_liaison_rules():
     from pathlib import Path
     page = (Path(__file__).parent.parent / "docs" / "languages" / "fr-FR.md"
             ).read_text(encoding="utf-8")
-    assert "rules for `z t n ʁ p` do not fire" in page
-    assert "none of them fire" not in page
-    assert "`FR_ENCHAÎNEMENT` does fire" in page
-    assert o2i.transcribe("rouge orange", "fr-FR") == "ʁuʒ‿ ɔʁɑ̃ʒ"
-    assert o2i.transcribe("les amis", "fr-FR") == "le ami"
+    assert "rules for `z t n ʁ p` do not fire" not in page
+    assert "⟨les amis⟩ `lez‿ami`" in page
+    assert "This is enchaînement, not liaison" in page
+    assert o2i.transcribe("rouge orange", "fr-FR") == "ʁuʒ‿ɔʁɑ̃ʒ"
+    assert o2i.transcribe("les amis", "fr-FR") == "lez‿ami"
 
 
 @pytest.mark.parametrize("text", ["ma'am", "o'er", "o'clock", "doesn't",

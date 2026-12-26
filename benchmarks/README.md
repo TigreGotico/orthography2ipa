@@ -1,5 +1,13 @@
 # Benchmarks
 
+<!-- agent-hint
+covers: what each committed board file in `benchmarks/` holds and which script writes it
+source: `scripts/benchmark.py`, `scripts/compare_systems.py`, `scripts/espeak_agreement.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_thin_row_marker.py`
+see: `docs/contributing/board.md`, `docs/evaluation/benchmarks.md`
+-->
+
 This directory holds the committed board files. Scripts write every file
 here, so never edit one by hand. The procedure is in
 [docs/contributing/board.md](../docs/contributing/board.md).
@@ -7,7 +15,10 @@ here, so never edit one by hand. The procedure is in
 | File | Holds | Written by |
 |---|---|---|
 | `results.json` | Every board row on the full gold set: PER, `n`, confidence interval, `provenance`, `gating` | `scripts/benchmark.py --scoreboard` |
-| `results_ci_sample.json` | The same rows at a uniform sample of 1000 words, the baseline of the CI regression gate | `scripts/benchmark.py --ci-sample` |
+| `results_ci_sample.json` | The same rows at a uniform sample of at most 1000 gold entries, the baseline of the CI regression gate | `scripts/benchmark.py --ci-sample` |
+| `rows/<lang>/<dataset>.json` | One file per board row: the scores of the full run and of the CI sample, the gold revision, the engine version and a hash of the engine output ([fields](../docs/evaluation/benchmarks.md#the-row-files)) | `scripts/benchmark.py --scoreboard` |
+| `results_summary.json` | The file to copy board numbers from, with the headline row of each language ([fields](../docs/evaluation/benchmarks.md#the-results-summary)) | `scripts/benchmark.py --scoreboard` |
+| `gold_pins.json` | The revision of every gold source, and the languages of each pinned one | `scripts/pin_gold.py --write` writes the language index |
 | `comparison.json` | The same gold rows scored by espeak-ng, epitran, gruut and other systems | `scripts/compare_systems.py --scoreboard` |
 | `lexicon_results.json` | Rules-only PER against PER with a lexicon | `scripts/benchmark.py --lexicon-report` |
 | `espeak_agreement.json` | Symbol-level agreement with espeak-ng | `scripts/espeak_agreement.py` |
@@ -17,6 +28,8 @@ here, so never edit one by hand. The procedure is in
 `docs/evaluation/generated/espeak_agreement.md` are the rendered pages of these files. A
 whole-board `--scoreboard` run also writes `results_environment.json`, the
 versions of the plugin and scorer packages it used.
+
+After a board regeneration, run `PYTHONPATH=$PWD python scripts/gen_doc_charts.py --write` to redraw the charts of the evaluation pages.
 
 How a score is computed and how far it can be trusted is in
 [docs/evaluation/benchmarks.md](../docs/evaluation/benchmarks.md).

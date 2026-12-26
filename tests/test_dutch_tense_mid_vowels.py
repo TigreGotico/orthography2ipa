@@ -33,7 +33,7 @@ def be():
     ("neus", "ˈnøys"),
     ("boot", "ˈbout"),
     ("zee", "ˈzei"),
-    ("café", "ˈkaːfei"),
+    ("café", "kaːˈfei"),
 ])
 def test_nl_nl_long_mid_vowel_is_a_closing_diphthong(nl, word, ipa):
     assert nl.transcribe(word) == ipa
@@ -53,8 +53,8 @@ def test_nl_nl_open_syllable_e_eu_o_is_a_closing_diphthong(nl, word, ipa):
     ("deur", "ˈdøᵊɹ"),
     ("door", "ˈdoᵊɹ"),
     ("leren", "ˈleᵊrən"),
-    ("veertig", "ˈveᵊɹtɪχ"),
-    ("ingenieur", "ˈɪŋənjøᵊɹ"),
+    ("veertig", "ˈveᵊɹtəχ"),
+    ("ingenieur", "ɪnʒənˈjøᵊɹ"),
 ])
 def test_nl_nl_long_mid_vowel_before_r_has_a_centring_glide(nl, word, ipa):
     assert nl.transcribe(word) == ipa
@@ -62,9 +62,9 @@ def test_nl_nl_long_mid_vowel_before_r_has_a_centring_glide(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("mooi", "ˈmoːi"),
-    ("kooien", "ˈkoːin"),
+    ("kooien", "ˈkoːjən"),
     ("leeuw", "ˈleːu"),
-    ("hooischelf", "ˈɦoːisəlf"),
+    ("hooischelf", "ˈɦoːisχɛlf"),
 ])
 def test_nl_nl_eeuw_and_ooi_keep_the_long_vowel(nl, word, ipa):
     # ⟨eeuw⟩ keeps the Paardekooper value; ⟨ooi⟩ is a stated gap: no opened source gives its realisation.

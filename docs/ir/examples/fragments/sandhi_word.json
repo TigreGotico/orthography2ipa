@@ -1,0 +1,3 @@
+{"ir_version": 1, "langs": ["pt-PT"],
+ "sandhi": [{"scope": "word", "at": "start", "left": "^([ˈˌ]*)", "left_spelling": "^e", "left_out": "E\\1"},
+            {"scope": "word", "at": "after_pause", "left": "^([ˈˌ]*)", "left_spelling": "^o", "left_out": "O\\1"}]}

@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-madeira",
+ "dataset": "clup_dialect",
+ "dataset_repo": "TigreGotico/ArquivoDialetalCLUP_ipa",
+ "dataset_revision": "51982378e0ca38a1687e0af689311b13ffea969d",
+ "o2i_version": "11.4.0a2",
+ "spec_revision": "sha256:3fbb3da479213b3a442da0d659b0ba4631aa6755b2451fc639ef0b1c5c881120",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "14cc83b3d1bf93e5594f0e0e32c6a832211dbe49b5181a24c76a3829ecc50c3d",
+ "full": {
+  "n": 4,
+  "per": 0.2899,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0,
+  "oracle_per_top3": 0.2899,
+  "oracle_exact_top3": 0.0,
+  "oracle_per_top5": 0.2899,
+  "oracle_exact_top5": 0.0,
+  "oracle_fallback_words": 4,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 4,
+  "per": 0.2899,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.0
+ }
+}

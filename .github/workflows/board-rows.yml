@@ -1,0 +1,113 @@
+name: Board Rows
+
+# Rescores the whole board on hosted runners, which takes hours in one process.
+# The `board-rows` artifact holds every benchmarks/rows file. The `word-rows-*`
+# artifacts hold the engine output of each gold entry, which is too large for git.
+# docs/contributing/board.md describes how to commit the result.
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to score, with their variants (it pt-PT). Empty: the whole board."
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      # Leaves hosted runners free for the other workflows of the organization.
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.11"
+
+      # The runner's bsdtar truncates the CoRuSS archive (see the `test` extra
+      # in pyproject.toml).
+      - name: Install a RAR extraction backend
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends unar
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[test]"
+
+      - name: Score the rows of this shard
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          PYTHONWARNINGS: ignore
+          LANGS: ${{ inputs.langs }}
+        run: |
+          # shellcheck disable=SC2086
+          .venv/bin/python scripts/board_rows.py --shard ${{ matrix.shard }} --of 16 --langs $LANGS > shard.txt
+          wc -l shard.txt
+          # Only the rows that this run scores reach the artifact.
+          rm -rf benchmarks/rows
+          while read -r lang dataset; do
+            .venv/bin/python scripts/benchmark.py --scoreboard \
+              --lang "$lang" --dataset "$dataset" --rows-out word-rows
+          done < shard.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rows-${{ matrix.shard }}
+          path: benchmarks/rows
+          # A run of few languages leaves shards empty. The collect job finds a lost row.
+          if-no-files-found: ${{ inputs.langs && 'ignore' || 'error' }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: word-rows-${{ matrix.shard }}
+          path: word-rows
+          retention-days: 30
+          # A run of few languages leaves shards empty. The collect job finds a lost row.
+          if-no-files-found: ${{ inputs.langs && 'ignore' || 'error' }}
+
+  collect:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[test]"
+          rm -rf benchmarks/rows
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: rows-*
+          path: benchmarks/rows
+          merge-multiple: true
+
+      - name: Fail on a row that no shard scored
+        env:
+          LANGS: ${{ inputs.langs }}
+        run: PYTHONPATH=$PWD .venv/bin/python scripts/board_rows.py --missing --langs $LANGS
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: board-rows
+          path: benchmarks/rows

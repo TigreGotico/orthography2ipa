@@ -65,21 +65,15 @@ DEPRECATED = [
     ("get_stress_plugin", lambda: orthography2ipa.get_stress_plugin("pt-PT"), SPEC_STRESS),
     ("get_rescorers", lambda: orthography2ipa.get_rescorers("pt-PT"), "Pipeline(rescore=...)"),
     ("who_answers", lambda: orthography2ipa.who_answers("pt-PT"), "G2P.pipeline"),
-    ("STAGES", lambda: orthography2ipa.STAGES, FIELDS),
     ("STAGES", lambda: plugins.STAGES, FIELDS),
     ("OUTPUT_CHANGING_STAGES", lambda: plugins.OUTPUT_CHANGING_STAGES, FIELDS),
     ("ENTRY_POINT_GROUPS", lambda: plugins.ENTRY_POINT_GROUPS, FIELDS),
-    ("NormalizePlugin", lambda: orthography2ipa.NormalizePlugin, NORMALIZE),
-    ("RescorerPlugin", lambda: orthography2ipa.RescorerPlugin, "Pipeline(rescore=...)"),
-    ("StressPlugin", lambda: orthography2ipa.StressPlugin, SPEC_STRESS),
     ("NormalizePlugin", subclass_normalize, NORMALIZE),
     ("RescorerPlugin", subclass_rescorer, "Pipeline(rescore=...)"),
     ("StressPlugin", subclass_stress, SPEC_STRESS),
 ]
 IDS = ["get_declared_plugins", "get_stress_plugin", "get_rescorers", "who_answers",
-       "orthography2ipa.STAGES", "plugins.STAGES", "OUTPUT_CHANGING_STAGES",
-       "ENTRY_POINT_GROUPS", "orthography2ipa.NormalizePlugin",
-       "orthography2ipa.RescorerPlugin", "orthography2ipa.StressPlugin",
+       "plugins.STAGES", "OUTPUT_CHANGING_STAGES", "ENTRY_POINT_GROUPS",
        "subclass NormalizePlugin", "subclass RescorerPlugin", "subclass StressPlugin"]
 
 
@@ -98,7 +92,7 @@ def test_a_deprecated_name_warns_once_at_the_caller(name, use, replacement):
 def test_the_constants_keep_their_values():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
-        assert orthography2ipa.STAGES == ("normalize", "syllabify", "stress", "rescore", "sandhi")
+        assert plugins.STAGES == ("normalize", "syllabify", "stress", "rescore", "sandhi")
         assert plugins.OUTPUT_CHANGING_STAGES == plugins.STAGES
         assert plugins.ENTRY_POINT_GROUPS == {
             "normalize": "orthography2ipa.normalize", "stress": "orthography2ipa.stress",

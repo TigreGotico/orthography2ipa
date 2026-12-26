@@ -2,8 +2,8 @@
 ajt, aju, yhd, rif, gnc, plus the he -> hbo ancestry rewire.
 
 Chains exercised:
-    xpu -> phn -> x-clade-semi1276
-    uga -> x-clade-semi1276
+    xpu -> phn -> sem
+    uga -> sem
     hbo -> sem-x-central          he -> hbo -> sem-x-central
     jrb -> arb                    (macrolanguage collective, not a clade)
     ajt -> jrb / aeb-TN            aju -> jrb / ary-MA           yhd -> jrb / acm-IQ
@@ -16,7 +16,7 @@ from orthography2ipa.types import QualityTier, AncestorRole
 
 
 @pytest.mark.parametrize("code", [
-    "xpu", "uga", "hbo", "jrb", "ajt", "aju", "yhd", "rif", "gnc",
+    "xpu", "uga", "hbo", "jrb", "aeb-x-judeo", "aju", "yhd", "rif", "gnc",
 ])
 def test_new_specs_resolve(code):
     spec = orthography2ipa.get(code)
@@ -32,12 +32,12 @@ class TestPunicUnderPhoenician:
         assert orthography2ipa.get("xpu").quality is QualityTier.STUB
 
     def test_chain_reaches_semitic_clade(self):
-        assert orthography2ipa.get("phn").parent == "x-clade-semi1276"
+        assert orthography2ipa.get("phn").parent == "sem"
 
 
 class TestUgaritic:
     def test_parent(self):
-        assert orthography2ipa.get("uga").parent == "x-clade-semi1276"
+        assert orthography2ipa.get("uga").parent == "sem"
 
     def test_has_grapheme_table(self):
         # Ugaritic is research-quality: the 30-sign transliteration table is
@@ -71,7 +71,7 @@ class TestJudeoArabicMacronode:
         assert jrb.clade is False
 
     @pytest.mark.parametrize("code,regional_parent", [
-        ("ajt", "aeb-TN"),
+        ("aeb-x-judeo", "aeb-TN"),
         ("aju", "ary-MA"),
         ("yhd", "acm-IQ"),
     ])
@@ -86,7 +86,7 @@ class TestJudeoArabicMacronode:
         related = {a.code for a in spec.get_ancestors(AncestorRole.RELATED)}
         assert "jrb" in related
 
-    @pytest.mark.parametrize("code", ["ajt", "aju", "yhd"])
+    @pytest.mark.parametrize("code", ["aeb-x-judeo", "aju", "yhd"])
     def test_hebrew_is_adstrate(self, code):
         spec = orthography2ipa.get(code)
         adstrates = {a.code for a in spec.get_ancestors(AncestorRole.ADSTRATE)}

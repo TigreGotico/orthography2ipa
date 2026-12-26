@@ -336,3 +336,33 @@ def test_nepali_and_hindi_differ_only_in_their_data():
     """The same conjunct-final word, two languages, two answers."""
     assert G2P("hi").transcribe_word("शब्द") == "ʃəbd̪"
     assert G2P("ne").transcribe_word("शब्द").endswith("ʌ")
+
+
+# Nepali — /ɖ ɖʱ/ flap between vowels
+#
+# Khatiwada, "Nepali", JIPA 39(3) (2009), p. 375, Fig. 1 caption: [ɖ] word-
+# initially, the flap [ɽ] intervocalically (/ɡʱoɖa/ [ɡʱo̤ɽa]); Khatiwada,
+# "Retroflexion in Nepali", Gipan 4, p. 21, for [ɽʱ].
+
+@pytest.mark.parametrize("word,expected", [
+    ("अगाडि", "ʌɡäɽi"),
+    ("पछाडि", "pʌtsʰäɽi"),
+    ("बढी", "bʌɽʱi"),
+    ("घडी", "ɡʱʌɽi"),
+    ("उडे", "uɽe"),
+    ("घोडा", "ɡʱoɽä"),
+    ("कडक", "kʌɽʌk"),        # flap before the inherent vowel
+    ("गाँडा", "ɡä̃ɽä"),       # after a nasal vowel
+])
+def test_nepali_retroflex_flaps_between_vowels(word, expected):
+    assert G2P("ne").transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("डर", "ɖʌr"),            # word-initial
+    ("ठण्डा", "ʈʰʌɳɖä"),      # after a consonant
+    ("पढ्छ", "pʌɖʱtsʰʌ"),     # before a consonant
+    ("बड", "bʌɖ"),            # word-final
+])
+def test_nepali_retroflex_stays_a_plosive_outside_vowels(word, expected):
+    assert G2P("ne").transcribe_word(word) == expected

@@ -41,7 +41,7 @@ def test_mark_sits_at_the_onset(lang, word, expected):
     # A written accent names the stressed vowel; the mark stays on it.
     ("ca", "Califòrnia", "kəliˈfɔrniə"),
     ("pt-PT", "saúde", "sɐˈudɨ"),
-    ("pt-PT", "família", "fɐˈmiliɐ"),
+    ("pt-PT", "família", "fɐˈmiljɐ"),
     ("es-ES", "Alcorcón", "alkoɾˈkon"),
 ])
 def test_marked_vowel_is_the_accented_one(lang, word, expected):

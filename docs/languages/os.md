@@ -1,5 +1,13 @@
 # Ossetian (`os`)
 
+<!-- agent-hint
+covers: what the `os` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/os.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Ossetian is an Iranian language, written in the Cyrillic script. Glottolog places it in Russia. The `os` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -16,7 +24,7 @@ Ossetian is an Iranian language, written in the Cyrillic script. Glottolog place
 | Script | [Cyrillic](by-script.md#cyrillic) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1798, living |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Child lects | 1, see [Related lects](#related-lects) |
 | Explorer | [`os` in the data explorer](https://tigregotico.github.io/orthography2ipa/#os) |
 | Spec file | [`os.json`](../../orthography2ipa/data/os.json) |

@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-sao-miguel",
+ "dataset": "primary_sources",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "11.4.0a2",
+ "spec_revision": "sha256:a583378b3db5ff0be417dd22ef6451ada659f792986db618735c92a608992d23",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "540dcce409170461769a9cbf0c3b2f97c600862168b642323ad3f563b1a792df",
+ "full": {
+  "n": 12,
+  "per": 0.3917,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 5,
+  "exact_match": 0.0833,
+  "oracle_per_top3": 0.3917,
+  "oracle_exact_top3": 0.0833,
+  "oracle_per_top5": 0.3917,
+  "oracle_exact_top5": 0.0833,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 12
+ },
+ "ci_sample": {
+  "n": 12,
+  "per": 0.3917,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 5,
+  "exact_match": 0.0833
+ }
+}

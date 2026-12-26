@@ -1,0 +1,37 @@
+{
+ "lang": "pt-BR-x-carioca",
+ "dataset": "portuguese_unified",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "11.1.0a2",
+ "spec_revision": "sha256:2b62b2b1bc1cf997b0ebed3c54d9e6d246b47cfe16171c74b7acceee4898e43e",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "46683511ecf5a7539d7851c4189fc9703f0d1c2d1387e53d27c6753f980c632b",
+ "full": {
+  "n": 111,
+  "per": 0.2745,
+  "per_ci_low": 0.2458,
+  "per_ci_high": 0.3064,
+  "stress_acc": 0.9904,
+  "n_stress": 104,
+  "exact_match": 0.009,
+  "oracle_per_top3": 0.2711,
+  "oracle_exact_top3": 0.018,
+  "oracle_per_top5": 0.2595,
+  "oracle_exact_top5": 0.036,
+  "oracle_fallback_words": 1,
+  "oracle_scored_words": 110
+ },
+ "ci_sample": {
+  "n": 111,
+  "per": 0.2745,
+  "per_ci_low": 0.2458,
+  "per_ci_high": 0.3064,
+  "stress_acc": 0.9904,
+  "n_stress": 104,
+  "exact_match": 0.009
+ }
+}

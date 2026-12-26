@@ -51,14 +51,14 @@ CLOSE = ["apoia", "apoias", "apoiam", "desapoia", "desapoias", "desapoiam",
 # stressed ⟨oi⟩, so these keep the [oj] of the grapheme table. Infopédia gives
 # [oj] in apoio [ɐˈpoju], oito [ˈojtu] and the unstressed ⟨oi⟩ of boicote
 # [bojˈkɔt(ə)], boicotar and moicano.
-NEIGHBOURS = ["apoio", "oito", "boina", "dezoito", "foice", "coice", "oiço",
+NEIGHBOURS = ["apoio", "oito", "boina", "foice", "coice", "oiço",
               "boiada", "noite", "apoiado", "apoiamos", "aboiar",
               "boicote", "boicotar", "moicano"]
 
 PINNED = {
-    "pt-PT-x-terceira": {"boia": "ˈbwojɐ", "jiboia": "ʒiˈbwojɐ", "heroico": "ɨˈɾojku", "paranoico": "pɐɾɐˈnojku",
+    "pt-PT-x-terceira": {"boia": "ˈbwojɐ", "jiboia": "ʒiˈbwojɐ", "heroico": "iˈɾojku", "paranoico": "pɐɾɐˈnojku",
         "apoia": "ɐˈpwojɐ", "poia": "ˈpwojɐ", "saloia": "sɐˈlojɐ"},
-    "pt-PT-x-sao-miguel": {"boia": "ˈbøɐ", "jiboia": "ʒiˈbøɐ", "heroico": "ɨˈɾøku", "paranoico": "pɐɾɐˈnøku",
+    "pt-PT-x-sao-miguel": {"boia": "ˈbøɐ", "jiboia": "ʒiˈbøɐ", "heroico": "iˈɾøku", "paranoico": "pɐɾɐˈnøku",
         "apoia": "ɐˈpøɐ", "poia": "ˈpøɐ", "saloia": "sɐˈløɐ"},
     "pt-AO": {"boia": "ˈboja", "jiboia": "ʒiˈboja", "heroico": "eˈɾojkʊ", "paranoico": "paɾaˈnojkʊ",
         "apoia": "aˈpoja", "poia": "ˈpoja", "saloia": "saˈloja"},

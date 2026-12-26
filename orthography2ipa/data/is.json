@@ -299,7 +299,7 @@
       "nː"
     ]
   },
-  "parent": "non",
+  "inherits": "non",
   "ancestors": [
     {
       "code": "non",
@@ -352,7 +352,6 @@
     "start_year": 1200,
     "end_year": null
   },
-  "glottolog_code": "icel1247",
   "iso639_3": "isl",
   "stress": {
     "default_position": 1,
@@ -362,7 +361,6 @@
     "stress_mark": "ˈ",
     "notes": "Icelandic has categorical initial stress. Accent letters (á é í ó ú ý ö) mark vowel quality, not stress placement. Source: Einarsson (1945), Icelandic; Wikipedia: https://en.wikipedia.org/wiki/Icelandic_phonology"
   },
-  "wikidata_qid": "Q294",
   "phoible_id": "icel1247",
   "wals_code": "ice",
   "location": {
@@ -517,7 +515,10 @@
       ],
       "surface": "a",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_au",
@@ -526,7 +527,10 @@
       ],
       "surface": "au",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ɛ",
@@ -535,7 +539,10 @@
       ],
       "surface": "ɛ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ɪ",
@@ -544,7 +551,10 @@
       ],
       "surface": "ɪ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_i",
@@ -553,7 +563,10 @@
       ],
       "surface": "i",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ɔ",
@@ -562,7 +575,10 @@
       ],
       "surface": "ɔ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ou",
@@ -571,7 +587,10 @@
       ],
       "surface": "ou",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ʏ",
@@ -580,7 +599,10 @@
       ],
       "surface": "ʏ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_u",
@@ -589,7 +611,10 @@
       ],
       "surface": "u",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_œ",
@@ -598,7 +623,10 @@
       ],
       "surface": "œ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_eɪ",
@@ -607,7 +635,10 @@
       ],
       "surface": "eɪ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source writes the short counterpart of eɪ as [ɛ] (seggja [ˈsɛcːa], p. 3, against segja [ˈseiːja]), where the rule gives [eɪ].",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 3 (Table 3) and p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_øɪ",
@@ -616,7 +647,10 @@
       ],
       "surface": "øɪ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_ai",
@@ -625,7 +659,10 @@
       ],
       "surface": "ai",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     },
     {
       "id": "IS_SHORTEN_jɛ",
@@ -634,7 +671,10 @@
       ],
       "surface": "jɛ",
       "followed_by": "consonant_cluster",
-      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule)"
+      "notes": "short vowel before a geminate, a preaspirated stop or a cluster (Icelandic quantity rule) Flego & Berkson 2019, p. 8: «all vowels (monophthongs and diphthongs) are short if followed by a geminate, pre-aspirated stop, or consonant cluster, and surface as long otherwise». Footnote 6: if C1 is a stop or [s] and C2 is [ʋ r j], the preceding vowel is long, so the cluster gate of this rule is too wide. The source prints no short surface form for this vowel.",
+      "source_id": "flego2019",
+      "locator": "Flego & Berkson 2019, p. 8, fn 6",
+      "citation_status": "partial"
     }
   ]
 }

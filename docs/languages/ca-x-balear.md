@@ -1,5 +1,13 @@
 # Balearic Catalan (`ca-x-balear`)
 
+<!-- agent-hint
+covers: what the `ca-x-balear` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ca-x-balear.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Balearic Catalan is a Romance variety, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `ca-x-balear` spec is at the research tier. It cites 13 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > BALEARIC (mallorquí, menorquí, eivissenc). It descends from Old Catalan (ca-x-medieval) by way of the EASTERN settlers, mostly from the Empordà, of the 13th-century conquest, NOT from modern Central Catalan, and the two have innovated separately ever since (Veny 1982 ch. 4, Wikipedia, Catalan dialects).
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 13 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 3 of the 50 spellings of its letter table and takes the other 47 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 13 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 4 of the 51 spellings of its letter table and takes the other 47 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ca-x-balear.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -74,7 +82,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 51 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 42 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -95,7 +103,7 @@ The spec can emit 51 segments. They come from the letter table, the positional r
 | Open-mid | ɛ |  | ɔ |
 | Open | a |  |  |
 
-Sequences that the spec writes as one unit: [ks] [ku] [kw] [rs] [w] [ɡu] [ɡw] [ɡz] [ɣu] [ɣw].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -143,6 +151,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [v] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | before consonant [ks] · default [ʃ] · intervocalic [ks] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

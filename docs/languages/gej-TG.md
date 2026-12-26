@@ -1,5 +1,13 @@
 # Gen (Mina) (`gej-TG`)
 
+<!-- agent-hint
+covers: what the `gej-TG` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/gej-TG.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Gen (Mina) is an Atlantic-Congo language, written in the Latin script. Its code names Togo. The `gej-TG` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -17,7 +25,7 @@ Gen (Mina) is an Atlantic-Congo language, written in the Latin script. Its code 
 | Region | [Africa](by-region.md#africa) > [Togo](by-region.md#togo) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`gej-TG` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gej-TG) |
 | Spec file | [`gej-TG.json`](../../orthography2ipa/data/gej-TG.json) |
 <!-- atlas:header end -->

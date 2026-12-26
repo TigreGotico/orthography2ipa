@@ -7,13 +7,11 @@ contracts:
 
 * **structure** — slots are in surface order, spans reconstruct the
   grapheme per the B1 NFC/casefold contract, and concatenating each
-  slot's top candidate reproduces ``ipa_best``;
+  slot's top candidate reproduces the top ``G2P.candidates`` path;
 * **costs** — real ``-log P`` for a weighted spec, rank cost for a plain
   spec, and a path's total score is the sum of its chosen per-slot costs;
 * **positional** — positional overrides apply in the lattice (es-ES
-  ``cena`` → θ) via the shared resolver;
-* **scoring knobs** — ``length_norm``/``diversity`` are opt-in and OFF by
-  default reproduce the current beam ordering byte-for-byte.
+  ``cena`` → θ) via the shared resolver.
 """
 import math
 import unicodedata
@@ -55,12 +53,13 @@ def test_non_grapheme_tokens_produce_no_slot():
     assert [s.grapheme for s in slots] == list("cena") + list("azul")
 
 
-def test_top_of_each_slot_concatenates_to_ipa_best():
+def test_top_of_each_slot_concatenates_to_top_candidate_path():
     tok = PhonetokTokenizer(get("en-GB"))
+    g = G2P("en-GB")
     for word in ["weather", "cough", "through", "the", "thought"]:
         slots = tok.ipa_lattice(word)
         concat = "".join(s.top.ipa for s in slots)
-        assert concat == tok.ipa_best(word), word
+        assert concat == g.candidates(word, beam_width=1)[0].ipa, word
 
 
 def test_slot_and_candidate_types():
@@ -117,9 +116,10 @@ def test_path_total_score_equals_sum_of_chosen_slot_costs():
     word = "gher"
     slots = tok.ipa_lattice(word)
     # The best path picks the top of each slot; its cost is the sum.
-    best_path = tok.ipa_beam(word, beam_width=1)[0]
+    best_path = G2P("en-GB").candidates(word, beam_width=1)[0]
+    # G2P.candidates rounds each cost to a micro-unit.
     assert best_path.score == pytest.approx(
-        sum(s.top.cost for s in slots))
+        sum(s.top.cost for s in slots), abs=1e-5)
     assert best_path.ipa == "".join(s.top.ipa for s in slots)
 
 
@@ -150,64 +150,3 @@ def test_engine_lattice_top_matches_positional_best():
     concat = "".join(s.top.ipa for s in slots)
     stripped = g.transcribe_word("cena").replace("ˈ", "").replace("ˌ", "")
     assert concat == stripped
-
-
-# ─── length_norm / diversity are opt-in ────────────────────────────────
-
-@pytest.mark.parametrize("word", ["weather", "through", "thought"])
-def test_default_beam_order_unchanged_by_new_params(word):
-    tok = PhonetokTokenizer(get("en-GB"))
-    base = tok.ipa_beam(word, beam_width=8)
-    explicit_off = tok.ipa_beam(
-        word, beam_width=8, length_norm=False, diversity=0.0)
-    assert [p.ipa for p in base] == [p.ipa for p in explicit_off]
-    assert [p.score for p in base] == [p.score for p in explicit_off]
-
-
-def test_length_norm_divides_score_by_segment_count():
-    tok = PhonetokTokenizer(get("en-GB"))
-    base = tok.ipa_beam("weather", beam_width=8)
-    norm = tok.ipa_beam("weather", beam_width=8, length_norm=True)
-    n = len(base[0].segments)  # every path shares this count
-    # Same order (single word → equal lengths), scores scaled by 1/n.
-    assert [p.ipa for p in norm] == [p.ipa for p in base]
-    for b, m in zip(base, norm):
-        assert m.score == pytest.approx(b.score / n)
-
-
-def test_diversity_demotes_near_duplicates_of_top():
-    tok = PhonetokTokenizer(get("en-GB"))
-    base = tok.ipa_beam("weather", beam_width=8)
-    div = tok.ipa_beam("weather", beam_width=8, diversity=5.0)
-    # Top-1 never changes.
-    assert div[0].ipa == base[0].ipa
-    # A strong diversity penalty pushes a path differing from the top in
-    # two positions ahead of the single-segment near-duplicates.
-    def n_diff(ipa):
-        segs = next(p.segments for p in base if p.ipa == ipa)
-        top = base[0].segments
-        return sum(1 for a, b in zip(segs, top) if a != b)
-    assert n_diff(base[1].ipa) == 1          # baseline: nearest neighbour
-    assert n_diff(div[1].ipa) >= 2           # diversified: more different
-    # The result is a permutation of the same path set.
-    assert sorted(p.ipa for p in div) == sorted(p.ipa for p in base)
-
-
-def test_ipa_best_still_matches_default_beam_head():
-    # Guard: the additive lattice/scoring work must not perturb ipa_best.
-    tok = PhonetokTokenizer(get("en-GB"))
-    for word in ["weather", "the", "cough"]:
-        assert tok.ipa_best(word) == tok.ipa_beam(word, beam_width=1)[0].ipa
-
-
-# ─── graphemes stays parallel to segments ──────────────────────────────
-
-def test_graphemes_stays_parallel_to_segments_with_special_tokens():
-    # IPAPath.graphemes is documented as "parallel to segments"; special
-    # tokens (whitespace, punctuation, digits) must contribute their own
-    # grapheme entry when include_special=True, or the two arrays drift
-    # out of lock-step for any caller that zips them together (e.g.
-    # assign_computed_tones).
-    tok = PhonetokTokenizer(get("pt-PT"))
-    path = tok.ipa_beam("ola mundo!", include_special=True)[0]
-    assert len(path.graphemes) == len(path.segments)

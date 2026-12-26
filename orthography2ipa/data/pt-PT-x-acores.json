@@ -11,7 +11,7 @@
   "allophones_base": "pt-PT",
   "allophones": {},
   "positional_graphemes_base": "pt-PT",
-  "parent": "pt-PT",
+  "inherits": "pt-PT",
   "word_exceptions": {
     "o": "u",
     "os": "uʃ",
@@ -29,20 +29,10 @@
   },
   "allophone_rules": [
     {
-      "id": "ACO_U_KEEP_BEFORE_CODA",
-      "phonemes": [
-        "u"
-      ],
-      "surface": "u",
-      "followed_by_phoneme": [
-        "ɫ",
-        "l",
-        "ɾ",
-        "ʁ",
-        "ʃ",
-        "ʒ"
-      ],
-      "notes": "Ordered before ACO_STRESSED_U_FRONTING to block the fronting before a tautosyllabic coda liquid or sibilant, where the São Miguel fronting does not apply: azul -> [ɐˈzuɫ], Furnas -> [ˈfuɾnɐʃ]. The rewrite is an identity (u -> u) whose only role is to win the first-match in AllophoneRescorer, so no fronting rule fires in these environments. Conservative by design (it also spares /u/ before an onset rhotic, which the gold does not test). Source: Rogers (1948); the fronting is an open-nucleus process."
+      "id": "PT_EX_CONSONANT_GLIDE",
+      "phonemes": [],
+      "surface": "ɐj",
+      "notes": "DISABLED for Azorean Portuguese. No source for the vowel of ⟨ex⟩ before a consonant in this variety was read, so its output stays what it was. The pt-PT rule gives ⟨ex⟩ the diphthong of the pt-PT ⟨ei⟩, [ej]."
     },
     {
       "id": "ACO_STRESSED_U_FRONTING",
@@ -52,7 +42,7 @@
       "surface": "y",
       "stress": "stressed",
       "followed_by": "consonant",
-      "notes": "São Miguel-class fronting of a stressed open-syllable /u/ to a front rounded [y] — the single most stereotyped Azorean feature. Fires when the stressed /u/ is followed by a consonant that opens the next syllable (número -> [ˈnymɨɾu]); it is blocked before a tautosyllabic coda by the preceding ACO_U_KEEP_BEFORE_CODA rule, and does not reach a word-final open /u/ (the standalone lexical shibboleth tu -> [ty] is pinned in word_exceptions instead, because the ep_dialects gold runs each sentence as one concatenated token and a word-boundary condition there would mis-fire on sentence-final unstressed /u/). The definite article and preposition-article contractions are pinned to [u]-forms in word_exceptions so this rule can never front a proclitic o/do/no/ao. Fronting is categorical in the São Miguel micro-variety and only partial/lexical in the other islands (Terceira, the gold reference), so this models the strongest realisation; the muda-type divergence (São Miguel [ˈmydɐ] vs the Terceira gold's [ˈmudɐ]) is the documented inter-island limit. Source: Rogers (1948), an island-specific field description."
+      "notes": "Fronting of a stressed /u/ to a front rounded [y] before a consonant, in an open syllable (número -> [ˈnymɨɾu]) and before a coda (cruz -> [ˈkɾyʃ], azul -> [ɐˈzyɫ]). Silva (2008: 4, ex. 1) gives the São Miguel forms [kryʃ] cruz and [ɐ'zyl] azul. Blayer (2004: 54) lists \"u → ü (Flores, Corvo, Pico, Graciosa, São Miguel, Santa Maria)\" with no coda condition, and on p. 47 says that \"U > ü também é conhecida no falar dos Açores (por exemplo em uva, figura), sendo mais proeminente em São Miguel, mas aparecendo com vários graus de acentuação nas demais ilhas\". It does not reach a word-final open /u/: the shibboleth tu -> [ty] is pinned in word_exceptions, because the ep_dialects gold runs each sentence as one token and a word-boundary condition would front a sentence-final unstressed /u/. The article and preposition-article contractions are pinned to [u] forms, so this rule never fronts a proclitic o/do/no/ao. The fronting varies between islands. Mikołajczak (2014: 417) calls the labialisation of [u] \"muito comum nos grupos ocidental e oriental das ilhas\" and says that it does not apply to Terceira; on p. 422 it is most prominent in São Miguel and occurs \"com vários graus de acentuação nas demais ilhas\". The output is deterministic, so this node gives the fronted value for every stressed /u/ in this context. The central group, which does not front, is the pt-PT-x-terceira leaf. Sources: Silva (2008); Blayer (2004); Mikołajczak (2014)."
     },
     {
       "id": "PT_STRESSED_A_BEFORE_NASAL",
@@ -72,14 +62,14 @@
       "notes": "São Miguel-class realisation of the external prevocalic /s/-sandhi: a word-final coda /s/ (surfacing [ʃ] in isolation and pre-consonantally via the inherited coda 'chiado') is realised as the POST-ALVEOLAR [ʒ] before a vowel-initial following word — estás a ver → [eˈʃtaʒ ˈɐ ˈvɛɾ], the 'Todojos'/'quijentrar' pronunciation, shared with the Algarve (see pt-PT-x-algarve). Re-declared here by id (OVERLAY_BY_ID) to override the inherited base [z]; it fires ONLY before a vowel, so pre-consonantal and pre-pausal word-final /s/ keep [ʃ] (estás → [eˈʃtaʃ]), unlike the Algarve which generalises [ʒ] to all word-final positions. SOURCING: this palatal prevocalic realisation for São Miguel is described natively by Portuguese With Leo, 'The 8 accents' (native-speaker/popular-linguistics, NOT academic; https://www.youtube.com/watch?v=pitj0XxYO7I), which reports the shared Algarvean-Azorean J ('quijentrar', 'Todojos', 'Éjunúmerúm' for és o número um). It sits within the documented southern/insular final-sibilant behaviour ([ʃ]~[z]~[ʒ] realisations of coda /S/; Rogers 1948 for eastern-Azorean pronunciation), but a page-pinned academic source for the São-Miguel prevocalic [ʒ] SPECIFICALLY was not located — the standard/Lisbon literature gives [z] (Mateus & d'Andrade 2000: ch.2). The neutral Coimbra centre is variable [z]~[ʒ]; Lisbon and the North keep [z]."
     }
   ],
-  "notes": "Azorean Portuguese — SÃO-MIGUEL-LEANING generic profile. This spec models the São Miguel-class categorical stressed /u/ -> [y] fronting, the most populous and most stereotyped Azorean variety, and the gold set is authored to that value (fruta -> [ˈfɾytɐ], custa -> [ˈkyʃtɐ]). The conservative, NON-fronting islands are captured by their own leaves — above all pt-PT-x-terceira, which fronts /u/ only lexically (muda -> [ˈmudɐ]) and is the reference for the Terceira ep_dialects gold; pt-PT-x-sao-miguel carries the same fronting via its own SM_U_FRONTING rule. (An earlier note here claimed Terceira as this generic profile's reference island, which contradicted the categorical [y] fronting the rules and gold actually apply; per Mikołajczak on Azorean vocalism the categorical /u/->[y] is São-Miguel-class, so this profile is re-documented as São-Miguel-leaning rather than dropping the fronting the gold already commits to.) Modelled features: (1) STRESSED OPEN-SYLLABLE /u/ -> [y] — the most salient and stereotyped Azorean feature, categorical in the São Miguel class (número -> [ˈnymɨɾu], tu -> [ty]); modelled as the ordered allophone rules ACO_U_KEEP_BEFORE_CODA (blocks fronting before a coda liquid/sibilant: azul -> [ɐˈzuɫ]) then ACO_STRESSED_U_FRONTING (fronts a stressed /u/ before an onset consonant), plus the pinned lexical shibboleth tu. Inter-island variation is substantial — Terceira fronts only lexically, so muda surfaces as [ˈmudɐ] in the Terceira reference gold while the São Miguel class has [ˈmydɐ]; this divergence is the documented island limit rather than a modelling error. (2) /ow/ PRESERVATION — the ou digraph keeps its falling diphthong [ow] where standard Lisbon monophthongises to [o] (touradas -> [towˈɾadɐʃ]); modelled as the grapheme override ou -> [ow]. CLITIC GUARD: the definite article and preposition-article contractions (o, os, no, nos, do, dos, ao, aos, pelo, pelos) and the numeral/article um/uns are pinned in word_exceptions to their [u]/[ũ] nucleus forms so the stressed-/u/ fronting can never mis-fire on a monosyllabic proclitic the stress detector marks as stressed — the article o is [u], never [y]. NOT MODELLED (documented limits, not faked): the nasal-diphthong -> nasal+N reduction (-ões -> [õns], -ães -> [ɐ̃ns]) is a Madeiran feature and is NOT reflected in the Terceira gold, which keeps the standard [ɐ̃w]/[õjʃ] diphthongs, so it is left inherited from pt-PT; sporadic /e/->/i/ raising, boi -> [bô] and pastar -> [pɐʃˈtâ] are lexical/island-specific and left to downstream engines. The dark coda /l/ [ɫ] and Lisbon-type coda sibilants [ʃ]/[ʒ] are inherited from the pt-PT base allophone rules. NODE SPLIT: this spec remains the GENERAL Azorean / other-islands node (Terceira as its ep_dialects/clup gold reference, hence muda -> [ˈmudɐ] not [ˈmydɐ]). The dedicated São Miguel micro-variety — categorical /u/->[y], intervocalic /l/->[ʎ] after /i/, the [ʒ] prevocalic sandhi and the conservative 'coêlho' — is now modelled precisely in the sibling spec pt-PT-x-sao-miguel (native-speaker deep-dive https://www.youtube.com/watch?v=6IqeBcjK_fk); the u->y machinery kept here documents the São Miguel realisation within the general Azorean node.",
+  "notes": "Azorean Portuguese — the GENERAL Azorean node. It covers the islands that have no leaf of their own: the western group (Flores, Corvo) and Santa Maria in the eastern group. São Miguel has the leaf pt-PT-x-sao-miguel. Terceira and the other central-group islands have the leaf pt-PT-x-terceira. Gold references: the portuguese_tts set, which is written to the fronted value (fruta -> [ˈfɾytɐ], custa -> [ˈkyʃtɐ]); the ep_dialects 'azores' rows, which name no island and mix fronted forms (tu -> [ty], número -> [ˈnymɨɾu]) with an unfronted muda -> [ˈmudɐ]; and the clup_dialect rows of the Terceira and São Miguel districts, which the benchmark maps to this node. No gold set has a Terceira-only reference for this node. Modelled features: (1) STRESSED /u/ -> [y] before an onset consonant, also before a coda (cruz -> [ˈkɾyʃ], azul -> [ɐˈzyɫ]; Silva 2008: 4), plus the pinned shibboleth tu -> [ty]. Mikołajczak (2014: 417) calls this fronting \"muito comum nos grupos ocidental e oriental das ilhas\" and absent in Terceira, so the node gives it as the default output for the islands it covers. The fronting varies: it is a common variant, not a categorical one, and the ep_dialects muda -> [ˈmudɐ] row is a known miss. (2) /ow/ PRESERVATION: the ou digraph keeps the diphthong [ow] where Lisbon has [o] (touradas -> [towˈɾadɐʃ]), as the grapheme override ou -> [ow]. CLITIC GUARD: the article and preposition-article contractions (o, os, no, nos, do, dos, ao, aos, pelo, pelos) and um/uns are pinned in word_exceptions to their [u]/[ũ] forms, so the fronting never applies to a proclitic: the article o is [u], never [y]. NOT MODELLED: the nasal-diphthong reduction (-ões -> [õns], -ães -> [ɐ̃ns]) is a Madeiran feature and the gold keeps [ɐ̃w]/[õjʃ], so it stays inherited from pt-PT; sporadic /e/->/i/ raising, boi -> [bô] and pastar -> [pɐʃˈtâ] are lexical and island-specific. The dark coda /l/ [ɫ] and the coda sibilants [ʃ]/[ʒ] are inherited from pt-PT. The São Miguel features (intervocalic /l/ -> [ʎ] after /i/, 'coêlho') are only in pt-PT-x-sao-miguel.",
   "quality": "research",
   "ancestors": [
     {
       "code": "pt-PT",
       "role": "parent",
       "weight": 0.85,
-      "notes": "Standard European Portuguese; Azorean (São Miguel class) diverges in stressed open-syllable /u/ -> [y] fronting and /ow/ preservation, and otherwise inherits the EP reduction and coda allophony."
+      "notes": "Standard European Portuguese; Azorean diverges in stressed open-syllable /u/ -> [y] fronting and /ow/ preservation, and otherwise inherits the EP reduction and coda allophony."
     }
   ],
   "urls": [
@@ -96,6 +86,36 @@
       "url": "https://doi.org/10.2307/470808",
       "pages": "1-32",
       "notes": "Field description of eastern-Azorean (São Miguel) pronunciation documenting the fronting of stressed /u/ to a front rounded [y] and the vocalic system of the eastern islands."
+    },
+    {
+      "id": "mikolajczak2014",
+      "author": "Mikołajczak, Sylwia",
+      "year": 2014,
+      "title": "Caraterísticas fonéticas do Português da Ilha Terceira",
+      "publisher": "Studia Iberystyczne 13",
+      "url": "https://filg.uj.edu.pl/documents/41616/135700213/SI_13_2014_Mikolajczak.pdf",
+      "pages": "417-424",
+      "notes": "p. 417: the labialisation of [u] is \"muito comum nos grupos ocidental e oriental das ilhas\" and does not apply to Terceira. p. 422: the vowel shift is most prominent in São Miguel and occurs with varying degrees in the other islands. Grounds the island coverage of this node and the variable status of ACO_STRESSED_U_FRONTING."
+    },
+    {
+      "id": "silva2008",
+      "author": "Silva, David J.",
+      "year": 2008,
+      "title": "The Persistence of Stereotyped Dialect Features among Portuguese-American Immigrants from São Miguel, Azores",
+      "publisher": "Journal of Portuguese Linguistics 7-1, 3-21",
+      "url": "https://pdfs.semanticscholar.org/af59/84a6a35d9d46413b424ddcd815e56815ac2e.pdf",
+      "pages": "4",
+      "notes": "p. 4, ex. (1): [y] (orthographic u) in ['yvɐ] uva, ['frytɐ] fruta, [kryʃ] cruz and [ɐ'zyl] azul. cruz and azul show the fronting before a coda. Grounds ACO_STRESSED_U_FRONTING in coda position."
+    },
+    {
+      "id": "blayer2004",
+      "author": "Blayer, Irene Maria F.",
+      "year": 2004,
+      "title": "Variação Lingüística no Português Europeu: O Caso do Português dos Açores",
+      "publisher": "Signum: Estudos Linguísticos 7/1, 43-60",
+      "url": null,
+      "pages": "47-54",
+      "notes": "p. 47: \"U > ü também é conhecida no falar dos Açores (por exemplo em uva, figura), sendo mais proeminente em São Miguel, mas aparecendo com vários graus de acentuação nas demais ilhas\". p. 54: \"u → ü (Flores, Corvo, Pico, Graciosa, São Miguel, Santa Maria)\", with no coda condition. Grounds the island coverage of ACO_STRESSED_U_FRONTING."
     },
     {
       "id": "mateus_dandrade2000",
@@ -126,7 +146,6 @@
     "end_year": null
   },
   "iso639_3": "por",
-  "wikidata_qid": "Q10265988",
   "location": {
     "latitude": 38.624,
     "longitude": -28.031,
@@ -140,5 +159,6 @@
       "measured": "The clup_dialect row holds 2 scored sentences (clup_dialect is sentence-level: each gold entry is one interview sentence, scored as a single unit against the engine's whole-sentence transcription, so the bootstrap resamples across only 2 sentence-level PER values, not across words), per=0.3214, per_ci_low=0.3151, per_ci_high=0.3277 (benchmarks/results.json). At n=2 sentences the bootstrap interval is already collapsing toward a point for the same reason (few distinct values to resample), so its narrow width reflects the small sample, not precision; see docs/evaluation/generated/scoreboard.md's `95% CI` note and the THIN_ROW_MARK cutoff (rows under 20 scored items). This row cannot gate a production promotion on its own strength.",
       "reference": "spec notes"
     }
-  }
+  },
+  "collapse_geminates": true
 }

@@ -1,5 +1,13 @@
 # Kurdish (Kurmanji) (`ku`)
 
+<!-- agent-hint
+covers: what the `ku` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ku.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Kurdish (Kurmanji) is an Iranian language, written in the Latin script. Glottolog places it in 9 countries. The `ku` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -16,7 +24,7 @@ Kurdish (Kurmanji) is an Iranian language, written in the Latin script. Glottolo
 | Region | [Eurasia](by-region.md#eurasia) > [Armenia](by-region.md#armenia), [Azerbaijan](by-region.md#azerbaijan), [Iran](by-region.md#iran), [Iraq](by-region.md#iraq), [Jordan](by-region.md#jordan), [Kuwait](by-region.md#kuwait), [Syria](by-region.md#syria), [Turkmenistan](by-region.md#turkmenistan) and 1 more |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Iranian](https://tigregotico.github.io/orthography2ipa/#x-clade-iran1269) `x-clade-iran1269` |
+| Ancestor | [Proto-Iranian](https://tigregotico.github.io/orthography2ipa/#ira) `ira` |
 | Explorer | [`ku` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ku) |
 | Spec file | [`ku.json`](../../orthography2ipa/data/ku.json) |
 <!-- atlas:header end -->

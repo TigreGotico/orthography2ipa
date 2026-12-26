@@ -44,7 +44,7 @@ def test_antwerp_resolves_to_its_own_spec():
 
 
 def test_antwerp_is_regional_standard_dutch(antwerp):
-    assert antwerp.spec.parent == "nl-BE"
+    assert antwerp.spec.inherits == "nl-BE"
     assert antwerp.spec.iso639_3 == "nld"
 
 
@@ -68,7 +68,7 @@ def test_antwerp_onset_r_is_the_voiced_tap(be, antwerp, word, expected):
     ("kern", "ˈkɛɾən"), ("hoorn", "ˈɦoːɾən"), ("durf", "ˈdʏɾəf"), ("erg", "ˈɛɾəx"),
     ("dorp", "ˈdɔɾəp"), ("sterk", "ˈstɛɾək"), ("werkt", "ˈwɛɾəkt"),
     ("kerkhof", "ˈkɛɾəkɦɔf"), ("sterkste", "ˈstɛɾəkstə"), ("dorpje", "ˈdɔɾəpjə"),
-    ("armband", "ˈɑɾəmbɑnt"), ("warmwater", "ˈwɑɾəmwaːtər̥"), ("alarmnummer", "ˈaːlɑɾəmnʏmər̥"),
+    ("armband", "ˈɑɾəmbɑnt"), ("warmwater", "ˈwɑɾəmwaːtər̥"), ("alarmnummer", "aːˈlɑɾəmnʏmər̥"),
 ])
 def test_antwerp_inserts_schwa_after_r_before_a_non_coronal_coda(antwerp, word, expected):
     assert antwerp.transcribe(word) == expected

@@ -1,0 +1,37 @@
+{
+ "lang": "it-IT",
+ "dataset": "clips_it",
+ "dataset_repo": "TigreGotico/clips-italian-lexicon-ipa",
+ "dataset_revision": "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1",
+ "o2i_version": "11.2.0a2",
+ "spec_revision": "sha256:97c41de2a6db7bc35f2d33433938f06662dd3f8e8677939a6b765935e7d11968",
+ "provenance": "lexicon-unverified",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "66b925f6415fdd982c6863ae7b75e5db38648a179f912e4087e4095bcece7cfe",
+ "full": {
+  "n": 349110,
+  "per": 0.0186,
+  "per_ci_low": 0.0184,
+  "per_ci_high": 0.0188,
+  "stress_acc": 0.9486,
+  "n_stress": 349046,
+  "exact_match": 0.866,
+  "oracle_per_top3": 0.0065,
+  "oracle_exact_top3": 0.9424,
+  "oracle_per_top5": 0.0047,
+  "oracle_exact_top5": 0.9567,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 349110
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.0169,
+  "per_ci_low": 0.0139,
+  "per_ci_high": 0.0202,
+  "stress_acc": 0.945,
+  "n_stress": 1000,
+  "exact_match": 0.878
+ }
+}

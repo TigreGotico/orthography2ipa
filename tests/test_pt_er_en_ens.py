@@ -131,8 +131,9 @@ def test_pt_pt_neighbours_do_not_move(engines, word, expected):
 
 
 @pytest.mark.parametrize("word", ["caráter", "carácter", "revólver", "líder"])
-def test_unstressed_final_er_is_untouched(engines, word):
-    assert ipa(engines, "pt-PT", word).endswith("ɨɾ")
+def test_unstressed_final_er_is_low(engines, word):
+    # Vigário 2003: 86, ex. (116) líder, carácter, revólver [ɛ]
+    assert ipa(engines, "pt-PT", word).endswith("ɛɾ")
 
 
 # ─── European Portuguese ⟨-en⟩ ──────────────────────────────────────────
@@ -164,7 +165,7 @@ def test_pt_pt_en_plural_is_not_a_final_n(engines, word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("hífen", "ˈifẽj̃"), ("pólen", "ˈpɔlẽj̃"), ("líquen", "ˈlikẽj̃"),
-    ("bens", "ˈbẽj̃s"), ("homens", "ˈõmẽj̃s"), ("jovens", "ˈʒovẽj̃s"),
+    ("bens", "ˈbẽj̃s"), ("homens", "ˈõmẽj̃s"), ("jovens", "ˈʒɔvẽj̃s"),
     ("parabéns", "paɾaˈbẽj̃s"), ("viagens", "viˈaʒẽj̃s"),
 ])
 def test_pt_br_final_en_and_ens_end_in_the_nasal_diphthong(
@@ -199,7 +200,7 @@ def test_pt_br_other_nasal_endings_do_not_move(engines, word, expected):
 
 UNCHANGED = {
     "pt-AO": {"comer": "koˈmɛɾ", "mulher": "muˈʎɛɾ", "hífen": "ˈifẽ",
-              "pólen": "ˈpɔlẽ", "homens": "ˈɔmẽj̃s", "bens": "ˈbẽj̃s"},
+              "pólen": "ˈpɔlẽ", "homens": "ˈɔmẽj̃ʃ", "bens": "ˈbẽj̃ʃ"},
     "pt-CV": {"comer": "kuˈmer", "mulher": "muˈʎer", "hífen": "ˈifẽ",
               "pólen": "ˈpɔlẽ", "homens": "ˈɔmẽj̃s", "bens": "ˈbẽj̃s"},
     "pt-GW": {"comer": "koˈmɛr", "mulher": "muˈʎɛr", "hífen": "ˈifẽ",
@@ -241,7 +242,7 @@ SCRAPED_OPEN_ER = {
     "esmoler": "ˈlɛɾ", "clister": "ˈtɛɾ", "alcacer": "ˈsɛɾ",
     "alquicer": "ˈsɛɾ", "belveder": "ˈdɛɾ", "alvener": "ˈnɛɾ",
     "escaler": "ˈlɛɾ", "sumilher": "ˈʎɛɾ", "alter": "ˈtɛɾ",
-    "ecler": "ˈklɛɾ", "xavier": "ˈɛɾ", "freezer": "ˈzɛɾ",
+    "ecler": "ˈklɛɾ", "xavier": "vjɛɾ", "freezer": "ˈzɛɾ",
     "lucifer": "ˈfɛɾ", "salter": "ˈtɛɾ", "paguer": "ˈɡɛɾ",
     "uxiquer": "ˈkɛɾ", "camber": "ˈbɛɾ", "alquiler": "ˈlɛɾ",
 }

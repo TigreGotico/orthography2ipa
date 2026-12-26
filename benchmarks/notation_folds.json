@@ -1,0 +1,30 @@
+[
+  {
+    "lang": "pt-BR",
+    "dataset": "portuguese_unified",
+    "words": 23125,
+    "per": 0.1117,
+    "folded_per": 0.0586,
+    "segment_per": 0.0973,
+    "folded_segment_per": 0.0597,
+    "folds": [
+      "michaelis_ã",
+      "michaelis_no_palatal",
+      "michaelis_final_r"
+    ]
+  },
+  {
+    "lang": "pt-BR",
+    "dataset": "portuguese_unified_corrected",
+    "words": 23109,
+    "per": 0.1108,
+    "folded_per": 0.0576,
+    "segment_per": 0.0962,
+    "folded_segment_per": 0.0585,
+    "folds": [
+      "michaelis_ã",
+      "michaelis_no_palatal",
+      "michaelis_final_r"
+    ]
+  }
+]

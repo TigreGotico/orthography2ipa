@@ -12,7 +12,7 @@ Source: General Romance/Astur-Leonese stress placement as in Menéndez Pidal (19
 
 The following are unstressed proclitics and carry no ˈ: the definite articles (masculine singular is Portuguese o, the rest Leonese la, los, las), prepositions, the conjunctions and complementizers i/e, que, se, ni, mas, and the clitic object and reflexive pronouns me, te, se, le, lo, la, mos, bos, les/lhes. Examples: o noibo [o ˈnojbo], la boda [la ˈboda], de la tierra [de la ˈtjera], que se casában [ke se kaˈsaban]. Write the article o as [o], following the grapheme rule. The Portuguese [u] realization is plausible but not written, for consistency. The following carry ˈ even when monosyllabic: subject and prepositional pronouns (you [ˈjow], tu [ˈtu], el [ˈel], mi [ˈmi]), demonstratives, possessives used as pronouns, adverbs, numerals, and every finite verb form, including auxiliaries and copulas. Examples: ye [ˈje], ban [ˈban], stában [sˈtaban]. Hyphen-joined enclitics are separate words and stay unstressed: dixo-le [ˈdiʃo le].
 
-Source: Clitic/stress-word distinction as standard for Astur-Leonese in Menéndez Pidal (1906). The article paradigm (o/la/los/las) follows the lect description (Miro 2026, Paper III §5.1, as cited in the specification).
+Source: Clitic/stress-word distinction as standard for Astur-Leonese in Menéndez Pidal (1906). The ALEPG transcript ALEPG_Guadramil_5 (CLUL TEITOK corpus madison) has the masculine article o (o noibo, o cura) and la once (la smola); its plural article is os (os outros). Leite de Vasconcellos (1901, §152, p. 200) gives the Guadramilais masculine article as öu. The sheet keeps the written o and writes [o]. The articles los and las are sheet conventions, not attested in the transcript.
 
 ## Pausal forms
 
@@ -61,7 +61,7 @@ Source: Positional rhotic rule of the ast-PT-x-rionor specification, consistent 
 
 Write unstressed vowels with their full values as the grapheme rules give them: final -o is [o], final -e is [e], -a is [a]. Portuguese-type raising and reduction ([u], [ɨ], [ɐ]) is reported for Portuguese-side speech but is not written, except where the spelling ⟨â⟩ gives [ɐ]. Write a vowel before a nasal as an oral vowel plus a nasal consonant, with no tilde: diban [ˈdiban], not [ˈdibɐ̃w̃]. Write unstressed con- raised to [u] only where the spelling has cum-: cumbidaba [kumbiˈdaba].
 
-Source: ast-PT-x-rionor grapheme specification. The raising is documented in the lect description (Miro 2026 as cited). Mateus & d'Andrade (2000) describe the Portuguese reduction that is deliberately not followed here.
+Source: ast-PT-x-rionor grapheme specification. The transcript ALEPG_Guadramil_5 attests cumbidaba, cumbidar and cumbersar (u-1, u-3, u-4). Mateus & d'Andrade (2000) describe the Portuguese reduction that is deliberately not followed here.
 
 ## Word segmentation
 

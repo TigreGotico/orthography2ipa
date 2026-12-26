@@ -49,6 +49,14 @@ _SECTION_OF = {
     "raw_ceiling": "Valid Ceiling Schema",
     "raw_c": "Valid Ceiling Schema",
     "raw_a": "Audit Schema",
+    "raw_tables": "Syllable Tables Schema",
+    "raw_tables['stem_cuts']": "Syllable Tables Schema",
+    "raw_tables['prefix_boundaries']": "Syllable Tables Schema",
+    "raw_tables['seams']": "Syllable Tables Schema",
+    "raw_stems": "Syllable Tables Schema",
+    "raw_table": "Syllable Tables Schema",
+    "raw_row": "Syllable Tables Schema",
+    "raw_closed": "Syllable Tables Schema",
 }
 
 #: Variables that hold the value of one stress key. The row of that key lists

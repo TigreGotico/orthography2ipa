@@ -12,6 +12,8 @@ doubling score identically.
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 from benchmark import _expand_consonant_length, normalize  # noqa: E402
@@ -39,6 +41,17 @@ class TestItalianPhonology:
 
     def test_gli_intervocalic_geminates(self):
         assert self._t("aglio") == "aʎʎo"
+
+    # Bertinetto & Loporcaro (2005: 134): /ʎ/ has geminate-like duration in
+    # intervocalic position; only the article gli may degeminate.
+    @pytest.mark.parametrize("lang", ["it-IT", "it-IT-x-toscana", "it-IT-x-roma"])
+    @pytest.mark.parametrize("word, expected", [
+        ("figli", "ˈfiʎʎi"), ("tagli", "ˈtaʎʎi"), ("consigli", "konˈsiʎʎi"),
+        ("gli", "ˈʎi"),
+    ])
+    def test_word_final_gli_geminates(self, lang, word, expected):
+        from orthography2ipa import G2P
+        assert G2P(lang).transcribe_word(word) == expected
 
     def test_gn_intervocalic_geminates(self):
         assert self._t("bagno") == "baɲɲo"
@@ -98,7 +111,7 @@ class TestGeminatePalatalization:
         assert self._t("legge") == "leddʒe"
 
     def test_gg_before_i(self):
-        assert self._t("oggi") == "oddʒi"
+        assert self._t("oggi") == "ɔddʒi"
 
     def test_cci_before_vowel_i_is_mute(self):
         assert self._t("faccia") == "fattʃa"
@@ -113,7 +126,7 @@ class TestGeminatePalatalization:
         assert self._t("leggo") == "leɡɡo"
 
     def test_cch_stays_velar(self):
-        assert self._t("occhi") == "okki"
+        assert self._t("occhi") == "ɔkki"
 
     def test_ggh_stays_velar(self):
         assert self._t("agghindare") == "aɡɡindare"
@@ -178,7 +191,7 @@ class TestGuBeforeVowel:
         return G2P("it").transcribe_word(w).replace("ˈ", "")
 
     def test_gu_before_e(self):
-        assert self._t("guerra") == "ɡwerːa"
+        assert self._t("guerra") == "ɡwɛrːa"
 
     def test_gu_before_i(self):
         assert self._t("guida") == "ɡwida"

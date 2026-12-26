@@ -14,6 +14,7 @@ from orthography2ipa.transforms import (
     debias_lisbon_preserve_spirants,
     load_clup_profile,
 )
+from tests.tok_best import best_ipa
 
 
 # ---------------------------------------------------------------------------
@@ -33,14 +34,14 @@ class TestPipelinePtPT:
 
     def test_tokenize_then_northern(self, tok_pt):
         """vaca → IPA → Northern betacism."""
-        ipa = tok_pt.ipa_best("vaca")
+        ipa = best_ipa(tok_pt, "vaca")
         result = apply_transform(ipa, "northern", debias=False)
         assert "v" not in result
         assert "b" in result
 
     def test_tokenize_then_galician_devoicing(self, tok_pt):
         """Test that z becomes s in Galician."""
-        ipa = tok_pt.ipa_best("casa")
+        ipa = best_ipa(tok_pt, "casa")
         # casa likely produces /kazɐ/ or similar with z
         if "z" in ipa:
             result = apply_transform(ipa, "galician", debias=False)
@@ -48,7 +49,7 @@ class TestPipelinePtPT:
 
     def test_tokenize_then_lisbon(self, tok_pt):
         """Lisbon profile returns a string (no error)."""
-        ipa = tok_pt.ipa_best("leite")
+        ipa = best_ipa(tok_pt, "leite")
         result = apply_transform(ipa, "lisbon", debias=False)
         assert isinstance(result, str)
         assert len(result) > 0
@@ -68,7 +69,7 @@ class TestPipelineRionorese:
     def test_tokenize_chamar(self, tok_rio):
         """Rionorese 'chamar' should produce ʃ (not tʃ — tokenizer uses flat
         graphemes where ch→ʃ)."""
-        ipa = tok_rio.ipa_best("chamar")
+        ipa = best_ipa(tok_rio, "chamar")
         assert "ʃ" in ipa
 
     def test_lexicon_then_transform(self, tmp_path):
@@ -102,7 +103,7 @@ class TestPipelineBarranquenho:
 
     def test_tokenize_vaca(self, tok_barr):
         """Barranquenho: v→b (betacism in spec graphemes)."""
-        ipa = tok_barr.ipa_best("vaca")
+        ipa = best_ipa(tok_barr, "vaca")
         # spec.graphemes["v"] = ["b"], so tokenizer should produce b
         assert "b" in ipa
 

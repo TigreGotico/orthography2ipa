@@ -8,8 +8,10 @@ Source:
   niet beïnvloeden: be-, er-, ge-, ont- en ver-, bijv. in be'zien,
   er'kennen, ge'sar, ont'kennen en ver'vuilen".
 
-The spec lists the spellings be, ge, ver and ont. It leaves er- out,
-because the spelling er- also starts ere-, ereburger and eren. A prefix
+The spec lists the spellings be, ge, ver and ont. It leaves bare er- out,
+because the spelling er- also starts ere-, ereburger and eren. The prefixes
+that take the stress in other words (onder-, over-, her-) are listed only with
+the first letters of a stem. A prefix
 does not take the stress when the syllable after it is a final open
 syllable, as in bede and beste. The segments are the values the specs
 state elsewhere; these tests check where the stress falls.
@@ -50,7 +52,7 @@ def test_prefix_is_unstressed(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("bede", "ˈbeidə"),
-    ("beste", "ˈbeistə"),
+    ("beste", "ˈbɛstə"),
 ])
 def test_final_open_syllable_keeps_initial_stress(nl, word, ipa):
     assert nl.transcribe(word) == ipa
@@ -59,7 +61,13 @@ def test_final_open_syllable_keeps_initial_stress(nl, word, ipa):
 def test_listed_spellings():
     spec = json.loads(
         resources.files("orthography2ipa").joinpath("data/nl-NL.json").read_text("utf-8"))
-    assert spec["stress"]["unstressed_prefixes"] == ["be", "ge", "ver", "ont"]
+    prefixes = spec["stress"]["unstressed_prefixes"]
+    assert prefixes[:4] == ["be", "ge", "ver", "ont"]
+    # ANS §1.6.4.4, tables 1, 2 and 5; te- is ANS §1.2.5.1; daar- is §1.6.5.4
+    partly_stressed = ("daar", "door", "er", "her", "mis", "on", "onder", "over", "te", "vol", "voor")
+    for entry in prefixes[4:]:
+        assert entry not in partly_stressed
+        assert entry.startswith(("be", "ont") + partly_stressed)
 
 
 @pytest.mark.parametrize("lang, word, ipa", [
@@ -76,9 +84,8 @@ def test_inheriting_specs(lang, word, ipa):
 
 
 
-@pytest.mark.xfail(strict=True, reason="known gap: the nominal ver- takes the main stress")
 @pytest.mark.parametrize("word, ipa", [
     ("verkoop", "ˈvɛɹkoup"),
 ])
-def test_known_gap_nominal_ver(nl, word, ipa):
+def test_nominal_ver_takes_the_main_stress(nl, word, ipa):
     assert nl.transcribe(word) == ipa

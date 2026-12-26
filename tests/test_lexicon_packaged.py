@@ -67,18 +67,18 @@ def tsv(tmp_path, name, body):
     return path
 
 
-# English ⟨yacht⟩ is /jɒt/, which the en-GB rules do not give from the spelling;
-# ⟨colonel⟩ is /ˈkɜːnəl/. Each fixture lexicon holds these, so a hit is visible.
-YACHT = "jɒt"
-COLONEL = "ˈkɜːnəl"
-WORDS = ["yacht", "colonel", "nation", "the", "choir"]
+# English ⟨lough⟩ is /lɒk/, which the en-GB rules do not give from the spelling;
+# ⟨boatswain⟩ is /ˈbəʊsən/. A word row of en-GB would hide the lexicon. Each fixture lexicon holds these, so a hit is visible.
+LOUGH = "lɒk"
+BOATSWAIN = "ˈbəʊsən"
+WORDS = ["lough", "boatswain", "nation", "the", "choir"]
 
 
 @pytest.fixture
 def installed_en(providers, tmp_path):
     """An installed, not enabled, en-GB provider."""
     installed, calls = providers
-    path = tsv(tmp_path, "en-GB.tsv", f"colonel\t{COLONEL}\nyacht\t{YACHT}\n")
+    path = tsv(tmp_path, "en-GB.tsv", f"boatswain\t{BOATSWAIN}\nlough\t{LOUGH}\n")
     ep = _EntryPoint("en-GB", lambda code: path)
     installed.append(ep)
     return ep, calls, path
@@ -100,7 +100,7 @@ def test_installed_provider_changes_no_output(installed_en):
     assert calls == []            # transcription never reads the entry points
     assert ep.loads == 0
     assert got == rules_only(WORDS)
-    assert got[0] != "ˈ" + YACHT
+    assert got[0] != "ˈ" + LOUGH
 
 
 def test_installed_provider_is_discoverable(installed_en):
@@ -115,15 +115,15 @@ def test_installed_provider_is_discoverable(installed_en):
 
 def test_enabled_lexicon_is_used(installed_en):
     assert orthography2ipa.use_packaged_lexicons() == ["en-GB"]
-    assert lexmod.get_lexicon("en-GB") == {"colonel": COLONEL, "yacht": YACHT}
-    assert orthography2ipa.G2P("en-GB").transcribe_word("yacht") == "ˈ" + YACHT
-    assert orthography2ipa.G2P("en").transcribe_word("yacht") == "ˈ" + YACHT
+    assert lexmod.get_lexicon("en-GB") == {"boatswain": BOATSWAIN, "lough": LOUGH}
+    assert orthography2ipa.G2P("en-GB").transcribe_word("lough") == "ˈ" + LOUGH
+    assert orthography2ipa.G2P("en").transcribe_word("lough") == "ˈ" + LOUGH
     assert lexmod.available_lexicon_codes() == ["en-GB"]
 
 
 def test_enable_by_code_and_by_alias(installed_en):
     assert orthography2ipa.use_packaged_lexicons(["en"]) == ["en-GB"]
-    assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == COLONEL
+    assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == BOATSWAIN
 
 
 def test_enabling_a_code_with_no_provider_raises(installed_en):
@@ -146,7 +146,7 @@ def test_provider_loads_only_for_its_own_language(installed_en):
 def test_provider_is_called_with_its_entry_point_name(providers, tmp_path):
     installed, _ = providers
     asked = []
-    path = tsv(tmp_path, "en-GB.tsv", f"yacht\t{YACHT}\n")
+    path = tsv(tmp_path, "en-GB.tsv", f"lough\t{LOUGH}\n")
     installed.append(_EntryPoint("en-GB", lambda code: asked.append(code) or path))
     orthography2ipa.use_packaged_lexicons()
     lexmod.get_lexicon("en-GB")
@@ -155,40 +155,42 @@ def test_provider_is_called_with_its_entry_point_name(providers, tmp_path):
 
 def test_clear_disables_the_packaged_lexicon(installed_en):
     orthography2ipa.use_packaged_lexicons()
-    assert orthography2ipa.G2P("en-GB").transcribe_word("yacht") == "ˈ" + YACHT
+    assert orthography2ipa.G2P("en-GB").transcribe_word("lough") == "ˈ" + LOUGH
     lexmod.clear_lexicons()
     assert lexmod.available_lexicon_codes() == []
     assert [orthography2ipa.G2P("en-GB").transcribe_word(w) for w in WORDS] == \
         rules_only(WORDS)
 
 
-# ─── precedence: word_exceptions > register / dir > packaged > rules ────────
+# ─── precedence: register / dir > packaged > word_exceptions > rules ────────
 
 def test_registered_lexicon_beats_packaged(installed_en, tmp_path):
     orthography2ipa.use_packaged_lexicons()
-    assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == COLONEL
-    lexmod.register_lexicon("en-GB", str(tsv(tmp_path, "mine.tsv", "colonel\tkɝnəl\n")))
-    assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == "ˈkɝnəl"
+    assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == BOATSWAIN
+    lexmod.register_lexicon("en-GB", str(tsv(tmp_path, "mine.tsv", "boatswain\tboʊsən\n")))
+    assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == "ˈboʊsən"
 
 
 def test_lexicon_dir_beats_packaged(installed_en, tmp_path):
     orthography2ipa.use_packaged_lexicons()
-    assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == COLONEL
+    assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == BOATSWAIN
     d = tmp_path / "dir"
     d.mkdir()
-    tsv(d, "en-GB.tsv", "colonel\tkɝnəl\n")
+    tsv(d, "en-GB.tsv", "boatswain\tboʊsən\n")
     lexmod.set_lexicon_dir(d)
-    assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == "ˈkɝnəl"
+    assert orthography2ipa.G2P("en-GB").transcribe_word("boatswain") == "ˈboʊsən"
 
 
-def test_spec_word_exceptions_beat_packaged(providers, tmp_path):
+def test_packaged_beats_the_word_rows_except_for_a_cliticless_word(providers, tmp_path):
     installed, _ = providers
     assert orthography2ipa.get("en-GB").word_exceptions["the"] == "ðə"
-    packaged = tsv(tmp_path, "packaged.tsv", f"colonel\t{COLONEL}\nthe\tθiː\n")
+    assert "garage" in orthography2ipa.get("en-GB").word_exceptions
+    packaged = tsv(tmp_path, "packaged.tsv", f"boatswain\t{BOATSWAIN}\ngarage\tˈtɛst\nthe\tθiː\n")
     installed.append(_EntryPoint("en-GB", lambda code: packaged))
     orthography2ipa.use_packaged_lexicons()
     engine = orthography2ipa.G2P("en-GB")
-    assert engine.transcribe_word("colonel") == COLONEL
+    assert engine.transcribe_word("boatswain") == BOATSWAIN
+    assert engine.transcribe_word("garage") == "ˈtɛst"
     assert engine.transcribe_word("the") == "ðə"
 
 
@@ -196,7 +198,7 @@ def test_spec_word_exceptions_beat_packaged(providers, tmp_path):
 
 def test_provider_for_an_unregistered_code_is_skipped(providers, tmp_path, caplog):
     installed, _ = providers
-    path = tsv(tmp_path, "x.tsv", f"yacht\t{YACHT}\n")
+    path = tsv(tmp_path, "x.tsv", f"lough\t{LOUGH}\n")
     installed.append(_EntryPoint("en-GB-x-nowhere", lambda code: path))
     with caplog.at_level(logging.WARNING, logger=lexmod.__name__):
         assert orthography2ipa.use_packaged_lexicons() == []
@@ -229,13 +231,13 @@ def test_provider_returning_a_missing_file_is_ignored(providers, tmp_path, caplo
 
 def test_exact_code_provider_wins_over_an_alias(providers, tmp_path, caplog):
     installed, _ = providers
-    alias = tsv(tmp_path, "en.tsv", "colonel\tkɝnəl\n")
-    exact = tsv(tmp_path, "en-GB.tsv", f"colonel\t{COLONEL}\n")
+    alias = tsv(tmp_path, "en.tsv", "boatswain\tboʊsən\n")
+    exact = tsv(tmp_path, "en-GB.tsv", f"boatswain\t{BOATSWAIN}\n")
     installed.append(_EntryPoint("en", lambda code: alias, dist="a-lexicons"))
     installed.append(_EntryPoint("en-GB", lambda code: exact, dist="z-lexicons"))
     with caplog.at_level(logging.WARNING, logger=lexmod.__name__):
         orthography2ipa.use_packaged_lexicons()
-        assert lexmod.get_lexicon("en-GB") == {"colonel": COLONEL}
+        assert lexmod.get_lexicon("en-GB") == {"boatswain": BOATSWAIN}
     assert "both serve 'en-GB'" in caplog.text
 
 

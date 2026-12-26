@@ -12,6 +12,7 @@ permissions:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,6 +29,19 @@ jobs:
           echo "dev is at $version, PyPI answers $status"
           case "$status" in
             200) echo "already published" ;;
-            404) gh workflow run release_workflow.yml --ref dev ;;
+            404)
+              before=$(gh run list --workflow release_workflow.yml --event workflow_dispatch --limit 1 --json databaseId -q '.[0].databaseId')
+              gh workflow run release_workflow.yml --ref dev
+              for _ in $(seq 1 30); do
+                sleep 10
+                run=$(gh run list --workflow release_workflow.yml --event workflow_dispatch --limit 1 --json databaseId -q '.[0].databaseId')
+                [ -n "$run" ] && [ "$run" != "$before" ] && break
+              done
+              if [ -z "$run" ] || [ "$run" = "$before" ]; then
+                echo "::error::the dispatched release run did not start"; exit 1
+              fi
+              # The job fails when the release run fails, for example when PyPI refuses the upload.
+              gh run watch "$run" --exit-status --interval 60
+              ;;
             *) echo "::error::PyPI answered $status"; exit 1 ;;
           esac

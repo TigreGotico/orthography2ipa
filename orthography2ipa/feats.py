@@ -1,46 +1,24 @@
 """
 adapted from: https://github.com/lingz/pyphone - MIT License
 
-Distinctive-feature matrix for IPA phones used by PyPhone.
-
-This table encodes a hybrid SPE/IPA feature system for segment-to-segment
-distance computation and classification. Each phone maps to a vector of
-``NUM_FEATURES`` features. Features are boolean where applicable; `None` denotes that
-a feature is not defined for a particular phone.
-
-Feature index layout (0–20):
-
-0  syllabic              — Major-class feature
-1  sonorant              — Major-class feature
-2  consonantal           — Major-class feature
-3  continuant            — Manner feature
-4  delayed_release       — Affrication feature
-5  lateral               — Lateral airflow
-6  nasal                 — Nasality
-7  strident              — Sibilance/noise
-8  voice                 — Voicing
-9  spread_glottis        — Aspiration
-10 constricted_glottis   — Ejective/creaky articulation
-11 anterior              — Coronal place (dental/alveolar)
-12 coronal               — Coronal major place
-13 distributed           — Blade vs tip distinction
-14 labial                — Labial place (bilabial/labiodental)
-15 high                  — High vowel/glide or palatal consonant
-16 low                   — Low vowel or pharyngealization
-17 back                  — Back vowel or dorsal consonant
-18 round                 — Lip rounding or labiovelar articulation
-19 tense                 — Vowel tenseness
-20 long                  — Length mark (ː)
-
-The feature system aligns with features used in generative phonology
-and acoustic modeling, but values are hand-curated for each IPA symbol.
+Distinctive-feature matrix for IPA phones used by PyPhone: a hybrid SPE/IPA
+system for segment distance. Each phone maps to a vector of ``NUM_FEATURES``
+features, boolean where defined and ``None`` where a feature is not defined for
+the phone. The features and their groups are listed in ``docs/guide/distance.md``.
 """
-import warnings
-from typing import Any, Dict, List, Optional, Union
+import functools
+import unicodedata
+from typing import Dict, List, Optional, Union
 
 import numpy as np
 
-NUM_FEATURES = 23
+FEATURE_NAMES = (
+    "syllabic", "sonorant", "consonantal", "continuant", "delayed_release", "lateral",
+    "nasal", "strident", "voice", "spread_glottis", "constricted_glottis", "anterior",
+    "coronal", "distributed", "labial", "high", "low", "back", "round", "tense", "long",
+    "click", "nasal_vowel",
+)
+NUM_FEATURES = len(FEATURE_NAMES)
 
 # ---------------------------------------------------------------------------
 # phone_features:
@@ -414,7 +392,34 @@ modifiers = {
     "ʼ": {  # ejective: [+constricted_glottis]
         10: True,
     },
+
+    "\u0329": {0: True},   # syllabic
+    "\u030d": {0: True},   # syllabic (vertical line above)
+    "ˠ": {17: True},        # velarised: [+back]
 }
+
+# Tone is suprasegmental: a tone mark adds no feature and costs nothing.
+_TONE_MARKS = (
+    # grave, acute, circumflex, macron, double acute, caron, double grave
+    "\u0300\u0301\u0302\u0304\u030b\u030c\u030f"
+    # macron-acute, grave-macron, macron-grave, acute-macron, grave-acute-grave
+    "\u1dc4\u1dc5\u1dc6\u1dc7\u1dc8"
+    # tone letters, raised and lowered tone marks
+    "\u02e5\u02e6\u02e7\u02e8\u02e9\ua71b\ua71c"
+)
+
+# Marks that the binary table cannot express as a feature value: vowel
+# quality, tongue root, rounding degree, length degree and phonation. Each
+# mark that one phone has and the other lacks costs one feature at the
+# uniform weight. A feature value could cost nothing on a base that has it.
+_FLIP_MARKS = (
+    # lowered, raised, advanced, retracted, less and more rounded,
+    # centralised, mid-centralised, extra-short, half-long
+    "\u031e\u031d\u031f\u0320\u031c\u0339\u0308\u033d\u0306\u02d1"
+    # advanced and retracted tongue root, breathy, creaky, glottalised
+    "\u0318\u0319\u0324\u0330\u02c0"
+)
+modifiers.update({mark: {} for mark in _TONE_MARKS + _FLIP_MARKS})
 
 # ---------------------------------------------------------------------------
 # Weights used for feature-distance scoring.
@@ -471,19 +476,11 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
     """
     Resolve a phone or phone-with-modifiers into its 23-feature vector.
 
-    A phone is either a single IPA symbol (``"p"``, ``"a"``, ``"ʒ"``) looked
-    up directly, or a composite sequence (``"ɜ˞"``) of one or more BASE
-    phones plus DIACRITIC modifiers (see :data:`modifiers`). For a composite,
-    the base phones' vectors are merged feature-by-feature — True dominates
-    (any base setting a feature True wins), otherwise False wins over
-    unknown, otherwise the feature stays unknown (``None``) — and the
-    modifiers are then applied on top, overwriting whichever feature
-    indices they name. This mirrors how a diacritic works phonetically: it
-    is a secondary articulation layered onto a base sound's place/manner,
-    not a vote among equals.
-
-    Composite results are memoised in :data:`_phone_memory`, since the same
-    multi-symbol phone recurs often in a transcription.
+    A phone is a single IPA symbol looked up directly, or a composite (``"ɜ˞"``) of base
+    phones plus diacritic modifiers (:data:`modifiers`). The base vectors merge feature by
+    feature: True dominates, then False over unknown, else ``None``. The modifiers then
+    overwrite the feature indices they name, as a diacritic layers a secondary articulation
+    onto a base sound. Composite results are memoised in :data:`_phone_memory`.
     """
     global _phone_memory
 
@@ -495,11 +492,21 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         phones = _bad_phones[phones]
 
     # Fast path: a single symbol needs no merging.
-    if len(phones) == 1:
-        try:
-            return phone_features[phones]
-        except KeyError:
-            raise ValueError(f"Unrecognized phone '{phones}'")
+    if len(phones) == 1 and phones in phone_features:
+        return phone_features[phones]
+
+    # A precomposed letter that has no table entry (á, ä, ṳ) splits into its
+    # base and its combining marks. Table entries (ã, ç) stay whole.
+    phones = "".join(
+        c if c in phone_features or c in modifiers
+        else unicodedata.normalize("NFD", c)
+        for c in phones
+    )
+    if len(phones) == 1 or (
+        all(c in modifiers for c in phones)
+        and any(c in _TONE_MARKS + _FLIP_MARKS for c in phones)
+    ):
+        raise ValueError(f"Unrecognized phone '{phones}'")
 
     if phones in _phone_memory:
         return tuple(_phone_memory[phones])
@@ -540,7 +547,10 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
         raise ValueError(f"Unrecognized phone '{e.args[0]}'")
 
 
-def is_vowel_phone(phone: str) -> bool:
+_SYLLABICITY_MARKS = "\u0329\u030d"
+
+
+def _is_vowel_phone(phone: str) -> bool:
     """
     Return True if the phone is a vowel, else False.
 
@@ -554,86 +564,70 @@ def is_vowel_phone(phone: str) -> bool:
         return False
 
 
+def _marks(phone: str) -> str:
+    return unicodedata.normalize("NFD", phone)
+
+
+def _is_vowel_class(phone: str) -> bool:
+    """The class that decides which features compare: a syllabic mark does not
+    turn a consonant into a vowel."""
+    plain = "".join(c for c in phone if c not in _SYLLABICITY_MARKS)
+    return _is_vowel_phone(plain or phone)
+
+
+@functools.lru_cache(maxsize=1 << 16)
+def _profile(phone: str):
+    """What :func:`phonetic_distance` reads from one phone: its class, its
+    feature vector as two bit sets (bit ``i`` of the first is set when feature
+    ``i`` is True, of the second when it is False; ``None`` for a phone the
+    table cannot resolve) and the count of each flip mark."""
+    try:
+        vec = vectorize_phones(phone)
+        bits = (sum(1 << i for i, v in enumerate(vec) if v is True),
+                sum(1 << i for i, v in enumerate(vec) if v is False))
+    except (ValueError, KeyError, IndexError):
+        bits = None
+    marks = _marks(phone)
+    return _is_vowel_class(phone), bits, tuple(marks.count(m) for m in _FLIP_MARKS)
+
+
+@functools.lru_cache(maxsize=1 << 16)
+def _mismatch_weight(vowel: bool, differ: int) -> float:
+    """Sum of the weights of the class features whose bit is set in ``differ``."""
+    indices = vowel_features if vowel else consonant_features
+    return sum(feature_weights[idx] for idx in indices if differ >> idx & 1)
+
+
 def phonetic_distance(phone_a: str, phone_b: str) -> float:
     """
-    Weighted-feature distance between two IPA phones: a weighted Hamming
-    distance restricted to the feature subset relevant to the phones'
-    class (vowel or consonant), normalized by that subset's total weight.
+    Weighted-feature distance between two IPA phones.
 
-    A space (``' '``) is a phone that matches only itself (distance 0.0,
-    else 1.0) — useful when comparing word-boundary-delimited sequences.
-    A vowel compared against a consonant always returns 1.0 (maximally
-    dissimilar): the two feature subsets below are not commensurable, so
-    no finer distinction is meaningful across the class boundary.
-
-    Consonants are compared over a larger feature set (place, manner,
-    voicing …) than vowels (height, backness, rounding …), and the raw
-    mismatch sum is additionally scaled ×2 for consonants — consonantal
-    contrasts are weighted twice as informative as vowel-quality
-    contrasts for this metric. Result range is therefore ``[0, 1]`` for a
-    vowel pair and ``[0, 2]`` for a consonant pair.
+    A weighted Hamming distance over the feature subset of the phones' class (vowel or
+    consonant), normalized by that subset's total weight. A space is a phone that matches
+    only itself (0.0, else 1.0). A vowel against a consonant is always 1.0, because the two
+    subsets are not commensurable. Consonants are compared over a larger feature set, and
+    their raw mismatch sum is scaled ×2, so the range is ``[0, 1]`` for a vowel pair and
+    ``[0, 2]`` for a consonant pair.
     """
     if phone_a == ' ' or phone_b == ' ':
         return 0.0 if phone_a == phone_b else 1.0
 
-    vowel = is_vowel_phone(phone_a)
-    if vowel != is_vowel_phone(phone_b):
+    vowel, bits_a, flips_a = _profile(phone_a)
+    vowel_b, bits_b, flips_b = _profile(phone_b)
+    if vowel != vowel_b:
         return 1.0
-
-    if vowel:
-        total_weights = total_vowel_weight
-        feature_indices = vowel_features
-        factor = 1.0
-    else:
-        total_weights = total_consonant_weight
-        feature_indices = consonant_features
-        factor = 2.0
-
-    try:
-        vec_a = vectorize_phones(phone_a)
-        vec_b = vectorize_phones(phone_b)
-    except (ValueError, KeyError, IndexError):
+    if bits_a is None or bits_b is None:
         return 3.0
 
-    diff_sum = sum(
-        feature_weights[idx]
-        for idx in feature_indices
-        if vec_a[idx] != vec_b[idx]
-    )
-    return (diff_sum / total_weights) * factor
-
-
-def phoneme_embeddings(spec: "LanguageSpec") -> "dict[str, Any]":
-    """Deprecated: moved to orthography2ipa.lm.phoneme_embeddings."""
-    warnings.warn(
-        "orthography2ipa.feats.phoneme_embeddings is deprecated; "
-        "use orthography2ipa.lm.phoneme_embeddings instead.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    from orthography2ipa.lm import phoneme_embeddings as _impl
-    return _impl(spec)
-
-
-def build_ngram_lm(words: "list[str]", spec: "LanguageSpec", n: int = 3) -> dict:
-    """Deprecated: moved to orthography2ipa.lm.build_ngram_lm."""
-    warnings.warn(
-        "orthography2ipa.feats.build_ngram_lm is deprecated; "
-        "use orthography2ipa.lm.build_ngram_lm instead.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    from orthography2ipa.lm import build_ngram_lm as _impl
-    return _impl(words, spec, n)
-
-
-def perplexity(lm: dict, test_words: "list[str]", spec: "LanguageSpec", n: int = 3) -> float:
-    """Deprecated: moved to orthography2ipa.lm.perplexity."""
-    warnings.warn(
-        "orthography2ipa.feats.perplexity is deprecated; "
-        "use orthography2ipa.lm.perplexity instead.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    from orthography2ipa.lm import perplexity as _impl
-    return _impl(lm, test_words, spec, n)
+    # A feature differs when its True bit or its False bit differs.
+    differ = (bits_a[0] ^ bits_b[0]) | (bits_a[1] ^ bits_b[1])
+    diff_sum = _mismatch_weight(bool(vowel), differ)
+    if flips_a != flips_b:
+        for count_a, count_b in zip(flips_a, flips_b):
+            diff_sum += standard_weights[0] * abs(count_a - count_b)
+    if vowel:
+        return diff_sum / total_vowel_weight
+    if differ & 1:
+        # A syllabic consonant differs from its plain base by one binary feature.
+        diff_sum += standard_weights[0]
+    return (diff_sum / total_consonant_weight) * 2.0

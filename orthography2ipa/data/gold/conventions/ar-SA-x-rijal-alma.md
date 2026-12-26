@@ -12,7 +12,7 @@ Source: The Eastern-Arabic / Levantine-type weight rule (final superheavy > heav
 
 Function words that receive no ˈ: the definite article [im]/[m]; single-consonant proclitics b-, l-, w-, f-, k- written on their host ([wimˈbaɡar]); pronominal enclitics, which take no stress of their own, although the host's stress may shift onto them by the weight rule ([kaˈtabtah], [ˈbajtak]); and monosyllabic or disyllabic prepositions written as separate words, such as fi, min, ʕala, ʔila, maʕ, ʕan ([fi mˈbajt], [min], [ʕala]). Also unstressed: the coordinating conjunctions ʔaw and θumma, the relative pronoun, and the copula-like particle ʔinna. Function words that do receive ˈ: independent pronouns ([ˈʔana], [ˈhuː]), demonstratives, interrogatives, negators ([ˈmaː], [ˈlaː]), auxiliary and modal verbs, and all content words.
 
-Source: General peninsular practice in Watson (2002), ch. 5. The article form follows Asiri (2008:72-73) as quoted in Alfaifi (2024:177-178): m=walad, im=bagar, m=bayt. Asiri (2009) was not checked locally for stress on function words.
+Source: General peninsular practice in Watson (2002), ch. 5. The article form follows Asiri (2008:72-73) as printed in Alfaifi (2024:177-178): m=walad (ex. 1), im=bagar (ex. 7), m=bayt (ex. 4). Asiri (2009) was not checked locally for stress on function words.
 
 ## Pausal forms
 
@@ -24,13 +24,13 @@ Source: Classical waqf rules as summarised in Watson (2002). The tāʾ marbūṭ
 
 Keep every word in its own place, and write each word in its citation form, with two exceptions. (1) Article and hamzat al-waṣl allomorphy. The definite article, and any other word-initial hamzat al-waṣl (for example form VII/VIII verbs, ism, ibn), is written as [im]/[i] without a glottal stop at sentence start or after a consonant-final word: [imˈbaɡar], [inˈkasar]. After a vowel-final word, the prop vowel is dropped and the article is written [m]: [ˈʃaːfu mˈbaɡar], [fi mˈbajt]. The article never assimilates to a following coronal; write [imˈʃams], not *[iʃˈʃams]. The name Allah keeps [aɫˈɫaːh]. (2) Pausal forms, as under pausal_forms. Do not write cross-word place or voicing assimilation, resyllabification, linking consonants or vowel coalescence. A real hamza ء is always written [ʔ], even after a vowel.
 
-Source: Article forms m= / im= follow Asiri (2008:72-73) as quoted in Alfaifi (2024:177-178). The vowel-conditioned choice between [m] and [im] is an inferred generalisation from those examples, not an explicit published rule. The broad, no-cross-word-assimilation policy is a transcription decision.
+Source: Article forms m= / im= follow Asiri (2008:72-73) as printed in Alfaifi (2024:177-178). The vowel-conditioned choice between [m] and [im] is an inferred generalisation from those examples, not an explicit published rule. The broad, no-cross-word-assimilation policy is a transcription decision.
 
 ## Glides and diphthongs
 
 Write glides as consonantal [j] and [w], never [i̯ u̯]. Write the retained diphthongs as [aj] and [aw]: [ˈbajt] 'house', [ˈjawm], [mˈbajt]. Do not monophthongise them to [eː] or [oː]. Write long vowels as [aː], [iː], [uː], not as [ij] or [uw]: [kaˈbiːr], [ˈjuːmiːn] → write [juːˈmiːn]. Write intervocalic or geminate glides as consonants: [ʔaˈjjaːm], [ˈɡawwa] → write [ɡawˈwa] only if the weight rule requires it.
 
-Source: Diphthong retention per Asiri (2008:72-73) via Alfaifi (2024:177-178): m=bayt, not *beet. The symbol choice is the spec's broad-IPA practice.
+Source: Diphthong retention is inferred from the spelling m=bayt (ex. 4, p.178) in Asiri (2008:72-73) as printed in Alfaifi (2024), not *beet. The symbol choice is the spec's broad-IPA practice.
 
 ## Other choices
 
@@ -44,7 +44,7 @@ Source: Watson & Al-Azraqi (2011:427-428), citing Asiri (2009); Al-Azraqi (2010)
 
 Write ق as [ɡ] everywhere: [ɡaːˈbalt], [ˈbaɡar], [ˈɡatˤaʕaw]. Use [q] only in unmistakable classical citations, such as Qurʾānic quotations. Write ج as [dʒ]: [ˈradʒil]. Write ك as [k], with no affrication, since [tʃ] is Qarni and not Rijāl Almaʿ.
 
-Source: Asiri (2008:72-73) via Alfaifi (2024:177-178) for [ɡ], which contradicts the earlier [q] claim attributed to Asiri (2009). ǧīm [dʒ] follows Watson & Al-Azraqi (2011) as cited in the spec; Alqarni (2025:46-48) is cited for the [tʃ] contrast.
+Source: [ɡ] is inferred from forms with g for etymological *q in Asiri (2008:72-73) as printed in Alfaifi (2024:177-178): gābalt (ex. 2, p.177), gaṭaʿaw, saragu, im=bagar (exx. 5-7, p.178). The chapter states no qāf rule. The inference contradicts the earlier [q] claim attributed to Asiri (2009). ǧīm [dʒ] follows Watson & Al-Azraqi (2011) as cited in the spec; Alqarni (2025:46-48) is cited for the [tʃ] contrast.
 
 ### emphatic vowel backing
 

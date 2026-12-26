@@ -1,5 +1,13 @@
 # Karakalpak (`kaa`)
 
+<!-- agent-hint
+covers: what the `kaa` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/kaa.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Karakalpak is a Turkic language, written in the Latin script. Glottolog places it in the Eurasia macroarea. The `kaa` spec is at the research tier. It cites 1 source and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -15,7 +23,7 @@ Karakalpak is a Turkic language, written in the Latin script. Glottolog places i
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`kaa` in the data explorer](https://tigregotico.github.io/orthography2ipa/#kaa) |
 | Spec file | [`kaa.json`](../../orthography2ipa/data/kaa.json) |
 <!-- atlas:header end -->
