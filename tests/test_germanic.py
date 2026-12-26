@@ -677,6 +677,10 @@ class TestDutchBeatEspeakWave:
         closed-syllable laxing a following consonant would trigger."""
         assert self._t("Ariër") == "ˈaːriəɹ"
         assert self._t("Adriaan") == "ˈaːdriaːn"
+        assert self._t("Adriaans") == "ˈaːdriaːns"
+        assert self._t("Mondriaan") == "ˈmɔndriaːn"
+        assert self._t("Bastiaans") == "ˈbɑstiaːns"
+        assert self._t("Adriaanse") == "ˈaːdriaːnsə"
 
     def test_stressed_closed_syllable_i_stays_lax(self):
         """Guard: the new unstressed-tensing rules must not touch a
@@ -701,12 +705,12 @@ class TestDutchBeatEspeakWave:
         stem-final plosive with the stem's coda /t/ and the suffix's
         onset /j/ kept distinct across the morpheme boundary (Booij
         1995, ch. 2-3), and word-initial ⟨tj-⟩ placenames are [tj] too
-        -- WikiPron gold: katje [kɑtjə], potje [pɔtjə], tjalk [tjɑlk],
-        tjonge [tjɔŋə]."""
+        -- WikiPron gold: katje [kɑtjə], potje [pɔtjə], tjalk [tjɑlk].
+        The interjection tjonge has [tʃ] in the INT pronunciation data."""
         assert self._t("katje") == "ˈkɑtjə"
         assert self._t("potje") == "ˈpɔtjə"
         assert self._t("tjalk") == "ˈtjɑlk"
-        assert self._t("tjonge") == "ˈtjɔŋə"
+        assert self._t("tjonge") == "ˈtʃɔŋə"
 
     def test_tj_does_not_trigger_open_syllable_lengthening(self):
         """Regression: the old coalesced ⟨tj⟩ digraph counted as a

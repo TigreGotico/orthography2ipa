@@ -168,7 +168,7 @@ def test_the_spec_version_is_the_same_in_python_and_lua():
     import re
     lua = (REPO / "orthography2ipa" / "ir" / "interpreter.lua").read_text(encoding="utf-8")
     found = re.search(r"M\.SPEC_VERSION = \{(\d+), (\d+)\}", lua)
-    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 1)
+    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 2)
 
 
 def test_every_introduced_name_is_a_known_name():

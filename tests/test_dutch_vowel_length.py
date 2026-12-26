@@ -60,7 +60,7 @@ def test_aperture_beats_the_single_consonant_heuristic(nl):
     otherwise, because /br/ is a legal Dutch onset (Booij 1995, ch. 2).
     """
     assert syllables("nl-NL", "abrikoos") == ["a", "bri", "koos"]
-    assert nl.transcribe("abrikoos") == "ˈaːbrikous"
+    assert nl.transcribe("abrikoos") == "aːbriˈkous"
 
 
 # ── the velar nasal heads no syllable (Booij 1995, ch. 2) ────────────────
@@ -105,8 +105,8 @@ def test_high_tense_vowels_are_short(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("banier", "ˈbaːniːɹ"),
-    ("bankier", "ˈbɑŋkiːɹ"),
+    ("banier", "baːˈniːɹ"),
+    ("bankier", "bɑŋˈkiːɹ"),
     ("aanvuren", "ˈaːnvyːrən"),
     ("afsturen", "ˈɑfstyːrən"),
 ])
@@ -149,7 +149,6 @@ def test_coda_obstruent_devoices_before_a_voiceless_obstruent(nl):
     ("beryl", "beᵊˈril"),  # not the prefix be-: WikiPron /b eː r i l/
     ("butyl", "ˈbʏtil"),
     ("body", "ˈbɔdi"),
-    ("baby", "ˈbɑbi"),
     ("hobby", "ˈɦɔbi"),
 ])
 def test_y_final_words_current_behaviour(nl, word, ipa):

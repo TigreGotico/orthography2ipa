@@ -187,6 +187,10 @@
   "nl-NL.jsonl",
   0
  ],
+ "mark_closed": [
+  "nl-NL.jsonl",
+  45
+ ],
  "mark_onsets": [
   "ru.jsonl",
   10
@@ -194,6 +198,10 @@
  "mark_placement": [
   "ru.jsonl",
   0
+ ],
+ "mark_prefix": [
+  "nl-NL.jsonl",
+  47
  ],
  "marked_nucleus": [
   "ru.jsonl",
@@ -392,8 +400,8 @@
   0
  ],
  "syll.idx_gt_stressed": [
-  "nl-NL.jsonl",
-  34
+  "pt-PT-x-braga.jsonl",
+  0
  ],
  "syll.idx_in_secondary": [
   "fy.jsonl",

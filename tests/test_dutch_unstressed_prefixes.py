@@ -84,9 +84,8 @@ def test_inheriting_specs(lang, word, ipa):
 
 
 
-@pytest.mark.xfail(strict=True, reason="#3392: the nominal ver- takes the main stress", raises=AssertionError)
 @pytest.mark.parametrize("word, ipa", [
     ("verkoop", "ˈvɛɹkoup"),
 ])
-def test_known_gap_nominal_ver(nl, word, ipa):
+def test_nominal_ver_takes_the_main_stress(nl, word, ipa):
     assert nl.transcribe(word) == ipa

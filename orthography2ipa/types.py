@@ -398,6 +398,9 @@ class StressRules:
     cliticless_words: Tuple[str, ...] = ()
     stress_words: Tuple[Tuple[str, int], ...] = ()
     coda_liquid_capture: bool = False
+    mark_closed_vowels: Tuple[str, ...] = ()
+    mark_closed_onsets: Tuple[str, ...] = ()
+    mark_at_prefix_boundary: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()
     secondary_stress: str = ""

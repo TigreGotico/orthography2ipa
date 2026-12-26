@@ -208,6 +208,9 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         stress_words=tuple((raw_stress.get("stress_words") or {}).items()),
         coda_liquid_capture=bool(
             raw_stress.get("coda_liquid_capture", False)),
+        mark_closed_vowels=tuple(raw_stress.get("mark_closed_vowels", ())),
+        mark_closed_onsets=tuple(raw_stress.get("mark_closed_onsets", ())),
+        mark_at_prefix_boundary=bool(raw_stress.get("mark_at_prefix_boundary", False)),
         secondary_stress=str(raw_stress.get("secondary_stress", "") or ""),
         compound_stress=str(raw_stress.get("compound_stress", "") or ""),
         noncohering_suffixes=tuple(raw_stress.get("noncohering_suffixes", ())),
