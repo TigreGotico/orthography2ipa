@@ -4113,6 +4113,17 @@
       "notes": "Inside a word, a coda /s/ is deleted before /ʒ/: Cruz-Ferreira (1999, Handbook of the IPA, p. 128), \"except before /ʒ/ itself, where it is deleted\". Infopédia deletes it in 20 of the 28 pt-PT rows with one word-internal coda ⟨s⟩ before ⟨j ge gi⟩ (desgelo dəˈʒelu, desjejum dəʒəˈʒũ, disjunto diˈʒũtu); the other rows keep [ʃʒ] (cisgénero siʃˈʒɛnəru, desjudicializar, tresjurar) or write [z] (desgentilizar). A child whose PT_CODA_S_HUSH does not give [ʃ] disables this rule. The cross-word case is PT_CODA_S_BEFORE_ZH."
     },
     {
+      "id": "PT_TCH_CODA_KEEPS_AFFRICATE",
+      "phonemes": ["t͡ʃ", "ʃ"],
+      "surface": "t͡ʃ",
+      "grapheme": ["tch"],
+      "syllable_position": "coda",
+      "source_id": "cruzferreira1999",
+      "locator": "p. 128",
+      "citation_status": "cited",
+      "notes": "The next rule voices the fricative /ʃ/ of a coda (Cruz-Ferreira 1999, Handbook of the IPA, p. 128). ⟨tch⟩ spells an affricate, not that fricative, and keeps its value before a voiced consonant."
+    },
+    {
       "id": "PT_CODA_S_VOICING_INTERNAL",
       "phonemes": [
         "s",
