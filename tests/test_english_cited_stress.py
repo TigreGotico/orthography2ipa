@@ -122,3 +122,14 @@ def test_closed_sets_and_silent_e_before_a_suffix(word, british, american):
 @pytest.mark.parametrize("lang", ["en-CA", "en-IE", "en-GB-x-scotland"])
 def test_a_rhotic_accent_keeps_the_r_of_these_words(lang):
     assert G2P(lang).transcribe_word("hereby") == "hɪəɹˈbaɪ"
+
+
+@pytest.mark.parametrize("word, british, american", [
+    # Britfone 3.0.1 and CMUdict
+    ("receipt", "ɹɪˈsiːt", "ɹɪˈsit"), ("clerk", "ˈklɑːk", "ˈklɝk"), ("oven", "ˈʌvən", "ˈʌvən"),
+    ("bicycle", "ˈbaɪsɪkəl", "ˈbaɪsɪkəl"), ("mosquito", "məˈskiːtəʊ", "məˈskitoʊ"), ("ache", "ˈeɪk", "ˈeɪk"),
+    ("sphere", "ˈsfɪə", "ˈsfɪɹ"), ("ohio", "əʊˈhaɪəʊ", "oʊˈhaɪoʊ"), ("queue", "ˈkjuː", "ˈkju"),
+])
+def test_frequent_words_with_an_irregular_spelling(word, british, american):
+    assert G2P("en-GB").transcribe_word(word) == british
+    assert G2P("en-US").transcribe_word(word) == american
