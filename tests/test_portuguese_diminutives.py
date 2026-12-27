@@ -1,0 +1,68 @@
+"""A diminutive in -zinho or -zito has its main stress on the suffix, and the base keeps its stressed vowel.
+
+Vigário (2003, section 3.1, ex. 341) for European Portuguese; Basilio (2022,
+p. 72), in Ribeiro & Silva (2024), for Brazilian Portuguese.
+"""
+import pytest
+
+from orthography2ipa import G2P
+
+
+@pytest.fixture(scope="module")
+def european():
+    return G2P("pt-PT")
+
+
+@pytest.fixture(scope="module")
+def brazilian():
+    return G2P("pt-BR")
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("cãozinho", "ˌkɐ̃w̃ˈziɲu"),
+    ("pãezinhos", "ˌpɐ̃j̃ˈziɲuʃ"),
+    ("cafezinho", "kɐˌfɛˈziɲu"),       # Infopédia kafɛˈziɲu
+    ("pobrezinho", "ˌpɔbɾɨˈziɲu"),     # Infopédia pɔbrəˈziɲu
+    ("bebezinho", "bɛˌbɛˈziɲu"),
+    ("avozinho", "ɐˌvoˈziɲu"),         # Vigário: avozito with [o]
+    ("avozinha", "ɐˌvɔˈziɲɐ"),
+    ("avezinha", "ˌavɨˈziɲɐ"),
+    ("homenzinho", "ɔmɐ̃j̃ˈziɲu"),      # Infopédia ɔmãj̃ˈziɲu
+])
+def test_european(european, word, expected):
+    assert european.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("cãozinho", "ˌkɐ̃w̃ˈzĩɲu"),
+    ("cafezinho", "kaˌfɛˈzĩɲu"),
+    ("bebezinho", "beˌbeˈzĩɲu"),
+])
+def test_brazilian(brazilian, word, expected):
+    assert brazilian.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("vizinho", "viˈziɲu"),
+    ("cozinha", "kuˈziɲɐ"),
+    ("rapazinho", "ʁɐpɐˈziɲu"),
+    ("cruzinha", "kɾuˈziɲɐ"),
+])
+def test_a_stem_in_z_is_one_word(european, word, expected):
+    assert european.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("amnésia", "ɐmˈnɛzjɐ"),           # Infopédia aˈmnɛzja
+    ("indemnizar", "ĩdɨmniˈzaɾ"),      # ĩdəmniˈzar
+    ("omnipotente", "ɔmnipuˈtẽtɨ"),    # ɔmnipuˈtẽtə
+])
+def test_the_m_of_mn_is_a_consonant(european, word, expected):
+    assert european.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("site", "ˈsajt"), ("bebé", "bɛˈbɛ"), ("violeta", "vjuˈletɐ"), ("croissant", "kɾwaˈsɐ̃"),
+])
+def test_a_word_row_has_the_infopedia_reading(european, word, expected):
+    assert european.transcribe_word(word) == expected

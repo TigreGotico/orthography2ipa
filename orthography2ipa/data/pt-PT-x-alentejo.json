@@ -373,7 +373,7 @@
     }
   ],
   "word_exceptions": {
-    "o": "u",
+    "e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp", "o": "u",
     "os": "uʃ",
     "no": "nu",
     "nos": "nuʃ",
@@ -392,7 +392,6 @@
     "source": "wikidata",
     "notes": "the Alto Alentejo (Portalegre, Évora, Beja) — a subregion-level point. [Wikidata Q443376 P625]"
   },
-  "word_exceptions_base": "pt-PT",
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

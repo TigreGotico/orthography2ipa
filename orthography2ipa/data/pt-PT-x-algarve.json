@@ -229,7 +229,7 @@
     }
   ],
   "word_exceptions": {
-    "o": "u",
+    "e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp", "o": "u",
     "os": "uʒ",
     "no": "nu",
     "nos": "nuʒ",
@@ -248,7 +248,6 @@
     "source": "wikidata",
     "notes": "the Algarve — Portugal's southernmost region (Faro, Portimão, Lagos). [Wikidata Q26831 P625]"
   },
-  "word_exceptions_base": "pt-PT",
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

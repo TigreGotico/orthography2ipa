@@ -687,7 +687,7 @@
     "source": "wikidata",
     "notes": "Porto — the city the Portuense variety is named for. [Wikidata Q36433 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

@@ -173,7 +173,7 @@ def test_initial_s_before_a_consonant_is_s(g2p, word, expected):
     ("estar", "iʃˈtaɾ"),
     ("pasta", "ˈpaʃtɐ"),
     ("mesmo", "ˈmeʒmu"),
-    ("show", "ˈʃɔw"),
+    ("show", "ˈʃow"),
 ])
 def test_a_coda_s_and_sh_do_not_change(g2p, word, expected):
     assert g2p.transcribe_word(word) == expected

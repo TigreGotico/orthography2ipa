@@ -2619,10 +2619,8 @@ function P:hiatus_positions(word)
             if startswith(rest, g) then hit = false; break end
           end
         end
-        if not hit then
-          for _, o in ipairs(rule.atonic_onsets or {}) do
-            if startswith(rest, o) then hit = true; atonic[k] = true; break end
-          end
+        for _, o in ipairs(rule.atonic_onsets or {}) do
+          if startswith(rest, o) then hit = true; atonic[k] = true; break end
         end
         if hit then found[#found + 1] = k end
       end

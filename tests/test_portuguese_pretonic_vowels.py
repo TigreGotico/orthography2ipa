@@ -12,7 +12,7 @@ WORDS = [
     # open pretonic vowel, a fact of the word (Vigário 2003: 72)
     ("direção", "diɾɛˈsɐ̃w̃"), ("diretor", "diɾɛˈtoɾ"), ("proteção", "pɾutɛˈsɐ̃w̃"), ("detetive", "dɨtɛˈtivɨ"),
     ("esquecer", "ɨʃkɛˈseɾ"), ("aquecer", "ɐkɛˈseɾ"), ("procurar", "pɾɔkuˈɾaɾ"), ("normal", "nɔɾˈmaɫ"),
-    ("sozinho", "sɔˈziɲu"), ("motel", "mɔˈtɛɫ"), ("padaria", "padɐˈɾiɐ"), ("invadir", "ĩvaˈdiɾ"),
+    ("sozinho", "ˌsɔˈziɲu"), ("motel", "mɔˈtɛɫ"), ("padaria", "padɐˈɾiɐ"), ("invadir", "ĩvaˈdiɾ"),
     ("amanhã", "amɐˈɲɐ̃"), ("ação", "aˈsɐ̃w̃"), ("ator", "aˈtoɾ"), ("sobreviver", "sobɾɨviˈveɾ"),
     # the final vowel of a first compound element (Vigário 2003: 71, ex. 83)
     ("autocarro", "awtɔˈkaʁu"), ("microfone", "mikɾɔˈfɔnɨ"), ("supermercado", "supɛɾmɨɾˈkadu"),
@@ -184,7 +184,7 @@ def test_european_lists_do_not_reach_barranquenho():
 
 @pytest.mark.parametrize("word, ipa", [
     ("internet", "ĩtɛɾˈnɛt"), ("habitat", "abiˈtat"), ("laptop", "lɐpˈtɔp"), ("campus", "ˈkɐ̃puʃ"),
-    ("status", "ˈstatuʃ"), ("laser", "ˈlazɛɾ"), ("lasers", "ˈlazɛɾʃ"), ("tsunamis", "tsuˈnɐmiʃ"), ("jacuzzis", "ʒaˈkuziʃ"),
+    ("status", "ˈstatuʃ"), ("laser", "ˈlejzɐɾ"), ("lasers", "ˈlejzɐɾʃ"), ("tsunamis", "tsuˈnɐmiʃ"), ("jacuzzis", "ʒaˈkuziʃ"),
     ("habitats", "abiˈtatʃ"), ("bantu", "ˈbɐ̃tu"), ("scanner", "ˈskɐ̃nɛɾ"),
     ("jacuzzi", "ʒaˈkuzi"), ("taliban", "taliˈbɐ̃"), ("portfolio", "pɔɾtˈfɔlju"),
 ])

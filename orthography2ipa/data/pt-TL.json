@@ -987,7 +987,7 @@
     "source": "wikidata",
     "notes": "Dili. Portuguese is an L2 for nearly all speakers: the capital stands in for the country. [Wikidata Q9310 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
   "audit": {
     "portal_lupo": {
       "conclusion": "mislabeled_gold",
