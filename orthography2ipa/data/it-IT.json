@@ -1816,7 +1816,7 @@
   "stress": {
     "default_position": -2,
     "final_stress_endings": ["ai", "ei"],
-    "penult_stress_endings": ["giono", "ziono", "siono"],
+    "penult_stress_endings": ["giono", "ziono", "siono", "matosi"],
     "antepenult_stress_endings": [
       "abile", "abili", "ibile", "ibili", "evole", "evoli", "aceo", "acea", "acee", "aggine",
       "aggini", "logo", "loga", "grafo", "grafa", "grafi", "metro", "metri", "fono", "ifero",
@@ -2536,7 +2536,7 @@
       "stamperie",
       "garzia"
     ],
-    "stress_words": {
+    "stress_words": {"affermatosi": 3, "allarmatosi": 3, "amatosi": 3, "armatosi": 3, "calmatosi": 3, "chiamatosi": 3, "confermatosi": 3, "consumatosi": 3, "crematosi": 3, "diramatosi": 3, "disarmatosi": 3, "domatosi": 3, "fermatosi": 3, "filmatosi": 3, "firmatosi": 3, "formatosi": 3, "fumatosi": 3, "informatosi": 3, "proclamatosi": 3, "programmatosi": 3, "reclamatosi": 3, "rianimatosi": 3, "ricamatosi": 3, "richiamatosi": 3, "riprogrammatosi": 3, "sistematosi": 3, "spalmatosi": 3, "stimatosi": 3, "tramatosi": 3, "trasformatosi": 3, 
       "accortosi": 3,
       "accortasi": 3,
       "accortisi": 3,
@@ -10095,7 +10095,7 @@
       "notes": "Intervocalic /dz/ is inherently long in Italian (Krämer (2009) The Phonology of Italian (OUP) §7.2; Canepari DiPI): bagno [baɲɲo], aglio [aʎʎo], pesce [peʃʃe], vizio [vittsjo]."
     },
     {"id": "IT_S_ENCLITIC", "phonemes": ["z"], "surface": "s", "grapheme": ["s"], "preceded_by_grapheme": ["o"], "preceded_by_phoneme_2": ["d", "t"], "followed_by_grapheme": ["i", "e"], "word_contains_grapheme": ["andosi", "endosi", "andose", "endose", "atosi", "utosi"], "word_contains_grapheme_not": ["matosi", "vellutosi", "cheratosi", "steatosi", "tanatosi", "patosi", "ematosi"], "source_id": "canepari2026", "citation_status": "cited", "locator": "p. 90 (-VsV-)", "notes": "The ⟨s⟩ of the enclitic si keeps [s], because the pronoun is an element of its own: DìPIn (Canepari 2026, p. 90) prints '/s, ↓z/: affittasi, cercasi, dicesi, offresi, vendesi, accortosi, abituandosi'."},
-    {"id": "IT_S_ENCLITIC_WORD", "phonemes": ["z"], "surface": "s", "grapheme": ["s"], "followed_by_grapheme": ["i"], "followed_by_2": "word_boundary", "word": ["affittasi", "cercasi", "cedesi", "dicasi", "dicesi", "offresi", "messosi", "resosi", "fattosi", "trattasi", "vendesi", "accortosi"], "source_id": "canepari2026", "citation_status": "cited", "locator": "p. 90 (-VsV-)", "notes": "IT_S_ENCLITIC for a finite verb: cercasi, vendesi."},
+    {"id": "IT_S_ENCLITIC_WORD", "phonemes": ["z"], "surface": "s", "grapheme": ["s"], "followed_by_grapheme": ["i"], "followed_by_2": "word_boundary", "word": ["affittasi", "cercasi", "cedesi", "dicasi", "dicesi", "offresi", "messosi", "resosi", "fattosi", "trattasi", "vendesi", "accortosi", "affermatosi", "allarmatosi", "amatosi", "armatosi", "calmatosi", "chiamatosi", "confermatosi", "consumatosi", "crematosi", "diramatosi", "disarmatosi", "domatosi", "fermatosi", "filmatosi", "firmatosi", "formatosi", "fumatosi", "informatosi", "proclamatosi", "programmatosi", "reclamatosi", "rianimatosi", "ricamatosi", "richiamatosi", "riprogrammatosi", "sistematosi", "spalmatosi", "stimatosi", "tramatosi", "trasformatosi"], "source_id": "canepari2026", "citation_status": "cited", "locator": "p. 90 (-VsV-)", "notes": "IT_S_ENCLITIC for a finite verb: cercasi, vendesi."},
     {
       "id": "IT_S_VOICING_BEFORE_VOICED_C",
       "phonemes": [

@@ -78,6 +78,7 @@ def test_dipin_headwords(it, word, ipa):
     # these only look like a verb and a pronoun
     ("lucerne", "luˈtʃerne"), ("lamberti", "lamˈberti"), ("epiteli", "epiˈteli"),
     ("miceli", "miˈtʃeli"), ("quartili", "kwarˈtili"), ("versaci", "verˈsatʃi"),
+    ("emocromatosi", "emokromaˈtozi"), ("edematosi", "edemaˈtozi"), ("toxoplasmatosi", "toksoplazmaˈtozi"),
     ("vellutosi", "velːuˈtozi"), ("adenomatosi", "adenomaˈtɔzi"),
 ])
 def test_a_general_ending_leaves_the_other_nouns_alone(it, word, ipa):
@@ -93,6 +94,7 @@ def test_a_stressed_i_before_a_is_a_nucleus(it, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     # the verb form alone: ˈmesːo, ˈdetːo, akˈkɔrto, ˈzveʎʎa, iɱˈvia, ˈnaviɡa
+    ("fermatosi", "ferˈmatosi"), ("trasformatosi", "trasforˈmatosi"),
     ("messosi", "ˈmesːosi"), ("dettomi", "ˈdetːomi"), ("accortosi", "aˈkːɔrtosi"),
     ("svegliami", "ˈzveʎʎami"), ("inviagli", "iɱˈviaʎʎi"), ("navigalo", "ˈnaviɡalo"),
 ])
