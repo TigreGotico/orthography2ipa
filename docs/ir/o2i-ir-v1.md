@@ -201,7 +201,7 @@ stress.default: i
 stress.cliticless: sset
 stress.words: list of pair of s and i
 stress.neutral: list of pair of s and list of s
-stress.compounds: object, optional
+stress.compounds: object
 stress.compounds.parts: sset
 stress.compounds.links: list of s
 stress.compound_last: i
