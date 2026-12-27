@@ -909,6 +909,7 @@ class AllophoneRule:
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
     followed_by_grapheme_2: Tuple[str, ...] = ()
+    stem_follows: Optional[int] = None
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -1850,7 +1851,7 @@ class LanguageSpec:
     """The morpheme-boundary table: ``first`` rows (``element``, optional
     ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
     The IR route reads it: it lets the position ``stem_initial`` and the rule
-    conditions ``stem_initial`` and ``stem_final`` see a compound or prefix
+    conditions ``stem_initial``, ``stem_final`` and ``stem_follows`` see a compound or prefix
     boundary. A spec with no block of its own takes the block of its
     ``graphemes_base``, else of the same-language ``inherits`` spec
     (:attr:`InheritanceMode.BASE_BLOCK`)."""

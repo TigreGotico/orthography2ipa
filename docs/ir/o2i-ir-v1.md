@@ -747,7 +747,7 @@ The `composition` table lets a rule see the start of the second part of a compou
 4. When the row has `stems`, the word at `e` must start with one of them. Else the word at `e` must start with a string of `second`, or step 2 must find a row at `e` (chaining: `dermato|mio|sarcoma`). A row with `stems` does not chain.
 5. When a row qualifies, add `e` to the set, set `k` to `e` and go to step 2. When no row qualifies, stop.
 
-A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads. A grapheme that covers the boundary, such as a digraph, is neither.
+A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads, and the rule condition `stem_follows: k` gives `["boundary",k]`. A grapheme that covers the boundary, such as a digraph, is neither.
 
 Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
@@ -1862,7 +1862,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `tone_rules` (`tones`, `classes`, `marks`, `table`, `dead_codas`, `no_mark`), `tone_marks_syllable_final` | tone table and bits |
 | `stress: false` | compiler emits no `stress` object |
 | `audit`, `valid_ceiling` | metadata: inert |
-| `composition`, position `stem_initial`, rule conditions `stem_initial` and `stem_final` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
+| `composition`, position `stem_initial`, rule conditions `stem_initial`, `stem_final` and `stem_follows` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
 
 Result: one field in the diff did not fit the first draft of the primitive set. `word_contains_grapheme` is a substring test over the word, and no predicate over slots expresses it, because the data uses substrings that are not entries (pt-PT ⟨oicamente⟩, `ie` ⟨arch⟩). IR v1 adds primitive 12 for it. Every other field lowers to the primitives of 2.3. Four fields needed a mechanism the 7.30.0 engine did not have, and v1 carries each as a primitive: the tokenizer branches for preposed vowels and consonant nuclei, the tone stage and the neighbour mutation. The test shows that new fields mostly need only a compiler change, and that a field which reads a new kind of fact (here, the spelling as a string) still needs a new primitive.
 

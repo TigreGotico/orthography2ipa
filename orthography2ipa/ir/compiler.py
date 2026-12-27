@@ -437,7 +437,7 @@ INERT_POSITIONS = (P.INTERVOCALIC_CROSS_WORD, P.ONSET, P.CODA, P.CONSONANTAL, P.
 def _uses_boundary(spec: LanguageSpec) -> bool:
     """True when a positional entry or an allophone rule reads a morpheme boundary."""
     return (any(P.STEM_INITIAL in pos for pos in (spec.positional_graphemes or {}).values())
-            or any(r.stem_initial is not None or r.stem_final is not None for r in spec.allophone_rules))
+            or any(r.stem_initial is not None or r.stem_final is not None or r.stem_follows for r in spec.allophone_rules))
 
 
 def _composition_table(table) -> dict:
@@ -517,6 +517,8 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
         wanted = getattr(rule, name)
         if wanted is not None:
             slot.append(["boundary", k] if wanted else _not(["boundary", k]))
+    if rule.stem_follows:
+        slot.append(["boundary", rule.stem_follows])
     if rule.word_contains_grapheme:
         slot.append(["word_has", sorted(rule.word_contains_grapheme)])
     if rule.word_contains_grapheme_not:
