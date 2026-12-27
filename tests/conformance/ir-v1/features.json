@@ -63,6 +63,10 @@
   "pt-PT-x-medieval.jsonl",
   20
  ],
+ "compound_parts": [
+  "pt-PT-compound-parts.jsonl",
+  8
+ ],
  "computed_tone": [
   "th.jsonl",
   0
@@ -184,8 +188,8 @@
   0
  ],
  "ipa_diphthongs": [
-  "nl-NL.jsonl",
-  0
+  "it-IT.jsonl",
+  16
  ],
  "mark_closed": [
   "nl-NL.jsonl",
@@ -201,7 +205,7 @@
  ],
  "mark_prefix": [
   "nl-NL.jsonl",
-  47
+  48
  ],
  "marked_nucleus": [
   "ru.jsonl",
