@@ -335,6 +335,7 @@
     "notes": "Glottolog's representative point for Angolar."
   },
   "allophone_rules": [
+    {"id": "PT_M_BEFORE_N", "phonemes": [], "surface": "", "notes": "DISABLED: the rule keeps the consonant of ⟨mn⟩ where European Portuguese has a nasal vowel mark, and the inventory of this spec has no such mark."},
     {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Angolar. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_INITIAL_E_ERGUER",
