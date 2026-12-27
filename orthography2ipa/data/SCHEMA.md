@@ -518,6 +518,8 @@ states its whole block, and its `notes` say how it differs.
 | `noncohering_base_final` | object of string to string | no | The IPA at the end of a base, and the IPA that replaces it before the suffix, because the base does not end the word there. Brazilian Portuguese `{"ɐ": "a"}` makes claramente ˌklaɾaˈmẽt͡ʃi. The keys are tried in sorted order, and the first one that matches wins |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
 | `stress_words` | object | no | Whole-word stress table `{"<word>": n}`. The key is the whole word in lowercase NFC (each hyphen-separated member of a compound is a word). `n` is an integer of 1 or more: the stressed syllable counted from the end (1 last, 2 penult, 3 antepenult). The table is tested before `marked_vowels` and every ending test. A word with fewer than `n` syllables takes the normal decision. Portuguese `{"campus": 2}` stresses *campus* on the first syllable. A `word_exceptions` entry for the word wins |
+| `compound_parts` | array | no | Second parts of compounds. A word that ends in one has the stress of the rest, which is the first part: Dutch `draad` gives *telefoondraad* the stress of *telefoon*. Tested after `stress_words` and `marked_vowels` and before the ending lists. The longest part applies, and it must leave a vowel letter before it. When the rest is an entry of `unstressed_prefixes`, or such an entry and consonants only (*bes-preek*), the word is a derivation and the list does not apply; a first part of that form that is a word (*geld*) needs a row in `stress_words`. The list does not divide two vowel letters that make a digraph. The first part can take the default. The rules read the vowels of the second part with the stress that it has as a word: Dutch *inruilpremie* keeps the [eː] of *premie* |
+| `compound_links` | array | no | Letters that join the parts of a compound (Dutch ⟨s⟩ in *fabrieksmuur*). The first part is read with them, and then without them when no table knows it |
 | `neutral_endings` | object of string to array | no | Endings that leave the stress of the base in place, each with the base endings to try in order. Dutch `{"uten": ["uut"]}` gives *minuten* the stress of *minuut*. The table is the last test before `default_position`. Only the longest ending that matches applies, and an empty array stops the test. The base takes its stress from `stress_words`, `marked_vowels`, an ending list, `second_stress_beginnings` or this table, never from the default. A base ending is not longer than its ending |
 | `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
 | `notes` | string | no | Provenance / convention notes |
@@ -564,7 +566,7 @@ without a location, which is honest, whereas a made-up point is not.
 
 ## Composition Schema
 
-The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it, and `PhonetokTokenizer` does not. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial` key.
+The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it, and `PhonetokTokenizer` does not. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial`, `nucleus_stem_open` and `nucleus_stem_closed` keys.
 
 | Key | Type | Required | Description |
 |---|---|---|---|
@@ -710,6 +712,8 @@ gives the meaning of each position and the order in which they resolve.
 | `"word_final"`              | `GraphemePosition.WORD_FINAL`              |
 | `"stem_initial"`            | `GraphemePosition.STEM_INITIAL`            |
 | `"intervocalic"`            | `GraphemePosition.INTERVOCALIC`            |
+| `"nucleus_stem_open"`       | `GraphemePosition.NUCLEUS_STEM_OPEN`       |
+| `"nucleus_stem_closed"`     | `GraphemePosition.NUCLEUS_STEM_CLOSED`     |
 | `"intervocalic_cross_word"` | `GraphemePosition.INTERVOCALIC_CROSS_WORD` |
 | `"before_vowel"`            | `GraphemePosition.BEFORE_VOWEL`            |
 | `"before_final_vowel"`      | `GraphemePosition.BEFORE_FINAL_VOWEL`      |

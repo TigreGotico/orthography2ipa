@@ -15,7 +15,7 @@ import pytest
 
 from orthography2ipa import G2P
 
-LATIN = ["quota", "quantum", "aquarel", "requiem", "colloquium"]
+LATIN = ["quota", "quantum", "requiem", "colloquium"]
 FRENCH = ["queue", "quotiënt", "equipe", "etiquette", "croquet",
           "communiqué", "quatre-mains"]
 DIALECTS = ["nl-NL", "nl-NL-x-polder", "nl-NL-x-groninge", "nl-NL-x-limburg"]
@@ -35,6 +35,13 @@ def test_listed_french_qu_reads_as_k_spelling(lang, word):
     """The guide writes k, so ⟨qu⟩ must read like a written ⟨k⟩."""
     g2p = G2P(lang)
     assert g2p.transcribe(word) == g2p.transcribe(word.replace("qu", "k"))
+
+
+# Paardekooper p. 12: akwa'rɛl; ipadict nl: /aː.kʋaː.ˈrɛl/. A kw spelling is no
+# listed word, so it hides the stress.
+def test_aquarel_is_stressed_on_the_last_syllable():
+    assert G2P("nl-NL").transcribe("aquarel") == "aːkʋaːˈrɛl"
+    assert G2P("nl-BE").transcribe("aquarel") == "aːkwaːˈrɛl"
 
 
 # The written ending -quent carries the stress, and a kw spelling hides it.

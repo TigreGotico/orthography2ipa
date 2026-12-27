@@ -201,6 +201,9 @@ stress.default: i
 stress.cliticless: sset
 stress.words: list of pair of s and i
 stress.neutral: list of pair of s and list of s
+stress.compounds: object
+stress.compounds.parts: sset
+stress.compounds.links: list of s
 stress.compound_last: i
 stress.mark_diphthongs: list of s
 stress.tonic_after_diphthong: list of s
@@ -709,7 +712,7 @@ positional(slot i):
   return build(flat cands, entry costs)
 ```
 
-Lowering of the 41 emitted positions, in emission order:
+Lowering of the 43 emitted positions, in emission order:
 
 | Position | Predicate |
 |---|---|
@@ -721,6 +724,7 @@ Lowering of the 41 emitted positions, in emission order:
 | `word_final` (first rule) | `["not",["exists",1]]`, and for a spec with `preposed_vowels` `["and",["not",["exists",1]],["not",["and",["ebit",-1,preposed],["not",["reading_vowel",-1]]]]]`. A slot after a silent preposed vowel token is an onset, so a coda reading does not reach it. |
 | `stem_initial` | `["boundary",0]` |
 | `intervocalic` | `["and",["ebit",-1,vowel],["ebit",1,vowel]]` |
+| `nucleus_stem_open` / `nucleus_stem_closed` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],B0]`, where Bk is `["or",["boundary",-k],["and",["not",["ebit",-k-1,vowel]],Bk+1]]` and B3 is `["boundary",-3]` |
 | `nucleus_stressed_open` etc. (4) | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],["syll","idx_eq_stressed"\|...]]` |
 | `open_syllable` / `closed_syllable` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"]]` |
 | `nucleus_stressed`, `nucleus_secondary`, `nucleus_unstressed`, `first_pretonic`, `pretonic`, `posttonic` | `["syll",...]` relations, gated on `["syll","has_stress"]` |
@@ -749,7 +753,7 @@ The `composition` table lets a rule see the start of the second part of a compou
 
 A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads, and the rule condition `stem_follows: k` gives `["boundary",k]`. A grapheme that covers the boundary, such as a digraph, is neither.
 
-Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
+Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. `nucleus_stem_open` and `nucleus_stem_closed` rank after `intervocalic` and before the positions that read stress. They hold on the first vowel of the second part, with at most three consonant slots between the boundary and the vowel. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
 Two limits apply. The search starts at the first letter of the word as the IR groups it, so a first element after an elided article is not found: with the table of it-IT, `dell'aerosol` keeps /z/ and `aerosol` has /s/. The table matches the letters as written, so a first element or a stem with a written accent needs its own row.
 
@@ -1068,6 +1072,17 @@ known(word, sylls, neutral):
   if n <= 1: return none
   if marked_vowels: return first syllable index holding a marked char
   lw = plain_lower(word)                                   # str.lower()
+  for p in stress.compounds.parts, longest first:           # semantics version compound_parts
+    first = lw without p at its end; next p if lw does not end with p or first has no char with bit orth_vowel
+    if the last char of first and the first char of p are two orth_vowel chars that make an entry of stress.mark_diphthongs: next p
+    q = the longest entry of stress.prefixes that first starts with
+    if q exists and first is q: break
+    if q exists, first without q has no char with bit orth_vowel, and first is not listed: break
+                                                           # listed: first without "" or a link at its end is a key of stress.words
+    for link in "" and then stress.compounds.links, in order:
+      stem = first without link at its end; next link if first does not end with link or stem is empty
+      k = known(stem, syllables(stem), true); if k is not none: return min(k, n-1)
+    return min(decide(first, syllables(first)), n-1)
   for e in final endings, longest first:    if lw ends with e: return n-1
   for e in penult endings, longest first:   if lw ends with e: return n-2
   for e in antepenult endings, longest first: if lw ends with e: return max(0, n-3)
@@ -1097,6 +1112,10 @@ decide(word, sylls):
 ```
 
 `stress.words` is the whole-word table. The spec key `stress_words` is an object `{"<word>": n}`, where `n` is an integer of 1 or more: the stressed syllable counted from the end (1 is the last syllable, 2 the penult, 3 the antepenult). The compiler lowercases each key with `str.lower()` and puts it in NFC, and refuses two keys that give the same word. It writes the field `words`, a list of `[key, n]` pairs sorted by key, only when the table is not empty, so an IR without a table has no `words` field and keeps its bytes and its `spec_revision`. The field has no semantics version of its own: the `decision` primitive covers it. The test is the first of the decision, before `marked_vowels` and every ending test. It compares the key with the word as the decision gets it; each hyphen-separated member of a compound is a word for this test (*campus-internet*). When `n` is larger than the number of syllables that the interpreter has for the word, the entry does not apply and the decision continues. A `words` or `overrides` entry of IPA keeps its precedence, because it replaces the whole reading before the decision runs.
+
+`stress.compounds` gives a compound the stress of its first part (Dutch *telefoondraad* has the stress of *telefoon*). The spec key `compound_parts` lists the second parts, and `compound_links` lists the letters that can join the parts (Dutch ⟨s⟩ in *fabrieksmuur*). The longest part that ends the word and leaves a vowel letter before it applies. When the rest is an entry of `unstressed_prefixes`, or such an entry and consonants only, the word is a derivation and the test ends: Dutch *bespreek* is not *besp* + *reek*. A first part of that form that is a word has an entry in `stress.words` (Dutch *geld*). Two vowel letters that make a digraph are not divided, because Dutch writes a hyphen between them in a compound (*zee-eend*). The first part takes its stress from the tables, with and then without a link, and else from the default, so a first part that is a compound is divided again. The test comes after `stress.words` and `marked_vowels` and before the ending lists.
+
+The second part keeps the stress that it has as a word, as a secondary stress with no mark. When the main stress is before the second part, the `syll` relations of 3.6 compare a syllable of the second part with that stress and not with the main stress. The second part has as many syllables at the end of the word as it has alone. In an inflected word that `stress.neutral` takes back to a compound (Dutch *zaktelefoontje*), and the letters of the base begin the word, the second part is that of the base. A respelled base does not count, because *verzamelen* is not *verza* + *meel*. So ⟨e⟩ in Dutch *inruilpremie* is [eː], as in *premie*, although the main stress is on *inruil*.
 
 `stress.neutral` gives an inflected word the stress of its base (Dutch *minuten* has the stress of *minuut*). The spec key `neutral_endings` is an object `{"<ending>": ["<base ending>", ...]}`, and the compiler writes a list of pairs, longest ending first. Only the longest ending that matches applies. An ending with an empty list stops the test, so the word takes the default. The index counts syllables from the start of the base, and it stands for the word also. A base ending is not longer than its ending. A base as long as the word does not use the table again, so the test ends for every table. The default of the base is not used: when no table knows the base, the word takes its own default.
 
@@ -1842,6 +1861,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `second_stress_beginnings` | decision list entry: a prefix test on the lowercased word. The compiler writes `stress.second` only when the list is not empty |
 | `stress_words` | `stress.words`, the first test of the decision |
 | `neutral_endings` | `stress.neutral`, the last table test of the decision, before the default. The compiler writes it only when the object is not empty |
+| `compound_parts`, `compound_links` | `stress.compounds`, the table test before the ending lists. The compiler writes it only when `compound_parts` is not empty |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
@@ -1921,6 +1941,7 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.cliticless` | `cliticless` |
 | `stress.words` | none: the `decision` primitive covers it |
 | `stress.neutral` | `neutral_endings` |
+| `stress.compounds` | `compound_parts` |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
@@ -2040,6 +2061,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.1 | The table `composition`, the predicate node `boundary`, the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` (3.4.1) | `composition`, `node.boundary` |
 | 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
 | 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
+| 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
 
 ## 9. Semantic changes from the rules engine
 

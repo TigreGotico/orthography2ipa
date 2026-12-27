@@ -37,13 +37,13 @@ def nl():
     ("persoon", "pɛɹˈsoun"), ("monnik", "ˈmɔnɪk"), ("kennis", "ˈkɛnɪs"),
     # one ⟨th⟩ in a name, a loan or a Greek stem, and two morphemes in a compound
     ("arthur", "ˈɑɹtʏɹ"), ("nathalie", "naːˈtaːli"), ("smoothie", "smouˈti"), ("lotharingen", "ˈloutaːrɪŋən"),
-    ("krediethypotheek", "kreiditɦipouˈteik"), ("gastheren", "ˈχɑstɦərən"), ("boothuis", "ˈboutɦœys"),
+    ("krediethypotheek", "kreiˈditɦipouteik"), ("gastheren", "ˈχɑstɦərən"), ("boothuis", "ˈboutɦœys"),
     ("nathals", "ˈnaːtɦɑls"), ("esthetiek", "ɛstəˈtik"),
     # only the French ⟨g⟩ of a compound is [ʒ]
-    ("energiegebruik", "ˈeinɛɹʒiχəbrœyk"), ("bagagewagen", "ˈbaːχaːʒəʋaːχən"), ("bagagerek", "ˈbaːχaːʒərɛk"),
-    ("genezingspercentage", "χənəzɪŋspəɹsɛnˈtaːʒə"), ("sportagenda", "ˈspɔɹtaːχəndaː"),
+    ("energiegebruik", "einɛɹˈʒiχəbrœyk"), ("bagagewagen", "baːˈχaːʒəʋaːχən"), ("bagagerek", "ˈbaːχaːʒərɛk"),
+    ("genezingspercentage", "χəˈneizɪŋspɛɹsɛntaːʒə"), ("sportagenda", "ˈspɔɹtaːχɛndaː"),
     ("cameragebruik", "ˈkaːməraːχəbrœyk"), ("gecorrigeerd", "χəkɔriˈʒeᵊɹt"),
-    ("montagebouw", "ˈmɔntaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "ˈmaːlaːriaːχəbit"),
+    ("montagebouw", "ˈmɔntaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "maːˈlaːriaːχəbit"),
     # ⟨ï⟩ before ⟨sm⟩ is lax: INT egoisme eː.ɣoː.ˈʋɪs.mə
     ("egoïsme", "eiχouˈɪsmə"), ("atheïsme", "aːteiˈɪsmə"),
     ("maïs", "ˈmɑis"), ("maïskolf", "ˈmɑiskɔlf"), ("lamaïsme", "laːmaːˈɪsmə"),
@@ -52,7 +52,7 @@ def nl():
     ("cederen", "ˈseidərən"), ("computeren", "kɔmˈpjutərən"),
     ("amethyst", "ˈaːmətist"), ("ernstheem", "ˈɛɹnstɦeim"), ("gruisthee", "ˈχrœystei"),
     # -tie and -tiek before a vowel
-    ("boetiekunie", "butiˈkyni"), ("politiekadviseur", "poulitikɑtfiˈsøᵊɹ"), ("politiekaart", "pouˈlitsikaːɹt"),
+    ("boetiekunie", "butiˈkyni"), ("politiekadviseur", "pouliˈtikɑtfisøᵊɹ"), ("politiekaart", "pouˈlitsikaːɹt"),
     ("atletiekunie", "ɑtlətiˈkyni"), ("politiekunde", "pouˈlitikʏndə"), ("politiekantoor", "pouˈlitsikɑntoᵊɹ"),
     # afro- is not the prefix af-
     ("afro", "ˈaːfrou"), ("afro-look", "ˈaːfrou ˈlouk"), ("afronden", "ˈɑfrɔndən"),

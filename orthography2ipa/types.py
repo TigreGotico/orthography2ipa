@@ -398,6 +398,8 @@ class StressRules:
     cliticless_words: Tuple[str, ...] = ()
     stress_words: Tuple[Tuple[str, int], ...] = ()
     neutral_endings: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()
+    compound_parts: Tuple[str, ...] = ()
+    compound_links: Tuple[str, ...] = ()
     coda_liquid_capture: bool = False
     mark_closed_vowels: Tuple[str, ...] = ()
     mark_closed_onsets: Tuple[str, ...] = ()
@@ -451,6 +453,16 @@ class GraphemePosition(str, Enum):
     compound or prefixed word, as the spec's ``composition`` table finds it. It
     ranks before ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
     E.g., Italian ⟨s⟩ → [s] in *girasole*, against [z] in *casa*."""
+
+    NUCLEUS_STEM_OPEN = "nucleus_stem_open"
+    """The first vowel of the second part of a compound or prefixed word, in an
+    open syllable, as the spec's ``composition`` table finds the part. It ranks
+    after ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
+    E.g., Dutch ⟨e⟩ → [eː] in *uitkering*, against [ə] in *moeder*."""
+
+    NUCLEUS_STEM_CLOSED = "nucleus_stem_closed"
+    """``NUCLEUS_STEM_OPEN`` for a closed syllable.
+    E.g., Dutch ⟨e⟩ → [ɛ] in *slotvers*."""
 
     INTERVOCALIC_CROSS_WORD = "intervocalic_cross_word"
     """Between vowels across a word boundary (V#_V or V_#V).

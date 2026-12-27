@@ -27,12 +27,12 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 3}
+M.SPEC_VERSION = {1, 4}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, compound_parts = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compounds = Ob{parts = SSET, links = Lt(S_)}, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -754,6 +754,24 @@ function M.new(doc, donors)
       self._neutral[pair[1]] = pair[2]
       if self._neutral_lengths[#self._neutral_lengths] ~= length then
         self._neutral_lengths[#self._neutral_lengths + 1] = length
+      end
+    end
+    local compounds = self.stress.compounds or {parts = {}, links = {}}
+    self._compound_parts, self._compound_lengths, self._compound_links = {}, {}, {""}
+    local seen = {}
+    for part in pairs(setof(compounds.parts)) do
+      self._compound_parts[part] = true
+      if not seen[slen(part)] then
+        seen[slen(part)] = true
+        self._compound_lengths[#self._compound_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._compound_lengths, function(a, b) return a > b end)
+    for _, link in ipairs(compounds.links) do self._compound_links[#self._compound_links + 1] = link end
+    self._compound_seams = {}
+    for _, d in ipairs(self.stress.mark_diphthongs) do
+      if slen(d) == 2 and self:_c(at(d, 0), "orth_vowel") and self:_c(at(d, 1), "orth_vowel") then
+        self._compound_seams[d] = true
       end
     end
     local onsets = self.stress.mark_onsets
@@ -1554,6 +1572,7 @@ function P:_syll(rel, ctx, i)
   local st = ctx.stressed
   if rel == "has_stress" then return st ~= nil and idx ~= nil end
   if st == nil or idx == nil then return false end
+  if ctx.second ~= nil and idx >= ctx.second[1] then st = ctx.second[2] end
   if rel == "idx_eq_stressed" then return idx == st end
   if rel == "idx_lt_stressed" then return idx < st end
   if rel == "idx_gt_stressed" then return idx > st end
@@ -1634,9 +1653,9 @@ end
 -- ─── S7: allophony ─────────────────────────────────────────────────────────
 
 local NO_BOUNDS = {}
-local function Ctx(entries, tokens, syll_idx, stressed, secondary, cands, source, aperture, bounds)
+local function Ctx(entries, tokens, syll_idx, stressed, secondary, second, cands, source, aperture, bounds)
   return {entries = entries, tokens = tokens, syll_idx = syll_idx, stressed = stressed,
-          secondary = secondary or {}, cands = cands, source = source or "", aperture = aperture,
+          secondary = secondary or {}, second = second, cands = cands, source = source or "", aperture = aperture,
           bounds = bounds or NO_BOUNDS}
 end
 
@@ -1701,13 +1720,13 @@ local function join_graphemes(tokens)
   return concat(out)
 end
 
-function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
   local out = copy(cands)
   for _, run in ipairs(runs) do
     local start, e = run[1], run[2]
     local toks = lsl(tokens, start, e)
     local ctx = Ctx(lsl(entries, start, e), toks, syll_idx and lsl(syll_idx, start, e) or nil,
-                    stressed, secondary, lsl(cands, start, e), join_graphemes(toks), nil, bounds)
+                    stressed, secondary, second, lsl(cands, start, e), join_graphemes(toks), nil, bounds)
     for loc = 0, e - start - 1 do
       local new = self:_rescore_slot(ctx, loc)
       if new ~= nil then out[start + loc + 1] = ssort(new, by_cost_then_ipa) end
@@ -1857,6 +1876,10 @@ function P:_inserted_vowel_context(ctx, i)
   local new = {}
   for k, v in pairs(ctx) do new[k] = v end
   new.syll_idx, new.stressed = syll_idx, stressed
+  if ctx.second ~= nil then
+    local first, tonic = ctx.second[1], ctx.second[2]
+    new.second = {first > before and first + 1 or first, tonic > before and tonic + 1 or tonic}
+  end
   return new
 end
 
@@ -2003,7 +2026,7 @@ function P:_word_paths(word, width)
   end
   local syll_idx, stressed, runs, aperture
   local bounds = self:_boundaries(word)
-  local secondary = {}
+  local secondary, second = {}, nil
   if T(self.word.context_beam) and #g_tokens > 0 then
     runs = {{0, #g_tokens}}
     local sylls = {}
@@ -2012,6 +2035,7 @@ function P:_word_paths(word, width)
       stressed = #sylls > 1 and self:detect_stress(word, sylls) or 0
       if self:_is_cliticless(word) then stressed = NO_STRESS end
       secondary = self:secondary_positions(#sylls, stressed)
+      second = self:_second_part(word, sylls, stressed)
     end
     syll_idx = self:_map_tokens_to_syllables(g_tokens, sylls)
     if self.syll.silent_tail ~= nil then aperture = self:_aperture(sylls, syll_idx) end
@@ -2033,7 +2057,7 @@ function P:_word_paths(word, width)
   for _, run in ipairs(runs) do
     local start, e = run[1], run[2]
     local ctx = Ctx(lsl(entries, start, e), lsl(g_tokens, start, e),
-                    syll_idx and lsl(syll_idx, start, e) or nil, stressed, secondary, nil, nil,
+                    syll_idx and lsl(syll_idx, start, e) or nil, stressed, secondary, second, nil, nil,
                     aperture and lsl(aperture, start, e) or nil, bounds)
     for loc = 0, e - start - 1 do
       cands[start + loc + 1] = self:_branches(ctx, loc, g_tokens[start + loc + 1])
@@ -2041,7 +2065,7 @@ function P:_word_paths(word, width)
   end
   if T(self._allo) then
     for _ = 1, self._allo.passes do
-      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
     end
   end
   self:_constrain_nasal_carriers(cands)
@@ -2672,6 +2696,8 @@ function P:_known_stress(word, sylls, neutral)
       end
     end
   end
+  local index = self:_compound_stress(lowered)
+  if index ~= nil then return min(index, n - 1) end
   for _, ending in ipairs(st.final) do if endswith(lowered, ending) then return n - 1 end end
   for _, ending in ipairs(st.penult) do if endswith(lowered, ending) then return n - 2 end end
   for _, ending in ipairs(st.antepenult) do if endswith(lowered, ending) then return max(0, n - 3) end end
@@ -2689,6 +2715,92 @@ function P:_known_stress(word, sylls, neutral)
     end
   end
   return nil
+end
+
+function P:_has_vowel(text)
+  for _, ch in ipairs(chars(text)) do if self:_c(ch, "orth_vowel") then return true end end
+  return false
+end
+
+-- Whether first, with or without a link, is an entry of the word table.
+function P:_listed(first)
+  for _, link in ipairs(self._compound_links) do
+    if endswith(first, link) and self._stress_words[sl(first, 0, slen(first) - slen(link))] ~= nil then return true end
+  end
+  return false
+end
+
+-- The length of the second part of a compound, or 0 for another word.
+function P:_compound_part(lowered)
+  local size = slen(lowered)
+  for _, length in ipairs(self._compound_lengths) do
+    local cut = size - length
+    if cut > 0 and self._compound_parts[sl(lowered, cut)] then
+      local first = sl(lowered, 0, cut)
+      if self:_has_vowel(first) and not self._compound_seams[sl(lowered, cut - 1, cut + 1)] then
+        for _, prefix in ipairs(self.stress.prefixes or {}) do
+          if startswith(first, prefix) then
+            if first == prefix or not self:_has_vowel(sl(first, slen(prefix))) and not self:_listed(first) then
+              return 0
+            end
+            break
+          end
+        end
+        return length
+      end
+    end
+  end
+  return 0
+end
+
+-- The stress of the first part of a compound, or nil for another word.
+function P:_compound_stress(lowered)
+  local length = self:_compound_part(lowered)
+  if length == 0 then return nil end
+  local first = sl(lowered, 0, slen(lowered) - length)
+  for _, link in ipairs(self._compound_links) do
+    if slen(link) < slen(first) and endswith(first, link) then
+      local stem = sl(first, 0, slen(first) - slen(link))
+      local index = self:_known_stress(stem, self:syllables(stem), true)
+      if index ~= nil then return index end
+    end
+  end
+  return self:detect_stress(first, self:syllables(first))
+end
+
+-- The first syllable of the second part of a compound, and the syllable that
+-- is stressed when the part is a word, or nil.
+function P:_second_part(word, sylls, stressed)
+  local lowered = self:lower(word)
+  local length = self:_compound_part(lowered)
+  local finish = #sylls
+  if length == 0 then
+    lowered, length = self:_compound_base(lowered)
+    finish = #self:syllables(lowered)
+  end
+  if length == 0 or stressed < 0 then return nil end
+  local part = sl(lowered, slen(lowered) - length)
+  local own = self:syllables(part)
+  local start = finish - #own
+  if start <= stressed or start >= #sylls then return nil end
+  return {start, min(start + self:detect_stress(part, own), #sylls - 1)}
+end
+
+-- The compound that lowered is, with an ending added, and the length of its second part.
+function P:_compound_base(lowered)
+  local size = slen(lowered)
+  for _, ending_length in ipairs(self._neutral_lengths) do
+    local bases = ending_length < size and self._neutral[sl(lowered, size - ending_length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do
+        local stem = sl(lowered, 0, size - ending_length) .. base
+        local length = startswith(lowered, stem) and self:_compound_part(stem) or 0
+        if length > 0 then return stem, length end
+      end
+      break
+    end
+  end
+  return lowered, 0
 end
 
 function P:detect_stress(word, sylls)

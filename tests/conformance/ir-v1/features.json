@@ -63,6 +63,10 @@
   "pt-PT-x-medieval.jsonl",
   20
  ],
+ "compound_parts": [
+  "pt-PT-compound-parts.jsonl",
+  8
+ ],
  "computed_tone": [
   "th.jsonl",
   0
@@ -220,8 +224,8 @@
   0
  ],
  "node.boundary": [
-  "pt-PT-x-terceira.jsonl",
-  0
+  "nl-NL.jsonl",
+  13
  ],
  "node.ebit": [
   "lo.jsonl",

@@ -116,6 +116,7 @@ class _Ctx:
     syll_idx: Optional[List[Optional[int]]] = None
     stressed: Optional[int] = None
     secondary: FrozenSet[int] = frozenset()
+    second: Optional[Tuple[int, int]] = None  # first and stressed syllable of the second part of a compound
     aperture: Optional[List[Optional[bool]]] = None
     cands: Optional[List[List[Tuple[str, int]]]] = None
     source: str = ""
@@ -213,6 +214,12 @@ class Interpreter:
             self._stress_words = dict(self.stress.get("words", ()))
             self._neutral = dict(self.stress.get("neutral", ()))
             self._neutral_lengths = sorted({len(ending) for ending in self._neutral}, reverse=True)
+            compounds = self.stress.get("compounds") or {"parts": (), "links": ()}
+            self._compound_parts = frozenset(compounds["parts"])
+            self._compound_lengths = sorted({len(part) for part in self._compound_parts}, reverse=True)
+            self._compound_links = ("", *compounds["links"])
+            self._compound_seams = frozenset(d for d in self.stress["mark_diphthongs"]
+                                             if len(d) == 2 and all(self._c(ch, "orth_vowel") for ch in d))
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
@@ -922,6 +929,8 @@ class Interpreter:
             return st is not None and idx is not None
         if st is None or idx is None:
             return False
+        if ctx.second is not None and idx >= ctx.second[0]:
+            st = ctx.second[1]
         if rel == "idx_eq_stressed":
             return idx == st
         if rel == "idx_lt_stressed":
@@ -974,12 +983,12 @@ class Interpreter:
 
     # ─── S7: allophony ───────────────────────────────────────────────
     def _rescore_pass(self, runs: List[Tuple[int, int]], tokens: List[Token], entries: List[int],
-                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary,
+                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary, second,
                       bounds: FrozenSet[int]) -> List[list]:
         out = list(cands)
         for start, end in runs:
             ctx = _Ctx(entries[start:end], tokens[start:end],
-                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
+                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary, second,
                        cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]),
                        bounds=bounds)
             for local in range(end - start):
@@ -1114,7 +1123,8 @@ class Interpreter:
         syll_idx = list(ctx.syll_idx)
         syll_idx[i] = before + 1
         stressed = ctx.stressed + 1 if ctx.stressed > before else ctx.stressed
-        return replace(ctx, syll_idx=syll_idx, stressed=stressed)
+        second = ctx.second and tuple(k + 1 if k > before else k for k in ctx.second)
+        return replace(ctx, syll_idx=syll_idx, stressed=stressed, second=second)
 
     def _realize_one_segment(self, seg: str, segments: List[str], k: int, ctx: _Ctx, i: int,
                              slot_ctx: _Ctx) -> Optional[str]:
@@ -1235,6 +1245,7 @@ class Interpreter:
         syll_idx = None
         stressed: Optional[int] = None
         secondary: FrozenSet[int] = frozenset()
+        second: Optional[Tuple[int, int]] = None
         aperture = None
         if context and g_tokens:
             runs = [(0, len(g_tokens))]
@@ -1246,6 +1257,7 @@ class Interpreter:
                 if self._is_cliticless(word):
                     stressed = _NO_STRESS
                 secondary = self.secondary_positions(len(sylls), stressed)
+                second = self._second_part(word, sylls, stressed)
             syll_idx = self._map_tokens_to_syllables(g_tokens, sylls)
             if "silent_tail" in self.syll:
                 aperture = self._aperture(sylls, syll_idx)
@@ -1264,7 +1276,7 @@ class Interpreter:
         cands: List[List[Tuple[str, int]]] = [[] for _ in g_tokens]
         for start, end in runs:
             ctx = _Ctx(entries[start:end], g_tokens[start:end],
-                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
+                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary, second,
                        aperture[start:end] if aperture is not None else None, bounds=bounds)
             for local in range(end - start):
                 cands[start + local] = self._branches(ctx, local, g_tokens[start + local])
@@ -1273,7 +1285,7 @@ class Interpreter:
                      for slot in self.hooks.rescore(word, g_tokens, cands, syll_idx, stressed)]
         if self._allo and allophony:
             for _ in range(self._allo["passes"]):
-                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
         return g_tokens, cands
 
     def lattice(self, word: str) -> List[Tuple[Token, List[Tuple[str, int]]]]:
@@ -1712,6 +1724,9 @@ class Interpreter:
             for idx, syllable in enumerate(sylls):
                 if any(ch in marked for ch in syllable):
                     return idx
+        index = self._compound_stress(lowered)
+        if index is not None:
+            return min(index, n - 1)
         for ending in st["final"]:
             if lowered.endswith(ending):
                 return n - 1
@@ -1734,6 +1749,77 @@ class Interpreter:
                         return index
                 return None
         return None
+
+    def _compound_part(self, lowered: str) -> int:
+        """The length of the second part of a compound, or 0 for another word."""
+        prefixes = self.stress.get("prefixes", ())
+        for length in self._compound_lengths:
+            first = lowered[:-length]
+            if lowered[-length:] not in self._compound_parts or not self._has_vowel(first):
+                continue
+            seam = lowered[-length - 1:len(lowered) - length + 1]
+            if seam in self._compound_seams:
+                continue
+            for prefix in prefixes:
+                if first.startswith(prefix):
+                    if first == prefix or not self._has_vowel(first[len(prefix):]) and not self._listed(first):
+                        return 0
+                    break
+            return length
+        return 0
+
+    def _has_vowel(self, text: str) -> bool:
+        return any(self._c(ch, "orth_vowel") for ch in text)
+
+    def _listed(self, first: str) -> bool:
+        """Whether *first*, with or without a link, is an entry of the word table."""
+        return any(first.endswith(link) and first[:len(first) - len(link)] in self._stress_words
+                   for link in self._compound_links)
+
+    def _compound_stress(self, lowered: str) -> Optional[int]:
+        """The stress of the first part of a compound, or None for another word."""
+        length = self._compound_part(lowered)
+        if not length:
+            return None
+        first = lowered[:-length]
+        for link in self._compound_links:
+            stem = first[:len(first) - len(link)]
+            if stem and first.endswith(link):
+                index = self._known_stress(stem, self.syllables(stem))
+                if index is not None:
+                    return index
+        return self.detect_stress(first, self.syllables(first))
+
+    def _second_part(self, word: str, sylls: Sequence[str], stressed: int) -> Optional[Tuple[int, int]]:
+        """The first syllable of the second part of a compound, and the syllable
+        that is stressed when the part is a word, or None."""
+        lowered = self.lower(word)
+        length = self._compound_part(lowered)
+        end = len(sylls)
+        if not length:
+            lowered, length = self._compound_base(lowered)
+            end = len(self.syllables(lowered))
+        if not length or stressed < 0:
+            return None
+        part = lowered[-length:]
+        own = self.syllables(part)
+        start = end - len(own)
+        if start <= stressed or start >= len(sylls):
+            return None
+        return start, min(start + self.detect_stress(part, own), len(sylls) - 1)
+
+    def _compound_base(self, lowered: str) -> Tuple[str, int]:
+        """The compound that *lowered* is, with an ending added, and the length of its second part."""
+        for ending_length in self._neutral_lengths:
+            bases = self._neutral.get(lowered[-ending_length:]) if ending_length < len(lowered) else None
+            if bases is not None:
+                for base in bases:
+                    stem = lowered[:-ending_length] + base
+                    length = self._compound_part(stem) if lowered.startswith(stem) else 0
+                    if length:
+                        return stem, length
+                break
+        return lowered, 0
 
     def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
         n = len(sylls)

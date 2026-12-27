@@ -363,6 +363,15 @@ def _V(k):
 _N0 = _or(_V(0), _eb(0, "carries_nucleus"))
 
 
+def _stem_nucleus(k: int = 0) -> list:
+    """A part starts at slot i-k, or up to 3 consonants earlier with no vowel between."""
+    here = ["boundary", -k]
+    return here if k == 3 else _or(here, _and(_not(_V(-k - 1)), _stem_nucleus(k + 1)))
+
+
+_STEM_NUCLEUS = _stem_nucleus()
+
+
 def _final_or_last_audible(k: int) -> list:
     """Slot i+k is the word's last slot, or the last before a silent suffix."""
     return _or(_and(_EX(k), _not(_EX(k + 1))),
@@ -389,6 +398,8 @@ def _positional_rules(spec: LanguageSpec, declared: Dict[P, List[str]]) -> List[
         (P.WORD_FINAL, _and(_not(_EX(1)), _not(took_preposed)) if spec.preposed_vowels else _not(_EX(1))),
         (P.STEM_INITIAL, ["boundary", 0]),
         (P.INTERVOCALIC, _and(_V(-1), _V(1))),
+        (P.NUCLEUS_STEM_OPEN, _and(_N0, ["syll", "open"], _STEM_NUCLEUS)),
+        (P.NUCLEUS_STEM_CLOSED, _and(_N0, ["syll", "closed"], _STEM_NUCLEUS)),
         (P.NUCLEUS_STRESSED_OPEN, _and(_N0, ["syll", "open"], has, eq)),
         (P.NUCLEUS_STRESSED_CLOSED, _and(_N0, ["syll", "closed"], has, eq)),
         (P.NUCLEUS_UNSTRESSED_OPEN, _and(_N0, ["syll", "open"], has, unstressed)),
@@ -436,8 +447,10 @@ INERT_POSITIONS = (P.INTERVOCALIC_CROSS_WORD, P.ONSET, P.CODA, P.CONSONANTAL, P.
 
 def _uses_boundary(spec: LanguageSpec) -> bool:
     """True when a positional entry or an allophone rule reads a morpheme boundary."""
-    return (any(P.STEM_INITIAL in pos for pos in (spec.positional_graphemes or {}).values())
-            or any(r.stem_initial is not None or r.stem_final is not None or r.stem_follows for r in spec.allophone_rules))
+    readers = {P.STEM_INITIAL, P.NUCLEUS_STEM_OPEN, P.NUCLEUS_STEM_CLOSED}
+    return (any(readers & set(pos) for pos in (spec.positional_graphemes or {}).values())
+            or any(r.stem_initial is not None or r.stem_final is not None or r.stem_follows
+                   for r in spec.allophone_rules))
 
 
 def _composition_table(table) -> dict:
@@ -1427,7 +1440,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                                              for p in pos if p in INERT_POSITIONS})},
     }
     aperture = any(p in pos for pos in (spec.positional_graphemes or {}).values()
-                   for p in (P.OPEN_SYLLABLE, P.CLOSED_SYLLABLE, P.NUCLEUS_STRESSED_OPEN,
+                   for p in (P.NUCLEUS_STEM_OPEN, P.NUCLEUS_STEM_CLOSED, P.OPEN_SYLLABLE, P.CLOSED_SYLLABLE, P.NUCLEUS_STRESSED_OPEN,
                              P.NUCLEUS_STRESSED_CLOSED, P.NUCLEUS_UNSTRESSED_OPEN,
                              P.NUCLEUS_UNSTRESSED_CLOSED))
     if expand_allophones:
@@ -1504,6 +1517,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             if len(words) != len(st.stress_words):
                 raise ValueError("stress_words: two keys are the same word in lowercase NFC")
             stress["words"] = [[w, n] for w, n in sorted(words.items())]
+        if st.compound_parts:
+            stress["compounds"] = {"parts": sorted(st.compound_parts), "links": list(st.compound_links)}
         if st.neutral_endings:
             stress["neutral"] = [[e, list(bases)] for e, bases in sorted(st.neutral_endings, key=lambda p: (-len(p[0]), p[0]))]
         if st.quantity_sensitive:

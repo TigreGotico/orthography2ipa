@@ -18,7 +18,7 @@ from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.schema import LanguageSpecModel
-from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec
+from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec, StressRules
 from tests.tok_best import best_ipa
 
 REPO = Path(__file__).resolve().parent.parent
@@ -116,6 +116,24 @@ def test_the_position_stem_initial_ranks_after_word_final_and_before_intervocali
     assert entry["positional"][0][0] == ["boundary", 0]
 
 
+@pytest.mark.parametrize("word,ipa", [
+    ("giremet", "girEmit"),       # gir | e.met: open, no consonant after the boundary; the second ⟨e⟩ is not the first vowel
+    ("girstrepel", "girstrEpil"), # gir | stre.pel: three consonants after the boundary
+    ("girpelt", "girpƐlt"),       # gir | pelt: closed
+    ("girmopel", "girmopil"),     # gir | mo.pel: ⟨e⟩ is not the first vowel of the second part
+    ("gaspelt", "gaspilt"),       # no boundary
+])
+def test_the_first_vowel_of_a_second_part_has_its_own_positions(word, ipa, tmp_path):
+    spec = LanguageSpec(
+        code="xx-comp", name="Made up", family="Test", script="Latin",
+        graphemes={c: [c] for c in "abdegilmnoprstu"}, allophones={},
+        positional_graphemes={"e": {P.NUCLEUS_STEM_OPEN: ["E"], P.NUCLEUS_STEM_CLOSED: ["Ɛ"], P.DEFAULT: ["i"]}},
+        stress=StressRules(stress_mark="", default_position=-1), composition={"first": [{"element": "gir", "stems": ["eme", "strep", "pel", "mop"]}]})
+    doc = _ir_doc(spec)
+    assert Interpreter(doc).transcribe(word) == ipa
+    assert _lua(doc, [word], tmp_path) == [ipa]
+
+
 def test_the_legacy_tokenizer_loads_the_spec_and_ignores_the_table():
     assert isinstance(best_ipa(PhonetokTokenizer(_spec()), "girosole"), str)
 
@@ -170,7 +188,7 @@ def test_the_spec_version_is_the_same_in_python_and_lua():
     import re
     lua = (REPO / "orthography2ipa" / "ir" / "interpreter.lua").read_text(encoding="utf-8")
     found = re.search(r"M\.SPEC_VERSION = \{(\d+), (\d+)\}", lua)
-    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 3)
+    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 4)
 
 
 def test_every_introduced_name_is_a_known_name():

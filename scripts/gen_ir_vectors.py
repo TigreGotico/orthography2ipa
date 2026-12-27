@@ -116,6 +116,8 @@ FRAGMENT_VECTORS = {
         "campus", "Campus", "internet", "cônjuge", "conjuge", "abut", "campus-internet", "café", "casa")),
     "pt-PT-neutral-endings": ("pt-PT", DATA / "ir_fragment_neutral_endings.json", (
         "cactus", "cactuses", "cactusita", "Cactusitas", "minut", "minutes", "minutos", "casaca", "cactusito")),
+    "pt-PT-compound-parts": ("pt-PT", DATA / "ir_fragment_compound_parts.json", (
+        "minutsoral", "Minutoral", "cabelsoral", "cabeloral", "resoral", "soral", "minutsoralsoral", "caboral")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
