@@ -4,7 +4,7 @@
  "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
  "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
  "o2i_version": "11.6.0a2",
- "spec_revision": "sha256:dd0aa5507de675f67bea95fc272382dc1ffc58b100d5524d4ac5837adaa2ac23",
+ "spec_revision": "sha256:503bc783f38d11fff49f11bc7ebd68585dbdec53be4e7862e1c7922ab66e8209",
  "provenance": "llm-corrected",
  "gating": false,
  "harness_version": "1.2",

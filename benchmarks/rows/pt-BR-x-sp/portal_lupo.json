@@ -4,7 +4,7 @@
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
  "o2i_version": "11.6.0a2",
- "spec_revision": "sha256:ad8b7eed0db226fcd3d3c55fe54c28b3addcd89a7dc149438de5c855c86b55e4",
+ "spec_revision": "sha256:fee11ffe4b764413ec2ea7856e455292df8489aca21741eae82a07ef1c90a195",
  "provenance": "lupo-derived",
  "gating": false,
  "harness_version": "1.2",

@@ -583,8 +583,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | pt-AO | portal_lupo | 53144 | 0.2237‡ | 0.9957 | - | 0.1624 | 0.1468 | 0.2278 | 0.2799 | [0.2226, 0.2248] | 0.1127 | research | lupo-derived |
 | pt-AO | portuguese_tts | 20 | 0.1784‡ | - | - | - | - | - | - | [0.1467, 0.2114] | 0.0000 | research | llm-corrected |
 | pt-BR | ipa_childes | 2116 | 0.1897‡ | - | - | 0.1672 | 0.1630 | 0.3303 | 0.3431 | [0.1826, 0.1965] | 0.2954 | production | espeak-derived |
-| pt-BR | ipadict | 95933 | 0.2292 | 0.9898 | - | 0.2263 | 0.2213 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
-| pt-BR | ipadict_corrected | 95933 | 0.2292‡ | 0.9967 | - | 0.2263 | 0.2213 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
+| pt-BR | ipadict | 95933 | 0.2292 | 0.9898 | - | 0.2262 | 0.2213 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
+| pt-BR | ipadict_corrected | 95933 | 0.2292‡ | 0.9967 | - | 0.2262 | 0.2213 | 0.0501 | 0.0516 | [0.2283, 0.2301] | 0.0479 | production | machine-generated |
 | pt-BR | portuguese_tts | 20 | 0.0413‡ | - | - | - | - | - | - | [0.0235, 0.0633] | 0.4000 | production | llm-corrected |
 | pt-BR | portuguese_unified | 23123 | 0.1117 | 0.9917 | - | 0.1088 | 0.1066 | 0.5206 | 0.5296 | [0.1098, 0.1137] | 0.5126 | production | lexicon-derived |
 | pt-BR | portuguese_unified_corrected | 23107 | 0.1108‡ | 0.9919 | - | 0.1083 | 0.1062 | 0.5213 | 0.5303 | [0.1088, 0.1127] | 0.5153 | production | lexicon-derived |
