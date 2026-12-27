@@ -50,3 +50,16 @@ def test_a_syllable_ends_where_the_first_part_ends(dutch, word, expected):
 ])
 def test_afrikaans_does_not_take_the_dutch_data(word, expected):
     assert G2P("af").transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("misschien", "mɪˈsχin"),              # /mɪ.ˈsxiːn/
+    ("misoffer", "ˈmɪsɔfəɹ"),              # /ˈmɪs.ɔ.fər/
+    ("mispel", "ˈmɪspəl"),                 # /ˈmɪs.pəl/
+    ("gelispel", "χəˈlɪspəl"),             # /xə.ˈlɪs.pəl/
+    ("stoethaspel", "ˈstutɦɑspəl"),        # /ˈstut.hɑs.pəl/
+    ("duizenden", "ˈdœyzəndən"),           # duizend /ˈdœy.zənt/
+    ("basisstrategie", "ˈbaːzɪstraːteiχi"),
+])
+def test_a_word_that_only_looks_like_a_compound_keeps_its_reading(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected

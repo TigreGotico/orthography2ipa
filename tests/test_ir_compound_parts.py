@@ -15,7 +15,7 @@ from orthography2ipa.stress import detect_stress
 LUA = Path(__file__).resolve().parent.parent / "scripts" / "ir_lua_cli.lua"
 STRESS = {"default_position": 1, "unstressed_prefixes": ["be"], "schwa_rimes": ["en"], "marked_vowels": ["é"],
           "final_stress_endings": ["ut", "al"], "penult_stress_endings": ["alen"], "stress_words": {"kabel": 1, "potikal": 2},
-          "compound_parts": ["kal", "tikal", "malen"], "compound_links": ["s"]}
+          "compound_parts": ["kal", "tikal", "malen", "fonal"], "compound_links": ["s"]}
 CASES = [
     ("kal", 0),          # a second part alone is no compound
     ("minutkal", 1),     # an ending list knows the first part
@@ -44,6 +44,18 @@ def test_the_stress_of_the_first_part(word, index):
     syllables = interpreter.syllables(word)
     assert interpreter.detect_stress(word, syllables) == index
     assert detect_stress(word, build_stress_rules(STRESS), syllables) == index
+
+
+@pytest.mark.parametrize("word, second", [
+    ("minutkal", (2, 2)),
+    ("kabelfonal", (2, 3)),     # the ending list knows the second part
+    ("fonal", None),            # the part alone is no compound
+    ("bemalen", None),          # a prefix is no first part
+])
+def test_the_second_part_keeps_the_stress_that_it_has_as_a_word(word, second):
+    interpreter = Interpreter(ir())
+    syllables = interpreter.syllables(word)
+    assert interpreter._second_part(word, syllables, interpreter.detect_stress(word, syllables)) == second
 
 
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
