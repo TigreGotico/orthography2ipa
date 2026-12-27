@@ -165,7 +165,7 @@ A provider declares its patches in a second group, `orthography2ipa.lexicon_patc
 
 #### Fragments
 
-A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the engine word data that the rules use: the stressed syllable of a word, which its inflected forms keep, and the parts of a compound. With the parts `telefoon` and `draad`, the engine reads a Dutch compound of the two that no word list holds.
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the engine word data that the rules use: the stressed syllable of a word, which its inflected forms keep, and the parts of a compound. With the Dutch part `hoogte`, the engine can read a compound that ends in `hoogte` and that no word list holds.
 
 `packaged_fragments(code)` returns the fragments of an installed package, for the `fragments` field of `Pipeline`:
 
@@ -188,7 +188,7 @@ A provider declares the fragment in the group `orthography2ipa.fragments`, with 
 
 #### When the entry points are read
 
-Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `transcription_revision()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
+Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `lexicon_revision()`, `transcription_revision()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
 
 The benchmark never enables a packaged lexicon, so the board stays rules-only whatever is installed.
 

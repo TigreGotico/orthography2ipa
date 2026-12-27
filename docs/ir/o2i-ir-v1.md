@@ -1967,7 +1967,7 @@ The normal form makes many equivalent predicates hash equal, but not all. A comp
 
 **Lexicon and provenance.** The IR revision covers the IR only: the spec data, the compile options and the interpreter primitives. It does not cover a lexicon.
 
-`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both:
+`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both, and an installed fragment:
 
 ```
 transcription_revision(lang, patches=False) = "sha256:" + sha256(spec_revision(lang) + "\n" + lexicon_revision(lang, patches=patches))
@@ -2041,9 +2041,10 @@ These names keep their meaning, because outside code depends on them:
 | `phoneme_set(lang)` | `phonemes.py`, package root; the `phonemes` field of the IR that `G2P(lang)` runs, as a frozenset |
 | `phoneme_inventory(spec, lexicon=None)` | `inventory.py`, package root; phonematcher's coverage benchmark (`benchmarks/tasks/coverage.py`) reads it |
 | `packaged_lexicon(lang, patches=)`, `packaged_lexicon_sources(patches=)` | lexicon data for H4 |
+| `packaged_fragments(lang)` | the plugin fragments of an installed package (3.5) |
 | `spec_revision(lang)` | the IR revision of the spec (8.1): a hash of the manifest and the canonical IR |
 | `lexicon_revision(lang, patches=)` | unchanged |
-| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon (8.1) |
+| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon and fragment (8.1) |
 | `exceptions.EngineSourceUnavailable` | unchanged |
 | `allophony.segment_ipa` | IPA utility; stays in Python, and interpreter primitive 11 implements the same rule |
 
