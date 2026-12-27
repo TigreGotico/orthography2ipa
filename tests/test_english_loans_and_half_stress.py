@@ -119,3 +119,66 @@ def test_the_new_rules_leave_other_words(word, ipa):
 def test_full_vowels_and_derived_stress(word, gb, us):
     assert G2P("en-GB").transcribe_word(word) == gb
     assert G2P("en-US").transcribe_word(word) == us
+
+
+@pytest.mark.parametrize("word, stressed", [
+    # Chomsky & Halle 1968, pp. 71-72, 80-83: a strong cluster before a lax last vowel.
+    ("utensil", "tɛn"), ("placenta", "sɛn"), ("appendix", "pɛn"), ("consensus", "sɛn"),
+    # CMUdict, for words of the same shape.
+    ("valenti", "lɛn"), ("cadenza", "dɛn"), ("shevchenko", "tʃɛŋ"), ("comprehensible", "hɛn"),
+    ("inoffensive", "fɛn"), ("fundamentalist", "mɛn"),
+])
+def test_strong_cluster_has_the_stress(word, stressed):
+    assert tail(ipa("en-US", word), stressed)
+
+
+@pytest.mark.parametrize("word", ["eisenberger", "schoenberger", "bancserve", "compuserve"])
+def test_names_and_compounds_keep_the_first_syllable(word):
+    assert ipa("en-US", word).startswith("ˈ")
+
+
+@pytest.mark.parametrize("word, stressed", [("coniferous", "nɪf"), ("vociferous", "sɪf")])
+def test_short_i_before_ferous(word, stressed):
+    """CMUdict CONIFEROUS, VOCIFEROUS."""
+    assert tail(ipa("en-US", word), stressed)
+    assert tail(ipa("en-GB", word), stressed)
+
+
+@pytest.mark.parametrize("word", ["internet", "international", "understand", "supermarket"])
+def test_prefixes_in_er_keep_schwa(word):
+    assert "ɜː" not in ipa("en-GB", word)
+
+
+@pytest.mark.parametrize("word, british, american", [
+    # CMUdict, REITERATE, REALLOCATE, REINTEGRATE, COAGULATE, REINSTATING.
+    ("reiterate", "ɹiːˈaɪtəɹeɪt", "ɹiˈaɪtəɹeɪt"),
+    ("reallocate", "ɹiːˈæləkeɪt", "ɹiˈæləkeɪt"),
+    ("coagulate", "kəʊˈæɡjʊleɪt", "koʊˈæɡjəleɪt"),
+    ("reinstating", "ˌɹiːɪnˈsteɪtɪŋ", "ˌɹiɪnˈsteɪtɪŋ"),
+    ("restatement", "ɹiːˈsteɪtmənt", "ɹiˈsteɪtmənt"),
+])
+def test_a_prefix_vowel_and_a_stem_vowel_are_two_syllables(word, british, american):
+    assert ipa("en-GB", word) == british
+    assert ipa("en-US", word) == american
+
+
+@pytest.mark.parametrize("word, sound", [
+    ("halogen", "ˈhæ"), ("nanosecond", "ˈnæ"), ("stratosphere", "ˈstɹæ"),
+])
+def test_combining_forms_have_a_short_a(word, sound):
+    assert ipa("en-US", word).startswith(sound)
+
+
+@pytest.mark.parametrize("word", ["demonize", "homonym", "categorize", "premonitory"])
+def test_no_half_stress_inside_the_word(word):
+    assert not re.search("oʊn|ɡɔɹ", ipa("en-US", word))
+
+
+@pytest.mark.parametrize("word, american", [
+    # CMUdict, second entries included, and Wiktionary.
+    ("detach", "dɪˈtætʃ"), ("annul", "əˈnʌl"), ("accountability", "əˌkaʊntəˈbɪləti"),
+    ("supervisors", "ˈsupɚvaɪzɚz"), ("undermine", "ˌʌndɚˈmaɪn"), ("sowed", "ˈsoʊd"),
+    ("werewolves", "ˈwɛɹwʊlvz"), ("linoleum", "ləˈnoʊliəm"), ("seychelles", "seɪˈʃɛlz"),
+])
+def test_american_word_rows(word, american):
+    assert ipa("en-US", word) == american
