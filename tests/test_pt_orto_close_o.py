@@ -70,17 +70,17 @@ CUNHA_CINTRA = {
 KEEPS_CLOSE_IN_FEMININE = ("chocho", "fosco", "fofo")
 
 #: Words of the lists that stay out, with the default open vowel. `foro` has the
-#: Infopédia row [ˈfɔru]. `reforço`, `renovo` and `troço` have no row. The noun
-#: sense of `rogo`, `toco` and `tomo` is not clearly the frequent one.
+#: Infopédia row [ˈfɔru]. `renovo` and `troço` have no row. The noun sense of
+#: `tomo` is not clearly the frequent one.
 LIST_WORDS_LEFT_OUT = {
     "foro": "ˈfɔɾu",
-    "reforço": "ʁɨˈfɔɾsu",
     "renovo": "ʁɨˈnɔvu",
     "troço": "ˈtɾɔsu",
-    "rogo": "ˈʁɔɡu",
-    "toco": "ˈtɔku",
     "tomo": "ˈtɔmu",
 }
+
+#: Nouns that are also verb forms. Infopédia prints the noun with the close vowel.
+NOUN_CLOSE = {"reforço": "ʁɨˈfoɾsu", "rogo": "ˈʁoɡu", "toco": "ˈtoku"}
 
 #: Forms outside the list, with the default open vowel. `torta` is an Infopédia
 #: row. The other vowels stay a lead until a source covers them.
@@ -139,6 +139,11 @@ def test_list_word_left_out_keeps_the_default(word: str, ipa: str) -> None:
     assert G2P("pt-PT").transcribe_word(word) == ipa
 
 
+@pytest.mark.parametrize("word,ipa", NOUN_CLOSE.items())
+def test_noun_reading_has_the_close_vowel(word: str, ipa: str) -> None:
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
 @pytest.mark.parametrize("word,ipa", UNCHANGED.items())
 def test_form_outside_the_list_keeps_the_default(word: str, ipa: str) -> None:
     assert G2P("pt-PT").transcribe_word(word) == ipa
@@ -146,7 +151,7 @@ def test_form_outside_the_list_keeps_the_default(word: str, ipa: str) -> None:
 
 @pytest.mark.parametrize("word,ipa", [
     ("aeroporto", "ɐɛɾɔˈpoɾtu"),
-    ("autoaborto", "awtuɐˈboɾtu"),
+    ("autoaborto", "awtɔɐˈboɾtu"),
     ("conforto", "kõˈfoɾtu"),
 ])
 def test_rule_leaves_unstressed_o_alone(word: str, ipa: str) -> None:

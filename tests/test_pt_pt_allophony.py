@@ -41,8 +41,9 @@ def _nfd(code, word):
 # ─── the rules are present and inherited ────────────────────────────────
 
 def test_pt_pt_declares_the_coda_rules():
-    # The lists of open pretonic vowels have one rule for each vowel and next consonant.
-    lists = ("PT_PRETONIC_STEM_", "PT_PRETONIC_WORD_", "PT_PRETONIC_WIKT_")
+    # The lists of open pretonic vowels have one rule for each vowel and next consonant,
+    # and the combining forms have one for each vowel and distance to the boundary.
+    lists = ("PT_COMBINING_", "PT_PRETONIC_STEM_", "PT_PRETONIC_WORD_", "PT_PRETONIC_WIKT_")
     ids = [r.id for r in get("pt-PT").allophone_rules if not r.id.startswith(lists)]
     assert ids == [
         "PT_GU_GLIDE", "PT_QU_GLIDE", "PT_QU_GLIDE_EQUI", "PT_QU_GLIDE_EQUINO",
@@ -53,7 +54,8 @@ def test_pt_pt_declares_the_coda_rules():
         "PT_FINAL_R_O_OPEN", "PT_FINAL_R_A_OPEN", "PT_FINAL_R_E_OPEN_S", "PT_FINAL_R_E_OPEN_PLURAL", "PT_TRANS_VOICED_S",
         "PT_PRETONIC_UI_RISING", "PT_PRETONIC_UI_RISING_NUCLEUS", "PT_MUTE_P", "PT_MUTE_P_WORD",
         "PT_PRETONIC_I_GLIDE_NASAL", "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "PT_EX_CONSONANT_GLIDE",
-        "PT_INITIAL_EX_VOICED", "PT_FINAL_EM_NUCLEUS", "PT_FINAL_EM_GLIDE", "PT_FINAL_AM_GLIDE",
+        "PT_INITIAL_EX_VOICED", "PT_M_BEFORE_N", "PT_E_BEFORE_MN_STRESSED", "PT_E_BEFORE_MN", "PT_O_BEFORE_MN_STRESSED",
+        "PT_O_BEFORE_MN", "PT_FINAL_EM_NUCLEUS", "PT_FINAL_EM_GLIDE", "PT_FINAL_AM_GLIDE",
         "PT_FINAL_ENS_NUCLEUS", "PT_FINAL_ENS_GLIDE", "PT_FINAL_EN_NUCLEUS", "PT_FINAL_EN_CODA",
         "PT_NASAL_A_RAISE", "PT_STRESSED_A_BEFORE_NASAL", "PT_NASAL_E_RAISE", "PT_NASAL_O_RAISE",
         "PT_NASAL_O_UNRED", "PT_NASAL_E_UNRED", "PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL",

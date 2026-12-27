@@ -1171,9 +1171,9 @@ def hiatus_positions(word: str, spec: LanguageSpec) -> FrozenSet[int]:
     :func:`_final_diphthong_candidates`) is kept only when it starts the
     syllable the stress rules stress, over the division that splits every
     candidate. Portuguese ⟨rainha⟩ divides ra-i-nha and the paroxytone default
-    stresses the ⟨i⟩, so it is kept; the ⟨i⟩ of ⟨ruindade⟩ is not stressed,
+    stresses the ⟨i⟩, so it is kept; the ⟨i⟩ of ⟨airbag⟩ is not stressed,
     and that word keeps its diphthong (Acordo Ortográfico 1990, Base X, 2.º
-    and Base XIV, 1.º). ⟨saiu⟩ divides sa-iu, and its final ⟨u⟩ stresses the
+    and Base XIV, 1.º). A candidate from ``atonic_onsets`` is always kept. ⟨saiu⟩ divides sa-iu, and its final ⟨u⟩ stresses the
     ⟨iu⟩ (Base X, 6.º).
     """
     rules = spec.stress

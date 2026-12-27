@@ -439,8 +439,12 @@ class G2P:
 
     @staticmethod
     def _ir_surface(it, word: str) -> str:
-        """*word* as the word views index it: S1, then NFC."""
-        return unicodedata.normalize("NFC", it.prepare(word))
+        """*word* as the word views index it: S1, each grapheme in the case of
+        its key, as :meth:`transcribe` reads a word, then NFC."""
+        text = it.prepare(word)
+        letters = "".join(tok.grapheme + text[tok.position + len(tok.grapheme):tok.position + tok.length]
+                          for tok in it.tokenize(text))
+        return unicodedata.normalize("NFC", letters)
 
     def _ir_key(self, it, word: str, lexicon) -> str:
         """The spelling a word method transcribes: *word* itself when it has an

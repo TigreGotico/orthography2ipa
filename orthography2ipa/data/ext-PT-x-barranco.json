@@ -1923,7 +1923,7 @@
   "notes": "Barranquenho stress per Convenção Ortográfica (2025) pp. 35–36 and Gramática Básica (2025) p. 12. DEFAULT: paroxytone (penult stress) for words ending in a vowel grapheme — INCLUDING final ⟨-i⟩ and ⟨-u⟩, which are the REGULAR ATONE ENDINGS in Barranquenho orthography (Portuguese -e/-o written as -i/-u). Final unmarked ⟨-i⟩/⟨-u⟩ are NOT oxytone triggers: *pássaru* (stress on first syllable), *pequenu* (paroxytone), *libru* (paroxytone). Only ACCENTED ⟨-í⟩/⟨-ú⟩ (or other diacritic-bearing vowels) trigger final stress: *aquí, azú, cantá*. Oxytone final endings: nasal diphthongs ⟨-âu⟩, ⟨-âi⟩, ⟨-ôi⟩ are inherently tonic finals (Convenção pp. 26–27). ORAL FALLING DIPHTHONGS as a word-final nucleus are likewise tonic finals — the regular Portuguese *aguda* rule (Cunha & Cintra, Nova Gramática do Português Contemporâneo, §Ditongos; Convenção pp. 35–36): *depois* [dɨˈpoj], *encontrou* [ẽkõˈtro], *falou*, *comeu*, *partiu*, *currais* [kuˈraj], *fugiu* [fuˈʒiw]. This is why the bare-vowel endings ⟨-i⟩/⟨-u⟩ (atone) are absent while the two-letter diphthong endings ⟨-ei -eu -oi -ou -au -ai -ui -iu⟩ ARE oxytone triggers: an atone final ⟨-i⟩/⟨-u⟩ is a nucleus (paroxytone), but the SAME letter as the second element of a diphthong is an offglide riding on the preceding stressed nucleus. Each diphthong ending is also listed with the weakened coda ⟨-s⟩ (⟨-ois -eis -ais …⟩), since absolute-final /s/ is deleted/aspirated in Barranquenho and would otherwise hide the diphthong from the ending match (*depois*, *currais*). A diphthong whose nucleus carries a written accent (⟨-éu -éi -ói -ãu -ãi -õi⟩) is already oxytone through marked_vowels and needs no ending. Final ⟨-r⟩ and ⟨-l⟩ (tonic) are deleted in Barranquenho canonical orthography and do NOT appear as stress triggers (Portuguese-spelled *brincar*-type forms, where the -r is retained in spelling, are therefore not covered here — a separate final-consonant-deletion concern, not a diphthong one). Portuguese-orthography forms with final -ão/-ãe/-ões do NOT occur in canonical Barranquenho text; the convention writes these as -âu/-âi/-ôi."
  },
  "word_exceptions": {
-  "mal": "mal",
+  "e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp", "mal": "mal",
   "tal": "tal",
   "cual": "kwal",
   "pur": "puɾ",
@@ -1935,7 +1935,6 @@
   "source": "wikidata",
   "notes": "Barrancos (Baixo Alentejo) — the single border municipality Barranquenho is spoken in. [Wikidata Q368867 P625]"
  },
- "word_exceptions_base": "pt-PT",
  "audit": {
   "primary_sources": {
    "conclusion": "sample_too_small",
