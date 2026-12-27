@@ -76,7 +76,7 @@ def test_o_before_a_coda_l_is_close(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("alto", "ˈaɫtu"), ("selva", "ˈsɛɫvɐ"), ("solto", "ˈsɔɫtu"), ("papel", "pɐˈpɛɫ"),
+    ("alto", "ˈaɫtu"), ("selva", "ˈsɛɫvɐ"), ("solto", "ˈsoɫtu"), ("papel", "pɐˈpɛɫ"),
     ("faldas", "ˈfaɫdɐʃ"),
 ])
 def test_stressed_vowel_keeps_its_reading(word, ipa):

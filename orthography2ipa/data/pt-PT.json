@@ -5972,6 +5972,21 @@
         "o"
       ],
       "word": [
+        "torno",
+        "estorno",
+        "solto",
+        "solta",
+        "soltos",
+        "soltas",
+        "toco",
+        "choro",
+        "forro",
+        "folgo",
+        "rogo",
+        "soco",
+        "bombordo",
+        "retorno",
+        "reforço",
         "controlo",
         "reembolso",
         "composto",
@@ -5984,7 +5999,7 @@
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "partial",
       "locator": "rows controlo, reembolso, composto",
-      "notes": "Nouns and participles with a close stressed ⟨o⟩ whose spelling is also a first person verb form with the open vowel (eu controlo, eu reembolso). The rule gives the reading of the noun, which is the dictionary entry. Gonçalves Viana (1903, §160, p. 76, read on the page image) states the pattern: «si le substantif se termine par u, la voyelle tonique devient mi-fermée, e, o», with the noun encerro against the verb form encerro. Infopédia rows of the pinned lexicon: controlo kõˈtrolu, reembolso ʀjẽˈboɫsu, composto kõˈpoʃtu, boca ˈbokɐ, agosto ɐˈɡoʃtu, doce ˈdos(ə). For boca, agosto and doce the verb is rare (bocar, agostar, doçar). bocas and doces are regular plurals outside the class of pp. 197-198. The plurals are not in the list: Cunha & Cintra (7th ed., pp. 197-198) give an open vowel in the plural of posto and, for Portugal, of bolso, and no source that was read gives controlos. The feminine composta has the open vowel in the same rows (kõˈpɔʃtɐ)."
+      "notes": "Nouns and participles with a close stressed ⟨o⟩ whose spelling is also a first person verb form with the open vowel (eu controlo, eu reembolso). The rule gives the reading of the noun, which is the dictionary entry. Gonçalves Viana (1903, §160, p. 76, read on the page image) states the pattern: «si le substantif se termine par u, la voyelle tonique devient mi-fermée, e, o», with the noun encerro against the verb form encerro. Infopédia rows of the pinned lexicon: controlo kõˈtrolu, reembolso ʀjẽˈboɫsu, composto kõˈpoʃtu, boca ˈbokɐ, agosto ɐˈɡoʃtu, doce ˈdos(ə). For boca, agosto and doce the verb is rare (bocar, agostar, doçar). bocas and doces are regular plurals outside the class of pp. 197-198. The plurals are not in the list: Cunha & Cintra (7th ed., pp. 197-198) give an open vowel in the plural of posto and, for Portugal, of bolso, and no source that was read gives controlos. The feminine composta has the open vowel in the same rows (kõˈpɔʃtɐ). torno, estorno, choro, forro, folgo, rogo, soco and toco have [o] in Infopédia (choro ˈʃoru), as solto and bombordo have. retorno and reforço follow the pattern of Gonçalves Viana, as their verbs have [ɔ]. gosto keeps the reading of the verb form (eu gosto)."
     },
     {
       "id": "PT_LEX_NOUN_CLOSE_E",
@@ -5999,6 +6014,24 @@
         "e"
       ],
       "word": [
+        "começo",
+        "começos",
+        "recomeço",
+        "recomeços",
+        "aperto",
+        "apertos",
+        "acerto",
+        "acertos",
+        "conserto",
+        "consertos",
+        "enterro",
+        "enterros",
+        "aterro",
+        "aterros",
+        "cerco",
+        "cercos",
+        "seco",
+        "secos",
         "concerto",
         "concertos",
         "endereço",
@@ -6021,7 +6054,7 @@
       "source_id": "unified_lexicon_infopedia",
       "citation_status": "partial",
       "locator": "rows concerto, endereço, segredo, esquerdo, esquerda, governo",
-      "notes": "Nouns and adjectives with a close stressed ⟨e⟩. concerto, endereço, segredo and governo are also first person verb forms with the open vowel (eu concerto, eu governo); the rule gives the reading of the noun, which is the dictionary entry, and Gonçalves Viana (1903, §160, p. 76) states the pattern of the close noun in ⟨-o⟩ against the open verb form. Infopédia rows of the pinned lexicon: concerto kõˈsertu, endereço ẽdəˈresu, segredo səˈɡredu, esquerdo iʃˈkerdu, esquerda iʃˈkerdɐ, governo ɡuˈvernu, rede ˈʀed(ə), caneta kɐˈnetɐ, tapete tɐˈpet(ə). For rede, caneta and tapete the verb is rare (redar, canetar, tapetar)."
+      "notes": "Nouns and adjectives with a close stressed ⟨e⟩. concerto, endereço, segredo and governo are also first person verb forms with the open vowel (eu concerto, eu governo); the rule gives the reading of the noun, which is the dictionary entry, and Gonçalves Viana (1903, §160, p. 76) states the pattern of the close noun in ⟨-o⟩ against the open verb form. Infopédia rows of the pinned lexicon: concerto kõˈsertu, endereço ẽdəˈresu, segredo səˈɡredu, esquerdo iʃˈkerdu, esquerda iʃˈkerdɐ, governo ɡuˈvernu, rede ˈʀed(ə), caneta kɐˈnetɐ, tapete tɐˈpet(ə). For rede, caneta and tapete the verb is rare (redar, canetar, tapetar). começo, recomeço, aperto, acerto, conserto, enterro, aterro, cerco and seco have [e] in Infopédia (começo kuˈmesu), and their plurals have the same vowel."
     },
     {
       "id": "PT_LEX_CLOSE_O_FOSSE",
