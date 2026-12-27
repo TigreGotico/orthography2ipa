@@ -138,8 +138,9 @@ SYLLABLE_MODE_TEXTS = {
                               "O atleta do Atlântico")),
 }
 #: The size budget of one file: the IR line, and the case lines together. The
-#: largest IR is it-IT, whose string pool holds about 40,000 words of its lists.
-IR_BUDGET = 5 << 19
+#: it-IT IR has its own budget, because its word lists fill most of its string pool.
+IR_BUDGET = 3 << 19
+IR_BUDGET_OF = {"it-IT": 5 << 19}
 CASE_BUDGET = 48 << 10
 
 

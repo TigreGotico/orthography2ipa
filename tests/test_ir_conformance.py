@@ -57,7 +57,8 @@ def test_every_file_keeps_the_size_budget(path):
     kinds = [json.loads(line)["kind"] for line in lines]
     heads = [line for line, kind in zip(lines, kinds) if kind in ("ir", "donor")]
     cases = [line for line, kind in zip(lines, kinds) if kind not in ("ir", "donor")]
-    assert all(len(head.encode()) <= gen_ir_vectors.IR_BUDGET for head in heads)
+    budget = gen_ir_vectors.IR_BUDGET_OF.get(path.stem, gen_ir_vectors.IR_BUDGET)
+    assert all(len(head.encode()) <= budget for head in heads)
     if path.stem not in gen_ir_vectors.GOLDEN_SPECS:
         assert sum(len(c.encode()) for c in cases) <= gen_ir_vectors.CASE_BUDGET
 

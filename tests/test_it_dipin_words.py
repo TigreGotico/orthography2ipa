@@ -108,7 +108,7 @@ def test_a_word_outside_the_class_keeps_its_glide(word):
 @pytest.mark.parametrize("word,page,ipa", [
     ("olimpiade", 701, "olimˈpjade"), ("vezzano", 961, "veˈtːsano"), ("talarico", 901, "talaˈriko"),
     ("polinesia", 760, "poliˈnɛzja"), ("tripolitania", 932, "tripoliˈtanja"), ("temperie", 908, "temˈpɛrje"),
-    ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfora"), ("litania", 609, "litaˈnia"),
+    ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfɔra"), ("litania", 609, "litaˈnia"),
     ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ɡarˈtsia"), ("garzía", 518, "ɡarˈtsia"),
     ("vestfalia", 960, "vestˈfalja"), ("westfalia", 974, "vestˈfalja"), ("microcefalia", 656, "mikrotʃefaˈlia"),
     ("liberaci", 605, "ˈliberatʃi"), ("prozia", 780, "prodˈdzia"), ("tesprozia", 913, "teˈsprottsja"),
@@ -276,3 +276,38 @@ def test_a_lect_gives_the_plural_the_vowel_of_its_singular(lect, verb, forms):
 ])
 def test_inflected_forms_keep_the_vowel_of_the_headword(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn prints [tts] first in the names Rizzoli, Vizzini, Capizzi and in pizza (p. 92 '-zz- (non suff.)')
+    ("rizzoli", "riˈtːsɔli"), ("vizzini", "viˈtːsini"), ("capizzi", "kaˈpitːsi"), ("pizzina", "piˈtːsina"),
+    ("portapizza", "portaˈpitːsa"), ("attizzare", "atːiˈtːsare"), ("indirizzano", "indiˈritːsano"),
+    # DìPIn p. 100 '-izz- (suff. verb.) /-ˈidzdz-/'
+    ("celebrizzare", "tʃelebriˈdːzare"), ("didattizzare", "didatːiˈdːzare"), ("organizzi", "orɡaˈnidːzi"),
+    ("idrizzare", "idriˈdːzare"), ("zizzania", "dziˈdːzanja"),
+])
+def test_izz_is_voiced_in_the_verb_suffix_only(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn headwords: valuto 'valuto, commuto 'kOmmuto, sollecito sol'lecito, trionfo tri'onfo, rievoco ri'Evoko
+    ("valutano", "ˈvalutano"), ("commutano", "ˈkɔmːutano"), ("sollecitano", "soˈlːetʃitano"),
+    ("trionfano", "ˈtrjoɱfano"), ("rievoca", "ˈrjɛvoka"), ("rinvia", "riɱˈvia"),
+    # the noun, the adjective and the name keep their reading
+    ("isolano", "izoˈlano"), ("angolano", "aŋɡoˈlano"), ("trebbiano", "treˈbːjano"), ("salvino", "salˈvino"),
+])
+def test_the_plural_has_the_stress_of_the_dipin_singular(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,open_in", [
+    # the regional marks of DìPIn: cetra '-e- (tumlr e/E)', redini '-E- (t E/e, umlr e/E)', pancera '-e- (tr E, uml e)',
+    # decentro '-e- (t E, umlr e)', umanesimo '-Ez- (tr e, u E/e, ml e/E)', erbivendolo '-'vE- (tmlr)'
+    ("cetra", ""), ("redini", "t"), ("pancera", "tr"), ("decentro", "t"), ("umanesimo", "u"),
+])
+def test_a_lect_has_the_vowel_of_its_dipin_mark(word, open_in):
+    for letter, lect in (("t", "toscana"), ("u", "umbria"), ("m", "marche"), ("r", "roma")):
+        stressed = G2P(f"it-IT-x-{lect}").transcribe_word(word).split("ˈ")[1]
+        vowel = next(c for c in stressed if c in "eɛ")
+        assert vowel == ("ɛ" if letter in open_in else "e"), lect
