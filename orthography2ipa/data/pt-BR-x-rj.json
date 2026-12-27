@@ -326,6 +326,7 @@
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
+    {"id": "silveira2023", "author": "Silveira, Anna Carolina Lopes da", "year": 2023, "title": "A trajetória da ditongação de monossílabos tônicos na variedade carioca: um estudo em tempo real", "publisher": "Universidade Federal do Rio de Janeiro", "url": "https://pantheon.ufrj.br/bitstream/11422/21311/1/ACLSilveira.pdf"},
     {
       "id": "mateus_dandrade2000",
       "author": "Mateus, M.H.M. & d'Andrade, E.",
@@ -457,7 +458,11 @@
       ]
     }
   },
+  "word_exceptions": {"dez": "ˈdɛjʃ", "voz": "ˈvɔjʃ", "foz": "ˈfɔjʃ", "noz": "ˈnɔjʃ"},
   "allophone_rules": [
+    {"id": "RJ_YOD_BEFORE_FINAL_S_MONOSYLLABLE", "phonemes": ["a", "ɛ", "e", "ɔ", "u"], "append": "j", "stress": "stressed", "requires_other_nucleus": false, "followed_by_grapheme": ["s", "z"], "followed_by_2": "word_boundary", "notes": "A stressed monosyllable closed by /S/ has [j] before the sibilant: três [ˈtɾejʃ], mês, dez, faz, luz, nós. Silveira (2023, p. 30): in the Rio sample of the year 2000, «1061 das 1471 ocorrências foram ditongadas, o equivalente a 72,1%», against 57% in the sample of 1980. Every vowel of table 3 (p. 32) has the glide in most cases: [ɛ] 98.1%, [e] 80.9%, [a] 68.7%, [ɔ] 70.5%, [u] 4 of 4. The table has no data for [o] (pôs), so [o] is not in the rule. The study covers monosyllables only: arroz and através are out.", "source_id": "silveira2023", "locator": "p. 30; table 3, p. 32", "citation_status": "cited"},
+    {"id": "BR_PROTHESIS_S", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "iʃ", "followed_by_phoneme": ["p", "t", "k", "f", "t͡ʃ", "x", "h", "χ", "kw"], "notes": "The rule of pt-BR with the coda sibilant of this lect, as in escola and esmola.", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
+    {"id": "BR_PROTHESIS_S_VOICED", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "iʒ", "followed_by_phoneme": ["b", "d", "ɡ", "v", "m", "n", "l", "ʎ", "d͡ʒ", "ɾ", "ʁ"], "notes": "The rule of pt-BR with the coda sibilant of this lect, as in escola and esmola.", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
     {
       "id": "RJ_CHIADO_CODA_S",
       "phonemes": [

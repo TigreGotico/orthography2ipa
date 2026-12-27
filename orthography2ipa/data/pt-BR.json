@@ -598,6 +598,8 @@
       ],
       "notes": "A word-initial pretonic ⟨e⟩ before a coda sibilant is [i]: estar [isˈta], esplendor [isplẽˈdoɾ], esmola [izˈmolɐ]. Carmo (2019, Estudos Linguísticos 48(2): 811) measures the raising of a word-initial pretonic /e/ in north-western São Paulo state. Table 2 gives 'V/S/ 99,5% (1449/1457)' with relative weight 0.881, and the text says 'o contexto de pretônica seguida por consoante sibilante em coda, como em [i]s.co.la e [i]s.fa.re.la, favorece a aplicação do processo, com PR 0.881'. Barbosa & Albano (2004: 231) transcribe todo o esplendor as 'todʊɪspleⁿˈdoɾ', with the raised vowel. This spec writes the close [i], as BR_INITIAL_EN_RAISE does for the same source. The rule takes an ⟨e⟩ that is the first grapheme of the word, in an unstressed syllable, before a sibilant that a consonant follows, so the sibilant is a coda. A sibilant in the onset keeps the vowel (essencial, Esaú), and so does a stressed ⟨e⟩ (este, esse). The sibilant list holds the palatal [ʃ ʒ] for the regional specs that write the coda that way. The sibilant must be the letter ⟨s⟩. A pretonic ⟨ex⟩ before a consonant (explicar, extrair) has the same coda /S/, but no opened source states its raising. Carmo (2019: 807, 815) names the prefixes 'ex-/es-' and gives only ⟨es⟩ examples ('[i]sclareci', '[i]spalma'), so the ⟨ex⟩ words keep [e] until a source counts them."
     },
+    {"id": "BR_PROTHESIS_S", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "is", "followed_by_phoneme": ["p", "t", "k", "f", "t͡ʃ", "x", "h", "χ", "kw"], "notes": "A word-initial ⟨s⟩ before a consonant gets [i] before it and is the coda of the new syllable: stress [isˈtɾes], spa [isˈpɐ]. Assis (2007, p. 152, §4.2.1.1): «quando em inglês há a ocorrência de consoantes não licenciadas em posição de onset silábico no PB, como a fricativa [s] seguida de uma ou duas consoantes pré-vocálicas, a estratégia geral utilizada por falantes brasileiros para adaptar tais grupos consonânticos consiste na inserção da vogal anterior alta [i]».", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
+    {"id": "BR_PROTHESIS_S_VOICED", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "iz", "followed_by_phoneme": ["b", "d", "ɡ", "v", "m", "n", "l", "ʎ", "d͡ʒ", "ɾ", "ʁ"], "notes": "BR_PROTHESIS_S before a voiced consonant, where the coda sibilant is voiced as in esmola: smartphone, slide, snob.", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
     {
       "id": "PT_NASAL_E_RAISE",
       "phonemes": [
@@ -1508,7 +1510,7 @@
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
-        "aborda", "abordo", "acorda", "acordam", "acorde", "acordes", "adoro", "aeroportos",
+        "aborda", "abordo", "acorda", "acordam", "acorde", "acordes", "adoro", "algoz", "foz", "aeroportos",
         "afora", "agiota", "agiotas", "agora", "albatroz", "amora", "amoras", "amostra",
         "amostras", "anedota", "anedotas", "antidrogas", "aorta", "apollo", "apolo", "aposta",
         "apostas", "aprovo", "argola", "argolas", "arredores", "atroz", "aurora", "batota",
@@ -2305,6 +2307,7 @@
     }
   ],
   "sources": [
+    {"id": "assis2007", "author": "Assis, Ana Beatriz Gonçalves de", "year": 2007, "title": "Adaptações fonológicas na pronúncia de estrangeirismos do inglês por falantes de português brasileiro", "publisher": "Universidade Estadual Paulista (Araraquara), dissertation", "url": "https://acervodigital.unesp.br/handle/11449/93952"},
     {"id": "ribeiro_silva2024", "author": "Ribeiro & Silva", "year": 2024, "title": "Propriedades morfossemânticas do duplo diminutivo no português: uma análise em Morfologia Relacional", "notes": "Veredas: Revista de Estudos Linguísticos 28(2), e45495. Quotes Basilio (2022), which was not opened."},
     {"id": "serrani2015", "author": "Serrani, Vanessa Marquiafável", "year": 2015, "title": "Ambiente Web de Suporte à Transcrição Fonética Automática de Lemas em Verbetes de Dicionários do Português do Brasil", "publisher": "Doctoral thesis, UNESP, São José do Rio Preto", "url": "https://repositorio.unesp.br/bitstreams/8ade48ba-ed96-47fe-b161-2d6b347881e2/download", "pages": "PDF page 53", "notes": "The open vowels before the suffixes -mente, -inh-, -zinh- and -íssim-."},
     {"id": "unified_lexicon_michaelis", "author": "Editora Melhoramentos (Michaelis)", "year": 2026, "title": "Portuguese unified pronunciation lexicon, the Michaelis readings of pt-BR, dataset TigreGotico/portuguese-unified-pronunciation-lexicon", "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba", "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba", "notes": "Derived copy of dictionary pronunciations. The year is the year of access."},
@@ -2923,7 +2926,7 @@
       "lho",
       "lha",
       "lhos",
-      "lhas"
+      "lhas", "mo", "ma", "mos", "to", "ta", "tos", "tas"
     ],
     "compound_stress": "last",
     "default_position": -2,

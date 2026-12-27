@@ -124,6 +124,8 @@
     }
   },
   "allophone_rules": [
+    {"id": "BR_PROTHESIS_S", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "iʃ", "followed_by_phoneme": ["t", "t͡ʃ"], "notes": "The rule of pt-BR before [t], where the coda sibilant of this lect is [ʃ], as in estar.", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
+    {"id": "PB_PROTHESIS_S_OTHER", "phonemes": ["s"], "grapheme": ["s"], "word_initial": true, "surface": "is", "followed_by_phoneme": ["p", "k", "f", "x", "h", "χ", "kw"], "notes": "BR_PROTHESIS_S before the other voiceless consonants, where the coda sibilant of this lect is [s], as in escola.", "source_id": "assis2007", "locator": "§4.2.1.1, p. 152", "citation_status": "cited"},
     {
       "id": "NE_PRETONIC_OPEN_E",
       "phonemes": [

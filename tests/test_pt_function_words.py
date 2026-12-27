@@ -52,7 +52,7 @@ def _slot(word: str, grapheme: str, lang: str = "pt-PT") -> list:
 @pytest.mark.parametrize("word, ipa", [
     ("cada", "ˈkɐdɐ"),     # native-speaker report; Infopédia; WikiPron kɐdɐ
     ("para", "ˈpɐɾɐ"),     # Infopédia first reading
-    ("mas", "ˈmɐʃ"),       # Infopédia; Cruz-Ferreira p. 130 [mɐʃ]
+    ("mas", "mɐʃ"),        # Cruz-Ferreira p. 130 [mɐʃ]; a clitic in Vigário (2003: 179)
 ])
 def test_stressed_a_of_cada_para_mas_is_reduced(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
@@ -144,7 +144,7 @@ def test_sequer_takes_the_open_vowel_of_quer():
 @pytest.mark.parametrize("text, ipa", [
     ("cada dia", "ˈkɐdɐ ˈdiɐ"),
     ("para casa", "ˈpɐɾɐ ˈkazɐ"),
-    ("mas quanto mais soprava", "ˈmɐʃ ˈkwɐ̃tu ˈmajʃ suˈpɾavɐ"),
+    ("mas quanto mais soprava", "mɐʃ ˈkwɐ̃tu ˈmajʃ suˈpɾavɐ"),
     ("aquele que primeiro", "ɐˈkelɨ kɨ pɾiˈmejɾu"),
     ("com todo o esplendor", "kõ ˈtodu u iʃplẽˈdoɾ"),
     ("sob a mesa", "sob ɐ ˈmezɐ"),

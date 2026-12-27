@@ -3,8 +3,8 @@
 Expected values are the Infopédia (Dicionário da Língua Portuguesa, Porto
 Editora) readings of the portuguese-unified lexicon, region pt-PT, written in
 the spec's notation: Infopédia [ə] is [ɨ], its flap [r] is [ɾ] and its trill
-[ʀ] is [ʁ]. The rules and their sources are ``PT_SUFFIX_DORA_CLOSE``,
-``PT_SUFFIX_DORA_CANDIDATE_OPEN`` and ``PT_LEX_OPEN_O_SUFFIX`` in
+[ʀ] is [ʁ]. The rules and their sources are ``PT_SUFFIX_DORA_CLOSE``
+and ``PT_LEX_OPEN_O_SUFFIX`` in
 ``pt-PT.json``.
 
 Porto, Braga and Terceira own their stressed mid vowels, and no source for the
@@ -113,12 +113,12 @@ def test_pt_pt_open_neighbours_do_not_move(engines, word):
 
 
 @pytest.mark.parametrize("word", ["calculadora", "professora", "trabalhadoras"])
-def test_pt_pt_open_vowel_stays_a_lattice_candidate(engines, word):
+def test_pt_pt_has_no_open_candidate(engines, word):
     if "pt-PT" not in engines:
         engines["pt-PT"] = G2P("pt-PT")
     cands = [unicodedata.normalize("NFC", c) for c in engines["pt-PT"].word_candidates(word, k=20)]
     assert stressed_vowel(cands[0]) == "o"
-    assert any(stressed_vowel(c) == "ɔ" for c in cands)
+    assert not any(stressed_vowel(c) == "ɔ" for c in cands)
 
 
 @pytest.mark.parametrize("lang", EP_INHERITING)

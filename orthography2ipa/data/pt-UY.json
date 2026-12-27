@@ -194,6 +194,8 @@
     "notes": "Rivera — the border city at the heart of the DPU (Uruguayan Portuguese) area along the Brazilian frontier. [Wikidata Q646498 P625]"
   },
   "allophone_rules": [
+    {"id": "BR_PROTHESIS_S", "phonemes": [], "notes": "DISABLED: Assis (2007) describes Brazil. No source for the loans of Uruguayan Portuguese was read."},
+    {"id": "BR_PROTHESIS_S_VOICED", "phonemes": [], "notes": "DISABLED: Assis (2007) describes Brazil. No source for the loans of Uruguayan Portuguese was read."},
     {
       "id": "BR_AFFRIC_T_RAISED",
       "phonemes": [],

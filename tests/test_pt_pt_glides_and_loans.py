@@ -28,7 +28,8 @@ LOANS = {"suite": "ˈswitɨ", "newton": "ˈnjutɔn", "pub": "ˈpɐb", "hambúrgu
 # A combining form keeps its open vowels before an independent second part (Mateus et al. 2003: 975).
 COMBINING = {
     "endocardite": "ẽdɔkɐɾˈditɨ", "egocentrismo": "ɛɡɔsẽˈtɾiʒmu", "megalocefalia": "mɛɡɐlɔsɨfɐˈliɐ",
-    "anisocoria": "ɐnizɔkuˈɾiɐ", "centros": "ˈsẽtɾuʃ", "periodicidade": "pɨɾiudisiˈdadɨ",
+    "anisocoria": "ɐnizɔkuˈɾiɐ", "centros": "ˈsẽtɾuʃ", "estenograma": "iʃtɛnɔˈɡɾɐmɐ",
+    "estenose": "iʃtɨˈnɔzɨ", "estereótipo": "iʃtɛˈɾjɔtipu", "periodicidade": "pɨɾiudisiˈdadɨ",
 }
 # The height of the stressed vowel, which the spelling does not show; the plural has the vowel of the singular.
 HEIGHTS = {
@@ -55,3 +56,29 @@ def test_lisbon_has_its_diphthong_in_a_loan():
 @pytest.mark.parametrize("lang", ["pt-AO", "pt-MZ", "kea"])
 def test_a_variety_without_a_source_keeps_the_vowel(lang):
     assert "sj" not in G2P(lang).transcribe_word("sociedade")
+
+
+# Vigário (2003), The Prosodic Word in European Portuguese, list (276), p. 179: mo(s)/ma(s), to(s)/ta(s), mas and ou have no stress.
+@pytest.mark.parametrize("word, ipa", [("dá-mo", "ˈdamu"), ("dá-ma", "ˈdamɐ"), ("dá-to", "ˈdatu"), ("dá-mos", "ˈdamuʃ"),
+                                       ("diz-mo", "ˈdiʃmu"), ("deu-tas", "ˈdewtɐʃ"), ("mas", "mɐʃ"), ("ou", "o")])
+def test_a_contracted_pronoun_has_no_stress(pt, word, ipa):
+    assert pt.transcribe_word(word) == ipa
+
+
+# Assis (2007: 152): a Brazilian speaker puts [i] before the initial ⟨s⟩ + consonant of a loan.
+@pytest.mark.parametrize("lang, word, ipa", [
+    ("pt-BR", "stress", "isˈtɾes"), ("pt-BR", "smartphone", "izmaɾt͡ʃiˈfõni"), ("pt-BR", "slide", "izˈlid͡ʒi"),
+    ("pt-BR", "spray", "isˈpɾai"), ("pt-BR-x-rj", "spa", "iʃˈpɐ"), ("pt-BR-x-recife", "snob", "iʒˈnob"),
+    ("pt-BR-x-paraiba", "stress", "iʃˈtɾes"), ("pt-BR", "sério", "ˈsɛɾiu"), ("pt-UY", "stress", "ˈstɾes"),
+])
+def test_a_brazilian_loan_gets_a_vowel_before_initial_s(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa
+
+
+# Silveira (2023: 30-34): most stressed monosyllables in /S/ have [j] in Rio de Janeiro. Longer words are outside the study.
+@pytest.mark.parametrize("word, ipa", [
+    ("três", "ˈtɾejʃ"), ("mês", "ˈmejʃ"), ("dez", "ˈdɛjʃ"), ("voz", "ˈvɔjʃ"), ("nós", "ˈnɔjʃ"), ("faz", "ˈfajʃ"),
+    ("luz", "ˈlujʃ"), ("arroz", "aˈχoʃ"), ("avós", "aˈvɔʃ"), ("das", "daʃ"), ("bis", "ˈbiʃ"),
+])
+def test_rio_has_a_glide_in_a_stressed_monosyllable(word, ipa):
+    assert G2P("pt-BR-x-rj").transcribe_word(word) == ipa
