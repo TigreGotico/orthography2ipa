@@ -1212,13 +1212,7 @@
         "rientrala",
         "rientrali",
         "rientragli",
-        "rientraci",
-        "mescolami",
-        "mescolalo",
-        "mescolala",
-        "mescolali",
-        "mescolagli",
-        "mescolaci"
+        "rientraci", "impiega", "impiegaci", "impiegagli", "impiegala", "impiegali", "impiegalo", "impiegami", "impiegano", "richiede", "richiedi", "richiedo", "richiedono"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1326,7 +1320,7 @@
         "piegaci",
         "toglietevi", "toglietemi", "chiedetelo", "toglietemelo", "chiedetemi", "toglietelo",
         "toglietele", "chiedetevi", "indietreggialo", "indietreggiala", "indietreggiali",
-        "indietreggiami", "impiegaci", "impiegala", "impiegali", "impiegalo", "impiegami"
+        "indietreggiami", "impiegaci", "impiegala", "impiegali", "impiegalo", "impiegami", "impiega", "impiegagli", "impiegano", "rientraci", "rientragli", "rientrala", "rientrali", "rientralo", "rientrami", "richiede", "richiedi", "richiedo", "richiedono"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1348,8 +1342,7 @@
         "levi", "levo", "medesimo", "mescola", "mescolano", "mescoli", "pergamena", "primavera",
         "proiettile", "proiettili", "remo", "rilevo", "sedia", "sedie", "senna", "senza",
         "sincera", "sinceri", "sincero", "teme", "temi", "temo", "tenero", "tregua", "treni",
-        "treno", "zenzero",
-        "richiedimi", "richiedilo", "richiedila", "richiedili", "richiedigli", "richiedici"
+        "treno", "zenzero"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1449,13 +1442,13 @@
         "treni",
         "treno",
         "zenzero",
-        "richiedimi",
-        "richiedilo",
-        "richiedila",
-        "richiedili",
-        "richiedigli",
-        "richiedici",
-        "sgretolo"
+        
+        
+        
+        
+        
+        
+        "sgretolo", "mescolaci", "mescolagli", "mescolala", "mescolali", "mescolalo", "mescolami"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1846,7 +1839,7 @@
         "occorrere",
         "rossola",
         "scovolo",
-        "smozzico", "impostaci", "impostala", "impostali", "impostalo", "impostami", "volgaci", "volgala", "volgali", "volgalo", "volgami"
+        "smozzico"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",

@@ -200,3 +200,18 @@ def test_forms_of_an_adjective_in_bico(word, ipa):
 ])
 def test_a_verb_with_a_pronoun_has_the_regional_vowel_of_the_verb(lect, word, ipa):
     assert G2P(f"it-IT-x-{lect}").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect,verb,vowel", [
+    # The mark of the verb entry, not of a noun or participle: DìPIn im'pOsto (io), 'vOlgo (io), 'vOlto (io)
+    ("toscana", "imposta", "ɔ"), ("umbria", "imposta", "ɔ"), ("umbria", "volga", "ɔ"), ("roma", "volga", "ɔ"),
+    ("roma", "volta", "ɔ"), ("roma", "svela", "ɛ"), ("roma", "rivela", "ɛ"), ("toscana", "frena", "ɛ"),
+    ("roma", "mescola", "ɛ"), ("marche", "mescola", "ɛ"), ("umbria", "mescola", "ɛ"),
+    ("marche", "sfoga", "ɔ"), ("roma", "sfoga", "ɔ"), ("marche", "rema", "e"), ("roma", "rema", "e"),
+    ("umbria", "impiega", "e"), ("marche", "impiega", "e"),
+])
+def test_each_pronoun_leaves_the_vowel_of_the_verb(lect, verb, vowel):
+    engine = G2P(f"it-IT-x-{lect}")
+    for pronoun in ("", "ci", "la", "li", "lo", "mi", "gli"):
+        stressed = engine.transcribe_word(verb + pronoun).split("ˈ")[1]
+        assert next(c for c in stressed if c in "aeɛioɔu") == vowel, verb + pronoun
