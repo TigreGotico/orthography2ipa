@@ -204,17 +204,17 @@ The spec applies 88 allophone rules after the letters are read. The change colum
 | `IT_Z_VOICED_LONG_STEM` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, with more context in the spec | - | - |
 | `IT_Z_VOICED_LONG_FORMS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, in 5 listed words | - | - |
 | `IT_S_VOICELESS_STEM` | /z/ → [s], after a vowel, before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
-| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 375 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 383 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 33 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 885 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 119 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 4334 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 883 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 124 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 4331 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1697 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1723 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 66 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 65 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 59 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 3594 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 3593 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1776 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1525 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 27 listed words | - | [Canepari 2026](#src-canepari2026) |
