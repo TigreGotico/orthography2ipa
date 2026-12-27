@@ -598,14 +598,5 @@
     "source": "wikidata",
     "notes": "Rio de Janeiro city — the Carioca variety. [Wikidata Q8678 P625]"
   },
-  "collapse_geminates": true,
-  "word_exceptions": {
-    "esposa": "iʃˈpozɐ",
-    "esposas": "iʃˈpozɐʃ",
-    "flecha": "ˈflɛʃɐ",
-    "flechas": "ˈflɛʃɐʃ",
-    "incesto": "ĩˈsɛʃtu",
-    "raposa": "χaˈpozɐ",
-    "raposas": "χaˈpozɐʃ"
-  }
+  "collapse_geminates": true
 }

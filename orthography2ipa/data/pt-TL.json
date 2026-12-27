@@ -993,19 +993,9 @@
     "notes": "Dili. Portuguese is an L2 for nearly all speakers: the capital stands in for the country. [Wikidata Q9310 P625]"
   },
   "word_exceptions": {
-    "aborto": "aˈborto",
-    "chocha": "ˈʃoʃa",
-    "chocho": "ˈʃoʃo",
-    "conforto": "kõˈforto",
-    "desconforto": "deskõˈforto",
     "e": "i",
-    "fofa": "ˈfofa",
-    "fofo": "ˈfofo",
-    "fosca": "ˈfoska",
-    "fosco": "ˈfosko",
-    "horto": "ˈorto",
     "maillot": "maˈjo",
-    "reconforto": "rekõˈforto"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "audit": {
     "portal_lupo": {

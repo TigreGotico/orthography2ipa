@@ -690,15 +690,9 @@
     "notes": "Braga — the city the Bracarense variety is named for. [Wikidata Q83247 P625]"
   },
   "word_exceptions": {
-    "acerca": "aˈsjɛɾkɐ",
-    "aguardente": "aɡwaɾˈdẽtɨ",
-    "atores": "aˈtwɔɾɨʃ",
     "e": "i",
-    "fatores": "faˈtwɔɾɨʃ",
-    "fragmento": "fɾaɡˈmẽtu",
     "maillot": "maˈjo",
-    "procuremos": "pɾɔkuˈɾjɛmuʃ",
-    "supervisiona": "supɛɾbiˈzjwɔnɐ"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "collapse_geminates": true
 }

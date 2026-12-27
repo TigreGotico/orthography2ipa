@@ -239,12 +239,5 @@
     "source": "wikidata",
     "notes": "João Pessoa — the city of the VALPB studies. [Wikidata Q167436 P625]"
   },
-  "collapse_geminates": true,
-  "word_exceptions": {
-    "esposa": "isˈpozɐ",
-    "esposas": "isˈpozɐs",
-    "flecha": "ˈflɛʃɐ",
-    "flechas": "ˈflɛʃɐs",
-    "incesto": "ĩˈsɛʃtu"
-  }
+  "collapse_geminates": true
 }

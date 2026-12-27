@@ -985,19 +985,9 @@
     "notes": "Luanda. A national L2/second-norm variety: the capital stands in for the country. Weak. [Wikidata Q3897 P625]"
   },
   "word_exceptions": {
-    "aborto": "aˈboʁtʊ",
-    "chocha": "ˈʃoʃa",
-    "chocho": "ˈʃoʃʊ",
-    "conforto": "kõˈfoʁtʊ",
-    "desconforto": "deʃkõˈfoʁtʊ",
     "e": "i",
-    "fofa": "ˈfofa",
-    "fofo": "ˈfofʊ",
-    "fosca": "ˈfoʃka",
-    "fosco": "ˈfoʃkʊ",
-    "horto": "ˈoʁtʊ",
     "maillot": "maˈjo",
-    "reconforto": "ɾekõˈfoʁtʊ"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "collapse_geminates": true
 }

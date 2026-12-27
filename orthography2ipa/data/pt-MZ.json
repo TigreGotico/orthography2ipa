@@ -991,24 +991,9 @@
     "notes": "Maputo. A national L2 variety: the capital stands in for the country. Weak. [Wikidata Q3889 P625]"
   },
   "word_exceptions": {
-    "aborto": "ɐˈbortu",
-    "acerca": "aˈsɛrkɐ",
-    "aguardente": "aɡwarˈdẽte",
-    "atores": "aˈtɔɾes",
-    "chocha": "ˈʃoʃɐ",
-    "chocho": "ˈʃoʃu",
-    "conforto": "kõˈfortu",
-    "desconforto": "deskõˈfortu",
     "e": "i",
-    "fatores": "faˈtɔɾes",
-    "fofa": "ˈfofɐ",
-    "fofo": "ˈfofu",
-    "fosca": "ˈfoskɐ",
-    "fosco": "ˈfosku",
-    "fragmento": "fraɡˈmẽtu",
-    "horto": "ˈortu",
     "maillot": "maˈjo",
-    "reconforto": "rekõˈfortu"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "collapse_geminates": true
 }

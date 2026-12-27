@@ -945,25 +945,9 @@
     "notes": "Praia. The formal L2 Portuguese of Cape Verde — the capital stands in for the archipelago. [Wikidata Q3751 P625]"
   },
   "word_exceptions": {
-    "aborto": "ɐˈbortu",
-    "acerca": "aˈserkɐ",
-    "aguardente": "aɡwarˈdẽte",
-    "atores": "aˈtɔres",
-    "chocha": "ˈʃoʃɐ",
-    "chocho": "ˈʃoʃu",
-    "conforto": "kõˈfortu",
-    "desconforto": "deskõˈfortu",
     "e": "i",
-    "fatores": "faˈtɔres",
-    "fofa": "ˈfofɐ",
-    "fofo": "ˈfofu",
-    "fosca": "ˈfoskɐ",
-    "fosco": "ˈfosku",
-    "fragmento": "fraɡˈmẽtu",
-    "horto": "ˈortu",
     "maillot": "maˈjo",
-    "procuremos": "prɔkuˈremus",
-    "reconforto": "rekõˈfortu"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "collapse_geminates": true
 }

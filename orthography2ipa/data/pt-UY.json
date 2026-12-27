@@ -512,11 +512,5 @@
       "notes": "DISABLED for this spec. The readings that support the pt-BR rule describe Brazil, and none of the sources of this spec gives the height of a stressed vowel in this context."
     }
   ],
-  "collapse_geminates": true,
-  "word_exceptions": {
-    "coleta": "koˈletɐ",
-    "flagelo": "flaˈʒelu",
-    "incesto": "ĩˈsestu",
-    "mecha": "ˈmeʃɐ"
-  }
+  "collapse_geminates": true
 }

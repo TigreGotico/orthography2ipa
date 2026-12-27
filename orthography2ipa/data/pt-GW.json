@@ -960,24 +960,9 @@
     "notes": "Bissau. Portuguese here is an elite L1/official register — the capital stands in for the country. [Wikidata Q3739 P625]"
   },
   "word_exceptions": {
-    "aborto": "ɐˈbortu",
-    "acerca": "aˈsɛrkɐ",
-    "aguardente": "aɡwarˈdẽte",
-    "atores": "aˈtɔres",
-    "chocha": "ˈʃoʃɐ",
-    "chocho": "ˈʃoʃu",
-    "conforto": "kõˈfortu",
-    "desconforto": "deskõˈfortu",
     "e": "i",
-    "fatores": "faˈtɔres",
-    "fofa": "ˈfofɐ",
-    "fofo": "ˈfofu",
-    "fosca": "ˈfoskɐ",
-    "fosco": "ˈfosku",
-    "fragmento": "fraɡˈmẽtu",
-    "horto": "ˈortu",
     "maillot": "maˈjo",
-    "reconforto": "ʁekõˈfortu"
+    "ketchup": "kɛˈt͡ʃɐp"
   },
   "collapse_geminates": true
 }
