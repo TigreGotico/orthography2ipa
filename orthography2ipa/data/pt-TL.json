@@ -282,6 +282,21 @@
       "surface": "w",
       "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
     },
+    {"id": "PT_PRETONIC_I_GLIDE_REDUCED", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_I_GLIDE_REDUCED_LIQUID", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_REDUCED", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_REDUCED_LIQUID", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_I_GLIDE_CLUSTER_V", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_CLUSTER_V", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_I_GLIDE_CLUSTER_C", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_CLUSTER_C", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_I_GLIDE_DIPHTHONG", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_I_GLIDE_DIPHTHONG_LIQUID", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_DIPHTHONG", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_U_GLIDE_DIPHTHONG_LIQUID", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_PRETONIC_E_GLIDE_DIPHTHONG", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_INITIAL_I_GLIDE", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
+    {"id": "PT_INITIAL_U_GLIDE", "phonemes": [], "notes": "DISABLED: the rule follows Infopédia for European Portuguese. No source read writes the pretonic glide for this variety."},
     {
       "id": "PT_PRETONIC_U_GLIDE_LIQUID",
       "phonemes": [],
@@ -524,6 +539,8 @@
       "surface": "e",
       "notes": "DISABLED for Timorese Portuguese. No source for a learned word-final ⟨-en⟩ in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia and Priberam entries for standard European Portuguese."
     },
+    {"id": "PT_FINAL_ON_CODA", "phonemes": [], "notes": "DISABLED, as PT_FINAL_EN_CODA: no source for this variety was read."},
+    {"id": "PT_FINAL_ON_NUCLEUS", "phonemes": [], "notes": "DISABLED, as PT_FINAL_EN_CODA: no source for this variety was read."},
     {
       "id": "PT_LEX_CLITIC_O",
       "phonemes": [],

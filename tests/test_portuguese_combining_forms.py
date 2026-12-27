@@ -63,7 +63,7 @@ def test_reduced_vowels(g2p, word, expected):
     ("ciclos", "ˈsikluʃ"), ("hidros", "ˈidɾuʃ"), ("fotossíntese", "fɔtɔˈsĩtɨzɨ"),
     # a nasal ⟨on⟩ has no open vowel; Infopédia: bɾõkɔ-, ɔdõtɔ-
     ("broncodilatador", "bɾõkɔdilɐtɐˈdoɾ"), ("odontotécnico", "ɔdõtɔˈtɛkniku"),
-    ("miopia", "miuˈpiɐ"), ("miopatia", "miɔpɐˈtiɐ"),
+    ("miopia", "mjuˈpiɐ"), ("miopatia", "miɔpɐˈtiɐ"),
     # a foreign ⟨ein⟩ is no hiatus
     ("weinstein", "ˈwej̃ʃtej̃"), ("reinstalar", "ʁɨĩʃtɐˈlaɾ"),
 ])

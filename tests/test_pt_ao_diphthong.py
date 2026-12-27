@@ -43,7 +43,7 @@ def test_a_spec_s_own_exception_wins(lang, ipa):
     assert G2P(lang).transcribe_word("ao") == ipa
 
 
-@pytest.mark.parametrize("word, ipa", [("aos", "ɐuʃ"), ("caos", "ˈkauʃ"),
+@pytest.mark.parametrize("word, ipa", [("aos", "ɐuʃ"), ("caos", "ˈkawʃ"),
                                        ("pau", "ˈpaw"), ("mau", "ˈmaw")])
 def test_other_words_keep_their_reading(word, ipa):
     # aos has no source reading, so it keeps the hiatus; the others never

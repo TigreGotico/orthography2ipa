@@ -53,11 +53,11 @@ LANGS = ["pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-AO", "pt-UY"]
 #: Infopédia writes ⟨r ə⟩ where the spec writes ⟨ɾ ɨ⟩.
 #: The pretonic ⟨o u⟩ before a stressed vowel is [w] (PT_PRETONIC_U_GLIDE):
 #: Infopédia "'mwiɲu", "kõʃti'twĩtɨ", "'ʒwiʃ"; WikiPron "kwĩbɾɐ". Neither
-#: lists Aboim, which follows the rule.
+#: lists Aboim, which follows the rule. Infopédia "ĩ'flwir".
 PT_GLIDE = {
     "oriundo": "ɔˈɾjũdu", "demiurgo": "dɨˈmjuɾɡu", "moinho": "ˈmwiɲu",
     "constituinte": "kõʃtiˈtwĩtɨ", "juiz": "ˈʒwiʃ", "Coimbra": "ˈkwĩbɾɐ",
-    "Aboim": "ɐˈbwĩ",
+    "Aboim": "ɐˈbwĩ", "influir": "ĩˈflwiɾ", "influirmos": "ĩˈflwiɾmuʃ",
 }
 PT_PT_LECTS = {"pt-PT", "pt-PT-x-lisbon"}
 

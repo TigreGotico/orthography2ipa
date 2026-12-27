@@ -81,7 +81,7 @@ def test_z_of_the_base_and_z_of_the_suffix(lang, word, ipa):
 
 @pytest.mark.parametrize("word, european, brazilian", [
     # The ⟨z⟩ belongs to the base: Juarez, Inês (Inez), incapaz, atroz, beleza, desprezo, reza.
-    ("juarezinho", "ʒuɐɾɨˈziɲu", "ʒuaɾeˈzĩɲu"), ("inezita", "inɨˈzitɐ", "ineˈzitɐ"),
+    ("juarezinho", "ʒwɐɾɨˈziɲu", "ʒuaɾeˈzĩɲu"), ("inezita", "inɨˈzitɐ", "ineˈzitɐ"),
     ("incapazinho", "ĩkɐpɐˈziɲu", "ĩkapaˈzĩɲu"), ("atrozinho", "ɐtɾuˈziɲu", "atɾoˈzĩɲu"),
     ("belezinho", "bɨlɨˈziɲu", "beleˈzĩɲu"), ("desprezinho", "dɨʃpɾɨˈziɲu", "despɾeˈzĩɲu"),
     ("rezinha", "ʁɨˈziɲɐ", "ʁeˈzĩɲɐ"),

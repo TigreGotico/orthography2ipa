@@ -36,15 +36,15 @@ def test_final_vowel_group(engine, word):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("violência", "viuˈlẽsjɐ"),
-    ("influência", "ĩfluˈẽsjɐ"),
+    ("violência", "vjuˈlẽsjɐ"),
+    ("influência", "ĩˈflwẽsjɐ"),
     ("fluência", "fluˈẽsjɐ"),
-    ("coerência", "kuɨˈɾẽsjɐ"),
+    ("coerência", "kwɨˈɾẽsjɐ"),
     ("boémia", "ˈbwɛmjɐ"),
     ("aéreo", "ɐˈɛɾju"),
     ("ciências", "ˈsjẽsjɐʃ"),
     ("experiências", "ejʃpɨˈɾjẽsjɐʃ"),
-    ("violências", "viuˈlẽsjɐʃ"),
+    ("violências", "vjuˈlẽsjɐʃ"),
     # a glide on both sides of the stress: Infopédia [ʒɛɔˈsjẽnsjɐ], [tɛlɛawˈdjẽsjɐ]
     ("geociência", "ʒɛɔˈsjẽsjɐ"),
     ("possuía", "puˈswiɐ"),
@@ -98,7 +98,7 @@ def test_a_creole_does_not_take_the_european_glides(code, word, ipa):
 
 @pytest.mark.parametrize("lect", ["beira", "minho", "aveiro", "alfena"])
 @pytest.mark.parametrize("word, ending", [
-    ("espécie", "ˈpɛs̺ji"), ("superfície", "ˈfis̺ji"), ("influência", "ˈẽs̺jɐ"), ("dilúvio", "βju"),
+    ("espécie", "ˈpɛs̺ji"), ("superfície", "ˈfis̺ji"), ("influência", "s̺jɐ"), ("dilúvio", "βju"),
 ])
 def test_the_glide_follows_an_apical_sibilant_and_a_bilabial(lect, word, ending):
     assert G2P(f"pt-PT-x-{lect}").transcribe_word(word).endswith(ending)

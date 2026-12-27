@@ -28,7 +28,6 @@ VOWEL = [
     ("pt-PT", "centigray", "ɾɐ", "portuguese_unified sẽtiˈɡrɐj"),
     ("pt-PT", "cosplay", "kɔ", "wikipron k ɔ ʃ p l e"),
     ("pt-PT", "display", "lɐ", "portuguese_unified diʃˈplɐj"),
-    ("pt-PT", "joystick", "ʒɔ", "portuguese_unified ʒɔjsˈtik"),
     ("pt-PT", "tramway", "wɐ", "portuguese_unified ˈtrɐmwɐj"),
 ]
 

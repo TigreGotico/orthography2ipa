@@ -280,6 +280,31 @@
     "notes": "Lisbon — the city the Estremenho urban variety is named for. [Wikidata Q597 P625]"
   },
   "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "baby-sitter": "bɐjbiˈsitɐɾ", "babygro": "bɐjbiˈɡɾo", "babygros": "bɐjbiˈɡɾoʃ", "bacon": "ˈbɐjkɔn",
+    "bacons": "ˈbɐjkɔnʃ", "baseball": "bɐjzɨˈbɔɫ", "basebol": "bɐjzɨˈbɔɫ", "bayesianismo": "bɐjɨzjɐˈniʒmu",
+    "bayesianismos": "bɐjɨzjɐˈniʒmuʃ", "bayesiano": "bɐjɨˈzjɐnu", "bayesianos": "bɐjɨˈzjɐnuʃ", "blazer": "ˈblɐjzɐɾ",
+    "blazers": "ˈblɐjzɐɾʃ", "break": "ˈbɾɐjk", "breakdance": "bɾɐjkˈdɐ̃s", "breakdances": "bɾɐjkˈdɐ̃sʃ",
+    "breaks": "ˈbɾɐjkʃ", "catering": "ˈkɐjtɨɾĩɡ", "caterings": "ˈkɐjtɨɾĩɡʃ", "centigray": "sẽtiˈɡɾɐj",
+    "centigrays": "sẽtiˈɡɾɐjʃ", "chieirento": "ʃiɐjˈɾẽtu", "chieirentos": "ʃiɐjˈɾẽtuʃ", "clickbait": "klikˈbɐjt",
+    "clickbaits": "klikˈbɐjtʃ", "cocktail": "ˈkoktɐjɫ", "cocktails": "ˈkoktɐjɫʃ", "display": "diʃˈplɐj",
+    "displays": "diʃˈplɐjʃ", "dj": "diˈʒɐj", "djs": "diˈʒɐjʃ", "e-mail": "iˈmɐjɫ",
+    "email": "iˈmɐjɫ", "emails": "iˈmɐjɫʃ", "ex": "ˈɐjʃ", "facebookiano": "fɐjsɨbuˈkjɐnu",
+    "facebookianos": "fɐjsɨbuˈkjɐnuʃ", "faraday": "faɾɐˈdɐj", "faradays": "faɾɐˈdɐjʃ", "game": "ˈɡɐjm",
+    "games": "ˈɡɐjmʃ", "gay": "ˈɡɐj", "gays": "ˈɡɐjʃ", "gray": "ˈɡɾɐj",
+    "grays": "ˈɡɾɐjʃ", "keynesianismo": "kɐjnzjɐˈniʒmu", "keynesianismos": "kɐjnzjɐˈniʒmuʃ", "keynesiano": "kɐjnˈzjɐnu",
+    "keynesianos": "kɐjnˈzjɐnuʃ", "ladoeirense": "lɐduɐjˈɾẽsɨ", "ladoeirenses": "lɐduɐjˈɾẽsɨʃ", "laser": "ˈlɐjzɐɾ",
+    "lasers": "ˈlɐjzɐɾʃ", "mainframe": "majnˈfɾɐjm", "maple": "ˈmɐjplɨ", "ok": "ɔˈkɐj",
+    "pacemaker": "pɐjsˈmɐjkɐɾ", "pacemakers": "pɐjsˈmɐjkɐɾʃ", "parasailing": "pɐɾɐˈsɐjlĩɡ", "parasailings": "pɐɾɐˈsɐjlĩɡʃ",
+    "quaker": "ˈkwɐjkɐɾ", "quakers": "ˈkwɐjkɐɾʃ", "rating": "ˈʁɐjtĩɡ", "ratings": "ˈʁɐjtĩɡʃ",
+    "rave": "ˈʁɐjv", "raves": "ˈʁɐjvʃ", "remake": "ɾiˈmɐjk", "remakes": "ɾiˈmɐjkʃ",
+    "rugby": "ˈʁɐjɡɨbi", "râguebi": "ˈʁɐjɡɨbi", "réveillon": "ʁevɐjˈõ", "réveillons": "ʁevɐjˈõʃ",
+    "shaker": "ˈʃɐjkɐɾ", "shakers": "ˈʃɐjkɐɾʃ", "take": "ˈtɐjk", "takeaway": "tɐjkɐˈwɐj",
+    "takeaways": "tɐjkɐˈwɐjʃ", "takes": "ˈtɐjkʃ", "taser": "ˈtɐjzɐɾ", "tasers": "ˈtɐjzɐɾʃ",
+    "trailer": "ˈtɾɐjlɐɾ", "trailers": "ˈtɾɐjlɐɾʃ", "tramway": "ˈtɾɐmwɐj", "tramways": "ˈtɾɐmwɐjʃ",
+    "vieirense": "viɐjˈɾẽsɨ", "vieirenses": "viɐjˈɾẽsɨʃ", "yeatsiano": "jɐjˈtsjɐnu", "yeatsianos": "jɐjˈtsjɐnuʃ",
+    "êxito": "ˈɐjzitu", "êxitos": "ˈɐjzituʃ", "êxtase": "ˈɐjʃtɐzɨ", "êxtases": "ˈɐjʃtɐzɨʃ"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

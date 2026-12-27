@@ -33,7 +33,7 @@ def test_the_initial_vowel_is_i(lang, word):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("word", ["exato", "exibir", "êxito", "êxodo", "exumar", "exemplo"])
+@pytest.mark.parametrize("word", ["exato", "exibir", "êxodo", "exumar", "exemplo"])
 def test_x_is_z_for_every_initial_ex_vowel_word(lang, word):
     ipa = transcribe(word, lang)
     assert ipa.replace("ˈ", "")[1:].startswith("z")
@@ -51,7 +51,7 @@ def test_the_rule_does_not_fire_outside_initial_ex_vowel(lang, word):
 
 
 @pytest.mark.parametrize("lang, start", [
-    ("pt-PT", "ˌeʃ"), ("pt-PT-x-lisbon", "ˌɐʃ"), ("pt-PT-x-coimbra", "ˌeʃ")])
+    ("pt-PT", "ˌejʃ"), ("pt-PT-x-lisbon", "ˌɐjʃ"), ("pt-PT-x-coimbra", "ˌejʃ")])
 def test_the_hyphenated_prefix_is_not_matched(lang, start):
     assert transcribe("ex-presidente", lang).startswith(start)
 

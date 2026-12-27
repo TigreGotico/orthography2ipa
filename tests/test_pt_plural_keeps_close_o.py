@@ -29,11 +29,10 @@ INFOPEDIA = {
 }
 
 #: Words of the p. 198 list that stay out, with the default open vowel. The noun
-#: sense of `gosto` and `colmo` is not clearly the frequent one. Infopédia writes
+#: sense of `gosto` is not clearly the frequent one. Infopédia writes
 #: [ɔ] in `molho`, and has no row for the other two.
 LEFT_OUT = {
     "gosto": "ˈɡɔʃtu",
-    "colmo": "ˈkɔɫmu",
     "molho": "ˈmɔʎu",
     "restolho": "ʁɨʃˈtɔʎu",
     "suborno": "suˈbɔɾnu",

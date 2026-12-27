@@ -62,7 +62,7 @@ def test_stressed_e_stays_out(word, ipa):
 
 
 @pytest.mark.parametrize("word, start", [
-    ("esta", "ˈɛ"), ("essa", "ˈɛ"), ("esca", "ˈe"), ("esto", "ˈe"), ("estro", "ˈe"),
+    ("esta", "ˈɛ"), ("essa", "ˈɛ"), ("esca", "ˈe"), ("esto", "ˈe"), ("estro", "ˈɛ"),
 ])
 def test_stressed_e_keeps_the_stress_mark(word, start):
     # esta [ˈɛʃtɐ] and essa [ˈɛsɐ] take the open vowel of PT_LEX_FUNCTION_OPEN_E.

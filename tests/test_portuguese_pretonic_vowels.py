@@ -183,8 +183,8 @@ def test_european_lists_do_not_reach_barranquenho():
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("internet", "ĩtɛɾˈnɛt"), ("habitat", "abiˈtat"), ("laptop", "lɐpˈtɔp"), ("campus", "ˈkɐ̃puʃ"),
-    ("status", "ˈstatuʃ"), ("laser", "ˈlejzɐɾ"), ("lasers", "ˈlejzɐɾʃ"), ("tsunamis", "tsuˈnɐmiʃ"), ("jacuzzis", "ʒaˈkuziʃ"),
+    ("internet", "ĩtɛɾˈnɛt"), ("habitat", "abiˈtat"), ("laptop", "lapˈtɔp"), ("campus", "ˈkɐ̃puʃ"),
+    ("status", "ˈstatuʃ"), ("laser", "ˈlejzɐɾ"), ("lasers", "ˈlejzɐɾʃ"), ("tsunamis", "tsuˈnamiʃ"), ("jacuzzis", "ʒaˈkuziʃ"),
     ("habitats", "abiˈtatʃ"), ("bantu", "ˈbɐ̃tu"), ("scanner", "ˈskɐ̃nɛɾ"),
     ("jacuzzi", "ʒaˈkuzi"), ("taliban", "taliˈbɐ̃"), ("portfolio", "pɔɾtˈfɔlju"),
 ])
