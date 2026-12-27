@@ -266,6 +266,38 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_GB_OLT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "word_contains_grapheme_not": [
+        "minolta"
+      ],
+      "source_id": "gimson1989",
+      "locator": "§7.10.4",
+      "notes": "⟨o⟩ before ⟨lt⟩ is [əʊ]: Gimson (1989) gives bolt and colt. CMUdict has the same vowel in 158 of its words, such as jolt, revolt and voltage.",
+      "citation_status": "cited"
+    },
+    {
       "id": "EN_US_HALF_STRESS_ATIVE",
       "phonemes": [
         "æ",

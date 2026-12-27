@@ -3310,6 +3310,131 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_OLT",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "word_contains_grapheme_not": [
+        "minolta"
+      ],
+      "source_id": "gimson1989",
+      "locator": "§7.10.4",
+      "notes": "⟨o⟩ before ⟨lt⟩ is [əʊ]: Gimson (1989) gives bolt and colt. CMUdict has the same vowel in 158 of its words, such as jolt, revolt and voltage.",
+      "citation_status": "cited"
+    },
+    {
+      "id": "EN_GB_SERV_SORB_Z",
+      "phonemes": [
+        "s",
+        "z"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "observ",
+        "absorb",
+        "absorp",
+        "absolv",
+        "deserv",
+        "preserv",
+        "reserv",
+        "dissolv",
+        "resolv"
+      ],
+      "preceded_by_2": "any",
+      "followed_by": "vowel",
+      "word_contains_grapheme_not": [
+        "subserv"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries OBSERVE, ABSORB, DESERVE, PRESERVE, RESERVE, DISSOLVE, RESOLVE",
+      "notes": "The Latin stems of serve, sorb and solve have [z] after these prefixes: observe, absorb, deserve, dissolve.",
+      "citation_status": "cited"
+    },
+    {
+      "id": "EN_GB_SIS_S",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "britfone301",
+      "locator": "entries EMPHASIS, GENESIS, NEMESIS",
+      "notes": "⟨s⟩ before a final ⟨-is⟩ is [s] in the Greek nouns: emphasis, genesis, nemesis. All 67 words of this shape in CMUdict but one have [s].",
+      "citation_status": "cited"
+    },
+    {
+      "id": "EN_GB_SOME_S",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme_2": [
+        "m"
+      ],
+      "word_contains_grapheme": [
+        "some"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries GRUESOME, THREESOME, WHOLESOME",
+      "notes": "The suffix ⟨-some⟩ keeps the [s] of the word some after every sound: gruesome, threesome, wholesome.",
+      "citation_status": "cited"
+    },
+    {
+      "id": "EN_GB_TZ",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "z"
+      ],
+      "preceded_by_grapheme": [
+        "t"
+      ],
+      "source_id": "gimson1989",
+      "locator": "§8.4, table of final /ts/",
+      "notes": "⟨tz⟩ is [ts]: Gimson (1989) lists quartz with final /ts/. CMUdict has [ts] in Fritz, Ritz, Switzerland, waltz and 676 more words.",
+      "citation_status": "cited"
+    },
+    {
       "id": "EN_GB_SES_PLURAL_O",
       "phonemes": [
         "ɒ",
@@ -15396,6 +15521,75 @@
       "locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, elsewhere, express, believe",
       "citation_status": "cited",
       "notes": "An unstressed word-initial ⟨e⟩ is [ɪ]: express, efficient, especially."
+    },
+    {
+      "id": "EN_GB_E_POSTTONIC_WEAK",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "posttonic",
+      "followed_by_nucleus": true,
+      "followed_by_grapheme": [
+        "n",
+        "nc",
+        "l",
+        "ll"
+      ],
+      "word_contains_grapheme_not": [
+        "document",
+        "compliment",
+        "supplement",
+        "implement",
+        "experiment",
+        "ferment",
+        "torment",
+        "comment",
+        "complement",
+        "augment",
+        "segment",
+        "accent",
+        "unprecedent",
+        "consistenc",
+        "teller",
+        "seller",
+        "fellow",
+        "melon",
+        "belly",
+        "bartend",
+        "tenor",
+        "generous",
+        "welling",
+        "dwell",
+        "shell",
+        "smell",
+        "spell",
+        "spelling",
+        "telling",
+        "selling",
+        "welcom",
+        "elsewher",
+        "shelter",
+        "shelv",
+        "belt",
+        "felt",
+        "melt",
+        "weld",
+        "held",
+        "helm",
+        "help",
+        "self",
+        "selv",
+        "epicent",
+        "eastend"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "pp. 110-111",
+      "notes": "A lax vowel with weak stress reduces to [ə] (SPE pp. 110-111). The rule covers an ⟨e⟩ before ⟨n⟩ or ⟨l⟩ after the main stress and before another syllable: excellent, talented, valentine, legendary (Britfone). A verb in ⟨-ment⟩ and the second element of a compound keep [ɛ].",
+      "citation_status": "cited"
     },
     {
       "id": "EN_GB_E_UNSTRESSED_OPEN",
