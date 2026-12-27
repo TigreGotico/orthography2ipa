@@ -18,7 +18,7 @@ HIATUS = {"inviò": "iɱviˈɔ", "rinviò": "riɱviˈɔ", "spiò": "spiˈɔ",
           "costruì": "kostruˈi", "contribuì": "kontribuˈi"}
 LONG = {"uscire": "uʃˈʃire", "uscita": "uʃˈʃita", "lasci": "ˈlaʃʃi",
         "pesci": "ˈpeʃʃi", "conosci": "koˈnoʃʃi"}
-SHORT = {"sci": "ˈʃi", "scirocco": "ʃiˈrokːo", "già": "ˈdʒa", "giù": "ˈdʒu",
+SHORT = {"sci": "ˈʃi", "scirocco": "ʃiˈrɔkːo", "già": "ˈdʒa", "giù": "ˈdʒu",
          "ciò": "ˈtʃɔ", "seguì": "seˈɡwi", "suoi": "ˈswɔi"}
 
 
