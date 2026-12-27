@@ -89,3 +89,15 @@ def test_z_of_the_base_and_z_of_the_suffix(lang, word, ipa):
 def test_a_base_in_z_takes_inho(word, european, brazilian):
     assert G2P("pt-PT").transcribe_word(word) == european
     assert G2P("pt-BR").transcribe_word(word) == brazilian
+
+
+@pytest.mark.parametrize("word, european, brazilian", [
+    # chave, corte, tarde: the surnames Chavez and Cortez and the rare tardeza are not the base
+    ("chavezinha", "ˌʃavɨˈziɲɐ", "ˌʃaviˈzĩɲɐ"), ("cortezinho", "ˌkɔɾtɨˈziɲu", "ˌkɔɾt͡ʃiˈzĩɲu"),
+    ("tardezinha", "ˌtaɾdɨˈziɲɐ", "ˌtaɾd͡ʒiˈzĩɲɐ"),
+    # Tomaz, limpeza: the part before the z is a verb form, which takes no diminutive
+    ("tomazinho", "tumɐˈziɲu", "tomaˈzĩɲu"), ("limpezinha", "lĩpɨˈziɲɐ", "lĩpeˈzĩɲɐ"),
+])
+def test_the_base_is_the_word_that_takes_the_diminutive(word, european, brazilian):
+    assert G2P("pt-PT").transcribe_word(word) == european
+    assert G2P("pt-BR").transcribe_word(word) == brazilian

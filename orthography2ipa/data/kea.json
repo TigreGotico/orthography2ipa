@@ -380,6 +380,7 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point for Kabuverdianu."
   },
+  "drop_sandhi": ["PT_VERB_CLITIC_OPEN_O_VOICED", "PT_VERB_CLITIC_OPEN_O_PREVOCALIC", "PT_VERB_CLITIC_OPEN_E_VOICED", "PT_VERB_CLITIC_OPEN_E_PREVOCALIC", "PT_VERB_CLITIC_OPEN_O", "PT_VERB_CLITIC_OPEN_E"],
   "allophone_rules": [
     {"id": "PT_E_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},
     {"id": "PT_E_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},

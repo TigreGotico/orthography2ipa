@@ -91,6 +91,12 @@ def test_a_creole_has_no_european_vowel_before_mn(code, word, ipa):
     assert G2P(code).transcribe_word(word) == ipa
 
 
-def test_poliester():
+@pytest.mark.parametrize("code", ["pt-PT", "pt-PT-x-porto", "pt-PT-x-alentejo"])
+def test_poliester(code):
     # Infopédia pɔˈljɛʃtɛr
-    assert G2P("pt-PT").transcribe_word("poliéster") == "pɔˈljɛʃtɛɾ"
+    assert G2P(code).transcribe_word("poliéster") == "pɔˈljɛʃtɛɾ"
+
+
+@pytest.mark.parametrize("code, ipa", [("kea", "ˈsoɫta ˈme"), ("idb", "ˈsoɭta ˈme"), ("mcm", "ˈsolta ˈme")])
+def test_a_creole_has_no_european_verb_vowel_before_a_pronoun(code, ipa):
+    assert G2P(code).transcribe("solta-me") == ipa
