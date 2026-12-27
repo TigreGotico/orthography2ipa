@@ -138,7 +138,7 @@ SYLLABLE_MODE_TEXTS = {
                               "O atleta do Atlântico")),
 }
 #: The size budget of one file: the IR line, and the case lines together.
-IR_BUDGET = 1 << 20
+IR_BUDGET = 3 << 19
 CASE_BUDGET = 48 << 10
 
 

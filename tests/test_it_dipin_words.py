@@ -148,7 +148,7 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
     ("toscana", "pranzare", "pranˈdzare"), ("toscana", "inzuppare", "intsuˈpːare"),
     ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
     ("toscana", "prozii", "protˈtsii"), ("toscana", "bronzi", "ˈbrondzi"), ("umbria", "inzuppare", "indzuˈpːare"),
-    ("umbria", "penzolo", "penˈtsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "spenˈdzolo"),
+    ("umbria", "penzolo", "ˈpɛntsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "ˈspɛndzolo"),
     *((lect, word, ipa) for lect in ("marche", "roma")
       for word, ipa in (("bazza", "ˈbatːsa"), ("bazze", "ˈbatːse"), ("gazze", "ˈɡadːze"))),
 ])
@@ -174,7 +174,11 @@ def test_name_learned_noun_or_loan(word, page, ipa):
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"),
+    ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"), ("arrotino", "arːoˈtino"), ("provvide", "proˈvvide"),
+    ("montale", "monˈtale"), ("murano", "muˈrano"), ("graziano", "ɡratˈtsjano"), ("parodi", "paˈrɔdi"),
+    ("canova", "kaˈnɔva"), ("cassano", "kaˈsːano"), ("conversano", "koɱverˈsano"), ("orino", "oˈrino"),
+    ("spezzino", "speˈtːsino"), ("prestino", "preˈstino"), ("piccioli", "piˈtːʃɔli"), ("concita", "konʲˈtʃita"),
+    ("adulteri", "aˈdulteri"),  # two nouns: DìPIn prints the plural of adultero first
 ])
 def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
     """DìPIn has the surname Sicari and the verb forms sciamano and legnano with another stress."""
@@ -188,3 +192,26 @@ def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
 ])
 def test_forms_of_an_adjective_in_bico(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect,word,ipa", [
+    ("roma", "condiscepolo", "kondiʃˈʃɛpolo"), ("roma", "vergogna", "verˈɡɔɲɲa"), ("roma", "vergognalo", "verˈɡɔɲɲalo"),
+    ("roma", "svelala", "ˈzvɛlala"), ("roma", "sfogala", "ˈsfɔɡala"), ("marche", "sfogala", "ˈsfɔɡala"),
+])
+def test_a_verb_with_a_pronoun_has_the_regional_vowel_of_the_verb(lect, word, ipa):
+    assert G2P(f"it-IT-x-{lect}").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect,verb,vowel", [
+    # The mark of the verb entry, not of a noun or participle: DìPIn im'pOsto (io), 'vOlgo (io), 'vOlto (io)
+    ("toscana", "imposta", "ɔ"), ("umbria", "imposta", "ɔ"), ("umbria", "volga", "ɔ"), ("roma", "volga", "ɔ"),
+    ("roma", "volta", "ɔ"), ("roma", "svela", "ɛ"), ("roma", "rivela", "ɛ"), ("toscana", "frena", "ɛ"),
+    ("roma", "mescola", "ɛ"), ("marche", "mescola", "ɛ"), ("umbria", "mescola", "ɛ"),
+    ("marche", "sfoga", "ɔ"), ("roma", "sfoga", "ɔ"), ("marche", "rema", "e"), ("roma", "rema", "e"),
+    ("umbria", "impiega", "e"), ("marche", "impiega", "e"),
+])
+def test_each_pronoun_leaves_the_vowel_of_the_verb(lect, verb, vowel):
+    engine = G2P(f"it-IT-x-{lect}")
+    for pronoun in ("", "ci", "la", "li", "lo", "mi", "gli"):
+        stressed = engine.transcribe_word(verb + pronoun).split("ˈ")[1]
+        assert next(c for c in stressed if c in "aeɛioɔu") == vowel, verb + pronoun

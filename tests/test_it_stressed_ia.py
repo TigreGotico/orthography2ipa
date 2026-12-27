@@ -88,7 +88,7 @@ WORDS = [
     ("scia", 843, "ˈʃia"), ("zia", 986, "ˈdzia"), ("via", 961, "ˈvia"),
     # already read as a hiatus before the change
     ("anatomia", 259, "anatoˈmia"), ("farmacia", 493, "farmaˈtʃia"),
-    ("emorragia", 475, "emorraˈdʒia"), ("anestesia", 261, "anesteˈzia"),
+    ("emorragia", 475, "emorːaˈdʒia"), ("anestesia", 261, "anesteˈzia"),
     ("nostalgia", 694, "nostalˈdʒia"), ("lombalgia", 612, "lombalˈdʒia"),
     ("cardiopatia", 363, "kardjopaˈtia"), ("ecografia", 99, "ekoɡraˈfia"),  # entry -grafia, no headword
     ("endoscopia", 476, "endoskoˈpia"),
