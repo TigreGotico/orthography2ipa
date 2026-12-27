@@ -13242,7 +13242,7 @@
   "harness_version": "1.2",
   "limit": null,
   "oracle_per_top3": 0.0412,
-  "oracle_exact_top3": 0.6964,
+  "oracle_exact_top3": 0.6965,
   "oracle_per_top5": 0.0397,
   "oracle_exact_top5": 0.7036,
   "oracle_fallback_words": 75,
