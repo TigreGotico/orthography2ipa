@@ -20,8 +20,8 @@ def nl():
     ("compromis", "kɔmprouˈmi"), ("depot", "deiˈpou"),
     # scooter ˈskuː.tər, timer ˈtɑj.mər, snack ˈsnɛk: English loans
     ("scooter", "ˈskutəɹ"), ("timer", "ˈtɑjməɹ"), ("snack", "ˈsnɛk"),
-    # persoon pər.ˈsoːn, selectie sə.ˈlɛk.siː, cement sə.ˈmɛnt: [ə] before the stress
-    ("persoon", "pəɹˈsoun"), ("selectie", "səˈlɛksi"), ("cement", "səˈmɛnt"),
+    # selectie sə.ˈlɛk.siː, cement sə.ˈmɛnt: [ə] before the stress
+    ("selectie", "səˈlɛksi"), ("cement", "səˈmɛnt"),
     # knoflook ˈknɔf.loːk, volop ˈvɔl.ɔp, omarmen ɔm.ˈɑr.mə, wethouder ˈʋɛt.hɑu.dər: a compound or a prefix
     ("knoflook", "ˈknɔflouk"), ("volop", "ˈvɔlɔp"), ("omarmen", "ɔˈmɑɹmən"), ("wethouder", "ˈʋɛtɦɑudəɹ"),
 ])

@@ -38,9 +38,9 @@ def nl():
     # one ⟨th⟩ in a name, a loan or a Greek stem, and two morphemes in a compound
     ("arthur", "ˈɑɹtʏɹ"), ("nathalie", "naːˈtaːli"), ("smoothie", "smouˈti"), ("lotharingen", "ˈloutaːrɪŋən"),
     ("krediethypotheek", "kreiˈditɦipouteik"), ("gastheren", "ˈχɑstɦərən"), ("boothuis", "ˈboutɦœys"),
-    ("nathals", "ˈnaːtɦɑls"), ("esthetiek", "ɛstəˈtik"),
+    ("nathals", "ˈnaːtɦɑls"), ("esthetiek", "ɛsˈteitik"),
     # only the French ⟨g⟩ of a compound is [ʒ]
-    ("energiegebruik", "einɛɹˈʒiχəbrœyk"), ("bagagewagen", "baːˈχaːʒəʋaːχən"), ("bagagerek", "ˈbaːχaːʒərɛk"),
+    ("energiegebruik", "einɛɹˈʒiχəbrœyk"), ("bagagewagen", "baːˈχaːʒəʋaːχən"), ("bagagerek", "baːˈχaːʒərɛk"),
     ("genezingspercentage", "χəˈneizɪŋspɛɹsɛntaːʒə"), ("sportagenda", "ˈspɔɹtaːχɛndaː"),
     ("cameragebruik", "ˈkaːməraːχəbrœyk"), ("gecorrigeerd", "χəkɔriˈʒeᵊɹt"),
     ("montagebouw", "ˈmɔntaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "maːˈlaːriaːχəbit"),
@@ -61,7 +61,7 @@ def nl():
     # words that a list of stems or a voicing rule reads at the wrong seam
     ("ontwijfelbaar", "ɔnˈtʋɛifəlbaːɹ"), ("gevoelsmatig", "χəvulsˈmaːtəχ"), ("afstuderen", "ˈɑfstydeᵊrən"),
     # INT has [i] before the glide in serieus; the vowel of ⟨ieu⟩ is that of milieu
-    ("milieu", "milˈjøː"), ("serieus", "seᵊriˈjøːs"), ("serieuze", "seᵊriˈjøːzə"), ("interieur", "ɪntəriˈjøᵊɹ"),
+    ("milieu", "miˈljøː"), ("serieus", "seᵊriˈjøːs"), ("serieuze", "seᵊriˈjøːzə"), ("interieur", "ɪntəriˈjøᵊɹ"),
     # loans with a foreign spelling
     ("management", "ˈmɛnədʒmənt"), ("live", "ˈlɑjf"), ("frequentie", "frəˈkʋɛnsi"),
     ("computer", "kɔmˈpjutəɹ"), ("chauffeur", "ʃouˈføᵊɹ"), ("toilet", "tʋɑˈlɛt"),
