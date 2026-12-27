@@ -36,8 +36,8 @@
   200
  ],
  "clitic_marks": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-PT-stress.jsonl",
+  10
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -220,7 +220,7 @@
   0
  ],
  "node.boundary": [
-  "it-IT.jsonl",
+  "pt-PT-x-terceira.jsonl",
   0
  ],
  "node.ebit": [
@@ -404,8 +404,8 @@
   0
  ],
  "syll.idx_gt_stressed": [
-  "pt-PT-x-braga.jsonl",
-  0
+  "pt-BR-x-norte.jsonl",
+  3
  ],
  "syll.idx_in_secondary": [
   "fy.jsonl",
@@ -425,7 +425,7 @@
  ],
  "tonic_after_diphthong": [
   "pt-PT-stress.jsonl",
-  10
+  11
  ],
  "trie": [
   "cop.jsonl",
@@ -454,10 +454,6 @@
  "words": [
   "pt-PT+words.jsonl",
   200
- ],
- "written_codas": [
-  "pt-PT.jsonl",
-  210
  ],
  "written_onsets": [
   "li.jsonl",
