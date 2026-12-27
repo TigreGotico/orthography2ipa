@@ -65,7 +65,10 @@ def test_listed_spellings():
     assert prefixes[:4] == ["be", "ge", "ver", "ont"]
     # ANS §1.6.4.4, tables 1, 2 and 5; te- is ANS §1.2.5.1; daar- is §1.6.5.4
     partly_stressed = ("daar", "door", "er", "her", "mis", "on", "onder", "over", "te", "vol", "voor")
-    for entry in prefixes[4:]:
+    # titles with a hyphen: ANS §1.6.5.1, oud-directéur
+    titles = ("oud-", "assistent-", "aspirant-", "chef-", "collega-")
+    assert {p for p in prefixes if "-" in p} == {t + p for t in titles for p in ("", "be", "ge", "ver", "ont")}
+    for entry in (p for p in prefixes[4:] if "-" not in p):
         assert entry not in partly_stressed
         assert entry.startswith(("be", "ont") + partly_stressed)
 

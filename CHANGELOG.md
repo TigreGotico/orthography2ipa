@@ -1,5 +1,17 @@
 # Changelog
 
+## [11.8.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.8.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.7.0a2...11.8.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): compound stress and vowels [\#3457](https://github.com/TigreGotico/orthography2ipa/pull/3457) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [11.7.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.7.0a2) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.7.0a1...11.7.0a2)
+
 ## [11.7.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.7.0a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.6.0a2...11.7.0a1)
@@ -367,10 +379,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.2.0a2...10.2.1a1)
 
-**Merged pull requests:**
-
-- fix\(mwl\): write the predorsal sibilants with the laminal diacritic [\#3308](https://github.com/TigreGotico/orthography2ipa/pull/3308) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [10.2.0a2](https://github.com/TigreGotico/orthography2ipa/tree/10.2.0a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.2.0a1...10.2.0a2)
@@ -378,10 +386,6 @@
 ## [10.2.0a1](https://github.com/TigreGotico/orthography2ipa/tree/10.2.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.1.5a2...10.2.0a1)
-
-**Merged pull requests:**
-
-- feat\(ir\): word-scope sandhi rules with a position condition [\#3311](https://github.com/TigreGotico/orthography2ipa/pull/3311) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.1.5a2](https://github.com/TigreGotico/orthography2ipa/tree/10.1.5a2) (2026-12-13)
 
