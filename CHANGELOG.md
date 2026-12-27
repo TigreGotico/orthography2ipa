@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.9.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.9.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.8.0a2...11.9.0a1)
+
+**Merged pull requests:**
+
+- feat\(pt\): dictionary and grammar readings for combining forms, diminutives and loans [\#3458](https://github.com/TigreGotico/orthography2ipa/pull/3458) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [11.8.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.8.0a2) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.8.0a1...11.8.0a2)
@@ -374,10 +382,6 @@
 ## [10.3.0a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.2.1a1...10.3.0a1)
-
-**Merged pull requests:**
-
-- feat: take a top-level family name from linguatag, move 23 nodes off their stub [\#3314](https://github.com/TigreGotico/orthography2ipa/pull/3314) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.2.1a1](https://github.com/TigreGotico/orthography2ipa/tree/10.2.1a1) (2026-12-13)
 
