@@ -109,7 +109,8 @@ def test_mark_stays_when_a_vowel_letter_is_read_as_a_glide(lang, word, before):
     # Britfone 3.0.1 or Jones 1919, and CMUdict
     ("hereby", "hɪəˈbaɪ", "hɪɹˈbaɪ"), ("whereby", "wɛəˈbaɪ", "wɛɹˈbaɪ"), ("therein", "ðɛəˈɹɪn", "ðɛˈɹɪn"),
     ("thereafter", "ðɛəˈɹɑːftə", "ðɛˈɹæftɚ"), ("guava", "ˈɡwɑːvə", "ˈɡwɑvə"), ("guano", "ˈɡwɑːnəʊ", "ˈɡwɑnoʊ"),
-    ("bodyguard", "ˈbɒdɪɡɑːd", "ˈbɑdɪɡɑɹd"), ("changeable", "ˈtʃeɪndʒəbəl", "ˈtʃeɪndʒəbəl"),
+    ("overcome", "ˌəʊvəˈkʌm", "ˌoʊvɚˈkʌm"), ("outsider", "aʊtˈsaɪdə", "aʊtˈsaɪdɚ"),
+    ("pageant", "ˈpædʒənt", "ˈpædʒənt"), ("bicycles", "ˈbaɪsɪkəlz", "ˈbaɪsɪkəlz"), ("changeable", "ˈtʃeɪndʒəbəl", "ˈtʃeɪndʒəbəl"),
     ("likeable", "ˈlaɪkəbəl", "ˈlaɪkəbəl"), ("dyed", "ˈdaɪd", "ˈdaɪd"), ("impress", "ɪmˈpɹɛs", "ɪmˈpɹɛs"),
     ("purveyor", "pɜːˈveɪə", "pɚˈveɪɚ"), ("outpatient", "ˈaʊtpeɪʃənt", "ˈaʊtpeɪʃənt"),
     ("rarest", "ˈɹɛəɹəst", "ˈɹɛɹəst"),
@@ -134,3 +135,21 @@ def test_a_rhotic_accent_keeps_the_r_of_these_words(lang):
 def test_frequent_words_with_an_irregular_spelling(word, british, american):
     assert G2P("en-GB").transcribe_word(word) == british
     assert G2P("en-US").transcribe_word(word) == american
+
+
+@pytest.mark.parametrize("lang", ["en-CA", "en-IE", "en-GB-x-scotland"])
+@pytest.mark.parametrize("word, ipa", [
+    ("sunglasses", "ˈsʌnɡlæsɪz"), ("thereafter", "ðɛəˈɹæftəɹ"), ("aunty", "ˈænti"),
+    ("overcome", "ˌəʊvəɹˈkʌm"), ("outsiders", "aʊtˈsaɪdəɹz"), ("spheres", "ˈsfɪəɹz"),
+])
+def test_a_rhotic_lect_has_its_own_bath_vowel_and_r(lang, word, ipa):
+    """These lects read glass, after and aunt with [æ]."""
+    assert G2P(lang).transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # CMUdict TOMATOES, MAYOR, LESLIE, DEPOT
+    ("tomatoes", "təˈmeɪtəʊz"), ("mayor", "ˈmeɪəɹ"), ("leslie", "ˈlɛsli"), ("depots", "ˈdiːpəʊz"),
+])
+def test_canadian_rows_are_north_american(word, ipa):
+    assert G2P("en-CA").transcribe_word(word) == ipa
