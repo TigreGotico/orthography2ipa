@@ -56,3 +56,25 @@ def test_a_prefix_keeps_its_i_before_a_vowel(g2p, word, expected):
 ])
 def test_reduced_vowels(g2p, word, expected):
     assert g2p.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # the plural of an element is no compound; Infopédia: ciclo ˈsiklu, hidro ˈidru
+    ("ciclos", "ˈsikluʃ"), ("hidros", "ˈidɾuʃ"), ("fotossíntese", "fɔtɔˈsĩtɨzɨ"),
+    # a nasal ⟨on⟩ has no open vowel; Infopédia: bɾõkɔ-, ɔdõtɔ-
+    ("broncodilatador", "bɾõkɔdilɐtɐˈdoɾ"), ("odontotécnico", "ɔdõtɔˈtɛkniku"),
+    ("miopia", "miuˈpiɐ"), ("miopatia", "miɔpɐˈtiɐ"),
+    # a foreign ⟨ein⟩ is no hiatus
+    ("weinstein", "ˈwej̃ʃtej̃"), ("reinstalar", "ʁɨĩʃtɐˈlaɾ"),
+])
+def test_what_is_no_combining_form(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("text, ipa", [
+    # Cunha & Cintra p. 431: solto [ɔ] and levo [ɛ] in the verb
+    ("solta-me", "ˈsɔɫtɐ mɨ"), ("começo-o", "kuˈmɛsu u"), ("governo-me", "ɡuˈvɛɾnu mɨ"),
+    ("solta", "ˈsoɫtɐ"), ("o começo", "u kuˈmesu"),
+])
+def test_a_verb_before_a_pronoun_keeps_its_open_vowel(text, ipa):
+    assert G2P("pt-PT").transcribe(text) == ipa

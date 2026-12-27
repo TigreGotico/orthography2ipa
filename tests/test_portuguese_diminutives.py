@@ -66,3 +66,14 @@ def test_the_m_of_mn_is_a_consonant(european, word, expected):
 ])
 def test_a_word_row_has_the_infopedia_reading(european, word, expected):
     assert european.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("lang, word, ipa", [
+    # ⟨z⟩ is part of the base: beleza + -inha
+    ("pt-PT", "belezinha", "bɨlɨˈziɲɐ"), ("pt-PT", "terezinha", "tɨɾɨˈziɲɐ"), ("pt-PT", "cinzinha", "sĩˈziɲɐ"),
+    ("pt-BR", "certezinha", "seɾteˈzĩɲɐ"),
+    # pobre + -zinha, vovó + -zinha
+    ("pt-PT", "pobrezinha", "ˌpɔbɾɨˈziɲɐ"), ("pt-BR", "vovozinha", "voˌvɔˈzĩɲɐ"),
+])
+def test_z_of_the_base_and_z_of_the_suffix(lang, word, ipa):
+    assert G2P(lang).transcribe_word(word) == ipa
