@@ -3279,7 +3279,21 @@
     "mayors": "ˈmɛəz",
     "processors": "ˈpɹəʊsɛsəz",
     "surrenders": "səˈɹɛndəz",
-    "frustrations": "fɹʌˈstɹeɪʃənz"
+    "frustrations": "fɹʌˈstɹeɪʃənz",
+    "parenthesis": "pəˈɹɛnθəsɪs",
+    "parentheses": "pəˈɹɛnθəsiːz",
+    "hypotheses": "haɪˈpɒθəsiːz",
+    "syntheses": "ˈsɪnθəsiːz",
+    "superintendent": "ˌsuːpəɹɪnˈtɛndənt",
+    "superintendents": "ˌsuːpəɹɪnˈtɛndənts",
+    "bonjour": "bɒnˈʒʊə",
+    "gourd": "ˈɡʊəd",
+    "gourds": "ˈɡʊədz",
+    "tambourine": "ˌtæmbəˈɹiːn",
+    "tambourines": "ˌtæmbəˈɹiːnz",
+    "barbados": "bɑːˈbeɪdəʊs",
+    "oases": "əʊˈeɪsiːz",
+    "wifi": "ˈwaɪfaɪ"
   },
   "timespan": {
     "start_year": 1500,
@@ -3295,6 +3309,110 @@
   },
   "collapse_geminates": true,
   "allophone_rules": [
+    {
+      "id": "EN_GB_SES_PLURAL_O",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "əʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word": [
+        "neuroses",
+        "diagnoses",
+        "thromboses",
+        "psychoses"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 71",
+      "citation_status": "cited",
+      "notes": "The plural keeps the vowel of the noun in ⟨-osis⟩, which has a tense [əʊ]: thrombosis (SPE p. 71)."
+    },
+    {
+      "id": "EN_GB_SES_PLURAL_S",
+      "phonemes": [
+        "z",
+        "s"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "word": [
+        "oases",
+        "crises",
+        "hypotheses",
+        "parentheses",
+        "syntheses",
+        "theses",
+        "neuroses",
+        "diagnoses",
+        "metamorphoses",
+        "thromboses",
+        "psychoses"
+      ],
+      "notes": "The ⟨s⟩ before the ending of EN_GB_SES_PLURAL is [s].",
+      "source_id": "britfone301",
+      "locator": "entries CRISES, HYPOTHESES, OASES",
+      "citation_status": "cited"
+    },
+    {
+      "id": "EN_GB_SES_PLURAL",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "e",
+        ""
+      ],
+      "surface": "iː",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "word": [
+        "oases",
+        "crises",
+        "hypotheses",
+        "parentheses",
+        "syntheses",
+        "theses",
+        "neuroses",
+        "diagnoses",
+        "metamorphoses",
+        "thromboses",
+        "psychoses"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CRISES, HYPOTHESES, OASES",
+      "citation_status": "cited",
+      "notes": "The plural in ⟨-es⟩ of a Greek noun in ⟨-is⟩ is [iːz]: crises, hypotheses, oases. CMUdict gives the same vowel in diagnoses, neuroses, parentheses, syntheses and theses. The noun analyses is left out, because the verb form has the same spelling."
+    },
     {
       "id": "EN_GB_COMPOUND_E_C",
       "phonemes": [
@@ -20417,7 +20535,14 @@
       "osas",
       "andas",
       "endas",
-      "entals"
+      "entals",
+      "entous",
+      "ingent",
+      "ectal",
+      "ordant",
+      "urnal",
+      "endent",
+      "ustrial"
     ],
     "cliticless_words": [
       "the",
@@ -24287,7 +24412,6 @@
       "commentaries": 4,
       "momentary": 4,
       "fragmentary": 4,
-      "judgemental": 2,
       "stamina": 3,
       "retina": 3,
       "retinas": 3,
@@ -24432,7 +24556,13 @@
       "underrate": 2,
       "underrated": 2,
       "unsophisticated": 4,
-      "unsubstantiated": 3
+      "unsubstantiated": 3,
+      "judgemental": 3,
+      "diagnoses": 2,
+      "neuroses": 2,
+      "psychoses": 2,
+      "thromboses": 2,
+      "metamorphoses": 3
     }
   }
 }

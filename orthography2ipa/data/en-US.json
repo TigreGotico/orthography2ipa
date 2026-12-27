@@ -266,6 +266,128 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_US_HALF_STRESS_ATIVE",
+      "phonemes": [
+        "æ",
+        "ə",
+        "eɪ",
+        "ɑː",
+        "ɔː",
+        "ɑ",
+        "ɔ"
+      ],
+      "surface": "eɪ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "accommodativ",
+        "accumulativ",
+        "administrativ",
+        "authoritativ",
+        "cooperativ",
+        "dissipativ",
+        "elucidativ",
+        "facultativ",
+        "imitativ",
+        "innovativ",
+        "investigativ",
+        "iterativ",
+        "legislativ",
+        "manipulativ",
+        "meditativ",
+        "prognosticativ",
+        "qualitativ",
+        "quantitativ",
+        "regulativ",
+        "stimulativ"
+      ],
+      "word_contains_grapheme_not": [
+        "ativit"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§120",
+      "citation_status": "cited",
+      "notes": "American English has a half stress and [eɪ] in words in ⟨-ative⟩ where British English has a weak vowel: accumulative, administrative (Kenyon 1940, §120). CMUdict does not show it in every word, so the list holds the words where all CMUdict entries have [eɪ]."
+    },
+    {
+      "id": "EN_GB_SES_PLURAL_O",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word": [
+        "neuroses",
+        "diagnoses",
+        "thromboses",
+        "psychoses"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 71",
+      "citation_status": "cited",
+      "notes": "The plural keeps the vowel of the noun in ⟨-osis⟩, which has a tense [əʊ]: thrombosis (SPE p. 71)."
+    },
+    {
+      "id": "EN_GB_SES_PLURAL",
+      "phonemes": [
+        "ɛ",
+        "iː",
+        "ə",
+        "ɪ",
+        "e",
+        ""
+      ],
+      "surface": "i",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "word": [
+        "oases",
+        "crises",
+        "hypotheses",
+        "parentheses",
+        "syntheses",
+        "theses",
+        "neuroses",
+        "diagnoses",
+        "metamorphoses",
+        "thromboses",
+        "psychoses"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CRISES, HYPOTHESES, OASES",
+      "citation_status": "cited",
+      "notes": "The plural in ⟨-es⟩ of a Greek noun in ⟨-is⟩ is [iːz]: crises, hypotheses, oases. CMUdict gives the same vowel in diagnoses, neuroses, parentheses, syntheses and theses. The noun analyses is left out, because the verb form has the same spelling."
+    },
+    {
       "id": "EN_US_ILE_WEAK",
       "phonemes": [
         "aɪ"
@@ -9499,7 +9621,7 @@
     "auctioneer": "ɑkʃəˈnɪɹ",
     "polyester": "pɑliˈɛstɚ",
     "cardiologist": "kɑɹdiˈɑlədʒɪst",
-    "tambourine": "tæmbɚˈin",
+    "tambourine": "ˌtæmbɚˈin",
     "mcgregor": "məˈɡɹɛɡɚ",
     "pediatric": "pidiˈætɹɪk",
     "infatuation": "ɪnfætʃuˈeɪʃən",
@@ -10457,6 +10579,24 @@
     "secondarily": "ˌsɛkənˈdɛɹəli",
     "customarily": "ˌkʌstəˈmɛɹəli",
     "preliminarily": "pɹɪˌlɪməˈnɛɹəli",
-    "simony": "ˈsaɪməni"
+    "simony": "ˈsaɪməni",
+    "analyses": "əˈnæləsiz",
+    "parenthesis": "pɚˈɛnθəsɪs",
+    "parentheses": "pɚˈɛnθəsiz",
+    "hypotheses": "haɪˈpɑθəsiz",
+    "syntheses": "ˈsɪnθəsiz",
+    "superintendent": "ˌsupɚɪnˈtɛndənt",
+    "superintendents": "ˌsupɚɪnˈtɛndənts",
+    "gourds": "ˈɡɔɹdz",
+    "tambourines": "ˌtæmbɚˈinz",
+    "barbados": "bɑɹˈbeɪdoʊs",
+    "oases": "oʊˈeɪsiz",
+    "wifi": "ˈwaɪfaɪ",
+    "clerks": "ˈklɝks",
+    "corridors": "ˈkɔɹɪdɚz",
+    "mentors": "ˈmɛntɚz",
+    "mayors": "ˈmeɪɚz",
+    "processors": "ˈpɹɑsɛsɚz",
+    "umbrellas": "əmˈbɹɛləz"
   }
 }
