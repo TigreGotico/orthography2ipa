@@ -217,7 +217,7 @@ NO_CHANGE_PINS = {
     "bisogno": "biˈzoɲɲo",
     "bisonte": "biˈzonte",
     "casale": "kaˈzale",
-    "cosmesi": "kozˈmezi",
+    "cosmesi": "kozˈmɛzi",
     "desiderio": "deziˈdɛrjo",
     "fisica": "ˈfizika",
     "museo": "muˈzɛo",
@@ -233,7 +233,7 @@ NO_CHANGE_PINS = {
     "risultato": "rizulˈtato",
     "rosolare": "rozoˈlare",
     "trasandato": "trazanˈdato",
-    "trisavolo": "trizaˈvolo",
+    "trisavolo": "triˈzavolo",
     "visita": "ˈvizita",
 }
 
