@@ -158,7 +158,7 @@ def test_a_word_rule_is_a_marked_ir_rule():
     assert "sandhi_word" not in layout.manifest(ir(FINAL)) and "sandhi_word" not in layout.manifest(ir({"pause": True, **FINAL}))
 
 
-@pytest.mark.parametrize("code", ["pt-PT", "en-GB", "fa", "ko"])
+@pytest.mark.parametrize("code", ["pt-BR", "en-GB", "fa", "ko"])
 def test_no_fragment_leaves_the_ir_byte_identical(code):
     plain = layout.encode(build_ir(code))
     empty = layout.encode(build_ir(code, fragments=({"ir_version": 1},)))

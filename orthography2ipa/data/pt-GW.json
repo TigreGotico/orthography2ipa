@@ -958,6 +958,6 @@
     "source": "wikidata",
     "notes": "Bissau. Portuguese here is an elite L1/official register — the capital stands in for the country. [Wikidata Q3739 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
   "collapse_geminates": true
 }
