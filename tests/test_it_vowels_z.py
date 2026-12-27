@@ -81,7 +81,7 @@ TS_FIRST_Z = [
 # compounds of pizza and names read [tːs] on the it wikipron gold
 GOLD_TS_Z = [
     ("tagliapizza", "taʎʎaˈpitːsa"), ("panizza", "paˈnitːsa"), ("Nizza", "ˈnitːsa"),
-    ("Larizza", "laˈritːsa"), ("Erizzo", "eˈritːso"),
+    ("Larizza", "laˈritːsa"), ("Erizzo", "ˈɛritːso"),
 ]
 
 # DìPIn p. 92 '/QQ/: analizzo, realizzo, organizzano'

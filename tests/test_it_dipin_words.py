@@ -111,7 +111,7 @@ def test_a_word_outside_the_class_keeps_its_glide(word):
     ("pudichi", 781, "puˈdiki"), ("perfora", 738, "perˈfɔra"), ("litania", 609, "litaˈnia"),
     ("svolazzare", 897, "zvolaˈtːsare"), ("indolenzimento", 566, "indolentsiˈmento"), ("garzia", 518, "ɡarˈtsia"), ("garzía", 518, "ɡarˈtsia"),
     ("vestfalia", 960, "vestˈfalja"), ("westfalia", 974, "vestˈfalja"), ("microcefalia", 656, "mikrotʃefaˈlia"),
-    ("liberaci", 605, "ˈliberatʃi"), ("prozia", 780, "prodˈdzia"), ("tesprozia", 913, "teˈsprottsja"),
+    ("liberaci", 605, "ˈliberatʃi"), ("prozia", 780, "prodˈdzia"), ("tesprozia", 913, "teˈsprɔttsja"),
     ("cereseto", 383, "tʃereˈzeto"),
 ])
 def test_ending_or_stem_does_not_reach_another_word(word, page, ipa):

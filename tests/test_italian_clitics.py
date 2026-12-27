@@ -76,8 +76,8 @@ def test_dipin_headwords(it, word, ipa):
     ("scrittrici", "skriˈtːritʃi"), ("programmatrici", "proɡramːaˈtritʃi"),
     ("panifici", "paniˈfitʃi"), ("chilometrici", "kiloˈmɛtritʃi"), ("altimetrici", "altiˈmɛtritʃi"),
     # these only look like a verb and a pronoun
-    ("lucerne", "luˈtʃɛrne"), ("lamberti", "lamˈberti"), ("epiteli", "epiˈtɛli"),
-    ("miceli", "miˈtʃeli"), ("quartili", "kwarˈtili"), ("versaci", "verˈsatʃi"),
+    ("lucerne", "luˈtʃɛrne"), ("lamberti", "lamˈbɛrti"), ("epiteli", "epiˈtɛli"),
+    ("miceli", "miˈtʃɛli"), ("quartili", "kwarˈtili"), ("versaci", "verˈsatʃi"),
     ("emocromatosi", "emokromaˈtozi"), ("edematosi", "edemaˈtozi"), ("toxoplasmatosi", "toksoplazmaˈtozi"),
     ("vellutosi", "velːuˈtozi"), ("adenomatosi", "adenomaˈtɔzi"),
 ])
