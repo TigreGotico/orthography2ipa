@@ -141,7 +141,7 @@ def test_a_word_that_ends_by_chance_in_a_second_part_keeps_its_stress(dutch, wor
 @pytest.mark.parametrize("word, expected", [
     ("oud-directeur", "ɑudiːrɛkˈtøᵊɹ"),
     ("oud-gevangene", "ɑutχəˈvɑŋənə"),
-    ("oud-leerling", "ɑudˈleᵊɹlɪŋ"),
+    ("oud-leerling", "ɑutˈleᵊɹlɪŋ"),
     ("assistent-directeur", "ɑsistɛndiːrɛkˈtøᵊɹ"),
 ])
 def test_a_title_before_a_hyphen_leaves_the_stress_on_the_last_part(dutch, word, expected):

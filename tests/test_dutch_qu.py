@@ -16,7 +16,7 @@ import pytest
 from orthography2ipa import G2P
 
 LATIN = ["quota", "quantum"]
-FRENCH = ["quotiënt", "equipe", "etiquette", "croquet",
+FRENCH = ["quotiënt", "etiquette", "croquet",
           "communiqué", "quatre-mains"]
 DIALECTS = ["nl-NL", "nl-NL-x-polder", "nl-NL-x-groninge", "nl-NL-x-limburg"]
 
@@ -116,3 +116,9 @@ def test_enquete_qu_is_plain_k():
 def test_unlisted_inflection_keeps_k_labiodental():
     """A stated gap: the rule lists headwords, so a plural is not reached."""
     assert "kʋ" in G2P("nl-NL").transcribe("etiquettes")
+
+
+@pytest.mark.parametrize("lang, ipa", [("nl-NL", "eiˈkip"), ("nl-NL-x-limburg", "eiˈkip"), ("nl-BE", "eːˈkip")])
+def test_equipe_has_no_final_vowel(lang, ipa):
+    """Paardekooper 1987, p. 59: e'kip. INT pronunciation data: eː.ˈkiːp."""
+    assert G2P(lang).transcribe("equipe") == ipa

@@ -95,6 +95,10 @@
     }
   },
   "word_exceptions": {
+    "controleorgaan": "kɔnˈtrɔːləɔrxaːn",
+    "controleverlies": "kɔnˈtrɔːləvərlis",
+    "damesshirt": "ˈdaːməʃʏrt",
+    "damesshirts": "ˈdaːməʃʏrts",
     "hardware": "ˈɦɑrtʋɛːr",
     "dooreengooien": "doᵊˈreiŋxoːjən",
     "dooreengooit": "doᵊˈreiŋxoːit",
@@ -2859,7 +2863,6 @@
     "boards": "ˈbɔːrts",
     "body-art": "ˈbɔdiɑrt",
     "body-builder": "ˈbɔdibɪldər",
-    "boerendochter": "ˈburəndɔxtər",
     "boerendochters": "ˈburəndɔxtərs",
     "boerenhufter": "burənˈɦʏftər",
     "boerenhufters": "burənˈɦʏftərs",

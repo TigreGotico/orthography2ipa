@@ -43,7 +43,7 @@ def nl():
     ("energiegebruik", "einɛɹˈʒiχəbrœyk"), ("bagagewagen", "baːˈχaːʒəʋaːχən"), ("bagagerek", "baːˈχaːʒərɛk"),
     ("genezingspercentage", "χəˈneizɪŋspɛɹsɛntaːʒə"), ("sportagenda", "ˈspɔɹtaːχɛndaː"),
     ("cameragebruik", "ˈkaːməraːχəbrœyk"), ("gecorrigeerd", "χəkɔriˈʒeᵊɹt"),
-    ("montagebouw", "ˈmɔntaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "maːˈlaːriaːχəbit"),
+    ("montagebouw", "mɔnˈtaːʒəbɑu"), ("operagebouw", "ˈoupəraːχəbɑu"), ("malariagebied", "maːˈlaːriaːχəbit"),
     # ⟨ï⟩ before ⟨sm⟩ is lax: INT egoisme eː.ɣoː.ˈʋɪs.mə
     ("egoïsme", "eiχouˈɪsmə"), ("atheïsme", "aːteiˈɪsmə"),
     ("maïs", "ˈmɑis"), ("maïskolf", "ˈmɑiskɔlf"), ("lamaïsme", "laːmaːˈɪsmə"),

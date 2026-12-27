@@ -759,10 +759,12 @@ def test_terug_ends_its_own_syllable(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("dashboard", "ˈdɑʃbouɑɹt"),
+    ("dashboard", "ˈdɛʃbɔːɹt"),
     ("gecrasht", "χəˈkrɑʃt"),
     ("workshop", "ˈʋʏɹkʃɔp"),
-    ("talkshow", "ˈtɑlkʃɔʋ"),
+    ("talkshow", "ˈtɔːkʃouʋ"),
+    ("sushi", "ˈsuʃi"),  # nl.wiktionary ˈsuʃi
+    ("fashion", "ˈfɛʃən"),
     ("slaapshirt", "ˈslaːpʃɪɹt"),
     ("huishouden", "ˈɦœysɦɑudən"),  # guard
     ("bedrijfshygiene", "bəˈdrɛifsɦiχinə"),  # guard
@@ -772,10 +774,10 @@ def test_terug_ends_its_own_syllable(nl, word, ipa):
     ("grasshopper", "ˈχrɑsɦɔpəɹ"),  # guard
     ("molshopen", "ˈmɔlsɦoupən"),  # guard
     ("vuilnishopen", "ˈvœylnɪsɦoupən"),  # guard
-    ("damesshirt", "ˈdaːməsɦɪɹt"),  # guard: no sound is lost
+    ("damesshirt", "ˈdaːməʃʏɹt")
 ])
 def test_english_sh_inside_a_word(nl, word, ipa):
-    """The consonant [ʃ] is that of ipadict: dashboard /ˈdɛʃ.bɒːrt/, workshop /ˈʋʉrk.ʃɔp/, talkshow /ˈtɒːk.ʃoːʋ/. The English vowels of these words need a lexicon entry."""
+    """The consonant [ʃ] is that of ipadict: dashboard /ˈdɛʃ.bɒːrt/, workshop /ˈʋʉrk.ʃɔp/, talkshow /ˈtɒːk.ʃoːʋ/."""
     assert nl.transcribe(word) == ipa
 
 

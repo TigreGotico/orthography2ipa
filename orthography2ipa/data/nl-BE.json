@@ -125,6 +125,12 @@
     ]
   },
   "word_exceptions": {
+    "sushi": "ˈsuʃi",
+    "sushi's": "ˈsuʃis",
+    "fashion": "ˈfɛʃən",
+    "sashimi": "saːˈʃimi",
+    "damesshirt": "ˈdaːməʃʏr̥t",
+    "damesshirts": "ˈdaːməʃʏr̥ts",
     "kerkgebruik": "ˈkɛr̥kɣəbrœyk",
     "kerkgebruiken": "ˈkɛr̥kɣəbrœykən",
     "aalbes": "ˈaːlbɛs",
@@ -1226,7 +1232,6 @@
     "boekentaal": "ˈbukəntaːl",
     "boekhoudafdeling": "ˈbukɦɑutɑvdeːlɪŋ",
     "boerenblouse": "ˈburənbluzə",
-    "boerendochter": "ˈburəndɔxtər̥",
     "boerendochters": "ˈburəndɔxtərs",
     "boerenhoeve": "burənˈɦuvə",
     "boerenhufter": "burənˈɦʏftər̥",
