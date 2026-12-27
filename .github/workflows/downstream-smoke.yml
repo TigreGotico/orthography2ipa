@@ -82,8 +82,9 @@ jobs:
         working-directory: consumer
         run: |
           ../.venv/bin/python -I -c "import orthography2ipa; print(orthography2ipa.__file__)"
-          # arbtok's tests/test_ipa_golden.py and test_gold_code_switched.py
+          # arbtok's tests/test_ipa_golden.py and test_gold_matches_pipeline
           # pin the IPA of one released engine, the second one for English
           # words in Arabic text, so a cited reading change in this repo is
           # red there by design. arbtok's own CI runs both against each release.
-          ../.venv/bin/python -m pytest tests --ignore=tests/test_ipa_golden.py --ignore=tests/test_gold_code_switched.py
+          ../.venv/bin/python -m pytest tests --ignore=tests/test_ipa_golden.py \
+            --deselect tests/test_gold_code_switched.py::test_gold_matches_pipeline
