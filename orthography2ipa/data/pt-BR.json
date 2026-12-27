@@ -27,14 +27,31 @@
   "allophones_base": "pt-PT-x-medieval",
   "positional_graphemes_base": "pt-PT-x-medieval",
   "graphemes": {
-    "gü": ["ɡw"],
-    "qü": ["kw"],
-    "ü": ["u"],
-    "ë": ["e", "ɛ"],
-    "è": ["ɛ"],
-    "ò": ["ɔ"],
-    "ì": ["i"],
-    "ï": ["i"],
+    "gü": [
+      "ɡw"
+    ],
+    "qü": [
+      "kw"
+    ],
+    "ü": [
+      "u"
+    ],
+    "ë": [
+      "e",
+      "ɛ"
+    ],
+    "è": [
+      "ɛ"
+    ],
+    "ò": [
+      "ɔ"
+    ],
+    "ì": [
+      "i"
+    ],
+    "ï": [
+      "i"
+    ],
     "ã": [
       "ɐ̃"
     ],
@@ -96,9 +113,15 @@
       "d",
       "d͡ʒ"
     ],
-    "ph": ["f"],
-    "sh": ["ʃ"],
-    "tch": ["t͡ʃ"],
+    "ph": [
+      "f"
+    ],
+    "sh": [
+      "ʃ"
+    ],
+    "tch": [
+      "t͡ʃ"
+    ],
     "th": null,
     "rh": null,
     "á": [
@@ -301,14 +324,39 @@
     {
       "id": "BR_PEDIR_MEDIR_OPEN_E",
       "phonemes": [
-        "e", "ɛ"
+        "e",
+        "ɛ"
       ],
       "surface": "ɛ",
       "stress": "stressed",
       "word": [
-        "peço", "peça", "peças", "peçam", "pede", "pedes", "pedem", "meço", "meça", "meças",
-        "meçam", "mede", "medes", "medem", "despeço", "despeça", "despeças", "despeçam", "despede",
-        "despedes", "despedem", "impeço", "impeça", "impeças", "impeçam", "impede", "impedes",
+        "peço",
+        "peça",
+        "peças",
+        "peçam",
+        "pede",
+        "pedes",
+        "pedem",
+        "meço",
+        "meça",
+        "meças",
+        "meçam",
+        "mede",
+        "medes",
+        "medem",
+        "despeço",
+        "despeça",
+        "despeças",
+        "despeçam",
+        "despede",
+        "despedes",
+        "despedem",
+        "impeço",
+        "impeça",
+        "impeças",
+        "impeçam",
+        "impede",
+        "impedes",
         "impedem"
       ],
       "source_id": "cunha_cintra1984",
@@ -319,45 +367,41 @@
     {
       "id": "BR_POSTO_OPEN_O",
       "phonemes": [
-        "o", "ɔ"
+        "o",
+        "ɔ"
       ],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
-        "exposta", "expostas", "expostos", "disposta", "dispostas", "dispostos", "oposta",
-        "opostas", "opostos", "deposta", "depostas", "depostos", "indisposta", "indispostas",
-        "indispostos", "predisposta", "predispostas", "predispostos", "pressuposta", "pressupostas",
-        "pressupostos", "decomposta", "decompostas", "decompostos"
+        "exposta",
+        "expostas",
+        "expostos",
+        "disposta",
+        "dispostas",
+        "dispostos",
+        "oposta",
+        "opostas",
+        "opostos",
+        "deposta",
+        "depostas",
+        "depostos",
+        "indisposta",
+        "indispostas",
+        "indispostos",
+        "predisposta",
+        "predispostas",
+        "predispostos",
+        "pressuposta",
+        "pressupostas",
+        "pressupostos",
+        "decomposta",
+        "decompostas",
+        "decompostos"
       ],
       "source_id": "cunha_cintra1984",
       "locator": "pp. 197-198, 265, 267",
       "citation_status": "partial",
       "notes": "Cunha & Cintra (7th ed., p. 267) give disposto/disposta as a pair with a close [o] in the masculine and an open [ɔ] in the feminine. Page 265 says that the plural of an adjective follows the noun, and pp. 197-198 list posto and imposto with an open plural. The source prints disposto only; the other compounds of posto follow it. Michaelis prints posta and proposta with [ɔ], and the masculine singular of each compound with [o]."
-    },
-    {
-      "id": "BR_ADJECTIVE_OPEN_E",
-      "phonemes": [
-        "e", "ɛ"
-      ],
-      "surface": "ɛ",
-      "stress": "stressed",
-      "word": [
-        "correto", "correta", "corretos", "corretas", "incorreto", "incorreta", "incorretos",
-        "incorretas", "secreto", "secreta", "secretos", "secretas", "discreto", "discreta",
-        "discretos", "discretas", "indiscreto", "indiscreta", "indiscretos", "indiscretas",
-        "concreto", "concreta", "concretos", "concretas", "direto", "direta", "diretos", "diretas",
-        "indireto", "indireta", "indiretos", "indiretas", "completo", "completa", "completos",
-        "completas", "honesto", "honesta", "honestos", "honestas", "modesto", "modesta", "modestos",
-        "modestas", "severo", "severa", "severos", "severas", "sincero", "sincera", "sinceros",
-        "sinceras", "quieto", "quieta", "quietos", "quietas", "inquieto", "inquieta", "inquietos",
-        "inquietas", "repleto", "repleta", "repletos", "repletas", "incompleto", "incompleta", "incompletos", "incompletas", "analfabeto", "analfabeta",
-        "analfabetos", "analfabetas", "predileto", "predileta", "prediletos", "prediletas",
-        "austero", "austera", "austeros", "austeras", "esperto", "esperta", "espertos", "espertas"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "locator": "the rows of the listed words",
-      "citation_status": "cited",
-      "notes": "Michaelis prints the masculine singular with [ɛ] (correto, sincero, honesto). An open vowel in the masculine stays open in the feminine and the plural: the change of height that Cunha & Cintra describe (7th ed., p. 267) goes from the close to the open vowel only. The adverbs in ⟨-mente⟩ read the feminine as their base."
     },
     {
       "id": "BR_TRANS_VOICED_S",
@@ -372,108 +416,23 @@
         "n"
       ],
       "word_contains_grapheme": [
-        "transa", "transá", "transe", "transi", "transí", "trânsi", "transo", "transu"
+        "transa",
+        "transá",
+        "transe",
+        "transi",
+        "transí",
+        "trânsi",
+        "transo",
+        "transu"
       ],
       "word_contains_grapheme_not": [
-        "transex", "transubs"
+        "transex",
+        "transubs"
       ],
       "source_id": "unified_lexicon_michaelis",
       "locator": "the rows of the listed words",
       "citation_status": "cited",
       "notes": "The ⟨s⟩ of trans- before a vowel is [z]: Michaelis prints [z] in all 18 headwords of this form (trânsito, transação, transar, transeunte) but transexual."
-    },
-    {
-      "id": "BR_DERIVED_OPEN_E",
-      "phonemes": [
-        "e"
-      ],
-      "surface": "ɛ",
-      "grapheme": [
-        "e"
-      ],
-      "followed_by_grapheme": [
-        "lh", "t", "r", "qu", "l"
-      ],
-      "word": [
-        "velhinho", "velhinha", "velhinhos", "velhinhas", "basquetebol", "mulherzinha",
-        "mulherzinhas", "bonequinha", "bonequinhas", "cadelinha", "quietinho", "quietinha",
-        "corretagem"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "locator": "the rows of the listed words",
-      "citation_status": "cited",
-      "notes": "A diminutive or a derived noun keeps the open vowel of the base: Michaelis prints [ɛ] before the stressed suffix in each of these headwords. mulherzinha has no Michaelis row and takes the vowel of mulher. The plural or the feminine has the vowel of its headword."
-    },
-    {
-      "id": "BR_DERIVED_OPEN_E_BEFORE_S",
-      "phonemes": [
-        "e"
-      ],
-      "surface": "ɛ",
-      "grapheme": [
-        "e"
-      ],
-      "stress": "unstressed",
-      "preceded_by_grapheme": [
-        "p"
-      ],
-      "followed_by_grapheme": [
-        "s"
-      ],
-      "word": [
-        "pestinha", "pestinhas"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "locator": "the rows of the listed words",
-      "citation_status": "cited",
-      "notes": "Michaelis prints pestinha with the open vowel of peste. See BR_DERIVED_OPEN_E."
-    },
-    {
-      "id": "BR_DERIVED_OPEN_E_SETE",
-      "phonemes": [
-        "e"
-      ],
-      "surface": "ɛ",
-      "grapheme": [
-        "e"
-      ],
-      "stress": "unstressed",
-      "preceded_by_grapheme": [
-        "s"
-      ],
-      "followed_by_grapheme": [
-        "t"
-      ],
-      "word": [
-        "setecentos", "setecentas"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "locator": "the rows of the listed words",
-      "citation_status": "cited",
-      "notes": "Michaelis prints setecentos with the open vowel of sete. See BR_DERIVED_OPEN_E."
-    },
-    {
-      "id": "BR_DERIVED_OPEN_O",
-      "phonemes": [
-        "o"
-      ],
-      "surface": "ɔ",
-      "grapheme": [
-        "o"
-      ],
-      "stress": "unstressed",
-      "followed_by_grapheme": [
-        "z", "l", "br", "b", "p", "c", "d", "v"
-      ],
-      "word": [
-        "sozinho", "sozinha", "sozinhos", "sozinhas", "bolinha", "bolinhas", "abobrinha",
-        "abobrinhas", "copinho", "copinhos", "carrocinha", "voltinha", "voltinhas", "rodapé",
-        "novecentos", "novecentas"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "locator": "the rows of the listed words",
-      "citation_status": "cited",
-      "notes": "A diminutive and a compound keep the open vowel of the base: Michaelis prints [ɔ] in each of these headwords. The plural or the feminine has the vowel of its headword."
     },
     {
       "id": "BR_FINAL_EM_GLIDE",
@@ -887,7 +846,9 @@
       "followed_by_grapheme": [
         "p"
       ],
-      "followed_by_phoneme": ["p"],
+      "followed_by_phoneme": [
+        "p"
+      ],
       "notes": "Blocks BR_EPENTHESIS between the two halves of a doubled consonant letter, which only loans spell: buffer, buffet, Zotti, Uppsala. The collapse_geminates pass then reads the two halves as one consonant: buffer [buˈfeɾ]. The rule rewrites the first half to itself, and it stands before BR_EPENTHESIS, so the first rule that matches is this one. It names the second half in followed_by_phoneme, so the engine's geminate protection lets it act on the first half. Curioletti & Sandri (2019, Cadernos do IL 59, PDF p. 6): 'Daí decorre a epêntese, que só se aplica em sequências não-homorgânicas, como em capto [kapitu], e não em geminadas subjacentes (carro) ou de superfície (carta) (MONARETTO, 1997, p. 188)'. Monaretto (1997) was not opened. A doubled ⟨t d⟩ is gated before any vowel, because [t t͡ʃ] and [d d͡ʒ] are homorganic. A doubled ⟨c g⟩ is gated only where both letters spell the same stop: ⟨cc⟩ before ⟨e i⟩ is [ks] (occipital) and ⟨gg⟩ before ⟨e i⟩ is [ɡʒ], two non-homorganic obstruents, which the rule still breaks."
     },
     {
@@ -902,7 +863,9 @@
       "followed_by_grapheme": [
         "b"
       ],
-      "followed_by_phoneme": ["b"],
+      "followed_by_phoneme": [
+        "b"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -920,7 +883,10 @@
       "followed_by_grapheme": [
         "t"
       ],
-      "followed_by_phoneme": ["t", "t͡ʃ"],
+      "followed_by_phoneme": [
+        "t",
+        "t͡ʃ"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -938,7 +904,10 @@
       "followed_by_grapheme": [
         "d"
       ],
-      "followed_by_phoneme": ["d", "d͡ʒ"],
+      "followed_by_phoneme": [
+        "d",
+        "d͡ʒ"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -977,7 +946,9 @@
       "followed_by_grapheme": [
         "k"
       ],
-      "followed_by_phoneme": ["k"],
+      "followed_by_phoneme": [
+        "k"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -1015,7 +986,9 @@
       "followed_by_grapheme": [
         "f"
       ],
-      "followed_by_phoneme": ["f"],
+      "followed_by_phoneme": [
+        "f"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -1033,7 +1006,9 @@
       "followed_by_grapheme": [
         "v"
       ],
-      "followed_by_phoneme": ["v"],
+      "followed_by_phoneme": [
+        "v"
+      ],
       "source_id": "carvalho2015",
       "locator": "p. 44 (PDF p. 7)",
       "citation_status": "partial",
@@ -1114,8 +1089,8 @@
         "ʒ",
         "t͡ʃ",
         "d͡ʒ",
-      "m",
-      "n"
+        "m",
+        "n"
       ],
       "notes": "Vowel epenthesis after a stop or labiodental fricative, before an obstruent or a nasal: advogado [ad͡ʒivoˈɡadu], absurdo [abiˈsuɾdu], opção [opiˈsɐ̃w̃], obter [obiˈteɾ], psicologia [pisikoloˈʒiɐ], hipnose [ipiˈnozi], etnia [et͡ʃiˈniɐ]. Barbosa & Albano (2004: 227): 'By contrast, BP exhibits vowel epenthesis, breaking most two-obstruent sequences. For phonotactic reasons common to both BP and EP, one of the consonants is always an apical: psicologia pisɪkoloʒiɐ or pɪsikoloʒiɐ ‘psychology’ in BP vs. psɪkoloʒiɐ in EP. The epenthetic vowel is always [i] or [ɪ]'. The inserted vowel is [i], so a preceding /t d/ affricates on the second allophone pass (advogado). Scope: a stop or labiodental fricative before an obstruent or /m n/. A coda sibilant is an archiphoneme /S/ and is not a target (festa). Collischonn (2004: 68, Tabela 2) measures the nasal context on VARSUL speech of Porto Alegre, Florianópolis and Curitiba: 'Oclusiva Nasal (mogno) 116/151 77 0,74' against 'Oclusiva não nasal (rapto) 34/78 44 0,47'. She writes that 'a nasal favorece significativamente mais a epêntese do que a oclusiva não-nasal' (p. 68), and her hypothesis names hipnose: 'quando a consoante seguinte for uma oclusiva, como em espectro, ou uma nasal, como em hipnose, esperamos maiores taxas de ocorrência da epêntese' (p. 66). The vowel is [i], as Barbosa & Albano state for every epenthetic vowel. Romano & Seabra (2017: 286) find [e] in pneu in most ALiB responses from Paraná and São Paulo: 'em pneu, no qual se verifica a predominância da vogal média alta anterior [e] em 80,37% das respostas'. The spec keeps [i]. A nasal before the nasal is not a target (amnésia): Collischonn (2004: 69, note 7) found no token of it, 'Não houve ocorrência de forma em que a consoante perdida fosse uma nasal labial, como em amnésia ou Kremlin'. A liquid after the stop is outside both statements. The rule is held to an unstressed syllable that has a nucleus after it. A stop after the stressed vowel is BR_EPENTHESIS_POSTTONIC, and a word-initial cluster before the stressed nucleus is BR_EPENTHESIS_ONSET. The process varies with position and context. Collischonn (2004: 67-68), on southern Brazilian speech, measures epenthesis in 69% of pretonic and 24% of post-tonic tokens, and by following consonant 89% before a non-sibilant fricative (advogado), 77% before a nasal (mogno), 44% before a stop (rapto) and 34% before a sibilant (opção). Tabela 2 does not split the following context by position, so the nasal row counts pretonic and post-tonic tokens together, and its label mogno is post-tonic. The base follows the São Paulo description of Barbosa & Albano. A ⟨b⟩ before ⟨s⟩ and a stop (obstáculo) takes the same vowel: Barbosa & Albano say BP breaks 'most two-obstruent sequences'. A corpus that reads no vowel there does not settle the case against that statement."
     },
@@ -1213,8 +1188,8 @@
         "ʒ",
         "t͡ʃ",
         "d͡ʒ",
-      "m",
-      "n"
+        "m",
+        "n"
       ],
       "notes": "Vowel epenthesis in a cluster of a stop or labiodental fricative and an obstruent or /m n/ that opens a stressed word-initial syllable: pseudo [piˈsewdu], psique [piˈsiki], pneu [piˈnew]. It is BR_EPENTHESIS for the first consonant of the word when that consonant stands in the stressed syllable. Barbosa & Albano (2004: 227): 'BP exhibits vowel epenthesis, breaking most two-obstruent sequences. For phonotactic reasons common to both BP and EP, one of the consonants is always an apical: psicologia pisɪkoloʒiɐ or pɪsikoloʒiɐ ‘psychology’ in BP vs. psɪkoloʒiɐ in EP. The epenthetic vowel is always [i] or [ɪ]'. The statement does not restrict the process by stress, and its example breaks a word-initial cluster. Nascimento (2015, Epêntese vocálica em encontros consonantais por falantes brasileiros de inglês como língua estrangeira, master's thesis, UNESP Araraquara, pp. 61-62) reports the analysis of Collischonn (1996: 151-155): a word-initial consonant that the syllable cannot hold takes the vowel to its right, with the forms 'pneu [pi'new], Ptolomeu [pitolo'mew]'. The vowel of pneu stands before a stressed nucleus. It opens a syllable of its own, so it is pretonic and oral, and BR_NASAL_STRESSED_I does not apply to it. Collischonn (1996) was not opened. Romano & Seabra (2017, Signum 20(1), pp. 284-285) find the vowel in every ALiB response to aftosa, pneu and advogado from 220 speakers of Paraná and São Paulo: 'houve a ocorrência da vogal epentética em todos os inquéritos, seja com a realização da vogal alta anterior [i] ou da vogal média anterior [e], tratando-se, portanto, de uma regra categórica no corpus analisado'. The rule has the scope of BR_EPENTHESIS, a nasal included, so pneu is [piˈnew], the form of Collischonn (1996). Romano & Seabra (2017: 286) find [e] in most pneu responses: 'em pneu, no qual se verifica a predominância da vogal média alta anterior [e] em 80,37% das respostas'. The spec keeps the [i] of Barbosa & Albano. Collischonn (2004: 65) codes the position of the lost consonant as a factor ('inicial (psicólogo) ou medial (opção)') and gives no rate for the word-initial position, so the regional specs inherit the rule. A cluster inside the word is split by the syllabifier and reads BR_EPENTHESIS or BR_EPENTHESIS_POSTTONIC. The stress count keeps the mark after the inserted vowel, before the stressed nucleus."
     },
@@ -1316,15 +1291,52 @@
     },
     {
       "id": "BR_PLURAL_OPEN_O",
-      "phonemes": ["o", "ɔ"],
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
-        "abrolhos", "caroços", "contornos", "corcovos", "cornos", "coros", "corpos", "corvos", "despojos",
-        "destroços", "escolhos", "esforços", "estorvos", "fogos", "fornos", "foros", "fossos", "impostos",
-        "jogos", "miolos", "olhos", "ossos", "ovos", "porcos", "portos", "postos", "povos", "poços",
-        "reforços", "renovos", "rogos", "sobrolhos", "socorros", "tijolos", "tocos", "tojos", "tordos",
-        "trocos", "troços"
+        "abrolhos",
+        "caroços",
+        "contornos",
+        "corcovos",
+        "cornos",
+        "coros",
+        "corpos",
+        "corvos",
+        "despojos",
+        "destroços",
+        "escolhos",
+        "esforços",
+        "estorvos",
+        "fogos",
+        "fornos",
+        "foros",
+        "fossos",
+        "impostos",
+        "jogos",
+        "miolos",
+        "olhos",
+        "ossos",
+        "ovos",
+        "porcos",
+        "portos",
+        "postos",
+        "povos",
+        "poços",
+        "reforços",
+        "renovos",
+        "rogos",
+        "sobrolhos",
+        "socorros",
+        "tijolos",
+        "tocos",
+        "tojos",
+        "tordos",
+        "trocos",
+        "troços"
       ],
       "source_id": "cunha_cintra1984",
       "citation_status": "cited",
@@ -1333,14 +1345,50 @@
     },
     {
       "id": "BR_PLURAL_CLOSE_O",
-      "phonemes": ["o", "ɔ"],
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
       "surface": "o",
       "stress": "stressed",
       "word": [
-        "acordos", "adornos", "almoços", "bojos", "bolos", "bolsos", "cachorros", "cocos", "colmos",
-        "consolos", "dorsos", "encostos", "engodos", "estojos", "ferrolhos", "globos", "golfos", "gostos",
-        "lobos", "logros", "morros", "mostos", "moços", "namoros", "pilotos", "piolhos", "poldros", "polvos",
-        "potros", "rebocos", "repolhos", "restolhos", "rolos", "rostos", "sogros", "sopros", "subornos",
+        "acordos",
+        "adornos",
+        "almoços",
+        "bojos",
+        "bolos",
+        "bolsos",
+        "cachorros",
+        "cocos",
+        "colmos",
+        "consolos",
+        "dorsos",
+        "encostos",
+        "engodos",
+        "estojos",
+        "ferrolhos",
+        "globos",
+        "golfos",
+        "gostos",
+        "lobos",
+        "logros",
+        "morros",
+        "mostos",
+        "moços",
+        "namoros",
+        "pilotos",
+        "piolhos",
+        "poldros",
+        "polvos",
+        "potros",
+        "rebocos",
+        "repolhos",
+        "restolhos",
+        "rolos",
+        "rostos",
+        "sogros",
+        "sopros",
+        "subornos",
         "topos"
       ],
       "source_id": "cunha_cintra1984",
@@ -1349,153 +1397,107 @@
       "notes": "These nouns keep the close [o] of the singular in the plural. Cunha & Cintra list them. They write that almoço, bolso and sogro have the open vowel in the plural in Portugal and the close vowel in Brazil."
     },
     {
-      "id": "BR_WORD_OPEN_EI",
-      "phonemes": ["e"],
-      "surface": "ɛ",
-      "grapheme": ["ei"],
-      "followed_by_phoneme": ["j"],
-      "stress": "stressed",
-      "word": [
-        "assembleia", "colmeia", "colmeias", "diarreia", "estreia", "europeia", "europeias",
-        "galileia", "geleia", "gonorreia", "ideia", "ideias", "odisseia", "plateia", "traqueia"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "citation_status": "cited",
-      "locator": "the rows of the listed words",
-      "notes": "The stressed diphthong ⟨ei⟩ is [ɛj] in these words. The Acordo Ortográfico of 1990, Base IX, 3.º, writes no accent on ⟨ei oi⟩ in the stressed syllable of a paroxytone, because its height varies (assembleia, ideia, comboio, dezoito, heroico, paranoico). The vowel is that of Michaelis or, where it has no row, of WikiPron. The regular plural of a word with a known vowel is in the list too, with the vowel of the singular. The masculine nouns in ⟨-o⟩ whose close [o] opens in the plural are apart (Cunha & Cintra pp. 197-198)."
-    },
-    {
-      "id": "BR_WORD_OPEN_OI",
-      "phonemes": ["o"],
-      "surface": "ɔ",
-      "grapheme": ["oi"],
-      "followed_by_phoneme": ["j"],
-      "stress": "stressed",
-      "word": [
-        "androide", "androides", "asteroide", "asteroides", "boia", "hemorroidas", "heroica",
-        "heroico", "heroicos", "joia", "joias", "paranoia", "paranoico", "paranoicos",
-        "tifoide", "troia"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "citation_status": "cited",
-      "locator": "the rows of the listed words",
-      "notes": "The stressed diphthong ⟨oi⟩ is [ɔj] in these words. The Acordo Ortográfico of 1990, Base IX, 3.º, writes no accent on ⟨ei oi⟩ in the stressed syllable of a paroxytone, because its height varies (assembleia, ideia, comboio, dezoito, heroico, paranoico). The vowel is that of Michaelis or, where it has no row, of WikiPron. The regular plural of a word with a known vowel is in the list too, with the vowel of the singular. The masculine nouns in ⟨-o⟩ whose close [o] opens in the plural are apart (Cunha & Cintra pp. 197-198)."
-    },
-    {
       "id": "BR_WORD_OPEN_E",
-      "phonemes": ["e", "ɛ"],
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
       "surface": "ɛ",
       "stress": "stressed",
       "word": [
-        "aberta", "abertas", "aberto", "abertos", "acelera", "acelere", "acerta", "acessa",
-        "acesso", "acessos", "acontece", "acontecem", "adega", "afete", "afeto", "albergue",
-        "alberta", "alberto", "albuquerque", "alegre", "alegres", "alegro", "alerta", "alertas",
-        "alfabeto", "alicerce", "alicerces", "altera", "aluguer", "amarelo", "amarelos",
-        "ameba", "analfabeto", "analfabetos", "anselmo", "aparece", "arquimedes", "arquiteta",
-        "arquiteto", "arquitetos", "arremessa", "atleta", "atletas", "atmosfera", "atravessa",
-        "austero", "baderna", "baguete", "basquete", "baviera", "bebe", "bebes", "beck",
-        "becks", "bege", "belga", "belgas", "belo", "belos", "belvedere", "berna", "berra",
-        "berro", "berros", "best", "bet", "beta", "beto", "beça", "bicicleta", "bicicletas",
-        "biosfera", "blefe", "bodega", "bolero", "boneco", "bonecos", "boquete", "boquetes",
-        "boteco", "brecha", "brechas", "brega", "bregas", "brejo", "breve", "breves",
-        "bucareste", "budapeste", "caderno", "cadernos", "cafajeste", "calhambeque",
-        "caminhonete", "caminhonetes", "camioneta", "camionete", "campestre", "canivete",
-        "caracteres", "caramelo", "caramelos", "carpete", "carpetes", "casebre", "caserna",
-        "cassete", "cassetes", "cassetete", "cassetetes", "castelo", "castelos", "cateter",
-        "caverna", "cavernas", "cedro", "cega", "cegas", "cego", "cegos", "celeste", "celestes",
-        "celso", "celta", "celtas", "ceres", "cerne", "certa", "certas", "certo", "certos",
-        "cetro", "chanceler", "charrete", "checo", "chef", "chefe", "chefes", "chefs", "cheque",
-        "cheques", "chiclete", "chicletes", "chinelo", "chinelos", "chofer", "cisterna",
-        "claquete", "clero", "coberta", "cobertas", "coberto", "cobertos", "cogumelo",
-        "cogumelos", "colega", "colegas", "coleta", "coletas", "comete", "começa", "completa",
-        "completas", "complete", "completo", "completos", "compressa", "compressas",
-        "compromete", "concierge", "concreto", "concretos", "confessa", "confetes", "congresso",
-        "conhece", "conhecem", "conheces", "consegue", "conseguem", "consegues", "conserva",
-        "conservas", "contramestre", "controverso", "conversa", "conversas", "converso",
-        "correto", "corretos", "cratera", "crateras", "creche", "credo", "crepe", "crepes",
-        "cresce", "creta", "cutelo", "danielle", "decerto", "decreto", "decretos", "def",
-        "degas", "delete", "delta", "depressa", "deque", "deques", "der", "dera", "deram",
-        "derem", "dermos", "derrete", "ders", "desce", "descoberta", "descobertas",
-        "descoberto", "descobertos", "descreve", "deserta", "desertas", "deserto", "desertos",
-        "desonesto", "desonestos", "desperto", "dessa", "dessas", "dessem", "desta", "destas",
-        "detesta", "deve", "devem", "deves", "devon", "dezessete", "diabete", "diabetes",
-        "dialeto", "dialetos", "diego", "dieta", "dietas", "direta", "diretas", "direto",
-        "diretos", "discreto", "discretos", "disperso", "dispersos", "disquete", "disser",
-        "disseram", "disserem", "dissermos", "dissesse", "dissessem", "disseste", "diversas",
-        "diversos", "duelo", "duelos", "eco", "ecos", "edna", "ego", "egos", "elba", "eleve",
-        "elfo", "elfos", "elmo", "elo", "elos", "empresta", "empresto", "encoberto", "enquete",
-        "entrega", "entregas", "entregue", "entregues", "epiderme", "eram", "eras", "ereto",
-        "ernesto", "eros", "erre", "erva", "ervas", "escorrega", "escreve", "esfera", "esferas",
-        "esfrega", "espaguete", "esperas", "espere", "esperma", "espermas", "espero", "esperto",
-        "espertos", "esquece", "esquete", "essa", "essas", "esta", "estas", "estepe", "estepes",
-        "ester", "esterno", "estiver", "estivera", "estiveram", "estiveres", "estivesse",
-        "estivesses", "estiveste", "estratosfera", "estresse", "eterno", "eternos", "eva",
-        "evangelho", "evangelhos", "excesso", "excessos", "exceto", "expert", "experts",
-        "expresso", "expressos", "extra", "extras", "extraterrestre", "extraterrestres",
-        "farelo", "faroeste", "febre", "febres", "fera", "feras", "fere", "ferro", "ferros",
-        "ferve", "festa", "festas", "feto", "fetos", "fezes", "fizer", "fizera", "fizeram",
-        "fizeres", "fizesse", "fizeste", "fizestes", "flagelo", "flecha", "flechas", "floresta",
-        "florestas", "fresta", "frete", "galera", "garçonete", "garçonetes", "genebra", "germe",
-        "germes", "gesto", "gestos", "gilberto", "gilete", "greve", "greves", "guerra",
-        "guerras", "guilherme", "helga", "hera", "herege", "hereges", "hermes", "herpes",
-        "hertz", "homero", "honesta", "honestas", "honesto", "honestos", "houver", "houveram",
-        "houvesse", "houvessem", "humberto", "imerso", "impeça", "impressa", "impressas",
-        "impresso", "impressos", "incerto", "incertos", "incesto", "incompleto", "incompletos",
-        "incorreto", "indireta", "indiretas", "indiscreta", "indiscreto", "inerte", "inferno",
-        "infernos", "inglaterra", "ingresso", "ingressos", "injete", "inquieto", "inquietos",
-        "inseto", "insetos", "interno", "internos", "intromete", "inveja", "inverno",
-        "invernos", "inverso", "jaleco", "kevin", "lanchonete", "lanchonetes", "lanterna",
-        "lanternas", "lebre", "led", "lego", "legos", "lepra", "leque", "lerdo", "leste",
-        "leto", "leva", "levam", "levas", "leve", "levem", "leves", "levo", "liberto", "lidera",
-        "lideres", "mademoiselle", "maestro", "magrelo", "manchete", "manchetes", "manifesto",
-        "marcelo", "marionete", "marionetes", "martelo", "martelos", "materno", "mecha",
-        "mechas", "mega", "megera", "melo", "mera", "meras", "merda", "merdas", "merece",
-        "mereces", "mero", "meros", "mescla", "mestra", "mestre", "mestres", "meta", "metas",
-        "mete", "metro", "metros", "minerva", "mister", "moderno", "modernos", "modesta",
-        "modesto", "modestos", "moeda", "moedas", "moleque", "moleques", "motocicleta",
-        "motocicletas", "motosserra", "mulher", "mulheres", "multitarefa", "negue", "nerd",
-        "nerds", "nero", "nessa", "nessas", "nesta", "nestas", "neta", "netas", "neto", "netos",
-        "netto", "neva", "neve", "neves", "nordeste", "noroeste", "numero", "objeto", "objetos",
-        "obstetra", "odessa", "oeste", "oferta", "ofertas", "omelete", "omeletes", "opera",
-        "orestes", "orquestra", "palerma", "palermas", "palermo", "palestra", "palestras",
-        "pantera", "panteras", "paquera", "paralelo", "paralelos", "paraquedas", "parece",
-        "parecem", "pareces", "paterno", "paternos", "pateta", "patetas", "pedestre",
-        "pedestres", "pedra", "pedras", "pega", "pegam", "pegas", "pegue", "peles", "penetra",
-        "penetras", "peque", "percebem", "perde", "perla", "perna", "pernas", "persa", "persas",
-        "perto", "pertos", "perverso", "perversos", "pesa", "pesca", "peste", "pestes", "pet",
-        "peça", "peças", "peço", "piegas", "pierre", "pivete", "plebe", "pochete", "poeta",
-        "poetas", "prece", "preces", "predileto", "prega", "pregam", "pregas", "prego",
-        "pregos", "pregue", "pressa", "pressas", "presta", "prestes", "presto", "primavera",
-        "processa", "processo", "processos", "profeta", "profetas", "progresso", "progressos",
-        "projeto", "projetos", "promessa", "promessas", "promete", "prospera", "prospero",
-        "protege", "protegem", "protesto", "protestos", "puder", "puderam", "puderes",
-        "pudesse", "pudesses", "pudeste", "puser", "puseram", "pusermos", "pusesse", "puseste",
-        "quaisquer", "qualquer", "quaresma", "quebra", "quebras", "quebro", "queda", "quedas",
-        "quepe", "quer", "querem", "queres", "quero", "quieto", "quietos", "quimera", "quiser",
-        "quisera", "quiseram", "quiseres", "quisesse", "quiseste", "raquete", "raquetes",
-        "rebelde", "rebeldes", "recebe", "recesso", "recomeça", "record", "records", "regra",
-        "regras", "regressa", "regresso", "reles", "relva", "remessa", "remessas", "remete",
-        "repete", "repleto", "repletos", "reserva", "reservas", "resta", "resto", "restos",
-        "reta", "retas", "reto", "retos", "retrocesso", "reverso", "reza", "rezas", "roberta",
-        "roberto", "secreto", "secretos", "seleto", "selma", "selva", "selvas", "semestre",
-        "semestres", "seque", "sequer", "sequestro", "sequestros", "serras", "serva", "servo",
-        "servos", "sesta", "set", "seta", "setas", "setes", "sets", "severa", "severas",
-        "severo", "severos", "sexy", "sexys", "silvestre", "silvestres", "sincero", "sinceros",
-        "souber", "souberam", "soubesse", "soubessem", "soubesses", "soubeste", "subalterno",
-        "subalternos", "submerso", "submersos", "submete", "sucesso", "sucessos", "sudeste",
-        "sudoeste", "sueco", "suecos", "supera", "taberna", "talheres", "tarefa", "tarefas",
-        "taverna", "tcheco", "tchecos", "tebas", "techno", "tecla", "teclas", "tele", "telmo",
-        "tera", "termas", "terno", "ternos", "terras", "terrestre", "terrestres", "tesla",
-        "testa", "teste", "testes", "teto", "tetos", "tibete", "tiver",
-        "tivera", "tiveram", "tiverem", "tiveres", "tivermos", "tivesse", "tivessem",
-        "tivesses", "tiveste", "toalete", "topete", "trajeto", "travessa", "travessas", "treco",
-        "trepa", "treva", "trevas", "trieste", "trimestre", "trimestres", "trompete",
-        "trompetes", "tropeça", "trouxer", "trouxeram", "trouxesse", "trouxeste", "universo",
-        "universos", "uretra", "valete", "valetes", "veda", "velcro", "velha", "velhas",
-        "velho", "velhos", "venera", "vera", "verba", "verbas", "verbo", "verbos", "verme",
-        "vermes", "verso", "versos", "vesta", "veste", "vestes", "vete", "veto", "videocassete",
-        "vier", "vieram", "vierem", "viesse", "viessem", "vieste", "violoncelo", "xavier",
-        "xeque", "xerxes", "zelda", "zero", "zeros", "zeta"
+        "der",
+        "dera",
+        "deram",
+        "derem",
+        "dermos",
+        "dessa",
+        "dessas",
+        "dessem",
+        "desta",
+        "destas",
+        "disser",
+        "disseram",
+        "disserem",
+        "dissermos",
+        "dissesse",
+        "dissessem",
+        "disseste",
+        "eram",
+        "eras",
+        "essa",
+        "essas",
+        "esta",
+        "estas",
+        "estiver",
+        "estivera",
+        "estiveram",
+        "estiveres",
+        "estivesse",
+        "estivesses",
+        "estiveste",
+        "fizer",
+        "fizera",
+        "fizeram",
+        "fizeres",
+        "fizesse",
+        "fizeste",
+        "fizestes",
+        "houver",
+        "houveram",
+        "houvesse",
+        "houvessem",
+        "nessa",
+        "nessas",
+        "nesta",
+        "nestas",
+        "puder",
+        "puderam",
+        "puderes",
+        "pudesse",
+        "pudesses",
+        "pudeste",
+        "puser",
+        "puseram",
+        "pusermos",
+        "pusesse",
+        "puseste",
+        "qualquer",
+        "quer",
+        "querem",
+        "queres",
+        "quero",
+        "quiser",
+        "quisera",
+        "quiseram",
+        "quiseres",
+        "quisesse",
+        "quiseste",
+        "souber",
+        "souberam",
+        "soubesse",
+        "soubessem",
+        "soubesses",
+        "soubeste",
+        "tiver",
+        "tivera",
+        "tiveram",
+        "tiverem",
+        "tiveres",
+        "tivermos",
+        "tivesse",
+        "tivessem",
+        "tivesses",
+        "tiveste",
+        "trouxer",
+        "trouxeram",
+        "trouxesse",
+        "trouxeste",
+        "vier",
+        "vieram",
+        "vierem",
+        "viesse",
+        "viessem",
+        "vieste"
       ],
       "source_id": "unified_lexicon_michaelis",
       "citation_status": "cited",
@@ -1504,104 +1506,44 @@
     },
     {
       "id": "BR_WORD_OPEN_O",
-      "phonemes": ["o", "ɔ"],
+      "phonemes": [
+        "o",
+        "ɔ"
+      ],
       "surface": "ɔ",
       "stress": "stressed",
       "word": [
-        "aborda", "abordo", "acorda", "acordam", "acorde", "acordes", "adoro", "aeroportos",
-        "afora", "agiota", "agiotas", "agora", "albatroz", "amora", "amoras", "amostra",
-        "amostras", "anedota", "anedotas", "antidrogas", "aorta", "apollo", "apolo", "aposta",
-        "apostas", "aprovo", "argola", "argolas", "arredores", "atroz", "aurora", "batota",
-        "bigode", "bigodes", "bigorna", "bloco", "blocos", "blog", "blogs", "boboca", "bode",
-        "bodes", "body", "boicote", "boiola", "bola", "bolas", "bolota", "bolotas", "bombordo",
-        "bora", "borda", "bordas", "bordo", "borges", "bosque", "bosques", "boss", "bossa",
-        "bosta", "bostas", "boston", "bota", "botas", "bote", "botes", "broca", "brocas",
-        "broche", "broches", "buldogue", "caixote", "caixotes", "calota", "calotas", "camarote",
-        "camarotes", "cambalhota", "cambalhotas", "camboja", "camisola", "camisolas", "canhota",
-        "capota", "capote", "carlota", "carola", "carroça", "carroças", "cartola", "catapora",
-        "caçarola", "celulose", "chacota", "chicote", "chicotes", "choca", "choque", "choques",
-        "chore", "chove", "ciborgue", "ciclope", "cirrose", "cloro", "cobra", "cobras", "cobre",
-        "coca", "cocas", "codorna", "cofre", "cofres", "coiote", "coiotes", "cola", "cole",
-        "colo", "coloca", "colocam", "coloco", "coloque", "comodoro", "compatriota",
-        "compatriotas", "comporta", "comportas", "comporto", "composta", "compostas",
-        "compostos", "compota", "concorda", "concorde", "conforme", "conformes", "consola",
-        "console", "constantinopla", "copa", "copas", "copo", "copos", "coque", "cora", "corda",
-        "cordas", "core", "corja", "corte", "cortes", "corto", "cosmo", "cosmos", "cospe",
-        "costa", "costas", "cota", "cotas", "cova", "covas", "coça", "deboche", "decote",
-        "demora", "derrota", "derrotas", "desordem", "desova", "devoto", "devotos", "dezenove",
-        "discorde", "dobra", "dobras", "dobre", "doca", "docas", "doge", "dogma", "doping",
-        "dorcas", "dose", "doses", "dote", "dotes", "droga", "drogas", "drogo", "ebola",
-        "eletrochoque", "embora", "encosta", "encostas", "enfoque", "enforca", "engenhoca",
-        "engorda", "enoja", "enorme", "enormes", "envelope", "envelopes", "esclerose", "escola",
-        "escolas", "escolta", "esmola", "esmolas", "esnobe", "esnobes", "espanhola",
-        "espanholas", "esporte", "esportes", "estibordo", "estola", "estoque", "estoques",
-        "estrofe", "europa", "explode", "expostos", "fantoche", "fantoches", "feroz", "ferozes",
-        "filhote", "filhotes", "fiorde", "floco", "flocos", "flora", "foca", "focas", "foco",
-        "focos", "fode", "fofoca", "fofocas", "fogem", "folclore", "fole", "fora", "foras",
-        "forja", "fortes", "fossa", "fossas", "foto", "fotos", "fracote", "fracotes",
-        "frangote", "frota", "frotas", "frutose", "gaiola", "gaiolas", "gaivota", "gaivotas",
-        "galope", "glicose", "gloss", "gola", "gole", "golem", "goles", "golpe", "golpes",
-        "gore", "gorgonzola", "gosma", "gosta", "gostam", "gostas", "goste", "gostem",
-        "granola", "grogue", "grossa", "grossas", "grossos", "guacamole", "hipnose", "hobbit",
-        "hobbits", "hobby", "holofote", "holofotes", "homem", "hora", "horas", "horda",
-        "hordas", "horta", "idiota", "idiotas", "importo", "imposta", "impostas", "informe",
-        "informes", "invoco", "ioga", "joga", "jorge", "jovem", "jovens", "lahore", "lobby",
-        "loco", "logo", "loja", "lojas", "lopes", "lorde", "lordes", "lore", "lorota", "lote",
-        "lotes", "maior", "maiores", "major", "mandioca", "manobra", "manobras", "maremoto",
-        "marmota", "mascote", "mascotes", "melhor", "melhora", "melhoras", "melhores", "menor",
-        "menores", "metamorfose", "meteoro", "meteoros", "micose", "milorde", "minhoca",
-        "minhocas", "mod", "moda", "modas", "modo", "modos", "mogno", "mola", "molas", "molde",
-        "moldes", "mole", "moles", "molha", "molhe", "more", "morgue", "morna", "morre",
-        "morsa", "morta", "mortas", "morte", "mortes", "mortos", "mostra", "mostram", "mostras",
-        "mota", "moto", "motos", "move", "movem", "moves", "necrose", "neuroses", "nhoque",
-        "nobre", "nobres", "nora", "norma", "normas", "norte", "nossa", "nossas", "nosso",
-        "nossos", "nota", "notas", "nova", "novas", "noves", "novos", "noz", "nozes", "obra",
-        "obras", "ode", "oh", "ola", "olga", "olham", "olhe", "olhem", "olhes", "ora", "oras",
-        "orbe", "orca", "orcas", "ordem", "ordens", "orla", "oslo", "outrora", "ova", "ovas",
-        "overdose", "pacote", "pacotes", "pandora", "passaporte", "passaportes", "patriota",
-        "patriotas", "pescoços", "pior", "piora", "piores", "pipoca", "pipocas", "piroca", "pistola",
-        "pistolas", "plataforma", "plataformas", "pobre", "pobres", "pod", "poda", "pode",
-        "podem", "podes", "polca", "pope", "porca", "porcas", "pormenor", "pormenores", "porre",
-        "porta", "portas", "porte", "possa", "possas", "posse", "posses", "posso", "posta",
-        "postas", "poste", "postes", "pote", "potes", "poça", "poças", "precoce", "prole",
-        "proposta", "propostas", "protocolo", "protocolos", "prova", "provas", "provo", "proxy",
-        "psicose", "quiosque", "quixote", "quota", "reboque", "recorde", "recordes", "recorte",
-        "recortes", "redor", "reforma", "reformas", "remorso", "remorsos", "remoto", "remotos",
-        "resposta", "respostas", "retoque", "retoques", "reviravolta", "reviravoltas",
-        "revolta", "revoltas", "ricota", "robe", "robson", "roca", "rocha", "rochas", "roda",
-        "rodas", "roque", "rosa", "rosas", "rota", "rotas", "roça", "sacerdote", "sacerdotes",
-        "sacola", "sacolas", "senhora", "senhoras", "serrote", "shopping", "shoppings", "short",
-        "shorts", "shot", "shotgun", "shots", "simbiose", "sinagoga", "sobe", "sobra", "sobras",
-        "soda", "sofre", "sogra", "soja", "sola", "solas", "solo", "solos", "sonoro", "sonoros",
-        "sorte", "sova", "subsolo", "suor", "supernova", "supernovas", "suporte", "suportes",
-        "suporto", "suposta", "supostas", "supostos", "tapioca", "teleporte", "teletransporte",
-        "terremoto", "terremotos", "thor", "toca", "tocam", "tocas", "tocha", "tochas", "toque",
-        "toques", "tor", "tora", "toras", "torce", "torcicolo", "torna", "tornam", "torne",
-        "tornem", "toro", "torque", "torta", "tortas", "tortos", "tosa", "tosse", "totem",
-        "transmorfo", "transporte", "transportes", "troca", "trocas", "trombose", "tropa",
-        "tropas", "trote", "trotes", "troço", "tuberculose", "uniforme", "uniformes", "vambora",
-        "velhota", "velhote", "velhotes", "veloz", "velozes", "viola", "vitrola", "vodca",
-        "vodka", "volga", "volta", "voltas", "volte", "voltes", "volto", "vossa", "vossas",
-        "vosso", "vossos", "vota", "vote", "votem", "voto", "votos", "voz", "vozes", "wok",
-        "xarope", "xota", "xoxota", "xoxotas"
+        "agora",
+        "embora",
+        "fora",
+        "maior",
+        "maiores",
+        "melhor",
+        "melhores",
+        "menor",
+        "menores",
+        "nossa",
+        "nossas",
+        "nosso",
+        "nossos",
+        "ora",
+        "pior",
+        "piores",
+        "pode",
+        "podem",
+        "podes",
+        "possa",
+        "possas",
+        "posso",
+        "vossa",
+        "vossas",
+        "vosso",
+        "vossos"
       ],
       "source_id": "unified_lexicon_michaelis",
       "citation_status": "cited",
       "locator": "the rows of the listed words",
       "notes": "Stressed ⟨o⟩ is [ɔ] in these words. The spelling does not show the height of a stressed mid vowel. The vowel is that of Michaelis or, where it has no row, of WikiPron, which gives most of the verb forms. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list. The regular plural of a word with a known vowel is in the list too, with the vowel of the singular. The masculine nouns in ⟨-o⟩ whose close [o] opens in the plural are apart (Cunha & Cintra pp. 197-198)."
-    },
-    {
-      "id": "BR_WORD_CLOSE_O",
-      "phonemes": ["o", "ɔ"],
-      "surface": "o",
-      "stress": "stressed",
-      "word": [
-        "esposa", "esposas", "mariposa", "mariposas", "raposa", "raposas"
-      ],
-      "source_id": "unified_lexicon_michaelis",
-      "citation_status": "cited",
-      "locator": "the rows of the listed words",
-      "notes": "Stressed ⟨o⟩ is [o] in these words. The spelling does not show the height of a stressed mid vowel. The vowel is that of Michaelis. Cunha & Cintra give the alternations: pp. 197-198 for the plural of nouns and adjectives, and pp. 429-433 for the present of verbs (levo with an open vowel; devo close, deves open). A dictionary word is in the list only when WikiPron, if it has the word, also gives this height, and a WikiPron form only when it has no other height. A noun that is spelled like a common verb form with the open vowel (gosto, começo) is not in the list. The regular plural of a word with a known vowel is in the list too, with the vowel of the singular. The masculine nouns in ⟨-o⟩ whose close [o] opens in the plural are apart (Cunha & Cintra pp. 197-198)."
     },
     {
       "id": "PT_LEX_CLOSE_O",
@@ -1613,16 +1555,9 @@
       "stress": "stressed",
       "word": [
         "sobre",
-        "sopa",
         "boa",
         "como",
-        "porto",
-        "calor",
-        "catorze",
-        "saboroso",
-        "gostoso",
-        "famoso",
-        "gol"
+        "porto"
       ],
       "notes": "Lexically CLOSE stressed ⟨o⟩ = [o] for this curated set of frequent lexemes, overriding the pre-lexical default (which is the open [ɔ] in the European standard and, by inheritance, ambiguous elsewhere). Portuguese stressed mid-vowel height is lexically/etymologically fixed and not predictable from spelling — ⟨sopa⟩ [ˈsopɐ] (close, < Gmc *suppa) vs ⟨sova⟩ [ˈsɔvɐ] (open) are spelled and stressed alike (Mateus & d'Andrade 2000: ch.3 'The vowels'; Vigário 2003). This rule pins ONLY the stressed-vowel height and lets reduction, rhotics, sandhi and affrication run normally, so it inherits cleanly to every pt-PT / pt-BR dialect child. Includes the ⟨-oso⟩ masculine adjectival suffix (saboroso, gostoso, famoso), which is regularly close [o] against its open [ɔ] feminine ⟨-osa⟩ (PT_LEX_OPEN_O). SEED LIST — the arbitration-confirmed frequent lexemes; the long tail of Portuguese mid-vowel lexemes is documented residual, to be extended from Mateus & d'Andrade / a pronouncing dictionary."
     },
@@ -2231,10 +2166,16 @@
     },
     {
       "id": "BR_FINAL_ESH_EPENTHETIC_I",
-      "phonemes": ["ʃ"],
+      "phonemes": [
+        "ʃ"
+      ],
       "surface": "ʃi",
-      "grapheme": ["sh"],
-      "preceded_by_grapheme": ["e"],
+      "grapheme": [
+        "sh"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
       "word_final": true,
       "notes": "The ⟨sh⟩ of word-final ⟨esh⟩ is [ʃ], and a Brazilian speaker adds the epenthetic vowel [i] after the final consonant of a foreign word: Bangladesh [bɐ̃ɡlaˈdɛʃi]. Vanin (2009: 83, section 'Epêntese no final de palavra (paragoge)') lists straight flush [is'treitʃi. 'fluʃi], checked against the Houaiss dictionary. The source covers the final ⟨sh⟩ of one word and says nothing about ⟨esh⟩, so the rule is partial. The maintainer ruling gives the ⟨sh⟩ value [ʃ] and the stress.",
       "source_id": "vanin2009",
@@ -2251,7 +2192,9 @@
       "grapheme": [
         "e"
       ],
-      "followed_by_grapheme": ["sh"],
+      "followed_by_grapheme": [
+        "sh"
+      ],
       "word_contains_grapheme": [
         "esh"
       ],
@@ -2305,10 +2248,39 @@
     }
   ],
   "sources": [
-    {"id": "ribeiro_silva2024", "author": "Ribeiro & Silva", "year": 2024, "title": "Propriedades morfossemânticas do duplo diminutivo no português: uma análise em Morfologia Relacional", "notes": "Veredas: Revista de Estudos Linguísticos 28(2), e45495. Quotes Basilio (2022), which was not opened."},
-    {"id": "serrani2015", "author": "Serrani, Vanessa Marquiafável", "year": 2015, "title": "Ambiente Web de Suporte à Transcrição Fonética Automática de Lemas em Verbetes de Dicionários do Português do Brasil", "publisher": "Doctoral thesis, UNESP, São José do Rio Preto", "url": "https://repositorio.unesp.br/bitstreams/8ade48ba-ed96-47fe-b161-2d6b347881e2/download", "pages": "PDF page 53", "notes": "The open vowels before the suffixes -mente, -inh-, -zinh- and -íssim-."},
-    {"id": "unified_lexicon_michaelis", "author": "Editora Melhoramentos (Michaelis)", "year": 2026, "title": "Portuguese unified pronunciation lexicon, the Michaelis readings of pt-BR, dataset TigreGotico/portuguese-unified-pronunciation-lexicon", "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba", "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba", "notes": "Derived copy of dictionary pronunciations. The year is the year of access."},
-    {"id": "wikipron_por", "author": "Lee, J. L.; Ashby, L. F. E.; Garza, M. E.; Lee-Sikka, Y.; Miller, S.; Wong, A.; McCarthy, A. D.; Gorman, K.", "year": 2020, "title": "WikiPron, Portuguese (Brazil), from the English Wiktionary", "url": "https://github.com/CUNY-CL/wikipron"},
+    {
+      "id": "ribeiro_silva2024",
+      "author": "Ribeiro & Silva",
+      "year": 2024,
+      "title": "Propriedades morfossemânticas do duplo diminutivo no português: uma análise em Morfologia Relacional",
+      "notes": "Veredas: Revista de Estudos Linguísticos 28(2), e45495. Quotes Basilio (2022), which was not opened."
+    },
+    {
+      "id": "serrani2015",
+      "author": "Serrani, Vanessa Marquiafável",
+      "year": 2015,
+      "title": "Ambiente Web de Suporte à Transcrição Fonética Automática de Lemas em Verbetes de Dicionários do Português do Brasil",
+      "publisher": "Doctoral thesis, UNESP, São José do Rio Preto",
+      "url": "https://repositorio.unesp.br/bitstreams/8ade48ba-ed96-47fe-b161-2d6b347881e2/download",
+      "pages": "PDF page 53",
+      "notes": "The open vowels before the suffixes -mente, -inh-, -zinh- and -íssim-."
+    },
+    {
+      "id": "unified_lexicon_michaelis",
+      "author": "Editora Melhoramentos (Michaelis)",
+      "year": 2026,
+      "title": "Portuguese unified pronunciation lexicon, the Michaelis readings of pt-BR, dataset TigreGotico/portuguese-unified-pronunciation-lexicon",
+      "publisher": "Hugging Face dataset, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/tree/23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+      "notes": "Derived copy of dictionary pronunciations. The year is the year of access."
+    },
+    {
+      "id": "wikipron_por",
+      "author": "Lee, J. L.; Ashby, L. F. E.; Garza, M. E.; Lee-Sikka, Y.; Miller, S.; Wong, A.; McCarthy, A. D.; Gorman, K.",
+      "year": 2020,
+      "title": "WikiPron, Portuguese (Brazil), from the English Wiktionary",
+      "url": "https://github.com/CUNY-CL/wikipron"
+    },
     {
       "id": "abl_volp",
       "author": "Academia Brasileira de Letras",
@@ -2616,7 +2588,38 @@
   "constrain_onsets": true,
   "word_exceptions": {
     "e": "i",
-    "maillot": "maˈjo"
+    "maillot": "maˈjo",
+    "esposa": "isˈpozɐ",
+    "prova": "ˈpɾɔvɐ",
+    "bola": "ˈbɔlɐ",
+    "corte": "ˈkɔɾt͡ʃi",
+    "provas": "ˈpɾɔvɐs",
+    "meta": "ˈmɛtɐ",
+    "esposas": "isˈpozɐs",
+    "reta": "ˈʁɛtɐ",
+    "flecha": "ˈflɛʃɐ",
+    "reto": "ˈʁɛtu",
+    "flechas": "ˈflɛʃɐs",
+    "metas": "ˈmɛtɐs",
+    "retas": "ˈʁɛtɐs",
+    "provo": "ˈpɾɔvu",
+    "poda": "ˈpɔdɐ",
+    "coleta": "koˈlɛtɐ",
+    "flagelo": "flaˈʒɛlu",
+    "incesto": "ĩˈsɛstu",
+    "mecha": "ˈmɛʃɐ",
+    "raposa": "ʁaˈpozɐ",
+    "raposas": "ʁaˈpozɐs",
+    "cova": "ˈkɔvɐ",
+    "brega": "ˈbɾɛɡɐ",
+    "esmola": "izˈmɔlɐ",
+    "covas": "ˈkɔvɐs",
+    "esmolas": "izˈmɔlɐs",
+    "brejo": "ˈbɾɛʒu",
+    "mechas": "ˈmɛʃɐs",
+    "bregas": "ˈbɾɛɡɐs",
+    "logo": "ˈlɔɡu",
+    "pertos": "ˈpɛɾtus"
   },
   "stress": {
     "onset_clusters": [
@@ -2705,183 +2708,99 @@
       "βʎ",
       "βχ"
     ],
-    "noncohering_suffixes": ["mente", "zinho", "zinha", "zinhos", "zinhas", "zito", "zita", "zitos", "zitas"],
-    "noncohering_base_final": {"ɐ": "a"},
-    "noncohering_exceptions": ["albernozinha", "albernozinhas", "albernozinho", "albernozinhos", "albernozita", "albernozitas", "albernozito", "albernozitos", "algozinha", "algozinhas", "algozinho", "algozinhos", "algozita", "algozitas", "algozito", "algozitos", "antegozinha", "antegozinhas", "antegozinho", "antegozinhos", "antegozita", "antegozitas", "antegozito", "antegozitos", "arganazinha", "arganazinhas", "arganazinho", "arganazinhos", "arganazita", "arganazitas", "arganazito", "arganazitos", "batizinho", "batizinhos", "batizito", "batizitos", "bozinho", "bozinhos", "bozito", "bozitos", "bravezinha", "bravezinhas", "bravezita", "bravezitas", "cagarrazinho", "cagarrazinhos", "cagarrazito", "cagarrazitos", "corizinha", "corizinhas", "corizita", "corizitas", "desazinha", "desazinhas", "desazinho", "desazinhos", "desazita", "desazitas", "desazito", "desazitos", "dicazinho", "dicazinhos", "dicazito", "dicazitos", "elizinha", "elizinhas", "elizita", "elizitas", "estourazinha", "estourazinhas", "estourazinho", "estourazinhos", "estourazita", "estourazitas", "estourazito", "estourazitos", "falazinho", "falazinhos", "falazito", "falazitos", "fatacazinha", "fatacazinhas", "fatacazinho", "fatacazinhos", "fatacazita", "fatacazitas", "fatacazito", "fatacazitos", "ferazinho", "ferazinhos", "ferazito", "ferazitos", "folgazinho", "folgazinhos", "folgazito", "folgazitos", "gorazinha", "gorazinhas", "gorazinho", "gorazinhos", "gorazita", "gorazitas", "gorazito", "gorazitos", "ibizinha", "ibizinhas", "ibizita", "ibizitas", "jaezinha", "jaezinhas", "jaezinho", "jaezinhos", "jaezita", "jaezitas", "jaezito", "jaezitos", "lambazinha", "lambazinhas", "lambazinho", "lambazinhos", "lambazita", "lambazitas", "lambazito", "lambazitos", "liozinha", "liozinhas", "liozinho", "liozinhos", "liozita", "liozitas", "liozito", "liozitos", "lobazinho", "lobazinhos", "lobazito", "lobazitos", "mendozinha", "mendozinhas", "mendozita", "mendozitas", "mudezinha", "mudezinhas", "mudezita", "mudezitas", "ojerizinha", "ojerizinhas", "ojerizita", "ojerizitas", "primazinho", "primazinhos", "primazito", "primazitos", "pugnazinha", "pugnazinhas", "pugnazinho", "pugnazinhos", "pugnazita", "pugnazitas", "pugnazito", "pugnazitos", "rocazinho", "rocazinhos", "rocazito", "rocazitos", "salazinho", "salazinhos", "salazito", "salazitos", "soezinha", "soezinhas", "soezinho", "soezinhos", "soezita", "soezitas", "soezito", "soezitos", "souzinha", "souzinhas", "souzinho", "souzinhos", "souzita", "souzitas", "souzito", "souzitos", "tardozinha", "tardozinhas", "tardozinho", "tardozinhos", "tardozita", "tardozitas", "tardozito", "tardozitos", "tomazinha", "tomazinhas", "tomazinho", "tomazinhos", "tomazita", "tomazitas", "tomazito", "tomazitos", "verazinho", "verazinhos", "verazito", "verazitos", "vivazinho", "vivazinhos", "vivazito", "vivazitos", "yakuzinha", "yakuzinhas", "yakuzita", "yakuzitas", "abarrazinha", "abarrazinhas", "abarrazinho", "abarrazinhos", "abarrazita", "abarrazitas", "abarrazito", "abarrazitos", "aboizinha", "aboizinhas", "aboizinho", "aboizinhos", "aboizita", "aboizitas", "aboizito", "aboizitos", "absurdezinho", "absurdezinhos", "absurdezito", "absurdezitos", "aceleratrizinha", "aceleratrizinhas", "aceleratrizinho", "aceleratrizinhos", "aceleratrizita", "aceleratrizitas", "aceleratrizito", "aceleratrizitos", "acidezinha", "acidezinhas", "acidezinho", "acidezinhos", "acidezita", "acidezitas", "acidezito", "acidezitos", "acridezinha", "acridezinhas", "acridezinho", "acridezinhos", "acridezita", "acridezitas", "acridezito", "acridezitos", "adustezinha", "adustezinhas", "adustezinho", "adustezinhos", "adustezita", "adustezitas", "adustezito", "adustezitos", "afoitezinho", "afoitezinhos", "afoitezito", "afoitezitos", "afoutezinho", "afoutezinhos", "afoutezito", "afoutezitos", "ajimezinha", "ajimezinhas", "ajimezinho", "ajimezinhos", "ajimezita", "ajimezitas", "ajimezito", "ajimezitos", "alarizinha", "alarizinhas", "alarizinho", "alarizinhos", "alarizita", "alarizitas", "alarizito", "alarizitos", "albarrazinha", "albarrazinhas", "albarrazinho", "albarrazinhos", "albarrazita", "albarrazitas", "albarrazito", "albarrazitos", "albattrozinha", "albattrozinhas", "albattrozinho", "albattrozinhos", "albattrozita", "albattrozitas", "albattrozito", "albattrozitos", "albornozinha", "albornozinhas", "albornozinho", "albornozinhos", "albornozita", "albornozitas", "albornozito", "albornozitos", "alcabozinha", "alcabozinhas", "alcabozinho", "alcabozinhos", "alcabozita", "alcabozitas", "alcabozito", "alcabozitos", "alcabrozinha", "alcabrozinhas", "alcabrozinho", "alcabrozinhos", "alcabrozita", "alcabrozitas", "alcabrozito", "alcabrozitos", "alcaravizinha", "alcaravizinhas", "alcaravizinho", "alcaravizinhos", "alcaravizita", "alcaravizitas", "alcaravizito", "alcaravizitos", "alcarrazinha", "alcarrazinhas", "alcarrazinho", "alcarrazinhos", "alcarrazita", "alcarrazitas", "alcarrazito", "alcarrazitos", "alcatrazinha", "alcatrazinhas", "alcatrazinho", "alcatrazinhos", "alcatrazita", "alcatrazitas", "alcatrazito", "alcatrazitos", "alcazinha", "alcazinhas", "alcazinho", "alcazinhos", "alcazita", "alcazitas", "alcazito", "alcazitos", "alcaçuzinha", "alcaçuzinhas", "alcaçuzinho", "alcaçuzinhos", "alcaçuzita", "alcaçuzitas", "alcaçuzito", "alcaçuzitos", "alcorrazinha", "alcorrazinhas", "alcorrazinho", "alcorrazinhos", "alcorrazita", "alcorrazitas", "alcorrazito", "alcorrazitos", "alefrizinha", "alefrizinhas", "alefrizinho", "alefrizinhos", "alefrizita", "alefrizitas", "alefrizito", "alefrizitos", "alfarazinha", "alfarazinhas", "alfarazinho", "alfarazinhos", "alfarazita", "alfarazitas", "alfarazito", "alfarazitos", "alfizinha", "alfizinhas", "alfizinho", "alfizinhos", "alfizita", "alfizitas", "alfizito", "alfizitos", "alfozinha", "alfozinhas", "alfozinho", "alfozinhos", "alfozita", "alfozitas", "alfozito", "alfozitos", "algaravizinha", "algaravizinhas", "algaravizinho", "algaravizinhos", "algaravizita", "algaravizitas", "algaravizito", "algaravizitos", "algerozinha", "algerozinhas", "algerozinho", "algerozinhos", "algerozita", "algerozitas", "algerozito", "algerozitos", "algidezinha", "algidezinhas", "algidezinho", "algidezinhos", "algidezita", "algidezitas", "algidezito", "algidezitos", "alivelozinha", "alivelozinhas", "alivelozinho", "alivelozinhos", "alivelozita", "alivelozitas", "alivelozito", "alivelozitos", "aljarazinha", "aljarazinhas", "aljarazinho", "aljarazinhos", "aljarazita", "aljarazitas", "aljarazito", "aljarazitos", "aljarozinha", "aljarozinhas", "aljarozinho", "aljarozinhos", "aljarozita", "aljarozitas", "aljarozito", "aljarozitos", "aljuzinha", "aljuzinhas", "aljuzinho", "aljuzinhos", "aljuzita", "aljuzitas", "aljuzito", "aljuzitos", "allezinha", "allezinhas", "allezinho", "allezinhos", "allezita", "allezitas", "allezito", "allezitos", "almofarizinha", "almofarizinhas", "almofarizinho", "almofarizinhos", "almofarizita", "almofarizitas", "almofarizito", "almofarizitos", "alparavazinha", "alparavazinhas", "alparavazinho", "alparavazinhos", "alparavazita", "alparavazitas", "alparavazito", "alparavazitos", "alpostizinha", "alpostizinhas", "alpostizinho", "alpostizinhos", "alpostizita", "alpostizitas", "alpostizito", "alpostizitos", "altezinho", "altezinhos", "altezito", "altezitos", "altivezinha", "altivezinhas", "altivezinho", "altivezinhos", "altivezita", "altivezitas", "altivezito", "altivezitos", "altrizinha", "altrizinhas", "altrizinho", "altrizinhos", "altrizita", "altrizitas", "altrizito", "altrizitos", "alugatrizinha", "alugatrizinhas", "alugatrizinho", "alugatrizinhos", "alugatrizita", "alugatrizitas", "alugatrizito", "alugatrizitos", "aluzinha", "aluzinhas", "aluzinho", "aluzinhos", "aluzita", "aluzitas", "aluzito", "aluzitos", "alvarezinha", "alvarezinhas", "alvarezinho", "alvarezinhos", "alvarezita", "alvarezitas", "alvarezito", "alvarezitos", "alvarrazinha", "alvarrazinhas", "alvarrazinho", "alvarrazinhos", "alvarrazita", "alvarrazitas", "alvarrazito", "alvarrazitos", "alvaçuzinha", "alvaçuzinhas", "alvaçuzinho", "alvaçuzinhos", "alvaçuzita", "alvaçuzitas", "alvaçuzito", "alvaçuzitos", "alçuzinha", "alçuzinhas", "alçuzinho", "alçuzinhos", "alçuzita", "alçuzitas", "alçuzito", "alçuzitos", "amarelezinho", "amarelezinhos", "amarelezito", "amarelezitos", "amarelidezinha", "amarelidezinhas", "amarelidezinho", "amarelidezinhos", "amarelidezita", "amarelidezitas", "amarelidezito", "amarelidezitos", "amarguezinho", "amarguezinhos", "amarguezito", "amarguezitos", "ambidestrezinho", "ambidestrezinhos", "ambidestrezito", "ambidestrezitos", "ambulatrizinha", "ambulatrizinhas", "ambulatrizinho", "ambulatrizinhos", "ambulatrizita", "ambulatrizitas", "ambulatrizito", "ambulatrizitos", "andaluzinha", "andaluzinhas", "andaluzinho", "andaluzinhos", "andaluzitos", "antrazinha", "antrazinhas", "antrazinho", "antrazinhos", "antrazita", "antrazitas", "antrazito", "antrazitos", "ardidezinho", "ardidezinhos", "ardidezito", "ardidezitos", "ardilezinho", "ardilezinhos", "ardilezito", "ardilezitos", "arganizinha", "arganizinhas", "arganizinho", "arganizinhos", "arganizita", "arganizitas", "arganizito", "arganizitos", "aridezinha", "aridezinhas", "aridezinho", "aridezinhos", "aridezita", "aridezitas", "aridezito", "aridezitos", "arjozinha", "arjozinhas", "arjozinho", "arjozinhos", "arjozita", "arjozitas", "arjozito", "arjozitos", "arnazinha", "arnazinhas", "arnazinho", "arnazinhos", "arnazita", "arnazitas", "arnazito", "arnazitos", "arquizinha", "arquizinhas", "arquizinho", "arquizinhos", "arquizita", "arquizitas", "arquizito", "arquizitos", "arriazinha", "arriazinhas", "arriazinho", "arriazinhos", "arriazita", "arriazitas", "arriazito", "arriazitos", "arribozinha", "arribozinhas", "arribozinho", "arribozinhos", "arribozita", "arribozitas", "arribozito", "arribozitos", "asperezinho", "asperezinhos", "asperezito", "asperezitos", "atrazinha", "atrazinhas", "atrazinho", "atrazinhos", "atrazita", "atrazitas", "atrazito", "atrazitos", "atrozinha", "atrozinhas", "atrozinho", "atrozinhos", "atrozita", "atrozitas", "atrozito", "atrozitos", "audazinha", "audazinhas", "audazinho", "audazinhos", "audazita", "audazitas", "audazito", "audazitos", "audimudezinha", "audimudezinhas", "audimudezinho", "audimudezinhos", "audimudezita", "audimudezitas", "audimudezito", "audimudezitos", "auguratrizinha", "auguratrizinhas", "auguratrizinho", "auguratrizinhos", "auguratrizita", "auguratrizitas", "auguratrizito", "auguratrizitos", "auletrizinha", "auletrizinhas", "auletrizinho", "auletrizinhos", "auletrizita", "auletrizitas", "auletrizito", "auletrizitos", "autocratrizinha", "autocratrizinhas", "autocratrizinho", "autocratrizinhos", "autocratrizita", "autocratrizitas", "autocratrizito", "autocratrizitos", "autolimpezinho", "autolimpezinhos", "autolimpezito", "autolimpezitos", "automotrizinha", "automotrizinhas", "automotrizinho", "automotrizinhos", "automotrizita", "automotrizitas", "automotrizito", "automotrizitos", "avidezinha", "avidezinhas", "avidezinho", "avidezinhos", "avidezita", "avidezitas", "avidezito", "avidezitos", "aximezinha", "aximezinhas", "aximezinho", "aximezinhos", "aximezita", "aximezitas", "aximezito", "aximezitos", "azizinha", "azizinhas", "azizinho", "azizinhos", "azizita", "azizitas", "azizito", "azizitos", "bacidezinha", "bacidezinhas", "bacidezinho", "bacidezinhos", "bacidezita", "bacidezitas", "bacidezito", "bacidezitos", "bajudezinho", "bajudezinhos", "bajudezito", "bajudezitos", "balmazinha", "balmazinhas", "balmazinho", "balmazinhos", "balmazita", "balmazitas", "balmazito", "balmazitos", "barambazinha", "barambazinhas", "barambazinho", "barambazinhos", "barambazita", "barambazitas", "barambazito", "barambazitos", "baratezinho", "baratezinhos", "baratezito", "baratezitos", "beatrizinha", "beatrizinhas", "beatrizinho", "beatrizinhos", "beatrizita", "beatrizitas", "beatrizito", "beatrizitos", "beberrazinha", "beberrazinhas", "beberrazinho", "beberrazinhos", "beberrazita", "beberrazitas", "beberrazito", "beberrazitos", "belatrizinha", "belatrizinhas", "belatrizinho", "belatrizinhos", "belatrizita", "belatrizitas", "belatrizito", "belatrizitos", "belezinho", "belezinhos", "belezito", "belezitos", "belmazinha", "belmazinhas", "belmazinho", "belmazinhos", "belmazita", "belmazitas", "belmazito", "belmazitos", "benitezinha", "benitezinhas", "benitezinho", "benitezinhos", "benitezita", "benitezitas", "benitezito", "benitezitos", "bichezinho", "bichezinhos", "bichezito", "bichezitos", "bissectrizinha", "bissectrizinhas", "bissectrizinho", "bissectrizinhos", "bissectrizita", "bissectrizitas", "bissectrizito", "bissectrizitos", "bonitezinho", "bonitezinhos", "bonitezito", "bonitezitos", "brabezinho", "brabezinhos", "brabezito", "brabezitos", "briluzinha", "briluzinhas", "briluzinho", "briluzinhos", "briluzita", "briluzitas", "briluzito", "briluzitos", "brutezinho", "brutezinhos", "brutezito", "brutezitos", "cachapuzinha", "cachapuzinhas", "cachapuzinho", "cachapuzinhos", "cachapuzita", "cachapuzitas", "cachapuzito", "cachapuzitos", "cacizinha", "cacizinhas", "cacizinho", "cacizinhos", "cacizita", "cacizitas", "cacizito", "cacizitos", "cafizinha", "cafizinhas", "cafizinho", "cafizinhos", "cafizita", "cafizitas", "cafizito", "cafizitos", "cafuzinha", "cafuzinhas", "cafuzinho", "cafuzinhos", "cafuzita", "cafuzitas", "cafuzito", "cafuzitos", "cainhezinho", "cainhezinhos", "cainhezito", "cainhezitos", "calaluzinha", "calaluzinhas", "calaluzinho", "calaluzinhos", "calaluzita", "calaluzitas", "calaluzito", "calaluzitos", "calharizinha", "calharizinhas", "calharizinho", "calharizinhos", "calharizita", "calharizitas", "calharizito", "calharizitos", "calhastrizinha", "calhastrizinhas", "calhastrizinho", "calhastrizinhos", "calhastrizita", "calhastrizitas", "calhastrizito", "calhastrizitos", "calhastrozinha", "calhastrozinhas", "calhastrozinho", "calhastrozinhos", "calhastrozita", "calhastrozitas", "calhastrozito", "calhastrozitos", "calidezinha", "calidezinhas", "calidezinho", "calidezinhos", "calidezita", "calidezitas", "calidezito", "calidezitos", "calvezinha", "calvezinhas", "calvezinho", "calvezinhos", "calvezita", "calvezitas", "calvezito", "calvezitos", "cambaluzinha", "cambaluzinhas", "cambaluzinho", "cambaluzinhos", "cambaluzita", "cambaluzitas", "cambaluzito", "cambaluzitos", "candidezinha", "candidezinhas", "candidezinho", "candidezinhos", "candidezita", "candidezitas", "candidezito", "candidezitos", "canguinhezinha", "canguinhezinhas", "canguinhezinho", "canguinhezinhos", "canguinhezita", "canguinhezitas", "canguinhezito", "canguinhezitos", "canifrazinha", "canifrazinhas", "canifrazinho", "canifrazinhos", "canifrazita", "canifrazitas", "canifrazito", "canifrazitos", "cantarizinha", "cantarizinhas", "cantarizinho", "cantarizinhos", "cantarizita", "cantarizitas", "cantarizito", "cantarizitos", "carafuzinha", "carafuzinhas", "carafuzinho", "carafuzinhos", "carafuzita", "carafuzitas", "carafuzito", "carafuzitos", "carizinha", "carizinhas", "carizinho", "carizinhos", "carizita", "carizitas", "carizito", "carizitos", "carnazinha", "carnazinhas", "carnazinho", "carnazinhos", "carnazita", "carnazitas", "carnazito", "carnazitos", "catatrazinha", "catatrazinhas", "catatrazinho", "catatrazinhos", "catatrazita", "catatrazitas", "catatrazito", "catatrazitos", "celeradezinha", "celeradezinhas", "celeradezinho", "celeradezinhos", "celeradezita", "celeradezitas", "celeradezito", "celeradezitos", "certezinho", "certezinhos", "certezito", "certezitos", "cervizinha", "cervizinhas", "cervizinho", "cervizinhos", "cervizita", "cervizitas", "cervizito", "cervizitos", "chamarizinha", "chamarizinhas", "chamarizinho", "chamarizinhos", "chamarizita", "chamarizitas", "chamarizito", "chamarizitos", "chanezinho", "chanezinhos", "chanezito", "chanezitos", "chapuzinha", "chapuzinhas", "chapuzinho", "chapuzinhos", "chapuzita", "chapuzitas", "chapuzito", "chapuzitos", "chatezinho", "chatezinhos", "chatezito", "chatezitos", "chefrezinho", "chefrezinhos", "chefrezito", "chefrezitos", "cinzentezinha", "cinzentezinhas", "cinzentezinho", "cinzentezinhos", "cinzentezita", "cinzentezitas", "cinzentezito", "cinzentezitos", "coitadezinho", "coitadezinhos", "coitadezito", "coitadezitos", "colcozinha", "colcozinhas", "colcozinho", "colcozinhos", "colcozita", "colcozitas", "colcozito", "colcozitos", "compridezinha", "compridezinhas", "compridezinho", "compridezinhos", "compridezita", "compridezitas", "compridezito", "compridezitos", "concertezinho", "concertezinhos", "concertezito", "concertezitos", "contraluzinha", "contraluzinhas", "contraluzinho", "contraluzinhos", "contraluzita", "contraluzitas", "contraluzito", "contraluzitos", "contumazinha", "contumazinhas", "contumazinho", "contumazinhos", "contumazita", "contumazitas", "contumazito", "contumazitos", "corretrizinha", "corretrizinhas", "corretrizinho", "corretrizinhos", "corretrizita", "corretrizitas", "corretrizito", "corretrizitos", "cotornizinha", "cotornizinhas", "cotornizinho", "cotornizinhos", "cotornizita", "cotornizitas", "cotornizito", "cotornizitos", "cruezinho", "cruezinhos", "cruezito", "cruezitos", "cupidezinha", "cupidezinhas", "cupidezinho", "cupidezinhos", "cupidezita", "cupidezitas", "cupidezito", "cupidezitos", "cuscuzinha", "cuscuzinhas", "cuscuzinho", "cuscuzinhos", "cuscuzita", "cuscuzitas", "cuscuzito", "cuscuzitos", "dançatrizinha", "dançatrizinhas", "dançatrizinho", "dançatrizinhos", "dançatrizita", "dançatrizitas", "dançatrizito", "dançatrizitos", "decrepidezinha", "decrepidezinhas", "decrepidezinho", "decrepidezinhos", "decrepidezita", "decrepidezitas", "decrepidezito", "decrepidezitos", "delgadezinho", "delgadezinhos", "delgadezito", "delgadezitos", "delicadezinho", "delicadezinhos", "delicadezito", "delicadezitos", "denizinha", "denizinhas", "denizinho", "denizinhos", "denizita", "denizitas", "denizito", "denizitos", "desavezinha", "desavezinhas", "desavezinho", "desavezinhos", "desavezita", "desavezitas", "desavezito", "desavezitos", "desenxabidezinha", "desenxabidezinhas", "desenxabidezinho", "desenxabidezinhos", "desenxabidezita", "desenxabidezitas", "desenxabidezito", "desenxabidezitos", "desfaçatezinha", "desfaçatezinhas", "desfaçatezinho", "desfaçatezinhos", "desfaçatezita", "desfaçatezitas", "desfaçatezito", "desfaçatezitos", "desimpurezinho", "desimpurezinhos", "desimpurezito", "desimpurezitos", "desinfelizinha", "desinfelizinhas", "desinfelizinho", "desinfelizinhos", "desinfelizita", "desinfelizitas", "desinfelizito", "desinfelizitos", "deslizinha", "deslizinhas", "deslizinho", "deslizinhos", "deslizita", "deslizitas", "deslizito", "deslizitos", "desnudezinha", "desnudezinhas", "desnudezinho", "desnudezinhos", "desnudezita", "desnudezitas", "desnudezito", "desnudezitos", "despolidezinha", "despolidezinhas", "despolidezinho", "despolidezinhos", "despolidezita", "despolidezitas", "despolidezito", "despolidezitos", "desprezinho", "desprezinhos", "desprezito", "desprezitos", "destemidezinha", "destemidezinhas", "destemidezinho", "destemidezinhos", "destemidezita", "destemidezitas", "destemidezito", "destemidezitos", "destimidezinha", "destimidezinhas", "destimidezinho", "destimidezinhos", "destimidezita", "destimidezitas", "destimidezito", "destimidezitos", "destrezinho", "destrezinhos", "destrezito", "destrezitos", "directrizinha", "directrizinhas", "directrizinho", "directrizinhos", "directrizita", "directrizitas", "directrizito", "directrizitos", "diretrizinha", "diretrizinhas", "diretrizinho", "diretrizinhos", "diretrizita", "diretrizitas", "diretrizito", "diretrizitos", "doidarrazinha", "doidarrazinhas", "doidarrazinho", "doidarrazinhos", "doidarrazita", "doidarrazitas", "doidarrazito", "doidarrazitos", "dominguezinha", "dominguezinhas", "dominguezinho", "dominguezinhos", "dominguezita", "dominguezitas", "dominguezito", "dominguezitos", "dubiezinha", "dubiezinhas", "dubiezinho", "dubiezinhos", "dubiezita", "dubiezitas", "dubiezito", "dubiezitos", "eficazinha", "eficazinhas", "eficazinho", "eficazinhos", "eficazita", "eficazitas", "eficazito", "eficazitos", "electromotrizinha", "electromotrizinhas", "electromotrizinho", "electromotrizinhos", "electromotrizita", "electromotrizitas", "electromotrizito", "electromotrizitos", "eletromotrizinha", "eletromotrizinhas", "eletromotrizinho", "eletromotrizinhos", "eletromotrizita", "eletromotrizitas", "eletromotrizito", "eletromotrizitos", "embaixatrizinha", "embaixatrizinhas", "embaixatrizinho", "embaixatrizinhos", "embaixatrizita", "embaixatrizitas", "embaixatrizito", "embaixatrizitos", "embriaguezinha", "embriaguezinhas", "embriaguezinho", "embriaguezinhos", "embriaguezita", "embriaguezitas", "embriaguezito", "embriaguezitos", "endezinha", "endezinhas", "endezinho", "endezinhos", "endezita", "endezitas", "endezito", "endezitos", "entremezinha", "entremezinhas", "entremezinho", "entremezinhos", "entremezita", "entremezitas", "entremezito", "entremezitos", "enxabidezinha", "enxabidezinhas", "enxabidezinho", "enxabidezinhos", "enxabidezita", "enxabidezitas", "enxabidezito", "enxabidezitos", "esbeltezinho", "esbeltezinhos", "esbeltezito", "esbeltezitos", "escassezinha", "escassezinhas", "escassezinho", "escassezinhos", "escassezita", "escassezitas", "escassezito", "escassezitos", "escurezinho", "escurezinhos", "escurezito", "escurezitos", "esdruxulezinha", "esdruxulezinhas", "esdruxulezinho", "esdruxulezinhos", "esdruxulezita", "esdruxulezitas", "esdruxulezito", "esdruxulezitos", "espertezinho", "espertezinhos", "espertezito", "espertezitos", "esplendidezinho", "esplendidezinhos", "esplendidezito", "esplendidezitos", "esqualidezinha", "esqualidezinhas", "esqualidezinho", "esqualidezinhos", "esqualidezita", "esqualidezitas", "esqualidezito", "esqualidezitos", "esquinezinho", "esquinezinhos", "esquinezito", "esquinezitos", "esquivezinho", "esquivezinhos", "esquivezito", "esquivezitos", "estranhezinho", "estranhezinhos", "estranhezito", "estranhezitos", "estreitezinho", "estreitezinhos", "estreitezito", "estreitezitos", "excitatrizinha", "excitatrizinhas", "excitatrizinho", "excitatrizinhos", "excitatrizita", "excitatrizitas", "excitatrizito", "excitatrizitos", "expultrizinha", "expultrizinhas", "expultrizinho", "expultrizinhos", "expultrizita", "expultrizitas", "expultrizito", "expultrizitos", "facalhazinha", "facalhazinhas", "facalhazinho", "facalhazinhos", "facalhazita", "facalhazitas", "facalhazito", "facalhazitos", "facatazinha", "facatazinhas", "facatazinho", "facatazinhos", "facatazita", "facatazitas", "facatazito", "facatazitos", "famanazinha", "famanazinhas", "famanazinho", "famanazinhos", "famanazita", "famanazitas", "famanazito", "famanazitos", "fautrizinha", "fautrizinhas", "fautrizinho", "fautrizinhos", "fautrizita", "fautrizitas", "fautrizito", "fautrizitos", "fecundezinha", "fecundezinhas", "fecundezinho", "fecundezinhos", "fecundezita", "fecundezitas", "fecundezito", "fecundezitos", "feiezinho", "feiezinhos", "feiezito", "feiezitos", "fernandezinha", "fernandezinhas", "fernandezinho", "fernandezinhos", "fernandezita", "fernandezitas", "fernandezito", "fernandezitos", "ferrazinha", "ferrazinhas", "ferrazinho", "ferrazinhos", "ferrazita", "ferrazitas", "ferrazito", "ferrazitos", "fixidezinha", "fixidezinhas", "fixidezinho", "fixidezinhos", "fixidezita", "fixidezitas", "fixidezito", "fixidezitos", "flacidezinha", "flacidezinhas", "flacidezinho", "flacidezinhos", "flacidezita", "flacidezitas", "flacidezito", "flacidezitos", "fluidezinha", "fluidezinhas", "fluidezinho", "fluidezinhos", "fluidezita", "fluidezitas", "fluidezito", "fluidezitos", "fortalezinho", "fortalezinhos", "fortalezito", "fortalezitos", "franquezinho", "franquezinhos", "franquezito", "franquezitos", "friezinho", "friezinhos", "friezito", "friezitos", "frigidezinha", "frigidezinhas", "frigidezinho", "frigidezinhos", "frigidezita", "frigidezitas", "frigidezito", "frigidezitos", "froixezinho", "froixezinhos", "froixezito", "froixezitos", "frouxezinho", "frouxezinhos", "frouxezito", "frouxezitos", "fugazinha", "fugazinhas", "fugazinho", "fugazinhos", "fugazita", "fugazitas", "fugazito", "fugazitos", "gaguezinha", "gaguezinhas", "gaguezinho", "gaguezinhos", "gaguezita", "gaguezitas", "gaguezito", "gaguezitos", "ganizinha", "ganizinhas", "ganizinho", "ganizinhos", "ganizita", "ganizitas", "ganizito", "ganizitos", "gelidezinha", "gelidezinhas", "gelidezinho", "gelidezinhos", "gelidezita", "gelidezitas", "gelidezito", "gelidezitos", "generatrizinha", "generatrizinhas", "generatrizinho", "generatrizinhos", "generatrizita", "generatrizitas", "generatrizito", "generatrizitos", "gentilezinho", "gentilezinhos", "gentilezito", "gentilezitos", "geratrizinha", "geratrizinhas", "geratrizinho", "geratrizinhos", "geratrizita", "geratrizitas", "geratrizito", "geratrizitos", "gilvazinha", "gilvazinhas", "gilvazinho", "gilvazinhos", "gilvazita", "gilvazitas", "gilvazito", "gilvazitos", "gomezinha", "gomezinhas", "gomezinho", "gomezinhos", "gomezita", "gomezitas", "gomezito", "gomezitos", "gonzalezinha", "gonzalezinhas", "gonzalezinho", "gonzalezinhos", "gonzalezita", "gonzalezitas", "gonzalezito", "gonzalezitos", "gorguzinha", "gorguzinhas", "gorguzinho", "gorguzinhos", "gorguzita", "gorguzitas", "gorguzito", "gorguzitos", "guindarezinho", "guindarezinhos", "guindarezito", "guindarezitos", "gutierrezinha", "gutierrezinhas", "gutierrezinho", "gutierrezinhos", "gutierrezita", "gutierrezitas", "gutierrezito", "gutierrezitos", "hadizinha", "hadizinhas", "hadizinho", "hadizinhos", "hadizita", "hadizitas", "hadizito", "hadizitos", "hafizinha", "hafizinhas", "hafizinho", "hafizinhos", "hafizita", "hafizitas", "hafizito", "hafizitos", "hediondezinha", "hediondezinhas", "hediondezinho", "hediondezinhos", "hediondezita", "hediondezitas", "hediondezito", "hediondezitos", "hernandezinha", "hernandezinhas", "hernandezinho", "hernandezinhos", "hernandezita", "hernandezitas", "hernandezito", "hernandezitos", "hibridezinha", "hibridezinhas", "hibridezinho", "hibridezinhos", "hibridezita", "hibridezitas", "hibridezito", "hibridezitos", "higidezinha", "higidezinhas", "higidezinho", "higidezinhos", "higidezita", "higidezitas", "higidezito", "higidezitos", "hiperacidezinha", "hiperacidezinhas", "hiperacidezinho", "hiperacidezinhos", "hiperacidezita", "hiperacidezitas", "hiperacidezito", "hiperacidezitos", "hipocrazinha", "hipocrazinhas", "hipocrazinho", "hipocrazinhos", "hipocrazita", "hipocrazitas", "hipocrazito", "hipocrazitos", "hirsutezinha", "hirsutezinhas", "hirsutezinho", "hirsutezinhos", "hirsutezita", "hirsutezitas", "hirsutezito", "hirsutezitos", "hirtezinho", "hirtezinhos", "hirtezito", "hirtezitos", "honradezinha", "honradezinhas", "honradezinho", "honradezinhos", "honradezita", "honradezitas", "honradezito", "honradezitos", "iliquidezinha", "iliquidezinhas", "iliquidezinho", "iliquidezinhos", "iliquidezita", "iliquidezitas", "iliquidezito", "iliquidezitos", "impavidezinha", "impavidezinhas", "impavidezinho", "impavidezinhos", "impavidezita", "impavidezitas", "impavidezito", "impavidezitos", "imperatrizinha", "imperatrizinhas", "imperatrizinho", "imperatrizinhos", "imperatrizita", "imperatrizitas", "imperatrizito", "imperatrizitos", "implacidezinha", "implacidezinhas", "implacidezinho", "implacidezinhos", "implacidezita", "implacidezitas", "implacidezito", "implacidezitos", "impolidezinha", "impolidezinhas", "impolidezinho", "impolidezinhos", "impolidezita", "impolidezitas", "impolidezito", "impolidezitos", "impurezinho", "impurezinhos", "impurezito", "impurezitos", "incapazinha", "incapazinhas", "incapazinho", "incapazinhos", "incapazita", "incapazitas", "incapazito", "incapazitos", "incertezinho", "incertezinhos", "incertezito", "incertezitos", "indelicadezinho", "indelicadezinhos", "indelicadezito", "indelicadezitos", "indestrezinho", "indestrezinhos", "indestrezito", "indestrezitos", "indezinha", "indezinhas", "indezinho", "indezinhos", "indezita", "indezitas", "indezito", "indezitos", "ineficazinha", "ineficazinhas", "ineficazinho", "ineficazinhos", "ineficazita", "ineficazitas", "ineficazito", "ineficazitos", "inezinha", "inezinhas", "inezinho", "inezinhos", "inezita", "inezitas", "inezito", "inezitos", "infixidezinha", "infixidezinhas", "infixidezinho", "infixidezinhos", "infixidezita", "infixidezitas", "infixidezito", "infixidezitos", "insensatezinha", "insensatezinhas", "insensatezinho", "insensatezinhos", "insensatezita", "insensatezitas", "insensatezito", "insensatezitos", "insipidezinha", "insipidezinhas", "insipidezinho", "insipidezinhos", "insipidezita", "insipidezitas", "insipidezito", "insipidezitos", "insulsezinha", "insulsezinhas", "insulsezinho", "insulsezinhos", "insulsezita", "insulsezitas", "insulsezito", "insulsezitos", "inteirezinho", "inteirezinhos", "inteirezito", "inteirezitos", "intrepidezinha", "intrepidezinhas", "intrepidezinho", "intrepidezinhos", "intrepidezita", "intrepidezitas", "intrepidezito", "intrepidezitos", "invalidezinha", "invalidezinhas", "invalidezinho", "invalidezinhos", "invalidezita", "invalidezitas", "invalidezito", "invalidezitos", "irizinha", "irizinhas", "irizinho", "irizinhos", "irizita", "irizitas", "irizito", "irizitos", "jabezinha", "jabezinhas", "jabezinho", "jabezinhos", "jabezita", "jabezitas", "jabezito", "jabezitos", "jagozinha", "jagozinhas", "jagozinho", "jagozinhos", "jagozita", "jagozitas", "jagozito", "jagozitos", "jeezinha", "jeezinhas", "jeezinho", "jeezinhos", "jeezita", "jeezitas", "jeezito", "jeezitos", "jimenezinha", "jimenezinhas", "jimenezinho", "jimenezinhos", "jimenezita", "jimenezitas", "jimenezito", "jimenezitos", "jolizinha", "jolizinhas", "jolizinho", "jolizinhos", "jolizita", "jolizitas", "jolizito", "jolizitos", "juarezinha", "juarezinhas", "juarezinho", "juarezinhos", "juarezita", "juarezitas", "juarezito", "juarezitos", "justezinho", "justezinhos", "justezito", "justezitos", "ladinezinho", "ladinezinhos", "ladinezito", "ladinezitos", "ladravazinha", "ladravazinhas", "ladravazinho", "ladravazinhos", "ladravazita", "ladravazitas", "ladravazito", "ladravazitos", "lambarazinha", "lambarazinhas", "lambarazinho", "lambarazinhos", "lambarazita", "lambarazitas", "lambarazito", "lambarazitos", "languidezinha", "languidezinhas", "languidezinho", "languidezinhos", "languidezita", "languidezitas", "languidezito", "languidezitos", "lapiazinha", "lapiazinhas", "lapiazinho", "lapiazinhos", "lapiazita", "lapiazitas", "lapiazito", "lapiazitos", "lapiezinha", "lapiezinhas", "lapiezinho", "lapiezinhos", "lapiezita", "lapiezitas", "lapiezito", "lapiezitos", "lechetrezinha", "lechetrezinhas", "lechetrezinho", "lechetrezinhos", "lechetrezita", "lechetrezitas", "lechetrezito", "lechetrezitos", "leigarrazinha", "leigarrazinhas", "leigarrazinho", "leigarrazinhos", "leigarrazita", "leigarrazitas", "leigarrazito", "leigarrazitos", "lepidezinha", "lepidezinhas", "lepidezinho", "lepidezinhos", "lepidezita", "lepidezitas", "lepidezito", "lepidezitos", "lerdezinho", "lerdezinhos", "lerdezito", "lerdezitos", "lhanezinho", "lhanezinhos", "lhanezito", "lhanezitos", "ligeirezinho", "ligeirezinhos", "ligeirezito", "ligeirezitos", "limpidezinha", "limpidezinhas", "limpidezinho", "limpidezinhos", "limpidezita", "limpidezitas", "limpidezito", "limpidezitos", "liquidezinha", "liquidezinhas", "liquidezinho", "liquidezinhos", "liquidezita", "liquidezitas", "liquidezito", "liquidezitos", "lividezinha", "lividezinhas", "lividezinho", "lividezinhos", "lividezita", "lividezitas", "lividezito", "lividezitos", "longuezinho", "longuezinhos", "longuezito", "longuezitos", "lopezinha", "lopezinhas", "lopezinho", "lopezinhos", "lopezita", "lopezitas", "lopezito", "lopezitos", "loquazinha", "loquazinhas", "loquazinho", "loquazinhos", "loquazita", "loquazitas", "loquazito", "loquazitos", "lucidezinha", "lucidezinhas", "lucidezinho", "lucidezinhos", "lucidezita", "lucidezitas", "lucidezito", "lucidezitos", "luizinha", "luizinhas", "luizinho", "luizinhos", "luizita", "luizitas", "luizito", "luizitos", "macambuzinha", "macambuzinhas", "macambuzinho", "macambuzinhos", "macambuzita", "macambuzitas", "macambuzito", "macambuzitos", "machacazinha", "machacazinhas", "machacazinho", "machacazinhos", "machacazita", "machacazitas", "machacazito", "machacazitos", "macicezinha", "macicezinhas", "macicezinho", "macicezinhos", "macicezita", "macicezitas", "macicezito", "macicezitos", "maciezinho", "maciezinhos", "maciezito", "maciezitos", "madidezinha", "madidezinhas", "madidezinho", "madidezinhos", "madidezita", "madidezitas", "madidezito", "madidezitos", "madurezinho", "madurezinhos", "madurezito", "madurezitos", "magrezinho", "magrezinhos", "magrezito", "magrezitos", "magridazinha", "magridazinhas", "magridazinho", "magridazinhos", "magridazita", "magridazitas", "magridazito", "magridazitos", "maluquezinha", "maluquezinhas", "maluquezinho", "maluquezinhos", "maluquezita", "maluquezitas", "maluquezito", "maluquezitos", "malvadezinho", "malvadezinhos", "malvadezito", "malvadezitos", "mampatazinha", "mampatazinhas", "mampatazinho", "mampatazinhos", "mampatazita", "mampatazitas", "mampatazito", "mampatazitos", "manganazinha", "manganazinhas", "manganazinho", "manganazinhos", "manganazita", "manganazitas", "manganazito", "manganazitos", "mangarezinha", "mangarezinhas", "mangarezinho", "mangarezinhos", "mangarezita", "mangarezitas", "mangarezito", "mangarezitos", "maninhezinha", "maninhezinhas", "maninhezinho", "maninhezinhos", "maninhezita", "maninhezitas", "maninhezito", "maninhezitos", "marfuzinha", "marfuzinhas", "marfuzinho", "marfuzinhos", "marfuzita", "marfuzitas", "marfuzito", "marfuzitos", "marquezinha", "marquezinhas", "marquezinho", "marquezinhos", "marquezita", "marquezitas", "marquezito", "marquezitos", "marroazinha", "marroazinhas", "marroazinho", "marroazinhos", "marroazita", "marroazitas", "marroazito", "marroazitos", "martinezinha", "martinezinhas", "martinezinho", "martinezinhos", "martinezita", "martinezitas", "martinezito", "martinezitos", "martirizinha", "martirizinhas", "martirizinho", "martirizinhos", "martirizita", "martirizitas", "martirizito", "martirizitos", "massapezinha", "massapezinhas", "massapezinho", "massapezinhos", "massapezita", "massapezitas", "massapezito", "massapezitos", "matrazinha", "matrazinhas", "matrazinho", "matrazinhos", "matrazita", "matrazitas", "matrazito", "matrazitos", "medianizinha", "medianizinhas", "medianizinho", "medianizinhos", "medianizita", "medianizitas", "medianizito", "medianizitos", "mediatrizinha", "mediatrizinhas", "mediatrizinho", "mediatrizinhos", "mediatrizita", "mediatrizitas", "mediatrizito", "mediatrizitos", "medicatrizinha", "medicatrizinhas", "medicatrizinho", "medicatrizinhos", "medicatrizita", "medicatrizitas", "medicatrizito", "medicatrizitos", "mendezinha", "mendezinhas", "mendezinho", "mendezinhos", "mendezita", "mendezitas", "mendezito", "mendezitos", "meninezinha", "meninezinhas", "meninezinho", "meninezinhos", "meninezita", "meninezitas", "meninezito", "meninezitos", "menosprezinha", "menosprezinhas", "menosprezinho", "menosprezinhos", "menosprezita", "menosprezitas", "menosprezito", "menosprezitos", "meretrizinha", "meretrizinhas", "meretrizinho", "meretrizinhos", "meretrizita", "meretrizitas", "meretrizito", "meretrizitos", "mesmerizinha", "mesmerizinhas", "mesmerizinho", "mesmerizinhos", "mesmerizita", "mesmerizitas", "mesmerizito", "mesmerizitos", "mesquinhezinha", "mesquinhezinhas", "mesquinhezinho", "mesquinhezinhos", "mesquinhezita", "mesquinhezitas", "mesquinhezito", "mesquinhezitos", "miudezinho", "miudezinhos", "miudezito", "miudezitos", "mofinezinho", "mofinezinhos", "mofinezito", "mofinezitos", "montarazinha", "montarazinhas", "montarazinho", "montarazinhos", "montarazita", "montarazitas", "montarazito", "montarazitos", "morabezinho", "morabezinhos", "morabezito", "morabezitos", "morbidezinha", "morbidezinhas", "morbidezinho", "morbidezinhos", "morbidezita", "morbidezitas", "morbidezito", "morbidezitos", "mordazinha", "mordazinhas", "mordazinho", "mordazinhos", "mordazita", "mordazitas", "mordazito", "mordazitos", "motrizinha", "motrizinhas", "motrizinho", "motrizinhos", "motrizita", "motrizitas", "motrizito", "motrizitos", "muezinha", "muezinhas", "muezinho", "muezinhos", "muezita", "muezitas", "muezito", "muezitos", "munozinha", "munozinhas", "munozinho", "munozinhos", "munozita", "munozitas", "munozito", "munozitos", "nitidezinha", "nitidezinhas", "nitidezinho", "nitidezinhos", "nitidezita", "nitidezitas", "nitidezito", "nitidezitos", "nogitsunezinha", "nogitsunezinhas", "nogitsunezinho", "nogitsunezinhos", "nogitsunezita", "nogitsunezitas", "nogitsunezito", "nogitsunezitos", "nutrizinha", "nutrizinhas", "nutrizinho", "nutrizinhos", "nutrizita", "nutrizitas", "nutrizito", "nutrizitos", "obscurezinho", "obscurezinhos", "obscurezito", "obscurezitos", "oguzinha", "oguzinhas", "oguzinho", "oguzinhos", "oguzita", "oguzitas", "oguzito", "oguzitos", "ortizinha", "ortizinhas", "ortizinho", "ortizinhos", "ortizita", "ortizitas", "ortizito", "ortizitos", "otezinha", "otezinhas", "otezinho", "otezinhos", "otezita", "otezitas", "otezito", "otezitos", "pacatezinha", "pacatezinhas", "pacatezinho", "pacatezinhos", "pacatezita", "pacatezitas", "pacatezito", "pacatezitos", "palidezinha", "palidezinhas", "palidezinho", "palidezinhos", "palidezita", "palidezitas", "palidezito", "palidezitos", "panarizinha", "panarizinhas", "panarizinho", "panarizinhos", "panarizita", "panarizitas", "panarizito", "panarizitos", "paparrazinha", "paparrazinhas", "paparrazinho", "paparrazinhos", "paparrazita", "paparrazitas", "paparrazito", "paparrazitos", "parvulezinha", "parvulezinhas", "parvulezinho", "parvulezinhos", "parvulezita", "parvulezitas", "parvulezito", "parvulezitos", "patamazinha", "patamazinhas", "patamazinho", "patamazinhos", "patamazita", "patamazitas", "patamazito", "patamazitos", "pavidezinha", "pavidezinhas", "pavidezinho", "pavidezinhos", "pavidezita", "pavidezitas", "pavidezito", "pavidezitos", "pequenezinho", "pequenezinhos", "pequenezito", "pequenezitos", "perezinha", "perezinhas", "perezinho", "perezinhos", "perezita", "perezitas", "perezito", "perezitos", "perfuratrizinha", "perfuratrizinhas", "perfuratrizinho", "perfuratrizinhos", "perfuratrizita", "perfuratrizitas", "perfuratrizito", "perfuratrizitos", "perspicazinha", "perspicazinhas", "perspicazinho", "perspicazinhos", "perspicazita", "perspicazitas", "perspicazito", "perspicazitos", "pertinazinha", "pertinazinhas", "pertinazinho", "pertinazinhos", "pertinazita", "pertinazitas", "pertinazito", "pertinazitos", "pervicazinha", "pervicazinhas", "pervicazinho", "pervicazinhos", "pervicazita", "pervicazitas", "pervicazito", "pervicazitos", "petizinha", "petizinhas", "petizinho", "petizinhos", "petizita", "petizitas", "petizito", "petizitos", "pirolizinha", "pirolizinhas", "pirolizinho", "pirolizinhos", "pirolizita", "pirolizitas", "pirolizito", "pirolizitos", "placidezinha", "placidezinhas", "placidezinho", "placidezinhos", "placidezita", "placidezitas", "placidezito", "placidezitos", "polidezinha", "polidezinhas", "polidezinho", "polidezinhos", "polidezita", "polidezitas", "polidezito", "polidezitos", "pratarrazinha", "pratarrazinhas", "pratarrazinho", "pratarrazinhos", "pratarrazita", "pratarrazitas", "pratarrazito", "pratarrazitos", "procazinha", "procazinhas", "procazinho", "procazinhos", "procazita", "procazitas", "procazito", "procazitos", "produtrizinha", "produtrizinhas", "produtrizinho", "produtrizinhos", "produtrizita", "produtrizitas", "produtrizito", "produtrizitos", "proezinho", "proezinhos", "proezito", "proezitos", "profundezinho", "profundezinhos", "profundezito", "profundezitos", "psicorrigidezinha", "psicorrigidezinhas", "psicorrigidezinho", "psicorrigidezinhos", "psicorrigidezita", "psicorrigidezitas", "psicorrigidezito", "psicorrigidezitos", "quimuezinha", "quimuezinhas", "quimuezinho", "quimuezinhos", "quimuezita", "quimuezitas", "quimuezito", "quimuezitos", "quirguizinha", "quirguizinhas", "quirguizinho", "quirguizinhos", "quirguizita", "quirguizitas", "quirguizito", "quirguizitos", "rabidezinha", "rabidezinhas", "rabidezinho", "rabidezinhos", "rabidezita", "rabidezitas", "rabidezito", "rabidezitos", "ramirezinha", "ramirezinhas", "ramirezinho", "ramirezinhos", "ramirezita", "ramirezitas", "ramirezito", "ramirezitos", "rapidezinha", "rapidezinhas", "rapidezinho", "rapidezinhos", "rapidezita", "rapidezitas", "rapidezito", "rapidezitos", "realezinho", "realezinhos", "realezito", "realezitos", "rectrizinha", "rectrizinhas", "rectrizinho", "rectrizinhos", "rectrizita", "rectrizitas", "rectrizito", "rectrizitos", "redondezinho", "redondezinhos", "redondezito", "redondezitos", "remordazinha", "remordazinhas", "remordazinho", "remordazinhos", "remordazita", "remordazitas", "remordazito", "remordazitos", "retentrizinha", "retentrizinhas", "retentrizinho", "retentrizinhos", "retentrizita", "retentrizitas", "retentrizito", "retentrizitos", "retrizinha", "retrizinhas", "retrizinho", "retrizinhos", "retrizita", "retrizitas", "retrizito", "retrizitos", "rezinha", "rezinhas", "ridiculezinha", "ridiculezinhas", "ridiculezinho", "ridiculezinhos", "ridiculezita", "ridiculezitas", "ridiculezito", "ridiculezitos", "rigidezinha", "rigidezinhas", "rigidezinho", "rigidezinhos", "rigidezita", "rigidezitas", "rigidezito", "rigidezitos", "rijezinho", "rijezinhos", "rijezito", "rijezitos", "riquezinho", "riquezinhos", "riquezito", "riquezitos", "rispidezinha", "rispidezinhas", "rispidezinho", "rispidezinhos", "rispidezita", "rispidezitas", "rispidezito", "rispidezitos", "roazinha", "roazinhas", "roazinho", "roazinhos", "roazita", "roazitas", "roazito", "roazitos", "robustezinho", "robustezinhos", "robustezito", "robustezitos", "rodriguezinha", "rodriguezinhas", "rodriguezinho", "rodriguezinhos", "rodriguezita", "rodriguezitas", "rodriguezito", "rodriguezitos", "ruizinha", "ruizinhas", "ruizinho", "ruizinhos", "ruizita", "ruizitas", "ruizito", "ruizitos", "rustiquezinho", "rustiquezinhos", "rustiquezito", "rustiquezitos", "safadezinho", "safadezinhos", "safadezito", "safadezitos", "sagazinha", "sagazinhas", "sagazinho", "sagazinhos", "sagazita", "sagazitas", "sagazito", "sagazitos", "saltatrizinha", "saltatrizinhas", "saltatrizinho", "saltatrizinhos", "saltatrizita", "saltatrizitas", "saltatrizito", "saltatrizitos", "sanchezinha", "sanchezinhas", "sanchezinho", "sanchezinhos", "sanchezita", "sanchezitas", "sanchezito", "sanchezitos", "sapidezinha", "sapidezinhas", "sapidezinho", "sapidezinhos", "sapidezita", "sapidezitas", "sapidezito", "sapidezitos", "selvatiquezinho", "selvatiquezinhos", "selvatiquezito", "selvatiquezitos", "seminudezinha", "seminudezinhas", "seminudezinho", "seminudezinhos", "seminudezita", "seminudezitas", "seminudezito", "seminudezitos", "senatrizinha", "senatrizinhas", "senatrizinho", "senatrizinhos", "senatrizita", "senatrizitas", "senatrizito", "senatrizitos", "separatrizinha", "separatrizinhas", "separatrizinho", "separatrizinhos", "separatrizita", "separatrizitas", "separatrizito", "separatrizitos", "sequazinha", "sequazinhas", "sequazinho", "sequazinhos", "sequazita", "sequazitas", "sequazito", "sequazitos", "showbizinha", "showbizinhas", "showbizinho", "showbizinhos", "showbizita", "showbizitas", "showbizito", "showbizitos", "singelezinho", "singelezinhos", "singelezito", "singelezitos", "sisudezinho", "sisudezinhos", "sisudezito", "sisudezitos", "sobrejuizinha", "sobrejuizinhas", "sobrejuizinho", "sobrejuizinhos", "sobrejuizita", "sobrejuizitas", "sobrejuizito", "sobrejuizitos", "sobrepelizinha", "sobrepelizinhas", "sobrepelizinho", "sobrepelizinhos", "sobrepelizita", "sobrepelizitas", "sobrepelizito", "sobrepelizitos", "solidezinha", "solidezinhas", "solidezinho", "solidezinhos", "solidezita", "solidezitas", "solidezito", "solidezitos", "sondarezinho", "sondarezinhos", "sondarezito", "sondarezitos", "sordidezinha", "sordidezinhas", "sordidezinho", "sordidezinhos", "sordidezita", "sordidezitas", "sordidezito", "sordidezitos", "suarezinha", "suarezinhas", "suarezinho", "suarezinhos", "suarezita", "suarezitas", "suarezito", "suarezitos", "submaciezinho", "submaciezinhos", "submaciezito", "submaciezitos", "subtilezinho", "subtilezinhos", "subtilezito", "subtilezitos", "sucintezinha", "sucintezinhas", "sucintezinho", "sucintezinhos", "sucintezita", "sucintezitas", "sucintezito", "sucintezitos", "superacidezinha", "superacidezinhas", "superacidezinho", "superacidezinhos", "superacidezita", "superacidezitas", "superacidezito", "superacidezitos", "superfortalezinho", "superfortalezinhos", "superfortalezito", "superfortalezitos", "sutilezinho", "sutilezinhos", "sutilezito", "sutilezitos", "tabidezinha", "tabidezinhas", "tabidezinho", "tabidezinhos", "tabidezita", "tabidezitas", "tabidezito", "tabidezitos", "tacanhezinho", "tacanhezinhos", "tacanhezito", "tacanhezitos", "tagazinha", "tagazinhas", "tagazinho", "tagazinhos", "tagazita", "tagazitas", "tagazito", "tagazitos", "tamarezinha", "tamarezinhas", "tamarezinho", "tamarezinhos", "tamarezita", "tamarezitas", "tamarezito", "tamarezitos", "tamarizinha", "tamarizinhas", "tamarizinho", "tamarizinhos", "tamarizita", "tamarizitas", "tamarizito", "tamarizitos", "tartamudezinha", "tartamudezinhas", "tartamudezinho", "tartamudezinhos", "tartamudezita", "tartamudezitas", "tartamudezito", "tartamudezitos", "tectrizinha", "tectrizinhas", "tectrizinho", "tectrizinhos", "tectrizita", "tectrizitas", "tectrizito", "tectrizitos", "telizinha", "telizinhas", "telizinho", "telizinhos", "telizita", "telizitas", "telizito", "telizitos", "tenazinha", "tenazinhas", "tenazinho", "tenazinhos", "tenazita", "tenazitas", "tenazito", "tenazitos", "tepidezinha", "tepidezinhas", "tepidezinho", "tepidezinhos", "tepidezita", "tepidezitas", "tepidezito", "tepidezitos", "terezinho", "terezinhos", "terezito", "terezitos", "tibiezinho", "tibiezinhos", "tibiezito", "tibiezitos", "torcazinha", "torcazinhas", "torcazinho", "torcazinhos", "torcazita", "torcazitas", "torcazito", "torcazitos", "tracanazinha", "tracanazinhas", "tracanazinho", "tracanazinhos", "tracanazita", "tracanazitas", "tracanazito", "tracanazitos", "translucidezinha", "translucidezinhas", "translucidezinho", "translucidezinhos", "translucidezita", "translucidezitas", "translucidezito", "translucidezitos", "tropezinha", "tropezinhas", "tropezinho", "tropezinhos", "tropezita", "tropezitas", "tropezito", "tropezitos", "truanazinha", "truanazinhas", "truanazinho", "truanazinhos", "truanazita", "truanazitas", "truanazito", "truanazitos", "tumidezinha", "tumidezinhas", "tumidezinho", "tumidezinhos", "tumidezita", "tumidezitas", "tumidezito", "tumidezitos", "ultravelozinha", "ultravelozinhas", "ultravelozinho", "ultravelozinhos", "ultravelozita", "ultravelozitas", "ultravelozito", "ultravelozitos", "ultrizinha", "ultrizinhas", "ultrizinho", "ultrizinhos", "ultrizita", "ultrizitas", "ultrizito", "ultrizitos", "vaguezinho", "vaguezinhos", "vaguezito", "vaguezitos", "valdezinha", "valdezinhas", "valdezinho", "valdezinhos", "valdezita", "valdezitas", "valdezito", "valdezitos", "validezinha", "validezinhas", "validezinho", "validezinhos", "validezita", "validezitas", "validezito", "validezitos", "varizinha", "varizinhas", "varizinho", "varizinhos", "varizita", "varizitas", "varizito", "varizitos", "vasquezinha", "vasquezinhas", "vasquezinho", "vasquezinhos", "vasquezita", "vasquezitas", "vasquezito", "vasquezitos", "velasquezinha", "velasquezinhas", "velasquezinho", "velasquezinhos", "velasquezita", "velasquezitas", "velasquezito", "velasquezitos", "velezinha", "velezinhas", "velezinho", "velezinhos", "velezita", "velezitas", "velezito", "velezitos", "venezinho", "venezinhos", "venezito", "venezitos", "veracruzinha", "veracruzinhas", "veracruzinho", "veracruzinhos", "veracruzita", "veracruzitas", "veracruzito", "veracruzitos", "vetustezinha", "vetustezinhas", "vetustezinho", "vetustezinhos", "vetustezita", "vetustezitas", "vetustezito", "vetustezitos", "vilanazinha", "vilanazinhas", "vilanazinho", "vilanazinhos", "vilanazita", "vilanazitas", "vilanazito", "vilanazitos", "vilezinho", "vilezinhos", "vilezito", "vilezitos", "viscidezinha", "viscidezinhas", "viscidezinho", "viscidezinhos", "viscidezita", "viscidezitas", "viscidezito", "viscidezitos", "viuvezinha", "viuvezinhas", "viuvezinho", "viuvezinhos", "viuvezita", "viuvezitas", "viuvezito", "viuvezitos", "vorazinha", "vorazinhas", "vorazinho", "vorazinhos", "vorazita", "vorazitas", "vorazito", "vorazitos", "wizinha", "wizinhas", "wizinho", "wizinhos", "wizita", "wizitas", "wizito", "wizitos", "xerezinha", "xerezinhas", "xerezinho", "xerezinhos", "xerezita", "xerezitas", "xerezito", "xerezitos", "xirazinha", "xirazinhas", "xirazinho", "xirazinhos", "xirazita", "xirazitas", "xirazito", "xirazitos", "yilmazinha", "yilmazinhas", "yilmazinho", "yilmazinhos", "yilmazita", "yilmazitas", "yilmazito", "yilmazitos", "absurdezinha", "absurdezinhas", "absurdezita", "absurdezitas", "actrizinha", "actrizinhas", "actrizinho", "actrizinhos", "actrizita", "actrizitas", "actrizito", "actrizitos", "afoitezinha", "afoitezinhas", "afoitezita", "afoitezitas", "afoutezinha", "afoutezinhas", "afoutezita", "afoutezitas", "agudezinha", "agudezinhas", "agudezita", "agudezitas", "ajuramente", "albatrozinha", "albatrozinhas", "albatrozinho", "albatrozinhos", "albatrozita", "albatrozitas", "albatrozito", "albatrozitos", "alcatruzinha", "alcatruzinhas", "alcatruzinho", "alcatruzinhos", "alcatruzita", "alcatruzitas", "alcatruzito", "alcatruzitos", "alimente", "alta-cozinha", "alta-cozinhas", "alta-cozinho", "alta-cozinhos", "altezinha", "altezinhas", "altezita", "altezitas", "amamente", "amarelezinha", "amarelezinhas", "amarelezita", "amarelezitas", "amarguezinha", "amarguezinhas", "amarguezita", "amarguezitas", "ambidestrezinha", "ambidestrezinhas", "ambidestrezita", "ambidestrezitas", "amente", "andaluzita", "andaluzitas", "andaluzito", "aparamente", "apimente", "aprendizinha", "aprendizinhas", "aprendizinho", "aprendizinhos", "aprendizita", "aprendizitas", "aprendizito", "aprendizitos", "arcabuzinha", "arcabuzinhas", "arcabuzinho", "arcabuzinhos", "arcabuzita", "arcabuzitas", "arcabuzito", "arcabuzitos", "ardidezinha", "ardidezinhas", "ardidezita", "ardidezitas", "ardilezinha", "ardilezinhas", "ardilezita", "ardilezitas", "argazinha", "argazinhas", "argazinho", "argazinhos", "argazita", "argazitas", "argazito", "argazitos", "argumente", "arregimente", "arrozinha", "arrozinhas", "arrozinho", "arrozinhos", "arrozita", "arrozitas", "arrozito", "arrozitos", "asperezinha", "asperezinhas", "asperezita", "asperezitas", "asquenazita", "asquenazitas", "atormente", "atrizinha", "atrizinhas", "atrizinho", "atrizinhos", "atrizita", "atrizitas", "atrizito", "atrizitos", "aumente", "autolimpezinha", "autolimpezinhas", "autolimpezita", "autolimpezitas", "avarezinha", "avarezinhas", "avarezita", "avarezitas", "avestruzinha", "avestruzinhas", "avestruzinho", "avestruzinhos", "avestruzita", "avestruzitas", "avestruzito", "avestruzitos", "avizinha", "avizinhas", "avizinho", "avizinhos", "azinha", "azinhas", "azinho", "azinhos", "baixezinha", "baixezinhas", "baixezita", "baixezitas", "bajudezinha", "bajudezinhas", "bajudezita", "bajudezitas", "balizinha", "balizinhas", "balizita", "balizitas", "bambezinha", "bambezinhas", "bambezita", "bambezitas", "baratezinha", "baratezinhas", "baratezita", "baratezitas", "barbozinha", "barbozinhas", "barbozinho", "barbozinhos", "belezinha", "belezinhas", "belezita", "belezitas", "bichezinha", "bichezinhas", "bichezita", "bichezitas", "bissetrizinha", "bissetrizinhas", "bissetrizinho", "bissetrizinhos", "bissetrizita", "bissetrizitas", "bissetrizito", "bissetrizitos", "bonitezinha", "bonitezinhas", "bonitezita", "bonitezitas", "brabezinha", "brabezinhas", "brabezita", "brabezitas", "brandezinha", "brandezinhas", "brandezita", "brandezitas", "bronzita", "brutezinha", "brutezinhas", "brutezita", "brutezitas", "cabazinha", "cabazinhas", "cabazinho", "cabazinhos", "cabazita", "cabazitas", "cabazito", "cabazitos", "cabazzinha", "cabazzinhas", "cabazzinho", "cabazzinhos", "cabazzita", "cabazzitas", "cabazzito", "cabazzitos", "cabezinha", "cabezinhas", "cabezita", "cabezitas", "cabimente", "cabrozinha", "cabrozinhas", "cabrozinho", "cabrozinhos", "cabrozita", "cabrozitas", "cabrozito", "cabrozitos", "cainhezinha", "cainhezinhas", "cainhezita", "cainhezitas", "capatazinha", "capatazinhas", "capatazinho", "capatazinhos", "capatazita", "capatazitas", "capatazito", "capatazitos", "capazinha", "capazinhas", "capazinho", "capazinhos", "capazita", "capazitas", "capazito", "capazitos", "capuzinha", "capuzinhas", "capuzinho", "capuzinhos", "capuzita", "capuzitas", "capuzito", "capuzitos", "carezinha", "carezinhas", "carezita", "carezitas", "cartapzinha", "cartapzinhas", "cartapzinho", "cartapzinhos", "cartapzita", "cartapzitas", "cartapzito", "cartapzitos", "cartazinho", "cartazinhos", "cartazito", "cartazitos", "casamente", "catrapazinha", "catrapazinhas", "catrapazinho", "catrapazinhos", "catrapazita", "catrapazitas", "catrapazito", "catrapazitos", "cerezinha", "cerezinhas", "cerezinho", "cerezinhos", "certezinha", "certezinhas", "certezita", "certezitas", "chafarizinha", "chafarizinhas", "chafarizinho", "chafarizinhos", "chafarizita", "chafarizitas", "chafarizito", "chafarizitos", "chanezinha", "chanezinhas", "chanezita", "chanezitas", "chatezinha", "chatezinhas", "chatezita", "chatezitas", "chefrezinha", "chefrezinhas", "chefrezita", "chefrezitas", "chiquezinha", "chiquezinhas", "chiquezita", "chiquezitas", "cicatrizinha", "cicatrizinhas", "cicatrizinho", "cicatrizinhos", "cicatrizita", "cicatrizitas", "cicatrizito", "cicatrizitos", "cimente", "cinzinha", "cinzinhas", "cinzita", "cinzitas", "circunvizinha", "circunvizinhas", "circunvizinho", "circunvizinhos", "clarezinha", "clarezinhas", "clarezita", "clarezitas", "clemente", "codornizinha", "codornizinhas", "codornizinho", "codornizinhos", "codornizita", "codornizitas", "codornizito", "codornizitos", "coitadezinha", "coitadezinhas", "coitadezita", "coitadezitas", "comente", "comezinha", "comezinhas", "comezinho", "comezinhos", "compartimente", "complemente", "comprimente", "concertezinha", "concertezinhas", "concertezita", "concertezitas", "condimente", "correntezinha", "correntezinhas", "correntezita", "correntezitas", "cozinha", "cozinhas", "cozinho", "cozinhos", "cruezinha", "cruezinhas", "cruezita", "cruezitas", "cruzinha", "cruzinhas", "cruzinho", "cruzinhos", "cruzita", "cruzitas", "cruzito", "cruzitos", "cumprimente", "curtezinha", "curtezinhas", "curtezita", "curtezitas", "cuzinha", "cuzinhas", "cuzita", "cuzitas", "cuzito", "cuzitos", "delgadezinha", "delgadezinhas", "delgadezita", "delgadezitas", "delicadezinha", "delicadezinhas", "delicadezita", "delicadezitas", "demente", "deprimente", "desamamente", "descimente", "descomente", "descozinha", "desimpurezinha", "desimpurezinhas", "desimpurezita", "desimpurezitas", "desmente", "desornamente", "desparamente", "despavimente", "desprezinha", "desprezinhas", "desprezita", "desprezitas", "desregulamente", "destrezinha", "destrezinhas", "destrezita", "destrezitas", "dezinha", "dezinhas", "dezinhos", "dezita", "dezitas", "dezito", "dezitos", "dirimente", "documente", "dormente", "durezinha", "durezinhas", "durezita", "durezitas", "emente", "esbeltezinha", "esbeltezinhas", "esbeltezita", "esbeltezitas", "escurezinha", "escurezinhas", "escurezita", "escurezitas", "espertezinha", "espertezinhas", "espertezita", "espertezitas", "esplendidezinha", "esplendidezinhas", "esplendidezita", "esplendidezitas", "esquinezinha", "esquinezinhas", "esquinezita", "esquinezitas", "esquivezinha", "esquivezinhas", "esquivezita", "esquivezitas", "estranhezinha", "estranhezinhas", "estranhezita", "estranhezitas", "estreitezinha", "estreitezinhas", "estreitezita", "estreitezitas", "estupidezinha", "estupidezinhas", "estupidezinho", "estupidezinhos", "estupidezita", "estupidezitas", "estupidezito", "estupidezitos", "excremente", "experimente", "feiezinha", "feiezinhas", "feiezita", "feiezitas", "felizinha", "felizinhas", "felizinho", "felizinhos", "felizita", "felizitas", "felizito", "felizitos", "ferezinha", "ferezinhas", "ferezita", "ferezitas", "fermente", "ferozinha", "ferozinhas", "ferozinho", "ferozinhos", "ferozita", "ferozitas", "ferozito", "ferozitos", "finezinha", "finezinhas", "finezita", "finezitas", "fomente", "fortalezinha", "fortalezinhas", "fortalezita", "fortalezitas", "fozinha", "fozinhas", "fozinho", "fozinhos", "fozita", "fozitas", "fozito", "fozitos", "fragmente", "franquezinha", "franquezinhas", "franquezita", "franquezitas", "fraquezinha", "fraquezinhas", "fraquezita", "fraquezitas", "freezinha", "freezinhas", "freezita", "freezitas", "fremente", "friezinha", "friezinhas", "friezita", "friezitas", "froixezinha", "froixezinhas", "froixezita", "froixezitas", "frouxezinha", "frouxezinhas", "frouxezita", "frouxezitas", "fundamente", "gemente", "gentilezinha", "gentilezinhas", "gentilezita", "gentilezitas", "gizinha", "gizinhas", "gizinho", "gizinhos", "gizita", "gizitas", "gizito", "gizitos", "gozinho", "gozinhos", "gozito", "gozitos", "granizinho", "granizinhos", "granizito", "granizitos", "gravidezinha", "gravidezinhas", "gravidezinho", "gravidezinhos", "gravidezita", "gravidezitas", "gravidezito", "gravidezitos", "guindarezinha", "guindarezinhas", "guindarezita", "guindarezitas", "hirtezinha", "hirtezinhas", "hirtezita", "hirtezitas", "implemente", "impurezinha", "impurezinhas", "impurezita", "impurezitas", "incertezinha", "incertezinhas", "incertezita", "incertezitas", "inclemente", "incremente", "indelicadezinha", "indelicadezinhas", "indelicadezita", "indelicadezitas", "indestrezinha", "indestrezinhas", "indestrezita", "indestrezitas", "infelizinha", "infelizinhas", "infelizinho", "infelizinhos", "infelizita", "infelizitas", "infelizito", "infelizitos", "instrumente", "inteirezinha", "inteirezinhas", "inteirezita", "inteirezitas", "juizinha", "juizinhas", "juizinho", "juizinhos", "juizita", "juizitas", "juizito", "juizitos", "juramente", "justezinha", "justezinhas", "justezita", "justezitas", "ladinezinha", "ladinezinhas", "ladinezita", "ladinezitas", "lamente", "lapuzinha", "lapuzinhas", "lapuzinho", "lapuzinhos", "lapuzita", "lapuzitas", "lapuzito", "lapuzitos", "larguezinha", "larguezinhas", "larguezita", "larguezitas", "lentezinha", "lentezinhas", "lentezita", "lentezitas", "lerdezinha", "lerdezinhas", "lerdezita", "lerdezitas", "lhanezinha", "lhanezinhas", "lhanezita", "lhanezitas", "ligeirezinha", "ligeirezinhas", "ligeirezita", "ligeirezitas", "limpezinha", "limpezinhas", "limpezita", "limpezitas", "lindezinha", "lindezinhas", "lindezita", "lindezitas", "longuezinha", "longuezinhas", "longuezita", "longuezitas", "luzinha", "luzinhas", "luzinho", "luzinhos", "luzita", "luzitas", "luzito", "luzitos", "machezinha", "machezinhas", "machezita", "machezitas", "maciezinha", "maciezinhas", "maciezita", "maciezitas", "madurezinha", "madurezinhas", "madurezita", "madurezitas", "magrezinha", "magrezinhas", "magrezita", "magrezitas", "malezinha", "malezinhas", "malezita", "malezitas", "malvadezinha", "malvadezinhas", "malvadezita", "malvadezitas", "matizinha", "matizinhas", "matizinho", "matizinhos", "matizita", "matizitas", "matizito", "matizitos", "matrizinha", "matrizinhas", "matrizinho", "matrizinhos", "matrizita", "matrizitas", "matrizito", "matrizitos", "medicamente", "mente", "mezinha", "mezinhas", "mezinho", "mezinhos", "miudezinha", "miudezinhas", "miudezita", "miudezitas", "mofinezinha", "mofinezinhas", "mofinezita", "mofinezitas", "molezinha", "molezinhas", "molezita", "molezitas", "monazita", "morabezinha", "morabezinhas", "morabezita", "morabezitas", "movimente", "narizinha", "narizinhas", "narizinho", "narizinhos", "narizita", "narizitas", "narizito", "narizitos", "naturezinha", "naturezinhas", "naturezita", "naturezitas", "nozinha", "nozinhas", "nozita", "nozitas", "nozito", "nozitos", "nudezinha", "nudezinhas", "nudezinho", "nudezinhos", "nudezita", "nudezitas", "nudezito", "nudezitos", "obscurezinha", "obscurezinhas", "obscurezita", "obscurezitas", "oprimente", "ornamente", "orçamente", "paramente", "parlamente", "pavimente", "pazinha", "pazinhas", "pazinhos", "pazita", "pazitas", "pazito", "pazitos", "pequenezinha", "pequenezinhas", "pequenezita", "pequenezitas", "pequezinha", "pequezinhas", "pequezinhos", "pequezita", "pequezitas", "pequezito", "pequezitos", "perdizinha", "perdizinhas", "perdizinho", "perdizinhos", "perdizita", "perdizitas", "perdizito", "perdizitos", "pichazinha", "pichazinhas", "pichazinho", "pichazinhos", "pichazita", "pichazitas", "pichazito", "pichazitos", "pirezinha", "pirezinhas", "pirezita", "pirezitas", "pizzinha", "pizzinhas", "pizzita", "pizzitas", "prazinho", "prazinhos", "prazito", "prazitos", "prejuizinho", "prejuizinhos", "prejuizito", "prejuizitos", "premente", "prestezinha", "prestezinhas", "prestezita", "prestezitas", "prezinha", "prezinhas", "prezita", "prezitas", "proezinha", "proezinhas", "proezita", "proezitas", "profundezinha", "profundezinhas", "profundezita", "profundezitas", "purezinha", "purezinhas", "purezita", "purezitas", "quartzinho", "quartzinhos", "quartzito", "quartzitos", "raizinha", "raizinhas", "raizinho", "raizinhos", "raizita", "raizitas", "raizito", "raizitos", "ranzinzinha", "ranzinzinhas", "ranzinzita", "ranzinzitas", "rapazinha", "rapazinhas", "rapazinho", "rapazinhos", "rapazita", "rapazitas", "rapazito", "rapazitos", "realezinha", "realezinhas", "realezita", "realezitas", "reaumente", "recomente", "redondezinha", "redondezinhas", "redondezita", "redondezitas", "reexperimente", "regimente", "regulamente", "repavimente", "rijezinha", "rijezinhas", "rijezita", "rijezitas", "riquezinha", "riquezinhas", "riquezita", "riquezitas", "robustezinha", "robustezinhas", "robustezita", "robustezitas", "rudimente", "rustiquezinha", "rustiquezinhas", "rustiquezita", "rustiquezitas", "sacramente", "safadezinha", "safadezinhas", "safadezita", "safadezitas", "sagezinha", "sagezinhas", "sagezita", "sagezitas", "sedimente", "segmente", "selvatiquezinha", "selvatiquezinhas", "selvatiquezita", "selvatiquezitas", "semente", "sensatezinha", "sensatezinhas", "sensatezinho", "sensatezinhos", "sensatezita", "sensatezitas", "sensatezito", "sensatezitos", "singelezinha", "singelezinhas", "singelezita", "singelezitas", "sisudezinha", "sisudezinhas", "sisudezita", "sisudezitas", "sobrealimente", "sondarezinha", "sondarezinhas", "sondarezita", "sondarezitas", "subalimente", "submaciezinha", "submaciezinhas", "submaciezita", "submaciezitas", "subtilezinha", "subtilezinhas", "subtilezita", "subtilezitas", "superfortalezinha", "superfortalezinhas", "superfortalezita", "superfortalezitas", "suplemente", "surdezinha", "surdezinhas", "surdezinho", "surdezinhos", "surdezita", "surdezitas", "surdezito", "surdezitos", "sutilezinha", "sutilezinhas", "sutilezita", "sutilezitas", "tacanhezinha", "tacanhezinhas", "tacanhezita", "tacanhezitas", "temente", "terezinha", "terezinhas", "terezita", "terezitas", "testamente", "tibiezinha", "tibiezinhas", "tibiezita", "tibiezitas", "timidezinha", "timidezinhas", "timidezinho", "timidezinhos", "timidezita", "timidezitas", "timidezito", "timidezitos", "tizita", "tizitas", "tizito", "tizitos", "traizinha", "traizinhas", "traizinho", "traizinhos", "traizita", "traizitas", "traizito", "traizitos", "tremente", "trezinha", "trezinhas", "trezinho", "trezinhos", "trezita", "trezitas", "trezito", "trezitos", "vaguezinha", "vaguezinhas", "vaguezita", "vaguezitas", "veemente", "velozinha", "velozinhas", "velozinho", "velozinhos", "velozita", "velozitas", "velozito", "velozitos", "velozzinha", "velozzinhas", "velozzinho", "velozzinhos", "velozzita", "velozzitas", "velozzito", "velozzitos", "venezinha", "venezinhas", "venezita", "venezitas", "vernizinha", "vernizinhas", "vernizinho", "vernizinhos", "vernizita", "vernizitas", "vernizito", "vernizitos", "vestimente", "vezinha", "vezinhas", "vezinhos", "vezita", "vezitas", "vezito", "vezitos", "vilezinha", "vilezinhas", "vilezita", "vilezitas", "vivezinha", "vivezinhas", "vivezita", "vivezitas", "vizinha", "vizinhas", "vizinho", "vizinhos", "vozinha", "vozinhas", "vozinho", "vozinhos", "vozita", "vozitas", "vozito", "vozitos", "wurtzita", "xadrezinha", "xadrezinhas", "xadrezinho", "xadrezinhos", "xadrezita", "xadrezitas", "xadrezito", "xadrezitos", "zonzinha", "zonzinhas", "zonzinho", "zonzinhos", "zonzita", "zonzitas", "zonzito", "zonzitos"],
-    "noncohering_bases": {"vovo": "vovó", 
-      "andrè": "andré", "balè": "balé", "bonè": "boné", "cabarè": "cabaré", "cafè": "café", "canapè": "canapé", "chalè": "chalé", "chaminè": "chaminé", "chulè": "chulé", "chà": "chá", "cipò": "cipó", "clichè": "cliché", "crachà": "crachá", "dominò": "dominó", "dè": "dé", "dò": "dó", "filè": "filé", "fumè": "fumé", "fè": "fé", "jacarè": "jacaré", "josè": "josé", "lè": "lé", "manè": "mané", "marè": "maré", "mà": "má", "nò": "nó", "paletò": "paletó", "papà": "papá", "picolè": "picolé", "purè": "puré", "pà": "pá", "pè": "pé", "pò": "pó", "rapè": "rapé", "relè": "relé", "rodapè": "rodapé", "sofà": "sofá", "sopè": "sopé", "sò": "só", "tremò": "tremó", "trenò": "trenó", "tò": "tó", "vò": "vó", "zè": "zé", "ò": "ó",
-      "abobora": "abóbora", "acido": "ácido", "agua": "água", "alo": "alô", "andre": "andré", "anei": "anéi", "animai": "animái", "anzoi": "anzói", "armario": "armário", "arvore": "árvore", "atelie": "ateliê", "avo": "avô", "azui": "azúi", "baia": "baía", "bale": "balé", "bau": "baú", "bebado": "bêbado", "bebe": "bebê", "bebeda": "bêbeda", "bebedo": "bêbedo", "bide": "bidê", "bocio": "bócio", "bone": "boné", "buque": "buquê", "buzio": "búzio", "cabare": "cabaré", "cafe": "café", "calice": "cálice", "canai": "canái", "canape": "canapé", "cantico": "cântico", "capo": "capô", "caracoi": "caracói", "carie": "cárie", "casai": "casái", "ceu": "céu", "cha": "chá", "chale": "chalé", "chamine": "chaminé", "champo": "champô", "chapeu": "chapéu", "chule": "chulé", "cipo": "cipó", "circulo": "círculo", "cliche": "cliché", "coco": "cocô", "copia": "cópia", "cracha": "crachá", "croche": "crochê", "de": "dé", "do": "dó", "domino": "dominó", "epoca": "época", "estatua": "estátua", "fabrica": "fábrica", "familia": "família", "fe": "fé", "femea": "fêmea", "figado": "fígado", "file": "filé", "fume": "fumé", "gemea": "gémea", "gemeo": "gémeo", "grafico": "gráfico", "guiche": "guichê", "historia": "história", "hotei": "hotéi", "humido": "húmido", "jacare": "jacaré", "jornai": "jornái", "jose": "josé", "lagrima": "lágrima", "lampada": "lâmpada", "le": "lé", "lençoi": "lençói", "lingua": "língua", "mane": "mané", "maquina": "máquina", "mare": "maré", "mascara": "máscara", "medico": "médico", "miudo": "miúdo", "musica": "música", "negocio": "negócio", "no": "nó", "numero": "número", "o": "ó", "oculo": "óculo", "opera": "ópera", "orfão": "órfão", "orgão": "órgão", "pa": "pá", "pagina": "página", "paleto": "paletó", "palido": "pálido", "papa": "papá", "papei": "papéi", "passaro": "pássaro", "pastei": "pastéi", "pate": "patê", "pe": "pé", "perola": "pérola", "picole": "picolé", "pivo": "pivô", "po": "pó", "principe": "príncipe", "proximo": "próximo", "pure": "puré", "quilometro": "quilómetro", "radio": "rádio", "rape": "rapé", "rapido": "rápido", "regua": "régua", "rele": "relé", "relogio": "relógio", "reu": "réu", "robo": "robô", "rodape": "rodapé", "ruina": "ruína", "sabado": "sábado", "sabio": "sábio", "saida": "saída", "serie": "série", "serio": "sério", "sinai": "sinái", "sitio": "sítio", "sofa": "sofá", "sope": "sopé", "sotão": "sótão", "tabua": "tábua", "timido": "tímido", "to": "tó", "tremo": "tremó", "treno": "trenó", "trico": "tricô", "trofeu": "troféu", "tunica": "túnica", "veu": "véu", "viuva": "viúva", "viuvo": "viúvo", "vo": "vó", "ze": "zé",
-      "benefica": "benéfica", "benèfica": "benéfica",
-      "abdicatoria": "abdicatória", "abiotica": "abiótica", "abnoxia": "abnóxia", "abscondita": "abscôndita",
-      "abstraida": "abstraída", "abulica": "abúlica", "academica": "acadêmica", "acerrima": "acérrima",
-      "acessoria": "acessória", "aciclica": "acíclica", "acida": "ácida", "acidula": "acídula",
-      "acritica": "acrítica", "acrobatica": "acrobática", "acromatica": "acromática",
-      "acronologica": "acronológica", "acrostica": "acróstica", "actinica": "actínica",
-      "acusatoria": "acusatória", "acustica": "acústica", "adiabatica": "adiabática",
-      "adulatoria": "adulatória", "adultera": "adúltera", "adventicia": "adventícia",
-      "adversaria": "adversária", "aerea": "aérea", "aerobica": "aeróbica", "aerodinamica": "aerodinâmica",
-      "aeronautica": "aeronáutica", "aferetica": "aferética", "afonica": "afônica", "aforistica": "aforística",
-      "agamica": "agâmica", "agnatica": "agnática", "agnostica": "agnóstica", "agonica": "agônica",
-      "agraria": "agrária", "agricola": "agrícola", "agrologica": "agrológica", "agronomica": "agronômica",
-      "aistorica": "aistórica", "alacre": "álacre", "alcoolica": "alcoólica", "aleatoria": "aleatória",
-      "alegorica": "alegórica", "alelica": "alélica", "alelopatica": "alelopática", "alergica": "alérgica",
-      "aletica": "alética", "alfabetica": "alfabética", "algebrica": "algébrica", "algoritmica": "algorítmica",
-      "alienatoria": "alienatória", "alogica": "alógica", "alometrica": "alométrica", "alopatica": "alopática",
-      "alopatrica": "alopátrica", "alosterica": "alostérica", "alotropica": "alotrópica",
-      "alquimica": "alquímica", "altimetrica": "altimétrica", "altruista": "altruísta",
-      "altruistica": "altruística", "amadoristica": "amadorística", "amatoria": "amatória",
-      "ambigua": "ambígua", "ambulatoria": "ambulatória", "amicissima": "amicíssima",
-      "anacreontica": "anacreôntica", "anacronica": "anacrônica", "anaerobica": "anaeróbica",
-      "anaforica": "anafórica", "anagogica": "anagógica", "anagramatica": "anagramática",
-      "analeptica": "analéptica", "analfabetica": "analfabética", "analgesica": "analgésica",
-      "analitica": "analítica", "analoga": "análoga", "analogica": "analógica", "anapestica": "anapéstica",
-      "anarmonica": "anarmônica", "anarquica": "anárquica", "anatomica": "anatômica", "androgina": "andrógina",
-      "anedotica": "anedótica", "anemica": "anêmica", "anestesica": "anestésica", "anfibia": "anfíbia",
-      "anfibologica": "anfibológica", "angelica": "angélica", "angiografica": "angiográfica",
-      "animica": "anímica", "animistica": "animística", "anionica": "aniônica", "anisotropica": "anisotrópica",
-      "anistorica": "anistórica", "aniversaria": "aniversária", "anodica": "anódica", "anodina": "anódina",
-      "anomala": "anômala", "anonima": "anônima", "antagonica": "antagônica", "antagonistica": "antagonística",
-      "antecipatoria": "antecipatória", "anterograda": "anterógrada", "antiafrodisiaca": "antiafrodisíaca",
-      "anticiclonica": "anticiclônica", "anticientifica": "anticientífica", "anticlimatica": "anticlimática",
-      "anticonstitucionalissima": "anticonstitucionalíssima", "antidemocratica": "antidemocrática",
-      "antidogmatica": "antidogmática", "antidromica": "antidrômica",
-      "antiferromagnetica": "antiferromagnética", "antifonica": "antifônica", "antifrastica": "antifrástica",
-      "antigenica": "antigênica", "antigua": "antígua", "antinomica": "antinômica", "antipatica": "antipática",
-      "antipatriotica": "antipatriótica", "antisseptica": "antisséptica", "antitetica": "antitética",
-      "antologica": "antológica", "antonima": "antônima", "antonomasica": "antonomásica",
-      "antonomastica": "antonomástica", "antropica": "antrópica", "antropocentrica": "antropocêntrica",
-      "antropogenica": "antropogênica", "antropogeografica": "antropogeográfica",
-      "antropologica": "antropológica", "antropometrica": "antropométrica", "antropomorfica": "antropomórfica",
-      "antropomorfologica": "antropomorfológica", "apartidaria": "apartidária", "apatica": "apática",
-      "aperiodica": "aperiódica", "apocaliptica": "apocalíptica", "apocalitica": "apocalítica",
-      "apocopica": "apocópica", "apocrifa": "apócrifa", "apodictica": "apodíctica", "apoditica": "apodítica",
-      "apofatica": "apofática", "apolitica": "apolítica", "apologetica": "apologética",
-      "apomitica": "apomítica", "apopletica": "apoplética", "aporetica": "aporética",
-      "apostolica": "apostólica", "apostrofica": "apostrófica", "apoteotica": "apoteótica",
-      "aprioristica": "apriorística", "aprobatoria": "aprobatória", "aquatica": "aquática",
-      "arabica": "arábica", "arbitraria": "arbitrária", "arborea": "arbórea", "ardua": "árdua",
-      "areometrica": "areométrica", "arida": "árida", "aristocratica": "aristocrática",
-      "aristotelica": "aristotélica", "aritmetica": "aritmética", "aromatica": "aromática",
-      "arqueologica": "arqueológica", "arquetipica": "arquetípica", "arquitetonica": "arquitetônica",
-      "arquivistica": "arquivística", "arritmica": "arrítmica", "arteriografica": "arteriográfica",
-      "articulatoria": "articulatória", "artistica": "artística", "artroscopica": "artroscópica",
-      "ascetica": "ascética", "asiatica": "asiática", "asmatica": "asmática", "asnatica": "asnática",
-      "aspera": "áspera", "asseptica": "asséptica", "assessoria": "assessória", "assidua": "assídua",
-      "assimetrica": "assimétrica", "assincrona": "assíncrona", "assincronica": "assincrônica",
-      "assintotica": "assintótica", "assismica": "assísmica", "assistematica": "assistemática",
-      "astrologica": "astrológica", "astrometrica": "astrométrica", "astronomica": "astronômica",
-      "atavica": "atávica", "atletica": "atlética", "atmosferica": "atmosférica", "atomica": "atômica",
-      "atomistica": "atomística", "atonita": "atônita", "atrabiliaria": "atrabiliária", "aulica": "áulica",
-      "aurea": "áurea", "autarquica": "autárquica", "autentica": "autêntica",
-      "autobiografica": "autobiográfica", "autocratica": "autocrática", "autodiegetica": "autodiegética",
-      "automatica": "automática", "autonoma": "autônoma", "autoritaria": "autoritária", "avida": "ávida",
-      "bacteriologica": "bacteriológica", "basica": "básica", "belissima": "belíssima", "biblica": "bíblica",
-      "bibliografica": "bibliográfica", "biogeografica": "biogeográfica", "biologica": "biológica",
-      "boemia": "boêmia", "burocratica": "burocrática", "calorica": "calórica", "candida": "cândida",
-      "canonica": "canônica", "caotica": "caótica", "caracteristica": "característica",
-      "categorica": "categórica", "cationica": "catiônica", "celere": "célere", "cenica": "cênica",
-      "centrifuga": "centrífuga", "centripeta": "centrípeta", "cientifica": "científica",
-      "cinetica": "cinética", "cinica": "cínica", "cirurgica": "cirúrgica", "civica": "cívica",
-      "climatologica": "climatológica", "clinica": "clínica", "comica": "cômica", "comoda": "cômoda",
-      "compulsoria": "compulsória", "conica": "cônica", "conspicua": "conspícua",
-      "contemporanea": "contemporânea", "contigua": "contígua", "continua": "contínua",
-      "contraditoria": "contraditória", "contraria": "contrária", "cosmologica": "cosmológica",
-      "critica": "crítica", "cronica": "crônica", "cronoestratigrafica": "cronoestratigráfica",
-      "cronologica": "cronológica", "decretoria": "decretória", "demagogica": "demagógica",
-      "democratica": "democrática", "demonica": "demônica", "deontologica": "deontológica",
-      "dermatologica": "dermatológica", "desnecessaria": "desnecessária", "diabolica": "diabólica",
-      "diacronica": "diacrônica", "diaria": "diária", "dicotomica": "dicotômica", "dinamica": "dinâmica",
-      "diplomatica": "diplomática", "discricionaria": "discricionária", "distraida": "distraída",
-      "dogmatica": "dogmática", "dramatica": "dramática", "drastica": "drástica", "dubia": "dúbia",
-      "ecletica": "eclética", "ecologica": "ecológica", "economica": "econômica", "egoista": "egoísta",
-      "egoistica": "egoística", "eletrica": "elétrica", "eletromagnetica": "eletromagnética",
-      "eletronica": "eletrônica", "empirica": "empírica", "enclitica": "enclítica", "endemica": "endêmica",
-      "endotermica": "endotérmica", "energetica": "energética", "energica": "enérgica", "enfatica": "enfática",
-      "enigmatica": "enigmática", "enologica": "enológica", "entusiastica": "entusiástica", "epica": "épica",
-      "epidemiologica": "epidemiológica", "epistemologica": "epistemológica", "equivoca": "equívoca",
-      "ergonomica": "ergonômica", "erotica": "erótica", "erronea": "errônea",
-      "escaganifobetica": "escaganifobética", "especifica": "específica", "esplendida": "esplêndida",
-      "espontanea": "espontânea", "esporadica": "esporádica", "esquematica": "esquemática",
-      "estatistica": "estatística", "estetica": "estética", "estilistica": "estilística",
-      "estrategica": "estratégica", "estrenua": "estrênua", "estupida": "estúpida", "etica": "ética",
-      "etimologica": "etimológica", "etiologica": "etiológica", "etnografica": "etnográfica",
-      "etnologica": "etnológica", "etologica": "etológica", "eufemistica": "eufemística",
-      "excentrica": "excêntrica", "exegetica": "exegética", "explicita": "explícita",
-      "extemporanea": "extemporânea", "extraordinaria": "extraordinária", "extrinseca": "extrínseca",
-      "fanatica": "fanática", "fantastica": "fantástica", "farmacologica": "farmacológica",
-      "fenomenologica": "fenomenológica", "filantropica": "filantrópica", "filologica": "filológica",
-      "filosofica": "filosófica", "fisica": "física", "fisiologica": "fisiológica",
-      "fisionomica": "fisionômica", "fonemica": "fonêmica", "fonetica": "fonética", "fonica": "fônica",
-      "fonologica": "fonológica", "fotografica": "fotográfica", "frenetica": "frenética", "frivola": "frívola",
-      "gastronomica": "gastronômica", "genealogica": "genealógica", "generica": "genérica",
-      "genetica": "genética", "genuina": "genuína", "geografica": "geográfica", "geologica": "geológica",
-      "geometrica": "geométrica", "geopolitica": "geopolítica", "geoquimica": "geoquímica",
-      "ginecologica": "ginecológica", "grafica": "gráfica", "grafologica": "grafológica",
-      "harmonica": "harmônica", "hedonica": "hedônica", "hermeneutica": "hermenêutica",
-      "hermetica": "hermética", "hidraulica": "hidráulica", "hidrologica": "hidrológica",
-      "hierarquica": "hierárquica", "higienica": "higiênica", "hipocrita": "hipócrita",
-      "hipotetica": "hipotética", "histologica": "histológica", "historica": "histórica", "iconica": "icônica",
-      "identica": "idêntica", "identitaria": "identitária", "ideologica": "ideológica", "idilica": "idílica",
-      "idonea": "idônea", "ilegitima": "ilegítima", "ilicita": "ilícita", "ilogica": "ilógica",
-      "ilusoria": "ilusória", "impavida": "impávida", "imperterrita": "impertérrita", "impia": "ímpia",
-      "implicita": "implícita", "improficua": "improfícua", "impropria": "imprópria",
-      "imunologica": "imunológica", "incognita": "incógnita", "incomoda": "incômoda", "indomita": "indômita",
-      "inequivoca": "inequívoca", "ingenua": "ingênua", "iniqua": "iníqua", "insipida": "insípida",
-      "instantanea": "instantânea", "integerrima": "integérrima", "intima": "íntima",
-      "intrinseca": "intrínseca", "involuntaria": "involuntária", "ironica": "irônica", "juridica": "jurídica",
-      "laconica": "lacônica", "languida": "lânguida", "legitima": "legítima", "lexicologica": "lexicológica",
-      "liberrima": "libérrima", "licita": "lícita", "litografica": "litográfica", "liturgica": "litúrgica",
-      "logica": "lógica", "logistica": "logística", "lubrica": "lúbrica", "lucida": "lúcida", "ma": "má",
-      "macarronica": "macarrônica", "magica": "mágica", "magnanima": "magnânima", "magnetica": "magnética",
-      "magnifica": "magnífica", "maioritaria": "maioritária", "majoritaria": "majoritária",
-      "mandatoria": "mandatória", "matematica": "matemática", "maxima": "máxima", "mecanica": "mecânica",
-      "medica": "médica", "mediocre": "medíocre", "mediunica": "mediúnica", "melancolica": "melancólica",
-      "mercadologica": "mercadológica", "merita": "mérita", "metafisica": "metafísica",
-      "metaforica": "metafórica", "metalurgica": "metalúrgica", "meteorologica": "meteorológica",
-      "metodica": "metódica", "metodologica": "metodológica", "metrica": "métrica",
-      "microbiologica": "microbiológica", "minima": "mínima", "minuscula": "minúscula",
-      "miserrima": "misérrima", "mitologica": "mitológica", "miuda": "miúda", "mnemonica": "mnemônica",
-      "momentanea": "momentânea", "monossilabica": "monossilábica", "monotona": "monótona",
-      "morfologica": "morfológica", "morganatica": "morganática", "mutua": "mútua", "necessaria": "necessária",
-      "nescia": "néscia", "neurologica": "neurológica", "nitida": "nítida", "notoria": "notória",
-      "obrigatoria": "obrigatória", "obvia": "óbvia", "oftalmologica": "oftalmológica",
-      "onomasiologica": "onomasiológica", "ontologica": "ontológica", "optica": "óptica",
-      "oratoria": "oratória", "ordinaria": "ordinária", "originaria": "originária",
-      "ornitologica": "ornitológica", "ortografica": "ortográfica", "otica": "ótica", "otima": "ótima",
-      "pacifica": "pacífica", "palida": "pálida", "patetica": "patética", "patologica": "patológica",
-      "patriotica": "patriótica", "pecuniaria": "pecuniária", "pedagogica": "pedagógica",
-      "peremptoria": "peremptória", "perentoria": "perentória", "perfida": "pérfida",
-      "perifrastica": "perifrástica", "periodica": "periódica", "perpetua": "perpétua", "pessima": "péssima",
-      "pictorica": "pictórica", "pifia": "pífia", "placida": "plácida", "platonica": "platônica",
-      "poetica": "poética", "polemica": "polêmica", "polissemica": "polissêmica", "politica": "política",
-      "pratica": "prática", "precaria": "precária", "previa": "prévia", "primaria": "primária",
-      "prodiga": "pródiga", "proficua": "profícua", "programatica": "programática", "promiscua": "promíscua",
-      "propria": "própria", "provisoria": "provisória", "provocatoria": "provocatória", "proxima": "próxima",
-      "pseudocientifica": "pseudocientífica", "psicologica": "psicológica", "publica": "pública",
-      "quimica": "química", "radiofonica": "radiofônica", "radiologica": "radiológica",
-      "randomica": "randômica", "rapida": "rápida", "rapidissima": "rapidíssima", "realistica": "realística",
-      "reciproca": "recíproca", "regia": "régia", "regula": "régula", "retraida": "retraída",
-      "ridicula": "ridícula", "rigida": "rígida", "rispida": "ríspida", "ritmica": "rítmica",
-      "ritualistica": "ritualística", "romantica": "romântica", "rustica": "rústica", "sabia": "sábia",
-      "sacrilega": "sacrílega", "sarcastica": "sarcástica", "sardonica": "sardônica", "satirica": "satírica",
-      "satisfatoria": "satisfatória", "secundaria": "secundária", "semantica": "semântica", "seria": "séria",
-      "serodia": "serôdia", "simbolica": "simbólica", "simetrica": "simétrica", "simpatica": "simpática",
-      "simultanea": "simultânea", "sincronica": "sincrônica", "sinfonica": "sinfônica",
-      "sintetica": "sintética", "sistematica": "sistemática", "so": "só", "sobria": "sóbria",
-      "sociologica": "sociológica", "sofrega": "sôfrega", "solicita": "solícita", "solida": "sólida",
-      "solidaria": "solidária", "sonica": "sônica", "sordida": "sórdida", "soteriologica": "soteriológica",
-      "subcutanea": "subcutânea", "subita": "súbita", "sumaria": "sumária", "superflua": "supérflua",
-      "tacita": "tácita", "tatica": "tática", "tautologica": "tautológica", "taxonomica": "taxonômica",
-      "tecnica": "técnica", "tecnologica": "tecnológica", "telefonica": "telefônica",
-      "teleologica": "teleológica", "telepatica": "telepática", "temporaria": "temporária", "tenue": "tênue",
-      "teologica": "teológica", "teorica": "teórica", "terapeutica": "terapêutica",
-      "terminologica": "terminológica", "timida": "tímida", "tipica": "típica", "tipologica": "tipológica",
-      "tiranica": "tirânica", "tonica": "tônica", "topologica": "topológica", "tragica": "trágica",
-      "tremula": "trêmula", "trigonometrica": "trigonométrica", "tropega": "trôpega",
-      "tropologica": "tropológica", "tumultuaria": "tumultuária", "uberrima": "ubérrima", "ultima": "última",
-      "unanime": "unânime", "unica": "única", "urbanistica": "urbanística", "varia": "vária",
-      "volumetrica": "volumétrica", "voluntaria": "voluntária", "zoologica": "zoológica"
+    "noncohering_suffixes": [
+      "mente",
+      "zinho",
+      "zinha",
+      "zinhos",
+      "zinhas",
+      "zito",
+      "zita",
+      "zitos",
+      "zitas"
+    ],
+    "noncohering_base_final": {
+      "ɐ": "a"
     },
+    "noncohering_exceptions": [
+      "ajuramente",
+      "alimente",
+      "amamente",
+      "amente",
+      "aparamente",
+      "apimente",
+      "argumente",
+      "arregimente",
+      "atormente",
+      "aumente",
+      "cabimente",
+      "casamente",
+      "cimente",
+      "clemente",
+      "comente",
+      "compartimente",
+      "complemente",
+      "comprimente",
+      "condimente",
+      "cumprimente",
+      "demente",
+      "deprimente",
+      "desamamente",
+      "descimente",
+      "descomente",
+      "desmente",
+      "desornamente",
+      "desparamente",
+      "despavimente",
+      "desregulamente",
+      "dirimente",
+      "documente",
+      "dormente",
+      "emente",
+      "excremente",
+      "experimente",
+      "fermente",
+      "fomente",
+      "fragmente",
+      "fremente",
+      "fundamente",
+      "gemente",
+      "implemente",
+      "inclemente",
+      "incremente",
+      "instrumente",
+      "juramente",
+      "lamente",
+      "medicamente",
+      "mente",
+      "movimente",
+      "oprimente",
+      "ornamente",
+      "orçamente",
+      "paramente",
+      "parlamente",
+      "pavimente",
+      "premente",
+      "reaumente",
+      "recomente",
+      "reexperimente",
+      "regimente",
+      "regulamente",
+      "repavimente",
+      "rudimente",
+      "sacramente",
+      "sedimente",
+      "segmente",
+      "semente",
+      "sobrealimente",
+      "subalimente",
+      "suplemente",
+      "temente",
+      "testamente",
+      "tremente",
+      "veemente",
+      "vestimente"
+    ],
     "cliticless_words": [
       "o",
       "a",
@@ -2965,77 +2884,374 @@
       "ã",
       "õ"
     ],
-    "written_split": ["rr", "ss"],
-    "written_join": ["tl"],
+    "written_split": [
+      "rr",
+      "ss"
+    ],
+    "written_join": [
+      "tl"
+    ],
     "syllable_tables": {
       "stem_cuts": {
         "source": "silabificador/data/stems.csv @ a3d0a0b; per-row source column",
         "entries": [
-          {"stem": "adleriano", "split": "ad.le.ri.a.no", "base": "Adler", "source": "Infopédia ad.le.ri.a.no"},
-          {"stem": "fluidez", "split": "flu.i.dez", "base": "fluido", "source": "AO90 Base XX 4 \"flu-idez\""},
-          {"stem": "itajai", "split": "i.ta.ja.i", "base": "Itajaí", "source": "Itajaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.ja.i.en.se"},
-          {"stem": "itaióp", "split": "i.ta.i.óp", "base": "Itaí", "source": "Itaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.i.ó.po.lis"},
-          {"stem": "alaudar", "split": "a.la.u.dar", "base": "alaúde", "source": "alaúde (AO90 Base X 1); Infopédia, en.wiktionary: a.la.u.dar"},
-          {"stem": "alaudi", "split": "a.la.udi", "base": "alaúde", "source": "alaúde (AO90 Base X 1); Infopédia: a.la.u.di.na"},
-          {"stem": "altruist", "split": "al.tru.ist", "base": "altruísta", "source": "altruísta (AO90 Base X 1); Infopédia, pt.wiktionary: al.tru.is.ta.men.te"},
-          {"stem": "açaiz", "split": "a.ça.iz", "base": "açaí", "source": "açaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: a.ça.i.zei.ro"},
-          {"stem": "carnaub", "split": "car.na.ub", "base": "carnaúba", "source": "carnaúba (AO90 Base X 1); Infopédia, pt.wiktionary: car.na.u.bal"},
-          {"stem": "cocain", "split": "co.ca.in", "base": "cocaína", "source": "cocaína (AO90 Base X 1); Infopédia, en.wiktionary: co.ca.i.nó.ma.no"},
-          {"stem": "deicid", "split": "de.icid", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.ci.da"},
-          {"stem": "deicíd", "split": "de.icíd", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.cí.di.o"},
-          {"stem": "deif", "split": "de.if", "base": "deísmo", "source": "deísmo (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: de.i.fi.car"},
-          {"stem": "egoist", "split": "e.go.ist", "base": "egoísta", "source": "egoísta (AO90 Base X 1); en.wiktionary, pt.wiktionary: e.go.is.ta.men.te"},
-          {"stem": "faisc", "split": "fa.isc", "base": "faísca", "source": "faísca (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: fa.is.car"},
-          {"stem": "gauch", "split": "ga.uch", "base": "gaúcho", "source": "gaúcho (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: ga.u.chis.mo"},
-          {"stem": "graud", "split": "gra.ud", "base": "graúdo", "source": "graúdo (AO90 Base X 1); Infopédia, pt.wiktionary: a.gra.u.dar"},
-          {"stem": "heroicid", "split": "he.ro.icid", "base": "heroísmo", "source": "heroísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: he.ro.i.ci.da.de"},
-          {"stem": "jesuit", "split": "je.su.it", "base": "jesuíta", "source": "jesuíta (AO90 Base X 1); en.wiktionary, pt.wiktionary: je.su.i.tis.mo"},
-          {"stem": "judaiz", "split": "ju.da.iz", "base": "judaísmo", "source": "judaísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: ju.da.i.zar"},
-          {"stem": "paraisó", "split": "pa.ra.i.só", "base": "paraíso", "source": "paraíso (AO90 Base X 1); en.wiktionary, pt.wiktionary: pa.ra.i.só.po.lis"},
-          {"stem": "pituit", "split": "pi.tu.it", "base": "pituíta", "source": "pituíta (AO90 Base X 1); Infopédia, en.wiktionary: pi.tu.i.tá.ri.o"},
-          {"stem": "raiz", "split": "ra.iz", "base": "raízes", "source": "raízes (AO90 Base X 1); Infopédia, pt.wiktionary: de.sen.ra.i.za.men.to"},
-          {"stem": "ruidoso", "split": "ru.i.do.so", "base": "ruído", "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so"},
-          {"stem": "ruidosa", "split": "ru.i.do.sa", "base": "ruído", "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so; pt.wiktionary: ru.i.do.sa"},
-          {"stem": "ruin", "split": "ru.in", "base": "ruína", "source": "ruína (AO90 Base X 1); Infopédia, en.wiktionary: ar.ru.i.na.do"},
-          {"stem": "sanduich", "split": "san.du.ich", "base": "sanduíche", "source": "sanduíche (AO90 Base X 1); Infopédia, pt.wiktionary: en.san.du.i.char"},
-          {"stem": "saidei", "split": "sa.idei", "base": "saída", "source": "saída (AO90 Base X 1); Infopédia, pt.wiktionary: sa.i.dei.ra"},
-          {"stem": "saidinh", "split": "sa.idinh", "base": "saída", "source": "saída (AO90 Base X 1); en.wiktionary: sa.i.di.nha"},
-          {"stem": "suin", "split": "su.in", "base": "suíno", "source": "suíno (AO90 Base X 1); en.wiktionary, pt.wiktionary: su.i.ni.cul.tu.ra; Mateus & d'Andrade 1998 p. 20 ex. 8b: suinicultura"},
-          {"stem": "coib", "split": "co.ib", "base": "coíbe", "source": "coíbe (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: co.i.bir"},
-          {"stem": "proib", "split": "pro.ib", "base": "proíbe", "source": "proíbe (AO90 Base X 1); en.wiktionary, pt.wiktionary: pro.i.bi.da"},
-          {"stem": "tuitar", "split": "tu.itar", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: tu.i.tar"},
-          {"stem": "tuitei", "split": "tu.itei", "base": "tuíte", "source": "tuíte (AO90 Base X 1); Infopédia, pt.wiktionary: tu.i.tei.ro"},
-          {"stem": "ijui", "split": "i.ju.i", "base": "Ijuí", "source": "Ijuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Ijuí; pt.wiktionary: i.ju.i.en.se; silabificador 9e595f13"},
-          {"stem": "pirajui", "split": "pi.ra.ju.i", "base": "Pirajuí", "source": "Pirajuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Pirajuí; pt.wiktionary: pi.ra.ju.i.en.se; silabificador 9e595f13"},
-          {"stem": "trujuia", "split": "tru.ju.i.a", "base": "trujuiano", "source": "pt.wiktionary: tru.ju.i.a.na; silabificador 9e595f13"}
+          {
+            "stem": "adleriano",
+            "split": "ad.le.ri.a.no",
+            "base": "Adler",
+            "source": "Infopédia ad.le.ri.a.no"
+          },
+          {
+            "stem": "fluidez",
+            "split": "flu.i.dez",
+            "base": "fluido",
+            "source": "AO90 Base XX 4 \"flu-idez\""
+          },
+          {
+            "stem": "itajai",
+            "split": "i.ta.ja.i",
+            "base": "Itajaí",
+            "source": "Itajaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.ja.i.en.se"
+          },
+          {
+            "stem": "itaióp",
+            "split": "i.ta.i.óp",
+            "base": "Itaí",
+            "source": "Itaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: i.ta.i.ó.po.lis"
+          },
+          {
+            "stem": "alaudar",
+            "split": "a.la.u.dar",
+            "base": "alaúde",
+            "source": "alaúde (AO90 Base X 1); Infopédia, en.wiktionary: a.la.u.dar"
+          },
+          {
+            "stem": "alaudi",
+            "split": "a.la.udi",
+            "base": "alaúde",
+            "source": "alaúde (AO90 Base X 1); Infopédia: a.la.u.di.na"
+          },
+          {
+            "stem": "altruist",
+            "split": "al.tru.ist",
+            "base": "altruísta",
+            "source": "altruísta (AO90 Base X 1); Infopédia, pt.wiktionary: al.tru.is.ta.men.te"
+          },
+          {
+            "stem": "açaiz",
+            "split": "a.ça.iz",
+            "base": "açaí",
+            "source": "açaí (AO90 Base X 1); en.wiktionary, pt.wiktionary: a.ça.i.zei.ro"
+          },
+          {
+            "stem": "carnaub",
+            "split": "car.na.ub",
+            "base": "carnaúba",
+            "source": "carnaúba (AO90 Base X 1); Infopédia, pt.wiktionary: car.na.u.bal"
+          },
+          {
+            "stem": "cocain",
+            "split": "co.ca.in",
+            "base": "cocaína",
+            "source": "cocaína (AO90 Base X 1); Infopédia, en.wiktionary: co.ca.i.nó.ma.no"
+          },
+          {
+            "stem": "deicid",
+            "split": "de.icid",
+            "base": "deísmo",
+            "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.ci.da"
+          },
+          {
+            "stem": "deicíd",
+            "split": "de.icíd",
+            "base": "deísmo",
+            "source": "deísmo (AO90 Base X 1); Infopédia, pt.wiktionary: de.i.cí.di.o"
+          },
+          {
+            "stem": "deif",
+            "split": "de.if",
+            "base": "deísmo",
+            "source": "deísmo (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: de.i.fi.car"
+          },
+          {
+            "stem": "egoist",
+            "split": "e.go.ist",
+            "base": "egoísta",
+            "source": "egoísta (AO90 Base X 1); en.wiktionary, pt.wiktionary: e.go.is.ta.men.te"
+          },
+          {
+            "stem": "faisc",
+            "split": "fa.isc",
+            "base": "faísca",
+            "source": "faísca (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: fa.is.car"
+          },
+          {
+            "stem": "gauch",
+            "split": "ga.uch",
+            "base": "gaúcho",
+            "source": "gaúcho (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: ga.u.chis.mo"
+          },
+          {
+            "stem": "graud",
+            "split": "gra.ud",
+            "base": "graúdo",
+            "source": "graúdo (AO90 Base X 1); Infopédia, pt.wiktionary: a.gra.u.dar"
+          },
+          {
+            "stem": "heroicid",
+            "split": "he.ro.icid",
+            "base": "heroísmo",
+            "source": "heroísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: he.ro.i.ci.da.de"
+          },
+          {
+            "stem": "jesuit",
+            "split": "je.su.it",
+            "base": "jesuíta",
+            "source": "jesuíta (AO90 Base X 1); en.wiktionary, pt.wiktionary: je.su.i.tis.mo"
+          },
+          {
+            "stem": "judaiz",
+            "split": "ju.da.iz",
+            "base": "judaísmo",
+            "source": "judaísmo (AO90 Base X 1); en.wiktionary, pt.wiktionary: ju.da.i.zar"
+          },
+          {
+            "stem": "paraisó",
+            "split": "pa.ra.i.só",
+            "base": "paraíso",
+            "source": "paraíso (AO90 Base X 1); en.wiktionary, pt.wiktionary: pa.ra.i.só.po.lis"
+          },
+          {
+            "stem": "pituit",
+            "split": "pi.tu.it",
+            "base": "pituíta",
+            "source": "pituíta (AO90 Base X 1); Infopédia, en.wiktionary: pi.tu.i.tá.ri.o"
+          },
+          {
+            "stem": "raiz",
+            "split": "ra.iz",
+            "base": "raízes",
+            "source": "raízes (AO90 Base X 1); Infopédia, pt.wiktionary: de.sen.ra.i.za.men.to"
+          },
+          {
+            "stem": "ruidoso",
+            "split": "ru.i.do.so",
+            "base": "ruído",
+            "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so"
+          },
+          {
+            "stem": "ruidosa",
+            "split": "ru.i.do.sa",
+            "base": "ruído",
+            "source": "ruído (AO90 Base X 1); Infopédia, pt.wiktionary: ru.i.do.so; pt.wiktionary: ru.i.do.sa"
+          },
+          {
+            "stem": "ruin",
+            "split": "ru.in",
+            "base": "ruína",
+            "source": "ruína (AO90 Base X 1); Infopédia, en.wiktionary: ar.ru.i.na.do"
+          },
+          {
+            "stem": "sanduich",
+            "split": "san.du.ich",
+            "base": "sanduíche",
+            "source": "sanduíche (AO90 Base X 1); Infopédia, pt.wiktionary: en.san.du.i.char"
+          },
+          {
+            "stem": "saidei",
+            "split": "sa.idei",
+            "base": "saída",
+            "source": "saída (AO90 Base X 1); Infopédia, pt.wiktionary: sa.i.dei.ra"
+          },
+          {
+            "stem": "saidinh",
+            "split": "sa.idinh",
+            "base": "saída",
+            "source": "saída (AO90 Base X 1); en.wiktionary: sa.i.di.nha"
+          },
+          {
+            "stem": "suin",
+            "split": "su.in",
+            "base": "suíno",
+            "source": "suíno (AO90 Base X 1); en.wiktionary, pt.wiktionary: su.i.ni.cul.tu.ra; Mateus & d'Andrade 1998 p. 20 ex. 8b: suinicultura"
+          },
+          {
+            "stem": "coib",
+            "split": "co.ib",
+            "base": "coíbe",
+            "source": "coíbe (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: co.i.bir"
+          },
+          {
+            "stem": "proib",
+            "split": "pro.ib",
+            "base": "proíbe",
+            "source": "proíbe (AO90 Base X 1); en.wiktionary, pt.wiktionary: pro.i.bi.da"
+          },
+          {
+            "stem": "tuitar",
+            "split": "tu.itar",
+            "base": "tuíte",
+            "source": "tuíte (AO90 Base X 1); Infopédia, en.wiktionary, pt.wiktionary: tu.i.tar"
+          },
+          {
+            "stem": "tuitei",
+            "split": "tu.itei",
+            "base": "tuíte",
+            "source": "tuíte (AO90 Base X 1); Infopédia, pt.wiktionary: tu.i.tei.ro"
+          },
+          {
+            "stem": "ijui",
+            "split": "i.ju.i",
+            "base": "Ijuí",
+            "source": "Ijuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Ijuí; pt.wiktionary: i.ju.i.en.se; silabificador 9e595f13"
+          },
+          {
+            "stem": "pirajui",
+            "split": "pi.ra.ju.i",
+            "base": "Pirajuí",
+            "source": "Pirajuí (AO90 Base X 1); en.wiktionary, pt.wiktionary: Pirajuí; pt.wiktionary: pi.ra.ju.i.en.se; silabificador 9e595f13"
+          },
+          {
+            "stem": "trujuia",
+            "split": "tru.ju.i.a",
+            "base": "trujuiano",
+            "source": "pt.wiktionary: tru.ju.i.a.na; silabificador 9e595f13"
+          }
         ]
       },
       "prefix_boundaries": {
         "source": "silabificador/morphology.py @ origin/dev a3d0a0b LATINATE_PREFIX_STEMS; class: AO1990 Base XX 1.º (ab-legação, ad-ligar, sub-lunar); members: en.wiktionary sub.li.nhar, Portal da Língua Portuguesa sub.li.ne.ar, Infopédia sub.lu.xa.ção; rule: prefix + stem starting with l/r: boundary after prefix",
         "entries": [
-          {"prefix": "ab", "onset": ["l", "r"], "stems": ["leg", "loc", "rog"]},
-          {"prefix": "ad", "onset": ["l", "r"], "stems": ["leg", "lig"]},
-          {"prefix": "ob", "onset": ["l", "r"], "stems": ["rog"]},
-          {"prefix": "sub", "onset": ["l", "r"], "stems": ["limin", "loc", "lig", "lunar", "lacustre", "lamelar", "lenhoso", "licenc", "licenç", "linh", "linear", "lux"]}
+          {
+            "prefix": "ab",
+            "onset": [
+              "l",
+              "r"
+            ],
+            "stems": [
+              "leg",
+              "loc",
+              "rog"
+            ]
+          },
+          {
+            "prefix": "ad",
+            "onset": [
+              "l",
+              "r"
+            ],
+            "stems": [
+              "leg",
+              "lig"
+            ]
+          },
+          {
+            "prefix": "ob",
+            "onset": [
+              "l",
+              "r"
+            ],
+            "stems": [
+              "rog"
+            ]
+          },
+          {
+            "prefix": "sub",
+            "onset": [
+              "l",
+              "r"
+            ],
+            "stems": [
+              "limin",
+              "loc",
+              "lig",
+              "lunar",
+              "lacustre",
+              "lamelar",
+              "lenhoso",
+              "licenc",
+              "licenç",
+              "linh",
+              "linear",
+              "lux"
+            ]
+          }
         ]
       },
       "seams": {
         "stems": {
           "source": "silabificador/morphology.py @ origin/dev a3d0a0b VOWEL_FINAL_STEMS; seam hiatus before suffix i (dis.tri.bu.i.dor), AO1990 Base XX 4.º flu-idez; rule: stem anywhere in word + following i: hiatus",
-          "entries": ["distribu", "contribu", "retribu", "atribu", "destru", "constru", "instru", "substitu", "constitu", "restitu", "institu", "prostitu", "polu", "dilu", "inclu", "conclu", "exclu", "diminu", "imbu", "possu", "continu", "abstra", "distra", "subtra", "retra", "ju"],
-          "next": ["i", "í"]
+          "entries": [
+            "distribu",
+            "contribu",
+            "retribu",
+            "atribu",
+            "destru",
+            "constru",
+            "instru",
+            "substitu",
+            "constitu",
+            "restitu",
+            "institu",
+            "prostitu",
+            "polu",
+            "dilu",
+            "inclu",
+            "conclu",
+            "exclu",
+            "diminu",
+            "imbu",
+            "possu",
+            "continu",
+            "abstra",
+            "distra",
+            "subtra",
+            "retra",
+            "ju"
+          ],
+          "next": [
+            "i",
+            "í"
+          ]
         },
         "closed_next": {
           "source": "silabificador/morphology.py @ 9e595f13 _PLAIN_VOWELS (TigreGotico/silabificador#88); AO1990 Base X 1.º accents a tonic i in hiatus after a vowel (imbuía, possuía), so an unaccented seam i before a vowel is no seam: im.bui.a (Priberam; VOP im.bu.i.a is Brasil only)",
-          "letters": ["i"],
-          "vowels": ["a", "e", "i", "o", "u", "ã", "õ", "â", "ê", "ô"]
+          "letters": [
+            "i"
+          ],
+          "vowels": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "ã",
+            "õ",
+            "â",
+            "ê",
+            "ô"
+          ]
         },
         "suffixes": {
           "source": "silabificador/morphology.py @ origin/dev a3d0a0b _UO_IDADE; Mateus & d'Andrade 1998 pp. 20-21; AO1990 Base XX 4.º/5.º; rule: (?<=[^gq]u)idades?$ : u.i hiatus. The IR pattern matches the letter before ⟨u⟩ too, so the cut is 2 letters after the match start. Deverbal i suffixes (silabificador/morphology.py @ origin/dev d7fe7a2 _DEVERBAL_SEAM, _DIPHTHONG_KEPT): after the u of a -uir verb, AO1990 Base VIII 2 b) separates u-i (fluídico, fluidez) and Base XX 4.º divides flu-idez: a.flu.i.men.to, in.tu.i.ção, in.flu.i.dor. After the a or o of a -air/-oer verb only -mento splits: Priberam and Michaelis de·ca·i·men·to, ca·i·men·to, Michaelis de·po·i·men·to, AO1990 Base XIV 1.º lists depoimento; the same dictionaries print trai·dor and trai·ção. puimento and circuição keep the diphthong (Infopédia pui.men.to, cir.cui.ção): the first row matches them, cuts at the word start (no effect) and stops the other rows",
-          "entries": [{"pattern": "[^gq]uidades?$", "cut": 2},
-            {"pattern": "^(?:puimento|circuição)$", "cut": 0},
-            {"pattern": "[^gq]ui(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?|diç[oa]s?|douros?|tiv[oa]s?)$", "cut": 2},
-            {"pattern": "[^gq][ao]imentos?$", "cut": 2}]
+          "entries": [
+            {
+              "pattern": "[^gq]uidades?$",
+              "cut": 2
+            },
+            {
+              "pattern": "^(?:puimento|circuição)$",
+              "cut": 0
+            },
+            {
+              "pattern": "[^gq]ui(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?|diç[oa]s?|douros?|tiv[oa]s?)$",
+              "cut": 2
+            },
+            {
+              "pattern": "[^gq][ao]imentos?$",
+              "cut": 2
+            }
+          ]
         }
       }
     },
@@ -3069,9 +3285,46 @@
       "üí"
     ],
     "ipa_diphthongs": [],
-    "closed_hiatus": {"pairs": ["ai", "au", "ei", "eu", "iu", "oi", "ui"], "onsets": ["nh"], "codas": ["l", "m", "n", "r", "z"], "written_codas": ["m", "n"]},
-    "final_diphthongs": {"diphthongs": ["iu", "ui"], "finals": ["s"]},
-    "tonic_after_diphthong": ["i", "u", "í", "ú"]
+    "closed_hiatus": {
+      "pairs": [
+        "ai",
+        "au",
+        "ei",
+        "eu",
+        "iu",
+        "oi",
+        "ui"
+      ],
+      "onsets": [
+        "nh"
+      ],
+      "codas": [
+        "l",
+        "m",
+        "n",
+        "r",
+        "z"
+      ],
+      "written_codas": [
+        "m",
+        "n"
+      ]
+    },
+    "final_diphthongs": {
+      "diphthongs": [
+        "iu",
+        "ui"
+      ],
+      "finals": [
+        "s"
+      ]
+    },
+    "tonic_after_diphthong": [
+      "i",
+      "u",
+      "í",
+      "ú"
+    ]
   },
   "location": {
     "latitude": -14,

@@ -522,5 +522,11 @@
       "notes": "Callou, Serra & Cunha (2015: 207, ALiB, Northeast capitals): word-final /R/ deletion reaches 94-98 % in verbs and 62-95 % in other words in every capital. Coda /R/ elsewhere is the aspirate [h]: the norm in these capitals is '[- vibrante] e [- anterior]' (p. 197)."
     }
   ],
-  "collapse_geminates": true
+  "collapse_geminates": true,
+  "word_exceptions": {
+    "esposa": "isˈpozɐ",
+    "esposas": "isˈpozɐs",
+    "flecha": "ˈflɛʃɐ",
+    "flechas": "ˈflɛʃɐs"
+  }
 }

@@ -540,5 +540,13 @@
       "notes": "Switched off with BR_EPENTHESIS_POSTTONIC, for the same reason."
     }
   ],
-  "collapse_geminates": true
+  "collapse_geminates": true,
+  "word_exceptions": {
+    "esposa": "isˈpozɐ",
+    "esposas": "isˈpozɐs",
+    "flecha": "ˈflɛʃɐ",
+    "flechas": "ˈflɛʃɐs",
+    "raposa": "xaˈpozɐ",
+    "raposas": "xaˈpozɐs"
+  }
 }

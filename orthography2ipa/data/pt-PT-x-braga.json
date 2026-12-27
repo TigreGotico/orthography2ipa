@@ -79,12 +79,6 @@
       "notes": "DISABLED here. Braga has its own stressed mid-vowel process (diphthongisation of the tonic mid vowels), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_OI",
-      "phonemes": [],
-      "surface": "ɔ",
-      "notes": "DISABLED here. Braga has its own stressed mid-vowel process (diphthongisation of the tonic mid vowels), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-    },
-    {
       "id": "PT_WORD_OPEN_E",
       "phonemes": [],
       "surface": "ɛ",
@@ -695,6 +689,16 @@
     "source": "wikidata",
     "notes": "Braga — the city the Bracarense variety is named for. [Wikidata Q83247 P625]"
   },
-  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
+  "word_exceptions": {
+    "acerca": "aˈsjɛɾkɐ",
+    "aguardente": "aɡwaɾˈdẽtɨ",
+    "atores": "aˈtwɔɾɨʃ",
+    "e": "i",
+    "fatores": "faˈtwɔɾɨʃ",
+    "fragmento": "fɾaɡˈmẽtu",
+    "maillot": "maˈjo",
+    "procuremos": "pɾɔkuˈɾjɛmuʃ",
+    "supervisiona": "supɛɾbiˈzjwɔnɐ"
+  },
   "collapse_geminates": true
 }
