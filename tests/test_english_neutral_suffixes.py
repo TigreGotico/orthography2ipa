@@ -16,7 +16,7 @@ def engines():
     ("dictated", "dɪkˈteɪtɪd"), ("tutorials", "təˈtɔːɹiəlz"), ("conforms", "kənˈfɔːmz"),
     ("surveyors", "səˈveɪəz"), ("emotionally", "ɪˈməʊʃənəli"), ("romanticism", "ɹəˈmæntɪsɪzəm"),
     ("volunteered", "ˌvɒlənˈtɪəd"), ("insanely", "ɪnˈseɪnli"), ("academies", "əˈkædɪmiz"),
-    ("interested", "ˈɪntəɹɛstɪd"), ("sacrificed", "ˈsækɹɪfaɪst"),
+    ("interested", "ˈɪntɹɪstɪd"), ("sacrificed", "ˈsækɹɪfaɪst"),
 ])
 def test_the_stress_of_the_base(engines, word, ipa):
     assert engines["en-GB"].transcribe_word(word) == ipa

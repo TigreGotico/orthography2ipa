@@ -90,3 +90,22 @@ def test_stress_of_ate(word, before):
 def test_words(word, british, american):
     assert ipa("en-GB", word) == british
     assert ipa("en-US", word) == american
+
+
+@pytest.mark.parametrize("word, gb, us", [
+    # Britfone 3.0.1 and CMUdict entries of the same words
+    ("quartz", "ˈkwɔːts", "ˈkwɔɹts"), ("gruesome", "ˈɡɹuːsəm", "ˈɡɹusəm"),
+    ("nemesis", "ˈnɛmɪsɪs", "ˈnɛmɪsɪs"), ("voltage", "ˈvəʊltɪdʒ", "ˈvoʊltɪdʒ"),
+    ("observe", "əbˈzɜːv", "əbˈzɝv"), ("resolve", "ɹɪˈzɒlv", "ɹɪˈzɑlv"),
+    ("excellent", "ˈɛksələnt", "ˈɛksələnt"), ("talented", "ˈtæləntɪd", "ˈtæləntɪd"),
+])
+def test_consonants_and_weak_e(word, gb, us):
+    assert G2P("en-GB").transcribe_word(word) == gb
+    assert G2P("en-US").transcribe_word(word) == us
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("conserve", "kənˈsɜːv"), ("documented", "ˈdɒkjʊmɛntɪd"), ("bookseller", "ˈbʊksɛlə"),
+])
+def test_the_new_rules_leave_other_words(word, ipa):
+    assert G2P("en-GB").transcribe_word(word) == ipa

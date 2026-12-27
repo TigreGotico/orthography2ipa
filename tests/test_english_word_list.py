@@ -30,7 +30,7 @@ WORDS = [
     # unstressed vowels
     ("captain", "ˈkæptən", "ˈkæptən"), ("popular", "ˈpɒpjʊlə", "ˈpɑpjəlɚ"),
     ("respond", "ɹɪˈspɒnd", "ɹɪˈspɑnd"), ("surprise", "səˈpɹaɪz", "sɚˈpɹaɪz"),
-    ("celebrate", "ˈsɛlɛbɹeɪt", "ˈsɛlɛbɹeɪt"), ("identify", "aɪˈdɛntɪfaɪ", "aɪˈdɛntɪfaɪ"),
+    ("celebrate", "ˈsɛləbɹeɪt", "ˈsɛləbɹeɪt"), ("identify", "aɪˈdɛntɪfaɪ", "aɪˈdɛntɪfaɪ"),
     ("simply", "ˈsɪmpli", "ˈsɪmpli"), ("finally", "ˈfaɪnəli", "ˈfaɪnəli"),
     # consonant letters
     ("ghost", "ˈɡəʊst", "ˈɡoʊst"), ("folks", "ˈfəʊks", "ˈfoʊks"), ("islands", "ˈaɪləndz", "ˈaɪləndz"),
@@ -76,7 +76,7 @@ WORDS = [
     ("specialist", "ˈspɛʃəlɪst", "ˈspɛʃəlɪst"), ("negotiate", "nɪˈɡəʊʃieɪt", "nɪˈɡoʊʃieɪt"),
     # the CLOTH words have the vowel of thought in American English
     ("wrong", "ˈɹɒŋ", "ˈɹɔŋ"), ("lost", "ˈlɒst", "ˈlɔst"), ("office", "ˈɒfɪs", "ˈɔfɪs"), ("dog", "ˈdɒɡ", "ˈdɔɡ"),
-    ("congress", "ˈkɒŋɡɹəs", "ˈkɑŋɡɹəs"), ("possible", "ˈpɒsɪbəl", "ˈpɑsɪbəl"),
+    ("congress", "ˈkɒŋɡɹɛs", "ˈkɑŋɡɹəs"), ("possible", "ˈpɒsɪbəl", "ˈpɑsɪbəl"),
     # the mark counts no silent syllable, doubled consonant or ending as a syllable of its own
     ("require", "ɹɪˈkwaɪə", "ɹɪˈkwaɪəɹ"), ("acquire", "əˈkwaɪə", "əˈkwaɪəɹ"), ("admire", "ədˈmaɪə", "ədˈmaɪəɹ"),
     ("endure", "ɪnˈdjʊə", "ɪnˈdjʊɹ"), ("obscure", "əbˈskjʊə", "əbˈskjʊɹ"),
