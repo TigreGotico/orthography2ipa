@@ -83,3 +83,75 @@ def test_a_compound_that_the_grammar_stresses_on_the_last_part(dutch, word, expe
 ])
 def test_the_ending_eum_is_two_syllables(dutch, word, expected):
     assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("kopers", "ˈkoupəɹs"),
+    ("schrijvers", "ˈsχrɛivəɹs"),
+    ("verkopers", "vəɹˈkoupəɹs"),
+    ("revolvers", "reiˈvɔlvəɹs"),
+    ("werkgevers", "ˈʋɛɹkχeivəɹs"),
+    ("drukpers", "ˈdrʏkpɛɹs"),
+])
+def test_a_plural_in_pers_or_vers_is_no_compound(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("gesproken", "χəˈsproukən"),
+    ("verdwijn", "vəɹˈdʋɛin"),
+    ("besproken", "bəˈsproukən"),
+    ("bestanden", "bəˈstɑndən"),
+    ("vermoorde", "vəɹˈmoᵊɹdə"),
+    ("gevlucht", "χəˈvlʏχt"),
+    ("gestoorde", "χəˈstoᵊɹdə"),
+    ("verbroken", "vəɹˈbroukən"),
+    ("bespreek", "bəˈspreik"),
+    ("verzwegen", "vəɹˈzʋeiχən"),
+    ("behoorde", "bəˈɦoᵊɹdə"),
+    ("verwelkom", "vəɹˈʋɛlkɔm"),
+    ("ervaart", "ɛɹˈvaːɹt"),
+    ("gestrest", "χəˈstrɛst"),
+    ("geschrevene", "χəˈsχreivənə"),
+    ("benadruk", "bəˈnaːdrʏk"),
+    ("ontslagen", "ɔntˈslaːχən"),
+])
+def test_a_word_with_an_unstressed_prefix_is_no_compound(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("reserveer", "reisəɹˈveᵊɹ"),
+    ("serveer", "sɛɹˈveᵊɹ"),
+    ("informeer", "ɪnfɔɹˈmeᵊɹ"),
+    ("sigaren", "siˈχaːrən"),
+    ("elkaars", "ɛlˈkaːɹs"),
+    ("overtuig", "ouvəɹˈtœyχ"),
+    ("onderhandel", "ɔndəɹˈɦɑndəl"),
+    ("percelen", "pɛɹˈseilən"),
+    ("muskaat", "mʏsˈkaːt"),
+    ("internet", "ˈɪntəɹnɛt"),
+    ("recursief", "reikʏɹˈsif"),
+    ("boekdrukkerij", "buɡdrʏkəˈrɛi"),
+])
+def test_a_word_that_ends_by_chance_in_a_second_part_keeps_its_stress(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("oud-directeur", "ɑudiːrɛkˈtøᵊɹ"),
+    ("oud-gevangene", "ɑutχəˈvɑŋənə"),
+    ("oud-leerling", "ɑudˈleᵊɹlɪŋ"),
+    ("assistent-directeur", "ɑsistɛndiːrɛkˈtøᵊɹ"),
+])
+def test_a_title_before_a_hyphen_leaves_the_stress_on_the_last_part(dutch, word, expected):
+    """ANS §1.6.5.1, example 6: oud-directéur, oud-gevángene, oud-léérling."""
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("zaktelefoontje", "ˈzɑkteiləfountjə"),
+    ("onderzoeksresultaatje", "ˈɔndəɹzuksreisʏltaːtjə"),
+])
+def test_an_inflected_compound_keeps_the_vowels_of_its_second_part(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected

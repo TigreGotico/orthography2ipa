@@ -218,6 +218,8 @@ class Interpreter:
             self._compound_parts = frozenset(compounds["parts"])
             self._compound_lengths = sorted({len(part) for part in self._compound_parts}, reverse=True)
             self._compound_links = ("", *compounds["links"])
+            self._compound_seams = frozenset(d for d in self.stress["mark_diphthongs"]
+                                             if len(d) == 2 and all(self._c(ch, "orth_vowel") for ch in d))
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
@@ -1750,11 +1752,29 @@ class Interpreter:
 
     def _compound_part(self, lowered: str) -> int:
         """The length of the second part of a compound, or 0 for another word."""
+        prefixes = self.stress.get("prefixes", ())
         for length in self._compound_lengths:
             first = lowered[:-length]
-            if lowered[-length:] in self._compound_parts and any(self._c(ch, "orth_vowel") for ch in first):
-                return 0 if first in self.stress.get("prefixes", ()) else length
+            if lowered[-length:] not in self._compound_parts or not self._has_vowel(first):
+                continue
+            seam = lowered[-length - 1:len(lowered) - length + 1]
+            if seam in self._compound_seams:
+                continue
+            for prefix in prefixes:
+                if first.startswith(prefix):
+                    if first == prefix or not self._has_vowel(first[len(prefix):]) and not self._listed(first):
+                        return 0
+                    break
+            return length
         return 0
+
+    def _has_vowel(self, text: str) -> bool:
+        return any(self._c(ch, "orth_vowel") for ch in text)
+
+    def _listed(self, first: str) -> bool:
+        """Whether *first*, with or without a link, is an entry of the word table."""
+        return any(first.endswith(link) and first[:len(first) - len(link)] in self._stress_words
+                   for link in self._compound_links)
 
     def _compound_stress(self, lowered: str) -> Optional[int]:
         """The stress of the first part of a compound, or None for another word."""
@@ -1775,14 +1795,31 @@ class Interpreter:
         that is stressed when the part is a word, or None."""
         lowered = self.lower(word)
         length = self._compound_part(lowered)
+        end = len(sylls)
+        if not length:
+            lowered, length = self._compound_base(lowered)
+            end = len(self.syllables(lowered))
         if not length or stressed < 0:
             return None
         part = lowered[-length:]
         own = self.syllables(part)
-        start = len(sylls) - len(own)
-        if start <= stressed:
+        start = end - len(own)
+        if start <= stressed or start >= len(sylls):
             return None
-        return start, start + self.detect_stress(part, own)
+        return start, min(start + self.detect_stress(part, own), len(sylls) - 1)
+
+    def _compound_base(self, lowered: str) -> Tuple[str, int]:
+        """The compound that *lowered* is an inflected form of, and the length of its second part."""
+        for ending_length in self._neutral_lengths:
+            bases = self._neutral.get(lowered[-ending_length:]) if ending_length < len(lowered) else None
+            if bases is not None:
+                for base in bases:
+                    stem = lowered[:-ending_length] + base
+                    length = self._compound_part(stem)
+                    if length:
+                        return stem, length
+                break
+        return lowered, 0
 
     def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
         n = len(sylls)

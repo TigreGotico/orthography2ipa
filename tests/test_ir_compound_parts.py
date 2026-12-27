@@ -14,8 +14,9 @@ from orthography2ipa.stress import detect_stress
 
 LUA = Path(__file__).resolve().parent.parent / "scripts" / "ir_lua_cli.lua"
 STRESS = {"default_position": 1, "unstressed_prefixes": ["be"], "schwa_rimes": ["en"], "marked_vowels": ["é"],
-          "final_stress_endings": ["ut", "al"], "penult_stress_endings": ["alen"], "stress_words": {"kabel": 1, "potikal": 2},
-          "compound_parts": ["kal", "tikal", "malen", "fonal"], "compound_links": ["s"]}
+          "final_stress_endings": ["ut", "al"], "penult_stress_endings": ["alen"], "stress_words": {"kabel": 1, "potikal": 2, "bel": 1},
+          "compound_parts": ["kal", "tikal", "malen", "fonal", "ibal"], "compound_links": ["s"],
+          "diphthongs": ["ui"], "neutral_endings": {"es": [""]}}
 CASES = [
     ("kal", 0),          # a second part alone is no compound
     ("minutkal", 1),     # an ending list knows the first part
@@ -29,6 +30,9 @@ CASES = [
     ("pimokél", 2),      # a written accent comes first
     ("bemalen", 1),      # a prefix is no first part: the ending list applies
     ("stkal", 0),        # a first part needs a vowel letter
+    ("bestikal", 2),     # a prefix and consonants are no first part
+    ("belkal", 0),       # but a listed word is
+    ("puibal", 1),       # a digraph is not divided
     ("total", 1),        # no second part: the ending list applies
 ]
 
@@ -49,6 +53,7 @@ def test_the_stress_of_the_first_part(word, index):
 @pytest.mark.parametrize("word, second", [
     ("minutkal", (2, 2)),
     ("kabelfonal", (2, 3)),     # the ending list knows the second part
+    ("kabelfonales", (2, 3)),   # an inflected compound has the second part of its base
     ("fonal", None),            # the part alone is no compound
     ("bemalen", None),          # a prefix is no first part
 ])

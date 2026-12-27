@@ -768,6 +768,12 @@ function M.new(doc, donors)
     end
     table.sort(self._compound_lengths, function(a, b) return a > b end)
     for _, link in ipairs(compounds.links) do self._compound_links[#self._compound_links + 1] = link end
+    self._compound_seams = {}
+    for _, d in ipairs(self.stress.mark_diphthongs) do
+      if slen(d) == 2 and self:_c(at(d, 0), "orth_vowel") and self:_c(at(d, 1), "orth_vowel") then
+        self._compound_seams[d] = true
+      end
+    end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
@@ -2713,17 +2719,36 @@ function P:_known_stress(word, sylls, neutral)
   return nil
 end
 
+function P:_has_vowel(text)
+  for _, ch in ipairs(chars(text)) do if self:_c(ch, "orth_vowel") then return true end end
+  return false
+end
+
+-- Whether first, with or without a link, is an entry of the word table.
+function P:_listed(first)
+  for _, link in ipairs(self._compound_links) do
+    if endswith(first, link) and self._stress_words[sl(first, 0, slen(first) - slen(link))] ~= nil then return true end
+  end
+  return false
+end
+
 -- The length of the second part of a compound, or 0 for another word.
 function P:_compound_part(lowered)
   local size = slen(lowered)
   for _, length in ipairs(self._compound_lengths) do
-    if length < size and self._compound_parts[sl(lowered, size - length)] then
-      local first = sl(lowered, 0, size - length)
-      for _, ch in ipairs(chars(first)) do
-        if self:_c(ch, "orth_vowel") then
-          for _, prefix in ipairs(self.stress.prefixes or {}) do if first == prefix then return 0 end end
-          return length
+    local cut = size - length
+    if cut > 0 and self._compound_parts[sl(lowered, cut)] then
+      local first = sl(lowered, 0, cut)
+      if self:_has_vowel(first) and not self._compound_seams[sl(lowered, cut - 1, cut + 1)] then
+        for _, prefix in ipairs(self.stress.prefixes or {}) do
+          if startswith(first, prefix) then
+            if first == prefix or not self:_has_vowel(sl(first, slen(prefix))) and not self:_listed(first) then
+              return 0
+            end
+            break
+          end
         end
+        return length
       end
     end
   end
@@ -2750,12 +2775,34 @@ end
 function P:_second_part(word, sylls, stressed)
   local lowered = self:lower(word)
   local length = self:_compound_part(lowered)
+  local finish = #sylls
+  if length == 0 then
+    lowered, length = self:_compound_base(lowered)
+    finish = #self:syllables(lowered)
+  end
   if length == 0 or stressed < 0 then return nil end
   local part = sl(lowered, slen(lowered) - length)
   local own = self:syllables(part)
-  local start = #sylls - #own
-  if start <= stressed then return nil end
-  return {start, start + self:detect_stress(part, own)}
+  local start = finish - #own
+  if start <= stressed or start >= #sylls then return nil end
+  return {start, min(start + self:detect_stress(part, own), #sylls - 1)}
+end
+
+-- The compound that lowered is an inflected form of, and the length of its second part.
+function P:_compound_base(lowered)
+  local size = slen(lowered)
+  for _, ending_length in ipairs(self._neutral_lengths) do
+    local bases = ending_length < size and self._neutral[sl(lowered, size - ending_length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do
+        local stem = sl(lowered, 0, size - ending_length) .. base
+        local length = self:_compound_part(stem)
+        if length > 0 then return stem, length end
+      end
+      break
+    end
+  end
+  return lowered, 0
 end
 
 function P:detect_stress(word, sylls)
