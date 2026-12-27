@@ -16,6 +16,7 @@ Contract, entry-point groups and examples: ``docs/guide/lexicon.md``.
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import unicodedata
@@ -42,6 +43,7 @@ __all__ = [
     "load_lexicon",
     "packaged_lexicon",
     "packaged_lexicon_sources",
+    "packaged_fragments",
     "lexicon_path",
     "parse_lexicon_text",
     "validate_lexicon_text",
@@ -58,6 +60,10 @@ ENTRY_POINT_GROUP = "orthography2ipa.lexicons"
 #: Entry-point group through which an installed package supplies the patches
 #: for a code, read only by ``packaged_lexicon(code, patches=True)``.
 PATCH_ENTRY_POINT_GROUP = "orthography2ipa.lexicon_patches"
+
+#: Entry-point group through which an installed package supplies an IR fragment
+#: for a code, read only by :func:`packaged_fragments`.
+FRAGMENT_ENTRY_POINT_GROUP = "orthography2ipa.fragments"
 
 #: The release that removes the process-wide lexicon API.
 _REMOVAL_VERSION = f"{VERSION_MAJOR + 1}.0.0"
@@ -265,6 +271,24 @@ def packaged_lexicon_sources(patches: bool = False) -> Dict[str, Path]:
         if path is not None:
             found[code] = path
     return found
+
+
+def packaged_fragments(code: str) -> Tuple[dict, ...]:
+    """The IR fragments an installed package supplies for *code*.
+
+    A lexicon gives the reading of a whole word. A fragment gives the engine word data that
+    the rules use: the stressed syllable of a word, which its inflected forms keep, and the
+    parts of a compound. The caller gives the result to ``Pipeline(fragments=...)``, and this
+    call sets no state. Raises ``LookupError`` when no installed package supplies a
+    fragment for *code*.
+    """
+    resolved = resolve(code)
+    path = _packaged_path(resolved, FRAGMENT_ENTRY_POINT_GROUP)
+    if path is None:
+        raise LookupError(
+            f"no installed package supplies a fragment for {resolved!r}; "
+            f"installed: {sorted(_packaged_providers(FRAGMENT_ENTRY_POINT_GROUP)) or 'nothing'}")
+    return (json.loads(path.read_text(encoding="utf-8")),)
 
 
 def _packaged_providers(group: str = ENTRY_POINT_GROUP) -> Dict[str, EntryPoint]:
