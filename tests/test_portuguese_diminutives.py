@@ -77,3 +77,15 @@ def test_a_word_row_has_the_infopedia_reading(european, word, expected):
 ])
 def test_z_of_the_base_and_z_of_the_suffix(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, european, brazilian", [
+    # The ⟨z⟩ belongs to the base: Juarez, Inês (Inez), incapaz, atroz, beleza, desprezo, reza.
+    ("juarezinho", "ʒuɐɾɨˈziɲu", "ʒuaɾeˈzĩɲu"), ("inezita", "inɨˈzitɐ", "ineˈzitɐ"),
+    ("incapazinho", "ĩkɐpɐˈziɲu", "ĩkapaˈzĩɲu"), ("atrozinho", "ɐtɾuˈziɲu", "atɾoˈzĩɲu"),
+    ("belezinho", "bɨlɨˈziɲu", "beleˈzĩɲu"), ("desprezinho", "dɨʃpɾɨˈziɲu", "despɾeˈzĩɲu"),
+    ("rezinha", "ʁɨˈziɲɐ", "ʁeˈzĩɲɐ"),
+])
+def test_a_base_in_z_takes_inho(word, european, brazilian):
+    assert G2P("pt-PT").transcribe_word(word) == european
+    assert G2P("pt-BR").transcribe_word(word) == brazilian

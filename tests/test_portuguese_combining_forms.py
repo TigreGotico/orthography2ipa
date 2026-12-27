@@ -74,7 +74,23 @@ def test_what_is_no_combining_form(word, ipa):
 @pytest.mark.parametrize("text, ipa", [
     # Cunha & Cintra p. 431: solto [ɔ] and levo [ɛ] in the verb
     ("solta-me", "ˈsɔɫtɐ mɨ"), ("começo-o", "kuˈmɛsu u"), ("governo-me", "ɡuˈvɛɾnu mɨ"),
+    ("espeto-me", "iʃˈpɛtu mɨ"), ("solta-ma", "ˌsɔɫtɐ ˈmɐ"), ("começo-to", "kuˌmɛsu ˈtu"),
+    # the ⟨s⟩ of the verb has its usual sandhi
+    ("soltas-me", "ˈsɔɫtɐʒ mɨ"), ("soltas-o", "ˈsɔɫtɐz u"), ("soltas-te", "ˈsɔɫtɐʃ tɨ"),
+    ("cercas-nos", "ˈsɛɾkɐʒ nuʃ"), ("cercas-as", "ˈsɛɾkɐz ɐʃ"),
     ("solta", "ˈsoɫtɐ"), ("o começo", "u kuˈmesu"),
 ])
 def test_a_verb_before_a_pronoun_keeps_its_open_vowel(text, ipa):
     assert G2P("pt-PT").transcribe(text) == ipa
+
+
+@pytest.mark.parametrize("code, word, ipa", [
+    ("kea", "indemnisa", "ĩdẽˈnisa"), ("mcm", "indemnização", "indemniˈzao"), ("idb", "omni", "ˈomni"),
+])
+def test_a_creole_has_no_european_vowel_before_mn(code, word, ipa):
+    assert G2P(code).transcribe_word(word) == ipa
+
+
+def test_poliester():
+    # Infopédia pɔˈljɛʃtɛr
+    assert G2P("pt-PT").transcribe_word("poliéster") == "pɔˈljɛʃtɛɾ"
