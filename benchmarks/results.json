@@ -11100,7 +11100,7 @@
   "oracle_per_top3": 0.2018,
   "oracle_exact_top3": 0.1033,
   "oracle_per_top5": 0.1955,
-  "oracle_exact_top5": 0.1125,
+  "oracle_exact_top5": 0.1126,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 117869
  },

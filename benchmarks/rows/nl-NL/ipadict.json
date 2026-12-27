@@ -4,12 +4,12 @@
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
  "o2i_version": "11.6.0a2",
- "spec_revision": "sha256:3e3b064e100132eb9ad047ec9b14d1e3120d1bfe2a81c3b4c5111dc6613ab06f",
+ "spec_revision": "sha256:7dd5932bee08676f55cdc84ae6c1df2036d3f36ad9b57f24a8a246d75acd7b02",
  "provenance": "machine-generated",
  "gating": true,
  "harness_version": "1.2",
  "n_skipped": 0,
- "hyp_sha256": "97f58200024f28a0125223c65e5cfdb3e2ccb66d9df762306af6f9790c3538df",
+ "hyp_sha256": "a5f66fbbba5c67010d0d28da2b86d2152fe8d16fae1d71367976650cacd5bc23",
  "full": {
   "n": 117869,
   "per": 0.2151,
@@ -21,7 +21,7 @@
   "oracle_per_top3": 0.2018,
   "oracle_exact_top3": 0.1033,
   "oracle_per_top5": 0.1955,
-  "oracle_exact_top5": 0.1125,
+  "oracle_exact_top5": 0.1126,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 117869
  },
