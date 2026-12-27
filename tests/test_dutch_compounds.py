@@ -227,3 +227,15 @@ def test_a_stem_in_oei_ooi_or_aai_counts_as_one_syllable(dutch, word, ipa):
 ])
 def test_the_gospel_family_has_the_plosive_of_the_loan(dutch, word, ipa):
     assert dutch.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("code, word, ipa", [
+    # INT ˈheː.rə.ɛŋ.kəl.spɛl, ˈhoː.təl.də.boː.təl, ˈroː.zə.ɣə.raː.niː.jʉm; Flemish has the same compound rules
+    ("nl-BE", "herenenkelspel", "ˈɦeːrənɛŋkəlspɛl"), ("nl-BE", "hoteldebotel", "ˈɦoːtəldəboːtəl"),
+    ("nl-BE", "rozegeranium", "ˈroːzəɣəraːniʏm"), ("nl-BE", "haspeltje", "ˈɦɑspəltjə"),
+    ("nl-BE", "verkooplokaal", "vər̥ˈkoːploːkaːl"), ("nl-BE", "dooreengooien", "doːˈreːŋɣoːjən"),
+    ("nl-BE-x-antwerp", "herenenkelspel", "ˈɦeːɾənɛŋkəlspɛl"), ("nl-BE-x-antwerp", "hoteldebotel", "ˈɦoːtəldəboːtəl"),
+    ("nl-BE-x-antwerp", "rozegeranium", "ˈɾoːzəɣəɾaːniʏm"), ("nl-BE-x-antwerp", "haspeltje", "ˈɦɑspəltjə"),
+])
+def test_the_words_of_the_compound_repair_are_right_in_flemish(code, word, ipa):
+    assert G2P(code).transcribe_word(word) == ipa
