@@ -420,8 +420,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | is | ipa_childes | 4106 | 0.3397‡ | - | - | 0.2966 | 0.2907 | 0.1320 | 0.1386 | [0.3328, 0.3459] | 0.1120 | research | espeak-derived |
 | is | ipadict | 60642 | 0.2354 | - | - | 0.2032 | 0.2003 | 0.1551 | 0.1580 | [0.2341, 0.2366] | 0.1117 | research | lexicon-derived |
 | is | wikipron | 10093 | 0.2045 | - | - | 0.1729 | 0.1700 | 0.2515 | 0.2569 | [0.2018, 0.2075] | 0.2023 | research | crowd-scraped |
-| it | vox_communis | 48570 | 0.0811‡ | - | - | 0.0696 | 0.0673 | 0.8594 | 0.8756 | [0.0780, 0.0839] | 0.7926 | research | epitran-derived |
-| it | wikipron | 82278 | 0.0223 | - | - | 0.0130 | 0.0094 | 0.8987 | 0.9308 | [0.0218, 0.0227] | 0.8387 | research | crowd-scraped |
+| it | vox_communis | 48570 | 0.0811‡ | - | - | 0.0696 | 0.0673 | 0.8594 | 0.8756 | [0.0780, 0.0839] | 0.7927 | research | epitran-derived |
+| it | wikipron | 82278 | 0.0223 | - | - | 0.0130 | 0.0094 | 0.8987 | 0.9308 | [0.0218, 0.0227] | 0.8388 | research | crowd-scraped |
 | it-IT | clips_it | 349110 | 0.0172 | 0.9561 | - | 0.0064 | 0.0049 | 0.9441 | 0.9557 | [0.0170, 0.0174] | 0.8744 | research | lexicon-unverified |
 | it-IT | ipa_childes | 4583 | 0.2200‡ | - | - | 0.2061 | 0.2048 | 0.2714 | 0.2754 | [0.2143, 0.2253] | 0.2400 | research | espeak-derived |
 | itl | northeuralex | 603 | 0.0540 | - | - | 0.0540 | 0.0540 | 0.7894 | 0.7894 | [0.0441, 0.0635] | 0.7894 | research | lexicon-derived |

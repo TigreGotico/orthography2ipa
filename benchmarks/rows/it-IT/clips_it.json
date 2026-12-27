@@ -4,7 +4,7 @@
  "dataset_repo": "TigreGotico/clips-italian-lexicon-ipa",
  "dataset_revision": "45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1",
  "o2i_version": "11.6.0a2",
- "spec_revision": "sha256:6f8c9470c90f4b9d56386747534b1dabf9a11025bd594b01f240a4ee42b67c65",
+ "spec_revision": "sha256:4f96f123c356dfe3e1bd3bdbc9655775ff966e0fdc5e73058ae16c9e902320e1",
  "provenance": "lexicon-unverified",
  "gating": true,
  "harness_version": "1.2",
