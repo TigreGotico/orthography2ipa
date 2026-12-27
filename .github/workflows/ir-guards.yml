@@ -15,6 +15,8 @@ on:
       - "scripts/check_engine_agnostic.py"
       - "scripts/check_ir_version_doc.py"
       - "scripts/check_spec_fields.py"
+      - "scripts/check_word_lists.py"
+      - "scripts/word_list_limits.json"
       - "tests/test_check_spec_fields.py"
       - "scripts/ir_parity.py"
       - "scripts/ir_parity_ci.py"
@@ -59,6 +61,25 @@ jobs:
 
       - name: Refuse language knowledge in the interpreters
         run: .venv/bin/python -I scripts/check_engine_agnostic.py
+
+  word-lists:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: No spec gains a word list
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          python3 -I scripts/check_word_lists.py --base "origin/$BASE_REF"
+          # The check of the base branch runs too, so a change to the script cannot hide a list.
+          if git show "origin/$BASE_REF:scripts/check_word_lists.py" > scripts/check_word_lists_base.py; then
+            python3 -I scripts/check_word_lists_base.py --base "origin/$BASE_REF"
+          fi
 
   spec-fields:
     runs-on: ubuntu-latest

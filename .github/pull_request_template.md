@@ -34,6 +34,7 @@ No board rows move.
 - [ ] No reference set written by a model or pinned to this engine is called gold.
 - [ ] Each new `graphemes` key is an orthographic unit, not an n-gram or a cartesian product.
 - [ ] Context is in the rule layer, not in extra keys.
+- [ ] No list gained words. `python3 -I scripts/check_word_lists.py --base origin/dev` passes, and new words went to o2i-lexicons.
 - [ ] `quality` is honest.
 - [ ] I ran `scripts/which_tests.py --lang <code>` and every file it names passes.
 - [ ] I ran the board guards in `docs/contributing/board.md`.
