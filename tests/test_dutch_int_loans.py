@@ -54,3 +54,26 @@ def test_voice_in_obstruent_clusters(nl, word, ipa):
 def test_is_and_ik_keep_the_full_vowel(nl, word):
     """ANS §1.5.1.2, table 4 gives kermis, kennis and monnik with [ɪ]."""
     assert "ɪ" in nl.transcribe_word(word)
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # schiettent ˈsxiː.tɛnt, politieserie poː.ˈliː.tsiː.seː.riː, elegie eː.leː.ˈɣiː, ertegenover ɛr.teː.ɣə.ˈoː.vər
+    ("schiettent", "ˈsχitɛnt"), ("politieserie", "pouˈlitsiseᵊri"), ("elegie", "eileiˈχi"), ("ertegenover", "ɛɹteiχəˈnouvəɹ"),
+    # ongekleed ɔŋ.ɣə.ˈkleːt, bonnefooi bɔ.nə.ˈfoːj, octrooi ɔk.ˈtroːj
+    ("ongekleed", "ɔŋχəˈkleit"), ("bonnefooi", "bɔnəˈfoːi"), ("octrooi", "ɔkˈtroːi"),
+])
+def test_the_stress_of_int_comes_with_its_vowels(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
+
+
+def test_belgian_dutch_keeps_the_vowels_of_such_a_word():
+    assert G2P("nl-BE").transcribe_word("blasfemie") == "blɑsˈfeːmi"
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("oren", "ˈoᵊrən"),  # the plural of oor ˈoːr, not of ore ˈøː.rə
+    ("pantsers", "ˈpɑntsəɹs"),  # pantser ˈpɑnt.sər
+    ("hoofdredactie", "ˈɦouftrədɑksi"),  # ˈhoːft.rə.dɑk.siː
+])
+def test_plurals_and_ft_words(nl, word, ipa):
+    assert nl.transcribe_word(word) == ipa
