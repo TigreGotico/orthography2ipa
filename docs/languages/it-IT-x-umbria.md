@@ -206,7 +206,7 @@ The spec applies 88 allophone rules after the letters are read. The change colum
 | `IT_S_VOICELESS_STEM` | /z/ → [s], after a vowel, before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
 | `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 341 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 33 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 806 listed words | - | [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 812 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 119 listed words | - | - |
 | `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 4334 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1697 listed words | - | - |
@@ -214,9 +214,9 @@ The spec applies 88 allophone rules after the letters are read. The change colum
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 65 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 65 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 59 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 3590 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1771 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1520 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 3595 listed words | - | [Canepari 2026](#src-canepari2026), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1776 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1525 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 27 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 27 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 27 listed words | - | - |
@@ -276,7 +276,7 @@ The spec applies 88 allophone rules after the letters are read. The change colum
 | `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | Malagoli 1912 |
-| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 108 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_OSI` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 111 listed words | ⟨osi⟩ [-ˈɔzi, ↓-o-, ↓-si] | [Canepari 2026](#src-canepari2026) |
 | `IT_JO_OPEN_OSI` | /jo/ → [jɔ], stressed, spelled ⟨io⟩, in 9 listed words | ⟨scoliosi⟩ [skoˈljɔzi] | - |
 
 The spec switches off 2 inherited rules: `IT_S_VOICED_AFTER_CI`, `IT_JE_OPEN_WORD`.
