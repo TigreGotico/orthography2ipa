@@ -128,7 +128,19 @@
       "source_id": "britfone301",
       "locator": "entries CERTIFICATION, PERSONALITY, PERSPIRATION, TERMINATION",
       "citation_status": "cited",
-      "notes": "⟨er⟩ before a consonant keeps its full vowel under secondary stress: certification, personality, perspiration, termination (Britfone, with [ˌɜː])."
+      "notes": "⟨er⟩ before a consonant keeps its full vowel under secondary stress: certification, personality, perspiration, termination (Britfone, with [ˌɜː]).",
+      "word_contains_grapheme_not": [
+        "inter",
+        "over",
+        "under",
+        "hyper",
+        "super",
+        "counter",
+        "cyber",
+        "modern",
+        "after",
+        "water"
+      ]
     },
     {
       "id": "EN_GB_SECOND_OR",
@@ -2493,7 +2505,23 @@
     "panorama": "ˌpænəˈɹɑːmə",
     "linoleum": "lɪˈnəʊliəm",
     "colosseum": "ˌkɒləˈsiːəm",
-    "seychelles": "seɪˈʃɛlz"
+    "seychelles": "seɪˈʃɛlz",
+    "atmospheres": "ˈætməsfɪəɹz",
+    "hemispheres": "ˈhɛmɪsfɪəɹz",
+    "biosphere": "ˈbaɪəʊsfɪəɹ",
+    "biospheres": "ˈbaɪəʊsfɪəɹz",
+    "ionosphere": "aɪˈɒnəsfɪəɹ",
+    "ionospheres": "aɪˈɒnəsfɪəɹz",
+    "troposphere": "ˈtɹɒpəsfɪəɹ",
+    "tropospheres": "ˈtɹɒpəsfɪəɹz",
+    "stratosphere": "ˈstɹætəsfɪəɹ",
+    "stratospheres": "ˈstɹætəsfɪəɹz",
+    "lithosphere": "ˈlɪθəsfɪəɹ",
+    "lithospheres": "ˈlɪθəsfɪəɹz",
+    "blogosphere": "ˈblɒɡəsfɪəɹ",
+    "blogospheres": "ˈblɒɡəsfɪəɹz",
+    "ecosphere": "ˈiːkəʊsfɪəɹ",
+    "ecospheres": "ˈiːkəʊsfɪəɹz"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {
