@@ -93,6 +93,7 @@ def test_a_base_in_z_takes_inho(word, european, brazilian):
 
 @pytest.mark.parametrize("word, european, brazilian", [
     # chave, corte, tarde: the surnames Chavez and Cortez and the rare tardeza are not the base
+    ("folgazinha", "ˌfɔɫɡɐˈziɲɐ", "ˌfowɡaˈzĩɲɐ"), ("cartazinha", "ˌkaɾtɐˈziɲɐ", "ˌkaɾtaˈzĩɲɐ"),
     ("chavezinha", "ˌʃavɨˈziɲɐ", "ˌʃaviˈzĩɲɐ"), ("cortezinho", "ˌkɔɾtɨˈziɲu", "ˌkɔɾt͡ʃiˈzĩɲu"),
     ("tardezinha", "ˌtaɾdɨˈziɲɐ", "ˌtaɾd͡ʒiˈzĩɲɐ"),
     # Tomaz, limpeza: the part before the z is a verb form, which takes no diminutive
