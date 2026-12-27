@@ -222,6 +222,7 @@ class Interpreter:
                                              if len(d) == 2 and all(self._c(ch, "orth_vowel") for ch in d))
             self._noncohering = self.stress.get("noncohering")
             self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
+            self._prefixed = [(row["prefix"], row["ipa"], row.get("link", ""), frozenset(row["bases"])) for row in self.stress.get("prefixed", ())]
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
             closed = self.stress.get("mark_closed")
@@ -780,6 +781,27 @@ class Interpreter:
             return ""
         count = sum(1 for t in self.grapheme_tokens(word) if t.position < apostrophe)
         return "".join(paths[0][0][:count])
+
+    def prefix_split(self, word: str) -> Optional[Tuple[str, str, str]]:
+        """*word* as (IPA of the prefix, base, link) when it is a prefix and one of the bases that the
+        prefix leaves unchanged, with or without a neutral ending, or ``None``."""
+        if not self.stress or not self._prefixed:
+            return None
+        key = self.nfc(self.casefold(word))
+        for prefix, ipa, link, bases in self._prefixed:
+            if key.startswith(prefix):
+                base = key[len(prefix):]
+                if base in bases or any(stem in bases for stem in self._neutral_stems(base)):
+                    return ipa, word[len(prefix):], link
+        return None
+
+    def _neutral_stems(self, word: str) -> List[str]:
+        """The words that *word* can be with its longest neutral ending taken off."""
+        for length in self._neutral_lengths:
+            bases = self._neutral.get(word[-length:]) if length < len(word) else None
+            if bases is not None:
+                return [word[:-length] + base for base in bases]
+        return []
 
     def noncohering_split(self, word: str) -> Optional[Tuple[str, str]]:
         """*word* as (base, suffix) when it ends in a suffix that starts a
@@ -2860,8 +2882,18 @@ class Interpreter:
                          key: Optional[str] = None) -> WordResult:
         override = forced if forced is not None else self._override_for(key or word, lexicon)
         paths = []
-        split = None if override is not None or key is not None else self.noncohering_split(word)
-        if split is not None:
+        plain = override is None and key is None
+        split = self.noncohering_split(word) if plain else None
+        prefixed = self.prefix_split(word) if plain and split is None else None
+        if prefixed is not None:
+            base = self.transcribe_word(prefixed[1], width, lexicon).ipa
+            mark, secondary = self.stress["mark"], self.stress["secondary_mark"]
+            # The prefix has a secondary stress when an unstressed syllable follows it.
+            apart = mark in base and not base.startswith((mark, secondary)) and not prefixed[0].startswith(secondary)
+            onset = base.lstrip(mark + secondary)[:1]
+            link = prefixed[2] if onset and self._c(onset, "vowel_ipa_set") else ""
+            ipa = (secondary if apart else "") + prefixed[0] + link + base
+        elif split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
             for final, joined in self._noncohering.get("final", ()):
                 if base.endswith(final):

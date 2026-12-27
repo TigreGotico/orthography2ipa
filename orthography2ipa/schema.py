@@ -573,6 +573,9 @@ class StressRulesModel(_Strict):
     noncohering_exceptions: Optional[List[str]] = None
     noncohering_bases: Optional[Dict[str, str]] = None
     noncohering_base_final: Optional[Dict[str, str]] = None
+    noncohering_prefixes: Optional[Dict[str, str]] = None
+    noncohering_prefix_links: Optional[Dict[str, str]] = None
+    noncohering_prefix_bases: Optional[Dict[str, List[str]]] = None
     iambic_length: bool = False
     written_split: Optional[List[str]] = None
     written_join: Optional[List[str]] = None
@@ -605,11 +608,18 @@ class StressRulesModel(_Strict):
             raise ValueError("neutral_endings: an ending must be non-empty and no base longer than its ending")
         return v
 
-    @field_validator("noncohering_bases", "noncohering_base_final")
+    @field_validator("noncohering_bases", "noncohering_base_final", "noncohering_prefixes", "noncohering_prefix_links")
     @classmethod
     def _non_empty_pairs(cls, v: Optional[Dict[str, str]]) -> Optional[Dict[str, str]]:
         if v is not None and any(not key or not value for key, value in v.items()):
             raise ValueError("a noncohering map must hold non-empty strings")
+        return v
+
+    @field_validator("noncohering_prefix_bases")
+    @classmethod
+    def _non_empty_bases(cls, v: Optional[Dict[str, List[str]]]) -> Optional[Dict[str, List[str]]]:
+        if v is not None and any(not prefix or not all(bases) for prefix, bases in v.items()):
+            raise ValueError("noncohering_prefix_bases must hold non-empty strings")
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",
@@ -662,6 +672,7 @@ class LanguageSpecModel(_Strict):
     positional_graphemes_base: Optional[str] = None
     word_exceptions_base: Optional[str] = None
     grammatical_endings_base: Optional[str] = None
+    stress_base: Optional[str] = None
 
     # ─── ancestry ───────────────────────────────────────────────────
     inherits: Optional[str] = None  # the spec whose rules this spec starts from
