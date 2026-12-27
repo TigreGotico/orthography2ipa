@@ -1,6 +1,6 @@
 """Names, inflected forms and loanwords whose reading the Italian spelling does not give.
 
-Each row holds the page of DìPIn (Canepari 2009) that prints the headword; the
+Each row holds the page of DìPIn (Canepari 2026) that prints the headword; the
 expected reading is its first printed form in the notation of the spec.
 """
 import pytest
@@ -39,4 +39,13 @@ def test_a_loanword_has_its_italian_reading(it, word, page, ipa):
 @pytest.mark.parametrize("word, ipa", [("gia", "ˈdʒa"), ("cio", "ˈtʃo"), ("dei", "ˈdej"), ("sono", "ˈsono"), ("viola", "ˈvjɔla")])
 def test_an_ordinary_word_keeps_its_reading(it, word, ipa):
     """⟨gia⟩ and ⟨cio⟩ are già and ciò with no accent, not the names of DìPIn."""
+    assert it.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # a compound or a plural of a headword of DìPIn: isocoria, editoria, aforia, tiroideo
+    ("anisocoria", "anizokoˈria"), ("autoeditoria", "awtoeditoˈria"), ("aforie", "afoˈrie"), ("eutiroideo", "ewtirojˈdɛo"),
+    ("vendon", "ˈvendon"),  # an apocope of vendono keeps the vowel of vendere
+])
+def test_a_derived_form_has_the_reading_of_its_headword(it, word, ipa):
     assert it.transcribe_word(word) == ipa
