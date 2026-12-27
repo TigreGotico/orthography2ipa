@@ -163,7 +163,7 @@ def test_en_us_vce_takes_the_american_goat_vowel():
     ("boy", "bɔɪ"),
     ("boil", "bɔɪl"),
     ("new", "njuː"),
-    ("Europe", "juːɹəp"),
+    ("Europe", "jʊəɹəp"),
 ])
 def test_en_gb_vowel_digraphs(word, expected):
     """⟨aw au oy oi ew eu⟩ are single vowel graphemes, not letter sequences."""
