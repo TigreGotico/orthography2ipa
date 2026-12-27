@@ -77,6 +77,8 @@ def test_dipin_headwords(it, word, ipa):
     ("panifici", "paniˈfitʃi"), ("chilometrici", "kiloˈmetritʃi"), ("altimetrici", "altiˈmetritʃi"),
     # these only look like a verb and a pronoun
     ("lucerne", "luˈtʃerne"), ("lamberti", "lamˈberti"), ("epiteli", "epiˈteli"),
+    ("miceli", "miˈtʃeli"), ("quartili", "kwarˈtili"), ("versaci", "verˈsatʃi"),
+    ("vellutosi", "velːuˈtozi"), ("adenomatosi", "adenomaˈtɔzi"),
 ])
 def test_a_general_ending_leaves_the_other_nouns_alone(it, word, ipa):
     assert it.transcribe_word(word) == ipa
@@ -90,7 +92,8 @@ def test_a_stressed_i_before_a_is_a_nucleus(it, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    # the verb form alone: ˈzveʎʎa, iɱˈvia, ˈnaviɡa
+    # the verb form alone: ˈmesːo, ˈdetːo, akˈkɔrto, ˈzveʎʎa, iɱˈvia, ˈnaviɡa
+    ("messosi", "ˈmesːosi"), ("dettomi", "ˈdetːomi"), ("accortosi", "aˈkːɔrtosi"),
     ("svegliami", "ˈzveʎʎami"), ("inviagli", "iɱˈviaʎʎi"), ("navigalo", "ˈnaviɡalo"),
 ])
 def test_an_imperative_keeps_the_stress_of_the_verb(word, ipa):
