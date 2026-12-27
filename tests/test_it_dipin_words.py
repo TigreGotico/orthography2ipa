@@ -285,6 +285,13 @@ def test_inflected_forms_keep_the_vowel_of_the_headword(word, ipa):
     # DìPIn p. 100 '-izz- (suff. verb.) /-ˈidzdz-/'
     ("celebrizzare", "tʃelebriˈdːzare"), ("didattizzare", "didatːiˈdːzare"), ("organizzi", "orɡaˈnidːzi"),
     ("idrizzare", "idriˈdːzare"), ("zizzania", "dziˈdːzanja"),
+    # every form of a verb whose headword has [tts]: indirizzo &indi'riqqo, raddrizzo rad'driqqo, schizzo s'kiqqo
+    ("indirizzò", "indiriˈtːsɔ"), ("raddrizzerà", "radːritːseˈra"), ("schizzò", "skiˈtːsɔ"),
+    ("sguizzava", "zɡwiˈtːsava"), ("indirizzamento", "indiritːsaˈmento"), ("indirizziamolo", "indiriˈtːsjamolo"),
+    ("adizzerà", "aditːseˈra"), ("pizzino", "piˈtːsino"), ("pizzamiglio", "pitːsaˈmiʎʎo"), ("comunistizzare", "komunistiˈdːzare"),
+    # azzero aQ'QEro, battezzo bat'teQQo; a verb form with a pronoun
+    ("azzerò", "adːzeˈrɔ"), ("battezzò", "batːeˈdːzɔ"), ("azzerarlo", "adːzeˈrarlo"), ("azzimò", "adːziˈmɔ"),
+    ("utilizzalo", "utiˈlidːzalo"), ("organizzami", "orɡaˈnidːzami"), ("ammazzerò", "amːatːseˈrɔ"),
 ])
 def test_izz_is_voiced_in_the_verb_suffix_only(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
@@ -293,6 +300,10 @@ def test_izz_is_voiced_in_the_verb_suffix_only(word, ipa):
 @pytest.mark.parametrize("word,ipa", [
     # DìPIn headwords: valuto 'valuto, commuto 'kOmmuto, sollecito sol'lecito, trionfo tri'onfo, rievoco ri'Evoko
     ("valutano", "ˈvalutano"), ("commutano", "ˈkɔmːutano"), ("sollecitano", "soˈlːetʃitano"),
+    ("commuto", "ˈkɔmːuto"), ("istigo", "ˈistiɡo"), ("appuri", "ˈapːuri"), ("desola", "ˈdɛzola"),
+    ("espleto", "ˈɛspleto"), ("fagociti", "faˈɡɔtʃiti"), ("riesumo", "ˈrjɛzumo"), ("rubrico", "ˈrubriko"),
+    ("intimano", "ˈintimano"), ("deificano", "deˈifikano"), ("resuscita", "reˈsuʃʃita"),
+    ("valuta", "vaˈluta"), ("rubrica", "ruˈbrika"), ("costato", "koˈstato"),
     ("trionfano", "ˈtrjoɱfano"), ("rievoca", "ˈrjɛvoka"), ("rinvia", "riɱˈvia"),
     # the noun, the adjective and the name keep their reading
     ("isolano", "izoˈlano"), ("angolano", "aŋɡoˈlano"), ("trebbiano", "treˈbːjano"), ("salvino", "salˈvino"),
