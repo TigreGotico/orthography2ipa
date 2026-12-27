@@ -155,3 +155,23 @@ def test_a_title_before_a_hyphen_leaves_the_stress_on_the_last_part(dutch, word,
 ])
 def test_an_inflected_compound_keeps_the_vowels_of_its_second_part(dutch, word, expected):
     assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("verzamelen", "vəɹˈzaːmələn"),   # /vər.ˈzaː.mə.lə/
+    ("rommelen", "ˈrɔmələn"),         # /ˈrɔ.mə.lə/
+    ("lispelen", "ˈlɪspələn"),        # /ˈlɪs.pə.lə/
+])
+def test_a_verb_in_elen_has_no_second_part(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("geologie", "χeioulouˈχi"),      # /xeː.joː.loː.ˈɣiː/
+    ("geografie", "χeiouχraːˈfi"),    # /xeː.joː.ɣraː.ˈfiː/
+    ("geopend", "χəˈoupənt"),         # the prefix ge-
+    ("stereo", "ˈsteᵊreiou"),         # /ˈsteː.reː.joː/
+    ("ganzeoog", "ˈχɑnzəouχ"),        # /ˈxɑn.zə.oːx/
+])
+def test_e_before_a_vowel_is_a_schwa_only_in_a_prefix_or_a_first_part(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected

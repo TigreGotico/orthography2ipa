@@ -1809,13 +1809,13 @@ class Interpreter:
         return start, min(start + self.detect_stress(part, own), len(sylls) - 1)
 
     def _compound_base(self, lowered: str) -> Tuple[str, int]:
-        """The compound that *lowered* is an inflected form of, and the length of its second part."""
+        """The compound that *lowered* is, with an ending added, and the length of its second part."""
         for ending_length in self._neutral_lengths:
             bases = self._neutral.get(lowered[-ending_length:]) if ending_length < len(lowered) else None
             if bases is not None:
                 for base in bases:
                     stem = lowered[:-ending_length] + base
-                    length = self._compound_part(stem)
+                    length = self._compound_part(stem) if lowered.startswith(stem) else 0
                     if length:
                         return stem, length
                 break

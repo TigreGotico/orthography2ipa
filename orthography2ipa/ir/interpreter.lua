@@ -2788,7 +2788,7 @@ function P:_second_part(word, sylls, stressed)
   return {start, min(start + self:detect_stress(part, own), #sylls - 1)}
 end
 
--- The compound that lowered is an inflected form of, and the length of its second part.
+-- The compound that lowered is, with an ending added, and the length of its second part.
 function P:_compound_base(lowered)
   local size = slen(lowered)
   for _, ending_length in ipairs(self._neutral_lengths) do
@@ -2796,7 +2796,7 @@ function P:_compound_base(lowered)
     if bases then
       for _, base in ipairs(bases) do
         local stem = sl(lowered, 0, size - ending_length) .. base
-        local length = self:_compound_part(stem)
+        local length = startswith(lowered, stem) and self:_compound_part(stem) or 0
         if length > 0 then return stem, length end
       end
       break
