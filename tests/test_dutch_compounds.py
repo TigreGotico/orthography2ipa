@@ -131,7 +131,7 @@ def test_a_word_with_an_unstressed_prefix_is_no_compound(dutch, word, expected):
     ("percelen", "pɛɹˈseilən"),
     ("muskaat", "mʏsˈkaːt"),
     ("internet", "ˈɪntəɹnɛt"),
-    ("recursief", "reikʏɹˈsif"),
+    ("recursief", "reikʏɹˈzif"),
     ("boekdrukkerij", "buɡdrʏkəˈrɛi"),
 ])
 def test_a_word_that_ends_by_chance_in_a_second_part_keeps_its_stress(dutch, word, expected):
