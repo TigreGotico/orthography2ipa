@@ -207,7 +207,7 @@ def test_the_vowel_rules_leave_out_the_stems_that_the_x_rules_leave_out():
     # Portal, Lisbon: sexo sˈɛksu, complexo kõplˈɛksu, telex tɛlˈɛks, fecho fˈɐʃu. [ks] is not a palatal.
     ("pt-PT-x-lisbon", "sexo", "ˈsɛksu"),
     ("pt-PT-x-lisbon", "complexo", "kõˈplɛksu"),
-    ("pt-PT-x-lisbon", "telex", "tɨˈlɛks"),
+    ("pt-PT-x-lisbon", "telex", "tɛˈlɛks"),
     ("pt-PT-x-lisbon", "fecho", "ˈfɐʃu"),
     ("pt-PT-x-lisbon", "mexe", "ˈmɐʃɨ"),
     ("pt-AO", "conexão", "konɛkˈsɐ̃w̃"),
