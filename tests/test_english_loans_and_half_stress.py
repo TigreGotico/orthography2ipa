@@ -105,7 +105,17 @@ def test_consonants_and_weak_e(word, gb, us):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("conserve", "kənˈsɜːv"), ("documented", "ˈdɒkjʊmɛntɪd"), ("bookseller", "ˈbʊksɛlə"),
+    ("documented", "ˈdɒkjʊmɛntɪd"), ("bookseller", "ˈbʊksɛlə"),
 ])
 def test_the_new_rules_leave_other_words(word, ipa):
     assert G2P("en-GB").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, gb, us", [
+    ("termination", "ˌtɜːmɪˈneɪʃən", "ˌtɝmɪˈneɪʃən"),
+    ("organised", "ˈɔːɡənaɪzd", "ˈɔɹɡənaɪzd"), ("conserve", "kənˈsɜːv", "kənˈsɝv"),
+    ("magazine", "ˈmæɡəziːn", "ˈmæɡəzin"), ("elizabeth", "ɪˈlɪzəbəθ", "ɪˈlɪzəbəθ"),
+])
+def test_full_vowels_and_derived_stress(word, gb, us):
+    assert G2P("en-GB").transcribe_word(word) == gb
+    assert G2P("en-US").transcribe_word(word) == us

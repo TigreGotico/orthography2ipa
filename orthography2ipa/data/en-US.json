@@ -266,6 +266,26 @@
   },
   "allophone_rules": [
     {
+      "id": "EN_GB_ER_SECONDARY_NURSE",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "ɝ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "secondary",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CERTIFICATION, PERSONALITY, PERSPIRATION, TERMINATION",
+      "citation_status": "cited",
+      "notes": "⟨er⟩ before a consonant keeps its full vowel under secondary stress: certification, personality, perspiration, termination (Britfone, with [ˌɜː])."
+    },
+    {
       "id": "EN_GB_OLT",
       "phonemes": [
         "ɒ",
@@ -13208,6 +13228,16 @@
     "hallucination": "həlusəˈneɪʃən",
     "archbishop": "ɑɹtʃˈbɪʃəp",
     "warrants": "ˈwæɹənts",
-    "indigestion": "ɪndɪˈdʒɛstʃən"
+    "indigestion": "ɪndɪˈdʒɛstʃən",
+    "amazons": "ˈæməzɑnz",
+    "influenced": "ˈɪnfluənst",
+    "influences": "ˈɪnfluənsɪz",
+    "nuisance": "ˈnusəns",
+    "europe": "ˈjʊɹəp",
+    "euro": "ˈjʊɹoʊ",
+    "euros": "ˈjʊɹoʊz",
+    "neural": "ˈnʊɹəl",
+    "austria": "ˈɔstɹiə",
+    "bikinis": "bɪˈkiniz"
   }
 }

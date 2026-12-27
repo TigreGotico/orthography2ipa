@@ -111,6 +111,26 @@
   "collapse_geminates": true,
   "allophone_rules": [
     {
+      "id": "EN_GB_ER_SECONDARY_NURSE",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "ɜːɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "secondary",
+      "followed_by": "consonant",
+      "followed_by_grapheme_not": [
+        "r"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries CERTIFICATION, PERSONALITY, PERSPIRATION, TERMINATION",
+      "citation_status": "cited",
+      "notes": "⟨er⟩ before a consonant keeps its full vowel under secondary stress: certification, personality, perspiration, termination (Britfone, with [ˌɜː])."
+    },
+    {
       "id": "EN_GB_SECOND_OR",
       "phonemes": [
         "ɔːɹ",
@@ -2288,7 +2308,8 @@
     "earp": "ˈɜːɹp",
     "ballpark": "ˈbɔːlpɑːɹk",
     "kruger": "ˈkɹuːɡəɹ",
-    "storeroom": "ˈstɔːɹɹuːm"
+    "storeroom": "ˈstɔːɹɹuːm",
+    "divert": "daɪˈvɜːɹt"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {
