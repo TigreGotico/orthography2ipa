@@ -215,3 +215,18 @@ def test_each_pronoun_leaves_the_vowel_of_the_verb(lect, verb, vowel):
     for pronoun in ("", "ci", "la", "li", "lo", "mi", "gli"):
         stressed = engine.transcribe_word(verb + pronoun).split("ˈ")[1]
         assert next(c for c in stressed if c in "aeɛioɔu") == vowel, verb + pronoun
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn p. 100 '-izz- (suff. verb.) /-ˈidzdz-/: analizzo': each form of the verb
+    ("organizzi", "orɡaˈnidːzi"), ("utilizzava", "utiliˈdːzava"), ("analizzerebbe", "analidːzeˈrɛbːe"),
+    ("pubblicizzare", "pubːlitʃiˈdːzare"), ("tipizzo", "tiˈpidːzo"), ("realizziamo", "realiˈdːzjamo"),
+    ("umanizzare", "umaniˈdːzare"), ("rateizzo", "rateˈidːzo"),
+    # stems and names with /tsts/ first
+    ("indirizzi", "indiˈritːsi"), ("schizzava", "skiˈtːsava"), ("rizzarono", "riˈtːsarono"),
+    ("pizzicare", "pitːsiˈkare"), ("stizzito", "stiˈtːsito"), ("capizzi", "kaˈpitːsi"), ("svizzera", "ˈzvitːsera"),
+    # indicare: DìPIn 'indiko (io)
+    ("indico", "ˈindiko"), ("indica", "ˈindika"), ("indicano", "ˈindikano"),
+])
+def test_the_verb_suffix_izz_is_voiced(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
