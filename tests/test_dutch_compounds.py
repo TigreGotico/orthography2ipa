@@ -175,3 +175,37 @@ def test_a_verb_in_elen_has_no_second_part(dutch, word, expected):
 ])
 def test_e_before_a_vowel_is_a_schwa_only_in_a_prefix_or_a_first_part(dutch, word, expected):
     assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, stressed", [
+    # ANS §1.6.4.4, table 2, and INT for the infinitives.
+    ("herkend", "kɛnt"), ("hersteld", "stɛlt"), ("misbruikt", "brœykt"), ("omringd", "rɪŋt"),
+    ("ondertekend", "teikənt"), ("overhandigd", "ɦɑndəχt"), ("weerspiegelt", "spiχəlt"),
+    ("mishandel", "ɦɑndəl"), ("erken", "kɛn"),
+])
+def test_prefix_verbs_have_the_stress_on_the_stem(dutch, word, stressed):
+    assert dutch.transcribe_word(word).endswith("ˈ" + stressed)
+
+
+@pytest.mark.parametrize("word", ["herbouw", "misbruik", "omblazen"])
+def test_nouns_and_separable_verbs_keep_the_first_part(dutch, word):
+    """ANS §1.6.4.4, tables 3 and 5."""
+    assert dutch.transcribe_word(word).startswith("ˈ")
+
+
+@pytest.mark.parametrize("word, part", [
+    ("omgesproken", "χəsp"), ("losgespeld", "χəsp"), ("koffiebestelling", "bəst"),
+    ("ingewikkelder", "kəld"), ("achtduizender", "zənd"), ("haspeltje", "spəl"),
+    ("kerkgebruik", "χəb"), ("hardwareaanbieder", "rəa"),
+])
+def test_a_schwa_is_not_a_second_part(dutch, word, part):
+    assert part in dutch.transcribe_word(word)
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("bosbes", "ˈbɔzbɛs"), ("bosbesjes", "ˈbɔzbɛʃəs"), ("omgespen", "ˈɔmχɛspən"),
+    ("schatkelder", "ˈsχɑtkɛldəɹ"), ("kantoorgebouwen", "kɑnˈtoᵊɹχəbɑuən"),
+    ("kompassen", "kɔmˈpɑsən"), ("stadhuisje", "stɑtˈɦœyʃə"), ("bioptie", "biˈɔpsi"),
+])
+def test_second_parts_and_simple_words(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
