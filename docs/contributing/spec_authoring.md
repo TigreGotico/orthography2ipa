@@ -294,9 +294,9 @@ The test for a list is this question: can a grammar print the whole list as a cl
 | A stem of a compound, the stress position of one word | o2i-lexicons |
 | A form that a script made from a rule | Nowhere. Write the rule |
 
-A dictionary gives the reading of a word. It does not make a list of its headwords a rule. The answer is the same for every field: `word_exceptions`, `stress_words`, `second_stress_beginnings`, `compound_parts`, `noncohering_exceptions`, `composition`, and the `word` and `word_contains_grapheme` lists of a rule.
+A dictionary gives the reading of a word. It does not make a list of its headwords a rule. The answer is the same for every field: `word_exceptions`, `stress_words`, `second_stress_beginnings`, `compound_parts`, `noncohering_exceptions`, `composition`, `graphemes` keys of four letters or more, the alternatives of a sandhi spelling pattern, and the `word` and `word_contains_grapheme` lists of a rule.
 
-`scripts/check_word_lists.py` counts the entries of every field of every spec, and CI runs it. English, Italian, Dutch and Portuguese specs cannot gain one entry in any field. In another language a field can hold 100 entries, and `word_exceptions` 200. The limits are in `scripts/word_list_limits.json`, and they only go down. After you remove entries, write the lower limits:
+`scripts/check_word_lists.py` counts the entries of every field of every spec, and CI runs it. English, Italian, Dutch and Portuguese specs cannot gain one entry in any field, a cited ending or a new dialect included. When a cited grammar gives a closed class that such a spec needs, open a pull request that only raises the limit and names the source. The check is red on that pull request, and the maintainer decides. In another language a field can hold 100 entries, and `word_exceptions` 200. The limits are in `scripts/word_list_limits.json`, and they only go down. After you remove entries, write the lower limits:
 
 ```bash
 python3 -I scripts/check_word_lists.py --lower

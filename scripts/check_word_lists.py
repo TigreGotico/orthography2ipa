@@ -3,7 +3,10 @@
 A spec holds rules. Words that need a reading of their own belong in
 o2i-lexicons. This check counts the entries of every list and table of every
 spec, except the fields of ``FREE``, which hold letters, sounds or metadata. A
-field that this file does not know is counted.
+field that this file does not know is counted. Each record of a list counts,
+except a rule. Two kinds of word list inside ``FREE`` count too: the
+``graphemes`` and ``positional_graphemes`` keys of ``LONG`` letters or more
+(``graphemes.long``), and the alternatives of a sandhi spelling pattern.
 
 ``scripts/word_list_limits.json`` holds the limits:
 
@@ -12,7 +15,8 @@ field that this file does not know is counted.
   its language.
 - ``cap``: the limit of a field in any other spec, with ``*`` for the fields
   that it does not name.
-- ``limits``: the limit per spec and field.
+- ``limits``: the limit per spec and field. In a ``ratchet`` language it equals
+  the count, so a removal needs ``--lower``.
 
 The limits only go down. With ``--base``, the limits of the base ref are the
 ones that apply, and a limit that is higher than at the base fails.
@@ -41,6 +45,11 @@ OBJECTS = frozenset({
 })
 _CONTEXTS = [f"{side}_{kind}{slot}" for side in ("preceded_by", "followed_by")
              for kind in ("grapheme", "phoneme", "grapheme_not", "phoneme_not") for slot in ("", "_2", "_3")]
+#: Lists of rules. A record of any other list is an entry.
+RULES = frozenset({"allophone_rules", "sandhi_rules"})
+#: The letters of a grapheme key that is a word or a piece of one.
+LONG = 4
+SANDHI_SPELLINGS = ("left_spelling", "right_spelling", "left_joined_spelling", "right_joined_spelling")
 #: Fields of letters, sounds or metadata, with all that they hold.
 FREE = frozenset({
     "graphemes", "positional_graphemes", "allophones", "phonemes", "urls", "wikipedia", "location", "timespan",
@@ -70,11 +79,17 @@ def count(spec: dict) -> Dict[str, int]:
         elif isinstance(value, list):
             for item in value:
                 if isinstance(item, (dict, list)):
+                    found[path] += path not in RULES
                     walk(item, path, True)
                 else:
                     found[path] += 1
 
     walk(spec, "", True)
+    for table in ("graphemes", "positional_graphemes"):
+        found[f"{table}.long"] = sum(sum(map(str.isalpha, key)) >= LONG for key in spec.get(table) or ())
+    for rule in spec.get("sandhi_rules") or ():
+        for field in SANDHI_SPELLINGS:
+            found[f"sandhi_rules.{field}"] += (rule.get(field) or "").count("|")
     return {field: n for field, n in sorted(found.items()) if n}
 
 
@@ -102,6 +117,13 @@ def over(found: Dict[str, Dict[str, int]], limits: dict) -> List[str]:
             if n > limit(limits, code, field)]
 
 
+def slack(found: Dict[str, Dict[str, int]], limits: dict) -> List[str]:
+    """The limits of the ratchet languages that are above the count."""
+    return [f"{code}: {field} has {found.get(code, {}).get(field, 0)} entries, and the limit is {n}: run --lower"
+            for code, fields in limits["limits"].items() if code.split("-")[0] in limits["ratchet"]
+            for field, n in fields.items() if n > found.get(code, {}).get(field, 0)]
+
+
 def raised(old: dict, new: dict) -> List[str]:
     """What *new* permits and *old* does not."""
     out = [f"the ratchet no longer covers {lang}" for lang in sorted(set(old["ratchet"]) - set(new["ratchet"]))]
@@ -117,14 +139,19 @@ def raised(old: dict, new: dict) -> List[str]:
 
 
 def lowered(limits: dict, found: Dict[str, Dict[str, int]]) -> dict:
-    """*limits* with each limit at the present count, where that is lower."""
+    """*limits* with each limit at the present count, where that is lower. A row of 0 stays
+    outside the ratchet, because a field with no row has the cap there."""
     rows = {code: {field: min(n, found.get(code, {}).get(field, 0)) for field, n in fields.items()}
             for code, fields in limits["limits"].items()}
     return {**limits, "limits": {code: kept for code, fields in rows.items()
-                                 if (kept := {f: n for f, n in fields.items() if n})}}
+                                 if (kept := {f: n for f, n in fields.items()
+                                             if n or code.split("-")[0] not in limits["ratchet"]})}}
 
 
 def at_ref(ref: str) -> Optional[dict]:
+    """The limits at *ref*, or ``None`` when *ref* has no limits file."""
+    subprocess.run(["git", "-C", str(REPO), "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+                   check=True, stdout=subprocess.DEVNULL)
     shown = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{LIMITS}"], capture_output=True, text=True)
     return json.loads(shown.stdout) if shown.returncode == 0 else None
 
@@ -141,7 +168,7 @@ def main() -> int:
         limits = lowered(limits, found)
         args.limits.write_text(json.dumps(limits, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     base = at_ref(args.base) if args.base else None
-    problems = over(found, limits)
+    problems = over(found, limits) + slack(found, limits)
     if base is not None:
         problems = sorted({*problems, *over(found, base), *raised(base, limits)})
     print(f"{len(found)} specs, {sum(map(sum, (f.values() for f in found.values())))} entries counted, "

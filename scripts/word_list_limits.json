@@ -8,7 +8,14 @@
    "allophone_rules.word_contains_grapheme_not": 120
   },
   "arb": {
-   "allophone_rules.word_contains_grapheme_not": 120
+   "allophone_rules.word_contains_grapheme_not": 120,
+   "graphemes.long": 128
+  },
+  "arz-EG": {
+   "graphemes.long": 126
+  },
+  "ayl": {
+   "graphemes.long": 112
   },
   "en-CA": {
    "allophone_rules.word_contains_grapheme": 205,
@@ -21,6 +28,7 @@
    "allophone_rules.word_contains_grapheme": 3107,
    "allophone_rules.word_contains_grapheme_not": 1576,
    "grammatical_endings": 127,
+   "graphemes.long": 1,
    "stress.antepenult_stress_endings": 54,
    "stress.cliticless_words": 3,
    "stress.final_stress_endings": 4,
@@ -47,7 +55,11 @@
    "allophone_rules.word_contains_grapheme": 1137,
    "allophone_rules.word_contains_grapheme_not": 803,
    "grammatical_endings": 21,
+   "graphemes.long": 1,
    "word_exceptions": 5966
+  },
+  "fr-FR": {
+   "sandhi_rules.right_spelling": 278
   },
   "ie": {
    "stress.antepenult_stress_endings": 163,
@@ -57,6 +69,7 @@
    "allophone_rules.word": 16327,
    "allophone_rules.word_contains_grapheme": 177,
    "allophone_rules.word_contains_grapheme_not": 76,
+   "composition.first": 146,
    "composition.first.stems": 285,
    "stress.antepenult_stress_endings": 494,
    "stress.closed_hiatus.onsets": 7,
@@ -96,17 +109,23 @@
    "allophone_rules.word_contains_grapheme": 79,
    "allophone_rules.word_contains_grapheme_not": 44,
    "grammatical_endings": 12,
+   "graphemes.long": 3,
+   "positional_graphemes.long": 7,
    "word_exceptions": 224
   },
   "nl-BE-x-antwerp": {
+   "positional_graphemes.long": 2,
    "word_exceptions": 124
   },
   "nl-NL": {
    "allophone_rules.word": 216,
    "allophone_rules.word_contains_grapheme": 1604,
    "allophone_rules.word_contains_grapheme_not": 456,
+   "composition.first": 1337,
    "composition.first.stems": 2208,
    "grammatical_endings": 12,
+   "graphemes.long": 11,
+   "positional_graphemes.long": 9,
    "stress.antepenult_stress_endings": 107,
    "stress.cliticless_words": 26,
    "stress.compound_links": 6,
@@ -117,6 +136,7 @@
    "stress.schwa_rimes": 10,
    "stress.second_stress_beginnings": 57,
    "stress.stress_words": 8068,
+   "stress.syllable_tables.prefix_boundaries.entries": 369,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
    "stress.unstressed_prefixes": 80,
@@ -129,9 +149,12 @@
    "allophone_rules.word_contains_grapheme": 49,
    "allophone_rules.word_contains_grapheme_not": 24,
    "grammatical_endings": 1,
+   "graphemes.long": 2,
+   "positional_graphemes.long": 5,
    "word_exceptions": 2534
   },
   "nl-NL-x-polder": {
+   "graphemes.long": 1,
    "word_exceptions": 562
   },
   "pt-AO": {
@@ -153,12 +176,15 @@
    "stress.noncohering_bases": 776,
    "stress.noncohering_exceptions": 4293,
    "stress.noncohering_suffixes": 9,
+   "stress.syllable_tables.prefix_boundaries.entries": 4,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 8,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 18,
    "stress.syllable_tables.seams.closed_next.letters": 1,
    "stress.syllable_tables.seams.closed_next.vowels": 10,
    "stress.syllable_tables.seams.stems.entries": 26,
    "stress.syllable_tables.seams.stems.next": 2,
+   "stress.syllable_tables.seams.suffixes.entries": 4,
+   "stress.syllable_tables.stem_cuts.entries": 37,
    "stress.tonic_after_diphthong": 4,
    "stress.written_join": 1,
    "stress.written_split": 2,
@@ -180,7 +206,9 @@
    "allophone_rules.word": 2744,
    "allophone_rules.word_contains_grapheme": 655,
    "allophone_rules.word_contains_grapheme_not": 160,
+   "composition.first": 162,
    "composition.first.stems": 3405,
+   "sandhi_rules.right_joined_spelling": 238,
    "stress.cliticless_words": 42,
    "stress.closed_hiatus.atonic_onsets": 27,
    "stress.closed_hiatus.codas": 5,
@@ -194,12 +222,15 @@
    "stress.noncohering_exceptions": 4293,
    "stress.noncohering_suffixes": 9,
    "stress.stress_words": 143,
+   "stress.syllable_tables.prefix_boundaries.entries": 4,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 8,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 18,
    "stress.syllable_tables.seams.closed_next.letters": 1,
    "stress.syllable_tables.seams.closed_next.vowels": 10,
    "stress.syllable_tables.seams.stems.entries": 26,
    "stress.syllable_tables.seams.stems.next": 2,
+   "stress.syllable_tables.seams.suffixes.entries": 4,
+   "stress.syllable_tables.stem_cuts.entries": 37,
    "stress.tonic_after_diphthong": 4,
    "stress.written_join": 1,
    "stress.written_split": 2,
@@ -265,6 +296,9 @@
   },
   "pt-TL": {
    "word_exceptions": 3
+  },
+  "vi": {
+   "graphemes.long": 123
   }
  },
  "ratchet": [

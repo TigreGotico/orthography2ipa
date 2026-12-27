@@ -1,6 +1,7 @@
 """The word-list guard fails on each way to put words in a spec."""
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -36,6 +37,11 @@ def test_the_counts():
     {"a_new_field": ["casa"]},
     {"a_new_table": {"casa": 1}},
     {"stress": {"a_new_table": {"casa": 1}}},
+    {"graphemes": {"casa": ["kaza"]}},
+    {"positional_graphemes": {"casa": {"word_initial": ["kaza"]}}},
+    {"composition": {"first": [{"element": "auto"}]}},
+    {"a_new_list": [{"word": "casa", "ipa": "kaza"}]},
+    {"sandhi_rules": [{"id": "S", "left_spelling": "^(?:casa|cosa)$"}]},
 ])
 def test_one_more_word_fails_in_any_field(change):
     assert _problems({**SPEC, **change})
@@ -69,6 +75,29 @@ def test_a_limit_can_go_down():
     assert guard.raised(LIMITS, guard.lowered(LIMITS, {"it": {"word_exceptions": 1}})) == []
 
 
+def test_a_row_of_zero_stays_outside_the_ratchet():
+    old = {**LIMITS, "limits": {"ie": {"stress.final_stress_endings": 40}}}
+    new = guard.lowered(old, {})
+    assert new["limits"] == {"ie": {"stress.final_stress_endings": 0}}
+    assert guard.raised(old, new) == []
+
+
+def test_a_removal_needs_a_lower_limit():
+    found = {"it": guard.count({**SPEC, "word_exceptions": {"a": "a"}})}
+    assert guard.slack(found, LIMITS) and not guard.slack(found, guard.lowered(LIMITS, found))
+
+
+def test_letters_of_a_spelling_are_not_words():
+    spec = {"code": "it", "graphemes": {"sch": ["sk"], "gli": ["ʎ"]}, "sandhi_rules": [{"id": "S", "left_spelling": "a$"}]}
+    assert guard.count(spec) == {}
+
+
+def test_an_unknown_base_fails():
+    with pytest.raises(subprocess.CalledProcessError):
+        guard.at_ref("no-such-ref")
+
+
 def test_the_specs_are_inside_the_limits():
     limits = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))
-    assert guard.over(guard.counts(), limits) == []
+    found = guard.counts()
+    assert guard.over(found, limits) + guard.slack(found, limits) == []
