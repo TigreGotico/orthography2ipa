@@ -165,6 +165,23 @@ def test_the_stress_mark_stands_before_a_long_affricate_of_the_clitic():
     assert G2P("it-IT").transcribe_word("mezz'ora") == "meˈdːzora"  # Collins, "mezzora": [medˈdzora]
 
 
-def test_an_elided_word_has_one_candidate_reading():
-    g2p = G2P("it-IT")
-    assert g2p.word_candidates("l'ultima", k=5) == [g2p.transcribe_word("l'ultima")]
+@pytest.mark.parametrize("tag, word, expected", [
+    # Barbosa & Albano 2004: 228: dental plosives are affricates before [i].
+    ("pt-BR", "d'escola", "d͡ʒisˈkɔlɐ"),
+    ("pt-BR", "t'espera", "t͡ʃisˈpɛɾɐ"),
+    ("pt-BR", "d'inverno", "d͡ʒĩˈvɛɾnu"),
+    ("pt-BR", "d'água", "ˈdaɡwɐ"),
+    ("pt-BR", "d'hipólito", "d͡ʒiˈpɔlitu"),
+])
+def test_the_clitic_consonant_has_the_value_before_the_first_sound_of_the_host(tag, word, expected):
+    assert G2P(tag).transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("tag, clitic, host", [("it-IT", "l'", "accento"), ("fr-FR", "l'", "homme")])
+def test_an_elided_word_has_the_candidate_readings_of_its_host(tag, clitic, host):
+    g2p = G2P(tag)
+    hosts = [r.replace("ˈ", "") for r in g2p.word_candidates(host, k=5)]
+    assert len(hosts) > 1
+    assert [r.replace("ˈ", "") for r in g2p.word_candidates(clitic + host, k=5)] == ["l" + r for r in hosts]
+    detailed = g2p.transcribe_detailed(clitic + host, search="beam")
+    assert len(detailed.words[0].candidates) == len(g2p.transcribe_detailed(host, search="beam").words[0].candidates)

@@ -177,7 +177,7 @@ The value is the weakest link of three signals, each normalised to `[0, 1]`. The
 
 `G2P.word_candidates(word, *, k=5, beam_width=None) -> List[str]` returns the top *k* full transcriptions of one word, best first. A caller that reranks the lattice then needs no copy of the word-final pipeline. Each string has passed the same word-final stages as `transcribe_word`. These are geminate collapse, the rewrite of grammatical endings, the stress mark, and the lexicon or `word_exceptions` override.
 
-The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
+The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with an elided clitic has the readings of its host, each with the clitic before it. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
 
 `G2P.candidates` is a different method. It returns the raw `IPAPath` beam paths, with none of those stages applied:
 

@@ -803,9 +803,10 @@ class G2P:
         ``beam_width=1`` for the greedy path.
 
         Duplicates collapse, so the list can be shorter than *k*. An
-        override, a word with an elided clitic, a hyphen-joined compound or a word that ends in a
-        ``noncohering_suffixes`` entry gives one reading. A word with no
-        pronounceable output gives an empty list.
+        override, a hyphen-joined compound or a word that ends in a
+        ``noncohering_suffixes`` entry gives one reading. A word with an elided
+        clitic gives the readings of its host, each with the clitic. A word
+        with no pronounceable output gives an empty list.
         """
         if k < 1:
             raise ValueError(f"k must be >= 1, got {k}")
@@ -817,9 +818,14 @@ class G2P:
         if override is not None:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
-                or it._elided_hosts(word) or it.noncohering_split(word) is not None):
+                or not (elided := it._elided_hosts(word)) and it.noncohering_split(word) is not None):
             compound = self.transcribe_word(word)
             return [compound] if compound else []
+        if elided:
+            apostrophe, host = elided[0]
+            readings = (it._join_clitic(word, apostrophe, reading)
+                        for reading in self.word_candidates(host, k=k, beam_width=width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         paths = it._apply_ending(word, it._word_paths(word, width))
         out: List[str] = []
         for path in paths[:k] or [((word,), 0, ())]:
