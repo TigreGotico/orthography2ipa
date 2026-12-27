@@ -230,3 +230,36 @@ def test_each_pronoun_leaves_the_vowel_of_the_verb(lect, verb, vowel):
 ])
 def test_the_verb_suffix_izz_is_voiced(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn p. 97 '-ano (3 pl.) /-ˈ-ano/', p. 100 '-ino (3 pl.) /-ˈ-ino/': the stressed vowel of the first person
+    ("accennano", "aˈtːʃenːano"), ("accennino", "aˈtːʃenːino"), ("acidificano", "atʃiˈdifikano"),
+    ("giustifichi", "dʒuˈstifiki"), ("soffochi", "ˈsɔfːoki"), ("moraleggiano", "moraˈledːʒano"),
+    ("inaugurano", "iˈnawɡurano"), ("reiterano", "reˈiterano"), ("duellano", "duˈɛlːano"),
+    # the noun, the diminutive and the name keep their reading
+    ("tettino", "teˈtːino"), ("terzino", "terˈtsino"), ("mendico", "menˈdiko"), ("panino", "paˈnino"),
+])
+def test_present_forms_keep_the_stress_of_the_verb(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("arabe", "ˈarabe"), ("languidi", "ˈlaŋɡwidi"), ("postume", "ˈpɔstume"), ("setole", "ˈsetole"),
+    ("soprabito", "soˈprabito"), ("penultimo", "peˈnultimo"), ("lascito", "ˈlaʃʃito"),
+    # DìPIn p. 100 '-ismo /-ˈizmo/: ateismo'
+    ("ateismo", "ateˈizmo"), ("eroismo", "eroˈizmo"), ("cucchiaino", "kukːjaˈino"), ("spogliatoi", "spoʎʎaˈtoi"),
+])
+def test_inflected_forms_keep_the_stress_of_the_headword(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect", ["toscana", "umbria", "marche", "roma"])
+@pytest.mark.parametrize("verb,forms", [("svelo", ("svelano", "svelino")), ("menomo", ("menomano", "menomino"))])
+def test_a_lect_gives_the_plural_the_vowel_of_its_singular(lect, verb, forms):
+    engine = G2P(f"it-IT-x-{lect}")
+    vowel = engine.transcribe_word(verb).split("ˈ")[1]
+    vowel = next(c for c in vowel if c in "eɛ")
+    for form in forms:
+        stressed = engine.transcribe_word(form).split("ˈ")[1]
+        assert next(c for c in stressed if c in "aeɛioɔu") == vowel, form
