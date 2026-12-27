@@ -19,8 +19,22 @@ def g2p():
     ("metacarpiano", "mɛtɐkɐɾˈpjɐnu"),
     ("motociclo", "mɔtɔˈsiklu"),
     ("autorrádio", "awtɔˈʁadju"),
+    ("alossómico", "ɐlɔˈsɔmiku"),
+    ("anemoterápico", "ɐnɨmɔtɨˈɾapiku"),
+    ("antropomórfico", "ɐ̃tɾɔpɔˈmɔɾfiku"),
 ])
 def test_open_vowels(g2p, word, expected):
+    assert g2p.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("biófobo", "biˈɔfubu"),
+    ("antiácido", "ɐ̃tiˈasidu"),
+    ("antiálgico", "ɐ̃tiˈaɫʒiku"),
+    ("bioindicador", "biɔĩdikɐˈdoɾ"),
+    ("piá", "piˈa"),
+])
+def test_a_prefix_keeps_its_i_before_a_vowel(g2p, word, expected):
     assert g2p.transcribe_word(word) == expected
 
 
@@ -30,6 +44,7 @@ def test_open_vowels(g2p, word, expected):
     ("autoridade", "awtuɾiˈdadɨ"),
     ("autor", "awˈtoɾ"),
     ("autora", "awˈtoɾɐ"),
+    ("automóvel", "awtuˈmɔvɛɫ"),
     ("polícia", "puˈlisjɐ"),
     ("policial", "puliˈsjaɫ"),
     ("psicologia", "psikuluˈʒiɐ"),
