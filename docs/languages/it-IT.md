@@ -144,10 +144,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82278 | 0.0263 | yes |
-| `clips_it` ([TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa)) | `it-IT` | gold | lexicon-unverified | CC BY-SA 4.0 | 349110 | 0.0186 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2203 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0833 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `it` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 82278 | 0.0223 | yes |
+| `clips_it` ([TigreGotico/clips-italian-lexicon-ipa](https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa)) | `it-IT` | gold | lexicon-unverified | CC BY-SA 4.0 | 349110 | 0.0172 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `it-IT` | generated | espeak-derived | CC BY 4.0 | 4583 | 0.2200 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `it` | generated | epitran-derived | CC0 1.0 | 48570 | 0.0811 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -266,13 +266,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
 
-Whole-word exceptions (917): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈoza], ⟨affettuose⟩ [afːetːuˈoze], ⟨affettuosi⟩ [afːetːuˈozi], ⟨affettuoso⟩ [afːetːuˈozo], ⟨affluenza⟩ [afːluˈɛntsa], ⟨affluenze⟩ [afːluˈɛntse], ⟨africa⟩ [ˈafrika], ⟨afrodisiaca⟩ [afrodiˈziaka], and 887 more in the spec file.
+Whole-word exceptions (1082): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acariasi⟩ [akaˈriazi], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈoza], ⟨affettuose⟩ [afːetːuˈoze], ⟨affettuosi⟩ [afːetːuˈozi], ⟨affettuoso⟩ [afːetːuˈozo], ⟨affluente⟩ [afːluˈɛnte], ⟨affluenti⟩ [afːluˈɛnti], ⟨affluenza⟩ [afːluˈɛntsa], and 1052 more in the spec file.
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 86 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 90 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -284,26 +284,26 @@ The spec applies 86 allophone rules after the letters are read. The change colum
 | `IT_GEMINATE_SC_SLOT_AFTER_CI` | /ʃi/ → [ʃʃi], after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
 | `IT_GEMINATE_TS_AFTER_CI` | /ts/ → [tts], before a vowel, spelled ⟨z⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩ | - | - |
 | `IT_ZZ_VOICED_STEM` | /tːs/ → [dːz], spelled ⟨zz⟩, with more context in the spec | - | - |
-| `IT_ZZ_VOICED_FORMS` | /tːs/ → [dːz], spelled ⟨zz⟩, in 16 listed words | - | - |
+| `IT_ZZ_VOICED_FORMS` | /tːs/ → [dːz], spelled ⟨zz⟩, in 43 listed words | - | - |
 | `IT_Z_VOICELESS_WORD` | /ts/ → [ts], spelled ⟨z⟩, in 2 listed words | - | - |
 | `IT_Z_VOICED_STEM` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, with more context in the spec | - | - |
-| `IT_Z_VOICED_FORMS` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, in 20 listed words | - | - |
+| `IT_Z_VOICED_FORMS` | /ts/ → [dz], spelled ⟨z⟩, after ⟨n⟩ ⟨r⟩, in 25 listed words | - | - |
 | `IT_Z_VOICED_LONG_STEM` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, with more context in the spec | - | - |
-| `IT_Z_VOICED_LONG_FORMS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, in 4 listed words | - | - |
+| `IT_Z_VOICED_LONG_FORMS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, in 5 listed words | - | - |
 | `IT_S_VOICELESS_STEM` | /z/ → [s], after a vowel, before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
-| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 41 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 33 listed words | - | - |
-| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 110 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 78 listed words | - | - |
-| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 1994 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1648 listed words | - | - |
-| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1665 listed words | - | - |
+| `IT_O_CLOSE_HEADWORD` | /o ɔ/ → [o], stressed, spelled ⟨o⟩, in 228 listed words | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_O_CLOSE_HEADWORD_IO` | /jo/ → [jo], stressed, in 59 listed words | - | - |
+| `IT_E_CLOSE_HEADWORD` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, in 545 listed words | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_E_CLOSE_HEADWORD_IE` | /je/ → [je], stressed, in 101 listed words | - | - |
+| `IT_E_OPEN_HEADWORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 4334 listed words | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_E_OPEN_HEADWORD_IE` | /je/ → [jɛ], stressed, in 1697 listed words | - | - |
+| `IT_E_OPEN_HEADWORD_EI` | /ej/ → [ɛj], stressed, in 1723 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_REGIONAL` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 46 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_HEADWORD_IE_REGIONAL` | /je/ → [jɛ], stressed, in 46 listed words | - | - |
 | `IT_E_OPEN_HEADWORD_EI_REGIONAL` | /ej/ → [ɛj], stressed, in 46 listed words | - | - |
-| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 1800 listed words | - | [Canepari 2026](#src-canepari2026) |
-| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1452 listed words | - | - |
-| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1456 listed words | - | - |
+| `IT_O_OPEN_HEADWORD` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 3590 listed words | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_O_OPEN_HEADWORD_IO` | /jo/ → [jɔ], stressed, in 1771 listed words | - | - |
+| `IT_O_OPEN_HEADWORD_OI` | /oj/ → [ɔj], stressed, in 1520 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_REGIONAL` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, in 20 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_HEADWORD_IO_REGIONAL` | /jo/ → [jɔ], stressed, in 20 listed words | - | - |
 | `IT_O_OPEN_HEADWORD_OI_REGIONAL` | /oj/ → [ɔj], stressed, in 20 listed words | - | - |
@@ -330,8 +330,11 @@ The spec applies 86 allophone rules after the letters are read. The change colum
 | `IT_INHERENT_GEMINATE_SC_BEFORE_I` | /ʃi/ → [ʃʃi], after a vowel | ⟨pesci⟩ [ˈpeʃʃi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_GLI_FINAL` | /ʎ/ → [ʎʎ], after [a] [e] [ɛ] [i] [o] [ɔ] [u], before [i] | ⟨figli⟩ [ˈfiʎʎi] | [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_INHERENT_GEMINATE_SC` | /ʃ/ → [ʃʃ], after a vowel, before a vowel | ⟨pesce⟩ [peʃʃe] | [Krämer 2009](#src-kramer2009) |
+| `IT_Z_VOICED_BETWEEN_VOWELS` | /ts/ → [ddz], after a vowel, spelled ⟨z⟩, before ⟨a⟩ ⟨e⟩ ⟨o⟩ ⟨u⟩ ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ò⟩ and 10 more, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | [Krämer 2009](#src-kramer2009) |
+| `IT_S_ENCLITIC` | /z/ → [s], spelled ⟨s⟩, after ⟨o⟩, before ⟨i⟩ ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_S_ENCLITIC_WORD` | /z/ → [s], spelled ⟨s⟩, before ⟨i⟩, in 12 listed words, with more context in the spec | - | - |
 | `IT_S_VOICING_BEFORE_VOICED_C` | /s/ → [z], before [b] [d] [ɡ] [v] [m] [n] [ɲ] [l] and 4 more | ⟨sbagliare⟩ [zbaʎʎare] | [Krämer 2009](#src-kramer2009), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
@@ -349,6 +352,7 @@ The spec applies 86 allophone rules after the letters are read. The change colum
 | `IT_E_OPEN_ENZ` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_ENT` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_END` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
+| `IT_EW_OPEN` | /ew/ → [ɛw], stressed, spelled ⟨eu⟩ | - | [Canepari 2026](#src-canepari2026) |
 | `IT_JE_OPEN` | /je/ → [jɛ], stressed, spelled ⟨ie⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_WO_OPEN` | /wo/ → [wɔ], stressed, spelled ⟨uo⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_KEEP_FINAL_C` | /e ɛ/ → [e], stressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
