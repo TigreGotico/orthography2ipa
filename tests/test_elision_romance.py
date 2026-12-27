@@ -138,3 +138,33 @@ def test_many_elisions_before_a_non_clitic_host_take_linear_time(lang):
     o2i.transcribe(word, lang)
     G2P(lang).transcribe_word(word)
     assert time.perf_counter() - start < 20
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("ultima", "ˈlultima"),        # Treccani, Vocabolario, "ultimo": ùltimo
+    ("anima", "ˈlanima"),          # Treccani, Vocabolario, "anima": ànima
+    ("autosalone", "lawtosaˈlone"),  # auto + salone: the ⟨s⟩ starts the second element
+])
+def test_an_elided_article_leaves_the_reading_of_its_noun_unchanged(word, expected):
+    assert G2P("it-IT").transcribe_word("l'" + word) == expected
+
+
+@pytest.mark.parametrize("tag, clitic, words", [
+    ("it-IT", "l'", "ultima anima isola opera albero aerosol antisemita azienda uomini"),
+    ("fr-FR", "l'", "hiver eau homme arbre idée"),
+    ("ca", "l'", "home aigua illa arbre"),
+])
+def test_a_host_reads_as_it_does_alone(tag, clitic, words):
+    g2p = G2P(tag)
+    for word in words.split():
+        elided, alone = g2p.transcribe_word(clitic + word), g2p.transcribe_word(word)
+        assert elided.replace("ˈ", "") == "l" + alone.replace("ˈ", ""), word
+
+
+def test_the_stress_mark_stands_before_a_long_affricate_of_the_clitic():
+    assert G2P("it-IT").transcribe_word("mezz'ora") == "meˈdːzora"  # Collins, "mezzora": [medˈdzora]
+
+
+def test_an_elided_word_has_one_candidate_reading():
+    g2p = G2P("it-IT")
+    assert g2p.word_candidates("l'ultima", k=5) == [g2p.transcribe_word("l'ultima")]

@@ -769,7 +769,7 @@ class Interpreter:
             return clitic + host_ipa
         if not any(self._c(c, "ipa_vowel") for c in clitic):
             return host_ipa[0] + clitic + host_ipa[1:]
-        segments = self.segment(clitic, self._affricates)
+        segments = self.segment(clitic, self._mark_atoms)
         if self._c(segments[-1][0], "ipa_vowel"):
             return clitic + host_ipa
         return "".join(segments[:-1]) + host_ipa[0] + segments[-1] + host_ipa[1:]
@@ -2860,8 +2860,12 @@ class Interpreter:
                          key: Optional[str] = None) -> WordResult:
         override = forced if forced is not None else self._override_for(key or word, lexicon)
         paths = []
-        split = None if override is not None or key is not None else self.noncohering_split(word)
-        if split is not None:
+        plain = override is None and key is None
+        elided = next(iter(self._elided_hosts(word)), None) if plain else None
+        split = self.noncohering_split(word) if plain and elided is None else None
+        if elided is not None:
+            ipa = self._join_clitic(self._clitic_ipa(word, elided[0]), self.transcribe_word(elided[1], width, lexicon).ipa)
+        elif split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
             for final, joined in self._noncohering.get("final", ()):
                 if base.endswith(final):

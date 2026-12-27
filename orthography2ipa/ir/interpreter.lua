@@ -36,7 +36,7 @@ M.SEMANTICS = {
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
+  internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
@@ -1428,7 +1428,7 @@ function P:_join_clitic(clitic, host_ipa)
   local vowel = false
   for _, c in ipairs(chars(clitic)) do if self:_c(c, "ipa_vowel") then vowel = true; break end end
   if not vowel then return at(host_ipa, 0) .. clitic .. sl(host_ipa, 1) end
-  local segments = self:segment(clitic, self._affricates)
+  local segments = self:segment(clitic, self._mark_atoms)
   if self:_c(at(segments[#segments], 0), "ipa_vowel") then return clitic .. host_ipa end
   return concat(segments, "", 1, #segments - 1) .. at(host_ipa, 0) .. segments[#segments] .. sl(host_ipa, 1)
 end
@@ -3947,6 +3947,10 @@ end
 function P:transcribe_word(word, width)
   local override = self:_override_for(word)
   if override ~= nil then return self:_finalize(word, override, nil, false) end
+  local elided = self:_elided_hosts(word)[1]
+  if elided ~= nil then
+    return self:_join_clitic(self:_clitic_ipa(word, elided[1]), self:transcribe_word(elided[2], width))
+  end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)
