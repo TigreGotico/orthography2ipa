@@ -297,11 +297,19 @@ def test_izz_is_voiced_in_the_verb_suffix_only(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
 
 
+def test_one_verb_and_one_compound_have_one_z():
+    italian = G2P("it-IT")
+    assert [italian.transcribe_word(w) for w in ("rattizzo", "rattizza", "rattizzare", "derattizza")] == \
+        ["raˈtːitːso", "raˈtːitːsa", "ratːiˈtːsare", "deraˈtːidːza"]
+    for lect in ("umbria", "marche", "roma", "toscana"):
+        assert G2P(f"it-IT-x-{lect}").transcribe_word("automezzo") == "awtoˈmɛdːzo", lect
+
+
 @pytest.mark.parametrize("word,ipa", [
     # DìPIn headwords: valuto 'valuto, commuto 'kOmmuto, sollecito sol'lecito, trionfo tri'onfo, rievoco ri'Evoko
     ("valutano", "ˈvalutano"), ("commutano", "ˈkɔmːutano"), ("sollecitano", "soˈlːetʃitano"),
     ("commuto", "ˈkɔmːuto"), ("istigo", "ˈistiɡo"), ("appuri", "ˈapːuri"), ("desola", "ˈdɛzola"),
-    ("espleto", "ˈɛspleto"), ("fagociti", "faˈɡɔtʃiti"), ("riesumo", "ˈrjɛzumo"), ("rubrico", "ˈrubriko"),
+    ("espleto", "ˈɛspleto"), ("fagociti", "faˈɡɔtʃiti"), ("fagocito", "faˈɡɔtʃito"), ("fagocita", "faˈɡɔtʃita"), ("riesumo", "ˈrjɛzumo"), ("rubrico", "ˈrubriko"),
     ("intimano", "ˈintimano"), ("deificano", "deˈifikano"), ("resuscita", "reˈsuʃʃita"),
     ("valuta", "vaˈluta"), ("rubrica", "ruˈbrika"), ("costato", "koˈstato"),
     ("trionfano", "ˈtrjoɱfano"), ("rievoca", "ˈrjɛvoka"), ("rinvia", "riɱˈvia"),
