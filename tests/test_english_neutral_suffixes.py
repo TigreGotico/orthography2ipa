@@ -13,7 +13,7 @@ def engines():
 # The base has its entry in Britfone or in Jones 1919: dictate, tutorial, conform, surveyor, interest,
 # prejudice, sacrifice, romantic, individual, volunteer, referee, email, seaweed.
 @pytest.mark.parametrize("word, ipa", [
-    ("dictated", "dɪkˈteɪtɪd"), ("tutorials", "təˈtɔːɹiəlz"), ("conforms", "kənˈfɔːmz"),
+    ("dictated", "dɪkˈteɪtɪd"), ("tutorials", "tjuːˈtɔːɹiəlz"), ("conforms", "kənˈfɔːmz"),
     ("surveyors", "səˈveɪəz"), ("emotionally", "ɪˈməʊʃənəli"), ("romanticism", "ɹəˈmæntɪsɪzəm"),
     ("volunteered", "ˌvɒlənˈtɪəd"), ("insanely", "ɪnˈseɪnli"), ("academies", "əˈkædɪmiz"),
     ("interested", "ˈɪntɹɪstɪd"), ("sacrificed", "ˈsækɹɪfaɪst"),
@@ -50,7 +50,7 @@ def test_word_rows(engines, code, word, ipa):
 # Compounds, and bases that are another word (Jones 1919: orifice, precipice, tablespoon, bumble-bee, overseer, dissuade).
 @pytest.mark.parametrize("word, ipa", [
     ("overpriced", "ˈəʊvəpɹaɪst"), ("orifices", "ˈɒɹɪfaɪsɪz"), ("precipices", "ˈpɹɛsɪpaɪsɪz"),
-    ("appendices", "əˈpɛndaɪsɪz"), ("policed", "pəˈliːst"), ("moralism", "ˈmɒɹəlɪzəm"),
+    ("appendices", "əˈpɛndɪsiːz"), ("policed", "pəˈliːst"), ("moralism", "ˈmɒɹəlɪzəm"),
     ("localism", "ˈləʊkəlɪzəm"), ("tablespoons", "ˈteɪblɛspuːnz"), ("bumblebees", "ˈbʌmblɪbiːz"),
     ("overseers", "ˈəʊvəsɪəz"), ("falconer", "ˈfælkənə"), ("impish", "ˈɪmpɪʃ"),
     ("emailing", "ˈiːmeɪlɪŋ"), ("emailed", "ˈiːmeɪld"), ("dissuade", "dɪˈsweɪd"), ("eyewitness", "ˈaɪwɪtnəs"),

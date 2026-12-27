@@ -91,6 +91,10 @@ WORDS = [
     ("viruses", "ˈvaɪəɹəsɪz", "ˈvaɪɹəsɪz"), ("sponsored", "ˈspɒnsəd", "ˈspɑnsɚd"),
     ("measurement", "ˈmɛʒəmənt", "ˈmɛʒɚmənt"), ("barriers", "ˈbæɹiəz", "ˈbæɹiɚz"),
     ("justifiable", "ˈdʒʌstɪfaɪəbəl", "ˈdʒʌstɪfaɪəbəl"),
+    # Britfone and CMUdict
+    ("dichotomy", "daɪˈkɒtəmi", "daɪˈkɑtəmi"), ("phlegm", "ˈflɛm", "ˈflɛm"), ("hyphen", "ˈhaɪfən", "ˈhaɪfən"),
+    ("onomatopoeia", "ɒnəmætəˈpiːə", "ɑnəmætəˈpiə"), ("stakeholders", "ˈsteɪkhəʊldəz", "ˈsteɪkhoʊldɚz"),
+    ("loughborough", "ˈlʌfbɹə", "ˈlʌfbɹə"), ("bedfordshire", "ˈbɛdfədʃə", "ˈbɛdfɚdʃɚ"),
     # American English writes no length mark
     ("blah", "ˈblɑː", "ˈblɑ"), ("nah", "ˈnɑː", "ˈnɑ"),
 ]
