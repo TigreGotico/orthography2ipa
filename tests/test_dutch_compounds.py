@@ -63,3 +63,23 @@ def test_afrikaans_does_not_take_the_dutch_data(word, expected):
 ])
 def test_a_word_that_only_looks_like_a_compound_keeps_its_reading(dutch, word, expected):
     assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    # ANS §1.6.5.1 names these compounds with the main stress on the last part
+    ("boerendochter", "burənˈdɔχtəɹ"),
+    ("rijksadvocaat", "rɛiksɑtfouˈkaːt"),
+    ("rijksmuseum", "rɛiksmyˈseiʏm"),
+    ("staatsdrukkerij", "staːdzdrʏkəˈrɛi"),
+])
+def test_a_compound_that_the_grammar_stresses_on_the_last_part(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("jubileum", "jybiˈleiʏm"),            # /jyː.biː.ˈleː.jʉm/
+    ("petroleum", "peiˈtrouleiʏm"),        # /peː.ˈtroː.leː.jʉm/
+    ("oorlogsmuseum", "ˈoᵊɹlɔχsmyseiʏm"),  # /ˈoːr.lɔxs.myː.seː.jʉm/
+])
+def test_the_ending_eum_is_two_syllables(dutch, word, expected):
+    assert dutch.transcribe_word(word) == expected
