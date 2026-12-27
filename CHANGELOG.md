@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.7.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.7.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.6.0a2...11.7.0a1)
+
+**Merged pull requests:**
+
+- feat\(it\): the stress of a verb with a pronoun, and the headwords of DìPIn [\#3453](https://github.com/TigreGotico/orthography2ipa/pull/3453) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [11.6.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.6.0a2) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.6.0a1...11.6.0a2)
