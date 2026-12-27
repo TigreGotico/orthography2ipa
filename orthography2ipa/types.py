@@ -412,6 +412,9 @@ class StressRules:
     noncohering_exceptions: Tuple[str, ...] = ()
     noncohering_bases: Tuple[Tuple[str, str], ...] = ()
     noncohering_base_final: Tuple[Tuple[str, str], ...] = ()
+    noncohering_prefixes: Tuple[Tuple[str, str], ...] = ()
+    noncohering_prefix_links: Tuple[Tuple[str, str], ...] = ()
+    noncohering_prefix_bases: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()
     iambic_length: bool = False
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()

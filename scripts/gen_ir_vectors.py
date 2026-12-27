@@ -118,6 +118,8 @@ FRAGMENT_VECTORS = {
         "cactus", "cactuses", "cactusita", "Cactusitas", "minut", "minutes", "minutos", "casaca", "cactusito")),
     "pt-PT-compound-parts": ("pt-PT", DATA / "ir_fragment_compound_parts.json", (
         "minutsoral", "Minutoral", "cabelsoral", "cabeloral", "resoral", "soral", "minutsoralsoral", "caboral")),
+    "pt-PT-prefixed": ("pt-PT", DATA / "ir_fragment_prefixes.json", (
+        "resoral", "Resoral", "resorais", "retabu", "sobresoral", "sobreanel", "sobretabu", "resto", "sobre", "soral")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with

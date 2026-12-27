@@ -99,18 +99,17 @@ def test_oing_hiatus_lands_on_each_accents_own_goat_vowel():
         assert _t(accent, "hope") == "həʊp"
 
 
-def test_do_family_is_goose_not_goat_and_prefixed_forms_are_not():
+def test_do_family_is_goose_not_goat():
     """⟨do⟩ spells GOOSE under an ⟨o⟩, which no rule here predicts.
 
     ⟨do⟩/⟨does⟩/⟨doing⟩ are whole-word overrides, the same closed
-    high-frequency class as ⟨have⟩ and ⟨come⟩. The PREFIXED forms are
-    outside what a whole-word list can hold and stay wrong — pinned so
-    the limit is visible rather than implied."""
+    high-frequency class as ⟨have⟩ and ⟨come⟩. A separable prefix leaves
+    the reading of its base unchanged (Jones 1922 §613)."""
     assert _t("en-GB", "do") == "duː"
     assert _t("en-GB", "doing") == "duːɪŋ"
     assert _t("en-US", "doing") == "duɪŋ"
-    assert _t("en-GB", "undoing") == "ʌnˈdəʊɪŋ"   # RP ˌʌnˈduːɪŋ
-    assert _t("en-GB", "redoing") == "ɹɪˈdəʊɪŋ"   # RP ˌriːˈduːɪŋ
+    assert _t("en-GB", "undoing") == "ʌnˈduːɪŋ"
+    assert _t("en-GB", "redoing") == "ɹiːˈduːɪŋ"
 
 
 def test_es_voicing_does_not_leak_into_krio():

@@ -26,7 +26,7 @@ def test_stress_words(word, british, american):
     ("theology", "θiˈɒlədʒi", "θiˈɑlədʒi"), ("priority", "pɹaɪˈɒɹɪti", "pɹaɪˈɔɹəti"),
     ("diameter", "daɪˈæmɪtə", "daɪˈæmətɚ"), ("radiation", "ɹeɪdiˈeɪʃən", "ɹeɪdiˈeɪʃən"),
     ("absolutely", "æbsəˈluːtli", "æbsəˈlutli"), ("violin", "vaɪəˈlɪn", "vaɪəˈlɪn"),
-    ("irony", "ˈaɪɹəni", "ˈaɪɹəni"), ("unsure", "ʌnˈʃɔː", "ənˈʃʊɹ"), ("suite", "ˈswiːt", "ˈswit"),
+    ("irony", "ˈaɪɹəni", "ˈaɪɹəni"), ("unsure", "ʌnˈʃɔː", "ʌnˈʃʊɹ"), ("suite", "ˈswiːt", "ˈswit"),
     ("tomato", "təˈmɑːtəʊ", "təˈmeɪtoʊ"), ("clamoured", "ˈklæməd", "ˈklæmɚd"),
 ])
 def test_word_rows(word, british, american):

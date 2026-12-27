@@ -230,6 +230,11 @@ stress.noncohering.suffixes: list of s
 stress.noncohering.exceptions: sset
 stress.noncohering.bases: list of list of s
 stress.noncohering.final: list of list of s
+stress.prefixed: list of object
+stress.prefixed[].prefix: s
+stress.prefixed[].ipa: s
+stress.prefixed[].link: s
+stress.prefixed[].bases: sset
 atoms: object
 atoms.mark: list of s
 atoms.affricates: list of s
@@ -1582,6 +1587,8 @@ Compound stress (S10, `compound_stress == "last"`): in each hyphen-joined run, e
 
 Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. When the reading of the base ends in the first item of a row of `final`, the second item replaces that end; the first matching row wins. The base's primary mark becomes the secondary mark, and the two readings join with no space.
 
+Non-cohering prefixes (`stress.prefixed`): the test runs on a word that is not an override and that the suffix test does not split. The rows are in order of length, the longest `prefix` first. A row matches when the casefolded NFC word starts with its `prefix` and the rest is in its `bases`. The rest also matches when one of the words that remain without its longest `stress.neutral` ending is in `bases` (*rebuilds*: *build*). The first matching row wins. The rest is transcribed as a word, and `ipa` joins it on the left with no space and no change of mark. An `ipa` of two syllables starts with the secondary mark (*overpaid* [ˌəʊvəˈpeɪd]). For another `ipa`, the secondary mark goes before it when the reading of the rest holds the primary mark but does not start with a mark (*uncertain* [ʌnˈsɜːtən], *unprepared* [ˌʌnpɹɪˈpeəd]). The optional `link` stands between the two when the first char of the rest after its mark has char bit `vowel_ipa_set` (*overact* [ˌəʊvəɹˈækt]).
+
 ### 3.12 Output (S9b, S12, S14)
 
 Geminate collapse (`_collapse_geminates`) merges equal adjacent codepoints, except a codepoint that has char bit `vowel_ipa_set`, `length` or `whitespace`. It does not run on overrides. Non-empty words join with U+0020, and the dialect program (S13) runs on the joined string. A linking tie joins its two words: the interpreter then replaces each U+203F U+0020 pair with U+203F alone, before the NFC step. The result is NFC by `char_maps`. The output can join codepoints that no single key holds, such as a vowel from one reading and a nasal mark from the next. So `char_maps.compose` holds every primary composite whose two parts the IR can write, closed under composition: a composite joins the set and can be the first part of a further composite. The interpreter returns the IPA string, and the Python reference also returns per-word paths, integer costs, dropped characters and coverage. `confidence` uses `exp` and is computed by the Python wrapper from the costs.
@@ -1872,6 +1879,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary` | `stress.mark_closed`, `stress.mark_prefix` |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
 | `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases`, `noncohering_base_final` | `stress.noncohering` suffix list, string set, rows of base and spelling, and rows of final sounds |
+| `noncohering_prefixes`, `noncohering_prefix_links`, `noncohering_prefix_bases` | `stress.prefixed`, one row for each prefix that has an IPA and bases |
 | `written_split` | `syllable.written_split` string set |
 | `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
@@ -1944,6 +1952,7 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.compounds` | `compound_parts` |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
+| `stress.prefixed` | `prefixed` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
 | `stress.marked_nucleus` | `marked_nucleus` |
@@ -2062,6 +2071,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
 | 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
 | 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
+| 1.5 | The field `stress.prefixed` (3.11) | `prefixed` |
 
 ## 9. Semantic changes from the rules engine
 

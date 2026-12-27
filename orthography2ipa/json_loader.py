@@ -93,7 +93,8 @@ def _syllable_tables(raw_tables: dict) -> dict:
 STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
 _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
                               if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
-                              and f.name not in ("stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final"))
+                              and f.name not in ("stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final",
+                                                 "noncohering_prefixes", "noncohering_prefix_links", "noncohering_prefix_bases"))
 #: Scalar keys by type, from the field types.
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
@@ -106,7 +107,7 @@ _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "
                               "compound_parts", "compound_links",
                               "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
-_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final", "noncohering_prefixes", "noncohering_prefix_links", "noncohering_prefix_bases", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
                   "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
 
@@ -133,11 +134,15 @@ def _check_stress_block(raw_stress: dict) -> None:
             _strings(bases) and all(len(base) <= len(ending) for base in bases) and ending
             for ending, bases in endings.items())):
         raise ValueError("key 'neutral_endings': an object of non-empty endings, each with a list of strings that are not longer, is required")
-    for key in ("noncohering_bases", "noncohering_base_final"):
+    for key in ("noncohering_bases", "noncohering_base_final", "noncohering_prefixes", "noncohering_prefix_links"):
         pairs = raw_stress.get(key)
         if pairs is not None and not (isinstance(pairs, dict) and all(
                 isinstance(item, str) and item for item in [*pairs, *pairs.values()])):
             raise ValueError(f"key {key!r}: an object of non-empty strings is required")
+    rows = raw_stress.get("noncohering_prefix_bases")
+    if rows is not None and not (isinstance(rows, dict) and all(
+            prefix and _strings(bases) and all(bases) for prefix, bases in rows.items())):
+        raise ValueError("key 'noncohering_prefix_bases': an object of non-empty prefixes, each with a list of non-empty strings, is required")
     for key, kind in _STRESS_SCALARS.items():
         if key in raw_stress and type(raw_stress[key]) is not kind:
             raise ValueError(f"key {key!r}: a{'n' if kind is int else ''} {kind.__name__} is required")
@@ -226,6 +231,10 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         noncohering_exceptions=tuple(raw_stress.get("noncohering_exceptions", ())),
         noncohering_bases=tuple((raw_stress.get("noncohering_bases") or {}).items()),
         noncohering_base_final=tuple((raw_stress.get("noncohering_base_final") or {}).items()),
+        noncohering_prefixes=tuple((raw_stress.get("noncohering_prefixes") or {}).items()),
+        noncohering_prefix_links=tuple((raw_stress.get("noncohering_prefix_links") or {}).items()),
+        noncohering_prefix_bases=tuple((prefix, tuple(bases)) for prefix, bases
+                                       in (raw_stress.get("noncohering_prefix_bases") or {}).items()),
         iambic_length=bool(raw_stress.get("iambic_length", False)),
         written_split=tuple(raw_stress.get("written_split", ())),
         written_join=tuple(raw_stress.get("written_join", ())),
@@ -343,9 +352,12 @@ def load_json_spec(code: str) -> LanguageSpec:
     ancestors = raw.get("ancestors", [])
     ancestor_langs = [ancestor["code"] for ancestor in ancestors]
     # A base spec must load; an ancestor-only reference may be missing.
-    _base_parents = {v for v in base_field_langs.values() if v}
+    own_stress_base = raw.get("stress_base")
+    if own_stress_base and not isinstance(raw.get("stress"), dict):
+        raise ValueError(f"{code}: stress_base needs a stress block that changes it")
+    _base_parents = {v for v in (*base_field_langs.values(), own_stress_base) if v}
 
-    for parent in (parent_lang, *base_field_langs.values(), *ancestor_langs):
+    for parent in (parent_lang, *base_field_langs.values(), own_stress_base, *ancestor_langs):
         if parent == code:
             continue
         if parent and parent not in _specs:
@@ -587,7 +599,8 @@ def load_json_spec(code: str) -> LanguageSpec:
             for dataset_name, raw_a in raw_audit.items()
         }
 
-    # Stress (BASE_BLOCK): the own block wins whole. Else the block of
+    # Stress (BASE_BLOCK): the own block wins whole, or key by key over the
+    # block of ``stress_base``. Else the block of
     # graphemes_base, else of the nearest data ancestor when the child's
     # iso639_3 is unset or the same (el-CY under el, not aoa under pt-PT).
     # ``"stress": false`` takes no block.
@@ -609,6 +622,10 @@ def load_json_spec(code: str) -> LanguageSpec:
     raw_stress = raw.get("stress")
     if raw_stress and isinstance(raw_stress, dict):
         stress = build_stress_rules(raw_stress)
+        if own_stress_base:
+            changed = raw_stress.keys() | ({"max_onset_declared"} if "max_onset" in raw_stress else set())
+            stress = dataclasses.replace(_specs[own_stress_base].stress,
+                                         **{key: getattr(stress, key) for key in changed})
     elif raw_stress is not False:
         stress_base = base_field_langs.get("graphemes")
         if not stress_base:

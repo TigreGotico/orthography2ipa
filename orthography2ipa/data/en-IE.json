@@ -2521,7 +2521,18 @@
     "blogosphere": "ˈblɒɡəsfɪəɹ",
     "blogospheres": "ˈblɒɡəsfɪəɹz",
     "ecosphere": "ˈiːkəʊsfɪəɹ",
-    "ecospheres": "ˈiːkəʊsfɪəɹz"
+    "ecospheres": "ˈiːkəʊsfɪəɹz",
+    "overt": "əʊˈvɜːɹt",
+    "overtly": "əʊˈvɜːɹtli",
+    "interpreted": "ɪnˈtɜːɹpɹɪtɪd",
+    "premiers": "ˈpɹɛmɪəɹz",
+    "premieres": "ˈpɹɛmɪɛəɹz",
+    "premiered": "ˈpɹɛmɪɛəɹd",
+    "premiership": "ˈpɹɛmɪəɹʃɪp",
+    "internecine": "ˌɪntəɹˈniːsaɪn",
+    "researched": "ɹɪˈsɜːɹtʃt",
+    "researches": "ɹɪˈsɜːɹtʃɪz",
+    "researching": "ɹɪˈsɜːɹtʃɪŋ"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {
@@ -2544,5 +2555,27 @@
     "ifiers": "ɪfaɪəɹz",
     "tiators": "ʃieɪtəɹz",
     "tiator": "ʃieɪtəɹ"
+  },
+  "stress_base": "en-GB",
+  "stress": {
+    "noncohering_prefixes": {
+      "anti": "ˌænti",
+      "counter": "ˌkaʊntəɹ",
+      "dis": "dɪs",
+      "fore": "fɔːɹ",
+      "inter": "ˌɪntəɹ",
+      "mis": "mɪs",
+      "non": "nɒn",
+      "out": "aʊt",
+      "over": "ˌəʊvəɹ",
+      "pre": "pɹiː",
+      "re": "ɹiː",
+      "super": "ˌsuːpəɹ",
+      "trans": "tɹæns",
+      "un": "ʌn",
+      "under": "ˌʌndəɹ"
+    },
+    "noncohering_prefix_links": {},
+    "notes": "The block of en-GB, with the r of each prefix pronounced, so no link is necessary."
   }
 }

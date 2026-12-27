@@ -55,6 +55,7 @@ BASE_FIELDS = (
     "positional_graphemes_base",
     "word_exceptions_base",
     "grammatical_endings_base",
+    "stress_base",
 )
 
 #: Characters that carry no phonological content and are never expected in a

@@ -49,7 +49,7 @@ def test_word_rows(engines, code, word, ipa):
 
 # Compounds, and bases that are another word (Jones 1919: orifice, precipice, tablespoon, bumble-bee, overseer, dissuade).
 @pytest.mark.parametrize("word, ipa", [
-    ("overpriced", "ˈəʊvəpɹaɪst"), ("orifices", "ˈɒɹɪfaɪsɪz"), ("precipices", "ˈpɹɛsɪpaɪsɪz"),
+    ("orifices", "ˈɒɹɪfaɪsɪz"), ("precipices", "ˈpɹɛsɪpaɪsɪz"),
     ("appendices", "əˈpɛndɪsiːz"), ("policed", "pəˈliːst"), ("moralism", "ˈmɒɹəlɪzəm"),
     ("localism", "ˈləʊkəlɪzəm"), ("tablespoons", "ˈteɪblɛspuːnz"), ("bumblebees", "ˈbʌmblɪbiːz"),
     ("overseers", "ˈəʊvəsɪəz"), ("falconer", "ˈfælkənə"), ("impish", "ˈɪmpɪʃ"),

@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 4}
+M.SPEC_VERSION = {1, 5}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -38,7 +38,7 @@ M.SEMANTICS = {
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
   internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
-  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
+  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, prefixed = 1, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
@@ -332,7 +332,8 @@ local LAYOUT = Ob{
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
               mark_closed = Ob{vowels = SSET, table = Lt(Lt(S_))}, mark_prefix = I_,
               weight = Ob{max_onset = I_, superheavy_final = I_},
-              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))}},
+              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))},
+              prefixed = Lt(Ob{prefix = S_, ipa = S_, link = S_, bases = SSET})},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
@@ -3882,6 +3883,36 @@ function P:_ending_vowels_follow_stress(path, tail, ipa)
   return concat(out)
 end
 
+-- The words that word can be with its longest neutral ending taken off.
+function P:_neutral_stems(word)
+  local size, out = slen(word), {}
+  for _, length in ipairs(self._neutral_lengths) do
+    local bases = length < size and self._neutral[sl(word, size - length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do out[#out + 1] = sl(word, 0, size - length) .. base end
+      return out
+    end
+  end
+  return out
+end
+
+-- The IPA of the prefix, the base and the link of a word whose prefix leaves the base unchanged, or nil.
+function P:prefix_split(word)
+  local rows = T(self.stress) and self.stress.prefixed or {}
+  if #rows == 0 then return nil end
+  local key = self:nfc(self:casefold(word))
+  for _, row in ipairs(rows) do
+    if startswith(key, row.prefix) then
+      local n = slen(row.prefix)
+      local base, bases = sl(key, n), setof(row.bases)
+      local found = bases[base]
+      for _, stem in ipairs(found and {} or self:_neutral_stems(base)) do found = found or bases[stem] end
+      if found then return row.ipa, sl(word, n), row.link end
+    end
+  end
+  return nil
+end
+
 function P:noncohering_split(word)
   local nc = T(self.stress) and self.stress.noncohering or nil
   if not T(nc) then return nil end
@@ -3955,6 +3986,18 @@ function P:transcribe_word(word, width)
     end
     return sreplace(ipa, self.stress.mark, self.stress.secondary_mark)
       .. self:transcribe_word(suffix, width)
+  end
+  local prefix, rest, link = self:prefix_split(word)
+  if prefix ~= nil then
+    local ipa, mark, secondary = self:transcribe_word(rest, width), self.stress.mark, self.stress.secondary_mark
+    if contains(ipa, mark) and not (startswith(ipa, mark, 0) or startswith(ipa, secondary, 0) or startswith(prefix, secondary, 0)) then
+      prefix = secondary .. prefix
+    end
+    if link ~= nil then
+      local first = startswith(ipa, mark, 0) and slen(mark) or startswith(ipa, secondary, 0) and slen(secondary) or 0
+      if first < slen(ipa) and self:_c(at(ipa, first), "vowel_ipa_set") then prefix = prefix .. link end
+    end
+    return prefix .. ipa
   end
   local contact = self:_contact_ipa(word)
   if contact ~= nil then return contact end

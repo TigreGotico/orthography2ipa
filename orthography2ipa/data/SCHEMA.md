@@ -82,6 +82,7 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `positional_graphemes_base` | string | no       | Code to inherit positional graphemes from    |
 | `word_exceptions_base`      | string | no       | Code to inherit whole-word overrides from    |
 | `grammatical_endings_base`  | string | no       | Code to inherit grammatical endings from     |
+| `stress_base`               | string | no       | Code of the spec whose `stress` block the own `stress` block changes key by key |
 | `quality`                   | string | no       | Data maturity: `"stub"`, `"skeleton"`, `"research"`, `"production"` (default: `"research"`) |
 | `script_type`               | string | no       | Script typology: `"alphabet"`, `"abjad"`, `"abugida"`, `"syllabary"`, `"logographic"`, `"featural"`, `"mixed"`, `"reconstruction"` (default: `"alphabet"`) |
 | `inherent_vowel`            | string | no       | For abugidas: vowel assumed when no vowel mark (e.g. `"ə"`) |
@@ -436,8 +437,9 @@ inherits the parent's rules and can override one by `id` or append new ones.
 
 Declarative stress placement. The engine applies it after phoneme selection.
 
-A spec that states a `stress` block keeps that block whole. The loader does not
-merge it key by key with a base block. A spec that states no block takes a block
+A spec that states a `stress` block keeps that block whole. With `stress_base`,
+each key that the block does not state has the value of the base's block, and a
+key that it states replaces the whole value. A spec that states no block takes a block
 from one base, in this order:
 
 1. The resolved block of its `graphemes_base`.
@@ -463,8 +465,9 @@ system. Angolar (`aoa`, under `pt-PT`) and A Fala (`fax`, under `gl-ES`) do not
 take their parent's block. Such a spec states its own block, with a citation,
 or has none.
 
-Do not copy a base's block into a child. A child that differs from its base
-states its whole block, and its `notes` say how it differs.
+Do not copy a base's block into a child. A child that differs from its base in
+some keys names the base in `stress_base` and states only those keys. Its `notes`
+say how it differs.
 
 ```json
 "stress": {
@@ -516,6 +519,9 @@ states its whole block, and its `notes` say how it differs.
 | `noncohering_exceptions` | array of strings | no | Words that end in a `noncohering_suffixes` entry but are one stress domain, because the ending is not the suffix: Portuguese mente, semente, comente |
 | `noncohering_bases` | object of string to string | no | Bases that a derived word spells without their written accent, each with its own spelling. The split reads the base with that spelling. Portuguese `{"rapida": "rápida"}` makes rapidamente ˌʁapidɐˈmẽtɨ. A word that is not split does not use the map |
 | `noncohering_base_final` | object of string to string | no | The IPA at the end of a base, and the IPA that replaces it before the suffix, because the base does not end the word there. Brazilian Portuguese `{"ɐ": "a"}` makes claramente ˌklaɾaˈmẽt͡ʃi. The keys are tried in sorted order, and the first one that matches wins |
+| `noncohering_prefixes` | object of string to string | no | Prefixes that leave the stress and the vowels of their base unchanged, each with its IPA. A word that is such a prefix and one of its `noncohering_prefix_bases`, with or without a `neutral_endings` ending, is the IPA of the prefix and the reading of the base as a word. The longest prefix is tested first. A lexicon or `word_exceptions` entry for the whole word wins. English `{"over": "ˌəʊvə"}` makes overpaid ˌəʊvəˈpeɪd |
+| `noncohering_prefix_links` | object of string to string | no | The IPA that links a prefix to a base that starts with a vowel. English of England `{"over": "ɹ"}` makes overact ˌəʊvəɹˈækt |
+| `noncohering_prefix_bases` | object of string to array of strings | no | The bases of each prefix. A prefix that is in one map only has no effect, so a lect can state its own IPA of a prefix and inherit the bases. English `{"re": ["build"]}` covers rebuild, rebuilds and rebuilding, and not relic |
 | `cliticless_words` | array | no | Written forms that carry no lexical stress of their own, the prosodic clitics: Mesopotamian Arabic `["مَا", "مُو", "مِن"]`. A listed word gets no stress mark. The match uses the same key as `word_exceptions`: the word in lowercase and NFC. A stress mark written in the input outranks the list |
 | `stress_words` | object | no | Whole-word stress table `{"<word>": n}`. The key is the whole word in lowercase NFC (each hyphen-separated member of a compound is a word). `n` is an integer of 1 or more: the stressed syllable counted from the end (1 last, 2 penult, 3 antepenult). The table is tested before `marked_vowels` and every ending test. A word with fewer than `n` syllables takes the normal decision. Portuguese `{"campus": 2}` stresses *campus* on the first syllable. A `word_exceptions` entry for the word wins |
 | `compound_parts` | array | no | Second parts of compounds. A word that ends in one has the stress of the rest, which is the first part: Dutch `draad` gives *telefoondraad* the stress of *telefoon*. Tested after `stress_words` and `marked_vowels` and before the ending lists. The longest part applies, and it must leave a vowel letter before it. When the rest is an entry of `unstressed_prefixes`, or such an entry and consonants only (*bes-preek*), the word is a derivation and the list does not apply; a first part of that form that is a word (*geld*) needs a row in `stress_words`. The list does not divide two vowel letters that make a digraph. The first part can take the default. The rules read the vowels of the second part with the stress that it has as a word: Dutch *inruilpremie* keeps the [eː] of *premie* |

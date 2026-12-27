@@ -1561,6 +1561,15 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             if st.noncohering_base_final:
                 stress["noncohering"]["final"] = sorted(map(list, st.noncohering_base_final))
                 all_chars.update(s for _, s in st.noncohering_base_final)
+        prefix_bases, links = dict(st.noncohering_prefix_bases), dict(st.noncohering_prefix_links)
+        prefixed = [(prefix, ipa) for prefix, ipa in st.noncohering_prefixes if prefix_bases.get(prefix)]
+        if prefixed:
+            stress["prefixed"] = [
+                {"prefix": unicodedata.normalize("NFC", prefix.casefold()), "ipa": ipa,
+                 "bases": sorted({unicodedata.normalize("NFC", b.casefold()) for b in prefix_bases[prefix]}),
+                 **({"link": links[prefix]} if prefix in links else {})}
+                for prefix, ipa in sorted(prefixed, key=lambda row: (-len(row[0]), row[0]))]
+            all_chars.update(*(ipa + links.get(prefix, "") for prefix, ipa in prefixed))
         if spec.script_type == ScriptType.ABUGIDA:
             stress["ipa_count"] = 1
         ir["stress"] = stress
