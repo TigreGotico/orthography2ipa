@@ -264,7 +264,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ù⟩ | [u] |  |
 | ⟨ú⟩ | [u] |  |
 
-Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩.
+Stress falls on the penult by default. A written ⟨à⟩ ⟨è⟩ ⟨é⟩ ⟨ì⟩ ⟨í⟩ ⟨ò⟩ ⟨ó⟩ ⟨ù⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ai⟩ ⟨-ei⟩. These endings take the penult: ⟨-giono⟩ ⟨-ziono⟩ ⟨-siono⟩ ⟨-matosi⟩.
 
 Whole-word exceptions (1082): ⟨abiogenesi⟩ [abioˈdʒɛnezi], ⟨abiotica⟩ [abiˈɔtika], ⟨abiotiche⟩ [abiˈɔtike], ⟨abiotici⟩ [abiˈɔtitʃi], ⟨abiotico⟩ [abiˈɔtiko], ⟨acariasi⟩ [akaˈriazi], ⟨acciaieria⟩ [atːʃajeˈria], ⟨account⟩ [aˈkːawnt], ⟨acoria⟩ [akoˈria], ⟨acorie⟩ [akoˈrie], ⟨acrobazia⟩ [akrobatˈtsia], ⟨addio⟩ [aˈdːio], ⟨adiaforia⟩ [adiafoˈria], ⟨adiaforie⟩ [adiafoˈrie], ⟨aerea⟩ [aˈɛrea], ⟨aeree⟩ [aˈɛree], ⟨aerei⟩ [aˈɛrej], ⟨aereo⟩ [aˈɛreo], ⟨aerobionte⟩ [aerobiˈonte], ⟨aerobiosi⟩ [aerobiˈɔzi], ⟨afasia⟩ [afaˈzia], ⟨affatica⟩ [afːaˈtika], ⟨affatico⟩ [afːaˈtiko], ⟨affettuosa⟩ [afːetːuˈoza], ⟨affettuose⟩ [afːetːuˈoze], ⟨affettuosi⟩ [afːetːuˈozi], ⟨affettuoso⟩ [afːetːuˈozo], ⟨affluente⟩ [afːluˈɛnte], ⟨affluenti⟩ [afːluˈɛnti], ⟨affluenza⟩ [afːluˈɛntsa], and 1052 more in the spec file.
 <!-- atlas:spelling end -->
@@ -334,7 +334,7 @@ The spec applies 90 allophone rules after the letters are read. The change colum
 | `IT_INHERENT_GEMINATE_TS` | /ts/ → [tts], after a vowel, before a vowel | ⟨vizio⟩ [vittsjo] | [Krämer 2009](#src-kramer2009) |
 | `IT_INHERENT_GEMINATE_DZ` | /dz/ → [ddz], after a vowel, before a vowel | - | [Krämer 2009](#src-kramer2009) |
 | `IT_S_ENCLITIC` | /z/ → [s], spelled ⟨s⟩, after ⟨o⟩, before ⟨i⟩ ⟨e⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
-| `IT_S_ENCLITIC_WORD` | /z/ → [s], spelled ⟨s⟩, before ⟨i⟩, in 12 listed words, with more context in the spec | - | - |
+| `IT_S_ENCLITIC_WORD` | /z/ → [s], spelled ⟨s⟩, before ⟨i⟩, in 42 listed words, with more context in the spec | - | - |
 | `IT_S_VOICING_BEFORE_VOICED_C` | /s/ → [z], before [b] [d] [ɡ] [v] [m] [n] [ɲ] [l] and 4 more | ⟨sbagliare⟩ [zbaʎʎare] | [Krämer 2009](#src-kramer2009), [Bertinetto 2005](#src-bertinetto_loporcaro2005) |
 | `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
