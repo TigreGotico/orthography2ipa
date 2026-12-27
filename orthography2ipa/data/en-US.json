@@ -210,6 +210,16 @@
       "title": "Wiktionary, the free dictionary: pronunciation sections of the English entries",
       "publisher": "Wikimedia Foundation",
       "url": "https://en.wiktionary.org/"
+    },
+    {
+      "id": "gimson1989",
+      "author": "Gimson, A. C.; Ramsaran, S. (rev.)",
+      "year": 1989,
+      "title": "An Introduction to the Pronunciation of English",
+      "publisher": "Edward Arnold, 4th edition",
+      "pages": null,
+      "notes": "p. 214: the loss of [j] before [uː] after [l] and [s].",
+      "url": null
     }
   ],
   "wikipedia": [
@@ -255,6 +265,467 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "EN_US_ILE_WEAK",
+      "phonemes": [
+        "aɪ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "missile",
+        "fertile",
+        "fragile",
+        "hostile",
+        "agile",
+        "sterile",
+        "futile",
+        "docile",
+        "ductile",
+        "tactile",
+        "volatile",
+        "versatile",
+        "projectile",
+        "juvenile",
+        "servile",
+        "virile",
+        "facile",
+        "tensile",
+        "motile",
+        "fissile",
+        "imbecile",
+        "infantile"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§258",
+      "citation_status": "cited",
+      "notes": "American English has a weak vowel in ⟨-ile⟩ where British English has [aɪ]: agile, docile, fertile, fragile, hostile, juvenile, servile, tactile, virile (Kenyon 1940, §258). Gimson (1989) gives fertile, futile and missile with a syllabic [l] for American English. CMUdict has the weak vowel in all the listed stems. textile and reptile have [aɪ] in CMUdict, so the list leaves them out."
+    },
+    {
+      "id": "EN_US_HALF_STRESS_ORY",
+      "phonemes": [
+        "ɔːɹ",
+        "əɹ",
+        "ɔɹ"
+      ],
+      "surface": "ɔɹ",
+      "grapheme": [
+        "or"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "atory",
+        "atori",
+        "itory",
+        "itori",
+        "utory",
+        "utori",
+        "egory",
+        "egori",
+        "desultor",
+        "repertor",
+        "excretor",
+        "inventory",
+        "inventori",
+        "promissor",
+        "scattergor"
+      ],
+      "word_contains_grapheme_not": [
+        "premonitor",
+        "gregor",
+        "atoria",
+        "itoria",
+        "itorio",
+        "atorio",
+        "utoria",
+        "utorial"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as mandatory, territory and category, where British English has a weak vowel. Kenyon (1940, §115) gives auditory, oratory, preparatory and territory with [ɔ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: 56 of its 56 words in ⟨-atory⟩ and 12 of 13 in ⟨-itory⟩ have the full vowel. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "followed_by_grapheme": [
+        "y",
+        "i",
+        "ie",
+        "ies"
+      ]
+    },
+    {
+      "id": "EN_US_HALF_STRESS_ORY_O",
+      "phonemes": [
+        "ə",
+        "ɔː",
+        "ɒ",
+        "oʊ",
+        "ɔ",
+        "ɑ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "atory",
+        "atori",
+        "itory",
+        "itori",
+        "utory",
+        "utori",
+        "egory",
+        "egori",
+        "desultor",
+        "repertor",
+        "excretor",
+        "inventory",
+        "inventori",
+        "promissor",
+        "scattergor"
+      ],
+      "word_contains_grapheme_not": [
+        "premonitor",
+        "gregor",
+        "atoria",
+        "itoria",
+        "itorio",
+        "atorio",
+        "utoria",
+        "utorial"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as mandatory, territory and category, where British English has a weak vowel. Kenyon (1940, §115) gives auditory, oratory, preparatory and territory with [ɔ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: 56 of its 56 words in ⟨-atory⟩ and 12 of 13 in ⟨-itory⟩ have the full vowel. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "y",
+        "i",
+        "ie",
+        "ies"
+      ]
+    },
+    {
+      "id": "EN_US_HALF_STRESS_ARY",
+      "phonemes": [
+        "ɑːɹ",
+        "əɹ",
+        "ɛəɹ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "ar"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "onary",
+        "onari",
+        "inary",
+        "inari",
+        "itary",
+        "itari",
+        "etary",
+        "etari",
+        "utary",
+        "utari",
+        "tuary",
+        "tuari",
+        "orary",
+        "orari",
+        "erary",
+        "erari",
+        "ciary",
+        "ciari",
+        "ulary",
+        "ulari",
+        "ernary",
+        "ernari",
+        "commentar",
+        "voluntar",
+        "momentar",
+        "sedentar",
+        "fragmentar",
+        "legendar",
+        "secondar",
+        "emissar",
+        "commissar",
+        "necessar",
+        "ancillar",
+        "capillar",
+        "corollar",
+        "maxillar",
+        "centenar",
+        "mercenar",
+        "incendiar",
+        "intermediar",
+        "subsidiar",
+        "stipendiar",
+        "adversar",
+        "tertiar",
+        "arbitrar",
+        "contrary",
+        "aviar",
+        "rosemary",
+        "librar",
+        "primar",
+        "apothecar",
+        "auxiliar",
+        "cassowar",
+        "customar",
+        "dispensar",
+        "dromedar",
+        "epistolar",
+        "februar",
+        "januar",
+        "lapidar",
+        "pecuniar",
+        "topiar",
+        "aviary"
+      ],
+      "word_contains_grapheme_not": [
+        "binar",
+        "plenar",
+        "urinaria",
+        "onario",
+        "inaria",
+        "unitaria",
+        "itaria",
+        "itariu",
+        "vegetaria",
+        "proletaria",
+        "inario",
+        "ulario",
+        "ulariz",
+        "ularit",
+        "ulariu",
+        "uarian",
+        "inarian",
+        "erariu",
+        "orariu",
+        "honorarium",
+        "librarian",
+        "etarian",
+        "arian",
+        "ariat",
+        "ariou",
+        "ariu",
+        "arit",
+        "ariz"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as military, dictionary and secretary, where British English has a weak vowel. Kenyon (1940, §115) gives adversary, commentary, imaginary, missionary, secondary and voluntary with [ɛ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: all of its 40 words in ⟨-onary⟩, 15 in ⟨-itary⟩ and 12 in ⟨-etary⟩ have the full vowel. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "followed_by_grapheme": [
+        "y",
+        "i",
+        "ie",
+        "ies"
+      ]
+    },
+    {
+      "id": "EN_US_HALF_STRESS_ARY_A",
+      "phonemes": [
+        "æ",
+        "ə",
+        "eɪ",
+        "ɑː",
+        "ɔː"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "onary",
+        "onari",
+        "inary",
+        "inari",
+        "itary",
+        "itari",
+        "etary",
+        "etari",
+        "utary",
+        "utari",
+        "tuary",
+        "tuari",
+        "orary",
+        "orari",
+        "erary",
+        "erari",
+        "ciary",
+        "ciari",
+        "ulary",
+        "ulari",
+        "ernary",
+        "ernari",
+        "commentar",
+        "voluntar",
+        "momentar",
+        "sedentar",
+        "fragmentar",
+        "legendar",
+        "secondar",
+        "emissar",
+        "commissar",
+        "necessar",
+        "ancillar",
+        "capillar",
+        "corollar",
+        "maxillar",
+        "centenar",
+        "mercenar",
+        "incendiar",
+        "intermediar",
+        "subsidiar",
+        "stipendiar",
+        "adversar",
+        "tertiar",
+        "arbitrar",
+        "contrary",
+        "aviar",
+        "rosemary",
+        "librar",
+        "primar",
+        "apothecar",
+        "auxiliar",
+        "cassowar",
+        "customar",
+        "dispensar",
+        "dromedar",
+        "epistolar",
+        "februar",
+        "januar",
+        "lapidar",
+        "pecuniar",
+        "topiar",
+        "aviary"
+      ],
+      "word_contains_grapheme_not": [
+        "binar",
+        "plenar",
+        "urinaria",
+        "onario",
+        "inaria",
+        "unitaria",
+        "itaria",
+        "itariu",
+        "vegetaria",
+        "proletaria",
+        "inario",
+        "ulario",
+        "ulariz",
+        "ularit",
+        "ulariu",
+        "uarian",
+        "inarian",
+        "erariu",
+        "orariu",
+        "honorarium",
+        "librarian",
+        "etarian",
+        "arian",
+        "ariat",
+        "ariou",
+        "ariu",
+        "arit",
+        "ariz"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as military, dictionary and secretary, where British English has a weak vowel. Kenyon (1940, §115) gives adversary, commentary, imaginary, missionary, secondary and voluntary with [ɛ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: all of its 40 words in ⟨-onary⟩, 15 in ⟨-itary⟩ and 12 in ⟨-etary⟩ have the full vowel. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "y",
+        "i",
+        "ie",
+        "ies"
+      ]
+    },
+    {
+      "id": "EN_US_HALF_STRESS_ERY",
+      "phonemes": [
+        "ɜːɹ",
+        "əɹ",
+        "ɚ",
+        "ɝ"
+      ],
+      "surface": "ɛɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "monaster",
+        "cemeter",
+        "stationery",
+        "confectioner",
+        "dysenter",
+        "millinery",
+        "presbyter"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as monastery and cemetery, where British English has a weak vowel. Kenyon (1940, §115) gives millinery, presbytery and stationery with [ɛ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: the listed words have the full vowel, and the other words in ⟨-ery⟩ have the weak one. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "followed_by_grapheme": [
+        "y",
+        "i",
+        "ie",
+        "ies"
+      ]
+    },
+    {
+      "id": "EN_US_HALF_STRESS_MONY",
+      "phonemes": [
+        "ə",
+        "ɒ",
+        "oʊ",
+        "ɔ",
+        "ɑ"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "unstressed",
+      "word_contains_grapheme": [
+        "imony",
+        "imoni",
+        "emony",
+        "emoni",
+        "omony"
+      ],
+      "word_contains_grapheme_not": [
+        "hegemon",
+        "monia"
+      ],
+      "source_id": "kenyon1940",
+      "locator": "§§115-120",
+      "citation_status": "cited",
+      "notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as testimony and ceremony, where British English has a weak vowel. Kenyon (1940, §115) gives ceremony, matrimony and patrimony with [oʊ] (§120). The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: its words in ⟨-imony -emony -omony⟩ have the full vowel, except simony and hegemony. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ]
+    },
     {
       "id": "EN_GB_COMPOUND_O_2",
       "phonemes": [
@@ -6768,6 +7239,514 @@
       ],
       "followed_by_3": "word_boundary",
       "notes": "The parent's rule, with the GA GOAT vowel [oʊ] (Wells 1982 vol.3 §6.1.4)."
+    },
+    {
+      "id": "EN_GB_ER_UNSTRESSED_PREVOCALIC",
+      "phonemes": [
+        "əɹ",
+        "ɜːɹ"
+      ],
+      "surface": "əɹ",
+      "grapheme": [
+        "er"
+      ],
+      "stress": "unstressed",
+      "followed_by": "vowel",
+      "source_id": "wp_english_orthography",
+      "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
+      "citation_status": "cited",
+      "notes": "EN_GB_ER_UNSTRESSED_PREVOCALIC without the words of EN_US_HALF_STRESS_ERY.",
+      "word_contains_grapheme_not": [
+        "cemeter",
+        "confectioner",
+        "dysenter",
+        "millinery",
+        "monaster",
+        "presbyter",
+        "stationery"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_O",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "o",
+        "i"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 71",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). So a stressed ⟨o⟩ before one consonant and a final ⟨a o i⟩ is [əʊ]."
+    },
+    {
+      "id": "EN_GB_FOREIGN_I",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "o",
+        "i"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "gimson1989",
+      "locator": "p. 102",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Foreign words adopted with [i:] keep it (Gimson 1989, p. 102: machine, routine). So a stressed ⟨i⟩ before one consonant and a final ⟨a o i⟩ is [iː].",
+      "word_contains_grapheme_not": [
+        "saliva",
+        "eliza",
+        "silo",
+        "albino",
+        "milo",
+        "fido",
+        "mica",
+        "dido",
+        "rhino",
+        "angina",
+        "vagina",
+        "godiva",
+        "conjunctiva",
+        "aquinas",
+        "indochina",
+        "lino",
+        "chili",
+        "chilli",
+        "mini",
+        "limo",
+        "wiki",
+        "fifa",
+        "lili",
+        "marisa",
+        "manila",
+        "attila",
+        "niki",
+        "jimi",
+        "tivo",
+        "midi"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_A",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ",
+        "ɒ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "o",
+        "i"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "gimson1989",
+      "locator": "7.9, chief sources of /ɑː/",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Recent borrowings, mostly from French and Italian, approximate the foreign vowel with [ɑː] (Gimson 1989: sonata, tomato, drama, saga; Jones 1969, §287).",
+      "word_contains_grapheme_not": [
+        "alabama",
+        "nasa",
+        "napa",
+        "cincinnati",
+        "halo",
+        "nato",
+        "plato",
+        "draco"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_A_A",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ",
+        "ɒ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "gimson1989",
+      "locator": "7.9, chief sources of /ɑː/",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Recent borrowings approximate the foreign vowel with [ɑː] (Gimson 1989: sonata, drama, saga; Jones 1969, §287). Words in ⟨-ana⟩ are divided between [ɑː] and [æ], so the rule leaves them out.",
+      "word_contains_grapheme_not": [
+        "alabama",
+        "nasa",
+        "napa",
+        "cincinnati",
+        "halo",
+        "nato",
+        "plato",
+        "draco"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_O_PLURAL",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "o"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 71",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). So a stressed ⟨o⟩ before one consonant and a final ⟨a o i⟩ is [əʊ]."
+    },
+    {
+      "id": "EN_GB_FOREIGN_I_PLURAL",
+      "phonemes": [
+        "ɪ",
+        "iː",
+        "aɪ",
+        "i",
+        "ə"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "o"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z"
+      ],
+      "source_id": "gimson1989",
+      "locator": "p. 102",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Foreign words adopted with [i:] keep it (Gimson 1989, p. 102: machine, routine). So a stressed ⟨i⟩ before one consonant and a final ⟨a o i⟩ is [iː].",
+      "word_contains_grapheme_not": [
+        "saliva",
+        "eliza",
+        "silo",
+        "albino",
+        "milo",
+        "fido",
+        "mica",
+        "dido",
+        "rhino",
+        "angina",
+        "vagina",
+        "godiva",
+        "conjunctiva",
+        "aquinas",
+        "indochina",
+        "lino",
+        "chili",
+        "chilli",
+        "mini",
+        "limo",
+        "wiki",
+        "fifa",
+        "lili",
+        "marisa",
+        "manila",
+        "attila",
+        "niki",
+        "jimi",
+        "tivo",
+        "midi"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_A_PLURAL",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ",
+        "ɒ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "o"
+      ],
+      "followed_by_phoneme_3": [
+        "s",
+        "z"
+      ],
+      "source_id": "gimson1989",
+      "locator": "7.9, chief sources of /ɑː/",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Recent borrowings, mostly from French and Italian, approximate the foreign vowel with [ɑː] (Gimson 1989: sonata, tomato, drama, saga; Jones 1969, §287).",
+      "word_contains_grapheme_not": [
+        "alabama",
+        "nasa",
+        "napa",
+        "cincinnati",
+        "halo",
+        "nato",
+        "plato",
+        "draco"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_A_A_PLURAL",
+      "phonemes": [
+        "æ",
+        "ɑː",
+        "eɪ",
+        "ə",
+        "ɔː",
+        "ɑ",
+        "ɔ",
+        "ɒ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "a"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "l",
+        "m",
+        "p",
+        "s",
+        "t",
+        "v",
+        "z"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "followed_by_phoneme_3": [
+        "z"
+      ],
+      "source_id": "gimson1989",
+      "locator": "7.9, chief sources of /ɑː/",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). Recent borrowings approximate the foreign vowel with [ɑː] (Gimson 1989: sonata, drama, saga; Jones 1969, §287). Words in ⟨-ana⟩ are divided between [ɑː] and [æ], so the rule leaves them out.",
+      "word_contains_grapheme_not": [
+        "alabama",
+        "nasa",
+        "napa",
+        "cincinnati",
+        "halo",
+        "nato",
+        "plato",
+        "draco"
+      ]
+    },
+    {
+      "id": "EN_GB_FOREIGN_OSIS",
+      "phonemes": [
+        "ɒ",
+        "əʊ",
+        "ɔː",
+        "ʌ",
+        "uː",
+        "oʊ",
+        "ɑ",
+        "ɔ",
+        "ə"
+      ],
+      "surface": "oʊ",
+      "grapheme": [
+        "o"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "i"
+      ],
+      "followed_by_phoneme_3": [
+        "s"
+      ],
+      "source_id": "chomsky_halle1968",
+      "locator": "p. 71",
+      "citation_status": "cited",
+      "notes": "A noun whose next-to-last syllable is open takes the main stress there only when its vowel is tense: aroma, corona, arena, Minnesota, angina and thrombosis (SPE p. 71, example (24), column II). So the stressed ⟨o⟩ of ⟨-osis⟩ is [əʊ]."
     }
   ],
   "vowel_graphemes": [
@@ -9470,6 +10449,14 @@
     "cadillacs": "ˈkædəlæks",
     "equations": "ɪˈkweɪʒənz",
     "surrenders": "sɚˈɛndɚz",
-    "frustrations": "fɹʌˈstɹeɪʃənz"
+    "frustrations": "fɹʌˈstɹeɪʃənz",
+    "ordinarily": "ˌɔɹdəˈnɛɹəli",
+    "necessarily": "ˌnɛsəˈsɛɹəli",
+    "militarily": "ˌmɪləˈtɛɹəli",
+    "voluntarily": "ˌvɑlənˈtɛɹəli",
+    "secondarily": "ˌsɛkənˈdɛɹəli",
+    "customarily": "ˌkʌstəˈmɛɹəli",
+    "preliminarily": "pɹɪˌlɪməˈnɛɹəli",
+    "simony": "ˈsaɪməni"
   }
 }
