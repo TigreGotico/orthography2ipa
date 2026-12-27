@@ -251,10 +251,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2125 | yes |
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1640 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2112 | no |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1136 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78437 | 0.2063 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `en-GB` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 78379 | 0.1559 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `en-GB` | generated | espeak-derived | CC BY 4.0 | 11446 | 0.2047 | no |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `en-GB` | generated | espeak-derived | MIT, each file its own | 65118 | 0.1063 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -379,9 +379,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨z⟩ | [z] |  |
 | ⟨é⟩ | [eɪ] |  |
 
-Stress falls on the first syllable by default. These endings take final stress: ⟨-ee⟩ ⟨-eer⟩ ⟨-oon⟩ ⟨-self⟩. These endings take the penult: ⟨-ic⟩ ⟨-ics⟩ ⟨-ion⟩ ⟨-ions⟩ ⟨-cian⟩ ⟨-cians⟩ ⟨-cial⟩ ⟨-tial⟩ ⟨-cious⟩ ⟨-tious⟩ ⟨-cient⟩ ⟨-tient⟩ ⟨-geous⟩ ⟨-gious⟩ ⟨-ade⟩ ⟨-ese⟩ ⟨-ette⟩ ⟨-esque⟩ ⟨-ique⟩ ⟨-selves⟩ ⟨-ever⟩ ⟨-ial⟩ ⟨-ian⟩ ⟨-iant⟩ ⟨-ient⟩ ⟨-ious⟩ ⟨-ium⟩ ⟨-eous⟩ ⟨-ual⟩ ⟨-iac⟩.
+Stress falls on the first syllable by default. These endings take final stress: ⟨-ee⟩ ⟨-eer⟩ ⟨-oon⟩ ⟨-self⟩. These endings take the penult: ⟨-ic⟩ ⟨-ics⟩ ⟨-ion⟩ ⟨-ions⟩ ⟨-cian⟩ ⟨-cians⟩ ⟨-cial⟩ ⟨-tial⟩ ⟨-cious⟩ ⟨-tious⟩ ⟨-cient⟩ ⟨-tient⟩ ⟨-geous⟩ ⟨-gious⟩ ⟨-ade⟩ ⟨-ese⟩ ⟨-ette⟩ ⟨-esque⟩ ⟨-ique⟩ ⟨-selves⟩ ⟨-ever⟩ ⟨-ial⟩ ⟨-ian⟩ ⟨-iant⟩ ⟨-ient⟩ ⟨-ious⟩ ⟨-ium⟩ ⟨-eous⟩ ⟨-ual⟩ ⟨-iac⟩ ⟨-ental⟩ ⟨-ella⟩ ⟨-elli⟩ ⟨-ello⟩ ⟨-etta⟩ ⟨-etti⟩ ⟨-etto⟩ ⟨-illa⟩ ⟨-illo⟩ ⟨-otta⟩ ⟨-otti⟩ ⟨-otto⟩ ⟨-anna⟩ ⟨-enna⟩ ⟨-ana⟩ ⟨-ani⟩ ⟨-ano⟩ ⟨-ina⟩ ⟨-ini⟩ ⟨-ino⟩ ⟨-ona⟩ ⟨-oni⟩ ⟨-ita⟩ ⟨-ito⟩ ⟨-uda⟩ ⟨-ura⟩ ⟨-una⟩ ⟨-uno⟩ ⟨-iva⟩ ⟨-ova⟩ ⟨-ado⟩ ⟨-ero⟩ ⟨-ola⟩ ⟨-ora⟩ ⟨-osa⟩ ⟨-oso⟩ ⟨-ando⟩ ⟨-ardo⟩ ⟨-ondo⟩ ⟨-ucci⟩ ⟨-azzi⟩ ⟨-izzi⟩ ⟨-uzzi⟩ ⟨-anda⟩ ⟨-enda⟩ ⟨-inda⟩ ⟨-enta⟩ ⟨-anta⟩ ⟨-umba⟩ ⟨-asta⟩ ⟨-esta⟩ ⟨-ista⟩ ⟨-osis⟩ ⟨-itis⟩ ⟨-oidal⟩ ⟨-ellas⟩ ⟨-ellos⟩ ⟨-ettas⟩ ⟨-ettos⟩ ⟨-illas⟩ ⟨-illos⟩ ⟨-anas⟩ ⟨-anos⟩ ⟨-inas⟩ ⟨-inos⟩ ⟨-onas⟩ ⟨-itas⟩ ⟨-itos⟩ ⟨-uras⟩ ⟨-ados⟩ ⟨-eros⟩ ⟨-olas⟩ ⟨-oras⟩ ⟨-osas⟩ ⟨-andas⟩ ⟨-endas⟩ ⟨-entals⟩ ⟨-entous⟩ ⟨-ingent⟩ ⟨-ectal⟩ ⟨-ordant⟩ ⟨-urnal⟩ ⟨-endent⟩ ⟨-ustrial⟩ ⟨-erve⟩ ⟨-verge⟩ ⟨-merge⟩ ⟨-ulge⟩ ⟨-olve⟩ ⟨-ounce⟩ ⟨-enza⟩ ⟨-enzo⟩ ⟨-enzi⟩ ⟨-enti⟩ ⟨-ento⟩ ⟨-endi⟩ ⟨-endo⟩ ⟨-ensa⟩ ⟨-enko⟩ ⟨-elski⟩ ⟨-enski⟩ ⟨-elka⟩ ⟨-elko⟩ ⟨-elpha⟩ ⟨-elphi⟩ ⟨-elphia⟩ ⟨-encio⟩ ⟨-entia⟩ ⟨-entio⟩ ⟨-ensia⟩ ⟨-elma⟩ ⟨-elda⟩ ⟨-endron⟩ ⟨-ensil⟩ ⟨-endix⟩ ⟨-endus⟩ ⟨-ensus⟩ ⟨-entment⟩ ⟨-enchment⟩ ⟨-entus⟩.
 
-Whole-word exceptions (1697): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑːɡ], ⟨aaron⟩ [ˈɛəɹən], ⟨abalone⟩ [ˌæbəˈləʊni], ⟨aberdeen⟩ [æbəˈdiːn], ⟨abhor⟩ [əbˈhɔː], ⟨abhorred⟩ [əbˈhɔːd], ⟨abhorrent⟩ [əbˈhɒɹənt], ⟨abhorring⟩ [əbˈhɔːɹɪŋ], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abroad⟩ [əˈbɹɔːd], ⟨absolute⟩ [ˈæbsəluːt], ⟨absolutely⟩ [æbsəˈluːtli], ⟨accessory⟩ [əkˈsɛsəɹi], ⟨accolade⟩ [ˈækəleɪd], ⟨accolades⟩ [ˈækəleɪdz], ⟨across⟩ [əˈkɹɒs], ⟨activities⟩ [ækˈtɪvɪtiz], ⟨activity⟩ [ækˈtɪvɪti], ⟨adjourn⟩ [əˈdʒɜːn], ⟨adjourned⟩ [əˈdʒɜːnd], ⟨adjourns⟩ [əˈdʒɜːnz], ⟨admiral⟩ [ˈædməɹəl], ⟨admirer⟩ [ədˈmaɪəɹə], ⟨admirers⟩ [ədˈmaɪəɹəz], ⟨ado⟩ [əˈduː], and 1667 more in the spec file.
+Whole-word exceptions (4274): ⟨'re⟩ [ɹ], ⟨'ve⟩ [v], ⟨a⟩ [ə], ⟨aah⟩ [ˈɑː], ⟨aargh⟩ [ˈɑːɡ], ⟨aaron⟩ [ˈɛəɹən], ⟨abalone⟩ [ˌæbəˈləʊni], ⟨abdominal⟩ [æbˈdɒmɪnəl], ⟨aberdeen⟩ [æbəˈdiːn], ⟨aberdeenshire⟩ [æbəˈdiːnʃə], ⟨abet⟩ [əˈbɛt], ⟨abhor⟩ [əbˈhɔː], ⟨abhorred⟩ [əbˈhɔːd], ⟨abhorrent⟩ [əbˈhɒɹənt], ⟨abhorring⟩ [əbˈhɔːɹɪŋ], ⟨abingdon⟩ [ˈæbɪŋdən], ⟨ably⟩ [ˈeɪbli], ⟨abnormal⟩ [æbˈnɔːməl], ⟨aboriginal⟩ [æbəˈɹɪdʒɪnəl], ⟨about⟩ [əˈbaʊt], ⟨above⟩ [əˈbʌv], ⟨abraham⟩ [ˈeɪbɹəhæm], ⟨abroad⟩ [əˈbɹɔːd], ⟨abscond⟩ [əbˈskɒnd], ⟨absolute⟩ [ˈæbsəluːt], ⟨absolutely⟩ [æbsəˈluːtli], ⟨abusing⟩ [əˈbjuːzɪŋ], ⟨accelerate⟩ [ækˈsɛləɹeɪt], ⟨acceleration⟩ [æksɛləˈɹeɪʃən], ⟨accelerator⟩ [ækˈsɛləɹeɪtə], and 4244 more in the spec file.
 
 Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism⟩ [ʃəlɪzəm], ⟨-cialist⟩ [ʃəlɪst], ⟨-cialists⟩ [ʃəlɪsts], ⟨-cially⟩ [ʃəli], ⟨-cials⟩ [ʃəlz], ⟨-cian⟩ [ʃən], ⟨-cians⟩ [ʃənz], ⟨-ciation⟩ [ʃieɪʃən], ⟨-ciations⟩ [ʃieɪʃənz], ⟨-cience⟩ [ʃəns], ⟨-cient⟩ [ʃənt], ⟨-ciently⟩ [ʃəntli], ⟨-cients⟩ [ʃənts], ⟨-cion⟩ [ʃən], ⟨-cions⟩ [ʃənz], ⟨-cious⟩ [ʃəs], ⟨-ciously⟩ [ʃəsli], ⟨-ciousness⟩ [ʃəsnəs], ⟨-dgeable⟩ [dʒəbəl], ⟨-dger⟩ [dʒə], ⟨-dgers⟩ [dʒəz], ⟨-geable⟩ [dʒəbəl], ⟨-geous⟩ [dʒəs], ⟨-gion⟩ [dʒən], ⟨-gions⟩ [dʒənz], ⟨-gious⟩ [dʒəs], ⟨-ifiable⟩ [ɪfaɪəbəl], ⟨-ifier⟩ [ɪfaɪə], ⟨-ifiers⟩ [ɪfaɪəz], ⟨-lsion⟩ [lʃən], ⟨-lsional⟩ [lʃənəl], ⟨-lsionally⟩ [lʃənəli], ⟨-lsioned⟩ [lʃənd], ⟨-lsioning⟩ [lʃənɪŋ], ⟨-lsions⟩ [lʃənz], ⟨-nciation⟩ [nsieɪʃən], ⟨-nciations⟩ [nsieɪʃənz], ⟨-ngled⟩ [ŋɡəld], ⟨-ngles⟩ [ŋɡəlz], ⟨-ngling⟩ [ŋɡlɪŋ], ⟨-nsion⟩ [nʃən], ⟨-nsional⟩ [nʃənəl], ⟨-nsionally⟩ [nʃənəli], ⟨-nsioned⟩ [nʃənd], ⟨-nsioning⟩ [nʃənɪŋ], ⟨-nsions⟩ [nʃənz], ⟨-ous⟩ [əs], ⟨-ously⟩ [əsli], ⟨-ousness⟩ [əsnəs], ⟨-ptian⟩ [pʃən], ⟨-ptians⟩ [pʃənz], ⟨-sion⟩ [ʒən], ⟨-sional⟩ [ʒənəl], ⟨-sionally⟩ [ʒənəli], ⟨-sioned⟩ [ʒənd], ⟨-sioning⟩ [ʒənɪŋ], ⟨-sions⟩ [ʒənz], ⟨-ssion⟩ [ʃən], ⟨-ssionable⟩ [ʃənəbəl], ⟨-ssional⟩ [ʃənəl], ⟨-ssionally⟩ [ʃənəli], ⟨-ssionals⟩ [ʃənəlz], ⟨-ssionate⟩ [ʃənət], ⟨-ssionately⟩ [ʃənətli], ⟨-ssioned⟩ [ʃənd], ⟨-ssioner⟩ [ʃənə], ⟨-ssioners⟩ [ʃənəz], ⟨-ssioning⟩ [ʃənɪŋ], ⟨-ssions⟩ [ʃənz], ⟨-ssure⟩ [ʃə], ⟨-ssured⟩ [ʃəd], ⟨-ssures⟩ [ʃəz], ⟨-stial⟩ [stʃəl], ⟨-stian⟩ [stʃən], ⟨-stians⟩ [stʃənz], ⟨-stion⟩ [stʃən], ⟨-stionable⟩ [stʃənəbəl], ⟨-stional⟩ [stʃənəl], ⟨-stionally⟩ [stʃənəli], ⟨-stioned⟩ [stʃənd], ⟨-stioning⟩ [stʃənɪŋ], ⟨-stions⟩ [stʃənz], ⟨-stious⟩ [stʃəs], ⟨-sure⟩ [ʒə], ⟨-sured⟩ [ʒəd], ⟨-sures⟩ [ʒəz], ⟨-tial⟩ [ʃəl], ⟨-tially⟩ [ʃəli], ⟨-tials⟩ [ʃəlz], ⟨-tiate⟩ [ʃieɪt], ⟨-tiated⟩ [ʃieɪtɪd], ⟨-tiates⟩ [ʃieɪts], ⟨-tiating⟩ [ʃieɪtɪŋ], ⟨-tiation⟩ [ʃieɪʃən], ⟨-tiations⟩ [ʃieɪʃənz], ⟨-tiator⟩ [ʃieɪtə], ⟨-tiators⟩ [ʃieɪtəz], ⟨-tience⟩ [ʃəns], ⟨-tient⟩ [ʃənt], ⟨-tiently⟩ [ʃəntli], ⟨-tients⟩ [ʃənts], ⟨-tion⟩ [ʃən], ⟨-tionable⟩ [ʃənəbəl], ⟨-tional⟩ [ʃənəl], ⟨-tionally⟩ [ʃənəli], ⟨-tionals⟩ [ʃənəlz], ⟨-tionaries⟩ [ʃənəɹiz], ⟨-tionary⟩ [ʃənəɹi], ⟨-tionate⟩ [ʃənət], ⟨-tionately⟩ [ʃənətli], ⟨-tioned⟩ [ʃənd], ⟨-tioner⟩ [ʃənə], ⟨-tioners⟩ [ʃənəz], ⟨-tioning⟩ [ʃənɪŋ], ⟨-tionist⟩ [ʃənɪst], ⟨-tionists⟩ [ʃənɪsts], ⟨-tionless⟩ [ʃənləs], ⟨-tions⟩ [ʃənz], ⟨-tious⟩ [ʃəs], ⟨-tiously⟩ [ʃəsli], ⟨-tiousness⟩ [ʃəsnəs], ⟨-tives⟩ [tɪvz], ⟨-ture⟩ [tʃə], ⟨-tured⟩ [tʃəd], ⟨-tures⟩ [tʃəz].
 <!-- atlas:spelling end -->
@@ -389,10 +389,19 @@ Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism�
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 475 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 497 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `EN_GB_ER_SECONDARY_NURSE` | /əɹ ɜːɹ/ → [ɜː], secondary, before a consonant, spelled ⟨er⟩, with more context in the spec | - | - |
+| `EN_GB_OLT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨l⟩, with more context in the spec | - | [Gimson 1989](#src-gimson1989) |
+| `EN_GB_SERV_SORB_Z` | /s z/ → [z], before a vowel, spelled ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_SIS_S` | /z/ → [s], after a vowel, spelled ⟨s⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_SOME_S` | /z/ → [s], spelled ⟨s⟩, before ⟨o⟩, with more context in the spec | - | - |
+| `EN_GB_TZ` | /z/ → [s], spelled ⟨z⟩, after ⟨t⟩ | ⟨tz⟩ [ts] | [Gimson 1989](#src-gimson1989) |
+| `EN_GB_SES_PLURAL_O` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], spelled ⟨o⟩, before ⟨s⟩, in 4 listed words, with more context in the spec | - | - |
+| `EN_GB_SES_PLURAL_S` | /z s/ → [s], spelled ⟨s⟩, before ⟨e⟩, in 11 listed words, with more context in the spec | - | - |
+| `EN_GB_SES_PLURAL` | /ɛ iː ə ɪ e / → [iː], spelled ⟨e⟩, before ⟨s⟩, in 11 listed words, with more context in the spec | - | - |
 | `EN_GB_COMPOUND_E_C` | /ɛ iː ə ɪ i/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨w⟩ ⟨l⟩ ⟨t⟩ ⟨b⟩ ⟨p⟩ ⟨h⟩ ⟨m⟩ ⟨g⟩ and 10 more, with more context in the spec | - | - |
 | `EN_GB_COMPOUND_E_S` | /ɛ iː ə ɪ i/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `EN_GB_COMPOUND_E_S_FINAL` | /ɛ iː ə ɪ i/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
@@ -710,6 +719,7 @@ The spec applies 475 allophone rules after the letters are read. The change colu
 | `EN_GB_BATH` | /æ/ → [ɑː], spelled ⟨a⟩, with more context in the spec | - | - |
 | `EN_GB_U_FOOT` | /ʌ juː uː ʊ ə ju u/ → [ʊ], stressed, spelled ⟨u⟩, with more context in the spec | - | - |
 | `EN_GB_E_UNSTRESSED_INITIAL` | /ɛ/ → [ɪ], word-initially, unstressed, spelled ⟨e⟩ | - | - |
+| `EN_GB_E_POSTTONIC_WEAK` | /ɛ/ → [ə], posttonic, spelled ⟨e⟩, before ⟨n⟩ ⟨nc⟩ ⟨l⟩ ⟨ll⟩, with more context in the spec | - | - |
 | `EN_GB_E_UNSTRESSED_OPEN` | /ɛ/ → [ɪ], unstressed, before a consonant, spelled ⟨e⟩, with more context in the spec | - | - |
 | `EN_GB_NCT` | /n/ → [ŋ], spelled ⟨n⟩, before ⟨c⟩, with more context in the spec | - | - |
 | `EN_GB_NCLE` | /n/ → [ŋ], spelled ⟨n⟩, before ⟨c⟩, with more context in the spec | - | - |
@@ -727,6 +737,18 @@ The spec applies 475 allophone rules after the letters are read. The change colu
 | `EN_GB_WOMEN` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ɪ], spelled ⟨o⟩, after ⟨w⟩, with more context in the spec | - | - |
 | `EN_GB_SON` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [ʌ], spelled ⟨o⟩, in 8 listed words | - | - |
 | `EN_GB_OPEN_U_TION` | /ʌ juː uː ʊ ə ju u/ → [uː], stressed, spelled ⟨u⟩, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_I_PRICE` | /ɪ iː aɪ i ə/ → [aɪ], stressed, spelled ⟨i⟩, before ⟨l⟩ ⟨v⟩ ⟨z⟩ ⟨n⟩ ⟨d⟩ ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_A_FACE` | /æ ɑː eɪ ə ɔː ɑ ɔ ɒ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨l⟩ ⟨t⟩ ⟨c⟩, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_O` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_I` | /ɪ iː aɪ i ə/ → [iː], stressed, spelled ⟨i⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989) |
+| `EN_GB_FOREIGN_A` | /æ ɑː eɪ ə ɔː ɑ ɔ ɒ/ → [ɑː], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989), Jones 1969 |
+| `EN_GB_FOREIGN_A_A` | /æ ɑː eɪ ə ɔː ɑ ɔ ɒ/ → [ɑː], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 5 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989), Jones 1969 |
+| `EN_GB_FOREIGN_O_PLURAL` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_I_PLURAL` | /ɪ iː aɪ i ə/ → [iː], stressed, spelled ⟨i⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989) |
+| `EN_GB_FOREIGN_A_PLURAL` | /æ ɑː eɪ ə ɔː ɑ ɔ ɒ/ → [ɑː], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 6 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989), Jones 1969 |
+| `EN_GB_FOREIGN_A_A_PLURAL` | /æ ɑː eɪ ə ɔː ɑ ɔ ɒ/ → [ɑː], stressed, spelled ⟨a⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 5 more, with more context in the spec | - | [Gimson 1989](#src-gimson1989), Jones 1969 |
+| `EN_GB_FOREIGN_OSIS` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [əʊ], stressed, spelled ⟨o⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_FOREIGN_ITIS` | /ɪ iː aɪ i ə/ → [aɪ], stressed, spelled ⟨i⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `EN_GB_OPEN_U_AFTER_R` | /ʌ/ → [uː], stressed, after [ɹ] [dʒ] [tʃ] [ʃ] [j] [s], spelled ⟨u⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 7 more, with more context in the spec | - | - |
 | `EN_GB_OPEN_U` | /ʌ/ → [juː], stressed, spelled ⟨u⟩, before ⟨b⟩ ⟨c⟩ ⟨d⟩ ⟨f⟩ ⟨g⟩ ⟨k⟩ ⟨l⟩ ⟨m⟩ and 7 more, with more context in the spec | - | - |
 | `EN_GB_SURE` | /s/ → [ʃ], word-initially, spelled ⟨s⟩, before ⟨u⟩ ⟨ure⟩ ⟨ur⟩, with more context in the spec | - | - |

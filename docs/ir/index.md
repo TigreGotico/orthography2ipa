@@ -78,11 +78,11 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 | :--- | ---: |
 | Conformance vector files | 157 |
 | Features that the vectors cover | 118 |
-| Output cases (`case` records) | 6,423 |
-| Syllable records (`syllables` and `syllable_text`) | 121 |
-| `interpreter.lua`, in bytes | 162,552 |
-| IR of pt-PT, in bytes | 425,484 |
-| IR of pt-BR, in bytes | 305,366 |
+| Output cases (`case` records) | 6,437 |
+| Syllable records (`syllables` and `syllable_text`) | 122 |
+| `interpreter.lua`, in bytes | 162,510 |
+| IR of pt-PT, in bytes | 734,392 |
+| IR of pt-BR, in bytes | 522,907 |
 | IR of es-CO, in bytes | 108,737 |
 | IR of fr-FR, in bytes | 180,316 |
 | IR of it-IT, in bytes | 1,136,692 |

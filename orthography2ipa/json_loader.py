@@ -461,6 +461,7 @@ def load_json_spec(code: str) -> LanguageSpec:
                 followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
                 stem_initial=ar.get("stem_initial"),
                 stem_final=ar.get("stem_final"),
+                stem_follows=ar.get("stem_follows"),
                 followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
                 preceded_by_surface_phoneme_2=tuple(
                     ar.get("preceded_by_surface_phoneme_2", ())),

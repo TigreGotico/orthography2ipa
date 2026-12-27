@@ -5,6 +5,7 @@ The expected strings are worked out by hand from the algorithm in 3.4.1: the mad
 spec maps every letter to itself, ⟨s⟩ to [S] at a stem start and to [z] between vowels,
 ⟨m⟩ and ⟨i⟩ to [M] and [I] at a stem start and ⟨a⟩ to [A] at a stem end (the last three as allophone rules).
 """
+import dataclasses
 import json
 import subprocess
 from pathlib import Path
@@ -201,3 +202,14 @@ def test_the_boundary_cache_has_the_same_bound_in_python_and_lua():
     py = (REPO / "orthography2ipa" / "ir" / "interpreter.py").read_text(encoding="utf-8")
     bound = re.search(r"self\._bounds_count >= (\d+)", lua).group(1)
     assert re.search(rf"len\(self\._bounds_cache\) >= {bound}\b", py)
+
+
+def test_stem_follows_counts_the_slots_to_the_boundary(tmp_path):
+    # asal | to: the ⟨a⟩ at index 2 has two slots to the ⟨t⟩, the ⟨a⟩ at index 0 has four
+    rule = AllophoneRule(id="a_far", phonemes=("a",), surface="Q", stem_follows=2)
+    spec = dataclasses.replace(_spec(), allophone_rules=(rule,),
+                               composition={"first": [{"element": "asal", "stems": ["to"]}]})
+    doc = _ir_doc(spec)
+    assert Interpreter(doc).transcribe("asalto") == "azQlto"
+    assert Interpreter(doc).transcribe("asalmo") == "azalmo"
+    assert _lua(doc, ["asalto", "asalmo"], tmp_path) == ["azQlto", "azalmo"]

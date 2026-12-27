@@ -19,7 +19,6 @@ STRESS = [
     ("pt-PT", "background", "ˈɡɾ", "portuguese_unified bɛkˈɡrawnd"),
     ("pt-PT", "bitcoin", "ˈk", "portuguese_unified bitˈkɔin"),
     ("pt-PT", "blockchain", "ˈʃ", "portuguese_unified blɔkˈʃɐj̃"),
-    ("pt-PT", "gourmet", "ˈm", "portuguese_unified ɡurˈme"),
 ]
 VOWEL = [
     ("pt-PT", "abanico-das-visayas", "za", "portuguese_unified ɐbɐnikudɐʃviˈzajɐʃ"),

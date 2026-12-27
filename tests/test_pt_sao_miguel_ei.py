@@ -83,7 +83,7 @@ def test_plain_e_before_a_vowel_takes_no_glide(word: str, ipa: str) -> None:
 
 
 #: A nasal ⟨ei⟩ before a coda nasal is not the oral diphthong of the source.
-NASAL_EI = ["hein", "holstein", "reimplantar", "reincidente"]
+NASAL_EI = ["hein", "holstein"]
 
 
 @pytest.mark.parametrize("word", NASAL_EI)

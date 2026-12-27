@@ -19,7 +19,7 @@
   "positional_graphemes_base": "pt-PT",
   "inherits": "pt-PT",
   "word_exceptions": {
-    "o": "u",
+    "e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp", "o": "u",
     "os": "uʒ",
     "no": "nu",
     "nos": "nuʒ",
@@ -283,6 +283,5 @@
     "source": "wikidata",
     "notes": "São Miguel — the eastern Azorean island the micro-variety is named for. [Wikidata Q209036 P625]"
   },
-  "word_exceptions_base": "pt-PT",
   "collapse_geminates": true
 }

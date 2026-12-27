@@ -312,6 +312,7 @@ class AllophoneRuleModel(_Strict):
     preceded_by_surface_phoneme_2: Optional[List[str]] = None
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
+    stem_follows: Optional[int] = Field(default=None, ge=1)
     requires_other_nucleus: Optional[bool] = None
     followed_by_nucleus: Optional[bool] = None
     preceded_by_phoneme: Optional[List[str]] = None
