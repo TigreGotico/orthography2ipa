@@ -705,11 +705,11 @@ class TestDutchBeatEspeakWave:
         stem-final plosive with the stem's coda /t/ and the suffix's
         onset /j/ kept distinct across the morpheme boundary (Booij
         1995, ch. 2-3), and word-initial ⟨tj-⟩ placenames are [tj] too
-        -- WikiPron gold: katje [kɑtjə], potje [pɔtjə], tjalk [tjɑlk].
-        The interjection tjonge has [tʃ] in the INT pronunciation data."""
+        -- WikiPron gold: katje [kɑtjə], potje [pɔtjə]. The interjection
+        tjonge and the noun tjalk have [tʃ] in the INT pronunciation data."""
         assert self._t("katje") == "ˈkɑtjə"
         assert self._t("potje") == "ˈpɔtjə"
-        assert self._t("tjalk") == "ˈtjɑlk"
+        assert self._t("tjalk") == "ˈtʃɑlk"
         assert self._t("tjonge") == "ˈtʃɔŋə"
 
     def test_tj_does_not_trigger_open_syllable_lengthening(self):
@@ -735,15 +735,8 @@ class TestDutchBeatEspeakWave:
         assert self._t("tjokvol") == "ˈtʃɔkfɔl"
         assert self._t("Tjerkgaast") == "ˈtʃɛɹkχaːst"
 
-    def test_ambiguous_tjalk_and_ketjap_left_on_general_rule(self):
-        """Guard: 'tjalk' is genuinely ambiguous at the same lowercased
-        key -- placename 'Tjalk' is gold [tj], common noun 'tjalk'
-        (sailing barge) is gold [tʃ] -- so no override can satisfy
-        both senses; it stays on the general [tj] rule. 'ketjap' has
-        both [tj] and [tʃ] as attested WikiPron variants, so the
-        general [tj] rule already scores a match without an
-        exception."""
-        assert self._t("tjalk") == "ˈtjɑlk"
+    def test_ketjap_keeps_the_general_rule(self):
+        """INT prints ketjap [ˈkɛt.jɑp], which the general [tj] rule gives."""
         assert self._t("ketjap") == "ˈkɛtjɑp"
 
 
