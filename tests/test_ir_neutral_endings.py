@@ -77,7 +77,7 @@ def test_a_wrong_table_is_refused(bad):
 
 
 def test_the_field_needs_spec_version_1_3():
-    assert layout.min_spec_version(build_ir("nl-NL")) == "1.3"
+    assert layout.min_spec_version(build_ir("pt-PT")) == "1.3"
     assert "neutral" not in build_ir("es-ES")["stress"]
 
 

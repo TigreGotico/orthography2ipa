@@ -1224,6 +1224,31 @@ def _plugin_stress(word, syllables, lang):
     return plugin.stressed_index(word, list(syllables), lang)
 
 
+def _compound_part(lowered: str, rules: StressRules) -> int:
+    """The length of the second part of a compound, or 0 for another word."""
+    def has_vowel(text: str) -> bool:
+        return any(map(is_orthographic_vowel, text))
+
+    for part in sorted(rules.compound_parts, key=len, reverse=True):
+        first = lowered[:-len(part)]
+        if not lowered.endswith(part) or not has_vowel(first):
+            continue
+        # a compound has a hyphen between two vowels that make a digraph (zee-eend)
+        if first[-1] + part[0] in rules.diphthongs and has_vowel(first[-1]) and has_vowel(part[0]):
+            continue
+        for prefix in sorted(rules.unstressed_prefixes, key=len, reverse=True):
+            if first.startswith(prefix):
+                # a prefix and the consonants of the stem are no first part (be|sp|reek), but a word is (geld|boom)
+                listed = {w for w, _ in rules.stress_words}
+                if first == prefix or not has_vowel(first[len(prefix):]) and not any(
+                        first.endswith(link) and first[:len(first) - len(link)] in listed
+                        for link in ("", *rules.compound_links)):
+                    return 0
+                break
+        return len(part)
+    return 0
+
+
 def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables,
                   neutral: bool = True) -> Optional[int]:
     """The stress that a table of *rules* gives, or None where only the default applies.
@@ -1237,12 +1262,24 @@ def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables
     if n <= 1:
         return None
 
-    # 1. written accent overrides everything
+    # 1. written accent overrides every list below
     if rules.marked_vowels:
         marked = set(rules.marked_vowels)
         for idx, syllable in enumerate(sylls):
             if any(ch in marked for ch in syllable):
                 return idx
+
+    # the stress of a compound is that of its first part (Dutch telefoondraad)
+    length = _compound_part(lowered, rules)
+    if length:
+        first = lowered[:-length]
+        for link in ("", *rules.compound_links):
+            stem = first[:len(first) - len(link)]
+            if stem and first.endswith(link):
+                index = _known_stress(stem, rules, syllables(stem), syllables)
+                if index is not None:
+                    return min(index, n - 1)
+        return min(_default_stress(first, rules, syllables(first)), n - 1)
 
     # 2. oxytone endings — longest first so '-im' wins over '-m'
     for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
@@ -1316,8 +1353,12 @@ def detect_stress(
 
     known = _known_stress(word, rules, sylls, lambda stem: _syllables_for(stem, lang, rules.diphthongs,
                                                                           syllabifier=syllabifier))
-    if known is not None:
-        return known
+    return _default_stress(word, rules, sylls) if known is None else known
+
+
+def _default_stress(word: str, rules: StressRules, sylls: Sequence[str]) -> int:
+    """The stress of a word that no table of *rules* knows."""
+    n = len(sylls)
     lowered = word.lower()
 
     # 5. default position, clamped into the word.
