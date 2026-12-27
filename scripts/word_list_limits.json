@@ -18,45 +18,42 @@
    "graphemes.long": 112
   },
   "en-CA": {
-   "allophone_rules.word_contains_grapheme": 205,
-   "allophone_rules.word_contains_grapheme_not": 98,
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
    "grammatical_endings": 19,
-   "word_exceptions": 1219
+   "word_exceptions": 52
   },
   "en-GB": {
-   "allophone_rules.word": 515,
-   "allophone_rules.word_contains_grapheme": 3107,
-   "allophone_rules.word_contains_grapheme_not": 1576,
+   "allophone_rules.word": 90,
+   "allophone_rules.word_contains_grapheme": 1172,
+   "allophone_rules.word_contains_grapheme_not": 1311,
    "grammatical_endings": 127,
    "graphemes.long": 1,
    "stress.antepenult_stress_endings": 54,
    "stress.cliticless_words": 3,
    "stress.final_stress_endings": 4,
-   "stress.neutral_endings": 454,
    "stress.penult_stress_endings": 150,
-   "stress.second_stress_beginnings": 1455,
-   "stress.stress_words": 2004,
-   "word_exceptions": 4274
+   "word_exceptions": 200
   },
   "en-GB-x-scotland": {
-   "allophone_rules.word_contains_grapheme": 205,
-   "allophone_rules.word_contains_grapheme_not": 98,
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
    "grammatical_endings": 19,
-   "word_exceptions": 1148
+   "word_exceptions": 51
   },
   "en-IE": {
-   "allophone_rules.word_contains_grapheme": 205,
-   "allophone_rules.word_contains_grapheme_not": 98,
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
    "grammatical_endings": 19,
-   "word_exceptions": 1148
+   "word_exceptions": 51
   },
   "en-US": {
-   "allophone_rules.word": 268,
-   "allophone_rules.word_contains_grapheme": 1137,
-   "allophone_rules.word_contains_grapheme_not": 803,
+   "allophone_rules.word": 47,
+   "allophone_rules.word_contains_grapheme": 551,
+   "allophone_rules.word_contains_grapheme_not": 688,
    "grammatical_endings": 21,
    "graphemes.long": 1,
-   "word_exceptions": 5966
+   "word_exceptions": 200
   },
   "fr-FR": {
    "sandhi_rules.right_spelling": 278
