@@ -674,7 +674,7 @@ def test_on_before_even_and_enig(nl, word, ipa):
     ("smiespelen", "ˈsmispələn"),
     ("verhaspelen", "vəɹˈɦɑspələn"),
     ("gelispel", "χəˈlɪspəl"),
-    ("gospel", "ˈχɔspəl"),
+    ("gospel", "ˈɡɔspəl"),
     ("mispelboom", "ˈmɪspəlboum"),
     ("voorspel", "ˈvoᵊɹspɛl"),  # guard
 ])

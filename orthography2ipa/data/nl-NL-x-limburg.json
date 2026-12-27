@@ -95,6 +95,12 @@
     }
   },
   "word_exceptions": {
+    "dooreengooien": "doᵊˈreiŋxoːjən",
+    "dooreengooit": "doᵊˈreiŋxoːit",
+    "gospelkoor": "ˈɡɔspəlkoᵊr",
+    "gospelgroep": "ˈɡɔspəlxrup",
+    "gospelgroepen": "ˈɡɔspəlxrupən",
+    "gospelzanger": "ˈɡɔspəlzɑŋər",
     "boekengeleerde": "ˈbukəŋxəleᵊrdə",
     "driewegsysteem": "ˈdriʋəxsisteim",
     "eersteklasrijtuig": "eᵊrstəˈklɑsrɛitœyx",
@@ -131,7 +137,7 @@
     "scheepvaartmuseum": "ˈsxeipfaːrtmyseiʏm",
     "schilderijenmuseum": "sxɪldəˈrɛiənmyseiʏm",
     "schoolmuseum": "ˈsxoulmyseiʏm",
-    "misoffer": "ˈmɪsɔfər", "misoogst": "ˈmɪsouxst", "gospel": "ˈxɔspəl",
+    "misoffer": "ˈmɪsɔfər", "misoogst": "ˈmɪsouxst", "gospel": "ˈɡɔspəl",
     "personeelschef": "pɛrsouˈneilʃɛf", "personeelschefs": "pɛrsouˈneilʃɛfs", "reischarter": "ˈrɛiʃɑrtər", "reischarters": "ˈrɛiʃɑrtərs", "stationschef": "stɑˈtʃɔnʃɛf",
     "korpschef": "ˈkɔrpʃɛf",
     "perschef": "ˈpɛrʃɛf",

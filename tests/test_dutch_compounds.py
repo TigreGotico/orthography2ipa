@@ -209,3 +209,21 @@ def test_a_schwa_is_not_a_second_part(dutch, word, part):
 ])
 def test_second_parts_and_simple_words(dutch, word, expected):
     assert dutch.transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("word, ipa", [
+    # INT: overgroeien oː.vər.ˈɣruː.jə, volgroeien vɔl.ˈɣruː.jə, omvergooien ɔm.ˈvɛr.ɣoː.jə
+    ("overgroei", "ouvəɹˈχrui"), ("overgroeid", "ouvəɹˈχruit"), ("overgroeide", "ouvəɹˈχruidə"),
+    ("volgroeit", "vɔlˈχruit"), ("omvergooit", "ɔmˈvɛɹχoːit"), ("omvergooide", "ɔmˈvɛɹχoːidə"),
+    ("omverwaait", "ɔmˈvɛɹʋaːit"), ("dooreengooit", "doᵊˈreiŋχoːit"),
+])
+def test_a_stem_in_oei_ooi_or_aai_counts_as_one_syllable(dutch, word, ipa):
+    assert dutch.transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("gospel", "ˈɡɔspəl"), ("gospelkoor", "ˈɡɔspəlkoᵊɹ"), ("gospelgroep", "ˈɡɔspəlχrup"),
+    ("gospelachtige", "ˈɡɔspəlɑχtəχə"),
+])
+def test_the_gospel_family_has_the_plosive_of_the_loan(dutch, word, ipa):
+    assert dutch.transcribe_word(word) == ipa
