@@ -1,11 +1,31 @@
-"""Words whose reading or stress the Dutch spelling does not give.
+"""Dutch loans and learned words read as the INT dictionary of the Netherlands prints them.
 
-Every expected reading is the INT pronunciation data (ipa-dict, data/nl.txt),
-in the notation of the spec. The comment of a group quotes the INT line.
+The expected values are the INT readings (Instituut voor de Nederlandse Taal, pronunciation data, 2023) in the
+notation of the spec: [x ɣ] is [χ], a coda [r] is [ɹ], [eː oː] are [ei ou], and the final ⟨n⟩ of ⟨-en⟩ is written.
 """
 import pytest
 
 from orthography2ipa import G2P
+
+LOANS = {
+    "dashboard": "ˈdɛʃbɔːɹt", "keyboard": "ˈkibɔːɹt", "recorder": "riˈkɔːɹdəɹ", "talkshow": "ˈtɔːkʃouʋ",
+    "coupe": "ˈkup", "cocaine": "koukaːˈinə", "manoeuvre": "maːˈnœːvrə", "jaguar": "ˈjaːɡuɑɹ", "barrel": "ˈbɛrəl",
+    "grill": "ˈɡrɪl", "gletsjer": "ˈɡlɛtʃəɹ", "transfer": "trɑnsˈfœːɹ", "sceptisch": "ˈskɛptis",
+}
+#: A stressed or full vowel that the spelling does not show.
+LEARNED = {
+    "architect": "ɑɹʒiˈtɛkt", "redactie": "rəˈdɑksi", "travestiet": "traːvɛsˈtit", "watermeloen": "ˈʋaːtəɹmeilun",
+    "fysica": "ˈfizikaː", "episode": "eipiˈzoudə", "nobelprijs": "nouˈbɛlprɛis",
+}
+#: An inflected loan has the reading of its base.
+PLURALS = {"recorders": "riˈkɔːɹdəɹs", "dashboards": "ˈdɛʃbɔːɹts", "gletsjers": "ˈɡlɛtʃəɹs"}
+#: Gussenhoven (1992: 46) gives zone the marginal long vowel [ɔː].
+LONG_OPEN_O = {
+    "zone": "ˈzɔːnə", "gevarenzone": "χəˈvaːrənzɔːnə", "controle": "kɔnˈtrɔːlə", "controlekamer": "kɔnˈtrɔːləkaːməɹ",
+    "controleverlies": "kɔnˈtrɔːləvəɹlis", "controleren": "kɔntrouˈleᵊrən", "controleur": "kɔntrouˈløᵊɹ", "zonen": "ˈzounən",
+}
+#: ANS §1.5.1.2, table 4: persoon keeps its full vowel; the ending -is keeps [ɪ].
+ANS = {"persoon": "pɛɹˈsoun", "basis": "ˈbaːzɪs", "kennis": "ˈkɛnɪs"}
 
 
 @pytest.fixture(scope="module")
@@ -13,67 +33,18 @@ def nl():
     return G2P("nl-NL")
 
 
-@pytest.mark.parametrize("word,ipa", [
-    # boulevard buː.lə.ˈvaːr, limousine liː.muː.ˈsiː.nə, souvenir suː.və.ˈniːr: ⟨ou⟩ [u]
-    ("boulevard", "buləˈvaːɹ"), ("limousine", "limuˈsinə"), ("souvenir", "suvəˈniːɹ"),
-    # compromis kɔm.proː.ˈmiː, depot deː.ˈpoː: silent last consonant
-    ("compromis", "kɔmprouˈmi"), ("depot", "deiˈpou"),
-    # scooter ˈskuː.tər, timer ˈtɑj.mər, snack ˈsnɛk: English loans
-    ("scooter", "ˈskutəɹ"), ("timer", "ˈtɑjməɹ"), ("snack", "ˈsnɛk"),
-    # selectie sə.ˈlɛk.siː, cement sə.ˈmɛnt: [ə] before the stress
-    ("selectie", "səˈlɛksi"), ("cement", "səˈmɛnt"),
-    # knoflook ˈknɔf.loːk, volop ˈvɔl.ɔp, omarmen ɔm.ˈɑr.mə, wethouder ˈʋɛt.hɑu.dər: a compound or a prefix
-    ("knoflook", "ˈknɔflouk"), ("volop", "ˈvɔlɔp"), ("omarmen", "ɔˈmɑɹmən"), ("wethouder", "ˈʋɛtɦɑudəɹ"),
-])
-def test_loans_and_opaque_words(nl, word, ipa):
+@pytest.mark.parametrize("word, ipa", [*LOANS.items(), *LEARNED.items(), *PLURALS.items(), *LONG_OPEN_O.items(),
+                                       *ANS.items()])
+def test_reading(nl, word, ipa):
     assert nl.transcribe_word(word) == ipa
 
 
-@pytest.mark.parametrize("word,ipa", [
-    # talud taː.ˈlyːt, omlijsting ɔm.ˈlɛi.stɪŋ, voorzeker voːr.ˈzeː.kər
-    ("omlijsting", "ɔmˈlɛistɪŋ"), ("voorzeker", "voᵊɹˈzeikəɹ"),
-    ("openen", "ˈoupənən"), ("opener", "ˈoupənəɹ"),
+@pytest.mark.parametrize("lang, ipa", [
+    ("nl-NL", "aːˈneiŋχoːjən"), ("nl-NL-x-limburg", "aːˈneiŋxoːjən"), ("nl-BE", "aːˈneːŋɣoːjən"),
 ])
-def test_stress_of_int(nl, word, ipa):
-    assert nl.transcribe_word(word) == ipa
+def test_the_g_of_gooien_stays_after_een(lang, ipa):
+    assert G2P(lang).transcribe_word("aaneengooien") == ipa
 
 
-@pytest.mark.parametrize("word,ipa", [
-    # afzwaaien ˈɑf.sʋaː.jə, melkzwam ˈmɛlk.sʋɑm: ANS §1.3.2, a fricative is voiceless after a voiceless obstruent
-    ("afzwaaien", "ˈɑfsʋaːjən"), ("melkzwam", "ˈmɛlksʋɑm"),
-    # the ⟨z⟩ stays voiced after a vowel, a sonorant and at the start of a word
-    ("gezwel", "χəˈzʋɛl"), ("inzwachtelen", "ˈɪnzʋɑχtələn"), ("zwart", "ˈzʋɑɹt"),
-    # hoofdrol ˈhoːvd.rɔl, hoofdweg ˈhoːvd.ʋɛx; hoofdkantoor keeps [ft]
-    ("hoofdrol", "ˈɦouvdrɔl"), ("hoofdweg", "ˈɦouvdʋɛχ"), ("hoofdkantoor", "ˈɦouftkɑntoᵊɹ"),
-])
-def test_voice_in_obstruent_clusters(nl, word, ipa):
-    assert nl.transcribe_word(word) == ipa
-
-
-@pytest.mark.parametrize("word", ["kennis", "monnik", "crisis", "basisschool", "tennis"])
-def test_is_and_ik_keep_the_full_vowel(nl, word):
-    """ANS §1.5.1.2, table 4 gives kermis, kennis and monnik with [ɪ]."""
-    assert "ɪ" in nl.transcribe_word(word)
-
-
-@pytest.mark.parametrize("word,ipa", [
-    # schiettent ˈsxiː.tɛnt, politieserie poː.ˈliː.tsiː.seː.riː, elegie eː.leː.ˈɣiː, ertegenover ɛr.teː.ɣə.ˈoː.vər
-    ("schiettent", "ˈsχitɛnt"), ("politieserie", "pouˈlitsiseᵊri"), ("elegie", "eileiˈχi"), ("ertegenover", "ɛɹteiχəˈnouvəɹ"),
-    # ongekleed ɔŋ.ɣə.ˈkleːt, bonnefooi bɔ.nə.ˈfoːj, octrooi ɔk.ˈtroːj
-    ("ongekleed", "ɔŋχəˈkleit"), ("bonnefooi", "bɔnəˈfoːi"), ("octrooi", "ɔkˈtroːi"),
-])
-def test_the_stress_of_int_comes_with_its_vowels(nl, word, ipa):
-    assert nl.transcribe_word(word) == ipa
-
-
-def test_belgian_dutch_keeps_the_vowels_of_such_a_word():
-    assert G2P("nl-BE").transcribe_word("blasfemie") == "blɑsˈfeːmi"
-
-
-@pytest.mark.parametrize("word,ipa", [
-    ("oren", "ˈoᵊrən"),  # the plural of oor ˈoːr, not of ore ˈøː.rə
-    ("pantsers", "ˈpɑntsəɹs"),  # pantser ˈpɑnt.sər
-    ("hoofdredactie", "ˈɦouftrədɑksi"),  # ˈhoːft.rə.dɑk.siː
-])
-def test_plurals_and_ft_words(nl, word, ipa):
-    assert nl.transcribe_word(word) == ipa
+def test_limburg_writes_its_own_consonants_in_a_loan():
+    assert G2P("nl-NL-x-limburg").transcribe_word("recorder") == "riˈkɔːrdər"

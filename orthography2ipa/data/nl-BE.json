@@ -643,6 +643,7 @@
       "citation_status": "cited",
       "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
     },
+    {"id": "NL_NG_COMPOUND_GOOI", "phonemes": ["ŋ"], "surface": "ŋɣ", "grapheme": ["ng"], "followed_by_grapheme": ["ooi", "oo"], "word_contains_grapheme": ["ngooi"], "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word.", "source_id": "int2023", "locator": "data/nl.txt", "citation_status": "cited"},
     {
       "id": "NL_NG_COMPOUND",
       "phonemes": [

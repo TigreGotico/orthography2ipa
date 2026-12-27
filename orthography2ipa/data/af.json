@@ -1437,6 +1437,8 @@
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
+    {"id": "NL_LOAN_LONG_OPEN_O", "phonemes": [], "surface": "", "notes": "Dutch rule, not inherited: its evidence is Dutch only."},
+    {"id": "NL_NG_COMPOUND_GOOI", "phonemes": [], "surface": "", "notes": "Dutch rule, not inherited: its evidence is Dutch only."},
     {
       "id": "NL_NG_COMPOUND",
       "phonemes": [],
