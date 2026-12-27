@@ -137,8 +137,9 @@ SYLLABLE_MODE_TEXTS = {
     "pt-PT": ("phonological", ("O arroz passa no bairro.", "Assegurar a torre", "pan-africano bem-estar",
                               "O atleta do Atlântico")),
 }
-#: The size budget of one file: the IR line, and the case lines together.
-IR_BUDGET = 3 << 19
+#: The size budget of one file: the IR line, and the case lines together. The
+#: largest IR is it-IT, whose string pool holds about 40,000 words of its lists.
+IR_BUDGET = 5 << 19
 CASE_BUDGET = 48 << 10
 
 
