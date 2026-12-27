@@ -86,5 +86,6 @@ jobs:
           # pin the IPA of one released engine, the second one for English
           # words in Arabic text, so a cited reading change in this repo is
           # red there by design. arbtok's own CI runs both against each release.
+          # --deselect takes a node id, which starts at the root of this repo.
           ../.venv/bin/python -m pytest tests --ignore=tests/test_ipa_golden.py \
-            --deselect tests/test_gold_code_switched.py::test_gold_matches_pipeline
+            --deselect consumer/tests/test_gold_code_switched.py::test_gold_matches_pipeline
