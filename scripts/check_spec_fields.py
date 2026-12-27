@@ -94,6 +94,8 @@ HINTS: Dict[str, Dict[str, Any]] = {
                                            "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},
     "StressRules.neutral_endings": {"values": ((("a", ("",)),),), "context": {"final_stress_endings": ("k",)}},
+    "StressRules.compound_parts": {"values": (("ka",),), "context": {"final_stress_endings": ("k", "a")}},
+    "StressRules.compound_links": {"values": (("k",),), "context": {"compound_parts": ("ka",), "final_stress_endings": ("k", "a")}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),

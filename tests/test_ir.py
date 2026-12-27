@@ -149,7 +149,7 @@ class TestRevision:
 
     def test_an_unknown_syll_relation_is_refused(self, pt_ir):
         interp = Interpreter(pt_ir)
-        ctx = type("Ctx", (), {"syll_idx": [0], "stressed": 0, "secondary": ()})()
+        ctx = type("Ctx", (), {"syll_idx": [0], "stressed": 0, "secondary": (), "second": None})()
         with pytest.raises(ValueError, match="unknown syll relation 'idx_typo_stressed'"):
             interp._syll("idx_typo_stressed", ctx, 0)
 

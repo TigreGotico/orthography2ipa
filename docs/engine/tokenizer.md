@@ -234,7 +234,7 @@ score=2.0  /θjudad/
 
 The readings come from the grapheme table alone. They carry no stress marks, and no allophone rule, cross-word rule or word exception changes them. For the single best reading of a word with all of these stages, call `G2P.transcribe_word`. To rescore the candidates of one grapheme, use a `LatticeRescorer` on `ipa_lattice` (see [Rescoring the lattice](lattice.md#rescoring-the-lattice)).
 
-`PhonetokTokenizer` does not read the `composition` table, the position `stem_initial` or the rule conditions `stem_initial` and `stem_final`. They apply in `G2P` (the IR route) only.
+`PhonetokTokenizer` does not read the `composition` table, the positions `stem_initial`, `nucleus_stem_open` and `nucleus_stem_closed` or the rule conditions `stem_initial` and `stem_final`. They apply in `G2P` (the IR route) only.
 
 ### `ipa_lattice(text, ...)`
 
