@@ -175,6 +175,10 @@ def test_name_learned_noun_or_loan(word, page, ipa):
 
 @pytest.mark.parametrize("word,ipa", [
     ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"), ("arrotino", "arːoˈtino"), ("provvide", "proˈvvide"),
+    ("montale", "monˈtale"), ("murano", "muˈrano"), ("graziano", "ɡratˈtsjano"), ("parodi", "paˈrɔdi"),
+    ("canova", "kaˈnɔva"), ("cassano", "kaˈsːano"), ("conversano", "koɱverˈsano"), ("orino", "oˈrino"),
+    ("spezzino", "speˈtːsino"), ("prestino", "preˈstino"), ("piccioli", "piˈtːʃɔli"), ("concita", "konʲˈtʃita"),
+    ("adulteri", "aˈdulteri"),  # two nouns: DìPIn prints the plural of adultero first
 ])
 def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
     """DìPIn has the surname Sicari and the verb forms sciamano and legnano with another stress."""
@@ -188,3 +192,11 @@ def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
 ])
 def test_forms_of_an_adjective_in_bico(word, ipa):
     assert G2P("it-IT").transcribe_word(word) == ipa
+
+
+@pytest.mark.parametrize("lect,word,ipa", [
+    ("roma", "condiscepolo", "kondiʃˈʃɛpolo"), ("roma", "vergogna", "verˈɡɔɲɲa"), ("roma", "vergognalo", "verˈɡɔɲɲalo"),
+    ("roma", "svelala", "ˈzvɛlala"), ("roma", "sfogala", "ˈsfɔɡala"), ("marche", "sfogala", "ˈsfɔɡala"),
+])
+def test_a_verb_with_a_pronoun_has_the_regional_vowel_of_the_verb(lect, word, ipa):
+    assert G2P(f"it-IT-x-{lect}").transcribe_word(word) == ipa

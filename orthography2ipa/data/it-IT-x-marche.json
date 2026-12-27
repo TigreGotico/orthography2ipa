@@ -1123,7 +1123,6 @@
         "rimediami",
         "indietreggiami",
         "bestemmiami",
-        "segala",
         "festeggiami",
         "menalo",
         "risvegliami",
@@ -1158,7 +1157,6 @@
         "sollecciola",
         "traveggole",
         "unigenito",
-        "veggiano",
         "vendola",
         "vendonsi",
         "vezzena",
@@ -1216,7 +1214,7 @@
         "mescolala",
         "mescolali",
         "mescolagli",
-        "mescolaci"
+        "mescolaci", "remaci", "remala", "remali", "remalo", "remami"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1329,7 +1327,7 @@
         "piegaci",
         "toglietevi", "toglietemi", "chiedetelo", "toglietemelo", "chiedetemi", "toglietelo",
         "toglietele", "chiedetevi", "indietreggialo", "indietreggiala", "indietreggiali",
-        "indietreggiami"
+        "indietreggiami", "impiegaci", "impiegala", "impiegali", "impiegalo", "impiegami"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
@@ -1670,10 +1668,6 @@
         "raddoppialo",
         "raddoppiala",
         "raddoppiali",
-        "sfogami",
-        "sfogalo",
-        "sfogala",
-        "sfogali",
         "soffialo",
         "soffiala",
         "soffiali",
@@ -1734,7 +1728,6 @@
         "gocciolo",
         "logoro",
         "mosciano",
-        "mozzano",
         "peggiorino",
         "pomice",
         "pomicio",
@@ -1742,7 +1735,6 @@
         "potino",
         "rodere",
         "romice",
-        "scorrano",
         "sgocciolo",
         "sommommolo",
         "sorice",
@@ -1954,7 +1946,7 @@
         "sottoposto",
         "veloce",
         "vodka",
-        "postami", "postalo", "postagli", "postaci"
+        "postami", "postalo", "postagli", "postaci", "sfogaci", "sfogala", "sfogali", "sfogalo", "sfogami"
       ],
       "source_id": "canepari2026",
       "locator": "dictionary headwords, page after each word in the notes",
