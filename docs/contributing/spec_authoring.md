@@ -193,7 +193,7 @@ A sound that depends on its neighbours, its position or the stress is a rule, no
 | The position in the word or syllable | `positional_graphemes`, `word_initial`, `word_final`, `syllable_position` |
 | The stress | The `stress` block and the `nucleus_stressed` position |
 | A word boundary | `sandhi_rules` |
-| A closed irregular set | `word_exceptions` |
+| A closed irregular set that a grammar lists in full | `word_exceptions` ([no word lists](#supply-a-lexicon-never-bundle-one)) |
 | Competing readings | Several candidates with `weights` (see [how cost works](../engine/lattice.md#how-cost-works)) |
 
 Each mechanism has its own page: [allophony](../engine/allophony.md), [positional graphemes](../engine/positional_graphemes.md) and [the sentence-context seam](../engine/lattice.md#the-sentence-context-seam). A context written as extra keys asserts spellings that the language does not have. The tokenizer is maximal-munch, so the extra keys also change how neighbouring rules see the word.
@@ -283,6 +283,24 @@ A list-valued `grammatical_endings` entry puts a reading into the beam that the 
 The package ships descriptions: grapheme maps, rules, inventories and ancestry. It ships no word lists, lexicons or weights. It ships the gold sets under `data/gold/`, which downstream benchmarks read. A lexicon is a corpus. A bundled lexicon makes the wheel larger and freezes a corpus into a release.
 
 Deep orthographies such as English and Danish cannot reach production accuracy from rules alone. The answer is a lexicon that the caller passes to an engine in `Pipeline(lexicon=...)`. The caller reads it from a file, or from a separate package that supplies one through the `orthography2ipa.lexicons` entry points. The API, the file format and the precedence are in [lexicon](../guide/lexicon.md#supplying-a-lexicon).
+
+The test for a list is this question: can a grammar print the whole list as a closed class? If yes, the list can stay in the spec.
+
+| Entry | Where it goes |
+|---|---|
+| A sound or spelling rule, an affix, an ending | The spec |
+| A function word, a clitic, an irregular verb, a numeral | The spec, with the grammar that lists the class |
+| A loan, a name, a word whose vowel or stress the spelling does not show | o2i-lexicons |
+| A stem of a compound, the stress position of one word | o2i-lexicons |
+| A form that a script made from a rule | Nowhere. Write the rule |
+
+A dictionary gives the reading of a word. It does not make a list of its headwords a rule. The answer is the same for every field: `word_exceptions`, `stress_words`, `second_stress_beginnings`, `compound_parts`, `noncohering_exceptions`, `composition`, and the `word` and `word_contains_grapheme` lists of a rule.
+
+`scripts/check_word_lists.py` counts the entries of every field of every spec, and CI runs it. English, Italian, Dutch and Portuguese specs cannot gain one entry in any field. In another language a field can hold 100 entries, and `word_exceptions` 200. The limits are in `scripts/word_list_limits.json`, and they only go down. After you remove entries, write the lower limits:
+
+```bash
+python3 -I scripts/check_word_lists.py --lower
+```
 
 Do not buy accuracy back inside a spec with suffix pseudo-graphemes or a growing `word_exceptions`. Text normalisation, diacritic restoration, script conversion and morphology belong downstream, in a consumer of the lattice. Examples of such consumers are [arbtok](https://github.com/TigreGotico/arbtok), [tugaphone](https://github.com/TigreGotico/tugaphone) and [scriptconv](https://github.com/TigreGotico/scriptconv). [o2i-lexicons](https://github.com/TigreGotico/o2i-lexicons) is the package that ships residual lexicons through the entry points.
 

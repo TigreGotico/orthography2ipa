@@ -40,7 +40,11 @@ Use uv, never pip. `which_tests.py` lists the test files that name a spec. With 
 4. Linguistic accuracy outranks the score. A hack that lowers PER is removed ([engine.md](docs/contributing/engine.md#accuracy-outranks-the-score)).
 5. Every mapping is a cited claim, with the page of the source you opened. Wikipedia is a last-resort source in rule notes only, marked `WIKIPEDIA-ONLY`, and Ciberdúvidas is an extra source only ([citations.md](docs/contributing/citations.md)).
 6. LLM-written and engine-pinned reference sets are silver labels. They gate nothing ([citations.md](docs/contributing/citations.md#silver-labels-are-never-gold)).
-7. The wheel ships no lexicon and no weights. A caller supplies a lexicon ([spec_authoring.md](docs/contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one)).
+7. **A spec holds rules, never a word list.** A list of whole words or stems is allowed only when it is a closed class that a cited grammar gives in full: function words, clitics, irregular verbs, numerals. Loans, names, dictionary headwords, vowel lists and stress lists go in [o2i-lexicons](https://github.com/TigreGotico/o2i-lexicons). A dictionary citation does not make a word list a rule. This covers every field: `word_exceptions`, `stress_words`, `compound_parts` and the `word` lists of rules included ([spec_authoring.md](docs/contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one)).
+   - `scripts/check_word_lists.py` enforces this rule in CI. The limits in `scripts/word_list_limits.json` only go down. Only the maintainer, JarbasAl, raises one, in a pull request that does nothing else.
+   - When a word reads wrong, look for a cited rule. If there is none, add the word to o2i-lexicons, never to the spec.
+   - A score gain is progress of the rules only when the rules-only board shows it.
+   - The wheel ships no lexicon and no weights. A caller supplies a lexicon.
 8. The library does not normalise text. Normalisation and script conversion belong downstream ([getting_started.md](docs/guide/getting_started.md#preparing-text-before-the-lattice)).
 9. A referenced ancestor with no file gets a cited stub ([ancestry.md](docs/specs/ancestry.md)).
 10. A new spec field lands in `types.py`, `schema.py`, `json_loader.py` and `SCHEMA.md` together ([engine.md](docs/contributing/engine.md#add-a-capability)).
@@ -74,7 +78,7 @@ python3 -I scripts/check_ir_version_doc.py --base origin/dev
 .venv/bin/python -I scripts/ir_parity_ci.py
 ```
 
-5. If you changed a spec, run the board guards ([board.md](docs/contributing/board.md#the-guards)).
+5. If you changed a spec, run `python3 -I scripts/check_word_lists.py --base origin/dev` and the board guards ([board.md](docs/contributing/board.md#the-guards)).
 6. If you changed engine code, answer the review gate ([engine.md](docs/contributing/engine.md#the-review-gate-for-engine-code)).
 7. Open a draft pull request against `dev` with `.github/pull_request_template.md`.
 
