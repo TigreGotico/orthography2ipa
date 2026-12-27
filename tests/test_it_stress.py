@@ -42,7 +42,7 @@ PROBES = [
     ("glicine", "ˈɡlitʃine"),         # p. 534
     ("farmacia", "farmaˈtʃia"),       # p. 493
     ("terapia", "teraˈpia"),          # p. 910
-    ("emorragia", "emorraˈdʒia"),     # p. 475
+    ("emorragia", "emorːaˈdʒia"),     # p. 475
     ("ecografia", "ekoɡraˈfia"),      # -grafia p. 99 /-gra'fia/
     ("anestesia", "anesteˈzia"),      # p. 261
     ("diagnosi", "diˈaɲɲozi"),        # p. 450

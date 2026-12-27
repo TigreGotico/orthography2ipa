@@ -148,7 +148,7 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
     ("toscana", "pranzare", "pranˈdzare"), ("toscana", "inzuppare", "intsuˈpːare"),
     ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
     ("toscana", "prozii", "protˈtsii"), ("toscana", "bronzi", "ˈbrondzi"), ("umbria", "inzuppare", "indzuˈpːare"),
-    ("umbria", "penzolo", "penˈtsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "spenˈdzolo"),
+    ("umbria", "penzolo", "ˈpɛntsolo"), ("umbria", "penzolare", "pentsoˈlare"), ("umbria", "spenzolo", "ˈspɛndzolo"),
     *((lect, word, ipa) for lect in ("marche", "roma")
       for word, ipa in (("bazza", "ˈbatːsa"), ("bazze", "ˈbatːse"), ("gazze", "ˈɡadːze"))),
 ])
@@ -174,7 +174,7 @@ def test_name_learned_noun_or_loan(word, page, ipa):
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"),
+    ("sicari", "siˈkari"), ("sciamano", "ʃaˈmano"), ("sciamani", "ʃaˈmani"), ("legnano", "leɲˈɲano"), ("arrotino", "arːoˈtino"), ("provvide", "proˈvvide"),
 ])
 def test_common_noun_keeps_its_reading_beside_a_name_or_a_verb_form(word, ipa):
     """DìPIn has the surname Sicari and the verb forms sciamano and legnano with another stress."""
