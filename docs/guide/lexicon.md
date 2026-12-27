@@ -93,7 +93,7 @@ That choice is explicit, and anyone who reads the call site can see it. A lastin
 
 `word_exceptions` maps a word to its IPA in the JSON of the spec. It suits a small, closed set of irregular words, such as English `{"one": "wʌn"}`. A row beats the rules, and a lexicon entry beats a row, unless the word is in `cliticless_words`. The field is `BASE_MERGE`, so a dialect inherits the exceptions of its base through the `word_exceptions_base` key. The own entries of the dialect win word by word ([data_model.md](../specs/data_model.md#inheritance-between-specs)).
 
-The field does not scale to thousands of entries. Deep orthographies such as English, Danish and Irish cannot reach production accuracy from grapheme rules alone, because too many words are irregular. A lexicon covers that case.
+The field is not a lexicon, and CI limits its size ([spec_authoring.md](../contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one)). Deep orthographies such as English, Danish and Irish cannot reach production accuracy from grapheme rules alone, because too many words are irregular. A lexicon covers that case.
 
 ## Supplying a lexicon
 
