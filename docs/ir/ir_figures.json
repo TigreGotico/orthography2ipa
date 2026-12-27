@@ -1,16 +1,16 @@
 {
  "vector_files": 156,
- "features": 116,
+ "features": 117,
  "records": {
   "ir": 156,
   "donor": 1,
   "case": 6428,
   "syllables": 92,
-  "syllable_text": 21
+  "syllable_text": 22
  },
  "ir_bytes": {
-  "pt-PT": 510528,
-  "pt-BR": 336489,
+  "pt-PT": 552294,
+  "pt-BR": 362674,
   "es-CO": 108737,
   "fr-FR": 180316,
   "it-IT": 571669

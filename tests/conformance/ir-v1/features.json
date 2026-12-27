@@ -455,6 +455,10 @@
   "pt-PT+words.jsonl",
   200
  ],
+ "written_codas": [
+  "pt-BR.jsonl",
+  201
+ ],
  "written_onsets": [
   "li.jsonl",
   36
