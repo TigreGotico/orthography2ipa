@@ -1683,7 +1683,7 @@ class Interpreter:
                         and not (len(rest) > 1 and (self._c(rest[1], "orth_vowel") or rest[1] == rest[0]))
                         and not any(rest.startswith(g) for g in rule["multi_keys"])):
                     found.append(k)
-                elif any(rest.startswith(o) for o in rule.get("atonic_onsets", ())):
+                if any(rest.startswith(o) for o in rule.get("atonic_onsets", ())):
                     found.append(k)
                     atonic.append(k)
         rule = self.syll.get("final_diphthongs")

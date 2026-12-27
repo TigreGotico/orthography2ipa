@@ -108,7 +108,7 @@
     "source": "wikidata",
     "notes": "Macau — the territory this co-official variety is confined to. [Wikidata Q14773 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
   "allophone_rules": [
     {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for Macanese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
     {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for Macanese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},

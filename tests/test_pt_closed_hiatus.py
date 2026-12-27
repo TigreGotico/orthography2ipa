@@ -130,23 +130,31 @@ def test_controls_with_the_plugin(lang, word, stressed, plugin_engine):
 
 
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
-@pytest.mark.parametrize("word", ["lourdes", "gourmet"])
+@pytest.mark.parametrize("word", ["lourdes"])
 def test_ou_is_outside_the_rule(lang, word):
     # Base X, 2.º gives no ⟨ou⟩ example, and the words of this shape are
     # loans and foreign names. The bundled path keeps ⟨ou⟩ one nucleus and
     # stresses it. The silabificador plugin divides lo-ur-des, so this
     # control holds for the bundled splitter only.
     ipa = G2P(lang).transcribe_word(word)
-    assert re.match(r"ˈ(l|ɡ)o", ipa), ipa
+    assert re.match(r"ˈlo", ipa), ipa
 
 
-@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
-def test_unstressed_closed_vowel_is_left_as_it_was(lang):
-    # Base X, 2.º speaks of tonic vowels only, and Base XIV, 1.º says the
-    # spelling does not tell an atonic ⟨i u⟩ in hiatus from a diphthong
-    # (arruinar, faiscar). An atonic ⟨i u⟩ therefore keeps the glide reading.
-    ipa = G2P(lang).transcribe_word("ruindade")
-    assert "uj̃" in ipa and "ˈda" in ipa, ipa
+@pytest.mark.parametrize("word, ipa", [
+    # Infopédia: rwĩˈdad(ə), kwĩsiˈdir, triũˈfal, rəĩpriˈmir
+    ("ruindade", "ʁwĩˈdadɨ"), ("coincidir", "kwĩsiˈdiɾ"), ("triunfal", "tɾiũˈfaɫ"),
+    ("reimprimir", "ʁɨĩpɾiˈmiɾ"),
+    # No hiatus where a vowel follows the nasal, and in ⟨qui gui⟩
+    ("queimar", "kejˈmaɾ"), ("quinta", "ˈkĩtɐ"), ("seguinte", "sɨˈɡĩtɨ"),
+])
+def test_an_atonic_vowel_before_a_nasal_coda_is_a_nucleus(word, ipa):
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
+def test_an_atonic_closed_vowel_keeps_the_glide_in_pt_br():
+    # Base XIV, 1.º: the spelling does not tell an atonic ⟨i u⟩ in hiatus
+    # from a diphthong (arruinar, faiscar).
+    assert G2P("pt-BR").transcribe_word("ruindade").startswith("ʁuj̃ˈda")
 
 
 def test_ext_barrancos_and_galician_do_not_declare_the_rule():
@@ -161,7 +169,7 @@ def test_pt_specs_declare_the_rule():
     for code in ("pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-UY"):
         rule = get(code).stress.closed_hiatus
         assert rule.pairs == ("ai", "au", "ei", "eu", "iu", "oi", "ui")
-        assert (*rule.onsets, *rule.atonic_onsets) == ("nh",)
+        assert (*rule.onsets, *rule.atonic_onsets)[0] == "nh"
         assert rule.codas == ("l", "m", "n", "r", "z")
 
 

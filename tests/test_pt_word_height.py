@@ -38,6 +38,8 @@ PORTUGAL = [
     ("lobo", "ˈlobu"), ("modelos", "muˈdeluʃ"), ("forças", "ˈfoɾsɐʃ"), ("pescas", "ˈpɛʃkɐʃ"), ("demos", "ˈdɛmuʃ"),
     # Priberam prints the vowel of these plurals
     ("garotos", "ɡɐˈɾotuʃ"), ("golos", "ˈɡoluʃ"), ("mortos", "ˈmɔɾtuʃ"), ("opostos", "ɔˈpɔʃtuʃ"),
+    # Infopédia: a noun or an adjective whose verb form has the open vowel
+    ("começo", "kuˈmesu"), ("choro", "ˈʃoɾu"), ("aperto", "ɐˈpeɾtu"), ("torno", "ˈtoɾnu"), ("solto", "ˈsoɫtu"),
     # the verb form is as common as the noun
     ("gosto", "ˈɡɔʃtu"),
     ("deve", "ˈdɛvɨ"), ("prefere", "pɾɨˈfɛɾɨ"), ("dela", "ˈdɛlɐ"), ("nova", "ˈnɔvɐ"),

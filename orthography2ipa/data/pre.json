@@ -318,7 +318,13 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point for Principense."
   },
+  "drop_sandhi": ["PT_VERB_CLITIC_OPEN_O_VOICED", "PT_VERB_CLITIC_OPEN_O_PREVOCALIC", "PT_VERB_CLITIC_OPEN_E_VOICED", "PT_VERB_CLITIC_OPEN_E_PREVOCALIC", "PT_VERB_CLITIC_OPEN_O", "PT_VERB_CLITIC_OPEN_E"],
   "allophone_rules": [
+    {"id": "PT_E_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_E_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_O_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_O_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_M_BEFORE_N", "phonemes": [], "surface": "", "notes": "DISABLED: the rule keeps the consonant of ⟨mn⟩ where European Portuguese has a nasal vowel mark, and the inventory of this spec has no such mark."},
     {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Principense (Lung'ie). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_INITIAL_E_ERGUER",

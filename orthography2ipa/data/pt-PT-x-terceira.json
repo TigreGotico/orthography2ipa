@@ -513,6 +513,6 @@
     "source": "wikidata",
     "notes": "Ilha Terceira (Angra do Heroísmo) — the central-group island the variety is named for. [Wikidata Q207502 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
   "collapse_geminates": true
 }
