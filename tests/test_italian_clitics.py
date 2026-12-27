@@ -74,9 +74,9 @@ def test_dipin_headwords(it, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     # an agent noun in -trici and a noun in -ificio have the penult stress of their singular
     ("scrittrici", "skriˈtːritʃi"), ("programmatrici", "proɡramːaˈtritʃi"),
-    ("panifici", "paniˈfitʃi"), ("chilometrici", "kiloˈmetritʃi"), ("altimetrici", "altiˈmetritʃi"),
+    ("panifici", "paniˈfitʃi"), ("chilometrici", "kiloˈmɛtritʃi"), ("altimetrici", "altiˈmɛtritʃi"),
     # these only look like a verb and a pronoun
-    ("lucerne", "luˈtʃerne"), ("lamberti", "lamˈberti"), ("epiteli", "epiˈteli"),
+    ("lucerne", "luˈtʃɛrne"), ("lamberti", "lamˈberti"), ("epiteli", "epiˈtɛli"),
     ("miceli", "miˈtʃeli"), ("quartili", "kwarˈtili"), ("versaci", "verˈsatʃi"),
     ("emocromatosi", "emokromaˈtozi"), ("edematosi", "edemaˈtozi"), ("toxoplasmatosi", "toksoplazmaˈtozi"),
     ("vellutosi", "velːuˈtozi"), ("adenomatosi", "adenomaˈtɔzi"),

@@ -246,6 +246,7 @@ def test_present_forms_keep_the_stress_of_the_verb(word, ipa):
 
 @pytest.mark.parametrize("word,ipa", [
     ("arabe", "ˈarabe"), ("languidi", "ˈlaŋɡwidi"), ("postume", "ˈpɔstume"), ("setole", "ˈsetole"),
+    ("abitacoli", "abiˈtakoli"), ("autografe", "awˈtɔɡrafe"), ("cinquantesima", "tʃiŋkwanˈtɛzima"),
     ("soprabito", "soˈprabito"), ("penultimo", "peˈnultimo"), ("lascito", "ˈlaʃʃito"),
     # DìPIn p. 100 '-ismo /-ˈizmo/: ateismo'
     ("ateismo", "ateˈizmo"), ("eroismo", "eroˈizmo"), ("cucchiaino", "kukːjaˈino"), ("spogliatoi", "spoʎʎaˈtoi"),
@@ -263,3 +264,15 @@ def test_a_lect_gives_the_plural_the_vowel_of_its_singular(lect, verb, forms):
     for form in forms:
         stressed = engine.transcribe_word(form).split("ˈ")[1]
         assert next(c for c in stressed if c in "aeɛioɔu") == vowel, form
+
+
+@pytest.mark.parametrize("word,ipa", [
+    # DìPIn: telescopio /telesˈkɔpjo/, boscaiolo /boskaˈjɔlo/ (p. 96); the other words follow an ending or a base
+    ("tecnologici", "teknoˈlɔdʒitʃi"), ("biblioteche", "bibljoˈtɛke"), ("boscaioli", "boskaˈjɔli"),
+    ("telescopi", "teleˈskɔpi"), ("raccolse", "raˈkːɔlse"), ("costruendo", "kostˈrwɛndo"),
+    ("indiretto", "indiˈrɛtːo"), ("inesperto", "ineˈspɛrto"),
+    # DìPIn p. 109 '-etti /-ˈetti. -E-/' (past tense), and mettere: the close vowel comes first
+    ("credette", "kreˈdetːe"), ("mettere", "ˈmetːere"), ("averla", "aˈverla"),
+])
+def test_inflected_forms_keep_the_vowel_of_the_headword(word, ipa):
+    assert G2P("it-IT").transcribe_word(word) == ipa

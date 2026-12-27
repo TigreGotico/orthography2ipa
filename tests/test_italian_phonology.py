@@ -123,7 +123,7 @@ class TestGeminatePalatalization:
         assert self._t("bocca") == "bokka"
 
     def test_gg_before_back_vowel_stays_velar(self):
-        assert self._t("leggo") == "leɡɡo"
+        assert self._t("leggo") == "lɛɡɡo"
 
     def test_cch_stays_velar(self):
         assert self._t("occhi") == "ɔkki"
