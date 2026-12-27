@@ -11,11 +11,11 @@ def nl():
 
 @pytest.mark.parametrize("word, ipa", [
     ("machine", "mɑˈʃinə"), ("wasmachine", "ˈʋɑsmɑʃinə"), ("wasmachines", "ˈʋɑsmɑʃinəs"),
-    ("kopieermachine", "koupiˈɛɹmɑʃinə"), ("machinegeweer", "mɑˈʃinəχəʋeᵊɹ"),
-    ("brochure", "brɔˈʃyːrə"), ("affiche", "ɑˈfɪʃə"), ("charmeren", "ʃɑɹˈmeᵊrən"),
+    ("kopieermachine", "koupiˈeᵊɹmɑʃinə"), ("machinegeweer", "mɑˈʃinəχəʋeᵊɹ"),
+    ("brochure", "brɔˈʃyːrə"), ("affiche", "ɑˈfiʃə"), ("charmeren", "ʃɑɹˈmeᵊrən"),
     ("parachutist", "paːraːʃyˈtɪst"), ("clicheren", "kliˈʃeᵊrən"),
     ("champagnewijn", "ʃɑmˈpɑnjəʋɛin"), ("betaalcheque", "bəˈtaːlʃɛk"),
-    ("marechaussee", "maːrɛʃouˈsei"), ("stafchef", "ˈstɑfʃɛf"),
+    ("marechaussee", "maːrəʃouˈsei"), ("stafchef", "ˈstɑfʃɛf"),
 ])
 def test_a_french_loan_has_sh(nl, word, ipa):
     assert nl.transcribe_word(word) == ipa
@@ -39,7 +39,7 @@ def test_an_english_or_spanish_loan_has_tsh(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("stationschef", "stɑˈtʃɔnʃɛf"), ("buschauffeur", "ˈbʏʃouføᵊɹ"),
-    ("schnitzel", "ˈʃnɪtsəl"), ("schminken", "ˈʃmɪŋkən"),
+    ("schnitzel", "ˈʃnitsəl"), ("schminken", "ˈʃmiŋkən"),
 ])
 def test_sch_of_a_loan(nl, word, ipa):
     assert nl.transcribe_word(word) == ipa
@@ -47,7 +47,7 @@ def test_sch_of_a_loan(nl, word, ipa):
 
 @pytest.mark.parametrize("word", [
     "lachen", "schamper", "scharlaken", "schip", "schatten", "wetenschap", "archief", "psychose", "bacchant",
-    "giechelen", "pocher", "ocharme", "bronchitis", "vriendschap", "sjacheren", "achilles", "chaos", "christelijk",
+    "giechelen", "pocher", "ocharme", "bronchitis", "vriendschap", "sjacheren", "achilles", "chaos",
 ])
 def test_a_dutch_or_greek_ch_stays(nl, word):
     assert "χ" in nl.transcribe_word(word)

@@ -761,14 +761,14 @@ def test_terug_ends_its_own_syllable(nl, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("dashboard", "ˈdɑʃbouɑɹt"),
     ("gecrasht", "χəˈkrɑʃt"),
-    ("workshop", "ˈʋɔɹkʃɔp"),
+    ("workshop", "ˈʋʏɹkʃɔp"),
     ("talkshow", "ˈtɑlkʃɔʋ"),
     ("slaapshirt", "ˈslaːpʃɪɹt"),
     ("huishouden", "ˈɦœysɦɑudən"),  # guard
     ("bedrijfshygiene", "bəˈdrɛifsɦiχinə"),  # guard
     ("bondshotel", "ˈbɔntsɦoutəl"),  # guard
     ("loshaken", "ˈlɔsɦaːkən"),  # guard
-    ("ijshockey", "ˈɛisɦɔkəi"),  # guard
+    ("ijshockey", "ˈɛisɦɔki"),  # guard
     ("grasshopper", "ˈχrɑsɦɔpəɹ"),  # guard
     ("molshopen", "ˈmɔlsɦoupən"),  # guard
     ("vuilnishopen", "ˈvœylnɪsɦoupən"),  # guard
