@@ -82,4 +82,25 @@ def test_english(code, word, ipa):
 
 def test_stress_base_changes_only_the_keys_of_the_own_block():
     british, american = (dataclasses.asdict(get(code).stress) for code in ("en-GB", "en-US"))
-    assert {key for key in british if british[key] != american[key]} == {"noncohering_prefixes", "noncohering_prefix_links"}
+    assert {key for key in british if british[key] != american[key]} == {"noncohering_prefixes", "noncohering_prefix_links", "notes"}
+
+
+@pytest.mark.parametrize("words, british, american", [
+    # Jones 1919, English Pronouncing Dictionary, at each entry; CMUdict for en-US.
+    ("supervisor supervisors", "ˈsuːpəvaɪzə ˈsuːpəvaɪzəz", "ˈsupɚvaɪzɚ ˈsupɚvaɪzɚz"),
+    ("premier premiers", "ˈpɹɛmɪə ˈpɹɛmɪəz", "pɹɛˈmɪɹ pɹɛˈmɪɹz"),
+    ("premiere premieres", "ˈpɹɛmɪɛə ˈpɹɛmɪɛəz", "pɹɛˈmɪɹ pɹɛˈmɪɹz"),
+    ("reputable disreputable", "ˈɹɛpjʊtəbəl dɪsˈɹɛpjʊtəbəl", "ˈɹɛpjətəbəl dɪsˈɹɛpjətəbəl"),
+    ("prerequisite prerequisites", "pɹiːˈɹɛkwɪzɪt pɹiːˈɹɛkwɪzɪts", "pɹiˈɹɛkwəzɪt pɹiˈɹɛkwəzɪts"),
+    ("discount discounted", "ˈdɪskaʊnt ˈdɪskaʊntɪd", "ˈdɪskaʊnt ˈdɪskaʊntɪd"),
+    ("transfer transfers", "ˈtɹænsfə ˈtɹænsfəz", "ˈtɹænsfɚ ˈtɹænsfɚz"),
+    ("transform transforms", "tɹænˈsfɔːm tɹænˈsfɔːmz", "tɹænˈsfɔɹm tɹænˈsfɔɹmz"),
+    ("research researching", "ɹɪˈsɜːtʃ ɹɪˈsɜːtʃɪŋ", "ˈɹisɝtʃ ˈɹisɝtʃɪŋ"),
+    ("retreat reclaim", "ɹɪˈtɹiːt ɹɪˈkleɪm", "ɹɪˈtɹit ɹɪˈkleɪm"),
+    ("remit remitted", "ɹɪˈmɪt ɹɪˈmɪtɪd", "ɹɪˈmɪt ɹɪˈmɪtɪd"),
+    ("resound redouble", "ɹɪˈzaʊnd ɹɪˈdʌbəl", "ɹɪˈzaʊnd ɹɪˈdʌbəl"),
+    ("display distort", "dɪˈspleɪ dɪˈstɔːt", "dɪˈspleɪ dɪˈstɔɹt"),
+])
+def test_a_prefix_that_is_not_separable(words, british, american):
+    for code, expected in (("en-GB", british), ("en-US", american)):
+        assert [G2P(code).transcribe_word(word) for word in words.split()] == expected.split()

@@ -2524,7 +2524,15 @@
     "ecospheres": "ˈiːkəʊsfɪəɹz",
     "overt": "əʊˈvɜːɹt",
     "overtly": "əʊˈvɜːɹtli",
-    "interpreted": "ɪnˈtɜːɹpɹɪtɪd"
+    "interpreted": "ɪnˈtɜːɹpɹɪtɪd",
+    "premiers": "ˈpɹɛmɪəɹz",
+    "premieres": "ˈpɹɛmɪɛəɹz",
+    "premiered": "ˈpɹɛmɪɛəɹd",
+    "premiership": "ˈpɹɛmɪəɹʃɪp",
+    "internecine": "ˌɪntəɹˈniːsaɪn",
+    "researched": "ɹɪˈsɜːɹtʃt",
+    "researches": "ɹɪˈsɜːɹtʃɪz",
+    "researching": "ɹɪˈsɜːɹtʃɪŋ"
   },
   "grammatical_endings_base": "en-GB",
   "grammatical_endings": {
@@ -2567,6 +2575,7 @@
       "un": "ʌn",
       "under": "ˌʌndəɹ"
     },
-    "noncohering_prefix_links": {}
+    "noncohering_prefix_links": {},
+    "notes": "The block of en-GB, with the r of each prefix pronounced, so no link is necessary."
   }
 }

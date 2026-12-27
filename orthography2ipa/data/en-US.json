@@ -14110,7 +14110,20 @@
     "reliant": "ɹɪˈlaɪənt",
     "interpreted": "ɪnˈtɝpɹətɪd",
     "overt": "oʊˈvɝt",
-    "overtly": "oʊˈvɝtli"
+    "overtly": "oʊˈvɝtli",
+    "premiers": "pɹɛˈmɪɹz",
+    "premieres": "pɹɛˈmɪɹz",
+    "premiered": "pɹɛˈmɪɹd",
+    "premiership": "pɹɛˈmɪɹʃɪp",
+    "requisites": "ˈɹɛkwəzɪts",
+    "prerequisite": "pɹiˈɹɛkwəzɪt",
+    "prerequisites": "pɹiˈɹɛkwəzɪts",
+    "internecine": "ˌɪntɚˈnisaɪn",
+    "researched": "ˈɹisɝtʃt",
+    "researches": "ˈɹisɝtʃɪz",
+    "researching": "ˈɹisɝtʃɪŋ",
+    "leverage": "ˈlɛvɹɪdʒ",
+    "leveraged": "ˈlɛvɹɪdʒd"
   },
   "stress_base": "en-GB",
   "stress": {
@@ -14131,6 +14144,7 @@
       "un": "ʌn",
       "under": "ˌʌndɚ"
     },
-    "noncohering_prefix_links": {}
+    "noncohering_prefix_links": {},
+    "notes": "The block of en-GB, with the prefixes of General American: they keep their r, so no link is necessary."
   }
 }
