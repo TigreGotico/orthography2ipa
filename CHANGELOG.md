@@ -1,5 +1,9 @@
 # Changelog
 
+## [11.9.1a2](https://github.com/TigreGotico/orthography2ipa/tree/11.9.1a2) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.9.1a1...11.9.1a2)
+
 ## [11.9.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.9.1a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.9.0a1...11.9.1a1)
@@ -378,10 +382,6 @@
 ## [10.3.0a3](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a3) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.0a2...10.3.0a3)
-
-**Merged pull requests:**
-
-- chore: drop 8 orphan clade stubs [\#3318](https://github.com/TigreGotico/orthography2ipa/pull/3318) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.0a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.0a2) (2026-12-13)
 
