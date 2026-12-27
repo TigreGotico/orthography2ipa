@@ -307,6 +307,10 @@
   "pt-PT.jsonl",
   209
  ],
+ "prefixed": [
+  "pt-PT-prefixed.jsonl",
+  10
+ ],
  "prefixes": [
   "li.jsonl",
   35
