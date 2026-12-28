@@ -244,11 +244,10 @@ def lexicon_revision(code: str, patches: bool = False) -> str:
     Raises
     ------
     LookupError
-        No installed package supplies a lexicon file for *code*, or *patches*
-        is ``True`` and no installed package supplies a patch file for it.
+        In each case where :func:`~orthography2ipa.lexicon.packaged_lexicon` raises it.
     """
     digest = hashlib.sha256(f"patches:{int(patches)}\n".encode())
-    for kind, path in packaged_files(code, patches):
+    for _, kind, path in packaged_files(code, patches):
         data = path.read_bytes()
         digest.update(f"{kind}:{len(data)}\n".encode() + data)
     return "sha256:" + digest.hexdigest()

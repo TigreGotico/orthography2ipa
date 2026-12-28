@@ -4,7 +4,7 @@ Fake entry points replace those of the environment, so an installed package has 
 """
 import pytest
 
-from orthography2ipa import get, lexicon_revision, packaged_lexicon
+from orthography2ipa import available_codes, get, lexicon_revision, packaged_lexicon
 from orthography2ipa import lexicon as lexmod
 
 LEXICON, PATCH = "orthography2ipa.lexicons", "orthography2ipa.lexicon_patches"
@@ -75,6 +75,30 @@ def test_the_revision_covers_the_inherited_rows(install):
 
 
 @pytest.mark.parametrize("code", ["nl-BE", "nl-NL-x-limburg", "pt-AO", "pt-PT-x-porto", "pt-BR-x-rj",
-                                  "pt-UY", "ext-PT-x-barranco"])
+                                  "pt-UY", "ext-PT-x-barranco", "pt-PT", "pt-BR", "la"])
 def test_a_spec_with_other_sounds_inherits_no_row(code):
     assert get(code).graphemes and get(code).lexicon_base is None
+
+
+def test_an_own_word_exception_wins_over_an_inherited_row(install):
+    word, ipa = "ketchup", get("pt-PT-x-beira").word_exceptions["ketchup"]
+    install(LEXICON, "pt-PT", ketchup="x", gato="a")
+    assert word not in packaged_lexicon("pt-PT-x-beira") and ipa != "x"
+    assert packaged_lexicon("pt-PT-x-beira") == {"gato": "a"}
+
+
+def test_a_regional_provider_that_fails_is_an_error(install, tmp_path):
+    install(LEXICON, "pt-PT", gato="a")
+    install(LEXICON, "pt-PT-x-coimbra", gato="A")
+    (tmp_path / f"{LEXICON}.pt-PT-x-coimbra.tsv").unlink()
+    with pytest.raises(LookupError, match="file of 'pt-PT-x-coimbra' is not available"):
+        packaged_lexicon("pt-PT-x-coimbra")
+
+
+def test_each_chain_names_registered_specs_and_ends():
+    codes = set(available_codes())
+    for code in codes:
+        chain = [code]
+        while base := get(chain[-1]).lexicon_base:
+            assert base in codes and base not in chain, (code, chain, base)
+            chain.append(base)

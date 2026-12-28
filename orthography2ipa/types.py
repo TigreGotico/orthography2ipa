@@ -1861,11 +1861,6 @@ class LanguageSpec:
     :func:`orthography2ipa.stress.detect_stress`."""
 
     composition: Optional[Mapping[str, Any]] = None
-    lexicon_base: Optional[str] = None
-    """The spec whose packaged lexicon this spec inherits, or ``None`` for no inheritance.
-    A spec that does not state it takes its ``graphemes_base`` when that is the same
-    language, and a JSON value of ``false`` turns the inheritance off. Only
-    :func:`orthography2ipa.packaged_lexicon` reads it: a spec holds no lexicon."""
     """The morpheme-boundary table: ``first`` rows (``element``, optional
     ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
     The IR route reads it: it lets the position ``stem_initial`` and the rule
@@ -1873,6 +1868,12 @@ class LanguageSpec:
     boundary. A spec with no block of its own takes the block of its
     ``graphemes_base``, else of the same-language ``inherits`` spec
     (:attr:`InheritanceMode.BASE_BLOCK`)."""
+
+    lexicon_base: Optional[str] = None
+    """The spec whose packaged lexicon this spec inherits, or ``None`` for no inheritance.
+    A spec that does not state it takes its ``graphemes_base`` when that is the same
+    language, and a JSON value of ``false`` turns the inheritance off. Only
+    :func:`orthography2ipa.packaged_lexicon` reads it: a spec holds no lexicon."""
 
     grapheme_weights: Optional[GraphemeWeights] = None
     """Optional per-candidate weights for :attr:`graphemes`.
