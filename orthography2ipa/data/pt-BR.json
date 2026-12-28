@@ -323,6 +323,50 @@
   },
   "allophone_rules": [
     {
+      "id": "BR_SUFFIX_OIDE_OPEN",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "oi"
+      ],
+      "followed_by_phoneme": [
+        "j"
+      ],
+      "citation_status": "cited",
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_2": "front_vowel",
+      "source_id": "cunha_cintra1984",
+      "locator": "7.ª ed., pp. XXX-XXXI",
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oide -oides⟩ is the open diphthong [ɔj]: asteroide, androide. Cunha & Cintra summarise the 1990 orthography: 'Os ditongos abertos tônicos éi e ói perdem o acento agudo quando caem na penúltima sílaba (portanto, de palavras paroxítonas)', with 'debilóide(s) passa a ser debiloide(s)'."
+    },
+    {
+      "id": "BR_SUFFIX_OICO_OPEN",
+      "phonemes": [
+        "o"
+      ],
+      "surface": "ɔ",
+      "stress": "stressed",
+      "grapheme": [
+        "oi"
+      ],
+      "followed_by_phoneme": [
+        "j"
+      ],
+      "citation_status": "cited",
+      "followed_by_grapheme": [
+        "c"
+      ],
+      "followed_by_2": "vowel",
+      "source_id": "cunha_cintra1984",
+      "locator": "7.ª ed., pp. XXX-XXXI",
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oico⟩ and its inflected forms is the open diphthong [ɔj]: heroico, paranoico, estoico. The reason is that of BR_SUFFIX_OIDE_OPEN: the orthography before 1990 wrote heróico."
+    },
+    {
       "id": "BR_PEDIR_MEDIR_OPEN_E",
       "phonemes": [
         "e",

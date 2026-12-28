@@ -5219,7 +5219,7 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨er⟩ unstressed",
       "citation_status": "cited",
-      "notes": "EN_GB_ER_UNSTRESSED_PREVOCALIC without the words of EN_US_HALF_STRESS_ERY.",
+      "notes": "EN_GB_ER_UNSTRESSED_PREVOCALIC without the words in ⟨-ery⟩ that keep a full vowel in American English (monastery, cemetery).",
       "word_contains_grapheme_not": [
         "cemeter",
         "confectioner",

@@ -318,7 +318,7 @@ The spec applies 67 allophone rules after the letters are read. The change colum
 | `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_BILABIAL` | /n/ → [m], before [p] [b] | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
-| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkɔnʲʃo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkonʲʃo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 19 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 10 listed words | - | [Canepari 2026](#src-canepari2026) |

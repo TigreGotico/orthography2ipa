@@ -1973,6 +1973,24 @@
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_T_HEID",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_SUFFIX_AGE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_SUFFIX_AGE_PLURAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
     }
   ],
   "collapse_geminates": true,

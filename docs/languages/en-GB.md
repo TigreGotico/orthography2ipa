@@ -83,8 +83,8 @@ The ⟨-ion⟩ suffix and its relatives palatalise the stem-final coronal (Choms
 | ⟨-tient⟩, ⟨-cient⟩ | ʃənt | ⟨patient⟩ `ˈpeɪʃənt` |
 | ⟨-stial⟩, ⟨-stious⟩ | stʃəl, stʃəs | |
 | ⟨-tious⟩, ⟨-cious⟩ | ʃəs | ⟨ambitious⟩ `əmˈbɪʃəs`, ⟨delicious⟩ `dɪˈlɪʃəs` |
-| ⟨-ture⟩, ⟨-sure⟩, ⟨-ssure⟩ | tʃə, ʒə, ʃə | ⟨nature⟩ `ˈneɪtʃə`, ⟨measure⟩ `ˈmɛʒə`, ⟨pressure⟩ `ˈpɹɛʃə` |
-| ⟨-ous⟩ | əs | ⟨famous⟩ `ˈfeɪməs` |
+| ⟨-ture⟩, ⟨-sure⟩, ⟨-ssure⟩ | tʃə, ʒə, ʃə | ⟨picture⟩ `ˈpɪktʃə`, ⟨measure⟩ `ˈmɛʒə`, ⟨pressure⟩ `ˈpɹɛʃə` |
+| ⟨-ous⟩ | əs | ⟨nervous⟩ `ˈnɜːvəs` |
 
 Longest match decides between overlapping endings, so ⟨-stion⟩ wins over ⟨-tion⟩ and ⟨-nsion⟩ wins over ⟨-sion⟩. The table also holds the forms with a further ending, such as ⟨-tions -tional -tionally -tures -cially⟩. The rhotic accents replace the ⟨-ture⟩ and ⟨-sure⟩ rows with a form that has their /ɹ/.
 

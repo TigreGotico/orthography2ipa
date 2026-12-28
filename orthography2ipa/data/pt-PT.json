@@ -621,7 +621,7 @@
       "source_id": "unified_lexicon_infopedia",
       "locator": "rows with region pt-PT and an Infopédia URL",
       "citation_status": "partial",
-      "notes": "Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], and the ⟨h⟩ has no sound, so the ⟨e⟩ begins the spoken word. The value is [ɛ] by default: heterogéneo, helicóptero, heliocentrismo. Of the 475 single Infopédia words with an unstressed ⟨he⟩ before an oral consonant, 340 have [ɛ] first, 89 [e] and 46 [i]; PT_INITIAL_HE_RAISED and PT_INITIAL_HE_CLOSE list the stems of the other two."
+      "notes": "Vigário (2003: 93) writes that initial front vowels never surface as [ɨ], and the ⟨h⟩ has no sound, so the ⟨e⟩ begins the spoken word. The value is [ɛ] by default: heterogéneo, helicóptero, heliocentrismo. Of the 475 single Infopédia words with an unstressed ⟨he⟩ before an oral consonant, 340 have [ɛ] first, 89 [e] and 46 [i]; the words of the other two are in the lexicon."
     },
     {
       "id": "PT_PRETONIC_E_BEFORE_TCH",
