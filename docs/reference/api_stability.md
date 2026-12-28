@@ -106,7 +106,7 @@ The code resolves as `G2P` resolves it, so an alias and its canonical code give 
 
 `transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`, and of the packaged fragment file when an installed package supplies one for the code. The fragment counts when it is installed, whether or not the engine takes it. Record the value for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
 
-`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of the exceptions file and, with `patches=True`, the bytes of the patch file. The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
+`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
 ## Deprecated names
 
