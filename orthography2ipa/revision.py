@@ -25,10 +25,9 @@ from typing import Iterable, List, Optional, Tuple
 from orthography2ipa.exceptions import EngineSourceUnavailable
 from orthography2ipa.json_loader import _BASE_MERGE_FIELDS, _index
 from orthography2ipa.lexicon import (
-    ENTRY_POINT_GROUP,
-    PATCH_ENTRY_POINT_GROUP,
+    FRAGMENT_ENTRY_POINT_GROUP,
     _packaged_path,
-    _packaged_providers,
+    packaged_files,
 )
 from orthography2ipa.registry import resolve
 
@@ -236,43 +235,39 @@ def spec_revision(code: str) -> str:
 def lexicon_revision(code: str, patches: bool = False) -> str:
     """sha256 over the packaged lexicon files that ``packaged_lexicon(code, patches)`` reads.
 
-    The hash input is the *patches* flag, the bytes of the exceptions file and,
-    with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
+    The hash input is the *patches* flag and, for each spec that
+    :func:`~orthography2ipa.lexicon.packaged_lexicon` reads, the bytes of the exceptions
+    file and, with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
     and the hex digest. The files are read on each call, as
     :func:`~orthography2ipa.lexicon.packaged_lexicon` reads them.
 
     Raises
     ------
     LookupError
-        No installed package supplies a lexicon file for *code*, or *patches*
-        is ``True`` and no installed package supplies a patch file for it.
+        In each case where :func:`~orthography2ipa.lexicon.packaged_lexicon` raises it.
     """
-    resolved = resolve(code)
-    groups = [("lexicon", ENTRY_POINT_GROUP)]
-    if patches:
-        groups.append(("patch", PATCH_ENTRY_POINT_GROUP))
     digest = hashlib.sha256(f"patches:{int(patches)}\n".encode())
-    for kind, group in groups:
-        path = _packaged_path(resolved, group)
-        if path is None:
-            raise LookupError(
-                f"no installed package supplies a {kind} file for {resolved!r}; "
-                f"installed: {sorted(_packaged_providers(group)) or 'nothing'}")
+    for _, kind, path in packaged_files(code, patches):
         data = path.read_bytes()
         digest.update(f"{kind}:{len(data)}\n".encode() + data)
     return "sha256:" + digest.hexdigest()
 
 
 def transcription_revision(code: str, patches: bool = False) -> str:
-    """sha256 over the revisions of the default path: the spec and the packaged lexicon.
+    """sha256 over the revisions of the default path: the spec, the packaged lexicon and
+    the packaged fragment.
 
     The hash input is :func:`spec_revision`, a newline, and
     :func:`lexicon_revision` with *patches*, or ``"none"`` when no installed
-    package supplies the files. Returns ``"sha256:"`` and the hex digest.
+    package supplies the files. When an installed package supplies a fragment for *code*,
+    a newline and the sha256 of its file follow. Returns ``"sha256:"`` and the hex digest.
     """
     try:
         lexicon = lexicon_revision(code, patches=patches)
     except LookupError:
         lexicon = "none"
     text = spec_revision(code) + "\n" + lexicon
+    fragment = _packaged_path(resolve(code), FRAGMENT_ENTRY_POINT_GROUP)
+    if fragment is not None:
+        text += "\nsha256:" + hashlib.sha256(fragment.read_bytes()).hexdigest()
     return "sha256:" + hashlib.sha256(text.encode()).hexdigest()
