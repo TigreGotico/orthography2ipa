@@ -6920,11 +6920,11 @@
   "harness_version": "1.2",
   "limit": null,
   "oracle_per_top3": 0.0402,
-  "oracle_exact_top3": 0.7807,
+  "oracle_exact_top3": 0.7808,
   "oracle_per_top5": 0.038,
   "oracle_exact_top5": 0.7874,
-  "oracle_fallback_words": 0,
-  "oracle_scored_words": 85500,
+  "oracle_fallback_words": 3,
+  "oracle_scored_words": 85497,
   "oracle_injected_alternatives": [
    "fr-FR ent"
   ]
@@ -6944,10 +6944,10 @@
   "gating": false,
   "harness_version": "1.2",
   "limit": null,
-  "oracle_per_top3": 0.0544,
-  "oracle_exact_top3": 0.8043,
-  "oracle_per_top5": 0.0514,
-  "oracle_exact_top5": 0.8158,
+  "oracle_per_top3": 0.0533,
+  "oracle_exact_top3": 0.8083,
+  "oracle_per_top5": 0.05,
+  "oracle_exact_top5": 0.8213,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 9446,
   "oracle_injected_alternatives": [
@@ -8395,12 +8395,12 @@
   "gating": false,
   "harness_version": "1.2",
   "limit": null,
-  "oracle_per_top3": 0.0707,
-  "oracle_exact_top3": 0.8588,
-  "oracle_per_top5": 0.0686,
-  "oracle_exact_top5": 0.8735,
-  "oracle_fallback_words": 0,
-  "oracle_scored_words": 48570
+  "oracle_per_top3": 0.0695,
+  "oracle_exact_top3": 0.8606,
+  "oracle_per_top5": 0.0674,
+  "oracle_exact_top5": 0.8756,
+  "oracle_fallback_words": 1,
+  "oracle_scored_words": 48569
  },
  {
   "lang": "it",
