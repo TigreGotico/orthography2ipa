@@ -151,11 +151,24 @@
     }
   },
   "allophone_rules": [
-    {"id": "PT_PRETONIC_I_GLIDE_NASAL", "phonemes": [], "surface": "j", "notes": "DISABLED for Cape Verdean Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
-    {"id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID", "phonemes": [], "surface": "j", "notes": "DISABLED for Cape Verdean Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."},
-    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
-    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
-    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Cape Verdean Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_INITIAL_HE_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."
+    },
     {
       "id": "PT_PRETONIC_I_GLIDE_ION",
       "phonemes": [],
@@ -226,12 +239,6 @@
       "id": "PT_PLURAL_CLOSE_O",
       "phonemes": [],
       "surface": "o",
-      "notes": "DISABLED for Cape Verdean Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-    },
-    {
-      "id": "PT_WORD_OPEN_OI",
-      "phonemes": [],
-      "surface": "ɔ",
       "notes": "DISABLED for Cape Verdean Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
@@ -479,12 +486,6 @@
       "phonemes": [],
       "surface": "i",
       "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese. No source read writes this vowel for this variety, so it stays as the spec gives it."
-    },
-    {
-      "id": "PT_INITIAL_E_ERGUER",
-      "phonemes": [],
-      "surface": "",
-      "notes": "DISABLED for Cape Verdean Portuguese. The PT_INITIAL_E rules follow the pt-PT default for European Portuguese, and this rule is one of them. No source read writes this vowel for this variety, so it stays as the spec gives it."
     },
     {
       "id": "PT_INITIAL_E_OPEN_CANDIDATE_E",
@@ -943,6 +944,10 @@
     "source": "wikidata",
     "notes": "Praia. The formal L2 Portuguese of Cape Verde — the capital stands in for the archipelago. [Wikidata Q3751 P625]"
   },
-  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "collapse_geminates": true
 }

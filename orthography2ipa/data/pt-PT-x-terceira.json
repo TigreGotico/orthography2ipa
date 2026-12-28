@@ -155,12 +155,6 @@
       "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_OI",
-      "phonemes": [],
-      "surface": "ɔ",
-      "notes": "DISABLED here. Terceira has its own stressed mid-vowel process (the crescent diphthong of a tonic ⟨o⟩ after a labial), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-    },
-    {
       "id": "PT_WORD_OPEN_E",
       "phonemes": [],
       "surface": "ɛ",
@@ -513,6 +507,10 @@
     "source": "wikidata",
     "notes": "Ilha Terceira (Angra do Heroísmo) — the central-group island the variety is named for. [Wikidata Q207502 P625]"
   },
-  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "collapse_geminates": true
 }

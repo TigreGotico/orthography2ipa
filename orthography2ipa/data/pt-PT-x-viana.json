@@ -181,7 +181,11 @@
     "source": "wikidata",
     "notes": "Viana do Castelo — the centre of the Alto Minho. [Wikidata Q208158 P625]"
   },
-  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

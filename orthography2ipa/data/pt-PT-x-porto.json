@@ -98,12 +98,6 @@
       "notes": "DISABLED here. Porto has its own stressed mid-vowel process (diphthongisation of the tonic mid vowels), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_OI",
-      "phonemes": [],
-      "surface": "ɔ",
-      "notes": "DISABLED here. Porto has its own stressed mid-vowel process (diphthongisation of the tonic mid vowels), and a pt-PT rule that sets the vowel first would pre-empt it, as the PT_LEX_* lists are disabled here for the same reason. The pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-    },
-    {
       "id": "PT_WORD_OPEN_E",
       "phonemes": [],
       "surface": "ɛ",
@@ -687,7 +681,11 @@
     "source": "wikidata",
     "notes": "Porto — the city the Portuense variety is named for. [Wikidata Q36433 P625]"
   },
-  "word_exceptions": {"e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp"},
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",
