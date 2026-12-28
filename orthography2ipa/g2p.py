@@ -811,6 +811,11 @@ class G2P:
         if k < 1:
             raise ValueError(f"k must be >= 1, got {k}")
         width = max(k, 8) if beam_width is None else beam_width
+        return [reading for reading in self._word_readings(word, k, width) if reading]
+
+    def _word_readings(self, word: str, k: int, width: int) -> List[str]:
+        """The candidates of *word*, with the empty reading of a silent host: a clitic
+        before such a host is a word of its own (fr-FR ``l'h``)."""
         it = self._interpreter
         lexicon = self._ir_lexicon()
         word = self._ir_key(it, word, lexicon)
@@ -819,20 +824,16 @@ class G2P:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
                 or not (elided := it._elided_hosts(word)) and it.noncohering_split(word) is not None):
-            compound = self.transcribe_word(word)
-            return [compound] if compound else []
+            return [self.transcribe_word(word)]
         if elided:
             apostrophe, host = elided[0]
             readings = (it._join_clitic(word, apostrophe, reading)
-                        for reading in self.word_candidates(host, k=k, beam_width=width))
+                        for reading in self._word_readings(host, k, width))
             return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         paths = it._apply_ending(word, it._word_paths(word, width))
-        out: List[str] = []
-        for path in paths[:k] or [((word,), 0, ())]:
-            final = unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
-            if final and final not in out:
-                out.append(final)
-        return out
+        return list(dict.fromkeys(
+            unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
+            for path in paths[:k] or [((word,), 0, ())]))
 
 
     def unmapped(self, text: str) -> Tuple[str, ...]:

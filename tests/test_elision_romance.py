@@ -185,3 +185,11 @@ def test_an_elided_word_has_the_candidate_readings_of_its_host(tag, clitic, host
     assert [r.replace("ˈ", "") for r in g2p.word_candidates(clitic + host, k=5)] == ["l" + r for r in hosts]
     detailed = g2p.transcribe_detailed(clitic + host, search="beam")
     assert len(detailed.words[0].candidates) == len(g2p.transcribe_detailed(host, search="beam").words[0].candidates)
+
+
+@pytest.mark.parametrize("code, word, clitic", [
+    ("fr-FR", "l'h", "l"), ("fr-FR", "l'e", "l"), ("it-IT", "l'h", "l"), ("pt-BR", "d'h", "d")])
+def test_a_silent_host_leaves_the_clitic_as_a_candidate(code, word, clitic):
+    g2p = G2P(code)
+    assert g2p.transcribe_word(word).strip("ˈ") == clitic
+    assert g2p.word_candidates(word)[0] == g2p.transcribe_word(word)
