@@ -6,6 +6,7 @@
   "script_type": "alphabet",
   "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
   "positional_graphemes": {

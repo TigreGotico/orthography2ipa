@@ -72,3 +72,9 @@ def test_the_revision_covers_the_inherited_rows(install):
     alone = lexicon_revision("pt-PT-x-coimbra")
     install(LEXICON, "pt-PT", rato="b")
     assert lexicon_revision("pt-PT-x-coimbra") != alone
+
+
+@pytest.mark.parametrize("code", ["nl-BE", "nl-NL-x-limburg", "pt-AO", "pt-PT-x-porto", "pt-BR-x-rj",
+                                  "pt-UY", "ext-PT-x-barranco"])
+def test_a_spec_with_other_sounds_inherits_no_row(code):
+    assert get(code).graphemes and get(code).lexicon_base is None

@@ -436,6 +436,7 @@
   },
   "iso639_3": "por",
   "graphemes_base": "pt-BR",
+  "lexicon_base": false,
   "allophones_base": "pt-BR",
   "positional_graphemes_base": "pt-BR",
   "positional_graphemes": {

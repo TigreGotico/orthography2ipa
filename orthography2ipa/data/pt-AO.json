@@ -3,6 +3,7 @@
   "name": "Angolan Portuguese",
   "script": "Latin",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "graphemes": {
     "r": [
       "ʁ",
