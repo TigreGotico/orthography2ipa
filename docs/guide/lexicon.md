@@ -144,6 +144,18 @@ A provider declares one [entry point](https://packaging.python.org/en/latest/spe
 "en-GB" = "o2i_lexicons:tsv_path"
 ```
 
+#### Inheritance
+
+A regional spec inherits the packaged lexicon of its `graphemes_base`, as it inherits the graphemes, when both are the same language. The own rows of the regional spec win over the inherited rows:
+
+```python
+packaged_lexicon("nl-NL-x-groninge")   # the rows of nl-NL, under the rows of nl-NL-x-groninge
+```
+
+A lexicon row holds the finished reading of a word, and no rule of the engine changes it. So an inherited row gives the sounds of the parent. A spec whose sounds differ too much sets `"lexicon_base": false` and inherits no row. A spec can also name another code in `lexicon_base`.
+
+`packaged_lexicon_sources()` lists the files by the code that the provider names. It does not list the inherited files.
+
 #### Exceptions and patches
 
 A package can supply two kinds of lexicon for one code. The exceptions are the words whose reading the spelling cannot determine, so no rule can reach them. The patches are words that the rules get wrong although a rule could reach them. A patch repairs a known gap in the rules, and it leaves the package when a rule takes the word.

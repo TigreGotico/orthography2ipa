@@ -1207,6 +1207,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     # when the parent is the same language (same or no iso639_3).
     "stress": InheritanceMode.BASE_BLOCK,
     "composition": InheritanceMode.BASE_BLOCK,
+    "lexicon_base": InheritanceMode.OWN_ONLY,
     "word_exceptions": InheritanceMode.BASE_MERGE,
     # Suffix morphology is shared by a dialect that shares its graphemes —
     # en-US palatalizes ⟨-tion⟩ exactly as en-GB does — so a child opts in
@@ -1860,6 +1861,11 @@ class LanguageSpec:
     :func:`orthography2ipa.stress.detect_stress`."""
 
     composition: Optional[Mapping[str, Any]] = None
+    lexicon_base: Optional[str] = None
+    """The spec whose packaged lexicon this spec inherits, or ``None`` for no inheritance.
+    A spec that does not state it takes its ``graphemes_base`` when that is the same
+    language, and a JSON value of ``false`` turns the inheritance off. Only
+    :func:`orthography2ipa.packaged_lexicon` reads it: a spec holds no lexicon."""
     """The morpheme-boundary table: ``first`` rows (``element``, optional
     ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
     The IR route reads it: it lets the position ``stem_initial`` and the rule

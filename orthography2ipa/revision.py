@@ -25,11 +25,9 @@ from typing import Iterable, List, Optional, Tuple
 from orthography2ipa.exceptions import EngineSourceUnavailable
 from orthography2ipa.json_loader import _BASE_MERGE_FIELDS, _index
 from orthography2ipa.lexicon import (
-    ENTRY_POINT_GROUP,
     FRAGMENT_ENTRY_POINT_GROUP,
-    PATCH_ENTRY_POINT_GROUP,
     _packaged_path,
-    _packaged_providers,
+    packaged_files,
 )
 from orthography2ipa.registry import resolve
 
@@ -237,8 +235,9 @@ def spec_revision(code: str) -> str:
 def lexicon_revision(code: str, patches: bool = False) -> str:
     """sha256 over the packaged lexicon files that ``packaged_lexicon(code, patches)`` reads.
 
-    The hash input is the *patches* flag, the bytes of the exceptions file and,
-    with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
+    The hash input is the *patches* flag and, for each spec that
+    :func:`~orthography2ipa.lexicon.packaged_lexicon` reads, the bytes of the exceptions
+    file and, with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
     and the hex digest. The files are read on each call, as
     :func:`~orthography2ipa.lexicon.packaged_lexicon` reads them.
 
@@ -248,17 +247,8 @@ def lexicon_revision(code: str, patches: bool = False) -> str:
         No installed package supplies a lexicon file for *code*, or *patches*
         is ``True`` and no installed package supplies a patch file for it.
     """
-    resolved = resolve(code)
-    groups = [("lexicon", ENTRY_POINT_GROUP)]
-    if patches:
-        groups.append(("patch", PATCH_ENTRY_POINT_GROUP))
     digest = hashlib.sha256(f"patches:{int(patches)}\n".encode())
-    for kind, group in groups:
-        path = _packaged_path(resolved, group)
-        if path is None:
-            raise LookupError(
-                f"no installed package supplies a {kind} file for {resolved!r}; "
-                f"installed: {sorted(_packaged_providers(group)) or 'nothing'}")
+    for kind, path in packaged_files(code, patches):
         data = path.read_bytes()
         digest.update(f"{kind}:{len(data)}\n".encode() + data)
     return "sha256:" + digest.hexdigest()

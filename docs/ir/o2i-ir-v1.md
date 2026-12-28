@@ -1881,7 +1881,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `prevocalic_glide_backoff`, `trailing_vowel_axis_digraphs`, `vowel_graphemes` | entry bits |
 | `tone_rules` (`tones`, `classes`, `marks`, `table`, `dead_codas`, `no_mark`), `tone_marks_syllable_final` | tone table and bits |
 | `stress: false` | compiler emits no `stress` object |
-| `audit`, `valid_ceiling` | metadata: inert |
+| `audit`, `valid_ceiling`, `lexicon_base` | metadata: inert |
 | `composition`, position `stem_initial`, rule conditions `stem_initial`, `stem_final` and `stem_follows` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
 
 Result: one field in the diff did not fit the first draft of the primitive set. `word_contains_grapheme` is a substring test over the word, and no predicate over slots expresses it, because the data uses substrings that are not entries (pt-PT ⟨oicamente⟩, `ie` ⟨arch⟩). IR v1 adds primitive 12 for it. Every other field lowers to the primitives of 2.3. Four fields needed a mechanism the 7.30.0 engine did not have, and v1 carries each as a primitive: the tokenizer branches for preposed vowels and consonant nuclei, the tone stage and the neighbour mutation. The test shows that new fields mostly need only a compiler change, and that a field which reads a new kind of fact (here, the spelling as a string) still needs a new primitive.
