@@ -205,8 +205,6 @@
   }
  },
  "allophone_rules": [
-    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Barranquenho. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
-    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Barranquenho. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Barranquenho. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
   {
     "id": "PT_FINAL_R_E_OPEN",
@@ -335,25 +333,19 @@
     "notes": "DISABLED for Barranquenho. No source for the stressed vowel of these words in Barranquenho was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
   },
   {
-    "id": "PT_WORD_OPEN_OI",
-    "phonemes": [],
-    "surface": "ɔ",
-    "notes": "DISABLED for Barranquenho. No source for the stressed vowel of these words in Barranquenho was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-  },
-  {
     "id": "PT_WORD_OPEN_E",
     "phonemes": [],
     "surface": "ɛ",
     "notes": "DISABLED for Barranquenho. No source for the stressed vowel of these words in Barranquenho was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
   },
   {
-    "id": "PT_WORD_OPEN_O",
+    "id": "PT_WORD_CLOSE_E",
     "phonemes": [],
-    "surface": "ɔ",
+    "surface": "e",
     "notes": "DISABLED for Barranquenho. No source for the stressed vowel of these words in Barranquenho was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
   },
   {
-    "id": "PT_WORD_CLOSE_E",
+    "id": "PT_VERB_TER_CLOSE_E",
     "phonemes": [],
     "surface": "e",
     "notes": "DISABLED for Barranquenho. No source for the stressed vowel of these words in Barranquenho was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."

@@ -256,13 +256,13 @@
       "notes": "DISABLED for Guinea-Bissau Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_O",
+      "id": "PT_WORD_CLOSE_E",
       "phonemes": [],
-      "surface": "ɔ",
+      "surface": "e",
       "notes": "DISABLED for Guinea-Bissau Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_CLOSE_E",
+      "id": "PT_VERB_TER_CLOSE_E",
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Guinea-Bissau Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."

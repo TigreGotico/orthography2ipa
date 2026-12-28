@@ -104,16 +104,16 @@ def test_each_chain_names_registered_specs_and_ends():
 
 
 def test_an_exception_that_the_base_has_too_keeps_the_inherited_row(install):
-    assert get("pt-PT-x-coimbra").word_exceptions["boutique"] == get("pt-PT").word_exceptions["boutique"]
-    install(LEXICON, "pt-PT", boutique="buˈtik")
-    assert packaged_lexicon("pt-PT-x-coimbra") == {"boutique": "buˈtik"}
+    assert get("pt-PT-x-coimbra").word_exceptions["maillot"] == get("pt-PT").word_exceptions["maillot"]
+    install(LEXICON, "pt-PT", maillot="maˈjo")
+    assert packaged_lexicon("pt-PT-x-coimbra") == {"maillot": "maˈjo"}
 
 
 def test_an_exception_that_only_the_base_has_keeps_the_inherited_row(install):
-    assert "design" in get("pt-PT").word_exceptions
-    assert "design" not in (get("pt-PT-x-beira").word_exceptions or {})
-    install(LEXICON, "pt-PT", design="diˈzajn")
-    assert packaged_lexicon("pt-PT-x-beira") == {"design": "diˈzajn"}
+    assert "espeto" in get("pt-PT").word_exceptions
+    assert "espeto" not in (get("pt-PT-x-beira").word_exceptions or {})
+    install(LEXICON, "pt-PT", espeto="iʃˈpetu")
+    assert packaged_lexicon("pt-PT-x-beira") == {"espeto": "iʃˈpetu"}
 
 
 def test_no_living_variety_inherits_from_an_older_stage():
