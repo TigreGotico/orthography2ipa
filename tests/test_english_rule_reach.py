@@ -92,3 +92,13 @@ def test_a_word_row_of_a_rhotic_accent_keeps_each_r(lang):
         if len(re.findall("r+", word.lower())) > len(re.findall("[ɹɚɝ]", str(ipa)))
     }
     assert lost <= silent
+
+
+@pytest.mark.parametrize("lang", ["en-GB", "en-US", "en-CA"])
+@pytest.mark.parametrize("word, start", [
+    # CMUdict: HYPERACTIVE, HYDROPLANE, GYROSCOPE, MICROFILM, CYBERNETICS, PSYCHOTIC, HYPOCRITE
+    ("hyperactive", "haɪp"), ("hydroplane", "haɪd"), ("gyroscope", "dʒaɪ"), ("microfilm", "maɪk"),
+    ("cybernetics", "saɪb"), ("psychotic", "saɪ"), ("hypocrite", "hɪp"),
+])
+def test_a_combining_form_has_the_long_vowel(lang, word, start):
+    assert G2P(lang).transcribe_word(word).lstrip("ˈˌ").startswith(start)

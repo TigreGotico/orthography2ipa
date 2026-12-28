@@ -2732,6 +2732,73 @@
       "notes": "⟨ei⟩ is [eɪ] before ⟨gh gn l n⟩ in a closed set of stems: weigh, reign, veil, vein. Britfone has no entry with ⟨deign⟩, ⟨skein⟩."
     },
     {
+      "id": "EN_GB_COMBINING_FORM_PRICE",
+      "phonemes": [
+        "ɪ",
+        "aɪ",
+        "i",
+        "iː",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y",
+        "i"
+      ],
+      "preceded_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "hyper",
+        "hydro",
+        "hydra",
+        "hypoa",
+        "hypoch",
+        "hypod",
+        "hypog",
+        "hypon",
+        "hypop",
+        "hypos",
+        "hypot",
+        "hypox",
+        "gyro",
+        "pyro",
+        "thyro",
+        "cyber",
+        "cyto",
+        "micro",
+        "rhino",
+        "xylo",
+        "nitro"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries HYPERBOLE, HYDROGEN, HYDRAULIC, HYPOTHESIS, THYROID, XYLOPHONE, MICROPHONE, RHINOCEROS, NITROGEN",
+      "citation_status": "cited",
+      "notes": "The first vowel of the combining forms ⟨hyper- hydro- hypo- gyro- pyro- thyro- cyber- cyto- micro- rhino- xylo- nitro-⟩ is [aɪ]: hydrogen, microphone. The list names the letter after ⟨hypo-⟩, because ⟨hypocrite⟩ and ⟨hypocrisy⟩ have [ɪ]."
+    },
+    {
+      "id": "EN_GB_PSYCH_PRICE",
+      "phonemes": [
+        "ɪ",
+        "aɪ",
+        "i",
+        "iː",
+        "j"
+      ],
+      "surface": "aɪ",
+      "grapheme": [
+        "y"
+      ],
+      "preceded_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "psych"
+      ],
+      "source_id": "britfone301",
+      "locator": "entries PSYCHOLOGY, PSYCHOLOGICAL, PSYCHOLOGIST",
+      "citation_status": "cited",
+      "notes": "The ⟨y⟩ of the stem ⟨psych⟩ is [aɪ]: psychology."
+    },
+    {
       "id": "EN_GB_U_TUTE",
       "phonemes": [
         "ʌ",
