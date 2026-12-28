@@ -22,8 +22,8 @@
   "oracle_exact_top3": 0.7808,
   "oracle_per_top5": 0.038,
   "oracle_exact_top5": 0.7874,
-  "oracle_fallback_words": 3,
-  "oracle_scored_words": 85497,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 85500,
   "oracle_injected_alternatives": [
    "fr-FR ent"
   ]

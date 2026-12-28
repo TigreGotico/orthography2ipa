@@ -22,8 +22,8 @@
   "oracle_exact_top3": 0.8606,
   "oracle_per_top5": 0.0674,
   "oracle_exact_top5": 0.8756,
-  "oracle_fallback_words": 1,
-  "oracle_scored_words": 48569
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 48570
  },
  "ci_sample": {
   "n": 1000,
