@@ -361,10 +361,13 @@
       "followed_by_grapheme": [
         "c"
       ],
-      "followed_by_2": "vowel",
       "source_id": "cunha_cintra1984",
       "locator": "7.ª ed., pp. XXX-XXXI",
-      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oico⟩ and its inflected forms is the open diphthong [ɔj]: heroico, paranoico, estoico. The reason is that of BR_SUFFIX_OIDE_OPEN: the orthography before 1990 wrote heróico."
+      "notes": "The stressed ⟨oi⟩ of the ending ⟨-oico⟩ and its inflected forms is the open diphthong [ɔj]: heroico, paranoico, estoico. The reason is that of BR_SUFFIX_OIDE_OPEN: the orthography before 1990 wrote heróico.",
+      "followed_by_grapheme_2": [
+        "a",
+        "o"
+      ]
     },
     {
       "id": "BR_PEDIR_MEDIR_OPEN_E",
