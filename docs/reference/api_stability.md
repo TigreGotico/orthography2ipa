@@ -80,7 +80,7 @@ These names are public and importable, but no downstream repository uses them. T
 | :--- | :--- |
 | `g2p` | `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
 | `registry` | `ancestry_chain`, `available_families`, `MissingPlugin`, `UnknownVariantWarning` |
-| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `is_ipa_string` |
+| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
 | `types` | `Grapheme2IPA`, `AllophoneMap`, `PositionalGrapheme2IPA`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `OrthographyStandard`, `Location`, `SandhiRule`, `AllophoneRule`, `StressRules` |
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
@@ -104,7 +104,7 @@ The revision covers the spec, the compiler and the interpreter. It does not cove
 
 The code resolves as `G2P` resolves it, so an alias and its canonical code give one revision. The cache key needs the `.py` source of each engine module. An install that ships only byte code still transcribes, but `spec_revision` raises `orthography2ipa.exceptions.EngineSourceUnavailable`, a `RuntimeError`.
 
-`transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`. Record it for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
+`transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`, and of the packaged fragment file when an installed package supplies one for the code. The fragment counts when it is installed, whether or not the engine takes it. Record the value for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
 
 `lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of the exceptions file and, with `patches=True`, the bytes of the patch file. The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 

@@ -1967,13 +1967,13 @@ The normal form makes many equivalent predicates hash equal, but not all. A comp
 
 **Lexicon and provenance.** The IR revision covers the IR only: the spec data, the compile options and the interpreter primitives. It does not cover a lexicon.
 
-`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both:
+`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both, and an installed fragment:
 
 ```
 transcription_revision(lang, patches=False) = "sha256:" + sha256(spec_revision(lang) + "\n" + lexicon_revision(lang, patches=patches))
 ```
 
-When no installed package supplies the lexicon files, the lexicon term is the string `none`. phoonnx records `transcription_revision` for a voice trained on the default path, and `spec_revision` for a voice trained with an empty lexicon. The Python package exposes all three: `spec_revision`, `lexicon_revision` and `transcription_revision` of `orthography2ipa.revision`. `spec_revision` reads the IR from the precompiled documents of the package or from the user cache, and compiles only when neither holds it.
+When no installed package supplies the lexicon files, the lexicon term is the string `none`. When an installed package supplies a fragment for the code (`packaged_fragments(lang)`), the hash input ends with a newline and `"sha256:"` + the sha256 of the bytes of the fragment file. phoonnx records `transcription_revision` for a voice trained on the default path, and `spec_revision` for a voice trained with an empty lexicon. The Python package exposes all three: `spec_revision`, `lexicon_revision` and `transcription_revision` of `orthography2ipa.revision`. `spec_revision` reads the IR from the precompiled documents of the package or from the user cache, and compiles only when neither holds it.
 
 The loom exporter writes the IR revision in `loom.phonemizer.ruleset` and as the `revision` of each identity in `loom.phonemizer.identity`. Its `expect_revisions` argument takes IR revisions. The Lua interpreter never computes a revision. The IR revision covers the output of a loom file without a run-time lexicon; a host that calls `set_lexicon` records the lexicon itself.
 
@@ -2041,9 +2041,10 @@ These names keep their meaning, because outside code depends on them:
 | `phoneme_set(lang)` | `phonemes.py`, package root; the `phonemes` field of the IR that `G2P(lang)` runs, as a frozenset |
 | `phoneme_inventory(spec, lexicon=None)` | `inventory.py`, package root; phonematcher's coverage benchmark (`benchmarks/tasks/coverage.py`) reads it |
 | `packaged_lexicon(lang, patches=)`, `packaged_lexicon_sources(patches=)` | lexicon data for H4 |
+| `packaged_fragments(lang)` | the plugin fragments of an installed package (3.5) |
 | `spec_revision(lang)` | the IR revision of the spec (8.1): a hash of the manifest and the canonical IR |
 | `lexicon_revision(lang, patches=)` | unchanged |
-| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon (8.1) |
+| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon and fragment (8.1) |
 | `exceptions.EngineSourceUnavailable` | unchanged |
 | `allophony.segment_ipa` | IPA utility; stays in Python, and interpreter primitive 11 implements the same rule |
 
