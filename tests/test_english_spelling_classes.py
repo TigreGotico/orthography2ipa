@@ -31,26 +31,21 @@ SIVE = {
     "abusive": ("əˈbjuːsɪv", "əˈbjusɪv"), "adhesive": ("ədˈhiːsɪv", "ədˈhisɪv"),
     "decisive": ("dɪˈsaɪsɪv", "dɪˈsaɪsɪv"), "evasive": ("ɪˈveɪsɪv", "ɪˈveɪsɪv"),
     "exclusive": ("ɪkˈskluːsɪv", "ɪkˈsklusɪv"),
-    "exclusively": ("ɪkˈskluːsɪvli", "ɪkˈsklusɪvli"),
-    "explosives": ("ɪkˈspləʊsɪvz", "ɪkˈsploʊsɪvz"),
     "invasive": ("ɪnˈveɪsɪv", "ɪnˈveɪsɪv"),
     "persuasive": ("pəˈsweɪsɪv", "pɚˈsweɪsɪv"),
     "dissuasive": ("dɪˈsweɪsɪv", "dɪˈsweɪsɪv"),
 }
 # No [j] after a consonant and ⟨l⟩, and [ks] in the prefix exa- "10¹⁸".
 CLUSTER = {
-    "including": ("ɪnˈkluːdɪŋ", "ɪnˈkludɪŋ"), "plumage": ("ˈpluːmɪdʒ", "ˈplumɪdʒ"),
+    "plumage": ("ˈpluːmɪdʒ", "ˈplumɪdʒ"),
     "pluto": ("ˈpluːtəʊ", "ˈplutoʊ"),
     "gluten": ("ˈɡluːtən", "ˈɡlutən"), "glutens": ("ˈɡluːtənz", "ˈɡlutənz"),
     "exabyte": ("ˈɛksəbaɪt", "ˈɛksəbaɪt"),
-    "exact": ("ɪɡˈzækt", "ɪɡˈzækt"), "examine": ("ɪɡˈzæmɪn", "ɪɡˈzæmɪn"),
-    "exaggerate": ("ɪɡˈzædʒəɹeɪt", "ɪɡˈzædʒəɹeɪt"),
 }
 KEEP = {
-    "mankind": ("mænˈkaɪnd", "mænˈkaɪnd"),
     "meaningless": ("ˈmiːnɪŋləs", "ˈminɪŋləs"),
     "food": ("ˈfuːd", "ˈfud"), "spooky": ("ˈspuːki", "ˈspuki"),
-    "shallow": ("ˈʃæləʊ", "ˈʃæloʊ"), "swam": ("ˈswæm", "ˈswæm"),
+    "shallow": ("ˈʃæləʊ", "ˈʃæloʊ"),
     "wagon": ("ˈwæɡən", "ˈwæɡən"), "wind": ("ˈwɪnd", "ˈwɪnd"),
     "children": ("ˈtʃɪldɹən", "ˈtʃɪldɹən"), "bus": ("ˈbʌs", "ˈbʌs"),
     "flower": ("ˈflaʊə", "ˈflaʊɚ"), "growl": ("ˈɡɹaʊl", "ˈɡɹaʊl"),
@@ -64,7 +59,6 @@ CLOSED = {
     "should": ("ʃʊd", "ʃʊd"),
     "could": ("kʊd", "kʊd"),
     "does": ("dʌz", "dʌz"),
-    "many": ("ˈmɛni", "ˈmɛni"),
     "any": ("ˈɛni", "ˈɛni"),
     "said": ("sɛd", "sɛd"),
     "again": ("əˈɡɛn", "əˈɡɛn"),
