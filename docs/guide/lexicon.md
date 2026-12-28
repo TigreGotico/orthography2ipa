@@ -163,7 +163,32 @@ A provider declares its patches in a second group, `orthography2ipa.lexicon_patc
 "pt-PT" = "o2i_lexicons:patch_tsv_path"
 ```
 
-Only `packaged_lexicon()`, `packaged_lexicon_sources()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
+#### Fragments
+
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the engine word data that the rules use: the stressed syllable of a word, which its inflected forms keep, and the parts of a compound. With the Dutch part `hoogte`, the engine can read a compound that ends in `hoogte` and that no word list holds.
+
+`packaged_fragments(code)` returns the fragments of an installed package, for the `fragments` field of `Pipeline`:
+
+```python
+from orthography2ipa import packaged_fragments
+
+engine = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL", patches=True),
+                                        fragments=packaged_fragments("nl-NL")))
+```
+
+The call raises `LookupError` when no installed package supplies a fragment for the code. A fragment can serve a language and its regional specs, which have no lexicon of their own. [Section 3.5.2 of the IR document](../ir/o2i-ir-v1.md#352-stress) describes the stress data of a fragment.
+
+A provider declares the fragment in the group `orthography2ipa.fragments`, with one entry point per code. The callable returns the path of a JSON file:
+
+```toml
+[project.entry-points."orthography2ipa.fragments"]
+"nl-NL" = "o2i_lexicons:fragment_path"
+"nl-BE" = "o2i_lexicons:fragment_path"
+```
+
+#### When the entry points are read
+
+Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `lexicon_revision()`, `transcription_revision()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
 
 The benchmark never enables a packaged lexicon, so the board stays rules-only whatever is installed.
 
@@ -214,6 +239,7 @@ Write the lexicon in the same broad IPA that the `graphemes` of the spec use. Th
 | `load_lexicon(source)` | yes | The `{word: ipa}` map at a file, a URL or a dataset id |
 | `packaged_lexicon(code, patches=False)` | yes | The `{word: ipa}` map of exceptions an installed package supplies for a code. With `patches=True`, the patches too |
 | `packaged_lexicon_sources(patches=False)` | yes | The installed packaged lexicons, as `{code: path}`. With `patches=True`, the patch files. Reads no entry |
+| `packaged_fragments(code)` | yes | The IR fragments an installed package supplies for a code, for `Pipeline(fragments=...)` |
 | `lexicon_revision(code, patches=False)` | yes | The `"sha256:"` hash of the files that `packaged_lexicon(code, patches)` reads |
 | `available_lexicon_codes()` | yes | The registered codes, the file stems in the directory, and the enabled packaged codes |
 | `resolve_lexicon_source(source)` | yes | The local file for a source, fetched if remote |
