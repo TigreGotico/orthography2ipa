@@ -69,6 +69,8 @@
    "allophone_rules.word": 242,
    "allophone_rules.word_contains_grapheme": 8,
    "allophone_rules.word_contains_grapheme_not": 58,
+   "composition.first": 146,
+   "composition.first.stems": 285,
    "stress.antepenult_stress_endings": 259,
    "stress.closed_hiatus.onsets": 7,
    "stress.closed_hiatus.pairs": 2,
