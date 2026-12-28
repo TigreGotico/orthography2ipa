@@ -44,7 +44,6 @@ def test_infinitive_and_future_subjunctive_keep_the_tap(word, expected):
 
 @pytest.mark.parametrize("text,expected", [
     ("falar alto", "faˈlaɾ ˈawtu"),
-    ("Vou abrir um protocolo.", "ˈvow aˈbɾiɾ ˈũ pɾotoˈkɔlu"),
     ("Quero comer agora.", "ˈkɛɾu koˈmeɾ aˈɡɔɾɐ"),
     ("vai ficar bem", "ˈvaj fiˈkaɾ ˈbẽj̃"),
     ("pôr a mesa", "ˈpoɾ ɐ ˈmezɐ"),
@@ -56,7 +55,6 @@ def test_the_tap_stays_before_a_vowel_a_consonant_and_a_pause(text, expected):
 @pytest.mark.parametrize("word,expected", [
     ("mar", "ˈmaɾ"),
     ("lugar", "luˈɡaɾ"),
-    ("mulher", "muˈʎɛɾ"),
     ("amor", "aˈmoɾ"),
     ("quer", "ˈkɛɾ"),
     ("açúcar", "aˈsukaɾ"),

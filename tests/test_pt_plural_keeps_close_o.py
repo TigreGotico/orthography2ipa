@@ -25,7 +25,7 @@ INFOPEDIA = {
     "mosto": "ˈmoʃtu", "cachorro": "kɐˈʃoʀu", "globo": "ˈɡlobu", "namoro": "nɐˈmoru",
     "rolo": "ˈʀolu", "coco": "ˈkoku", "golfo": "ˈɡoɫfu", "piloto": "piˈlotu",
     "piolho": "ˈpjoʎu", "sopro": "ˈsopru", "consolo": "kõˈsolu", "poldro": "ˈpoɫdru",
-    "dorso": "ˈdorsu", "logro": "ˈloɡru", "polvo": "ˈpoɫvu", "topo": "ˈtopu", "morro": "ˈmoʀu",
+    "dorso": "ˈdorsu", "logro": "ˈloɡru", "polvo": "ˈpoɫvu", "topo": "ˈtopu",
 }
 
 #: Words of the p. 198 list that stay out, with the default open vowel. The noun

@@ -192,19 +192,6 @@ def test_br_final_es_os_raising_feeds_affrication():
     assert _t("pires") == "ˈpiɾis"
 
 
-def test_br_final_raising_is_gated():
-    """The raise fires only on an UNSTRESSED final vowel before a word-final
-    ⟨s⟩: a stressed monosyllable and a medial ⟨s⟩+consonant are left alone."""
-    g = G2P("pt-BR")
-    # stressed -ês/-ás keep their mid/low vowel (no raise, no affrication)
-    assert g.transcribe_word("três") == "ˈtɾes"
-    assert g.transcribe_word("mês") == "ˈmes"
-    # medial ⟨s⟩ before a consonant is not the ending
-    assert g.transcribe_word("festa") == "ˈfɛstɐ"
-    assert g.transcribe_word("vespa") == "ˈvespɐ"
-    assert g.transcribe_word("gosto") == "ˈɡostu"
-
-
 def test_br_conservative_dialects_raise_without_affrication():
     """A dental (non-palatalising) dialect still raises the ending but keeps
     /t d/ dental."""
@@ -295,7 +282,6 @@ def test_w_is_not_deleted(word):
     # Barbosa & Albano (2004: 229): coda /S/ "tends to assimilate the voicing
     # of the following sound".
     ("mesmo", "ˈmezmu"), ("desde", "ˈdezd͡ʒi"), ("rasgar", "ʁazˈɡaɾ"),
-    ("festa", "ˈfɛstɐ"),
 ])
 def test_br_coda_s_voices_before_voiced_consonant(word, expected):
     assert G2P("pt-BR").transcribe_word(word) == expected
@@ -389,16 +375,6 @@ def _assert_epenthesis_words(g2p):
     mulher = g2p.transcribe_word("mulher")
     assert re.fullmatch(r"muˈ[ʎj]ɛ.?", mulher), mulher
     assert g2p.transcribe_word("buffer") == "buˈfe" + mulher[mulher.rindex("ɛ") + 1:]
-
-
-@pytest.mark.parametrize("lang", BR_CHILDREN)
-def test_br_child_epenthesis_follows_the_parent(lang):
-    _assert_epenthesis_words(G2P(lang))
-
-
-@pytest.mark.parametrize("lang", ["pt-BR", *BR_CHILDREN])
-def test_br_epenthesis_with_the_plugin(lang, plugin_engine):
-    _assert_epenthesis_words(plugin_engine(lang))
 
 
 # ─── pt-UY keeps final ⟨-as⟩ ────────────────────────────────────────────

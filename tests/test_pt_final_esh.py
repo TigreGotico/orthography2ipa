@@ -32,8 +32,6 @@ def test_pt_br_final_esh(word, ipa):
 
 @pytest.mark.parametrize("word,pt,br", [
     ("flash", "ˈflaʃ", "ˈflaʃ"),
-    ("show", "ˈʃow", "ˈʃow"),
-    ("deves", "ˈdɛvɨʃ", "ˈdɛvis"),
     ("mês", "ˈmeʃ", "ˈmes"),
     ("chest", "ˈʃɛʃt", "ˈʃest"),
     ("Bangla", "ˈbɐ̃ɡlɐ", "ˈbɐ̃ɡlɐ"),

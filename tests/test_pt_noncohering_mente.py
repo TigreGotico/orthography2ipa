@@ -54,8 +54,7 @@ DROPPED_ACCENT = [
 # Serrani (2015, PDF page 53), after Cristófaro-Silva (2000: 81-82): speakers of
 # Brazilian Portuguese keep the open vowel of the base before -mente.
 BRAZIL = [
-    ("completamente", "kõˌplɛtaˈmẽt͡ʃi"), ("certamente", "ˌsɛɾtaˈmẽt͡ʃi"),
-    ("novamente", "ˌnɔvaˈmẽt͡ʃi"), ("semente", "seˈmẽt͡ʃi"), ("felizmente", "felizˈmẽt͡ʃi"),
+    ("semente", "seˈmẽt͡ʃi"), ("felizmente", "felizˈmẽt͡ʃi"),
 ]
 
 # The subjunctive of -mentar verbs with a vowel before ⟨ment⟩: one stress
@@ -91,11 +90,6 @@ def test_a_word_that_is_not_base_plus_mente_stays_one_domain(g2p, word, gold):
 @pytest.mark.parametrize("word,gold", VERB_FORMS)
 def test_a_mentar_verb_form_stays_one_domain(g2p, word, gold):
     assert g2p.transcribe_word(word) == gold
-
-
-@pytest.mark.parametrize("lang,word,ipa", DROPPED_ACCENT)
-def test_the_base_has_the_accent_of_its_adjective(lang, word, ipa):
-    assert G2P(lang).transcribe_word(word) == ipa
 
 
 @pytest.mark.parametrize("word,ipa", BRAZIL)

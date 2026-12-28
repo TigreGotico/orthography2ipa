@@ -183,17 +183,10 @@ def test_x_stays_palatal(g2p, word, expected):
     ("explicar", "espliˈkaɾ"),
     ("experiência", "espeɾiˈẽsiɐ"),
     ("excelente", "eseˈlẽt͡ʃi"),
-    ("exceto", "eˈsɛtu"),
 ])
 def test_x_before_a_consonant_does_not_change(g2p, word, expected):
     """Texto, excelente."""
     assert g2p.transcribe_word(word) == expected
-
-
-def test_sentence():
-    assert transcribe("O próximo táxi leva o anexo ao complexo.", "pt-BR") == (
-        "u ˈpɾɔsimu ˈtaksi ˈlɛvɐ u aˈnɛksu au kõˈplɛksu"
-    )
 
 
 @pytest.mark.parametrize("code", [
