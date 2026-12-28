@@ -248,7 +248,7 @@ def packaged_lexicon(code: str, patches: bool = False) -> Dict[str, str]:
         rows = load_lexicon(path)
         if owner != resolved:
             theirs = get(owner).word_exceptions or {}
-            rows = {word: ipa for word, ipa in rows.items() if words.get(word) == theirs.get(word)}
+            rows = {word: ipa for word, ipa in rows.items() if words.get(word) in (None, theirs.get(word))}
         lexicon = {**rows, **lexicon}
     return lexicon
 

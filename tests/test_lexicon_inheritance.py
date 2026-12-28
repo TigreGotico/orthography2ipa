@@ -109,6 +109,13 @@ def test_an_exception_that_the_base_has_too_keeps_the_inherited_row(install):
     assert packaged_lexicon("pt-PT-x-coimbra") == {"boutique": "buˈtik"}
 
 
+def test_an_exception_that_only_the_base_has_keeps_the_inherited_row(install):
+    assert "design" in get("pt-PT").word_exceptions
+    assert "design" not in (get("pt-PT-x-beira").word_exceptions or {})
+    install(LEXICON, "pt-PT", design="diˈzajn")
+    assert packaged_lexicon("pt-PT-x-beira") == {"design": "diˈzajn"}
+
+
 def test_no_living_variety_inherits_from_an_older_stage():
     for code in available_codes():
         spec = get(code)
