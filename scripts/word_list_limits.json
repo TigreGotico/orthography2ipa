@@ -111,7 +111,7 @@
   "nl-NL": {
    "allophone_rules.word": 138,
    "allophone_rules.word_contains_grapheme": 86,
-   "allophone_rules.word_contains_grapheme_not": 220,
+   "allophone_rules.word_contains_grapheme_not": 232,
    "grammatical_endings": 12,
    "graphemes.long": 11,
    "positional_graphemes.long": 9,
