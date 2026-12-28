@@ -12,6 +12,7 @@
     }
   ],
   "graphemes_base": "ca-x-medieval",
+  "lexicon_base": false,
   "graphemes": {
     "y": [
       "j"

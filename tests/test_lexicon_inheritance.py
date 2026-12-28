@@ -81,10 +81,9 @@ def test_a_spec_with_other_sounds_inherits_no_row(code):
 
 
 def test_an_own_word_exception_wins_over_an_inherited_row(install):
-    word, ipa = "ketchup", get("pt-PT-x-beira").word_exceptions["ketchup"]
-    install(LEXICON, "pt-PT", ketchup="x", gato="a")
-    assert word not in packaged_lexicon("pt-PT-x-beira") and ipa != "x"
-    assert packaged_lexicon("pt-PT-x-beira") == {"gato": "a"}
+    assert (get("en-CA").word_exceptions["there"], get("en-GB").word_exceptions["there"]) == ("ðɛəɹ", "ðɛə")
+    install(LEXICON, "en-GB", there="ðɛː", gato="a")
+    assert packaged_lexicon("en-CA") == {"gato": "a"}
 
 
 def test_a_regional_provider_that_fails_is_an_error(install, tmp_path):
@@ -102,3 +101,17 @@ def test_each_chain_names_registered_specs_and_ends():
         while base := get(chain[-1]).lexicon_base:
             assert base in codes and base not in chain, (code, chain, base)
             chain.append(base)
+
+
+def test_an_exception_that_the_base_has_too_keeps_the_inherited_row(install):
+    assert get("pt-PT-x-coimbra").word_exceptions["boutique"] == get("pt-PT").word_exceptions["boutique"]
+    install(LEXICON, "pt-PT", boutique="buˈtik")
+    assert packaged_lexicon("pt-PT-x-coimbra") == {"boutique": "buˈtik"}
+
+
+def test_no_living_variety_inherits_from_an_older_stage():
+    for code in available_codes():
+        spec = get(code)
+        if spec.lexicon_base and not (spec.timespan and spec.timespan.end_year is not None):
+            stage = get(spec.lexicon_base).timespan
+            assert not (stage and stage.end_year is not None), (code, spec.lexicon_base)
