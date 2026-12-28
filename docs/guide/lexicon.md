@@ -146,7 +146,7 @@ A provider declares one [entry point](https://packaging.python.org/en/latest/spe
 
 #### Inheritance
 
-A regional spec inherits the packaged lexicon of its `graphemes_base`, as it inherits the graphemes, when both are the same language. The own rows and the `word_exceptions` of the regional spec win over the inherited rows:
+A regional spec inherits the packaged lexicon of its `graphemes_base`, as it inherits the graphemes, when both are the same language. The own rows of the regional spec win over the inherited rows, and so does a `word_exceptions` entry that differs from that of the parent:
 
 ```python
 packaged_lexicon("nl-NL-x-groninge")   # the rows of nl-NL, under the rows of nl-NL-x-groninge

@@ -3371,7 +3371,7 @@
   "per": 0.1317,
   "per_ci_low": 0.1306,
   "per_ci_high": 0.1329,
-  "stress_acc": 0.9537,
+  "stress_acc": 0.9538,
   "n_stress": 114827,
   "exact_match": 0.4729,
   "quality_tier": "research",

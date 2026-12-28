@@ -234,19 +234,21 @@ def packaged_lexicon(code: str, patches: bool = False) -> Dict[str, str]:
     The mapping holds the exceptions, the words whose reading the spelling cannot
     determine. With *patches* ``True`` it also holds the patches, the words that the rules
     get wrong although a rule could reach them, and an exception wins over a patch for the
-    same word. A spec inherits the lexicon of its ``lexicon_base``. Its own rows and its
-    ``word_exceptions`` win over the inherited rows. The caller gives the mapping to a :class:`~orthography2ipa.pipeline.Pipeline`,
+    same word. A spec inherits the lexicon of its ``lexicon_base``. Its own rows, and
+    each ``word_exceptions`` entry that differs from that of the base, win over the
+    inherited rows. The caller gives the mapping to a :class:`~orthography2ipa.pipeline.Pipeline`,
     and this call sets no state. Raises ``LookupError`` when no installed package supplies
     a lexicon file for *code* or its bases, or a patch file when *patches* is ``True``, and
     when the provider of one of these specs fails. It is never a quiet fall back.
     """
     lexicon: Dict[str, str] = {}
     resolved = resolve(code)
-    own_words = get(resolved).word_exceptions or {}
+    words = get(resolved).word_exceptions or {}
     for owner, _, path in packaged_files(code, patches):
         rows = load_lexicon(path)
         if owner != resolved:
-            rows = {word: ipa for word, ipa in rows.items() if word not in own_words}
+            theirs = get(owner).word_exceptions or {}
+            rows = {word: ipa for word, ipa in rows.items() if words.get(word) in (None, theirs.get(word))}
         lexicon = {**rows, **lexicon}
     return lexicon
 
