@@ -151,7 +151,7 @@ The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. 
 ```text
 pt-PT transcribe cactus: kɐkˈtuʃ -> ˈkaktuʃ
 pt-PT transcribe abut: ˈabut -> ɐˈbut
-pt-PT transcribe tofu: tɔˈfu -> tɔˈfu
+pt-PT transcribe tofu: tuˈfu -> tuˈfu
 ```
 
 ## `contact`
