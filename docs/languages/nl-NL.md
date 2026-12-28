@@ -98,9 +98,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1578 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2214 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2494 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1576 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2212 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2493 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3784 | no |
 <!-- atlas:datasets end -->
 
