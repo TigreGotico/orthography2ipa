@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.12.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.12.0a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.11.1a1...11.12.0a1)
+
+**Merged pull requests:**
+
+- feat: a regional spec inherits the packaged lexicon of its base [\#3478](https://github.com/TigreGotico/orthography2ipa/pull/3478) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [11.11.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.11.1a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.11.0a1...11.11.1a1)
