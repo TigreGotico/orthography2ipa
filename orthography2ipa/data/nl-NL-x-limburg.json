@@ -13,6 +13,7 @@
     }
   ],
   "graphemes_base": "nl-NL",
+  "lexicon_base": false,
   "allophones_base": "nl-NL",
   "positional_graphemes_base": "nl-NL",
   "word_exceptions_base": "nl-NL",
