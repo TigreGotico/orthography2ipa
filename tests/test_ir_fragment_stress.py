@@ -41,7 +41,7 @@ def python_reading(word, *fragments, code="pt-PT"):
 # (word, spec reading, reading with FRAGMENT); the fragment drops "mente" from the
 # noncohering suffixes (no secondary stress) and the final stress of -z.
 CASES = [
-    ("rapidamente", "ˌʁapidɐˈmẽtɨ", "ʁapidɐˈmẽtɨ"),
+    ("claramente", "ˌklaɾɐˈmẽtɨ", "klaɾɐˈmẽtɨ"),
     ("feliz", "fɨˈliʃ", "ˈfɛliʃ"),
     ("falar", "fɐˈlaɾ", "fɐˈlaɾ"),
     ("casa", "ˈkazɐ", "ˈkazɐ"),
@@ -71,14 +71,14 @@ def test_a_key_the_fragment_names_replaces_the_spec_value_as_a_whole():
 
 def test_a_key_the_fragment_does_not_name_keeps_the_spec_value():
     only = fragment(noncohering_suffixes=[])
-    assert python_reading("rapidamente", only) == "ʁapidɐˈmẽtɨ"
+    assert python_reading("claramente", only) == "klaɾɐˈmẽtɨ"
     assert python_reading("feliz", only) == "fɨˈliʃ"
 
 
 def test_a_later_fragment_wins_per_key():
     first = fragment(noncohering_suffixes=[], final_stress_endings=["r", "l", "x", "i"])
     later = fragment(noncohering_suffixes=["mente"])
-    assert python_reading("rapidamente", first, later) == "ˌʁapidɐˈmẽtɨ"
+    assert python_reading("claramente", first, later) == "ˌklaɾɐˈmẽtɨ"
     assert python_reading("feliz", first, later) == "ˈfɛliʃ"
 
 
@@ -101,7 +101,7 @@ def test_the_revision_follows_one_fragment_value():
 
 def test_a_fragment_for_pt_pt_does_not_reach_a_lect():
     assert build_ir("pt-PT-x-lisbon", fragments=[FRAGMENT]) == build_ir("pt-PT-x-lisbon")
-    assert python_reading("rapidamente", FRAGMENT, code="pt-PT-x-lisbon") == python_reading("rapidamente", code="pt-PT-x-lisbon")
+    assert python_reading("claramente", FRAGMENT, code="pt-PT-x-lisbon") == python_reading("claramente", code="pt-PT-x-lisbon")
 
 
 def test_an_out_of_scope_fragment_leaves_the_ir_unchanged():
@@ -232,4 +232,4 @@ def test_the_loom_export_carries_the_stress_part(tmp_path):
     reader = GGUFReader(str(out))
     assert field(reader, "loom.phonemizer.data.pt-PT") == json.dumps(
         layout.encode(build_ir("pt-PT", fragments=[FRAGMENT])), ensure_ascii=False, separators=(",", ":"))
-    assert phonemize(reader, "rapidamente", 0, tmp_path)[0] == "ʁapidɐˈmẽtɨ"
+    assert phonemize(reader, "claramente", 0, tmp_path)[0] == "klaɾɐˈmẽtɨ"

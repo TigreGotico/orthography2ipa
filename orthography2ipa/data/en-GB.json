@@ -11016,6 +11016,7 @@
         "l"
       ],
       "preceded_by": "consonant",
+      "preceded_by_2": "any",
       "followed_by_grapheme": [
         "e"
       ],
@@ -11030,7 +11031,7 @@
       "source_id": "wp_english_orthography",
       "locator": "spelling-to-sound tables, row ⟨le⟩ word final after non ⟨r⟩ cons., little, table",
       "citation_status": "cited",
-      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled. ⟨-lled⟩ is a doubled consonant and the ending: called, killed.",
+      "notes": "EN_GB_SYLLABIC_LE before a final ⟨d⟩: handled, settled. ⟨-lled⟩ is a doubled consonant and the ending: called, killed. In bled and fled the ⟨e⟩ is the vowel of the word.",
       "preceded_by_grapheme": [
         "b",
         "c",
@@ -12354,7 +12355,8 @@
         "d"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the syncope shared by the [t] and [d] branches: outside the alveolar-plosive environment the ⟨e⟩ of the ending spells no vowel at all. Ordered after EN_GB_ED_EPENTHESIS, which claims that environment first. The ending needs a stem in front of it: the rule fires only when a grapheme stands before the stem-final one, which is what keeps the monosyllables whose ⟨ed⟩ IS the stem (bed, red, shed) out of it. Declared as a pair because the engine's neighbour classes name 'vowel' and 'consonant' but have no way to say 'any grapheme'.",
+      "requires_other_nucleus": true,
+      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the syncope shared by the [t] and [d] branches: outside the alveolar-plosive environment the ⟨e⟩ of the ending spells no vowel at all. Ordered after EN_GB_ED_EPENTHESIS, which claims that environment first. The ⟨e⟩ of a word with no other vowel is not an ending: bred, bled. The ending needs a stem in front of it: the rule fires only when a grapheme stands before the stem-final one, which is what keeps the monosyllables whose ⟨ed⟩ IS the stem (bed, red, shed) out of it. Declared as a pair because the engine's neighbour classes name 'vowel' and 'consonant' but have no way to say 'any grapheme'.",
       "preceded_by_2": "vowel"
     },
     {
@@ -12371,7 +12373,8 @@
         "d"
       ],
       "followed_by_2": "word_boundary",
-      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the syncope shared by the [t] and [d] branches: outside the alveolar-plosive environment the ⟨e⟩ of the ending spells no vowel at all. Ordered after EN_GB_ED_EPENTHESIS, which claims that environment first. The ending needs a stem in front of it: the rule fires only when a grapheme stands before the stem-final one, which is what keeps the monosyllables whose ⟨ed⟩ IS the stem (bed, red, shed) out of it. Declared as a pair because the engine's neighbour classes name 'vowel' and 'consonant' but have no way to say 'any grapheme'.",
+      "requires_other_nucleus": true,
+      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the syncope shared by the [t] and [d] branches: outside the alveolar-plosive environment the ⟨e⟩ of the ending spells no vowel at all. Ordered after EN_GB_ED_EPENTHESIS, which claims that environment first. The ⟨e⟩ of a word with no other vowel is not an ending: bred, bled. The ending needs a stem in front of it: the rule fires only when a grapheme stands before the stem-final one, which is what keeps the monosyllables whose ⟨ed⟩ IS the stem (bed, red, shed) out of it. Declared as a pair because the engine's neighbour classes name 'vowel' and 'consonant' but have no way to say 'any grapheme'.",
       "preceded_by_2": "consonant"
     },
     {

@@ -127,7 +127,7 @@ def test_the_row_of_a_cliticless_word_beats_the_lexicon():
     assert orthography2ipa.G2P("en-GB", pipeline=pipeline).transcribe_word("the") == "ðə"
 
 
-@pytest.mark.parametrize("word, text", [("garage", "garage"), ("garage", "Garage,")])
+@pytest.mark.parametrize("word, text", [("drawer", "drawer"), ("drawer", "Drawer,")])
 def test_a_lexicon_entry_beats_the_row_of_an_ordinary_word(word, text):
     pipeline = orthography2ipa.Pipeline(lexicon={word: "ˈtɛst"})
     engine = orthography2ipa.G2P("en-GB", pipeline=pipeline)
