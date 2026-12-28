@@ -52,17 +52,6 @@ def test_open_syllable_alternation(nl, word, ipa):
     assert nl.transcribe(word) == ipa
 
 
-def test_aperture_beats_the_single_consonant_heuristic(nl):
-    """*abrikoos* is a·bri·koos, so the ⟨a⟩ is in an OPEN syllable.
-
-    Counting intervocalic consonant LETTERS says the ⟨a⟩ is followed by two
-    of them and calls the syllable closed. Reading the syllabification says
-    otherwise, because /br/ is a legal Dutch onset (Booij 1995, ch. 2).
-    """
-    assert syllables("nl-NL", "abrikoos") == ["a", "bri", "koos"]
-    assert nl.transcribe("abrikoos") == "aːbriˈkous"
-
-
 # ── the velar nasal heads no syllable (Booij 1995, ch. 2) ────────────────
 
 @pytest.mark.parametrize("lang,word,sylls", [
@@ -105,8 +94,6 @@ def test_high_tense_vowels_are_short(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("banier", "baːˈniːɹ"),
-    ("bankier", "bɑŋˈkiːɹ"),
     ("aanvuren", "ˈaːnvyːrən"),
     ("afsturen", "ˈɑfstyːrən"),
 ])

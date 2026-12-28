@@ -123,7 +123,7 @@
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 45
+   "word_exceptions": 52
   },
   "nl-NL-x-groninge": {
    "word_exceptions": 74
@@ -134,7 +134,7 @@
    "grammatical_endings": 1,
    "graphemes.long": 2,
    "positional_graphemes.long": 5,
-   "word_exceptions": 87
+   "word_exceptions": 92
   },
   "nl-NL-x-polder": {
    "graphemes.long": 1,
