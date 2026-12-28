@@ -36,8 +36,8 @@
   200
  ],
  "clitic_marks": [
-  "pt-PT-stress.jsonl",
-  10
+  "pt-BR.jsonl",
+  70
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -429,7 +429,7 @@
  ],
  "tonic_after_diphthong": [
   "pt-PT-stress.jsonl",
-  11
+  10
  ],
  "trie": [
   "cop.jsonl",
@@ -461,7 +461,7 @@
  ],
  "written_codas": [
   "pt-BR.jsonl",
-  201
+  203
  ],
  "written_onsets": [
   "li.jsonl",

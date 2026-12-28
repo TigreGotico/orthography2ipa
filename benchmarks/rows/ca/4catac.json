@@ -3,7 +3,7 @@
  "dataset": "4catac",
  "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
  "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
- "o2i_version": "11.11.0a1",
+ "o2i_version": "11.10.0a2",
  "spec_revision": "sha256:d1f2ba9191b6fbcae517175932708dce6b64c8306156373c68c1b859411e43b1",
  "provenance": "expert-human",
  "gating": true,

@@ -804,12 +804,18 @@ class G2P:
 
         Duplicates collapse, so the list can be shorter than *k*. An
         override, a hyphen-joined compound or a word that ends in a
-        ``noncohering_suffixes`` entry gives one reading. A word with no
-        pronounceable output gives an empty list.
+        ``noncohering_suffixes`` entry gives one reading. A word with an elided
+        clitic gives the readings of its host, each with the clitic. A word
+        with no pronounceable output gives an empty list.
         """
         if k < 1:
             raise ValueError(f"k must be >= 1, got {k}")
         width = max(k, 8) if beam_width is None else beam_width
+        return [reading for reading in self._word_readings(word, k, width) if reading]
+
+    def _word_readings(self, word: str, k: int, width: int) -> List[str]:
+        """The candidates of *word*, with the empty reading of a silent host: a clitic
+        before such a host is a word of its own (fr-FR ``l'h``)."""
         it = self._interpreter
         lexicon = self._ir_lexicon()
         word = self._ir_key(it, word, lexicon)
@@ -817,16 +823,17 @@ class G2P:
         if override is not None:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
-                or it.noncohering_split(word) is not None):
-            compound = self.transcribe_word(word)
-            return [compound] if compound else []
+                or not (elided := it._elided_hosts(word)) and it.noncohering_split(word) is not None):
+            return [self.transcribe_word(word)]
+        if elided:
+            apostrophe, host = elided[0]
+            readings = (it._join_clitic(word, apostrophe, reading)
+                        for reading in self._word_readings(host, k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         paths = it._apply_ending(word, it._word_paths(word, width))
-        out: List[str] = []
-        for path in paths[:k] or [((word,), 0, ())]:
-            final = unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
-            if final and final not in out:
-                out.append(final)
-        return out
+        return list(dict.fromkeys(
+            unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
+            for path in paths[:k] or [((word,), 0, ())]))
 
 
     def unmapped(self, text: str) -> Tuple[str, ...]:

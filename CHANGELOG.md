@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.11.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.11.0a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.10.0a3...11.11.0a1)
+
+**Merged pull requests:**
+
+- feat: packaged\_fragments gives an engine the word data of an installed package [\#3476](https://github.com/TigreGotico/orthography2ipa/pull/3476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [11.10.0a3](https://github.com/TigreGotico/orthography2ipa/tree/11.10.0a3) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.10.0a2...11.10.0a3)
@@ -382,10 +390,6 @@
 ## [10.3.2a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.2a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.1a1...10.3.2a1)
-
-**Merged pull requests:**
-
-- fix\(deps\): require linguatag 7.5.11a1 [\#3329](https://github.com/TigreGotico/orthography2ipa/pull/3329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.1a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.1a1) (2026-12-15)
 
