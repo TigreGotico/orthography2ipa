@@ -43,6 +43,7 @@ INERT: Dict[str, str] = {
     "LanguageSpec.iso639_3": "external identifier",
     "LanguageSpec.phoible_id": "external identifier",
     "LanguageSpec.wals_code": "external identifier",
+    "LanguageSpec.lexicon_base": "names the packaged lexicon to inherit; read by packaged_lexicon, not by G2P",
     "LanguageSpec.notes": "prose",
     "LanguageSpec.quality": "quality tier for reports",
     "LanguageSpec.sources": "citations",

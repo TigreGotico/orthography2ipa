@@ -135,7 +135,7 @@ packaged_lexicon_sources()       # {'en-GB': PosixPath('…/wikipron.tsv'), 'pt-
 engine = G2P("en-GB", pipeline=Pipeline(lexicon=packaged_lexicon("en-GB")))
 ```
 
-`packaged_lexicon()` raises `LookupError` when no installed package supplies a file for the code. A request for an absent lexicon is an error, not a quiet fall back to the rules. The same error comes from a provider that raises or that returns a path that is not a file, and the library logs the reason as a warning.
+`packaged_lexicon()` raises `LookupError` when no installed package supplies a file for the code or for a spec that it [inherits](#inheritance) from. A request for an absent lexicon is an error, not a quiet fall back to the rules. The same error comes from a provider of one of these specs that raises or that returns a path that is not a file, and the library logs the reason as a warning.
 
 A provider declares one [entry point](https://packaging.python.org/en/latest/specifications/entry-points/) per language code in the group `orthography2ipa.lexicons`. The entry point loads a callable. The library calls it with the name of the entry point, and the callable returns the path of a local `word<TAB>ipa` file:
 
@@ -143,6 +143,18 @@ A provider declares one [entry point](https://packaging.python.org/en/latest/spe
 [project.entry-points."orthography2ipa.lexicons"]
 "en-GB" = "o2i_lexicons:tsv_path"
 ```
+
+#### Inheritance
+
+A regional spec inherits the packaged lexicon of its `graphemes_base`, as it inherits the graphemes, when both are the same language. The own rows of the regional spec win over the inherited rows, and so does a `word_exceptions` entry that differs from that of the parent:
+
+```python
+packaged_lexicon("nl-NL-x-groninge")   # the rows of nl-NL, under the rows of nl-NL-x-groninge
+```
+
+A lexicon row holds the finished reading of a word, and no rule of the engine changes it. So an inherited row gives the sounds of the parent. A spec whose sounds differ too much sets `"lexicon_base": false` and inherits no row. A modern spec on the graphemes of an older stage of its language, such as `pt-PT`, also sets `false`. A spec can also name another code in `lexicon_base`.
+
+`packaged_lexicon_sources()` lists the files by the code that the provider names. It does not list the inherited files.
 
 #### Exceptions and patches
 
@@ -154,7 +166,7 @@ A package can supply two kinds of lexicon for one code. The exceptions are the w
 engine = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
 ```
 
-The mapping then holds the exceptions and the patches. An exception wins over a patch for the same word. When no installed package supplies a patch file for the code, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files. The deprecated `use_packaged_lexicons()` never enables the patches.
+The mapping then holds the exceptions and the patches. An exception wins over a patch of the same spec for the same word, and each own row wins over each inherited row. When no installed package supplies a patch file for the code or for a spec that it inherits from, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files. The deprecated `use_packaged_lexicons()` never enables the patches.
 
 A provider declares its patches in a second group, `orthography2ipa.lexicon_patches`. The callable has the same signature:
 

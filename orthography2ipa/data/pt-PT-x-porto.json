@@ -3,6 +3,7 @@
   "name": "Portuense Portuguese",
   "script": "Latin",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "graphemes": {
     "ss": [
       "s̺"

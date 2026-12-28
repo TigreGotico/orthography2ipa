@@ -27,7 +27,7 @@ from importlib.metadata import EntryPoint, entry_points
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
 
-from orthography2ipa.registry import resolve, resolves_exactly
+from orthography2ipa.registry import get, resolve, resolves_exactly
 from orthography2ipa.version import VERSION_MAJOR
 
 _LOG = logging.getLogger(__name__)
@@ -234,27 +234,54 @@ def packaged_lexicon(code: str, patches: bool = False) -> Dict[str, str]:
     The mapping holds the exceptions, the words whose reading the spelling cannot
     determine. With *patches* ``True`` it also holds the patches, the words that the rules
     get wrong although a rule could reach them, and an exception wins over a patch for the
-    same word. The caller gives the mapping to a :class:`~orthography2ipa.pipeline.Pipeline`,
+    same word. A spec inherits the lexicon of its ``lexicon_base``. Its own rows, and
+    each ``word_exceptions`` entry that differs from that of the base, win over the
+    inherited rows. The caller gives the mapping to a :class:`~orthography2ipa.pipeline.Pipeline`,
     and this call sets no state. Raises ``LookupError`` when no installed package supplies
-    a lexicon file for *code*, or a patch file when *patches* is ``True``, never a quiet
-    fall back to the rules.
+    a lexicon file for *code* or its bases, or a patch file when *patches* is ``True``, and
+    when the provider of one of these specs fails. It is never a quiet fall back.
     """
+    lexicon: Dict[str, str] = {}
     resolved = resolve(code)
-    path = _packaged_path(resolved)
-    if path is None:
-        raise LookupError(
-            f"no installed package supplies a lexicon file for {resolved!r}; "
-            f"installed: {sorted(_packaged_providers()) or 'nothing'}")
-    lexicon = load_lexicon(path)
-    if not patches:
-        return lexicon
-    patch_path = _packaged_path(resolved, PATCH_ENTRY_POINT_GROUP)
-    if patch_path is None:
-        raise LookupError(
-            f"no installed package supplies a patch file for {resolved!r}; "
-            f"installed: "
-            f"{sorted(_packaged_providers(PATCH_ENTRY_POINT_GROUP)) or 'nothing'}")
-    return {**load_lexicon(patch_path), **lexicon}
+    words = get(resolved).word_exceptions or {}
+    for owner, _, path in packaged_files(code, patches):
+        rows = load_lexicon(path)
+        if owner != resolved:
+            theirs = get(owner).word_exceptions or {}
+            rows = {word: ipa for word, ipa in rows.items() if words.get(word) in (None, theirs.get(word))}
+        lexicon = {**rows, **lexicon}
+    return lexicon
+
+
+def packaged_files(code: str, patches: bool = False) -> List[Tuple[str, str, Path]]:
+    """The ``(spec code, kind, file)`` rows that ``packaged_lexicon(code, patches)`` merges, the
+    strongest first: the files of *code*, then those of each spec along ``lexicon_base``.
+
+    A kind is ``"lexicon"`` or ``"patch"``. Raises ``LookupError`` when no spec of the
+    chain has a file of a kind that the call asks for, and when a provider of the chain
+    gives no file.
+    """
+    groups = {"lexicon": ENTRY_POINT_GROUP}
+    if patches:
+        groups["patch"] = PATCH_ENTRY_POINT_GROUP
+    resolved = resolve(code)
+    files = []
+    base: Optional[str] = resolved
+    while base:
+        for kind, group in groups.items():
+            if base not in _packaged_providers(group):
+                continue
+            path = _packaged_path(base, group)
+            if path is None:
+                raise LookupError(f"the {kind} file of {base!r} is not available: its provider failed, and the log has the reason")
+            files.append((base, kind, path))
+        base = get(base).lexicon_base
+    for kind, group in groups.items():
+        if kind not in {found for _, found, _ in files}:
+            raise LookupError(
+                f"no installed package supplies a {kind} file for {resolved!r}; "
+                f"installed: {sorted(_packaged_providers(group)) or 'nothing'}")
+    return files
 
 
 def packaged_lexicon_sources(patches: bool = False) -> Dict[str, Path]:
