@@ -10,6 +10,9 @@ def nl():
 
 
 @pytest.mark.parametrize("word, ipa", [
+    ("massage", "mɑˈsaːʒə"),
+    ("percentages", "pɛɹsɛnˈtaːʒəs"),
+    ("garage", "χaːˈraːʒə"),
     # stress_words
     ("verkoop", "ˈvɛɹkoup"),
     # the suffixes -aan and -ees (ANS §1.6.4.2), and native words with the same letters

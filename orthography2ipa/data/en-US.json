@@ -1578,6 +1578,36 @@
       "notes": "EN_GB_U_TUTE with the vowel of this accent."
     },
     {
+      "id": "EN_GB_TUDE",
+      "phonemes": [
+        "ʌ",
+        "juː",
+        "uː",
+        "ʊ",
+        "ə",
+        "ju",
+        "u"
+      ],
+      "surface": "u",
+      "stress": "unstressed",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "d"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "word_contains_grapheme": [
+        "itude"
+      ],
+      "source_id": "cmudict",
+      "locator": "entries ATTITUDE, GRATITUDE",
+      "citation_status": "cited",
+      "notes": "American English has no yod after ⟨t⟩, so the suffix ⟨-itude⟩ has [u]: attitude, gratitude."
+    },
+    {
       "id": "EN_GB_UI_HIATUS_JU",
       "phonemes": [
         "uː",

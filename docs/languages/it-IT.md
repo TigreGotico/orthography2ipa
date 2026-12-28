@@ -272,7 +272,7 @@ Whole-word exceptions (175): ⟨accetta⟩ [aˈtːʃɛtːa], ⟨acclimato⟩ [a�
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 67 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 68 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -318,7 +318,7 @@ The spec applies 67 allophone rules after the letters are read. The change colum
 | `IT_N_ASSIMIL_VELAR` | /n/ → [ŋ], before [k] [ɡ] | ⟨fango⟩ [ˈfaŋɡo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_LABIODENTAL` | /n/ → [ɱ], before [f] [v] | ⟨anfora⟩ [aɱfora] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_N_ASSIMIL_BILABIAL` | /n/ → [m], before [p] [b] | - | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
-| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkonʲʃo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
+| `IT_N_ASSIMIL_PALATAL` | /n/ → [nʲ], before [tʃ] [dʒ] [ʃ] | ⟨conscio⟩ [ˈkɔnʲʃo] | [Bertinetto 2005](#src-bertinetto_loporcaro2005), [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_ELL_WORDS` | /e ɛ/ → [e], stressed, in 19 listed words | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_CLOSE_MENT` | /e ɛ/ → [e], stressed, spelled ⟨e⟩, after ⟨m⟩ ⟨mm⟩, before ⟨n⟩, with more context in the spec | - | [Canepari 2026](#src-canepari2026) |
 | `IT_E_OPEN_WORD` | /e ɛ/ → [ɛ], stressed, spelled ⟨e⟩, in 10 listed words | - | [Canepari 2026](#src-canepari2026) |
@@ -343,6 +343,7 @@ The spec applies 67 allophone rules after the letters are read. The change colum
 | `IT_O_OPEN_ZOO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, after ⟨z⟩, before ⟨o⟩, with more context in the spec | ⟨zoo⟩ [-dzˈdzɔo, ↓oo] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | [Malagoli 1912](#src-malagoli1912) |
+| `IT_S_VOICED_AFTER_CI` | /s/ → [z], before a vowel, spelled ⟨s⟩, after ⟨ci⟩ ⟨cci⟩ ⟨gi⟩ ⟨ggi⟩ ⟨sci⟩ ⟨gli⟩, with more context in the spec | - | - |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="azzurro|pizza|Adriana|piano|bello|buono|cielo|figlio|gente|guerra|legge|nazione|scena|svelto" -->

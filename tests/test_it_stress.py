@@ -20,7 +20,12 @@ from orthography2ipa import G2P
 
 _VOWELS = set("aeiouɛɔ")
 _NON_SYLLABIC = "\u032f"
-LECTS = ("it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria")
+LECTS = (
+    "it-IT-x-marche",
+    "it-IT-x-roma",
+    "it-IT-x-toscana",
+    "it-IT-x-umbria",
+    "it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria")
 
 
 def _nuclei_after_stressed_vowel(ipa: str) -> int:
@@ -32,6 +37,8 @@ def _nuclei_after_stressed_vowel(ipa: str) -> int:
 
 # word, stress in DìPIn (page in the comment), standard Italian spec output
 PROBES = [
+    ("analisi", "aˈnalizi"),
+    ("genesi", "ˈdʒɛnezi"),
     ("telefono", "teˈlɛfono"),        # -fono class; DìPIn p. 907 teˈlɛfono
     ("terapia", "teraˈpia"),          # p. 910
     ("emorragia", "emorːaˈdʒia"),     # p. 475

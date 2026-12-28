@@ -61,3 +61,10 @@ def test_a_coda_x_voices_as_a_coda_s_does():
 def test_x_before_a_vowel_is_not_a_coda():
     """Vasilévski (2012: 55, Table 1): "x /z/ exato"."""
     assert transcribe("exato", "pt-BR") == "eˈzatu"
+
+
+@pytest.mark.parametrize("code", CHIADO)
+def test_a_chiado_spec_gives_x_the_value_of_its_own_coda_s(code):
+    """Coda ⟨x⟩ and coda ⟨s⟩ share |S|, so they agree within each spec."""
+    assert transcribe("cesta", code) == "ˈseʃtɐ"
+    assert transcribe("sexta", code) == "ˈseʃtɐ"

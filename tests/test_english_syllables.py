@@ -26,7 +26,9 @@ def test_rhotic_accents_keep_the_r(lang, word, ipa):
     assert G2P(lang).transcribe_word(word) == ipa
 
 
-@pytest.mark.parametrize("word", ["element", "implement", "pres", "priest", "skeleton"])
+@pytest.mark.parametrize("word", [
+    "bled",
+    "element", "implement", "pres", "priest", "skeleton"])
 def test_words_outside_the_rules(word):
     outside = {"element": "ˈɛlɪmənt", "implement": "ˈɪmplɪmənt", "genre": "ˈʒɒnɹə", "bled": "ˈblɛd",
                "pres": "ˈpɹɛz", "priest": "ˈpɹiːst", "skeleton": "ˈskɛlɪtən"}

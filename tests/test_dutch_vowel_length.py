@@ -37,6 +37,13 @@ def nl():
 
 # ── open-syllable lengthening / tensing (Booij 1995, ch. 2) ──────────────
 
+def test_aperture_beats_the_single_consonant_heuristic(nl):
+    """*abrikoos* is a·bri·koos, so the ⟨a⟩ is in an open syllable, although two
+    consonant letters follow it: /br/ is a Dutch onset (Booij 1995, ch. 2)."""
+    assert syllables("nl-NL", "abrikoos") == ["a", "bri", "koos"]
+    assert nl.transcribe("abrikoos").replace("ˈ", "").startswith("aːbri")
+
+
 @pytest.mark.parametrize("word,ipa", [
     ("maken", "ˈmaːkən"),      # open: a → aː
     ("makken", "ˈmɑkən"),      # closed by a geminate: a stays ɑ

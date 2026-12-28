@@ -8,6 +8,9 @@ import pytest
 from orthography2ipa import G2P
 
 WORDS = [
+    ("fled", "ˈflɛd", "ˈflɛd"),
+    ("techniques", "tɛˈkniːks", "tɛˈkniks"),
+    ("changes", "ˈtʃeɪndʒɪz", "ˈtʃeɪndʒɪz"),
     # open syllables
     ("radio", "ˈɹeɪdiəʊ", "ˈɹeɪdioʊ"), ("medium", "ˈmiːdiəm", "ˈmidiəm"),
     # the mute e before a suffix and in a compound

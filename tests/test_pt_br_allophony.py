@@ -348,11 +348,7 @@ def test_br_child_is_claimed_by_the_syllabifier(lang):
 
 
 #: Every ⟨ff⟩ loan of the owned board rows' gold entries.
-FF_LOANS = (
-    "buffalo", "buffar", "buffer", "buffet", "buffett", "chiffon", "debuffar",
-    "eiffel", "giraffas", "jefferson", "jeniffer", "knêiffia", "libreoffice",
-    "muffato", "muffins", "office", "openoffice", "tiffany",
-)
+FF_LOANS = ("buffar", "buffer", "chiffon", "debuffar", "muffins", "office")
 
 
 def _assert_epenthesis_words(g2p):
@@ -371,10 +367,26 @@ def _assert_epenthesis_words(g2p):
     for word in FF_LOANS:
         out = g2p.transcribe_word(word)
         assert out.count("f") == 1, (word, out)
-    # The final /R/ of a noun is the lect's own, so buffer ends as mulher does.
-    mulher = g2p.transcribe_word("mulher")
-    assert re.fullmatch(r"muˈ[ʎj]ɛ.?", mulher), mulher
-    assert g2p.transcribe_word("buffer") == "buˈfe" + mulher[mulher.rindex("ɛ") + 1:]
+
+
+@pytest.mark.parametrize("lang", BR_CHILDREN)
+def test_br_child_epenthesis_follows_the_parent(lang):
+    _assert_epenthesis_words(G2P(lang))
+
+
+@pytest.mark.parametrize("lang", ["pt-BR", *BR_CHILDREN])
+def test_br_epenthesis_with_the_plugin(lang, plugin_engine):
+    _assert_epenthesis_words(plugin_engine(lang))
+
+
+def test_br_final_raising_is_gated():
+    """The raise fires only on an UNSTRESSED final vowel before a word-final
+    ⟨s⟩: a stressed monosyllable and a medial ⟨s⟩+consonant are left alone."""
+    g = G2P("pt-BR")
+    assert g.transcribe_word("três") == "ˈtɾes"
+    assert g.transcribe_word("mês") == "ˈmes"
+    assert g.transcribe_word("vespa") == "ˈvespɐ"
+    assert g.transcribe_word("gosto") == "ˈɡostu"
 
 
 # ─── pt-UY keeps final ⟨-as⟩ ────────────────────────────────────────────

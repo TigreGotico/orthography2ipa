@@ -569,3 +569,15 @@ def test_mz_strong_rhotic_is_the_alveolar_trill():
     assert _bare("pt-MZ", "carro") == "karu"
     assert _bare("pt-PT", "carro") == "kaʁu"
     assert "ʁ" not in _bare("pt-MZ", "rato")
+
+
+def test_rj_coda_r_velar():
+    """A non-final coda /R/ is [x], the predominant cultured-Carioca variant
+    (Callou 2010: 138); the pt-BR base has the tap."""
+    assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
+    assert _bare("pt-BR", "carta") == "kaɾtɐ"
+
+
+def test_fluminense_coda_r_glottal():
+    """A non-final coda /R/ is [h] (Silva 2023: 68, ALiB: 80% of 793 tokens)."""
+    assert _bare("pt-BR-x-fluminen", "carta") == "kahtɐ"

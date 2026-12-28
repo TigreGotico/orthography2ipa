@@ -66,6 +66,8 @@ TAILS = [
 
 # word, DìPIn page, expected form: headwords that no listed ending reaches
 WORDS = [
+    ("pizzeria", 754, "pitːseˈria"),
+    ("galleria", 515, "ɡalːeˈria"),
     ("ironia", 576, "iroˈnia"),
     ("democrazia", 445, "demokratˈtsia"),
     ("burocrazia", 339, "burokratˈtsia"), ("aristocrazia", 274, "aristokratˈtsia"),

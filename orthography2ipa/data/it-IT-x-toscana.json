@@ -265,5 +265,12 @@
     "source": "wikidata",
     "notes": "Tuscany — the region whose dialect is the basis of standard Italian. [Wikidata Q1273 P625]"
   },
-  "allophone_rules": []
+  "allophone_rules": [
+    {
+      "id": "IT_S_VOICED_AFTER_CI",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for this lect. The single ⟨s⟩ between vowels is voiceless here, after ⟨ci gi sci gli⟩ also (deciso)."
+    }
+  ]
 }

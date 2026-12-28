@@ -6,6 +6,10 @@ import pytest
 from orthography2ipa import G2P
 
 WORDS = [
+    ("deciso", 442, "deˈtʃizo"),
+    ("preciso", 770, "preˈtʃizo"),
+    ("ucciso", 939, "uˈtːʃizo"),
+    ("verosimile", 958, "veroˈsimile"),
     # the vowel of ⟨ci gi sci gli⟩ counts for the consonant after it
     ("cigno", 395, "ˈtʃiɲɲo"), ("ciglio", 395, "ˈtʃiʎʎo"), ("giglio", 528, "ˈdʒiʎʎo"),
     ("amicizia", 256, "amiˈtʃittsja"), ("esercizio", 484, "ezerˈtʃittsjo"),
@@ -34,6 +38,7 @@ def test_contrast_word_keeps_its_consonant(word, ipa):
 
 
 @pytest.mark.parametrize("word,ipa", [
+    ("uccisione", "utːʃiˈzjone"),
     ("cigni", "ˈtʃiɲɲi"), ("farcisci", "farˈtʃiʃʃi"),
 ])
 def test_form_keeps_the_consonant_of_its_headword(word, ipa):
@@ -48,6 +53,9 @@ def test_manzia_has_voiceless_z(word, page):
 
 # the page and the position of the stressed nucleus from the end, as the headword prints them
 ENDINGS = [
+    ("buzzico", 340, 3),
+    ("fulgido", 510, 3),
+    ("acerrimo", 233, 3),
     ("acefalo", 233, 3),
     ("encefalo", 475, 3),
     ("molteplice", 664, 3),
@@ -111,6 +119,7 @@ def test_region_has_its_first_mark(lect, word, page, ipa):
 
 
 @pytest.mark.parametrize("lect, word, ipa", [
+    ("toscana", "inzuppare", "intsuˈpːare"),
     *((lect, word, ipa) for lect in ("marche", "roma", "umbria")
       for word, ipa in (("pranzi", "ˈprantsi"), )),
     ("toscana", "marzapani", "martsaˈpani"), ("toscana", "sbronzarsi", "zbronˈtsarsi"),
@@ -124,6 +133,7 @@ def test_regional_form_keeps_the_consonant_of_its_headword(lect, word, ipa):
 
 
 @pytest.mark.parametrize("word,page,ipa", [
+    ("udine", 939, "ˈudine"),
     ("roma", 816, "ˈroma"),
     ("zeus", 986, "ˈdzɛws"),
 ])

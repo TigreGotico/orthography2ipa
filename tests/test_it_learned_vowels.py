@@ -12,6 +12,7 @@ from orthography2ipa import G2P
 
 # word, source, expected
 ROWS = [
+    ("ventricolo", "DìPIn p. 956 ven'trikolo", "venˈtrikolo"),
     # unstressed -eo after a consonant
     ("femmineo", "DìPIn p. 100 -ineo entry fem'mineo", "feˈmːineo"),
     # -eina, -oina: stressed i in a hiatus

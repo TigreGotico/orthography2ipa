@@ -84,6 +84,8 @@ def test_the_field_needs_spec_version_1_3():
 
 # ANS §1.6.2 and §1.6.4.1: inflection and these suffixes do not move the stress. The base has its INT stress.
 @pytest.mark.parametrize("word, ipa", [
+    ("neutronen", "nøyˈtrounən"),
+    ("professoren", "proufɛˈsoᵊrən"),
     ("minuten", "miˈnytən"), ("soldaten", "sɔlˈdaːtən"), ("sociale", "sousiˈaːlə"), ("actuele", "ɑktyˈeilə"),
     ("telefoontjes", "teiləˈfountjəs"), ("bonnetje", "ˈbɔnətjə"), ("talentloze", "taːˈlɛntlouzə"),
     # Native verbs and plurals with the same letters keep the first syllable.

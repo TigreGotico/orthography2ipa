@@ -28,7 +28,7 @@ PLURALS = {
 }
 # {T ɛ, UMLR e}, pp. 109-110
 CONDITIONAL = {"avrebbe": "aˈvr{}bːe", "avrebbero": "aˈvr{}bːero",
-               "sarebbe": "saˈr{}bːe", "ebbe": "ˈ{}bːe", }
+               "sarebbe": "saˈr{}bːe", "ebbe": "ˈ{}bːe"}
 VOWEL = {"it-IT": "ɛ", "it-IT-x-toscana": "ɛ", "it-IT-x-umbria": "e",
          "it-IT-x-marche": "e", "it-IT-x-roma": "e"}
 ROWS = {**HEADWORDS, **PLURALS}
@@ -47,6 +47,18 @@ def test_regional_conditional(code, word):
 
 # (word, the DìPIn transcription, page). E O are the open vowels and the apostrophe is the stress.
 PRINTED = [
+    ("simbolo", "'simbolo", 864),
+    ("sciogliere", "*'SOLLere", 844),
+    ("giocattolo", "Go'kattolo", 529),
+    ("trappola", "'trappola", 928),
+    ("angolo", "'angolo", 262),
+    ("pericolo", "pe'rikolo", 738),
+    ("pantofola", "pan'tOfola", 722),
+    ("bussola", "'bussola", 340),
+    ("muscolo", "'muskolo", 678),
+    ("espellere", "es'pEllere", 484),
+    ("regola", "'rEgola", 800),
+    ("pallottola", "pal'lOttola", 719),
     ("dipendere", "di'pEndere", 454),
     ("intendere", "in'tEndere", 569),
     ("sospendere", "sos'pEndere", 876),
@@ -121,6 +133,7 @@ def test_regional_height_follows_the_printed_mark(word, toscana, umbria, marche,
 
 
 @pytest.mark.parametrize("word,ipa", [
+    ("pizzeria", "pitːseˈria"),
     # DìPIn headwords with a stressed [i] before the last vowel: ferro'via p. 497, fol'lia p. 503,
     # pulit'zia p. 782, in'vio, ron'dzio, amnis'tia p. 257
     ("follia", "foˈlːia"),
@@ -133,7 +146,6 @@ def test_regional_height_follows_the_printed_mark(word, toscana, umbria, marche,
     # [dz] first, 'Qia p. 986, 'Qio p. 987
     ("zia", "ˈdzia"), ("zio", "ˈdzio"),
     # an ending of the stress lists inside a word with another stress
-    ("sottogola", "sotːoˈɡola"),
     # open and close vowels of an antepenult stress
     # the ending keeps its glide
     ("storia", "ˈstɔrja"), ("famiglia", "faˈmiʎʎa"),

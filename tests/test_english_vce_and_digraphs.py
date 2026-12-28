@@ -99,7 +99,10 @@ def test_oing_hiatus_lands_on_each_accents_own_goat_vowel():
         assert _t(accent, "hope") == "həʊp"
 
 
-   # RP ˌriːˈduːɪŋ
+def test_en_gb_final_h_is_silent():
+    """A word-final ⟨h⟩ spells nothing; word-initially it is the consonant."""
+    assert _t("en-GB", "cheetah") == "tʃiːtə"
+    assert _t("en-GB", "hat").startswith("h")
 
 
 def test_es_voicing_does_not_leak_into_krio():

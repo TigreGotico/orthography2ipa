@@ -257,7 +257,7 @@ The spec applies 66 allophone rules after the letters are read. The change colum
 | `IT_O_OPEN_ORIO` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨orio⟩ [-ˈɔrjo, ↓o] | [Canepari 2026](#src-canepari2026) |
 | `IT_O_OPEN_ORIA` | /o ɔ/ → [ɔ], stressed, spelled ⟨o⟩, before ⟨r⟩, with more context in the spec | ⟨storia⟩ [ˈstɔrja] | Malagoli 1912 |
 
-The spec switches off 1 inherited rules: `IT_JE_OPEN_WORD`.
+The spec switches off 2 inherited rules: `IT_JE_OPEN_WORD`, `IT_S_VOICED_AFTER_CI`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

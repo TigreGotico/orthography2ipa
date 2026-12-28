@@ -13,7 +13,12 @@ def engines():
 # The base has its entry in Britfone or in Jones 1919: dictate, tutorial, conform, surveyor, interest,
 # prejudice, sacrifice, romantic, individual, volunteer, referee, email, seaweed.
 @pytest.mark.parametrize("word, ipa", [
-    ("sacrificed", "ˈsækɹɪfaɪst"),
+    ("romanticism", "ɹəˈmæntɪsɪzəm"),
+    ("volunteered", "ˌvɒlənˈtɪəd"),
+    ("emotionally", "ɪˈməʊʃənəli"),
+    ("sacrificed", "ˈsækɹɪfaɪst"), ("conditioned", "kənˈdɪʃənd"), ("commissioner", "kəˈmɪʃənə"),
+    ("traditionally", "tɹəˈdɪʃənəli"), ("politically", "pəˈlɪtɪkəli"), ("economically", "ˌɛkəˈnɒmɪkəli"),
+    ("photographers", "fəˈtɒɡɹəfəz"), ("moralism", "ˈmɒɹəlɪzəm"),
 ])
 def test_the_stress_of_the_base(engines, word, ipa):
     assert engines["en-GB"].transcribe_word(word) == ipa
@@ -27,7 +32,10 @@ def test_letters_that_are_not_the_suffix(engines, word, first):
 
 
 # Britfone: GORGEOUS, OUTRAGEOUS without a vowel for the ⟨e⟩; SPONTANEOUS, HIDEOUS, NAUSEOUS with one.
-@pytest.mark.parametrize("word, end", [("outrageously", "dʒəsli"), ("spontaneous", "ˈteɪniəs"), ("hideous", "diəs"),
+@pytest.mark.parametrize("word, end", [
+    ("brunettes", "ˈnɛts"),
+    ("cassettes", "ˈsɛts"),
+    ("outrageously", "dʒəsli"), ("spontaneous", "ˈteɪniəs"), ("hideous", "diəs"),
                                        ])
 def test_mute_and_spoken_e(engines, word, end):
     for engine in engines.values():

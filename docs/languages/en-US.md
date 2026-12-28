@@ -217,7 +217,7 @@ Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism�
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 361 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 367 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -271,6 +271,7 @@ The spec applies 361 allophone rules after the letters are read. The change colu
 | `EN_GB_U_TUTE` | /ʌ juː uː ʊ ə ju u/ → [u], spelled ⟨u⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `EN_GB_U_BEFORE_A` | /ʌ juː uː ʊ ə ju u/ → [ju], unstressed, spelled ⟨u⟩, before ⟨a⟩, with more context in the spec | - | - |
 | `EN_GB_NG_EST` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, with more context in the spec | - | - |
+| `EN_GB_NGES` | /ŋ ŋɡ/ → [ndʒ], spelled ⟨ng⟩, before ⟨e⟩, with more context in the spec | - | - |
 | `EN_GB_S_AFTER_R` | /z/ → [s], before a vowel, spelled ⟨s⟩, after ⟨er⟩ ⟨ar⟩ ⟨or⟩ ⟨ur⟩ ⟨ear⟩ ⟨our⟩ ⟨ir⟩ ⟨oar⟩ and 1 more, with more context in the spec | - | - |
 | `EN_GB_NG_UI` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, before ⟨ui⟩, with more context in the spec | ⟨ngui⟩ [ŋɡwɪ] | - |
 | `EN_GB_NGUI_W` | /uː ɪ juː/ → [wɪ], spelled ⟨ui⟩, after ⟨ng⟩, with more context in the spec | ⟨ngui⟩ [ŋɡwɪ] | - |
@@ -470,6 +471,9 @@ The spec applies 361 allophone rules after the letters are read. The change colu
 | `EN_GB_SILENT_T` | /t/ → ∅, spelled ⟨t⟩, after ⟨s⟩ ⟨f⟩, before ⟨l⟩ ⟨e⟩, with more context in the spec | - | - |
 | `EN_GB_MN_FINAL` | /n/ → ∅, word-finally, spelled ⟨n⟩, after ⟨m⟩ | - | - |
 | `EN_GB_MB_FINAL` | /b/ → ∅, word-finally, spelled ⟨b⟩, after ⟨m⟩ | - | - |
+| `EN_GB_MB_BEFORE_S` | /b/ → ∅, spelled ⟨b⟩, after ⟨m⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `EN_GB_MB_BEFORE_ED` | /b/ → ∅, spelled ⟨b⟩, after ⟨m⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `EN_GB_MB_BEFORE_ING` | /b/ → ∅, spelled ⟨b⟩, after ⟨m⟩, before ⟨i⟩, with more context in the spec | - | - |
 | `EN_GB_OMB_GOOSE` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [u], spelled ⟨o⟩, before ⟨m⟩, with more context in the spec | - | - |
 | `EN_GB_OMB_GOAT` | /ɒ əʊ ɔː ʌ uː oʊ ɑ ɔ ə/ → [oʊ], spelled ⟨o⟩, in 6 listed words | - | - |
 | `EN_GB_IMB_PRICE` | /ɪ iː aɪ i/ → [aɪ], spelled ⟨i⟩, before ⟨m⟩ ⟨mb⟩, with more context in the spec | - | - |
@@ -519,6 +523,8 @@ The spec applies 361 allophone rules after the letters are read. The change colu
 | `EN_GB_FINAL_S_VOICING_AFTER_TENSE_VOWEL` | /s/ → [z], word-finally, before a word boundary, after [eɪ] [aɪ] [ɔɪ] [əʊ] [oʊ] [aʊ] [iː] [uː] and 15 more, spelled ⟨s⟩, with more context in the spec | - | - |
 | `EN_GB_S_AFTER_CONSONANT_BEFORE_E` | /z/ → [s], spelled ⟨s⟩, after ⟨r⟩ ⟨l⟩ ⟨n⟩ ⟨p⟩ ⟨ur⟩ ⟨or⟩ ⟨er⟩ ⟨ear⟩ and 4 more, before ⟨e⟩ | - | - |
 | `EN_GB_ANGE` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨ng⟩ ⟨n⟩, with more context in the spec | - | - |
+| `EN_GB_ANGES` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨ng⟩, with more context in the spec | - | - |
+| `EN_GB_TUDE` | /ʌ juː uː ʊ ə ju u/ → [u], unstressed, spelled ⟨u⟩, before ⟨d⟩, with more context in the spec | - | - |
 | `EN_GB_ASTE` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [eɪ], stressed, spelled ⟨a⟩, before ⟨s⟩ ⟨st⟩, with more context in the spec | - | - |
 | `EN_GB_ALL` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [ɔ], spelled ⟨a⟩, before ⟨l⟩, with more context in the spec | - | - |
 | `EN_GB_ALK` | /æ ɑː eɪ ə ɔː ɑ ɔ/ → [ɔ], spelled ⟨a⟩, before ⟨l⟩, with more context in the spec | - | - |
