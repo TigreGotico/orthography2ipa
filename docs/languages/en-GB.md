@@ -741,7 +741,7 @@ The spec applies 361 allophone rules after the letters are read. The change colu
 | `EN_GB_ED_EPENTHESIS` | /ɛ ə/ → [ɪ], after [t] [d], spelled ⟨e⟩, before ⟨d⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ED_SYNCOPE_AFTER_V` | /ɛ ə/ → ∅, spelled ⟨e⟩, before ⟨d⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ED_SYNCOPE_AFTER_C` | /ɛ ə/ → ∅, spelled ⟨e⟩, before ⟨d⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
-| `EN_GB_ED_DEVOICING` | /d/ → [t], word-finally, spelled ⟨d⟩, after ⟨e⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
+| `EN_GB_ED_DEVOICING` | /d/ → [t], word-finally, unstressed, spelled ⟨d⟩, after ⟨e⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_FINAL_S_VOICING` | /s/ → [z], word-finally, before a word boundary, after [b] [d] [ɡ] [v] [ð] [m] [n] [ŋ] and 2 more, spelled ⟨s⟩ | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ES_EPENTHESIS` | /ɛ ə iː/ → [ɪ], after [s] [z] [ʃ] [ʒ] [tʃ] [dʒ] [ɡ], spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |
 | `EN_GB_ES_SYNCOPE` | /ɛ ə iː/ → ∅, after a consonant, spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | - | [Cruttenden 2014](#src-gimson2014), [Wells 2008](#src-wells2008) |

@@ -22,6 +22,7 @@ def nl():
     ("kostbaar", "ˈkɔzdbaːɹ"), ("kwetsbaar", "ˈkʋɛdzbaːɹ"), ("doodsbang", "ˈdoudzbɑŋ"),
     # linking -en before a labial, and openbaar without the change
     # French ⟨g⟩ against Dutch -age
+    ("dierensage", "ˈdiːrənsaːχə"), ("heldensage", "ˈɦɛldənsaːχə"), ("graalsage", "ˈχraːlsaːχə"),
     ("bijdrage", "ˈbɛidraːχə"), ("dagen", "ˈdaːχən"), ("zondagen", "ˈzɔndaːχən"),
     # the linking ⟨o⟩ before -scoop
     ("microscoop", "mikrouˈskoup"),

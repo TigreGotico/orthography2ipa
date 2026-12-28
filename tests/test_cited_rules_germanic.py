@@ -458,13 +458,20 @@ def test_en_gb_stem_ed_monosyllables_are_not_past_tense(word, expected):
 @pytest.mark.parametrize("word,expected", [
     ("bled", "blɛd"), ("bred", "bɹɛd"), ("cred", "kɹɛd"),
     ("fled", "flɛd"), ("pled", "plɛd"), ("shred", "ʃɹɛd"),
-    ("sled", "slɛd"), ("red", "ɹɛd"),
+    ("sled", "slɛd"), ("sped", "spɛd"), ("sked", "skɛd"),
 ])
 def test_en_gb_ed_is_the_stem_when_the_word_has_no_other_vowel(
         word, expected):
     """The past ending needs a stem with a vowel, so these words keep [ɛ]
     with no row of their own."""
     assert _t("en-GB", word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("fixed", "kst"), ("boxed", "kst"), ("gasped", "spt"), ("asked", "skt"), ("used", "zd"),
+])
+def test_en_gb_the_ending_takes_the_voice_of_the_last_sound_of_the_stem(word, expected):
+    assert _t("en-GB", word).endswith(expected)
 
 
 @pytest.mark.parametrize("word,ending", [

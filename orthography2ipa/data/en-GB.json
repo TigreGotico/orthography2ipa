@@ -12546,10 +12546,11 @@
         "d"
       ],
       "word_final": true,
+      "stress": "unstressed",
       "preceded_by_grapheme": [
         "e"
       ],
-      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the [t] branch. It requires the mute ⟨e⟩ of the ending immediately before the ⟨d⟩, so it leaves food and good alone, and the voicing trigger is then read two graphemes back, past that ⟨e⟩, which spells nothing (EN_GB_ED_SYNCOPE). Requires a stem grapheme before the stem-final consonant (preceded_by_3=\"any\"), which is what keeps three-letter monosyllables whose <ed> IS the stem (fed, ted) out of this rule without needing an exception; the voicing trigger is read as the SURFACE (already-resolved) phoneme of the stem-final slot, not its first declared candidate, so used/closed/pleased/breathed (whose stem consonant already resolves voiced) are correctly excluded, and watched (tʃ) now correctly devoices.",
+      "notes": "English past-tense / past-participle ⟨-ed⟩ has three regular allomorphs conditioned by the final segment of the stem: [ɪd] after an alveolar plosive (wanted, ended), [t] after any other voiceless consonant (walked, missed), and [d] elsewhere (played, loved). Cruttenden 2014, § 4.3; Wells 2008 LPD gives the same three surface values. This rule is the [t] branch. It requires the mute ⟨e⟩ of the ending immediately before the ⟨d⟩, so it leaves food and good alone, and the voicing trigger is then read two graphemes back, past that ⟨e⟩, which spells nothing (EN_GB_ED_SYNCOPE). Requires a stem grapheme before the stem-final consonant (preceded_by_3=\"any\"), which is what keeps three-letter monosyllables whose <ed> IS the stem (fed, ted) out of this rule without needing an exception; the ending is never stressed, which keeps sped out; the voicing trigger is read as the SURFACE (already-resolved) phoneme of the stem-final slot, not its first declared candidate, so used/closed/pleased/breathed (whose stem consonant already resolves voiced) are correctly excluded, and watched (tʃ) now correctly devoices.",
       "preceded_by_surface_phoneme_2": [
         "p",
         "k",
@@ -12557,7 +12558,8 @@
         "θ",
         "s",
         "ʃ",
-        "tʃ"
+        "tʃ",
+        "ks"
       ],
       "preceded_by_3": "any"
     },

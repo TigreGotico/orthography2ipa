@@ -24,8 +24,7 @@ LECTS = (
     "it-IT-x-marche",
     "it-IT-x-roma",
     "it-IT-x-toscana",
-    "it-IT-x-umbria",
-    "it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria")
+    "it-IT-x-umbria")
 
 
 def _nuclei_after_stressed_vowel(ipa: str) -> int:
