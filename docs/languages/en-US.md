@@ -217,7 +217,7 @@ Grammatical endings: ⟨-ceable⟩ [səbəl], ⟨-cial⟩ [ʃəl], ⟨-cialism�
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 359 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 361 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -266,6 +266,8 @@ The spec applies 359 allophone rules after the letters are read. The change colu
 | `EN_GB_MEASUR_S` | /s z/ → [ʒ], spelled ⟨s⟩, before ⟨u⟩ ⟨ur⟩ ⟨ure⟩, with more context in the spec | - | - |
 | `EN_GB_MEASUREMENT` | /jʊəɹ ʊəɹ jʊɹ ʊɹ/ → [ɚ], spelled ⟨ure⟩, with more context in the spec | - | - |
 | `EN_GB_EI_FACE` | /iː eɪ i/ → [eɪ], spelled ⟨ei⟩, with more context in the spec | - | - |
+| `EN_GB_COMBINING_FORM_PRICE` | /ɪ aɪ i iː j/ → [aɪ], spelled ⟨y⟩ ⟨i⟩, with more context in the spec | - | - |
+| `EN_GB_PSYCH_PRICE` | /ɪ aɪ i iː j/ → [aɪ], spelled ⟨y⟩, after ⟨s⟩, with more context in the spec | - | - |
 | `EN_GB_U_TUTE` | /ʌ juː uː ʊ ə ju u/ → [u], spelled ⟨u⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `EN_GB_U_BEFORE_A` | /ʌ juː uː ʊ ə ju u/ → [ju], unstressed, spelled ⟨u⟩, before ⟨a⟩, with more context in the spec | - | - |
 | `EN_GB_NG_EST` | /ŋ ŋɡ/ → [ŋɡ], spelled ⟨ng⟩, with more context in the spec | - | - |
