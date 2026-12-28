@@ -795,8 +795,8 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 
 Each fold applies only to a gold reading from a source whose own rows show no contrast for it (`scripts/source_notation_per.py`). The Michaelis folds rest on counts of its rows, not on its transcription key, so the folded numbers never gate. The section is a list, not a table, because the board checks read every table row of this page as a board row.
 
-- pt-BR portuguese_unified (23125 words): PER 0.1117, folded 0.0586. Segment PER 0.0973, folded 0.0597. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
-- pt-BR portuguese_unified_corrected (23109 words): PER 0.1108, folded 0.0576. Segment PER 0.0962, folded 0.0585. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified (23125 words): PER 0.1172, folded 0.0641. Segment PER 0.1015, folded 0.0640. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
+- pt-BR portuguese_unified_corrected (23109 words): PER 0.1163, folded 0.0631. Segment PER 0.1004, folded 0.0628. Folds: `michaelis_ã`, `michaelis_no_palatal`, `michaelis_final_r`.
 
 ---
 [← Gold defects](../gold_defects.md) · [Home](../../index.md) · [Comparison to other G2P systems →](comparison.md)
