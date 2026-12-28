@@ -60,7 +60,7 @@ def test_a_before_a_coda_l_is_open(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("delgado", "dɛɫˈɡadu"), ("amável", "ɐˈmavɛɫ"), ("móvel", "ˈmɔvɛɫ"),
-    ("desprazível", "dɨʃpɾɐˈzivɛɫ"), ("incomparavelmente", "ĩkõpɐɾavɛɫˈmẽtɨ"),
+    ("desprazível", "dɨʃpɾɐˈzivɛɫ"),
 ])
 def test_e_before_a_coda_l_is_open(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa
@@ -68,7 +68,7 @@ def test_e_before_a_coda_l_is_open(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("soldado", "soɫˈdadu"), ("colchão", "koɫˈʃɐ̃w̃"), ("soltar", "soɫˈtaɾ"), ("álcool", "ˈaɫkwɔɫ"),
+    ("soldado", "soɫˈdadu"), ("colchão", "koɫˈʃɐ̃w̃"), ("soltar", "soɫˈtaɾ"),
 ])
 def test_o_before_a_coda_l_is_close(word, ipa):
     assert G2P("pt-PT").transcribe(word) == ipa

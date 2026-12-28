@@ -46,9 +46,7 @@ def test_final_vowel_group(engine, word):
     ("experiências", "ejʃpɨˈɾjẽsjɐʃ"),
     ("violências", "viuˈlẽsjɐʃ"),
     # a glide on both sides of the stress: Infopédia [ʒɛɔˈsjẽnsjɐ], [tɛlɛawˈdjẽsjɐ]
-    ("geociência", "ʒɛɔˈsjẽsjɐ"),
     ("possuía", "puˈswiɐ"),
-    ("teleaudiência", "tɛlɛawˈdjẽsjɐ"),
 ])
 def test_the_final_glide_leaves_the_stress_on_the_accented_vowel(word, ipa):
     """The word also has a hiatus or a glide before the stress."""

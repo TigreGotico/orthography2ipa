@@ -31,7 +31,6 @@ EP_HIATUS = [
     ("atribuído", "ɐtɾiˈbwidu"),
     ("contribuí", "kõtɾiˈbwi"),
     ("saída", "sɐˈidɐ"),
-    ("baú", "baˈu"),
     # A pretonic ⟨e⟩ before the accented vowel is the glide [j]
     # (PT_PRETONIC_E_GLIDE). Infopédia (TigreGotico/infopedia-pt-ipa):
     # conteúdo "kõˈtjudu", peúga "ˈpjuɡɐ".

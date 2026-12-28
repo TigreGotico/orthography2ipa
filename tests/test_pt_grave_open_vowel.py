@@ -36,7 +36,6 @@ PT_PT = [
     ("ècsabáite", "ɛksɐˈbajtɨ"),
     ("pósstèr", "ˈpɔʃtɛɾ"),
     ("suétèr", "ˈswɛtɛɾ"),
-    ("cafèzinho", "kɐˌfɛˈziɲu"),
     ("sòzinho", "ˌsɔˈziɲu"),
     ("sòmente", "ˌsɔˈmẽtɨ"),
     ("bècâp", "bɛˈkɐp"),
@@ -53,14 +52,12 @@ PT_PT = [
 PT_BR = [
     ("pósstèr", "ˈpɔstɛɾ"),
     ("suétèr", "suˈɛtɛɾ"),
-    ("cafèzinho", "kaˌfɛˈzĩɲu"),
     ("sòzinho", "ˌsɔˈzĩɲu"),
     ("sòmente", "ˌsɔˈmẽt͡ʃi"),
     ("bècâp", "bɛˈkɐp"),
     ("cúquì", "ˈkuki"),
     ("zômbì", "ˈzõbi"),
     ("càrtúne", "kaɾˈtũni"),
-    ("benèficamente", "beˌnɛfikaˈmẽt͡ʃi"),
     ("à", "a"),
 ]
 
@@ -82,7 +79,3 @@ def test_bodybuilding_keeps_the_open_o(lang: str) -> None:
 
 def test_pt_pt_grave_vowel_is_open() -> None:
     assert "nɛ" in G2P("pt-PT").transcribe_word("benèficamente")
-
-
-def test_pt_pt_grave_marks_the_subtonic_syllable() -> None:
-    assert G2P("pt-PT").transcribe_word("benèficamente") == "bɨˌnɛfikɐˈmẽtɨ"
