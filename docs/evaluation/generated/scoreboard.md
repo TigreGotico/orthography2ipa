@@ -194,7 +194,7 @@ A `PER` marked `‡` is a **non-qualifying** row: its `provenance` tier cannot g
 | ca | 4catac | 160 | 0.0641 | - | - | - | - | - | - | [0.0585, 0.0701] | 0.0437 | research | expert-human |
 | ca | ipa_childes | 3813 | 0.2557‡ | - | - | 0.1669 | 0.1451 | 0.3685 | 0.4330 | [0.2492, 0.2621] | 0.2219 | research | espeak-derived |
 | ca | spain_romance_tts | 20 | 0.0562‡ | - | - | - | - | - | - | [0.0383, 0.0770] | 0.2000 | research | llm-corrected |
-| ca | vox_communis | 141623 | 0.1317‡ | 0.9537 | - | 0.1170 | 0.1064 | 0.5137 | 0.5505 | [0.1306, 0.1329] | 0.4729 | research | epitran-derived |
+| ca | vox_communis | 141623 | 0.1317‡ | 0.9538 | - | 0.1170 | 0.1064 | 0.5137 | 0.5505 | [0.1306, 0.1329] | 0.4729 | research | epitran-derived |
 | ca | wikipron | 106 | 0.2565 | - | - | 0.1488 | 0.1289 | 0.5094 | 0.5660 | [0.2126, 0.3005] | 0.3396 | research | crowd-scraped |
 | ca-x-balear | 4catac | 160 | 0.1360 | - | - | - | - | - | - | [0.1281, 0.1446] | 0.0062 | research | expert-human |
 | ca-x-balear | spain_romance_tts | 20 | 0.0775‡ | - | - | - | - | - | - | [0.0617, 0.0926] | 0.0500 | research | llm-corrected |
