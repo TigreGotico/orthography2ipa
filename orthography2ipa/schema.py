@@ -703,6 +703,7 @@ class LanguageSpecModel(_Strict):
     # ``false`` takes no block: the spec opts out of the inherited one.
     stress: Union[StressRulesModel, Literal[False], None] = None
     composition: Optional[CompositionModel] = None
+    lexicon_base: Union[str, Literal[False], None] = None
     tone_rules: Optional[ToneRulesModel] = None
     tone_inventory: Optional[Dict[str, str]] = None
     tone_marks_syllable_final: Optional[bool] = None

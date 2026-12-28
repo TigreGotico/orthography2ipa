@@ -4,6 +4,7 @@
   "script": "Latin",
   "inherits": "la",
   "graphemes_base": "la",
+  "lexicon_base": false,
   "graphemes": {
     "ae": [
       "ɛ"

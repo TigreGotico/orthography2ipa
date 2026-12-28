@@ -3,6 +3,7 @@
   "name": "European Portuguese",
   "script": "Latin",
   "graphemes_base": "pt-PT-x-medieval",
+  "lexicon_base": false,
   "graphemes": {
     "ã": [
       "ɐ̃"

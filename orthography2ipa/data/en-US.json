@@ -3,6 +3,7 @@
   "name": "American English (General American)",
   "script": "Latin",
   "graphemes_base": "en-GB",
+  "lexicon_base": false,
   "allophones_base": "en-GB",
   "grammatical_endings_base": "en-GB",
   "allophones": {

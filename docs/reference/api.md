@@ -88,6 +88,7 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `is_ipa_string` | function | Return `True` when *ipa* is NFC and contains only IPA characters. |
 | `lexicon_path` | function | The local file backing *code*'s lexicon, or `None` if there is none. |
 | `load_lexicon` | function | Read the lexicon at *source* into a `{word: ipa}` mapping. |
+| `packaged_fragments` | function | The IR fragments an installed package supplies for *code*. |
 | `packaged_lexicon` | function | The `{word: ipa}` mapping an installed package supplies for *code*. |
 | `packaged_lexicon_sources` | function | The installed packaged lexicons, as `{resolved code: local file}`. |
 | `parse_lexicon_text` | function | Parse TSV *text* into a `{word: ipa}` map, first entry winning. |
@@ -166,7 +167,7 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | --- | --- | --- |
 | `lexicon_revision` | function | sha256 over the packaged lexicon files that `packaged_lexicon(code, patches)` reads. |
 | `spec_revision` | function | sha256 over the IR that `G2P(code)` runs. |
-| `transcription_revision` | function | sha256 over the revisions of the default path: the spec and the packaged lexicon. |
+| `transcription_revision` | function | sha256 over the revisions of the default path: the spec, the packaged lexicon and the packaged fragment. |
 
 ## `orthography2ipa.sandhi`
 
