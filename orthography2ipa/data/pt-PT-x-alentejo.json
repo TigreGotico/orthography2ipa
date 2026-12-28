@@ -3,6 +3,7 @@
   "name": "Alto Alentejo Portuguese",
   "script": "Latin",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "graphemes": {
     "ei": [
       "e"

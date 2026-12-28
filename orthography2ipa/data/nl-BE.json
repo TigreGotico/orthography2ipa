@@ -3,6 +3,7 @@
   "name": "Belgian Dutch (Flemish)",
   "script": "Latin",
   "graphemes_base": "nl-NL",
+  "lexicon_base": false,
   "allophones_base": "nl-NL",
   "collapse_geminates": true,
   "graphemes": {

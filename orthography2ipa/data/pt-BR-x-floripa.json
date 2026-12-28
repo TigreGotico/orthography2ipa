@@ -8,6 +8,7 @@
   "iso639_3": "por",
   "allophone_passes": 2,
   "graphemes_base": "pt-BR",
+  "lexicon_base": false,
   "allophones_base": "pt-BR",
   "positional_graphemes_base": "pt-BR",
   "notes": "The traditional speech of native Florianópolis, the 'manezinho' or 'ilhéu' variety of the island of Santa Catarina. Two features set it apart from the pt-BR base. Coda /S/ is palato-alveolar [ʃ ʒ]: Brescancini (2015: 82) finds 'a variante palato-alveolar como predominante na amostra [...] em 83% das ocorrências'. /t d/ stay stops before [i]: 'Uma das características mais evidentes no falar \"manezinho\" é ausência da africação de /t,d/' (Dias 2010: 2). The stops describe native speakers: the ALiB rates palatalisation in the capital as 'moderada' (Battisti & Dornelles Filho 2015: 226), because the city has many migrants (Dias 2010: 2). Everything else is inherited from pt-BR.",
