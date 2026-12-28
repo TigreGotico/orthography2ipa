@@ -4,6 +4,7 @@
   "script": "Latin",
   "inherits": "la-x-archaic",
   "graphemes_base": "la-x-archaic",
+  "lexicon_base": false,
   "graphemes": {
     "ai": [
       "aj"

@@ -24,6 +24,7 @@
   "script": "Latin",
   "inherits": "pt-PT-x-medieval",
   "graphemes_base": "pt-PT-x-medieval",
+  "lexicon_base": false,
   "allophones_base": "pt-PT-x-medieval",
   "positional_graphemes_base": "pt-PT-x-medieval",
   "graphemes": {

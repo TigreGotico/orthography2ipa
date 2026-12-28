@@ -631,6 +631,13 @@ def load_json_spec(code: str) -> LanguageSpec:
         if composition_base and composition_base in _specs:
             composition = _specs[composition_base].composition
 
+    # The lexicon follows graphemes_base inside one language; ``false`` turns it off.
+    lexicon_base = raw.get("lexicon_base")
+    if lexicon_base is None:
+        lexicon_base = base_field_langs.get("graphemes")
+        if lexicon_base in _specs and raw.get("iso639_3") not in (None, _specs[lexicon_base].iso639_3):
+            lexicon_base = None
+
     # With no ``inherits``, the PARENT-role ancestor classifies the spec.
     classification_parent = parent_lang
     if not classification_parent:
@@ -719,6 +726,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         audit=audit,
         stress=stress,
         composition=composition,
+        lexicon_base=lexicon_base or None,
         word_exceptions=merged_base_fields["word_exceptions"] or None,
         grammatical_endings=merged_base_fields["grammatical_endings"] or None,
         grapheme_weights=own_grapheme_weights or None,
