@@ -66,44 +66,35 @@
    "stress.final_stress_endings": 228
   },
   "it-IT": {
-   "allophone_rules.word": 16327,
-   "allophone_rules.word_contains_grapheme": 177,
-   "allophone_rules.word_contains_grapheme_not": 76,
-   "composition.first": 146,
-   "composition.first.stems": 285,
-   "stress.antepenult_stress_endings": 494,
+   "allophone_rules.word": 242,
+   "allophone_rules.word_contains_grapheme": 8,
+   "allophone_rules.word_contains_grapheme_not": 58,
+   "stress.antepenult_stress_endings": 259,
    "stress.closed_hiatus.onsets": 7,
    "stress.closed_hiatus.pairs": 2,
    "stress.final_stress_endings": 2,
-   "stress.hiatus_endings": 662,
+   "stress.hiatus_endings": 127,
    "stress.neutral_endings": 200,
    "stress.penult_stress_endings": 4,
-   "stress.stress_words": 11179,
-   "word_exceptions": 1082
+   "word_exceptions": 175
   },
   "it-IT-x-marche": {
-   "allophone_rules.word": 1713,
-   "allophone_rules.word_contains_grapheme": 21,
-   "allophone_rules.word_contains_grapheme_not": 3,
-   "word_exceptions": 186
+   "allophone_rules.word": 17,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 18
   },
   "it-IT-x-roma": {
-   "allophone_rules.word": 1669,
-   "allophone_rules.word_contains_grapheme": 21,
-   "allophone_rules.word_contains_grapheme_not": 3,
-   "word_exceptions": 186
+   "allophone_rules.word": 8,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 16
   },
   "it-IT-x-toscana": {
-   "allophone_rules.word": 1617,
-   "allophone_rules.word_contains_grapheme": 35,
-   "allophone_rules.word_contains_grapheme_not": 5,
-   "word_exceptions": 188
+   "word_exceptions": 13
   },
   "it-IT-x-umbria": {
-   "allophone_rules.word": 1721,
-   "allophone_rules.word_contains_grapheme": 39,
-   "allophone_rules.word_contains_grapheme_not": 6,
-   "word_exceptions": 186
+   "allophone_rules.word": 9,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 18
   },
   "nl-BE": {
    "allophone_rules.word_contains_grapheme": 79,
