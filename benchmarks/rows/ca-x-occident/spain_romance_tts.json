@@ -3,7 +3,7 @@
  "dataset": "spain_romance_tts",
  "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
  "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
- "o2i_version": "11.11.0a1",
+ "o2i_version": "11.10.0a2",
  "spec_revision": "sha256:7fcceff77bb8a2ec0cf37aef13c29e263edc75d14a774fb17afee8eb3be75f7b",
  "provenance": "llm-corrected",
  "gating": false,

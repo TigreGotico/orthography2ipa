@@ -36,7 +36,7 @@ M.SEMANTICS = {
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
+  internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
@@ -1417,29 +1417,39 @@ function P:_override_for(word)
   for _, split in ipairs(self:_elided_hosts(word)) do
     local host_ipa = self:_whole_word_override(split[2])
     if host_ipa ~= nil then
-      return self:_join_clitic(self:_clitic_ipa(word, split[1]), host_ipa)
+      return self:_join_clitic(word, split[1], host_ipa)
     end
   end
   return nil
 end
 
-function P:_join_clitic(clitic, host_ipa)
+function P:_join_clitic(word, apostrophe, host_ipa)
+  local clitic = self:_clitic_ipa(word, apostrophe, host_ipa)
   if not inset(self.word.clitic_marks, sl(host_ipa, 0, 1)) then return clitic .. host_ipa end
   local vowel = false
   for _, c in ipairs(chars(clitic)) do if self:_c(c, "ipa_vowel") then vowel = true; break end end
   if not vowel then return at(host_ipa, 0) .. clitic .. sl(host_ipa, 1) end
-  local segments = self:segment(clitic, self._affricates)
+  local segments = self:segment(clitic, self._mark_atoms)
   if self:_c(at(segments[#segments], 0), "ipa_vowel") then return clitic .. host_ipa end
   return concat(segments, "", 1, #segments - 1) .. at(host_ipa, 0) .. segments[#segments] .. sl(host_ipa, 1)
 end
 
-function P:_clitic_ipa(word, apostrophe)
-  local paths = self:_word_paths(word, 1)
-  if #paths == 0 then return "" end
+function P:_clitic_ipa(word, apostrophe, host_ipa)
+  local following = slen(word)
+  for i = apostrophe + 1, slen(word) - 1 do
+    if self:_c(at(word, i), "apostrophe") then following = i; break end
+  end
+  word = sl(word, 0, following)
   local count = 0
   for _, t in ipairs(self:grapheme_tokens(word)) do
     if t.position < apostrophe then count = count + 1 end
   end
+  local sounds = {}
+  for _, c in ipairs(chars(host_ipa)) do
+    if not inset(self.word.clitic_marks, c) then sounds[#sounds + 1] = c end
+  end
+  local paths = self:_word_paths(word, 1, count, concat(sounds))
+  if #paths == 0 then return "" end
   return concat(lsl(paths[1][1], 0, count))
 end
 
@@ -2018,7 +2028,7 @@ function P:_expand(beam, branches, width)
 end
 
 -- Beam paths of word: {segments, cost, graphemes}, best first.
-function P:_word_paths(word, width)
+function P:_word_paths(word, width, before, before_ipa)
   local tokens = self:tokenize(word)
   local g_tokens, entries = {}, {}
   for _, t in ipairs(tokens) do
@@ -2065,6 +2075,10 @@ function P:_word_paths(word, width)
   end
   if T(self._allo) then
     for _ = 1, self._allo.passes do
+      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
+    end
+    if before ~= nil and before < #cands and before_ipa ~= "" then
+      cands[before + 1] = {{before_ipa, 0}}
       cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
     end
   end
@@ -3947,6 +3961,15 @@ end
 function P:transcribe_word(word, width)
   local override = self:_override_for(word)
   if override ~= nil then return self:_finalize(word, override, nil, false) end
+  local elided = self:_elided_hosts(word)
+  if #elided > 0 then
+    local ipa = self:transcribe_word(elided[#elided][2], width)
+    for k = #elided, 1, -1 do
+      local start = k > 1 and elided[k - 1][1] + 1 or 0
+      ipa = self:_join_clitic(sl(word, start), elided[k][1] - start, ipa)
+    end
+    return ipa
+  end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)

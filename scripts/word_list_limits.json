@@ -123,7 +123,7 @@
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 43
+   "word_exceptions": 45
   },
   "nl-NL-x-groninge": {
    "word_exceptions": 74

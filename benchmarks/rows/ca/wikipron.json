@@ -3,7 +3,7 @@
  "dataset": "wikipron",
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
- "o2i_version": "11.11.0a1",
+ "o2i_version": "11.10.0a2",
  "spec_revision": "sha256:d1f2ba9191b6fbcae517175932708dce6b64c8306156373c68c1b859411e43b1",
  "provenance": "crowd-scraped",
  "gating": true,

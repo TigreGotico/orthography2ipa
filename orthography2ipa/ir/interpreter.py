@@ -761,24 +761,31 @@ class Interpreter:
         for apostrophe, host in self._elided_hosts(word):
             host_ipa = self._whole_word_override(host, lexicon)
             if host_ipa is not None:
-                return self._join_clitic(self._clitic_ipa(word, apostrophe), host_ipa)
+                return self._join_clitic(word, apostrophe, host_ipa)
         return None
 
-    def _join_clitic(self, clitic: str, host_ipa: str) -> str:
+    def _join_clitic(self, word: str, apostrophe: int, host_ipa: str) -> str:
+        """The reading of the clitic before *apostrophe*, joined to *host_ipa*."""
+        clitic = self._clitic_ipa(word, apostrophe, host_ipa)
         if host_ipa[:1] not in self.word["clitic_marks"]:
             return clitic + host_ipa
         if not any(self._c(c, "ipa_vowel") for c in clitic):
             return host_ipa[0] + clitic + host_ipa[1:]
-        segments = self.segment(clitic, self._affricates)
+        segments = self.segment(clitic, self._mark_atoms)
         if self._c(segments[-1][0], "ipa_vowel"):
             return clitic + host_ipa
         return "".join(segments[:-1]) + host_ipa[0] + segments[-1] + host_ipa[1:]
 
-    def _clitic_ipa(self, word: str, apostrophe: int) -> str:
-        paths = self._word_paths(word, 1)
+    def _clitic_ipa(self, word: str, apostrophe: int, host_ipa: str) -> str:
+        """The clitic reads its own letters, and its sound rules see the first
+        sound of *host_ipa*: pt-BR d'escola has the affricate of [i]."""
+        following = next((i for i in range(apostrophe + 1, len(word)) if self._c(word[i], "apostrophe")), len(word))
+        word = word[:following]
+        count = sum(1 for t in self.grapheme_tokens(word) if t.position < apostrophe)
+        sounds = "".join(c for c in host_ipa if c not in self.word["clitic_marks"])
+        paths = self._word_paths(word, 1, before=(count, sounds))
         if not paths:
             return ""
-        count = sum(1 for t in self.grapheme_tokens(word) if t.position < apostrophe)
         return "".join(paths[0][0][:count])
 
     def noncohering_split(self, word: str) -> Optional[Tuple[str, str]]:
@@ -1234,10 +1241,11 @@ class Interpreter:
         new.sort(key=lambda x: x[1])
         return new[:width]
 
-    def _slots(self, word: str, context: bool, allophony: bool = True):
+    def _slots(self, word: str, context: bool, allophony: bool = True, before: Optional[Tuple[int, str]] = None):
         """The grapheme tokens of *word* and each one's S6 candidates, after
         S7 when *allophony* holds. *context* gives the slots the word's stress
-        and syllable context; without it the slots read their runs alone."""
+        and syllable context; without it the slots read their runs alone.
+        *before* gives a slot and the IPA that stands there in the last S7 pass."""
         tokens = self.tokenize(word)
         g_tokens = [t for t in tokens if t.kind == WORD]
         entries = [t.entry for t in g_tokens]
@@ -1286,6 +1294,9 @@ class Interpreter:
         if self._allo and allophony:
             for _ in range(self._allo["passes"]):
                 cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
+            if before and before[0] < len(cands) and before[1]:
+                cands[before[0]] = [(before[1], 0)]
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
         return g_tokens, cands
 
     def lattice(self, word: str) -> List[Tuple[Token, List[Tuple[str, int]]]]:
@@ -1295,11 +1306,11 @@ class Interpreter:
         return [(t, c) for t, c in zip(g_tokens, cands) if c]
 
     def _word_paths(self, word: str, width: int, context: Optional[bool] = None,
-                    allophony: bool = True):
+                    allophony: bool = True, before: Optional[Tuple[int, str]] = None):
         """Beam paths of *word*: [(segments, cost, graphemes)], best first."""
         if context is None:
             context = bool(self.word["context_beam"])
-        g_tokens, cands = self._slots(word, context, allophony)
+        g_tokens, cands = self._slots(word, context, allophony, before)
         self._constrain_nasal_carriers(cands)
         beam = [([], 0)]
         spelled = []
@@ -2860,8 +2871,19 @@ class Interpreter:
                          key: Optional[str] = None) -> WordResult:
         override = forced if forced is not None else self._override_for(key or word, lexicon)
         paths = []
-        split = None if override is not None or key is not None else self.noncohering_split(word)
-        if split is not None:
+        plain = override is None and key is None
+        elided = self._elided_hosts(word) if plain else []
+        split = self.noncohering_split(word) if plain and not elided else None
+        if elided:
+            host = self.transcribe_word(elided[-1][1], width, lexicon)
+            ipa, paths = host.ipa, host.paths
+            starts = [0] + [apostrophe + 1 for apostrophe, _ in elided]
+            for start, (apostrophe, _) in reversed(list(zip(starts, elided))):
+                part = word[start:]
+                clitic = self._clitic_ipa(part, apostrophe - start, ipa)
+                ipa = self._join_clitic(part, apostrophe - start, ipa)
+                paths = [((clitic, *segments), cost) for segments, cost in paths]
+        elif split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
             for final, joined in self._noncohering.get("final", ()):
                 if base.endswith(final):

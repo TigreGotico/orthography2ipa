@@ -53,8 +53,8 @@ REGIONAL = {
         "qu'il": "kɪl", "qu’il": "kɪl", "s'il": "sɪl",
         "lorsqu'il": "lɔʁskɪl", "presqu'île": "pʁɛskɪl",
         "j'habite": "ʒabɪt",
-        # A silent ⟨h⟩ stands between /d/ and /ɥ/, and no source says whether
-        # it blocks the affrication, so aujourd'hui reads like fr-FR.
+        # fr.wiktionary and en.wiktionary, "aujourd'hui", Québec: [d͡zɥi].
+        "aujourd'hui": "oʒuʁd͡zɥi", "aujourd’hui": "oʒuʁd͡zɥi",
     },
     # Belgian [w] for the [ɥ] of ⟨ui⟩ (Bardiaux et al. 2016: 41, huit [wit]).
     "fr-BE": {
