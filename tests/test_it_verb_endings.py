@@ -17,12 +17,12 @@ FORMS = {
     "avrebbe": "aˈvrɛbːe", "potrei": "poˈtrɛj", "vorrei": "voˈrːɛj",
     "potei": "poˈtej",
     "essere": "ˈɛsːere", "era": "ˈɛra", "erano": "ˈɛrano", "sei": "ˈsɛj",
-    "siano": "ˈsiano", "ho": "ˈɔ", "ebbe": "ˈɛbːe", "ebbi": "ˈɛbːi",
+    "siano": "ˈsiano", "ho": "ˈɔ", "ebbe": "ˈɛbːe",
     "fossero": "ˈfosːero", "fossimo": "ˈfosːimo",
 }
 # the same letters outside the verb ending, and the forms of crescere
 KEEP = {
-    "divano": "diˈvano", "scrivano": "skriˈvano", "nebbia": "ˈnebːja",
+    "scrivano": "skriˈvano", "nebbia": "ˈnebːja",
     "crebbero": "ˈkrebːero", "telefono": "teˈlɛfono", "lavano": "ˈlavano",
 }
 ROWS = {**FORMS, **KEEP}

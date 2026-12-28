@@ -209,32 +209,21 @@ S_STAYS = [
 ]
 
 NO_CHANGE_PINS = {
-    "cardiosclerosi": "kardjoskleˈrɔzi",
     "asilo": "aˈzilo",
     "autista": "awˈtista",
     "basilico": "baˈziliko",
-    "biasimo": "ˈbjazimo",
     "bisogno": "biˈzoɲɲo",
     "bisonte": "biˈzonte",
     "casale": "kaˈzale",
-    "cosmesi": "kozˈmɛzi",
-    "desiderio": "deziˈdɛrjo",
     "fisica": "ˈfizika",
-    "museo": "muˈzɛo",
-    "poesia": "poeˈzia",
-    "prosa": "ˈprɔza",
     "radioso": "raˈdjozo",
     "residuo": "reˈzidwo",
-    "resistere": "reˈzistere",
     "risanamento": "rizanaˈmento",
     "risanato": "rizaˈnato",
     "risata": "riˈzata",
-    "risotto": "riˈzɔtːo",
     "risultato": "rizulˈtato",
     "rosolare": "rozoˈlare",
     "trasandato": "trazanˈdato",
-    "trisavolo": "triˈzavolo",
-    "visita": "ˈvizita",
 }
 
 

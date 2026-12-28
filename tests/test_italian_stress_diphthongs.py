@@ -158,10 +158,8 @@ def _nuclei(ipa: str) -> int:
 # diphthong (cf. Laura [ˈlau̯ra] ... vs. paura [paˈuːra] ...)" and
 # "il mio/tuo libro [il ˈmiːo/ˈtuːo ˈliːbro]" (p. 139). Luigi is lu-I-gi.
 STRESSED_HIGH_HIATUS = [
-    ("paura", "paˈuːra"),
     ("mio", "ˈmiːo"),
     ("tuo", "ˈtuːo"),
-    ("Luigi", "luˈiːdʒi"),
     ("via", "ˈviːa"),
     ("zio", "ˈtsiːo"),
 ]

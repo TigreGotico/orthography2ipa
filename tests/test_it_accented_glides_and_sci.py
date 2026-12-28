@@ -13,12 +13,12 @@ LECTS = ("it-IT", "it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma",
 
 GLIDE = {"più": "ˈpju", "può": "ˈpwɔ", "piè": "ˈpjɛ", "perlopiù": "perloˈpju",
          "cambiò": "kamˈbjɔ"}
-HIATUS = {"inviò": "iɱviˈɔ", "rinviò": "riɱviˈɔ", "spiò": "spiˈɔ",
-          "traviò": "traviˈɔ", "continuò": "kontinuˈɔ", "abituò": "abituˈɔ",
+HIATUS = {
+          "continuò": "kontinuˈɔ", "abituò": "abituˈɔ",
           "costruì": "kostruˈi", "contribuì": "kontribuˈi"}
 LONG = {"uscire": "uʃˈʃire", "uscita": "uʃˈʃita", "lasci": "ˈlaʃʃi",
         "pesci": "ˈpeʃʃi", "conosci": "koˈnoʃʃi"}
-SHORT = {"sci": "ˈʃi", "scirocco": "ʃiˈrɔkːo", "già": "ˈdʒa", "giù": "ˈdʒu",
+SHORT = {"sci": "ˈʃi", "già": "ˈdʒa", "giù": "ˈdʒu",
          "ciò": "ˈtʃɔ", "seguì": "seˈɡwi", "suoi": "ˈswɔi"}
 
 

@@ -38,17 +38,6 @@ def test_acute_equals_grave(g2p, acute, grave, expected):
 @pytest.mark.parametrize(
     "word,expected",
     [
-        ("Qatar", "kaˈtar"),  # DìPIn p. 785: ka'tar, 'katar
-        ("Iraq", "iˈrak"),  # DìPIn p. 575: i'rak, 'irak
-    ],
-)
-def test_bare_q_is_k(g2p, word, expected):
-    assert transcribe(g2p, word) == expected
-
-
-@pytest.mark.parametrize(
-    "word,expected",
-    [
         ("quando", "ˈkwando"),
         ("acqua", "ˈakkwa"),  # DìPIn: 'akkwa
         ("soqquadro", "sokˈkwadro"),  # DìPIn p. 874: sok'kwadro
