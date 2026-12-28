@@ -25,7 +25,7 @@
   },
   "en-GB": {
    "allophone_rules.word": 90,
-   "allophone_rules.word_contains_grapheme": 1172,
+   "allophone_rules.word_contains_grapheme": 1194,
    "allophone_rules.word_contains_grapheme_not": 1311,
    "grammatical_endings": 127,
    "graphemes.long": 1,
