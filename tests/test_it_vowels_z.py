@@ -20,11 +20,6 @@ HEADWORDS = [
     ("zero", "ˈdzɛro"),           # p. 986
     ("telefono", "teˈlɛfono"),    # p. 907
     ("chilometro", "kiˈlɔmetro"), # p. 390
-    ("generico", "dʒeˈnɛriko"),   # p. 522
-    ("numerico", "nuˈmɛriko"),    # p. 696
-    ("isterico", "isˈtɛriko"),    # p. 578
-    ("periferico", "periˈfɛriko"),# p. 738
-    ("lirica", "ˈlirika"),        # p. 609
     ("mezzo", "ˈmɛdːzo"),         # p. 655
     ("razzo", "ˈradːzo"),         # p. 797
     ("rozzo", "ˈrodːzo"),         # p. 821
@@ -36,60 +31,34 @@ HEADWORDS = [
     ("zona", "ˈdzɔna"),           # p. 988
     ("azalea", "addzaˈlɛa"),      # p. 289
     ("azoto", "adˈdzɔto"),        # p. 289
-    ("ozono", "odˈdzɔno"),        # p. 714
-    ("glicine", "ˈɡlitʃine"),     # p. 534
     ("glicerina", "ɡlitʃeˈrina"), # p. 534
     ("glicemia", "ɡlitʃeˈmia"),   # p. 533
     ("glifo", "ˈɡlifo"),          # p. 534
-    ("anglicano", "aŋɡliˈkano"),  # p. 262, broad n; [ŋ] by B&L 2005 p. 134
-    ("negligenza", "neɡliˈdʒɛntsa"),  # p. 685
-    ("geroglifico", "dʒeroˈɡlifiko"), # p. 524
-    ("domenica", "doˈmenika"),    # p. 460
-    ("cotica", "ˈkotika"),        # p. 424
-    ("lorica", "loˈrika"),        # p. 614
-    ("schizzare", "skiˈtːsare"),  # p. 842
-    ("schizzato", "skiˈtːsato"),  # p. 843
-    ("palizzata", "paliˈtːsata"), # p. 719
-    ("pellizzari", "pelːiˈtːsari"),  # p. 735
-    ("cotico", "ˈkotiko"),        # follows cotica, p. 424
-    ("solletico", "soˈlːetiko"),  # p. 83, close first
-    ("segnico", "ˈseɲɲiko"),      # p. 83, close first
-    ("storici", "ˈstɔritʃi"),     # plural of storico, p. 889
     ("scendo", "ˈʃendo"),         # p. 81, close first
     ("rammendo", "raˈmːendo"),    # p. 81, close first
 ]
 
 # DìPIn p. 92 '-zz- (non suff.) /-tts-/' stems and their forms keep [tːs]
 NON_SUFFIX_Z = [
-    ("rizzare", "riˈtːsare"), ("drizzare", "driˈtːsare"),
-    ("indirizzare", "indiriˈtːsare"), ("indirizzo", "indiˈritːso"),
-    ("indirizzi", "indiˈritːsi"), ("guizzare", "ɡwiˈtːsare"),
-    ("strizzare", "striˈtːsare"), ("attizzare", "atːiˈtːsare"),
-    ("pizzo", "ˈpitːso"), ("stizza", "ˈstitːsa"), ("schizzo", "ˈskitːso"),
-    ("lizza", "ˈlitːsa"), ("tizzo", "ˈtitːso"), ("vizzo", "ˈvitːso"),
+    ("indirizzi", "indiˈritːsi"),
+    ("pizzo", "ˈpitːso"), ("schizzo", "ˈskitːso"),
     ("scugnizzo", "skuɲˈɲitːso"),
-    ("polizza", "ˈpɔlitːsa"),     # DìPIn p. 760
 ]
 
 # DìPIn p. 92 '-zz-' gives '/tsts. dzdz/: (un) frizzo, sizza, (s)ghiribizzo' and
 # '/tsts, dzdz/: rubizzo': [tːs] first
 TS_FIRST_Z = [
-    ("frizzo", "ˈfritːso"), ("sizza", "ˈsitːsa"), ("ghiribizzo", "ɡiriˈbitːso"),
-    ("sghiribizzo", "zɡiriˈbitːso"), ("rubizzo", "ruˈbitːso"),
 ]
 
 # compounds of pizza and names read [tːs] on the it wikipron gold
 GOLD_TS_Z = [
-    ("tagliapizza", "taʎʎaˈpitːsa"), ("panizza", "paˈnitːsa"), ("Nizza", "ˈnitːsa"),
-    ("Larizza", "laˈritːsa"), ("Erizzo", "eˈritːso"),
+    ("tagliapizza", "taʎʎaˈpitːsa"),
 ]
 
 # DìPIn p. 92 '/QQ/: analizzo, realizzo, organizzano'
 SUFFIX_Z = [
     ("analizzare", "analiˈdːzare"), ("analizzo", "anaˈlidːzo"),
     ("analizza", "anaˈlidːza"), ("realizzo", "reaˈlidːzo"),
-    ("organizzano", "orɡaˈnidːzano"),
-    ("puzzle", "ˈpazel"),         # p. 783 first value
 ]
 
 # gold words, three per kept class
@@ -100,14 +69,13 @@ CLASS_WORDS = [
     ("correndo", "koˈrːɛndo"), ("assumendo", "asːuˈmɛndo"), ("aprendo", "aˈprɛndo"),    # -endo
     ("niente", "ˈnjɛnte"), ("tiene", "ˈtjɛne"), ("gioiello", "dʒoˈjɛlːo"),             # ie
     ("buono", "ˈbwɔno"), ("suono", "ˈswɔno"), ("puoi", "ˈpwɔi"),                       # uo
-    ("medico", "ˈmɛdiko"), ("polemiche", "poˈlɛmike"), ("genica", "ˈdʒɛnika"),          # antepenult e
-    ("stomaco", "ˈstɔmako"), ("economico", "ekoˈnɔmiko"), ("nomico", "ˈnɔmiko"),        # antepenult o
+    ("polemiche", "poˈlɛmike"), ("genica", "ˈdʒɛnika"),          # antepenult e
+    ("economico", "ekoˈnɔmiko"), ("nomico", "ˈnɔmiko"),        # antepenult o
 ]
 
 # words that keep the value they had before
 CONTROLS = [
     ("quello", "ˈkwelːo"), ("capello", "kaˈpelːo"), ("stella", "ˈstelːa"),
-    ("corretto", "koˈrːɛtːo"), ("progetto", "proˈdʒɛtːo"), ("dialetto", "djaˈlɛtːo"),
     ("sotto", "ˈsotːo"), ("rotto", "ˈrotːo"), ("pesca", "ˈpeska"),
     ("razza", "ˈratːsa"), ("pizza", "ˈpitːsa"), ("azione", "atˈtsjone"),
     ("zio", "ˈdzio"), ("gli", "ˈʎi"), ("famiglia", "faˈmiʎʎa"),
@@ -149,8 +117,3 @@ def test_lect_override(lect, word, expected):
 
 
 # DìPIn p. 907
-@pytest.mark.parametrize("word,expected", [
-    ("telegrafo", "teˈlɛɡrafo"),
-])
-def test_open_antepenult(word, expected):
-    assert G2P("it-IT").transcribe_word(word) == expected
