@@ -111,39 +111,34 @@
    "grammatical_endings": 12,
    "graphemes.long": 3,
    "positional_graphemes.long": 7,
-   "word_exceptions": 224
+   "word_exceptions": 114
   },
   "nl-BE-x-antwerp": {
    "positional_graphemes.long": 2,
-   "word_exceptions": 124
+   "word_exceptions": 76
   },
   "nl-NL": {
-   "allophone_rules.word": 216,
-   "allophone_rules.word_contains_grapheme": 1604,
-   "allophone_rules.word_contains_grapheme_not": 456,
-   "composition.first": 1337,
-   "composition.first.stems": 2208,
+   "allophone_rules.word": 138,
+   "allophone_rules.word_contains_grapheme": 84,
+   "allophone_rules.word_contains_grapheme_not": 196,
    "grammatical_endings": 12,
    "graphemes.long": 11,
    "positional_graphemes.long": 9,
    "stress.antepenult_stress_endings": 107,
    "stress.cliticless_words": 26,
-   "stress.compound_links": 6,
-   "stress.compound_parts": 1797,
    "stress.final_stress_endings": 277,
-   "stress.neutral_endings": 1420,
-   "stress.penult_stress_endings": 542,
+   "stress.neutral_endings": 1199,
+   "stress.penult_stress_endings": 436,
    "stress.schwa_rimes": 10,
-   "stress.second_stress_beginnings": 57,
-   "stress.stress_words": 8068,
+   "stress.stress_words": 100,
    "stress.syllable_tables.prefix_boundaries.entries": 369,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 5904
+   "word_exceptions": 43
   },
   "nl-NL-x-groninge": {
-   "word_exceptions": 266
+   "word_exceptions": 74
   },
   "nl-NL-x-limburg": {
    "allophone_rules.word_contains_grapheme": 49,
@@ -151,11 +146,11 @@
    "grammatical_endings": 1,
    "graphemes.long": 2,
    "positional_graphemes.long": 5,
-   "word_exceptions": 2534
+   "word_exceptions": 87
   },
   "nl-NL-x-polder": {
    "graphemes.long": 1,
-   "word_exceptions": 562
+   "word_exceptions": 75
   },
   "pt-AO": {
    "word_exceptions": 3
