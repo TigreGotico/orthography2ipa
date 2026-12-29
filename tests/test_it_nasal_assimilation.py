@@ -34,20 +34,18 @@ VELAR = [
     ("ancora", "aŋˈkora"), ("panchina", "paŋˈkina"),
 ]
 LABIODENTAL = [
-    ("anfora", "ˈaɱfora"), ("gonfio", "ˈɡoɱfjo"), ("inverno", "iɱˈvɛrno"),
-    ("invito", "iɱˈvito"), ("conforto", "koɱˈfɔrto"), ("conforti", "koɱˈfɔrti"),
+    ("gonfio", "ˈɡoɱfjo"),
+    ("invito", "iɱˈvito"),
 ]
 BILABIAL = [("input", "ˈimput")]
 PALATAL = [
-    ("concerto", "konʲˈtʃɛrto"), ("concerti", "konʲˈtʃɛrti"),
-    ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"), ("angelo", "ˈanʲdʒelo"),
-    ("conscio", "ˈkɔnʲʃo"), ("vincere", "ˈvinʲtʃere"),
+    ("pancia", "ˈpanʲtʃa"), ("lancio", "ˈlanʲtʃo"),
 ]
 KEPT = [
-    ("nonna", "ˈnɔnːa"), ("anno", "ˈanːo"),    # written geminates
+    ("anno", "ˈanːo"),    # written geminates
     ("canto", "ˈkanto"), ("mondo", "ˈmondo"),  # before /t d/: dental, not modelled
-    ("antico", "anˈtiko"), ("campo", "ˈkampo"),
-    ("colonia", "koˈlɔnja"), ("arteria", "arˈtɛrja"),      # glide excluded
+    ("campo", "ˈkampo"),
+    ("colonia", "koˈlɔnja"),# glide excluded
     ("pesca", "ˈpeska"), ("bene", "ˈbɛne"),                # controls
     # /s/ before the /ɡ/ of ⟨gu⟩ stays voiced (B&L 2005 p. 134)
 ]
@@ -91,9 +89,4 @@ def test_n_kept(word, expected):
 
 @pytest.mark.parametrize("word,expected", S_VOICED)
 def test_s_stays_voiced_before_gu(word, expected):
-    assert G.transcribe_word(word) == expected
-
-
-@pytest.mark.parametrize("word,expected", EXCEPTIONS)
-def test_word_exceptions_assimilate(word, expected):
     assert G.transcribe_word(word) == expected

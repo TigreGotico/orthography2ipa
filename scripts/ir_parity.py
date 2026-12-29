@@ -40,7 +40,7 @@ def _legacy_onsets(it: Interpreter, code: str) -> None:
     """Counterfactual for 9.1: the runtime judge instead of the table."""
     st = registry.get(code).stress
     judge = _ipa_judge(st.max_onset if st.max_onset_declared else None, st.onset_clusters)
-    it._licit_onset = judge.licit
+    it._licit_onset = lambda onset, *_: judge.licit(onset)
 
 
 def _legacy_unknown(it: Interpreter, code: str) -> None:

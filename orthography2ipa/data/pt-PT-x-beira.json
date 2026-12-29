@@ -213,7 +213,10 @@
     }
   ],
   "word_exceptions": {
-    "e": "i", "maillot": "maˈjo", "ketchup": "kɛˈt͡ʃɐp", "o": "o",
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp",
+    "o": "o",
     "os": "oʃ",
     "no": "nu",
     "nos": "nɔʃ",

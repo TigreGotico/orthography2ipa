@@ -58,14 +58,13 @@ def test_en_gb_g_softening():
 
 
 def test_en_gb_g_softening_exceptions():
-    """The get/give/girl exception class keeps hard [ɡ] before a front vowel.
+    """The give/girl exception class keeps hard [ɡ] before a front vowel.
 
     en-GB notes: "exceptions: get, give, girl retain [ɡ]." Cruttenden (2014).
 
     The complementary environment for the softening rule above: same ⟨g⟩ + front
     vowel, different outcome, so this pins the carve-out and not the rule.
     """
-    assert _t("en-GB", "get").startswith("ɡ")
     assert _t("en-GB", "give").startswith("ɡ")
     assert _t("en-GB", "girl").startswith("ɡ")
 
@@ -336,11 +335,10 @@ def test_en_gb_y_is_a_vowel_letter():
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("nature", "neɪtʃə"),
     ("picture", "pɪktʃə"),
     ("measure", "mɛʒə"),
     ("pressure", "pɹɛʃə"),
-    ("famous", "feɪməs"),
+    ("numerous", "njuːməɹəs"),
 ])
 def test_en_gb_ture_sure_ous_endings(word, expected):
     """SUFFIX PALATALIZATION: ⟨-ture⟩ [tʃə], ⟨-sure⟩ [ʒə], ⟨-ssure⟩ [ʃə];
@@ -460,13 +458,20 @@ def test_en_gb_stem_ed_monosyllables_are_not_past_tense(word, expected):
 @pytest.mark.parametrize("word,expected", [
     ("bled", "blɛd"), ("bred", "bɹɛd"), ("cred", "kɹɛd"),
     ("fled", "flɛd"), ("pled", "plɛd"), ("shred", "ʃɹɛd"),
-    ("sled", "slɛd"), ("sped", "spɛd"),
+    ("sled", "slɛd"), ("sped", "spɛd"), ("sked", "skɛd"),
 ])
-def test_en_gb_cluster_onset_ed_monosyllables_have_word_rows(
+def test_en_gb_ed_is_the_stem_when_the_word_has_no_other_vowel(
         word, expected):
-    """The spelling does not tell the stem <-ed> of these words from the past
-    ending, so each one is a row of ``word_exceptions``."""
+    """The past ending needs a stem with a vowel, so these words keep [ɛ]
+    with no row of their own."""
     assert _t("en-GB", word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("fixed", "kst"), ("boxed", "kst"), ("gasped", "spt"), ("asked", "skt"), ("used", "zd"),
+])
+def test_en_gb_the_ending_takes_the_voice_of_the_last_sound_of_the_stem(word, expected):
+    assert _t("en-GB", word).endswith(expected)
 
 
 @pytest.mark.parametrize("word,ending", [

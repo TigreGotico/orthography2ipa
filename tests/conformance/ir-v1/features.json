@@ -193,7 +193,7 @@
  ],
  "mark_closed": [
   "nl-NL.jsonl",
-  45
+  46
  ],
  "mark_onsets": [
   "ru.jsonl",
@@ -276,8 +276,8 @@
   1
  ],
  "node.word_has": [
-  "pt-PT-stress.jsonl",
-  5
+  "pt-BR-x-pr.jsonl",
+  1
  ],
  "node.word_in": [
   "da.jsonl",
@@ -356,8 +356,8 @@
   209
  ],
  "second_beginnings": [
-  "en-GB.jsonl",
-  119
+  "pt-PT-second-beginnings.jsonl",
+  4
  ],
  "secondary": [
   "en-GB.jsonl",
@@ -428,8 +428,8 @@
   200
  ],
  "tonic_after_diphthong": [
-  "pt-PT-stress.jsonl",
-  10
+  "pt-BR-x-bahia.jsonl",
+  8
  ],
  "trie": [
   "cop.jsonl",
@@ -452,8 +452,8 @@
   0
  ],
  "word_has": [
-  "pt-PT-stress.jsonl",
-  5
+  "pt-BR-x-pr.jsonl",
+  1
  ],
  "words": [
   "pt-PT+words.jsonl",

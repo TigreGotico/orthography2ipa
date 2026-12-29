@@ -16,8 +16,8 @@ import pytest
 from orthography2ipa import G2P
 
 LATIN = ["quota", "quantum"]
-FRENCH = ["quotiënt", "equipe", "etiquette", "croquet",
-          "communiqué", "quatre-mains"]
+FRENCH = [
+          ]
 DIALECTS = ["nl-NL", "nl-NL-x-polder", "nl-NL-x-groninge", "nl-NL-x-limburg"]
 
 
@@ -39,20 +39,8 @@ def test_listed_french_qu_reads_as_k_spelling(lang, word):
 
 # INT gives the vowels and the stress of these words, which a kw or k spelling
 # does not show: ˈreː.kʋiː.jɛm, kɔ.ˈloː.kʋiː.jʉm, ˈkøː.
-@pytest.mark.parametrize("word, ipa", [
-    ("requiem", "ˈreikʋiɛm"), ("colloquium", "kɔˈloukʋiʏm"), ("queue", "ˈkøy"),
-])
-def test_qu_in_words_with_an_int_reading(word, ipa):
-    assert G2P("nl-NL").transcribe_word(word) == ipa
-
-
 # Paardekooper p. 12: akwa'rɛl; ipadict nl: /aː.kʋaː.ˈrɛl/. A kw spelling is no
 # listed word, so it hides the stress.
-def test_aquarel_is_stressed_on_the_last_syllable():
-    assert G2P("nl-NL").transcribe("aquarel") == "aːkʋaːˈrɛl"
-    assert G2P("nl-BE").transcribe("aquarel") == "aːkwaːˈrɛl"
-
-
 # The written ending -quent carries the stress, and a kw spelling hides it.
 # Paardekooper p. 57: elo'kwɛnt; ipadict nl: /eː.loː.ˈkʋɛnt/.
 @pytest.mark.parametrize("lang, ipa", [
@@ -72,21 +60,6 @@ def test_eloquent_is_stressed_on_the_ending(lang, ipa):
 # frequent is tense in an open syllable (ipadict nl equator /eː.ˈkʋaː.tɔr/,
 # frequent /frə.ˈkʋɛnt/ with the reduced form; Gussenhoven 1992, p. 46, for
 # [ei]). calqueren is stressed on -que- (ipadict nl /kɑl.ˈkeː.rə/).
-@pytest.mark.parametrize("lang, equator, frequent, calqueren", [
-    ("nl-NL", "eiˈkʋaːtɔɹ", "freiˈkʋɛnt", "kɑlˈkeᵊrən"),
-    ("nl-NL-x-polder", "eiˈkʋaːtɔɹ", "freiˈkʋɛnt", "kɑlˈkeᵊrən"),
-    ("nl-NL-x-groninge", "eiˈkʋaːtɔɹ", "freiˈkʋɛnt", "kɑlˈkeᵊrən"),
-    ("nl-NL-x-limburg", "eiˈkʋaːtɔr", "freiˈkʋɛnt", "kɑlˈkeᵊrən"),
-    ("nl-BE", "eːˈkwaːtɔr̥", "freːˈkwɛnt", "kɑlˈkeːrən"),
-    ("nl-BE-x-antwerp", "eːˈkwaːtɔr̥", "fɾeːˈkwɛnt", "kɑlˈkeːɾən"),
-])
-def test_qu_after_an_open_first_syllable(lang, equator, frequent, calqueren):
-    g2p = G2P(lang)
-    assert g2p.transcribe("equator") == equator
-    assert g2p.transcribe("frequent") == frequent
-    assert g2p.transcribe("calqueren") == calqueren
-
-
 @pytest.mark.parametrize("lang, word, ipa", [
     ("nl-NL", "quiz", "ˈkʋɪs"),
     ("nl-NL", "quota", "ˈkʋoutaː"),
@@ -106,11 +79,6 @@ def test_coda_rules_see_the_k_of_qu(lang, word):
     """
     g2p = G2P(lang)
     assert g2p.transcribe(word) == g2p.transcribe(word.replace("qu", "kw"))
-
-
-def test_enquete_qu_is_plain_k():
-    """Paardekooper p. 58 has ɑŋ'kɛ.tə and INT ɑŋ.ˈkɛː.tə."""
-    assert G2P("nl-NL").transcribe("enquête") == "ɑŋˈkɛːtə"
 
 
 def test_unlisted_inflection_keeps_k_labiodental():

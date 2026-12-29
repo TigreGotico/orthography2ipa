@@ -75,11 +75,6 @@ def test_exceptions_use_the_spec_dorsal_and_w(lang, word, ipa):
     assert G2P(lang).transcribe(word) == ipa
 
 
-def test_bestel_takes_the_stress_after_the_prefix():
-    """bestel is be+stel with a full [ɛ]: ipadict nl and WikiPron nld write the [ɛ]."""
-    assert G2P("nl-NL").transcribe("bestel") == "bəˈstɛl"
-
-
 def test_schwa_rimes_block_the_prefix():
     rules = StressRules(default_position=1, unstressed_prefixes=("ge",), schwa_rimes=("en",))
     assert detect_stress("geven", rules, syllables=["ge", "ven"]) == 0

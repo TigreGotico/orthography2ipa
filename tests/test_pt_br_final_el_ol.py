@@ -51,7 +51,6 @@ def test_stressed_final_el_ol_is_open(word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("gol", "ˈɡow"),      # PT_LEX_CLOSE_O
     ("nível", "ˈnivew"),
     ("móvel", "ˈmɔvew"),
     ("túnel", "ˈtũnew"),

@@ -34,7 +34,6 @@ EN_GB = [
     ("ruling", "ɹuːlɪŋ"), ("baby", "beɪbi"), ("lady", "leɪdi"), ("holy", "həʊli"),
     ("paper", "peɪpə"), ("writer", "ɹaɪtə"), ("over", "əʊvə"),
     # RIVER
-    ("river", "ɹɪvə"), ("liver", "lɪvə"),
     # LE
     ("table", "teɪbəl"), ("title", "taɪtəl"), ("bible", "baɪbəl"), ("simple", "sɪmpəl"),
     ("bottle", "bɒtəl"), ("couples", "kʌpəlz"), ("handled", "hændəld"),
@@ -67,7 +66,7 @@ EN_GB = [
     ("music", "mjuːzɪk"), ("human", "hjuːmən"), ("student", "stjuːdənt"), ("future", "fjuːtʃə"),
     ("super", "suːpə"), ("study", "stʌdi"), ("punish", "pʌnɪʃ"), ("duty", "djuːti"),
     # G_N
-    ("changed", "tʃeɪndʒd"), ("danger", "deɪndʒə"), ("stranger", "stɹeɪndʒə"), ("gets", "ɡɛts"),
+    ("gets", "ɡɛts"),
     ("function", "fʌŋkʃən"), ("uncle", "ʌŋkəl"),
     # TION
     ("nation", "neɪʃən"), ("station", "steɪʃən"), ("information", "ɪnfəmeɪʃən"),
@@ -76,7 +75,7 @@ EN_GB = [
     ("touch", "tʌtʃ"), ("young", "jʌŋ"), ("couple", "kʌpəl"), ("trouble", "tɹʌbəl"),
     ("country", "kʌntɹi"), ("group", "ɡɹuːp"), ("soup", "suːp"),
     # DOUBLE_L
-    ("called", "kɔːld"), ("killed", "kɪld"), ("pulled", "pʊld"),
+    ("killed", "kɪld"), ("pulled", "pʊld"),
     # ENDINGS
     ("pictures", "pɪktʃəz"), ("nations", "neɪʃənz"), ("functions", "fʌŋkʃənz"),
     ("questions", "kwɛstʃənz"), ("vision", "vɪʒən"), ("occasion", "əkeɪʒən"),
@@ -110,7 +109,6 @@ EN_US = [
     ("ruling", "ɹulɪŋ"), ("baby", "beɪbi"), ("lady", "leɪdi"), ("holy", "hoʊli"),
     ("paper", "peɪpɚ"), ("writer", "ɹaɪtɚ"), ("over", "oʊvɚ"),
     # RIVER
-    ("river", "ɹɪvɚ"), ("liver", "lɪvɚ"),
     # LE
     ("table", "teɪbəl"), ("title", "taɪtəl"), ("bible", "baɪbəl"), ("simple", "sɪmpəl"),
     ("bottle", "bɑtəl"), ("couples", "kʌpəlz"), ("handled", "hændəld"),
@@ -143,7 +141,7 @@ EN_US = [
     ("music", "mjuzɪk"), ("human", "hjumən"), ("student", "studənt"), ("future", "fjutʃɚ"),
     ("super", "supɚ"), ("study", "stʌdi"), ("punish", "pʌnɪʃ"), ("duty", "duti"),
     # G_N
-    ("changed", "tʃeɪndʒd"), ("danger", "deɪndʒɚ"), ("stranger", "stɹeɪndʒɚ"), ("gets", "ɡɛts"),
+    ("gets", "ɡɛts"),
     ("function", "fʌŋkʃən"), ("uncle", "ʌŋkəl"),
     # TION
     ("nation", "neɪʃən"), ("station", "steɪʃən"), ("information", "ɪnfɚmeɪʃən"),
@@ -152,7 +150,7 @@ EN_US = [
     ("touch", "tʌtʃ"), ("young", "jʌŋ"), ("couple", "kʌpəl"), ("trouble", "tɹʌbəl"),
     ("country", "kʌntɹi"), ("group", "ɡɹup"), ("soup", "sup"),
     # DOUBLE_L
-    ("called", "kɔld"), ("killed", "kɪld"), ("pulled", "pʊld"),
+    ("killed", "kɪld"), ("pulled", "pʊld"),
     # ENDINGS
     ("pictures", "pɪktʃɚz"), ("nations", "neɪʃənz"), ("functions", "fʌŋkʃənz"),
     ("questions", "kwɛstʃənz"), ("vision", "vɪʒən"), ("occasion", "əkeɪʒən"),

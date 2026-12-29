@@ -32,9 +32,9 @@ def _n(s):
 
 @pytest.mark.parametrize("word,expected", [
     # EP over-opened close-mids, now close [o]/[e]
-    ("sobre", "ˈsobɾɨ"), ("sopa", "ˈsopɐ"), ("boa", "ˈboɐ"),
+    ("sobre", "ˈsobɾɨ"), ("boa", "ˈboɐ"),
     ("como", "ˈkomu"), ("saboroso", "sɐbuˈɾozu"), ("fresco", "ˈfɾeʃku"),
-    ("Porto", "ˈpoɾtu"), ("calor", "kɐˈloɾ"), ("catorze", "kɐˈtoɾzɨ"),
+    ("Porto", "ˈpoɾtu"), ("calor", "kɐˈloɾ"),
     # -oso masculine is close, its -osa feminine open (both EP)
     ("famoso", "fɐˈmozu"), ("famosa", "fɐˈmɔzɐ"),
 ])

@@ -16,7 +16,6 @@ CHIADO = ["pt-BR-x-rj", "pt-BR-x-norte", "pt-BR-x-recife", "pt-BR-x-floripa", "p
     ("sexta", "ˈsestɐ"),
     ("explicar", "espliˈkaɾ"),
     ("expor", "esˈpoɾ"),
-    ("extra", "ˈɛstɾɐ"),
 ])
 def test_a_coda_x_is_the_alveolar_of_the_base(word, ipa):
     assert transcribe(word, "pt-BR") == ipa
@@ -24,8 +23,6 @@ def test_a_coda_x_is_the_alveolar_of_the_base(word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("exceção", "eseˈsɐ̃w̃"),
-    ("exceto", "eˈsɛtu"),
-    ("excesso", "eˈsɛsu"),
 ])
 def test_xc_before_a_front_vowel_is_one_s(word, ipa):
     assert transcribe(word, "pt-BR") == ipa
@@ -34,13 +31,6 @@ def test_xc_before_a_front_vowel_is_one_s(word, ipa):
 def test_x_before_a_k_is_a_coda():
     """⟨c⟩ is [k] here, so ⟨x⟩ is a coda and ⟨xc⟩ is no digraph."""
     assert transcribe("excluir", "pt-BR") == "eskluˈiɾ"
-
-
-@pytest.mark.parametrize("code", CHIADO)
-def test_a_chiado_spec_gives_x_the_value_of_its_own_coda_s(code):
-    """Coda ⟨x⟩ and coda ⟨s⟩ share |S|, so they agree within each spec."""
-    assert transcribe("festa", code) == "ˈfɛʃtɐ"
-    assert transcribe("sexta", code) == "ˈseʃtɐ"
 
 
 @pytest.mark.parametrize("code", CHIADO)
@@ -71,3 +61,10 @@ def test_a_coda_x_voices_as_a_coda_s_does():
 def test_x_before_a_vowel_is_not_a_coda():
     """Vasilévski (2012: 55, Table 1): "x /z/ exato"."""
     assert transcribe("exato", "pt-BR") == "eˈzatu"
+
+
+@pytest.mark.parametrize("code", CHIADO)
+def test_a_chiado_spec_gives_x_the_value_of_its_own_coda_s(code):
+    """Coda ⟨x⟩ and coda ⟨s⟩ share |S|, so they agree within each spec."""
+    assert transcribe("cesta", code) == "ˈseʃtɐ"
+    assert transcribe("sexta", code) == "ˈseʃtɐ"

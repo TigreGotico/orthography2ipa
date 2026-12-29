@@ -1,19 +1,19 @@
 {
- "vector_files": 157,
+ "vector_files": 158,
  "features": 118,
  "records": {
-  "ir": 157,
+  "ir": 158,
   "donor": 1,
-  "case": 6438,
-  "syllables": 100,
+  "case": 6422,
+  "syllables": 104,
   "syllable_text": 22
  },
  "ir_bytes": {
-  "pt-PT": 734392,
-  "pt-BR": 522907,
+  "pt-PT": 288037,
+  "pt-BR": 195244,
   "es-CO": 108737,
   "fr-FR": 180316,
-  "it-IT": 1136692
+  "it-IT": 165128
  },
  "interpreter_lua_bytes": 163494,
  "loom_parity": {

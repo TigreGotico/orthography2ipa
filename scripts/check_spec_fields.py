@@ -91,6 +91,8 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.max_onset": {"context": {"quantity_sensitive": True}},
     "StressRules.mark_closed_onsets": {"context": {"mark_closed_vowels": ("a",)}},
     "StressRules.accent2_final_letters": {"context": {"accent2_mark": "ˋ"}},
+    "StressRules.noncohering_bases": {"values": ((("ka", "ká"),),),
+                                      "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.noncohering_base_final": {"values": ((("ɐ", "a"),),),
                                            "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},

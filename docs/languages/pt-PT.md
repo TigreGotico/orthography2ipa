@@ -49,14 +49,7 @@ Speakers often delete a word-final [ɨ]. The spec writes the vowel in most conte
 
 ### Open vowels before the stress
 
-A large number of words keep an open vowel before the stress. The Acordo Ortográfico of 1990 (Nota Explicativa, 4.2) names *corar*, *padeiro*, *oblação* and *pregar*, and Vigário (2003: 72) writes of "a large number of (unpredictable) exceptions". The spelling does not show them, so the spec holds them as lists from Infopédia:
-
-| Rules | Match | Example |
-|:---|:---|:---|
-| `PT_PRETONIC_STEM_*` | a stem inside the word | `fotocópia` [fɔtɔˈkɔpjɐ], `normal` [nɔɾˈmaɫ] |
-| `PT_PRETONIC_WORD_*` | the whole word | `padaria` [padɐˈɾiɐ], `rapidamente` [ˌʁapidɐˈmẽtɨ] |
-
-The rules act only before the stress. A stem is in a list only when no Infopédia headword with the same letters has the reduced vowel there. The end of a rule name gives the letter that follows the vowel.
+A large number of words keep an open vowel before the stress. The Acordo Ortográfico of 1990 (Nota Explicativa, 4.2) names *corar*, *padeiro*, *oblação* and *pregar*, and Vigário (2003: 72) writes of "a large number of (unpredictable) exceptions". The spelling does not show them, so o2i-lexicons holds these words with the reading of Infopédia: *fotocópia*, *normal*, *padaria*. The rules alone give the reduced vowel there.
 
 ### Final syllables in ⟨r⟩
 
@@ -74,7 +67,7 @@ An implosive ⟨l⟩ stops the reduction. Cunha & Cintra (7th ed., p. 53) list a
 
 Infopédia writes [a] first in 2,720 of 2,726 changed words, [ɛ] in 213 of 217 with a medial ⟨el⟩ and in 1,852 of 1,858 with a word-final ⟨el⟩, and [o] in 279 of 360 with a medial ⟨ol⟩. It writes [ɔ] in 56 of those 360 and in the 4 words with a word-final ⟨ol⟩, such as `álcool`. So [ɔ] is the second candidate of ⟨o⟩. Infopédia carries the Lisbon assumption.
 
-The rules leave three cases alone. A stressed vowel keeps its reading: `alto` [ˈaɫtu], `selva` [ˈsɛɫvɐ], `solto` [ˈsɔɫtu]. A word-initial ⟨o⟩ or ⟨e⟩ keeps the word-initial ranking: `olfato` [ɔɫˈfatu]. The digraph ⟨lh⟩ is not a coda ⟨l⟩: `molhar` [muˈʎaɾ].
+The rules leave three cases alone. A stressed vowel keeps its reading: `alto` [ˈaɫtu], `selva` [ˈsɛɫvɐ], `solto` [ˈsoɫtu]. A word-initial ⟨o⟩ or ⟨e⟩ keeps the word-initial ranking: `olfato` [ɔɫˈfatu]. The digraph ⟨lh⟩ is not a coda ⟨l⟩: `molhar` [muˈʎaɾ].
 
 ### Unstressed vowels before a stop and another consonant
 
@@ -124,7 +117,7 @@ A word-initial ⟨ex⟩ before a vowel writes [z] for the ⟨x⟩ and [i] for an
 
 The learned element ⟨exo⟩ keeps [e]: `exógeno` [eˈzɔʒɨnu]. Infopédia prints [e] as the only vowel in 31 of its 36 headwords. The stems of `exonerar`, `exorar`, `exorbitar`, `exórdio`, `exornar`, `exortar` and `exótico` do not hold that element. `PT_INITIAL_E_BEFORE_X_VOICED_EXO` gives them [i], which is the only vowel in 18 of their 21 Infopédia headwords.
 
-The prefix ⟨ex⟩ after another prefix has the same [z]. `PT_X_PREFIX_EX_VOICED` lists the stems ⟨inex⟩, ⟨coex⟩, ⟨preex⟩, ⟨reex⟩ and ⟨autoex⟩: `inexorável` [inɨzuˈɾavɛɫ], `coexistir` [koiziʃˈtiɾ]. Each of the 22 Infopédia headwords with one of these stems has [z]. The Portal gives `inexato` [i.ni.zˈa.tu] and `coexistir` [kwi.ziʃ.tˈiɾ]. The hyphenated prefix keeps [ʃ]: `ex-marido` [ˌeʃmɐˈɾidu]. Infopédia writes that word [ɐjʃmɐˈridu].
+The prefix ⟨ex⟩ after another prefix has the same [z]. `PT_X_PREFIX_EX_VOICED` lists the stems ⟨inex⟩, ⟨coex⟩, ⟨preex⟩, ⟨reex⟩ and ⟨autoex⟩: `inexorável` [inɨzuˈɾavɛɫ], `coexistir` [kuiziʃˈtiɾ]. Each of the 22 Infopédia headwords with one of these stems has [z]. The Portal gives `inexato` [i.ni.zˈa.tu] and `coexistir` [kwi.ziʃ.tˈiɾ]. The hyphenated prefix keeps [ʃ]: `ex-marido` [ˌeʃmɐˈɾidu]. Infopédia writes that word [ɐjʃmɐˈridu].
 
 pt-AO, pt-MZ and pt-TL apply the [z] rules and keep [e] in the first syllable. The Portal pages for Luanda and Maputo write `exame` with [e], and the page for Díli writes no vowel.
 
@@ -135,7 +128,7 @@ The default value of ⟨x⟩ is [ʃ]: `lixo` [ˈliʃu], `caixa` [ˈkajʃɐ], `me
 | Context | Value | Rule | Infopédia | Examples |
 | :--- | :--- | :--- | :--- | :--- |
 | ⟨e⟩ + ⟨x⟩ + vowel, not word-initial | [ks] | `PT_X_KS_AFTER_E` | 220 of 288; 213 of 221 outside the list | `conexão` [kunɛkˈsɐ̃w̃], `flexível` [flɛkˈsivɛɫ] |
-| ⟨o⟩ + ⟨x⟩ + ⟨i e o⟩ | [ks] | `PT_X_KS_AFTER_O` | 192 of 236; 163 of 164 outside the list | `oxigenar` [ɔksiʒɨˈnaɾ], `ortodoxia` [ɔɾtɔdɔkˈsiɐ] |
+| ⟨o⟩ + ⟨x⟩ + ⟨i e o⟩ | [ks] | `PT_X_KS_AFTER_O` | 192 of 236; 163 of 164 outside the list | `oxigenar` [ɔksiʒɨˈnaɾ], `ortodoxia` [ɔɾtudɔkˈsiɐ] |
 | ⟨a⟩ + ⟨x⟩ + ⟨i⟩ | [ks] | `PT_X_KS_A_I` | 117 of 153; 116 of 117 outside the list | `taxímetro` [tɐkˈsimɨtɾu], `axioma` [ɐkˈsjomɐ] |
 | word-final ⟨x⟩ | [ks] | `PT_X_FINAL_KS` | 54 of 56 | `fax` [ˈfaks], `látex` [ˈlatɛks] |
 | listed learned stems | [ks] | `PT_X_KS`, `PT_X_KS_STEMS` | 102 of 102 for `PT_X_KS_STEMS` | `fixar` [fikˈsaɾ], `hidróxido` [iˈdɾɔksidu] |
@@ -161,9 +154,9 @@ The value of an unstressed word-initial ⟨e⟩ depends on its first syllable. M
 | closed by another consonant | `PT_INITIAL_E_CODA_CANDIDATE_*` | [e], [ɛ], [i], [ɨ] | `eclipse` [eˈklipsɨ], `ecler` [eˈklɛɾ] |
 | ⟨es⟩, ⟨ex⟩, ⟨e⟩ + vowel, ⟨e⟩ + coda nasal | other rules | unchanged | `estar` [iʃˈtaɾ], `eólico` [eˈɔliku], `entrar` [ẽˈtɾaɾ] |
 
-The source gives [i] in an open syllable and [ɛ] before a coda /L/. Before a coda /R/ it gives variation between [i], [e] and [ɛ], so Infopédia decides the order. Infopédia writes [ɛ] first in 50 of the 73 single words with a coda ⟨r⟩. Before a stop and another consonant the `PT_CODA_STOP` rules give [ɛ] (see the section on unstressed vowels before a stop). No source read names the other codas or an obstruent before a liquid. There the default stays [e], and the [ɛ] candidate rests on Infopédia only. In an open syllable Infopédia writes [i] first in 747 of 1,553 single words, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. A silent ⟨h⟩ does not change the position: the ⟨e⟩ of ⟨he⟩ begins the spoken word, and Vigário (2003: 93) writes that an initial front vowel is never [ɨ]. `PT_INITIAL_HE_OPEN` gives [ɛ] by default (`helicóptero` [ɛliˈkɔptɨɾu]). `PT_INITIAL_HE_RAISED` lists the Infopédia stems with [i] (`herói` [iˈɾɔj], `hesitar` [iziˈtaɾ]), and `PT_INITIAL_HE_CLOSE` those with [e] (`herança` [eˈɾɐ̃sɐ]).
+The source gives [i] in an open syllable and [ɛ] before a coda /L/. Before a coda /R/ it gives variation between [i], [e] and [ɛ], so Infopédia decides the order. Infopédia writes [ɛ] first in 50 of the 73 single words with a coda ⟨r⟩. Before a stop and another consonant the `PT_CODA_STOP` rules give [ɛ] (see the section on unstressed vowels before a stop). No source read names the other codas or an obstruent before a liquid. There the default stays [e], and the [ɛ] candidate rests on Infopédia only. In an open syllable Infopédia writes [i] first in 747 of 1,553 single words, [e] in 496 and [ɛ] in 303. Infopédia carries the Lisbon assumption. A silent ⟨h⟩ does not change the position: the ⟨e⟩ of ⟨he⟩ begins the spoken word, and Vigário (2003: 93) writes that an initial front vowel is never [ɨ]. `PT_INITIAL_HE_OPEN` gives [ɛ] by default (`helicóptero` [ɛliˈkɔptɨɾu]). The words with [i], such as *herói* and *hesitar*, and those with [e], such as *herança*, are in o2i-lexicons.
 
-Two verbs have their own rule. `PT_INITIAL_E_ERGUER` gives [i] in `erguer` [iɾˈɡeɾ], the value of Vigário (2003: 93, ex. 135) and of the passage of Cunha & Cintra. `PT_INITIAL_E_ECOAR` gives [e] in `ecoar` [eˈkwaɾ], as Infopédia does. A stressed word-initial ⟨e⟩ keeps the `word_initial` row and the word lists: `elmo` [ˈɛɫmu]. The conjunction `e` stays [i].
+Two verbs have another vowel, and o2i-lexicons holds them: *erguer* with [i] (Vigário 2003: 93, ex. 135, and the passage of Cunha & Cintra) and *ecoar* with [e] (Infopédia). A stressed word-initial ⟨e⟩ keeps the `word_initial` row: `elmo` [ˈeɫmu]. The conjunction `e` stays [i].
 
 ## Word-initial ⟨o⟩
 
@@ -253,7 +246,7 @@ Cunha and Cintra name each ending as a suffix. The rule notes quote the grammar 
 
 ### In listed words
 
-The rules `PT_WORD_CLOSE_E` and `PT_WORD_CLOSE_O` list frequent words with a close vowel that no ending shows: `teve` [ˈtevɨ], `devo` [ˈdevu], `conheço` [kuˈɲesu], `cabeça` [kɐˈbesɐ], `senhora` [sɨˈɲoɾɐ], `foste` [ˈfoʃtɨ]. `PT_WORD_OPEN_E` and `PT_WORD_OPEN_O` list words that another rule closes: `ordem` [ˈɔɾdɐ̃j̃], `major` [mɐˈʒɔɾ]. A dictionary word is in a list only when Infopédia gives the height and WikiPron, if it has the word, gives it too. A form that only WikiPron has is in a list only when WikiPron gives one height. The verb forms follow the conjugation of Cunha and Cintra (pp. 429-433).
+The rules `PT_WORD_CLOSE_E` and `PT_WORD_CLOSE_O` list frequent words with a close vowel that no ending shows: `dedo` [ˈdedu], `folha` [ˈfoʎɐ], `foste` [ˈfoʃtɨ]. `PT_WORD_OPEN_E` lists words that another rule closes: `flecha` [ˈflɛʃɐ]. The other words, such as *cabeça*, *senhora* and *ordem*, are in o2i-lexicons. A dictionary word is in a list only when Infopédia gives the height and WikiPron, if it has the word, gives it too. A form that only WikiPron has is in a list only when WikiPron gives one height. The verb forms follow the conjugation of Cunha and Cintra (pp. 429-433).
 
 ### Before ⟨m⟩ and ⟨n⟩
 
@@ -294,7 +287,7 @@ A verb with a strong perfect stem has an open [ɛ] in the endings of that stem. 
 
 The feminine and the plural of ⟨-oso⟩ keep the open vowel, because only the masculine singular closes it. The gate of `PT_SUFFIX_OSO_CLOSE` is the word-final ⟨o⟩, so these forms do not match: `famosa` [fɐˈmɔzɐ], `famosos` [fɐˈmɔzuʃ].
 
-Other word lists set the height of frequent words outside the suffix classes. The lists `PT_LEX_CLOSE_O` and `PT_LEX_CLOSE_E` pin a close vowel (`sopa`, `como`, `fresco`). `PT_LEX_CLOSE_O` also holds the 25 single words in ⟨-orto⟩, because Infopédia writes [o] in all of them: `porto` [ˈpoɾtu], `desporto` [dɨʃˈpoɾtu], `morto` [ˈmoɾtu], `conforto` [kõˈfoɾtu]. A suffix rule would also catch verb forms such as `suporto`, so the words stay in a list. The list also holds words of the Cunha and Cintra class of close-vowel nouns that open in the plural, where Infopédia writes [o]: `corpo` [ˈkoɾpu], `povo` [ˈpovu], `jogo` [ˈʒoɡu]. Their plurals keep the open vowel: `corpos` [ˈkɔɾpuʃ]. The same page lists nouns that keep the close vowel in the plural, and the list holds both forms: `bolo` [ˈbolu], `bolos` [ˈboluʃ]. A stressed word-initial ⟨o⟩ takes the close first value of its row, so `PT_LEX_OPEN_O` names `olhos`, `ossos` and `ovos`. The lists `PT_LEX_OPEN_O` and `PT_LEX_OPEN_E` pin an open vowel (`sol`, `forte`, `terra`, `dez`). The rule `PT_LEX_X_S` gives the ⟨x⟩ of the stem ⟨troux-⟩ of *trazer* as [s].
+Other word lists set the height of frequent words outside the suffix classes. The lists `PT_LEX_CLOSE_O` and `PT_LEX_CLOSE_E` pin a close vowel (`sopa`, `como`, `fresco`). Infopédia writes [o] in the 25 single words in ⟨-orto⟩. A suffix rule would also catch verb forms such as `suporto`, so `PT_LEX_CLOSE_O` lists `porto` [ˈpoɾtu] and `conforto` [kõˈfoɾtu], and o2i-lexicons holds the rest, such as *desporto* and *morto*. The list also holds words of the Cunha and Cintra class of close-vowel nouns that open in the plural, where Infopédia writes [o]: `corpo` [ˈkoɾpu], `povo` [ˈpovu], `jogo` [ˈʒoɡu]. Their plurals keep the open vowel: `corpos` [ˈkɔɾpuʃ]. The same page lists nouns that keep the close vowel in the plural, and the list holds both forms: `bolo` [ˈbolu], `bolos` [ˈboluʃ]. A stressed word-initial ⟨o⟩ takes the close first value of its row, so `PT_LEX_OPEN_O` names `olhos`, `ossos` and `ovos`. The lists `PT_LEX_OPEN_O` and `PT_LEX_OPEN_E` pin an open vowel (`sol`, `forte`, `terra`, `dez`). The rule `PT_LEX_X_S` gives the ⟨x⟩ of the stem ⟨troux-⟩ of *trazer* as [s].
 
 Porto, Braga and Terceira have their own process for the stressed mid vowels, so they switch these rules off. The African and Asian varieties, Barranquenho and the creoles also switch them off, because no source for them was read.
 

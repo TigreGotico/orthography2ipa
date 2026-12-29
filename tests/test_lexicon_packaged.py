@@ -184,13 +184,13 @@ def test_lexicon_dir_beats_packaged(installed_en, tmp_path):
 def test_packaged_beats_the_word_rows_except_for_a_cliticless_word(providers, tmp_path):
     installed, _ = providers
     assert orthography2ipa.get("en-GB").word_exceptions["the"] == "ðə"
-    assert "garage" in orthography2ipa.get("en-GB").word_exceptions
-    packaged = tsv(tmp_path, "packaged.tsv", f"boatswain\t{BOATSWAIN}\ngarage\tˈtɛst\nthe\tθiː\n")
+    assert "drawer" in orthography2ipa.get("en-GB").word_exceptions
+    packaged = tsv(tmp_path, "packaged.tsv", f"boatswain\t{BOATSWAIN}\ndrawer\tˈtɛst\nthe\tθiː\n")
     installed.append(_EntryPoint("en-GB", lambda code: packaged))
     orthography2ipa.use_packaged_lexicons()
     engine = orthography2ipa.G2P("en-GB")
     assert engine.transcribe_word("boatswain") == BOATSWAIN
-    assert engine.transcribe_word("garage") == "ˈtɛst"
+    assert engine.transcribe_word("drawer") == "ˈtɛst"
     assert engine.transcribe_word("the") == "ðə"
 
 

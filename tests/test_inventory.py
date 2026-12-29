@@ -317,12 +317,11 @@ KNOWN_DEAD_RULES = {
     # Afrikaans has no /z/ (Donaldson, *A Grammar of Afrikaans*, Mouton de
     # Gruyter 1993, ch. 1: ⟨z⟩ is not part of the inventory, and ⟨s⟩ is
     # voiceless everywhere), so the /z/ member of nl-NL's coda-devoicing series
-    # has no target here. The other members are live. af has no ⟨veld⟩ or ⟨qu⟩
-    # key, so NL_CODA_DEVOICE_VELD and NL_QU_FRENCH_K have no slot to match.
+    # has no target here. The other members are live. af has no ⟨veld⟩
+    # key, so NL_CODA_DEVOICE_VELD has no slot to match.
     # af reads ⟨ij⟩ as /əi/, so NL_LIJK_SCHWA, which targets /ɛi aːi/, has no
     # target either.
-    "af": {"NL_CODA_DEVOICE_Z", "NL_CODA_DEVOICE_VELD", "NL_QU_FRENCH_K",
-           "NL_LIJK_SCHWA"},
+    "af": {"NL_CODA_DEVOICE_Z", "NL_CODA_DEVOICE_VELD", "NL_LIJK_SCHWA"},
     # pnb-PK (Shahmukhi abjad, no inherent vowel): the inherent-vowel half
     # of each word-initial *DH rule pair has no ``Cə`` slot to match.
     "pnb-PK": {"PA_DH_INITIAL_ɡ˩_0", "PA_DH_INITIAL_dʒ˩_0", "PA_DH_INITIAL_ɖ˩_0", "PA_DH_INITIAL_d̪˩_0", "PA_DH_INITIAL_b˩_0"},

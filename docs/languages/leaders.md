@@ -14,13 +14,13 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 
 | Tag | Resolved spec | Spec tier | Best gold dataset | N | PER | 95% CI | Provenance tier | Page |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- |
-| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1581 | 0.1573 to 0.1590 | lexicon-derived | [pt-PT.md](pt-PT.md) |
-| `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1117 | 0.1098 to 0.1137 | lexicon-derived | [pt-BR.md](pt-BR.md) |
+| `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1664 | 0.1655 to 0.1673 | lexicon-derived | [pt-PT.md](pt-PT.md) |
+| `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1172 | 0.1154 to 0.1191 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
 | `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0577 | 0.0572 to 0.0581 | machine-generated | [fr-FR.md](fr-FR.md) |
-| `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0172 | 0.0170 to 0.0174 | lexicon-unverified | [it-IT.md](it-IT.md) |
+| `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0206 | 0.0204 to 0.0207 | lexicon-unverified | [it-IT.md](it-IT.md) |
 | `de-DE` | `de-DE` | research | `ipadict` | 777785 | 0.2066 | 0.2063 to 0.2069 | crowd-scraped | [de-DE.md](de-DE.md) |
-| `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1495 | 0.1483 to 0.1507 | crowd-scraped | [nl-NL.md](nl-NL.md) |
+| `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1576 | 0.1564 to 0.1588 | crowd-scraped | [nl-NL.md](nl-NL.md) |
 | `da-DK` | `da` (no `da-DK` spec) | research | `wikipron` | 4331 | 0.3455 | 0.3386 to 0.3524 | crowd-scraped | [da.md](da.md) |
 | `kab` | `kab` | research | `vox_communis` | 54545 | 0.2071 | 0.2059 to 0.2083 | epitran-derived (does not gate) | [kab.md](kab.md) |
 | `hi-IN` | `hi` (no `hi-IN` spec) | research | `wikipron` | 30376 | 0.1203 | 0.1192 to 0.1215 | crowd-scraped | [hi.md](hi.md) |

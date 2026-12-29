@@ -341,20 +341,12 @@
     {"id": "PT_O_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
     {"id": "PT_O_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
     {"id": "PT_M_BEFORE_N", "phonemes": [], "surface": "", "notes": "DISABLED: the rule keeps the consonant of ⟨mn⟩ where European Portuguese has a nasal vowel mark, and the inventory of this spec has no such mark."},
-    {"id": "PT_INITIAL_HE_RAISED", "phonemes": [], "surface": "i", "notes": "DISABLED for Angolar. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
-    {
-      "id": "PT_INITIAL_E_ERGUER",
-      "phonemes": [],
-      "surface": "",
-      "notes": "DISABLED: this spec switches the PT_INITIAL_E rules off, because they describe European Portuguese and no source for this language was read. This rule is one of them."
-    },
     {
       "id": "PT_TRANS_VOICED_S",
       "phonemes": [],
       "surface": "",
       "notes": "DISABLED: the [z] of trans- is a European Portuguese reading (Infopédia), and no source for this language was read."
     },
-    {"id": "PT_INITIAL_HE_CLOSE", "phonemes": [], "surface": "e", "notes": "DISABLED for Angolar. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Angolar. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
     {
       "id": "PT_PRETONIC_U_GLIDE",
@@ -465,25 +457,19 @@
       "notes": "DISABLED for Angolar, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Angolar was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_OI",
-      "phonemes": [],
-      "surface": "ɔ",
-      "notes": "DISABLED for Angolar, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Angolar was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
-    },
-    {
       "id": "PT_WORD_OPEN_E",
       "phonemes": [],
       "surface": "ɛ",
       "notes": "DISABLED for Angolar, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Angolar was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_OPEN_O",
+      "id": "PT_WORD_CLOSE_E",
       "phonemes": [],
-      "surface": "ɔ",
+      "surface": "e",
       "notes": "DISABLED for Angolar, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Angolar was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
-      "id": "PT_WORD_CLOSE_E",
+      "id": "PT_VERB_TER_CLOSE_E",
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Angolar, a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Angolar was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."

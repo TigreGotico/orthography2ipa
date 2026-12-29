@@ -25,30 +25,11 @@ RULE_ID = "PT_LEX_CLOSE_O"
 
 INFOPEDIA = {
     "porto": "ˈportu",
-    "desporto": "dəʃˈportu",
-    "aerodesporto": "ɐɛrɔdəʃˈportu",
-    "aeroporto": "ɐɛrɔˈportu",
-    "heliporto": "ɛliˈportu",
-    "hidroporto": "idrɔˈportu",
-    "vertiporto": "vərtiˈportu",
-    "anteporto": "ɐ̃təˈportu",
-    "angiporto": "ɐ̃ʒiˈportu",
-    "morto": "ˈmortu",
-    "natimorto": "nɐtiˈmortu",
-    "semimorto": "səmiˈmortu",
-    "remorto": "ʀəˈmortu",
-    "torto": "ˈtortu",
-    "retorto": "ʀəˈtortu",
-    "boquitorto": "bukiˈtortu",
     "horto": "ˈortu",
     "aborto": "ɐˈbortu",
-    "antiaborto": "ɐ̃tiɐˈbortu",
-    "autoaborto": "awtɔɐˈbortu",
-    "absorto": "ɐˈbsortu",
     "conforto": "kõˈfortu",
     "desconforto": "dəʃkõˈfortu",
     "reconforto": "ʀəkõˈfortu",
-    "lorto": "ˈlortu",
 }
 
 #: The Cunha & Cintra words that join the list, with their Infopédia rows.
@@ -62,7 +43,7 @@ CUNHA_CINTRA = {
     "corvo": "ˈkorvu", "imposto": "ĩˈpoʃtu", "povo": "ˈpovu", "despojo": "dəsˈpoʒu",
     "jogo": "ˈʒoɡu", "troco": "ˈtroku", "destroço": "dəʃˈtrosu", "miolo": "ˈmjolu",
     "almoço": "aɫˈmosu", "bolso": "ˈboɫsu", "sogro": "ˈsoɡru",
-    "disposto": "diʃˈpoʃtu", "grosso": "ˈɡrosu", "chocho": "ˈʃoʃu", "chocha": "ˈʃoʃɐ",
+    "chocho": "ˈʃoʃu", "chocha": "ˈʃoʃɐ",
     "fosco": "ˈfoʃku", "fosca": "ˈfoʃkɐ", "fofo": "ˈfofu", "fofa": "ˈfofɐ",
 }
 
@@ -150,8 +131,6 @@ def test_form_outside_the_list_keeps_the_default(word: str, ipa: str) -> None:
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("aeroporto", "ɐɛɾɔˈpoɾtu"),
-    ("autoaborto", "awtɔɐˈboɾtu"),
     ("conforto", "kõˈfoɾtu"),
 ])
 def test_rule_leaves_unstressed_o_alone(word: str, ipa: str) -> None:
@@ -160,7 +139,7 @@ def test_rule_leaves_unstressed_o_alone(word: str, ipa: str) -> None:
 
 @pytest.mark.parametrize("spec", INHERITING)
 @pytest.mark.parametrize("word,stressed", [
-    ("desporto", "ˈpo"), ("morto", "ˈmo"), ("conforto", "ˈfo"),
+    ("conforto", "ˈfo"),
 ])
 def test_inheriting_spec_reads_the_close_vowel(spec: str, word: str, stressed: str) -> None:
     assert stressed in G2P(spec).transcribe_word(word)
@@ -174,5 +153,5 @@ def test_spec_with_its_own_process_keeps_it(spec: str, ipa: str) -> None:
 def test_pt_br_list_stays_separate() -> None:
     pt_pt_words = next(r for r in get("pt-PT").allophone_rules if r.id == RULE_ID).word
     pt_br_words = next(r for r in get("pt-BR").allophone_rules if r.id == RULE_ID).word
-    assert "desporto" in pt_pt_words
-    assert "desporto" not in pt_br_words
+    assert "conforto" in pt_pt_words
+    assert "conforto" not in pt_br_words

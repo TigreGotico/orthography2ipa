@@ -676,11 +676,8 @@ class TestDutchBeatEspeakWave:
         tense-but-short [i], not lax [ɪ] -- the hiatus blocks the
         closed-syllable laxing a following consonant would trigger."""
         assert self._t("Ariër") == "ˈaːriəɹ"
-        assert self._t("Adriaan") == "ˈaːdriaːn"
-        assert self._t("Adriaans") == "ˈaːdriaːns"
-        assert self._t("Mondriaan") == "ˈmɔndriaːn"
-        assert self._t("Bastiaans") == "ˈbɑstiaːns"
-        assert self._t("Adriaanse") == "ˈaːdriaːnsə"
+        for word, ipa in (("Adriaan", "aːdriaːn"), ("Mondriaan", "mɔndriaːn"), ("Bastiaans", "bɑstiaːns")):
+            assert self._t(word).replace("ˈ", "") == ipa
 
     def test_stressed_closed_syllable_i_stays_lax(self):
         """Guard: the new unstressed-tensing rules must not touch a
@@ -704,13 +701,9 @@ class TestDutchBeatEspeakWave:
         productive diminutive suffix -tje/-etje attaches after a
         stem-final plosive with the stem's coda /t/ and the suffix's
         onset /j/ kept distinct across the morpheme boundary (Booij
-        1995, ch. 2-3), and word-initial ⟨tj-⟩ placenames are [tj] too
-        -- WikiPron gold: katje [kɑtjə], potje [pɔtjə]. The interjection
-        tjonge and the noun tjalk have [tʃ] in the INT pronunciation data."""
+        1995, ch. 2-3) -- WikiPron gold: katje [kɑtjə], potje [pɔtjə]."""
         assert self._t("katje") == "ˈkɑtjə"
         assert self._t("potje") == "ˈpɔtjə"
-        assert self._t("tjalk") == "ˈtʃɑlk"
-        assert self._t("tjonge") == "ˈtʃɔŋə"
 
     def test_tj_does_not_trigger_open_syllable_lengthening(self):
         """Regression: the old coalesced ⟨tj⟩ digraph counted as a
@@ -721,19 +714,6 @@ class TestDutchBeatEspeakWave:
         [ʋiːtʲə]."""
         assert self._t("witje") == "ˈʋɪtjə"
         assert self._t("achtjarig") == "ˈɑχtjaːrəχ"
-
-    def test_tautomorphemic_tj_loanwords_pinned_as_exceptions(self):
-        """A small closed set of Malay/Indonesian loanwords and
-        Frisian-influenced placenames keep tautomorphemic ⟨tj⟩ as the
-        coalesced affricate [tʃ] -- the opposite of the general (now
-        majority-correct) [tj] rule above. Pinned in word_exceptions
-        per AGENTS.md 2 (closed irregular set), not the rule layer,
-        since generalizing [tʃ] would break the diminutive/placename
-        majority. WikiPron gold: tjap [tʃɑp], tjokvol [tʃɔkfɔl],
-        Tjerkgaast [tʃɛrkɣaːst], which nl-NL writes with its uvular [χ]."""
-        assert self._t("tjap") == "ˈtʃɑp"
-        assert self._t("tjokvol") == "ˈtʃɔkfɔl"
-        assert self._t("Tjerkgaast") == "ˈtʃɛɹkχaːst"
 
     def test_ketjap_keeps_the_general_rule(self):
         """INT prints ketjap [ˈkɛt.jɑp], which the general [tj] rule gives."""

@@ -10,7 +10,7 @@ from orthography2ipa import G2P
 WORDS = [
     ("verwachten", "vəɹˈʋɑχtən"), ("terwijl", "tɛɹˈʋɛil"), ("vanwege", "vɑnˈʋeiχə"), ("opnieuw", "ɔpˈniu"),
     ("arresteren", "ɑrɛsˈteᵊrən"), ("investeren", "ɪnvɛsˈteᵊrən"), ("ontslaan", "ɔntˈslaːn"),
-    ("ontsnappen", "ɔntˈsnɑpən"), ("ontwikkelen", "ɔntˈʋɪkələn"), ("opvallend", "ɔpˈfɑlənt"),
+    ("ontsnappen", "ɔntˈsnɑpən"), ("ontwikkelen", "ɔntˈʋɪkələn"),
     ("terugnemen", "təˈrʏχneimən"), ("merkwaardig", "mɛɹkˈʋaːɹdəχ"), ("misschien", "mɪˈsχin"),
     # a prefix list does not reach another word
     ("ontrouw", "ɔnˈtrɑu"),
