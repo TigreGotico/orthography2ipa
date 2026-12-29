@@ -354,6 +354,175 @@
   },
   "allophone_rules": [
     {
+      "id": "NL_CI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_TSH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_TSH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_TSH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_TSH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_TI_SH_IEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CTI_GLIDE_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_CTI_GLIDE_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch has no palatal here. English Wiktionary, entry officieel, gives /ˌɔ.fiˈʃeːl/ for the Netherlands and /ˌɔ.fiˈsjeːl/, /ˌɔ.fi.siˈeːl/ for Belgium."
+    },
+    {
+      "id": "NL_IELE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its surface is the Netherlandic diphthong. Verhoeven (2005, JIPA 35(2), pp. 245-246) gives Belgian Dutch monophthongs, so a rule of this spec writes [eː]."
+    },
+    {
+      "id": "NL_IEE_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its surface is the Netherlandic diphthong. Verhoeven (2005, JIPA 35(2), pp. 245-246) gives Belgian Dutch monophthongs, so a rule of this spec writes [eː]."
+    },
+    {
+      "id": "NL_IEE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its surface is the Netherlandic diphthong. Verhoeven (2005, JIPA 35(2), pp. 245-246) gives Belgian Dutch monophthongs, so a rule of this spec writes [eː]."
+    },
+    {
+      "id": "NL_BE_IELE_TENSE",
+      "surface": "eː",
+      "phonemes": [
+        "ə",
+        "eː",
+        "ɛ"
+      ],
+      "grapheme": [
+        "ë"
+      ],
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The ⟨ë⟩ of ⟨-iële⟩ has the vowel of the base in ⟨-ieel⟩: officieel ɔ.fiː.ˈʃeːl (INT pronunciation data)."
+    },
+    {
+      "id": "NL_BE_IEE_TENSE",
+      "surface": "eː",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "eː"
+      ],
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme": [
+        "l",
+        "t",
+        "r"
+      ],
+      "source_id": "taalunie2016",
+      "locator": "§9.3, pp. 96-97",
+      "citation_status": "cited",
+      "notes": "Taalunie (2016, Technische Handleiding, §9.3, p. 96): no trema stands \"op de letter die volgt op een i, bijvoorbeeld in lawaaierig, breien en artificieel\". §3.5.3.1 (p. 35) has ⟨ieë⟩ after a stressed ⟨ie⟩. So ⟨iee⟩ in one part of a word is ⟨i⟩ and ⟨ee⟩. INT: gelieerd xə.liː.ˈjeːrt."
+    },
+    {
       "id": "NL_MID_TENSE_CENTRING_BEFORE_R_E",
       "phonemes": [],
       "surface": "",

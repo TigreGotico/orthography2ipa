@@ -39,7 +39,7 @@ M.SEMANTICS = {
   internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
+  ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -3206,6 +3206,21 @@ function P:_split_first_nucleus(syll)
   return {sl(syll, 0, i), sl(syll, i)}
 end
 
+-- Whether the cut divides an entry of ipa_diphthongs whose first half is not the last letter of written.
+function P:_one_nucleus(written, head, tail)
+  local last = self:lower(sl(written, math.max(slen(written) - 1, 0)))
+  for _, d in ipairs(self.stress.ipa_diphthongs or {}) do
+    if last ~= sl(d, 0, 1) then
+      for i = 1, slen(d) - 1 do
+        if slen(head) >= i and sl(head, slen(head) - i) == sl(d, 0, i) and startswith(tail, sl(d, i), 0) then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+
 function P:_align(syllables, ipa_sylls)
   local contacts = self:_vowel_contacts(syllables)
   if next(contacts) == nil then return nil end
@@ -3216,6 +3231,7 @@ function P:_align(syllables, ipa_sylls)
   for k = 1, #syllables - 1 do
     local kind = contacts[k]
     local cut = kind and self:_split_first_nucleus(pending) or nil
+    if kind == "hiatus" and cut ~= nil and self:_one_nucleus(syllables[k], cut[1], cut[2]) then cut = nil end
     if kind == "merge" and cut ~= nil then
       slots[#slots + 1] = #out
     else
