@@ -59,6 +59,10 @@
   "it-IT.jsonl",
   54
  ],
+ "compound_first_parts": [
+  "pt-PT-compound-first-parts.jsonl",
+  7
+ ],
  "compound_last": [
   "pt-PT-x-medieval.jsonl",
   20
