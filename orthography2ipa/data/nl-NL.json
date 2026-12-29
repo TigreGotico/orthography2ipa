@@ -758,6 +758,16 @@
       "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
       "pages": null,
       "notes": "CC BY. An automated conversion of INT data sources, not manually revised"
+    },
+    {
+      "id": "ans_n_deletie",
+      "author": "Algemene Nederlandse Spraakkunst",
+      "year": 2020,
+      "title": "Deletie van n (§1.5.2.7)",
+      "publisher": "Instituut voor de Nederlandse Taal",
+      "url": "URL",
+      "pages": null,
+      "notes": null
     }
   ],
   "wikipedia": [
@@ -14439,6 +14449,62 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): aangenaam ˈaːŋ.ɣə.naːm. ANS §1.2.1.3 has the same sequence in hangar (hɑŋɣar), and §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_LINKING_EN",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "f",
+        "h",
+        "j",
+        "l",
+        "m",
+        "p",
+        "pp",
+        "r",
+        "v",
+        "w",
+        "z",
+        "sch",
+        "ch"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "ANS §1.5.2.7: \"Ook op het einde van het eerste prosodisch woord in samenstellingen en afleidingen, kan de n die wordt voorafgegaan door een sjwa worden weggelaten\": regen-pak [reɣəpɑk], open-baar [opəba:r]; openlijk [opələk]. INT drops this [n]: ziekenhuis, eigenlijk, dierenwinkel. The [n] at the end of a word stays: the ANS (§1.1.2.1.6) accepts it, above all in reading aloud."
+    },
+    {
+      "id": "NL_LINKING_EN_K",
+      "phonemes": [
+        "ŋk"
+      ],
+      "surface": "k",
+      "grapheme": [
+        "nk"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "ANS §1.5.2.7: \"Ook op het einde van het eerste prosodisch woord in samenstellingen en afleidingen, kan de n die wordt voorafgegaan door een sjwa worden weggelaten\": regen-pak [reɣəpɑk], open-baar [opəba:r]; openlijk [opələk]. INT drops this [n]: ziekenhuis, eigenlijk, dierenwinkel. The [n] at the end of a word stays: the ANS (§1.1.2.1.6) accepts it, above all in reading aloud."
     },
     {
       "id": "NL_N_LABIAL_ASSIMILATION",
