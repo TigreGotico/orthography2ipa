@@ -170,10 +170,10 @@ def test_a_stray_apostrophe_does_not_crash(text):
 
 
 def test_every_vowel_initial_exception_is_tested():
-    # 49 entries: 46 content words and forms of avoir and être that a clitic
+    # 46 entries: 43 content words and forms of avoir and être that a clitic
     # can precede (l'eut, d'étions is not said but reads the same way), and
     # the three verb forms.
-    assert len(VOWEL_INITIAL_EXCEPTIONS) == 49
+    assert len(VOWEL_INITIAL_EXCEPTIONS) == 46
     assert VERB_FORMS <= set(VOWEL_INITIAL_EXCEPTIONS)
 
 

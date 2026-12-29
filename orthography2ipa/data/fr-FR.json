@@ -669,21 +669,10 @@
       "left_context": "^tus$",
       "right_context": "",
       "left_joined_spelling": "^tous$",
-      "right_joined_spelling": "^(?:les|[mtscd]es|[nv]os|leurs|ceux|deux|trois|quatre|cas|c[oô]tés|points|sens|genres|risques|pays|temps|types|publics|niveaux|(?:tous-)?terrains|jours|feux)$",
+      "right_joined_spelling": "^(?:les|[mtscd]es|[nv]os|leurs|ceux|deux|trois|quatre)$",
       "transform": "tu",
       "obligatory": true,
-      "notes": "tous les jours [tu le ʒuʁ], tous mes amis, tous ceux, tous deux. tous is [tu] before the article or a noun that it determines, and the pronoun [tus] elsewhere (ils sont tous là, tous sont venus, pour tous). Martinon (1913: 304): l's se prononce dans le monosyllabe tous, non suivi de l'article ou d'un substantif devant lequel il est adjectif. The word entry tous is the pronoun [tus], and this rule takes the [s] away. The nouns after a bare tous are those of set phrases (en tous cas, de tous côtés, tous risques)."
-    },
-    {
-      "id": "FR_TOUS_DETERMINER_Z",
-      "name": "tous before a noun in a vowel",
-      "left_context": "^tus$",
-      "right_context": "",
-      "left_joined_spelling": "^tous$",
-      "right_joined_spelling": "^(?:azimuts|égards|âges|horizons)$",
-      "transform": "tuz‿",
-      "obligatory": true,
-      "notes": "tous azimuts [tuz‿azimyt], à tous égards, de tous âges. tous is [tu] before the article or a noun that it determines, and the pronoun [tus] elsewhere (ils sont tous là, tous sont venus, pour tous). Martinon (1913: 304): l's se prononce dans le monosyllabe tous, non suivi de l'article ou d'un substantif devant lequel il est adjectif. The word entry tous is the pronoun [tus], and this rule takes the [s] away."
+      "notes": "tous is [tu] before a determiner, a numeral or ceux, and the pronoun [tus] elsewhere: tous les jours [tu le ʒuʁ], tous mes amis, tous ceux, tous deux; ils sont tous là, tous sont venus, pour tous. Martinon (1913: 304): l's se prononce dans le monosyllabe tous, non suivi de l'article ou d'un substantif devant lequel il est adjectif. The word entry tous is the pronoun [tus], and this rule takes the [s] away. A rule on spelling cannot tell a bare noun, so tous keeps its [s] in de tous côtés."
     },
     {
       "id": "FR_H_ASPIRE_BLOCKS_LINK",
@@ -791,34 +780,34 @@
     },
     {
       "id": "FR_COMPOUND_T",
-      "name": "t inside a compound",
-      "left_context": "$",
-      "right_context": "",
-      "right_joined_spelling": "^(?:peut-être|avant-hier|mot-à|pot-au)$",
+      "name": "t before a hyphen",
+      "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "right_joined_spelling": "^(?!(?:vingt|cent|et)-)[^-]*[td]-(?!(?:et|ou)$)",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "The first member of these compounds links with [t]: peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ], mot-à-mot, pot-au-feu. Martinon (1913: 367): avant-hier a quatre syllabes, et la liaison s'y impose; 95: mot-à-mot, pot-à-l'eau, pot-au-lait, pot-au-feu; Lexique 3.83 (New et al. 2004): peut-être [p2tEtR]."
+      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen: peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ], prêt-à-porter, pied-à-terre, pot-au-feu. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots composés, comme Champs-Élysées ou États-Unis; 367: avant-hier a quatre syllabes, et la liaison s'y impose; 95: mot-à-mot, pot-à-l'eau, pot-au-lait, pot-au-feu. TLFi PEUT-ÊTRE [pøtɛtʁ]. A consonant that sounds before the hyphen (nord-est) takes no link. vingt and cent before un, and et, have none either (FR_LIAISON_T_NUMERAL)."
     },
     {
       "id": "FR_COMPOUND_Z",
-      "name": "z inside a compound",
-      "left_context": "$",
-      "right_context": "",
-      "right_joined_spelling": "^(?:états-unis|champs-élysées|vis-à)$",
+      "name": "z before a hyphen",
+      "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "right_joined_spelling": "^(?:vis-à|[^-]+[sx]-[^-]+[sx])$",
       "transform": "z‿",
       "obligatory": true,
-      "notes": "The first member of these compounds links with [z]: États-Unis [etaz‿yni], Champs-Élysées [ʃɑ̃z‿elize], vis-à-vis [viz‿a vi]. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots composés comme Champs-Élysées ou États-Unis; 374: vis-à-vis."
+      "notes": "The first part of a plural compound links its mute ⟨s⟩ or ⟨x⟩ with [z] across the hyphen: États-Unis [etaz‿yni], Champs-Élysées [ʃɑ̃z‿elize], beaux-arts; so does the preposition vis-à-vis [viz‿a vi]. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots composés, comme Champs-Élysées ou États-Unis; 374: vis-à-vis. The rule asks for the plural letter on both parts, because two names that a hyphen joins (Louis-Antoine, Paris-Orly) are not a compound of this kind. sous- is FR_LIAISON_Z_PREPOSITION."
     },
     {
       "id": "FR_NO_LIAISON_BEFORE_FUNCTION_WORD",
       "name": "an adjective or adverb not before its noun",
       "left_context": "$",
       "right_context": "",
-      "left_joined_spelling": "^(?:grand|petit|saint|second|gros|gras|bas|long|premier|dernier|léger|bon|certain|lointain|vain|vilain|prochain|plein|ancien|faux|mauvais|vieux|mon|ton|son|plus|moins|rien|bien|combien|(?:d['’])?autres|petits|grands|vieilles|jeunes|beaux)$",
+      "left_joined_spelling": "^(?:grand|petit|saint|second|gros|bas|long|premier|dernier|léger|bon|certain|lointain|vain|vilain|prochain|plein|ancien|mauvais|vieux|mon|ton|son|plus|moins|rien|bien|combien)$",
       "right_joined_spelling": "^(?:et|ou|à|au|aux|en|y|avec|aussi|encore|alors|ici|assez|envers|aujourd['’]hui|il|elle|on|ils|elles|un|une|est|a|ont|était|avait|étaient|avaient|avril|août|octobre|allez)$",
       "transform": "",
       "obligatory": true,
-      "notes": "The adjectives that link with their noun, mon, ton and son, and the adverbs plus, moins, rien, bien and combien do not link before a word that is never a noun or an adjective: grand et fort, il est grand aussi, les petits ont, rien ou peu, le bien et le mal, le son est, le premier avril. Martinon (1913: 365-366): l'adjectif se lie obligatoirement avec le substantif qui le suit; si l'adjectif n'est pas devant son substantif, il ne se lie plus; 391: no liaison in rien aujourd'hui, rien ou peu, bien ici, bien et vite, combien y a-t-il. A rule on two words cannot see the noun, so this rule names the words that are not one: conjunctions, prepositions, pronouns, some adverbs, and the third-person forms of être and avoir. It comes before the liaison rules, so they do not repeat the list. après, avant and entre are left out, because bon après-midi and son avant-bras link and the rule sees the first member of the compound only."
+      "notes": "The adjectives that link with their noun, mon, ton and son, and the adverbs plus, moins, rien, bien and combien do not link before a word that is never a noun or an adjective: grand et fort, il est grand aussi, rien ou peu, le bien et le mal, le son est, le premier avril. Martinon (1913: 365-366): l'adjectif se lie obligatoirement avec le substantif qui le suit; si l'adjectif n'est pas devant son substantif, il ne se lie plus; 391: no liaison in rien aujourd'hui, rien ou peu, bien ici, bien et vite, combien y a-t-il. A rule on two words cannot see the noun, so this rule names the words that are not one: conjunctions, prepositions, pronouns, some adverbs, and the third-person forms of être and avoir. It comes before the liaison rules, so they do not repeat the list. après, avant and entre are left out, because bon après-midi and son avant-bras link and the rule sees the first member of the compound only."
     },
     {
       "id": "FR_LIAISON_Z_DETERMINER",
@@ -858,10 +847,11 @@
       "name": "z after an adjective before its noun",
       "left_context": "$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "left_spelling": "^(?:gros|gras|bas|faux|mauvais|vieux|grande?s|petite?s|saintes?|secondes?|grosses|longs|longues|premi[eè]re?s|derni[eè]re?s|l[eé]g[eè]re?s|bon(?:ne)?s|anciens|anciennes|beaux|belles|vieilles|nouveaux|nouvelles|jeunes|(?:d['’])?autres|mauvaises|fausses|hautes?s|vrais|vraies|quels|quelles|telle?s|mêmes|meilleure?s|nombreux|nombreuses|différente?s|diverse?s|principaux|principales)$",
+      "left_spelling": "^(?:gros|bas|mauvais|vieux|petite?s|bon(?:ne)?s|meilleure?s|jeunes|jolie?s|gentil(?:le)?s|(?:d['’])?autres|grande?s|mauvaises|pires|vieilles|beaux|belles|longs|longues|grosses|vilaine?s|moindres|nouveaux|nouvelles|premi[eè]re?s|derni[eè]re?s|prochaine?s|sainte?s|seconde?s|basses|ancien(?:ne)?s|lointaine?s|pleine?s|vaine?s|quel(?:le)?s|tel(?:le)?s|mêmes|différente?s|divers(?:es)?)$",
+      "right_joined_spelling": "^(?!(?:et|ou|à|au|aux|en|y|avec|aussi|encore|alors|ici|assez|envers|aujourd['’]hui|il|elle|on|ils|elles|un|une|est|a|ont|était|avait|étaient|avaient|avril|août|octobre|allez)$)",
       "transform": "z‿",
       "obligatory": true,
-      "notes": "An adjective in ⟨s⟩ or ⟨x⟩ links with [z] before its noun: bons amis [bɔ̃z‿ami], petits enfants, autres idées, vieux ami, mauvais état, gros arbre [ɡʁoz‿aʁbʁ], quels autres. OQLF (Contextes de liaisons obligatoires, 2024): la liaison est aussi obligatoire, dans le groupe nominal, entre le nom et l'adjectif qui le précède (de bons amis, le gros arbre); quels autres rabais. Martinon (1913: 376): il va sans dire que l'adjectif se lie avec le substantif qui le suit; 373: bas zétage. The rule names the adjectives that French puts before the noun, a short closed set (Martinon 365: on ne peut mettre devant le substantif, dans la langue courante, qu'un très petit nombre d'adjectifs généralement courts). An adjective used as a noun before a verb (les autres arrivent) links too, which is the optional liaison of the careful register (OQLF, Contextes de liaisons facultatives)."
+      "notes": "An adjective in ⟨s⟩ or ⟨x⟩ links with [z] before its noun: bons amis [bɔ̃z‿ami], petits enfants, autres idées, vieux ami, mauvais état, gros arbre [ɡʁoz‿aʁbʁ], quels autres. OQLF (Contextes de liaisons obligatoires, 2024): la liaison est aussi obligatoire, dans le groupe nominal, entre le nom et l'adjectif qui le précède (de bons amis, le gros arbre); quels autres rabais. Martinon (1913: 376): il va sans dire que l'adjectif se lie avec le substantif qui le suit; 373: bas zétage. The rule names the closed set that a grammar prints. Tsedryk (2023, slides 2 and 3): devant le nom, 16 adjectifs (en général): petit, bon, meilleur, jeune, joli, gentil, autre, grand, mauvais, pire, vieux, beau, long, gros, vilain, moindre, and those of rank (premier, dernier); slides 8 and 9: même, nouveau, prochain. Martinon (1913: 365): saint, second; 373: bas; 386-387: ancien, lointain, plein, vain. quels, tels, mêmes, différents and divers are determiners. Another adjective in front of its noun (de nombreux amis, les vrais amis) is out of the rule. The right words that FR_NO_LIAISON_BEFORE_FUNCTION_WORD names are excluded here too (petits et grands, les petits ont). An adjective used as a noun before another verb (les autres arrivent) links too, which is the optional liaison of the careful register (OQLF, Contextes de liaisons facultatives)."
     },
     {
       "id": "FR_LIAISON_Z_QUANTITY",
@@ -1169,7 +1159,7 @@
       "title": "Comment on prononce le français : traité complet de prononciation pratique avec les noms propres et les mots étrangers",
       "publisher": "Larousse, Paris",
       "url": "https://archive.org/details/commentonprononc00martuoft",
-      "pages": "53, 59, 62, 64, 72, 74, 79, 80, 86, 91, 93, 94, 95, 123, 127, 128, 129, 130, 131, 132, 137, 138, 139, 140, 145, 148, 151, 156, 161, 164, 171, 187, 190, 196, 213, 214, 215, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 265, 266, 269, 270, 275, 284, 285, 294, 304, 328, 329, 330, 331, 333, 334, 335, 336, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
+      "pages": "53, 59, 62, 64, 72, 74, 79, 80, 86, 91, 93, 94, 95, 123, 127, 128, 129, 130, 131, 132, 137, 138, 139, 140, 145, 148, 151, 156, 161, 164, 171, 187, 188, 190, 196, 210, 213, 214, 215, 222, 226, 232, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 270, 275, 284, 285, 294, 304, 319, 328, 329, 330, 331, 333, 334, 335, 336, 337, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
       "notes": "READ (archive.org full scan of the University of Toronto copy; each cited page read in the scan's text). The Paris orthoepic norm of 1913; the allophone rules that cite it give the page and the passage."
     },
     {
@@ -1186,7 +1176,7 @@
       "id": "tlfi",
       "author": "ATILF (CNRS and Université de Lorraine)",
       "year": 2026,
-      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai, geai, mai, délai, essai, balai, obtenir, observer, absurde and moine, section Prononciation et orthographe",
+      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai, geai, mai, obtenir, observer, absurde, moine, bonheur, instinct, distinct, succinct and peut-être, section Prononciation et orthographe",
       "publisher": "CNRTL, online edition",
       "url": "https://www.cnrtl.fr/definition/",
       "pages": null,
@@ -1221,6 +1211,16 @@
       "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23545/la-prononciation/liaisons/changements-phoniques-dans-les-liaisons",
       "pages": null,
       "notes": "READ (web, 2026-12-29; each page is dated 2024). The four articles state which liaisons are obligatory, optional and excluded, and which nasal vowels lose their nasality in liaison. The other pages: /23549 (obligatoires), /23550 (facultatives), /23552 (interdites). The office writes for Quebec; the rules used here are the ones that it states for French in general, and Martinon (1913) agrees except where a note says so."
+    },
+    {
+      "id": "tsedryk2023",
+      "author": "Tsedryk, K.",
+      "year": 2023,
+      "title": "La place des adjectifs (cours FR252)",
+      "publisher": "eCampusOntario Pressbooks",
+      "url": "https://ecampusontario.pressbooks.pub/app/uploads/sites/2980/2023/07/1c-place-des-adjectifs.pdf",
+      "pages": "slides 1-9",
+      "notes": "READ (web PDF, 2026-12-29, all five pages). A university course of French grammar. Slide 2 prints the sixteen adjectives that stand before the noun, slide 3 the adjectives of rank, and slides 7-9 those that change their meaning with their place."
     }
   ],
   "wikipedia": [
@@ -1522,7 +1522,10 @@
     "je": "ʒə",
     "me": "mə",
     "te": "tə",
+    "ville": "vil",
     "mille": "mil",
+    "tranquille": "tʁɑ̃kil",
+    "tranquillement": "tʁɑ̃kilmɑ̃",
     "lille": "lil",
     "fils": "fis",
     "os": "ɔs",
@@ -1687,15 +1690,7 @@
     "eussiez": "ysje",
     "eussent": "ys",
     "étions": "etjɔ̃",
-    "tous": "tus",
-    "œufs": "ø",
-    "bœufs": "bø",
-    "oeufs": "ø",
-    "boeufs": "bø",
-    "travers": "tʁavɛʁ",
-    "envers": "ɑ̃vɛʁ",
-    "univers": "ynivɛʁ",
-    "divers": "divɛʁ"
+    "tous": "tus"
   },
   "timespan": {
     "start_year": 1300,
@@ -1712,6 +1707,18 @@
   },
   "allophone_rules": [
     {
+      "id": "FR_NASAL_BLOCK_PREVOCALIC_AIN",
+      "phonemes": [
+        "ɛ̃"
+      ],
+      "surface": "ɛn",
+      "grapheme": [
+        "ain"
+      ],
+      "followed_by": "vowel",
+      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959)."
+    },
+    {
       "id": "FR_AI_SCHWA_FAIRE",
       "phonemes": [
         "ɛ"
@@ -1727,7 +1734,7 @@
         "s"
       ],
       "followed_by_2": "vowel",
-      "notes": "The ⟨ai⟩ of the forms and derivatives of faire is [ə] before a single ⟨s⟩ and a vowel: faisons [fəzɔ̃], faisait [fəzɛ], faisant, bienfaisant, satisfaisant, faisable. Martinon (1913, p. 86: ai se réduit à un simple e muet dans les formes de faire et les mots dérivés où ai atone est suivi d'un s: nous faisons, je faisais, nous faisions, faisant, bienfaisant, malfaisant, faisable, faiseur; also faisan, faisane, where he says that [ɛ] gains ground). Lexique 3.83 still has [ə] in all of them, faisan included. In French ⟨fais⟩ before a vowel spells only these two families: faisceau and faisselle have another consonant letter after the ⟨s⟩ sound."
+      "notes": "The ⟨ai⟩ of the forms and derivatives of faire is [ə] before a single ⟨s⟩ and a vowel: faisons [fəzɔ̃], faisait [fəzɛ], faisant, bienfaisant, satisfaisant, faisable. Martinon (1913, p. 86: ai se réduit à un simple e muet dans les formes de faire et les mots dérivés où ai atone est suivi d'un s: nous faisons, je faisais, nous faisions, faisant, bienfaisant, malfaisant, faisable, faiseur; also faisan, faisane, where he says that [ɛ] gains ground). In French ⟨fais⟩ before a vowel spells only these two families: faisceau and faisselle have another consonant letter after the ⟨s⟩ sound."
     },
     {
       "id": "FR_AI_FINAL_OPEN",
@@ -1738,14 +1745,16 @@
       "grapheme": [
         "ai"
       ],
-      "word": [
-        "vrai",
-        "mai",
-        "délai",
-        "essai",
-        "balai"
+      "followed_by": "word_boundary",
+      "preceded_by": "consonant",
+      "requires_other_nucleus": false,
+      "word_contains_grapheme_not": [
+        "gai",
+        "quai",
+        "'ai",
+        "’ai"
       ],
-      "notes": "Identity rule ordered before FR_AI_FINAL_CLOSE_MID: the final ⟨ai⟩ of these nouns and of vrai is open. TLFi: VRAI [vʁɛ], MAI [mɛ], DÉLAI [delɛ], ESSAI [esɛ], BALAI [balɛ]. Martinon (1913, p. 80: mai prononcé mé est tout à fait suranné, et aussi incorrect que vrai prononcé vré). The closed [e] stays for the verb endings (j'ai, je parlai, je ferai) and for gai and quai."
+      "notes": "Identity rule ordered before FR_AI_FINAL_CLOSE_MID: the final ⟨ai⟩ of a word of one syllable is open: vrai [vʁɛ], mai [mɛ]. Martinon (1913, p. 79: Ai final, sans consonne, était jadis fermé comme é. Il ne l'est plus guère aujourd'hui que dans j'ai; p. 80: mai prononcé mé est tout à fait suranné, et aussi incorrect que vrai prononcé vré). TLFi: VRAI [vʁɛ], MAI [mɛ]. The closed [e] stays for ai and j'ai, for gai and quai (p. 79: à Paris, on continue à fermer la finale), and for a longer word, where the final ⟨ai⟩ is nearly always a verb ending (je parlai, je ferai)."
     },
     {
       "id": "FR_EMM_INITIAL_NASAL",
@@ -1760,11 +1769,7 @@
       "followed_by_grapheme": [
         "mm"
       ],
-      "word_contains_grapheme_not": [
-        "emma",
-        "emmental"
-      ],
-      "notes": "Word-initial ⟨e⟩ before ⟨mm⟩ is the prefix en-, which keeps its nasal vowel before the doubled letter: emmener [ɑ̃məne], emménager, emmêler. Martinon (1913, p. 132: le son nasal s'est maintenu dans les mots de la famille d'en-nui et dans les composés de la préposition en: en-noblir, em-mener, em-ménager). The proper name Emma and emmental are not compounds of en."
+      "notes": "Word-initial ⟨e⟩ before ⟨mm⟩ is the prefix en-, which keeps its nasal vowel before the doubled letter: emmener [ɑ̃məne], emménager, emmêler. Martinon (1913, p. 132: le son nasal s'est maintenu dans les mots de la famille d'en-nui et dans les composés de la préposition en: en-noblir, em-mener, em-ménager). A name such as Emma does not begin with that preposition, and o2i-lexicons reads it."
     },
     {
       "id": "FR_ENN_INITIAL_NASAL",
@@ -1775,35 +1780,15 @@
       "grapheme": [
         "e"
       ],
+      "preceded_by": "word_boundary",
       "followed_by_grapheme": [
         "nn"
       ],
-      "word_contains_grapheme": [
-        "ennui",
-        "ennuy",
-        "ennobl",
-        "enneig"
+      "word_contains_grapheme_not": [
+        "ennem",
+        "enné"
       ],
-      "notes": "The ⟨e⟩ before ⟨nn⟩ is the nasal [ɑ̃] in the family of ennui and in ennoblir and enneiger, composés of en-: ennui [ɑ̃nɥi], ennuyer, désennuyer, ennoblir. Martinon (1913, p. 132), quoted in FR_EMM_INITIAL_NASAL. ennemi is not one of them: 74, passé de en-nemi nasal à a-nemi, then e-nemi."
-    },
-    {
-      "id": "FR_E_A_BEFORE_MM_NN",
-      "phonemes": [
-        "ə"
-      ],
-      "surface": "a",
-      "grapheme": [
-        "e"
-      ],
-      "followed_by_grapheme": [
-        "nn",
-        "mm"
-      ],
-      "word_contains_grapheme": [
-        "solenn",
-        "femmel"
-      ],
-      "notes": "The ⟨e⟩ before a doubled nasal is [a] in solennel [sɔlanɛl], solennité and in femmelette, beside femme. Martinon (1913, p. 74: que l'e de femme se prononçait a … il en est de même de celui de solennel ou solennité, de rouennais et rouennerie, et des adverbes en -emment; the last are the ending \"emment\")."
+      "notes": "FR_EMM_INITIAL_NASAL before ⟨nn⟩: ennui [ɑ̃nɥi], ennuyer, ennoblir, enneiger. Martinon (1913, p. 132), quoted there. Two beginnings have another vowel: ennemi (p. 74: passé de en-nemi nasal à a-nemi, est devenu depuis e-nemi) and the Greek numeral ennéa-."
     },
     {
       "id": "FR_E_BEFORE_NN_MM",
@@ -1983,10 +1968,11 @@
         "c"
       ],
       "word_contains_grapheme": [
-        "patien",
-        "quotien"
+        "atien",
+        "otien",
+        "itien"
       ],
-      "notes": "FR_IEN_BEFORE_T_C for the words in ⟨-tien-⟩ that are not forms of tenir: patient [pasjɑ̃], patience, impatienter, quotient. Martinon (1913, p. 138, as above; p. 329: patient and patience have the hissing t)."
+      "notes": "FR_IEN_BEFORE_T_C for ⟨-tient⟩ and ⟨-tience⟩ behind ⟨a⟩, ⟨o⟩ or ⟨i⟩: patient [pasjɑ̃], patience, impatienter, quotient. The forms of tenir have another letter there (contient, détient, obtient, appartient, soutient). Martinon (1913, p. 138, as above; p. 333: patient and patience have the hissing t)."
     },
     {
       "id": "FR_TI_T_AFTER_S",
@@ -2021,27 +2007,20 @@
       ],
       "followed_by_2": "vowel",
       "word_contains_grapheme": [
-        "patiem",
-        "entiel",
-        "artiel",
-        "artial",
-        "patial",
-        "nitia",
-        "nitié",
-        "nitie",
-        "itieu",
-        "entieu",
-        "étieu",
-        "utieu",
-        "ectieu"
+        "tiel",
+        "tieu",
+        "tial",
+        "tiau",
+        "tiaire",
+        "tiemm"
       ],
       "word_contains_grapheme_not": [
-        "bénitie"
+        "antial"
       ],
-      "notes": "⟨t⟩ before ⟨i⟩ and a vowel is [s] in learned words: patient [pasjɑ̃], patience, essentiel, essentiellement, partiel, initial, initiative [inisjativ], spatial, partial, ambitieux [ɑ̃bisjø], prétentieux, superstitieux. Martinon (1913, p. 333: -tiaire, -tiel, -tieux, -tion, avec tous leurs dérivés, torrentiel, ambitieux, nuptial, patient, patience; p. 334: la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form). The general rule is not written, because the verb endings (portions, portiez), -tié, -tier, -tière and -tième keep [t] (335-336), so the rule names the learned endings."
+      "notes": "⟨t⟩ is [s] in the learned endings ⟨-tiel⟩, ⟨-tieux⟩, ⟨-tial⟩, ⟨-tiaire⟩ and their derivatives: essentiel, essentiellement, partiel, initial, spatial, ambitieux [ɑ̃bisjø], tertiaire. Martinon (1913, p. 333: à presque tous les mots en -tiaire, -tiel, -tieux, -tion, avec tous leurs dérivés: tertiaire, torrentiel, ambitieux, nuptial, patient, patience; p. 334: la prononciation sifflante est la règle générale). ⟨-tiemment⟩ is the adverb of an adjective in ⟨-tient⟩ (patiemment). Behind ⟨s⟩ the stop stays (FR_TI_T_AFTER_S), and the verb endings (portiez), -tié, -tier, -tière and -tième keep [t] (335-336). So does the prefix anti- before ⟨al⟩ (antialcoolique)."
     },
     {
-      "id": "FR_T_PATIENT",
+      "id": "FR_T_SIBILANT_TIEN",
       "phonemes": [
         "t"
       ],
@@ -2049,14 +2028,17 @@
       "grapheme": [
         "t"
       ],
+      "preceded_by_grapheme": [
+        "a",
+        "o",
+        "i",
+        "ï",
+        "p"
+      ],
       "followed_by_grapheme": [
         "ien"
       ],
-      "word_contains_grapheme": [
-        "patien",
-        "quotien"
-      ],
-      "notes": "FR_T_SIBILANT_LEARNED before the grapheme ⟨ien⟩: patient, patience, impatienter, quotient. Martinon (1913, p. 333: patient, patience)."
+      "notes": "⟨t⟩ is [s] before ⟨ien⟩ when ⟨a⟩, ⟨o⟩, ⟨i⟩, ⟨ï⟩ or ⟨p⟩ stands before it: patient [pasjɑ̃], quotient, vénitien [venisjɛ̃], haïtien, égyptien. Martinon (1913, p. 333: les mots en -tien; patient, patience; p. 337: le t est sifflant dans tous les autres mots en -tien, after chrétien, antienne and the words of tenir). The forms of tenir have ⟨n⟩, ⟨é⟩, ⟨e⟩, ⟨b⟩, ⟨r⟩ or ⟨u⟩ there (contient, détient, retient, obtient, appartient, soutien)."
     },
     {
       "id": "FR_TION_SIBILANT",
@@ -2094,7 +2076,7 @@
       ],
       "source_id": "tlfi",
       "locator": "entries OBTENIR, OBSERVER and ABSURDE, Prononciation et orthographe",
-      "notes": "⟨b⟩ is [p] before a voiceless ⟨s⟩ or ⟨t⟩: absolument [apsɔlymɑ̃], absence, obscur, observer, obtenir [ɔptəniʁ], subtil. TLFi: OBTENIR [ɔptəniːʁ], OBSERVER [ɔpsɛʁve], ABSURDE /apsyʁd/; Lexique 3.83 has [p] in the same words."
+      "notes": "⟨b⟩ is [p] before a voiceless ⟨s⟩ or ⟨t⟩: absolument [apsɔlymɑ̃], absence, obscur, observer, obtenir [ɔptəniʁ], subtil. TLFi: OBTENIR [ɔptəniːʁ], OBSERVER [ɔpsɛʁve], ABSURDE /apsyʁd/."
     },
     {
       "id": "FR_B_MUTE_FINAL_MB",
@@ -2108,15 +2090,36 @@
       "preceded_by_grapheme": [
         "m"
       ],
-      "word": [
-        "plomb",
-        "plombs",
-        "aplomb",
-        "aplombs",
-        "surplomb",
-        "surplombs"
+      "word_contains_grapheme": [
+        "omb"
       ],
-      "notes": "⟨b⟩ is mute in plomb [plɔ̃], aplomb and surplomb, also behind the plural ⟨-s⟩; jambe and tombe keep it before their mute ⟨e⟩. Martinon (1913, p. 210: à la fin des mots, le b, très rare dans les mots proprement français, ne s'y prononce pas: plomb, aplomb, surplomb)."
+      "followed_by": "word_boundary",
+      "followed_by_grapheme_not": [
+        "e",
+        "es"
+      ],
+      "notes": "⟨b⟩ is mute in a final ⟨-omb⟩: plomb [plɔ̃], aplomb, surplomb. In jambe and tombe a mute ⟨e⟩ follows, and the ⟨b⟩ sounds. Martinon (1913, p. 210: à la fin des mots, le b, très rare dans les mots proprement français, ne s'y prononce pas: plomb, aplomb, surplomb)."
+    },
+    {
+      "id": "FR_B_MUTE_FINAL_MB_PLURAL",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "",
+      "grapheme": [
+        "b"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme": [
+        "omb"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "FR_B_MUTE_FINAL_MB behind the silent plural ⟨-s⟩: plombs, aplombs. Martinon (1913, p. 210)."
     },
     {
       "id": "FR_ILL_INITIAL",
@@ -2129,34 +2132,6 @@
       ],
       "preceded_by": "word_boundary",
       "notes": "Word-initial ⟨ill⟩ is [il], never the yod: illusion [ilyzjɔ̃], illégal, illustre, illuminer. Martinon (1913, p. 270: en tête des mots, le préfixe il- reste distinct devant un l; en tout cas, on ne mouille jamais)."
-    },
-    {
-      "id": "FR_ILL_VILLE_MILLE_TRANQUILLE",
-      "phonemes": [
-        "ij"
-      ],
-      "surface": "il",
-      "grapheme": [
-        "ill"
-      ],
-      "word_contains_grapheme": [
-        "ville",
-        "villa",
-        "villég",
-        "million",
-        "milliar",
-        "millier",
-        "milliè",
-        "millén",
-        "millés",
-        "millim",
-        "tranquill"
-      ],
-      "word_contains_grapheme_not": [
-        "chevill",
-        "quevill"
-      ],
-      "notes": "⟨ill⟩ is [il] in the families of ville, mille and tranquille: villes, village [vilaʒ], villa, Deauville, million [miljɔ̃], milliard, milliers, millénaire, tranquillité. Martinon (1913, p. 265 note 3: la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie; p. 266 note: le son mouillé s'est maintenu dans deux mots de la langue en -ville: cheville et recroqueville; p. 269: les dérivés de ville, tranquille et mille, à savoir village, villette, villa, villégiature, tranquillité, tranquilliser, tranquillement, millier, milliard, millième, million, millénaire, millésime, millimètre). ⟨mille⟩ itself is a word entry, because famille contains it."
     },
     {
       "id": "FR_MN_ORAL_A",
@@ -2232,7 +2207,7 @@
       "notes": "Ordered before the FR_NASAL rules: the ⟨um⟩ of circumnavigation is [ɔm]. Martinon (1913, p. 122: à l'intérieur de certains mots composés, d'origine latine, comme triumvirat ou circumnavigation)."
     },
     {
-      "id": "FR_M_MUTE_IN_MN",
+      "id": "FR_M_MUTE_OMNE",
       "phonemes": [
         "m"
       ],
@@ -2240,14 +2215,16 @@
       "grapheme": [
         "m"
       ],
+      "preceded_by_grapheme": [
+        "o"
+      ],
       "followed_by_grapheme": [
         "n"
       ],
       "word_contains_grapheme": [
-        "damn",
-        "automne"
+        "omne"
       ],
-      "notes": "The ⟨m⟩ of damner, condamner and automne is mute. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+      "notes": "The ⟨m⟩ of a final ⟨-omne⟩ is mute: automne [otɔn], against automnal [otɔmnal]. Martinon (1913, p. 275: l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne). The stem of damner is in the French fragment of o2i-lexicons."
     },
     {
       "id": "FR_M_KEPT_IN_MN",
@@ -2296,10 +2273,8 @@
       "followed_by_grapheme_2": [
         "h"
       ],
-      "word_contains_grapheme": [
-        "bonh"
-      ],
-      "notes": "FR_NH_ORAL_I for bonheur [bɔnœʁ] and bonhomme [bɔnɔm]. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I; Lexique 3.83 bonheur [bOn9R]."
+      "followed_by_3": "vowel",
+      "notes": "FR_NH_ORAL_I for ⟨onh⟩: bonheur [bɔnœʁ], bonhomme [bɔnɔm]. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I; TLFi BONHEUR [bɔnœːʁ]."
     },
     {
       "id": "FR_NH_KEPT",
@@ -2310,14 +2285,15 @@
       "grapheme": [
         "n"
       ],
+      "preceded_by_grapheme": [
+        "i",
+        "o"
+      ],
       "followed_by_grapheme": [
         "h"
       ],
-      "word_contains_grapheme": [
-        "inh",
-        "bonh"
-      ],
-      "notes": "Identity rule ordered before FR_NASAL_ABSORB: the ⟨n⟩ of inhabile and bonheur is pronounced. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I."
+      "followed_by_2": "vowel",
+      "notes": "Identity rule ordered before FR_NASAL_ABSORB: the ⟨n⟩ of ⟨inh⟩ and ⟨onh⟩ is pronounced, inhabile, bonheur. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I."
     },
     {
       "id": "FR_S_HARD_AFTER_NASAL",
@@ -2351,13 +2327,16 @@
       ],
       "word_contains_grapheme": [
         "transa",
+        "transo",
+        "transu",
+        "transh",
         "transig",
         "transit"
       ],
-      "notes": "⟨s⟩ of the prefix trans- before a vowel is [z]: transition [tʁɑ̃zisjɔ̃], transaction, transatlantique, transiger, transit. Martinon (1913, p. 319: avec le préfixe trans-, c'est un z qu'on entend, sans exception; transe, transi, transir and transept have [s])."
+      "notes": "⟨s⟩ of the prefix trans- before a vowel is [z]: transition [tʁɑ̃zisjɔ̃], transaction, transatlantique, transiger, transit, transhumant. Martinon (1913, p. 319: avec le préfixe trans-, c'est un z qu'on entend, sans exception; transe, transi, transir and transept have [s]). The letters after the prefix are the vowels; only ⟨i⟩ needs one letter more, to leave transi and transir out."
     },
     {
-      "id": "FR_AY_PAYS",
+      "id": "FR_AY_BEFORE_S",
       "phonemes": [
         "ɛ"
       ],
@@ -2368,76 +2347,46 @@
       "followed_by_grapheme": [
         "s"
       ],
-      "word_contains_grapheme": [
-        "pays"
-      ],
-      "notes": "The ⟨ay⟩ of pays and its derivatives is two syllables: paysan [peizɑ̃], paysage [peizaʒ], dépayser. Martinon (1913, p. 190: pays (pè-i), et par suite payse, paysan, paysage, dépayser, malgré la consonne articulée qui suit)."
+      "followed_by_2": "vowel",
+      "notes": "⟨ay⟩ before ⟨s⟩ and a vowel is two syllables: paysan [peizɑ̃], paysage [peizaʒ], dépayser. Martinon (1913, p. 190: pays (pè-i), et par suite payse, paysan, paysage, dépayser, malgré la consonne articulée qui suit). French has this spelling only in the family of pays."
     },
     {
-      "id": "FR_P_MUTE_BEFORE_T",
+      "id": "FR_OEUFS_CLOSED",
       "phonemes": [
-        "p"
+        "œ"
+      ],
+      "surface": "ø",
+      "grapheme": [
+        "œu",
+        "oeu"
+      ],
+      "followed_by_grapheme": [
+        "f"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The vowel of ⟨œuf⟩ closes in the plural, where the ⟨f⟩ is mute: œufs [ø], bœufs [bø], against œuf [œf]. Martinon (1913, p. 232: œu(fs) et bœu(fs) sont presque aujourd'hui les seuls mots qui se prononcent encore au pluriel autrement qu'au singulier)."
+    },
+    {
+      "id": "FR_F_MUTE_OEUFS",
+      "phonemes": [
+        "f"
       ],
       "surface": "",
       "grapheme": [
-        "p"
-      ],
-      "followed_by_grapheme": [
-        "t"
-      ],
-      "word_contains_grapheme": [
-        "bapt",
-        "septième",
-        "exempt",
-        "prompt",
-        "sculpt",
-        "dompt"
-      ],
-      "word_contains_grapheme_not": [
-        "exempti",
-        "imprompt"
-      ],
-      "notes": "The ⟨p⟩ before ⟨t⟩ is mute in baptême [batɛm] and its family, septième, exempter, prompte and its family, sculpter and its family, and dompter. Martinon (1913, p. 283: baptême et tous les mots de la famille; sept, septième, septièmement, mais non les autres dérivés; exempter, mais non exemption; compte et tous ses dérivés, avec ceux de prompt; sculpter et sa famille; for dompter la tradition est pour dom(p)ter)."
-    },
-    {
-      "id": "FR_GUI_GLIDE",
-      "phonemes": [
-        "ɡ"
-      ],
-      "surface": "ɡɥ",
-      "grapheme": [
-        "gu"
-      ],
-      "followed_by_grapheme": [
-        "i",
-        "ill"
-      ],
-      "word_contains_grapheme": [
-        "aiguill",
-        "linguist"
-      ],
-      "notes": "The ⟨u⟩ of ⟨gui⟩ belongs to the stem and is pronounced in aiguille [eɡɥij], linguiste, linguistique [lɛ̃ɡɥistik]. Martinon (1913, pp. 239, 242)."
-    },
-    {
-      "id": "FR_EXAMEN",
-      "phonemes": [
-        "ə"
-      ],
-      "surface": "ɛ̃",
-      "grapheme": [
-        "e"
+        "f"
       ],
       "preceded_by_grapheme": [
-        "m"
+        "œu",
+        "oeu"
       ],
       "followed_by_grapheme": [
-        "n"
+        "s"
       ],
-      "word": [
-        "examen",
-        "examens"
-      ],
-      "notes": "The final ⟨en⟩ of examen is [ɛ̃]: examen [ɛɡzamɛ̃]. Martinon (1913, pp. 137-138: seul, examen s'est complètement détaché du groupe; sa finale a repris définitivement le son in)."
+      "followed_by_2": "word_boundary",
+      "notes": "The ⟨f⟩ of œufs and bœufs is mute before the plural ⟨-s⟩. Martinon (1913, p. 232), as FR_OEUFS_CLOSED."
     },
     {
       "id": "FR_Y_INITIAL_GLIDE",
@@ -2508,7 +2457,7 @@
       "word_contains_grapheme": [
         "auxquel"
       ],
-      "notes": "The ⟨x⟩ of the article in auxquels and auxquelles is mute, as in aux: auxquels [okɛl]. Lexique 3.83 auxquels [okEl]; the same composition as lesquels (Martinon 1913, p. 72)."
+      "notes": "The ⟨x⟩ of the article in auxquels and auxquelles is mute, as in aux: auxquels [okɛl]. The same composition as lesquels and desquels: Martinon (1913, p. 72)."
     },
     {
       "id": "FR_C_MUTE_SPECT",
@@ -2525,10 +2474,9 @@
       "followed_by_2": "word_boundary",
       "word_contains_grapheme": [
         "spect",
-        "instinct",
-        "amict"
+        "inct"
       ],
-      "notes": "The ⟨c⟩ of a final ⟨-spect⟩ and of instinct is mute, as the ⟨t⟩ is: respect [ʁɛspɛ], aspect, suspect, circonspect, instinct [ɛ̃stɛ̃]. Martinon (1913, p. 215: aspect, respect, suspect, circonspect; p. 330: il ne faut plus excepter que les mots en -spect, amict et instinct)."
+      "notes": "The ⟨c⟩ of a final ⟨-spect⟩ or ⟨-inct⟩ is mute, as the ⟨t⟩ is: respect [ʁɛspɛ], aspect, suspect, instinct [ɛ̃stɛ̃], distinct [distɛ̃]. Martinon (1913, p. 215: aspect, respect, suspect, circonspect; p. 330: il ne faut plus excepter que les mots en -spect, amict et instinct). For distinct and succinct he has the sounded [kt]; the later TLFi has it mute in all three: INSTINCT [ɛ̃stɛ̃], DISTINCT [distɛ̃], SUCCINCT [syksɛ̃]."
     },
     {
       "id": "FR_C_MUTE_SPECT_PLURAL",
@@ -2548,8 +2496,7 @@
       "followed_by_3": "word_boundary",
       "word_contains_grapheme": [
         "spects",
-        "instincts",
-        "amicts"
+        "incts"
       ],
       "notes": "FR_C_MUTE_SPECT behind the silent plural ⟨-s⟩: aspects, suspects, instincts. Martinon (1913, p. 330)."
     },
@@ -2568,22 +2515,9 @@
       "word_final": true,
       "word_contains_grapheme_not": [
         "spect",
-        "inct",
-        "amict"
+        "inct"
       ],
-      "notes": "A final ⟨-ct⟩ is [kt]: contact [kɔ̃takt], direct, exact, correct, intact, verdict, strict, district. Martinon (1913, p. 330: le t sonne après et avec les consonnes c, l, p, s; il ne faut plus excepter que les mots en -spect, amict et instinct, mais non exact, object, verdict, district, succinct et distinct, ni aucun autre). distinct and succinct are left mute here: Lexique 3.83 reads them [distɛ̃] and [syksɛ̃], against Martinon."
-    },
-    {
-      "id": "FR_NASAL_BLOCK_PREVOCALIC_AIN",
-      "phonemes": [
-        "ɛ̃"
-      ],
-      "surface": "ɛn",
-      "grapheme": [
-        "ain"
-      ],
-      "followed_by": "vowel",
-      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959)."
+      "notes": "A final ⟨-ct⟩ is [kt]: contact [kɔ̃takt], direct, exact, correct, intact, verdict, strict, district. Martinon (1913, p. 330: le t sonne après et avec les consonnes c, l, p, s; il ne faut plus excepter que les mots en -spect, amict et instinct, mais non exact, object, verdict, district, succinct et distinct, ni aucun autre). ⟨-spect⟩ and ⟨-inct⟩ are FR_C_MUTE_SPECT."
     },
     {
       "id": "FR_NASAL_BLOCK_GEMINATE_AIN",
@@ -2699,7 +2633,7 @@
         "oin"
       ],
       "followed_by": "vowel",
-      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959). The oral vowel that comes back is the one of ⟨oi⟩: moine [mwan], avoine, chanoine, patrimoine (TLFi MOINE [mwan]; Lexique 3.83 has [wan] in every word in ⟨oin⟩ before a vowel letter except shampooiner)."
+      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959). The oral vowel that comes back is the one of ⟨oi⟩: moine [mwan], avoine, chanoine, patrimoine (TLFi MOINE [mwan])."
     },
     {
       "id": "FR_NASAL_BLOCK_GEMINATE_OIN",

@@ -229,7 +229,7 @@ OWN_EXCEPTIONS = {
                      "paonne": "panə",
                      "paonnes": "panə",
                      "faonne": "fanə",
-                     "envers": "aɱvɛʁ", "eûmes": "ymə", "eûtes": "ytə",
+                     "eûmes": "ymə", "eûtes": "ytə",
                      "eurent": "yʁə", "eusse": "ysə", "eusses": "ysə",
                      "eussent": "ysə", "eussions": "ysjɔŋ",
                      "étions": "etjɔŋ"},

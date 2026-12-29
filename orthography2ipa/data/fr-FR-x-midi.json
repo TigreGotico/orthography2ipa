@@ -415,10 +415,6 @@
       "followed_by_grapheme": [
         "mm"
       ],
-      "word_contains_grapheme_not": [
-        "emma",
-        "emmental"
-      ],
       "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: emmener [amøne]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
     },
     {
@@ -430,37 +426,15 @@
       "grapheme": [
         "e"
       ],
+      "preceded_by": "word_boundary",
       "followed_by_grapheme": [
         "nn"
       ],
-      "word_contains_grapheme": [
-        "ennui",
-        "ennuy",
-        "ennobl",
-        "enneig"
+      "word_contains_grapheme_not": [
+        "ennem",
+        "enné"
       ],
       "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: ennui [anɥi]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
-    },
-    {
-      "id": "FR_EXAMEN",
-      "phonemes": [
-        "ə"
-      ],
-      "surface": "ɛ",
-      "grapheme": [
-        "e"
-      ],
-      "preceded_by_grapheme": [
-        "m"
-      ],
-      "followed_by_grapheme": [
-        "n"
-      ],
-      "word": [
-        "examen",
-        "examens"
-      ],
-      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: examen [ɛɡzamɛŋ]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
     },
     {
       "id": "FR_EN_FINAL_AFTER_Y_E",
@@ -608,8 +582,9 @@
         "c"
       ],
       "word_contains_grapheme": [
-        "patien",
-        "quotien"
+        "atien",
+        "otien",
+        "itien"
       ],
       "followed_by_phoneme": [
         "t",
@@ -677,8 +652,9 @@
         "t"
       ],
       "word_contains_grapheme": [
-        "patien",
-        "quotien"
+        "atien",
+        "otien",
+        "itien"
       ],
       "notes": "FR_TIEN_BEFORE_T_C before a mute final ⟨t⟩, where the appendix is word-final and velar: client [klijaŋ], patient [pasjaŋ], orient. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
     },
@@ -1829,7 +1805,6 @@
     "paonne": "panə",
     "paonnes": "panə",
     "faonne": "fanə",
-    "envers": "aɱvɛʁ",
     "eûmes": "ymə",
     "eûtes": "ytə",
     "eurent": "yʁə",

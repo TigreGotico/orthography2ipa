@@ -9,9 +9,12 @@ also from the OQLF list (Banque de dépannage linguistique, La prononciation du
 h aspiré, read 2026-11-26) and Tranel (1995: 1). The expected IPA is written
 here, never read back from the engine, and each rule has counter-cases.
 """
+import re
+
 import pytest
 
 import orthography2ipa as o2i
+from orthography2ipa.registry import get
 
 
 def _t(text, code="fr-FR"):
@@ -334,16 +337,45 @@ def test_mon_rien_and_bien_link_with_a_nasal_vowel(text, expected):
     assert _t(text) == expected
 
 
-# Martinon (1913: 375-377): the plural adjective before its noun; 374: plus
-# and moins before the word they modify.
+# Martinon (1913: 365, 375-377): the adjective in ⟨s⟩ or ⟨x⟩ before its noun;
+# 374: plus and moins before the word they modify. A singular that ends in a
+# sounded consonant (seconde, sainte) takes no [z]; its consonant links.
 @pytest.mark.parametrize("text, expected", [
     ("petits enfants", "pətiz‿ɑ̃fɑ̃"), ("vieux amis", "vjøz‿ami"),
+    ("saints hommes", "sɛ̃z‿ɔm"), ("seconds essais", "səɡɔ̃z‿esɛ"),
+    ("saintes images", "sɛ̃tz‿imaʒ"), ("quels amis", "kɛlz‿ami"),
+    ("seconde édition", "səɡɔ̃d‿edisjɔ̃"), ("sainte Anne", "sɛ̃t‿an"),
+    ("petite amie", "pətit‿ami"), ("grande école", "ɡʁɑ̃d‿ekɔl"),
+    ("nouvelle année", "nuvɛl ane"), ("première étape", "pʁəmjɛʁ‿etap"),
     ("plus important", "plyz‿ɛ̃pɔʁtɑ̃"), ("moins aimable", "mwɛ̃z‿ɛmabl"),
     ("petits et grands", "pəti e ɡʁɑ̃"), ("plus ou moins", "ply u mwɛ̃"),
     ("les petits onze", "le pəti ɔ̃z"),
 ])
 def test_plural_adjective_and_plus(text, expected):
     assert _t(text) == expected
+
+
+# Tsedryk (2023, slides 2-3) and Martinon (1913: 365, 373, 386-387): the
+# adjectives that stand before the noun. Each spelling that the rule takes ends
+# in ⟨s⟩ or ⟨x⟩, so no singular in a sounded consonant is among them.
+@pytest.mark.parametrize("singular, plurals", [
+    ("petit petite", "petits petites"), ("grand grande", "grands grandes"),
+    ("saint sainte", "saints saintes"), ("second seconde", "seconds secondes"),
+    ("bon bonne", "bons bonnes"), ("ancien ancienne", "anciens anciennes"),
+    ("premier première", "premiers premières"), ("dernier dernière", "derniers dernières"),
+    ("vilain vilaine", "vilains vilaines"), ("plein pleine", "pleins pleines"),
+    ("prochain prochaine", "prochains prochaines"), ("jeune autre", "jeunes autres"),
+    ("nouvel nouvelle", "nouveaux nouvelles"), ("bel belle", "beaux belles"),
+    ("vieil vieille", "vieux vieilles"), ("meilleur meilleure", "meilleurs meilleures"),
+    ("quel quelle", "quels quelles"), ("tel telle", "tels telles"),
+    ("différent différente", "différents différentes"), ("divers diverse", "divers diverses"),
+    ("grosse mauvaise basse longue", "gros grosses mauvais mauvaises bas basses longs longues"),
+])
+def test_the_z_adjectives_are_plurals_or_end_in_s(singular, plurals):
+    rule = next(r for r in get("fr-FR").sandhi_rules if r.id == "FR_LIAISON_Z_ADJECTIVE")
+    taken = re.compile(rule.left_spelling)
+    assert [w for w in plurals.split() if not taken.search(w)] == []
+    assert [w for w in singular.split() if w[-1] not in "sx" and taken.search(w)] == []
 
 
 # Martinon (1913: 366-367, 374, 377) and OQLF, "Contextes de liaisons
@@ -357,6 +389,11 @@ def test_plural_adjective_and_plus(text, expected):
     ("petit à petit", "pətit‿a pəti"),
     ("peut-être", "pøt‿ɛtʁ"), ("avant-hier", "avɑ̃t‿jɛʁ"),
     ("les états-unis", "lez‿etaz‿yni"), ("vis-à-vis", "viz‿a vi"),
+    ("champs-élysées", "ʃɑ̃z‿elize"), ("pot-au-feu", "pot‿o fø"),
+    ("prêt-à-porter", "pʁɛt‿a pɔʁte"), ("pied-à-terre", "pjet‿a tɛʁ"),
+    # A name before a hyphen, a sounded consonant and vingt do not link so.
+    ("Louis-Antoine", "lwi ɑ̃twan"), ("nord-est", "nɔʁ‿ɛst"),
+    ("quatre-vingt-un", "katʁə vɛ̃ œ̃"),
 ])
 def test_set_phrases_and_compounds(text, expected):
     assert _t(text) == expected
