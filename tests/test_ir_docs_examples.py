@@ -116,7 +116,7 @@ def _citing_text():
 def test_each_row_of_the_anchor_table_is_a_heading_and_is_cited():
     rows = re.findall(r"^\| (\d+(?:\.\d+)*) \| [^|]+ \| `#([^`]+)` \|$", SPEC, re.M)
     headings, cited = _headings(), _citing_text()
-    assert len(rows) == 19
+    assert len(rows) == 21
     for number, anchor in rows:
         assert slug(headings[number]) == anchor, number
         plain = re.search(rf"o2i-ir-v1\.md,? (?:section )?{re.escape(number)}\b|section {re.escape(number)} of \S*o2i-ir-v1", cited)
@@ -158,7 +158,8 @@ def test_the_readme_block_is_the_one_of_the_docs_standard():
 FRAGMENT_FILES = ["docs/ir/examples/fragments/words.json", "tests/data/ir_fragment_respell.json",
                   "docs/ir/examples/fragments/sandhi.json", "docs/ir/examples/fragments/sandhi_word.json",
                   "tests/data/ir_fragment_syllable.json",
-                  "tests/data/ir_fragment_stress_words.json", "tests/data/ir_fragment_contact.json",
+                  "tests/data/ir_fragment_stress_words.json", "tests/data/ir_fragment_allophony.json",
+                  "tests/data/ir_fragment_composition.json", "tests/data/ir_fragment_contact.json",
                   "docs/ir/examples/fragments/unsupported.json"]
 CLAIM = re.compile(r"^(\S+) (transcribe|syllables) (.+?): (.*?) -> (.*)$")
 
@@ -185,11 +186,11 @@ def test_the_claims_of_the_page_hold():
                 got = (_run(_interpreter(code, None), mode, text), _run(_interpreter(code, index), mode, text))
                 assert got == (before, after), line
                 checked += 1
-    assert checked == 19
+    assert checked == 23
 
 
 def test_the_unsupported_part_changes_no_ir():
-    fragment = json.loads((ROOT / FRAGMENT_FILES[7]).read_text(encoding="utf-8"))
+    fragment = json.loads((ROOT / FRAGMENT_FILES[-1]).read_text(encoding="utf-8"))
     assert fragment["unsupported"]
     assert build_ir("pt-PT", fragments=[fragment]) == build_ir("pt-PT")
 
@@ -204,7 +205,7 @@ def test_the_export_records_the_unsupported_names(tmp_path):
     gguf = pytest.importorskip("gguf")
     from orthography2ipa.export_to_loom import main
     out = tmp_path / "voice.gguf"
-    path = ROOT / FRAGMENT_FILES[7]
+    path = ROOT / FRAGMENT_FILES[-1]
     main(["--langs", "pt-PT", "--fragment", str(path), "--out", str(out)])
     field = gguf.GGUFReader(str(out)).fields["loom.phonemizer.unsupported"].contents()
     assert list(field) == json.loads(path.read_text(encoding="utf-8"))["unsupported"]

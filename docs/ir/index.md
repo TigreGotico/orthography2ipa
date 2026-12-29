@@ -54,7 +54,7 @@ flowchart LR
 
 ## The fragment merge
 
-A fragment is a JSON object with an `ir_version` and any of eight parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
+A fragment is a JSON object with an `ir_version` and any of ten parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
 
 ```mermaid
 flowchart LR
@@ -64,6 +64,8 @@ flowchart LR
     frag --> sandhi["sandhi"] --> irsandhi["IR sandhi<br/>after the rules of the spec"]
     frag --> syllable["syllable"] --> irsyllable["IR syllable"]
     frag --> stress["stress<br/>needs langs"] --> irstress["IR stress and syllable<br/>keys replace the spec keys"]
+    frag --> allophony["allophony<br/>needs langs"] --> irallophony["IR allophony<br/>between the rules of the spec"]
+    frag --> composition["composition<br/>needs langs"] --> ircomposition["IR composition"]
     frag --> respell["respell"] --> irrespell["IR respell"]
     frag --> contact["contact"] --> ircontact["IR contact<br/>and donor IRs"]
     frag --> unsupported["unsupported"] --> gguf["no IR field<br/>GGUF field loom.phonemizer.unsupported"]

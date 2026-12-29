@@ -1,0 +1,6 @@
+{"ir_version": 1, "langs": ["nl-NL", "nl-BE"],
+ "allophony": [{"id": "X_TIE_AFTER_OBSTRUENT", "phonemes": ["t"], "surface": "s", "grapheme": ["t"],
+                "preceded_by_grapheme": ["c", "n", "p"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["functie", "vakantie"]},
+               {"id": "X_TIE", "phonemes": ["t"], "surface": "ts", "grapheme": ["t"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["informatie"], "langs": ["nl-NL"]}]}
