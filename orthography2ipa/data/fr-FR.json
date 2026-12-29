@@ -1737,6 +1737,25 @@
       "notes": "The ⟨ai⟩ of the forms and derivatives of faire is [ə] before a single ⟨s⟩ and a vowel: faisons [fəzɔ̃], faisait [fəzɛ], faisant, bienfaisant, satisfaisant, faisable. Martinon (1913, p. 86: ai se réduit à un simple e muet dans les formes de faire et les mots dérivés où ai atone est suivi d'un s: nous faisons, je faisais, nous faisions, faisant, bienfaisant, malfaisant, faisable, faiseur; also faisan, faisane, where he says that [ɛ] gains ground). In French ⟨fais⟩ before a vowel spells only these two families: faisceau and faisselle have another consonant letter after the ⟨s⟩ sound."
     },
     {
+      "id": "FR_AI_FINAL_VELAR",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "ai"
+      ],
+      "followed_by": "word_boundary",
+      "preceded_by_phoneme": [
+        "k",
+        "ɡ"
+      ],
+      "source_id": "tlfi",
+      "locator": "entry QUAI, Prononciation et orthographe; Martinon 1913, p. 79",
+      "citation_status": "partial",
+      "notes": "Ordered before FR_AI_FINAL_OPEN: after [k] and [ɡ] the final ⟨ai⟩ of a word of one syllable stays closed: quai [ke], gai [ɡe]. Martinon (1913, p. 79: à Paris, on continue à fermer la finale)."
+    },
+    {
       "id": "FR_AI_FINAL_OPEN",
       "phonemes": [
         "ɛ"
@@ -1749,12 +1768,10 @@
       "preceded_by": "consonant",
       "requires_other_nucleus": false,
       "word_contains_grapheme_not": [
-        "gai",
-        "quai",
         "'ai",
         "’ai"
       ],
-      "notes": "Identity rule ordered before FR_AI_FINAL_CLOSE_MID: the final ⟨ai⟩ of a word of one syllable is open: vrai [vʁɛ], mai [mɛ]. Martinon (1913, p. 79: Ai final, sans consonne, était jadis fermé comme é. Il ne l'est plus guère aujourd'hui que dans j'ai; p. 80: mai prononcé mé est tout à fait suranné, et aussi incorrect que vrai prononcé vré). TLFi: VRAI [vʁɛ], MAI [mɛ]. The closed [e] stays for ai and j'ai, for gai and quai (p. 79: à Paris, on continue à fermer la finale), and for a longer word, where the final ⟨ai⟩ is nearly always a verb ending (je parlai, je ferai)."
+      "notes": "Identity rule ordered before FR_AI_FINAL_CLOSE_MID: the final ⟨ai⟩ of a word of one syllable is open: vrai [vʁɛ], mai [mɛ]. Martinon (1913, p. 79: Ai final, sans consonne, était jadis fermé comme é. Il ne l'est plus guère aujourd'hui que dans j'ai; p. 80: mai prononcé mé est tout à fait suranné, et aussi incorrect que vrai prononcé vré). TLFi: VRAI [vʁɛ], MAI [mɛ]. The closed [e] stays for ai and j'ai, for gai and quai (FR_AI_FINAL_VELAR), and for a longer word, where the final ⟨ai⟩ is nearly always a verb ending (je parlai, je ferai)."
     },
     {
       "id": "FR_EMM_INITIAL_NASAL",
