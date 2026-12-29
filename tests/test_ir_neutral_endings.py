@@ -86,7 +86,7 @@ def test_the_field_needs_spec_version_1_3():
 @pytest.mark.parametrize("word, ipa", [
     ("neutronen", "nøyˈtrounən"),
     ("professoren", "proufɛˈsoᵊrən"),
-    ("minuten", "miˈnytən"), ("soldaten", "sɔlˈdaːtən"), ("sociale", "sousiˈaːlə"), ("actuele", "ɑktyˈeilə"),
+    ("minuten", "miˈnytən"), ("soldaten", "sɔlˈdaːtən"), ("sociale", "souˈʃaːlə"), ("actuele", "ɑktyˈeilə"),
     ("telefoontjes", "teiləˈfountjəs"), ("bonnetje", "ˈbɔnətjə"), ("talentloze", "taːˈlɛntlouzə"),
     # Native verbs and plurals with the same letters keep the first syllable.
     ("kinderen", "ˈkɪndərən"), ("wandelen", "ˈʋɑndələn"), ("regenen", "ˈreiχənən"),

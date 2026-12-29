@@ -335,6 +335,16 @@
       "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
       "pages": null,
       "notes": "CC BY. An automated conversion of INT data sources, not manually revised"
+    },
+    {
+      "id": "taalunie2016",
+      "author": "Nederlandse Taalunie, Commissie Spelling",
+      "year": 2016,
+      "title": "Technische Handleiding: Regels voor de officiële spelling van het Nederlands",
+      "publisher": "Nederlandse Taalunie",
+      "url": "https://woordenlijst.org/img/Technische_Handleiding.pdf",
+      "pages": "119",
+      "notes": "§12.2: \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\"."
     }
   ],
   "wikipedia": [
