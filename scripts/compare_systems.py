@@ -1050,9 +1050,8 @@ def ghana_g2p_transcribe(word: str, lang: str) -> Optional[str]:
 #   (board column "arbtok (lexicon)") — never ranked, exactly like stock
 #   ``espeak``/``gruut``/``tugaphone``.
 # - **tugaphone** — ``TugaPhonemizer`` always builds its engine with the
-#   packaged lexicon of the target lect (``lattice_core.engine``, for the
-#   lects in ``registry.PACKAGED_LEXICON_LECTS``); there is no public
-#   toggle to disable it. Same
+#   packaged lexicon of the target lect (``lattice_core.engine``); there is
+#   no public toggle to disable it. Same
 #   disposition as stock ``espeak``: reported "(lexicon)", left on the board
 #   for information, excluded from the lexicon-free Winner/leaderboard
 #   ranking (see ``_LEXICON_EXCLUDED_FROM_RANKING`` below) rather than

@@ -1,5 +1,6 @@
 """The allophony and composition parts of a plugin fragment (docs/ir/o2i-ir-v1.md, 3.5.3 and 3.5.4)."""
 import copy
+import dataclasses
 import json
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ from orthography2ipa import registry
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
+from orthography2ipa.transforms import DIALECT_PROFILES
 
 HERE = Path(__file__).resolve().parent
 LUA = HERE.parent / "scripts" / "ir_lua_cli.lua"
@@ -82,6 +84,17 @@ def test_a_dialect_profile_drops_the_rules_that_only_a_fragment_supplies():
     assert reading[None, True] != reading[None, False]
     assert reading["galician", True] == reading["galician", False]
     assert reading["galician_west", True] == reading["galician_west", False]
+
+
+def test_a_profile_with_only_fragment_rules_drops_them(monkeypatch):
+    profile = dataclasses.replace(DIALECT_PROFILES["galician"], drop_allophone_rules=(),
+                                  drop_fragment_rules=("X_*",))
+    monkeypatch.setitem(DIALECT_PROFILES, "galician", profile)
+    fragment = {"ir_version": 1, "langs": ["pt-PT"], "allophony": [
+        {"id": "X_H", "phonemes": [""], "surface": "h", "grapheme": ["h"], "word_contains_grapheme": ["hobi"]}]}
+    readings = [Interpreter(layout.encode(build_ir("pt-PT", dialect_profile="galician", fragments=f))).transcribe("hobi")
+                for f in ([], [fragment])]
+    assert readings[0] == readings[1]
 
 
 @pytest.mark.parametrize("fragment", [ALLOPHONY, COMPOSITION])

@@ -819,16 +819,16 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
         if spec is None:
             spec = _registry_spec(code, data_ref)
         spec = dataclasses.replace(spec, composition=composition)
-    drops = DIALECT_PROFILES[dialect_profile].drop_allophone_rules if dialect_profile else ()
-    if drops:
+    profile = DIALECT_PROFILES[dialect_profile] if dialect_profile else None
+    if profile and (profile.drop_allophone_rules or profile.drop_fragment_rules):
         if spec is None:
             spec = _registry_spec(code, data_ref)
         ids = {rule.id for rule in spec.allophone_rules}
-        unknown = {d for d in drops if not fnmatch.filter(ids, d)}
+        unknown = {d for d in profile.drop_allophone_rules if not fnmatch.filter(ids, d)}
         if unknown:
             raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
                              f"allophone rule of '{code}': {sorted(unknown)}")
-        drops += DIALECT_PROFILES[dialect_profile].drop_fragment_rules
+        drops = profile.drop_allophone_rules + profile.drop_fragment_rules
         spec = dataclasses.replace(spec, allophone_rules=tuple(
             r for r in spec.allophone_rules if not any(fnmatch.fnmatchcase(r.id, d) for d in drops)))
     if stress_part:
