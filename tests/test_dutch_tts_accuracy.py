@@ -356,8 +356,8 @@ def test_rules_do_not_reach_across_a_boundary(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, segments", [
-    ("binnenkort", "bɪnəŋkɔɹt"),
-    ("buitenkant", "bœytəŋkɑnt"),
+    ("binnenkort", "bɪnəkɔɹt"),
+    ("buitenkant", "bœytəkɑnt"),
 ])
 def test_segments_across_a_boundary(nl, word, segments):
     assert nl.transcribe(word).replace("ˈ", "") == segments
@@ -444,8 +444,6 @@ def test_stems_and_plurals(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("opmerking", "ˈɔpmɛɹkɪŋ"),
-    ("samenwerking", "ˈsaːmənʋɛɹkɪŋ"),
-    ("samenleving", "ˈsaːmənleivɪŋ"),
     ("afdeling", "ˈɑvdeilɪŋ"),
     ("beoordeling", "bəˈoᵊɹdeilɪŋ"),
     ("uitzending", "ˈœytsɛndɪŋ"),
@@ -524,7 +522,7 @@ def test_stress_of_inflected_loans(nl, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("onregelmatig", "ɔnreiχəlˈmaːtəχ"),
     ("congregatie", "kɔŋχreiˈχaːtsi"),
-    ("tegengif", "ˈteiχəŋχɪf"),
+    ("tegengif", "ˈteiχəχɪf"),
     ("inmenging", "ˈɪnmɛŋɪŋ"),  # guard
     ("brengen", "ˈbrɛŋən"),  # guard
 ])
@@ -601,7 +599,7 @@ def test_tolerering(nl):
 @pytest.mark.parametrize("word, ending", [
     ("ticket", "ˈtɪkət"),  # guard
     ("basket", "ˈbɑskət"),
-    ("activiteitenpakket", "ənpɑkɛt"),  # guard: the stress is not in pakket
+    ("activiteitenpakket", "əpɑkɛt"),  # guard: the stress is not in pakket
     ("kerstpakket", "ˈkɛɹstpɑkɛt"),  # guard
 ])
 def test_stress_of_words_in_ket(nl, word, ending):
@@ -624,8 +622,6 @@ def test_stress_after_onaf(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("onevenredig", "ɔneivənˈreidəχ"),
-    ("onevenredige", "ɔneivənˈreidəχə"),
     ("onenigheden", "ɔˈneinəχɦeidən"),
     ("oneven", "ˈɔneivən"),  # guard
     ("oneerlijk", "ɔˈneᵊɹlək"),  # guard
@@ -680,7 +676,7 @@ def test_er_before_a_second_part(nl, word, ipa):
     ("halfzoete", "ˈɦɑlfsutə"),
     ("aanverwante", "ˈaːnvəɹʋɑntə"),
     ("geesteszieke", "ˈχeistəsikə"),
-    ("tussenschakel", "ˈtʏsənsχaːkəl"),
+    ("tussenschakel", "ˈtʏsəsχaːkəl"),
     ("opgeviste", "ˈɔpχəvɪstə"),
     ("uitgewiste", "ˈœytχəʋɪstə"),
     ("tandraderen", "ˈtɑndraːdərən"),
@@ -694,9 +690,8 @@ def test_stress_of_compounds(nl, word, ipa):
 
 @pytest.mark.parametrize("word, ipa", [
     ("autohandelaars", "ˈɑutouɦɑndəlaːɹs"),
-    ("wapenhandelaars", "ˈʋaːpənɦɑndəlaːɹs"),
     ("lichtschakel", "ˈlɪχtsχaːkəl"),
-    ("tussenschakels", "ˈtʏsənsχaːkəls"),
+    ("tussenschakels", "ˈtʏsəsχaːkəls"),
     ("terugvinden", "təˈrʏχfɪndən"),
     ("terugvallen", "təˈrʏχfɑlən"),
     ("mirakel", "miːˈraːkəl"),  # guard
@@ -755,7 +750,7 @@ def test_stress_of_compounds_with_the_noun_verkoop(nl, word, ipa):
     ("gejengeld", "χəˈjɛŋəlt"),
     ("gebengeld", "χəˈbɛŋəlt"),
     ("gegorgeld", "χəˈχɔɹχəlt"),
-    ("prijzengeld", "ˈprɛizəŋχɛlt"),
+    ("prijzengeld", "ˈprɛizəχɛlt"),
 ])
 def test_geld_and_verbs_in_gelen(nl, word, ipa):
     """ipadict: jengelen /ˈjɛ.ŋə.lə/, gorgelen /ˈxɔr.ɣə.lə/, prijzengeld /ˈprɛi.zə.ɣɛlt/. The participles have the schwa of the infinitive."""

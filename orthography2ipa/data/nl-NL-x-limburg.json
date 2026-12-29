@@ -531,7 +531,7 @@
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): congres kɔŋ.ˈɣrɛs, aangrijpen, steengroeve. The ⟨g⟩ before ⟨r⟩ opens the next syllable. After another vowel ⟨ng⟩ is usually the end of the first part and stays [ŋ]: belangrijk bə.ˈlɑŋ.rɛik, vindingrijk, kettingreactie."
     },
     {
-      "id": "NL_EN_G_BOUNDARY",
+      "id": "NL_EEN_G_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
@@ -540,8 +540,38 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "e",
         "ee"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: heengaan ˈheːŋ.ɣaːn. The ⟨g⟩ begins the second part, and the [n] has the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "x",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
       ],
       "preceded_by_2": "consonant",
       "followed_by_grapheme": [
@@ -567,7 +597,7 @@
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -599,7 +629,7 @@
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -625,7 +655,7 @@
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -654,7 +684,7 @@
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
