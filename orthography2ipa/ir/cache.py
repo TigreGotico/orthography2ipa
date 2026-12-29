@@ -60,6 +60,7 @@ def _key_options(options: Dict[str, object]) -> Dict[str, object]:
     profile = options.get("dialect_profile")
     if profile:
         options["drop_allophone_rules"] = DIALECT_PROFILES[profile].drop_allophone_rules
+        options["drop_fragment_rules"] = DIALECT_PROFILES[profile].drop_fragment_rules
     fragments = options.pop("fragments", ())
     if fragments:
         options["fragments"] = tuple(fragment_digest(f) for f in fragments)

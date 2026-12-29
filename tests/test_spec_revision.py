@@ -232,6 +232,7 @@ def test_reads_a_precompiled_document_without_compiling(monkeypatch, tmp_path):
 
 def test_transcription_revision_follows_the_ir(monkeypatch):
     from orthography2ipa import transcription_revision
+    monkeypatch.setattr(revision, "_packaged_path", lambda code, group: None)
     monkeypatch.setattr(revision, "lexicon_revision", lambda code, patches=False: "sha256:lex")
     want = "sha256:" + hashlib.sha256((spec_revision("pt-PT") + "\nsha256:lex").encode()).hexdigest()
     assert transcription_revision("pt-PT") == want

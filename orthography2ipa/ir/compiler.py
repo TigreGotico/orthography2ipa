@@ -18,7 +18,9 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import typing
 import unicodedata
+from collections import Counter
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -46,7 +48,7 @@ from orthography2ipa.transforms import (DIALECT_PROFILES, IPAChainShift, IPALexi
 from orthography2ipa.phonemes import ir_phonemes
 from orthography2ipa.ir.tables import grapheme_tables
 from orthography2ipa.types import GraphemePosition as P
-from orthography2ipa.types import LanguageSpec, ScriptType, StressRules
+from orthography2ipa.types import AllophoneRule, LanguageSpec, ScriptType, StressRules
 from orthography2ipa.version import VERSION_STR
 from orthography2ipa.vowels import (
     base_vowel_letter, grapheme_is_vowel, grapheme_vowel_axis, is_back_vowel,
@@ -806,18 +808,29 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     A caller *spec* replaces the registry spec of *code*, and its IR is not kept.
     *fragments* are plugin fragments (docs/ir/o2i-ir-v1.md, 3.5) merged into the document.
     """
-    drops = DIALECT_PROFILES[dialect_profile].drop_allophone_rules if dialect_profile else ()
-    if drops:
+    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
+    allophone_rows = merge_allophony_fragments(fragments, registry.resolve(code))
+    if allophone_rows:
+        if spec is None:
+            spec = _registry_spec(code, data_ref)
+        spec = dataclasses.replace(spec, allophone_rules=_with_allophone_rows(spec, allophone_rows))
+    composition = merge_composition_fragments(fragments, registry.resolve(code))
+    if composition:
+        if spec is None:
+            spec = _registry_spec(code, data_ref)
+        spec = dataclasses.replace(spec, composition=composition)
+    profile = DIALECT_PROFILES[dialect_profile] if dialect_profile else None
+    if profile and (profile.drop_allophone_rules or profile.drop_fragment_rules):
         if spec is None:
             spec = _registry_spec(code, data_ref)
         ids = {rule.id for rule in spec.allophone_rules}
-        unknown = {d for d in drops if not fnmatch.filter(ids, d)}
+        unknown = {d for d in profile.drop_allophone_rules if not fnmatch.filter(ids, d)}
         if unknown:
             raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
                              f"allophone rule of '{code}': {sorted(unknown)}")
+        drops = profile.drop_allophone_rules + profile.drop_fragment_rules
         spec = dataclasses.replace(spec, allophone_rules=tuple(
             r for r in spec.allophone_rules if not any(fnmatch.fnmatchcase(r.id, d) for d in drops)))
-    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
     if stress_part:
         if spec is None:
             spec = _registry_spec(code, data_ref)
@@ -990,7 +1003,7 @@ def fragment_digest(fragment: dict) -> str:
 
 
 _FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell",
-                   "stress"}
+                   "stress", "allophony", "composition"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -1019,7 +1032,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress', 'allophony', 'composition' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
         _check_langs(fragment)
@@ -1081,6 +1094,143 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
         _check_langs(fragment)
         if in_scope(fragment, code):
             merged.update(part)
+    return merged
+
+
+#: The keys of an ``allophony`` row: those of a spec rule and its citation, the place and the scope.
+_ALLOPHONY_ROW_KEYS = {f.name for f in dataclasses.fields(AllophoneRule)} | {
+    "source_id", "locator", "citation_status", "before", "langs"}
+
+
+def _check_row_values(row: dict, where: str) -> None:
+    """Each value of an ``allophony`` row has the type of the field of :class:`AllophoneRule`."""
+    for key, kind in _ROW_TYPES.items():
+        if key not in row:
+            continue
+        value = row[key]
+        if kind is list:
+            # The phoneme of a silent letter is "".
+            good = isinstance(value, list) and value and all(
+                isinstance(v, str) and (v or key == "phonemes") for v in value)
+        else:
+            good = type(value) is kind
+        if not good:
+            name = "a non-empty list of strings, none of them empty," if kind is list else f"a value of type {kind.__name__}"
+            raise ValueError(f"{where} key {key!r}: {name} is required")
+
+
+def _field_type(hint) -> type:
+    kinds = {kind for kind in (hint, *typing.get_args(hint)) if kind in (str, bool, int)}
+    return list if "Tuple" in str(hint) else kinds.pop()
+
+
+_ROW_TYPES = {**{name: _field_type(hint) for name, hint in typing.get_type_hints(AllophoneRule).items()},
+              "source_id": str, "locator": str, "citation_status": str, "before": str}
+
+
+def merge_allophony_fragments(fragments: Sequence[dict], code: str) -> List[dict]:
+    """The ``allophony`` rows of the *fragments* in scope for the resolved *code*
+    (docs/ir/o2i-ir-v1.md, 3.5.3), in fragment order. Every row is checked, in scope or not.
+
+    Raises:
+        ValueError: a part that is not a list, a fragment with the part and no ``langs``, or a
+            row with an unknown key or without ``id``, ``phonemes`` and one of ``surface`` and ``append``.
+    """
+    merged: List[dict] = []
+    for index, fragment in enumerate(fragments):
+        rows = fragment.get("allophony")
+        if rows is None:
+            continue
+        if not isinstance(rows, list):
+            raise ValueError(f"fragment {index} allophony: a list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"fragment {index} allophony: an allophony part needs langs")
+        _check_langs(fragment)
+        served = {registry.resolve(lang) for lang in fragment["langs"]}
+        for row in rows:
+            if not isinstance(row, dict) or "id" not in row or "phonemes" not in row \
+                    or not ("surface" in row or "append" in row):
+                raise ValueError(f"fragment {index} allophony: a row needs 'id', 'phonemes', "
+                                 "and 'surface' or 'append'")
+            unknown = sorted(set(row) - _ALLOPHONY_ROW_KEYS)
+            if unknown:
+                raise ValueError(f"fragment {index} allophony row {row['id']!r}: unknown key {unknown[0]!r}")
+            _check_row_values(row, f"fragment {index} allophony row {row['id']!r}")
+            _check_langs(row)
+            other = {registry.resolve(lang) for lang in row.get("langs") or ()} - served
+            if other:
+                raise ValueError(f"fragment {index} allophony row {row['id']!r}: "
+                                 f"{sorted(other)[0]!r} is not in the langs of the fragment")
+        if in_scope(fragment, code):
+            merged += [row for row in rows if in_scope(row, code)]
+    return merged
+
+
+def _with_allophone_rows(spec: LanguageSpec, rows: Sequence[dict]) -> Tuple[AllophoneRule, ...]:
+    """The rules of *spec* with each row in front of the rule that ``before`` names, or at the end."""
+    ids = {rule.id for rule in spec.allophone_rules}
+    twice = [row_id for row_id, count in Counter(row["id"] for row in rows).items() if count > 1]
+    if twice:
+        raise ValueError(f"fragment allophony row {twice[0]!r}: two rows with this id serve '{spec.code}'")
+    placed: Dict[Optional[str], List[AllophoneRule]] = {}
+    for row in rows:
+        if row["id"] in ids:
+            raise ValueError(f"fragment allophony row {row['id']!r}: '{spec.code}' has a rule with this id")
+        if row.get("before") is not None and row["before"] not in ids:
+            raise ValueError(f"fragment allophony row {row['id']!r}: '{spec.code}' has no rule {row['before']!r}")
+        placed.setdefault(row.get("before"), []).append(json_loader.build_allophone_rule(row))
+    rules: List[AllophoneRule] = []
+    for rule in spec.allophone_rules:
+        rules += [*placed.get(rule.id, ()), rule]
+    return (*rules, *placed.get(None, ()))
+
+
+_COMPOSITION_ROW_KEYS = {"element", "stems", "onset", "notes", "source_id", "locator", "citation_status"}
+
+
+def _check_letters(value, where: str) -> None:
+    if not isinstance(value, list) or not all(
+            isinstance(v, str) and v and v == unicodedata.normalize("NFC", v).lower() for v in value):
+        raise ValueError(f"{where}: lowercase NFC strings in a list are required")
+
+
+def merge_composition_fragments(fragments: Sequence[dict], code: str) -> Optional[dict]:
+    """The ``composition`` table of the last of the *fragments* that has one and is in scope for the
+    resolved *code* (docs/ir/o2i-ir-v1.md, 3.5.4). Every table is checked, in scope or not.
+
+    Raises:
+        ValueError: a table with no ``first`` list or with an unknown key, or a fragment with the part and no ``langs``.
+    """
+    merged = None
+    for index, fragment in enumerate(fragments):
+        table = fragment.get("composition")
+        if table is None:
+            continue
+        if not isinstance(table, dict) or not isinstance(table.get("first"), list) or not table["first"]:
+            raise ValueError(f"fragment {index} composition: an object with a non-empty 'first' list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"fragment {index} composition: a composition part needs langs")
+        _check_langs(fragment)
+        unknown = sorted(set(table) - {"first", "second", "notes"})
+        if unknown:
+            raise ValueError(f"fragment {index} composition: unknown key {unknown[0]!r}")
+        _check_letters(table.get("second", []), f"fragment {index} composition key 'second'")
+        for row in table["first"]:
+            if not isinstance(row, dict) or not isinstance(row.get("element"), str) or set(row) - _COMPOSITION_ROW_KEYS:
+                raise ValueError(f"fragment {index} composition row {row!r}: 'element' is required, "
+                                 f"and the only other keys are {sorted(_COMPOSITION_ROW_KEYS - {'element'})}")
+            where = f"fragment {index} composition element {row['element']!r}"
+            _check_letters([row["element"]], where)
+            for key in ("stems", "onset"):
+                if key in row:
+                    _check_letters(row[key], f"{where} key {key!r}")
+            if len(row["element"]) == 1 and not row.get("stems"):
+                raise ValueError(f"{where}: an element of one letter needs stems")
+        elements = Counter(row["element"] for row in table["first"])
+        if max(elements.values()) > 1:
+            raise ValueError(f"fragment {index} composition: two rows for {elements.most_common(1)[0][0]!r}")
+        if in_scope(fragment, code):
+            merged = table
     return merged
 
 

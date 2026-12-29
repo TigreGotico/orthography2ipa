@@ -291,7 +291,8 @@ The test for a list is this question: can a grammar print the whole list as a cl
 | A sound or spelling rule, an affix, an ending | The spec |
 | A function word, a clitic, an irregular verb, a numeral | The spec, with the grammar that lists the class |
 | A loan, a name, a word whose vowel or stress the spelling does not show | o2i-lexicons |
-| A stem of a compound, the stress position of one word | o2i-lexicons |
+| A stem of a compound, the stress position of one word | A fragment of o2i-lexicons |
+| A sound rule that lists stems (⟨functie⟩ [ˈfʏŋksi] in ⟨functiegroep⟩) | The `allophony` part of a fragment of o2i-lexicons |
 | A form that a script made from a rule | Nowhere. Write the rule |
 
 A dictionary gives the reading of a word. It does not make a list of its headwords a rule. The answer is the same for every field: `word_exceptions`, `stress_words`, `second_stress_beginnings`, `compound_parts`, `noncohering_exceptions`, `composition`, `graphemes` keys of four letters or more, the alternatives of a sandhi spelling pattern, and the `word` and `word_contains_grapheme` lists of a rule.
@@ -303,6 +304,8 @@ python3 -I scripts/check_word_lists.py --lower
 ```
 
 Do not buy accuracy back inside a spec with suffix pseudo-graphemes or a growing `word_exceptions`. Text normalisation, diacritic restoration, script conversion and morphology belong downstream, in a consumer of the lattice. Examples of such consumers are [arbtok](https://github.com/TigreGotico/arbtok), [tugaphone](https://github.com/TigreGotico/tugaphone) and [scriptconv](https://github.com/TigreGotico/scriptconv). [o2i-lexicons](https://github.com/TigreGotico/o2i-lexicons) is the package that ships residual lexicons through the entry points.
+
+A lexicon reads only the words that it lists. A stem also reads the compounds and derived forms that no dictionary lists, so do not replace a stem list with lexicon entries: move it to a [fragment](../ir/fragments.md). Before you remove such a list, compare the readings of compounds that no lexicon lists.
 
 The specs assume normalised input.
 

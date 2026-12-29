@@ -157,6 +157,57 @@ def _check_stress_block(raw_stress: dict) -> None:
                 raise ValueError(f"key {key!r}: each entry must be a list of strings")
 
 
+def build_allophone_rule(ar: dict) -> AllophoneRule:
+    """The rule of one row of ``allophone_rules``. Unknown keys are ignored."""
+    return AllophoneRule(
+        id=ar["id"],
+        phonemes=ar["phonemes"],
+        surface=ar.get("surface", ""),
+        append=ar.get("append", ""),
+        word_initial=ar.get("word_initial"),
+        word_final=ar.get("word_final"),
+        stress=ar.get("stress"),
+        syllable_position=ar.get("syllable_position"),
+        preceded_by=ar.get("preceded_by"),
+        followed_by=ar.get("followed_by"),
+        preceded_by_2=ar.get("preceded_by_2"),
+        followed_by_2=ar.get("followed_by_2"),
+        preceded_by_3=ar.get("preceded_by_3"),
+        followed_by_3=ar.get("followed_by_3"),
+        preceded_by_phoneme=tuple(ar.get("preceded_by_phoneme", ())),
+        followed_by_phoneme=tuple(ar.get("followed_by_phoneme", ())),
+        preceded_by_grapheme=tuple(
+            ar.get("preceded_by_grapheme", ())),
+        followed_by_grapheme=tuple(
+            ar.get("followed_by_grapheme", ())),
+        followed_by_grapheme_2=tuple(
+            ar.get("followed_by_grapheme_2", ())),
+        followed_by_grapheme_not=tuple(
+            ar.get("followed_by_grapheme_not", ())),
+        word_contains_grapheme=tuple(
+            ar.get("word_contains_grapheme", ())),
+        word_contains_grapheme_not=tuple(
+            ar.get("word_contains_grapheme_not", ())),
+        preceded_by_phoneme_2=tuple(ar.get("preceded_by_phoneme_2", ())),
+        followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
+        stem_initial=ar.get("stem_initial"),
+        stem_final=ar.get("stem_final"),
+        stem_follows=ar.get("stem_follows"),
+        followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
+        preceded_by_surface_phoneme_2=tuple(
+            ar.get("preceded_by_surface_phoneme_2", ())),
+        requires_other_nucleus=ar.get("requires_other_nucleus"),
+        followed_by_nucleus=ar.get("followed_by_nucleus"),
+        grapheme=(tuple(ar["grapheme"])
+                  if ar.get("grapheme") else None),
+        word=(tuple(ar["word"])
+              if ar.get("word") else None),
+        notes=ar.get("notes", ""),
+        mutates_neighbor=ar.get("mutates_neighbor"),
+        mutates_neighbor_side=ar.get("mutates_neighbor_side"),
+    )
+
+
 def build_stress_rules(raw_stress: dict) -> StressRules:
     """The :class:`StressRules` of one ``stress`` block of a spec.
 
@@ -427,56 +478,7 @@ def load_json_spec(code: str) -> LanguageSpec:
     own_allophone_rules: tuple = ()
     raw_allophone = raw.get("allophone_rules", [])
     if raw_allophone:
-        own_allophone_rules = tuple(
-            AllophoneRule(
-                id=ar["id"],
-                phonemes=ar["phonemes"],
-                surface=ar.get("surface", ""),
-                append=ar.get("append", ""),
-                word_initial=ar.get("word_initial"),
-                word_final=ar.get("word_final"),
-                stress=ar.get("stress"),
-                syllable_position=ar.get("syllable_position"),
-                preceded_by=ar.get("preceded_by"),
-                followed_by=ar.get("followed_by"),
-                preceded_by_2=ar.get("preceded_by_2"),
-                followed_by_2=ar.get("followed_by_2"),
-                preceded_by_3=ar.get("preceded_by_3"),
-                followed_by_3=ar.get("followed_by_3"),
-                preceded_by_phoneme=tuple(ar.get("preceded_by_phoneme", ())),
-                followed_by_phoneme=tuple(ar.get("followed_by_phoneme", ())),
-                preceded_by_grapheme=tuple(
-                    ar.get("preceded_by_grapheme", ())),
-                followed_by_grapheme=tuple(
-                    ar.get("followed_by_grapheme", ())),
-                followed_by_grapheme_2=tuple(
-                    ar.get("followed_by_grapheme_2", ())),
-                followed_by_grapheme_not=tuple(
-                    ar.get("followed_by_grapheme_not", ())),
-                word_contains_grapheme=tuple(
-                    ar.get("word_contains_grapheme", ())),
-                word_contains_grapheme_not=tuple(
-                    ar.get("word_contains_grapheme_not", ())),
-                preceded_by_phoneme_2=tuple(ar.get("preceded_by_phoneme_2", ())),
-                followed_by_phoneme_2=tuple(ar.get("followed_by_phoneme_2", ())),
-                stem_initial=ar.get("stem_initial"),
-                stem_final=ar.get("stem_final"),
-                stem_follows=ar.get("stem_follows"),
-                followed_by_phoneme_3=tuple(ar.get("followed_by_phoneme_3") or ()),
-                preceded_by_surface_phoneme_2=tuple(
-                    ar.get("preceded_by_surface_phoneme_2", ())),
-                requires_other_nucleus=ar.get("requires_other_nucleus"),
-                followed_by_nucleus=ar.get("followed_by_nucleus"),
-                grapheme=(tuple(ar["grapheme"])
-                          if ar.get("grapheme") else None),
-                word=(tuple(ar["word"])
-                      if ar.get("word") else None),
-                notes=ar.get("notes", ""),
-                mutates_neighbor=ar.get("mutates_neighbor"),
-                mutates_neighbor_side=ar.get("mutates_neighbor_side"),
-            )
-            for ar in raw_allophone
-        )
+        own_allophone_rules = tuple(build_allophone_rule(ar) for ar in raw_allophone)
 
     _own_overlay = {
         "sandhi_rules": own_sandhi_rules,

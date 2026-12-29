@@ -304,8 +304,8 @@ def packaged_fragments(code: str) -> Tuple[dict, ...]:
     """The IR fragments an installed package supplies for *code*.
 
     A lexicon gives the reading of a whole word. A fragment gives the engine word data that
-    the rules use: the stressed syllable of a word, which its inflected forms keep, and the
-    parts of a compound. The caller gives the result to ``Pipeline(fragments=...)``, and this
+    the rules use: the stressed syllable of a word, which its inflected forms keep, the
+    parts of a compound, and the sound rules of listed stems. The caller gives the result to ``Pipeline(fragments=...)``, and this
     call sets no state. Raises ``LookupError`` when no installed package supplies a
     fragment for *code*.
     """

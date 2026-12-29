@@ -766,6 +766,7 @@ def test_revision_does_not_depend_on_hash_seed():
 
 def test_transcription_revision(monkeypatch):
     from orthography2ipa import revision
+    monkeypatch.setattr(revision, "_packaged_path", lambda code, group: None)
     spec = revision.spec_revision("pt-PT")
     expected = lambda lexicon: "sha256:" + hashlib.sha256(f"{spec}\n{lexicon}".encode()).hexdigest()  # noqa: E731
     monkeypatch.setattr(revision, "lexicon_revision", lambda code, patches=False: f"sha256:lex{int(patches)}")

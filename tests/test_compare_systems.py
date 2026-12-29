@@ -3519,8 +3519,7 @@ class TestTugaphoneLexiconKeys:
         monkeypatch.setitem(
             sys.modules, "tugaphone.registry",
             _fake_module("tugaphone.registry",
-                          resolve_lect=lambda lang: lect,
-                          PACKAGED_LEXICON_LECTS=frozenset({"pt-PT"})))
+                          resolve_lect=lambda lang: lect))
         tsv = tmp_path / "pt-PT.tsv"
         tsv.write_text("Muitíssimo\tmũj̃ˈtisimu\nantidumping\tɐ̃tiˈdɐ̃pĩɡ\n", encoding="utf-8")
         patch_tsv = tmp_path / "pt-PT.patches.tsv"
@@ -3549,7 +3548,7 @@ class TestTugaphoneLexiconKeys:
         assert keys.provenance["count"] == 3
         assert "patches=True" in keys.provenance["source"]
 
-    def test_a_lect_outside_the_packaged_set_has_no_key_set(self, monkeypatch, tmp_path):
+    def test_a_lect_with_no_packaged_lexicon_has_no_key_set(self, monkeypatch, tmp_path):
         self._packaged(monkeypatch, tmp_path, "pt-BR")
         assert cs.tugaphone_lexicon_keys("pt-BR", {"tugaphone": "pt-BR"}) is None
 

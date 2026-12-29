@@ -12,7 +12,7 @@ A fragment is a small JSON document that adds the data of a library to the IR of
 
 ## What a fragment is
 
-A fragment is a JSON object with an `ir_version` and any of eight parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
+A fragment is a JSON object with an `ir_version` and any of ten parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
 
 | Part | Holds | Lands in the IR as | Section |
 | :--- | :--- | :--- | :--- |
@@ -22,6 +22,8 @@ A fragment is a JSON object with an `ir_version` and any of eight parts. `ir_ver
 | `sandhi` | Rules between words | `sandhi`, after the rules of the spec | [3.10.1](o2i-ir-v1.md#3101-sandhi) |
 | `syllable` | Tables of the written syllable splitter | `syllable` | [3.7.6](o2i-ir-v1.md#376-fragment-syllable-tables) |
 | `stress` | Keys of the `stress` block of a spec | `stress` and `syllable`, with the keys replaced | [3.5.2](o2i-ir-v1.md#352-stress) |
+| `allophony` | Sound rules for the stems that they list | `allophony.rules`, between the rules of the spec | [3.5.3](o2i-ir-v1.md#353-allophony) |
+| `composition` | The table of first parts and their second parts | `composition`, in place of the table of the spec | [3.5.4](o2i-ir-v1.md#354-composition) |
 | `contact` | Loanwords read through a donor language | `contact`, and the donor IRs | [3.5.1](o2i-ir-v1.md#351-contact) |
 | `unsupported` | Names of the rules that the library keeps in Python | no IR field | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
 
@@ -152,6 +154,42 @@ The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. 
 pt-PT transcribe cactus: kɐkˈtuʃ -> ˈkaktuʃ
 pt-PT transcribe abut: ˈabut -> ɐˈbut
 pt-PT transcribe tofu: tuˈfu -> tuˈfu
+```
+
+## `allophony`
+
+The `allophony` part is a list of sound rules. A row has the keys of an `allophone_rules` row of a spec. It is the place for a sound that only some stems have: the stems stand in `word_contains_grapheme`, so the rule also reads a compound that no lexicon lists. It needs `langs`. Two more keys are optional: `before` names the rule of the spec that the row goes in front of, and `langs` narrows the row to some languages of the fragment. A row with no `before` goes after the rules of the spec.
+
+`tests/data/ir_fragment_allophony.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL", "nl-BE"],
+ "allophony": [{"id": "X_TIE_AFTER_OBSTRUENT", "phonemes": ["t"], "surface": "s", "grapheme": ["t"],
+                "preceded_by_grapheme": ["c", "n", "p"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["functie", "vakantie"]},
+               {"id": "X_TIE", "phonemes": ["t"], "surface": "ts", "grapheme": ["t"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["informatie"], "langs": ["nl-NL"]}]}
+```
+
+```text
+nl-NL transcribe functiegroep: ˈfʏŋktiχrup -> ˈfʏŋksiχrup
+nl-NL transcribe informatieavond: ˈɪnfɔɹmaːtiaːvɔnt -> ˈɪnfɔɹmaːtsiaːvɔnt
+nl-BE transcribe informatieavond: ˈɪnfɔrmaːtiaːvɔnt -> ˈɪnfɔrmaːtiaːvɔnt
+```
+
+## `composition`
+
+The `composition` part is the table that finds the start of the second part of a compound or of a prefixed word. It has the layout of the `composition` block of a spec and it replaces that block. It needs `langs`.
+
+`tests/data/ir_fragment_composition.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL"],
+ "composition": {"first": [{"element": "college", "stems": ["geld"]}]}}
+```
+
+```text
+nl-NL transcribe collegegeldavond: ˈkɔləχəχəldaːvɔnt -> ˈkɔləχəχɛldaːvɔnt
 ```
 
 ## `contact`
