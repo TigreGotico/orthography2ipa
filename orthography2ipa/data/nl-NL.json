@@ -2174,12 +2174,9 @@
       "kbare",
       "arissen",
       "ichtige",
-      "rveringen",
       "vesteringen",
       "rkenbare",
-      "winbare",
       "dienbare",
-      "eenbare",
       "staanbare",
       "oonbare",
       "urlijke",
@@ -2237,7 +2234,10 @@
       "rijnige",
       "zinnige",
       "evige",
-      "ovige"
+      "ovige",
+      "ciële",
+      "ntiële",
+      "itiële"
     ],
     "onset_clusters": [
       "pl",
@@ -8417,6 +8417,660 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "NL_TI_AFTER_S_R",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "t",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "s",
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "aa",
+        "e",
+        "ë"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨ti⟩ after ⟨s r⟩ keeps its vowel (bestiaal bɛs.tiː.ˈjaːl, partieel pɑr.tsiː.ˈjeːl)."
+    },
+    {
+      "id": "NL_CI_SH_A",
+      "phonemes": [
+        "s",
+        "k"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "aa"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_A",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "aa"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_TSH_A",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "tʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a",
+        "aa"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CI_SH_IEE",
+      "phonemes": [
+        "s",
+        "k"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_IEE",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_TSH_IEE",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "tʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "l",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CI_SH_IEL",
+      "phonemes": [
+        "s",
+        "k"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_IEL",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_TSH_IEL",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "tʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CI_SH_IER",
+      "phonemes": [
+        "s",
+        "k"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "r",
+        "n"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_IER",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "r",
+        "n"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_TSH_IER",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "tʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "r"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CI_SH_AT",
+      "phonemes": [
+        "s",
+        "k"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "followed_by_phoneme_3": [
+        "t"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_AT",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "consonant",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "followed_by_phoneme_3": [
+        "t"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_TSH_AT",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "tʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "a"
+      ],
+      "followed_by_phoneme_3": [
+        "t"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_SH_IEN",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "ʃ",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by": "vowel",
+      "stress": "pretonic",
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "ë"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_TI_VOWEL_AFTER_S_R",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i",
+        "ie"
+      ],
+      "preceded_by_grapheme": [
+        "t"
+      ],
+      "preceded_by_phoneme_2": [
+        "s",
+        "r"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "e",
+        "ë"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨ti⟩ after ⟨s r⟩ keeps its vowel (bestiaal bɛs.tiː.ˈjaːl, partieel pɑr.tsiː.ˈjeːl)."
+    },
+    {
+      "id": "NL_CTI_GLIDE_A",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "i"
+      ],
+      "preceded_by_grapheme": [
+        "c",
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa"
+      ],
+      "followed_by_phoneme_2": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IEE",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "ie"
+      ],
+      "preceded_by_grapheme": [
+        "c",
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_phoneme_2": [
+        "l",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IEL",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "i"
+      ],
+      "preceded_by_grapheme": [
+        "c",
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "ë"
+      ],
+      "followed_by_phoneme_2": [
+        "l"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IER",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "i"
+      ],
+      "preceded_by_grapheme": [
+        "c",
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "ë"
+      ],
+      "followed_by_phoneme_2": [
+        "r",
+        "n"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_CTI_GLIDE_AT",
+      "phonemes": [
+        "ɪ",
+        "i"
+      ],
+      "surface": "",
+      "grapheme": [
+        "i"
+      ],
+      "preceded_by_grapheme": [
+        "c",
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "a"
+      ],
+      "followed_by_phoneme_2": [
+        "t"
+      ],
+      "stress": "pretonic",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨c⟩ and ⟨t⟩ with ⟨i⟩ before ⟨-aal -ale -eel -ële -ënt -eer -ëren -atie⟩ are [ʃ], and ⟨t⟩ after a vowel is [tʃ] (sociaal soː.ˈʃaːl, essentieel ɛ.sɛn.ˈʃeːl, initieel iː.niː.ˈtʃeːl, patient pɑ.ˈʃɛnt). The palatal takes the ⟨i⟩ with it."
+    },
+    {
+      "id": "NL_IELE_TENSE",
+      "phonemes": [
+        "ə",
+        "eː",
+        "ɛ"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "ë"
+      ],
+      "preceded_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "e"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The ⟨ë⟩ of ⟨-iële⟩ has the vowel of the base in ⟨-ieel⟩: officieel ɔ.fiː.ˈʃeːl (INT pronunciation data)."
+    },
+    {
+      "id": "NL_IEE_BEFORE_R",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "eː"
+      ],
+      "surface": "eᵊ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "source_id": "taalunie2016",
+      "locator": "§9.3, p. 96",
+      "citation_status": "cited",
+      "notes": "Taalunie (2016, Technische Handleiding, §9.3, p. 96): no trema stands \"op de letter die volgt op een i, bijvoorbeeld in lawaaierig, breien en artificieel\", and ⟨ieë⟩ is the spelling after a stressed ⟨ie⟩. So ⟨iee⟩ is ⟨i⟩ and ⟨ee⟩. INT: gelieerd xə.liː.ˈjeːrt."
+    },
+    {
+      "id": "NL_IEE_TENSE",
+      "phonemes": [
+        "ɛ",
+        "ə",
+        "eː"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "ie"
+      ],
+      "followed_by": "consonant",
+      "source_id": "taalunie2016",
+      "locator": "§9.3, p. 96",
+      "citation_status": "cited",
+      "notes": "Taalunie (2016, Technische Handleiding, §9.3, p. 96): no trema stands \"op de letter die volgt op een i, bijvoorbeeld in lawaaierig, breien en artificieel\", and ⟨ieë⟩ is the spelling after a stressed ⟨ie⟩. So ⟨iee⟩ is ⟨i⟩ and ⟨ee⟩. INT: gelieerd xə.liː.ˈjeːrt."
+    },
     {
       "id": "NL_C_BEFORE_Y",
       "phonemes": [
