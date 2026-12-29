@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/12.1.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.0.0a2...12.1.0a1)
+
+**Merged pull requests:**
+
+- feat: a fragment can hold sound rules for stems and a composition table [\#3486](https://github.com/TigreGotico/orthography2ipa/pull/3486) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.0.0a2](https://github.com/TigreGotico/orthography2ipa/tree/12.0.0a2) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.0.0a1...12.0.0a2)
@@ -372,10 +380,6 @@
 ## [10.3.6a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.6a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.5a2...10.3.6a1)
-
-**Merged pull requests:**
-
-- fix\(nl-NL\): read an acute stress mark as the base vowel and stress its syllable [\#3347](https://github.com/TigreGotico/orthography2ipa/pull/3347) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.5a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.5a2) (2026-12-22)
 
