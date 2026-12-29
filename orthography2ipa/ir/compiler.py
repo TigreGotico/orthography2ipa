@@ -1109,11 +1109,13 @@ def _check_row_values(row: dict, where: str) -> None:
             continue
         value = row[key]
         if kind is list:
-            good = isinstance(value, list) and value and all(isinstance(v, str) and v for v in value)
+            # The phoneme of a silent letter is "".
+            good = isinstance(value, list) and value and all(
+                isinstance(v, str) and (v or key == "phonemes") for v in value)
         else:
             good = type(value) is kind
         if not good:
-            name = "a non-empty list of non-empty strings" if kind is list else f"a value of type {kind.__name__}"
+            name = "a non-empty list of strings, none of them empty," if kind is list else f"a value of type {kind.__name__}"
             raise ValueError(f"{where} key {key!r}: {name} is required")
 
 

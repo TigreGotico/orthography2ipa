@@ -62,6 +62,15 @@ def test_the_lua_interpreter_reads_the_same(fragment, code, word, spec, with_fra
     assert _lua(layout.encode(build_ir(code, fragments=[fragment])), word, tmp_path) == with_fragment
 
 
+def test_a_row_can_give_a_silent_letter_a_sound():
+    # A silent letter has the phoneme "": the ⟨h⟩ of Portuguese.
+    fragment = {"ir_version": 1, "langs": ["pt-PT"], "allophony": [
+        {"id": "X_H", "phonemes": [""], "surface": "h", "grapheme": ["h"], "word_contains_grapheme": ["hobi"]}]}
+    readings = [Interpreter(layout.encode(build_ir("pt-PT", fragments=f))).transcribe("hobi")
+                for f in ([], [fragment])]
+    assert readings == ["ɔˈbi", "hɔˈbi"]
+
+
 def test_a_dialect_profile_drops_the_rules_that_only_a_fragment_supplies():
     # The Galician vowels do not reduce, so the open pretonic vowels of European Portuguese are not rules of it.
     fragment = {"ir_version": 1, "langs": ["pt-PT"], "allophony": [
