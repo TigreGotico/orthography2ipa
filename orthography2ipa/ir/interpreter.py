@@ -2176,6 +2176,11 @@ class Interpreter:
             return None
         return syll[:i], syll[i:]
 
+    def _one_nucleus(self, written: str, head: str, tail: str) -> bool:
+        """Whether the cut divides an entry of ``ipa_diphthongs`` whose first half is not the last letter of *written*."""
+        return any(head.endswith(d[:i]) and tail.startswith(d[i:]) and written[-1:].lower() != d[0]
+                   for d in self.stress.get("ipa_diphthongs", ()) for i in range(1, len(d)))
+
     def _align(self, syllables: Sequence[str], ipa_sylls: Sequence[str]):
         contacts = self._vowel_contacts(syllables)
         if not contacts:
@@ -2187,6 +2192,8 @@ class Interpreter:
         for k in range(1, len(syllables)):
             kind = contacts.get(k)
             cut = self._split_first_nucleus(pending) if kind else None
+            if kind == "hiatus" and cut is not None and self._one_nucleus(syllables[k - 1], *cut):
+                cut = None
             if kind == "merge" and cut is not None:
                 slots.append(len(out))
                 continue

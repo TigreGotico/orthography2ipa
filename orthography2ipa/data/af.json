@@ -394,6 +394,156 @@
   },
   "allophone_rules": [
     {
+      "id": "NL_TI_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_AFTER_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_VOWEL_AFTER_S_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_VOWEL_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IELE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IEE_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IEE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
       "id": "NL_OPEN_SYLLABLE_A",
       "phonemes": [],
       "surface": "",
