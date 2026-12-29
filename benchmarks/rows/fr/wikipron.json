@@ -4,24 +4,24 @@
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
  "o2i_version": "12.1.0a2",
- "spec_revision": "sha256:5f5a0c394e080221ec3a62a232eda8f8418548cf5d52140236cffc35ea15602c",
+ "spec_revision": "sha256:ee408b280d4ebb14a7aee89869aad426d39161627f5b5c87cf0d8565267952ad",
  "provenance": "crowd-scraped",
  "gating": true,
  "harness_version": "1.2",
  "n_skipped": 16,
- "hyp_sha256": "2140d1b1b44d82a8456fdf64b9a53a34be3a28a5d711d002009e9b278c50d8e2",
+ "hyp_sha256": "dacfe1db1ca8209b1bc83151201c04db2527b92ed7fe06e24fd0456b8453bb8a",
  "full": {
   "n": 85500,
-  "per": 0.0461,
-  "per_ci_low": 0.0454,
-  "per_ci_high": 0.0468,
+  "per": 0.0462,
+  "per_ci_low": 0.0455,
+  "per_ci_high": 0.0469,
   "stress_acc": null,
   "n_stress": 0,
-  "exact_match": 0.7836,
+  "exact_match": 0.7832,
   "oracle_per_top3": 0.0362,
-  "oracle_exact_top3": 0.8061,
-  "oracle_per_top5": 0.0343,
-  "oracle_exact_top5": 0.8114,
+  "oracle_exact_top3": 0.8059,
+  "oracle_per_top5": 0.0342,
+  "oracle_exact_top5": 0.8115,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 85500,
   "oracle_injected_alternatives": [
@@ -30,11 +30,11 @@
  },
  "ci_sample": {
   "n": 1000,
-  "per": 0.0458,
+  "per": 0.0459,
   "per_ci_low": 0.0387,
-  "per_ci_high": 0.0526,
+  "per_ci_high": 0.0527,
   "stress_acc": null,
   "n_stress": 0,
-  "exact_match": 0.802
+  "exact_match": 0.801
  }
 }

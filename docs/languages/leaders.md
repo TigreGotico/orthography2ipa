@@ -17,7 +17,7 @@ The scoreboard has no rule that marks one row as the primary row of a language. 
 | `pt-PT` | `pt-PT` | research | `portuguese_unified` | 105553 | 0.1664 | 0.1655 to 0.1673 | lexicon-derived | [pt-PT.md](pt-PT.md) |
 | `pt-BR` | `pt-BR` | production | `portuguese_unified` | 23123 | 0.1172 | 0.1154 to 0.1191 | lexicon-derived | [pt-BR.md](pt-BR.md) |
 | `es-CO` | `es-CO` | skeleton | `spain_romance_tts` | 20 | 0.0120 | 0.0042 to 0.0202 | llm-corrected (does not gate) | [`es-CO` in the data explorer](https://tigregotico.github.io/orthography2ipa/#es-CO) |
-| `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0541 | 0.0537 to 0.0546 | machine-generated | [fr-FR.md](fr-FR.md) |
+| `fr-FR` | `fr-FR` | research | `ipadict` | 245717 | 0.0543 | 0.0539 to 0.0548 | machine-generated | [fr-FR.md](fr-FR.md) |
 | `it-IT` | `it-IT` | research | `clips_it` | 349110 | 0.0206 | 0.0204 to 0.0207 | lexicon-unverified | [it-IT.md](it-IT.md) |
 | `de-DE` | `de-DE` | research | `ipadict` | 777785 | 0.2066 | 0.2063 to 0.2069 | crowd-scraped | [de-DE.md](de-DE.md) |
 | `nl-NL` | `nl-NL` | research | `wikipron` | 45872 | 0.1576 | 0.1564 to 0.1588 | crowd-scraped | [nl-NL.md](nl-NL.md) |

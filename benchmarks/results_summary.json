@@ -4069,7 +4069,7 @@
    "gating": true,
    "headline": true,
    "n": 85500,
-   "strict_per": 0.0461,
+   "strict_per": 0.0462,
    "folded_per": null,
    "folds": []
   },
@@ -4082,7 +4082,7 @@
    "gating": false,
    "headline": false,
    "n": 9446,
-   "strict_per": 0.0724,
+   "strict_per": 0.0728,
    "folded_per": null,
    "folds": []
   },
@@ -4095,7 +4095,7 @@
    "gating": true,
    "headline": true,
    "n": 245717,
-   "strict_per": 0.0541,
+   "strict_per": 0.0543,
    "folded_per": null,
    "folds": []
   },
