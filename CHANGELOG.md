@@ -1,5 +1,9 @@
 # Changelog
 
+## [12.1.0a2](https://github.com/TigreGotico/orthography2ipa/tree/12.1.0a2) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.1.0a1...12.1.0a2)
+
 ## [12.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/12.1.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.0.0a2...12.1.0a1)
@@ -388,10 +392,6 @@
 ## [10.3.5a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.5a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.4a1...10.3.5a1)
-
-**Merged pull requests:**
-
-- fix: a lexicon or forced word raises no unmapped warning [\#3349](https://github.com/TigreGotico/orthography2ipa/pull/3349) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.4a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.4a1) (2026-12-22)
 
@@ -3167,15 +3167,15 @@
 
 ## [7.93.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.16a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.16a1)
-
-## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.15a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.16a1)
 
 ## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.14a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.14a1)
+
+## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.15a1)
 
 ## [7.93.13a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.13a1) (2026-09-17)
 
