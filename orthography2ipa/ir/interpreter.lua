@@ -27,12 +27,12 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 4}
+M.SPEC_VERSION = {1, 5}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, compound_parts = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, compound_parts = 1, compound_first_parts = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
@@ -326,7 +326,7 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compounds = Ob{parts = SSET, links = Lt(S_)}, compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compounds = Ob{parts = SSET, links = Lt(S_)}, first_parts = Ob{words = Lt(Pr(S_, I_)), endings = SSET}, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
@@ -768,6 +768,17 @@ function M.new(doc, donors)
     end
     table.sort(self._compound_lengths, function(a, b) return a > b end)
     for _, link in ipairs(compounds.links) do self._compound_links[#self._compound_links + 1] = link end
+    local first = self.stress.first_parts or {words = {}, endings = {}}
+    self._first_parts, self._first_lengths, self._derivation_endings = {}, {}, setof(first.endings)
+    local lengths = {}
+    for _, pair in ipairs(first.words) do
+      self._first_parts[pair[1]] = pair[2]
+      if not lengths[slen(pair[1])] then
+        lengths[slen(pair[1])] = true
+        self._first_lengths[#self._first_lengths + 1] = slen(pair[1])
+      end
+    end
+    table.sort(self._first_lengths, function(a, b) return a > b end)
     self._compound_seams = {}
     for _, d in ipairs(self.stress.mark_diphthongs) do
       if slen(d) == 2 and self:_c(at(d, 0), "orth_vowel") and self:_c(at(d, 1), "orth_vowel") then
@@ -2744,12 +2755,24 @@ function P:_listed(first)
   return false
 end
 
+-- The length of the longest listed first part of a compound, or 0 for another word.
+function P:_first_part(lowered)
+  local size = slen(lowered)
+  for _, length in ipairs(self._first_lengths) do
+    if size - length >= 3 and self._first_parts[sl(lowered, 0, length)] then
+      local rest = sl(lowered, length)
+      if self:_has_vowel(rest) and not self._derivation_endings[rest] then return length end
+    end
+  end
+  return 0
+end
+
 -- The length of the second part of a compound, or 0 for another word.
 function P:_compound_part(lowered)
-  local size = slen(lowered)
+  local size, start = slen(lowered), self:_first_part(lowered)
   for _, length in ipairs(self._compound_lengths) do
     local cut = size - length
-    if cut > 0 and self._compound_parts[sl(lowered, cut)] then
+    if cut > 0 and cut >= start and self._compound_parts[sl(lowered, cut)] then
       local first = sl(lowered, 0, cut)
       if self:_has_vowel(first) and not self._compound_seams[sl(lowered, cut - 1, cut + 1)] then
         for _, prefix in ipairs(self.stress.prefixes or {}) do
@@ -2769,6 +2792,8 @@ end
 
 -- The stress of the first part of a compound, or nil for another word.
 function P:_compound_stress(lowered)
+  local start = self:_first_part(lowered)
+  if start > 0 then return self._first_parts[sl(lowered, 0, start)] - 1 end
   local length = self:_compound_part(lowered)
   if length == 0 then return nil end
   local first = sl(lowered, 0, slen(lowered) - length)

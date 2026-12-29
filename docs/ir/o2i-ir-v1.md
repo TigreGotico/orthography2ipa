@@ -206,6 +206,9 @@ stress.neutral: list of pair of s and list of s
 stress.compounds: object
 stress.compounds.parts: sset
 stress.compounds.links: list of s
+stress.first_parts: object
+stress.first_parts.words: list of pair of s and i
+stress.first_parts.endings: sset
 stress.compound_last: i
 stress.mark_diphthongs: list of s
 stress.tonic_after_diphthong: list of s
@@ -1082,6 +1085,8 @@ known(word, sylls, neutral):
   if n <= 1: return none
   if marked_vowels: return first syllable index holding a marked char
   lw = plain_lower(word)                                   # str.lower()
+  w = first_part(lw)
+  if w is not none: return min(number of w in stress.first_parts.words - 1, n-1)
   for p in stress.compounds.parts, longest first:           # semantics version compound_parts
     first = lw without p at its end; next p if lw does not end with p or first has no char with bit orth_vowel
     if the last char of first and the first char of p are two orth_vowel chars that make an entry of stress.mark_diphthongs: next p
@@ -1106,6 +1111,12 @@ known(word, sylls, neutral):
         if k is not none and k < n: return k
   return none
 
+first_part(lw):                                             # semantics version compound_first_parts
+  for w in stress.first_parts.words, longest first:
+    rest = lw without w at its start; next w if lw does not start with w
+    if rest has 3 chars or more, one of them has bit orth_vowel, and rest is not in stress.first_parts.endings: return w
+  return none
+
 decide(word, sylls):
   n = len(sylls); if n <= 1: return 0
   k = known(word, sylls, true); if k is not none: return k
@@ -1124,6 +1135,8 @@ decide(word, sylls):
 `stress.words` is the whole-word table. The spec key `stress_words` is an object `{"<word>": n}`, where `n` is an integer of 1 or more: the stressed syllable counted from the end (1 is the last syllable, 2 the penult, 3 the antepenult). The compiler lowercases each key with `str.lower()` and puts it in NFC, and refuses two keys that give the same word. It writes the field `words`, a list of `[key, n]` pairs sorted by key, only when the table is not empty, so an IR without a table has no `words` field and keeps its bytes and its `spec_revision`. The field has no semantics version of its own: the `decision` primitive covers it. The test is the first of the decision, before `marked_vowels` and every ending test. It compares the key with the word as the decision gets it; each hyphen-separated member of a compound is a word for this test (*campus-internet*). When `n` is larger than the number of syllables that the interpreter has for the word, the entry does not apply and the decision continues. A `words` or `overrides` entry of IPA keeps its precedence, because it replaces the whole reading before the decision runs.
 
 `stress.compounds` gives a compound the stress of its first part (Dutch *telefoondraad* has the stress of *telefoon*). The spec key `compound_parts` lists the second parts, and `compound_links` lists the letters that can join the parts (Dutch ⟨s⟩ in *fabrieksmuur*). The longest part that ends the word and leaves a vowel letter before it applies. When the rest is an entry of `unstressed_prefixes`, or such an entry and consonants only, the word is a derivation and the test ends: Dutch *bespreek* is not *besp* + *reek*. A first part of that form that is a word has an entry in `stress.words` (Dutch *geld*). Two vowel letters that make a digraph are not divided, because Dutch writes a hyphen between them in a compound (*zee-eend*). The first part takes its stress from the tables, with and then without a link, and else from the default, so a first part that is a compound is divided again. The test comes after `stress.words` and `marked_vowels` and before the ending lists.
+
+`stress.first_parts` lists words that begin a compound, each with its stressed syllable counted from the start (Dutch *machine* is 2, so *machinebouw* has the stress on ⟨chi⟩). The spec keys are `compound_first_parts`, an object `{"<word>": n}`, and `derivation_endings`. The test comes before the test of the second parts, because the longest second part can take letters of the first part: *garagebouw* is *garage* + *bouw* and not *gara* + *gebouw*. For the same reason a second part of `stress.compounds.parts` never begins before the end of the listed first part. The rest after the first part is in no list, and only its stress is known: the first part has the main stress. A rest that is a string of `derivation_endings` makes no compound, because such an ending can take the stress (*protest*, *protesteren*).
 
 The second part keeps the stress that it has as a word, as a secondary stress with no mark. When the main stress is before the second part, the `syll` relations of 3.6 compare a syllable of the second part with that stress and not with the main stress. The second part has as many syllables at the end of the word as it has alone. In an inflected word that `stress.neutral` takes back to a compound (Dutch *zaktelefoontje*), and the letters of the base begin the word, the second part is that of the base. A respelled base does not count, because *verzamelen* is not *verza* + *meel*. So ⟨e⟩ in Dutch *inruilpremie* is [eː], as in *premie*, although the main stress is on *inruil*.
 
@@ -1872,6 +1885,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `stress_words` | `stress.words`, the first test of the decision |
 | `neutral_endings` | `stress.neutral`, the last table test of the decision, before the default. The compiler writes it only when the object is not empty |
 | `compound_parts`, `compound_links` | `stress.compounds`, the table test before the ending lists. The compiler writes it only when `compound_parts` is not empty |
+| `compound_first_parts`, `derivation_endings` | `stress.first_parts`, the table test before `stress.compounds`. The compiler writes it only when `compound_first_parts` is not empty |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
@@ -1952,6 +1966,7 @@ An optional field that changes output has its own version too. The manifest list
 | `stress.words` | none: the `decision` primitive covers it |
 | `stress.neutral` | `neutral_endings` |
 | `stress.compounds` | `compound_parts` |
+| `stress.first_parts` | `compound_first_parts` |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
@@ -2073,6 +2088,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
 | 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
 | 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
+| 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
 
 ## 9. Semantic changes from the rules engine
 

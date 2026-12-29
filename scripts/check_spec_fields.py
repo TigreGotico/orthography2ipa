@@ -99,6 +99,8 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.neutral_endings": {"values": ((("a", ("",)),),), "context": {"final_stress_endings": ("k",)}},
     "StressRules.compound_parts": {"values": (("ka",),), "context": {"final_stress_endings": ("k", "a")}},
     "StressRules.compound_links": {"values": (("k",),), "context": {"compound_parts": ("ka",), "final_stress_endings": ("k", "a")}},
+    "StressRules.compound_first_parts": {"values": ((("k", 1),),), "context": {"final_stress_endings": ("k", "a")}},
+    "StressRules.derivation_endings": {"values": (("aka",),), "context": {"compound_first_parts": (("k", 1),), "final_stress_endings": ("k", "a")}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),
