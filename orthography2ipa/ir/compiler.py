@@ -806,6 +806,7 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     A caller *spec* replaces the registry spec of *code*, and its IR is not kept.
     *fragments* are plugin fragments (docs/ir/o2i-ir-v1.md, 3.5) merged into the document.
     """
+    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
     allophone_rows = merge_allophony_fragments(fragments, registry.resolve(code))
     if allophone_rows:
         if spec is None:
@@ -827,7 +828,6 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
                              f"allophone rule of '{code}': {sorted(unknown)}")
         spec = dataclasses.replace(spec, allophone_rules=tuple(
             r for r in spec.allophone_rules if not any(fnmatch.fnmatchcase(r.id, d) for d in drops)))
-    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
     if stress_part:
         if spec is None:
             spec = _registry_spec(code, data_ref)
