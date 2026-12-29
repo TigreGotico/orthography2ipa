@@ -17,6 +17,7 @@ ENGLISH = {"bombs": "ˈbɒmz", "bombed": "ˈbɒmd", "climbing": "ˈklaɪmɪŋ", 
 DUTCH = {"grootheid": "ˈχroutɦɛit", "percentage": "pɛɹsɛnˈtaːʒə", "lekkage": "lɛˈkaːʒə", "garages": "χaːˈraːʒəs",
          "bijdrage": "ˈbɛidraːχə", "bijlage": "ˈbɛilaːχə", "lage": "ˈlaːχə", "dagen": "ˈdaːχən",
          "praatgrage": "ˈpraːtχraːχə", "middellage": "mɪdəˈlaːχə", "extralage": "ˈɛkstraːlaːχə", "stellage": "stɛˈlaːʒə",
+         "inlage": "ˈɪnlaːχə", "bijlages": "ˈbɛilaːχəs",
          "amerikaanse": "aːməriˈkaːnsə", "generatoren": "χeinəraːˈtoᵊrən"}
 # Cunha & Cintra, 7th ed., pp. XXX-XXXI.
 BRAZILIAN = {"asteroide": "asteˈɾɔjd͡ʒi", "androide": "ɐ̃ˈdɾɔjd͡ʒi", "heroico": "eˈɾɔjku", "boicote": "bojˈkot͡ʃi"}
