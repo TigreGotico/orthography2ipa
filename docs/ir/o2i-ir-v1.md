@@ -1301,6 +1301,7 @@ align(written, ipa_s):
   out = []; slots = [0]; pending = ipa_s[0]; j = 0
   for k in 1 .. len(written)-1:
     cut = split_first_nucleus(pending) if kind[k] else none
+    if kind[k] == hiatus and cut divides an entry d of stress.ipa_diphthongs and lower(last char of written[k-1]) != d[0]: cut = none
     if kind[k] == merge and cut: slots += len(out); continue
     if kind[k] == merge or cut is none:
       j += 1; if j == len(ipa_s): return none

@@ -1581,6 +1581,15 @@ def _split_first_nucleus(syll: str) -> Optional[Tuple[str, str]]:
     return syll[:i], syll[i:]
 
 
+def _one_nucleus(written: str, head: str, tail: str, rules: StressRules) -> bool:
+    """Whether the cut divides an entry of ``ipa_diphthongs`` whose first half is not the last letter of *written*.
+
+    Dutch *officiële* [ɔfiˈʃeilə] has one nucleus for ⟨ië⟩. Italian *trofia* has two.
+    """
+    return any(head.endswith(d[:i]) and tail.startswith(d[i:]) and written[-1:].lower() != d[0]
+               for d in rules.ipa_diphthongs or () for i in range(1, len(d)))
+
+
 def _align_written_syllables(
     syllables: Sequence[str],
     ipa_sylls: Sequence[str],
@@ -1612,6 +1621,8 @@ def _align_written_syllables(
     for k in range(1, len(syllables)):
         kind = contacts.get(k)
         cut = _split_first_nucleus(pending) if kind else None
+        if kind == _HIATUS and cut is not None and _one_nucleus(syllables[k - 1], *cut, rules):
+            cut = None
         if kind == _MERGE and cut is not None:
             slots.append(len(out))
             continue

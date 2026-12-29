@@ -98,21 +98,21 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1576 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2212 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1574 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2210 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2493 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3784 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3789 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 58 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 59 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Plosive | b p |  | d t |  |  | k ɡ |  |  |
-| Affricate |  |  |  | tʃ |  |  |  |  |
+| Affricate |  |  | ts | tʃ |  |  |  |  |
 | Nasal | m |  | n |  |  | ŋ |  |  |
 | Trill |  |  | r |  |  |  | ʀ |  |
 | Tap |  |  | ɾ |  |  |  |  |  |
@@ -253,10 +253,35 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 258 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 283 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `NL_TI_AFTER_S` | /t/ → [t], spelled ⟨t⟩, after ⟨s⟩, before ⟨i⟩ ⟨ie⟩, with more context in the spec | - | - |
+| `NL_TI_AFTER_R` | /t/ → [ts], spelled ⟨t⟩, after ⟨r⟩, before ⟨i⟩ ⟨ie⟩, with more context in the spec | - | - |
+| `NL_CI_AFTER_S` | /s k/ → [s], spelled ⟨c⟩, after ⟨s⟩, before ⟨i⟩ ⟨ie⟩, with more context in the spec | - | - |
+| `NL_TI_VOWEL_AFTER_S_R` | /ɪ i/ → [i], spelled ⟨i⟩ ⟨ie⟩, after ⟨t⟩, before ⟨a⟩ ⟨aa⟩ ⟨e⟩ ⟨ë⟩, with more context in the spec | - | - |
+| `NL_CI_VOWEL_AFTER_S` | /ɪ i/ → [i], spelled ⟨i⟩ ⟨ie⟩, after ⟨c⟩, before ⟨a⟩ ⟨aa⟩ ⟨e⟩ ⟨ë⟩, with more context in the spec | - | - |
+| `NL_CI_SH_A` | /s k/ → [ʃ], spelled ⟨c⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_SH_A` | /t/ → [ʃ], after a consonant, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_TSH_A` | /t/ → [tʃ], after a vowel, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_CI_SH_IEE` | /s k/ → [ʃ], spelled ⟨c⟩, before ⟨ie⟩, with more context in the spec | - | - |
+| `NL_TI_SH_IEE` | /t/ → [ʃ], after a consonant, spelled ⟨t⟩, before ⟨ie⟩, with more context in the spec | - | - |
+| `NL_TI_TSH_IEE` | /t/ → [tʃ], after a vowel, spelled ⟨t⟩, before ⟨ie⟩, with more context in the spec | - | - |
+| `NL_CI_SH_IER` | /s k/ → [ʃ], pretonic, spelled ⟨c⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_SH_IER` | /t/ → [ʃ], pretonic, after a consonant, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_TSH_IER` | /t/ → [tʃ], pretonic, after a vowel, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_CI_SH_AT` | /s k/ → [ʃ], pretonic, spelled ⟨c⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_SH_AT` | /t/ → [ʃ], pretonic, after a consonant, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_TSH_AT` | /t/ → [tʃ], pretonic, after a vowel, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_TI_SH_IEN` | /t/ → [ʃ], pretonic, after a vowel, spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_CTI_GLIDE_A` | /ɪ i/ → ∅, spelled ⟨i⟩, after ⟨c⟩ ⟨t⟩, before ⟨a⟩ ⟨aa⟩ ⟨ë⟩, with more context in the spec | - | - |
+| `NL_CTI_GLIDE_IEE` | /ɪ i/ → ∅, spelled ⟨ie⟩, after ⟨c⟩ ⟨t⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_CTI_GLIDE_IER` | /ɪ i/ → ∅, pretonic, spelled ⟨i⟩, after ⟨c⟩ ⟨t⟩, before ⟨ë⟩, with more context in the spec | - | - |
+| `NL_CTI_GLIDE_AT` | /ɪ i/ → ∅, pretonic, spelled ⟨i⟩, after ⟨c⟩ ⟨t⟩, before ⟨a⟩, with more context in the spec | - | - |
+| `NL_IELE_TENSE` | /ə eː ɛ/ → [ei], spelled ⟨ë⟩, after ⟨i⟩, before ⟨l⟩, with more context in the spec | - | - |
+| `NL_IEE_BEFORE_R` | /ɛ ə eː/ → [eᵊ], spelled ⟨e⟩, after ⟨ie⟩, before ⟨r⟩ | - | Taalunie 2016 |
+| `NL_IEE_TENSE` | /ɛ ə eː/ → [ei], spelled ⟨e⟩, after ⟨ie⟩, before ⟨l⟩ ⟨t⟩ | - | Taalunie 2016 |
 | `NL_C_BEFORE_Y` | /k/ → [s], spelled ⟨c⟩, before ⟨y⟩, with more context in the spec | ⟨cynisch⟩ [ˈsiː.niːs] | - |
 | `NL_TENSE_E_BEFORE_R_Y` | /eː/ → [eᵊ], spelled ⟨e⟩, before ⟨r⟩, with more context in the spec | - | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_TE_ME_DE_SCHWA` | /eː ɛ/ → [ə], unstressed, after a consonant, spelled ⟨e⟩, in 30 listed words, with more context in the spec | - | - |
