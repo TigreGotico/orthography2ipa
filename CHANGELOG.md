@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.2.1a1](https://github.com/TigreGotico/orthography2ipa/tree/12.2.1a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.2.0a2...12.2.1a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): palatal ⟨ci ti⟩, tense ⟨iee iële⟩, and no stress mark inside a diphthong [\#3497](https://github.com/TigreGotico/orthography2ipa/pull/3497) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.2.0a2](https://github.com/TigreGotico/orthography2ipa/tree/12.2.0a2) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.2.0a1...12.2.0a2)
@@ -384,10 +392,6 @@
 ## [10.3.6a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.6a2) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.6a1...10.3.6a2)
-
-**Merged pull requests:**
-
-- fix\(nl\): correct the Dutch readings that a TTS voice learns [\#3362](https://github.com/TigreGotico/orthography2ipa/pull/3362) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.6a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.6a1) (2026-12-22)
 
