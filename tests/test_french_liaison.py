@@ -391,11 +391,25 @@ def test_the_z_adjectives_are_plurals_or_end_in_s(singular, plurals):
     ("les états-unis", "lez‿etaz‿yni"), ("vis-à-vis", "viz‿a vi"),
     ("champs-élysées", "ʃɑ̃z‿elize"), ("pot-au-feu", "pot‿o fø"),
     ("prêt-à-porter", "pʁɛt‿a pɔʁte"), ("pied-à-terre", "pjet‿a tɛʁ"),
-    # A name before a hyphen, a sounded consonant and vingt do not link so.
-    ("Louis-Antoine", "lwi ɑ̃twan"), ("nord-est", "nɔʁ‿ɛst"),
-    ("quatre-vingt-un", "katʁə vɛ̃ œ̃"),
+    ("mot-à-mot", "mot‿a mo"), ("guet-apens", "ɡɛt‿apɑ̃"),
+    ("provinces-unies", "pʁɔvɛ̃sz‿yni"),
+    # The adjective rules link inside a compound too.
+    ("grand-oncle", "ɡʁɑ̃t‿ɔ̃kl"), ("beaux-arts", "boz‿aʁ"),
+    ("petits-enfants", "pətiz‿ɑ̃fɑ̃"),
+    # A sounded consonant and vingt do not link so.
+    ("nord-est", "nɔʁ‿ɛst"), ("quatre-vingt-un", "katʁə vɛ̃ œ̃"),
 ])
 def test_set_phrases_and_compounds(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 373): "tous les noms propres sont dans ce cas" (no liaison).
+# 379: the inner ⟨s⟩ of a compound that has a singular is mute.
+@pytest.mark.parametrize("text, expected", [
+    ("Paris-Amiens", "paʁi amjɛ̃"), ("Lorient-Amiens", "lɔʁjɑ̃ amjɛ̃"),
+    ("Louis-Antoine", "lwi ɑ̃twan"), ("orangs-outangs", "ɔʁɑ̃ utɑ̃"),
+])
+def test_joined_names_do_not_link(text, expected):
     assert _t(text) == expected
 
 
@@ -411,6 +425,8 @@ def test_leger_and_long(text, expected):
 # Martinon (1913: 334): the verb in ⟨-tions⟩ after nous keeps [t].
 @pytest.mark.parametrize("text, expected", [
     ("nous portions", "nu pɔʁtjɔ̃"), ("les portions", "le pɔʁsjɔ̃"),
+    # 336 note 1: initier and balbutier are the only verbs in ⟨-tier⟩ with [s].
+    ("nous initions", "nuz‿inisjɔ̃"), ("nous balbutions", "nu balbysjɔ̃"),
 ])
 def test_tions_after_nous(text, expected):
     assert _t(text) == expected

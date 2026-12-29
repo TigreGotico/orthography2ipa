@@ -591,7 +591,7 @@
       "right_spelling": "^(?!(?:ini|balbu)tions$).*tions$",
       "right_transform": "tj",
       "obligatory": true,
-      "notes": "After the subject nous a word in -tions is the verb, and its ⟨t⟩ keeps the stop of the other forms: nous portions [nu pɔʁtjɔ̃], nous inventions [nuz‿ɛ̃vɑ̃tjɔ̃], against les portions [le pɔʁsjɔ̃]. Martinon (1913: 335): tous les imparfaits et subjonctifs présents, où le t ne peut pas changer le son qu'il a dans les autres formes: étions, portions; 187 note 2: the list of the two series, portions, inventions, éditions, notions. initier and balbutier have the hissing ⟨t⟩ in every form (336 note 1), so nous initions keeps [sj]."
+      "notes": "After the subject nous a word in -tions is the verb, and its ⟨t⟩ keeps the stop of the other forms: nous portions [nu pɔʁtjɔ̃], nous inventions [nuz‿ɛ̃vɑ̃tjɔ̃], against les portions [le pɔʁsjɔ̃]. Martinon (1913: 335): tous les imparfaits et subjonctifs présents, où le t ne peut pas changer le son qu'il a dans les autres formes: étions, portions; 187 note 2: the list of the two series, portions, inventions, éditions, notions. initier and balbutier have the hissing ⟨t⟩, and they are the only verbs in -tier that have it (336 note 1: ces deux verbes sont les seuls verbes en -tier qui aient le son sifflant), so nous initions [inisjɔ̃] and nous balbutions [balbysjɔ̃] keep [sj]."
     },
     {
       "id": "FR_ENT_MUTE_AFTER_ILS",
@@ -783,20 +783,20 @@
       "name": "t before a hyphen",
       "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "right_joined_spelling": "^(?!(?:vingt|cent|et)-)[^-]*[td]-(?!(?:et|ou)$)",
+      "right_joined_spelling": "[td]-(?:à|aux?|en|être|hier|apens)$",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen: peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ], prêt-à-porter, pied-à-terre, pot-au-feu. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots composés, comme Champs-Élysées ou États-Unis; 367: avant-hier a quatre syllabes, et la liaison s'y impose; 95: mot-à-mot, pot-à-l'eau, pot-au-lait, pot-au-feu. TLFi PEUT-ÊTRE [pøtɛtʁ]. A consonant that sounds before the hyphen (nord-est) takes no link. vingt and cent before un, and et, have none either (FR_LIAISON_T_NUMERAL)."
+      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen when the second part is à, au, aux or en: pied-à-terre, prêt-à-porter, pot-au-feu, tout-à-l'égout; so do peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ] and guet-apens. Martinon (1913: 368): la liaison reste nécessaire, comme partout, dans les mots ou expressions composés, with guet-apens, pont aux ânes, mot à mot, pot à l'eau, pot au lait, pot au feu, de haut en bas, de fond en comble, pied à terre, pied en cap; 367: avant-hier a quatre syllabes, et la liaison s'y impose. TLFi PEUT-ÊTRE [pøtɛtʁ]. The rule reads the second part and not every hyphen, because a hyphen also joins two names, which do not link (Lorient-Amiens). The engine compares the spelling in lower case, so a capital cannot tell a name from a noun: a place name with one of these prepositions (Pont-à-Mousson, Nogent-en-Bassigny) links like the noun. A consonant that sounds before the hyphen (nord-est) takes no link. An adjective in a compound (grand-oncle) is FR_LIAISON_T_GRAND."
     },
     {
       "id": "FR_COMPOUND_Z",
       "name": "z before a hyphen",
-      "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
+      "left_context": "$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "right_joined_spelling": "^(?:vis-à|[^-]+[sx]-[^-]+[sx])$",
+      "right_joined_spelling": "^(?:vis-à|[^-]+s-(?:unie?s|élysées))$",
       "transform": "z‿",
       "obligatory": true,
-      "notes": "The first part of a plural compound links its mute ⟨s⟩ or ⟨x⟩ with [z] across the hyphen: États-Unis [etaz‿yni], Champs-Élysées [ʃɑ̃z‿elize], beaux-arts; so does the preposition vis-à-vis [viz‿a vi]. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots composés, comme Champs-Élysées ou États-Unis; 374: vis-à-vis. The rule asks for the plural letter on both parts, because two names that a hyphen joins (Louis-Antoine, Paris-Orly) are not a compound of this kind. sous- is FR_LIAISON_Z_PREPOSITION."
+      "notes": "A plural compound that has no singular links the ⟨s⟩ of its first part with [z] across the hyphen: États-Unis [etaz‿yni], Champs-Élysées [ʃɑ̃z‿elize]; so does the preposition vis-à-vis [viz‿a vi]. Martinon (1913: 377): cette liaison est particulièrement nécessaire dans les mots ou expressions composées qui n'ont pas de singulier comme Champs-Élysées ou États-Unis; 374: vis-à-vis. The rule names the second parts unis, unies and élysées, because the spelling does not show the two cases that keep the ⟨s⟩ mute: a compound that has a singular (379: l's intérieur du pluriel ne s'y prononce jamais, des orangs-outangs, des chars-à-bancs) and a name (373: tous les noms propres sont dans ce cas, no liaison), so Paris-Amiens and Louis-Antoine do not link. An adjective in a compound (beaux-arts, petits-enfants) is FR_LIAISON_Z_ADJECTIVE, and sous- is FR_LIAISON_Z_PREPOSITION."
     },
     {
       "id": "FR_NO_LIAISON_BEFORE_FUNCTION_WORD",
