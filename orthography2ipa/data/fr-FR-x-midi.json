@@ -199,10 +199,13 @@
       ],
       "followed_by": "consonant",
       "followed_by_2": "word_boundary",
-      "notes": "The ⟨n⟩ of the verb ending ⟨-ent⟩ after ⟨ai⟩ or ⟨oi⟩ (étaient, voient) is silent, not a nasal appendix: fr-FR mutes the ⟨e⟩ there (FR_ENT_MUTE_AFTER_AI_OI) and absorbs the ⟨n⟩ with FR_NASAL_ABSORB, which this spec disables. The rule reads the vowel two slots back by its underlying phoneme ([ɛ] for ⟨ai⟩, [w] at the start of ⟨oi⟩). Martinon 1913, p. 161 (page image read) states for the Paris norm of his time: «Ajoutons que la présence d’un s après l’e muet ne change rien à l’élision, et pas davantage celle de nt dans les troisièmes personnes du pluriel : j’aim(e) bien, tu aim(es) bien ou ils aime(nt) bien, la ru(e) de Paris ou les ru(es) de Paris, tombait dru ou tombai(en)t dru, ont des prononciations identiques». It says nothing about the Midi and does not speak of a silent ⟨n⟩ after the spellings ⟨ai⟩ and ⟨oi⟩. No saved source states the Midi rule.",
+      "notes": "The ⟨n⟩ of the verb ending ⟨-ent⟩ after ⟨ai⟩ or ⟨oi⟩ (étaient, voient) is silent, not a nasal appendix: fr-FR mutes the ⟨e⟩ there (FR_ENT_MUTE_AFTER_AI_OI) and absorbs the ⟨n⟩ with FR_NASAL_ABSORB, which this spec disables. The rule reads the vowel two slots back by its underlying phoneme ([ɛ] for ⟨ai⟩, [w] at the start of ⟨oi⟩). Martinon 1913, p. 161 (page image read) states for the Paris norm of his time: «Ajoutons que la présence d’un s après l’e muet ne change rien à l’élision, et pas davantage celle de nt dans les troisièmes personnes du pluriel : j’aim(e) bien, tu aim(es) bien ou ils aime(nt) bien, la ru(e) de Paris ou les ru(es) de Paris, tombait dru ou tombai(en)t dru, ont des prononciations identiques». It says nothing about the Midi and does not speak of a silent ⟨n⟩ after the spellings ⟨ai⟩ and ⟨oi⟩. No saved source states the Midi rule. The ⟨t⟩ is a condition, because the ⟨n⟩ of citoyens and moyens is not that of the verb ending.",
       "source_id": "martinon1913",
       "locator": "p. 161 (Dans les polysyllabes)",
-      "citation_status": "partial"
+      "citation_status": "partial",
+      "followed_by_grapheme": [
+        "t"
+      ]
     },
     {
       "id": "FR_MIDI_APPENDIX_BEFORE_NASAL",
@@ -398,6 +401,286 @@
       ],
       "surface": "wɛŋ",
       "notes": "Nasal vowels of the Midi are a vowel followed by a nasal appendix (Eychenne 2006: 115-116, quoting Durand 1988: 167: '(i) une réalisation vélaire, [N], souvent devant une frontière de mot ... (par ex. lent [laN]) ; (ii) une réalisation où la consonne nasale a le même point d'articulation que la consonne qui suit à la fois à l'intérieur des mots (lenteur ..., lampe [lamp]), et à travers des frontières de mot'). Eychenne writes the vowel oral with the appendix after it (n. 5: long, lampe), and p. 117: in this accent there is no surface nasal vowel. This rule: a nasal vowel spelled as one unit is [wɛŋ] elsewhere (pain [pɛŋ], loin [lwɛŋ], bien [bjɛŋ], juin [ʒɥɛŋ])."
+    },
+    {
+      "id": "FR_EMM_INITIAL_NASAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by": "word_boundary",
+      "followed_by_grapheme": [
+        "mm"
+      ],
+      "word_contains_grapheme_not": [
+        "emma",
+        "emmental"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: emmener [amøne]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_ENN_INITIAL_NASAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "a",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "nn"
+      ],
+      "word_contains_grapheme": [
+        "ennui",
+        "ennuy",
+        "ennobl",
+        "enneig"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: ennui [anɥi]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_EXAMEN",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "word": [
+        "examen",
+        "examens"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: examen [ɛɡzamɛŋ]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "y",
+        "oy",
+        "ay",
+        "ey",
+        "uy",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: moyen [mwajɛŋ]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E_PLURAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "y",
+        "oy",
+        "ay",
+        "ey",
+        "uy",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: moyens [mwajɛŋ]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "ijɛŋ",
+      "grapheme": [
+        "ien"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "followed_by": "word_boundary",
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: Adrien [adʁijɛŋ]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "ijan",
+      "grapheme": [
+        "ien"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "followed_by_phoneme": [
+        "t",
+        "s"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: cliente [klijantə]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_IEN_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jan",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "word_contains_grapheme_not": [
+        "tien",
+        "vien",
+        "bien"
+      ],
+      "followed_by_phoneme": [
+        "t",
+        "s"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: science [sjansə]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_TIEN_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jan",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "patien",
+        "quotien"
+      ],
+      "followed_by_phoneme": [
+        "t",
+        "s"
+      ],
+      "notes": "The fr-FR rule of the same id with the Midi form of its nasal vowel, an oral vowel and the appendix, or the oral vowel alone where the appendix rules add it: patience [pasjansə]. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_MIDI_IEN_AFTER_CLUSTER_BEFORE_MUTE_T",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "ijaŋ",
+      "grapheme": [
+        "ien"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "notes": "FR_IEN_AFTER_CLUSTER_BEFORE_T_C before a mute final ⟨t⟩, where the appendix is word-final and velar: client [klijaŋ], patient [pasjaŋ], orient. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_MIDI_IEN_BEFORE_MUTE_T",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jaŋ",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme_not": [
+        "tien",
+        "vien",
+        "bien"
+      ],
+      "notes": "FR_IEN_BEFORE_T_C before a mute final ⟨t⟩, where the appendix is word-final and velar: client [klijaŋ], patient [pasjaŋ], orient. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
+    },
+    {
+      "id": "FR_MIDI_TIEN_BEFORE_MUTE_T",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jaŋ",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "word_contains_grapheme": [
+        "patien",
+        "quotien"
+      ],
+      "notes": "FR_TIEN_BEFORE_T_C before a mute final ⟨t⟩, where the appendix is word-final and velar: client [klijaŋ], patient [pasjaŋ], orient. In the Midi there is no surface nasal vowel: Eychenne (2006: 115-117), quoting Durand (1988: 167)."
     },
     {
       "id": "FR_MIDI_UNIT_JE_LABIAL",
@@ -1545,7 +1828,16 @@
     "faons": "faŋ",
     "paonne": "panə",
     "paonnes": "panə",
-    "faonne": "fanə"
+    "faonne": "fanə",
+    "envers": "aɱvɛʁ",
+    "eûmes": "ymə",
+    "eûtes": "ytə",
+    "eurent": "yʁə",
+    "eusse": "ysə",
+    "eusses": "ysə",
+    "eussent": "ysə",
+    "eussions": "ysjɔŋ",
+    "étions": "etjɔŋ"
   },
   "sandhi_rules": [
     {
@@ -1574,23 +1866,23 @@
       "id": "FR_IENT_MUTE_AFTER_ILS",
       "name": "verbal -ient after ils and elles",
       "left_context": "",
-      "right_context": "jɛŋ$",
+      "right_context": "i?j[ɛa]ŋ$",
       "left_joined_spelling": "^(?:(?:(?:lors|puis|quoi)?qu['’])?(?:ils|elles)|s['’]ils)$",
       "right_spelling": "ient$",
       "right_transform": "i",
       "obligatory": true,
-      "notes": "The same mute -ent after a stem in i (Martinon 1913: 161, as FR_ENT_MUTE_AFTER_ILS): ils lient [il li], elles oublient. This spec reads the letters ien as [jɛŋ], the Midi form of [jɛ̃], so the fr-FR rule of the same id is restated on that reading; the e is after a vowel and stays mute."
+      "notes": "The same mute -ent after a stem in i (Martinon 1913: 161, as FR_ENT_MUTE_AFTER_ILS): ils lient [il li], elles oublient. This spec reads the letters ien as [jɛŋ], the Midi form of [jɛ̃], so the fr-FR rule of the same id is restated on that reading; the e is after a vowel and stays mute. ⟨ien⟩ before ⟨t⟩ is [jaŋ] here (FR_MIDI_IEN_BEFORE_MUTE_T), so the context takes both vowels."
     },
     {
       "id": "FR_LIAISON_N_ARTICLE",
-      "name": "n after un and aucun (Midi: the appendix is the liaison [n])",
+      "name": "n after un, aucun, mon, ton and son (Midi: the appendix is the liaison [n])",
       "left_context": "^(.*[aɛɔœe])ŋ$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
-      "left_spelling": "^(?:(?:d['’]|qu['’])?(?:un|aucun))$",
+      "left_spelling": "^(?:(?:d['’]|qu['’])?(?:un|aucun)|mon|ton|son)$",
       "right_spelling": "^(?!(?:et|ou|avril|août|octobre)$)",
       "transform": "\\1n‿",
       "obligatory": true,
-      "notes": "In liaison the Midi nasal appendix is the onset of the next word and is [n], and the vowel before it stays oral: Eychenne (2006: 116-117, ch. 5 « Le français du Midi traditionnel »), after Durand (1988): 'Pour de nombreux locuteurs, la voyelle est toujours orale dans le contexte de liaison (bon atout [bɔnatu], son atout [sɔnatu]), en face de [sõnatu] dans le Nord. Selon Durand, ce phénomène s'explique aisément si l'on suppose que l'appendice nasal est syllabifié en attaque (auquel cas il est réalisé comme un [n] par défaut)'; note 10, p. 116: 'les erreurs de segmentation du type en Andorre (= [anaᴺdɔrə]) > à Nandorre'. The fr-FR rule of the same id adds n‿after the nasal vowel; restated here, the liaison [n] takes the place of the word-final velar appendix instead of following it: en avion [an‿avjɔŋ], un ami [œn‿ami], on a [ɔn‿a] (#2761). The spelling conditions are fr-FR's."
+      "notes": "In liaison the Midi nasal appendix is the onset of the next word and is [n], and the vowel before it stays oral: Eychenne (2006: 116-117, ch. 5 « Le français du Midi traditionnel »), after Durand (1988): 'Pour de nombreux locuteurs, la voyelle est toujours orale dans le contexte de liaison (bon atout [bɔnatu], son atout [sɔnatu]), en face de [sõnatu] dans le Nord. Selon Durand, ce phénomène s'explique aisément si l'on suppose que l'appendice nasal est syllabifié en attaque (auquel cas il est réalisé comme un [n] par défaut)'; note 10, p. 116: 'les erreurs de segmentation du type en Andorre (= [anaᴺdɔrə]) > à Nandorre'. The fr-FR rule of the same id adds n‿after the nasal vowel; restated here, the liaison [n] takes the place of the word-final velar appendix instead of following it: en avion [an‿avjɔŋ], un ami [œn‿ami], on a [ɔn‿a] (#2761). The spelling conditions are fr-FR's. mon, ton and son follow son atout [sɔnatu] of the same passage."
     },
     {
       "id": "FR_LIAISON_N_PRONOUN",
@@ -1602,6 +1894,58 @@
       "transform": "\\1n‿",
       "obligatory": true,
       "notes": "In liaison the Midi nasal appendix is the onset of the next word and is [n], and the vowel before it stays oral: Eychenne (2006: 116-117, ch. 5 « Le français du Midi traditionnel »), after Durand (1988): 'Pour de nombreux locuteurs, la voyelle est toujours orale dans le contexte de liaison (bon atout [bɔnatu], son atout [sɔnatu]), en face de [sõnatu] dans le Nord. Selon Durand, ce phénomène s'explique aisément si l'on suppose que l'appendice nasal est syllabifié en attaque (auquel cas il est réalisé comme un [n] par défaut)'; note 10, p. 116: 'les erreurs de segmentation du type en Andorre (= [anaᴺdɔrə]) > à Nandorre'. The fr-FR rule of the same id adds n‿after the nasal vowel; restated here, the liaison [n] takes the place of the word-final velar appendix instead of following it: en avion [an‿avjɔŋ], un ami [œn‿ami], on a [ɔn‿a] (#2761). The spelling conditions are fr-FR's."
+    },
+    {
+      "id": "FR_LIAISON_N_RIEN_BIEN_A",
+      "name": "n after rien and bien before à and en (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "",
+      "left_joined_spelling": "^(?:rien|bien)$",
+      "right_joined_spelling": "^(?:à|en)$",
+      "transform": "\\1n‿",
+      "obligatory": true,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. rien à dire [ʁjɛn‿a diʁə]."
+    },
+    {
+      "id": "FR_LIAISON_N_ADJECTIVE_AIN",
+      "name": "denasalising n after an adjective in -ain, -ein or -ien (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:(?:d['’]|l['’])?ancien|certain|lointain|plein|prochain|vain|vilain)$",
+      "transform": "\\1n‿",
+      "obligatory": true,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. certain âge [sɛʁtɛn‿ɑʒə]."
+    },
+    {
+      "id": "FR_LIAISON_N_MOYEN_AGE",
+      "name": "denasalising n in Moyen Âge and Moyen-Orient (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "",
+      "left_joined_spelling": "^moyen$",
+      "right_spelling": "^(?:âge|orient)$",
+      "transform": "\\1n‿",
+      "obligatory": true,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. Moyen Âge [mwajɛn‿ɑʒə]."
+    },
+    {
+      "id": "FR_LIAISON_N_BON",
+      "name": "denasalising n after bon (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^bon$",
+      "transform": "\\1n‿",
+      "obligatory": true,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. bon ami [bɔn‿ami]."
+    },
+    {
+      "id": "FR_LIAISON_N_ADVERB",
+      "name": "n after rien, bien and combien (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:rien|bien|combien)$",
+      "transform": "\\1n‿",
+      "obligatory": true,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. bien aimable [bjɛn‿emablə]."
     },
     {
       "id": "FR_NUMERAL_MUTE_BEFORE_CONSONANT",

@@ -504,6 +504,270 @@
       "phonemes": [],
       "surface": "",
       "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_AI_SCHWA_FAIRE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_AI_FINAL_OPEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_EMM_INITIAL_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_ENN_INITIAL_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_E_A_BEFORE_MM_NN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_E_BEFORE_NN_MM",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E_PLURAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_I_AFTER_CLUSTER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER_BEFORE_T_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_IEN_BEFORE_T_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_TIEN_BEFORE_T_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_TI_T_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_T_SIBILANT_LEARNED",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_T_PATIENT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_TION_SIBILANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_B_DEVOICED_BEFORE_S_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_B_MUTE_FINAL_MB",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_ILL_INITIAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_ILL_VILLE_MILLE_TRANQUILLE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_MN_ORAL_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_MN_ORAL_E",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_MN_ORAL_I",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_MN_ORAL_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_MN_ORAL_U",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_M_MUTE_IN_MN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_M_KEPT_IN_MN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_NH_ORAL_I",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_NH_ORAL_O",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_NH_KEPT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_S_HARD_AFTER_NASAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_S_VOICED_TRANS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_AY_PAYS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_P_MUTE_BEFORE_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_GUI_GLIDE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_EXAMEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_Y_INITIAL_GLIDE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_E_CLOSED_LESQUELS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_S_MUTE_LESQUELS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_X_MUTE_AUXQUELS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_C_MUTE_SPECT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_C_MUTE_SPECT_PLURAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
+    },
+    {
+      "id": "FR_CT_FINAL_SOUNDS",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited fr-FR rule. The fr-FR rules for frequent French spellings (⟨-aient⟩, ⟨ex⟩, ⟨-um⟩, ⟨-ing⟩, ⟨ch⟩ before a consonant, mute final ⟨g c p⟩, the doubled consonants, the numerals) cite Martinon (1913) on French orthography. Seselwa has its own phonemic orthography (Corne 1977), and no source states these rules for it, so the spec does not inherit them."
     }
   ],
   "inherits": "fr-FR",
@@ -869,6 +1133,159 @@
       "transform": "",
       "obligatory": true,
       "notes": "Disabled inherited fr-FR rule: the French sandhi that reads the spelling (vingt, neuf ans, est, verbal -ent; Martinon 1913: 161, 329-331, 370-371), the obligatory French liaisons (Martinon 1913: 359-391) and the French h aspiré stems (Martinon 1913: 248-254) read French words and French spelling, and no source states them for Seselwa, whose spelling writes the consonant it pronounces (en for a, zot, bann; onz is eleven). The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_TIONS_VERB_AFTER_NOUS",
+      "name": "verbal -tions after nous",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_TOUS_DETERMINER",
+      "name": "tous before a determiner",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_TOUS_DETERMINER_Z",
+      "name": "tous before a noun in a vowel",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_Z_PLUS_EN_PLUS",
+      "name": "z in de plus en plus",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_T_PETIT_A_PETIT",
+      "name": "t in petit à petit",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_T_COMMENT_ALLEZ",
+      "name": "t in comment allez-vous",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_RIEN_BIEN_A",
+      "name": "n after rien and bien before à and en",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_COMPOUND_T",
+      "name": "t inside a compound",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_COMPOUND_Z",
+      "name": "z inside a compound",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_NO_LIAISON_BEFORE_FUNCTION_WORD",
+      "name": "an adjective or adverb not before its noun",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_Z_ADJECTIVE",
+      "name": "z after an adjective before its noun",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_Z_QUANTITY",
+      "name": "z after plus and moins before an adjective",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_G_LONG",
+      "name": "g after long before its noun",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_ADJECTIVE_AIN",
+      "name": "denasalising n after an adjective in -ain, -ein or -ien",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_MOYEN_AGE",
+      "name": "denasalising n in Moyen Âge and Moyen-Orient",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_BON",
+      "name": "denasalising n after bon",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_ADVERB",
+      "name": "n after rien, bien and combien",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
     }
   ]
 }

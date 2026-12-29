@@ -25,7 +25,7 @@ espeak is only the pointer to the phenomenon, never the justification:
   or word-finally, there is no second ⟨i⟩ and the digraph alone surfaces:
   ⟨Roy⟩ [ʁwa], ⟨Puy⟩ [pɥi], ⟨Épinay⟩ [epinɛ].
 * **⟨-ai⟩ at the word edge is close-mid** — [e] when nothing follows (⟨j'ai⟩,
-  ⟨vrai⟩, ⟨quai⟩, the futures ⟨chanterai⟩), against [ɛ] as soon as a consonant
+  ⟨quai⟩, the futures ⟨chanterai⟩), against [ɛ] as soon as a consonant
   letter follows, pronounced or not (⟨mais⟩, ⟨lait⟩, ⟨français⟩, the
   conditionals ⟨chanterais⟩) — the loi de position stated for the word's last
   syllable (Walker 2001; Fouché 1959). The condition is the TRUE word edge,
@@ -195,7 +195,6 @@ def test_non_prevocalic_y_contributes_no_yod(word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("ai", "e"),
-    ("vrai", "vʁe"),
     ("quai", "ke"),
     ("chanterai", "ʃɑ̃təʁe"),
 ])

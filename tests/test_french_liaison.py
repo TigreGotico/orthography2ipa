@@ -28,7 +28,7 @@ def _t(text, code="fr-FR"):
     ("trois hommes", "tʁwaz‿ɔm"), ("quatre-vingts ans", "katʁə vɛ̃z‿ɑ̃"),
     ("deux cents ans", "dø sɑ̃z‿ɑ̃"), ("chez elle", "ʃez‿ɛl"),
     ("sans amour", "sɑ̃z‿amuʁ"), ("très utile", "tʁɛz‿ytil"),
-    ("dès à présent", "dɛz‿a pʁezɑ̃"), ("les yeux", "lez‿iø"),
+    ("dès à présent", "dɛz‿a pʁezɑ̃"), ("les yeux", "lez‿jø"),
     ("les oiseaux", "lez‿wazo"), ("les héroïnes", "lez‿eʁɔin"),
     ("les hôtels", "lez‿otɛl"), ("les uns", "lez‿œ̃"),
 ])
@@ -231,7 +231,7 @@ def test_the_h_aspire_stems_are_written_once():
 # six, dix and huit take the form they have before a consonant (345).
 @pytest.mark.parametrize("text, expected", [
     ("dix watts", "di wat"), ("huit whiskies", "ɥi wiski"),
-    ("six onzièmes", "si ɔ̃zjɛm"), ("huit onzièmes", "ɥi ɔ̃zjɛm"), ("six yeux", "siz‿iø"),
+    ("six onzièmes", "si ɔ̃zjɛm"), ("huit onzièmes", "ɥi ɔ̃zjɛm"), ("six yeux", "siz‿jø"),
     # Martinon (1913: 346): six-huit, the musical measure, keeps a hard s.
     ("six-huit", "sis ɥit"),
 ])
@@ -303,4 +303,77 @@ def test_six_drops_its_consonant_before_a_y_glide():
     ("trente-six enfants", "tʁɑ̃t siz‿ɑ̃fɑ̃"),
 ])
 def test_six_and_dix_keep_their_s_before_a_function_word(text, expected):
+    assert _t(text) == expected
+
+
+# OQLF, Banque de dépannage linguistique, "Changements phoniques dans les
+# liaisons" (2024) and Martinon (1913: 386-388): bon and the adjectives in
+# ⟨-ain -ein -ien -yen⟩ link with [n] and lose the nasality of their vowel.
+@pytest.mark.parametrize("text, expected", [
+    ("bon anniversaire", "bɔn‿anivɛʁsɛʁ"), ("bon appétit", "bɔn‿apeti"),
+    ("un certain âge", "œ̃ sɛʁtɛn‿ɑʒ"), ("en plein air", "ɑ̃ plɛn‿ɛʁ"),
+    ("un ancien ami", "œ̃n‿ɑ̃sjɛn‿ami"), ("le moyen âge", "lə mwajɛn‿ɑʒ"),
+    # Before a consonant, an aspirate h or a function word nothing links.
+    ("bon hôtel", "bɔn‿otɛl"), ("bon héros", "bɔ̃ eʁo"),
+    ("bon vin", "bɔ̃ vɛ̃"), ("bon et beau", "bɔ̃ e bo"),
+    ("certain et sûr", "sɛʁtɛ̃ e syʁ"), ("le pain est bon", "lə pɛ̃ ɛ bɔ̃"),
+])
+def test_an_adjective_in_n_links_with_an_oral_vowel(text, expected):
+    assert _t(text) == expected
+
+
+# The same OQLF page and Martinon (1913: 388-391): the determiners mon, ton,
+# son and the adverbs rien, bien, combien keep the nasal vowel.
+@pytest.mark.parametrize("text, expected", [
+    ("mon ami", "mɔ̃n‿ami"), ("ton école", "tɔ̃n‿ekɔl"),
+    ("son enfant", "sɔ̃n‿ɑ̃fɑ̃"), ("mon héros", "mɔ̃ eʁo"),
+    ("mon chat", "mɔ̃ ʃa"), ("rien à dire", "ʁjɛ̃n‿a diʁ"),
+    ("bien aimable", "bjɛ̃n‿ɛmabl"), ("bien et vite", "bjɛ̃ e vit"),
+])
+def test_mon_rien_and_bien_link_with_a_nasal_vowel(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 375-377): the plural adjective before its noun; 374: plus
+# and moins before the word they modify.
+@pytest.mark.parametrize("text, expected", [
+    ("petits enfants", "pətiz‿ɑ̃fɑ̃"), ("vieux amis", "vjøz‿ami"),
+    ("plus important", "plyz‿ɛ̃pɔʁtɑ̃"), ("moins aimable", "mwɛ̃z‿ɛmabl"),
+    ("petits et grands", "pəti e ɡʁɑ̃"), ("plus ou moins", "ply u mwɛ̃"),
+    ("les petits onze", "le pəti ɔ̃z"),
+])
+def test_plural_adjective_and_plus(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 366-367, 374, 377) and OQLF, "Contextes de liaisons
+# obligatoires" (2024): set phrases and compounds.
+@pytest.mark.parametrize("text, expected", [
+    ("comment allez-vous", "kɔmɑ̃t‿ale vu"),
+    ("comment aller là", "kɔmɑ̃ ale la"),
+    ("de temps en temps", "də tɑ̃z‿ɑ̃ tɑ̃"),
+    ("de plus en plus", "də plyz‿ɑ̃ ply"),
+    ("de moins en moins", "də mwɛ̃z‿ɑ̃ mwɛ̃"),
+    ("petit à petit", "pətit‿a pəti"),
+    ("peut-être", "pøt‿ɛtʁ"), ("avant-hier", "avɑ̃t‿jɛʁ"),
+    ("les états-unis", "lez‿etaz‿yni"), ("vis-à-vis", "viz‿a vi"),
+])
+def test_set_phrases_and_compounds(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 359): léger before its noun; OQLF (2024): long with [ɡ].
+@pytest.mark.parametrize("text, expected", [
+    ("un léger accent", "œ̃ leʒɛʁ‿aksɑ̃"), ("un léger bruit", "œ̃ leʒe bʁɥi"),
+    ("un long entretien", "œ̃ lɔ̃ɡ‿ɑ̃tʁətjɛ̃"), ("un long voyage", "œ̃ lɔ̃ vwajaʒ"),
+])
+def test_leger_and_long(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 334): the verb in ⟨-tions⟩ after nous keeps [t].
+@pytest.mark.parametrize("text, expected", [
+    ("nous portions", "nu pɔʁtjɔ̃"), ("les portions", "le pɔʁsjɔ̃"),
+])
+def test_tions_after_nous(text, expected):
     assert _t(text) == expected

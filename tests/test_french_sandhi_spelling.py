@@ -97,7 +97,7 @@ def test_verbal_ent_is_mute_after_ils_and_elles(text, expected):
 
 @pytest.mark.parametrize("text, expected", [
     ("le couvent", "lə kuvɑ̃"), ("le président", "lə pʁezidɑ̃"),
-    ("un client", "œ̃ kljɛ̃"), ("il parle souvent", "il paʁl suvɑ̃"),
+    ("un client", "œ̃ klijɑ̃"), ("il parle souvent", "il paʁl suvɑ̃"),
     ("ils, souvent", "il suvɑ̃"),
 ])
 def test_ent_keeps_its_nasal_vowel_elsewhere(text, expected):

@@ -104,7 +104,7 @@ def test_quebec_diphthongises_a_long_vowel_in_the_last_syllable(
     ("porte", "pɔʁt"),
     ("fêter", "fɛte"),             # not the last syllable
     ("patte", "pat"),              # /a/ in a closed syllable: short and front
-    ("mai", "me"),                 # word-final close-mid: never diphthongised
+    ("mai", "mɛ"),                 # word-final: never diphthongised (TLFi: [mɛ])
     ("élite", "elɪt"),             # the laxing rule still applies
 ])
 def test_quebec_leaves_short_vowels_alone(text, expected):

@@ -1147,6 +1147,30 @@
       "notes": "Open /ɑ̃/ has the front variant [ã] at the end of a phrase, where it is accented, and optionally at the end of a word (Dumas 1974: 26-27); a word said alone ends a phrase: enfant [ɑ̃fã], temps."
     },
     {
+      "id": "FR_CA_NASAL_A_FINAL_J",
+      "phonemes": [
+        "jɑ̃"
+      ],
+      "surface": "jã",
+      "followed_by_nucleus": false,
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "notes": "FR_CA_NASAL_A_FINAL for the unit ⟨ien⟩ [jɑ̃] of patient, orient and client before the mute final ⟨t⟩ (Dumas 1974: 26-27: open /ɑ̃/ has the front variant [ã] at the end of a word): patient [pasjã], client [klijã]."
+    },
+    {
+      "id": "FR_CA_NASAL_A_FINAL_IJ",
+      "phonemes": [
+        "ijɑ̃"
+      ],
+      "surface": "ijã",
+      "followed_by_nucleus": false,
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "notes": "FR_CA_NASAL_A_FINAL for the unit ⟨ien⟩ [ijɑ̃] of patient, orient and client before the mute final ⟨t⟩ (Dumas 1974: 26-27: open /ɑ̃/ has the front variant [ã] at the end of a word): patient [pasjã], client [klijã]."
+    },
+    {
       "id": "FR_CA_NASAL_E_CLOSE",
       "phonemes": [
         "ɛ̃"

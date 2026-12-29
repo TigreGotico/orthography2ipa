@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-French is a Gallo-Romance language, written in the Latin script. Its code names France. The `fr-FR` spec is at the research tier. It cites 14 sources and has 3 scored datasets.
+French is a Gallo-Romance language, written in the Latin script. Its code names France. The `fr-FR` spec is at the research tier. It cites 15 sources and has 3 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -207,7 +207,7 @@ Tranel (1995) treats liaison and elision in Optimality Theory, with both driven 
 
 Elision needs no rule of its own, but it needs the right unit. Standard spelling writes the elided form with an apostrophe and no space, as in ⟨l'homme⟩. The clitic and its host are one word, so the spec sets `word_internal_apostrophe`. Then ⟨l'homme⟩ gives `lɔm`, ⟨d'accord⟩ gives `dakɔʁ` and ⟨j'ai⟩ gives `ʒe`. The silent-final-letter rules do not apply to the clitic. The tokenizer also reads ⟨qu⟩ before an apostrophe and a vowel as `k`, so ⟨qu'il⟩ gives `kil`. Both ⟨'⟩ and ⟨’⟩ work. A hyphen still separates two words, as in ⟨est-ce⟩ and ⟨rendez-vous⟩. The spec also sets `apostrophe_elision`, so a host that has a `word_exceptions` entry or a lexicon entry keeps it after the clitic: ⟨l'autobus⟩ reads the entry ⟨autobus⟩ `otobys` and gives `lotobys`. The entries ⟨l'est⟩ `lɛst` and ⟨d'est⟩ `dɛst` hold the noun ⟨Est⟩, because the host entry ⟨est⟩ is the verb.
 
-The spec writes the obligatory liaisons in `sandhi_rules`, and only those. The spec has already silenced the final consonant of the left word, so these rules read its spelling and add the consonant. The link mark follows the consonant, as in ⟨les amis⟩ `lez‿ami`. Martinon (1913) is the source for each rule, and the rule notes in the spec quote the page.
+The spec writes the obligatory liaisons in `sandhi_rules`, and the ones between an adjective, an adverb or a set phrase and the word that follows it. The spec has already silenced the final consonant of the left word, so these rules read its spelling and add the consonant. The link mark follows the consonant, as in ⟨les amis⟩ `lez‿ami`. Martinon (1913) is the source for each rule, and the rule notes in the spec quote the page. The OQLF pages on liaison (2024) are the modern source for the vowel before a linking [n] and for the set phrases.
 
 | Rule | Liaison | Spec output | Source |
 |:---|:---|:---|:---|
@@ -217,10 +217,16 @@ The spec writes the obligatory liaisons in `sandhi_rules`, and only those. The s
 | `FR_LIAISON_Z_NUMERAL` | [z] after ⟨deux trois quatre-vingts cents⟩ | ⟨deux ans⟩ `døz‿ɑ̃`, ⟨vingt-deux ans⟩ `vɛ̃t døz‿ɑ̃` | Martinon 1913: 345, 375, 376 |
 | `FR_LIAISON_Z_PRONOUN` | [z] after ⟨nous vous ils elles⟩ before the verb, ⟨en⟩ or ⟨y⟩ | ⟨nous avons⟩ `nuz‿avɔ̃`, ⟨elles y vont⟩ `ɛlz‿i vɔ̃` | Martinon 1913: 376, 379 |
 | `FR_LIAISON_T_PROCLITIC`, `FR_LIAISON_T_EST_ONZE` | [t] after ⟨est sont ont tout quand quant dont⟩, and after ⟨est⟩ before ⟨onze⟩ | ⟨il est allé⟩ `il ɛt‿ale`, ⟨tout à fait⟩ `tut‿a fɛ`, ⟨il est onze heures⟩ `il ɛt‿ɔ̃z‿œʁ` | Martinon 1913: 358, 363-367 |
-| `FR_LIAISON_T_GRAND` | [t] after ⟨grand⟩, not before a word that is never a noun | ⟨grand homme⟩ `ɡʁɑ̃t‿ɔm`, ⟨il est grand aussi⟩ `il ɛ ɡʁɑ̃ osi` | Martinon 1913: 365-366 |
+| `FR_LIAISON_T_GRAND` | [t] after ⟨grand saint second⟩ and the other adjectives of the rule, not before a word that is never a noun | ⟨grand homme⟩ `ɡʁɑ̃t‿ɔm`, ⟨il est grand aussi⟩ `il ɛ ɡʁɑ̃ osi` | Martinon 1913: 365-366 |
 | `FR_LIAISON_T_NUMERAL` | [t] after ⟨vingt⟩ and ⟨cent⟩ before a noun | ⟨cent ans⟩ `sɑ̃t‿ɑ̃`, ⟨vingt ans⟩ `vɛ̃t‿ɑ̃`, ⟨cent un⟩ `sɑ̃ œ̃` | Martinon 1913: 253, 358, 365 |
-| `FR_LIAISON_N_ARTICLE`, `FR_LIAISON_N_PRONOUN` | [n] after ⟨un aucun⟩ and ⟨en on⟩, with the nasal vowel kept | ⟨un ami⟩ `œ̃n‿ami`, ⟨on a⟩ `ɔ̃n‿a` | Martinon 1913: 390-391 |
-| `FR_LIAISON_R_PREMIER` | [ʁ] after ⟨premier dernier⟩ before a noun, with the ⟨e⟩ open | ⟨premier enfant⟩ `pʁəmjɛʁ‿ɑ̃fɑ̃` | Martinon 1913: 359 |
+| `FR_LIAISON_N_ARTICLE`, `FR_LIAISON_N_PRONOUN` | [n] after ⟨un aucun mon ton son⟩ and ⟨en on⟩, with the nasal vowel kept | ⟨un ami⟩ `œ̃n‿ami`, ⟨mon ami⟩ `mɔ̃n‿ami`, ⟨on a⟩ `ɔ̃n‿a` | Martinon 1913: 388-391, OQLF 2024 |
+| `FR_LIAISON_N_BON`, `FR_LIAISON_N_ADJECTIVE_AIN`, `FR_LIAISON_N_MOYEN_AGE` | [n] after ⟨bon⟩, after an adjective in ⟨-ain -ein -ien⟩ and after ⟨moyen⟩ in ⟨Moyen Âge⟩, with an oral vowel | ⟨bon anniversaire⟩ `bɔn‿anivɛʁsɛʁ`, ⟨certain âge⟩ `sɛʁtɛn‿ɑʒ`, ⟨plein air⟩ `plɛn‿ɛʁ` | Martinon 1913: 387-388, OQLF 2024 |
+| `FR_LIAISON_N_ADVERB`, `FR_LIAISON_N_RIEN_BIEN_A` | [n] after ⟨rien bien combien⟩, with the nasal vowel kept | ⟨bien aimable⟩ `bjɛ̃n‿ɛmabl`, ⟨rien à dire⟩ `ʁjɛ̃n‿a diʁ` | Martinon 1913: 390, OQLF 2024 |
+| `FR_LIAISON_Z_ADJECTIVE`, `FR_LIAISON_Z_QUANTITY` | [z] after a plural adjective before its noun, and after ⟨plus moins⟩ before the word that they modify | ⟨petits enfants⟩ `pətiz‿ɑ̃fɑ̃`, ⟨plus important⟩ `plyz‿ɛ̃pɔʁtɑ̃` | Martinon 1913: 374-377 |
+| `FR_LIAISON_Z_PLUS_EN_PLUS`, `FR_LIAISON_T_PETIT_A_PETIT`, `FR_LIAISON_T_COMMENT_ALLEZ` | [z] or [t] inside a set phrase | ⟨de plus en plus⟩ `də plyz‿ɑ̃ ply`, ⟨de temps en temps⟩ `də tɑ̃z‿ɑ̃ tɑ̃`, ⟨petit à petit⟩ `pətit‿a pəti`, ⟨comment allez-vous⟩ `kɔmɑ̃t‿ale vu` | Martinon 1913: 366, 374, OQLF 2024 |
+| `FR_COMPOUND_T`, `FR_COMPOUND_Z` | [t] or [z] inside a hyphenated compound | ⟨peut-être⟩ `pøt‿ɛtʁ`, ⟨États-Unis⟩ `etaz‿yni` | Martinon 1913: 367, 377 |
+| `FR_LIAISON_G_LONG` | [ɡ] after ⟨long⟩ before a noun | ⟨long entretien⟩ `lɔ̃ɡ‿ɑ̃tʁətjɛ̃` | OQLF 2024 |
+| `FR_LIAISON_R_PREMIER` | [ʁ] after ⟨premier dernier léger⟩ before a noun, with the ⟨e⟩ open | ⟨premier enfant⟩ `pʁəmjɛʁ‿ɑ̃fɑ̃` | Martinon 1913: 359 |
 | `FR_LIAISON_T_INVERSION`, `FR_ENT_LIAISON_INVERSION` | [t] before an inverted subject after a hyphen | ⟨dit-il⟩ `dit‿il`, ⟨parlent-ils⟩ `paʁlt‿il`, ⟨partent-ils⟩ `paʁt‿il` | Martinon 1913: 161, 364 |
 | `FR_LIAISON_Z_BEFORE_Y_EN` | [z] before a hyphenated ⟨y⟩ or ⟨en⟩ | ⟨vas-y⟩ `vaz‿i`, ⟨prends-en⟩ `pʁɑ̃z‿ɑ̃` | Martinon 1913: 373, 379 |
 
@@ -230,7 +236,9 @@ No liaison is made before an aspirate-h word. Martinon (1913: 248) calls the ban
 
 The rules `FR_LIAISON_Z`, `FR_LIAISON_T`, `FR_LIAISON_N`, `FR_LIAISON_R`, `FR_LIAISON_P` and `FR_ENCHAÎNEMENT` match a final consonant that the spec still pronounces, and add the link mark after it. This is enchaînement, not liaison: ⟨cet homme⟩ gives `sɛt‿ɔm`, and ⟨rouge orange⟩ gives `ʁuʒ‿ɔʁɑ̃ʒ`. These rules read no spelling, so `SandhiEngine.apply` runs them when the caller passes no spellings.
 
-Martinon (1913) calls many other liaisons optional or a matter of style, and the spec does not write them: after ⟨pas⟩, ⟨plus⟩, ⟨mais⟩ and ⟨jamais⟩ (374), after ⟨trop⟩ and ⟨beaucoup⟩ (360), after the other verb forms (364), between a plural noun and its adjective (377, 380), and after ⟨rien⟩ and ⟨bien⟩, whose link depends on how close the next word is (391). The adjectives in ⟨-ain⟩ and the words ⟨bon⟩, ⟨mon⟩, ⟨ton⟩ and ⟨son⟩ link by denasalising, as in ⟨un vilain enfant⟩ [vilɛnɑ̃fɑ̃] and ⟨mon ami⟩ [mɔnami] (387-388). That reading is from 1913, and the spec has no newer source for it, so these words do not link.
+Martinon (1913) calls many other liaisons optional or a matter of style, and the spec does not write them: after ⟨pas⟩, ⟨mais⟩ and ⟨jamais⟩ (374), after ⟨trop⟩ and ⟨beaucoup⟩ (360), after the other verb forms (364), and between a plural noun and its adjective (377, 380). `FR_NO_LIAISON_BEFORE_FUNCTION_WORD` stops the adjectives, the possessives and the adverbs before a word that is never a noun or an adjective, as in ⟨bon et beau⟩ `bɔ̃ e bo`.
+
+The two sources differ on the vowel before a linking [n]. Martinon (1913: 387-388) hears an oral vowel after ⟨bon⟩, after the adjectives in ⟨-ain⟩ and after ⟨mon ton son⟩ (⟨mon ami⟩ [mɔnami]). The OQLF (2024) agrees for ⟨bon⟩ and the adjectives. After ⟨mon ton son⟩ it gives both readings, ⟨mon étui⟩ [mɔnetɥi] and [mɔ̃netɥi], and calls the oral vowel optional. The spec writes the nasal vowel there, which is the vowel of the word alone.
 
 ## Digraphs
 
@@ -265,11 +273,10 @@ The PFC survey reports that in Tournai and Neuchâtel the contrast of ⟨patte�
 
 | Limitation | Spec output | Cause |
 |:---|:---|:---|
-| Only the obligatory liaisons are written, and a rule reads two words | ⟨ils ne parlent⟩ `il nə paʁlɑ̃`, ⟨le tout est de savoir⟩ `lə tut‿ɛ də savwaʁ`, ⟨mon ami⟩ `mɔ̃ ami` | The rules see the left and the right word only, so a clitic in between hides the subject from the verb, and the noun ⟨tout⟩ cannot be told from the pronoun of ⟨tout est fini⟩ (Martinon 1913: 367). The denasalising liaison of ⟨mon⟩ and ⟨bon⟩ has no source newer than Martinon (1913) |
+| The optional liaisons are not written, and a rule reads two words | ⟨ils ne parlent⟩ `il nə paʁlɑ̃`, ⟨le tout est de savoir⟩ `lə tut‿ɛ də savwaʁ` | The rules see the left and the right word only, so a clitic in between hides the subject from the verb, and the noun ⟨tout⟩ cannot be told from the pronoun of ⟨tout est fini⟩ (Martinon 1913: 367) |
 | No stress marks | ⟨chose⟩ `ʃoz` | Analyses differ on whether French has lexical stress (see [Stress marks](#stress-marks)), so this spec has no `stress` block |
 | A digit is dropped | ⟨3 minutes⟩ `minyt` | Numbers are not text for this library. The engine drops a character that it cannot map and raises an `UnmappedGraphemeWarning`. Pass `on_unmapped="raise"` to stop instead. Spell the number out first |
 | An aspirate-h word outside the list links | ⟨les hulottes⟩ `lez‿ylɔt` | The aspirate-h list holds the stems of Martinon (1913: 248-254) and the OQLF list. The spelling does not mark the aspirate h, so a word that no source lists takes the liaison |
-| ⟨e⟩ before a doubled nasal letter reads as schwa | ⟨femme⟩ `fəm`, ⟨ennemi⟩ `ənəmi` | The `FR_NASAL_BLOCK_GEMINATE_*` rules cover only ⟨ain aim ein ien oin⟩ |
 
 Foreign names, such as ⟨Amsterdam⟩, and acronyms that are read letter by letter are lexical exceptions. A grapheme rule cannot encode them.
 
@@ -289,7 +296,7 @@ These specs name `fr-FR` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 14 works. 9 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
+The spec cites 15 works. 10 of them have a DOI or a URL. The spec file holds a note on what 12 of them support.
 
 1. <a id="src-fouche1959"></a>Fouché, P. (1959). *Traité de prononciation française*. Klincksieck.
 2. <a id="src-divay_vitale1997"></a>Divay, M. & Vitale, A.J. (1997). *Algorithms for grapheme-phoneme translation for English and French: applications for database searches and speech synthesis*. Computational Linguistics 23(4), 495-523. Cited: 495-523.
@@ -300,11 +307,12 @@ The spec cites 14 works. 9 of them have a DOI or a URL. The spec file holds a no
 7. <a id="src-walker2001"></a>Walker, D.C. (2001). *French Sound Structure*. University of Calgary Press.
 8. <a id="src-new2004"></a>New, B., Pallier, C., Brysbaert, M. & Ferrand, L. (2004). *Lexique 2: A new French lexical database*. Behavior Research Methods, Instruments, & Computers 36(3), 516-524. [lexique.org](http://www.lexique.org)
 9. <a id="src-fery2001"></a>Féry, C. (2001). *Markedness, Faithfulness, Vowel Quality and Syllable Structure in French*. Linguistics in Potsdam 15, Rutgers Optimality Archive ROA-474. Cited: 7-8. [roa.rutgers.edu](https://roa.rutgers.edu/files/474-1101/474-1101-FERY-0-0.PDF)
-10. <a id="src-martinon1913"></a>Martinon, P. (1913). *Comment on prononce le français : traité complet de prononciation pratique avec les noms propres et les mots étrangers*. Larousse, Paris. Cited: 53, 59, 62, 64, 79, 80, 91, 93, 123, 127, 128, 129, 130, 131, 145, 148, 151, 156, 161, 164, 171, 190, 196, 213, 214, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 284, 285, 328, 329, 330, 331, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391. [archive.org](https://archive.org/details/commentonprononc00martuoft)
+10. <a id="src-martinon1913"></a>Martinon, P. (1913). *Comment on prononce le français : traité complet de prononciation pratique avec les noms propres et les mots étrangers*. Larousse, Paris. Cited: 53, 59, 62, 64, 72, 74, 79, 80, 86, 91, 93, 94, 95, 123, 127, 128, 129, 130, 131, 132, 137, 138, 139, 140, 145, 148, 151, 156, 161, 164, 171, 187, 190, 196, 213, 214, 215, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 265, 266, 269, 270, 275, 284, 285, 294, 304, 328, 329, 330, 331, 333, 334, 335, 336, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391. [archive.org](https://archive.org/details/commentonprononc00martuoft)
 11. <a id="src-larousse_etre"></a>Éditions Larousse (2026). *Dictionnaire de français, s.v. être (Homonymes des variantes de être)*. Larousse, online edition, read 2026-11-26. [larousse.fr](https://www.larousse.fr/dictionnaires/francais/%C3%AAtre/31549)
-12. <a id="src-tlfi"></a>ATILF (CNRS and Université de Lorraine) (2026). *Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai and geai, section Prononciation et orthographe*. CNRTL, online edition. [cnrtl.fr](https://www.cnrtl.fr/definition/)
+12. <a id="src-tlfi"></a>ATILF (CNRS and Université de Lorraine) (2026). *Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai, geai, mai, délai, essai, balai, obtenir, observer, absurde and moine, section Prononciation et orthographe*. CNRTL, online edition. [cnrtl.fr](https://www.cnrtl.fr/definition/)
 13. <a id="src-oqlf_h_aspire"></a>Office québécois de la langue française (2026). *La prononciation du h aspiré (Banque de dépannage linguistique)*. OQLF, Vitrine linguistique, online edition, read 2026-11-26. [vitrinelinguistique.oqlf.gouv.qc.ca](https://vitrinelinguistique.oqlf.gouv.qc.ca/22203/la-prononciation/prononciation-de-certaines-lettres/la-prononciation-du-h-aspire)
 14. <a id="src-oqlf_six_dix"></a>Office québécois de la langue française (2026). *Prononciation de six et dix (Banque de dépannage linguistique)*. OQLF, Vitrine linguistique, online edition, read 2026-11-27. [vitrinelinguistique.oqlf.gouv.qc.ca](https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix)
+15. <a id="src-oqlf_liaison"></a>Office québécois de la langue française (2024). *Banque de dépannage linguistique : Contextes de liaisons obligatoires, Contextes de liaisons facultatives, Contextes de liaisons interdites, Changements phoniques dans les liaisons*. Vitrine linguistique, Office québécois de la langue française. [vitrinelinguistique.oqlf.gouv.qc.ca](https://vitrinelinguistique.oqlf.gouv.qc.ca/23545/la-prononciation/liaisons/changements-phoniques-dans-les-liaisons)
 <!-- atlas:sources end -->
 
 ### Notes on the sources
@@ -318,9 +326,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fr` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 85500 | 0.0507 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `fr-FR` | generated | machine-generated | MIT, each file its own | 245717 | 0.0577 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `fr-FR` | generated | espeak-derived | CC BY 4.0 | 9446 | 0.0774 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `fr` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 85500 | 0.0461 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `fr-FR` | generated | machine-generated | MIT, each file its own | 245717 | 0.0541 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `fr-FR` | generated | espeak-derived | CC BY 4.0 | 9446 | 0.0724 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -403,6 +411,9 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨n⟩ | [n] |  |
 | ⟨nn⟩ | [n] |  |
 | ⟨o⟩ | [ɔ] [o] |  |
+| ⟨oeil⟩ | [œj] |  |
+| ⟨oeill⟩ | [œj] |  |
+| ⟨oeu⟩ | [ø] [œ] | closed syllable [œ] [ø] · default [ø] [œ] · open syllable [ø] [œ] |
 | ⟨oi⟩ | [wa] |  |
 | ⟨oin⟩ | [wɛ̃] |  |
 | ⟨ou⟩ | [u] |  |
@@ -459,18 +470,62 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 The spec declares no stress rule.
 
-Whole-word exceptions (179): ⟨affenpinscher⟩ [afənpinʃəʁ], ⟨afrikander⟩ [afʁikɑ̃dɛʁ], ⟨afrikaner⟩ [afʁikanɛʁ], ⟨amer⟩ [amɛʁ], ⟨amers⟩ [amɛʁ], ⟨angledozer⟩ [ɑ̃ɡlədozœʁ], ⟨août⟩ [u], ⟨aster⟩ [astɛʁ], ⟨atlas⟩ [atlas], ⟨autobus⟩ [otobys], ⟨bang⟩ [bɑ̃ɡ], ⟨bangs⟩ [bɑ̃ɡ], ⟨blazer⟩ [blazœʁ], ⟨bloomer⟩ [blumœʁ], ⟨boomer⟩ [bumœʁ], ⟨boomerang⟩ [buməʁɑ̃ɡ], ⟨bus⟩ [bys], ⟨bécher⟩ [beʃɛʁ], ⟨cactus⟩ [kaktys], ⟨campus⟩ [kɑ̃pys], ⟨cancer⟩ [kɑ̃sɛʁ], ⟨cancers⟩ [kɑ̃sɛʁ], ⟨casher⟩ [kaʃɛʁ], ⟨cathéter⟩ [katetɛʁ], ⟨ce⟩ [sə], ⟨ces⟩ [se], ⟨cet⟩ [sɛt], ⟨charter⟩ [ʃaʁtɛʁ], ⟨cher⟩ [ʃɛʁ], ⟨chers⟩ [ʃɛʁ], and 149 more in the spec file.
+Whole-word exceptions (199): ⟨affenpinscher⟩ [afənpinʃəʁ], ⟨afrikander⟩ [afʁikɑ̃dɛʁ], ⟨afrikaner⟩ [afʁikanɛʁ], ⟨amer⟩ [amɛʁ], ⟨amers⟩ [amɛʁ], ⟨angledozer⟩ [ɑ̃ɡlədozœʁ], ⟨août⟩ [u], ⟨aster⟩ [astɛʁ], ⟨atlas⟩ [atlas], ⟨autobus⟩ [otobys], ⟨bang⟩ [bɑ̃ɡ], ⟨bangs⟩ [bɑ̃ɡ], ⟨blazer⟩ [blazœʁ], ⟨bloomer⟩ [blumœʁ], ⟨boeufs⟩ [bø], ⟨boomer⟩ [bumœʁ], ⟨boomerang⟩ [buməʁɑ̃ɡ], ⟨bus⟩ [bys], ⟨bécher⟩ [beʃɛʁ], ⟨bœufs⟩ [bø], ⟨cactus⟩ [kaktys], ⟨campus⟩ [kɑ̃pys], ⟨cancer⟩ [kɑ̃sɛʁ], ⟨cancers⟩ [kɑ̃sɛʁ], ⟨casher⟩ [kaʃɛʁ], ⟨cathéter⟩ [katetɛʁ], ⟨ce⟩ [sə], ⟨ces⟩ [se], ⟨cet⟩ [sɛt], ⟨charter⟩ [ʃaʁtɛʁ], and 169 more in the spec file.
 
-Grammatical endings: ⟨-ent⟩ ∅ ∅, ⟨-er⟩ [e], ⟨-ez⟩ [e], ⟨-stion⟩ [stjɔ̃], ⟨-tial⟩ [sjal], ⟨-tiel⟩ [sjɛl], ⟨-tience⟩ [sjɑ̃s], ⟨-tion⟩ [sjɔ̃].
+Grammatical endings: ⟨-cratie⟩ [kʁasi], ⟨-emment⟩ [amɑ̃], ⟨-ent⟩ ∅ ∅, ⟨-er⟩ [e], ⟨-ez⟩ [e], ⟨-stion⟩ [stjɔ̃], ⟨-tial⟩ [sjal], ⟨-tiel⟩ [sjɛl], ⟨-tience⟩ [sjɑ̃s], ⟨-tion⟩ [sjɔ̃].
 <!-- atlas:spelling end -->
 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 62 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 106 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
+| `FR_AI_SCHWA_FAIRE` | /ɛ/ → [ə], spelled ⟨ai⟩, after ⟨f⟩, before ⟨s⟩, with more context in the spec | ⟨faisons⟩ [fəzɔ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_AI_FINAL_OPEN` | /ɛ/ → [ɛ], spelled ⟨ai⟩, in 5 listed words | ⟨VRAI⟩ [vʁɛ] | [Martinon 1913](#src-martinon1913) |
+| `FR_EMM_INITIAL_NASAL` | /ə/ → [ɑ̃], after a word boundary, spelled ⟨e⟩, before ⟨mm⟩, with more context in the spec | ⟨emmener⟩ [ɑ̃məne] | [Martinon 1913](#src-martinon1913) |
+| `FR_ENN_INITIAL_NASAL` | /ə/ → [ɑ̃], spelled ⟨e⟩, before ⟨nn⟩, with more context in the spec | ⟨ennui⟩ [ɑ̃nɥi] | [Martinon 1913](#src-martinon1913) |
+| `FR_E_A_BEFORE_MM_NN` | /ə/ → [a], spelled ⟨e⟩, before ⟨nn⟩ ⟨mm⟩, with more context in the spec | ⟨solennel⟩ [sɔlanɛl] | [Martinon 1913](#src-martinon1913) |
+| `FR_E_BEFORE_NN_MM` | /ə/ → [ɛ], spelled ⟨e⟩, before ⟨nn⟩ ⟨mm⟩ | ⟨ennemi⟩ [ɛnmi] | [Féry 2001](#src-fery2001), [Martinon 1913](#src-martinon1913) |
+| `FR_EN_FINAL_AFTER_Y_E` | /ə/ → [ɛ̃], spelled ⟨e⟩, after ⟨y⟩ ⟨oy⟩ ⟨ay⟩ ⟨ey⟩ ⟨uy⟩ ⟨é⟩, before ⟨n⟩, with more context in the spec | ⟨moyen⟩ [mwajɛ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_EN_FINAL_AFTER_Y_E_PLURAL` | /ə/ → [ɛ̃], spelled ⟨e⟩, after ⟨y⟩ ⟨oy⟩ ⟨ay⟩ ⟨ey⟩ ⟨uy⟩ ⟨é⟩, before ⟨n⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_I_AFTER_CLUSTER` | /j/ → [ij], after [l] [ʁ], spelled ⟨i⟩, with more context in the spec | ⟨oublier⟩ [ublije] | [Martinon 1913](#src-martinon1913) |
+| `FR_IEN_AFTER_CLUSTER_BEFORE_T_C` | /jɛ̃/ → [ijɑ̃], after [l] [ʁ], spelled ⟨ien⟩, before ⟨t⟩ ⟨c⟩, with more context in the spec | ⟨client⟩ [klijɑ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_IEN_AFTER_CLUSTER` | /jɛ̃/ → [ijɛ̃], before a word boundary, after [l] [ʁ], spelled ⟨ien⟩, with more context in the spec | ⟨Adrien⟩ [adʁijɛ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_IEN_BEFORE_T_C` | /jɛ̃/ → [jɑ̃], spelled ⟨ien⟩, before ⟨t⟩ ⟨c⟩, with more context in the spec | ⟨science⟩ [sjɑ̃s] | [Martinon 1913](#src-martinon1913) |
+| `FR_TIEN_BEFORE_T_C` | /jɛ̃/ → [jɑ̃], spelled ⟨ien⟩, before ⟨t⟩ ⟨c⟩, with more context in the spec | ⟨patient⟩ [pasjɑ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_TI_T_AFTER_S` | /t/ → [t], spelled ⟨t⟩, after ⟨s⟩ ⟨x⟩, before ⟨i⟩ ⟨ien⟩ | ⟨questionner⟩ [kɛstjɔne] | [Martinon 1913](#src-martinon1913) |
+| `FR_T_SIBILANT_LEARNED` | /t/ → [s], spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | ⟨patient⟩ [pasjɑ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_T_PATIENT` | /t/ → [s], spelled ⟨t⟩, before ⟨ien⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_TION_SIBILANT` | /t/ → [s], spelled ⟨t⟩, before ⟨i⟩, with more context in the spec | ⟨national⟩ [nasjɔnal] | [Martinon 1913](#src-martinon1913) |
+| `FR_B_DEVOICED_BEFORE_S_T` | /b/ → [p], before [s] [t] [sk], spelled ⟨b⟩ | ⟨absolument⟩ [apsɔlymɑ̃] | - |
+| `FR_B_MUTE_FINAL_MB` | /b/ → ∅, spelled ⟨b⟩, after ⟨m⟩, in 6 listed words | ⟨plomb⟩ [plɔ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_ILL_INITIAL` | /ij/ → [il], after a word boundary, spelled ⟨ill⟩ | ⟨illusion⟩ [ilyzjɔ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_ILL_VILLE_MILLE_TRANQUILLE` | /ij/ → [il], spelled ⟨ill⟩, with more context in the spec | ⟨village⟩ [vilaʒ] | [Martinon 1913](#src-martinon1913) |
+| `FR_MN_ORAL_A` | /a/ → [a], before ⟨m⟩, with more context in the spec | ⟨amnistie⟩ [amnisti] | [Martinon 1913](#src-martinon1913) |
+| `FR_MN_ORAL_E` | /ə/ → [ɛ], before ⟨m⟩, with more context in the spec | ⟨indemne⟩ [ɛ̃dɛmn] | [Martinon 1913](#src-martinon1913) |
+| `FR_MN_ORAL_I` | /i/ → [i], before ⟨m⟩, with more context in the spec | ⟨hymne⟩ [imn] | [Martinon 1913](#src-martinon1913) |
+| `FR_MN_ORAL_O` | /ɔ/ → [ɔ], before ⟨m⟩, with more context in the spec | ⟨calomnie⟩ [kalɔmni] | [Martinon 1913](#src-martinon1913) |
+| `FR_MN_ORAL_U` | /y/ → [ɔ], spelled ⟨u⟩, before ⟨m⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_M_MUTE_IN_MN` | /m/ → ∅, spelled ⟨m⟩, before ⟨n⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_M_KEPT_IN_MN` | /m/ → [m], spelled ⟨m⟩, before ⟨n⟩ | ⟨calomnie⟩ [kalɔmni] | [Martinon 1913](#src-martinon1913) |
+| `FR_NH_ORAL_I` | /i/ → [i], spelled ⟨i⟩, before ⟨n⟩, with more context in the spec | ⟨inhabituel⟩ [inabityɛl] | [Martinon 1913](#src-martinon1913) |
+| `FR_NH_ORAL_O` | /ɔ/ → [ɔ], spelled ⟨o⟩, before ⟨n⟩, with more context in the spec | ⟨bonheur⟩ [bɔnœʁ] | [Martinon 1913](#src-martinon1913) |
+| `FR_NH_KEPT` | /n/ → [n], spelled ⟨n⟩, before ⟨h⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_S_HARD_AFTER_NASAL` | /z/ → [s], spelled ⟨s⟩, after ⟨ain⟩ ⟨aim⟩ ⟨ein⟩ ⟨ien⟩ ⟨oin⟩ | ⟨ainsi⟩ [ɛ̃si] | [Martinon 1913](#src-martinon1913) |
+| `FR_S_VOICED_TRANS` | /s/ → [z], spelled ⟨s⟩, after ⟨n⟩, with more context in the spec | ⟨transition⟩ [tʁɑ̃zisjɔ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_AY_PAYS` | /ɛ/ → [ei], spelled ⟨ay⟩, before ⟨s⟩, with more context in the spec | ⟨paysan⟩ [peizɑ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_P_MUTE_BEFORE_T` | /p/ → ∅, spelled ⟨p⟩, before ⟨t⟩, with more context in the spec | ⟨baptême⟩ [batɛm] | [Martinon 1913](#src-martinon1913) |
+| `FR_GUI_GLIDE` | /ɡ/ → [ɡɥ], spelled ⟨gu⟩, before ⟨i⟩ ⟨ill⟩, with more context in the spec | ⟨aiguille⟩ [eɡɥij] | [Martinon 1913](#src-martinon1913) |
+| `FR_EXAMEN` | /ə/ → [ɛ̃], spelled ⟨e⟩, after ⟨m⟩, before ⟨n⟩, in 2 listed words | ⟨examen⟩ [ɛɡzamɛ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_Y_INITIAL_GLIDE` | /i/ → [j], word-initially, before a vowel, spelled ⟨y⟩ | ⟨yeux⟩ [jø] | [Martinon 1913](#src-martinon1913) |
+| `FR_E_CLOSED_LESQUELS` | /ə/ → [e], spelled ⟨e⟩, before ⟨s⟩, with more context in the spec | ⟨lesquels⟩ [lekɛl] | [Martinon 1913](#src-martinon1913) |
+| `FR_S_MUTE_LESQUELS` | /s/ → ∅, spelled ⟨s⟩, before ⟨qu⟩ ⟨d⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_X_MUTE_AUXQUELS` | /ks/ → ∅, spelled ⟨x⟩, before ⟨qu⟩, with more context in the spec | ⟨auxquels⟩ [okɛl] | [Martinon 1913](#src-martinon1913) |
+| `FR_C_MUTE_SPECT` | /k/ → ∅, spelled ⟨c⟩, before ⟨t⟩, with more context in the spec | ⟨respect⟩ [ʁɛspɛ] | [Martinon 1913](#src-martinon1913) |
+| `FR_C_MUTE_SPECT_PLURAL` | /k/ → ∅, spelled ⟨c⟩, before ⟨t⟩, with more context in the spec | - | [Martinon 1913](#src-martinon1913) |
+| `FR_CT_FINAL_SOUNDS` | ∅ → [t], word-finally, spelled ⟨t⟩, after ⟨c⟩, with more context in the spec | ⟨contact⟩ [kɔ̃takt] | [Martinon 1913](#src-martinon1913) |
 | `FR_NASAL_BLOCK_PREVOCALIC_AIN` | /ɛ̃/ → [ɛn], before a vowel, spelled ⟨ain⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_GEMINATE_AIN` | /ɛ̃/ → [ɛ], spelled ⟨ain⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_PREVOCALIC_AIM` | /ɛ̃/ → [ɛm], before a vowel, spelled ⟨aim⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
@@ -479,7 +534,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `FR_NASAL_BLOCK_GEMINATE_EIN` | /ɛ̃/ → [ɛ], spelled ⟨ein⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_PREVOCALIC_IEN` | /jɛ̃/ → [jɛn], before a vowel, spelled ⟨ien⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_GEMINATE_IEN` | /jɛ̃/ → [jɛ], spelled ⟨ien⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
-| `FR_NASAL_BLOCK_PREVOCALIC_OIN` | /wɛ̃/ → [wɛn], before a vowel, spelled ⟨oin⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
+| `FR_NASAL_BLOCK_PREVOCALIC_OIN` | /wɛ̃/ → [wan], before a vowel, spelled ⟨oin⟩ | ⟨moine⟩ [mwan] | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_GEMINATE_OIN` | /wɛ̃/ → [wɛ], spelled ⟨oin⟩, before ⟨n⟩ ⟨m⟩ ⟨nn⟩ ⟨mm⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_NASAL_BLOCK_PREVOCALIC_UIN` | /ɥɛ̃/ → [ɥin], before a vowel, spelled ⟨uin⟩ | ⟨ruine⟩ [ʁɥin] | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_ENT_MUTE_AFTER_AI_OI` | /ə/ → ∅, spelled ⟨e⟩, after ⟨ai⟩ ⟨oi⟩, before ⟨n⟩, with more context in the spec | ⟨parlaient⟩ [paʁlɛ] | [Martinon 1913](#src-martinon1913) |
@@ -510,7 +565,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `FR_O_BEFORE_Z` | /ɔ/ → [o], before [z], spelled ⟨o⟩ | ⟨mot⟩ [mo] | [Tranel 1987](#src-tranel1987) |
 | `FR_AU_BEFORE_R` | /o/ → [ɔ], before [ʁ], spelled ⟨au⟩ | ⟨Laure⟩ [lɔʁ] | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_EU_BEFORE_Z` | /œ/ → [ø], before [z], spelled ⟨eu⟩ | ⟨Deleuze⟩ [dəløz] | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
-| `FR_C_HARD_BEFORE_OEU` | /s/ → [k], spelled ⟨c⟩, before ⟨œu⟩ | ⟨cœur⟩ [kœʁ] | [Martinon 1913](#src-martinon1913) |
+| `FR_C_HARD_BEFORE_OEU` | /s/ → [k], spelled ⟨c⟩, before ⟨œu⟩ ⟨oeu⟩ | ⟨cœur⟩ [kœʁ] | [Martinon 1913](#src-martinon1913) |
 | `FR_AI_FINAL_CLOSE_MID` | /ɛ/ → [e], before a word boundary, spelled ⟨ai⟩ | ⟨j'ai⟩ [ʒe] | [Fouché 1959](#src-fouche1959), [Walker 2001](#src-walker2001), [Martinon 1913](#src-martinon1913) |
 | `FR_E_BEFORE_DOUBLED_CONSONANT` | /ə/ → [ɛ], spelled ⟨e⟩, before ⟨ll⟩ ⟨tt⟩ ⟨rr⟩, with more context in the spec | ⟨elle⟩ [ɛl] | [Féry 2001](#src-fery2001), New et al. 2004 |
 | `FR_X_VOICED_INITIAL_EX` | /ks/ → [ɡz], before a vowel, spelled ⟨x⟩, after ⟨e⟩, with more context in the spec | ⟨exemple⟩ [ɛɡzɑ̃pl] | [Martinon 1913](#src-martinon1913) |
@@ -520,7 +575,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `FR_G_MUTE_BEFORE_T` | /ɡ/ → ∅, spelled ⟨g⟩, before ⟨t⟩ | ⟨vingt⟩ [vɛ̃] | [Martinon 1913](#src-martinon1913) |
 | `FR_G_MUTE_FINAL_AFTER_NASAL` | /ɡ/ → ∅, word-finally, spelled ⟨g⟩, after ⟨n⟩ ⟨ain⟩ ⟨ein⟩ ⟨oin⟩ | ⟨sang⟩ [sɑ̃] | [Martinon 1913](#src-martinon1913) |
 | `FR_CH_HARD_BEFORE_SONORANT` | /ʃ/ → [k], before [l] [ʁ] [m] [n], spelled ⟨ch⟩, with more context in the spec | ⟨chrétien⟩ [kʁetjɛ̃] | [Martinon 1913](#src-martinon1913) |
-| `FR_CH_HARD_BEFORE_OEU` | /ʃ/ → [k], spelled ⟨ch⟩, before ⟨œu⟩ | ⟨chœur⟩ [kœʁ] | [Martinon 1913](#src-martinon1913) |
+| `FR_CH_HARD_BEFORE_OEU` | /ʃ/ → [k], spelled ⟨ch⟩, before ⟨œu⟩ ⟨oeu⟩ | ⟨chœur⟩ [kœʁ] | [Martinon 1913](#src-martinon1913) |
 | `FR_P_MUTE_FINAL_MPT` | /p/ → ∅, spelled ⟨p⟩, after ⟨m⟩, before ⟨t⟩, with more context in the spec | ⟨prompt⟩ [pʁɔ̃] | [Martinon 1913](#src-martinon1913) |
 | `FR_P_MUTE_COMPT` | /p/ → ∅, spelled ⟨p⟩, after ⟨m⟩, before ⟨t⟩, with more context in the spec | ⟨compte⟩ [kɔ̃t] | [Martinon 1913](#src-martinon1913) |
 | `FR_ING_FINAL_G_MUTE` | /ɡ/ → ∅, before a word boundary, spelled ⟨g⟩, after ⟨n⟩, with more context in the spec | ⟨parking⟩ [paʁkiŋ] | [Fougeron 1993](#src-fougeron_smith1993) |
@@ -534,7 +589,7 @@ The spec applies 62 allophone rules after the letters are read. The change colum
 | `FR_HUIT_FINAL_T_SOUNDS` | ∅ → [t], spelled ⟨t⟩, in 1 listed words | ⟨huit⟩ [ɥit] | [Martinon 1913](#src-martinon1913) |
 | `FR_X_K_BEFORE_SIBILANT` | /ks/ → [k], before [s], spelled ⟨x⟩ | ⟨excès⟩ [ɛksɛ] | [Martinon 1913](#src-martinon1913) |
 
-The spec applies 38 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
+The spec applies 55 rules across a word boundary. The contexts are regular expressions on the IPA of the two words. A rule may also read the spelling of a word, or its joined spelling, which adds the word before a hyphen.
 
 | Rule | End of word | Start of next word | Change | Example | Cited |
 |:--|:--|:--|:--|:--|:--|
@@ -546,30 +601,47 @@ The spec applies 38 rules across a word boundary. The contexts are regular expre
 | `FR_VINGT_T_BEFORE_ET_HUIT` | `t$\|(?<!t)$`, spelled `^vingt$`, joined `^(?!quatre-vingt$)` | ``, spelled `^(?:et\|huit\|huitième\|huitièmes)$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_EST_NOUN_AFTER_COMPASS` | `` | `^ɛ$`, joined `^(?:nord\|sud)-est$` | right [ɛst] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_EST_NOUN_BEFORE_HYPHEN` | `^ɛ$`, joined `^est$` | ``, joined `^est-(?!(?:ce\|il\|elle\|on\|ils\|elles)$)` | left [ɛst] | ⟨est-allemand⟩ [ɛst aləmɑ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_IENT_MUTE_AFTER_ILS` | ``, joined `^(?:(?:(?:lors\|puis\|quoi)?qu['’])?(?:ils\|elles)\|s['’]ils)$` | `i?j(?:ɛ̃\|ẽ\|ẽ\|ɑ̃\|ã\|ã)$`, spelled `ient$` | right [i] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_TIONS_VERB_AFTER_NOUS` | ``, joined `^nous$` | `sj(?=(?:ɔ̃\|õ\|õ\|ɔŋ)$)`, spelled `^(?!(?:ini\|balbu)tions$).*tions$` | right [tj] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_ENT_MUTE_AFTER_ILS` | ``, joined `^(?:(?:(?:lors\|puis\|quoi)?qu['’])?(?:ils\|elles)\|s['’]ils)$` | `(?:ɑ̃\|ã\|ã)$`, spelled `ent$` | right ∅ | ⟨ils parlent⟩ [il paʁl] | [Martinon 1913](#src-martinon1913) |
-| `FR_IENT_MUTE_AFTER_ILS` | ``, joined `^(?:(?:(?:lors\|puis\|quoi)?qu['’])?(?:ils\|elles)\|s['’]ils)$` | `j(?:ɛ̃\|ẽ\|ẽ)$`, spelled `ient$` | right [i] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_ENT_LIAISON_INVERSION` | `t?(?:ɑ̃\|ã\|ã)$`, spelled `ent$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_IENT_LIAISON_INVERSION` | `j(?:ɛ̃\|ẽ\|ẽ)$`, spelled `ient$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [it‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_IENT_LIAISON_INVERSION` | `i?j(?:ɛ̃\|ẽ\|ẽ\|ɑ̃\|ã\|ã)$`, spelled `ient$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [it‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_ENT_LIAISON_INVERSION` | `t?(?:ɑ̃\|ã\|ã)$\|t$\|(?<![t̃ã])$`, spelled `ent$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T_INVERSION` | `$`, spelled `[td]$` | ``, spelled `^(?:il\|ils\|elle\|elles\|on\|en)$`, joined `-` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z_BEFORE_Y_EN` | `$`, spelled `[sxz]$` | ``, spelled `^(?:y\|en)$`, joined `-` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T_EST_ONZE` | `$`, joined `^(?:[cn]['’])?est$` | ``, spelled `^onze$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_TOUS_DETERMINER` | `^tus$`, joined `^tous$` | ``, joined by a long condition | left [tu] | ⟨tous les jours⟩ [tu le ʒuʁ] | [Martinon 1913](#src-martinon1913) |
+| `FR_TOUS_DETERMINER_Z` | `^tus$`, joined `^tous$` | ``, joined `^(?:azimuts\|égards\|âges\|horizons)$` | left [tuz‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_H_ASPIRE_BLOCKS_LINK` | `^((?:s\|d\|d͡z)[iɪ])s$\|^(ɥ[iɪ])t$\|$` | ``, spelled by a long condition | left ∅ | ⟨les héros⟩ [le eʁo] | [Tranel 1995](#src-tranel1995), [Martinon 1913](#src-martinon1913), [La prononciation 2026](#src-oqlf_h_aspire) |
 | `FR_LINK_BLOCKED_BEFORE_ONZE_OUI` | `^((?:s\|d\|d͡z)[iɪ])s$\|^(ɥ[iɪ])t$\|$` | ``, spelled `^(?:onz\|uhlan\|y(?!eux$)[aeiouéèêëàâîïôû]\|w)` | left ∅ | ⟨les onze⟩ [le ɔ̃z] | [Martinon 1913](#src-martinon1913) |
 | `FR_LINK_BLOCKED_BEFORE_HUIT_OUI` | `$` | ``, spelled by a long condition | left ∅ | ⟨les huit⟩ [le ɥit] | [Martinon 1913](#src-martinon1913) |
 | `FR_NUMERAL_MUTE_BEFORE_CONSONANT` | `^((?:s\|d\|d͡z)[iɪ])s$` | `^(?!(?:ʒɑ̃vje\|fevʁi?je\|maʁs\|me\|sɛptɑ̃bʁ\|nɔvɑ̃bʁ\|desɑ̃bʁ\|ʒɥ(?:ɛ̃\|ijɛ)\|sɛt\|də\|dy\|de\|puʁ\|paʁ\|syʁ\|kɔ̃tʁ\|ʃe\|pɑ̃dɑ̃\|səlɔ̃\|dəvɑ̃\|deʁjɛʁ\|dɛʁjɛʁ\|dəpɥi\|paʁmi\|dyʁɑ̃\|malɡʁe\|mwɛ̃\|plys?\|lə\|la\|le\|sə\|se\|te\|mɛ\|ni\|dɔ̃k\|nu\|vu\|ʒə\|kə\|ki\|nə)$)[pbtdkɡfvszʃʒmnɲlʁ]` | left ∅ | - | [Martinon 1913](#src-martinon1913) |
 | `FR_HUIT_MUTE_BEFORE_CONSONANT` | `^(ɥ[iɪ])t$` | `^(?!(?:ʒɑ̃vje\|fevʁi?je\|maʁs\|me\|sɛptɑ̃bʁ\|nɔvɑ̃bʁ\|desɑ̃bʁ\|ʒɥ(?:ɛ̃\|ijɛ)\|sɛt\|də\|dy\|de\|puʁ\|paʁ\|syʁ\|kɔ̃tʁ\|ʃe\|pɑ̃dɑ̃\|səlɔ̃\|dəvɑ̃\|deʁjɛʁ\|dɛʁjɛʁ\|dəpɥi\|paʁmi\|dyʁɑ̃\|malɡʁe\|mwɛ̃\|plys?\|lə\|la\|le\|sə\|se\|te\|mɛ\|ni\|dɔ̃k\|nu\|vu\|ʒə\|kə\|ki\|nə)$)[pbtdkɡfvszʃʒmnɲlʁ]` | left ∅ | - | [Martinon 1913](#src-martinon1913) |
-| `FR_NUMERAL_Z_BEFORE_VOWEL` | `^((?:s\|d\|d͡z)[iɪ])s$` | `^(?!(?:avʁil\|au\|ut\|u\|ɔktɔbʁ\|e\|a)$)[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]`, spelled `^(?!(?:en\|ou\|au\|aux\|avec\|après\|entre\|envers\|y\|à\|et)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913), [Prononciation de 2026](#src-oqlf_six_dix) |
-| `FR_LIAISON_Z_DETERMINER` | `$`, joined `^(?:les\|des\|mes\|tes\|ses\|ces\|nos\|vos\|leurs\|aux\|quelques)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|un\|une)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_Z_PREPOSITION` | `$`, joined `^(?:chez\|dans\|dès\|sans\|sous\|très)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_Z_INDEFINITE` | `$`, joined `^(?:plusieurs\|certains\|certaines)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled by a long condition | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_Z_NUMERAL` | `$`, spelled `^(?:deux\|trois\|vingts\|cents)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|avril\|août\|octobre)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_Z_PRONOUN` | `$`, joined by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|à\|aussi\|avec\|il\|elle\|on\|ils\|elles)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_T_PROCLITIC` | `$`, joined `^(?:(?:[cn]['’])?est\|sont\|ont\|tout\|quand\|quant\|dont)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_T_GRAND` | `$`, joined `^(?:grand\|petit)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled by a long condition | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_T_NUMERAL` | `t$\|(?<!t)$`, spelled `^(?:vingt\|cent)$`, joined `^(?!quatre-vingt$)` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|un\|une\|avril\|août\|octobre)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_N_ARTICLE` | `$`, spelled `^(?:(?:d['’]\|qu['’])?(?:un\|aucun))$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|avril\|août\|octobre)$)` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_N_PRONOUN` | `$`, joined `^(?:(?:[jmtsnl]['’]\|qu['’])?(?:en\|on))$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou)$)` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_R_PREMIER` | `je$`, spelled `^(?:premier\|dernier)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥ]`, spelled `^(?!(?:et\|ou\|à\|en\|avril\|août\|octobre)$)` | left [jɛʁ‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_NUMERAL_Z_BEFORE_VOWEL` | `^((?:s\|d\|d͡z)[iɪ])s$` | `^(?!(?:avʁil\|au\|ut\|u\|ɔktɔbʁ\|e\|a)$)[jaeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]`, spelled `^(?!(?:en\|ou\|au\|aux\|avec\|après\|entre\|envers\|y\|à\|et)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913), [Prononciation de 2026](#src-oqlf_six_dix) |
+| `FR_LIAISON_Z_PLUS_EN_PLUS` | `$`, joined `^(?:plus\|moins\|mieux\|temps)$` | ``, spelled `^en$` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_PETIT_A_PETIT` | `$`, joined `^petit$` | ``, joined `^à$` | left [t‿] | - | - |
+| `FR_LIAISON_T_COMMENT_ALLEZ` | `$`, joined `^comment$` | ``, spelled `^allez$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_RIEN_BIEN_A` | `$`, joined `^(?:rien\|bien)$` | ``, joined `^(?:à\|en)$` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_COMPOUND_T` | `$` | ``, joined `^(?:peut-être\|avant-hier\|mot-à\|pot-au)$` | left [t‿] | - | [Martinon 1913](#src-martinon1913), New et al. 2004 |
+| `FR_COMPOUND_Z` | `$` | ``, joined `^(?:états-unis\|champs-élysées\|vis-à)$` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_NO_LIAISON_BEFORE_FUNCTION_WORD` | `$`, joined by a long condition | ``, joined by a long condition | left ∅ | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_DETERMINER` | `$`, joined `^(?:les\|des\|mes\|tes\|ses\|ces\|nos\|vos\|leurs\|aux\|quelques)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|un\|une)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_PREPOSITION` | `$`, joined `^(?:chez\|dans\|dès\|sans\|sous\|très)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_INDEFINITE` | `$`, joined `^(?:plusieurs\|certains\|certaines)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled by a long condition | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_ADJECTIVE` | `$`, spelled by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_QUANTITY` | `$`, joined `^(?:plus\|moins)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_NUMERAL` | `$`, spelled `^(?:deux\|trois\|vingts\|cents)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|avril\|août\|octobre)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_Z_PRONOUN` | `$`, joined by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|à\|aussi\|avec\|il\|elle\|on\|ils\|elles)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_PROCLITIC` | `$`, joined `^(?:(?:[cn]['’])?est\|sont\|ont\|tout\|quand\|quant\|dont)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_GRAND` | `$`, joined `^(?:grand\|petit\|saint\|second)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_NUMERAL` | `t$\|(?<!t)$`, spelled `^(?:vingt\|cent)$`, joined `^(?!quatre-vingt$)` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|un\|une\|avril\|août\|octobre)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_G_LONG` | `$`, joined `^long$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [ɡ‿] | - | - |
+| `FR_LIAISON_N_ADJECTIVE_AIN` | `(?:ɛ̃\|ẽ\|ẽ)$`, joined by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [ɛn‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_MOYEN_AGE` | `(?:ɛ̃\|ẽ\|ẽ)$`, joined `^moyen$` | ``, spelled `^(?:âge\|orient)$` | left [ɛn‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_BON` | `(?:ɔ̃\|õ\|õ)$`, joined `^bon$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [ɔn‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_ARTICLE` | `$`, spelled `^(?:(?:d['’]\|qu['’])?(?:un\|aucun)\|mon\|ton\|son)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|avril\|août\|octobre)$)` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_PRONOUN` | `$`, joined `^(?:(?:[jmtsnl]['’]\|qu['’])?(?:en\|on))$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou)$)` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_N_ADVERB` | `$`, joined `^(?:rien\|bien\|combien)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_R_PREMIER` | `e$`, spelled `^(?:premier\|dernier\|léger)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [ɛʁ‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z` | `z$` | `^[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T` | `t$` | `^[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_N` | `n$` | `^[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
@@ -597,7 +669,7 @@ The engine wrote every transcription in this section with `orthography2ipa.trans
 | dinosaure | [dinozɔʁ] |
 | été | [ete] |
 | parlent | [paʁlɑ̃] |
-| ennemi | [ənəmi] |
+| ennemi | [ɛnəmi] |
 | cœur | [kœʁ] |
 <!-- atlas:examples end -->
 

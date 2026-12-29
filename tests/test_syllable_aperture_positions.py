@@ -179,7 +179,7 @@ def test_ending_still_needs_a_head_token():
     # ⟨-ment⟩ is NOT declared and does not need to be: the nasal ⟨en⟩ plus
     # a silent ⟨t⟩ already give the right answer.
     ("comment", "kɔmɑ̃"),
-    ("apparemment", "apaʁəmɑ̃"),
+    ("apparemment", "apaʁamɑ̃"),
     ("rapidement", "ʁapidəmɑ̃"),
 ])
 def test_shipped_french_endings(word, expected):
@@ -280,9 +280,7 @@ def test_au_is_open_mid_before_r(word, expected):
     # cannot be stripped as a mute word-final grapheme, so the syllable
     # reads CLOSED and needs the explicit rule.
     ("Deleuze", "dəløz"),
-    # yeuz: the ⟨y⟩ onset is known-wrong (gold jøz); this case pins only the
-    # vowel under test. See the ⟨y⟩-as-vowel-letter follow-up.
-    ("yeuz", "iøz"),
+    ("yeuz", "jøz"),
     # The ⟨o⟩ half of the same exception.
     ("rose", "ʁoz"),
     ("chose", "ʃoz"),

@@ -27,11 +27,6 @@ from orthography2ipa.sandhi import SandhiEngine
     ("vrai", "vʁɛ"),
     ("mai", "mɛ"),
 ])
-@pytest.mark.xfail(
-    strict=True,
-    reason="https://github.com/TigreGotico/orthography2ipa/issues/3062: "
-           "fr-FR reads word-final ai as [e]; TLFi and Martinon give [ɛ]",
-)
 def test_fr_final_ai_is_open_by_default(word, expected):
     assert G2P("fr-FR").transcribe(word) == expected
 

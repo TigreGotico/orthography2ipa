@@ -164,7 +164,7 @@ def test_fr_mute_ent_reading_is_reachable(fr, word, mute):
     ("argent", "aʁʒɑ̃"),
     ("moment", "mɔmɑ̃"),
     ("comment", "kɔmɑ̃"),
-    ("absent", "absɑ̃"),
+    ("absent", "apsɑ̃"),
     # and the verbs too: o2i does NOT decide, so 1-best stays nasal
     ("parlent", "paʁlɑ̃"),
     ("dorment", "dɔʁmɑ̃"),
