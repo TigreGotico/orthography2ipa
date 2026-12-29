@@ -1716,8 +1716,7 @@ def tugaphone_lexicon_keys(lang: str, cfg: dict) -> Optional[LexiconKeys]:
     """tugaphone's always-on lexicon headwords for *lang*.
 
     tugaphone reads the installed packaged orthography2ipa lexicon, its
-    exceptions and its patches, for the lects in
-    ``registry.PACKAGED_LEXICON_LECTS`` and for no other. So the keys are
+    exceptions and its patches, for each lect that has one. So the keys are
     those of the files that
     :func:`orthography2ipa.lexicon.packaged_lexicon_sources` lists for the
     lect, with and without ``patches``. Normalization:
@@ -1728,14 +1727,12 @@ def tugaphone_lexicon_keys(lang: str, cfg: dict) -> Optional[LexiconKeys]:
     if tugaphone_lang is None:
         return None
     try:
-        from tugaphone.registry import PACKAGED_LEXICON_LECTS, resolve_lect
+        from tugaphone.registry import resolve_lect
     except ImportError:
         return None
     from orthography2ipa.lexicon import packaged_lexicon_sources, parse_lexicon_text
     try:
         lect = resolve_lect(tugaphone_lang)
-        if lect not in PACKAGED_LEXICON_LECTS:
-            return None
         path = packaged_lexicon_sources().get(lect)
         if path is None:
             return None

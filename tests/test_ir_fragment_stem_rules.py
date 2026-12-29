@@ -62,6 +62,19 @@ def test_the_lua_interpreter_reads_the_same(fragment, code, word, spec, with_fra
     assert _lua(layout.encode(build_ir(code, fragments=[fragment])), word, tmp_path) == with_fragment
 
 
+def test_a_dialect_profile_drops_the_rules_that_only_a_fragment_supplies():
+    # The Galician vowels do not reduce, so the open pretonic vowels of European Portuguese are not rules of it.
+    fragment = {"ir_version": 1, "langs": ["pt-PT"], "allophony": [
+        {"id": "PT_PRETONIC_STEM_X", "phonemes": ["ɨ"], "surface": "ɛ", "grapheme": ["e"],
+         "word_contains_grapheme": ["projet"]}]}
+    reading = {(profile, bool(fragments)): Interpreter(layout.encode(build_ir(
+        "pt-PT", dialect_profile=profile, fragments=fragments))).transcribe("projetar")
+        for profile in (None, "galician", "galician_west") for fragments in ([], [fragment])}
+    assert reading[None, True] != reading[None, False]
+    assert reading["galician", True] == reading["galician", False]
+    assert reading["galician_west", True] == reading["galician_west", False]
+
+
 @pytest.mark.parametrize("fragment", [ALLOPHONY, COMPOSITION])
 def test_a_language_out_of_scope_keeps_its_ir(fragment):
     assert build_ir("de-DE", fragments=[fragment]) == build_ir("de-DE")
@@ -96,7 +109,19 @@ FIRST = registry.get("nl-NL").allophone_rules[0].id
     (changed(ALLOPHONY, "allophony", langs=["zz-ZZ"]), "names no registered language"),
     (changed(ALLOPHONY, "allophony", before="NO_SUCH_RULE"), "has no rule 'NO_SUCH_RULE'"),
     (changed(ALLOPHONY, "allophony", id=FIRST), "has a rule with this id"),
+    (changed(ALLOPHONY, "allophony", word_contains_grapheme="functie"), "'word_contains_grapheme': a non-empty list"),
+    (changed(ALLOPHONY, "allophony", word_contains_grapheme=[""]), "'word_contains_grapheme': a non-empty list"),
+    (changed(ALLOPHONY, "allophony", phonemes="t"), "'phonemes': a non-empty list"),
+    (changed(ALLOPHONY, "allophony", surface=["s"]), "'surface': a value of type str"),
+    (changed(ALLOPHONY, "allophony", word_initial="false"), "'word_initial': a value of type bool"),
+    (changed(ALLOPHONY, "allophony", id="X_TIE"), "two rows with this id"),
+    (changed(ALLOPHONY, "allophony", langs=["de-DE"]), "'de-DE' is not in the langs of the fragment"),
     ({k: v for k, v in COMPOSITION.items() if k != "langs"}, "needs langs"),
+    (changed(COMPOSITION, "composition", second="geld"), "key 'second': lowercase NFC"),
+    (changed(COMPOSITION, "composition", first=[{"element": "college", "stems": "geld"}]), "'stems': lowercase NFC"),
+    (changed(COMPOSITION, "composition", first=[{"element": "College"}]), "lowercase NFC"),
+    (changed(COMPOSITION, "composition", first=[{"element": "a"}]), "one letter needs stems"),
+    (changed(COMPOSITION, "composition", first=[{"element": "aan"}, {"element": "aan"}]), "two rows for 'aan'"),
     (changed(COMPOSITION, "composition", first=None), "non-empty 'first' list"),
     (changed(COMPOSITION, "composition", third=[]), "unknown key 'third'"),
     (changed(COMPOSITION, "composition", first=[{"stems": ["geld"]}]), "'element' is required"),
