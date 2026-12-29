@@ -2633,10 +2633,10 @@ def _build_row(lang: str, cfg: dict, dataset_name: str, loader_lang: str,
     schema change invisible in review. The irregularities, precisely:
 
     - only engines in ``_SAME_SOURCE_SYSTEMS`` carry ``_same_source``;
-    - five engines carry a ``_version``, and they do NOT all get it the same
+    - some engines carry a ``_version``, and they do NOT all get it the same
       way: ``ahotts_version`` is read from the ``LANGS`` config (it names
       which AhoTTS model generation was scored, not an installed package),
-      while ``arbtok``/``tugaphone``/``barranquenho``/``mwl_phonemizer``/``udarnik``
+      while ``epitran``/``arbtok``/``tugaphone``/``barranquenho``/``mwl_phonemizer``/``udarnik``
       read theirs from :func:`_installed_version`. The other engines record
       no version at all;
     - ``arbtok_version`` covers BOTH arbtok columns, since they are one
@@ -2675,6 +2675,7 @@ def _build_row(lang: str, cfg: dict, dataset_name: str, loader_lang: str,
         "epitran_per": per("epitran"),
         "epitran_n": n("epitran"),
         "epitran_same_source": same_source["epitran"],
+        "epitran_version": version("epitran", "epitran"),
         "gruut_per": per("gruut"),
         "gruut_n": n("gruut"),
         "gruut_same_source": same_source["gruut"],

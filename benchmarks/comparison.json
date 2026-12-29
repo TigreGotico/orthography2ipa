@@ -2591,6 +2591,7 @@
     "epitran_per": 0.2166,
     "epitran_n": 85514,
     "epitran_same_source": false,
+    "epitran_version": "1.36.0",
     "gruut_per": null,
     "gruut_n": 0,
     "gruut_same_source": false,

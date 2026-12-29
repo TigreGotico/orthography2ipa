@@ -429,15 +429,16 @@ def test_neuf_heures_takes_v_before_the_regional_heures(tag, expected):
     ("joindre", "ʒwɛ̃i̯dʁ"),       # Dumas 1974: 21-22, Table II
     ("moins", "mwẽ"),             # open: short [ẽ]
     ("patience", "pasjɑ̃u̯s"),     # the ending -tience
+    ("évidemment", "evidamã"),    # the ending -emment, open as in enfant [ɑ̃fã]
 ])
 def test_quebec_nasal_units_and_endings(text, expected):
     assert _say(text, "fr-CA") == expected
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("élection", "elɛksjɔŋ"),     # the endings -tion, -stion, -tience
+    ("élection", "elɛksjɔŋ"),     # the endings -tion, -stion, -tience, -emment
     ("question", "kɛstjɔŋ"),      # take the appendix (Eychenne 2006: 115)
-    ("patience", "pasjansə"),
+    ("patience", "pasjansə"), ("évidemment", "evidamaŋ"),
 ])
 def test_midi_nasal_endings_take_the_appendix(text, expected):
     assert _say(text, MIDI) == expected
