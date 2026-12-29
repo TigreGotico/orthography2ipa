@@ -1669,6 +1669,12 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             stress["words"] = [[w, n] for w, n in sorted(words.items())]
         if st.compound_parts:
             stress["compounds"] = {"parts": sorted(st.compound_parts), "links": list(st.compound_links)}
+        if st.compound_first_parts:
+            first = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.compound_first_parts}
+            if len(first) != len(st.compound_first_parts):
+                raise ValueError("compound_first_parts: two keys are the same word in lowercase NFC")
+            stress["first_parts"] = {"words": [[w, n] for w, n in sorted(first.items())],
+                                     "endings": sorted(st.derivation_endings)}
         if st.neutral_endings:
             stress["neutral"] = [[e, list(bases)] for e, bases in sorted(st.neutral_endings, key=lambda p: (-len(p[0]), p[0]))]
         if st.quantity_sensitive:

@@ -218,6 +218,10 @@ class Interpreter:
             self._compound_parts = frozenset(compounds["parts"])
             self._compound_lengths = sorted({len(part) for part in self._compound_parts}, reverse=True)
             self._compound_links = ("", *compounds["links"])
+            first = self.stress.get("first_parts") or {"words": (), "endings": ()}
+            self._first_parts = dict(first["words"])
+            self._first_lengths = sorted({len(part) for part in self._first_parts}, reverse=True)
+            self._derivation_endings = frozenset(first["endings"])
             self._compound_seams = frozenset(d for d in self.stress["mark_diphthongs"]
                                              if len(d) == 2 and all(self._c(ch, "orth_vowel") for ch in d))
             self._noncohering = self.stress.get("noncohering")
@@ -1764,9 +1768,10 @@ class Interpreter:
     def _compound_part(self, lowered: str) -> int:
         """The length of the second part of a compound, or 0 for another word."""
         prefixes = self.stress.get("prefixes", ())
+        start = self._first_part(lowered)
         for length in self._compound_lengths:
             first = lowered[:-length]
-            if lowered[-length:] not in self._compound_parts or not self._has_vowel(first):
+            if len(first) < start or lowered[-length:] not in self._compound_parts or not self._has_vowel(first):
                 continue
             seam = lowered[-length - 1:len(lowered) - length + 1]
             if seam in self._compound_seams:
@@ -1779,6 +1784,15 @@ class Interpreter:
             return length
         return 0
 
+    def _first_part(self, lowered: str) -> int:
+        """The length of the longest listed first part of a compound, or 0 for another word."""
+        for length in self._first_lengths:
+            rest = lowered[length:]
+            if (len(rest) >= 3 and lowered[:length] in self._first_parts and self._has_vowel(rest)
+                    and rest not in self._derivation_endings):
+                return length
+        return 0
+
     def _has_vowel(self, text: str) -> bool:
         return any(self._c(ch, "orth_vowel") for ch in text)
 
@@ -1789,6 +1803,9 @@ class Interpreter:
 
     def _compound_stress(self, lowered: str) -> Optional[int]:
         """The stress of the first part of a compound, or None for another word."""
+        start = self._first_part(lowered)
+        if start:
+            return self._first_parts[lowered[:start]] - 1
         length = self._compound_part(lowered)
         if not length:
             return None

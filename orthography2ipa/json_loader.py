@@ -93,7 +93,7 @@ def _syllable_tables(raw_tables: dict) -> dict:
 STRESS_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)) - {"max_onset_declared"}
 _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
                               if (isinstance(f.default, tuple) or f.name == "ipa_diphthongs")
-                              and f.name not in ("stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final"))
+                              and f.name not in ("stress_words", "compound_first_parts", "neutral_endings", "noncohering_bases", "noncohering_base_final"))
 #: Scalar keys by type, from the field types.
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
@@ -103,10 +103,10 @@ _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
 #: List keys whose entries are non-empty strings.
 _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
                               "second_stress_beginnings", "unstressed_prefixes", "schwa_rimes", "marked_vowels", "cliticless_words",
-                              "compound_parts", "compound_links",
+                              "compound_parts", "compound_links", "derivation_endings",
                               "noncohering_suffixes", "noncohering_exceptions", "hiatus_endings"})
 #: Keys that the schema declares optional: a null value is an absent key.
-_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "neutral_endings", "noncohering_bases", "noncohering_base_final", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
+_STRESS_NULLABLE = _STRESS_LIST_KEYS | {"stress_words", "compound_first_parts", "neutral_endings", "noncohering_bases", "noncohering_base_final", "closed_hiatus", "final_diphthongs", "syllable_tables", "notes"}
 _NESTED_STRESS = {"closed_hiatus": ("pairs", ("pairs", "onsets", "codas", "atonic_onsets", "written_codas")),
                   "final_diphthongs": ("diphthongs", ("diphthongs", "finals"))}
 
@@ -123,11 +123,11 @@ def _check_stress_block(raw_stress: dict) -> None:
             raise ValueError(f"key {key!r}: a list of strings is required")
         if key in _STRESS_NONEMPTY and "" in raw_stress[key]:
             raise ValueError(f"key {key!r}: an entry must not be an empty string")
-    words = raw_stress.get("stress_words")
-    if words is not None:
-        if not isinstance(words, dict) or not all(
-                isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items()):
-            raise ValueError("key 'stress_words': an object of non-empty words and integers of 1 or more is required")
+    for key in ("stress_words", "compound_first_parts"):
+        words = raw_stress.get(key)
+        if words is not None and not (isinstance(words, dict) and all(
+                isinstance(w, str) and w and type(n) is int and n >= 1 for w, n in words.items())):
+            raise ValueError(f"key {key!r}: an object of non-empty words and integers of 1 or more is required")
     endings = raw_stress.get("neutral_endings")
     if endings is not None and not (isinstance(endings, dict) and all(
             _strings(bases) and all(len(base) <= len(ending) for base in bases) and ending
@@ -266,6 +266,8 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         neutral_endings=tuple((e, tuple(bases)) for e, bases in (raw_stress.get("neutral_endings") or {}).items()),
         compound_parts=tuple(raw_stress.get("compound_parts") or ()),
         compound_links=tuple(raw_stress.get("compound_links") or ()),
+        compound_first_parts=tuple((raw_stress.get("compound_first_parts") or {}).items()),
+        derivation_endings=tuple(raw_stress.get("derivation_endings") or ()),
         coda_liquid_capture=bool(
             raw_stress.get("coda_liquid_capture", False)),
         mark_closed_vowels=tuple(raw_stress.get("mark_closed_vowels", ())),

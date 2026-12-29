@@ -14649,7 +14649,6 @@
         "trage",
         "bijlage",
         "oplage",
-        "inlage",
         "toelage",
         "klage",
         "slage",
@@ -14661,13 +14660,18 @@
         "behage",
         "nhage",
         "ensage",
-        "lsage"
+        "lsage",
+        "grage",
+        "tralage",
+        "ddellage",
+        "halflage",
+        "nlage"
       ],
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "followed_by_2": "word_boundary",
-      "notes": "The ⟨g⟩ of the French suffix ⟨-age⟩ is [ʒ]: percentage, garage, lekkage, plantage. The INT pronunciation data gives [ʒ] in 194 of its 237 words in ⟨-age -ages⟩; the others are the Dutch stems of dragen, vragen, leggen, zagen, behagen and sage, which the rule leaves out, and English loans."
+      "notes": "The ⟨g⟩ of the French suffix ⟨-age⟩ is [ʒ]: percentage, garage, lekkage, plantage. The INT pronunciation data gives [ʒ] in 194 of its 237 words in ⟨-age -ages⟩; the others are the Dutch stems of dragen, vragen, leggen, zagen, behagen and sage, which the rule leaves out, and English loans. It also leaves out ⟨-e⟩ after the adjectives laag and graag (middellage, praatgrage), which keep the [χ] of laːx and ɣraːx."
     },
     {
       "id": "NL_SUFFIX_AGE_PLURAL",
@@ -14690,20 +14694,10 @@
       "word_contains_grapheme_not": [
         "drage",
         "vrage",
-        "trage",
         "bijlage",
         "oplage",
         "inlage",
         "toelage",
-        "klage",
-        "slage",
-        "vlage",
-        "gestage",
-        "zage",
-        "rlage",
-        "gelage",
-        "behage",
-        "nhage",
         "ensage",
         "lsage"
       ],

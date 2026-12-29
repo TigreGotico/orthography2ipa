@@ -1224,14 +1224,23 @@ def _plugin_stress(word, syllables, lang):
     return plugin.stressed_index(word, list(syllables), lang)
 
 
+def _first_part(lowered: str, rules: StressRules) -> int:
+    """The length of the longest listed first part of a compound, or 0 for another word."""
+    return max((len(first) for first, _ in rules.compound_first_parts
+                if lowered.startswith(first) and len(lowered) - len(first) >= 3
+                and any(map(is_orthographic_vowel, lowered[len(first):]))
+                and lowered[len(first):] not in rules.derivation_endings), default=0)
+
+
 def _compound_part(lowered: str, rules: StressRules) -> int:
     """The length of the second part of a compound, or 0 for another word."""
     def has_vowel(text: str) -> bool:
         return any(map(is_orthographic_vowel, text))
 
+    start = _first_part(lowered, rules)
     for part in sorted(rules.compound_parts, key=len, reverse=True):
         first = lowered[:-len(part)]
-        if not lowered.endswith(part) or not has_vowel(first):
+        if len(first) < start or not lowered.endswith(part) or not has_vowel(first):
             continue
         # a compound has a hyphen between two vowels that make a digraph (zee-eend)
         if first[-1] + part[0] in rules.diphthongs and has_vowel(first[-1]) and has_vowel(part[0]):
@@ -1270,6 +1279,9 @@ def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables
                 return idx
 
     # the stress of a compound is that of its first part (Dutch telefoondraad)
+    start = _first_part(lowered, rules)
+    if start:
+        return min(dict(rules.compound_first_parts)[lowered[:start]], n) - 1
     length = _compound_part(lowered, rules)
     if length:
         first = lowered[:-length]
