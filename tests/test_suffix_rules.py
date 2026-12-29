@@ -13,9 +13,10 @@ ITALIAN = {"deciso": "deˈtʃizo", "preciso": "preˈtʃizo", "ucciso": "uˈtːʃ
 ENGLISH = {"bombs": "ˈbɒmz", "bombed": "ˈbɒmd", "climbing": "ˈklaɪmɪŋ", "number": "ˈnʌmbə", "changes": "ˈtʃeɪndʒɪz",
            "sponges": "ˈspʌndʒɪz", "flanges": "ˈflændʒɪz", "longed": "ˈlɒŋd", "gratitude": "ˈɡɹætɪtjuːd",
            "bled": "ˈblɛd", "shred": "ˈʃɹɛd", "fled": "ˈflɛd", "appreciate": "əˈpɹiːsieɪt", "evaluating": "ɪˈvæljueɪtɪŋ"}
-# INT pronunciation data 2023, in the notation of nl-NL.
+# INT pronunciation data 2023, in the notation of nl-NL. praatgrage, middellage and extralage: graag and laag with ⟨-e⟩.
 DUTCH = {"grootheid": "ˈχroutɦɛit", "percentage": "pɛɹsɛnˈtaːʒə", "lekkage": "lɛˈkaːʒə", "garages": "χaːˈraːʒəs",
          "bijdrage": "ˈbɛidraːχə", "bijlage": "ˈbɛilaːχə", "lage": "ˈlaːχə", "dagen": "ˈdaːχən",
+         "praatgrage": "ˈpraːtχraːχə", "middellage": "mɪdəˈlaːχə", "extralage": "ˈɛkstraːlaːχə", "stellage": "stɛˈlaːʒə",
          "amerikaanse": "aːməriˈkaːnsə", "generatoren": "χeinəraːˈtoᵊrən"}
 # Cunha & Cintra, 7th ed., pp. XXX-XXXI.
 BRAZILIAN = {"asteroide": "asteˈɾɔjd͡ʒi", "androide": "ɐ̃ˈdɾɔjd͡ʒi", "heroico": "eˈɾɔjku", "boicote": "bojˈkot͡ʃi"}

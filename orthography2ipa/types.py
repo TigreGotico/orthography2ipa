@@ -400,6 +400,8 @@ class StressRules:
     neutral_endings: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()
     compound_parts: Tuple[str, ...] = ()
     compound_links: Tuple[str, ...] = ()
+    compound_first_parts: Tuple[Tuple[str, int], ...] = ()
+    derivation_endings: Tuple[str, ...] = ()
     coda_liquid_capture: bool = False
     mark_closed_vowels: Tuple[str, ...] = ()
     mark_closed_onsets: Tuple[str, ...] = ()

@@ -563,6 +563,8 @@ class StressRulesModel(_Strict):
     neutral_endings: Optional[Dict[str, List[str]]] = None
     compound_parts: Optional[List[str]] = None
     compound_links: Optional[List[str]] = None
+    compound_first_parts: Optional[Dict[str, StrictInt]] = None
+    derivation_endings: Optional[List[str]] = None
     coda_liquid_capture: bool = False
     mark_closed_vowels: Optional[List[str]] = None
     mark_closed_onsets: Optional[List[str]] = None
@@ -591,11 +593,11 @@ class StressRulesModel(_Strict):
             )
         return v
 
-    @field_validator("stress_words")
+    @field_validator("stress_words", "compound_first_parts")
     @classmethod
     def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
         if v is not None and any(not w or n < 1 for w, n in v.items()):
-            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+            raise ValueError("a word must be non-empty and its position 1 or more")
         return v
 
     @field_validator("neutral_endings")
