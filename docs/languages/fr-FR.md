@@ -482,12 +482,13 @@ Grammatical endings: ⟨-cratie⟩ [kʁasi], ⟨-emment⟩ [amɑ̃], ⟨-ent⟩ 
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 104 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 105 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `FR_NASAL_BLOCK_PREVOCALIC_AIN` | /ɛ̃/ → [ɛn], before a vowel, spelled ⟨ain⟩ | - | [Fouché 1959](#src-fouche1959), [Tranel 1987](#src-tranel1987), [Walker 2001](#src-walker2001) |
 | `FR_AI_SCHWA_FAIRE` | /ɛ/ → [ə], spelled ⟨ai⟩, after ⟨f⟩, before ⟨s⟩, with more context in the spec | ⟨faisons⟩ [fəzɔ̃] | [Martinon 1913](#src-martinon1913) |
+| `FR_AI_FINAL_VELAR` | /ɛ/ → [e], before a word boundary, after [k] [ɡ], spelled ⟨ai⟩ | ⟨quai⟩ [ke] | [Martinon 1913](#src-martinon1913) |
 | `FR_AI_FINAL_OPEN` | /ɛ/ → [ɛ], after a consonant, before a word boundary, spelled ⟨ai⟩, with more context in the spec | ⟨vrai⟩ [vʁɛ] | [Martinon 1913](#src-martinon1913) |
 | `FR_EMM_INITIAL_NASAL` | /ə/ → [ɑ̃], after a word boundary, spelled ⟨e⟩, before ⟨mm⟩ | ⟨emmener⟩ [ɑ̃məne] | [Martinon 1913](#src-martinon1913) |
 | `FR_ENN_INITIAL_NASAL` | /ə/ → [ɑ̃], after a word boundary, spelled ⟨e⟩, before ⟨nn⟩, with more context in the spec | ⟨ennui⟩ [ɑ̃nɥi] | [Martinon 1913](#src-martinon1913) |
