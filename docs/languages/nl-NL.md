@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 106 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 137 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -100,10 +100,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1577 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1576 | yes |
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2186 | yes |
 | `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2500 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3806 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25905 | 0.3807 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -148,6 +148,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ai⟩ | [aːi] |  |
 | ⟨au⟩ | [ɑu] |  |
 | ⟨auw⟩ | [ɑu] |  |
+| ⟨aä⟩ | [aːɑ] |  |
 | ⟨b⟩ | [b] | default [b] · word final [p] |
 | ⟨berg⟩ | [bɛɹχ] |  |
 | ⟨brecht⟩ | [brɛχt] |  |
@@ -208,15 +209,28 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨x⟩ | [ks] |  |
 | ⟨y⟩ | [i] [j] [ei̞] |  |
 | ⟨z⟩ | [z] [s] | default [z] · word final [s] |
+| ⟨à⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
 | ⟨á⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
+| ⟨áa⟩ | [aː] |  |
+| ⟨áai⟩ | [aːi] | before vowel [aːj] · default [aːi] |
+| ⟨áu⟩ | [ɑu] |  |
+| ⟨áuw⟩ | [ɑu] |  |
 | ⟨áá⟩ | [aː] |  |
 | ⟨áái⟩ | [aːi] | before vowel [aːj] · default [aːi] |
 | ⟨ááuw⟩ | [ɑu] |  |
 | ⟨áí⟩ | [aːi] |  |
 | ⟨áú⟩ | [ɑu] |  |
 | ⟨áúw⟩ | [ɑu] |  |
+| ⟨â⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
+| ⟨ã⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
+| ⟨ä⟩ | [ɛ] |  |
+| ⟨å⟩ | [ɔ] |  |
+| ⟨ç⟩ | [s] |  |
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [eː] | closed syllable [ɛ] · default [eː] |
+| ⟨ée⟩ | [eː] |  |
+| ⟨éi⟩ | [ɛi] |  |
+| ⟨éu⟩ | [øː] |  |
 | ⟨éáu⟩ | [oː] |  |
 | ⟨éé⟩ | [eː] |  |
 | ⟨ééuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
@@ -226,14 +240,25 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ë⟩ | [ə] | default [ə] · nucleus stressed closed [ɛ] · nucleus stressed open [eː] |
 | ⟨ëe⟩ | [eː] |  |
 | ⟨ëi⟩ | [ɛi] |  |
+| ⟨ì⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨í⟩ | [ɪ] | default [ɪ] · open syllable [i] |
+| ⟨íe⟩ | [i] |  |
 | ⟨íj⟩ | [ɛi] |  |
 | ⟨íé⟩ | [i] |  |
 | ⟨íéu⟩ | [jøː] |  |
 | ⟨íéuw⟩ | [iu] | before vowel [iʋ] · default [iu] |
+| ⟨î⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨ï⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨ïe⟩ | [i] |  |
+| ⟨ñ⟩ | [nj] |  |
+| ⟨ò⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
 | ⟨ó⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
+| ⟨óe⟩ | [u] |  |
+| ⟨óei⟩ | [ui] | before vowel [uj] · default [ui] |
+| ⟨óo⟩ | [oː] |  |
+| ⟨óoi⟩ | [oːi] | before vowel [oːj] · default [oːi] |
+| ⟨óu⟩ | [ɑu] |  |
+| ⟨óuw⟩ | [ɑu] |  |
 | ⟨óé⟩ | [u] |  |
 | ⟨óéi⟩ | [ui] | before vowel [uj] · default [ui] |
 | ⟨óí⟩ | [ɔi] |  |
@@ -241,11 +266,17 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨óói⟩ | [oːi] | before vowel [oːj] · default [oːi] |
 | ⟨óú⟩ | [ɑu] |  |
 | ⟨óúw⟩ | [ɑu] |  |
+| ⟨ô⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
 | ⟨ö⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
+| ⟨ø⟩ | [øː] |  |
+| ⟨ù⟩ | [ʏ] | default [ʏ] · open syllable [y] |
 | ⟨ú⟩ | [ʏ] | default [ʏ] · open syllable [y] |
+| ⟨úi⟩ | [œy] |  |
+| ⟨úu⟩ | [y] |  |
 | ⟨úw⟩ | [yu] | before vowel [yʋ] · default [yu] |
 | ⟨úí⟩ | [œy] |  |
 | ⟨úú⟩ | [y] |  |
+| ⟨û⟩ | [ʏ] | default [ʏ] · open syllable [y] |
 | ⟨ü⟩ | [y] | default [ʏ] · open syllable [y] |
 
 Stress falls on the first syllable by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ment⟩ ⟨-dent⟩ ⟨-cent⟩ ⟨-sent⟩ ⟨-lent⟩ ⟨-tent⟩ ⟨-rent⟩ ⟨-nent⟩ ⟨-ïënt⟩ ⟨-uent⟩ ⟨-teit⟩ ⟨-oneel⟩ ⟨-ieel⟩ ⟨-ueel⟩ ⟨-ineel⟩ ⟨-siek⟩ ⟨-tiek⟩ ⟨-riek⟩ ⟨-niek⟩ ⟨-liek⟩ ⟨-diek⟩ ⟨-miek⟩ ⟨-giek⟩ ⟨-hiek⟩ ⟨-fiek⟩ ⟨-muziek⟩ ⟨-tief⟩ ⟨-sief⟩ ⟨-chief⟩ ⟨-arief⟩ ⟨-cief⟩ ⟨-caal⟩ ⟨-saal⟩ ⟨-gaal⟩ ⟨-faal⟩ ⟨-naal⟩ ⟨-iaal⟩ ⟨-raal⟩ ⟨-daal⟩ ⟨-eaal⟩ ⟨-ormaal⟩ ⟨-imaal⟩ ⟨-etaal⟩ ⟨-utaal⟩ ⟨-otaal⟩ ⟨-ntaal⟩ ⟨-ikaal⟩ ⟨-okaal⟩ ⟨-air⟩ ⟨-teur⟩ ⟨-seur⟩ ⟨-neur⟩ ⟨-lleur⟩ ⟨-ieur⟩ ⟨-cheur⟩ ⟨-ffeur⟩ ⟨-sadeur⟩ ⟨-udeur⟩ ⟨-ceur⟩ ⟨-iaat⟩ ⟨-oraat⟩ ⟨-uraat⟩ ⟨-araat⟩ ⟨-iraat⟩ ⟨-eraat⟩ ⟨-craat⟩ ⟨-ivaat⟩ ⟨-ikaat⟩ ⟨-ocaat⟩ ⟨-ldaat⟩ ⟨-idaat⟩ ⟨-anaat⟩ ⟨-enaat⟩ ⟨-inaat⟩ ⟨-onaat⟩ ⟨-imaat⟩ ⟨-ormaat⟩ ⟨-ultaat⟩ ⟨-ulaat⟩ ⟨-olaat⟩ ⟨-opaat⟩ ⟨-skaat⟩ ⟨-logie⟩ ⟨-grafie⟩ ⟨-nomie⟩ ⟨-loog⟩ ⟨-graaf⟩ ⟨-theek⟩ ⟨-foon⟩ ⟨-steem⟩ ⟨-czeem⟩ ⟨-iadeem⟩ ⟨-tiel⟩ ⟨-biel⟩ ⟨-ciel⟩ ⟨-riel⟩ ⟨-miel⟩ ⟨-eniel⟩ ⟨-fiel⟩ ⟨-siel⟩ ⟨-giel⟩ ⟨-ieus⟩ ⟨-nuut⟩ ⟨-tuut⟩ ⟨-kruut⟩ ⟨-cuut⟩ ⟨-puut⟩ ⟨-luut⟩ ⟨-buut⟩ ⟨-oir⟩ ⟨-tant⟩ ⟨-sant⟩ ⟨-nant⟩ ⟨-iant⟩ ⟨-gant⟩ ⟨-mant⟩ ⟨-cant⟩ ⟨-vant⟩ ⟨-eant⟩ ⟨-rant⟩ ⟨-alant⟩ ⟨-dant⟩ ⟨-ikant⟩ ⟨-erij⟩ ⟨-eerd⟩ ⟨-teres⟩ ⟨-verlies⟩ ⟨-advies⟩ ⟨-servies⟩ ⟨-ëel⟩ ⟨-ëet⟩ ⟨-ënt⟩ ⟨-ïef⟩ ⟨-ïek⟩ ⟨-ïst⟩ ⟨-ëert⟩ ⟨-ëerd⟩ ⟨-trie⟩ ⟨-opie⟩ ⟨-omie⟩ ⟨-anie⟩ ⟨-cratie⟩ ⟨-thie⟩ ⟨-fonie⟩ ⟨-obie⟩ ⟨-amie⟩ ⟨-psie⟩ ⟨-hemie⟩ ⟨-ypie⟩ ⟨-ofie⟩ ⟨-odie⟩ ⟨-rchie⟩ ⟨-filie⟩ ⟨-rapie⟩ ⟨-nesie⟩ ⟨-ymie⟩ ⟨-genie⟩ ⟨-agie⟩ ⟨-ynie⟩ ⟨-tterie⟩ ⟨-sserie⟩ ⟨-pedie⟩ ⟨-rmie⟩ ⟨-eert⟩ ⟨-foor⟩ ⟨-ndoor⟩ ⟨-emin⟩ ⟨-agent⟩ ⟨-igent⟩ ⟨-rgent⟩ ⟨-nist⟩ ⟨-list⟩ ⟨-rist⟩ ⟨-tist⟩ ⟨-dist⟩ ⟨-sist⟩ ⟨-hist⟩ ⟨-cist⟩ ⟨-yist⟩ ⟨-guist⟩ ⟨-alist⟩ ⟨-imist⟩ ⟨-emist⟩ ⟨-omist⟩ ⟨-ivist⟩ ⟨-ervist⟩ ⟨-ogist⟩ ⟨-ergie⟩ ⟨-urgie⟩ ⟨-lerie⟩ ⟨-rkent⟩ ⟨-obeer⟩ ⟨-teer⟩ ⟨-seer⟩ ⟨-teurs⟩ ⟨-neer⟩ ⟨-ceer⟩ ⟨-reer⟩ ⟨-niem⟩ ⟨-nteel⟩ ⟨-rnij⟩ ⟨-ieer⟩ ⟨-irs⟩ ⟨-udeer⟩ ⟨-creet⟩ ⟨-joen⟩ ⟨-onoom⟩ ⟨-oscoop⟩ ⟨-uleer⟩ ⟨-ueer⟩ ⟨-ndeer⟩ ⟨-tants⟩ ⟨-seurs⟩ ⟨-sants⟩ ⟨-oleer⟩ ⟨-neurs⟩ ⟨-egeer⟩ ⟨-ormeer⟩ ⟨-arkeer⟩ ⟨-geen⟩ ⟨-enin⟩ ⟨-enier⟩ ⟨-ents⟩ ⟨-olet⟩ ⟨-eins⟩ ⟨-enop⟩ ⟨-ureel⟩ ⟨-niers⟩ ⟨-neens⟩ ⟨-liers⟩ ⟨-enuit⟩ ⟨-ciers⟩ ⟨-sier⟩ ⟨-arch⟩ ⟨-onet⟩ ⟨-orheen⟩ ⟨-serveer⟩ ⟨-ceaan⟩ ⟨-fiaan⟩ ⟨-giaan⟩ ⟨-hiaan⟩ ⟨-icaan⟩ ⟨-itaan⟩ ⟨-liaan⟩ ⟨-rdiaan⟩ ⟨-riaan⟩ ⟨-rtiaan⟩ ⟨-scaan⟩ ⟨-siaan⟩ ⟨-caans⟩ ⟨-daans⟩ ⟨-iaans⟩ ⟨-jaans⟩ ⟨-kkaans⟩ ⟨-laans⟩ ⟨-maans⟩ ⟨-paans⟩ ⟨-raans⟩ ⟨-taans⟩ ⟨-ubaans⟩ ⟨-vaans⟩ ⟨-zaans⟩ ⟨-afrikaans⟩ ⟨-xikaans⟩ ⟨-afrikaan⟩ ⟨-xikaan⟩ ⟨-anees⟩ ⟨-amees⟩ ⟨-enees⟩ ⟨-kinees⟩ ⟨-linees⟩ ⟨-nnees⟩ ⟨-olees⟩ ⟨-onees⟩ ⟨-uinees⟩ ⟨-ceens⟩ ⟨-meens⟩. These endings take the penult: ⟨-atoren⟩ ⟨-ssoren⟩ ⟨-itoren⟩ ⟨-utoren⟩ ⟨-ktronen⟩ ⟨-eutronen⟩ ⟨-ie⟩ ⟨-ties⟩ ⟨-sies⟩ ⟨-isch⟩ ⟨-isme⟩ ⟨-ator⟩ ⟨-aine⟩ ⟨-cine⟩ ⟨-dine⟩ ⟨-eine⟩ ⟨-fine⟩ ⟨-gine⟩ ⟨-pine⟩ ⟨-rine⟩ ⟨-sine⟩ ⟨-xine⟩ ⟨-ade⟩ ⟨-ose⟩ ⟨-ette⟩ ⟨-esse⟩ ⟨-itis⟩ ⟨-aire⟩ ⟨-asme⟩ ⟨-abel⟩ ⟨-ibel⟩ ⟨-zaam⟩ ⟨-ijzelf⟩ ⟨-iseren⟩ ⟨-ceren⟩ ⟨-neren⟩ ⟨-seren⟩ ⟨-ueren⟩ ⟨-lleren⟩ ⟨-rreren⟩ ⟨-ireren⟩ ⟨-ureren⟩ ⟨-oreren⟩ ⟨-treren⟩ ⟨-rteren⟩ ⟨-cteren⟩ ⟨-ificeren⟩ ⟨-fieren⟩ ⟨-nieren⟩ ⟨-lieren⟩ ⟨-ideren⟩ ⟨-oleren⟩ ⟨-quieren⟩ ⟨-queren⟩ ⟨-gneren⟩ ⟨-teerde⟩ ⟨-iseerd⟩ ⟨-tbaar⟩ ⟨-kbaar⟩ ⟨-mbaar⟩ ⟨-pbaar⟩ ⟨-sbaar⟩ ⟨-fbaar⟩ ⟨-dbaar⟩ ⟨-aalbaar⟩ ⟨-oelbaar⟩ ⟨-telbaar⟩ ⟨-ulbaar⟩ ⟨-eerbaar⟩ ⟨-oorbaar⟩ ⟨-uurbaar⟩ ⟨-voerbaar⟩ ⟨-agbaar⟩ ⟨-aagbaar⟩ ⟨-uigbaar⟩ ⟨-oogbaar⟩ ⟨-eegbaar⟩ ⟨-sering⟩ ⟨-rdig⟩ ⟨-stig⟩ ⟨-oedig⟩ ⟨-atig⟩ ⟨-nnig⟩ ⟨-artig⟩ ⟨-illig⟩ ⟨-ldig⟩ ⟨-dadig⟩ ⟨-oelig⟩ ⟨-ttig⟩ ⟨-urlijk⟩ ⟨-eglijk⟩ ⟨-zichtig⟩ ⟨-lering⟩ ⟨-cering⟩ ⟨-ëren⟩ ⟨-ënten⟩ ⟨-ïsme⟩ ⟨-reren⟩ ⟨-uleren⟩ ⟨-ileren⟩ ⟨-cieren⟩ ⟨-aferen⟩ ⟨-aleren⟩ ⟨-oderen⟩ ⟨-atteren⟩ ⟨-ormeren⟩ ⟨-ogeren⟩ ⟨-eerde⟩ ⟨-eerden⟩ ⟨-wekkend⟩ ⟨-menteren⟩ ⟨-mitteren⟩ ⟨-tiveren⟩ ⟨-cuteren⟩ ⟨-sisteren⟩ ⟨-senteren⟩ ⟨-rigeren⟩ ⟨-vesteren⟩ ⟨-testeren⟩ ⟨-sorberen⟩ ⟨-penderen⟩ ⟨-oteren⟩ ⟨-arderen⟩ ⟨-arkeren⟩ ⟨-opereren⟩ ⟨-cepteren⟩ ⟨-proberen⟩ ⟨-ngbaar⟩ ⟨-wbaar⟩ ⟨-oonbaar⟩ ⟨-ooflijk⟩ ⟨-kage⟩ ⟨-iage⟩ ⟨-otage⟩ ⟨-flage⟩ ⟨-urage⟩ ⟨-arage⟩ ⟨-agage⟩ ⟨-ssage⟩ ⟨-etage⟩ ⟨-nage⟩ ⟨-ntage⟩ ⟨-llage⟩ ⟨-gage⟩ ⟨-citeren⟩ ⟨-fiteren⟩ ⟨-riteren⟩ ⟨-siteren⟩ ⟨-miteren⟩ ⟨-biteren⟩ ⟨-diteren⟩ ⟨-niteren⟩ ⟨-viteren⟩ ⟨-tuderen⟩ ⟨-cluderen⟩ ⟨-luderen⟩ ⟨-rauderen⟩ ⟨-nuderen⟩ ⟨-wezig⟩ ⟨-ducten⟩ ⟨-tember⟩ ⟨-vember⟩ ⟨-cember⟩ ⟨-ulteren⟩ ⟨-erijen⟩ ⟨-uchtig⟩ ⟨-ieme⟩ ⟨-rakels⟩ ⟨-takels⟩ ⟨-bakels⟩ ⟨-nakels⟩ ⟨-iakels⟩ ⟨-rkenbaar⟩ ⟨-winbaar⟩ ⟨-dienbaar⟩ ⟨-eenbaar⟩ ⟨-staanbaar⟩ ⟨-tieken⟩ ⟨-tieven⟩ ⟨-nces⟩ ⟨-handig⟩ ⟨-ires⟩ ⟨-tente⟩ ⟨-ators⟩ ⟨-ologen⟩ ⟨-ioenen⟩ ⟨-keurig⟩ ⟨-ture⟩ ⟨-cale⟩ ⟨-rakel⟩ ⟨-takel⟩ ⟨-bakel⟩ ⟨-nakel⟩ ⟨-iakel⟩ ⟨-ressen⟩ ⟨-nisten⟩ ⟨-ance⟩ ⟨-ieuze⟩ ⟨-dente⟩ ⟨-ntele⟩ ⟨-cure⟩ ⟨-nente⟩ ⟨-imale⟩ ⟨-theken⟩ ⟨-nieken⟩ ⟨-eralen⟩ ⟨-craten⟩ ⟨-identen⟩ ⟨-andalen⟩ ⟨-liere⟩ ⟨-mente⟩ ⟨-lente⟩ ⟨-cente⟩ ⟨-tisten⟩ ⟨-santen⟩ ⟨-lieken⟩ ⟨-ueuze⟩ ⟨-tuten⟩ ⟨-uleuze⟩ ⟨-tielen⟩ ⟨-teinen⟩ ⟨-sieten⟩ ⟨-rmonen⟩ ⟨-mieten⟩ ⟨-manten⟩ ⟨-ivoren⟩ ⟨-inelen⟩ ⟨-histen⟩ ⟨-fielen⟩ ⟨-dieten⟩ ⟨-cisten⟩ ⟨-orieten⟩ ⟨-oire⟩ ⟨-joenen⟩ ⟨-presteren⟩ ⟨-rresteren⟩ ⟨-hanteren⟩ ⟨-planteren⟩ ⟨-nervaren⟩ ⟨-zikanten⟩ ⟨-paraderen⟩ ⟨-egraderen⟩ ⟨-ndermijnen⟩ ⟨-scenten⟩ ⟨-facturen⟩ ⟨-alisten⟩ ⟨-elisten⟩ ⟨-llisten⟩ ⟨-olisten⟩ ⟨-ulisten⟩ ⟨-amenten⟩ ⟨-rdementen⟩ ⟨-igementen⟩ ⟨-zelementen⟩ ⟨-plementen⟩ ⟨-enementen⟩ ⟨-rementen⟩ ⟨-issementen⟩ ⟨-rtementen⟩ ⟨-limenten⟩ ⟨-rtimenten⟩ ⟨-sumenten⟩ ⟨-aranten⟩ ⟨-eranten⟩ ⟨-granten⟩ ⟨-iranten⟩ ⟨-iltranten⟩ ⟨-onstranten⟩ ⟨-guranten⟩ ⟨-trering⟩ ⟨-serveren⟩ ⟨-itanten⟩ ⟨-ontanten⟩ ⟨-ptanten⟩ ⟨-estanten⟩ ⟨-utanten⟩ ⟨-iciteiten⟩ ⟨-diteiten⟩ ⟨-liteiten⟩ ⟨-miteiten⟩ ⟨-niteiten⟩ ⟨-riteiten⟩ ⟨-ositeiten⟩ ⟨-rsiteiten⟩ ⟨-titeiten⟩ ⟨-uiteiten⟩ ⟨-siviteiten⟩ ⟨-atenten⟩ ⟨-ittenten⟩ ⟨-ateuren⟩ ⟨-iteuren⟩ ⟨-oteuren⟩ ⟨-satijnen⟩ ⟨-ntijnen⟩ ⟨-rtijnen⟩ ⟨-stijnen⟩ ⟨-dozijnen⟩ ⟨-rozijnen⟩ ⟨-onairen⟩ ⟨-tairen⟩ ⟨-berale⟩ ⟨-ederale⟩ ⟨-nerale⟩ ⟨-terale⟩ ⟨-likanen⟩ ⟨-rikanen⟩ ⟨-lkanen⟩ ⟨-rkanen⟩ ⟨-ormele⟩ ⟨-bundig⟩ ⟨-dkundig⟩ ⟨-kkundig⟩ ⟨-lkundig⟩ ⟨-rkundig⟩ ⟨-skundig⟩ ⟨-tkundig⟩ ⟨-cades⟩ ⟨-iades⟩ ⟨-kkades⟩ ⟨-apades⟩ ⟨-sades⟩ ⟨-eages⟩ ⟨-kages⟩ ⟨-alages⟩ ⟨-sonages⟩ ⟨-arages⟩ ⟨-etages⟩ ⟨-otages⟩ ⟨-ficante⟩ ⟨-dante⟩ ⟨-fante⟩ ⟨-gante⟩ ⟨-iante⟩ ⟨-jante⟩ ⟨-kante⟩ ⟨-lante⟩ ⟨-mante⟩ ⟨-nante⟩ ⟨-rante⟩ ⟨-sante⟩ ⟨-itante⟩ ⟨-ntante⟩ ⟨-estante⟩ ⟨-utante⟩ ⟨-vante⟩ ⟨-edies⟩ ⟨-rieure⟩ ⟨-lleure⟩ ⟨-neure⟩ ⟨-ateure⟩ ⟨-iteure⟩ ⟨-oteure⟩ ⟨-ueure⟩ ⟨-legale⟩ ⟨-ubieke⟩ ⟨-iodieke⟩ ⟨-ifieke⟩ ⟨-rgieke⟩ ⟨-athieke⟩ ⟨-holieke⟩ ⟨-plieke⟩ ⟨-anieke⟩ ⟨-unieke⟩ ⟨-erieke⟩ ⟨-ntrieke⟩ ⟨-sieke⟩ ⟨-atieke⟩ ⟨-ntieke⟩ ⟨-ptieke⟩ ⟨-istieke⟩ ⟨-ystieke⟩ ⟨-biele⟩ ⟨-ciele⟩ ⟨-mofiele⟩ ⟨-giele⟩ ⟨-eniele⟩ ⟨-riele⟩ ⟨-ssiele⟩ ⟨-tiele⟩ ⟨-viele⟩ ⟨-sieve⟩ ⟨-atieve⟩ ⟨-ctieve⟩ ⟨-itieve⟩ ⟨-ntieve⟩ ⟨-ptieve⟩ ⟨-rtieve⟩ ⟨-stieve⟩ ⟨-utieve⟩ ⟨-ciste⟩ ⟨-diste⟩ ⟨-heiste⟩ ⟨-histe⟩ ⟨-ealiste⟩ ⟨-maliste⟩ ⟨-onaliste⟩ ⟨-raliste⟩ ⟨-taliste⟩ ⟨-ualiste⟩ ⟨-eliste⟩ ⟨-lliste⟩ ⟨-oliste⟩ ⟨-uliste⟩ ⟨-miste⟩ ⟨-niste⟩ ⟨-riste⟩ ⟨-siste⟩ ⟨-tiste⟩ ⟨-juiste⟩ ⟨-iviste⟩ ⟨-banale⟩ ⟨-enale⟩ ⟨-inale⟩ ⟨-nnale⟩ ⟨-onale⟩ ⟨-inele⟩ ⟨-ionele⟩ ⟨-morele⟩ ⟨-urele⟩ ⟨-price⟩ ⟨-atrice⟩ ⟨-lectrice⟩ ⟨-rectrice⟩ ⟨-basale⟩ ⟨-rsale⟩ ⟨-ssale⟩ ⟨-fatale⟩ ⟨-enatale⟩ ⟨-oetale⟩ ⟨-gitale⟩ ⟨-nitale⟩ ⟨-vitale⟩ ⟨-mentale⟩ ⟨-inentale⟩ ⟨-rontale⟩ ⟨-zontale⟩ ⟨-otale⟩ ⟨-utale⟩ ⟨-hures⟩ ⟨-pures⟩ ⟨-sures⟩ ⟨-tures⟩ ⟨-hete⟩ ⟨-iete⟩ ⟨-plete⟩ ⟨-rete⟩ ⟨-lerering⟩ ⟨-grering⟩ ⟨-orering⟩ ⟨-xiste⟩ ⟨-grafiste⟩ ⟨-bleren⟩ ⟨-iberen⟩ ⟨-iperen⟩ ⟨-lameren⟩ ⟨-ocheren⟩ ⟨-rieren⟩ ⟨-rimeren⟩ ⟨-umeren⟩ ⟨-xeren⟩ ⟨-yeren⟩ ⟨-onering⟩ ⟨-tivering⟩ ⟨-daanse⟩ ⟨-iaanse⟩ ⟨-kaanse⟩ ⟨-maanse⟩ ⟨-ianen⟩ ⟨-ropese⟩ ⟨-inese⟩ ⟨-enese⟩ ⟨-tese⟩ ⟨-nezen⟩.
