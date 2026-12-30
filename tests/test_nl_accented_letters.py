@@ -18,3 +18,11 @@ def test_an_accented_letter_has_a_sound(word, ipa):
 def test_no_accented_letter_is_lost(code, letter):
     g2p = G2P(code)
     assert len(g2p.transcribe(f"p{letter}t")) > len(g2p.transcribe("pt"))
+
+
+@pytest.mark.parametrize("accented, plain", [
+    ("díe", "die"), ("híer", "hier"), ("dóet", "doet"), ("jóuw", "jouw"), ("zéer", "zeer"), ("dóor", "door"),
+    ("úit", "uit"), ("béide", "beide"), ("matinée", "matinee")])
+def test_one_accent_on_a_vowel_of_two_letters_changes_no_sound(accented, plain):
+    g2p = G2P("nl-NL")
+    assert g2p.transcribe(accented).replace("ˈ", "") == g2p.transcribe(plain).replace("ˈ", "")
