@@ -89,7 +89,7 @@ def test_a_mute_h_after_the_humer_stem_still_links(text, expected):
     assert _t(text) == expected
 
 
-# Martinon (1913: 363-366): est, sont, ont, tout, quand, quant, dont, grand
+# Martinon (1913: 363-366): est, était, sont, ont, avait, tout, quand, quant, dont, grand
 # link with [t]; not before et or ou (366: il est grand et fort; 367: le tout
 # et la partie).
 @pytest.mark.parametrize("text, expected", [
@@ -97,6 +97,10 @@ def test_a_mute_h_after_the_humer_stem_still_links(text, expected):
     ("ils sont arrivés", "il sɔ̃t‿aʁive"), ("tout à fait", "tut‿a fɛ"),
     ("quand il viendra", "kɑ̃t‿il vjɛ̃dʁa"), ("dont il est", "dɔ̃t‿il ɛ"),
     ("quant à", "kɑ̃t‿a"), ("tout est fini", "tut‿ɛ fini"),
+    # 363: "avait" and "était" without the link are incorrect. The noun "fois" links to nothing.
+    ("il était une fois une reine", "il etɛt‿yn fwa yn ʁɛn"), ("il y avait une fois un roi", "il i avɛt‿yn fwa œ̃ ʁwa"),
+    ("elle avait un chat", "ɛl avɛt‿œ̃ ʃa"), ("ils étaient à Paris", "ilz‿etɛt‿a paʁi"), ("c'était un roi", "setɛt‿œ̃ ʁwa"),
+    ("ce serait une erreur", "sə səʁɛt‿yn‿eʁœʁ"), ("il était et reste", "il etɛ e ʁɛst"),
     ("grand et fort", "ɡʁɑ̃ e fɔʁ"), ("le tout et la partie", "lə tu e la paʁti"),
     # Martinon (1913: 365-366) links grand only before its noun; two words
     # cannot show the noun, so grand does not link (il est grand aussi).

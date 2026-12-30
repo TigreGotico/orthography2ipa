@@ -633,7 +633,7 @@ The spec applies 54 rules across a word boundary. The contexts are regular expre
 | `FR_LIAISON_Z_QUANTITY` | `$`, joined `^(?:plus\|moins)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z_NUMERAL` | `$`, spelled `^(?:deux\|trois\|vingts\|cents)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|avril\|août\|octobre)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z_PRONOUN` | `$`, joined by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|à\|aussi\|avec\|il\|elle\|on\|ils\|elles)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_T_PROCLITIC` | `$`, joined `^(?:(?:[cn]['’])?est\|sont\|ont\|tout\|quand\|quant\|dont)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_PROCLITIC` | `$`, joined by a long condition | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T_GRAND` | `$`, joined `^(?:grand\|petit\|saint\|second)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T_NUMERAL` | `t$\|(?<!t)$`, spelled `^(?:vingt\|cent)$`, joined `^(?!quatre-vingt$)` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|un\|une\|avril\|août\|octobre)$)` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_G_LONG` | `$`, joined `^long$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]` | left [ɡ‿] | - | - |

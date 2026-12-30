@@ -887,14 +887,14 @@
     },
     {
       "id": "FR_LIAISON_T_PROCLITIC",
-      "name": "t after est, sont, ont, tout, quand, dont",
+      "name": "t after est, était, sont, ont, avait, serait, tout, quand, dont",
       "left_context": "$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "left_joined_spelling": "^(?:(?:[cn]['’])?est|sont|ont|tout|quand|quant|dont)$",
+      "left_joined_spelling": "^(?:(?:[cn]['’])?(?:est|était|étaient)|(?:n['’])?(?:ont|avait|avaient)|sont|serait|seraient|tout|quand|quant|dont)$",
       "right_spelling": "^(?!(?:et|ou)$)",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "The obligatory [t] liaisons: il est allé [il ɛt‿ale], c'est un, ils sont arrivés, ils ont eu, tout à fait, tout homme, tout est fini, quand il viendra, quant à, dont il est. Martinon (1913: 363): forms like est or sont, avait or ont, without liaison are certainly incorrect, surtout si ce sont des auxiliaires (ils on(t) taimé); 364: il e(st) ta Paris is indispensable; 365: cet and tout se lient toujours, being always before the noun (tou(t) thomme); 366: the adverb tout before an adjective (il est tou(t) tautre, tout à fai(t)), quan(t) ta, the relative dont and the conjunction quand (quan(d) til viendra, don(t) til est); 367: le pronom indéfini sujet se lie toujours: tou(t) test fini. Not before et or ou (367: the noun tout does not link, le tou(t) et la partie). The noun tout before a verb (le tout est de savoir, 367, no link) cannot be told from the pronoun (tout est fini) by two words, and takes the link. grand has a rule of its own, FR_LIAISON_T_GRAND."
+      "notes": "The obligatory [t] liaisons: il est allé [il ɛt‿ale], c'est un, il était une fois [il etɛt‿yn fwa], elle avait un chat, ils sont arrivés, ils ont eu, tout à fait, tout homme, tout est fini, quand il viendra, quant à, dont il est. Martinon (1913: 363): forms like est or sont, avait or ont, without liaison are certainly incorrect, surtout si ce sont des auxiliaires (ils on(t) taimé); 364: il e(st) ta Paris is indispensable; 365: cet and tout se lient toujours, being always before the noun (tou(t) thomme); 366: the adverb tout before an adjective (il est tou(t) tautre, tout à fai(t)), quan(t) ta, the relative dont and the conjunction quand (quan(d) til viendra, don(t) til est); 367: le pronom indéfini sujet se lie toujours: tou(t) test fini. Not before et or ou (367: the noun tout does not link, le tou(t) et la partie). The noun tout before a verb (le tout est de savoir, 367, no link) cannot be told from the pronoun (tout est fini) by two words, and takes the link. grand has a rule of its own, FR_LIAISON_T_GRAND."
     },
     {
       "id": "FR_LIAISON_T_GRAND",
