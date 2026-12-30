@@ -805,7 +805,7 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: mengras. After the full vowel [ɛ] the [ŋ] stays before the ⟨g⟩ of the next part.",
+      "notes": "After the full vowel [ɛ] the nasal stays before the ⟨g⟩ of the next part: INT mengras ˈmɛn.ɣrɑs. It has the place of the [χ] (ANS §1.5.2.2, table 3).",
       "preceded_by_phoneme": [
         "ɛ"
       ]
