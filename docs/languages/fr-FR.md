@@ -225,7 +225,7 @@ The spec writes the obligatory liaisons in `sandhi_rules`, and the ones between 
 | `FR_LIAISON_Z_ADJECTIVE` | [z] after an adjective in ⟨s⟩ or ⟨x⟩ that stands before its noun: the closed set of the grammars, with the ranks and the determiners ⟨quels tels mêmes différents divers⟩ | ⟨petits enfants⟩ `pətiz‿ɑ̃fɑ̃`, ⟨seconds essais⟩ `səɡɔ̃z‿esɛ` | Martinon 1913: 365, 373, 376, 386-387, Tsedryk 2023 |
 | `FR_LIAISON_Z_QUANTITY` | [z] after ⟨plus moins⟩ before the word that they modify | ⟨plus important⟩ `plyz‿ɛ̃pɔʁtɑ̃` | Martinon 1913: 374 |
 | `FR_LIAISON_Z_PLUS_EN_PLUS`, `FR_LIAISON_T_PETIT_A_PETIT`, `FR_LIAISON_T_COMMENT_ALLEZ` | [z] or [t] inside a set phrase | ⟨de plus en plus⟩ `də plyz‿ɑ̃ ply`, ⟨de temps en temps⟩ `də tɑ̃z‿ɑ̃ tɑ̃`, ⟨petit à petit⟩ `pətit‿a pəti`, ⟨comment allez-vous⟩ `kɔmɑ̃t‿ale vu` | Martinon 1913: 366, 374, OQLF 2024 |
-| `FR_COMPOUND_T`, `FR_COMPOUND_Z` | [t] across a hyphen before ⟨à au aux en⟩ and in ⟨peut-être avant-hier guet-apens⟩, and [z] in ⟨vis-à-vis⟩ and before ⟨-Unis -Unies -Élysées⟩. Two names that a hyphen joins do not link | ⟨peut-être⟩ `pøt‿ɛtʁ`, ⟨prêt-à-porter⟩ `pʁɛt‿a pɔʁte`, ⟨États-Unis⟩ `etaz‿yni`, ⟨Paris-Amiens⟩ `paʁi amjɛ̃` | Martinon 1913: 367-368, 373, 374, 377, 379 |
+| `FR_COMPOUND_T`, `FR_COMPOUND_Z` | [t] across a hyphen before ⟨à au aux⟩ and in ⟨pied-en-cap tout-en-un haut-en-couleur peut-être avant-hier guet-apens⟩, and [z] in ⟨vis-à-vis⟩ and before ⟨-Unis -Unies -Élysées⟩. Two names that a hyphen joins do not link | ⟨peut-être⟩ `pøt‿ɛtʁ`, ⟨prêt-à-porter⟩ `pʁɛt‿a pɔʁte`, ⟨États-Unis⟩ `etaz‿yni`, ⟨Paris-Amiens⟩ `paʁi amjɛ̃` | Martinon 1913: 367-368, 373, 374, 377, 379 |
 | `FR_LIAISON_G_LONG` | [ɡ] after ⟨long⟩ before a noun | ⟨long entretien⟩ `lɔ̃ɡ‿ɑ̃tʁətjɛ̃` | OQLF 2024 |
 | `FR_LIAISON_R_PREMIER` | [ʁ] after ⟨premier dernier léger⟩ before a noun, with the ⟨e⟩ open | ⟨premier enfant⟩ `pʁəmjɛʁ‿ɑ̃fɑ̃` | Martinon 1913: 359 |
 | `FR_LIAISON_T_INVERSION`, `FR_ENT_LIAISON_INVERSION` | [t] before an inverted subject after a hyphen | ⟨dit-il⟩ `dit‿il`, ⟨parlent-ils⟩ `paʁlt‿il`, ⟨partent-ils⟩ `paʁt‿il` | Martinon 1913: 161, 364 |
@@ -276,7 +276,7 @@ The PFC survey reports that in Tournai and Neuchâtel the contrast of ⟨patte�
 |:---|:---|:---|
 | Two liaison rules name the words that a grammar lists | ⟨de nombreux amis⟩ `də nɔ̃bʁø ami`, ⟨de tous côtés⟩ `də tus kote` | An adjective outside the closed set of `FR_LIAISON_Z_ADJECTIVE` does not link, and ⟨tous⟩ before a bare noun keeps its [s]. The two words do not show that the right one is the noun |
 | The optional liaisons are not written, and a rule reads two words | ⟨ils ne parlent⟩ `il nə paʁlɑ̃`, ⟨le tout est de savoir⟩ `lə tut‿ɛ də savwaʁ` | The rules see the left and the right word only, so a clitic in between hides the subject from the verb, and the noun ⟨tout⟩ cannot be told from the pronoun of ⟨tout est fini⟩ (Martinon 1913: 367) |
-| A name that holds ⟨à⟩ or ⟨en⟩ between hyphens links like a noun | ⟨Nogent-en-Bassigny⟩ `nɔʒɑ̃t‿ɑ̃ basiɲi` | The engine compares the spelling in lower case, so `FR_COMPOUND_T` cannot tell this name from ⟨pied-à-terre⟩ |
+| A name that holds ⟨à⟩ between hyphens links like a noun | ⟨Pont-à-Mousson⟩ `pɔ̃t‿a musɔ̃` | The engine compares the spelling in lower case, so `FR_COMPOUND_T` reads such a name as it reads ⟨pied-à-terre⟩. Before ⟨en⟩ a name does not link (⟨Nogent-en-Bassigny⟩ `nɔʒɑ̃ ɑ̃ basiɲi`) |
 | No stress marks | ⟨chose⟩ `ʃoz` | Analyses differ on whether French has lexical stress (see [Stress marks](#stress-marks)), so this spec has no `stress` block |
 | A digit is dropped | ⟨3 minutes⟩ `minyt` | Numbers are not text for this library. The engine drops a character that it cannot map and raises an `UnmappedGraphemeWarning`. Pass `on_unmapped="raise"` to stop instead. Spell the number out first |
 | An aspirate-h word outside the list links | ⟨les hulottes⟩ `lez‿ylɔt` | The aspirate-h list holds the stems of Martinon (1913: 248-254) and the OQLF list. The spelling does not mark the aspirate h, so a word that no source lists takes the liaison |
@@ -609,7 +609,7 @@ The spec applies 54 rules across a word boundary. The contexts are regular expre
 | `FR_ENT_MUTE_AFTER_ILS` | ``, joined `^(?:(?:(?:lors\|puis\|quoi)?qu['’])?(?:ils\|elles)\|s['’]ils)$` | `(?:ɑ̃\|ã\|ã)$`, spelled `ent$` | right ∅ | ⟨ils parlent⟩ [il paʁl] | [Martinon 1913](#src-martinon1913) |
 | `FR_IENT_LIAISON_INVERSION` | `i?j(?:ɛ̃\|ẽ\|ẽ\|ɑ̃\|ã\|ã)$`, spelled `ient$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [it‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_ENT_LIAISON_INVERSION` | `t?(?:ɑ̃\|ã\|ã)$\|t$\|(?<![t̃ã])$`, spelled `ent$` | ``, spelled `^(?:ils\|elles)$`, joined `-` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_LIAISON_T_INVERSION` | `$`, spelled `[td]$` | ``, spelled `^(?:il\|ils\|elle\|elles\|on\|en)$`, joined `-` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_LIAISON_T_INVERSION` | `$`, spelled `[td]$` | ``, spelled `^(?:il\|ils\|elle\|elles\|on\|en)$`, joined `-(?!en$)\|(?:^\|-)t-en$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z_BEFORE_Y_EN` | `$`, spelled `[sxz]$` | ``, spelled `^(?:y\|en)$`, joined `-` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_T_EST_ONZE` | `$`, joined `^(?:[cn]['’])?est$` | ``, spelled `^onze$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_TOUS_DETERMINER` | `^tus$`, joined `^tous$` | ``, joined `^(?:les\|[mtscd]es\|[nv]os\|leurs\|ceux\|deux\|trois\|quatre)$` | left [tu] | ⟨tous les jours⟩ [tu le ʒuʁ] | [Martinon 1913](#src-martinon1913) |
@@ -623,7 +623,7 @@ The spec applies 54 rules across a word boundary. The contexts are regular expre
 | `FR_LIAISON_T_PETIT_A_PETIT` | `$`, joined `^petit$` | ``, joined `^à$` | left [t‿] | - | - |
 | `FR_LIAISON_T_COMMENT_ALLEZ` | `$`, joined `^comment$` | ``, spelled `^allez$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_N_RIEN_BIEN_A` | `$`, joined `^(?:rien\|bien)$` | ``, joined `^(?:à\|en)$` | left [n‿] | - | [Martinon 1913](#src-martinon1913) |
-| `FR_COMPOUND_T` | `(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, joined `[td]-(?:à\|aux?\|en\|être\|hier\|apens)$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
+| `FR_COMPOUND_T` | `(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, joined `(?:[td]-(?:à\|aux?\|être\|hier\|apens)\|^(?:pied\|tout\|haut)-en)$` | left [t‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_COMPOUND_Z` | `$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, joined `^(?:vis-à\|[^-]+s-(?:unie?s\|élysées))$` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |
 | `FR_NO_LIAISON_BEFORE_FUNCTION_WORD` | `$`, joined by a long condition | ``, joined by a long condition | left ∅ | - | [Martinon 1913](#src-martinon1913) |
 | `FR_LIAISON_Z_DETERMINER` | `$`, joined `^(?:les\|des\|mes\|tes\|ses\|ces\|nos\|vos\|leurs\|aux\|quelques)$` | `^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]`, spelled `^(?!(?:et\|ou\|un\|une)$)` | left [z‿] | - | [Martinon 1913](#src-martinon1913) |

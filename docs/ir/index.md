@@ -86,7 +86,7 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 | IR of pt-PT, in bytes | 288,037 |
 | IR of pt-BR, in bytes | 195,244 |
 | IR of es-CO, in bytes | 108,737 |
-| IR of fr-FR, in bytes | 213,948 |
+| IR of fr-FR, in bytes | 214,316 |
 | IR of it-IT, in bytes | 165,128 |
 <!-- figures:end -->
 

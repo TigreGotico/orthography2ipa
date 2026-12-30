@@ -635,10 +635,10 @@
       "right_context": "",
       "left_spelling": "[td]$",
       "right_spelling": "^(?:il|ils|elle|elles|on|en)$",
-      "right_joined_spelling": "-",
+      "right_joined_spelling": "-(?!en$)|(?:^|-)t-en$",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "A verb in t or d before an inverted subject links with [t]: dit-il [dit‿il], est-il, vient-il, que perd-on, and the written -t- of a-t-il and va-t-on. Martinon (1913: 364): on lie également, et plus nécessairement encore, quand il y a inversion du verbe et du sujet: di(t)-il, que per(d)-on?; 363 note 2: the d links with the sound of t. The right joined spelling holds the hyphen, so only a subject joined by a hyphen counts. Before en only the written t of va-t-en links: Martinon (1913: 364 note 3): va-t-en, a-t-il, aime-t-il ne sont pas autre chose qu'une liaison faite, par analogie, là où il n'y a pas de t."
+      "notes": "A verb in t or d before an inverted subject links with [t]: dit-il [dit‿il], est-il, vient-il, que perd-on, and the written -t- of a-t-il and va-t-on. Martinon (1913: 364): on lie également, et plus nécessairement encore, quand il y a inversion du verbe et du sujet: di(t)-il, que per(d)-on?; 363 note 2: the d links with the sound of t. The right joined spelling holds the hyphen, so only a subject joined by a hyphen counts. Before en only the written t of va-t-en links, and the joined spelling asks for it, so a place name does not (Nogent-en-Bassigny): Martinon (1913: 364 note 3): va-t-en, a-t-il, aime-t-il ne sont pas autre chose qu'une liaison faite, par analogie, là où il n'y a pas de t."
     },
     {
       "id": "FR_LIAISON_Z_BEFORE_Y_EN",
@@ -783,10 +783,10 @@
       "name": "t before a hyphen",
       "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "right_joined_spelling": "[td]-(?:à|aux?|en|être|hier|apens)$",
+      "right_joined_spelling": "(?:[td]-(?:à|aux?|être|hier|apens)|^(?:pied|tout|haut)-en)$",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen when the second part is à, au, aux or en: pied-à-terre, prêt-à-porter, pot-au-feu, tout-à-l'égout; so do peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ] and guet-apens. Martinon (1913: 368): la liaison reste nécessaire, comme partout, dans les mots ou expressions composés, with guet-apens, pont aux ânes, mot à mot, pot à l'eau, pot au lait, pot au feu, de haut en bas, de fond en comble, pied à terre, pied en cap; 367: avant-hier a quatre syllabes, et la liaison s'y impose. TLFi PEUT-ÊTRE [pøtɛtʁ]. The rule reads the second part and not every hyphen, because a hyphen also joins two names, which do not link (Lorient-Amiens). The engine compares the spelling in lower case, so a capital cannot tell a name from a noun: a place name with one of these prepositions (Pont-à-Mousson, Nogent-en-Bassigny) links like the noun. A consonant that sounds before the hyphen (nord-est) takes no link. An adjective in a compound (grand-oncle) is FR_LIAISON_T_GRAND."
+      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen when the second part is à, au or aux: pied-à-terre, prêt-à-porter, pot-au-feu, tout-à-l'égout; so do peut-être [pøt‿ɛtʁ], avant-hier [avɑ̃t‿jɛʁ] and guet-apens. Martinon (1913: 368): la liaison reste nécessaire, comme partout, dans les mots ou expressions composés, with guet-apens, pont aux ânes, mot à mot, pot à l'eau, pot au lait, pot au feu, de haut en bas, de fond en comble, pied à terre, pied en cap; 367: avant-hier a quatre syllabes, et la liaison s'y impose. TLFi PEUT-ÊTRE [pøtɛtʁ]. The rule reads the second part and not every hyphen, because a hyphen also joins two names, which do not link (Lorient-Amiens). Before en the rule names the first part (pied-en-cap, tout-en-un, haut-en-couleur), because the other words with -en- are place names, which do not link: Nogent-en-Bassigny. The engine compares the spelling in lower case, so a capital cannot tell a name from a noun, and Pont-à-Mousson links like pied-à-terre. A consonant that sounds before the hyphen (nord-est) takes no link. An adjective in a compound (grand-oncle) is FR_LIAISON_T_GRAND."
     },
     {
       "id": "FR_COMPOUND_Z",

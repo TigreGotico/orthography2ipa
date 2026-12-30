@@ -392,6 +392,7 @@ def test_the_z_adjectives_are_plurals_or_end_in_s(singular, plurals):
     ("champs-élysées", "ʃɑ̃z‿elize"), ("pot-au-feu", "pot‿o fø"),
     ("prêt-à-porter", "pʁɛt‿a pɔʁte"), ("pied-à-terre", "pjet‿a tɛʁ"),
     ("mot-à-mot", "mot‿a mo"), ("guet-apens", "ɡɛt‿apɑ̃"),
+    ("haut-en-couleur", "ot‿ɑ̃ kulœʁ"), ("tout-en-bas", "tut‿ɑ̃ ba"), ("va-t-en", "va t‿ɑ̃"),
     ("provinces-unies", "pʁɔvɛ̃sz‿yni"),
     # The adjective rules link inside a compound too.
     ("grand-oncle", "ɡʁɑ̃t‿ɔ̃kl"), ("beaux-arts", "boz‿aʁ"),
@@ -407,6 +408,7 @@ def test_set_phrases_and_compounds(text, expected):
 # 379: the inner ⟨s⟩ of a compound that has a singular is mute.
 @pytest.mark.parametrize("text, expected", [
     ("Paris-Amiens", "paʁi amjɛ̃"), ("Lorient-Amiens", "lɔʁjɑ̃ amjɛ̃"),
+    ("Nogent-en-Bassigny", "nɔʒɑ̃ ɑ̃ basiɲi"), ("Clermont-en-Beauce", "klɛʁmɔ̃ ɑ̃ bos"),
     ("Louis-Antoine", "lwi ɑ̃twan"), ("orangs-outangs", "ɔʁɑ̃ utɑ̃"),
 ])
 def test_joined_names_do_not_link(text, expected):
