@@ -11135,7 +11135,7 @@
   "per_ci_high": 0.1588,
   "stress_acc": null,
   "n_stress": 0,
-  "exact_match": 0.252,
+  "exact_match": 0.2521,
   "quality_tier": "research",
   "provenance": "crowd-scraped",
   "gating": true,
@@ -11144,7 +11144,7 @@
   "oracle_per_top3": 0.1383,
   "oracle_exact_top3": 0.2964,
   "oracle_per_top5": 0.133,
-  "oracle_exact_top5": 0.3083,
+  "oracle_exact_top5": 0.3084,
   "oracle_fallback_words": 0,
   "oracle_scored_words": 45872
  },

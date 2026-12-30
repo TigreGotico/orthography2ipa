@@ -16416,9 +16416,9 @@
         "a"
       ],
       "source_id": "taalunie2016",
-      "locator": "§2.5.2",
-      "citation_status": "partial",
-      "notes": "Technische Handleiding §2.5.2: the trema shows that a new syllable starts. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩, lax in a closed syllable and tense in an open one: Kanaän and Kanaäniet in WikiPron (kaːnaːɑn, kaːnaːaːnit)."
+      "locator": "§2.2.1, §2.4, §2.5.2, §9.3",
+      "citation_status": "cited",
+      "notes": "Technische Handleiding §2.5.2: the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\", and §9.3 lists Kanaän. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩: lax in a closed syllable (§2.2.1), tense in an open one, as in laten (§2.4). WikiPron has both: Kanaän kaːnaːɑn, Kanaäniet kaːnaːaːnit."
     },
     {
       "id": "NL_A_TREMA_TENSE",
@@ -16433,9 +16433,9 @@
         "a"
       ],
       "source_id": "taalunie2016",
-      "locator": "§2.5.2",
-      "citation_status": "partial",
-      "notes": "Technische Handleiding §2.5.2: the trema shows that a new syllable starts. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩, lax in a closed syllable and tense in an open one: Kanaän and Kanaäniet in WikiPron (kaːnaːɑn, kaːnaːaːnit)."
+      "locator": "§2.2.1, §2.4, §2.5.2, §9.3",
+      "citation_status": "cited",
+      "notes": "Technische Handleiding §2.5.2: the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\", and §9.3 lists Kanaän. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩: lax in a closed syllable (§2.2.1), tense in an open one, as in laten (§2.4). WikiPron has both: Kanaän kaːnaːɑn, Kanaäniet kaːnaːaːnit."
     },
     {
       "id": "NL_MID_TENSE_CENTRING_BEFORE_R_E",

@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 137 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 136 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -148,7 +148,6 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ai⟩ | [aːi] |  |
 | ⟨au⟩ | [ɑu] |  |
 | ⟨auw⟩ | [ɑu] |  |
-| ⟨aä⟩ | [aːɑ] |  |
 | ⟨b⟩ | [b] | default [b] · word final [p] |
 | ⟨berg⟩ | [bɛɹχ] |  |
 | ⟨brecht⟩ | [brɛχt] |  |
@@ -223,14 +222,13 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨áúw⟩ | [ɑu] |  |
 | ⟨â⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
 | ⟨ã⟩ | [ɑ] | default [ɑ] · open syllable [aː] |
-| ⟨ä⟩ | [ɛ] |  |
-| ⟨å⟩ | [ɔ] |  |
+| ⟨ä⟩ | [ɛ] | default [ɛ] · open syllable [eː] |
+| ⟨å⟩ | [ɔ] | default [ɔ] · open syllable [oː] |
 | ⟨ç⟩ | [s] |  |
 | ⟨è⟩ | [ɛ] |  |
 | ⟨é⟩ | [eː] | closed syllable [ɛ] · default [eː] |
 | ⟨ée⟩ | [eː] |  |
 | ⟨éi⟩ | [ɛi] |  |
-| ⟨éu⟩ | [øː] |  |
 | ⟨éáu⟩ | [oː] |  |
 | ⟨éé⟩ | [eː] |  |
 | ⟨ééuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
@@ -243,6 +241,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ì⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨í⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨íe⟩ | [i] |  |
+| ⟨íeu⟩ | [jøː] |  |
 | ⟨íj⟩ | [ɛi] |  |
 | ⟨íé⟩ | [i] |  |
 | ⟨íéu⟩ | [jøː] |  |
@@ -289,7 +288,7 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 294 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 296 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -521,7 +520,7 @@ The spec applies 294 allophone rules after the letters are read. The change colu
 | `NL_NG_BEFORE_R_INITIAL` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, before ⟨r⟩, with more context in the spec | - | - |
 | `NL_NG_EEN_GOOIEN` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨ee⟩, before ⟨ooi⟩ | - | - |
 | `NL_UY_BEFORE_VOWEL` | /œy/ → [yj], spelled ⟨uy⟩, before ⟨a⟩ ⟨o⟩ ⟨u⟩ ⟨è⟩ ⟨é⟩ | - | - |
-| `NL_AAN_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨aa⟩, with more context in the spec | - | - |
+| `NL_AAN_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨aa⟩ ⟨áa⟩ ⟨áá⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_NUMERAL` | /n/ → [n], spelled ⟨n⟩, after ⟨e⟩, before ⟨v⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more | ⟨regen-pak⟩ [reɣəpɑk] | - |
 | `NL_LINKING_EN_PRETONIC_C` | /n/ → ∅, pretonic, after [eː], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more, with more context in the spec | ⟨openbaar⟩ [opəba:r] | - |
@@ -529,8 +528,8 @@ The spec applies 294 allophone rules after the letters are read. The change colu
 | `NL_LINKING_EN_S` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_STR` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_T` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨t⟩, with more context in the spec | - | - |
-| `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 53 more | - | - |
-| `NL_N_VELAR_ASSIMILATION` | /n/ → [ŋ], before [k], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 52 more | - | - |
+| `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 81 more | - | - |
+| `NL_N_VELAR_ASSIMILATION` | /n/ → [ŋ], before [k], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 80 more | - | - |
 | `NL_PSA_V` | /v/ → [f], after [p] [b] [t] [d] [k] [f] [v] [s] and 5 more, spelled ⟨v⟩ ⟨veld⟩ | - | - |
 | `NL_PSA_Z` | /z/ → [s], before a vowel, after [p] [b] [t] [d] [k] [f] [v] [s] and 4 more, spelled ⟨z⟩ | - | - |
 | `NL_PSA_ZW` | /z/ → [s], after [p] [b] [t] [d] [k] [f] [v] [s] and 4 more, spelled ⟨z⟩, before ⟨w⟩ | - | - |
@@ -574,6 +573,8 @@ The spec applies 294 allophone rules after the letters are read. The change colu
 | `NL_UNSTRESSED_TENSE_I_HIATUS` | /ɪ/ → [i], unstressed, before a vowel, spelled ⟨i⟩ | - | Booij 1995 |
 | `NL_HIGH_TENSE_LENGTHENING_BEFORE_R_I` | /i/ → [iː], before [r] | ⟨banier⟩ [baːniːr] | [Gussenhoven 1999](#src-gussenhoven1999), Booij 1995 |
 | `NL_HIGH_TENSE_LENGTHENING_BEFORE_R_Y` | /y/ → [yː], before [r] | ⟨aanvuren⟩ [aːnvyːrə] | [Gussenhoven 1999](#src-gussenhoven1999), Booij 1995 |
+| `NL_A_TREMA_LAX` | /ɛ/ → [ɑ], spelled ⟨ä⟩, after ⟨a⟩ | - | - |
+| `NL_A_TREMA_TENSE` | /eː/ → [aː], spelled ⟨ä⟩, after ⟨a⟩ | - | - |
 | `NL_MID_TENSE_CENTRING_BEFORE_R_E` | /eː/ → [eᵊ], before [r] | ⟨they are pronounced⟩ [eᵊ, øᵊ, oᵊ] | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_MID_TENSE_CENTRING_BEFORE_R_OE` | /øː/ → [øᵊ], before [r] | ⟨they are pronounced⟩ [eᵊ, øᵊ, oᵊ] | [Gussenhoven 1992](#src-gussenhoven1992) |
 | `NL_MID_TENSE_CENTRING_BEFORE_R_O` | /oː/ → [oᵊ], before [r] | ⟨they are pronounced⟩ [eᵊ, øᵊ, oᵊ] | [Gussenhoven 1992](#src-gussenhoven1992) |

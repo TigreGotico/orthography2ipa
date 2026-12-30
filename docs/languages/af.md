@@ -70,7 +70,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 47 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 48 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -89,7 +89,7 @@ The spec can emit 47 segments. They come from the letter table, the positional r
 | Close-mid | e eː ø øː |  | o oː |
 | Mid |  | ə əː |  |
 | Open-mid | œ œː ɛ ɛː |  | ɔ ɔː |
-| Open | a aː |  | ɑː |
+| Open | a aː |  | ɑ ɑː |
 
 Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
@@ -179,11 +179,13 @@ Whole-word exceptions (1): ⟨'n⟩ [ə].
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 7 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 9 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `NL_CODA_DEVOICE_G` | /ɣ/ → [x], in the coda, before [t] [k] [s] [f] [p] [x] [χ], spelled ⟨g⟩ | ⟨zeg-t⟩ [zɛxt] | Booij 1995 |
+| `NL_A_TREMA_LAX` | /ɛ/ → [ɑ], spelled ⟨ä⟩, after ⟨a⟩ | - | - |
+| `NL_A_TREMA_TENSE` | /eː/ → [aː], spelled ⟨ä⟩, after ⟨a⟩ | - | - |
 | `NL_CODA_DEVOICE_B` | /b/ → [p], in the coda, before [t] [k] [s] [f] [p] [x] [χ], spelled ⟨b⟩ | - | Booij 1995 |
 | `NL_CODA_DEVOICE_D` | /d/ → [t], in the coda, before [t] [k] [s] [f] [p] [x] [χ], spelled ⟨d⟩ | ⟨raad-sel⟩ [raːtsəl] | Booij 1995 |
 | `NL_CODA_DEVOICE_VELD` | /d/ → [t], in the coda, before [t] [k] [s] [f] [p] [x] [χ], spelled ⟨veld⟩ | ⟨veldslag⟩ [ˈvɛltslɑχ] | Gussenhoven 1992 |
