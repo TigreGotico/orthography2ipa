@@ -87,6 +87,8 @@ class _Word:
     hyphen: str = ""
     pausal: bool = False
     forced: Optional[str] = None
+    #: Whether 3.11 made this word from a hyphen run.
+    run: bool = False
     #: The spelling before the caller's mark stage, when it differs: the lexicon key.
     key: Optional[str] = None
 
@@ -693,7 +695,7 @@ class Interpreter:
         flush()
 
     def _join_listed(self, words: List[_Word], start: int, lexicon) -> None:
-        """Make one word of each hyphen run from *start* whose joined spelling
+        """Make one word of each hyphen run from *start* whose run spelling
         has an override, the longest run at each position first (3.11)."""
         i = start
         while i < len(words) - 1:
@@ -704,15 +706,15 @@ class Interpreter:
                 run = words[i:stop]
                 key = run[0].key or run[0].surface
                 key += "".join(w.hyphen + (w.key or w.surface) for w in run[1:])
-                if self._joined_override(self.respell(key), lexicon):
+                if self._run_override(self.respell(key), lexicon):
                     surface = run[0].surface + "".join(w.hyphen + w.surface for w in run[1:])
                     words[i:stop] = [_Word(surface, run[0].hyphen_joined, run[0].hyphen, run[-1].pausal,
-                                           key=key if key != surface else None)]
+                                           run=True, key=key if key != surface else None)]
                     break
             i += 1
 
-    def _joined_override(self, word: str, lexicon) -> bool:
-        """Whether :meth:`_override_for` reads *word*, a joined spelling. An
+    def _run_override(self, word: str, lexicon) -> bool:
+        """Whether :meth:`_override_for` reads *word*, a run spelling. An
         elided clitic counts only before the first hyphen."""
         if self._whole_word_override(word, lexicon) is not None:
             return True
@@ -3008,7 +3010,7 @@ class Interpreter:
         return out
 
     def _sandhi(self, words: List[str], surfaces: List[str], pausal: List[bool],
-                joined: List[str]) -> List[str]:
+                joined: List[str], right_joined: List[Optional[str]]) -> List[str]:
         result = list(words)
         word_rules = [rule for rule in self.ir["sandhi"] if "word" in rule]
         for i in range(len(result)):
@@ -3034,7 +3036,7 @@ class Interpreter:
                 if "pause" in rule or "word" in rule:
                     continue
                 if not (self._side_holds(rule, "left", left, surfaces[i], joined[i])
-                        and self._side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1])):
+                        and self._side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1])):
                     continue
                 if "left_out" in rule and not left_done:
                     result[i] = self._sub(rule["left"], rule["left_out"], left)
@@ -3048,8 +3050,10 @@ class Interpreter:
     def _joined(words: List[_Word]) -> List[str]:
         """The joined spelling of each word: for a word joined to the one before by a
         hyphen, the surface of that word, ``-`` and its own surface; else its surface
-        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words."""
-        return [words[k - 1].surface + "-" + w.surface if k and w.hyphen_joined else w.surface
+        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words. A word of a
+        hyphen run writes its own hyphens as ``-``."""
+        surfaces = [w.surface.replace("‐", "-").replace("‑", "-") if w.run else w.surface for w in words]
+        return [surfaces[k - 1] + "-" + surfaces[k] if k and w.hyphen_joined else surfaces[k]
                 for k, w in enumerate(words)]
 
     @staticmethod
@@ -3062,16 +3066,17 @@ class Interpreter:
         return {"start": start, "after_pause": after_pause, "start_or_after_pause": start or after_pause}[at]
 
     @staticmethod
-    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: str) -> bool:
+    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: Optional[str]) -> bool:
         """The *side* pattern finds a match in the IPA and, when the rule has them, the
         spelling pattern finds a match in the surface of the word and the joined
-        spelling pattern in its joined spelling."""
+        spelling pattern in its joined spelling. A word with no joined spelling
+        fails a joined spelling pattern."""
         if pattern.search(rule[side], ipa, 0, pattern.group_count(rule[side])) is None:
             return False
         for key, text in ((side + "_spelling", surface), (side + "_joined_spelling", joined)):
             node = rule.get(key)
-            if node is not None and pattern.search(
-                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None:
+            if node is not None and (text is None or pattern.search(
+                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None):
                 return False
         return True
 
@@ -3134,8 +3139,11 @@ class Interpreter:
         if self.stress is not None and self.stress["compound_last"]:
             ipa_words = self._mark_compounds(words, ipa_words)
         if self.ir.get("sandhi"):
+            joined = self._joined(words)
+            # A run that no hyphen joins to the word before is no right member of a pair.
+            right_joined = [None if w.run and not w.hyphen_joined else j for w, j in zip(words, joined)]
             ipa_words = self._sandhi(ipa_words, [w.surface for w in words], [w.pausal for w in words],
-                                     self._joined(words))
+                                     joined, right_joined)
         if self.hooks.sandhi is not None:
             rewritten = self.hooks.sandhi(list(ipa_words), [w.surface for w in words],
                                           [w.pausal for w in words])

@@ -1340,7 +1340,7 @@ function P:_group_words(text, words)
   flush()
 end
 
--- words with one word for each hyphen run whose joined spelling has an
+-- words with one word for each hyphen run whose run spelling has an
 -- override, the longest run at each position first (3.11).
 function P:_join_listed(words)
   local out = {}
@@ -1353,9 +1353,9 @@ function P:_join_listed(words)
       local parts = {words[i].surface}
       for k = i + 1, stop do parts[#parts + 1] = words[k].hyphen .. words[k].surface end
       local surface = concat(parts)
-      if self:_joined_override(self:respell(surface)) then
+      if self:_run_override(self:respell(surface)) then
         word = {surface = surface, hyphen_joined = words[i].hyphen_joined, hyphen = words[i].hyphen,
-                pausal = words[stop].pausal}
+                pausal = words[stop].pausal, run = true}
         taken = stop
         break
       end
@@ -1366,9 +1366,9 @@ function P:_join_listed(words)
   return out
 end
 
--- Whether _override_for reads word, a joined spelling. An elided clitic
+-- Whether _override_for reads word, a run spelling. An elided clitic
 -- counts only before the first hyphen.
-function P:_joined_override(word)
+function P:_run_override(word)
   if self:_whole_word_override(word) ~= nil then return true end
   for _, split in ipairs(self:_elided_hosts(word)) do
     local hyphened = false
@@ -4093,7 +4093,7 @@ function P:_mark_compounds(words, ipa_words)
   return out
 end
 
-function P:_sandhi(words, surfaces, pausal, joined)
+function P:_sandhi(words, surfaces, pausal, joined, right_joined)
   local result = copy(words)
   for i = 1, #result do
     local left = to_cps(result[i])
@@ -4120,7 +4120,7 @@ function P:_sandhi(words, surfaces, pausal, joined)
       for _, rule in ipairs(self.ir.sandhi) do
         if left_done and right_done then break end
         if not T(rule.pause) and not T(rule.word) and self:_side_holds(rule, "left", left, surfaces[i], joined[i])
-            and self:_side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1]) then
+            and self:_side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1]) then
           if rule.left_out ~= nil and not left_done then
             result[i] = self:_sub(rule.left, rule.left_out, left)
             left_done = true
@@ -4138,7 +4138,8 @@ end
 
 -- The side pattern finds a match in the IPA and, when the rule has them, the
 -- spelling pattern finds a match in the surface of the word and the joined
--- spelling pattern in its joined spelling.
+-- spelling pattern in its joined spelling. A word with no joined spelling
+-- fails a joined spelling pattern.
 function P:_at_holds(at, i, pausal)
   local start, after_pause = i == 1, i > 1 and pausal[i - 1]
   if at == nil then return true end
@@ -4156,7 +4157,7 @@ function P:_side_holds(rule, side, ipa, surface, joined)
     return false
   end
   local pair = rule[side .. "_joined_spelling"]
-  return pair == nil or psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil
+  return pair == nil or (joined ~= nil and psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil)
 end
 
 function P:_sub(node, template, s)
@@ -4202,18 +4203,21 @@ function P:transcribe(text, width)
     ipa_words = self:_mark_compounds(words, ipa_words)
   end
   if T(self.ir.sandhi) then
-    local surfaces, pausal, joined = {}, {}, {}
+    local surfaces, pausal, joined, right_joined, plain = {}, {}, {}, {}, {}
     for k, w in ipairs(words) do
       surfaces[k], pausal[k] = w.surface, w.pausal
+      plain[k] = w.run and sreplace(sreplace(w.surface, C(0x2010), HYPHEN), C(0x2011), HYPHEN) or w.surface
       -- A word joined to the one before by a hyphen: that word, "-" and its own
       -- surface (docs/ir/o2i-ir-v1.md, 3.10.1).
       if k > 1 and w.hyphen_joined then
-        joined[k] = words[k - 1].surface .. HYPHEN .. w.surface
+        joined[k] = plain[k - 1] .. HYPHEN .. plain[k]
       else
-        joined[k] = w.surface
+        joined[k] = plain[k]
       end
+      -- A run that no hyphen joins to the word before is no right member of a pair.
+      if w.hyphen_joined or not w.run then right_joined[k] = joined[k] end
     end
-    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined)
+    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined, right_joined)
   end
   local kept = {}
   for _, w in ipairs(ipa_words) do if w ~= "" then kept[#kept + 1] = w end end

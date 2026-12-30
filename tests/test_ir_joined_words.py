@@ -75,6 +75,21 @@ def test_a_sandhi_rule_reads_the_joined_spelling_of_the_merged_word():
     assert g.transcribe("e-mail-adres").endswith("X")
 
 
+def test_a_right_joined_pattern_does_not_match_a_run_no_hyphen_joins():
+    """PT_VERB_CLITIC_OPEN_O: in ⟨coro controlo-me⟩ the clitic follows controlo, not coro."""
+    g = engine({"controlo-me": "kõˈtɾolumɨ"}, "pt-PT")
+    assert g.transcribe("o coro controlo-me") == "u ˈkoɾu kõˈtɾolumɨ"
+
+
+@pytest.mark.parametrize("hyphen", ["-", "‐", "‑"])
+def test_the_joined_spelling_of_a_run_writes_u002d(hyphen):
+    fragment = {"ir_version": 1, "sandhi": [{"left": "$", "left_out": "X", "pause": True,
+                                             "left_joined_spelling": "^e-mail(?:-adres)?$"}]}
+    g = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, fragments=[fragment]))
+    assert g.transcribe(f"e{hyphen}mail") == "ˈimejlX"
+    assert g.transcribe(f"e{hyphen}mail{hyphen}adres").endswith("X")
+
+
 def test_a_mark_stage_keeps_the_lexicon_key():
     g = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, mark=lambda text: text.replace("i", "í")))
     assert g.transcribe("e-mail") == "ˈimejl"

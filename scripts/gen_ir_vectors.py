@@ -126,7 +126,8 @@ FRAGMENT_VECTORS = {
     "pt-PT-joined": ("pt-PT", DATA / "ir_fragment_joined.json", (
         "e-mail", "E-mail", "e‐mail", "e‑mail", "o e-mail, o wi-fi.", "e-mail-adres", "test-e-mail", "wi-fi-e-mail",
         "e - mail", "e--mail", "e–mail", "bem-estar", "o abat-jour-azul", "d'abat-jour", "abat-d'água",
-        "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove")),
+        "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove",
+        "o coro controlo-me")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
