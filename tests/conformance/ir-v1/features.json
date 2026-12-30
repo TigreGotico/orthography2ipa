@@ -464,8 +464,8 @@
   1
  ],
  "words": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-PT-joined.jsonl",
+  18
  ],
  "written_codas": [
   "pt-BR.jsonl",
