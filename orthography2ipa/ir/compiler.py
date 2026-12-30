@@ -1686,7 +1686,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:
             mo = st.max_onset if st.max_onset_declared else None
-            ijudge = _ipa_judge(mo, st.onset_clusters)
+            mark_clusters = st.onset_clusters + st.mark_onsets
+            ijudge = _ipa_judge(mo, mark_clusters)
             pieces: Set[str] = set()
             for a in readings:
                 pieces.update(segment_ipa(a, _MARK_ATOMS))
@@ -1699,7 +1700,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             stress["mark_onsets"] = {
                 "max": -1 if mo is None else mo,
                 "velar": "ŋ",
-                "table": _onset_table(ijudge, units, st.onset_clusters),
+                "table": _onset_table(ijudge, units, mark_clusters),
             }
             if st.mark_closed_vowels:
                 stress["mark_closed"] = {
