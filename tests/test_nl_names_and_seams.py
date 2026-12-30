@@ -6,9 +6,10 @@ import pytest
 from orthography2ipa import G2P, get
 
 
-# Stroop (2017) on ⟨uy uij⟩. WikiPron: Cruyff krœy̯f, Bruynzeel brœy̯nzeːl. INT: erlenmeyer ˈɛr.lə.mɛi.jər.
+# Stroop (2017) on ⟨uy uij⟩. WikiPron: Cruyff krœy̯f, Bruynzeel brœy̯nzeːl. INT: erlenmeyer ˈɛr.lə.mɛi.jər, thuya ˈtyː.jaː. WikiPron: kruirad krœy̯rɑt.
 @pytest.mark.parametrize("word, ipa", [
-    ("cruyff", "ˈkrœyf"), ("bruynzeel", "ˈbrœynzeil"), ("kruijff", "ˈkrœyf"), ("heijn", "ˈɦɛin"), ("meijer", "ˈmɛiəɹ")])
+    ("cruyff", "ˈkrœyf"), ("bruynzeel", "ˈbrœynzeil"), ("kruijff", "ˈkrœyf"), ("heijn", "ˈɦɛin"), ("meijer", "ˈmɛiəɹ"),
+    ("nuyens", "ˈnœyəns"), ("thuya", "ˈtyjaː"), ("kruirad", "ˈkrœyrɑt")])
 def test_old_spellings_in_names(word, ipa):
     assert G2P("nl-NL").transcribe_word(word) == ipa
 

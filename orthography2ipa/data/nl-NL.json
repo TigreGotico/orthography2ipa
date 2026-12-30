@@ -14558,6 +14558,27 @@
       "notes": "INT pronunciation data: dooreengooien doːr.ˈeːŋ.ɣoː.jə. The adverb -een ends before the ⟨g⟩ of gooien."
     },
     {
+      "id": "NL_UY_BEFORE_VOWEL",
+      "phonemes": [
+        "œy"
+      ],
+      "surface": "yj",
+      "grapheme": [
+        "uy"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "u",
+        "è",
+        "é"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: thuya ˈtyː.jaː, gruyere ɡryː.ˈjɛː.rə. The ⟨y⟩ of a loan starts the next syllable. Dutch names have ⟨uy⟩ before ⟨e⟩ (Nuyens, Luyendijk), so ⟨e⟩ is not in the list."
+    },
+    {
       "id": "NL_AAN_G_BOUNDARY",
       "phonemes": [
         "ŋ"
