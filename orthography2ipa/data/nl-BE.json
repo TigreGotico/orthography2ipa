@@ -2161,24 +2161,6 @@
       "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
     },
     {
-      "id": "NL_LINKING_EN_D",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
-    },
-    {
-      "id": "NL_LINKING_EN_C",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
-    },
-    {
-      "id": "NL_LINKING_EN_K",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
-    },
-    {
       "id": "NL_EEN_G_BOUNDARY",
       "phonemes": [],
       "surface": "",
@@ -2203,16 +2185,16 @@
       "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
     },
     {
-      "id": "NL_LINKING_EN_PRETONIC_C_K",
+      "id": "NL_LINKING_EN_NUMERAL",
       "phonemes": [],
       "surface": "",
       "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
     },
     {
-      "id": "NL_LINKING_EN_PRETONIC_V_K",
+      "id": "NL_ENG_G_FULL_VOWEL",
       "phonemes": [],
       "surface": "",
-      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+      "notes": "Disabled inherited nl-NL rule: NL_EN_G_BOUNDARY of this spec covers it."
     }
   ],
   "grammatical_endings": {

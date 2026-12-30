@@ -356,8 +356,8 @@ def test_rules_do_not_reach_across_a_boundary(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, segments", [
-    ("binnenkort", "bɪnəkɔɹt"),
-    ("buitenkant", "bœytəkɑnt"),
+    ("binnenkort", "bɪnəŋkɔɹt"),
+    ("buitenkant", "bœytəŋkɑnt"),
 ])
 def test_segments_across_a_boundary(nl, word, segments):
     assert nl.transcribe(word).replace("ˈ", "") == segments

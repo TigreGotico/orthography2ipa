@@ -10,7 +10,7 @@ from orthography2ipa import G2P
     ("openlijk", "oupələk"),
     ("eigenlijk", "ɛiχələk"),
     ("ziekenhuis", "zikəɦœys"),
-    ("binnenkant", "bɪnəkɑnt"),
+    ("binnenplaats", "bɪnəplaːts"),
     ("tegengaan", "teiχəχaːn"),
     ("wetenschap", "ʋeitəsχɑp"),
     ("levensgevaarlijk", "leivəsχəvaːɹlək"),
@@ -27,6 +27,11 @@ def test_the_n_of_a_linking_en_is_silent(word, part):
     ("vijfentwintig", "ɛntʋɪntəχ"),
     ("geschenken", "sχɛŋkən"),
     ("heengaan", "ɦeiŋχaːn"),
+    ("mengras", "mɛŋχrɑs"),
+    ("dankzij", "dɑŋksɛi"),
+    ("honkbal", "ɦɔŋɡbɑl"),
+    ("agenda", "əndaː"),
+    ("vijfenveertig", "ənveᵊɹtəχ"),
 ])
 def test_the_n_stays(word, part):
     assert part in G2P("nl-NL").transcribe_word(word).replace("ˈ", "")
