@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.4.0a1](https://github.com/TigreGotico/orthography2ipa/tree/12.4.0a1) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.3.0a3...12.4.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): old spellings in names, \[pj\] after the stress mark, and \[ŋχ\] in -eengooien [\#3506](https://github.com/TigreGotico/orthography2ipa/pull/3506) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.3.0a3](https://github.com/TigreGotico/orthography2ipa/tree/12.3.0a3) (2026-12-30)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.3.0a2...12.3.0a3)
@@ -375,10 +383,6 @@
 ## [10.3.7a5](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a5) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a4...10.3.7a5)
-
-**Merged pull requests:**
-
-- test\(ir\): regenerate the conformance feature index [\#3376](https://github.com/TigreGotico/orthography2ipa/pull/3376) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.7a4](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a4) (2026-12-23)
 
@@ -3190,15 +3194,15 @@
 
 ## [7.93.16a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.16a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.16a1)
-
-## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
-
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.14a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.15a1...7.93.16a1)
 
 ## [7.93.15a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.15a1) (2026-09-17)
 
-[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.15a1)
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.14a1...7.93.15a1)
+
+## [7.93.14a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.14a1) (2026-09-17)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/7.93.13a1...7.93.14a1)
 
 ## [7.93.13a1](https://github.com/TigreGotico/orthography2ipa/tree/7.93.13a1) (2026-09-17)
 
