@@ -93,7 +93,7 @@ def test_letters_of_a_spelling_are_not_words():
 
 
 def test_onsets_are_sounds():
-    assert check.count({"stress": {"onset_clusters": ["pl"], "mark_onsets": ["pj"]}}) == {}
+    assert guard.count({"stress": {"onset_clusters": ["pl"], "mark_onsets": ["pj"]}}) == {}
 
 
 def test_an_unknown_base_fails():
