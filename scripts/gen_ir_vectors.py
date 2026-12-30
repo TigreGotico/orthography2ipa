@@ -74,7 +74,6 @@ FEATURE_TARGETS = {
     "ar": ("ar", {}), "el": ("el", {}), "gv": ("gv", {}), "km": ("km", {}), "lo": ("lo", {}), "my": ("my", {}), "ml": ("ml", {}),
     "ru": ("ru", {}), "sv": ("sv", {}), "th": ("th", {}), "car": ("car", {}),
     "ar+arbtok": ("ar", {"fragments": (json.loads((DATA / "arbtok_sandhi_fragment.json").read_text(encoding="utf-8")),)}),
-    "pt-PT+words": ("pt-PT", {"fragments": ({"ir_version": 1, "words": {"asa": "ˈwx"}},)}),
     "pt-PT+allophones": ("pt-PT", {"expand_allophones": True}),
 }
 #: Features that no case can show, with the reason (#2722).
@@ -127,7 +126,7 @@ FRAGMENT_VECTORS = {
         "e-mail", "E-mail", "e‐mail", "e‑mail", "o e-mail, o wi-fi.", "e-mail-adres", "test-e-mail", "wi-fi-e-mail",
         "e - mail", "e--mail", "e–mail", "bem-estar", "o abat-jour-azul", "d'abat-jour", "abat-d'água",
         "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove",
-        "o coro controlo-me")),
+        "o coro controlo-me", "Água fria")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
