@@ -14,11 +14,11 @@ from orthography2ipa import G2P
 
 @pytest.mark.parametrize("lang, word, ipa", [
     ("nl-NL", "vriendelijk", "ˈvrindələk"),
-    ("nl-NL", "eigenlijk", "ˈɛiχənlək"),
+    ("nl-NL", "eigenlijk", "ˈɛiχələk"),
     ("nl-NL", "mogelijke", "ˈmouχələkə"),
     ("nl-BE", "vriendelijk", "ˈvrindələk"),
     ("nl-BE", "eigenlijk", "ˈɛiɣənlək"),
-    ("nl-NL-x-polder", "eigenlijk", "ˈaːiχənlək"),
+    ("nl-NL-x-polder", "eigenlijk", "ˈaːiχələk"),
 ])
 def test_unstressed_lijk_has_a_schwa(lang, word, ipa):
     assert G2P(lang).transcribe(word) == ipa

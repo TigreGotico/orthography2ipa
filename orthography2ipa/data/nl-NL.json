@@ -758,6 +758,16 @@
       "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
       "pages": null,
       "notes": "CC BY. An automated conversion of INT data sources, not manually revised"
+    },
+    {
+      "id": "ans_n_deletie",
+      "author": "Algemene Nederlandse Spraakkunst",
+      "year": 2020,
+      "title": "Deletie van n (§1.5.2.7)",
+      "publisher": "Instituut voor de Nederlandse Taal",
+      "url": "https://e-ans.ivdnt.org/topics/pid/topic-16007638836670862",
+      "pages": null,
+      "notes": null
     }
   ],
   "wikipedia": [
@@ -14245,7 +14255,7 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): congres kɔŋ.ˈɣrɛs, aangrijpen, steengroeve. The ⟨g⟩ before ⟨r⟩ opens the next syllable. After another vowel ⟨ng⟩ is usually the end of the first part and stays [ŋ]: belangrijk bə.ˈlɑŋ.rɛik, vindingrijk, kettingreactie."
     },
     {
-      "id": "NL_EN_G_BOUNDARY",
+      "id": "NL_EEN_G_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
@@ -14254,7 +14264,6 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "e",
         "ee"
       ],
       "preceded_by_2": "consonant",
@@ -14274,14 +14283,83 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: heengaan ˈheːŋ.ɣaːn, binnengaan ˈbɪ.nə.ɣaːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: heengaan ˈheːŋ.ɣaːn. The ⟨g⟩ begins the second part, and the [n] has the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "χ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words:  binnengaan ˈbɪ.nə.ɣaːn. The [n] of -en is not pronounced (NL_LINKING_EN).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
+    },
+    {
+      "id": "NL_ENG_G_FULL_VOWEL",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋχ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "After the full vowel [ɛ] the nasal stays before the ⟨g⟩ of the next part: INT mengras ˈmɛn.ɣrɑs. It has the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ɛ"
+      ]
     },
     {
       "id": "NL_EN_GE_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋχ",
+      "surface": "χ",
       "grapheme": [
         "ng"
       ],
@@ -14306,14 +14384,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The [n] of -en is not pronounced (NL_LINKING_EN).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GI_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋχ",
+      "surface": "χ",
       "grapheme": [
         "ng"
       ],
@@ -14332,14 +14414,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The [n] of -en is not pronounced (NL_LINKING_EN).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GING_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋχ",
+      "surface": "χ",
       "grapheme": [
         "ng"
       ],
@@ -14361,14 +14447,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The [n] of -en is not pronounced (NL_LINKING_EN).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GELD_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋχ",
+      "surface": "χ",
       "grapheme": [
         "ng"
       ],
@@ -14401,7 +14491,11 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The [n] of -en is not pronounced (NL_LINKING_EN).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_NG_BEFORE_R_INITIAL",
@@ -14439,6 +14533,237 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): aangenaam ˈaːŋ.ɣə.naːm. ANS §1.2.1.3 has the same sequence in hangar (hɑŋɣar), and §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_LINKING_EN_NUMERAL",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "n",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "followed_by_grapheme": [
+        "v"
+      ],
+      "followed_by_grapheme_2": [
+        "ee",
+        "ij"
+      ],
+      "notes": "The [n] of en \"and\" stays in numerals: INT vijfenzestig vɛif.ɛn.ˈzɛs.təx. The rule applies this to vijfenveertig and zesenvijftig."
+    },
+    {
+      "id": "NL_LINKING_EN",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "f",
+        "h",
+        "j",
+        "l",
+        "m",
+        "p",
+        "pp",
+        "r",
+        "v",
+        "veld",
+        "w",
+        "sch"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "ANS §1.5.2.7: \"Ook op het einde van het eerste prosodisch woord in samenstellingen en afleidingen, kan de n die wordt voorafgegaan door een sjwa worden weggelaten\": regen-pak [reɣəpɑk], open-baar [opəba:r]; openlijk [opələk]. INT drops this [n]: ziekenhuis, eigenlijk, dierenwinkel. The [n] at the end of a word stays: the ANS (§1.1.2.1.6) accepts it, above all in reading aloud."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_C",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "eː"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "f",
+        "h",
+        "j",
+        "l",
+        "m",
+        "p",
+        "pp",
+        "r",
+        "v",
+        "veld",
+        "w",
+        "sch"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "As NL_LINKING_EN, before the stressed syllable: openbaar [opəba:r] (ANS §1.5.2.7), binnenkort.",
+      "stress": "pretonic",
+      "preceded_by_2": "consonant",
+      "preceded_by_3": "consonant"
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_V",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "eː"
+      ],
+      "followed_by_grapheme": [
+        "b",
+        "f",
+        "h",
+        "j",
+        "l",
+        "m",
+        "p",
+        "pp",
+        "r",
+        "v",
+        "veld",
+        "w",
+        "sch"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "As NL_LINKING_EN, before the stressed syllable: openbaar [opəba:r] (ANS §1.5.2.7), binnenkort.",
+      "stress": "pretonic",
+      "preceded_by_2": "consonant",
+      "preceded_by_3": "vowel"
+    },
+    {
+      "id": "NL_LINKING_EN_S",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "c",
+        "ch",
+        "d",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "r",
+        "v",
+        "w",
+        "z"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "As NL_LINKING_EN, before ⟨s⟩ that begins a part or links it. INT: levensgevaarlijk ˈleː.vəs.xə.vaːr.lək. Before final ⟨s⟩ and ⟨st⟩ the [n] stays: levens, binnenste."
+    },
+    {
+      "id": "NL_LINKING_EN_STR",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "As NL_LINKING_EN, before ⟨st⟩ + consonant: rechtenstrijd, inkomensstructuur.",
+      "followed_by_grapheme_2": [
+        "t"
+      ],
+      "followed_by_3": "consonant"
+    },
+    {
+      "id": "NL_LINKING_EN_T",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_phoneme": [
+        "ə"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "oe",
+        "ui"
+      ],
+      "source_id": "ans_n_deletie",
+      "locator": "§1.5.2.7",
+      "citation_status": "cited",
+      "notes": "As NL_LINKING_EN, before the letters that begin a new part of the word."
     },
     {
       "id": "NL_N_LABIAL_ASSIMILATION",

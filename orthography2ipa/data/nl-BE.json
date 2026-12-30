@@ -2141,6 +2141,60 @@
       "locator": "p. 46",
       "citation_status": "cited",
       "notes": "A single ⟨r⟩ before ⟨y⟩ starts the next syllable, so the ⟨e⟩ before it is tense: beryl. Tense [eː] is centring before /r/ (Gussenhoven 1992: 46). Belgian Dutch has [eː] here, with no centring glide."
+    },
+    {
+      "id": "NL_LINKING_EN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_LINKING_EN_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_LINKING_EN_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_EEN_G_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: NL_EN_G_BOUNDARY of this spec covers ⟨een⟩ + ⟨g⟩."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_LINKING_EN_STR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_LINKING_EN_NUMERAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: Belgian Dutch pronounces this [n] more often than Netherlandic Dutch (ANS §1.1.2.1.6)."
+    },
+    {
+      "id": "NL_ENG_G_FULL_VOWEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: NL_EN_G_BOUNDARY of this spec covers it."
     }
   ],
   "grammatical_endings": {
