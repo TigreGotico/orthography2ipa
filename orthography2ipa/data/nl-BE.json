@@ -1032,6 +1032,26 @@
       "notes": "The rule of nl-NL with the Belgian velar fricative [ɣ]. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): ingrijpen ˈɪŋ.ɣrɛi.pə, ingredient, ongrijpbaar. The prefixes in- and on- end before the ⟨g⟩."
     },
     {
+      "id": "NL_NG_EEN_GOOIEN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋɣ",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "ee"
+      ],
+      "followed_by_grapheme": [
+        "ooi"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: dooreengooien doːr.ˈeːŋ.ɣoː.jə. The adverb -een ends before the ⟨g⟩ of gooien."
+    },
+    {
       "id": "NL_AAN_G_BOUNDARY",
       "phonemes": [
         "ŋ"

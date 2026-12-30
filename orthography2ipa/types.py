@@ -394,6 +394,7 @@ class StressRules:
     max_onset: int = 1
     max_onset_declared: bool = False
     onset_clusters: Tuple[str, ...] = ()
+    mark_onsets: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
     stress_words: Tuple[Tuple[str, int], ...] = ()
