@@ -3,7 +3,7 @@
  "dataset": "ipadict",
  "dataset_repo": "TigreGotico/o2i-words-benchmark",
  "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
- "o2i_version": "12.4.0a1",
+ "o2i_version": "12.4.0a2",
  "spec_revision": "sha256:dfc1640a58552d45b31bc7fa49d5b8f26ed08cc63648b0b0bfb5c1f9a5213559",
  "provenance": "machine-generated",
  "gating": true,

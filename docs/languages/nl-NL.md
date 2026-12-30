@@ -109,7 +109,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 59 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 61 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -128,8 +128,8 @@ The spec can emit 59 segments. They come from the letter table, the positional r
 | Near-close | ɪ ʏ |  |  |
 | Close-mid | e eː ø øː |  | o oː |
 | Mid |  | ə |  |
-| Open-mid | œ ɛ ɛː |  | ɔ ʌ |
-| Open | aː |  | ɑ |
+| Open-mid | œ œː ɛ ɛː |  | ɔ ʌ |
+| Open | aː |  | ɑ ɒː |
 
 Sequences that the spec writes as one unit: [eᵊ] [oᵊ] [w] [øᵊ].
 <!-- atlas:inventory end -->
