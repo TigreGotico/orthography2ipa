@@ -53,7 +53,7 @@ def nl():
     # afro- is not the prefix af-
     ("afro", "ˈaːfrou"), ("afro-look", "ˈaːfrou ˈlouk"), ("afronden", "ˈɑfrɔndən"),
     ("afroshop", "ˈaːfrɔʃɔp"), ("afrossen", "ˈɑfrɔsən"),
-    ("toeristenplaats", "ˈturɪstənplaːts"), ("operistisch", "oupəˈrɪstis"),
+    ("toeristenplaats", "ˈturɪstəplaːts"), ("operistisch", "oupəˈrɪstis"),
     # words that a list of stems or a voicing rule reads at the wrong seam
     # INT has [i] before the glide in serieus; the vowel of ⟨ieu⟩ is that of milieu
     # loans with a foreign spelling

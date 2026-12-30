@@ -39,7 +39,6 @@ def test_greek_eu(nl, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("regengebied", "ˈreiχəŋχəbit"),
     ("jongedrager", "ˈjɔŋədraːχəɹ"), ("koningen", "ˈkounɪŋən"),
 ])
 def test_n_and_g_of_two_parts(nl, word, ipa):

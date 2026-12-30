@@ -92,6 +92,10 @@ def test_letters_of_a_spelling_are_not_words():
     assert guard.count(spec) == {}
 
 
+def test_onsets_are_sounds():
+    assert guard.count({"stress": {"onset_clusters": ["pl"], "mark_onsets": ["pj"]}}) == {}
+
+
 def test_an_unknown_base_fails():
     with pytest.raises(subprocess.CalledProcessError):
         guard.at_ref("no-such-ref")

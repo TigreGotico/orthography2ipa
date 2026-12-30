@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 27 sources and has 4 scored datasets.
+Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 29 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 27 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 103 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 106 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -60,7 +60,7 @@ These specs name `nl-NL` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 27 works. 24 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
+The spec cites 29 works. 26 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
 
 1. <a id="src-gussenhoven1999"></a>Gussenhoven, C. (1999). *Dutch*. Cambridge University Press.
 2. <a id="src-vdHulst_ritter1999"></a>van der Hulst, H. & Ritter, N.A. (eds.) (1999). *The Syllable: Views and Facts*. Mouton de Gruyter.
@@ -89,6 +89,8 @@ The spec cites 27 works. 24 of them have a DOI or a URL. The spec file holds a n
 25. <a id="src-ans_klemschuif"></a>Algemene Nederlandse Spraakkunst (2020). *Woorden met klemtoonverschuivende suffixen (§1.6.4.3)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-15995719311119976)
 26. <a id="src-ans_bijw"></a>Algemene Nederlandse Spraakkunst (2020). *Klemtoon in samengestelde voorzetsels en bijwoorden (§1.6.5.4)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-15995721933056423)
 27. <a id="src-int2023"></a>Instituut voor de Nederlandse Taal (2023). *Dutch IPA data (ipa-dict, nl)*. open-dict-data. [github.com](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt)
+28. <a id="src-ans_n_deletie"></a>Algemene Nederlandse Spraakkunst (2020). *Deletie van n (§1.5.2.7)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-16007638836670862)
+29. <a id="src-stroop2017"></a>Stroop, J. (2017). *‘Wij zeggen gewoon van Uitrecht’*. Neerlandistiek. [neerlandistiek.nl](https://neerlandistiek.nl/2017/08/wij-zeggen-gewoon-van-uitrecht)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -98,10 +100,10 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1574 | yes |
-| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2210 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2493 | no |
-| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3789 | no |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1577 | yes |
+| `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2186 | yes |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2500 | no |
+| `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3806 | no |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->
@@ -157,6 +159,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ee⟩ | [eː] |  |
 | ⟨eeuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
 | ⟨ei⟩ | [ɛi] |  |
+| ⟨eij⟩ | [ɛi] |  |
 | ⟨eu⟩ | [øː] |  |
 | ⟨eé⟩ | [eː] |  |
 | ⟨f⟩ | [f] |  |
@@ -195,8 +198,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨th⟩ | [t] |  |
 | ⟨u⟩ | [ʏ] | default [ʏ] · open syllable [y] |
 | ⟨ui⟩ | [œy] |  |
+| ⟨uij⟩ | [œy] |  |
 | ⟨uu⟩ | [y] |  |
 | ⟨uw⟩ | [yu] | before vowel [yʋ] · default [yu] |
+| ⟨uy⟩ | [œy] |  |
 | ⟨v⟩ | [v] [f] | default [v] · word final [f] |
 | ⟨veld⟩ | [vɛld] [vɛlt] | default [vɛld] · word final [vɛlt] |
 | ⟨w⟩ | [ʋ] |  |
@@ -253,7 +258,7 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 283 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 294 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -475,13 +480,24 @@ The spec applies 283 allophone rules after the letters are read. The change colu
 | `NL_ON_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨o⟩, with more context in the spec | - | - |
 | `NL_IN_GE_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨i⟩, before ⟨e⟩ ⟨a⟩ ⟨aa⟩, with more context in the spec | - | - |
 | `NL_NG_BEFORE_R` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨aa⟩ ⟨o⟩ ⟨oo⟩ ⟨ee⟩ ⟨ui⟩, before ⟨r⟩ | - | - |
-| `NL_EN_G_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩ ⟨ee⟩, before ⟨a⟩ ⟨aa⟩ ⟨o⟩ ⟨oe⟩ ⟨oo⟩ ⟨ie⟩ ⟨ee⟩ ⟨u⟩ and 3 more, with more context in the spec | - | - |
-| `NL_EN_GE_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
-| `NL_EN_GI_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
-| `NL_EN_GING_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
-| `NL_EN_GELD_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_EEN_G_BOUNDARY` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨ee⟩, before ⟨a⟩ ⟨aa⟩ ⟨o⟩ ⟨oe⟩ ⟨oo⟩ ⟨ie⟩ ⟨ee⟩ ⟨u⟩ and 3 more, with more context in the spec | - | - |
+| `NL_EN_G_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨a⟩ ⟨aa⟩ ⟨o⟩ ⟨oe⟩ ⟨oo⟩ ⟨ie⟩ ⟨ee⟩ ⟨u⟩ and 3 more, with more context in the spec | - | - |
+| `NL_ENG_G_FULL_VOWEL` | /ŋ/ → [ŋχ], after [ɛ], spelled ⟨ng⟩, after ⟨e⟩, before ⟨a⟩ ⟨aa⟩ ⟨o⟩ ⟨oe⟩ ⟨oo⟩ ⟨ie⟩ ⟨ee⟩ ⟨u⟩ and 3 more, with more context in the spec | - | - |
+| `NL_EN_GE_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
+| `NL_EN_GI_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_EN_GING_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
+| `NL_EN_GELD_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
 | `NL_NG_BEFORE_R_INITIAL` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_NG_EEN_GOOIEN` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨ee⟩, before ⟨ooi⟩ | - | - |
+| `NL_UY_BEFORE_VOWEL` | /œy/ → [yj], spelled ⟨uy⟩, before ⟨a⟩ ⟨o⟩ ⟨u⟩ ⟨è⟩ ⟨é⟩ | - | - |
 | `NL_AAN_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨aa⟩, with more context in the spec | - | - |
+| `NL_LINKING_EN_NUMERAL` | /n/ → [n], spelled ⟨n⟩, after ⟨e⟩, before ⟨v⟩, with more context in the spec | - | - |
+| `NL_LINKING_EN` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more | ⟨regen-pak⟩ [reɣəpɑk] | - |
+| `NL_LINKING_EN_PRETONIC_C` | /n/ → ∅, pretonic, after [eː], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more, with more context in the spec | ⟨openbaar⟩ [opəba:r] | - |
+| `NL_LINKING_EN_PRETONIC_V` | /n/ → ∅, pretonic, after [eː], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more, with more context in the spec | ⟨openbaar⟩ [opəba:r] | - |
+| `NL_LINKING_EN_S` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_LINKING_EN_STR` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
+| `NL_LINKING_EN_T` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨t⟩, with more context in the spec | - | - |
 | `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 53 more | - | - |
 | `NL_N_VELAR_ASSIMILATION` | /n/ → [ŋ], before [k], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 52 more | - | - |
 | `NL_PSA_V` | /v/ → [f], after [p] [b] [t] [d] [k] [f] [v] [s] and 5 more, spelled ⟨v⟩ ⟨veld⟩ | - | - |

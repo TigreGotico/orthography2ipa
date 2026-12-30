@@ -1892,7 +1892,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
 | `marked_vowel_is_nucleus` | `stress.marked_nucleus` |
 | `vowel_letters` | `syllable.vowel_letters` |
-| `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
+| `max_onset` (declared), `onset_clusters`, `mark_onsets` (table of the mark only), `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
 | `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary` | `stress.mark_closed`, `stress.mark_prefix` |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |

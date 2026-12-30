@@ -206,6 +206,15 @@
     ],
     "'": [
       ""
+    ],
+    "uy": [
+      "œy"
+    ],
+    "uij": [
+      "œy"
+    ],
+    "eij": [
+      "əi"
     ]
   },
   "allophones": {
@@ -2141,6 +2150,72 @@
       "phonemes": [],
       "surface": "",
       "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_LINKING_EN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_EEN_G_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_STR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_NUMERAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_ENG_G_FULL_VOWEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_NG_EEN_GOOIEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_UY_BEFORE_VOWEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     }
   ],
   "collapse_geminates": true,

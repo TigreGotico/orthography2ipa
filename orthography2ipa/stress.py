@@ -810,7 +810,7 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
             sylls = _capture_coda_liquids(sylls, nucleus)
         return sylls
     judge = _ipa_judge(rules.max_onset if rules.max_onset_declared else None,
-                       rules.onset_clusters)
+                       rules.onset_clusters + rules.mark_onsets)
     sylls = _rebalance_onsets(sylls, nucleus, judge, rules.mark_closed_vowels, rules.mark_closed_onsets)
     if rules.coda_liquid_capture:
         sylls = _capture_coda_liquids(sylls, nucleus)

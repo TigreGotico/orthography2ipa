@@ -841,7 +841,7 @@
    "unsourced": 0
   },
   "nl-BE": {
-   "cited": 56,
+   "cited": 57,
    "inferred": 1,
    "partial": 0,
    "unsourced": 0
@@ -853,13 +853,19 @@
    "unsourced": 0
   },
   "nl-NL": {
-   "cited": 261,
+   "cited": 272,
    "inferred": 1,
    "partial": 21,
    "unsourced": 0
   },
   "nl-NL-x-limburg": {
-   "cited": 13,
+   "cited": 16,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "nl-NL-x-polder": {
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0

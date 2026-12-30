@@ -41,6 +41,15 @@
     ],
     "aauw": [
       "aːu"
+    ],
+    "uy": [
+      "ɑy"
+    ],
+    "uij": [
+      "ɑy"
+    ],
+    "eij": [
+      "aːi"
     ]
   },
   "quality": "skeleton",
@@ -66,6 +75,16 @@
       "url": "https://www.lotpublications.nl/Documents/379_fulltext.pdf",
       "pages": "pp. 75, 114, 119",
       "notes": "Coda r in ten urban accents; cited for the coda ⟨r⟩ feature that the spec does not model, because the corpus is sampled by city and not by sociolect."
+    },
+    {
+      "id": "int2023",
+      "author": "Instituut voor de Nederlandse Taal",
+      "year": 2023,
+      "title": "Dutch IPA data (ipa-dict, nl)",
+      "publisher": "open-dict-data",
+      "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
+      "pages": null,
+      "notes": "CC BY. An automated conversion of INT data sources, not manually revised"
     }
   ],
   "wikipedia": [
@@ -149,5 +168,28 @@
     "cobra's": "ˈkoubraːs",
     "cobra’s": "ˈkoubraːs",
     "touche": "ˈtaːuʃ"
-  }
+  },
+  "allophone_rules": [
+    {
+      "id": "NL_UY_BEFORE_VOWEL",
+      "phonemes": [
+        "ɑy"
+      ],
+      "surface": "yj",
+      "grapheme": [
+        "uy"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "u",
+        "è",
+        "é"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: thuya ˈtyː.jaː, gruyere ɡryː.ˈjɛː.rə. The ⟨y⟩ of a loan starts the next syllable. Dutch names have ⟨uy⟩ before ⟨e⟩ (Nuyens, Luyendijk), so ⟨e⟩ is not in the list."
+    }
+  ]
 }
