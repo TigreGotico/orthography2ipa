@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 5}
+M.SPEC_VERSION = {1, 6}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -37,7 +37,7 @@ M.SEMANTICS = {
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
   internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
-  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
+  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, joined_words = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
@@ -205,6 +205,8 @@ local function chars(s)
   return out
 end
 local SPACE, APOS, RSQUO, LENGTH, HYPHEN = C(32), C(39), C(0x2019), C(0x2D0), C(0x2D)
+-- The most words of a hyphen run that are looked up as one spelling (3.11).
+local MAX_JOINED_PARTS = 8
 M.C, M.from_cps, M.to_cps = C, from_cps, to_cps
 
 -- ═══ JSON ══════════════════════════════════════════════════════════════════
@@ -1303,25 +1305,26 @@ end
 function P:_group_words(text, words)
   local tokens = self:tokenize(text)
   local current = {}
-  local joined, after_hyphen = false, false
+  local joined, after_hyphen = "", ""
   local function flush()
     if #current > 0 then
-      words[#words + 1] = {surface = concat(current), hyphen_joined = joined, pausal = false}
+      words[#words + 1] = {surface = concat(current), hyphen_joined = joined ~= "", hyphen = joined, pausal = false}
       current = {}
     end
   end
   for _, token in ipairs(tokens) do
     if token.kind == WS then
       flush()
-      after_hyphen = false
+      after_hyphen = ""
     elseif token.kind == PUNCT and self:_internal_apostrophe(text, token) then
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT and self:_opens_listed_word(text, token) then
       flush()
-      joined, after_hyphen = after_hyphen, false
+      joined, after_hyphen = after_hyphen, ""
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT then
-      after_hyphen = #current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen")
+      after_hyphen = (#current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen"))
+        and token.grapheme or ""
       flush()
       if #words > 0 then
         for _, c in ipairs(chars(token.grapheme)) do
@@ -1330,11 +1333,51 @@ function P:_group_words(text, words)
       end
     else
       local tail = sl(sl(text, token.position, token.position + token.length), slen(token.grapheme))
-      if #current == 0 then joined, after_hyphen = after_hyphen, false end
+      if #current == 0 then joined, after_hyphen = after_hyphen, "" end
       current[#current + 1] = token.grapheme .. tail
     end
   end
   flush()
+end
+
+-- words with one word for each hyphen run whose joined spelling has an
+-- override, the longest run at each position first (3.11).
+function P:_join_listed(words)
+  local out = {}
+  local i = 1
+  while i <= #words do
+    local last = i
+    while last < #words and last - i + 1 < MAX_JOINED_PARTS and words[last + 1].hyphen_joined do last = last + 1 end
+    local word, taken = words[i], i
+    for stop = last, i + 1, -1 do
+      local parts = {words[i].surface}
+      for k = i + 1, stop do parts[#parts + 1] = words[k].hyphen .. words[k].surface end
+      local surface = concat(parts)
+      if self:_joined_override(self:respell(surface)) then
+        word = {surface = surface, hyphen_joined = words[i].hyphen_joined, hyphen = words[i].hyphen,
+                pausal = words[stop].pausal}
+        taken = stop
+        break
+      end
+    end
+    out[#out + 1] = word
+    i = taken + 1
+  end
+  return out
+end
+
+-- Whether _override_for reads word, a joined spelling. An elided clitic
+-- counts only before the first hyphen.
+function P:_joined_override(word)
+  if self:_whole_word_override(word) ~= nil then return true end
+  for _, split in ipairs(self:_elided_hosts(word)) do
+    local hyphened = false
+    for _, c in ipairs(chars(sl(word, 0, split[1]))) do
+      if self:_c(c, "hyphen") then hyphened = true; break end
+    end
+    if not hyphened and self:_whole_word_override(split[2]) ~= nil then return true end
+  end
+  return false
 end
 
 function P:_apostrophe_token(token)
@@ -1384,6 +1427,10 @@ function P:_whole_word_override(word)
     for k = 1, #keys do
       if contains(keys[k], RSQUO) then keys[#keys + 1] = sreplace(keys[k], RSQUO, APOS) end
     end
+  end
+  for k = 1, #keys do
+    local plain = sreplace(sreplace(keys[k], C(0x2010), HYPHEN), C(0x2011), HYPHEN)
+    if plain ~= keys[k] then keys[#keys + 1] = plain end
   end
   for _, k in ipairs(keys) do
     local row, listed = self._exceptions[k], self:nfc(k)
@@ -4146,6 +4193,7 @@ function P:transcribe(text, width)
   local prepared = self:prepare(text)
   local words = {}
   self:_group_words(prepared, words)
+  words = self:_join_listed(words)
   if #words == 0 then return "" end
   words[#words].pausal = true
   local ipa_words = {}

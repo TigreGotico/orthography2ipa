@@ -123,6 +123,10 @@ FRAGMENT_VECTORS = {
         "minutecoral", "Minutesoral", "minutedama", "minuteismo", "minute", "minutelo", "remotapocasa")),
     "pt-PT-second-beginnings": ("pt-PT", DATA / "ir_fragment_second_beginnings.json", (
         "mesanilo", "Mesanila", "mesano", "mesa")),
+    "pt-PT-joined": ("pt-PT", DATA / "ir_fragment_joined.json", (
+        "e-mail", "E-mail", "e‐mail", "e‑mail", "o e-mail, o wi-fi.", "e-mail-adres", "test-e-mail", "wi-fi-e-mail",
+        "e - mail", "e--mail", "e–mail", "bem-estar", "o abat-jour-azul", "d'abat-jour", "abat-d'água",
+        "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with

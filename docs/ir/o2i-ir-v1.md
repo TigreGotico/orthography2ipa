@@ -771,6 +771,7 @@ override(word):
   key = casefold(word without the chars of word.silent_stress_marks)
   keys = [key]; s = strip edge punctuation(key); if s and s != key: keys += [s]
   if word_internal_apostrophe: keys += [k with U+2019 -> ' for k in keys if it has U+2019]
+  keys += [k with U+2010, U+2011 -> U+002D for k in keys if it has one]
   for k in keys:
     if k in word.exceptions and NFC(k) in stress.cliticless: return its exception
     if host lexicon has NFC(k): return it                   # H4
@@ -1488,7 +1489,7 @@ at_holds(at, i) = at is absent
 
 "Has" tests that the key is present: a rule with no `left_out` leaves the left word alone, and an empty template `[]` still applies and deletes the match. Each search reads the two words as they stood before this pair was rewritten. The last word of a text is always at a pause, so `words[i+1]` exists whenever `pausal[i]` is false. The compiler writes `obligatory`, and the v1 interpreter does not read it: `G2P` never passes `obligatory_only`, so every rule applies. `sub` is Python `re.sub` with count 0: it replaces every non-overlapping match from left to right. `left_out` and `right_out` are templates `[["lit", s], ["group", n], ...]`. An unmatched group is empty. 43 rules (46 fields) use a group in a template.
 
-`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. A rule with `word` set to 1 is a word-scope rule. It has `left`, `left_out` and optionally `left_spelling` and `at`, and no `right`, `right_out`, joined spelling or `pause`. It changes one word and has no right word. `at` is one of `start` (the first word of the input), `after_pause` (a word whose previous word is pausal) and `start_or_after_pause`; a rule with no `at` applies at every word. A fragment writes it as `"scope": "word"` and `"at"`, where `"at": "any"` is the same as no `at`. Before any pair or pause rule, the interpreter tests each word against the word-scope rules in list order, and the first rule that matches rewrites the word once. The pair rules and the pause rules then read the rewritten words. The position of a word does not depend on a rewrite: `pausal` comes from the punctuation. An `at` that is not one of the three values is an error in the interpreter. The semantics version of the field is `sandhi_word`. It is additive, and an IR with no word-scope rule has the manifest and the revision it had. An interpreter that does not know `sandhi_word` refuses an IR that uses it. The host hook H7 receives the surfaces, not the joined spellings.
+`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. A word that 3.11 made from a run is one word here, with the surface of the run. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. A rule with `word` set to 1 is a word-scope rule. It has `left`, `left_out` and optionally `left_spelling` and `at`, and no `right`, `right_out`, joined spelling or `pause`. It changes one word and has no right word. `at` is one of `start` (the first word of the input), `after_pause` (a word whose previous word is pausal) and `start_or_after_pause`; a rule with no `at` applies at every word. A fragment writes it as `"scope": "word"` and `"at"`, where `"at": "any"` is the same as no `at`. Before any pair or pause rule, the interpreter tests each word against the word-scope rules in list order, and the first rule that matches rewrites the word once. The pair rules and the pause rules then read the rewritten words. The position of a word does not depend on a rewrite: `pausal` comes from the punctuation. An `at` that is not one of the three values is an error in the interpreter. The semantics version of the field is `sandhi_word`. It is additive, and an IR with no word-scope rule has the manifest and the revision it had. An interpreter that does not know `sandhi_word` refuses an IR that uses it. The host hook H7 receives the surfaces, not the joined spellings.
 
 The spec's own rules come first in the list. A plugin fragment adds rules after them (3.5). A word whose IPA is empty is a word: a rule reads it as the empty string, and a pair rule does not look past it.
 
@@ -1602,6 +1603,26 @@ The counts come from `DIALECT_PROFILES` at `690611bb2`. Every context that a rul
 
 Word grouping follows `Interpreter._group_words`. Whitespace ends a word. Punctuation ends a word, except an apostrophe between letters when `word_internal_apostrophe` holds, and a leading apostrophe that opens a word exception. A hyphen sets `hyphen_joined` on the next word. Precisely: a punctuation token that is exactly one char with bit `hyphen` (U+002D, U+2010 or U+2011, `_HYPHENS` in `g2p.py`), after a word that has at least one char and before the next word token with nothing between them, marks that next word. Whitespace before the next word, a second punctuation char (⟨a--b⟩, ⟨a-,b⟩, ⟨a-'b⟩) or a hyphen with no word before it leaves the next word unjoined. So ⟨nord-est⟩, ⟨nord‐est⟩ (U+2010) and ⟨nord‑est⟩ (U+2011) join ⟨est⟩ to ⟨nord⟩, and ⟨nord - est⟩ and ⟨nord–est⟩ (U+2013 EN DASH, a punctuation char without bit `hyphen`) do not. A char that the spec does not class as punctuation stays inside the word surface: in fr-FR U+2212 MINUS SIGN, U+FE63 SMALL HYPHEN-MINUS and U+FF0D FULLWIDTH HYPHEN-MINUS keep ⟨nord−est⟩ one word, and the word path drops the unmapped char (9.3). A punctuation run with a pause char marks the previous word pausal. The last word is pausal. Digit and UNKNOWN tokens stay inside the word surface, and the word path drops them (9.3).
 
+**Joined spellings.** A hyphen run is two or more words that the marks above join. When the joined spelling of a run has an override (3.5), the run is one word. The step follows the grouping of each plain run of the input:
+
+```
+join_listed(words):
+  i = 0
+  while i < len(words):
+    end = i + 1
+    while end < len(words) and end - i < 8 and words[end].hyphen_joined: end += 1
+    for stop = end down to i + 2:                  # the longest run first
+      spelled = words[i].surface + words[i+1].hyphen + words[i+1].surface + ... + words[stop-1].surface
+      if joined_override(respell(spelled)): make words[i .. stop-1] one word; break
+    i += 1
+
+joined_override(word):
+  override_whole(word) hits, or override_whole(host) hits for some (apostrophe, host) in elided_hosts(word)
+  where word[0 .. apostrophe] holds no char with bit hyphen
+```
+
+`hyphen` is the char that joins a word to the one before, as the text writes it. The override lookup also tries the spelling with U+002D for each U+2010 and U+2011 (3.5). The search goes from the left, so ⟨e-mail-adres⟩ with a row for `e-mail` only gives the words `e-mail` and `adres`, and `adres` keeps `hyphen_joined`. The merged word has the surface with its hyphens, the `hyphen_joined` of its first part and the `pausal` of its last part. A caller's mark stage keeps the lexicon key: the run is looked up by the joined keys of its parts, and the rules surface is the joined surfaces. A run with no override stays as the grouping made it. An elided clitic counts only before the first hyphen, so ⟨d'abat-jour⟩ takes a row of `abat-jour`, and ⟨abat-d'água⟩ does not take a row of `água` as a whole. A run is looked up to 8 words, so the cost of a long run is linear: at most 7 lookups start at each word. A row with more than 8 hyphen parts has no effect in a text. A key that the grouping cannot make from a run, such as ⟨rock-'n-roll⟩ with an apostrophe after a hyphen, has no effect in a text either.
+
 Compound stress (S10, `compound_stress == "last"`): in each hyphen-joined run, every primary mark but the last becomes the secondary mark.
 
 Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. When the reading of the base ends in the first item of a row of `final`, the second item replaces that end; the first matching row wins. The base's primary mark becomes the secondary mark, and the two readings join with no space.
@@ -1624,7 +1645,7 @@ The interpreter holds no phonetic literal. Each IPA string that a rules-engine s
 | `beam.tilde` | U+0303 | The nasal mark that the beam tests on a nasal carrier (3.3.6). |
 | `atoms.mark`, `atoms.affricates` | the rules-engine `_MARK_ATOMS`, `_AFFRICATES` | The atoms of primitive 11 (3.6.3). |
 
-The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state. So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
+The length mark `ː`, the apostrophe fold U+2019 to `'` and the hyphen fold U+2010 and U+2011 to U+002D stay literals of the interpreter, as 3.6, 3.2 and 3.5 state. So does the bound of 8 words on a joined spelling (3.11). So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
 
 ## 4. Unicode
 
@@ -1946,6 +1967,7 @@ An optional field that changes output has its own version too. The manifest list
 | `word.silent_stress_marks` | `silent_stress_marks` |
 | `word.exceptions` | `overrides` |
 | `word.words` | `words` |
+| a key of `word.exceptions` or `word.words` with U+002D, U+2010 or U+2011 | `joined_words` |
 | `sandhi[].left_spelling`, `sandhi[].right_spelling` | `sandhi_spelling` |
 | `sandhi[].left_joined_spelling`, `sandhi[].right_joined_spelling` | `sandhi_joined` |
 | `sandhi[].pause` | `sandhi_pause` |
@@ -2090,6 +2112,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
 | 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
 | 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
+| 1.6 | A hyphenated key in `word.exceptions` or `word.words`, which reads a hyphen run as one word (3.11) | `joined_words` |
 
 ## 9. Semantic changes from the rules engine
 

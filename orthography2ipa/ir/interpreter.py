@@ -40,6 +40,9 @@ _ENTRY_NAMES = (
     "audible", "circumfix_tail", "vowel_nucleus", "prevocalic_backoff",
 )
 _NO_STRESS = -1
+#: The most words of a hyphen run that are looked up as one spelling (3.11).
+#: A bound keeps the cost of a long run linear.
+_MAX_JOINED_PARTS = 8
 
 WORD, WS, PUNCT, DIGIT, UNKNOWN = "grapheme", "whitespace", "punctuation", "digit", "unknown"
 
@@ -80,6 +83,8 @@ class Result:
 class _Word:
     surface: str
     hyphen_joined: bool = False
+    #: The hyphen char that joins this word to the one before, else empty.
+    hyphen: str = ""
     pausal: bool = False
     forced: Optional[str] = None
     #: The spelling before the caller's mark stage, when it differs: the lexicon key.
@@ -657,34 +662,63 @@ class Interpreter:
     def _group_words(self, text: str, words: List[_Word], lexicon) -> None:
         tokens = self.tokenize(text)
         current: List[str] = []
-        joined = after_hyphen = False
+        joined = after_hyphen = ""
 
         def flush():
             if current:
-                words.append(_Word("".join(current), joined))
+                words.append(_Word("".join(current), bool(joined), joined))
                 current.clear()
 
         for token in tokens:
             if token.kind == WS:
                 flush()
-                after_hyphen = False
+                after_hyphen = ""
             elif token.kind == PUNCT and self._internal_apostrophe(text, token):
                 current.append(token.grapheme)
             elif token.kind == PUNCT and self._opens_listed_word(text, token, lexicon):
                 flush()
-                joined, after_hyphen = after_hyphen, False
+                joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme)
             elif token.kind == PUNCT:
-                after_hyphen = bool(current) and len(token.grapheme) == 1 and self._c(token.grapheme, "hyphen")
+                after_hyphen = (token.grapheme if current and len(token.grapheme) == 1
+                                and self._c(token.grapheme, "hyphen") else "")
                 flush()
                 if words and any(self._c(c, "pause") for c in token.grapheme):
                     words[-1].pausal = True
             else:
                 tail = text[token.position:token.position + token.length][len(token.grapheme):]
                 if not current:
-                    joined, after_hyphen = after_hyphen, False
+                    joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme + tail)
         flush()
+
+    def _join_listed(self, words: List[_Word], start: int, lexicon) -> None:
+        """Make one word of each hyphen run from *start* whose joined spelling
+        has an override, the longest run at each position first (3.11)."""
+        i = start
+        while i < len(words) - 1:
+            end = i + 1
+            while end < len(words) and end - i < _MAX_JOINED_PARTS and words[end].hyphen_joined:
+                end += 1
+            for stop in range(end, i + 1, -1):
+                run = words[i:stop]
+                key = run[0].key or run[0].surface
+                key += "".join(w.hyphen + (w.key or w.surface) for w in run[1:])
+                if self._joined_override(self.respell(key), lexicon):
+                    surface = run[0].surface + "".join(w.hyphen + w.surface for w in run[1:])
+                    words[i:stop] = [_Word(surface, run[0].hyphen_joined, run[0].hyphen, run[-1].pausal,
+                                           key=key if key != surface else None)]
+                    break
+            i += 1
+
+    def _joined_override(self, word: str, lexicon) -> bool:
+        """Whether :meth:`_override_for` reads *word*, a joined spelling. An
+        elided clitic counts only before the first hyphen."""
+        if self._whole_word_override(word, lexicon) is not None:
+            return True
+        return any(self._whole_word_override(host, lexicon) is not None
+                   for apostrophe, host in self._elided_hosts(word)
+                   if not any(self._c(c, "hyphen") for c in word[:apostrophe]))
 
     def _apostrophe_token(self, token: Token) -> bool:
         return len(token.grapheme) == 1 and self._c(token.grapheme, "apostrophe")
@@ -727,6 +761,7 @@ class Interpreter:
             keys.append(stripped)
         if self.word["internal_apostrophe"]:
             keys += [k.replace("’", "'") for k in keys if "’" in k]
+        keys += [k.replace("‐", "-").replace("‑", "-") for k in keys if "‐" in k or "‑" in k]
         for k in keys:
             listed = self.nfc(k)
             row = self._exceptions.get(k)
@@ -3064,6 +3099,7 @@ class Interpreter:
             self._group_words(self._run_text(text), words, lexicon)
             if unmarked and unmarked[0] != text:
                 self._key_words(words[start:], unmarked[0], lexicon)
+            self._join_listed(words, start, lexicon)
         if words:
             words[-1].pausal = True
         return words
