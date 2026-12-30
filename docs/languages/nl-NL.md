@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 136 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 135 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -241,7 +241,6 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ì⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨í⟩ | [ɪ] | default [ɪ] · open syllable [i] |
 | ⟨íe⟩ | [i] |  |
-| ⟨íeu⟩ | [jøː] |  |
 | ⟨íj⟩ | [ɛi] |  |
 | ⟨íé⟩ | [i] |  |
 | ⟨íéu⟩ | [jøː] |  |
@@ -528,8 +527,8 @@ The spec applies 296 allophone rules after the letters are read. The change colu
 | `NL_LINKING_EN_S` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_STR` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨s⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_T` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨t⟩, with more context in the spec | - | - |
-| `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 81 more | - | - |
-| `NL_N_VELAR_ASSIMILATION` | /n/ → [ŋ], before [k], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 80 more | - | - |
+| `NL_N_LABIAL_ASSIMILATION` | /n/ → [m], before [p] [b], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 80 more | - | - |
+| `NL_N_VELAR_ASSIMILATION` | /n/ → [ŋ], before [k], after ⟨a⟩ ⟨i⟩ ⟨o⟩ ⟨u⟩ ⟨aa⟩ ⟨ee⟩ ⟨ie⟩ ⟨oo⟩ and 79 more | - | - |
 | `NL_PSA_V` | /v/ → [f], after [p] [b] [t] [d] [k] [f] [v] [s] and 5 more, spelled ⟨v⟩ ⟨veld⟩ | - | - |
 | `NL_PSA_Z` | /z/ → [s], before a vowel, after [p] [b] [t] [d] [k] [f] [v] [s] and 4 more, spelled ⟨z⟩ | - | - |
 | `NL_PSA_ZW` | /z/ → [s], after [p] [b] [t] [d] [k] [f] [v] [s] and 4 more, spelled ⟨z⟩, before ⟨w⟩ | - | - |
