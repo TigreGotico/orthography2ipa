@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.3.0a1](https://github.com/TigreGotico/orthography2ipa/tree/12.3.0a1) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.2.1a2...12.3.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): the \[n\] of -en- inside a word is silent in Netherlandic Dutch [\#3501](https://github.com/TigreGotico/orthography2ipa/pull/3501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.2.1a2](https://github.com/TigreGotico/orthography2ipa/tree/12.2.1a2) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.2.1a1...12.2.1a2)
@@ -376,10 +384,6 @@
 ## [10.3.7a2](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.3.7a1...10.3.7a2)
-
-**Merged pull requests:**
-
-- ci: give the test job 60 minutes [\#3369](https://github.com/TigreGotico/orthography2ipa/pull/3369) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.3.7a1](https://github.com/TigreGotico/orthography2ipa/tree/10.3.7a1) (2026-12-22)
 
