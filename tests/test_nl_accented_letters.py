@@ -1,7 +1,8 @@
 """Dutch reads each accented letter of loans, names and emphasis."""
 import pytest
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, get
+from orthography2ipa.inventory import phoneme_inventory
 
 
 # The segments of WikiPron (nld_latn_broad), and of INT for the plain spelling of the emphatic words.
@@ -39,3 +40,8 @@ def test_an_accented_letter_is_long_in_an_open_syllable(word, ipa):
 
 def test_two_syllables_stay_apart():
     assert G2P("nl-NL").transcribe("réunion").startswith("ˈrei")
+
+
+@pytest.mark.parametrize("code", ["nl-NL", "nl-BE", "nl-NL-x-polder", "nl-NL-x-limburg", "nl-NL-x-groninge"])
+def test_the_vowels_of_loans_are_in_the_inventory(code):
+    assert {"œː", "ɒː"} <= set(phoneme_inventory(get(code)))
