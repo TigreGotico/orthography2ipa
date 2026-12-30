@@ -2206,18 +2206,6 @@
       "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
     },
     {
-      "id": "NL_FUNCTION_WORD_FULL_E",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
-      "id": "NL_FUNCTION_WORD_FULL_E_2",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
       "id": "NL_NG_EEN_GOOIEN",
       "phonemes": [],
       "surface": "",
@@ -2234,34 +2222,6 @@
     "penult_stress_endings": [],
     "marked_vowels": [],
     "stress_mark": "ˈ",
-    "cliticless_words": [
-      "'k",
-      "'m",
-      "'n",
-      "'r",
-      "'s",
-      "'t",
-      "d'r",
-      "de",
-      "d’r",
-      "een",
-      "het",
-      "je",
-      "m'n",
-      "me",
-      "m’n",
-      "te",
-      "we",
-      "z'n",
-      "ze",
-      "z’n",
-      "’k",
-      "’m",
-      "’n",
-      "’r",
-      "’s",
-      "’t"
-    ],
     "notes": "Germanic word-initial stress on native vocabulary; Wissing 2020 records that Germanic prefixes and suffixes are normally unstressed and mostly have schwa as nucleus (JIPA 50/1: 137). Declared so that the unstressed-⟨e⟩ reduction in positional_graphemes has a stress assignment to key off; Wissing's final-syllable stress for monomorphemic and Classical-origin words is NOT modelled here (no sourced ending list to key it on)."
   },
   "positional_graphemes": {

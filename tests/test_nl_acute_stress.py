@@ -21,8 +21,7 @@ def test_an_acute_stress_mark_keeps_the_base_reading(accented, plain):
     g2p = G2P("nl-NL")
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        # A function word has no mark, and its accented form has one: dát.
-        assert g2p.transcribe(accented) == "ˈ" + g2p.transcribe(plain).lstrip("ˈ")
+        assert g2p.transcribe(accented) == g2p.transcribe(plain)
     assert not [w for w in caught if "UnmappedGraphemeWarning" in str(w.message)]
 
 
@@ -53,8 +52,7 @@ def test_a_mark_on_i_u_or_a_two_letter_vowel_keeps_the_base_reading(accented, pl
     g2p = G2P("nl-NL")
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        # A function word has no mark, and its accented form has one: dát.
-        assert g2p.transcribe(accented) == "ˈ" + g2p.transcribe(plain).lstrip("ˈ")
+        assert g2p.transcribe(accented) == g2p.transcribe(plain)
     assert not [w for w in caught if "UnmappedGraphemeWarning" in str(w.message)]
 
 

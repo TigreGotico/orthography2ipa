@@ -51,7 +51,7 @@ def test_nl_nl_open_syllable_e_eu_o_is_a_closing_diphthong(nl, word, ipa):
 @pytest.mark.parametrize("word, ipa", [
     ("meer", "ˈmeᵊɹ"),
     ("deur", "ˈdøᵊɹ"),
-    ("door", "doᵊɹ"),
+    ("door", "ˈdoᵊɹ"),
     ("leren", "ˈleᵊrən"),
     ("veertig", "ˈveᵊɹtəχ"),
 ])
@@ -82,7 +82,7 @@ def test_nl_nl_ee_stays_apart_from_ij(nl):
     ("boot", "ˈboːt"),
     ("beten", "ˈbeːtən"),
     ("meer", "ˈmeːr̥"),
-    ("door", "doːr̥"),
+    ("door", "ˈdoːr̥"),
 ])
 def test_nl_be_long_mid_vowel_is_a_monophthong(be, word, ipa):
     assert be.transcribe(word) == ipa

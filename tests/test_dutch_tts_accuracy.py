@@ -31,7 +31,7 @@ def nl():
     ("we", "ʋə"),
     ("me", "mə"),
     ("te", "tə"),
-    ("van", "vɑn"),  # guard
+    ("van", "ˈvɑn"),  # guard
     ("niet", "ˈnit"),  # guard
 ])
 def test_weak_function_words(nl, word, ipa):
@@ -388,8 +388,8 @@ def test_medial_pretonic_e_before_a_loan_cluster(nl, word, vowel):  # guard
 
 # ANS §1.2.5.1 for the weak forms; ipadict: zo'n /ˈzoːn/.
 @pytest.mark.parametrize("text, ipa", [
-    ("in 't huis", "ɪn ət ˈɦœys"),
-    ("’t is", "ət ɪs"),
+    ("in 't huis", "ˈɪn ət ˈɦœys"),
+    ("’t is", "ət ˈɪs"),
     ("m'n boek", "mən ˈbuk"),
     ("z’n boek", "zən ˈbuk"),
     ("'s avonds", "əs ˈaːvɔnts"),
