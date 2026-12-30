@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 28 sources and has 4 scored datasets.
+Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 29 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 28 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 103 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 29 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 106 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -60,7 +60,7 @@ These specs name `nl-NL` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 28 works. 25 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
+The spec cites 29 works. 26 of them have a DOI or a URL. The spec file holds a note on what 11 of them support.
 
 1. <a id="src-gussenhoven1999"></a>Gussenhoven, C. (1999). *Dutch*. Cambridge University Press.
 2. <a id="src-vdHulst_ritter1999"></a>van der Hulst, H. & Ritter, N.A. (eds.) (1999). *The Syllable: Views and Facts*. Mouton de Gruyter.
@@ -90,6 +90,7 @@ The spec cites 28 works. 25 of them have a DOI or a URL. The spec file holds a n
 26. <a id="src-ans_bijw"></a>Algemene Nederlandse Spraakkunst (2020). *Klemtoon in samengestelde voorzetsels en bijwoorden (§1.6.5.4)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-15995721933056423)
 27. <a id="src-int2023"></a>Instituut voor de Nederlandse Taal (2023). *Dutch IPA data (ipa-dict, nl)*. open-dict-data. [github.com](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt)
 28. <a id="src-ans_n_deletie"></a>Algemene Nederlandse Spraakkunst (2020). *Deletie van n (§1.5.2.7)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-16007638836670862)
+29. <a id="src-stroop2017"></a>Stroop, J. (2017). *‘Wij zeggen gewoon van Uitrecht’*. Neerlandistiek. [neerlandistiek.nl](https://neerlandistiek.nl/2017/08/wij-zeggen-gewoon-van-uitrecht)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -99,9 +100,9 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
-| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1579 | yes |
+| `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `nl-NL` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 45872 | 0.1577 | yes |
 | `ipadict` ([open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)) | `nl-NL` | generated | machine-generated | MIT, each file its own | 117869 | 0.2186 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2499 | no |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `nl-NL` | generated | espeak-derived | CC BY 4.0 | 8108 | 0.2500 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `nl-NL` | generated | epitran-derived | CC0 1.0 | 25904 | 0.3806 | no |
 <!-- atlas:datasets end -->
 
@@ -158,6 +159,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨ee⟩ | [eː] |  |
 | ⟨eeuw⟩ | [eːu] | before vowel [eːʋ] · default [eːu] |
 | ⟨ei⟩ | [ɛi] |  |
+| ⟨eij⟩ | [ɛi] |  |
 | ⟨eu⟩ | [øː] |  |
 | ⟨eé⟩ | [eː] |  |
 | ⟨f⟩ | [f] |  |
@@ -196,8 +198,10 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨th⟩ | [t] |  |
 | ⟨u⟩ | [ʏ] | default [ʏ] · open syllable [y] |
 | ⟨ui⟩ | [œy] |  |
+| ⟨uij⟩ | [œy] |  |
 | ⟨uu⟩ | [y] |  |
 | ⟨uw⟩ | [yu] | before vowel [yʋ] · default [yu] |
+| ⟨uy⟩ | [œy] |  |
 | ⟨v⟩ | [v] [f] | default [v] · word final [f] |
 | ⟨veld⟩ | [vɛld] [vɛlt] | default [vɛld] · word final [vɛlt] |
 | ⟨w⟩ | [ʋ] |  |
@@ -246,17 +250,6 @@ Each letter or letter group of the spec with its readings. The first reading is 
 
 Stress falls on the first syllable by default. A written ⟨á⟩ ⟨é⟩ ⟨í⟩ ⟨ó⟩ ⟨ú⟩ marks the stressed vowel. These endings take final stress: ⟨-ment⟩ ⟨-dent⟩ ⟨-cent⟩ ⟨-sent⟩ ⟨-lent⟩ ⟨-tent⟩ ⟨-rent⟩ ⟨-nent⟩ ⟨-ïënt⟩ ⟨-uent⟩ ⟨-teit⟩ ⟨-oneel⟩ ⟨-ieel⟩ ⟨-ueel⟩ ⟨-ineel⟩ ⟨-siek⟩ ⟨-tiek⟩ ⟨-riek⟩ ⟨-niek⟩ ⟨-liek⟩ ⟨-diek⟩ ⟨-miek⟩ ⟨-giek⟩ ⟨-hiek⟩ ⟨-fiek⟩ ⟨-muziek⟩ ⟨-tief⟩ ⟨-sief⟩ ⟨-chief⟩ ⟨-arief⟩ ⟨-cief⟩ ⟨-caal⟩ ⟨-saal⟩ ⟨-gaal⟩ ⟨-faal⟩ ⟨-naal⟩ ⟨-iaal⟩ ⟨-raal⟩ ⟨-daal⟩ ⟨-eaal⟩ ⟨-ormaal⟩ ⟨-imaal⟩ ⟨-etaal⟩ ⟨-utaal⟩ ⟨-otaal⟩ ⟨-ntaal⟩ ⟨-ikaal⟩ ⟨-okaal⟩ ⟨-air⟩ ⟨-teur⟩ ⟨-seur⟩ ⟨-neur⟩ ⟨-lleur⟩ ⟨-ieur⟩ ⟨-cheur⟩ ⟨-ffeur⟩ ⟨-sadeur⟩ ⟨-udeur⟩ ⟨-ceur⟩ ⟨-iaat⟩ ⟨-oraat⟩ ⟨-uraat⟩ ⟨-araat⟩ ⟨-iraat⟩ ⟨-eraat⟩ ⟨-craat⟩ ⟨-ivaat⟩ ⟨-ikaat⟩ ⟨-ocaat⟩ ⟨-ldaat⟩ ⟨-idaat⟩ ⟨-anaat⟩ ⟨-enaat⟩ ⟨-inaat⟩ ⟨-onaat⟩ ⟨-imaat⟩ ⟨-ormaat⟩ ⟨-ultaat⟩ ⟨-ulaat⟩ ⟨-olaat⟩ ⟨-opaat⟩ ⟨-skaat⟩ ⟨-logie⟩ ⟨-grafie⟩ ⟨-nomie⟩ ⟨-loog⟩ ⟨-graaf⟩ ⟨-theek⟩ ⟨-foon⟩ ⟨-steem⟩ ⟨-czeem⟩ ⟨-iadeem⟩ ⟨-tiel⟩ ⟨-biel⟩ ⟨-ciel⟩ ⟨-riel⟩ ⟨-miel⟩ ⟨-eniel⟩ ⟨-fiel⟩ ⟨-siel⟩ ⟨-giel⟩ ⟨-ieus⟩ ⟨-nuut⟩ ⟨-tuut⟩ ⟨-kruut⟩ ⟨-cuut⟩ ⟨-puut⟩ ⟨-luut⟩ ⟨-buut⟩ ⟨-oir⟩ ⟨-tant⟩ ⟨-sant⟩ ⟨-nant⟩ ⟨-iant⟩ ⟨-gant⟩ ⟨-mant⟩ ⟨-cant⟩ ⟨-vant⟩ ⟨-eant⟩ ⟨-rant⟩ ⟨-alant⟩ ⟨-dant⟩ ⟨-ikant⟩ ⟨-erij⟩ ⟨-eerd⟩ ⟨-teres⟩ ⟨-verlies⟩ ⟨-advies⟩ ⟨-servies⟩ ⟨-ëel⟩ ⟨-ëet⟩ ⟨-ënt⟩ ⟨-ïef⟩ ⟨-ïek⟩ ⟨-ïst⟩ ⟨-ëert⟩ ⟨-ëerd⟩ ⟨-trie⟩ ⟨-opie⟩ ⟨-omie⟩ ⟨-anie⟩ ⟨-cratie⟩ ⟨-thie⟩ ⟨-fonie⟩ ⟨-obie⟩ ⟨-amie⟩ ⟨-psie⟩ ⟨-hemie⟩ ⟨-ypie⟩ ⟨-ofie⟩ ⟨-odie⟩ ⟨-rchie⟩ ⟨-filie⟩ ⟨-rapie⟩ ⟨-nesie⟩ ⟨-ymie⟩ ⟨-genie⟩ ⟨-agie⟩ ⟨-ynie⟩ ⟨-tterie⟩ ⟨-sserie⟩ ⟨-pedie⟩ ⟨-rmie⟩ ⟨-eert⟩ ⟨-foor⟩ ⟨-ndoor⟩ ⟨-emin⟩ ⟨-agent⟩ ⟨-igent⟩ ⟨-rgent⟩ ⟨-nist⟩ ⟨-list⟩ ⟨-rist⟩ ⟨-tist⟩ ⟨-dist⟩ ⟨-sist⟩ ⟨-hist⟩ ⟨-cist⟩ ⟨-yist⟩ ⟨-guist⟩ ⟨-alist⟩ ⟨-imist⟩ ⟨-emist⟩ ⟨-omist⟩ ⟨-ivist⟩ ⟨-ervist⟩ ⟨-ogist⟩ ⟨-ergie⟩ ⟨-urgie⟩ ⟨-lerie⟩ ⟨-rkent⟩ ⟨-obeer⟩ ⟨-teer⟩ ⟨-seer⟩ ⟨-teurs⟩ ⟨-neer⟩ ⟨-ceer⟩ ⟨-reer⟩ ⟨-niem⟩ ⟨-nteel⟩ ⟨-rnij⟩ ⟨-ieer⟩ ⟨-irs⟩ ⟨-udeer⟩ ⟨-creet⟩ ⟨-joen⟩ ⟨-onoom⟩ ⟨-oscoop⟩ ⟨-uleer⟩ ⟨-ueer⟩ ⟨-ndeer⟩ ⟨-tants⟩ ⟨-seurs⟩ ⟨-sants⟩ ⟨-oleer⟩ ⟨-neurs⟩ ⟨-egeer⟩ ⟨-ormeer⟩ ⟨-arkeer⟩ ⟨-geen⟩ ⟨-enin⟩ ⟨-enier⟩ ⟨-ents⟩ ⟨-olet⟩ ⟨-eins⟩ ⟨-enop⟩ ⟨-ureel⟩ ⟨-niers⟩ ⟨-neens⟩ ⟨-liers⟩ ⟨-enuit⟩ ⟨-ciers⟩ ⟨-sier⟩ ⟨-arch⟩ ⟨-onet⟩ ⟨-orheen⟩ ⟨-serveer⟩ ⟨-ceaan⟩ ⟨-fiaan⟩ ⟨-giaan⟩ ⟨-hiaan⟩ ⟨-icaan⟩ ⟨-itaan⟩ ⟨-liaan⟩ ⟨-rdiaan⟩ ⟨-riaan⟩ ⟨-rtiaan⟩ ⟨-scaan⟩ ⟨-siaan⟩ ⟨-caans⟩ ⟨-daans⟩ ⟨-iaans⟩ ⟨-jaans⟩ ⟨-kkaans⟩ ⟨-laans⟩ ⟨-maans⟩ ⟨-paans⟩ ⟨-raans⟩ ⟨-taans⟩ ⟨-ubaans⟩ ⟨-vaans⟩ ⟨-zaans⟩ ⟨-afrikaans⟩ ⟨-xikaans⟩ ⟨-afrikaan⟩ ⟨-xikaan⟩ ⟨-anees⟩ ⟨-amees⟩ ⟨-enees⟩ ⟨-kinees⟩ ⟨-linees⟩ ⟨-nnees⟩ ⟨-olees⟩ ⟨-onees⟩ ⟨-uinees⟩ ⟨-ceens⟩ ⟨-meens⟩. These endings take the penult: ⟨-atoren⟩ ⟨-ssoren⟩ ⟨-itoren⟩ ⟨-utoren⟩ ⟨-ktronen⟩ ⟨-eutronen⟩ ⟨-ie⟩ ⟨-ties⟩ ⟨-sies⟩ ⟨-isch⟩ ⟨-isme⟩ ⟨-ator⟩ ⟨-aine⟩ ⟨-cine⟩ ⟨-dine⟩ ⟨-eine⟩ ⟨-fine⟩ ⟨-gine⟩ ⟨-pine⟩ ⟨-rine⟩ ⟨-sine⟩ ⟨-xine⟩ ⟨-ade⟩ ⟨-ose⟩ ⟨-ette⟩ ⟨-esse⟩ ⟨-itis⟩ ⟨-aire⟩ ⟨-asme⟩ ⟨-abel⟩ ⟨-ibel⟩ ⟨-zaam⟩ ⟨-ijzelf⟩ ⟨-iseren⟩ ⟨-ceren⟩ ⟨-neren⟩ ⟨-seren⟩ ⟨-ueren⟩ ⟨-lleren⟩ ⟨-rreren⟩ ⟨-ireren⟩ ⟨-ureren⟩ ⟨-oreren⟩ ⟨-treren⟩ ⟨-rteren⟩ ⟨-cteren⟩ ⟨-ificeren⟩ ⟨-fieren⟩ ⟨-nieren⟩ ⟨-lieren⟩ ⟨-ideren⟩ ⟨-oleren⟩ ⟨-quieren⟩ ⟨-queren⟩ ⟨-gneren⟩ ⟨-teerde⟩ ⟨-iseerd⟩ ⟨-tbaar⟩ ⟨-kbaar⟩ ⟨-mbaar⟩ ⟨-pbaar⟩ ⟨-sbaar⟩ ⟨-fbaar⟩ ⟨-dbaar⟩ ⟨-aalbaar⟩ ⟨-oelbaar⟩ ⟨-telbaar⟩ ⟨-ulbaar⟩ ⟨-eerbaar⟩ ⟨-oorbaar⟩ ⟨-uurbaar⟩ ⟨-voerbaar⟩ ⟨-agbaar⟩ ⟨-aagbaar⟩ ⟨-uigbaar⟩ ⟨-oogbaar⟩ ⟨-eegbaar⟩ ⟨-sering⟩ ⟨-rdig⟩ ⟨-stig⟩ ⟨-oedig⟩ ⟨-atig⟩ ⟨-nnig⟩ ⟨-artig⟩ ⟨-illig⟩ ⟨-ldig⟩ ⟨-dadig⟩ ⟨-oelig⟩ ⟨-ttig⟩ ⟨-urlijk⟩ ⟨-eglijk⟩ ⟨-zichtig⟩ ⟨-lering⟩ ⟨-cering⟩ ⟨-ëren⟩ ⟨-ënten⟩ ⟨-ïsme⟩ ⟨-reren⟩ ⟨-uleren⟩ ⟨-ileren⟩ ⟨-cieren⟩ ⟨-aferen⟩ ⟨-aleren⟩ ⟨-oderen⟩ ⟨-atteren⟩ ⟨-ormeren⟩ ⟨-ogeren⟩ ⟨-eerde⟩ ⟨-eerden⟩ ⟨-wekkend⟩ ⟨-menteren⟩ ⟨-mitteren⟩ ⟨-tiveren⟩ ⟨-cuteren⟩ ⟨-sisteren⟩ ⟨-senteren⟩ ⟨-rigeren⟩ ⟨-vesteren⟩ ⟨-testeren⟩ ⟨-sorberen⟩ ⟨-penderen⟩ ⟨-oteren⟩ ⟨-arderen⟩ ⟨-arkeren⟩ ⟨-opereren⟩ ⟨-cepteren⟩ ⟨-proberen⟩ ⟨-ngbaar⟩ ⟨-wbaar⟩ ⟨-oonbaar⟩ ⟨-ooflijk⟩ ⟨-kage⟩ ⟨-iage⟩ ⟨-otage⟩ ⟨-flage⟩ ⟨-urage⟩ ⟨-arage⟩ ⟨-agage⟩ ⟨-ssage⟩ ⟨-etage⟩ ⟨-nage⟩ ⟨-ntage⟩ ⟨-llage⟩ ⟨-gage⟩ ⟨-citeren⟩ ⟨-fiteren⟩ ⟨-riteren⟩ ⟨-siteren⟩ ⟨-miteren⟩ ⟨-biteren⟩ ⟨-diteren⟩ ⟨-niteren⟩ ⟨-viteren⟩ ⟨-tuderen⟩ ⟨-cluderen⟩ ⟨-luderen⟩ ⟨-rauderen⟩ ⟨-nuderen⟩ ⟨-wezig⟩ ⟨-ducten⟩ ⟨-tember⟩ ⟨-vember⟩ ⟨-cember⟩ ⟨-ulteren⟩ ⟨-erijen⟩ ⟨-uchtig⟩ ⟨-ieme⟩ ⟨-rakels⟩ ⟨-takels⟩ ⟨-bakels⟩ ⟨-nakels⟩ ⟨-iakels⟩ ⟨-rkenbaar⟩ ⟨-winbaar⟩ ⟨-dienbaar⟩ ⟨-eenbaar⟩ ⟨-staanbaar⟩ ⟨-tieken⟩ ⟨-tieven⟩ ⟨-nces⟩ ⟨-handig⟩ ⟨-ires⟩ ⟨-tente⟩ ⟨-ators⟩ ⟨-ologen⟩ ⟨-ioenen⟩ ⟨-keurig⟩ ⟨-ture⟩ ⟨-cale⟩ ⟨-rakel⟩ ⟨-takel⟩ ⟨-bakel⟩ ⟨-nakel⟩ ⟨-iakel⟩ ⟨-ressen⟩ ⟨-nisten⟩ ⟨-ance⟩ ⟨-ieuze⟩ ⟨-dente⟩ ⟨-ntele⟩ ⟨-cure⟩ ⟨-nente⟩ ⟨-imale⟩ ⟨-theken⟩ ⟨-nieken⟩ ⟨-eralen⟩ ⟨-craten⟩ ⟨-identen⟩ ⟨-andalen⟩ ⟨-liere⟩ ⟨-mente⟩ ⟨-lente⟩ ⟨-cente⟩ ⟨-tisten⟩ ⟨-santen⟩ ⟨-lieken⟩ ⟨-ueuze⟩ ⟨-tuten⟩ ⟨-uleuze⟩ ⟨-tielen⟩ ⟨-teinen⟩ ⟨-sieten⟩ ⟨-rmonen⟩ ⟨-mieten⟩ ⟨-manten⟩ ⟨-ivoren⟩ ⟨-inelen⟩ ⟨-histen⟩ ⟨-fielen⟩ ⟨-dieten⟩ ⟨-cisten⟩ ⟨-orieten⟩ ⟨-oire⟩ ⟨-joenen⟩ ⟨-presteren⟩ ⟨-rresteren⟩ ⟨-hanteren⟩ ⟨-planteren⟩ ⟨-nervaren⟩ ⟨-zikanten⟩ ⟨-paraderen⟩ ⟨-egraderen⟩ ⟨-ndermijnen⟩ ⟨-scenten⟩ ⟨-facturen⟩ ⟨-alisten⟩ ⟨-elisten⟩ ⟨-llisten⟩ ⟨-olisten⟩ ⟨-ulisten⟩ ⟨-amenten⟩ ⟨-rdementen⟩ ⟨-igementen⟩ ⟨-zelementen⟩ ⟨-plementen⟩ ⟨-enementen⟩ ⟨-rementen⟩ ⟨-issementen⟩ ⟨-rtementen⟩ ⟨-limenten⟩ ⟨-rtimenten⟩ ⟨-sumenten⟩ ⟨-aranten⟩ ⟨-eranten⟩ ⟨-granten⟩ ⟨-iranten⟩ ⟨-iltranten⟩ ⟨-onstranten⟩ ⟨-guranten⟩ ⟨-trering⟩ ⟨-serveren⟩ ⟨-itanten⟩ ⟨-ontanten⟩ ⟨-ptanten⟩ ⟨-estanten⟩ ⟨-utanten⟩ ⟨-iciteiten⟩ ⟨-diteiten⟩ ⟨-liteiten⟩ ⟨-miteiten⟩ ⟨-niteiten⟩ ⟨-riteiten⟩ ⟨-ositeiten⟩ ⟨-rsiteiten⟩ ⟨-titeiten⟩ ⟨-uiteiten⟩ ⟨-siviteiten⟩ ⟨-atenten⟩ ⟨-ittenten⟩ ⟨-ateuren⟩ ⟨-iteuren⟩ ⟨-oteuren⟩ ⟨-satijnen⟩ ⟨-ntijnen⟩ ⟨-rtijnen⟩ ⟨-stijnen⟩ ⟨-dozijnen⟩ ⟨-rozijnen⟩ ⟨-onairen⟩ ⟨-tairen⟩ ⟨-berale⟩ ⟨-ederale⟩ ⟨-nerale⟩ ⟨-terale⟩ ⟨-likanen⟩ ⟨-rikanen⟩ ⟨-lkanen⟩ ⟨-rkanen⟩ ⟨-ormele⟩ ⟨-bundig⟩ ⟨-dkundig⟩ ⟨-kkundig⟩ ⟨-lkundig⟩ ⟨-rkundig⟩ ⟨-skundig⟩ ⟨-tkundig⟩ ⟨-cades⟩ ⟨-iades⟩ ⟨-kkades⟩ ⟨-apades⟩ ⟨-sades⟩ ⟨-eages⟩ ⟨-kages⟩ ⟨-alages⟩ ⟨-sonages⟩ ⟨-arages⟩ ⟨-etages⟩ ⟨-otages⟩ ⟨-ficante⟩ ⟨-dante⟩ ⟨-fante⟩ ⟨-gante⟩ ⟨-iante⟩ ⟨-jante⟩ ⟨-kante⟩ ⟨-lante⟩ ⟨-mante⟩ ⟨-nante⟩ ⟨-rante⟩ ⟨-sante⟩ ⟨-itante⟩ ⟨-ntante⟩ ⟨-estante⟩ ⟨-utante⟩ ⟨-vante⟩ ⟨-edies⟩ ⟨-rieure⟩ ⟨-lleure⟩ ⟨-neure⟩ ⟨-ateure⟩ ⟨-iteure⟩ ⟨-oteure⟩ ⟨-ueure⟩ ⟨-legale⟩ ⟨-ubieke⟩ ⟨-iodieke⟩ ⟨-ifieke⟩ ⟨-rgieke⟩ ⟨-athieke⟩ ⟨-holieke⟩ ⟨-plieke⟩ ⟨-anieke⟩ ⟨-unieke⟩ ⟨-erieke⟩ ⟨-ntrieke⟩ ⟨-sieke⟩ ⟨-atieke⟩ ⟨-ntieke⟩ ⟨-ptieke⟩ ⟨-istieke⟩ ⟨-ystieke⟩ ⟨-biele⟩ ⟨-ciele⟩ ⟨-mofiele⟩ ⟨-giele⟩ ⟨-eniele⟩ ⟨-riele⟩ ⟨-ssiele⟩ ⟨-tiele⟩ ⟨-viele⟩ ⟨-sieve⟩ ⟨-atieve⟩ ⟨-ctieve⟩ ⟨-itieve⟩ ⟨-ntieve⟩ ⟨-ptieve⟩ ⟨-rtieve⟩ ⟨-stieve⟩ ⟨-utieve⟩ ⟨-ciste⟩ ⟨-diste⟩ ⟨-heiste⟩ ⟨-histe⟩ ⟨-ealiste⟩ ⟨-maliste⟩ ⟨-onaliste⟩ ⟨-raliste⟩ ⟨-taliste⟩ ⟨-ualiste⟩ ⟨-eliste⟩ ⟨-lliste⟩ ⟨-oliste⟩ ⟨-uliste⟩ ⟨-miste⟩ ⟨-niste⟩ ⟨-riste⟩ ⟨-siste⟩ ⟨-tiste⟩ ⟨-juiste⟩ ⟨-iviste⟩ ⟨-banale⟩ ⟨-enale⟩ ⟨-inale⟩ ⟨-nnale⟩ ⟨-onale⟩ ⟨-inele⟩ ⟨-ionele⟩ ⟨-morele⟩ ⟨-urele⟩ ⟨-price⟩ ⟨-atrice⟩ ⟨-lectrice⟩ ⟨-rectrice⟩ ⟨-basale⟩ ⟨-rsale⟩ ⟨-ssale⟩ ⟨-fatale⟩ ⟨-enatale⟩ ⟨-oetale⟩ ⟨-gitale⟩ ⟨-nitale⟩ ⟨-vitale⟩ ⟨-mentale⟩ ⟨-inentale⟩ ⟨-rontale⟩ ⟨-zontale⟩ ⟨-otale⟩ ⟨-utale⟩ ⟨-hures⟩ ⟨-pures⟩ ⟨-sures⟩ ⟨-tures⟩ ⟨-hete⟩ ⟨-iete⟩ ⟨-plete⟩ ⟨-rete⟩ ⟨-lerering⟩ ⟨-grering⟩ ⟨-orering⟩ ⟨-xiste⟩ ⟨-grafiste⟩ ⟨-bleren⟩ ⟨-iberen⟩ ⟨-iperen⟩ ⟨-lameren⟩ ⟨-ocheren⟩ ⟨-rieren⟩ ⟨-rimeren⟩ ⟨-umeren⟩ ⟨-xeren⟩ ⟨-yeren⟩ ⟨-onering⟩ ⟨-tivering⟩ ⟨-daanse⟩ ⟨-iaanse⟩ ⟨-kaanse⟩ ⟨-maanse⟩ ⟨-ianen⟩ ⟨-ropese⟩ ⟨-inese⟩ ⟨-enese⟩ ⟨-tese⟩ ⟨-nezen⟩.
 
-With the fragment of o2i-lexicons, function words have no stress mark in a sentence: articles, prepositions of one syllable, auxiliary verbs, personal and possessive pronouns, and conjunctions (*en er had met van*). ANS §1.7.1.3 says that they normally have no sentence accent. Their vowel stays full, and only *de een het je me te we ze* and the forms with an apostrophe have the weak vowel. To hear the full *het*, give the engine a spec with that row:
-
-```python
-from dataclasses import replace
-from orthography2ipa import G2P, get
-
-spec = get("nl-NL")
-g = G2P("nl-NL", spec=replace(spec, word_exceptions={**spec.word_exceptions, "het": "ɦɛt"}))
-print(g.transcribe("het huis"))  # ɦɛt ˈɦœys
-```
-
 Whole-word exceptions (52): ⟨'k⟩ [ək], ⟨'m⟩ [əm], ⟨'n⟩ [ən], ⟨'r⟩ [ər], ⟨'s⟩ [əs], ⟨'t⟩ [ət], ⟨bevel⟩ [bəˈvɛl], ⟨controle⟩ [kɔnˈtrɒːlə], ⟨d'r⟩ [dər], ⟨de⟩ [də], ⟨d’r⟩ [dər], ⟨een⟩ [ən], ⟨email⟩ [eiˈmɑj], ⟨gestel⟩ [χəˈstɛl], ⟨gezel⟩ [χəˈzɛl], ⟨gezwel⟩ [χəˈzʋɛl], ⟨het⟩ [ət], ⟨je⟩ [jə], ⟨m'n⟩ [mən], ⟨me⟩ [mə], ⟨miljoen⟩ [məlˈjun], ⟨mislopen⟩ [ˈmɪsloupən], ⟨m’n⟩ [mən], ⟨nogal⟩ [nɔˈχɑl], ⟨onderdruk⟩ [ˈɔndəɹdrʏk], ⟨onderdrukken⟩ [ˈɔndəɹdrʏkən], ⟨ongelijk⟩ [ˈɔŋχəlɛik], ⟨overkomen⟩ [ouvəɹˈkoumən], ⟨overleg⟩ [ouvəɹˈlɛχ], ⟨overleggen⟩ [ouvəɹˈlɛχən], and 22 more in the spec file.
 
 Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ksi], ⟨-cties⟩ [ksis], ⟨-ntie⟩ [nsi], ⟨-nties⟩ [nsis], ⟨-ptie⟩ [psi], ⟨-pties⟩ [psis], ⟨-stie⟩ [sti], ⟨-sties⟩ [stis], ⟨-tie⟩ [tsi], ⟨-ties⟩ [tsis].
@@ -265,7 +258,7 @@ Grammatical endings: ⟨-air⟩ [ɛːɹ], ⟨-aire⟩ [ɛːrə], ⟨-ctie⟩ [ks
 <!-- atlas:rules begin -->
 ## Rules
 
-The spec applies 292 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
+The spec applies 294 allophone rules after the letters are read. The change column is built from the rule's conditions. The example and the citation are quoted from the rule's note in the spec file. A dash means that the note holds no worked example or no dated citation.
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
@@ -495,6 +488,8 @@ The spec applies 292 allophone rules after the letters are read. The change colu
 | `NL_EN_GING_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨i⟩, with more context in the spec | - | - |
 | `NL_EN_GELD_BOUNDARY` | /ŋ/ → [χ], after [ə] [eː], spelled ⟨ng⟩, after ⟨e⟩, before ⟨e⟩, with more context in the spec | - | - |
 | `NL_NG_BEFORE_R_INITIAL` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, before ⟨r⟩, with more context in the spec | - | - |
+| `NL_NG_EEN_GOOIEN` | /ŋ/ → [ŋχ], spelled ⟨ng⟩, after ⟨ee⟩, before ⟨ooi⟩ | - | - |
+| `NL_UY_BEFORE_VOWEL` | /œy/ → [yj], spelled ⟨uy⟩, before ⟨a⟩ ⟨o⟩ ⟨u⟩ ⟨è⟩ ⟨é⟩ | - | - |
 | `NL_AAN_G_BOUNDARY` | /ŋ/ → [ŋχ], before a vowel, spelled ⟨ng⟩, after ⟨aa⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN_NUMERAL` | /n/ → [n], spelled ⟨n⟩, after ⟨e⟩, before ⟨v⟩, with more context in the spec | - | - |
 | `NL_LINKING_EN` | /n/ → ∅, after [ə], spelled ⟨n⟩, after ⟨e⟩, before ⟨b⟩ ⟨f⟩ ⟨h⟩ ⟨j⟩ ⟨l⟩ ⟨m⟩ ⟨p⟩ ⟨pp⟩ and 5 more | ⟨regen-pak⟩ [reɣəpɑk] | - |
