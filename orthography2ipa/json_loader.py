@@ -259,6 +259,7 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         max_onset=int(raw_stress.get("max_onset", 1)),
         max_onset_declared="max_onset" in raw_stress,
         onset_clusters=tuple(raw_stress.get("onset_clusters", ())),
+        mark_onsets=tuple(raw_stress.get("mark_onsets", ())),
         constrain_mark_onsets=bool(
             raw_stress.get("constrain_mark_onsets", True)),
         cliticless_words=tuple(raw_stress.get("cliticless_words", ())),

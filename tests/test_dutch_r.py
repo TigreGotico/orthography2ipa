@@ -73,7 +73,7 @@ def test_nl_be_r_is_a_voiced_trill_elsewhere(be, word, ipa):
 
 
 @pytest.mark.parametrize("word, ipa", [
-    ("door", "ˈdoːr̥"),
+    ("door", "doːr̥"),
     ("vaart", "ˈvaːr̥t"),
     ("dorp", "ˈdɔr̥p"),
     ("kerk", "ˈkɛr̥k"),

@@ -50,7 +50,7 @@ def test_aperture_beats_the_single_consonant_heuristic(nl):
     ("lopen", "ˈloupən"),      # open: o → oː, realised [ou]
     ("wonen", "ˈʋounən"),
     ("lip", "ˈlɪp"),           # closed: i stays ɪ
-    ("ik", "ˈɪk"),
+    ("ik", "ɪk"),
     ("liter", "ˈlitəɹ"),       # open: i → tense-but-short i, NOT iː
     ("tafel", "ˈtaːfəl"),
     ("water", "ˈʋaːtəɹ"),

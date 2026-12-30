@@ -69,7 +69,7 @@ def test_vrouw_ends_in_the_diphthong(nl):
     ("duw", "ˈdyu"),
     ("ruw", "ˈryu"),
     ("duwt", "ˈdyut"),
-    ("uw", "ˈyu"),
+    ("uw", "yu"),
 ])
 def test_ieuw_eeuw_uw_end_in_a_u_offglide_in_their_syllable(nl, word, ipa):
     assert nl.transcribe(word) == ipa

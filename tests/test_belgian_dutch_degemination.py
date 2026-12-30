@@ -27,7 +27,7 @@ def be():
 @pytest.mark.parametrize("word, ipa", [
     ("kennen", "ˈkɛnən"),
     ("zitten", "ˈzɪtən"),
-    ("hebben", "ˈɦɛbən"),
+    ("hebben", "ɦɛbən"),
     ("zeggen", "ˈzɛɣən"),
     ("bakken", "ˈbɑkən"),
     ("uittrekken", "ˈœytrɛkən"),

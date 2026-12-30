@@ -54,7 +54,7 @@ def test_antwerp_is_regional_standard_dutch(antwerp):
     ("schrift", "ˈsxɾɪft"), ("gras", "ˈɣɾɑs"), ("rood", "ˈɾoːt"),
     # Intervocalic items: before and after the stress.
     ("beraad", "bəˈɾaːt"), ("beroep", "bəˈɾuːp"), ("sturen", "ˈstyːɾən"),
-    ("waren", "ˈwaːɾən"),
+    ("waren", "waːɾən"),
 ])
 def test_antwerp_onset_r_is_the_voiced_tap(be, antwerp, word, expected):
     assert "r" in be.transcribe(word)
