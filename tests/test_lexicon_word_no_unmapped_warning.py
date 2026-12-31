@@ -19,9 +19,9 @@ def test_a_lexicon_word_raises_no_unmapped_warning():
 
 def test_a_word_without_an_entry_still_warns():
     g2p = G2P("nl-NL", pipeline=Pipeline(lexicon={"jørgen": "jœrən"}))
-    with pytest.warns(UserWarning, match="U\\+00F8"):
-        word = g2p.transcribe_detailed("Bjørn").words[0]
-    assert word.unmapped == ("ø",)
+    with pytest.warns(UserWarning, match="U\\+0142"):
+        word = g2p.transcribe_detailed("Słup").words[0]
+    assert word.unmapped == ("ł",)
 
 
 def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter():

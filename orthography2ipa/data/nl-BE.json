@@ -1061,7 +1061,9 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "aa"
+        "aa",
+        "áa",
+        "áá"
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",

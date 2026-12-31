@@ -2206,6 +2206,18 @@
       "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
     },
     {
+      "id": "NL_A_TREMA_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_A_TREMA_LAX",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
       "id": "NL_NG_EEN_GOOIEN",
       "phonemes": [],
       "surface": "",
