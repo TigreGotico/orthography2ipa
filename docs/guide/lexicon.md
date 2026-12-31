@@ -55,21 +55,21 @@ The text of the element is the spelling, and it is not decoration. Cross-word ru
 
 The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. A deprecated normalize plugin gets the same plain runs. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
 
-### The full form of a function word
+### Another form of a function word
 
-Some function words have a weak form and a full form. The spec writes the weak form, and a lexicon entry does not change it, because these words are in `cliticless_words`. Dutch ⟨het⟩ is an example: the ANS gives a strong form [hɛt] and a weak form [ət] ([ANS §1.2.5.1](https://e-ans.ivdnt.org/topics/pid/topic-15923931507886422)). To use another form in a full text, put the markup around each occurrence before the engine reads the text:
+Some function words have a weak form and a strong form. The spec writes the weak form, and a lexicon entry does not change it, because these words are in `cliticless_words`. Dutch ⟨het⟩ is an example: the ANS gives a strong form [hɛt] and a weak form [ət] ([ANS §1.2.5.1](https://e-ans.ivdnt.org/topics/pid/topic-15923931507886422)). To use another form in a full text, put the markup around each occurrence before the engine reads the text:
 
 ```python
 >>> import re
->>> def full_het(text, ph="ɦət"):
+>>> def force_het(text, ph):
 ...     return re.sub(r"\bhet\b", rf'<phoneme ph="{ph}">\g<0></phoneme>', text, flags=re.I)
 >>> G2P("nl-NL").transcribe("Ik zie het huis.")
 'ˈɪk ˈzi ət ˈɦœys'
->>> G2P("nl-NL").transcribe(full_het("Ik zie het huis."))
-'ˈɪk ˈzi ɦət ˈɦœys'
+>>> G2P("nl-NL").transcribe(force_het("Ik zie het huis.", "ɦɛt"))
+'ˈɪk ˈzi ɦɛt ˈɦœys'
 ```
 
-For a voice, use the same function on the training text and on the text that the voice speaks.
+The form [ɦət] keeps the weak vowel and adds the [ɦ]: `force_het(text, "ɦət")`. Apply the function one time, to text with no markup, because a tag inside a tag raises `MarkupError`. For a voice, use the same form in the training text and in the text that the voice speaks.
 
 ### The inventory check
 
