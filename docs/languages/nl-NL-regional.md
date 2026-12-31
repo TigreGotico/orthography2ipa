@@ -128,7 +128,7 @@ Van de Velde (2016, p. 10) gives the rate of voiced word-initial v in the north:
 
 > *"Op die manier ontdekten we dat in het noorden van Nederland de v aan het begin van een woord in slechts 9% van de gevallen als een v wordt uitgesproken. Ze zeggen in het noorden dus meestal 'fier' als het cijfer vier is bedoeld."*
 
-So the voiceless [f] is the majority value, with 91% of the tokens. The spec gives ⟨v⟩ the value [f] at the start and at the end of a word in its own positional map. The source measures the start of the word only, so a ⟨v⟩ inside a word keeps the `nl-NL` value: `over` [ˈouvəɹ].
+So the voiceless [f] is the majority value, with 91% of the tokens. The spec gives ⟨v⟩ the value [f] at the start and at the end of a word in its own positional map. The source measures the start of the word only, so a ⟨v⟩ inside a word keeps the `nl-NL` value: `over` [ˈouvəɹ]. `nl-NL` has the grapheme ⟨veld⟩, one unit that the entry for ⟨v⟩ does not reach, so the rule `NL_GRONINGE_INITIAL_VELD` gives its [f].
 
 | Word | `nl-NL` | `nl-NL-x-groninge` |
 |:---|:---|:---|
@@ -136,6 +136,7 @@ So the voiceless [f] is the majority value, with 91% of the tokens. The spec giv
 | `fier` | [ˈfiːɹ] | [ˈfiːɹ] |
 | `vader` | [ˈvaːdəɹ] | [ˈfaːdəɹ] |
 | `voorvader` | [ˈvoᵊɹvaːdəɹ] | [ˈfoᵊɹvaːdəɹ] |
+| `veld` | [ˈvɛlt] | [ˈfɛlt] |
 | `over` | [ˈouvəɹ] | [ˈouvəɹ] |
 
 ### The uvular g
