@@ -195,6 +195,10 @@
   "it-IT.jsonl",
   16
  ],
+ "joined_words": [
+  "pt-PT-joined.jsonl",
+  19
+ ],
  "mark_closed": [
   "nl-NL.jsonl",
   46
@@ -460,8 +464,8 @@
   1
  ],
  "words": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-PT-joined.jsonl",
+  19
  ],
  "written_codas": [
   "pt-BR.jsonl",
