@@ -55,6 +55,22 @@ The text of the element is the spelling, and it is not decoration. Cross-word ru
 
 The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. A deprecated normalize plugin gets the same plain runs. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
 
+### The full form of a function word
+
+Some function words have a weak form and a full form. The spec writes the weak form, and a lexicon entry does not change it, because these words are in `cliticless_words`. Dutch ⟨het⟩ is an example: the ANS gives a strong form [hɛt] and a weak form [ət] ([ANS §1.2.5.1](https://e-ans.ivdnt.org/topics/pid/topic-15923931507886422)). To use another form in a full text, put the markup around each occurrence before the engine reads the text:
+
+```python
+>>> import re
+>>> def full_het(text, ph="ɦət"):
+...     return re.sub(r"\bhet\b", rf'<phoneme ph="{ph}">\g<0></phoneme>', text, flags=re.I)
+>>> G2P("nl-NL").transcribe("Ik zie het huis.")
+'ˈɪk ˈzi ət ˈɦœys'
+>>> G2P("nl-NL").transcribe(full_het("Ik zie het huis."))
+'ˈɪk ˈzi ɦət ˈɦœys'
+```
+
+For a voice, use the same function on the training text and on the text that the voice speaks.
+
 ### The inventory check
 
 The engine checks `ph` against the phoneme inventory of the spec. That inventory is `phoneme_inventory(spec, lexicon)`: each segment the spec and the lexicon of the engine can emit. A slot can emit a palatalization mark ʲ or a labialization mark ʷ before its first base letter, or a bare length mark ː. Each of these marks belongs to the segment before the slot. The inventory joins ʲ and ʷ to each stop, fricative, nasal and liquid of the spec that carries neither mark, and it joins ː to each segment. A join never adds a second mark. A token with both marks, such as `dʷʲ`, is in the inventory only when the spec data writes it, and only in the order the data writes. A spec that declares the shadda ⟨ّ⟩ gets no ː joins, because its engine doubles the letter before a shadda. The script label of the spec does not matter. So the inventory holds tokens such as `pʲ` and `aː` and never a lone `ʲ`, `ʷ` or `ː`. The joins follow the sound class and not the spelling, so the inventory can hold a token that no word produces. A symbol outside it raises `MarkupError`. The check makes the feature safe. A TTS frontend builds its embedding table from the inventory before it trains. A symbol that appears only at inference has no vector, so each word that carries it is mispronounced, permanently and without a sign.
