@@ -404,4 +404,4 @@ def test_groningen_inherits_the_uvular_g_of_nl_nl():
     raw = json.loads((DATA / f"{GRONINGEN}.json").read_text(encoding="utf-8"))
     assert "g" not in raw.get("positional_graphemes", {})
     assert "berg" not in raw.get("positional_graphemes", {})
-    assert "allophone_rules" not in raw
+    assert [r["id"] for r in raw["allophone_rules"]] == ["NL_GRONINGE_INITIAL_VELD"]
