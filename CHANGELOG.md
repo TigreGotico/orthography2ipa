@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.4.3a1](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.2a1...12.4.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): Groningen veld has the voiceless initial v of its region [\#3518](https://github.com/TigreGotico/orthography2ipa/pull/3518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.4.2a1](https://github.com/TigreGotico/orthography2ipa/tree/12.4.2a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.1a2...12.4.2a1)
@@ -339,10 +347,6 @@
 ## [10.4.7a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.7a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.6a2...10.4.7a1)
-
-**Merged pull requests:**
-
-- fix\(it\): read verb endings, accented diphthongs and long sci [\#3395](https://github.com/TigreGotico/orthography2ipa/pull/3395) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.4.6a2](https://github.com/TigreGotico/orthography2ipa/tree/10.4.6a2) (2026-12-25)
 
