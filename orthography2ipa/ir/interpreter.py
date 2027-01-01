@@ -197,10 +197,15 @@ class Interpreter:
         self._exceptions = dict(self.word["exceptions"])
         self._fragment_words = dict(self.word.get("words", ()))
         self._apostrophe_suffixes = dict(self.word.get("apostrophe_suffixes", ()))
+        compounds = self.word.get("compounds") or {"last_parts": (), "joins": ()}
+        self._last_parts = frozenset(compounds["last_parts"])
+        self._last_part_lengths = sorted({len(part) for part in self._last_parts}, reverse=True)
+        self._joins = tuple(compounds["joins"])
         self._tokens: Dict[str, Tuple[Token, ...]] = {}
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._bare_joins = tuple(row for row in self._joins if not self.stress or self.stress["mark"] not in row[0])
         self._marked = (frozenset(self.stress["marked"])
                         if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
@@ -812,6 +817,53 @@ class Interpreter:
     def _suffix_after(ipa: str, suffix: str) -> str:
         """*suffix* without a first sound that already ends *ipa*."""
         return suffix[1:] if ipa.endswith(suffix[:1]) else suffix
+
+    def _last_part(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (first, last) when the longest part of ``word.compounds`` that
+        ends it leaves a word before it, and *word* is no such part (3.5.6)."""
+        lowered = self.casefold(word)
+        if lowered in self._last_parts:
+            return None
+        for length in self._last_part_lengths:
+            first = lowered[:-length]
+            if (len(first) >= 3 and lowered[-length:] in self._last_parts and self._has_vowel(first)
+                    and all(self._c(c, "alpha") for c in lowered)
+                    and not (self.stress and first in self.stress.get("prefixes", ()))):
+                return word[:-length], word[-length:]
+        return None
+
+    def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
+        """The two parts of *word*, each with its part of *key*. The key decides the cut,
+        and a combining mark of *word* stays with the letter before it. A key with other
+        letters, from a ``respell`` row that fits only one of the two, does not count."""
+        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
+        if key is not None and len(key) != len(letters):
+            key = None
+        listed = self._last_part(key or word)
+        if key is None or listed is None:
+            return listed and ((listed[0], None), (listed[1], None))
+        cut = letters[len(listed[0])]
+        return tuple((part, entry if entry != part else None) for part, entry in zip((word[:cut], word[cut:]), listed))
+
+    @staticmethod
+    def _seam(first: str, last: str, joins) -> Tuple[Tuple[str, str], Tuple[Tuple[str, str, str, str], ...]]:
+        """*first* and *last* after the first row of *joins* that fits them, and that row."""
+        for row in joins:
+            left, right, left_out, right_out = row
+            if first.endswith(left) and last.startswith(right):
+                return (first[:len(first) - len(left)] + left_out, right_out + last[len(right):]), (row,)
+        return (first, last), ()
+
+    def _join_parts(self, first: str, last: str, paths=()) -> Tuple[Tuple[str, str], tuple]:
+        """The readings of the two parts of a compound as they meet: the stress of the
+        first part, then the first row of ``joins`` that fits the seam (3.5.6). The
+        *paths* of the first part have no stress mark and try the row of the reading first."""
+        mark = self.stress["mark"] if self.stress else ""
+        last = last.replace(mark, "")
+        joined, row = self._seam(first if mark in first else mark + first, last, self._joins)
+        joins = (*((left.replace(mark, ""), right, left_out.replace(mark, ""), right_out)
+                   for left, right, left_out, right_out in row), *self._bare_joins) if paths else ()
+        return joined, tuple((self._seam("".join(segments), last, joins)[0], cost) for segments, cost in paths)
 
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
@@ -2953,6 +3005,11 @@ class Interpreter:
         plain = override is None and key is None
         elided = self._elided_hosts(word) if plain else []
         suffixed = self._apostrophe_suffix(word) if override is None and not elided else None
+        parts = self._last_part_keyed(word, key) if override is None and not elided and not suffixed else None
+        if parts is not None:
+            first, last = (self.transcribe_word(part, width, lexicon, key=entry) for part, entry in parts)
+            joined, paths = self._join_parts(first.ipa, last.ipa, first.paths)
+            return WordResult(word, "".join(joined), self._dropped(word), paths, False, first.override and last.override, key)
         split = self.noncohering_split(word) if plain and not elided and not suffixed else None
         if suffixed is not None:
             listed = self._apostrophe_suffix(key) if key is not None else None

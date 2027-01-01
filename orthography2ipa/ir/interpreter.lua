@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 7}
+M.SPEC_VERSION = {1, 8}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -36,7 +36,7 @@ M.SEMANTICS = {
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 2, apostrophe_suffixes = 1, collapse_geminates = 1, context_beam = 1,
+  internal_apostrophe = 1, apostrophe_elision = 2, apostrophe_suffixes = 1, last_parts = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, joined_words = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
@@ -312,6 +312,7 @@ local LAYOUT = Ob{
                   positional = Lt(Pr(PRED, Lt(S_)))}),
   fallback = SSET,
   word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_, apostrophe_suffixes = Lt(Lt(S_)),
+            compounds = Ob{last_parts = SSET, joins = Lt(Lt(S_))},
             collapse_geminates = I_, context_beam = I_, tone_dock = Lt(S_), clitic_marks = SSET, silent_stress_marks = SSET,
             virama_final = S_},
   beam = Ob{tilde = S_},
@@ -728,6 +729,17 @@ function M.new(doc, donors)
   self._fragment_words = {}
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
+  if self.word.compounds ~= nil then
+    self._last_parts, self._last_part_lengths = setof(self.word.compounds.last_parts), {}
+    local lengths = {}
+    for part in pairs(self._last_parts) do
+      if not lengths[slen(part)] then
+        lengths[slen(part)] = true
+        self._last_part_lengths[#self._last_part_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._last_part_lengths, function(a, b) return a > b end)
+  end
   self.stress = ir.stress
   self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
@@ -1491,6 +1503,39 @@ end
 -- A sound that ends the host and begins the suffix is written once.
 local function join_suffix(ipa, suffix)
   return ipa .. (endswith(ipa, sl(suffix, 0, 1)) and sl(suffix, 1) or suffix)
+end
+
+-- word as its first and its last part, when the longest part of word.compounds
+-- that ends it leaves a word before it, and word is no such part (3.5.6).
+function P:_last_part(word)
+  if self._last_parts == nil then return nil end
+  local lowered = self:casefold(word)
+  if self._last_parts[lowered] then return nil end
+  local size = slen(lowered)
+  for _, length in ipairs(self._last_part_lengths) do
+    if size - length >= 3 and self._last_parts[sl(lowered, size - length)] then
+      local first = sl(lowered, 0, size - length)
+      local fits = self:_has_vowel(first)
+      for _, c in ipairs(chars(lowered)) do fits = fits and self:_c(c, "alpha") end
+      for _, prefix in ipairs(self.stress and self.stress.prefixes or {}) do fits = fits and first ~= prefix end
+      if fits then return sl(word, 0, slen(word) - length), sl(word, slen(word) - length) end
+    end
+  end
+  return nil
+end
+
+-- The readings of the two parts of a compound as one: the stress of the first
+-- part, then the first row of joins that fits the seam.
+function P:_join_parts(first, last)
+  local mark = self.stress and self.stress.mark or ""
+  last = sreplace(last, mark, "")
+  if not contains(first, mark) then first = mark .. first end
+  for _, row in ipairs(self.word.compounds.joins) do
+    if endswith(first, row[1]) and startswith(last, row[2]) then
+      return sl(first, 0, slen(first) - slen(row[1])) .. row[3] .. row[4] .. sl(last, slen(row[2]))
+    end
+  end
+  return first .. last
 end
 
 function P:_override_for(word)
@@ -4084,6 +4129,10 @@ function P:transcribe_word(word, width)
   end
   local host, tail = self:_apostrophe_suffix(word)
   if host ~= nil then return join_suffix(self:transcribe_word(host, width), tail) end
+  local first, last = self:_last_part(word)
+  if first ~= nil then
+    return self:_join_parts(self:transcribe_word(first, width), self:transcribe_word(last, width))
+  end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)

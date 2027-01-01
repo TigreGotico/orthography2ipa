@@ -120,6 +120,9 @@ word.words: list of list of s
 word.internal_apostrophe: i
 word.apostrophe_elision: i
 word.apostrophe_suffixes: list of list of s
+word.compounds: object
+word.compounds.last_parts: sset
+word.compounds.joins: list of list of s
 word.collapse_geminates: i
 word.context_beam: i
 word.tone_dock: list of s
@@ -798,7 +801,7 @@ So a host lexicon hit on the raw key beats an exception on the stripped key. The
 
 `word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is the exception of a cliticless word, the host lexicon, `word.words`, and then `word.exceptions` (semantics version 2 of `overrides`). `word.words` is looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of ten parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling`, `"pause": true` and `"scope": "word"` with `at` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of eleven parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling`, `"pause": true` and `"scope": "word"` with `at` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the reading of the host. With an override of the host, the join takes the override. With no override, the interpreter transcribes the last host of `elided_hosts(word)` as a word of its own and joins the clitics to it from the last one to the first one, so the clitic changes no stress, no composition and no word condition of the host (Italian `l'ultima` [ˈlultima], semantics version 2 of `apostrophe_elision`). `noncohering_split` and the graphemes of the whole word do not apply to such a word. The clitic reads its own letters in the word up to the next apostrophe. After the allophone passes, the slot of the first letter of the host holds the host's reading without its stress marks, and one more pass runs, so a sound rule of the clitic sees the first sound of the host (pt-BR `d'escola` [d͡ʒisˈkɔlɐ]). The beam candidates of the word are the candidates of the host, each after the clitic. The join segments the clitic's IPA with primitive 11 on `atoms.mark`, so that a long affricate is one segment, and reads the `ipa_vowel` bit of each segment.
 
@@ -878,6 +881,26 @@ apostrophe_suffix(word):                                     # _apostrophe_suffi
 ```
 
 The step runs for a word with no override (3.5) and no elided host. The interpreter transcribes `word[:i]` as a word of its own, with its override and its stress, and joins `ipa` to its reading and to each of its beam candidates. The join writes a char once when it ends the host's IPA and begins `ipa`: Dutch `Max's` is [ˈmɑks]. The suffix changes no stress and no vowel of the host: `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word.
+
+#### 3.5.6 Listed last part of a compound
+
+The `compounds` part of a fragment gives a compound the reading that its last part has as a word. The rules read a compound letter by letter, so they give Dutch *reddingsteam* the vowels of a native word and not the [i] of the entry *team*. The part has the keys `last_parts`, a list of words of letters in lowercase NFC, and `joins`, an optional list of objects with the strings `left`, `right`, `left_out` and `right_out`. `right` can be empty and then fits each last part. `langs` narrows a join to some languages. The part needs `langs`, and the table of the last fragment in scope applies. The compiler writes it as `word.compounds`, with the semantics version `last_parts`, and a join as the list `[left, right, left_out, right_out]`.
+
+```
+last_part(word):                                             # _last_part
+  lw = casefold(word); if lw is in last_parts: return none
+  for p in last_parts that end lw, longest first:
+    first = lw without p
+    keep (word without its last len(p) chars, those chars) when first has 3 chars or more and one of them has bit orth_vowel,
+      each char of lw has bit alpha, and first is no entry of stress.prefixes
+join(first, last):                                           # _join_parts
+  remove stress.mark from last; put stress.mark before first if first has none
+  for the first row of joins where first ends with left and last begins with right: write left_out and right_out in their place
+```
+
+The step runs for a word with no override (3.5), no elided host and no suffix after an apostrophe. The interpreter transcribes each part as a word of its own, with its override, and joins the two readings. The first part can be such a compound again. A beam candidate of the first part takes the best reading of the last part, and has no stress mark. A host that changes the spelling of a word before the graphemes looks up the two parts of the original spelling. `noncohering_split`, `contact` and the allophone rules do not apply across the seam, so `joins` states what happens there (Dutch `["k", "d", "ɡ", "d"]`). A row with more sounds goes before a row that it contains.
+
+The list decides which words are compounds. A word of the list is not divided, so the list can hold words that only look like compounds: with *daten* and *soldaten* in it, Dutch *soldaten* is one word and *beroepssoldaten* ends in *soldaten*. The reading of a listed word with no override is the one of the rules.
 
 ### 3.6 Allophony (S7)
 
@@ -1980,6 +2003,7 @@ An optional field that changes output has its own version too. The manifest list
 | `word.internal_apostrophe` | `internal_apostrophe` |
 | `word.apostrophe_elision` | `apostrophe_elision` |
 | `word.apostrophe_suffixes` | `apostrophe_suffixes` |
+| `word.compounds` | `last_parts` |
 | `word.collapse_geminates` | `collapse_geminates` |
 | `word.context_beam` | `context_beam` |
 | `word.clitic_marks` | `clitic_marks` |
@@ -2133,6 +2157,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
 | 1.6 | A hyphenated key in `word.exceptions` or `word.words`, which reads a hyphen run as one word (3.11) | `joined_words` |
 | 1.7 | The field `word.apostrophe_suffixes` (3.5.5) | `apostrophe_suffixes` |
+| 1.8 | The field `word.compounds` (3.5.6) | `last_parts` |
 
 ## 9. Semantic changes from the rules engine
 
