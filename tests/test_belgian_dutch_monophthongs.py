@@ -14,7 +14,7 @@ def test_no_rule_writes_a_northern_vowel(code):
     assert [r.id for r in get(code).allophone_rules if any(v in (r.surface or "") for v in NORTHERN)] == []
 
 
-# INT pronunciation data: reflectie reː.ˈflɛk.siː, leproos leː.ˈproːs, rekwisiet reː.kʋiː.ˈsiːt, debrailleren.
-@pytest.mark.parametrize("word, reading", [("rekwisieten", "reːkwiˈzitən"), ("debrailleren", "deːbraːiˈleːrən"), ("reflecteren", "reːflɛkˈteːrən")])
+# INT pronunciation data: rekwisiet reː.kʋiː.ˈsiːt, declareren deː.klaː.ˈreː.rə, declarant deː.klaː.ˈrɑnt.
+@pytest.mark.parametrize("word, reading", [("rekwisieten", "reːkwiˈzitən"), ("declareren", "deːklaːˈreːrən"), ("declarant", "deːklaːˈrɑnt")])
 def test_an_unstressed_open_e_before_a_liquid_onset(word, reading):
     assert G2P("nl-BE").transcribe(word) == reading
