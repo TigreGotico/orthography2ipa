@@ -55,7 +55,7 @@ FREE = frozenset({
     "graphemes", "positional_graphemes", "allophones", "phonemes", "urls", "wikipedia", "location", "timespan",
     "sources", "ancestors", "audit", "valid_ceiling", "orthography_standard", "tone_inventory", "tone_rules",
     "optional_marks", "dependent_vowels", "vowel_graphemes", "consonant_nuclei", "consonant_marks",
-    "preposed_vowels", "codas", "fold_diacritics", "drop_sandhi", "apostrophe_suffixes",
+    "preposed_vowels", "codas", "fold_diacritics", "drop_sandhi",
     "stress.onset_clusters", "stress.mark_onsets", "stress.diphthongs", "stress.ipa_diphthongs",
     "stress.marked_vowels",
     "stress.vowel_letters", "stress.mark_closed_onsets", "stress.mark_closed_vowels",
