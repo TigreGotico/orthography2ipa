@@ -114,6 +114,17 @@ def test_a_mark_stage_keeps_the_last_part(marked):
     assert engine.transcribe(f"{bare}'s").endswith(f"{last}s")
 
 
+@pytest.mark.parametrize("row", [("sportclubteam", "sportteam"), ("spórtclubteam", "sportteam")])
+def test_a_respelled_compound_keeps_its_letters(row):
+    """A ``respell`` row that fits only the marked or only the bare spelling."""
+    fragment = {**FRAGMENT, "respell": {"words": dict([row])}}
+    engine = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, fragments=[fragment],
+                                            mark=lambda text: text.replace("sportclubteam", "spórtclubteam")))
+    plain = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, fragments=[FRAGMENT]))
+    read = "spórtclubteam" if row[0] == "sportclubteam" else "sportteam"
+    assert engine.transcribe("sportclubteam") == plain.transcribe(read)
+
+
 def test_the_confidence_does_not_depend_on_the_normal_form(engine):
     assert engine.word_confidence(unicodedata.normalize("NFD", "diëtiststation")) == engine.word_confidence("diëtiststation") == 1
 

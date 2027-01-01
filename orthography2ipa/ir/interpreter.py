@@ -834,11 +834,14 @@ class Interpreter:
 
     def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
         """The two parts of *word*, each with its part of *key*. The key decides the cut,
-        and a combining mark of *word* stays with the letter before it."""
+        and a combining mark of *word* stays with the letter before it. A key with other
+        letters, from a ``respell`` row that fits only one of the two, does not count."""
+        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
+        if key is not None and len(key) != len(letters):
+            key = None
         listed = self._last_part(key or word)
         if key is None or listed is None:
             return listed and ((listed[0], None), (listed[1], None))
-        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
         cut = letters[len(listed[0])]
         return tuple((part, entry if entry != part else None) for part, entry in zip((word[:cut], word[cut:]), listed))
 
