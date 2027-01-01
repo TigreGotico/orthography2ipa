@@ -79,6 +79,24 @@
     "íj": [
       "ɛi"
     ],
+    "ée": [
+      "eː"
+    ],
+    "óuw": [
+      "ɑu"
+    ],
+    "áuw": [
+      "ɑu"
+    ],
+    "óei": [
+      "ui"
+    ],
+    "óoi": [
+      "oːi"
+    ],
+    "áai": [
+      "aːi"
+    ],
     "áú": [
       "ɑu"
     ],
@@ -93,6 +111,33 @@
     ],
     "óí": [
       "ɔi"
+    ],
+    "áa": [
+      "aː"
+    ],
+    "óo": [
+      "oː"
+    ],
+    "úu": [
+      "y"
+    ],
+    "íe": [
+      "i"
+    ],
+    "óe": [
+      "u"
+    ],
+    "óu": [
+      "ɑu"
+    ],
+    "áu": [
+      "ɑu"
+    ],
+    "éi": [
+      "ɛi"
+    ],
+    "úi": [
+      "œy"
     ],
     "íéu": [
       "jøː"
@@ -132,6 +177,48 @@
     ],
     "ü": [
       "y"
+    ],
+    "à": [
+      "ɑ"
+    ],
+    "â": [
+      "ɑ"
+    ],
+    "ã": [
+      "ɑ"
+    ],
+    "ò": [
+      "ɔ"
+    ],
+    "ô": [
+      "ɔ"
+    ],
+    "ì": [
+      "ɪ"
+    ],
+    "î": [
+      "ɪ"
+    ],
+    "ù": [
+      "ʏ"
+    ],
+    "û": [
+      "ʏ"
+    ],
+    "ä": [
+      "ɛ"
+    ],
+    "å": [
+      "ɔ"
+    ],
+    "ø": [
+      "øː"
+    ],
+    "ç": [
+      "s"
+    ],
+    "ñ": [
+      "nj"
     ],
     "b": [
       "b"
@@ -470,6 +557,12 @@
     ],
     "ʒ": [
       "ʒ"
+    ],
+    "œː": [
+      "œː"
+    ],
+    "ɒː": [
+      "ɒː"
     ]
   },
   "collapse_geminates": true,
@@ -494,7 +587,7 @@
       "notes": "French adstrate: centuries of Burgundian/French influence in S. Netherlands; cf. van der Wal (2008)"
     }
   ],
-  "notes": "Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ]. Gussenhoven (1992, JIPA 22, p. 45) has one dorsal fricative in the consonant chart, uvular, \"χ gat 'hole'\", and his transcription (p. 47) writes it for ⟨g⟩ and ⟨ch⟩: vraag [fɾaːχ], begon [bəχɔn], krijgen [kɾɛiχə], zich [zɪχ], dichter [dɪχtəɾ], slechts [slɛχs]. Verhoeven (2005, JIPA 35(2), p. 244): \"Belgian Dutch has a voiced and voiceless velar fricative: these are absent in the Netherlands. The Netherlands has a voiceless uvular fricative which does not occur in Belgian Dutch.\" The grapheme table keeps the phoneme /ɣ/ for ⟨g⟩, and the positional entry states its [χ] in every position, so the syllabifier still keeps ⟨s⟩+⟨g⟩ apart (as-gat) while ⟨sch⟩ opens a syllable. nl-BE states the velar pair itself. TENSE MID VOWELS: Gussenhoven (1992, p. 46): \"/eː, øː, oː/ are narrow closing diphthongs ([ei, øy, ou]), except before /ɾ/ in the same word, when they are pronounced [eᵊ, øᵊ, oᵊ]\". The tables keep the phonemes /eː øː oː/, and the NL_MID_TENSE_* rules write the realisation: beet [beit], boot [bout], meer [meᵊɹ]. The chart on the same page keeps /ɛi/ for ⟨ei⟩, so ⟨ee⟩ [ei] and ⟨ij⟩ [ɛi] stay apart. nl-BE disables the rules and keeps the monophthongs. /r/: Gussenhoven (1992, JIPA 22, p. 46): \"/ɾ/ is [ɾ] in the onset, and [ɹ] in the coda; in careful speech, a trill may occur word-initially (the majority of speakers have a uvular, rather than alveolar, realization of /ɾ/).\" The spec writes [r] in the onset, where the page has the tap [ɾ], and [ɹ] in the coda (NL_CODA_R_APPROXIMANT); the [r] of the onset stands for the uvular of most speakers as well. FINAL DEVOICING: b/d/g/v/z devoiced in coda and word-finally. ONSET ⟨v z⟩: the spec keeps the voiced [v z]. The opened sources give a gradient share, not a category. Gussenhoven (1992, JIPA 22, p. 46): \"/v/ tends to be only weakly voiced\"; p. 46 also says \"Progressive devoicing will affect fricatives after obstruents\". Verhoeven (2005, JIPA 35(2), p. 244), after Gussenhoven (1999): \"the Netherlands has a strong tendency to devoice its phonologically voiced fricatives\". Verhoeven & Hageman (2007, Nederlandse Taalkunde 12(2), p. 139) report Van de Velde & Van Hout (2001), which is cited here only as they report it: \"de fricatieven in Nederland gemiddeld slechts in 31% van de gevallen stemhebbend klinken\". On p. 140 they add: \"Zo bleken de fricatieven in het westen van Nederland sterker verstemloosd dan die in het zuid-oosten.\" No opened source states a categorical [f s] for onset ⟨v z⟩, and the share varies by region, so the spec keeps the phonemes. H: breathy [ɦ]. The dialects that drop it lie in the south-west, not the whole south. De Wulf (2003, Taal en Tongval 55, pp. 217-218): \"Veruit het grootste h-loze gebied tekent zich af in het zuidwesten. Het bestrijkt Frans-Vlaanderen, West-Vlaanderen, Oost-Vlaanderen, Zeeland (maar niet de Zuid-Hollandse eilanden), het zuidwesten van Noord-Brabant, ongeveer de westelijke helft van de provincie Antwerpen en de hele provincie Vlaams-Brabant behalve de noordoostelijke periferie\". Outside that area the absence of h- has \"veeleer een insulair karakter\" (p. 218). The dialect h-dropping is not a value of this spec. Sources: van Oostendorp (2000), Gussenhoven (1992), Booij (1995). COMPOUND-FINAL SECONDARY STRESS (Booij 1995, ch. 5): non-head members of a compound carry secondary stress and resist the unstressed e -> schwa reduction that a plain unstressed syllable undergoes; the closed set of toponymic/compound-final graphemes ⟨berg⟩/⟨veld⟩/⟨kerk⟩/⟨brecht⟩ is pinned to its unreduced [ɛ] realisation for this reason (Aalbert-style ⟨bert⟩ was left out: wikipron gold is split roughly evenly between [ɛrt] compound forms and [ərt] given-name forms, so no closed rule is safely citable there). ⟨veld⟩ is positionally scoped (positional_graphemes, word_final vs. default) rather than a plain unconditional grapheme: a plain grapheme maximal-munch matches inside ordinary inflected forms too (velden), where the ⟨d⟩ is NOT in coda (onset of the following syllable) and must stay voiced per the regular d positional rules above -- only word-final ⟨veld⟩ gets the devoiced [t]. ⟨berg⟩ needs no such split, because its ⟨g⟩ is [χ] in every position. ⟨kerk⟩/⟨brecht⟩ need no such split: ⟨k⟩ and ⟨ch⟩ never alternate in Dutch, so the same surface form is correct word-finally and word-internally (kerken, Hubrecht). The adjectival/toponymic suffix ⟨isch⟩ ([-is], ⟨ch⟩ silent, per the existing word-final ⟨sch⟩ -> [s] rule) is likewise pinned as a fixed grapheme rather than derived, since it is a single closed morpheme. HETEROMORPHEMIC ⟨tj⟩ (Booij 1995, ch. 2-3): the digraph ⟨tj⟩ was previously pinned to a single palatalized/affricate segment ([tʲ]/[tʃ]); WikiPron gold shows this is wrong for the overwhelming majority of ⟨tj⟩ words, both the productive diminutive suffix -tje/-etje attached after a stem-final plosive (katje, potje, witje: coda /t/ + suffix onset /j/ across the morpheme boundary, no coalescence) and word-initial ⟨tj-⟩ placenames (Tjalk, Tjonge): [tj], not [tʲ]. The digraph entry was removed so ⟨tj⟩ falls through to the plain ⟨t⟩+⟨j⟩ graphemes, which also fixes a second-order bug: the coalesced digraph was counted as a single intervocalic consonant by the open-syllable-lengthening rule, wrongly lengthening the stem vowel (witje -> *[ʋiːtʲə] instead of [ʋɪtjə]) because tj is phonemically two segments (a closed syllable), not one. A handful of Frisian-influenced placenames (Tjerkgaast, Tjalhuizum) keep an affricate [tʃ] in gold; that minority variant is lexical, not ruled out here. HETEROMORPHEMIC vs TAUTOMORPHEMIC ⟨tj⟩ (word_exceptions, Booij 1995 ch. 2-3 + WikiPron gold): a small closed set of Malay/Indonesian loanwords (ketjap-family: tjap \"seal/brand\", tjappen, tjaffelen, tjanten, tjetten, tjaptjoi, tjauwmin, tjokvol, matjok, nestje) and Frisian-influenced placenames (Tietjerk, Tjalhuizum, Tjerkgaast, Tjerkwerd) keep ⟨tj⟩ as the coalesced affricate [tʃ] the general rule above no longer produces, because in these words ⟨tj⟩ is TAUTOMORPHEMIC (one morpheme, one syllable onset) rather than the productive diminutive/placename-compound boundary the general rule targets. This is a closed irregular set per AGENTS.md 2 (\"a closed irregular set -> word_exceptions; a productive pattern -> the rule layer\"), not a general grapheme rule, since the vast majority of ⟨tj⟩ tokens (diminutives, word-initial placenames like Tjalk/Tjonge) are the plain [tj] sequence. \"ketjap\" and \"tjalk\" were deliberately NOT added: WikiPron records both the [tj] and [tʃ] pronunciation as attested variants of \"ketjap\" (multi-reference scoring already credits either), and \"tjalk\" is genuinely ambiguous at the same lowercased key -- the placename \"Tjalk\" (Friesland) is gold [tj] while the common noun \"tjalk\" (a sailing barge) is gold [tʃ]; a single override cannot satisfy both senses, so the word is left on the general (majority, placename-consistent) rule. OPEN-SYLLABLE LENGTHENING/TENSING: Open-syllable lengthening / tensing (Booij 1995, ch. 2, and Gussenhoven 1999, JIPA Illustration of Dutch): a single vowel letter is read as the TENSE vowel in an open syllable (ma-ken, lo-pen, u-ren, li-ter) and as the LAX vowel in a closed one (mak-ken, lop, ur-nen, lip). Keyed on syllable APERTURE, so the spec's own syllabifier -- onset-constrained for Dutch -- decides it: a-bri-koos and a-cro-baat have an open first syllable because /br/ and /kr/ are legal Dutch onsets. SHORT TENSE HIGH VOWELS (Booij 1995, ch. 2; Gussenhoven 1999, JIPA Illustration of Dutch): Dutch /i y u/ -- spelt ⟨ie⟩ ⟨uu⟩ ⟨oe⟩ and the open-syllable readings of ⟨i⟩ ⟨u⟩ -- are tense but SHORT, not long; only /eː øː oː aː/ are long. /i/ and /y/ lengthen before /r/ (NL_HIGH_TENSE_LENGTHENING_BEFORE_R_I/_Y). /u/ does NOT: although Booij states the lengthening for the whole series, WikiPron gold is 5.8:1 AGAINST it (78 [uːr] to 450 [ur]) -- boer [bur], aanvoer [aːnvur], beroerd [bərurt] -- and adding the /u/ member measured PER 0.0902 -> 0.0910, WER 0.4444 -> 0.4486 on nl-NL wikipron. The rule is therefore stated per-vowel, not for the series. DIPHTHONGS SPELT WITH ⟨w⟩ (Paardekooper 1987, ABN-uitspraakgids; Zonneveld & Trommelen 1980): ⟨ouw⟩ and ⟨auw⟩ spell the diphthong of ⟨ou⟩, and the ⟨w⟩ has no sound of its own. Paardekooper's key gives one value for \"nou, nauw\" (p. VIII), and Zonneveld & Trommelen write that \"ou has the spelling variants ouw, au, and auw\" (p. 267, note 1). The older spelling ⟨aauw⟩ (blaauw, Graauw) has the same diphthong: in Modern Standard Dutch the velar diphthongs collapsed, \"first 'aau' and 'au' then 'au' and 'ou'\" (Zonneveld & Trommelen 1980, p. 267). Before a vowel Paardekooper hears a transitional w in nauwe, blauwe and does not transcribe it (p. XVIII), so bouwen is [bɑuən]. ⟨eeuw⟩ and ⟨ieuw⟩ \"aan het eind van een woord of van een morfeem voor een medeklinker (eeuwfeest, kieuwbreedte) spreek je uit als eu, resp. iu. Maar voor een klinker is ew en iw normaal\" (p. XVIII): leeuw [leːu], nieuw [niu], leeuwen [leːʋən], nieuwe [niʋə]. Stressed ⟨uw⟩ is [yu] word-finally and before a consonant (\"dyu, ryu, slyu, sxyu, dyubot\"), and before a vowel \"heeft yw de voorkeur\" (\"rywə naast ryuə, dywə naast dyuə\", p. XVIII). Paardekooper's w is the labiodental [ʋ] (\"De w is in het ABN een liptandklank\", p. XVIII). Gussenhoven (1992, JIPA 22, p. 46) has \"/ʋ/ is realized as [β̞] in the coda\". If ⟨eeuw ieuw uw⟩ end in /ʋ/, that rule gives [leːβ̞]. The spec follows Paardekooper, who states the value of these words. ⟨qu⟩ is [kʋ]: Paardekooper (1987, p. 164) writes kwota for quota and kwɑntəm for quantum, and his w is labiodental: \"De w is in het ABN een liptandklank\" (p. XVIII). The French loans with plain [k] (queue kø, quarantaine kɑrɑn'tɛ.nə, p. 164) are words of the lexicon. No opened source gives a spelling class for them, so by rule French ⟨qu⟩ words have [kʋ], and so do the inflected forms of the listed words (etiquettes). The guide writes [ŋ] before ⟨qu⟩ (delinquent delɪŋ'kwɛnt, p. 45; enquête ɑŋ'kɛ.tə, p. 58), but ⟨n⟩ before ⟨qu⟩ stays [n]: only the key ⟨nk⟩ gives [ŋk]. The unstressed suffix ⟨-(e)lijk⟩ is [ələk] (Trommelen & Zonneveld 1992: 115), so the rule NL_LIJK_SCHWA reduces an unstressed ⟨ij⟩ between ⟨l⟩ and ⟨k⟩ to [ə]: ⟨vriendelijk⟩ gives ˈvrindələk, and the stressed ⟨gelijk⟩ keeps χəˈlɛik. A compound or prefixed form that the stress rules misplace, such as ⟨vergelijken⟩, takes the schwa on its stressed stem. DIAERESIS. Taalunie (2016, Technische Handleiding, §2.5.2, p. 20) says that the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\". So ⟨ï ö ü ë⟩ start a syllable and keep the values of ⟨i o u e⟩ there: beïnvloeden [ɪ], egoïst [ɪ], coördinator [oːɔ], variëren [eː], Italië [ə]. ⟨ëe ëi ïe⟩ are the graphemes ⟨ee ei ie⟩ after a hiatus: geëerd, beëindigen, naïef. The umlaut of a loan (föhn, überhaupt) looks the same and has another value (§2.5.3, p. 20), so those words need an entry of their own. ENDING \"tie\" is [tsi] (Algemene Nederlandse Spraakkunst 2020, §1.1.2.1.7), the page gives this value for the west, the middle and the north of the Netherlands: politie, natie. ENDING \"ties\" is [tsis] (Algemene Nederlandse Spraakkunst 2020, §1.1.2.1.7), the page gives this value for the west, the middle and the north of the Netherlands: politie, natie, here with the plural [s]. ENDING \"ntie\" is [nsi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all 300 words of the data (vakantie, attentie), and WikiPron has it in 75 of 113 transcriptions. ENDING \"nties\" is [nsis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all 300 words of the data (vakantie, attentie), and WikiPron has it in 75 of 113 transcriptions, here with the plural [s]. ENDING \"ctie\" is [ksi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (actie, functie). ENDING \"cties\" is [ksis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (actie, functie), here with the plural [s]. ENDING \"ptie\" is [psi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (optie). ENDING \"pties\" is [psis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (optie), here with the plural [s]. ENDING \"stie\" is [sti] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (kwestie, amnestie). ENDING \"sties\" is [stis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (kwestie, amnestie), here with the plural [s]. ENDING \"air\" is [ɛːɹ] (Gussenhoven 1992: 46 for the loan vowel [ɛː]), the French suffix: militair; the page shows the vowel in serre. ENDING \"aire\" is [ɛːrə] (Gussenhoven 1992: 46 for the loan vowel [ɛː]), the French suffix: affaire; the page shows the vowel in serre. WEAK FORMS. The function words de, het, een, te, je, we, ze, me and the clitics 't 'n 'k 'm 'r m'n z'n d'r 's have [ə] and no stress (Algemene Nederlandse Spraakkunst 2020, §1.2.5.1, tables 1 and 2, and §1.1.3.1.8). A plural in ⟨'s⟩ keeps the tense vowel of its singular (INT: zo'n ˈzoːn, foto ˈfoː.toː), and the common ones are word entries: foto's, auto's, opa's. The numeral één has a written mark, so it keeps the full vowel. LOANS (word_exceptions): a loan with a foreign spelling has the reading that the INT pronunciation data (2023) prints, in the symbols of this spec, when it is in the 10,000 most frequent words of a frequency list (computer kɔm.ˈpjuː.tər, chauffeur ʃoː.ˈføːr). The rows of the rarer loans belong in a lexicon package. The same table lists the frequent words with a reduced or a lax vowel that the spelling does not show (relatie rə.ˈlaː.tsiː, kapitein kɑ.piː.ˈtɛin). ANS §1.5.1.2 says that recept, beton, genie and precies always have a schwa for the full vowel of the source language. It gives persoon [pɛrson], monnik [mɔnɪk] and kennis [kɛnɪs] as the canonical forms and the forms with a schwa as reduced ones, so these words keep the full vowel, although INT prints a schwa. China and Amerika have no INT row: they take the consonant and the vowels of Chinees ʃiː.ˈneːs and Amerikaanse aː.meː.riː.ˈkaːn.sə. The Latin ending ⟨eum⟩ is two syllables, and the digraph ⟨eu⟩ hides them, so each word of the INT file in ⟨eum⟩ has a row (museum myː.ˈseː.jʉm, petroleum peː.ˈtroː.leː.jʉm). The words misoffer, misoogst, mispel, haspel, kwispel and gospel have a row from the same file. WORDS WITH THE READING OF INT (word_exceptions): a loan, a word with a reduced vowel or a word with a hidden morpheme boundary has the reading of the INT pronunciation data (2023), in the notation of this spec: boulevard, scooter, selectie, wethouder. A form that INT does not list (boulevards, coupletten) has the reading of its base word and the ending. INT prints ⟨-is⟩ and ⟨-ik⟩ with [ə] (kennis, monnik) and persoon with [pər]; the rows have the full vowel, because ANS §1.5.1.2 names the full vowel as the canonical form and [ə] as its reduction. INT prints an unstressed ⟨a⟩ of an open syllable as [ɑ] in some words (kapitaal) and as [aː] in others; the rows have [aː], the value of the spelling. A word for which INT has two readings has no row. OLD SPELLING IN NAMES: ⟨eij⟩ in Heijn and Meijer is ⟨ij⟩ [ɛi]. ⟨uy uij⟩ are ⟨ui⟩ [œy]. Stroop (2017) on the change of [y] to the diphthong: \"Daardoor veranderde wel de klinker uu in de tweeklank ui, maar de schrijfwijze bleef ’tzelfde, uy of uij.\" The eight Wiktionary words with ⟨uy⟩ (WikiPron) all have [œy]: Cruyff, Bruynzeel, Schuytgraaf.",
+  "notes": "Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ]. Gussenhoven (1992, JIPA 22, p. 45) has one dorsal fricative in the consonant chart, uvular, \"χ gat 'hole'\", and his transcription (p. 47) writes it for ⟨g⟩ and ⟨ch⟩: vraag [fɾaːχ], begon [bəχɔn], krijgen [kɾɛiχə], zich [zɪχ], dichter [dɪχtəɾ], slechts [slɛχs]. Verhoeven (2005, JIPA 35(2), p. 244): \"Belgian Dutch has a voiced and voiceless velar fricative: these are absent in the Netherlands. The Netherlands has a voiceless uvular fricative which does not occur in Belgian Dutch.\" The grapheme table keeps the phoneme /ɣ/ for ⟨g⟩, and the positional entry states its [χ] in every position, so the syllabifier still keeps ⟨s⟩+⟨g⟩ apart (as-gat) while ⟨sch⟩ opens a syllable. nl-BE states the velar pair itself. TENSE MID VOWELS: Gussenhoven (1992, p. 46): \"/eː, øː, oː/ are narrow closing diphthongs ([ei, øy, ou]), except before /ɾ/ in the same word, when they are pronounced [eᵊ, øᵊ, oᵊ]\". The tables keep the phonemes /eː øː oː/, and the NL_MID_TENSE_* rules write the realisation: beet [beit], boot [bout], meer [meᵊɹ]. The chart on the same page keeps /ɛi/ for ⟨ei⟩, so ⟨ee⟩ [ei] and ⟨ij⟩ [ɛi] stay apart. nl-BE disables the rules and keeps the monophthongs. /r/: Gussenhoven (1992, JIPA 22, p. 46): \"/ɾ/ is [ɾ] in the onset, and [ɹ] in the coda; in careful speech, a trill may occur word-initially (the majority of speakers have a uvular, rather than alveolar, realization of /ɾ/).\" The spec writes [r] in the onset, where the page has the tap [ɾ], and [ɹ] in the coda (NL_CODA_R_APPROXIMANT); the [r] of the onset stands for the uvular of most speakers as well. FINAL DEVOICING: b/d/g/v/z devoiced in coda and word-finally. ONSET ⟨v z⟩: the spec keeps the voiced [v z]. The opened sources give a gradient share, not a category. Gussenhoven (1992, JIPA 22, p. 46): \"/v/ tends to be only weakly voiced\"; p. 46 also says \"Progressive devoicing will affect fricatives after obstruents\". Verhoeven (2005, JIPA 35(2), p. 244), after Gussenhoven (1999): \"the Netherlands has a strong tendency to devoice its phonologically voiced fricatives\". Verhoeven & Hageman (2007, Nederlandse Taalkunde 12(2), p. 139) report Van de Velde & Van Hout (2001), which is cited here only as they report it: \"de fricatieven in Nederland gemiddeld slechts in 31% van de gevallen stemhebbend klinken\". On p. 140 they add: \"Zo bleken de fricatieven in het westen van Nederland sterker verstemloosd dan die in het zuid-oosten.\" No opened source states a categorical [f s] for onset ⟨v z⟩, and the share varies by region, so the spec keeps the phonemes. H: breathy [ɦ]. The dialects that drop it lie in the south-west, not the whole south. De Wulf (2003, Taal en Tongval 55, pp. 217-218): \"Veruit het grootste h-loze gebied tekent zich af in het zuidwesten. Het bestrijkt Frans-Vlaanderen, West-Vlaanderen, Oost-Vlaanderen, Zeeland (maar niet de Zuid-Hollandse eilanden), het zuidwesten van Noord-Brabant, ongeveer de westelijke helft van de provincie Antwerpen en de hele provincie Vlaams-Brabant behalve de noordoostelijke periferie\". Outside that area the absence of h- has \"veeleer een insulair karakter\" (p. 218). The dialect h-dropping is not a value of this spec. Sources: van Oostendorp (2000), Gussenhoven (1992), Booij (1995). COMPOUND-FINAL SECONDARY STRESS (Booij 1995, ch. 5): non-head members of a compound carry secondary stress and resist the unstressed e -> schwa reduction that a plain unstressed syllable undergoes; the closed set of toponymic/compound-final graphemes ⟨berg⟩/⟨veld⟩/⟨kerk⟩/⟨brecht⟩ is pinned to its unreduced [ɛ] realisation for this reason (Aalbert-style ⟨bert⟩ was left out: wikipron gold is split roughly evenly between [ɛrt] compound forms and [ərt] given-name forms, so no closed rule is safely citable there). ⟨veld⟩ is positionally scoped (positional_graphemes, word_final vs. default) rather than a plain unconditional grapheme: a plain grapheme maximal-munch matches inside ordinary inflected forms too (velden), where the ⟨d⟩ is NOT in coda (onset of the following syllable) and must stay voiced per the regular d positional rules above -- only word-final ⟨veld⟩ gets the devoiced [t]. ⟨berg⟩ needs no such split, because its ⟨g⟩ is [χ] in every position. ⟨kerk⟩/⟨brecht⟩ need no such split: ⟨k⟩ and ⟨ch⟩ never alternate in Dutch, so the same surface form is correct word-finally and word-internally (kerken, Hubrecht). The adjectival/toponymic suffix ⟨isch⟩ ([-is], ⟨ch⟩ silent, per the existing word-final ⟨sch⟩ -> [s] rule) is likewise pinned as a fixed grapheme rather than derived, since it is a single closed morpheme. HETEROMORPHEMIC ⟨tj⟩ (Booij 1995, ch. 2-3): the digraph ⟨tj⟩ was previously pinned to a single palatalized/affricate segment ([tʲ]/[tʃ]); WikiPron gold shows this is wrong for the overwhelming majority of ⟨tj⟩ words, both the productive diminutive suffix -tje/-etje attached after a stem-final plosive (katje, potje, witje: coda /t/ + suffix onset /j/ across the morpheme boundary, no coalescence) and word-initial ⟨tj-⟩ placenames (Tjalk, Tjonge): [tj], not [tʲ]. The digraph entry was removed so ⟨tj⟩ falls through to the plain ⟨t⟩+⟨j⟩ graphemes, which also fixes a second-order bug: the coalesced digraph was counted as a single intervocalic consonant by the open-syllable-lengthening rule, wrongly lengthening the stem vowel (witje -> *[ʋiːtʲə] instead of [ʋɪtjə]) because tj is phonemically two segments (a closed syllable), not one. A handful of Frisian-influenced placenames (Tjerkgaast, Tjalhuizum) keep an affricate [tʃ] in gold; that minority variant is lexical, not ruled out here. HETEROMORPHEMIC vs TAUTOMORPHEMIC ⟨tj⟩ (word_exceptions, Booij 1995 ch. 2-3 + WikiPron gold): a small closed set of Malay/Indonesian loanwords (ketjap-family: tjap \"seal/brand\", tjappen, tjaffelen, tjanten, tjetten, tjaptjoi, tjauwmin, tjokvol, matjok, nestje) and Frisian-influenced placenames (Tietjerk, Tjalhuizum, Tjerkgaast, Tjerkwerd) keep ⟨tj⟩ as the coalesced affricate [tʃ] the general rule above no longer produces, because in these words ⟨tj⟩ is TAUTOMORPHEMIC (one morpheme, one syllable onset) rather than the productive diminutive/placename-compound boundary the general rule targets. This is a closed irregular set per AGENTS.md 2 (\"a closed irregular set -> word_exceptions; a productive pattern -> the rule layer\"), not a general grapheme rule, since the vast majority of ⟨tj⟩ tokens (diminutives, word-initial placenames like Tjalk/Tjonge) are the plain [tj] sequence. \"ketjap\" and \"tjalk\" were deliberately NOT added: WikiPron records both the [tj] and [tʃ] pronunciation as attested variants of \"ketjap\" (multi-reference scoring already credits either), and \"tjalk\" is genuinely ambiguous at the same lowercased key -- the placename \"Tjalk\" (Friesland) is gold [tj] while the common noun \"tjalk\" (a sailing barge) is gold [tʃ]; a single override cannot satisfy both senses, so the word is left on the general (majority, placename-consistent) rule. OPEN-SYLLABLE LENGTHENING/TENSING: Open-syllable lengthening / tensing (Booij 1995, ch. 2, and Gussenhoven 1999, JIPA Illustration of Dutch): a single vowel letter is read as the TENSE vowel in an open syllable (ma-ken, lo-pen, u-ren, li-ter) and as the LAX vowel in a closed one (mak-ken, lop, ur-nen, lip). Keyed on syllable APERTURE, so the spec's own syllabifier -- onset-constrained for Dutch -- decides it: a-bri-koos and a-cro-baat have an open first syllable because /br/ and /kr/ are legal Dutch onsets. SHORT TENSE HIGH VOWELS (Booij 1995, ch. 2; Gussenhoven 1999, JIPA Illustration of Dutch): Dutch /i y u/ -- spelt ⟨ie⟩ ⟨uu⟩ ⟨oe⟩ and the open-syllable readings of ⟨i⟩ ⟨u⟩ -- are tense but SHORT, not long; only /eː øː oː aː/ are long. /i/ and /y/ lengthen before /r/ (NL_HIGH_TENSE_LENGTHENING_BEFORE_R_I/_Y). /u/ does NOT: although Booij states the lengthening for the whole series, WikiPron gold is 5.8:1 AGAINST it (78 [uːr] to 450 [ur]) -- boer [bur], aanvoer [aːnvur], beroerd [bərurt] -- and adding the /u/ member measured PER 0.0902 -> 0.0910, WER 0.4444 -> 0.4486 on nl-NL wikipron. The rule is therefore stated per-vowel, not for the series. DIPHTHONGS SPELT WITH ⟨w⟩ (Paardekooper 1987, ABN-uitspraakgids; Zonneveld & Trommelen 1980): ⟨ouw⟩ and ⟨auw⟩ spell the diphthong of ⟨ou⟩, and the ⟨w⟩ has no sound of its own. Paardekooper's key gives one value for \"nou, nauw\" (p. VIII), and Zonneveld & Trommelen write that \"ou has the spelling variants ouw, au, and auw\" (p. 267, note 1). The older spelling ⟨aauw⟩ (blaauw, Graauw) has the same diphthong: in Modern Standard Dutch the velar diphthongs collapsed, \"first 'aau' and 'au' then 'au' and 'ou'\" (Zonneveld & Trommelen 1980, p. 267). Before a vowel Paardekooper hears a transitional w in nauwe, blauwe and does not transcribe it (p. XVIII), so bouwen is [bɑuən]. ⟨eeuw⟩ and ⟨ieuw⟩ \"aan het eind van een woord of van een morfeem voor een medeklinker (eeuwfeest, kieuwbreedte) spreek je uit als eu, resp. iu. Maar voor een klinker is ew en iw normaal\" (p. XVIII): leeuw [leːu], nieuw [niu], leeuwen [leːʋən], nieuwe [niʋə]. Stressed ⟨uw⟩ is [yu] word-finally and before a consonant (\"dyu, ryu, slyu, sxyu, dyubot\"), and before a vowel \"heeft yw de voorkeur\" (\"rywə naast ryuə, dywə naast dyuə\", p. XVIII). Paardekooper's w is the labiodental [ʋ] (\"De w is in het ABN een liptandklank\", p. XVIII). Gussenhoven (1992, JIPA 22, p. 46) has \"/ʋ/ is realized as [β̞] in the coda\". If ⟨eeuw ieuw uw⟩ end in /ʋ/, that rule gives [leːβ̞]. The spec follows Paardekooper, who states the value of these words. ⟨qu⟩ is [kʋ]: Paardekooper (1987, p. 164) writes kwota for quota and kwɑntəm for quantum, and his w is labiodental: \"De w is in het ABN een liptandklank\" (p. XVIII). The French loans with plain [k] (queue kø, quarantaine kɑrɑn'tɛ.nə, p. 164) are words of the lexicon. No opened source gives a spelling class for them, so by rule French ⟨qu⟩ words have [kʋ], and so do the inflected forms of the listed words (etiquettes). The guide writes [ŋ] before ⟨qu⟩ (delinquent delɪŋ'kwɛnt, p. 45; enquête ɑŋ'kɛ.tə, p. 58), but ⟨n⟩ before ⟨qu⟩ stays [n]: only the key ⟨nk⟩ gives [ŋk]. The unstressed suffix ⟨-(e)lijk⟩ is [ələk] (Trommelen & Zonneveld 1992: 115), so the rule NL_LIJK_SCHWA reduces an unstressed ⟨ij⟩ between ⟨l⟩ and ⟨k⟩ to [ə]: ⟨vriendelijk⟩ gives ˈvrindələk, and the stressed ⟨gelijk⟩ keeps χəˈlɛik. A compound or prefixed form that the stress rules misplace, such as ⟨vergelijken⟩, takes the schwa on its stressed stem. DIAERESIS. Taalunie (2016, Technische Handleiding, §2.5.2, p. 20) says that the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\". So ⟨ï ö ü ë⟩ start a syllable and keep the values of ⟨i o u e⟩ there: beïnvloeden [ɪ], egoïst [ɪ], coördinator [oːɔ], variëren [eː], Italië [ə]. ⟨ëe ëi ïe⟩ are the graphemes ⟨ee ei ie⟩ after a hiatus: geëerd, beëindigen, naïef. The umlaut of a loan (föhn, überhaupt) looks the same and has another value (§2.5.3, p. 20), so those words need an entry of their own. ENDING \"tie\" is [tsi] (Algemene Nederlandse Spraakkunst 2020, §1.1.2.1.7), the page gives this value for the west, the middle and the north of the Netherlands: politie, natie. ENDING \"ties\" is [tsis] (Algemene Nederlandse Spraakkunst 2020, §1.1.2.1.7), the page gives this value for the west, the middle and the north of the Netherlands: politie, natie, here with the plural [s]. ENDING \"ntie\" is [nsi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all 300 words of the data (vakantie, attentie), and WikiPron has it in 75 of 113 transcriptions. ENDING \"nties\" is [nsis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all 300 words of the data (vakantie, attentie), and WikiPron has it in 75 of 113 transcriptions, here with the plural [s]. ENDING \"ctie\" is [ksi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (actie, functie). ENDING \"cties\" is [ksis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (actie, functie), here with the plural [s]. ENDING \"ptie\" is [psi] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (optie). ENDING \"pties\" is [psis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (optie), here with the plural [s]. ENDING \"stie\" is [sti] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (kwestie, amnestie). ENDING \"sties\" is [stis] (Instituut voor de Nederlandse Taal 2023, the ipa-dict nl data), in all words of the data (kwestie, amnestie), here with the plural [s]. ENDING \"air\" is [ɛːɹ] (Gussenhoven 1992: 46 for the loan vowel [ɛː]), the French suffix: militair; the page shows the vowel in serre. ENDING \"aire\" is [ɛːrə] (Gussenhoven 1992: 46 for the loan vowel [ɛː]), the French suffix: affaire; the page shows the vowel in serre. WEAK FORMS. The function words de, het, een, te, je, we, ze, me and the clitics 't 'n 'k 'm 'r m'n z'n d'r 's have [ə] and no stress (Algemene Nederlandse Spraakkunst 2020, §1.2.5.1, tables 1 and 2, and §1.1.3.1.8). A plural in ⟨'s⟩ keeps the tense vowel of its singular (INT: zo'n ˈzoːn, foto ˈfoː.toː), and the common ones are word entries: foto's, auto's, opa's. The numeral één has a written mark, so it keeps the full vowel. LOANS (word_exceptions): a loan with a foreign spelling has the reading that the INT pronunciation data (2023) prints, in the symbols of this spec, when it is in the 10,000 most frequent words of a frequency list (computer kɔm.ˈpjuː.tər, chauffeur ʃoː.ˈføːr). The rows of the rarer loans belong in a lexicon package. The same table lists the frequent words with a reduced or a lax vowel that the spelling does not show (relatie rə.ˈlaː.tsiː, kapitein kɑ.piː.ˈtɛin). ANS §1.5.1.2 says that recept, beton, genie and precies always have a schwa for the full vowel of the source language. It gives persoon [pɛrson], monnik [mɔnɪk] and kennis [kɛnɪs] as the canonical forms and the forms with a schwa as reduced ones, so these words keep the full vowel, although INT prints a schwa. China and Amerika have no INT row: they take the consonant and the vowels of Chinees ʃiː.ˈneːs and Amerikaanse aː.meː.riː.ˈkaːn.sə. The Latin ending ⟨eum⟩ is two syllables, and the digraph ⟨eu⟩ hides them, so each word of the INT file in ⟨eum⟩ has a row (museum myː.ˈseː.jʉm, petroleum peː.ˈtroː.leː.jʉm). The words misoffer, misoogst, mispel, haspel, kwispel and gospel have a row from the same file. WORDS WITH THE READING OF INT (word_exceptions): a loan, a word with a reduced vowel or a word with a hidden morpheme boundary has the reading of the INT pronunciation data (2023), in the notation of this spec: boulevard, scooter, selectie, wethouder. A form that INT does not list (boulevards, coupletten) has the reading of its base word and the ending. INT prints ⟨-is⟩ and ⟨-ik⟩ with [ə] (kennis, monnik) and persoon with [pər]; the rows have the full vowel, because ANS §1.5.1.2 names the full vowel as the canonical form and [ə] as its reduction. INT prints an unstressed ⟨a⟩ of an open syllable as [ɑ] in some words (kapitaal) and as [aː] in others; the rows have [aː], the value of the spelling. A word for which INT has two readings has no row. OLD SPELLING IN NAMES: ⟨eij⟩ in Heijn and Meijer is ⟨ij⟩ [ɛi]. ⟨uy uij⟩ are ⟨ui⟩ [œy]. Stroop (2017) on the change of [y] to the diphthong: \"Daardoor veranderde wel de klinker uu in de tweeklank ui, maar de schrijfwijze bleef ’tzelfde, uy of uij.\" ACCENTED LETTERS: Informal text puts one accent on the first letter of a vowel of two letters: díe, hóe, jóu. The pair reads as without the accent. ⟨éu⟩ is not in the table, because it is mostly two syllables (réunion, Bernabéu). ⟨éi⟩ is, so caféine without its trema has [ɛi]. A letter with an accent that marks the emphasis or the origin of a word keeps the sound of the plain letter: ⟨à â ã ì î ò ô ù û⟩ (WikiPron voilà, Nijlân, contrôleur, Wielenpôlle, Bûterheideveld). ⟨ç⟩ is [s] (façade, commerçant), ⟨ñ⟩ is [nj] (piñata, Saliña), ⟨å⟩ is [ɔ] in a closed syllable (ångström) and [oː] in an open one (Åland). ⟨ä⟩ is [ɛ] in a closed syllable (knäckebröd) and [eː] in an open one (hüttenkäse). After ⟨a⟩ the diaeresis marks the syllable, and ⟨ä⟩ is [ɑ] (Kanaän) or [aː] (Kanaäniet). ⟨ø⟩ is [øː], the sound that WikiPron gives for the ⟨ö⟩ of ångström; no source gives a Dutch word with ⟨ø⟩. The eight Wiktionary words with ⟨uy⟩ (WikiPron) all have [œy]: Cruyff, Bruynzeel, Schuytgraaf. LOAN VOWELS: [œː] and [ɒː] stand only in loans. Gussenhoven (1992: 46) lists [œː] (oeuvre) and [ɔː] (zone) as vowels that are \"marginal in the language, and only appear in recent loans\"; INT writes the second one [ɒː] (zone /ˈzɒː.nə/).",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -606,7 +699,7 @@
       "publisher": "Nederlandse Taalunie",
       "url": "https://woordenlijst.org/img/Technische_Handleiding.pdf",
       "pages": "119",
-      "notes": "§12.2: \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\"."
+      "notes": "§12.2: \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\". §11.1, p. 115, for apostrophe_suffixes: \"Bij de meervouds-s, de bezits-s en in een paar gevallen bij verkleinwoorden wordt de apostrof gebruikt om ervoor te zorgen dat een enkele vrije klinker ongedekt blijft\", with \"opa’s\" and \"baby’tje\"."
     },
     {
       "id": "ans_palat",
@@ -1120,6 +1213,78 @@
         "ʏ"
       ]
     },
+    "à": {
+      "open_syllable": [
+        "aː"
+      ],
+      "default": [
+        "ɑ"
+      ]
+    },
+    "â": {
+      "open_syllable": [
+        "aː"
+      ],
+      "default": [
+        "ɑ"
+      ]
+    },
+    "ã": {
+      "open_syllable": [
+        "aː"
+      ],
+      "default": [
+        "ɑ"
+      ]
+    },
+    "ò": {
+      "open_syllable": [
+        "oː"
+      ],
+      "default": [
+        "ɔ"
+      ]
+    },
+    "ô": {
+      "open_syllable": [
+        "oː"
+      ],
+      "default": [
+        "ɔ"
+      ]
+    },
+    "ì": {
+      "open_syllable": [
+        "i"
+      ],
+      "default": [
+        "ɪ"
+      ]
+    },
+    "î": {
+      "open_syllable": [
+        "i"
+      ],
+      "default": [
+        "ɪ"
+      ]
+    },
+    "ù": {
+      "open_syllable": [
+        "y"
+      ],
+      "default": [
+        "ʏ"
+      ]
+    },
+    "û": {
+      "open_syllable": [
+        "y"
+      ],
+      "default": [
+        "ʏ"
+      ]
+    },
     "ë": {
       "nucleus_stressed_open": [
         "eː"
@@ -1129,6 +1294,46 @@
       ],
       "default": [
         "ə"
+      ]
+    },
+    "óei": {
+      "before_vowel": [
+        "uj"
+      ],
+      "default": [
+        "ui"
+      ]
+    },
+    "óoi": {
+      "before_vowel": [
+        "oːj"
+      ],
+      "default": [
+        "oːi"
+      ]
+    },
+    "áai": {
+      "before_vowel": [
+        "aːj"
+      ],
+      "default": [
+        "aːi"
+      ]
+    },
+    "ä": {
+      "open_syllable": [
+        "eː"
+      ],
+      "default": [
+        "ɛ"
+      ]
+    },
+    "å": {
+      "open_syllable": [
+        "oː"
+      ],
+      "default": [
+        "ɔ"
       ]
     }
   },
@@ -1150,15 +1355,6 @@
     "z'n": "zən",
     "d'r": "dər",
     "'s": "əs",
-    "’t": "ət",
-    "’n": "ən",
-    "’k": "ək",
-    "’m": "əm",
-    "’r": "ər",
-    "m’n": "mən",
-    "z’n": "zən",
-    "d’r": "dər",
-    "’s": "əs",
     "email": "eiˈmɑj",
     "onderdruk": "ˈɔndəɹdrʏk",
     "overleg": "ouvəɹˈlɛχ",
@@ -1167,7 +1363,6 @@
     "rose": "rouˈzei",
     "verkoop": "ˈvɛɹkoup",
     "zo'n": "ˈzoun",
-    "zo’n": "ˈzoun",
     "nogal": "nɔˈχɑl",
     "miljoen": "məlˈjun",
     "sowieso": "zouʋiˈzou",
@@ -1184,7 +1379,8 @@
     "overstromen": "ˈouvəɹstroumən",
     "touche": "ˈtuʃ",
     "zone": "ˈzɒːnə",
-    "controle": "kɔnˈtrɒːlə"
+    "controle": "kɔnˈtrɒːlə",
+    "da's": "dɑs"
   },
   "timespan": {
     "start_year": 1500,
@@ -14588,7 +14784,9 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "aa"
+        "aa",
+        "áa",
+        "áá"
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
@@ -14899,7 +15097,34 @@
         "oei",
         "óéi",
         "eé",
-        "r"
+        "r",
+        "à",
+        "â",
+        "ã",
+        "ì",
+        "î",
+        "ò",
+        "ô",
+        "ù",
+        "û",
+        "ä",
+        "å",
+        "ø",
+        "áa",
+        "óo",
+        "úu",
+        "íe",
+        "óe",
+        "óu",
+        "áu",
+        "éi",
+        "úi",
+        "ée",
+        "óuw",
+        "áuw",
+        "óei",
+        "óoi",
+        "áai"
       ],
       "source_id": "ans_plaats",
       "locator": "§1.5.2.2",
@@ -14975,7 +15200,34 @@
         "áái",
         "oei",
         "óéi",
-        "eé"
+        "eé",
+        "à",
+        "â",
+        "ã",
+        "ì",
+        "î",
+        "ò",
+        "ô",
+        "ù",
+        "û",
+        "ä",
+        "å",
+        "ø",
+        "áa",
+        "óo",
+        "úu",
+        "íe",
+        "óe",
+        "óu",
+        "áu",
+        "éi",
+        "úi",
+        "ée",
+        "óuw",
+        "áuw",
+        "óei",
+        "óoi",
+        "áai"
       ],
       "source_id": "ans_plaats",
       "locator": "§1.5.2.2",
@@ -16144,6 +16396,40 @@
       "notes": "The tense high vowels /i, y, u/ are phonologically SHORT in Dutch -- unlike the long mid vowels /eː, øː, oː/ (Booij 1995, ch. 2; Gussenhoven 1999, JIPA Illustration of Dutch, transcribes them [i] [y] [u]). Booij states lengthening before /r/ for the series; WikiPron gold bears it out for /i/ and /y/ but REFUTES it for /u/, so the series is split into per-vowel rules rather than applied wholesale. For /y/ gold runs 739 [yːr] to 257 [yr] (2.9:1 FOR lengthening): aanvuren [aːnvyːrə], afsturen [ɑfstyːrə], achturig [ɑxtyːrəx]. Measured on nl-NL wikipron, removing this rule alone costs PER 0.0902 -> 0.0908 and WER 0.4446 -> 0.4503 (measured on the post-#850 tree)."
     },
     {
+      "id": "NL_A_TREMA_LAX",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɑ",
+      "grapheme": [
+        "ä"
+      ],
+      "preceded_by_grapheme": [
+        "a"
+      ],
+      "source_id": "taalunie2016",
+      "locator": "§2.2.1, §2.4, §2.5.2, §9.3",
+      "citation_status": "cited",
+      "notes": "Technische Handleiding §2.5.2: the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\", and §9.3 lists Kanaän. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩: lax in a closed syllable (§2.2.1), tense in an open one, as in laten (§2.4). WikiPron has both: Kanaän kaːnaːɑn, Kanaäniet kaːnaːaːnit."
+    },
+    {
+      "id": "NL_A_TREMA_TENSE",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "aː",
+      "grapheme": [
+        "ä"
+      ],
+      "preceded_by_grapheme": [
+        "a"
+      ],
+      "source_id": "taalunie2016",
+      "locator": "§2.2.1, §2.4, §2.5.2, §9.3",
+      "citation_status": "cited",
+      "notes": "Technische Handleiding §2.5.2: the trema shows \"dat twee opeenvolgende klinkerletters niet samen één grafeem vormen\", and §9.3 lists Kanaän. So ⟨ä⟩ after ⟨a⟩ is a second ⟨a⟩: lax in a closed syllable (§2.2.1), tense in an open one, as in laten (§2.4). WikiPron has both: Kanaän kaːnaːɑn, Kanaäniet kaːnaːaːnit."
+    },
+    {
       "id": "NL_MID_TENSE_CENTRING_BEFORE_R_E",
       "phonemes": [
         "eː"
@@ -16356,6 +16642,11 @@
   ],
   "constrain_onsets": true,
   "word_internal_apostrophe": true,
+  "apostrophe_suffixes": {
+    "s": "s",
+    "tje": "tjə",
+    "tjes": "tjəs"
+  },
   "grammatical_endings": {
     "tie": "tsi",
     "ties": "tsis",

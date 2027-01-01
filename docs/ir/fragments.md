@@ -12,7 +12,7 @@ A fragment is a small JSON document that adds the data of a library to the IR of
 
 ## What a fragment is
 
-A fragment is a JSON object with an `ir_version` and any of ten parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
+A fragment is a JSON object with an `ir_version` and any of eleven parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
 
 | Part | Holds | Lands in the IR as | Section |
 | :--- | :--- | :--- | :--- |
@@ -24,6 +24,7 @@ A fragment is a JSON object with an `ir_version` and any of ten parts. `ir_versi
 | `stress` | Keys of the `stress` block of a spec | `stress` and `syllable`, with the keys replaced | [3.5.2](o2i-ir-v1.md#352-stress) |
 | `allophony` | Sound rules for the stems that they list | `allophony.rules`, between the rules of the spec | [3.5.3](o2i-ir-v1.md#353-allophony) |
 | `composition` | The table of first parts and their second parts | `composition`, in place of the table of the spec | [3.5.4](o2i-ir-v1.md#354-composition) |
+| `compounds` | The last parts that keep their own reading in a compound, and the sounds at the seam | `word.compounds` | [3.5.6](o2i-ir-v1.md#356-listed-last-part-of-a-compound) |
 | `contact` | Loanwords read through a donor language | `contact`, and the donor IRs | [3.5.1](o2i-ir-v1.md#351-contact) |
 | `unsupported` | Names of the rules that the library keeps in Python | no IR field | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
 
@@ -190,6 +191,21 @@ The `composition` part is the table that finds the start of the second part of a
 
 ```text
 nl-NL transcribe collegegeldavond: ˈkɔləχəχəldaːvɔnt -> ˈkɔləχəχɛldaːvɔnt
+```
+
+## `compounds`
+
+The `compounds` part lists the words that keep their own reading at the end of a compound. `joins` gives the sounds at the seam, in the languages of its own `langs` when it has the key. The part needs `langs`.
+
+`docs/ir/examples/fragments/compounds.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL"], "words": {"deal": "ˈdil"},
+ "compounds": {"last_parts": ["deal"], "joins": [{"left": "k", "right": "d", "left_out": "ɡ", "right_out": "d"}]}}
+```
+
+```text
+nl-NL transcribe boekdeal: ˈbuɡdəɑl -> ˈbuɡdil
 ```
 
 ## `contact`

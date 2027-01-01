@@ -157,9 +157,9 @@ def test_the_readme_block_is_the_one_of_the_docs_standard():
 
 FRAGMENT_FILES = ["docs/ir/examples/fragments/words.json", "tests/data/ir_fragment_respell.json",
                   "docs/ir/examples/fragments/sandhi.json", "docs/ir/examples/fragments/sandhi_word.json",
-                  "tests/data/ir_fragment_syllable.json",
-                  "tests/data/ir_fragment_stress_words.json", "tests/data/ir_fragment_allophony.json",
-                  "tests/data/ir_fragment_composition.json", "tests/data/ir_fragment_contact.json",
+                  "tests/data/ir_fragment_syllable.json", "tests/data/ir_fragment_stress_words.json",
+                  "tests/data/ir_fragment_allophony.json", "tests/data/ir_fragment_composition.json",
+                  "docs/ir/examples/fragments/compounds.json", "tests/data/ir_fragment_contact.json",
                   "docs/ir/examples/fragments/unsupported.json"]
 CLAIM = re.compile(r"^(\S+) (transcribe|syllables) (.+?): (.*?) -> (.*)$")
 
@@ -186,7 +186,7 @@ def test_the_claims_of_the_page_hold():
                 got = (_run(_interpreter(code, None), mode, text), _run(_interpreter(code, index), mode, text))
                 assert got == (before, after), line
                 checked += 1
-    assert checked == 23
+    assert checked == 24
 
 
 def test_the_unsupported_part_changes_no_ir():
@@ -225,13 +225,13 @@ def test_the_figures_are_the_ones_of_the_vector_files():
     assert subprocess.run([sys.executable, str(ROOT / "scripts" / "ir_doc_figures.py"), "--check"]).returncode == 0
 
 
-def test_the_parity_block_counts_the_vector_files_that_the_run_did_not_see(monkeypatch):
+def test_the_parity_block_says_that_the_run_did_not_see_every_vector_file(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     import ir_doc_figures
     data = ir_doc_figures.figures()
     run_files = data["loom_parity"]["vectors"]["files"]
     later = ir_doc_figures.render_parity({**data, "vector_files": run_files + 4})
-    assert f"has {run_files + 4} files, so 4 of them are not in the run" in later
+    assert f"has {run_files + 4} files, and some of them are not in the run" in later
     assert "not in the run" not in ir_doc_figures.render_parity({**data, "vector_files": run_files})
 
 

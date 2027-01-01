@@ -69,9 +69,8 @@ def render_parity(data: dict) -> str:
     text = "\n".join(rows) + (
         f"\n\nThe table is one recorded run: orthography2ipa {parity['orthography2ipa']} and loom.cpp commit "
         f"`{parity['loom_commit'][:9]}`, on the {vectors['files']} vector files of that version.")
-    newer = data["vector_files"] - vectors["files"]
-    if newer:
-        text += (f" The vector set of this revision has {data['vector_files']} files, so {newer} of them are not in "
+    if data["vector_files"] != vectors["files"]:
+        text += (f" The vector set of this revision has {data['vector_files']} files, and some of them are not in "
                  "the run. The Python and Lua interpreters of this revision are checked on every file "
                  "([vectors.md](vectors.md)).")
     return text + (

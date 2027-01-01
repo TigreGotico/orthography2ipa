@@ -40,6 +40,9 @@ _ENTRY_NAMES = (
     "audible", "circumfix_tail", "vowel_nucleus", "prevocalic_backoff",
 )
 _NO_STRESS = -1
+#: The most words of a hyphen run that are looked up as one spelling (3.11).
+#: A bound keeps the cost of a long run linear.
+_MAX_JOINED_PARTS = 8
 
 WORD, WS, PUNCT, DIGIT, UNKNOWN = "grapheme", "whitespace", "punctuation", "digit", "unknown"
 
@@ -80,8 +83,12 @@ class Result:
 class _Word:
     surface: str
     hyphen_joined: bool = False
+    #: The hyphen char that joins this word to the one before, else empty.
+    hyphen: str = ""
     pausal: bool = False
     forced: Optional[str] = None
+    #: Whether 3.11 made this word from a hyphen run.
+    run: bool = False
     #: The spelling before the caller's mark stage, when it differs: the lexicon key.
     key: Optional[str] = None
 
@@ -189,10 +196,16 @@ class Interpreter:
         self.word = ir["word"]
         self._exceptions = dict(self.word["exceptions"])
         self._fragment_words = dict(self.word.get("words", ()))
+        self._apostrophe_suffixes = dict(self.word.get("apostrophe_suffixes", ()))
+        compounds = self.word.get("compounds") or {"last_parts": (), "joins": ()}
+        self._last_parts = frozenset(compounds["last_parts"])
+        self._last_part_lengths = sorted({len(part) for part in self._last_parts}, reverse=True)
+        self._joins = tuple(compounds["joins"])
         self._tokens: Dict[str, Tuple[Token, ...]] = {}
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._bare_joins = tuple(row for row in self._joins if not self.stress or self.stress["mark"] not in row[0])
         self._marked = (frozenset(self.stress["marked"])
                         if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
@@ -657,34 +670,66 @@ class Interpreter:
     def _group_words(self, text: str, words: List[_Word], lexicon) -> None:
         tokens = self.tokenize(text)
         current: List[str] = []
-        joined = after_hyphen = False
+        joined = after_hyphen = ""
 
         def flush():
             if current:
-                words.append(_Word("".join(current), joined))
+                words.append(_Word("".join(current), bool(joined), joined))
                 current.clear()
 
         for token in tokens:
             if token.kind == WS:
                 flush()
-                after_hyphen = False
+                after_hyphen = ""
             elif token.kind == PUNCT and self._internal_apostrophe(text, token):
                 current.append(token.grapheme)
             elif token.kind == PUNCT and self._opens_listed_word(text, token, lexicon):
                 flush()
-                joined, after_hyphen = after_hyphen, False
+                joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme)
             elif token.kind == PUNCT:
-                after_hyphen = bool(current) and len(token.grapheme) == 1 and self._c(token.grapheme, "hyphen")
+                after_hyphen = (token.grapheme if current and len(token.grapheme) == 1
+                                and self._c(token.grapheme, "hyphen") else "")
                 flush()
                 if words and any(self._c(c, "pause") for c in token.grapheme):
                     words[-1].pausal = True
             else:
                 tail = text[token.position:token.position + token.length][len(token.grapheme):]
                 if not current:
-                    joined, after_hyphen = after_hyphen, False
+                    joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme + tail)
         flush()
+
+    def _join_listed(self, words: List[_Word], start: int, lexicon) -> None:
+        """Make one word of each hyphen run from *start* whose run spelling
+        has an override, the longest run at each position first (3.11)."""
+        i = start
+        while i < len(words) - 1:
+            end = i + 1
+            while end < len(words) and end - i < _MAX_JOINED_PARTS and words[end].hyphen_joined:
+                end += 1
+            for stop in range(end, i + 1, -1):
+                run = words[i:stop]
+                key = run[0].key or run[0].surface
+                key += "".join(w.hyphen + (w.key or w.surface) for w in run[1:])
+                if self._run_override(self.respell(key), lexicon):
+                    surface = run[0].surface + "".join(w.hyphen + w.surface for w in run[1:])
+                    words[i:stop] = [_Word(surface, run[0].hyphen_joined, run[0].hyphen, run[-1].pausal,
+                                           run=True, key=key if key != surface else None)]
+                    break
+            i += 1
+
+    def _run_override(self, word: str, lexicon) -> bool:
+        """Whether :meth:`_override_for` reads *word*, a run spelling. An
+        elided clitic counts only before the first hyphen."""
+        if self._whole_word_override(word, lexicon) is not None:
+            return True
+        suffixed = self._apostrophe_suffix(word)
+        if suffixed is not None and self._whole_word_override(suffixed[0], lexicon) is not None:
+            return True
+        return any(self._whole_word_override(host, lexicon) is not None
+                   for apostrophe, host in self._elided_hosts(word)
+                   if not any(self._c(c, "hyphen") for c in word[:apostrophe]))
 
     def _apostrophe_token(self, token: Token) -> bool:
         return len(token.grapheme) == 1 and self._c(token.grapheme, "apostrophe")
@@ -727,6 +772,7 @@ class Interpreter:
             keys.append(stripped)
         if self.word["internal_apostrophe"]:
             keys += [k.replace("’", "'") for k in keys if "’" in k]
+        keys += [k.replace("‐", "-").replace("‑", "-") for k in keys if "‐" in k or "‑" in k]
         for k in keys:
             listed = self.nfc(k)
             row = self._exceptions.get(k)
@@ -757,6 +803,67 @@ class Interpreter:
                     and (self._c(host[0], "orth_vowel") or self._c(host[0], "elision_h"))):
                 splits.append((i, host))
         return splits
+
+    def _apostrophe_suffix(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (host, IPA of the suffix) when a suffix of
+        ``word.apostrophe_suffixes`` follows its last apostrophe (3.5.5)."""
+        if not self._apostrophe_suffixes:
+            return None
+        cut = next((i for i in range(len(word) - 1, 0, -1) if self._c(word[i], "apostrophe")), 0)
+        ipa = self._apostrophe_suffixes.get(self.casefold(word[cut + 1:]))
+        return (word[:cut], ipa) if cut and ipa is not None and self._c(word[cut - 1], "alpha") else None
+
+    @staticmethod
+    def _suffix_after(ipa: str, suffix: str) -> str:
+        """*suffix* without a first sound that already ends *ipa*."""
+        return suffix[1:] if ipa.endswith(suffix[:1]) else suffix
+
+    def _last_part(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (first, last) when the longest part of ``word.compounds`` that
+        ends it leaves a word before it, and *word* is no such part (3.5.6)."""
+        lowered = self.casefold(word)
+        if lowered in self._last_parts:
+            return None
+        for length in self._last_part_lengths:
+            first = lowered[:-length]
+            if (len(first) >= 3 and lowered[-length:] in self._last_parts and self._has_vowel(first)
+                    and all(self._c(c, "alpha") for c in lowered)
+                    and not (self.stress and first in self.stress.get("prefixes", ()))):
+                return word[:-length], word[-length:]
+        return None
+
+    def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
+        """The two parts of *word*, each with its part of *key*. The key decides the cut,
+        and a combining mark of *word* stays with the letter before it. A key with other
+        letters, from a ``respell`` row that fits only one of the two, does not count."""
+        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
+        if key is not None and len(key) != len(letters):
+            key = None
+        listed = self._last_part(key or word)
+        if key is None or listed is None:
+            return listed and ((listed[0], None), (listed[1], None))
+        cut = letters[len(listed[0])]
+        return tuple((part, entry if entry != part else None) for part, entry in zip((word[:cut], word[cut:]), listed))
+
+    @staticmethod
+    def _seam(first: str, last: str, joins) -> Tuple[Tuple[str, str], Tuple[Tuple[str, str, str, str], ...]]:
+        """*first* and *last* after the first row of *joins* that fits them, and that row."""
+        for row in joins:
+            left, right, left_out, right_out = row
+            if first.endswith(left) and last.startswith(right):
+                return (first[:len(first) - len(left)] + left_out, right_out + last[len(right):]), (row,)
+        return (first, last), ()
+
+    def _join_parts(self, first: str, last: str, paths=()) -> Tuple[Tuple[str, str], tuple]:
+        """The readings of the two parts of a compound as they meet: the stress of the
+        first part, then the first row of ``joins`` that fits the seam (3.5.6). The
+        *paths* of the first part have no stress mark and try the row of the reading first."""
+        mark = self.stress["mark"] if self.stress else ""
+        last = last.replace(mark, "")
+        joined, row = self._seam(first if mark in first else mark + first, last, self._joins)
+        joins = (*((left.replace(mark, ""), right, left_out.replace(mark, ""), right_out)
+                   for left, right, left_out, right_out in row), *self._bare_joins) if paths else ()
+        return joined, tuple((self._seam("".join(segments), last, joins)[0], cost) for segments, cost in paths)
 
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
@@ -2897,7 +3004,20 @@ class Interpreter:
         paths = []
         plain = override is None and key is None
         elided = self._elided_hosts(word) if plain else []
-        split = self.noncohering_split(word) if plain and not elided else None
+        suffixed = self._apostrophe_suffix(word) if override is None and not elided else None
+        parts = self._last_part_keyed(word, key) if override is None and not elided and not suffixed else None
+        if parts is not None:
+            first, last = (self.transcribe_word(part, width, lexicon, key=entry) for part, entry in parts)
+            joined, paths = self._join_parts(first.ipa, last.ipa, first.paths)
+            return WordResult(word, "".join(joined), self._dropped(word), paths, False, first.override and last.override, key)
+        split = self.noncohering_split(word) if plain and not elided and not suffixed else None
+        if suffixed is not None:
+            listed = self._apostrophe_suffix(key) if key is not None else None
+            host = self.transcribe_word(suffixed[0], width, lexicon, key=listed and listed[0])
+            paths = tuple(((*segments, self._suffix_after("".join(segments), suffixed[1])), cost)
+                          for segments, cost in host.paths)
+            return WordResult(word, host.ipa + self._suffix_after(host.ipa, suffixed[1]), self._dropped(word), paths,
+                              False, host.override, key)
         if elided:
             host = self.transcribe_word(elided[-1][1], width, lexicon)
             ipa, paths = host.ipa, host.paths
@@ -2973,7 +3093,7 @@ class Interpreter:
         return out
 
     def _sandhi(self, words: List[str], surfaces: List[str], pausal: List[bool],
-                joined: List[str]) -> List[str]:
+                joined: List[str], right_joined: List[Optional[str]]) -> List[str]:
         result = list(words)
         word_rules = [rule for rule in self.ir["sandhi"] if "word" in rule]
         for i in range(len(result)):
@@ -2999,7 +3119,7 @@ class Interpreter:
                 if "pause" in rule or "word" in rule:
                     continue
                 if not (self._side_holds(rule, "left", left, surfaces[i], joined[i])
-                        and self._side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1])):
+                        and self._side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1])):
                     continue
                 if "left_out" in rule and not left_done:
                     result[i] = self._sub(rule["left"], rule["left_out"], left)
@@ -3013,8 +3133,10 @@ class Interpreter:
     def _joined(words: List[_Word]) -> List[str]:
         """The joined spelling of each word: for a word joined to the one before by a
         hyphen, the surface of that word, ``-`` and its own surface; else its surface
-        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words."""
-        return [words[k - 1].surface + "-" + w.surface if k and w.hyphen_joined else w.surface
+        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words. A word of a
+        hyphen run writes its own hyphens as ``-``."""
+        surfaces = [w.surface.replace("‐", "-").replace("‑", "-") if w.run else w.surface for w in words]
+        return [surfaces[k - 1] + "-" + surfaces[k] if k and w.hyphen_joined else surfaces[k]
                 for k, w in enumerate(words)]
 
     @staticmethod
@@ -3027,16 +3149,17 @@ class Interpreter:
         return {"start": start, "after_pause": after_pause, "start_or_after_pause": start or after_pause}[at]
 
     @staticmethod
-    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: str) -> bool:
+    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: Optional[str]) -> bool:
         """The *side* pattern finds a match in the IPA and, when the rule has them, the
         spelling pattern finds a match in the surface of the word and the joined
-        spelling pattern in its joined spelling."""
+        spelling pattern in its joined spelling. A word with no joined spelling
+        fails a joined spelling pattern."""
         if pattern.search(rule[side], ipa, 0, pattern.group_count(rule[side])) is None:
             return False
         for key, text in ((side + "_spelling", surface), (side + "_joined_spelling", joined)):
             node = rule.get(key)
-            if node is not None and pattern.search(
-                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None:
+            if node is not None and (text is None or pattern.search(
+                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None):
                 return False
         return True
 
@@ -3064,6 +3187,7 @@ class Interpreter:
             self._group_words(self._run_text(text), words, lexicon)
             if unmarked and unmarked[0] != text:
                 self._key_words(words[start:], unmarked[0], lexicon)
+            self._join_listed(words, start, lexicon)
         if words:
             words[-1].pausal = True
         return words
@@ -3098,8 +3222,11 @@ class Interpreter:
         if self.stress is not None and self.stress["compound_last"]:
             ipa_words = self._mark_compounds(words, ipa_words)
         if self.ir.get("sandhi"):
+            joined = self._joined(words)
+            # A run that no hyphen joins to the word before is no right member of a pair.
+            right_joined = [None if w.run and not w.hyphen_joined else j for w, j in zip(words, joined)]
             ipa_words = self._sandhi(ipa_words, [w.surface for w in words], [w.pausal for w in words],
-                                     self._joined(words))
+                                     joined, right_joined)
         if self.hooks.sandhi is not None:
             rewritten = self.hooks.sandhi(list(ipa_words), [w.surface for w in words],
                                           [w.pausal for w in words])

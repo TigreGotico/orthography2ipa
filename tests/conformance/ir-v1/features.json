@@ -23,6 +23,10 @@
   "fr-FR.jsonl",
   62
  ],
+ "apostrophe_suffixes": [
+  "nl-NL.jsonl",
+  51
+ ],
  "beam": [
   "ml.jsonl",
   4
@@ -194,6 +198,14 @@
  "ipa_diphthongs": [
   "it-IT.jsonl",
   16
+ ],
+ "joined_words": [
+  "pt-PT-joined.jsonl",
+  19
+ ],
+ "last_parts": [
+  "nl-NL-last-parts.jsonl",
+  10
  ],
  "mark_closed": [
   "nl-NL.jsonl",
@@ -460,8 +472,8 @@
   53
  ],
  "words": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-PT-joined.jsonl",
+  19
  ],
  "written_codas": [
   "pt-BR.jsonl",

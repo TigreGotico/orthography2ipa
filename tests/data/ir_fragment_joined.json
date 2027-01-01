@@ -1,0 +1,14 @@
+{
+  "ir_version": 1,
+  "langs": ["pt-PT"],
+  "sandhi": [{"left": "$", "left_out": "X", "pause": true, "left_joined_spelling": "^e-mail(?:-adres)?$"}],
+  "words": {
+    "abat-jour": "ˌabaˈʒuɾ",
+    "controlo-me": "kõˈtɾolumɨ",
+    "e-mail": "ˈimejl",
+    "um-dois-três-quatro-cinco-seis-sete-oito": "ˈojtu",
+    "um-dois-três-quatro-cinco-seis-sete-oito-nove": "ˈnɔv",
+    "wi-fi": "wajˈfaj",
+    "água": "ˈaɣwɐ"
+  }
+}

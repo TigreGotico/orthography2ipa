@@ -74,7 +74,6 @@ FEATURE_TARGETS = {
     "ar": ("ar", {}), "el": ("el", {}), "gv": ("gv", {}), "km": ("km", {}), "lo": ("lo", {}), "my": ("my", {}), "ml": ("ml", {}),
     "ru": ("ru", {}), "sv": ("sv", {}), "th": ("th", {}), "car": ("car", {}),
     "ar+arbtok": ("ar", {"fragments": (json.loads((DATA / "arbtok_sandhi_fragment.json").read_text(encoding="utf-8")),)}),
-    "pt-PT+words": ("pt-PT", {"fragments": ({"ir_version": 1, "words": {"asa": "ˈwx"}},)}),
     "pt-PT+allophones": ("pt-PT", {"expand_allophones": True}),
 }
 #: Features that no case can show, with the reason (#2722).
@@ -94,7 +93,7 @@ LECT_CASES = 48
 AGREE = 4
 EXTRA = {"pt-PT": ["os jogos"], "pt-BR": ["d'escola", "t'espera", "d'água"], "en-GB": ["herr"],
          "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"],
-         "nl-NL": ["officiële", "initieel"]}
+         "nl-NL": ["officiële", "initieel", "programma's"]}
 VERSION_ERROR = "unsupported primitive version"
 #: Vector files of an IR with a fragment: stem -> (code, fragment, words).
 FRAGMENT_VECTORS = {
@@ -121,8 +120,15 @@ FRAGMENT_VECTORS = {
         "minutsoral", "Minutoral", "cabelsoral", "cabeloral", "resoral", "soral", "minutsoralsoral", "caboral")),
     "pt-PT-compound-first-parts": ("pt-PT", DATA / "ir_fragment_compound_first_parts.json", (
         "minutecoral", "Minutesoral", "minutedama", "minuteismo", "minute", "minutelo", "remotapocasa")),
+    "nl-NL-last-parts": ("nl-NL", DATA / "ir_fragment_compounds.json", (
+        "reddingsteam", "Reddingsteams", "drugsdealer", "boekdealer", "sportteam", "treinstation", "hetteam", "steam", "team", "een reddingsteam in het station")),
     "pt-PT-second-beginnings": ("pt-PT", DATA / "ir_fragment_second_beginnings.json", (
         "mesanilo", "Mesanila", "mesano", "mesa")),
+    "pt-PT-joined": ("pt-PT", DATA / "ir_fragment_joined.json", (
+        "e-mail", "E-mail", "e‐mail", "e‑mail", "o e-mail, o wi-fi.", "e-mail-adres", "test-e-mail", "wi-fi-e-mail",
+        "e - mail", "e--mail", "e–mail", "bem-estar", "o abat-jour-azul", "d'abat-jour", "abat-d'água",
+        "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove",
+        "o coro controlo-me", "Água fria")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with

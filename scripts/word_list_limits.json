@@ -98,15 +98,15 @@
   },
   "nl-BE": {
    "allophone_rules.word_contains_grapheme": 79,
-   "allophone_rules.word_contains_grapheme_not": 44,
+   "allophone_rules.word_contains_grapheme_not": 43,
    "grammatical_endings": 12,
    "graphemes.long": 3,
    "positional_graphemes.long": 7,
-   "word_exceptions": 114
+   "word_exceptions": 31
   },
   "nl-BE-x-antwerp": {
    "positional_graphemes.long": 2,
-   "word_exceptions": 76
+   "word_exceptions": 3
   },
   "nl-NL": {
    "allophone_rules.word": 138,
@@ -126,10 +126,10 @@
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
    "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 52
+   "word_exceptions": 43
   },
   "nl-NL-x-groninge": {
-   "word_exceptions": 75
+   "word_exceptions": 2
   },
   "nl-NL-x-limburg": {
    "allophone_rules.word_contains_grapheme": 49,
@@ -137,11 +137,11 @@
    "grammatical_endings": 1,
    "graphemes.long": 2,
    "positional_graphemes.long": 5,
-   "word_exceptions": 92
+   "word_exceptions": 19
   },
   "nl-NL-x-polder": {
    "graphemes.long": 1,
-   "word_exceptions": 75
+   "word_exceptions": 2
   },
   "pt-AO": {
    "word_exceptions": 3

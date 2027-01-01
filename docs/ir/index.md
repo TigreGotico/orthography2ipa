@@ -54,7 +54,7 @@ flowchart LR
 
 ## The fragment merge
 
-A fragment is a JSON object with an `ir_version` and any of ten parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
+A fragment is a JSON object with an `ir_version` and any of eleven parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
 
 ```mermaid
 flowchart LR
@@ -78,16 +78,16 @@ The conformance vectors are the acceptance test of every interpreter ([vectors.m
 <!-- figures:start -->
 | Measure | Value |
 | :--- | ---: |
-| Conformance vector files | 159 |
-| Features that the vectors cover | 119 |
-| Output cases (`case` records) | 6,432 |
-| Syllable records (`syllables` and `syllable_text`) | 133 |
-| `interpreter.lua`, in bytes | 165,340 |
+| Conformance vector files | 160 |
+| Features that the vectors cover | 122 |
+| Output cases (`case` records) | 6,262 |
+| Syllable records (`syllables` and `syllable_text`) | 162 |
+| `interpreter.lua`, in bytes | 170,862 |
 | IR of pt-PT, in bytes | 288,037 |
 | IR of pt-BR, in bytes | 195,244 |
 | IR of es-CO, in bytes | 108,737 |
 | IR of fr-FR, in bytes | 214,904 |
-| IR of it-IT, in bytes | 165,128 |
+| IR of it-IT, in bytes | 165,134 |
 <!-- figures:end -->
 
 The loom parity result is on [why.md](why.md#advantages-of-the-bundle).

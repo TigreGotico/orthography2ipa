@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 5}
+M.SPEC_VERSION = {1, 8}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -36,8 +36,8 @@ M.SEMANTICS = {
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
-  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, words = 1, allophone_map = 1, hiatus = 2,
+  internal_apostrophe = 1, apostrophe_elision = 2, apostrophe_suffixes = 1, last_parts = 1, collapse_geminates = 1, context_beam = 1,
+  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, joined_words = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
@@ -205,6 +205,8 @@ local function chars(s)
   return out
 end
 local SPACE, APOS, RSQUO, LENGTH, HYPHEN = C(32), C(39), C(0x2019), C(0x2D0), C(0x2D)
+-- The most words of a hyphen run that are looked up as one spelling (3.11).
+local MAX_JOINED_PARTS = 8
 M.C, M.from_cps, M.to_cps = C, from_cps, to_cps
 
 -- ═══ JSON ══════════════════════════════════════════════════════════════════
@@ -309,7 +311,8 @@ local LAYOUT = Ob{
   entries = Lt(Ob{key = S_, cands = Lt(S_), costs = Lt(I_), bits = I_, trie = I_, onset = Lt(S_),
                   positional = Lt(Pr(PRED, Lt(S_)))}),
   fallback = SSET,
-  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_,
+  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_, apostrophe_suffixes = Lt(Lt(S_)),
+            compounds = Ob{last_parts = SSET, joins = Lt(Lt(S_))},
             collapse_geminates = I_, context_beam = I_, tone_dock = Lt(S_), clitic_marks = SSET, silent_stress_marks = SSET,
             virama_final = S_},
   beam = Ob{tilde = S_},
@@ -726,6 +729,17 @@ function M.new(doc, donors)
   self._fragment_words = {}
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
+  if self.word.compounds ~= nil then
+    self._last_parts, self._last_part_lengths = setof(self.word.compounds.last_parts), {}
+    local lengths = {}
+    for part in pairs(self._last_parts) do
+      if not lengths[slen(part)] then
+        lengths[slen(part)] = true
+        self._last_part_lengths[#self._last_part_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._last_part_lengths, function(a, b) return a > b end)
+  end
   self.stress = ir.stress
   self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
@@ -1303,25 +1317,26 @@ end
 function P:_group_words(text, words)
   local tokens = self:tokenize(text)
   local current = {}
-  local joined, after_hyphen = false, false
+  local joined, after_hyphen = "", ""
   local function flush()
     if #current > 0 then
-      words[#words + 1] = {surface = concat(current), hyphen_joined = joined, pausal = false}
+      words[#words + 1] = {surface = concat(current), hyphen_joined = joined ~= "", hyphen = joined, pausal = false}
       current = {}
     end
   end
   for _, token in ipairs(tokens) do
     if token.kind == WS then
       flush()
-      after_hyphen = false
+      after_hyphen = ""
     elseif token.kind == PUNCT and self:_internal_apostrophe(text, token) then
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT and self:_opens_listed_word(text, token) then
       flush()
-      joined, after_hyphen = after_hyphen, false
+      joined, after_hyphen = after_hyphen, ""
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT then
-      after_hyphen = #current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen")
+      after_hyphen = (#current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen"))
+        and token.grapheme or ""
       flush()
       if #words > 0 then
         for _, c in ipairs(chars(token.grapheme)) do
@@ -1330,11 +1345,53 @@ function P:_group_words(text, words)
       end
     else
       local tail = sl(sl(text, token.position, token.position + token.length), slen(token.grapheme))
-      if #current == 0 then joined, after_hyphen = after_hyphen, false end
+      if #current == 0 then joined, after_hyphen = after_hyphen, "" end
       current[#current + 1] = token.grapheme .. tail
     end
   end
   flush()
+end
+
+-- words with one word for each hyphen run whose run spelling has an
+-- override, the longest run at each position first (3.11).
+function P:_join_listed(words)
+  local out = {}
+  local i = 1
+  while i <= #words do
+    local last = i
+    while last < #words and last - i + 1 < MAX_JOINED_PARTS and words[last + 1].hyphen_joined do last = last + 1 end
+    local word, taken = words[i], i
+    for stop = last, i + 1, -1 do
+      local parts = {words[i].surface}
+      for k = i + 1, stop do parts[#parts + 1] = words[k].hyphen .. words[k].surface end
+      local surface = concat(parts)
+      if self:_run_override(self:respell(surface)) then
+        word = {surface = surface, hyphen_joined = words[i].hyphen_joined, hyphen = words[i].hyphen,
+                pausal = words[stop].pausal, run = true}
+        taken = stop
+        break
+      end
+    end
+    out[#out + 1] = word
+    i = taken + 1
+  end
+  return out
+end
+
+-- Whether _override_for reads word, a run spelling. An elided clitic
+-- counts only before the first hyphen.
+function P:_run_override(word)
+  if self:_whole_word_override(word) ~= nil then return true end
+  local host = self:_apostrophe_suffix(word)
+  if host ~= nil and self:_whole_word_override(host) ~= nil then return true end
+  for _, split in ipairs(self:_elided_hosts(word)) do
+    local hyphened = false
+    for _, c in ipairs(chars(sl(word, 0, split[1]))) do
+      if self:_c(c, "hyphen") then hyphened = true; break end
+    end
+    if not hyphened and self:_whole_word_override(split[2]) ~= nil then return true end
+  end
+  return false
 end
 
 function P:_apostrophe_token(token)
@@ -1385,6 +1442,10 @@ function P:_whole_word_override(word)
       if contains(keys[k], RSQUO) then keys[#keys + 1] = sreplace(keys[k], RSQUO, APOS) end
     end
   end
+  for k = 1, #keys do
+    local plain = sreplace(sreplace(keys[k], C(0x2010), HYPHEN), C(0x2011), HYPHEN)
+    if plain ~= keys[k] then keys[#keys + 1] = plain end
+  end
   for _, k in ipairs(keys) do
     local row, listed = self._exceptions[k], self:nfc(k)
     if row ~= nil and self._cliticless[listed] then return row end
@@ -1420,6 +1481,61 @@ function P:_elided_hosts(word)
     end
   end
   return splits
+end
+
+-- The host of word and the IPA of its suffix, when a suffix of
+-- word.apostrophe_suffixes follows its last apostrophe (3.5.5).
+function P:_apostrophe_suffix(word)
+  local rows = self.word.apostrophe_suffixes
+  if rows == nil then return nil end
+  local cut = 0
+  for i = slen(word) - 1, 1, -1 do
+    if self:_c(at(word, i), "apostrophe") then cut = i; break end
+  end
+  if cut == 0 or not self:_c(at(word, cut - 1), "alpha") then return nil end
+  local key = self:casefold(sl(word, cut + 1))
+  for _, row in ipairs(rows) do
+    if row[1] == key then return sl(word, 0, cut), row[2] end
+  end
+  return nil
+end
+
+-- A sound that ends the host and begins the suffix is written once.
+local function join_suffix(ipa, suffix)
+  return ipa .. (endswith(ipa, sl(suffix, 0, 1)) and sl(suffix, 1) or suffix)
+end
+
+-- word as its first and its last part, when the longest part of word.compounds
+-- that ends it leaves a word before it, and word is no such part (3.5.6).
+function P:_last_part(word)
+  if self._last_parts == nil then return nil end
+  local lowered = self:casefold(word)
+  if self._last_parts[lowered] then return nil end
+  local size = slen(lowered)
+  for _, length in ipairs(self._last_part_lengths) do
+    if size - length >= 3 and self._last_parts[sl(lowered, size - length)] then
+      local first = sl(lowered, 0, size - length)
+      local fits = self:_has_vowel(first)
+      for _, c in ipairs(chars(lowered)) do fits = fits and self:_c(c, "alpha") end
+      for _, prefix in ipairs(self.stress and self.stress.prefixes or {}) do fits = fits and first ~= prefix end
+      if fits then return sl(word, 0, slen(word) - length), sl(word, slen(word) - length) end
+    end
+  end
+  return nil
+end
+
+-- The readings of the two parts of a compound as one: the stress of the first
+-- part, then the first row of joins that fits the seam.
+function P:_join_parts(first, last)
+  local mark = self.stress and self.stress.mark or ""
+  last = sreplace(last, mark, "")
+  if not contains(first, mark) then first = mark .. first end
+  for _, row in ipairs(self.word.compounds.joins) do
+    if endswith(first, row[1]) and startswith(last, row[2]) then
+      return sl(first, 0, slen(first) - slen(row[1])) .. row[3] .. row[4] .. sl(last, slen(row[2]))
+    end
+  end
+  return first .. last
 end
 
 function P:_override_for(word)
@@ -4011,6 +4127,12 @@ function P:transcribe_word(word, width)
     end
     return ipa
   end
+  local host, tail = self:_apostrophe_suffix(word)
+  if host ~= nil then return join_suffix(self:transcribe_word(host, width), tail) end
+  local first, last = self:_last_part(word)
+  if first ~= nil then
+    return self:_join_parts(self:transcribe_word(first, width), self:transcribe_word(last, width))
+  end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)
@@ -4046,7 +4168,7 @@ function P:_mark_compounds(words, ipa_words)
   return out
 end
 
-function P:_sandhi(words, surfaces, pausal, joined)
+function P:_sandhi(words, surfaces, pausal, joined, right_joined)
   local result = copy(words)
   for i = 1, #result do
     local left = to_cps(result[i])
@@ -4073,7 +4195,7 @@ function P:_sandhi(words, surfaces, pausal, joined)
       for _, rule in ipairs(self.ir.sandhi) do
         if left_done and right_done then break end
         if not T(rule.pause) and not T(rule.word) and self:_side_holds(rule, "left", left, surfaces[i], joined[i])
-            and self:_side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1]) then
+            and self:_side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1]) then
           if rule.left_out ~= nil and not left_done then
             result[i] = self:_sub(rule.left, rule.left_out, left)
             left_done = true
@@ -4091,7 +4213,8 @@ end
 
 -- The side pattern finds a match in the IPA and, when the rule has them, the
 -- spelling pattern finds a match in the surface of the word and the joined
--- spelling pattern in its joined spelling.
+-- spelling pattern in its joined spelling. A word with no joined spelling
+-- fails a joined spelling pattern.
 function P:_at_holds(at, i, pausal)
   local start, after_pause = i == 1, i > 1 and pausal[i - 1]
   if at == nil then return true end
@@ -4109,7 +4232,7 @@ function P:_side_holds(rule, side, ipa, surface, joined)
     return false
   end
   local pair = rule[side .. "_joined_spelling"]
-  return pair == nil or psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil
+  return pair == nil or (joined ~= nil and psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil)
 end
 
 function P:_sub(node, template, s)
@@ -4146,6 +4269,7 @@ function P:transcribe(text, width)
   local prepared = self:prepare(text)
   local words = {}
   self:_group_words(prepared, words)
+  words = self:_join_listed(words)
   if #words == 0 then return "" end
   words[#words].pausal = true
   local ipa_words = {}
@@ -4154,18 +4278,21 @@ function P:transcribe(text, width)
     ipa_words = self:_mark_compounds(words, ipa_words)
   end
   if T(self.ir.sandhi) then
-    local surfaces, pausal, joined = {}, {}, {}
+    local surfaces, pausal, joined, right_joined, plain = {}, {}, {}, {}, {}
     for k, w in ipairs(words) do
       surfaces[k], pausal[k] = w.surface, w.pausal
+      plain[k] = w.run and sreplace(sreplace(w.surface, C(0x2010), HYPHEN), C(0x2011), HYPHEN) or w.surface
       -- A word joined to the one before by a hyphen: that word, "-" and its own
       -- surface (docs/ir/o2i-ir-v1.md, 3.10.1).
       if k > 1 and w.hyphen_joined then
-        joined[k] = words[k - 1].surface .. HYPHEN .. w.surface
+        joined[k] = plain[k - 1] .. HYPHEN .. plain[k]
       else
-        joined[k] = w.surface
+        joined[k] = plain[k]
       end
+      -- A run that no hyphen joins to the word before is no right member of a pair.
+      if w.hyphen_joined or not w.run then right_joined[k] = joined[k] end
     end
-    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined)
+    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined, right_joined)
   end
   local kept = {}
   for _, w in ipairs(ipa_words) do if w ~= "" then kept[#kept + 1] = w end end

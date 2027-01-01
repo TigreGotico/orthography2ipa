@@ -858,6 +858,9 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     words, sandhi = merge_fragments(fragments, ir["ir_version"], registry.resolve(code))
     if words:
         ir["word"] = {**ir["word"], "words": sorted(words.items())}
+    compounds = merge_compound_fragments(fragments, registry.resolve(code))
+    if compounds:
+        ir["word"] = {**ir["word"], "compounds": compounds}
     if sandhi:
         ir["sandhi"] = [*ir.get("sandhi", ()), *sandhi]
     # The spec tables act as a first fragment: a plugin fragment's table replaces the spec's.
@@ -1003,7 +1006,7 @@ def fragment_digest(fragment: dict) -> str:
 
 
 _FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell",
-                   "stress", "allophony", "composition"}
+                   "stress", "allophony", "composition", "compounds"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -1032,7 +1035,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress', 'allophony', 'composition' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress', 'allophony', 'composition', 'compounds' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
         _check_langs(fragment)
@@ -1231,6 +1234,49 @@ def merge_composition_fragments(fragments: Sequence[dict], code: str) -> Optiona
             raise ValueError(f"fragment {index} composition: two rows for {elements.most_common(1)[0][0]!r}")
         if in_scope(fragment, code):
             merged = table
+    return merged
+
+
+_JOIN_KEYS = ("left", "right", "left_out", "right_out")
+
+
+def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[dict]:
+    """The ``compounds`` table of the last of the *fragments* that has one and is in scope for the
+    resolved *code* (docs/ir/o2i-ir-v1.md, 3.5.6). Every table is checked, in scope or not.
+
+    Raises:
+        ValueError: a table with no ``last_parts``, an unknown key or a malformed row, or a fragment with the
+            part and no ``langs``.
+    """
+    merged = None
+    for index, fragment in enumerate(fragments):
+        table = fragment.get("compounds")
+        if table is None:
+            continue
+        where = f"fragment {index} compounds"
+        if not isinstance(table, dict) or not table.get("last_parts"):
+            raise ValueError(f"{where}: an object with a non-empty 'last_parts' list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"{where}: a compounds part needs langs")
+        _check_langs(fragment)
+        unknown = sorted(set(table) - {"last_parts", "joins", "notes"})
+        if unknown:
+            raise ValueError(f"{where}: unknown key {unknown[0]!r}")
+        _check_letters(table["last_parts"], f"{where} key 'last_parts'")
+        for part in table["last_parts"]:
+            if not part.isalpha():
+                raise ValueError(f"{where} last part {part!r}: each char must be a letter")
+        if not isinstance(table.get("joins", []), list):
+            raise ValueError(f"{where} key 'joins': a list is required")
+        for row in table.get("joins", ()):
+            if (not isinstance(row, dict) or set(row) - {"langs"} != set(_JOIN_KEYS)
+                    or not all(isinstance(row[key], str) for key in _JOIN_KEYS) or not row["left"]):
+                raise ValueError(f"{where} join {row!r}: the strings {', '.join(_JOIN_KEYS)} are required, left not "
+                                 "empty, and the only other key is langs")
+            _check_langs(row)
+        if in_scope(fragment, code):
+            merged = {"last_parts": sorted(set(table["last_parts"])),
+                      "joins": [[row[key] for key in _JOIN_KEYS] for row in table.get("joins", ()) if in_scope(row, code)]}
     return merged
 
 
@@ -1578,6 +1624,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "exceptions": sorted((spec.word_exceptions or {}).items()),
             "internal_apostrophe": int(spec.word_internal_apostrophe),
             "apostrophe_elision": int(spec.apostrophe_elision),
+            **({"apostrophe_suffixes": sorted(map(list, spec.apostrophe_suffixes.items()))}
+               if spec.apostrophe_suffixes and spec.word_internal_apostrophe else {}),
             "collapse_geminates": int(spec.collapse_geminates),
             "context_beam": int(spec.has_positional_data() or any(r.stress for r in spec.allophone_rules)),
             "clitic_marks": sorted({SECONDARY_MARK, spec.stress.stress_mark if spec.stress else "ˈ"}),
@@ -1751,6 +1799,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         ir["sandhi"] = sandhi
     elision = bool(spec.apostrophe_elision and spec.word_internal_apostrophe
                    and not any(m in key for key in table for m in "'’"))
+    for suffix, ipa in (spec.apostrophe_suffixes or {}).items():
+        all_chars.update(suffix + ipa)
     if spec.grammatical_endings:
         ir["endings"] = _endings(spec)
         all_chars.update(c for e in ir["endings"]["table"] for r in (e.get("ipa", ""), *e["alts"]) for c in r)

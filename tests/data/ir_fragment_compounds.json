@@ -1,0 +1,65 @@
+{
+ "ir_version": 1,
+ "langs": [
+  "nl-NL",
+  "nl-BE"
+ ],
+ "words": {
+  "team": "ˈtim",
+  "teams": "ˈtims",
+  "dealer": "ˈdilər",
+  "station": "stɑˈtʃɔn"
+ },
+ "compounds": {
+  "last_parts": [
+   "team",
+   "teams",
+   "dealer",
+   "station",
+   "manager",
+   "pistool",
+   "daten"
+  ],
+  "joins": [
+   {
+    "left": "ks",
+    "right": "d",
+    "left_out": "ɡz",
+    "right_out": "d"
+   },
+   {
+    "left": "k",
+    "right": "d",
+    "left_out": "ɡ",
+    "right_out": "d"
+   },
+   {
+    "left": "s",
+    "right": "d",
+    "left_out": "z",
+    "right_out": "d"
+   },
+   {
+    "left": "t",
+    "right": "t",
+    "left_out": "",
+    "right_out": "t"
+   },
+   {
+    "left": "p",
+    "right": "p",
+    "left_out": "",
+    "right_out": "p"
+   },
+   {
+    "left": "ən",
+    "right": "t",
+    "left_out": "ə",
+    "right_out": "t",
+    "langs": [
+     "nl-NL"
+    ]
+   }
+  ]
+ }
+}
