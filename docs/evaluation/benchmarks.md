@@ -93,6 +93,8 @@ Each dataset row holds one text with its readings: `ipa` and the `alternates`. A
 
 Six sources stay out of the two datasets, and the board reads them with their own loaders in `scripts/benchmark.py`: `mirandese_g2p`, `clup_dialect`, `ipa_babylm`, `alphacep_ru_book`, `coruss_ru` and `clips_it`. Four of them state no licence upstream: `mirandese_g2p`, `ipa_babylm`, `alphacep_ru_book` and `coruss_ru`. `clup_dialect` is under CC BY-NC-ND 2.5 PT, which permits no changed copy. The `upstream` part of `benchmarks/gold_pins.json` pins each source. The revision is a commit sha of its Hugging Face dataset. `coruss_ru` is a file on a web server with no revisions, so its pin is the SHA-256 of the file, and the loader refuses a file with another hash.
 
+Some tests read the WikiPron files directly, through `load_wikipron`. That loader reads the commit in `_WIKIPRON_REVISION` of `scripts/benchmark.py`. The tests assert counts of these files, so change the commit and the counts in the same pull request.
+
 To move a pin, change the `revision` of the collection in `benchmarks/gold_pins.json`, run `python scripts/pin_gold.py --write` to rewrite the source index, and regenerate the board in the same pull request. `tests/test_gold_pins.py` checks that each revision is a full 40-character sha or a SHA-256.
 
 The other loaders in `scripts/benchmark.py` read the upstream sources. They build the datasets and feed the fold and correction tools, and the board does not call them.

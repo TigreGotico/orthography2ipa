@@ -312,8 +312,12 @@ GOLD_PINS_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_pins.json")
 with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
     GOLD_PINS = json.load(_fh)
 
+#: The commit of CUNY-CL/wikipron that the direct loaders read. Tests assert
+#: counts of these files, so the commit moves only together with the counts.
+_WIKIPRON_REVISION = "d282e848a211ea31cfd730f0ced8bc8cdab9e83d"
 _WIKIPRON_BASE = (
-    "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrape/tsv/"
+    "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
+    f"{_WIKIPRON_REVISION}/data/scrape/tsv/"
 )
 _WIKIPRON_FILES = {
     # --- Iberian ---
