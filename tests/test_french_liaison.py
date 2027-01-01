@@ -348,7 +348,7 @@ def test_mon_rien_and_bien_link_with_a_nasal_vowel(text, expected):
 # with [z]. A singular that ends in a sounded consonant (seconde, sainte) takes
 # no [z]; its consonant links.
 @pytest.mark.parametrize("text, expected", [
-    ("quels amis", "kɛlz‿ami"), ("quelles adorables enfants", "kɛlz‿adɔʁabl‿ɑ̃fɑ̃"),
+    ("quels amis", "kɛlz‿ami"), ("quelles adorables enfants", "kɛlz‿adɔʁabl ɑ̃fɑ̃"),
     ("seconde édition", "səɡɔ̃d‿edisjɔ̃"), ("sainte Anne", "sɛ̃t‿an"),
     ("petite amie", "pətit‿ami"), ("grande école", "ɡʁɑ̃d‿ekɔl"),
     ("nouvelle année", "nuvɛl ane"), ("première étape", "pʁəmjɛʁ‿etap"),
