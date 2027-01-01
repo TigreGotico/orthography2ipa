@@ -97,7 +97,8 @@ def test_onsets_are_sounds():
 
 
 def test_the_sounds_of_a_suffix_after_an_apostrophe_are_no_words():
-    assert guard.count({"apostrophe_suffixes": {"s": "s", "tje": "tjə"}}) == {}
+    assert guard.count({"apostrophe_suffixes": {"s": "s", "tjes": "tjəs"}}) == {}
+    assert guard.count({"apostrophe_suffixes": {"s": "s", "homme": "ɔm"}}) == {"apostrophe_suffixes.long": 1}
 
 
 def test_an_unknown_base_fails():

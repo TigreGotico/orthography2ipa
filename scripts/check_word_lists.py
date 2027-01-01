@@ -4,9 +4,10 @@ A spec holds rules. Words that need a reading of their own belong in
 o2i-lexicons. This check counts the entries of every list and table of every
 spec, except the fields of ``FREE``, which hold letters, sounds or metadata. A
 field that this file does not know is counted. Each record of a list counts,
-except a rule. Two kinds of word list inside ``FREE`` count too: the
+except a rule. Three kinds of word list inside ``FREE`` count too: the
 ``graphemes`` and ``positional_graphemes`` keys of ``LONG`` letters or more
-(``graphemes.long``), and the alternatives of a sandhi spelling pattern.
+(``graphemes.long``), the keys of ``apostrophe_suffixes`` with more than ``LONG``
+letters, and the alternatives of a sandhi spelling pattern.
 
 ``scripts/word_list_limits.json`` holds the limits:
 
@@ -88,6 +89,7 @@ def count(spec: dict) -> Dict[str, int]:
     walk(spec, "", True)
     for table in ("graphemes", "positional_graphemes"):
         found[f"{table}.long"] = sum(sum(map(str.isalpha, key)) >= LONG for key in spec.get(table) or ())
+    found["apostrophe_suffixes.long"] = sum(len(key) > LONG for key in spec.get("apostrophe_suffixes") or ())
     for rule in spec.get("sandhi_rules") or ():
         for field in SANDHI_SPELLINGS:
             found[f"sandhi_rules.{field}"] += (rule.get(field) or "").count("|")
