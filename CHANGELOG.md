@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.4.4a1](https://github.com/TigreGotico/orthography2ipa/tree/12.4.4a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a4...12.4.4a1)
+
+**Merged pull requests:**
+
+- fix\(nl-BE\): an open e before a liquid onset stays a monophthong [\#3532](https://github.com/TigreGotico/orthography2ipa/pull/3532) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.4.3a4](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a4) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a3...12.4.3a4)
